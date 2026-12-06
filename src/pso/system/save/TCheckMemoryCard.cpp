@@ -26,7 +26,7 @@ const char *TCheckMemoryCard::class_name = "TCheckMemoryCard";
 static const NJS_POINT2 check_memory_card_message_pos = { 46.0f, 131.0f };
 static const f32 check_memory_card_message_size[2] = { 548.0f, 220.0f };
 static const CheckMemoryCardText check_memory_card_text[1] = {
-    { TEXT_GROUP_GAME_MESSAGES, 0x62, 0xA },
+    { TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_SAVE_FILE_MISSING, TEXT_GAME_MESSAGES_SAVE_FILE_MISSING_ONLINE },
 };
 static const NJS_POINT2 check_memory_card_menu_pos = {
     20.0f + check_memory_card_message_pos.x,
@@ -138,8 +138,8 @@ void TCheckMemoryCard::enter_prompt_state() {
     const char *first_entry;
 
     if (get_previous_main_phase() == MAIN_PHASE_ONLINE) {
-        text = get_message_text(10);
-        first_entry = get_message_text(14);
+        text = get_message_text(TEXT_GAME_MESSAGES_SAVE_FILE_MISSING_ONLINE);
+        first_entry = get_message_text(TEXT_GAME_MESSAGES_EXIT_WITHOUT_SAVING);
         recreate_message_and_menu(text, -2, first_entry, 0);
         return;
     }
@@ -267,13 +267,13 @@ void TCheckMemoryCard::create_message_and_menu(const char *text, s32 sel, const 
     }
     entry_text = first_entry;
     if (first_entry == 0) {
-        entry_text = TWindowSubStatusDisp::get_message_10(91);
+        entry_text = TWindowSubStatusDisp::get_message_10(TEXT_MENU_YES);
     }
     menu_window->add_text_entry(entry_text, 5, 0);
     if (sel != -2) {
         entry_text = second_entry;
         if (second_entry == 0) {
-            entry_text = TWindowSubStatusDisp::get_message_10(92);
+            entry_text = TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO);
         }
         menu_window->add_text_entry(entry_text, 5, 1);
     }
@@ -298,7 +298,7 @@ void TCheckMemoryCard::create_card_message(s32 kind, s32 sel, s32 sub_entry, s32
     sub_text = 0;
 
     if (use_main_ctrl != 0) {
-        entry = 110;
+        entry = TEXT_GAME_MESSAGES_SAVE_FILE_MISSING_PRESS_START;
     }
     if (get_previous_main_phase() == MAIN_PHASE_ONLINE) {
         entry = check_memory_card_text[kind].keyboard_entry;

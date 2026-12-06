@@ -1,4 +1,5 @@
 #include "pso/quest/challenge/TChallenge4PItemSelect.h"
+#include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/item/MaterialStats.h"
@@ -96,7 +97,7 @@ void TChallenge4PResult::update_input() {
     TObjPlayer *player;
 
     if (message_window == NULL) {
-        show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, 6));
+        show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_STAGE_CLEARED));
     }
     window = message_window;
     if ((window != NULL) && window->is_message_window_ready()) {
@@ -175,27 +176,27 @@ void TChallenge4PResult::wait_for_reward_message() {
 void TChallenge4PResult::handle_third_reward() {
     TChallenge4PItemSelect *selector;
     if (reward_available[2] != 0) {
-        show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, 0));
+        show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_S_CLEARED));
         challenge_create_reward_item(&reward_items[2], slot_index);
         wait_frames = 90;
         state_1c = 5;
         return;
     }
-    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, 7));
+    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_SELECT_ITEM));
     selector = new TChallenge4PItemSelect(this, this);
     selector->onClosed = resume_challenge_result_processing;
     state_1c = 4;
 }
 
 void TChallenge4PResult::handle_second_reward() {
-    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, 2));
+    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_A_CLEARED));
     challenge_create_reward_item(&reward_items[1], slot_index);
     this->wait_frames = 90;
     this->state_1c = 5;
 }
 
 void TChallenge4PResult::handle_first_reward() {
-    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, 1));
+    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_B_CLEARED));
     challenge_create_reward_item(&reward_items[0], slot_index);
     this->wait_frames = 90;
     this->state_1c = 5;
@@ -206,19 +207,19 @@ void TChallenge4PResult::finish_result() {
 }
 
 void TChallenge4PResult::init() {
-    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, 3));
+    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_PRIZE_ALREADY_RECEIVED));
     this->wait_frames = 90;
     this->state_1c = 5;
 }
 
 void TChallenge4PResult::init_result_state() {
-    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, 4));
+    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_INVENTORY_FULL));
     this->wait_frames = 90;
     this->state_1c = 5;
 }
 
 void TChallenge4PResult::init_timer() {
-    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, 5));
+    show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_ERROR));
     this->wait_frames = 90;
     this->state_1c = 5;
 }

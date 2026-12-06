@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowCost.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayout.h"
@@ -76,5 +77,6 @@ TWindowCost *create_cost_window(s32 client) {
     if (TCameraCtrl::get_camera_id() <= 2) {
         return NULL;
     }
-    return new TWindowCost(get_window_layout_position(89), client, TWindowSubStatusDisp::get_message_10(265));
+    return new TWindowCost(get_window_layout_position(89), client,
+                           TWindowSubStatusDisp::get_message_10(TEXT_MENU_COST));
 }

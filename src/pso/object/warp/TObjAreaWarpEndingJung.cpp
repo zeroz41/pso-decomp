@@ -326,7 +326,8 @@ void TObjMapWarp::closePlayerWindow(u16 slot) {
 void TObjMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
         playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
-        playerPopups[client_id]->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, 37), 2, 0, -1);
+        playerPopups[client_id]->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_WARP),
+                                                2, 0, -1);
         playerPopups[client_id]->calc_window_size();
         playerPopups[client_id]->align_menu_entry_positions();
         playerPopups[client_id]->set_flag70_bit10();
@@ -914,9 +915,11 @@ void TObjAreaWarpEnding::open_confirm_window(s32 client_id) {
     if (this->menu_window == NULL) {
         this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
         if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-            this->menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, 38), 3, 0, -1);
+            this->menu_window->add_text_entry(
+                get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_EPILOGUE), 3, 0, -1);
         } else {
-            this->menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, 35), 2, 0, -1);
+            this->menu_window->add_text_entry(
+                get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_PIONEER_2), 2, 0, -1);
         }
         this->menu_window->calc_window_size();
         this->menu_window->align_menu_entry_positions();

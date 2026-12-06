@@ -159,7 +159,8 @@ void TAdEnterBaseGC::create_parts() {
 void TAdEnterBaseGC::run_task() {}
 
 void TAdEnterBaseGC::get_title_position(Position *position) {
-    u32 half_width = calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4)) >> 1;
+    u32 half_width =
+        calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER)) >> 1;
     f32 offset = half_width;
     f32 x = enter_base_text_anchor[0];
     offset = x - offset;
@@ -319,7 +320,7 @@ void render_entry_window(void *window, void *context) {
     WindowDrawContext *draw_context = (WindowDrawContext *)context;
     ((TWindowBase *)window)->draw_window_frame(draw_context);
     draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f,
-                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4), -1);
+                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER), -1);
     switch (TAdEnterBaseGC::entry_mode) {
     case 0:
     case 1:

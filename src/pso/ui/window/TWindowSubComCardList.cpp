@@ -1,6 +1,7 @@
 #include "pso/player/GuildCardEntry.h"
 #include <ginja/FloatRound.h>
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowMessage.h"
@@ -137,10 +138,10 @@ void TWindowSubComCardList::refresh_page() {
     if (this->get_entry_count() <= 0) {
         switch ((s8)this->empty_message) {
         case 0:
-            msg = TWindowSubStatusDisp::get_message_10(212);
+            msg = TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_CARD);
             break;
         case 1:
-            msg = TWindowSubStatusDisp::get_message_10(210);
+            msg = TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER);
             break;
         }
         add_gray_text_entry((TWindowMenu *)this, msg, 4, -1);

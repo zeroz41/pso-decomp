@@ -233,7 +233,8 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
 TWindowMessageYesNo *TWindowSubShortCut::open_confirm_prompt() {
     TWindowMessageYesNo *dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
-                       (TWindowSubStatusDisp::get_message_10(61)), get_window_layout_position(117), 205.0f);
+                       (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SHORTCUT_REGISTER_PROMPT)),
+                       get_window_layout_position(117), 205.0f);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
 }
@@ -243,7 +244,8 @@ TWindowMessageYesNo *TWindowSubShortCut::open_confirm_message() {
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
-                       (TWindowSubStatusDisp::get_message_10(62)), get_window_layout_position(118), 205.0f);
+                       (TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PROMPT)), get_window_layout_position(118),
+                       205.0f);
     dialog->set_menu_selected_index(1);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;

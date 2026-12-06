@@ -1,6 +1,7 @@
 #include "pso/render/Draw2D.h"
 #include "pso/render/ColorLineList.h"
 #include "pso/ui/MenuText.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/charcreate/CreationInput.h"
 #include "types.h"
 #include <ginja/AngleLookup.h>
@@ -552,7 +553,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
         step = 19.0f * s;
         y = __fmsubs(396.0f, s, step);
         for (i = 0; i < 2; i++) {
-            const char *str = get_message_text(i + 59);
+            const char *str = get_message_text(i + TEXT_GAME_MESSAGES_SELECT_CHARACTER_NAME);
             f32 x = 604.0f - (f32)calc_text_width((char *)str);
             TCameraCtrl::restore_full_screen_view();
             draw_menu_text(x, y, str, color);

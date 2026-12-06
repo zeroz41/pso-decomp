@@ -51,7 +51,7 @@ TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position)
         this->result_flags = (u8)(this->result_flags | 2);
     }
     entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
-    TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(TEXT_GROUP_OPTIONS, 19));
+    TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_CANCEL));
 }
 
 TWindowSnapShot::~TWindowSnapShot() {}
@@ -81,8 +81,10 @@ void TWindowSnapShot::render() {
             draw_screen_snapshot(position);
         }
     } else {
-        draw_window_text(&context->inner_x, (const char *)(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 7)), -1, 0,
-                         1000000.0f);
+        draw_window_text(
+            &context->inner_x,
+            (const char *)(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_SNAPSHOT_FILE_CORRUPT)), -1, 0,
+            1000000.0f);
     }
 }
 

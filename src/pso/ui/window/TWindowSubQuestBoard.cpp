@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -177,8 +178,8 @@ void TWindowSubOption::render() {}
 TWindowMenu *TWindowSubOption::create_option_menu_window() {
     TWindowMenu *titled_window_menu;
 
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(21), 6,
-                                                   TWindowSubStatusDisp::get_message_10(42), client_id);
+    titled_window_menu = create_titled_window_menu(
+        get_window_layout_position(21), 6, TWindowSubStatusDisp::get_message_10(TEXT_MENU_OPTIONS_TITLE), client_id);
     if (!is_split_screen()) {
         titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(102)), 6, 0);
     }

@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowSpritePart.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -20,6 +21,7 @@
 #include "pso/player/LocalClientId.h"
 extern const char symbol_chat_face_type_class_name_string[29] = "TWindowSubSymbolChatFaceType";
 
+// clang-format off
 SymbolChatFaceTypeWindowLayout symbol_chat_face_type_layout_entries = {
     4,
     1,
@@ -30,6 +32,7 @@ SymbolChatFaceTypeWindowLayout symbol_chat_face_type_layout_entries = {
         { 6, { 96.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 194.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
     },
 };
+// clang-format on
 WindowDescriptor symbol_chat_face_type_window_layout = {
     { 178.0f, 188.0f },
     50050.0f,
@@ -47,7 +50,7 @@ TWindowSubSymbolChatFaceType::TWindowSubSymbolChatFaceType(const NJS_POINT2 *pos
     cursor_col = 0;
     cursor_row = 0;
     selection = selected;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(51), client_index);
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_LIST_TITLE), client_index);
     status_disp = heading;
 }
 

@@ -210,7 +210,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
         }
     }
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(210)), 6, -1);
+        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER)), 6, -1);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 184.0f);
@@ -243,7 +243,7 @@ TKeyBoardControl *TWindowSubInformationBoard::open_keyboard() {
 }
 
 void TWindowSubInformationBoard::set_message_index(s32 index) {
-    static const s32 message_ids[3] = { 0x119, 0x11A, 0 };
+    static const s32 message_ids[3] = { TEXT_MENU_BOARD_VIEW_HELP, TEXT_MENU_BOARD_WRITE_HELP, 0 };
     if ((s32)this->shown_index != index) {
         this->shown_index = index;
         this->message_window->append_line(TWindowSubStatusDisp::get_message_10(message_ids[index]), 0x80);

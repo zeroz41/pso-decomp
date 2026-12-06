@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -22,6 +23,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/weapon/WeaponSpecialSelection.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/technique/TechniqueId.h"
 #include "pso/technique/TechniqueParams.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/TWindowActionPalette.h"
@@ -139,7 +141,7 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
                 break;
             }
         }
-        text_builder_append(get_help_text_string(ev->slot + 19));
+        text_builder_append(get_help_text_string(ev->slot + TEXT_HELP_ATTACK));
         break;
     case 3:
         if (TObjPlayer::validate_and_clear_slot(&pl->technique_state, ev->slot) != 0) {
@@ -151,10 +153,10 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
             if (current_language != LANGUAGE_JAPANESE) {
                 append_text_space();
             }
-            text_builder_append(get_help_text_string(45));
+            text_builder_append(get_help_text_string(TEXT_HELP_LV));
             text_builder_append_int(lvl + 1);
         }
-        text_builder_append(get_help_text_string(46));
+        text_builder_append(get_help_text_string(TEXT_HELP_REQUIRED_TP));
         text_builder_append_int(calc_technique_parameters(ev->slot, lvl, NO_ENTITY_ID)->tp_cost);
         text_builder_append(get_help_text_string(ev->slot));
         break;
@@ -162,7 +164,7 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
         if (get_palette_consumable_count(ev->slot, client_id) == -1) {
             break;
         }
-        text_builder_append(get_help_text_string(ev->slot + 22));
+        text_builder_append(get_help_text_string(ev->slot + TEXT_HELP_MONOMATE));
         break;
     case 7:
         break;

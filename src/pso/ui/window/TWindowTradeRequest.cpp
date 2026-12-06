@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/window/TWindowMessageYesNo.h"
 #include "pso/ui/window/TWindowTradeRequest.h"
@@ -26,7 +27,7 @@ TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
     if (player != NULL) {
         text_builder_append(player->get_name());
     }
-    text_builder_append(TWindowSubStatusDisp::get_message_10(217));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSAL_RECEIVED_PROMPT));
     dialog = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
     const NJS_POINT2 *position = get_window_layout_position(178);
     dialog->open_yes_no_prompt_with_text(get_shared_text_buffer(), position, 260.0f);

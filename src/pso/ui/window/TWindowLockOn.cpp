@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/TWindowStatusGauge.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -242,7 +243,7 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
                                client_index);
     refresh = &TWindowLockOn::refresh_enemy_statuses;
     e = (WindowTextEntry *)get_array_entry(1);
-    TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(165));
+    TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATTRIBUTE));
     e->reveal_all();
     width = calc_text_width(e->get_text());
     e = (WindowTextEntry *)get_array_entry(0);

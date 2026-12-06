@@ -12,6 +12,7 @@
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
 #include "pso/player/PlayerStatusRefresh.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowSubTradeMain.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/TQuestListVM.h"
@@ -385,7 +386,7 @@ void update_trade_proposal_state() {
 const char *build_trade_partner_status_text(void) {
     text_builder_reset();
     refresh_player_status(trade_partner_client_id);
-    text_builder_append(TWindowSubStatusDisp::get_message_10(246));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_WAITING_FOR_CONFIRMATION));
     return get_shared_text_buffer();
 }
 
@@ -668,11 +669,11 @@ void cancel_trade() {
 
 const char *format_trade_out_of_range_message(s32 client_id) {
     if ((s32)local_client_id == client_id) {
-        return TWindowSubStatusDisp::get_message_10(240);
+        return TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_NOT_ALLOWED_IN_AREA);
     }
     text_builder_reset();
     refresh_player_status(client_id);
-    text_builder_append(TWindowSubStatusDisp::get_message_10(239));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PARTNER_LEFT_TRADE_AREA));
     return get_shared_text_buffer();
 }
 
@@ -684,11 +685,11 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
         return 0;
     case 1:
         if (client_id == (s32)local_client_id) {
-            return TWindowSubStatusDisp::get_message_10(244);
+            return TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_TOO_MUCH_MESETA);
         }
         text_builder_reset();
         refresh_player_status(client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(234));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PARTNER_TOO_MUCH_MESETA));
         return get_shared_text_buffer();
     case 2:
         item = find_item_by_id(item_id);
@@ -697,21 +698,21 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
         }
         text_builder_reset();
         if (client_id == (s32)local_client_id) {
-            text_builder_append(TWindowSubStatusDisp::get_message_10(243));
+            text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_YOUR_ITEM_PREFIX));
         } else {
             refresh_player_status(client_id);
-            text_builder_append(TWindowSubStatusDisp::get_message_10(232));
+            text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PARTNER_ITEM_PREFIX));
         }
         text_builder_append(item->get_name());
-        text_builder_append(TWindowSubStatusDisp::get_message_10(233));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_ITEM_NUMBER_TOO_LARGE));
         return get_shared_text_buffer();
     case 3:
         if (client_id == (s32)local_client_id) {
-            return TWindowSubStatusDisp::get_message_10(242);
+            return TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_INVENTORY_FULL);
         }
         text_builder_reset();
         refresh_player_status(client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(231));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PARTNER_INVENTORY_FULL));
         return get_shared_text_buffer();
     case 4:
         return TWindowSubStatusDisp::get_message_10(238);
@@ -881,7 +882,7 @@ void handle_trade_partner_cancel(G_ModifyTradeProposal_6xA6 *proposal) {
     case 4:
         text_builder_reset();
         refresh_player_status(trade_partner_client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(237));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PARTNER_CANCELED));
         reset_trade_session(get_shared_text_buffer());
         break;
     case 3:
@@ -985,7 +986,7 @@ void update_status_message(G_ModifyTradeProposal_6xA6 *proposal) {
     case 0:
         text_builder_reset();
         refresh_player_status(trade_partner_client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(241));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PLAYER_BUSY_EXCHANGING));
         reset_trade_session(get_shared_text_buffer());
         break;
     case 1:
@@ -1004,7 +1005,7 @@ void handle_trade_request_reply(G_ModifyTradeProposal_6xA6 *proposal) {
     case 3:
         text_builder_reset();
         refresh_player_status(trade_partner_client_id);
-        text_builder_append(TWindowSubStatusDisp::get_message_10(216));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSAL_TURNED_DOWN));
         reset_trade_session(get_shared_text_buffer());
         return;
     case 0:

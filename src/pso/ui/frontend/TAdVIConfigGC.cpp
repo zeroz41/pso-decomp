@@ -179,7 +179,7 @@ void TAdVIConfigGC::disable_progressive_mode() {
 }
 
 const char *TAdVIConfigGC::get_message_text() {
-    return get_localized_text_entry(TEXT_GROUP_VIDEO_MODE, 0);
+    return get_localized_text_entry(TEXT_GROUP_VIDEO_MODE, TEXT_VIDEO_MODE_PROGRESSIVE_MODE_PROMPT);
 }
 
 void TAdVIConfigGC::on_cancel() {

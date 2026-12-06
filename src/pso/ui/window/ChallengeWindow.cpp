@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -75,7 +76,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
     if (TCameraCtrl::get_camera_id() >= 2) {
         challenge_mode_state.record_window->set_position_xy(0.75f, 0.75f);
     }
-    sprintf(challenge_progress_text_buffer, "< %s >\n", get_message_text(79));
+    sprintf(challenge_progress_text_buffer, "< %s >\n", get_message_text(TEXT_GAME_MESSAGES_RECORDS));
     rec = challenge_mode_state.client_records;
     for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++, rec++) {
         if (rec->present != 0) {
@@ -83,11 +84,11 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
             strcat(challenge_progress_text_buffer, "\n    ");
             n = count_cleared_stages(&rec->records, slot);
             if (n >= challenge_set_stage_count(slot)) {
-                strcat(challenge_progress_text_buffer, get_message_text(82));
+                strcat(challenge_progress_text_buffer, get_message_text(TEXT_GAME_MESSAGES_ALL_STAGES_CLEARED));
             } else if (n == 0) {
-                strcat(challenge_progress_text_buffer, get_message_text(81));
+                strcat(challenge_progress_text_buffer, get_message_text(TEXT_GAME_MESSAGES_NO_DATA));
             } else {
-                sprintf(tmp, "%s%02d", get_message_text(80), n);
+                sprintf(tmp, "%s%02d", get_message_text(TEXT_GAME_MESSAGES_CURRENT_STAGE), n);
                 strcat(challenge_progress_text_buffer, tmp);
             }
             strcat(challenge_progress_text_buffer, "\n");
@@ -136,7 +137,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
         kind = 1;
         idx = challenge_id - 12;
     }
-    sprintf(challenge_progress_text_buffer, "< %s%1d >\n", get_message_text(83), idx + 1, 0xFF);
+    sprintf(challenge_progress_text_buffer, "< %s%1d >\n", get_message_text(TEXT_GAME_MESSAGES_STAGE), idx + 1, 0xFF);
     for (i = 0, rec = challenge_mode_state.client_records; i < 4; i++, rec++) {
         if (rec->present != 0) {
             strcat(challenge_progress_text_buffer, get_player_by_client_id(i)->appearance.name);
@@ -146,7 +147,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
             t = decode_challenge_time(challenge_set_stage_times(data, kind)[idx]);
             if (t == 0) {
                 strcat(challenge_progress_text_buffer, "      ");
-                strcat(challenge_progress_text_buffer, get_message_text(81));
+                strcat(challenge_progress_text_buffer, get_message_text(TEXT_GAME_MESSAGES_NO_DATA));
                 strcat(challenge_progress_text_buffer, "\n");
             } else {
                 if ((s32)decode_challenge_count(slot->rank) == 0) {

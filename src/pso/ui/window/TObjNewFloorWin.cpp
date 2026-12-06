@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TObjResultWin.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
@@ -64,7 +65,7 @@ void TObjNewFloorWin::open_window() {
         window = create_window_menu(pos, 1, client);
     }
     if (window != NULL) {
-        sprintf(title, "%s %02d", get_message_text(103), get_current_lobby_id());
+        sprintf(title, "%s %02d", get_message_text(TEXT_GAME_MESSAGES_AREA), get_current_lobby_id());
         window->add_text_entry(title, 0, 0);
         window->calc_window_size();
         window->disable_input();

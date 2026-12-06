@@ -1,4 +1,5 @@
 #include "pso/system/SoundEffect.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/memory.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
@@ -72,7 +73,7 @@ void TAdEnterPasswordGC::run_task() {
 }
 
 void TAdEnterPasswordGC::open_keyboard_window(void *arg) {
-    prompt_window = show_message_window(this, 2);
+    prompt_window = show_message_window(this, TEXT_SERIAL_ENTRY_ENTER_PASSWORD);
     callback_window = create_default_callback();
     if (select_cursor != NULL) {
         select_cursor->reset_entries();

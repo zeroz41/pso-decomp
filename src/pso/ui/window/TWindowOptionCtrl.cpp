@@ -412,11 +412,11 @@ TWindowCheckBox *TWindowOptionCtrl::create_select_menu_window() {
     TWindowCheckBox *check_box_window;
     check_box_window = create_check_box_window_for_local_client(
         (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(207), &select_menu_window_size);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 8), 0);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 9), 1);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 10), 2);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 11), 3);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 12), 4);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_JAPANESE), 0);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_ENGLISH), 1);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_GERMAN), 2);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_FRENCH), 3);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SPANISH), 4);
     check_box_window->set_selected_index((s16)((s16)current_language));
     return check_box_window;
 }
@@ -491,9 +491,9 @@ TWindowCheckBox *TWindowOptionCtrl::create_udp_option_menu() {
 
     check_box_window = create_check_box_window_for_local_client(
         (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(208), &option_menu_window_size);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 16), 0);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 17), 1);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 18), 2);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_UDP_AUTO), 0);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_UDP_ON), 1);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_UDP_OFF), 2);
     check_box_window->set_selected_index((s16)TWindowOptionCtrl::get_udp_option());
     return check_box_window;
 }
@@ -512,19 +512,19 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
     w = TWindowMessage::create(pos, (const f32 *)(&serial_info_window_size), 3);
     switch (kind) {
     case 0:
-        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 22),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SERIAL_NUMBER),
                                 TWindowOptionCtrl::text_or_default(format_entered_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 23),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_ACCESS_KEY),
                                 TWindowOptionCtrl::text_or_default(format_entered_access_key()), 0);
-        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 24),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_PASSWORD),
                                 TWindowOptionCtrl::text_or_default((const char *)get_password_input_buffer()), 0);
         break;
     case 1:
-        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 22),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SERIAL_NUMBER),
                                 TWindowOptionCtrl::text_or_default(format_saved_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 23),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_ACCESS_KEY),
                                 TWindowOptionCtrl::text_or_default(TAdEnterSerialAccessGC::get_formatted_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 24),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_PASSWORD),
                                 TWindowOptionCtrl::text_or_default(TWindowOptionCtrl::get_saved_password()), 0);
         break;
     }
@@ -534,7 +534,7 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
 
 const char *TWindowOptionCtrl::text_or_default(const char *text) {
     if ((text == NULL) || ((s8)*text == 0)) {
-        return get_localized_text_entry(TEXT_GROUP_OPTIONS, 25);
+        return get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_NO_INFO);
     }
     return text;
 }

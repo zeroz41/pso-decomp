@@ -680,7 +680,7 @@ void TWindowSubSymbolChat::run_task() {
         ((TWindowSubSymbolChat *)(this->selected_preset))->commit((s32 *)get_symbol_chat_receive_buffer());
         TWindowSubSymbolChat::set_flag_bit1((s32 *)this->selected_preset);
         selected_preset->set_flag_bit2();
-        this->selected_preset->set_entry_name(TWindowSubStatusDisp::get_message_10(181));
+        this->selected_preset->set_entry_name(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURED_SYMBOL_NAME));
         this->symbol_window->update_visibility();
         this->selected_value = 4U;
         return;
@@ -778,8 +778,8 @@ TWindowMenu *TWindowSubSymbolChat::create_symbol_list_card() {
     SymbolChatPreset *sym;
     TWindowSubComCardList *card;
     const char *data;
-    card = (TWindowSubComCardList *)create_titled_window_menu_default(get_window_layout_position(119), 12,
-                                                                      TWindowSubStatusDisp::get_message_10(49));
+    card = (TWindowSubComCardList *)create_titled_window_menu_default(
+        get_window_layout_position(119), 12, TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTERED_SYMBOLS_TITLE));
     for (i = 0; i < 12; i++) {
         sym = get_symbol_chat_preset(i);
         data = (const char *)sym->get_symbol_chat_data();
@@ -847,7 +847,7 @@ TWindowMenu *TWindowSubSymbolChat::open_edit_menu() {
 
 TWindowMenu *TWindowSubSymbolChat::create_new_parts_menu() {
     TWindowMenu *r = create_titled_window_menu_default(get_window_layout_position(121), 6,
-                                                       TWindowSubStatusDisp::get_message_10(169));
+                                                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_NEW_PARTS));
     open_menu(r);
     return r;
 }
@@ -879,7 +879,7 @@ TWindowMenu *TWindowSubSymbolChat::create_menu(TWindowSubSymbolChat *window_sub_
     TWindowMenu *list;
 
     list = create_titled_window_menu_default(get_window_layout_position(121), 3,
-                                             TWindowSubStatusDisp::get_message_10(170));
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_EDIT));
     if (TWindowSubSymbolChat::compute_total_height() <= 0) {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(176), 6, 22);
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(177), 6, 26);
@@ -902,16 +902,16 @@ TWindowMenu *TWindowSubSymbolChat::create_menu() {
     TWindowMenu *menu;
 
     menu = create_titled_window_menu_default(get_window_layout_position(121), 9,
-                                             TWindowSubStatusDisp::get_message_10(171));
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(182), 0x26, 0);
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(183), 0x26, 1);
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(184), 0x26, 2);
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(185), 0x26, 3);
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(186), 0x26, 4);
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(187), 0x26, 5);
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(188), 0x26, 6);
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(189), 0x26, 7);
-    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(190), 0x26, 8);
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHANGE_SE));
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_USUAL), 0x26, 0);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_PLEASURE), 0x26, 1);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_ANGRY), 0x26, 2);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_SADNESS), 0x26, 3);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_UNEASINESS), 0x26, 4);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_SURPRISE), 0x26, 5);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_DOUBT), 0x26, 6);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_HELP), 0x26, 7);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SE_WHISTLE), 0x26, 8);
     menu->set_flag70_bit10();
     menu->set_scroll_target(193.0f, 128.0f);
     menu->align_menu_entry_positions();
@@ -921,7 +921,8 @@ TWindowMenu *TWindowSubSymbolChat::create_menu() {
 TWindowMessageYesNo *TWindowSubSymbolChat::open_confirm_prompt() {
     TWindowMessageYesNo *r = (TWindowMessageYesNo *)TWindowMessageYesNo::create((this), this->client_id, 0, 0);
     open_yes_no_prompt(r, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       TWindowSubStatusDisp::get_message_10(68), get_window_layout_position(122), 178.0f);
+                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_SOUND_EFFECT_OK_PROMPT),
+                       get_window_layout_position(122), 178.0f);
     r->set_choice_menu_flag70_bit10();
     return r;
 }
@@ -931,9 +932,9 @@ TWindowCheckBox *TWindowSubSymbolChat::create_confirm_window() {
 
     check_box_window =
         create_check_box_window_for_local_client(get_window_layout_position(121), symbol_chat_check_box_size);
-    check_box_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(172));
-    check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(191), 1);
-    check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(192), 0);
+    check_box_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE));
+    check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE_TRUE), 1);
+    check_box_window->add_menu_item(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CAPTURE_FALSE), 0);
     if (is_preset_flag_bit9_set(selected_preset)) {
         check_box_window->set_selected_index(0);
     } else {

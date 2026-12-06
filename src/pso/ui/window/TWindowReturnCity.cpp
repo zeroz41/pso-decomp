@@ -3,6 +3,7 @@
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowReturnCity.h"
 #include "pso/ui/window/TWindowMessageYesNo.h"
 
@@ -47,8 +48,9 @@ TWindowReturnCity::TWindowReturnCity(TObject *parent, s32 client) : TObject(pare
     m_name = class_name;
     this->client = client;
     yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
-    yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(67),
-                                                get_window_layout_position(35), 206.0f);
+    yes_no_window->open_yes_no_prompt_with_text(
+        TWindowSubStatusDisp::get_message_10(TEXT_MENU_RETURN_TO_PIONEER_2_PROMPT), get_window_layout_position(35),
+        206.0f);
     yes_no_window->set_menu_selected_index(1);
     TWindowCtrl::hide_client_lock_on_window(this->client);
     TWindowCtrl::set_close_flag();

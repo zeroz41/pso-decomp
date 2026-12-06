@@ -461,8 +461,9 @@ void TWindowSubItem::render() {}
 
 TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
     TWindowMenu *titled_window_menu;
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(4), 3,
-                                                   TWindowSubStatusDisp::get_message_10(38), this->client_id);
+    titled_window_menu =
+        create_titled_window_menu(get_window_layout_position(4), 3,
+                                  TWindowSubStatusDisp::get_message_10(TEXT_MENU_PURPOSE_TITLE), this->client_id);
     if (item_id == -0xFF) {
         this->add_meseta_purpose_actions(titled_window_menu);
     } else if ((s32)(item_id & 0xFFFFFFF0) == -0x10) {
@@ -494,7 +495,7 @@ TWindowInputNumber *TWindowSubItem::create_count_input(s32 maximum) {
     TWindowInputNumber *window;
 
     window = new TWindowInputNumber(get_window_layout_position(5), 1, maximum, 1, (s16)this->client_id);
-    window->create(TWindowSubStatusDisp::get_message_10(40));
+    window->create(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AMOUNT_TITLE));
     window->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 3));
     window->set_value(224.0f);
     window->set_flag_10();
@@ -514,11 +515,13 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
 
     id = ((u32)__cntlzw(4 - (item_id & 0xF)) >> 5) + 4;
     if (!is_current_area_item_enabled() || is_boss_area()) {
-        add_gray_text_entry(titled_window_menu, (const char *)(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15)), 6,
+        add_gray_text_entry(titled_window_menu,
+                            (const char *)(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_SET)), 6,
                             id);
         return;
     }
-    titled_window_menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15), 0x26, id);
+    titled_window_menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_SET), 0x26,
+                                       id);
 }
 
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id) {

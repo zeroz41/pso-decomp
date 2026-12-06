@@ -222,7 +222,8 @@ void TAdSinglePlyChrSelectGC::cleanup() {
     }
     if (this->slot_window->get_state() == 14) {
         this->guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 0)));
+            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT,
+                                                                       TEXT_SINGLE_CHARACTER_SELECT_SELECT_CHARACTER)));
         this->guide->set_line(1, "");
         this->state = 1;
     }
@@ -256,7 +257,8 @@ void TAdSinglePlyChrSelectGC::run_state_1() {
         frames = this->state_timer + 1;
         this->state_timer = frames;
         if ((frames > 10) && (this->card_check_message == NULL)) {
-            this->card_check_message = this->slot_window->create_slot_message_window(0, 22);
+            this->card_check_message = this->slot_window->create_slot_message_window(
+                0, TEXT_CHARACTER_CARD_ERRORS_GUILD_CARD_FILE_CORRUPT_SLOT_A);
         }
     }
 }
@@ -290,7 +292,8 @@ void TAdSinglePlyChrSelectGC::run_state_2() {
         frames = this->state_timer + 1;
         this->state_timer = frames;
         if ((frames > 10) && (this->card_load_message == NULL)) {
-            this->card_load_message = this->slot_window->create_slot_message_window(0, 24);
+            this->card_load_message =
+                this->slot_window->create_slot_message_window(0, TEXT_CHARACTER_CARD_ERRORS_NO_GUILD_CARD_FILE_SLOT_A);
         }
     }
 }
@@ -382,14 +385,17 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
             if (TAdSinglePlyChrSelectGC::check_flag(1) != 0U) {
                 flag_notice_shown = 1;
                 this->guide->set_line(
-                    0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 5)));
+                    0, reinterpret_cast<const char *>(get_localized_text_entry(
+                           TEXT_GROUP_SINGLE_CHARACTER_SELECT, TEXT_SINGLE_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
                 this->guide->set_line(
-                    1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 6)));
+                    1, reinterpret_cast<const char *>(get_localized_text_entry(
+                           TEXT_GROUP_SINGLE_CHARACTER_SELECT, TEXT_SINGLE_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
             }
         }
         if (flag_notice_shown == 0) {
             this->guide->set_line(
-                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 0)));
+                0, reinterpret_cast<const char *>(get_localized_text_entry(
+                       TEXT_GROUP_SINGLE_CHARACTER_SELECT, TEXT_SINGLE_CHARACTER_SELECT_SELECT_CHARACTER)));
             this->guide->set_line(1, "");
         }
         this->last_cursor_index = cursor->selection_index();

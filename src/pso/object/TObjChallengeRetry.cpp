@@ -1,6 +1,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/network/TGameProtocol.h"
@@ -248,9 +249,9 @@ void TObjChallengeRetry::open_loss_menu() {
     this->menu =
         reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
     if (this->menu != NULL) {
-        this->menu->add_text_entry(get_message_text(91), 5, 0);
-        this->menu->add_text_entry(get_message_text(92), 5, 1);
-        this->menu->add_text_entry(get_message_text(93), 5, 2);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_TRY_AGAIN), 5, 0);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_QUIT), 5, 1);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_JOIN_A_CHAT), 5, 2);
         this->menu->calc_window_size();
         this->menu->set_loss_flag();
         this->menu->set_selected_index(2);
@@ -272,7 +273,7 @@ void TObjChallengeRetry::open_message() {
     this->message = TWindowMessage::create(get_window_layout_position(57), challenge_retry_window_pos, 1);
     if (this->message != NULL) {
         this->message->set_depth(70200.0f);
-        this->message->append_line(get_message_text(94), 1);
+        this->message->append_line(get_message_text(TEXT_GAME_MESSAGES_LEADER_SELECTING_RETRY), 1);
     }
 }
 

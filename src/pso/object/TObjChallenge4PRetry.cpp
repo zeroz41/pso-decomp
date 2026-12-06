@@ -3,6 +3,7 @@
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/object/TObjChallenge4PRetry.h"
 #include "pso/quest/challenge/TChallenge4P.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowSubComCard.h"
@@ -148,7 +149,7 @@ void TObjChallenge4PRetry::open_message_window() {
     }
     this->message = TWindowMessage::create(get_window_layout_position(57), message_window_position, 1);
     if (this->message != NULL) {
-        this->message->append_line(get_message_text(94), 1);
+        this->message->append_line(get_message_text(TEXT_GAME_MESSAGES_LEADER_SELECTING_RETRY), 1);
     }
 }
 
@@ -168,8 +169,8 @@ void TObjChallenge4PRetry::open_giveup_window() {
     this->menu =
         reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
     if (this->menu != NULL) {
-        this->menu->add_text_entry(get_message_text(91), 5, 0);
-        this->menu->add_text_entry(get_message_text(92), 5, 1);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_TRY_AGAIN), 5, 0);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_QUIT), 5, 1);
         this->menu->calc_window_size();
         this->menu->set_loss_flag();
         this->menu->set_selected_index(0);

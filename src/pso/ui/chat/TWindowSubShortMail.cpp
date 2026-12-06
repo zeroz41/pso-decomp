@@ -448,7 +448,7 @@ void TWindowSubShortMail::render() {}
 TWindowMenuIconLine *TWindowSubShortMail::create_list_item() {
     const NJS_POINT2 *position = get_window_layout_position(155);
     TWindowMenuIconLine *list = create_menu_icon_line(position, &short_mail_item_size, 8, static_cast<s16>(client_id));
-    list->ensure_status_display(TWindowSubStatusDisp::get_message_10(46));
+    list->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_LIST_TITLE));
     list->set_flag70_bit10();
     return list;
 }
@@ -522,8 +522,8 @@ TWindowMenu *TWindowSubShortMail::create_menu(void) {
 TWindowMenu *TWindowSubShortMail::build_menu(void) {
     TWindowMenu *list;
     s32 msg;
-    list =
-        create_titled_window_menu_default(get_window_layout_position(157), 3, TWindowSubStatusDisp::get_message_10(30));
+    list = create_titled_window_menu_default(get_window_layout_position(157), 3,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_ACTION_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(127)), 6, 11);
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(89)), 6, 15);
@@ -551,7 +551,8 @@ TWindowMessageYesNo *TWindowSubShortMail::open_confirm_prompt(TObject *parent, i
     TWindowMessageYesNo *dialog;
     dialog = TWindowMessageYesNo::create(parent, client_id, 0, 0);
     open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
-                       (TWindowSubStatusDisp::get_message_10(63)), get_window_layout_position(158), 205.0f);
+                       (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEND_MAIL_PROMPT)),
+                       get_window_layout_position(158), 205.0f);
     dialog->set_menu_selected_index(0);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
@@ -574,10 +575,10 @@ TWindowMenu *TWindowSubShortMail::create_window(void) {
     window_layout_position = get_window_layout_position(161);
     list = create_window_menu_default(window_layout_position, 2);
     if (get_flag_bit0() != 0) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(261)), 0, 0);
+        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_ON)), 0, 0);
         list->add_text_entry(get_card_window_area(), 0, 0);
     } else {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(262)), 0, 0);
+        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_OFF)), 0, 0);
         add_gray_text_entry(list, (const char *)(get_card_window_area()), 0, 0);
     }
     list->disable_input();
@@ -592,8 +593,8 @@ TWindowMenu *TWindowSubShortMail::open_menu(void) {
 
     window_layout_position = get_window_layout_position(162);
     menu = create_window_menu_default(window_layout_position, 2);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(261)), 6, 1);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(262)), 6, 0);
+    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_ON)), 6, 1);
+    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_ANSWER_SERVICE_OFF)), 6, 0);
     if (get_flag_bit0() == 0) {
         menu->set_selected_index(1);
     }
@@ -607,7 +608,8 @@ TWindowMessageYesNo *TWindowSubShortMail::open_confirm_dialog() {
 
     dialog = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
-                       (TWindowSubStatusDisp::get_message_10(62)), get_window_layout_position(159), 206.0f);
+                       (TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PROMPT)), get_window_layout_position(159),
+                       206.0f);
     dialog->set_menu_selected_index(0);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
@@ -618,7 +620,8 @@ TWindowMessageYesNo *TWindowSubShortMail::open_delete_confirm_dialog() {
 
     dialog = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
-                       (TWindowSubStatusDisp::get_message_10(260)), get_window_layout_position(163), 206.0f);
+                       (TWindowSubStatusDisp::get_message_10(TEXT_MENU_RESPONSE_OK_PROMPT)),
+                       get_window_layout_position(163), 206.0f);
     dialog->set_menu_selected_index(0);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;

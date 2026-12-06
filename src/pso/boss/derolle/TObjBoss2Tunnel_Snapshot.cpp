@@ -1129,7 +1129,7 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
             win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 13), 3);
             break;
         default:
-            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 12), 3);
+            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_NO_SPACE_TO_OVERWRITE), 3);
             break;
         }
         win->set_depth(36900.0f);
@@ -1180,7 +1180,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     s32 frames;
     win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, (u32)1, 4);
     if (win != NULL) {
-        win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 11), 3);
+        win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_OVERWRITE_PROMPT), 3);
         win->set_depth(36900.0f);
     }
     win->complete_reveal();

@@ -364,7 +364,8 @@ void TAdChrSelBSlotGC::close_windows() {
     }
     if ((state_frames > 10) && (wait_message[0] == NULL)) {
         get_global_slot_data();
-        wait_message[0] = get_global_slot_data()->create_slot_message_window(1, 1);
+        wait_message[0] =
+            get_global_slot_data()->create_slot_message_window(1, TEXT_CHARACTER_CARD_ERRORS_NO_CARD_SLOT_B);
     }
 }
 
@@ -387,7 +388,8 @@ void TAdChrSelBSlotGC::show_unsupported_device_message() {
     }
     if ((state_frames > 10) && (wait_message[1] == NULL)) {
         get_global_slot_data();
-        wait_message[1] = get_global_slot_data()->create_slot_message_window(1, 3);
+        wait_message[1] = get_global_slot_data()->create_slot_message_window(
+            1, TEXT_CHARACTER_CARD_ERRORS_DEVICE_NOT_SUPPORTED_SLOT_B);
     }
 }
 
@@ -410,7 +412,8 @@ void TAdChrSelBSlotGC::show_card_incompatible_message() {
     }
     if ((state_frames > 10) && (wait_message[2] == NULL)) {
         get_global_slot_data();
-        wait_message[2] = get_global_slot_data()->create_slot_message_window(1, 5);
+        wait_message[2] = get_global_slot_data()->create_slot_message_window(
+            1, TEXT_CHARACTER_CARD_ERRORS_CARD_NOT_COMPATIBLE_SLOT_B);
     }
 }
 
@@ -433,7 +436,8 @@ void TAdChrSelBSlotGC::show_card_damaged_message() {
     }
     if ((state_frames > 10) && (wait_message[3] == NULL)) {
         get_global_slot_data();
-        wait_message[3] = get_global_slot_data()->create_slot_message_window(1, 7);
+        wait_message[3] =
+            get_global_slot_data()->create_slot_message_window(1, TEXT_CHARACTER_CARD_ERRORS_CARD_DAMAGED_SLOT_B);
     }
 }
 
@@ -647,7 +651,8 @@ void TAdChrSelBSlotGC::show_character_file_corrupt_message() {
     }
     if ((state_frames > 10) && (wait_message[5] == NULL)) {
         get_global_slot_data();
-        wait_message[5] = get_global_slot_data()->create_slot_message_window(1, 11);
+        wait_message[5] = get_global_slot_data()->create_slot_message_window(
+            1, TEXT_CHARACTER_CARD_ERRORS_CHARACTER_FILE_CORRUPT_SLOT_B);
     }
 }
 
@@ -670,7 +675,8 @@ void TAdChrSelBSlotGC::show_no_character_data_message() {
     }
     if ((state_frames > 10) && (wait_message[6] == NULL)) {
         get_global_slot_data();
-        wait_message[6] = get_global_slot_data()->create_slot_message_window(1, 13);
+        wait_message[6] =
+            get_global_slot_data()->create_slot_message_window(1, TEXT_CHARACTER_CARD_ERRORS_NO_CHARACTER_DATA_SLOT_B);
     }
 }
 
@@ -693,7 +699,8 @@ void TAdChrSelBSlotGC::show_system_file_corrupt_message() {
     }
     if ((state_frames > 10) && (wait_message[7] == NULL)) {
         get_global_slot_data();
-        wait_message[7] = get_global_slot_data()->create_slot_message_window(1, 15);
+        wait_message[7] = get_global_slot_data()->create_slot_message_window(
+            1, TEXT_CHARACTER_CARD_ERRORS_SYSTEM_FILE_CORRUPT_SLOT_B);
     }
 }
 
@@ -716,7 +723,8 @@ void TAdChrSelBSlotGC::show_no_system_file_message() {
     }
     if ((state_frames > 10) && (wait_message[8] == NULL)) {
         get_global_slot_data();
-        wait_message[8] = get_global_slot_data()->create_slot_message_window(1, 17);
+        wait_message[8] =
+            get_global_slot_data()->create_slot_message_window(1, TEXT_CHARACTER_CARD_ERRORS_NO_SYSTEM_FILE_SLOT_B);
     }
 }
 
@@ -739,7 +747,8 @@ void TAdChrSelBSlotGC::show_character_data_corrupt_message() {
     }
     if ((state_frames > 10) && (wait_message[10] == NULL)) {
         get_global_slot_data();
-        wait_message[10] = get_global_slot_data()->create_slot_message_window(1, 21);
+        wait_message[10] = get_global_slot_data()->create_slot_message_window(
+            1, TEXT_CHARACTER_CARD_ERRORS_CHARACTER_FILE_CORRUPT_2_SLOT_B);
     }
 }
 
@@ -762,7 +771,8 @@ void TAdChrSelBSlotGC::show_pso12_character_message() {
     }
     if ((state_frames > 10) && (wait_message[9] == NULL)) {
         get_global_slot_data();
-        wait_message[9] = get_global_slot_data()->create_slot_message_window(1, 19);
+        wait_message[9] = get_global_slot_data()->create_slot_message_window(
+            1, TEXT_CHARACTER_CARD_ERRORS_CHARACTER_FILE_INCOMPATIBLE_SLOT_B);
     }
 }
 
@@ -849,7 +859,8 @@ PlayerSlotLabel *TAdChrSelBSlotGC::build_slot_entry(s32 index, s32 slot, const C
     chr_select_b_slot_entry.slot = index;
     chr_select_b_slot_entry.name =
         e != NULL ? e->name
-                  : reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 28));
+                  : reinterpret_cast<const char *>(
+                        get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, TEXT_CHARACTER_CARD_ERRORS_NO_DATA));
     chr_select_b_slot_entry.level = e != NULL ? e->level + 1 : 0;
     copy_vec2(&chr_select_b_slot_entry.position, (void *)pos);
     return &chr_select_b_slot_entry;
