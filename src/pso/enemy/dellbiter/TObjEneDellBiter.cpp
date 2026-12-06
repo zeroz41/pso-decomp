@@ -991,7 +991,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
         step = 0;
         current_speed = dell_biter_movement_params->rush_speed;
         rush_traveled = 0.0f;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         this->set_active();
         break;
     case ENEMY_STATE_DECIDE:
@@ -1103,7 +1103,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
         this->set_next_mode(STATE_WALK);
         flags &= 0xFFFFFFFC;
         flags |= 4;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         saver->clear_segments();
         state_timer = 0;
         step = ATTACK_STEP_BITE;

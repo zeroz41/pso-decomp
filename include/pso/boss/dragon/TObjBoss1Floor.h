@@ -22,8 +22,8 @@ public:
 };
 
 LAYOUT_ASSERT(TObjBoss1Floor_size, sizeof(TObjBoss1Floor) == 0x38);
-void update_boss1_objects();
+void free_dragon_area_objects();
 void create_boss1_floor();
-void init_bosses();
+void load_dragon_area_objects();
 
 #endif

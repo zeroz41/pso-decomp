@@ -1102,7 +1102,7 @@ void TBoss8Dragon::play_sound_if_in_band() {
     }
 }
 
-void TBoss8Dragon::spawn_effect_if_in_band() {
+void TBoss8Dragon::play_flap_sound() {
     if (this->is_passing_frame(5.0f)) {
         this->play_effect_sound(0x4003A804);
     }
@@ -1376,7 +1376,7 @@ void TBoss8Dragon::apply_foot_step_attack(int side) {
     DragonAttackParams params = boss8_dragon_foot_step_attack_params;
     Vec *a;
     Vec *b;
-    fill_value_array(this->attack_history);
+    clear_pointer_buffer(this->attack_history);
     if (side == 0) {
         a = &this->node_positions[5];
         b = &this->node_positions[6];
@@ -1423,7 +1423,7 @@ void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     f32 d;
 
     fx.radius = a - 2.0f;
-    fill_value_array(this->attack_history);
+    clear_pointer_buffer(this->attack_history);
     sn = sin_table_lookup(this->rotation.y);
     cs = cos_table_lookup(this->rotation.y);
     VecCopy(&base, &this->position);
@@ -1475,7 +1475,7 @@ void TBoss8Dragon::sweep_death_body_attack() {
     Vec v;
     s32 i;
     reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
-    fill_value_array(this->attack_history);
+    clear_pointer_buffer(this->attack_history);
     copy_dragon_attack_params(&e, &boss8_dragon_head_fall_attack_params);
     VecCopy(&v, &this->node_positions[12]);
     e.radius = 15.0f;
@@ -2283,7 +2283,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        this->spawn_effect_if_in_band();
+        this->play_flap_sound();
         update_flap_effect();
         switch (this->stateStep) {
         case TURN_AND_CHARGE_STEP_TURN:
@@ -2374,7 +2374,7 @@ void TBoss8Dragon::update_air_fire_state(s32 event) {
             this->set_air_turn_direction(this->rotation.y, this->action_angle);
             init_air_turn(this->action_angle);
         case AIR_FIRE_STEP_TURN:
-            this->spawn_effect_if_in_band();
+            this->play_flap_sound();
             update_flap_effect();
             if (advance_air_turn() != 0) {
                 this->airTurnVelocity = 0;
@@ -2726,7 +2726,7 @@ void TBoss8Dragon::update_fall_state(s32 event) {
                 this->spawn_ground_effect();
             }
             if (this->is_passing_frame(50.0f)) {
-                fill_value_array(this->attack_history);
+                clear_pointer_buffer(this->attack_history);
                 create_boss8_piller_ctrl(&position, (this->get_entity_id()), 100.0f);
                 spawn_particle_effect_with_flags(&position, this->particle_ids[2], PARTICLE_FLAG_ANY_DISTANCE);
                 if (this->particle_ids[3] != -1) {
@@ -2910,7 +2910,7 @@ void TBoss8Dragon::state_roar(s32 event) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->stateStep = this->stateStep + 1;
-        this->spawn_effect_if_in_band();
+        this->play_flap_sound();
         update_flap_effect();
         break;
     case ENEMY_STATE_LEAVE:
@@ -2982,7 +2982,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
         case DIVE_STEP_START:
             this->stateStep = DIVE_STEP_TURN;
         case DIVE_STEP_TURN:
-            this->spawn_effect_if_in_band();
+            this->play_flap_sound();
             update_flap_effect();
             if (advance_air_turn() != 0) {
                 this->airTurnVelocity = 0;
@@ -3029,7 +3029,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
             }
             if (this->position.y <= 0.0f && this->ground_impact_done == 0) {
                 this->apply_ground_impact_attack();
-                fill_value_array(this->attack_history);
+                clear_pointer_buffer(this->attack_history);
                 create_boss8_piller_ctrl(&position, (this->get_entity_id()), 100.0f);
                 this->ground_impact_done = 1;
                 this->set_invulnerable();
@@ -3082,7 +3082,7 @@ void TBoss8Dragon::update_burrow_inward_run(u32 event, s32 action) {
         } else {
             this->burrow_run_count++;
         }
-        fill_value_array(this->attack_history);
+        clear_pointer_buffer(this->attack_history);
         this->stateStep = BURROW_INWARD_RUN_STEP_WAIT;
         this->impactAge = 0;
         this->fallVelocity = 0.0f;
@@ -3228,7 +3228,7 @@ void TBoss8Dragon::handle_spiral_state(s32 event) {
         this->flags &= ~7;
         this->set_invulnerable();
         this->disable_body_collision();
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         this->stateStep = SPIRAL_STEP_WAIT;
         this->impactAge = 0;
         this->rootHeight = this->calc_step_value();
@@ -3370,7 +3370,7 @@ void TBoss8Dragon::handle_leap_state(s32 event) {
                 this->enable_body_collision();
                 this->set_state();
                 this->apply_ground_impact_attack();
-                fill_value_array(attack_history);
+                clear_pointer_buffer(attack_history);
                 create_boss8_piller_ctrl(&position, (this->get_entity_id()), 100.0f);
                 this->play_effect_sound(0x4003AD0F);
             }
@@ -3418,7 +3418,7 @@ void TBoss8Dragon::handle_leap_state(s32 event) {
         case LEAP_STEP_BRAKE:
             this->advance_animation();
             if (this->requested_action == MOTION_FLY) {
-                this->spawn_effect_if_in_band();
+                this->play_flap_sound();
             }
             this->rootHeight += this->action_speed;
             this->position.y += this->rootHeight;
@@ -3428,7 +3428,7 @@ void TBoss8Dragon::handle_leap_state(s32 event) {
             break;
         case LEAP_STEP_HOVER:
             this->advance_animation();
-            this->spawn_effect_if_in_band();
+            this->play_flap_sound();
             this->impactAge++;
             if (this->impactAge >= 50) {
                 this->stateStep = LEAP_STEP_DONE;
@@ -3874,7 +3874,7 @@ void TBoss8Dragon::update_controlled_hover_state(s32 event) {
         return;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        this->spawn_effect_if_in_band();
+        this->play_flap_sound();
         update_flap_effect();
         break;
     }
@@ -3957,7 +3957,7 @@ void TBoss8Dragon::update_controlled_flight_state(s32 event) {
         return;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        this->spawn_effect_if_in_band();
+        this->play_flap_sound();
         update_flap_effect();
         this->rotation.y = approach_angle_limited(this->rotation.y, *p, 0x200);
         s = sin_table_lookup(this->rotation.y);
@@ -4387,7 +4387,7 @@ void TBoss8Dragon::update_appearance_state(s32 event) {
                     v.x = 0.5f * (this->node_positions[3].x + this->node_positions[5].x);
                     v.y = 0.0f;
                     v.z = 0.5f * (this->node_positions[3].z + this->node_positions[5].z);
-                    fill_value_array(this->attack_history);
+                    clear_pointer_buffer(this->attack_history);
                     create_boss8_piller_ctrl(&v, (this->get_entity_id()), 100.0f);
                     spawn_particle_effect_with_flags(&this->position, this->particle_ids[2],
                                                      PARTICLE_FLAG_ANY_DISTANCE);

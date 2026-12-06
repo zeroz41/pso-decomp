@@ -63,7 +63,7 @@ s32 TWindowCtrl::get_flag_bit3() {
 }
 
 s32 get_camera_reset_button(s32 client_id) {
-    return TWindowKeyBoardHard::test_card_flag_2(client_id) ? 0x10000 : 0x20000;
+    return TWindowKeyBoardHard::get_button_config_option(client_id) ? 0x10000 : 0x20000;
 }
 
 void FollowCameraSlot::clear() {

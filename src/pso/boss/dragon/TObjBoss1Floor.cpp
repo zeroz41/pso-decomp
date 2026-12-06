@@ -130,7 +130,7 @@ void TObjBoss1Floor::render() {
     }
 }
 
-void init_bosses() {
+void load_dragon_area_objects() {
     load_dragon_ground_assets();
     TObjBoss1Floor::load_resources();
     clear_boss1_crater_instances();
@@ -142,7 +142,7 @@ void create_boss1_floor() {
     TObjBoss1Floor::create_instance();
 }
 
-void update_boss1_objects() {
+void free_dragon_area_objects() {
     TObjBoss1MokoHill_SoloM::free_resources();
     TObjBoss1Rock::free_resources();
     TObjBoss1Crater::free_resources();

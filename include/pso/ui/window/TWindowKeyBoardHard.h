@@ -28,8 +28,9 @@ struct TWindowKeyBoardHard : public TWindowBase {
     TWindowKeyBoardBase *m_control;
     void release_keyboard();
     virtual void render();
-    static s32 test_card_flag_2(s32 client_id);
-    static s32 test_card_flag_8(s32 client_id);
+    // Game options from the character save record (get_rumble_option: 1 = rumble off).
+    static s32 get_button_config_option(s32 client_id);
+    static s32 get_rumble_option(s32 client_id);
     virtual void run_task();
     static void set_bits_shift7(s32 client_id, s32 value);
     static void update_card_window_page_flags(s32 client_id, s32 value);

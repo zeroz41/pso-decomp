@@ -831,7 +831,7 @@ void TBoss5Gryphon::update_body_colliders() {
     bodies[9].defense = boss5_gryphon_behavior_params[2]->attack.body6_9_defense;
 }
 
-void TBoss5Gryphon::update_linked_ground_position() {
+void TBoss5Gryphon::update_long_range_target_acquisition() {
     this->update_target_acquisition(gryphon_thousand);
 }
 
@@ -965,7 +965,7 @@ void TBoss5Gryphon::copy_spawn_params(G_GalGryphonBossActions_6xA0 *packet) {
 void TBoss5Gryphon::emit_part_attack_effect(int part) {
     DragonAttackParams prm = gryphon_part_attack_params;
     Vec *p;
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
     p = &bone_positions[gryphon_part_attack_index_table[part]];
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
     boss5_attack_floor_in_range(p, &prm);
@@ -1053,7 +1053,7 @@ void TBoss5Gryphon::emit_wing_attacks() {
     Vec *p;
     s32 i;
     copy_dragon_attack_params(&fx, &gryphon_effect_param_block);
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
     p = pts;
     VecCopy(p++, &bone_positions[3]);
     VecCopy(p, &bone_positions[7]);
@@ -1094,7 +1094,7 @@ void TBoss5Gryphon::emit_flight_body_attacks() {
     DragonAttackParams prm;
     Vec *point;
     copy_dragon_attack_params(&prm, &boss8_dragon_attack_params);
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[3], NULL);
     point = &bone_positions[11];
     prm.radius = gryphon_thirty;
@@ -1116,7 +1116,7 @@ void TBoss5Gryphon::emit_run_body_attack() {
     mid.y = __fmadds(0.5f, bone_positions[0].y - by, by);
     f32 bz = bone_positions[11].z;
     mid.z = __fmadds(0.5f, bone_positions[0].z - bz, bz);
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[4], NULL);
     emit_enemy_effect(&mid, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
@@ -1126,7 +1126,7 @@ void TBoss5Gryphon::emit_ground_contact_attack() {
     DragonAttackParams desc = gryphon_ground_contact_attack_params;
     Vec *pos = &bone_positions[14];
     if (!(bone_positions[14].y > gryphon_fifteen)) {
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         reset_hp(NULL, boss5_gryphon_attack_params[1], NULL);
         emit_enemy_effect(pos, &desc, attack_history);
         reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
@@ -3172,7 +3172,7 @@ void TBoss5Gryphon::scale_size(f32 scale, f32 scale_y, f32 turn_scale) {
 }
 
 void TBoss5Gryphon::refresh_target_periodically() {
-    update_linked_ground_position();
+    update_long_range_target_acquisition();
     if (!(this->targetRefreshCounter & 0x1F)) {
         if (enemy_validate_retained_target() != 0) {
             enemy_copy_target_destination();

@@ -218,7 +218,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG));
         window->draw_status(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG_L_CAMERA), 0);
         window->draw_status(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG_R_CAMERA), 1);
-        value = TWindowKeyBoardHard::test_card_flag_2(client_id);
+        value = TWindowKeyBoardHard::get_button_config_option(client_id);
         break;
     case GAME_OPTION_CURSOR_POSITION:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION));
@@ -230,7 +230,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RUMBLE));
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ON), 0);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OFF), 1);
-        flag = TWindowKeyBoardHard::test_card_flag_8(client_id);
+        flag = TWindowKeyBoardHard::get_rumble_option(client_id);
         vibration = flag;
         value = (s16)flag;
         break;

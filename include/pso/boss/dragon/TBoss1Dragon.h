@@ -384,7 +384,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void apply_head_fall_attack();
     void spawn_impact_crater(Vec *pos);
     s32 check_phase_advance();
-    s32 update_max_hp_phase();
+    s32 check_final_phase();
     void set_params(G_DragonBossActions_6x10_6x11 *packet);
     void copy_params(G_DragonBossActions_6x10_6x11 *packet);
     void reload_impact_stats();
@@ -395,11 +395,11 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     s32 advance_air_turn();
     void init_air_turn(s32 targetAngle);
     void set_air_turn_direction(s32 angle, s32 target_angle);
-    void play_nearby_se();
+    void play_flap_sound();
     s32 select_air_fire_target(Vec *out);
     f32 sample_root_height();
     void calc_forward_point(f32 *x, f32 *z);
-    s32 update_linked_epsilon_position();
+    s32 update_long_range_target_acquisition();
     void update_position_history();
     void check_death();
     void choose_next_action();

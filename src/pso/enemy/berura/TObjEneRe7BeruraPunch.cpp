@@ -135,7 +135,7 @@ void TObjEneRe7BeruraPunch::run_task() {
 }
 
 void TObjEneRe7BeruraPunch::reset() {
-    fill_value_array(this->attack_history);
+    clear_pointer_buffer(this->attack_history);
     this->scale = 1.0f;
     this->fade.reset_color();
     this->pad_118 = 0;

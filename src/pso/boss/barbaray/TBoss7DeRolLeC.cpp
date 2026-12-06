@@ -913,7 +913,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     laser_light_pos.y = 0.0f;
     laser_light_pos.z = 0.0f;
     attack_history = new AreaAttackHistory(4);
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
     hit_trail = NULL;
     hit_trail_long = NULL;
     for (s32 i = 0; i < ARRAY_COUNT(sound_origins); i++) {
@@ -3257,7 +3257,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
         set_requested_action(MOTION_BEAMWAIT);
         position_slot = 3;
         set_position_index(position_slot);
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         state_step = LASER_ATTACK_STEP_WAIT;
         state_ints[0] = 0;
         state_ints[1] = 0;
@@ -3292,7 +3292,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
             if (state_ints[0] >= 20) {
                 state_ints[0] = 0;
                 state_step = LASER_ATTACK_STEP_CHARGE;
-                fill_value_array(attack_history);
+                clear_pointer_buffer(attack_history);
                 set_requested_action(MOTION_BEAM_B);
                 if (enemy_check_target_valid() != 0) {
                     VecCopy(aim, &current_target->position);

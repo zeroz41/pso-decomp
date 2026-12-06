@@ -774,7 +774,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
         rush_delay = 10;
         slide_speed = rush_speed;
         rush_distance = 0.0f;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         set_active();
         return;
     case ENEMY_STATE_DECIDE:

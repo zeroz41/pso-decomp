@@ -14,7 +14,7 @@
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 FloorResourceCallbacks dragon_area_scene_callbacks[1] = {
-    { init_bosses, update_boss1_objects },
+    { load_dragon_area_objects, free_dragon_area_objects },
 };
 
 s32 init_dragon_area_scene(void) {

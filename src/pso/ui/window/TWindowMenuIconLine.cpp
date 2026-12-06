@@ -772,7 +772,7 @@ void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player) {
     };
     const u8 *entry = entry_code_pairs[index];
     *first = *entry++;
-    if (*first == 0x1A && TWindowKeyBoardHard::test_card_flag_2(player)) {
+    if (*first == 0x1A && TWindowKeyBoardHard::get_button_config_option(player)) {
         *first = 0x1B;
     }
     *second = *entry;

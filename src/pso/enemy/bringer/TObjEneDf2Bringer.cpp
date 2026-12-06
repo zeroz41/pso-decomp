@@ -814,7 +814,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         step = RUSH_STEP_WIND_UP;
         counter = 0;
         speed = df2_bringer_params->rush_speed;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         set_active();
         break;
     case ENEMY_STATE_DECIDE:
@@ -930,7 +930,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
         set_next_mode(STATE_WALK);
         status_flags &= ~3;
         status_flags |= 4;
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         attack_trail->clear_segments();
         step = 0;
         counter = SLASH_STEP_SLASH;

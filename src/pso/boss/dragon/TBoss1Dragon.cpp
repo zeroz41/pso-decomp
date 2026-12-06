@@ -308,12 +308,12 @@ s32 boss1_dragon_model_node_count;
 NJS_OBJECT *boss1_dragon_capture_model;
 TBoss1Dragon *boss1_dragon_main_instance;
 f32 boss1_dragon_visibility_distance;
-s32 boss1_dragon_hold_mode;
+s32 boss1_dragon_pad_control;
 s32 boss1_dragon_player_control;
 u16 boss1_dragon_control_client_id;
 extern const f32 boss1_dragon_fall_accel = 5.0f * enemy_gravity_accel;
 
-void fill_value_array(PointerBuffer *buffer) {
+void clear_pointer_buffer(PointerBuffer *buffer) {
     s32 i;
     for (i = 0; i < buffer->capacity; i++) {
         buffer->entries[i] = buffer->empty;
@@ -409,12 +409,12 @@ void MaterialColorFade::set_speed(f32 v) {
     rate = v;
 }
 
-s32 TWindowKeyBoardHard::test_card_flag_2(s32 client_id) {
+s32 TWindowKeyBoardHard::get_button_config_option(s32 client_id) {
     return test_card_flag(client_id, 2);
 }
 
 s32 get_control_button_mask(s32 client_id) {
-    return TWindowKeyBoardHard::test_card_flag_2(client_id) ? BUTTON_L : BUTTON_R;
+    return TWindowKeyBoardHard::get_button_config_option(client_id) ? BUTTON_L : BUTTON_R;
 }
 
 f32 floor_to_float(f32 value) {
@@ -628,8 +628,8 @@ void TBoss1Dragon::load_resources() {
     boss1_dragon_capture_flags = 0;
     boss1_dragon_main_instance = NULL;
 
-    NJS_MOTION *landing_motion = reinterpret_cast<NJS_MOTION *>(boss1_dragon_resource->motions[13].motion);
-    NJS_MDATA2 *data = static_cast<NJS_MDATA2 *>(landing_motion->mdata);
+    NJS_MOTION *lift_motion = reinterpret_cast<NJS_MOTION *>(boss1_dragon_resource->motions[13].motion);
+    NJS_MDATA2 *data = static_cast<NJS_MDATA2 *>(lift_motion->mdata);
     for (i = 0; i < 1; i++) {
         nodes = static_cast<NJS_MKEY_F *>(data[i].p[0]);
         nodes[25].key[1] -= 0.2f;
@@ -650,8 +650,8 @@ void TBoss1Dragon::load_resources() {
     nodes[39].key[1] += 18.5f;
     nodes[40].key[1] += 30.0f;
 
-    NJS_MOTION *falling_motion = reinterpret_cast<NJS_MOTION *>(boss1_dragon_resource->motions[12].motion);
-    data = static_cast<NJS_MDATA2 *>(falling_motion->mdata);
+    NJS_MOTION *land_motion = reinterpret_cast<NJS_MOTION *>(boss1_dragon_resource->motions[12].motion);
+    data = static_cast<NJS_MDATA2 *>(land_motion->mdata);
     nodes = static_cast<NJS_MKEY_F *>(data->p[0]);
     nodes[41].key[1] += 21.0f;
     nodes[42].key[1] += 20.5f;
@@ -684,7 +684,7 @@ void TBoss1Dragon::load_resources() {
         boss1_dragon_behavior_params[i] =
             (Boss1DragonParams *)dispatch_shared_handler_a(boss1_dragon_behavior_param_ids[i]);
     }
-    boss1_dragon_hold_mode = 0;
+    boss1_dragon_pad_control = 0;
     boss1_dragon_player_control = 0;
     boss1_dragon_control_client_id = NO_ENTITY_ID;
     TWindowCtrl::suppress_all_slots();
@@ -710,7 +710,7 @@ void TBoss1Dragon::free_resources() {
 }
 
 void TBoss1Dragon::requestActionRefresh() {
-    boss1_dragon_hold_mode = 1;
+    boss1_dragon_pad_control = 1;
 }
 
 void TBoss1Dragon::setControlOverride(u16 controlId) {
@@ -1008,7 +1008,7 @@ void TBoss1Dragon::run_task() {
 void TBoss1Dragon::choose_next_action() {
     if (this->is_primary_sequence()) {
         if (!(this->flags & 0x400)) {
-            if (update_max_hp_phase() != 0) {
+            if (check_final_phase() != 0) {
                 return;
             }
             if (check_phase_advance() != 0) {
@@ -1027,7 +1027,7 @@ void TBoss1Dragon::choose_next_action() {
         this->request_state_change(MODE_DEATH);
         return;
     }
-    if (boss1_dragon_hold_mode != 0) {
+    if (boss1_dragon_pad_control != 0) {
         this->dispatch_action(this->mode, ENEMY_STATE_DEBUG_DECIDE);
         return;
     }
@@ -1040,7 +1040,7 @@ void TBoss1Dragon::choose_next_action() {
 
 void TBoss1Dragon::check_death() {
     if (this->is_primary_sequence()) {
-        if (update_max_hp_phase() != 0) {
+        if (check_final_phase() != 0) {
             return;
         }
     } else if (!(this->flags & 0x800) && ((s32)this->hp <= 0)) {
@@ -1109,7 +1109,7 @@ void TBoss1Dragon::update_body_colliders() {
     this->bodies[6].defense = boss1_dragon_behavior_params[0]->defense[2];
 }
 
-s32 TBoss1Dragon::update_linked_epsilon_position() {
+s32 TBoss1Dragon::update_long_range_target_acquisition() {
     return this->update_target_acquisition(1000.0f);
 }
 
@@ -1335,7 +1335,7 @@ void TBoss1Dragon::play_sound_if_in_band() {
     }
 }
 
-void TBoss1Dragon::play_nearby_se() {
+void TBoss1Dragon::play_flap_sound() {
     if (this->is_passing_frame(5.0f)) {
         this->play_se_at_pos(0x4003A804);
     }
@@ -1608,7 +1608,7 @@ void TBoss1Dragon::remap_sequence_after_recovery() {
         next_sequence_action();
         return;
     }
-    if (this->update_max_hp_phase() == 0) {
+    if (this->check_final_phase() == 0) {
         switch (isV2Mode()) {
         case 0:
             this->sequenceCursor = boss1_dragon_sequence_remap_table[this->sequenceCursor];
@@ -1621,7 +1621,7 @@ void TBoss1Dragon::remap_sequence_after_recovery() {
     }
 }
 
-s32 TBoss1Dragon::update_max_hp_phase() {
+s32 TBoss1Dragon::check_final_phase() {
     s16 threshold;
 
     if (this->hp <= (threshold = this->finalHpThreshold)) {
@@ -1676,7 +1676,7 @@ void TBoss1Dragon::apply_foot_step_attack(int side) {
     Vec *a;
     Vec *b;
 
-    fill_value_array(this->attack_history);
+    clear_pointer_buffer(this->attack_history);
     if (side == 0) {
         a = &this->node_positions[5];
         b = &this->node_positions[6];
@@ -1746,7 +1746,7 @@ void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     f32 d;
 
     fx.radius = a - 2.0f;
-    fill_value_array(this->attack_history);
+    clear_pointer_buffer(this->attack_history);
     s0 = sin_table_lookup(this->rotation.y);
     s1 = cos_table_lookup(this->rotation.y);
     VecCopy(&base, &this->position);
@@ -1820,7 +1820,7 @@ void TBoss1Dragon::sweep_death_body_attack() {
     s32 i;
     s32 off;
     reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
-    fill_value_array(this->attack_history);
+    clear_pointer_buffer(this->attack_history);
     copy_dragon_attack_params(&params, &boss1_dragon_head_fall_attack_params);
     VecCopy(&pos, &this->node_positions[12]);
     params.radius = 15.0f;
@@ -2364,7 +2364,7 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
         }
         break;
     case ENEMY_STATE_OWNER_UPDATE:
-        this->update_linked_epsilon_position();
+        this->update_long_range_target_acquisition();
         (this->stateStep)++;
         if (this->stateStep % 20 == 19) {
             if (enemy_validate_retained_target() != 0) {
@@ -2381,7 +2381,7 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
         break;
     case ENEMY_STATE_SEND_REQUEST:
         this->acquire_counter = this->acquire_period;
-        if (this->update_linked_epsilon_position() != 0) {
+        if (this->update_long_range_target_acquisition() != 0) {
             this->enemy_copy_target_destination();
         } else {
             this->set_target_destination(&boss1_dragon_arena_center);
@@ -2757,7 +2757,7 @@ void TBoss1Dragon::update_flight_state(u32 reason) {
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        play_nearby_se();
+        play_flap_sound();
         this->update_flap_effect();
         switch (this->stateStep) {
         case FLIGHT_STEP_TURN:
@@ -2847,7 +2847,7 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
             this->set_air_turn_direction(this->rotation.y, this->action_angle);
             this->init_air_turn(this->action_angle);
         case AIR_FIRE_STEP_TURN:
-            this->play_nearby_se();
+            this->play_flap_sound();
             this->update_flap_effect();
             if (this->advance_air_turn() != 0) {
                 this->airTurnVelocity = 0;
@@ -3369,7 +3369,7 @@ void TBoss1Dragon::update_roar_state(u32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         this->stateStep += 1;
-        play_nearby_se();
+        play_flap_sound();
         this->update_flap_effect();
         return;
     case ENEMY_STATE_LEAVE:
@@ -3460,7 +3460,7 @@ void TBoss1Dragon::update_dive_state(u32 reason) {
         this->advance_animation();
         switch (this->stateStep) {
         case DIVE_STEP_TURN:
-            this->play_nearby_se();
+            this->play_flap_sound();
             this->update_flap_effect();
             if (this->advance_air_turn() != 0) {
                 this->airTurnVelocity = 0;
@@ -3571,7 +3571,7 @@ void TBoss1Dragon::update_burrow_inward_run(u32 reason, s32 state) {
         } else {
             this->burrow_run_count = (this->burrow_run_count + 1);
         }
-        fill_value_array(this->attack_history);
+        clear_pointer_buffer(this->attack_history);
         this->stateStep = BURROW_INWARD_RUN_STEP_WAIT;
         this->impactAge = 0;
         this->fallVelocity = 0.0f;
@@ -3728,7 +3728,7 @@ void TBoss1Dragon::handle_spiral_state(u32 reason) {
         this->flags &= ~0x380;
         this->set_invulnerable();
         this->disable_body_collision();
-        fill_value_array(this->attack_history);
+        clear_pointer_buffer(this->attack_history);
         this->stateStep = SPIRAL_STEP_WAIT;
         this->impactAge = 0;
         this->rootHeight = this->calc_burrow_speed();
@@ -3928,7 +3928,7 @@ void TBoss1Dragon::update_emergence_state(u32 reason) {
         case EMERGENCE_STEP_BRAKE:
             advance_animation();
             if (this->requested_action == MOTION_FLY) {
-                this->play_nearby_se();
+                this->play_flap_sound();
             }
             this->rootHeight += this->action_speed;
             this->height += this->rootHeight;
@@ -3939,7 +3939,7 @@ void TBoss1Dragon::update_emergence_state(u32 reason) {
             break;
         case EMERGENCE_STEP_HOVER:
             advance_animation();
-            this->play_nearby_se();
+            this->play_flap_sound();
             (this->impactAge)++;
             if (this->impactAge >= 50) {
                 this->stateStep = EMERGENCE_STEP_DONE;
@@ -4384,7 +4384,7 @@ void TBoss1Dragon::update_controlled_hover_state(u32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        this->play_nearby_se();
+        this->play_flap_sound();
         this->update_flap_effect();
         break;
     default:
@@ -4470,7 +4470,7 @@ void TBoss1Dragon::update_controlled_flight_state(u32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        this->play_nearby_se();
+        this->play_flap_sound();
         this->update_flap_effect();
         this->rotation.y = approach_angle_limited(this->rotation.y, *saved, 0x200);
         dir_x = sin_table_lookup(this->rotation.y);

@@ -75,7 +75,7 @@ TBoss8DragonEffTail::~TBoss8DragonEffTail() {
 }
 
 void TBoss8DragonEffTail::clear_attack_history() {
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
 }
 
 void TBoss8DragonEffTail::disable() {

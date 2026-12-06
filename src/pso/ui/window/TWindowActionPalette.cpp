@@ -487,7 +487,7 @@ s32 get_palette_item_amount(u16 slot, s32 client_id) {
 }
 
 void set_help_icon_uv(WindowSpritePart *help, s32 client_id) {
-    if (TWindowKeyBoardHard::test_card_flag_2(client_id)) {
+    if (TWindowKeyBoardHard::get_button_config_option(client_id)) {
         help->set_sprite_uv_from_pixels(92.0f, 56.0f);
         return;
     }

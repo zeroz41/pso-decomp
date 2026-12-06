@@ -399,7 +399,7 @@ public:
     void start_rumble(); // as TBoss1Dragon::start_rumble: pad rumble at the dragon
     void play_effect_sound(s32 sound_id);
     void spawn_trap(s32 id);
-    void spawn_effect_if_in_band();
+    void play_flap_sound();
     s32 mask_flags(s32 input_flags, s32 mask);
     s32 check_can_attack();
     s32 select_target_in_front();

@@ -14,7 +14,7 @@
 static PadRumbleEffect pad_rumble_effect_slots[PAD_RUMBLE_EFFECT_COUNT];
 static PadRumbleChannel pad_rumble_channel_states[PAD_RUMBLE_CHANNEL_COUNT];
 
-s32 TWindowKeyBoardHard::test_card_flag_8(s32 client_id) {
+s32 TWindowKeyBoardHard::get_rumble_option(s32 client_id) {
     return test_card_flag(client_id, 8);
 }
 
@@ -102,7 +102,7 @@ s32 get_pad_rumble_client(s32 channel) {
         channel = local_client_id;
         break;
     }
-    if (TWindowKeyBoardHard::test_card_flag_8(channel)) {
+    if (TWindowKeyBoardHard::get_rumble_option(channel)) {
         return PAD_RUMBLE_NO_CLIENT;
     }
     if (get_player_by_client_id(channel) != NULL) {

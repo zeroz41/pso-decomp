@@ -264,7 +264,7 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::setup_dir_shot(const Vec *origin, s32 angl
     direction.y = 0.0f;
     direction.z = cos_table_lookup(rotation.y);
     active = 1;
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
     distance = 0.0f;
     sample_distance = 0.0f;
     power = attack_power;

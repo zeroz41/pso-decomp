@@ -7863,7 +7863,7 @@ force_active:
   - boss1_dragon_dive_accel
   - boss1_dragon_breath_node
   - boss1_dragon_model_node_count
-  - boss1_dragon_hold_mode
+  - boss1_dragon_pad_control
   - boss1_dragon_fall_accel
   - boss5_gryphon_camera_player_distance
   - shadow_pass_requested
@@ -8557,7 +8557,7 @@ force_active:
   - play_default_effect__18TObjChallengeRetryFv
   - play_effect_all_players__20TObjChallenge4PRetryFv
   - play_lobby_theme_music__14TObjBgmColCtrlFv
-  - play_nearby_se__12TBoss1DragonFv
+  - play_flap_sound__12TBoss1DragonFv
   - play_off_loop_sound__8TOSensorFv
   - play_on_loop_sound__8TOSensorFv
   - play_open_sound__15TODoorAncient08Fv
@@ -16048,8 +16048,8 @@ force_active:
   - update_lights__Fv
   - update_line_params__23TObjOnlineEndingHexMoveFv
   - update_line_timers__14TWindowMessageFv
-  - update_linked_epsilon_position__12TBoss1DragonFv
-  - update_linked_ground_position__13TBoss5GryphonFv
+  - update_long_range_target_acquisition__12TBoss1DragonFv
+  - update_long_range_target_acquisition__13TBoss5GryphonFv
   - update_linked_state__13TBoss6MagMineFv
   - update_list__24TShopEquipmentListWindowFP9TItemData
   - update_list_scroll__22TWindowSubCustomSelectFv
@@ -16069,7 +16069,7 @@ force_active:
   - update_main_menu__12TCharaMakingFv
   - update_main_menu_request__17TWindowCtrlPlayerFv
   - update_make_team_menu__6TLobbyFv
-  - update_max_hp_phase__12TBoss1DragonFv
+  - check_final_phase__12TBoss1DragonFv
   - update_mc_select__22TQuestVmDownLoadServerFv
   - handle_team_menu__6TLobbyFv
   - update_message__18TWindowMessagePageFv

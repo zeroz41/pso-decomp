@@ -20,6 +20,6 @@ public:
 };
 
 // Sets every entry to the buffer's empty value and the count to 0 (defined in TBoss1Dragon.cpp).
-void fill_value_array(PointerBuffer *buffer);
+void clear_pointer_buffer(PointerBuffer *buffer);
 
 #endif

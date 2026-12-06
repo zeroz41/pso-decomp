@@ -327,7 +327,7 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void reload_stats_for_type();
     void set_flight_height();
     void refresh_target_periodically();
-    void update_linked_ground_position();
+    void update_long_range_target_acquisition();
     void update_state_or_dispatch_tick();
     void set_offscreen_height();
     void set_low_flight_height();

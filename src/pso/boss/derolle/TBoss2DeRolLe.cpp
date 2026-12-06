@@ -710,7 +710,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     laser_light_pos.y = 0.0f;
     laser_light_pos.z = 0.0f;
     attack_history = new AreaAttackHistory(4);
-    fill_value_array(attack_history);
+    clear_pointer_buffer(attack_history);
     hit_trail = NULL;
     hit_trail_long = NULL;
     pulse_phase = 1.0f;
@@ -3200,7 +3200,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
         requested_action = MOTION_BEAMWAIT;
         position_index = 3;
         set_position_index(position_index);
-        fill_value_array(attack_history);
+        clear_pointer_buffer(attack_history);
         state_step = LASER_ATTACK_STEP_WAIT;
         state_ints[0] = 0;
         state_ints[1] = 0;
@@ -3235,7 +3235,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             if (state_ints[0] >= 20) {
                 state_ints[0] = 0;
                 state_step = LASER_ATTACK_STEP_CHARGE;
-                fill_value_array(attack_history);
+                clear_pointer_buffer(attack_history);
                 requested_action = MOTION_BEAM_B;
                 if (enemy_check_target_valid() != 0) {
                     VecCopy(vel, &current_target->position);
