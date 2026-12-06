@@ -281,10 +281,10 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     static void clearControlOverride();
     static void setControlOverride(u16 controlId);
     static void requestActionRefresh();
-    u32 flags;
+    u32 flags; // TBoss1Dragon_flag
     TObject sub_tasks;
-    s32 lobby_state; // from is_local_floor_leader: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
-    s32 phase;
+    boss_run_mode run_mode; // from is_local_floor_leader
+    TBoss1Dragon_phase phase;
     // dragon_capture_node_points writes them in render; breath_origin/direction come from them
     Vec breath_node_points[3];
     Vec breath_origin;    // the TBoss1DragonEffBreath and the fire bullets start here
@@ -327,7 +327,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     f32 sector_radii[12];
     TObjBoss1MokoHill_SoloM *moko_hill;       // the mound that follows the Dragon underground
     s32 burrow_run_count;                     // burrow runs so far; calc_burrow_speed grows with it
-    s32 lobby_state_locked;                   // while set, run_task stops refreshing lobby_state
+    s32 run_mode_locked;                      // while set, run_task stops refreshing run_mode
     ControllerInputContext *controller_input; // controller_input_state.controllers[2], [0] once init_control_mode runs
     RenderFadeState viewFade[4];
     s32 pad_758;
@@ -358,7 +358,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     f32 pad_8a4;
     s32 ground_impact_done;             // the dive has made its crater and ground impact
     TParticleCtrl *breath_particles[3]; // breath and fire particles kept at breath_effect_position / breath_origin
-    s32 lobby_state_changed;            // lobby_state became 0; the burrow states then move to the next action
+    s32 run_mode_changed;               // run_mode became OWNER; the burrow states then move to the next action
     void wait_for_players(s32 reason);
     void update_appearance_state(u32 reason);
     void update_wander_state(s32 reason);
@@ -480,12 +480,12 @@ DRAGON_OFFSET(demo_flag, 0x870);
 DRAGON_OFFSET(breath_particles, 0x8AC);
 DRAGON_OFFSET(action_speed, 0x884);
 DRAGON_OFFSET(wall_reach, 0x37C);
-DRAGON_OFFSET(lobby_state, 0x3E0);
+DRAGON_OFFSET(run_mode, 0x3E0);
 DRAGON_OFFSET(sound_origin, 0x63C);
 DRAGON_OFFSET(attack_collider, 0x774);
 DRAGON_OFFSET(destination_direction, 0x3A0);
 DRAGON_OFFSET(ground_impact_done, 0x8A8);
-DRAGON_OFFSET(lobby_state_changed, 0x8B8);
+DRAGON_OFFSET(run_mode_changed, 0x8B8);
 DRAGON_OFFSET(camera_eye_raised, 0x654);
 DRAGON_OFFSET(attack_history, 0x688);
 DRAGON_OFFSET(sector_count, 0x6A0);

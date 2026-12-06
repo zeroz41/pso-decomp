@@ -29,7 +29,7 @@ TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source,
     target_distance = normalize_vector_safe(&direction);
     traveled_distance = 0.0f;
     lifetime = 0;
-    state = 0;
+    state = GOL_DRAGON_BULLET_STATE_FLIGHT;
     mode = bullet_mode;
     owner_id = entity_id;
     trail = NULL;
@@ -63,7 +63,7 @@ TBoss8DragonEffBullet::~TBoss8DragonEffBullet() {
 
 void TBoss8DragonEffBullet::run_task() {
     switch (state) {
-    case 0: {
+    case GOL_DRAGON_BULLET_STATE_FLIGHT: {
         f32 step = 25.0f;
         traveled_distance += step;
         f32 current_distance = traveled_distance;
@@ -71,7 +71,7 @@ void TBoss8DragonEffBullet::run_task() {
         if (current_distance > target) {
             lifetime = 0;
             step = target - (current_distance - step);
-            state = 1;
+            state = GOL_DRAGON_BULLET_STATE_IMPACT;
         }
         position.x = __fmadds(direction.x, step, position.x);
         position.y = __fmadds(direction.y, step, position.y);
@@ -91,7 +91,7 @@ void TBoss8DragonEffBullet::run_task() {
         }
         return;
     }
-    case 1:
+    case GOL_DRAGON_BULLET_STATE_IMPACT:
         lifetime++;
         if (lifetime == 1) {
             spawn_particle_effect_with_flags(&position, particles->impact, PARTICLE_FLAG_ANY_DISTANCE);
@@ -110,9 +110,9 @@ void TBoss8DragonEffBullet::run_task() {
             spawn_particle_effect_with_flags(&position, particles->burst, PARTICLE_FLAG_ANY_DISTANCE);
             return;
         }
-        state = 2;
+        state = GOL_DRAGON_BULLET_STATE_DELAYED_DESTRUCTION;
         return;
-    case 2:
+    case GOL_DRAGON_BULLET_STATE_DELAYED_DESTRUCTION:
         lifetime++;
         if (lifetime > 100) {
             queue_destruction();

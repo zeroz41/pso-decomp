@@ -770,7 +770,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->wall_reach = 20.0f;
     this->enemy_init_acquire_period(10);
     this->enemy_init_validate_period(10);
-    this->phase = 0;
+    this->phase = DRAGON_PHASE_GROUND;
     this->flags |= 0x100;
     for (i = 0; i < ARRAY_COUNT(this->breath_node_points); i++) {
         VecCopy(&this->breath_node_points[i], &this->position);
@@ -863,23 +863,23 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->breath_particles[1] = 0;
     this->breath_particles[2] = 0;
     this->controller_input = &controller_input_state.controllers[2];
-    this->lobby_state_locked = 0;
+    this->run_mode_locked = 0;
     this->mode = DRAGON_MODE_IDLE;
     if (is_online()) {
         if (this->is_local_floor_leader()) {
-            this->lobby_state = 0;
+            this->run_mode = BOSS_RUN_MODE_OWNER;
         } else {
-            this->lobby_state = 1;
+            this->run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     } else {
-        this->lobby_state = 0;
+        this->run_mode = BOSS_RUN_MODE_OWNER;
     }
     this->restart_primary_sequence();
     this->mode = DRAGON_MODE_APPEARANCE;
     if (!(this->flags & DRAGON_FLAG_ALREADY_BEATEN)) {
         this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
     }
-    this->lobby_state_changed = 0;
+    this->run_mode_changed = 0;
 }
 
 #pragma pop
@@ -913,8 +913,8 @@ TBoss1Dragon::~TBoss1Dragon() {
 
 void TBoss1Dragon::run_task() {
     s16 mode;
-    s32 state;
-    s32 old_state;
+    boss_run_mode state;
+    boss_run_mode old_state;
     s32 teammate_state;
     if (check_demo_mode()) {
         this->run_demo_task();
@@ -928,15 +928,15 @@ void TBoss1Dragon::run_task() {
     if ((s32)this->player_controlled != 0) {
         this->hold_captured_player();
         this->controlTimer = (s32)(this->controlTimer + 1);
-    } else if (is_online() && ((s32)this->lobby_state_locked == 0)) {
-        old_state = this->lobby_state;
+    } else if (is_online() && ((s32)this->run_mode_locked == 0)) {
+        old_state = this->run_mode;
         if (this->is_local_floor_leader()) {
-            this->lobby_state = 0;
-            if ((s32)this->lobby_state != old_state) {
-                this->lobby_state_changed = 1;
+            this->run_mode = BOSS_RUN_MODE_OWNER;
+            if ((s32)this->run_mode != old_state) {
+                this->run_mode_changed = 1;
             }
         } else {
-            this->lobby_state = 1;
+            this->run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     }
     teammate_state = TObjEneDD::query_teammate_state();
@@ -979,10 +979,10 @@ void TBoss1Dragon::run_task() {
                 this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             }
         } else {
-            state = this->lobby_state;
-            if (state != 1) {
-                if (state == 2) {
-                    this->dispatch_action(this->mode, 2);
+            state = this->run_mode;
+            if (state != BOSS_RUN_MODE_FOLLOWER) {
+                if (state == BOSS_RUN_MODE_DEBUG) {
+                    this->dispatch_action(this->mode, ENEMY_STATE_DEBUG_DECIDE);
                 } else {
                     if (this->was_hit() && this->is_primary_sequence()) {
                         ;
@@ -1033,7 +1033,7 @@ void TBoss1Dragon::choose_next_action() {
         }
     } else {
         if (!(this->flags & 0x800) && (this->hp <= 0)) {
-            if ((s32)this->phase == 1) {
+            if ((s32)this->phase == DRAGON_PHASE_AIR) {
                 if ((s32)enable_v2_features != 0) {
                     this->request_state_change(DRAGON_MODE_FALL_TO_DEATH);
                     return;
@@ -1065,7 +1065,7 @@ void TBoss1Dragon::check_death() {
         goto dispatch_final_action;
     }
     if (!(this->flags & 0x800) && ((s32)this->hp <= 0)) {
-        if ((s32)this->phase == 1) {
+        if ((s32)this->phase == DRAGON_PHASE_AIR) {
             this->request_state_change(DRAGON_MODE_FALL_TO_DEATH);
             return;
         }
@@ -1364,15 +1364,15 @@ void TBoss1Dragon::play_nearby_se() {
 }
 
 void TBoss1Dragon::clearState() {
-    phase = 0;
+    phase = DRAGON_PHASE_GROUND;
 }
 
 void TBoss1Dragon::setActive() {
-    phase = 1;
+    phase = DRAGON_PHASE_AIR;
 }
 
 void TBoss1Dragon::setPhase2() {
-    phase = 2;
+    phase = DRAGON_PHASE_UNDERGROUND;
 }
 
 void TBoss1Dragon::beginHeightTransition() {
@@ -1646,7 +1646,7 @@ s32 TBoss1Dragon::update_max_hp_phase() {
     if ((s16)this->hp <= (threshold = this->finalHpThreshold)) {
         this->hp = threshold;
         this->select_sequence(1);
-        if ((s32)this->phase == 0) {
+        if ((s32)this->phase == DRAGON_PHASE_GROUND) {
             this->request_state_change(DRAGON_MODE_STRETCH);
             return 1;
         }
@@ -1658,7 +1658,7 @@ s32 TBoss1Dragon::update_max_hp_phase() {
 
 s32 TBoss1Dragon::check_phase_advance() {
     if ((s16)this->hp <= (s16)this->hpThreshold) {
-        if ((s32)this->phase == 1) {
+        if ((s32)this->phase == DRAGON_PHASE_AIR) {
             this->request_state_change(DRAGON_MODE_FALL_TO_HEAD_DOWN_ATTACK);
             return 1;
         }
@@ -3622,9 +3622,9 @@ void TBoss1Dragon::update_burrow_inward_run(u32 reason, s32 state) {
         this->request_state_change(DRAGON_MODE_CONTROLLED_BURROW);
         return;
     case ENEMY_STATE_AI_DECIDE:
-        if ((s32)this->lobby_state_changed != 0) {
+        if ((s32)this->run_mode_changed != 0) {
             next_sequence_action();
-            this->lobby_state_changed = 0;
+            this->run_mode_changed = 0;
             return;
         }
         if ((s32)this->stateStep == DRAGON_BURROW_INWARD_RUN_STEP_MOVE) {
@@ -3781,9 +3781,9 @@ void TBoss1Dragon::handle_spiral_state(u32 reason) {
         this->request_state_change(DRAGON_MODE_CONTROLLED_BURROW);
         return;
     case ENEMY_STATE_AI_DECIDE:
-        if ((s32)this->lobby_state_changed != 0) {
+        if ((s32)this->run_mode_changed != 0) {
             this->next_sequence_action();
-            this->lobby_state_changed = 0;
+            this->run_mode_changed = 0;
             return;
         }
         if ((s32)this->stateStep == DRAGON_SPIRAL_STEP_DONE) {
@@ -5202,7 +5202,7 @@ void TBoss1Dragon::render() {
         } else {
             hit = 0;
             if (camera_ctrl_instance != NULL && state != DRAGON_MODE_APPEARANCE && state != DRAGON_MODE_FADE &&
-                state != DRAGON_MODE_DEATH && this->phase == 0) {
+                state != DRAGON_MODE_DEATH && this->phase == DRAGON_PHASE_GROUND) {
                 ent = find_entity_by_id(TCameraCtrl::get_camera_target_id(-1));
                 if (ent != NULL) {
                     Vec origin;
