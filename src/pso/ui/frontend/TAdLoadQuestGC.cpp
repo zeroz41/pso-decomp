@@ -33,14 +33,14 @@ void TAdLoadQuestGC::cleanup() {}
 
 TAdLoadQuestGC::TAdLoadQuestGC(TObject *parent) : TObject(parent) {
     m_name = TAdLoadQuestGC::class_name;
-    get_or_create_cell(0);
-    get_or_create_prt_txt(0);
-    get_or_create_cell(1);
-    get_or_create_cell(2);
+    get_or_create_cell(TAdLoadQuestCellGC::SLOT_SCANLINES);
+    get_or_create_prt_txt(TAdLoadQuestPrtTxtGC::TEXT_LEFT_COLUMN);
+    get_or_create_cell(TAdLoadQuestCellGC::SLOT_LETTERBOX_BARS);
+    get_or_create_cell(TAdLoadQuestCellGC::SLOT_PANEL_OVERLAYS);
     get_or_create_line(0);
     get_or_create_line(1);
-    get_or_create_prt_txt(1);
-    get_or_create_prt_txt(2);
+    get_or_create_prt_txt(TAdLoadQuestPrtTxtGC::TEXT_TOP_AND_BOTTOM_ROWS);
+    get_or_create_prt_txt(TAdLoadQuestPrtTxtGC::TEXT_RIGHT_GRID);
     quest_display = new TAdLdQuestPrtGC(this);
 }
 

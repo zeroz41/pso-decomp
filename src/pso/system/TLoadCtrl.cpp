@@ -117,8 +117,8 @@ TLoadCtrl::TLoadCtrl(TObject *parent) : TObject(parent) {
     load_ctrl_fade_task = NULL;
     m_frame_count = 0;
     m_name = class_name;
-    if ((u32)loading_mode == 0 || (u32)loading_mode == 1) {
-        load_ctrl_fade_task = new TAdFadeGC(tl_fade, 2);
+    if ((u32)loading_mode == LOADING_MODE_NOW_LOADING || (u32)loading_mode == LOADING_MODE_QUEST) {
+        load_ctrl_fade_task = new TAdFadeGC(tl_fade, TAdFadeGC::MODE_FROM_BLACK);
     }
 }
 

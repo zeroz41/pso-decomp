@@ -29,7 +29,7 @@
 #include "pso/system/TextGroup.h"
 
 static const ChrSelPlateLayout chr_sel_a_slot_plate_layout = { 180.0f, 38.0f, { 0xDD, 0x90, 0x48, 0x00 }, 0 };
-// Plate positions of the four entries (slot kind 0)
+// Plate positions of the four entries (CHR_SEL_A_SLOT_MODE_PLATE_A)
 static const CharacterSlotPosition chr_sel_a_slot_plate_positions[4] = {
     { 131.0f, 182.0f },
     { 131.0f, 225.0f },
@@ -63,11 +63,11 @@ TAdChrSelASlotGC *chr_sel_a_slot_instance;
 extern PlayerSlotLabel chr_select_a_slot_entry;
 extern char char_select_format_message_buffer[256];
 
-s32 TAdPlayerLoadGC::get_slot_index() {
+card_check_state TAdPlayerLoadGC::get_card_check_state() {
     return this->state;
 }
 
-TAdChrSelASlotGC *TAdMultiPlyChrSelectGC::get_or_create_slot_window(TObject *parent, s32 mode) {
+TAdChrSelASlotGC *TAdMultiPlyChrSelectGC::get_or_create_slot_window(TObject *parent, TAdChrSelASlotGC_mode mode) {
     if (chr_sel_a_slot_instance != NULL) {
         return chr_sel_a_slot_instance;
     }
@@ -76,7 +76,7 @@ TAdChrSelASlotGC *TAdMultiPlyChrSelectGC::get_or_create_slot_window(TObject *par
     return slot;
 }
 
-TAdChrSelASlotGC::TAdChrSelASlotGC(TObject *parent, s32 mode) : TObject(parent) {
+TAdChrSelASlotGC::TAdChrSelASlotGC(TObject *parent, TAdChrSelASlotGC_mode mode) : TObject(parent) {
     m_name = TAdChrSelASlotGC::name;
     init(mode);
     create_children(mode);
@@ -132,9 +132,9 @@ TAdChrSelASlotGC::~TAdChrSelASlotGC() {
     }
 }
 
-void TAdChrSelASlotGC::init(s32 new_mode) {
-    this->state = 0;
-    this->prev_state = 0;
+void TAdChrSelASlotGC::init(TAdChrSelASlotGC_mode new_mode) {
+    this->state = STATE_CLOSED;
+    this->prev_state = STATE_CLOSED;
     this->mode = new_mode;
     this->state_frames = -1;
     slot_gc = NULL;
@@ -160,25 +160,25 @@ void TAdChrSelASlotGC::init(s32 new_mode) {
     this->wait_message[10] = NULL;
 }
 
-void TAdChrSelASlotGC::create_children(s32 new_mode) {
+void TAdChrSelASlotGC::create_children(TAdChrSelASlotGC_mode new_mode) {
     slot_gc = new TAdChrSelSlotGC(this);
     switch (new_mode) {
-    case 0:
-        this->player_load = new TAdPlayerLoadGC(this, 0);
+    case CHR_SEL_A_SLOT_MODE_PLATE_A:
+        this->player_load = new TAdPlayerLoadGC(this, TAdPlayerLoadGC::MODE_SLOT_A);
         plate_a = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout);
         this->player_items = new TAdSubPlyItemGC(this);
         this->move_plate = new TAdChrSelMovePlateGC(this);
         return;
-    case 1:
-        this->player_load = new TAdPlayerLoadGC(this, 1);
+    case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
+        this->player_load = new TAdPlayerLoadGC(this, TAdPlayerLoadGC::MODE_SLOTS_A_AND_B);
         plate_a = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout);
         plate_b = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout_b);
         this->player_items = new TAdSubPlyItemGC(this);
         this->player_items_b = new TAdSubPlyItemGC(this);
         this->move_plate = new TAdChrSelMovePlateGC(this);
         return;
-    case 2:
-        this->player_load = new TAdPlayerLoadGC(this, 1);
+    case CHR_SEL_A_SLOT_MODE_PLATE_B:
+        this->player_load = new TAdPlayerLoadGC(this, TAdPlayerLoadGC::MODE_SLOTS_A_AND_B);
         plate_b = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout_b);
         this->player_items_b = new TAdSubPlyItemGC(this);
         return;
@@ -186,14 +186,14 @@ void TAdChrSelASlotGC::create_children(s32 new_mode) {
 }
 
 void TAdChrSelASlotGC::run_task() {
-    if (this->state < 0 || this->state >= 21) {
-        this->state = 1;
+    if (this->state < 0 || this->state >= STATE_COUNT) {
+        this->state = STATE_NO_CARD;
     }
     this->prev_state = this->state;
-    if (this->player_load->get_slot_index() == 0 && this->state > 1) {
-        this->state = 1;
+    if (this->player_load->get_card_check_state() == CARD_CHECK_STATE_A_NO_CARD && this->state > STATE_NO_CARD) {
+        this->state = STATE_NO_CARD;
     }
-    static void (TAdChrSelASlotGC::*handlers[21])() = {
+    static void (TAdChrSelASlotGC::*handlers[STATE_COUNT])() = {
         &TAdChrSelASlotGC::close_windows,        &TAdChrSelASlotGC::show_no_card_message,
         &TAdChrSelASlotGC::update_slot1,         &TAdChrSelASlotGC::update_slot2,
         &TAdChrSelASlotGC::update_slot3,         &TAdChrSelASlotGC::update_slot4,
@@ -272,38 +272,38 @@ void TAdChrSelASlotGC::close_windows() {
         this->wait_message[10] = NULL;
     }
     switch (this->mode) {
-    case 0:
+    case CHR_SEL_A_SLOT_MODE_PLATE_A:
         this->plate_a->reset_selection_slots();
         this->player_items->hide_all_entries();
         break;
-    case 1:
+    case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
         this->plate_a->reset_selection_slots();
         this->plate_b->reset_selection_slots();
         this->player_items->hide_all_entries();
         this->player_items_b->hide_all_entries();
         break;
-    case 2:
+    case CHR_SEL_A_SLOT_MODE_PLATE_B:
         this->plate_b->reset_selection_slots();
         this->player_items_b->hide_all_entries();
         break;
     }
     switch (this->mode) {
-    case 0:
+    case CHR_SEL_A_SLOT_MODE_PLATE_A:
         this->draw_line[1] = create_draw_line_ctrl(this, 12, 0.0f);
         slot_gc->init_slot(0, &chr_sel_a_slot_header_pos);
         this->draw_line[0] = create_draw_line_ctrl(this, 11, 0.0f);
         break;
-    case 1:
+    case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
         slot_gc->init_slot(0, &chr_sel_a_slot_header_pos);
         this->draw_line[0] = create_draw_line_ctrl(this, 11, 0.0f);
         break;
-    case 2:
+    case CHR_SEL_A_SLOT_MODE_PLATE_B:
         slot_gc->init_slot(0, &chr_sel_a_slot_left_header_pos);
         this->draw_line[0] = create_draw_line_ctrl(this, 13, 0.0f);
         this->draw_line[1] = create_draw_line_ctrl(this, 20, 0.0f);
         break;
     }
-    this->state = 1;
+    this->state = STATE_NO_CARD;
 }
 
 void TAdChrSelASlotGC::show_no_card_message() {
@@ -348,12 +348,12 @@ void TAdChrSelASlotGC::show_no_card_message() {
         this->wait_message[10] = NULL;
     }
     switch (this->mode) {
-    case 0:
+    case CHR_SEL_A_SLOT_MODE_PLATE_A:
         this->plate_a->reset_selection_slots();
         this->player_items->hide_all_entries();
         this->move_plate->clear_entries();
         break;
-    case 1:
+    case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
         this->plate_a->reset_selection_slots();
         this->plate_b->reset_selection_slots();
         this->player_items->hide_all_entries();
@@ -368,7 +368,7 @@ void TAdChrSelASlotGC::show_no_card_message() {
             this->draw_line[2] = NULL;
         }
         break;
-    case 2:
+    case CHR_SEL_A_SLOT_MODE_PLATE_B:
         this->plate_b->reset_selection_slots();
         this->player_items_b->hide_all_entries();
         break;
@@ -376,12 +376,12 @@ void TAdChrSelASlotGC::show_no_card_message() {
     slot_gc->hide_slot_entry(0);
     slot_gc->hide_slot_entry(1);
     slot_gc->hide_slot_entry(2);
-    if (this->player_load->get_slot_index() > 0) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_NO_CARD) {
         if (this->wait_message[0] != NULL) {
             this->wait_message[0]->close();
             this->wait_message[0] = NULL;
         }
-        this->state = 2;
+        this->state = STATE_UNSUPPORTED_DEVICE;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[0] == NULL)) {
@@ -390,12 +390,12 @@ void TAdChrSelASlotGC::show_no_card_message() {
 }
 
 void TAdChrSelASlotGC::update_slot1() {
-    if (this->player_load->get_slot_index() > 1) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_UNSUPPORTED_DEVICE) {
         if (this->wait_message[1] != NULL) {
             this->wait_message[1]->close();
             this->wait_message[1] = NULL;
         }
-        this->state = 3;
+        this->state = STATE_INCOMPATIBLE;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[1] == NULL)) {
@@ -404,12 +404,12 @@ void TAdChrSelASlotGC::update_slot1() {
 }
 
 void TAdChrSelASlotGC::update_slot2() {
-    if (this->player_load->get_slot_index() > 2) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_INCOMPATIBLE) {
         if (this->wait_message[2] != NULL) {
             this->wait_message[2]->close();
             this->wait_message[2] = NULL;
         }
-        this->state = 4;
+        this->state = STATE_DAMAGED;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[2] == NULL)) {
@@ -418,12 +418,12 @@ void TAdChrSelASlotGC::update_slot2() {
 }
 
 void TAdChrSelASlotGC::update_slot3() {
-    if (this->player_load->get_slot_index() > 3) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_DAMAGED) {
         if (this->wait_message[3] != NULL) {
             this->wait_message[3]->close();
             this->wait_message[3] = NULL;
         }
-        this->state = 5;
+        this->state = STATE_CORRUPT;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[3] == NULL)) {
@@ -432,12 +432,12 @@ void TAdChrSelASlotGC::update_slot3() {
 }
 
 void TAdChrSelASlotGC::update_slot4() {
-    if (this->player_load->get_slot_index() > 4) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_CORRUPT) {
         if (this->wait_message[4] != NULL) {
             this->wait_message[4]->close();
             this->wait_message[4] = NULL;
         }
-        this->state = 6;
+        this->state = STATE_CHARACTER_FILE_CORRUPT;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[4] == NULL)) {
@@ -446,12 +446,12 @@ void TAdChrSelASlotGC::update_slot4() {
 }
 
 void TAdChrSelASlotGC::update_slot5() {
-    if (this->player_load->get_slot_index() > 5) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_CHARACTER_FILE_CORRUPT) {
         if (this->wait_message[5] != NULL) {
             this->wait_message[5]->close();
             this->wait_message[5] = NULL;
         }
-        this->state = 7;
+        this->state = STATE_NO_CHARACTER_FILE;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[5] == NULL)) {
@@ -460,12 +460,12 @@ void TAdChrSelASlotGC::update_slot5() {
 }
 
 void TAdChrSelASlotGC::update_window_6c() {
-    if (this->player_load->get_slot_index() > 6) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_NO_CHARACTER_FILE) {
         if (this->wait_message[6] != NULL) {
             this->wait_message[6]->close();
             this->wait_message[6] = NULL;
         }
-        this->state = 8;
+        this->state = STATE_SYSTEM_FILE_CORRUPT;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[6] == NULL)) {
@@ -474,12 +474,12 @@ void TAdChrSelASlotGC::update_window_6c() {
 }
 
 void TAdChrSelASlotGC::update_window_70() {
-    if (this->player_load->get_slot_index() > 7) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_SYSTEM_FILE_CORRUPT) {
         if (this->wait_message[7] != NULL) {
             this->wait_message[7]->close();
             this->wait_message[7] = NULL;
         }
-        this->state = 9;
+        this->state = STATE_NO_SYSTEM_FILE;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[7] == NULL)) {
@@ -488,12 +488,12 @@ void TAdChrSelASlotGC::update_window_70() {
 }
 
 void TAdChrSelASlotGC::update_window_74() {
-    if (this->player_load->get_slot_index() > 8) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_NO_SYSTEM_FILE) {
         if (this->wait_message[8] != NULL) {
             this->wait_message[8]->close();
             this->wait_message[8] = NULL;
         }
-        this->state = 10;
+        this->state = STATE_CHARACTER_DATA_CORRUPT;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[8] == NULL)) {
@@ -502,12 +502,12 @@ void TAdChrSelASlotGC::update_window_74() {
 }
 
 void TAdChrSelASlotGC::update_window_7c() {
-    if (this->player_load->get_slot_index() > 10) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_CHARACTER_DATA_CORRUPT) {
         if (this->wait_message[10] != NULL) {
             this->wait_message[10]->close();
             this->wait_message[10] = NULL;
         }
-        this->state = 11;
+        this->state = STATE_PSO12_CHARACTER_FILE;
         return;
     }
     if ((this->state_frames > 15) && (this->wait_message[10] == NULL)) {
@@ -517,12 +517,12 @@ void TAdChrSelASlotGC::update_window_7c() {
 }
 
 void TAdChrSelASlotGC::update_window_78() {
-    if (this->player_load->get_slot_index() > 11) {
+    if (this->player_load->get_card_check_state() > CARD_CHECK_STATE_A_PSO12_CHARACTER_FILE) {
         if (this->wait_message[9] != NULL) {
             this->wait_message[9]->close();
             this->wait_message[9] = NULL;
         }
-        this->state = 12;
+        this->state = STATE_WAIT_CARD_READY;
         return;
     }
     if ((this->state_frames > 10) && (this->wait_message[9] == NULL)) {
@@ -535,15 +535,15 @@ void TAdChrSelASlotGC::update_window_78() {
 #pragma pool_data off
 
 void TAdChrSelASlotGC::push_plate_positions() {
-    if (this->player_load->get_slot_index() >= 12) {
+    if (this->player_load->get_card_check_state() >= CARD_CHECK_STATE_A_READY) {
         switch (this->mode) {
-        case 0:
+        case CHR_SEL_A_SLOT_MODE_PLATE_A:
             this->plate_a->push_plate_position(&chr_sel_a_slot_plate_positions[0]);
             this->plate_a->push_plate_position(&chr_sel_a_slot_plate_positions[1]);
             this->plate_a->push_plate_position(&chr_sel_a_slot_plate_positions[2]);
             this->plate_a->push_plate_position(&chr_sel_a_slot_plate_positions[3]);
             break;
-        case 1:
+        case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
             this->plate_a->push_plate_position(&chr_sel_a_slot_left_plate_positions[0]);
             this->plate_a->push_plate_position(&chr_sel_a_slot_left_plate_positions[1]);
             this->plate_a->push_plate_position(&chr_sel_a_slot_left_plate_positions[2]);
@@ -554,13 +554,13 @@ void TAdChrSelASlotGC::push_plate_positions() {
             this->draw_line[1] = create_draw_line_ctrl(this, 18, 0.0f);
             this->draw_line[2] = create_draw_line_ctrl(this, 19, 0.0f);
             break;
-        case 2:
+        case CHR_SEL_A_SLOT_MODE_PLATE_B:
             this->plate_b->push_plate_position(&chr_sel_a_slot_left_plate_positions[0]);
             this->plate_b->push_plate_position(&chr_sel_a_slot_left_plate_positions[1]);
             this->plate_b->push_plate_position(&chr_sel_a_slot_left_plate_positions[2]);
             break;
         }
-        this->state = 13;
+        this->state = STATE_FILL_SLOT_ENTRIES;
     }
 }
 
@@ -570,7 +570,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
 
     if (this->get_plate_value_for_slot(this->mode) != 0) {
         switch (this->mode) {
-        case 0:
+        case CHR_SEL_A_SLOT_MODE_PLATE_A:
             slot_gc->init_slot_entry(0, &chr_sel_a_slot_label_pos);
             for (i = 0; i < ARRAY_COUNT(chr_sel_a_slot_plate_positions); i++) {
                 this->player_items->set_entry_text(build_slot_entry(i, i, &chr_sel_a_slot_plate_positions[i]));
@@ -580,7 +580,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
                 }
             }
             break;
-        case 1:
+        case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
             slot_gc->init_slot_entry(0, &chr_sel_a_slot_left_label_pos);
             slot_gc->init_slot_entry(1, &chr_sel_a_slot_right_label_pos);
             for (i = 0; i < ARRAY_COUNT(chr_sel_a_slot_left_plate_positions); i++) {
@@ -595,7 +595,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
                     build_slot_entry(j, j + 4, &chr_sel_a_slot_right_plate_positions[j]));
             }
             break;
-        case 2:
+        case CHR_SEL_A_SLOT_MODE_PLATE_B:
             slot_gc->init_slot_entry(1, &chr_sel_a_slot_left_label_pos);
             for (j = 0; j < 3; j++) {
                 this->player_items_b->set_entry_text(
@@ -603,7 +603,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
             }
             break;
         }
-        this->state = 14;
+        this->state = STATE_READY;
     }
 }
 
@@ -614,28 +614,28 @@ void TAdChrSelASlotGC::run_state_14() {}
 void TAdChrSelASlotGC::init_selection() {
     TAdSinglePlyChrSelectGC::write_encrypted_save();
     begin_character_card_save();
-    this->state = 16;
+    this->state = STATE_WAIT_SAVE;
 }
 
 void TAdChrSelASlotGC::check_load_state() {
-    if (get_card_load_sequence_state() == 0) {
-        this->state = 1;
+    if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
+        this->state = STATE_NO_CARD;
     }
 }
 
 void TAdChrSelASlotGC::set_state() {
     TAdSinglePlyChrSelectGC::write_encrypted_save();
     begin_character_card_save();
-    this->state = 18;
+    this->state = STATE_WAIT_CHECKED_SAVE;
 }
 
 void TAdChrSelASlotGC::update_load_state() {
-    if (get_card_load_sequence_state() == 0) {
-        if ((u32)(TAdPlayerLoadGC::get_load_result(0) + 0x10000) == 0xFF81U) {
-            this->state = 19;
+    if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
+        if ((u32)(TAdPlayerLoadGC::get_load_result(0) + 0x10000) == (u32)(MEMCARD_RESULT_DAMAGED + 0x10000)) {
+            this->state = STATE_SAVE_FAILED;
             return;
         }
-        this->state = 20;
+        this->state = STATE_SAVE_DONE;
     }
 }
 
@@ -651,7 +651,8 @@ TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == 2 ? &chr_sel_a_slot_left_message_pos : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
+                                                                           : &chr_sel_a_slot_message_pos));
         break;
     case 1:
         copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
@@ -718,7 +719,8 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_message_window(s32 kind, s32 clien
     w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == 2 ? &chr_sel_a_slot_left_message_pos : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
+                                                                           : &chr_sel_a_slot_message_pos));
         break;
     case 1:
         copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
@@ -737,7 +739,8 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_confirm_message(s32 kind, s32 client
     w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == 2 ? &chr_sel_a_slot_left_message_pos : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
+                                                                           : &chr_sel_a_slot_message_pos));
         break;
     case 1:
         copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
@@ -755,7 +758,8 @@ TWindowBase *TAdChrSelASlotGC::create_formatted_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == 2 ? &chr_sel_a_slot_left_message_pos : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
+                                                                           : &chr_sel_a_slot_message_pos));
         break;
     case 1:
         copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
@@ -776,7 +780,8 @@ TWindowBase *TAdChrSelASlotGC::create_not_formatted_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == 2 ? &chr_sel_a_slot_left_message_pos : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
+                                                                           : &chr_sel_a_slot_message_pos));
         break;
     case 1:
         copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
@@ -797,7 +802,8 @@ TWindowBase *TAdChrSelASlotGC::create_format_failed_window(s32 kind) {
     TWindowMenu *w;
     switch (kind) {
     case 0:
-        copy_vec2(&pos, (void *)(this->mode == 2 ? &chr_sel_a_slot_left_message_pos : &chr_sel_a_slot_message_pos));
+        copy_vec2(&pos, (void *)(this->mode == CHR_SEL_A_SLOT_MODE_PLATE_B ? &chr_sel_a_slot_left_message_pos
+                                                                           : &chr_sel_a_slot_message_pos));
         break;
     case 1:
         copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
@@ -827,12 +833,12 @@ PlayerSlotLabel *TAdChrSelASlotGC::build_slot_entry(s32 index, s32 slot, const C
     return &chr_select_a_slot_entry;
 }
 
-s32 TAdChrSelASlotGC::get_plate_value_for_slot(s32 k) {
-    switch (k) {
-    case 0:
-    case 1:
+s32 TAdChrSelASlotGC::get_plate_value_for_slot(TAdChrSelASlotGC_mode mode) {
+    switch (mode) {
+    case CHR_SEL_A_SLOT_MODE_PLATE_A:
+    case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
         return this->plate_a->is_slot_value_ready(2);
-    case 2:
+    case CHR_SEL_A_SLOT_MODE_PLATE_B:
         return this->plate_b->is_slot_value_ready(2);
     }
     return 0;

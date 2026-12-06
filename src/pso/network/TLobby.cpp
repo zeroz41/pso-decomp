@@ -277,7 +277,8 @@ void TLobby::open_scroll_text_window(const char *text) {
     if (lobby_scroll_text_window == 0) {
         strncpy((char *)lobby_scroll_text_buffer, text, sizeof(lobby_scroll_text_buffer));
         lobby_scroll_text_buffer[sizeof(lobby_scroll_text_buffer) - 1] = 0;
-        lobby_scroll_text_window = new TAdScrollWinGC(tl_window, 2, (const char *)lobby_scroll_text_buffer);
+        lobby_scroll_text_window =
+            new TAdScrollWinGC(tl_window, TAdScrollWinGC::MODE_LOBBY_TEXT, (const char *)lobby_scroll_text_buffer);
     }
     lobby_state = LOBBY_STATE_SCROLL_TEXT;
 }

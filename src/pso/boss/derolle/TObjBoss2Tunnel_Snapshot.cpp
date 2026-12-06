@@ -713,7 +713,7 @@ s32 take_snapshot(void) {
     if (is_split_screen()) {
         return 0;
     }
-    if (get_card_load_sequence_state() != 0) {
+    if (get_card_load_sequence_state() != CARD_LOAD_SEQUENCE_IDLE) {
         return 0;
     }
     pad = get_pad_slot(0x12);
@@ -878,7 +878,7 @@ s32 take_snapshot(void) {
 s32 memcard_check_snapshot(s32 for_save, s32 *error) {
     s32 card_file;
 
-    if (get_card_load_sequence_state() != 0) {
+    if (get_card_load_sequence_state() != CARD_LOAD_SEQUENCE_IDLE) {
         return 0;
     }
     if (TAdPlayerLoadGC::probe_card_slot(1) == 0) {

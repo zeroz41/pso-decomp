@@ -7,7 +7,7 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-TAdLoadQuestPrtTxtGC *quest_load_prt_txt_by_slot[3] = { NULL, NULL, NULL };
+TAdLoadQuestPrtTxtGC *quest_load_prt_txt_by_slot[TAdLoadQuestPrtTxtGC::TEXT_COUNT] = { NULL, NULL, NULL };
 const char *TAdLoadQuestPrtTxtGC::name = "TAdLoadQuestPrtTxtGC";
 
 TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_or_create_prt_txt(int slot) {
@@ -17,7 +17,7 @@ TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_or_create_prt_txt(int slot) {
     return quest_load_prt_txt_by_slot[slot];
 }
 
-// Lays the loading-text particles out for this slot: a column (0), two rows (1) or a 4x8 grid (2).
+// Lays the loading-text particles out for this slot: a column, two rows or a 4x8 grid.
 #pragma push
 #pragma fp_contract on
 
@@ -31,7 +31,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
         particles[i] = NULL;
     }
     switch (this->slot) {
-    case 0:
+    case TEXT_LEFT_COLUMN:
         particle_count = 22;
         for (i = 0; i < particle_count; i++) {
             particle_pos[i].x = 8.0f;
@@ -44,7 +44,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
             }
         }
         break;
-    case 1:
+    case TEXT_TOP_AND_BOTTOM_ROWS:
         particle_count = 19;
         for (i = 0; i < particle_count; i++) {
             f32 x = i > 9 ? 462.0f : 50.0f;
@@ -59,7 +59,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
             }
         }
         break;
-    case 2:
+    case TEXT_RIGHT_GRID:
         particle_count = 32;
         for (i = 0; i < 8; i++) {
             f32 y = FUSED_MUL_ADD(40.0f, i, 99.0f);
@@ -97,7 +97,7 @@ TAdLoadQuestPrtTxtGC::~TAdLoadQuestPrtTxtGC() {
 void TAdLoadQuestPrtTxtGC::run_task() {
     s32 i;
     switch (slot) {
-    case 0:
+    case TEXT_LEFT_COLUMN:
         timer++;
         if (timer > 240) {
             timer = 0;
@@ -118,9 +118,9 @@ void TAdLoadQuestPrtTxtGC::run_task() {
             }
         }
         break;
-    case 1:
+    case TEXT_TOP_AND_BOTTOM_ROWS:
         break;
-    case 2:
+    case TEXT_RIGHT_GRID:
         break;
     }
 }

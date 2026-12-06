@@ -35,7 +35,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     u32 n;
     TAdGuideTxtGC *p;
     m_name = multi_confirm_name;
-    state = 0;
+    state = STATE_START;
     guide = 0;
     for (i = 0; i < ARRAY_COUNT(players); i++) {
         players[i] = 0;
@@ -57,7 +57,8 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     arg.count = count;
     arg.mask = 0;
     for (j = 0; j < (n = count); j++) {
-        players[j] = TAdMultiPlyChrSelectGC::get_or_create_player(this, n + 1, j, ids[j]);
+        players[j] =
+            TAdMultiPlyChrSelectGC::get_or_create_player(this, (TAdChrSelPlayerGC_layout_mode)(n + 1), j, ids[j]);
         new TAdMultiPlayerNoGC(this, count, j, ids[j]);
         arg.mask |= 1 << ids[j];
     }
@@ -80,18 +81,18 @@ void TAdMultiConfirmGC::run_task() {
     u32 j;
     u32 i;
     switch (this->state) {
-    case 0:
-        this->state = 1;
+    case STATE_START:
+        this->state = STATE_REQUEST_PLAYER_MODELS;
         break;
-    case 1:
+    case STATE_REQUEST_PLAYER_MODELS:
         for (i = 0; i < ARRAY_COUNT(players); i++) {
             if (players[i] != NULL) {
-                players[i]->request_state(2);
+                players[i]->request_state(TAdChrSelPlayerGC::STATE_LOAD + 1);
             }
         }
-        this->state = 2;
+        this->state = STATE_WAIT_PLAYER_MODELS;
         break;
-    case 2:
+    case STATE_WAIT_PLAYER_MODELS:
         i = 1;
         for (j = 0; j < this->count; j++) {
             if (players[j] != NULL && !is_player_model_shown(players[j])) {
@@ -106,10 +107,10 @@ void TAdMultiConfirmGC::run_task() {
                     reset_animation_ticks(players[i]);
                 }
             }
-            this->state = 3;
+            this->state = STATE_WAIT_CONFIRM;
         }
         break;
-    case 3:
+    case STATE_WAIT_CONFIRM:
         if (ok->multi_confirm_cancel_requested() != 0) {
             TAdMultiChgGameModeGC::open_multi_ply_chr_select_scene();
         } else if (ok->are_all_entries_finished()) {

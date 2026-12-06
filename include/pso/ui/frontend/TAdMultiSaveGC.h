@@ -10,18 +10,31 @@ struct TWindowMessage;
 struct TWindowSubComCardList;
 
 struct TAdMultiSaveGC : public TObject {
+    // The run_task steps, named after the code each case runs (nothing sets step 9).
+    enum state_id {
+        STATE_NO_CARD = 0,             // closes the windows, waits for a card in slot A
+        STATE_CHECK_CARD = 1,          // check_memcard_status
+        STATE_LOAD_SAVE = 2,           // verify_system_file, load_save_from_card
+        STATE_LOAD_ERROR = 3,          // the retry menu: save again or leave
+        STATE_WRITE_SAVE = 4,          // write_encrypted_save
+        STATE_WAIT_WRITE_SAVE = 5,     // waits for the card sequence
+        STATE_SAVE_CHARACTER = 6,      // begin_character_card_save
+        STATE_WAIT_SAVE_CHARACTER = 7, // waits for the card sequence, closes saving_window
+        STATE_FADE_OUT = 8,            // TScreenFadeOut, then queue_destruction
+    };
+
     static const char *class_name;
     TAdMultiSaveGC(TObject *parent);
     virtual ~TAdMultiSaveGC();
     virtual void render();
     virtual void run_task();
-    u32 m_state; // run_task step (name inferred from the switch)
+    u32 m_state; // state_id: run_task step
     // Window names inferred from the run_task step that opens each one.
-    TWindowBase *no_card_window;     // step 0: slot A probe fails
-    TWindowBase *card_status_window; // step 1: card status check fails
-    TWindowBase *saving_window;      // step 4: opened after write_encrypted_save
-    TWindowBase *load_error_window;  // step 2: system file or save load fails
-    TWindowMenu *retry_menu;         // step 2/3: 1 leaves (step 8), 0 retries (step 0)
+    TWindowBase *no_card_window;     // STATE_NO_CARD: slot A probe fails
+    TWindowBase *card_status_window; // STATE_CHECK_CARD: card status check fails
+    TWindowBase *saving_window;      // STATE_WRITE_SAVE: opened after write_encrypted_save
+    TWindowBase *load_error_window;  // STATE_LOAD_SAVE: system file or save load fails
+    TWindowMenu *retry_menu;         // STATE_LOAD_ERROR: 1 leaves (FADE_OUT), 0 retries (NO_CARD)
     static void queue_destruction(TObject *fade);
     TWindowSubComCardList *create_save_or_exit_menu();
     TWindowMessage *create_saving_message();

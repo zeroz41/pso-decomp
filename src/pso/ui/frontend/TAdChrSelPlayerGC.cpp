@@ -48,28 +48,30 @@ void free_multi_ply_chr_select_resources(void) {
     }
 }
 
-TAdChrSelPlayerGC *TAdMultiPlyChrSelectGC::get_or_create_player(TObject *parent, s32 mode, s32 index, s32 slot) {
+TAdChrSelPlayerGC *TAdMultiPlyChrSelectGC::get_or_create_player(TObject *parent, TAdChrSelPlayerGC_layout_mode mode,
+                                                                s32 index, s32 slot) {
     if (multi_chr_select_player_slot_table[slot] == NULL) {
         multi_chr_select_player_slot_table[slot] = new TAdChrSelPlayerGC(parent, mode, index, slot);
     }
     return multi_chr_select_player_slot_table[slot];
 }
 
-TAdChrSelPlayerGC::TAdChrSelPlayerGC(TObject *parent, s32 mode, s32 index, s32 slot) : TObjMotion(parent) {
+TAdChrSelPlayerGC::TAdChrSelPlayerGC(TObject *parent, TAdChrSelPlayerGC_layout_mode mode, s32 index, s32 slot)
+    : TObjMotion(parent) {
     this->slot = slot;
     formation_index = index;
     init_selection_model(mode);
 }
 
-void TAdChrSelPlayerGC::init_selection_model(s32 window_offset_index) {
+void TAdChrSelPlayerGC::init_selection_model(TAdChrSelPlayerGC_layout_mode mode) {
     this->m_name = chr_sel_player_class_name;
-    state = 0;
+    state = STATE_NONE;
     this->pending_state = 0;
     this->status_index = 0;
-    layout_mode = window_offset_index;
+    layout_mode = mode;
     preview_data = NULL;
     this->joint_matrices = new Mtx34[64];
-    TAdPlyStatusGC::get_instance(this, window_offset_index);
+    TAdPlyStatusGC::get_instance(this, mode);
     place_model_for_mode(layout_mode);
 }
 
@@ -78,10 +80,10 @@ void TAdChrSelPlayerGC::init_selection_model(s32 window_offset_index) {
 
 #pragma fp_contract on
 
-void TAdChrSelPlayerGC::place_model_for_mode(s32) {
+void TAdChrSelPlayerGC::place_model_for_mode(TAdChrSelPlayerGC_layout_mode) {
     spin_model = 0;
     switch (layout_mode) {
-    case 0:
+    case CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE:
         position.x = 17.0f;
         position.y = -10.5f;
         position.z = -40.0f;
@@ -90,8 +92,8 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         rotation.z = 0;
         spin_model = 1;
         break;
-    case 1:
-    case 2:
+    case CHR_SEL_PLAYER_LAYOUT_ENTRY_CENTER:
+    case CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER:
         position.x = 0.0f;
         position.y = -10.5f;
         position.z = -40.0f;
@@ -100,7 +102,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         rotation.z = 0;
         spin_model = 1;
         break;
-    case 3:
+    case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_2:
         position.x = FUSED_MUL_ADD(28.0f, formation_index, -14.0f);
         position.y = -10.0f;
         position.z = -110.0f;
@@ -108,7 +110,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         rotation.y = DEGREES_TO_ANGLE * FUSED_SUB_MUL(7.25f, 14.5f, formation_index);
         rotation.z = 0;
         break;
-    case 4:
+    case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_3:
         position.x = FUSED_MUL_ADD(19.0f, formation_index, -19.0f);
         position.y = -10.0f;
         position.z = -110.0f;
@@ -116,7 +118,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         rotation.y = DEGREES_TO_ANGLE * __fnmsubs(9.8f, formation_index, 9.8f);
         rotation.z = 0;
         break;
-    case 5: {
+    case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_4: {
         f32 xs[4] = { -21.5f, -8.0f, 7.0f, 23.5f };
         f32 zs[4] = { -110.0f, -118.56f, -110.0f, -118.56f };
         f32 rs[4] = { 11.6f, 3.86f, -3.64f, -11.21f };
@@ -134,12 +136,12 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
 #pragma fp_contract reset
 #pragma pop
 
-void TAdChrSelPlayerGC::set_index_and_close_status(s32 index) {
-    layout_mode = index;
+void TAdChrSelPlayerGC::set_index_and_close_status(TAdChrSelPlayerGC_layout_mode mode) {
+    layout_mode = mode;
     place_model_for_mode(layout_mode);
     TAdPlyStatusGC *status = TAdPlyStatusGC::get_index();
     if (status != NULL) {
-        status->close_window(index);
+        status->close_window(mode);
     }
 }
 
@@ -174,7 +176,7 @@ void TAdChrSelPlayerGC::run_task() {
     TAdPlyStatusGC *status;
     s32 t;
     switch (state) {
-    case 0:
+    case STATE_NONE:
         if (preview_data != NULL) {
             delete preview_data;
             preview_data = NULL;
@@ -184,7 +186,7 @@ void TAdChrSelPlayerGC::run_task() {
             pending_state = 0;
         }
         break;
-    case 1:
+    case STATE_LOAD:
         if (preview_data != NULL) {
             delete preview_data;
             preview_data = NULL;
@@ -195,30 +197,30 @@ void TAdChrSelPlayerGC::run_task() {
             break;
         }
         switch (layout_mode) {
-        case 0:
+        case CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE:
             copy_player_visual_record((disp_data_part2 *)&visual_record,
                                       &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
-        case 1:
+        case CHR_SEL_PLAYER_LAYOUT_ENTRY_CENTER:
             copy_player_visual_record((disp_data_part2 *)&visual_record,
                                       &TAdSinglePlyChrSelectGC::get_entry(status_index)->m_disp_part2);
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
-        case 2:
+        case CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER:
             copy_player_visual_record((disp_data_part2 *)&visual_record,
                                       &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
-        case 3:
-        case 4:
-        case 5:
+        case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_2:
+        case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_3:
+        case CHR_SEL_PLAYER_LAYOUT_FORMATION_OF_4:
             copy_player_visual_record((disp_data_part2 *)&visual_record,
                                       &TAdSinglePlyChrSelectGC::get_char_table_entry(slot)->m_disp_part2);
             p = new CharacterPreview(this, &visual_record, slot);
@@ -226,9 +228,9 @@ void TAdChrSelPlayerGC::run_task() {
             break;
         }
         init_model_animation();
-        state = 2;
+        state = STATE_LOADING;
         break;
-    case 2:
+    case STATE_LOADING:
         if (pending_state != 0) {
             if (preview_data != NULL) {
                 delete preview_data;
@@ -237,11 +239,11 @@ void TAdChrSelPlayerGC::run_task() {
             state = pending_state - 1;
             pending_state = 0;
         } else if (preview_data->is_unloaded()) {
-            state = 3;
+            state = STATE_SHOWN;
             animation_ticks = 0;
         }
         break;
-    case 3:
+    case STATE_SHOWN:
         if (pending_state != 0) {
             if (preview_data != NULL) {
                 delete preview_data;
@@ -299,7 +301,7 @@ void TAdChrSelPlayerGC::set_cursor_index(s32 index) {
 }
 
 void TAdChrSelPlayerGC::render() {
-    if (state == 3) {
+    if (state == STATE_SHOWN) {
         update_chara_making();
     }
 }
@@ -366,7 +368,7 @@ void TAdChrSelPlayerGC::draw_model_tinted(NJS_OBJECT *model, CharacterAppearance
 }
 
 BOOL is_player_model_shown(TAdChrSelPlayerGC *player) {
-    return player->state == 3 ? TRUE : FALSE;
+    return player->state == TAdChrSelPlayerGC::STATE_SHOWN ? TRUE : FALSE;
 }
 
 void enable_spin_model(TAdChrSelPlayerGC *player) {

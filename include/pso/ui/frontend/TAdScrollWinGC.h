@@ -12,6 +12,20 @@ struct TWindowMessageLog;
 // C stick, with its scroll marker drawn at the bottom right.
 class TAdScrollWinGC : public TObject {
 public:
+    // The m_mode values: the text the window shows.
+    enum mode_id {
+        MODE_HUNTERS_LICENSE = 0, // TEXT_GROUP_SCROLL_WINDOW 0 (20 with a network adapter): buying a license
+        MODE_LICENSE_TERMS = 1,   // TEXT_GROUP_SCROLL_WINDOW 10: the software license terms
+        MODE_LOBBY_TEXT = 2,      // the text passed in, from TLobby
+        MODE_TEXT = 3,            // the text passed in
+    };
+
+    // The m_state values.
+    enum state_id {
+        STATE_OPEN = 0,
+        STATE_CLOSING = 1, // after close: destroyed once m_close_timer passes 4.5
+    };
+
     static const char *class_name;
     TAdScrollWinGC(TObject *parent, s32 mode, const char *text);
     virtual ~TAdScrollWinGC();

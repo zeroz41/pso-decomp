@@ -5,6 +5,8 @@
 #include "types.h"
 struct NJS_POINT2;
 #include "pso/system/task/TObject.h"
+#include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/ui/frontend/CardSaveCheck.h"
 
 struct CreationTextureCacheEntry;
 struct CharacterAppearanceFields;
@@ -50,6 +52,46 @@ struct SystemSaveData {
 LAYOUT_ASSERT(SystemSaveData_size, sizeof(SystemSaveData) == 0x11C);
 
 struct TAdSinglePlyChrSelectGC : public TObject {
+    // menu_choice: the lines of the character menu (create_chr_warp; texts 1-4 of
+    // TEXT_GROUP_SINGLE_CHARACTER_SELECT). -1 before a line is chosen.
+    enum menu_choice_id {
+        MENU_CHOICE_CONFIRM,
+        MENU_CHOICE_DRESSING_ROOM,
+        MENU_CHOICE_CANCEL,
+        MENU_CHOICE_RECREATE,
+    };
+
+    // state: the index into run_task's handler table.
+    enum state_id {
+        // Cleanup: closes every window, then waits for the slot window to be ready.
+        STATE_WAIT_SLOT_WINDOW = 0,
+        // Shows a slot message while the guild card file is corrupt.
+        STATE_CHECK_GUILD_CARD_FILE = 1,
+        // Loads the guild card file; shows a slot message while there is none.
+        STATE_LOAD_GUILD_CARD_FILE = 2,
+        // Until the card load sequence is idle.
+        STATE_WAIT_GUILD_CARD_LOAD = 3,
+        // Adds the four slot entries to the cursor.
+        STATE_ADD_CURSOR_ENTRIES = 4,
+        // handle_slot_selection.
+        STATE_SELECT_SLOT = 5,
+        // handle_menu_selection: the character menu (menu_choice_id).
+        STATE_CHARACTER_MENU = 6,
+        // Yes/no for a slot whose character was transferred; yes clears the slot and saves.
+        STATE_TRANSFERRED_PROMPT = 7,
+        // Yes/no for an empty slot.
+        STATE_CREATE_CHARACTER_PROMPT = 8,
+        // Yes/no before the dressing room.
+        STATE_MESETA_PROMPT = 9,
+        // Yes/no before recreating the character.
+        STATE_REPLACE_PROMPT = 10,
+        // B pressed: back to the previous scene after a few frames.
+        STATE_BACK = 11,
+        // Carries out menu_choice after a few frames.
+        STATE_LEAVE = 12,
+        STATE_COUNT = 13,
+    };
+
     static const char *class_name;
     static s32 selection_index;
     explicit TAdSinglePlyChrSelectGC(TObject *parent);
@@ -58,8 +100,8 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static s32 can_pay_fee();
     virtual void render();
     s32 state_timer;               // 0x1C  frames spent in the current state
-    s32 state;                     // 0x20  index into the run_task handler table
-    s32 prev_state;                // 0x24
+    state_id state;                // 0x20  index into the run_task handler table
+    state_id prev_state;           // 0x24
     TAdChrSelASlotGC *slot_window; // 0x28
     TAdSelectCurGC *cursor;        // 0x2C
     TAdChrSelPlayerGC *player;     // 0x30
@@ -95,7 +137,7 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static int get_selection();
     static void set_global_flags(s32 flags);
     static CharacterFile *get_instance();
-    static void set_player_index(int a0);
+    static void set_card_load_sequence_state(card_load_sequence_state_id state);
     static void set_save_slot(int a0);
     static void clear_flags(s32 flags);
     static s32 check_flag(s32 flags);
@@ -122,16 +164,16 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static int get_flag_count();
     static int get_selected_count();
     static int get_data();
-    TWindowMenu *chr_menu;                        // 0x38  play / meseta / delete / back menu of an occupied slot
-    TWindowBase *card_check_message;              // 0x3C  shown while the card is polled for the guild card file
-    TWindowBase *card_load_message;               // 0x40  shown while the guild card file is read
+    TWindowMenu *chr_menu;           // 0x38  Confirm / Dressing Room / Cancel / Recreate menu of an occupied slot
+    TWindowBase *card_check_message; // 0x3C  shown while the card is polled for the guild card file
+    TWindowBase *card_load_message;  // 0x40  shown while the guild card file is read
     TWindowMessageYesNo *create_character_prompt; // 0x44  empty slot: create a character?
     TWindowMessageYesNo *yes_no_prompt;           // 0x48  transferred character confirmation
-    TWindowMessageYesNo *meseta_prompt;           // 0x4C  menu entry 1, costs 10000 meseta
-    TWindowMessageYesNo *replace_prompt;          // 0x50  menu entry 3
+    TWindowMessageYesNo *meseta_prompt;           // 0x4C  MENU_CHOICE_DRESSING_ROOM, costs 10000 meseta
+    TWindowMessageYesNo *replace_prompt;          // 0x50  MENU_CHOICE_RECREATE
     TAdFadeGC *fade_task;                         // 0x54
     s32 last_cursor_index;                        // 0x58
-    s32 menu_choice;                              // 0x5C  chr_menu entry that decides where the scene goes next
+    s32 menu_choice;                              // 0x5C  menu_choice_id
     static void reset_quest_id();
     static void set_quest_download_server(int quest_download_server);
     static TPlyCharData *get_char_index(unsigned int index);
@@ -229,7 +271,7 @@ extern CharacterSaveRecord *active_character_save_record;
 extern GuildCardSaveData *guild_card_save_payload;
 extern SystemSaveData *system_save_payload;
 extern SystemSaveData *secondary_card_system_save_payload;
-extern s32 card_load_sequence_state;
+extern card_load_sequence_state_id card_load_sequence_state;
 extern s32 character_save_card_slot;
 extern s32 card_load_channel;
 extern s32 character_save_file_block_count;
@@ -242,8 +284,8 @@ extern u8 *system_save_file_buffer;
 extern s32 chr_select_scene_state;
 
 // Checks the character file loaded from card slot A / B against the system file's card serial.
-s32 check_slot_a_card_save(void);
-s32 check_slot_b_card_save(void);
+card_save_check check_slot_a_card_save(void);
+card_save_check check_slot_b_card_save(void);
 extern s32 chr_select_game_mode;
 extern s32 chr_select_save_slot;
 

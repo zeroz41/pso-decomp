@@ -114,8 +114,9 @@ void TChCrLoadReq::run_task() {
         queue_destruction();
         return;
     }
-    static void (TChCrLoadReq::*tbl[3])() = { &TChCrLoadReq::update_load_progress, &TChCrLoadReq::try_advance_state,
-                                              &TChCrLoadReq::close_and_destroy };
+    static void (TChCrLoadReq::*tbl[STATE_COUNT])() = { &TChCrLoadReq::update_load_progress,
+                                                        &TChCrLoadReq::try_advance_state,
+                                                        &TChCrLoadReq::close_and_destroy };
     (this->*tbl[state])();
 }
 

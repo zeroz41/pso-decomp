@@ -9,9 +9,16 @@ class TAdChrSelPlayerGC;
 class TAdGuideTxtGC;
 
 struct TAdMultiConfirmGC : public TObject {
+    enum state_id {
+        STATE_START = 0,
+        STATE_REQUEST_PLAYER_MODELS = 1,
+        STATE_WAIT_PLAYER_MODELS = 2, // until every player's model is shown; then spins them
+        STATE_WAIT_CONFIRM = 3,       // cancel reopens the character select, all OK opens the game set-up
+    };
+
     TAdMultiConfirmGC(TObject *parent);
     virtual ~TAdMultiConfirmGC();
-    u32 state;
+    state_id state;
     u32 count;  // players taking part
     s32 ids[4]; // multiplayer slot of each of them
     TAdChrSelPlayerGC *players[4];

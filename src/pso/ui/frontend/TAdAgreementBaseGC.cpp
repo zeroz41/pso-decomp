@@ -41,8 +41,8 @@ void TAdAgreementBaseGC::on_closing() {}
 TAdAgreementBaseGC::TAdAgreementBaseGC(TObject *parent) : TObject(parent) {
     m_name = TAdAgreementBaseGC_class_name;
     frames = 0;
-    state = 0;
-    next_state = 0;
+    state = STATE_OPEN;
+    next_state = STATE_OPEN;
     m_34 = 0;
     callback_window = NULL;
     cursor = NULL;
@@ -70,29 +70,29 @@ void TAdAgreementBaseGC::update_state() {
     s32 count;
     prev_state = state;
     switch (state) {
-    case 0:
+    case STATE_OPEN:
         callback_window = create_agreement_callback();
-        state = 1;
+        state = STATE_SELECT;
         break;
-    case 1:
+    case STATE_SELECT:
         if (cursor->confirmation_result() == 1) {
             switch (cursor->selection_index()) {
             case 0:
-                state = 2;
-                next_state = 3;
+                state = STATE_CLOSING;
+                next_state = STATE_AGREE;
                 break;
             case 1:
-                state = 2;
-                next_state = 4;
+                state = STATE_CLOSING;
+                next_state = STATE_DECLINE;
                 break;
             }
         } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
                    test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
-            state = 2;
-            next_state = 5;
+            state = STATE_CLOSING;
+            next_state = STATE_CANCEL;
         }
         break;
-    case 2:
+    case STATE_CLOSING:
         if (callback_window != NULL) {
             callback_window->close();
             callback_window = NULL;
@@ -104,13 +104,13 @@ void TAdAgreementBaseGC::update_state() {
             state = next_state;
         }
         break;
-    case 3:
+    case STATE_AGREE:
         on_agree();
         break;
-    case 4:
+    case STATE_DECLINE:
         on_decline();
         break;
-    case 5:
+    case STATE_CANCEL:
         on_cancel();
         break;
     }
@@ -125,7 +125,7 @@ TWindowCallBack *TAdAgreementBaseGC::create_agreement_callback() {
 }
 
 void TAdAgreementBaseGC::on_cancel() {
-    state = 4;
+    state = STATE_DECLINE;
 }
 
 #pragma push

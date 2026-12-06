@@ -15,15 +15,23 @@ struct StatusPortraitQuad {
 };
 
 struct TAdPlyStatusGC : public TObject {
+    // run_task's handlers.
+    enum state_id {
+        STATE_CLOSED = 0, // close_window: no character loaded; no window, no guide button
+        STATE_SHOWN = 1,  // update_shown: the status window is open; X hides it
+        STATE_HIDDEN = 2, // update_hidden: the window is closed; X shows it
+        STATE_COUNT = 3,
+    };
+
     static const char *class_name;
     static s32 is_shown;
-    static s32 window_offset_index;
+    static s32 window_offset_index; // a TAdChrSelPlayerGC_layout_mode; only the first three have a window
     TAdPlyStatusGC(TObject *parent, s32 offset_index);
     virtual ~TAdPlyStatusGC();
     virtual void render();
     virtual void run_task();
-    s32 state; // indexes run_task's close/shown/hidden handler table
-    s32 prev_state;
+    state_id state; // indexes run_task's handler table
+    state_id prev_state;
     GuideButtonSpec buttons[2];
     TWindowBase *window;
     // Shows preview's character in the status window once it has loaded.

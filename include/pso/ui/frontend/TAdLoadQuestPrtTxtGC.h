@@ -9,6 +9,14 @@
 class TParticleCtrl;
 
 struct TAdLoadQuestPrtTxtGC : public TObject {
+    // slot: the particle layout.
+    enum slot_id {
+        TEXT_LEFT_COLUMN = 0,         // 22 down the left edge; they sweep to the right in turn
+        TEXT_TOP_AND_BOTTOM_ROWS = 1, // a row at the top left and one at the bottom right
+        TEXT_RIGHT_GRID = 2,          // 4 x 8 at the right
+        TEXT_COUNT = 3,
+    };
+
     static const char *name;
     TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot);
     virtual ~TAdLoadQuestPrtTxtGC();
@@ -26,6 +34,6 @@ LAYOUT_ASSERT(TAdLoadQuestPrtTxtGC_size, sizeof(TAdLoadQuestPrtTxtGC) == 0x228);
 LAYOUT_ASSERT(TAdLoadQuestPrtTxtGCSlotOffset, offsetof(TAdLoadQuestPrtTxtGC, slot) == 0x220);
 LAYOUT_ASSERT(TAdLoadQuestPrtTxtGCTimerOffset, offsetof(TAdLoadQuestPrtTxtGC, timer) == 0x224);
 
-extern "C" TAdLoadQuestPrtTxtGC *quest_load_prt_txt_by_slot[3];
+extern "C" TAdLoadQuestPrtTxtGC *quest_load_prt_txt_by_slot[TAdLoadQuestPrtTxtGC::TEXT_COUNT];
 
 #endif

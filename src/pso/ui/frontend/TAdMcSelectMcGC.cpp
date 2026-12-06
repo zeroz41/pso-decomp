@@ -37,7 +37,7 @@ TAdMcSelectMcGC::TAdMcSelectMcGC(TObject *parent, s32 slot) : TObject(parent) {
     s32 i;
     m_name = TAdMcSelectMcGC::class_name;
     pad_130 = 0;
-    fade_step = 0;
+    fade_step = STEP_WAIT_CARD;
     pad_128 = 0;
     this->slot = slot;
     alpha = 0xFF;
@@ -70,29 +70,29 @@ void TAdMcSelectMcGC::run_task() {
         alpha >>= 1;
     }
     slot_cursor = TAdMcSelectCursorGC::get_cursor_type(slot);
-    if (slot_cursor != NULL && slot_cursor->get_check_step() == 0) {
-        fade_step = 0;
+    if (slot_cursor != NULL && slot_cursor->get_check_step() == TAdMcCheckGC::CHECK_STEP_NO_CARD) {
+        fade_step = STEP_WAIT_CARD;
     }
     switch (fade_step) {
-    case 0:
-        if (slot_cursor != NULL && slot_cursor->get_check_step() > 0) {
-            fade_step = 1;
+    case STEP_WAIT_CARD:
+        if (slot_cursor != NULL && slot_cursor->get_check_step() > TAdMcCheckGC::CHECK_STEP_NO_CARD) {
+            fade_step = STEP_WAIT_PAST_DAMAGED;
         }
         alpha = 0;
         break;
-    case 1:
-        if (slot_cursor != NULL && slot_cursor->get_check_step() > 3) {
-            fade_step = 2;
+    case STEP_WAIT_PAST_DAMAGED:
+        if (slot_cursor != NULL && slot_cursor->get_check_step() > TAdMcCheckGC::CHECK_STEP_DAMAGED) {
+            fade_step = STEP_WAIT_PAST_CORRUPT;
         }
         alpha = 0;
         break;
-    case 2:
-        if (slot_cursor != NULL && slot_cursor->get_check_step() > 4) {
-            fade_step = 3;
+    case STEP_WAIT_PAST_CORRUPT:
+        if (slot_cursor != NULL && slot_cursor->get_check_step() > TAdMcCheckGC::CHECK_STEP_CORRUPT) {
+            fade_step = STEP_SHOWN;
         }
         alpha = 0;
         break;
-    case 3:
+    case STEP_SHOWN:
         alpha = 0xFF;
         break;
     }

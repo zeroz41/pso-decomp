@@ -6,6 +6,14 @@
 
 class TAdLoadQuestCellGC : public TObject {
 public:
+    // m_state: the slot in ad_load_quest_cell_table, which is also what the cell draws.
+    enum slot_id {
+        SLOT_SCANLINES = 0,      // draw_quest_load_scanlines
+        SLOT_LETTERBOX_BARS = 1, // draw_quest_load_letterbox_bars
+        SLOT_PANEL_OVERLAYS = 2, // draw_quest_load_panel_overlays
+        SLOT_COUNT = 3,
+    };
+
     TAdLoadQuestCellGC(TObject *parent, s32 state);
     virtual ~TAdLoadQuestCellGC();
     virtual void run_task();
@@ -21,6 +29,6 @@ LAYOUT_ASSERT(TAdLoadQuestCellGCFrameOffset, offsetof(TAdLoadQuestCellGC, m_fram
 LAYOUT_ASSERT(TAdLoadQuestCellGCSize, sizeof(TAdLoadQuestCellGC) == 0x24);
 LAYOUT_ASSERT(TAdLoadQuestCellGCStateOffset, offsetof(TAdLoadQuestCellGC, m_state) == 0x1C);
 
-extern "C" TAdLoadQuestCellGC *ad_load_quest_cell_table[3];
+extern "C" TAdLoadQuestCellGC *ad_load_quest_cell_table[TAdLoadQuestCellGC::SLOT_COUNT];
 
 #endif

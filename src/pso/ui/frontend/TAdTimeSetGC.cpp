@@ -119,7 +119,7 @@ static f32 time_set_calendar_pos[2] = {
     FUSED_ADD_MUL(time_set_message_pos[0], 0.5f, time_set_message_size[0]),
     (time_set_message_pos[1] + time_set_message_size[1]) - 85.0f,
 };
-static TAdTimeSetGCState time_set_state_table[25] = {
+static TAdTimeSetGCState time_set_state_table[TAdTimeSetGC::STATE_COUNT] = {
     { &TAdTimeSetGC::rebuild_and_maybe_close, &TAdTimeSetGC::report_card_status },
     { &TAdTimeSetGC::enter_state_1, &TAdTimeSetGC::ensure_system_file_loaded },
     { &TAdTimeSetGC::enter_state_2, &TAdTimeSetGC::run_state_2 },
@@ -174,8 +174,8 @@ TAdTimeSetGC::~TAdTimeSetGC() {
 
 void TAdTimeSetGC::run_task() {
     load_status = poll_load_status();
-    if (load_status & 1) {
-        change_state(0);
+    if (load_status & TIME_SET_LOAD_STATUS_NO_CARD) {
+        change_state(STATE_CHECK_CARD);
     }
     TAdTimeSetGCState *entry = &time_set_state_table[state_index];
     void (TAdTimeSetGC::*run)() = entry->run;
@@ -191,8 +191,8 @@ void TAdTimeSetGC::run_task() {
 void TAdTimeSetGC::rebuild_and_maybe_close() {
     create_backgrounds();
     close_windows();
-    if (load_status & 1) {
-        close_and_next(0, -1, -1, -1);
+    if (load_status & TIME_SET_LOAD_STATUS_NO_CARD) {
+        close_and_next(TEXT_SYSTEM_CARD_CHECK_INSERT_CARD, -1, -1, -1);
     }
 }
 
@@ -200,91 +200,92 @@ void TAdTimeSetGC::report_card_status() {
     s32 flags;
 
     flags = load_status;
-    if (flags & 2) {
+    if (flags & TIME_SET_LOAD_STATUS_CARD_BUSY) {
         return;
     }
-    if (flags & 1) {
+    if (flags & TIME_SET_LOAD_STATUS_NO_CARD) {
         if (message_window == NULL) {
             close_and_next(TEXT_SYSTEM_CARD_CHECK_INSERT_CARD, -1, -1, -1);
         }
         return;
     }
-    if (flags & 4) {
-        change_state(17);
+    if (flags & TIME_SET_LOAD_STATUS_UNSUPPORTED_DEVICE) {
+        change_state(STATE_UNSUPPORTED_DEVICE);
         return;
     }
-    if (flags & 8) {
-        change_state(18);
+    if (flags & TIME_SET_LOAD_STATUS_CARD_DAMAGED) {
+        change_state(STATE_CARD_DAMAGED);
         return;
     }
-    if (flags & 0x10) {
-        change_state(19);
+    if (flags & TIME_SET_LOAD_STATUS_CARD_INCOMPATIBLE) {
+        change_state(STATE_CARD_INCOMPATIBLE);
         return;
     }
-    if (flags & 0x20) {
-        change_state(20);
+    if (flags & TIME_SET_LOAD_STATUS_CARD_ERROR) {
+        change_state(STATE_CARD_UNUSABLE);
         return;
     }
-    if (flags & 0x40) {
+    if (flags & TIME_SET_LOAD_STATUS_CARD_CORRUPT) {
         if (state7_message_closed != 0) {
-            change_state(20);
+            change_state(STATE_CARD_UNUSABLE);
             return;
         }
-        change_state(5);
+        change_state(STATE_FORMAT_PROMPT);
         return;
     }
-    if (flags & 0x380) {
-        change_state(21);
+    if (flags & (TIME_SET_LOAD_STATUS_SYSTEM_FILE_DAMAGED | TIME_SET_LOAD_STATUS_CHARACTER_FILE_DAMAGED |
+                 TIME_SET_LOAD_STATUS_GUILD_CARD_FILE_DAMAGED)) {
+        change_state(STATE_CORRUPT_FILES_PROMPT);
         return;
     }
-    if (system_file_loaded == 0 && !(flags & 0x400)) {
-        change_state(1);
+    if (system_file_loaded == 0 && !(flags & TIME_SET_LOAD_STATUS_NO_SYSTEM_FILE)) {
+        change_state(STATE_LOAD_SYSTEM_FILE);
         return;
     }
     if (load_status == 0) {
-        change_state(3);
+        change_state(STATE_LOAD_GUILD_CARD_FILE);
         return;
     }
-    if (flags & 0x400) {
-        switch (flags & 0x1800) {
-        case 0x800:
-            change_state(10);
+    if (flags & TIME_SET_LOAD_STATUS_NO_SYSTEM_FILE) {
+        switch (flags & (TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE | TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE)) {
+        case TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE:
+            change_state(STATE_DELETE_GUILD_CARD_FILE);
             return;
-        case 0x1800:
+        case TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE | TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE:
             break;
-        case 0x1000:
+        case TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE:
         default:
-            change_state(8);
+            change_state(STATE_DELETE_CHARACTER_FILE);
             return;
         }
     }
     if (check_capacity() == 0) {
-        change_state(23);
+        change_state(STATE_NO_SPACE_PROMPT);
         return;
     }
     flags = load_status;
-    if (flags & 0x400) {
+    if (flags & TIME_SET_LOAD_STATUS_NO_SYSTEM_FILE) {
         if (state12_message_closed != 0) {
-            change_state(20);
+            change_state(STATE_CARD_UNUSABLE);
             return;
         }
-        change_state(16);
+        change_state(STATE_CALENDAR_PROMPT);
         return;
     }
-    if (flags & 0x800) {
+    if (flags & TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE) {
         if (state13_message_closed != 0) {
-            change_state(20);
+            change_state(STATE_CARD_UNUSABLE);
             return;
         }
-        change_state(13);
+        change_state(STATE_CREATE_CHARACTER_FILE);
         return;
     }
-    if (flags & 0x1000) {
+    if (flags & TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE) {
         if (state15_load_ended != 0) {
-            change_state(20);
+            change_state(STATE_CARD_UNUSABLE);
             return;
         }
-        change_state(14);
+        change_state(STATE_CREATE_GUILD_CARD_FILE);
     }
 }
 
@@ -293,22 +294,22 @@ void TAdTimeSetGC::enter_state_1() {
 }
 
 void TAdTimeSetGC::ensure_system_file_loaded() {
-    if (!(load_status & 2)) {
+    if (!(load_status & TIME_SET_LOAD_STATUS_CARD_BUSY)) {
         load_system_file(0);
-        change_state(2);
+        change_state(STATE_WAIT_SYSTEM_FILE_LOAD);
     }
 }
 
 void TAdTimeSetGC::enter_state_2() {}
 
 void TAdTimeSetGC::run_state_2() {
-    if (get_card_load_sequence_state() == 0) {
+    if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
         system_file_loaded = 1;
         if (load_status == 0) {
-            change_state(3);
+            change_state(STATE_LOAD_GUILD_CARD_FILE);
             return;
         }
-        change_state(0);
+        change_state(STATE_CHECK_CARD);
     }
 }
 
@@ -317,18 +318,18 @@ void TAdTimeSetGC::enter_state_3() {
 }
 
 void TAdTimeSetGC::ensure_player_loaded() {
-    if (!(load_status & 2)) {
+    if (!(load_status & TIME_SET_LOAD_STATUS_CARD_BUSY)) {
         load_guild_card_save();
-        change_state(4);
+        change_state(STATE_WAIT_GUILD_CARD_FILE_LOAD);
     }
 }
 
 void TAdTimeSetGC::enter_state_4() {}
 
 void TAdTimeSetGC::reset_on_load_complete() {
-    if (get_card_load_sequence_state() == 0) {
+    if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
         skip_apply_options = 0;
-        change_state(24);
+        change_state(STATE_LEAVE);
     }
 }
 
@@ -345,11 +346,11 @@ void TAdTimeSetGC::handle_confirm_menu() {
     }
     switch (menu_window->get_selected_value()) {
     case 0:
-        change_state(6);
+        change_state(STATE_FORMATTING);
         break;
     case 1:
-        state_index = -1;
-        change_state(5);
+        state_index = STATE_NONE;
+        change_state(STATE_FORMAT_PROMPT);
         break;
     }
 }
@@ -361,10 +362,10 @@ void TAdTimeSetGC::close_and_next_cancel() {
 void TAdTimeSetGC::update_load_state() {
     if (is_load_complete() != 0) {
         if (TAdPlayerLoadGC::check_card_result_code(0) == 0) {
-            change_state(22);
+            change_state(STATE_FORMAT_FAILED);
             return;
         }
-        change_state(7);
+        change_state(STATE_FORMAT_FINISHED);
     }
 }
 
@@ -374,14 +375,14 @@ void TAdTimeSetGC::arm_load_countdown() {
 
 void TAdTimeSetGC::update_load_countdown() {
     if (TAdPlayerLoadGC::check_card_result_code(0) == 0) {
-        change_state(22);
+        change_state(STATE_FORMAT_FAILED);
         return;
     }
     message_frames--;
     if (message_frames < 0) {
         message_frames = 0;
     }
-    if (!(load_status & 2)) {
+    if (!(load_status & TIME_SET_LOAD_STATUS_CARD_BUSY)) {
         if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
@@ -389,7 +390,7 @@ void TAdTimeSetGC::update_load_countdown() {
             state7_message_closed = 1;
             close_windows();
             if (timer == 0) {
-                change_state(0);
+                change_state(STATE_CHECK_CARD);
             }
         }
     }
@@ -404,7 +405,7 @@ void TAdTimeSetGC::close_scene() {
 
 void TAdTimeSetGC::run_state_8() {
     if ((s32)TAdPlayerLoadGC::delete_memcard_file(0, pso_character_card_filename.filename) == 0) {
-        change_state(9);
+        change_state(STATE_CHARACTER_FILE_DELETED);
     }
 }
 
@@ -417,14 +418,14 @@ void TAdTimeSetGC::update_timer() {
     if (message_frames < 0) {
         message_frames = 0;
     }
-    if (!(load_status & 2)) {
+    if (!(load_status & TIME_SET_LOAD_STATUS_CARD_BUSY)) {
         if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
             close_windows();
             if (timer == 0) {
-                change_state(0);
+                change_state(STATE_CHECK_CARD);
             }
         }
     }
@@ -439,7 +440,7 @@ void TAdTimeSetGC::enter_state_10() {
 
 void TAdTimeSetGC::advance_when_load_done() {
     if ((s32)TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename.filename) == 0) {
-        change_state(11);
+        change_state(STATE_GUILD_CARD_FILE_DELETED);
     }
 }
 
@@ -452,14 +453,14 @@ void TAdTimeSetGC::update_char_timer() {
     if (message_frames < 0) {
         message_frames = 0;
     }
-    if (!(load_status & 2)) {
+    if (!(load_status & TIME_SET_LOAD_STATUS_CARD_BUSY)) {
         if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
         if (message_frames == 0) {
             close_windows();
             if (timer == 0) {
-                change_state(0);
+                change_state(STATE_CHECK_CARD);
             }
         }
     }
@@ -468,11 +469,11 @@ void TAdTimeSetGC::update_char_timer() {
 void TAdTimeSetGC::init_screen() {
     TAdSinglePlyChrSelectGC::reset_save_header();
     if (TAdSinglePlyChrSelectGC::try_confirm_selection() == 0) {
-        change_state(0);
+        change_state(STATE_CHECK_CARD);
         return;
     }
     start_system_file_write((s8)TAdSinglePlyChrSelectGC::get_chr_select_state());
-    TAdSinglePlyChrSelectGC::set_player_index(0xF);
+    TAdSinglePlyChrSelectGC::set_card_load_sequence_state(CARD_LOAD_SEQUENCE_WAIT_SYSTEM_FILE_WRITE);
     create_backgrounds();
     close_and_next(TEXT_SYSTEM_CARD_CHECK_CREATING_SYSTEM_FILE, -1, -1, -1);
     message_frames = 30;
@@ -483,7 +484,7 @@ void TAdTimeSetGC::run_state_12() {
     if (message_frames < 0) {
         message_frames = 0;
     }
-    if (!(load_status & 2) && get_card_load_sequence_state() == 0) {
+    if (!(load_status & TIME_SET_LOAD_STATUS_CARD_BUSY) && get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
         if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
@@ -491,7 +492,7 @@ void TAdTimeSetGC::run_state_12() {
             close_windows();
             if (timer == 0) {
                 state12_message_closed = 1;
-                change_state(0);
+                change_state(STATE_CHECK_CARD);
             }
         }
     }
@@ -509,7 +510,7 @@ void TAdTimeSetGC::update_close_timer() {
     if (message_frames < 0) {
         message_frames = 0;
     }
-    if (!(load_status & 2) && get_card_load_sequence_state() == 0) {
+    if (!(load_status & TIME_SET_LOAD_STATUS_CARD_BUSY) && get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
         if (message_frames < 15 && is_decide_pressed()) {
             message_frames = 0;
         }
@@ -517,7 +518,7 @@ void TAdTimeSetGC::update_close_timer() {
             close_windows();
             if (timer == 0) {
                 state13_message_closed = 1;
-                change_state(0);
+                change_state(STATE_CHECK_CARD);
             }
         }
     }
@@ -526,7 +527,7 @@ void TAdTimeSetGC::update_close_timer() {
 void TAdTimeSetGC::enter_state_14() {
     init_timestamped_data();
     if (TAdSinglePlyChrSelectGC::check_ready() == 0) {
-        change_state(0);
+        change_state(STATE_CHECK_CARD);
         return;
     }
     create_backgrounds();
@@ -535,17 +536,17 @@ void TAdTimeSetGC::enter_state_14() {
 
 void TAdTimeSetGC::try_setup() {
     if (TAdSinglePlyChrSelectGC::setup((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) == 0) {
-        TAdSinglePlyChrSelectGC::set_player_index(0xC);
-        change_state(15);
+        TAdSinglePlyChrSelectGC::set_card_load_sequence_state(CARD_LOAD_SEQUENCE_WAIT_GUILD_CARD_WRITE);
+        change_state(STATE_WAIT_GUILD_CARD_FILE_WRITE);
     }
 }
 
 void TAdTimeSetGC::update_close_on_load() {
-    if (!(load_status & 2) && get_card_load_sequence_state() == 0) {
+    if (!(load_status & TIME_SET_LOAD_STATUS_CARD_BUSY) && get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
         close_windows();
         if (timer == 0) {
             state15_load_ended = 1;
-            change_state(0);
+            change_state(STATE_CHECK_CARD);
         }
     }
 }
@@ -566,10 +567,10 @@ void TAdTimeSetGC::run_state_16() {
     switch (menu_window->get_selected_value()) {
     case 0:
         skip_apply_options = 1;
-        change_state(24);
+        change_state(STATE_LEAVE);
         return;
     case 1:
-        change_state(12);
+        change_state(STATE_CREATE_SYSTEM_FILE);
         break;
     }
 }
@@ -588,7 +589,7 @@ void TAdTimeSetGC::run_states_17_18() {
     menu_window->get_selected_value();
     TAdPlayerLoadGC::poll_card_load(0);
     reset_check_state();
-    change_state(0);
+    change_state(STATE_CHECK_CARD);
 }
 
 void TAdTimeSetGC::enter_state_18() {
@@ -619,23 +620,23 @@ void TAdTimeSetGC::run_states_19_21() {
     }
     switch (menu_window->get_selected_value()) {
     case 0:
-        if (load_status & 0x80) {
+        if (load_status & TIME_SET_LOAD_STATUS_SYSTEM_FILE_DAMAGED) {
             TAdSinglePlyChrSelectGC::try_load_system_file();
         }
-        if (load_status & 0x100) {
+        if (load_status & TIME_SET_LOAD_STATUS_CHARACTER_FILE_DAMAGED) {
             delete_character_save_file();
         }
-        if (load_status & 0x200) {
+        if (load_status & TIME_SET_LOAD_STATUS_GUILD_CARD_FILE_DAMAGED) {
             delete_guild_card_save_file();
         }
         TAdPlayerLoadGC::poll_card_load(0);
         reset_check_state();
-        change_state(0);
+        change_state(STATE_CHECK_CARD);
         break;
     case 1:
         TAdPlayerLoadGC::poll_card_load(0);
         reset_check_state();
-        change_state(0);
+        change_state(STATE_CHECK_CARD);
         break;
     }
 }
@@ -643,16 +644,19 @@ void TAdTimeSetGC::run_states_19_21() {
 void TAdTimeSetGC::build_selection_summary() {
     create_backgrounds();
     text[0] = 0;
-    if (load_status & 0x80) {
-        strcat(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 29));
+    if (load_status & TIME_SET_LOAD_STATUS_SYSTEM_FILE_DAMAGED) {
+        strcat(text,
+               get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_SYSTEM_FILE_CORRUPT));
         strcat(text, "\n");
     }
-    if (load_status & 0x100) {
-        strcat(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 30));
+    if (load_status & TIME_SET_LOAD_STATUS_CHARACTER_FILE_DAMAGED) {
+        strcat(text,
+               get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_CHARACTER_FILE_CORRUPT));
         strcat(text, "\n");
     }
-    if (load_status & 0x200) {
-        strcat(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 31));
+    if (load_status & TIME_SET_LOAD_STATUS_GUILD_CARD_FILE_DAMAGED) {
+        strcat(text,
+               get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_GUILD_CARD_FILE_CORRUPT));
         strcat(text, "\n");
     }
     close_and_dispatch(text, 1, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_YES),
@@ -673,16 +677,19 @@ void TAdTimeSetGC::show_confirm_dialog() {
 
     files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_REQUIRES_ALL_FILES);
     flags = load_status;
-    if (!(flags & 0x400)) {
-        switch (flags & 0x1800) {
-        case 0x1800:
-            files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 25);
+    if (!(flags & TIME_SET_LOAD_STATUS_NO_SYSTEM_FILE)) {
+        switch (flags & (TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE | TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE)) {
+        case TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE | TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE:
+            files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK,
+                                             TEXT_SYSTEM_CARD_CHECK_REQUIRES_CHARACTER_AND_GUILD_CARD_FILES);
             break;
-        case 0x800:
-            files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 26);
+        case TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE:
+            files =
+                get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_REQUIRES_CHARACTER_FILE);
             break;
-        case 0x1000:
-            files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 27);
+        case TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE:
+            files =
+                get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_REQUIRES_GUILD_CARD_FILE);
             break;
         }
     }
@@ -702,11 +709,11 @@ void TAdTimeSetGC::run_state_23() {
     switch (menu_window->get_selected_value()) {
     case 0:
         skip_apply_options = 1;
-        change_state(24);
+        change_state(STATE_LEAVE);
         break;
     case 1:
         reset_check_state();
-        change_state(0);
+        change_state(STATE_CHECK_CARD);
         break;
     }
 }
@@ -751,15 +758,15 @@ void TAdTimeSetGC::init() {
     timer = 0;
     busy_count = 0;
     load_status = poll_load_status();
-    state_index = -1;
+    state_index = STATE_NONE;
     if (load_status == 0) {
-        change_state(1);
+        change_state(STATE_LOAD_SYSTEM_FILE);
         return;
     }
-    change_state(0);
+    change_state(STATE_CHECK_CARD);
 }
 
-void TAdTimeSetGC::change_state(s32 new_state) {
+void TAdTimeSetGC::change_state(state_id new_state) {
     if (state_index != new_state) {
         state_index = new_state;
         TAdTimeSetGCState *entry = &time_set_state_table[state_index];
@@ -773,13 +780,13 @@ void TAdTimeSetGC::change_state(s32 new_state) {
 s32 TAdTimeSetGC::count_flags() {
     s32 count = 0;
 
-    if (load_status & 0x400) {
+    if (load_status & TIME_SET_LOAD_STATUS_NO_SYSTEM_FILE) {
         count = 1;
     }
-    if (load_status & 0x800) {
+    if (load_status & TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE) {
         count++;
     }
-    if (load_status & 0x1000) {
+    if (load_status & TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE) {
         count++;
     }
     return count;
@@ -788,13 +795,13 @@ s32 TAdTimeSetGC::count_flags() {
 s32 TAdTimeSetGC::count_selected_flags() {
     s32 count = 0;
 
-    if (load_status & 0x400) {
+    if (load_status & TIME_SET_LOAD_STATUS_NO_SYSTEM_FILE) {
         count = TAdSinglePlyChrSelectGC::get_selected_count();
     }
-    if (load_status & 0x800) {
+    if (load_status & TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE) {
         count += TAdSinglePlyChrSelectGC::get_flag_count();
     }
-    if (load_status & 0x1000) {
+    if (load_status & TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE) {
         count += get_guild_card_file_block_count();
     }
     return count;
@@ -913,7 +920,7 @@ void TAdTimeSetGC::apply_settings() {
     SystemSaveData *state = TAdSinglePlyChrSelectGC::get_global_state();
 
     if (state == NULL) {
-        change_state(1);
+        change_state(STATE_LOAD_SYSTEM_FILE);
         return;
     }
     TLanguage::set_language(state->language);
@@ -937,8 +944,7 @@ s32 TAdTimeSetGC::is_decide_pressed() {
     return 0;
 }
 
-// Result bits: 1 no card, 2 card busy, 4/8/0x10/0x20 card errors, 0x40 card check failed, 0x80/0x100/0x200 system /
-// character / Guild Card file damaged, 0x400/0x800/0x1000 system / character / Guild Card file not on the card yet.
+// Returns time_set_load_status bits.
 s32 TAdTimeSetGC::poll_load_status() {
     s32 damaged;
     s32 failed;
@@ -946,37 +952,37 @@ s32 TAdTimeSetGC::poll_load_status() {
 
     if (poll_memcard_result(0) != 0) {
         busy_count++;
-        return 2;
+        return TIME_SET_LOAD_STATUS_CARD_BUSY;
     }
     busy_count = 0;
     if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
         reset_check_state();
-        return 1;
+        return TIME_SET_LOAD_STATUS_NO_CARD;
     }
     if (TAdPlayerLoadGC::probe_and_check_card(0) == 0) {
         switch (TAdPlayerLoadGC::get_load_result(0)) {
-        case -125:
-            return 4;
-        case -127:
-            return 8;
-        case -223:
-            return 16;
+        case MEMCARD_RESULT_UNSUPPORTED_DEVICE:
+            return TIME_SET_LOAD_STATUS_UNSUPPORTED_DEVICE;
+        case MEMCARD_RESULT_DAMAGED:
+            return TIME_SET_LOAD_STATUS_CARD_DAMAGED;
+        case MEMCARD_RESULT_INCOMPATIBLE:
+            return TIME_SET_LOAD_STATUS_CARD_INCOMPATIBLE;
         default:
-            return 32;
+            return TIME_SET_LOAD_STATUS_CARD_ERROR;
         }
     } else {
-        if (TAdPlayerLoadGC::check_memcard_status(0) != 0) {
-            return 64;
+        if (TAdPlayerLoadGC::check_memcard_status(0) != MEMCARD_RESULT_OK) {
+            return TIME_SET_LOAD_STATUS_CARD_CORRUPT;
         }
         if (is_system_card_file_missing() != 0) {
-            return 128;
+            return TIME_SET_LOAD_STATUS_SYSTEM_FILE_DAMAGED;
         }
         damaged = 0;
         if (is_card_file_missing_b() != 0) {
-            damaged |= 0x100;
+            damaged |= TIME_SET_LOAD_STATUS_CHARACTER_FILE_DAMAGED;
         }
         if (is_card_file_missing_a() != 0) {
-            damaged |= 0x200;
+            damaged |= TIME_SET_LOAD_STATUS_GUILD_CARD_FILE_DAMAGED;
         }
         if (damaged != 0) {
             return damaged;
@@ -988,7 +994,7 @@ s32 TAdTimeSetGC::poll_load_status() {
             }
         }
         if (system_file_check == 1) {
-            return 128;
+            return TIME_SET_LOAD_STATUS_SYSTEM_FILE_DAMAGED;
         }
         if (is_system_card_file_absent() != 0) {
             if (character_file_check == -1) {
@@ -1005,10 +1011,10 @@ s32 TAdTimeSetGC::poll_load_status() {
             }
             failed = 0;
             if (character_file_check == 1) {
-                failed |= 0x100;
+                failed |= TIME_SET_LOAD_STATUS_CHARACTER_FILE_DAMAGED;
             }
             if (guild_card_file_check == 1) {
-                failed |= 0x200;
+                failed |= TIME_SET_LOAD_STATUS_GUILD_CARD_FILE_DAMAGED;
             }
             if (failed != 0) {
                 return failed;
@@ -1016,13 +1022,13 @@ s32 TAdTimeSetGC::poll_load_status() {
         }
         absent = 0;
         if (is_system_card_file_absent() == 0) {
-            absent |= 0x400;
+            absent |= TIME_SET_LOAD_STATUS_NO_SYSTEM_FILE;
         }
         if (is_card_file_absent_b() == 0) {
-            absent |= 0x800;
+            absent |= TIME_SET_LOAD_STATUS_NO_CHARACTER_FILE;
         }
         if (is_card_file_absent_a() == 0) {
-            absent |= 0x1000;
+            absent |= TIME_SET_LOAD_STATUS_NO_GUILD_CARD_FILE;
         }
         return absent;
     }

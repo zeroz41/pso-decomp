@@ -12,6 +12,15 @@ struct SelectCursorQuad {
 
 class TAdSelectCurGC : public TObject {
 public:
+    // The pending_command values, carried out (and cleared) at the end of run_task.
+    enum command_id {
+        COMMAND_NONE = 0,
+        COMMAND_CLEAR_CONFIRMATION = 1,
+        COMMAND_CONFIRM = 2,
+        COMMAND_UNLOCK_NAVIGATION = 3,
+        COMMAND_LOCK_NAVIGATION = 4,
+    };
+
     static const char *name;
     TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size);
     virtual ~TAdSelectCurGC();
@@ -31,7 +40,7 @@ public:
     void draw_quads();
     void update_texture_rectangles(s32 frame);
     void set_draw_depth(f32 depth);
-    void set_selection_state(s32 v); // stores pending_command; callers pass 1
+    void set_selection_state(command_id v); // stores pending_command
 
     NJS_POINT2 entry_positions[16];
     NJS_POINT2 cursor_size;
@@ -45,7 +54,7 @@ public:
     SelectCursorQuad quads[48];
     s32 entry_alpha[16];
     s32 frame;
-    s32 pending_command;
+    command_id pending_command;
     f32 draw_depth;
 };
 

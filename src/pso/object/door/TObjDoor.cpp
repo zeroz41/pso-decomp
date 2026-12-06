@@ -121,7 +121,7 @@ TObjDoor::~TObjDoor() {
 }
 
 void TObjDoor::run_task() {
-    static void (TObjDoor::*update_fns[6])() = {
+    static void (TObjDoor::*update_fns[STATE_STATE_COUNT])() = {
         &TObjDoor::update_locked_pulse, &TObjDoor::update_anim,         &TObjDoor::draw_closed_glow,
         &TObjDoor::update_closing,      &TObjDoor::update_opening_glow, &TObjDoor::update_open,
     };
@@ -214,7 +214,7 @@ void TObjDoor::update_state() {
 }
 
 void TObjDoor::render() {
-    static void (TObjDoor::*draw_fns[6])() = {
+    static void (TObjDoor::*draw_fns[STATE_STATE_COUNT])() = {
         &TObjDoor::draw_locked,  &TObjDoor::update_timer, &TObjDoor::draw_closed,
         &TObjDoor::draw_closing, &TObjDoor::draw_opening, &TObjDoor::draw_model,
     };

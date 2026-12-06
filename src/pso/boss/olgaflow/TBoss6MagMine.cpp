@@ -158,7 +158,7 @@ void TBoss6MagMine::run_task() {
         return;
     }
     VecCopy(&prev_position, &position);
-    static void (TBoss6MagMine::*const handlers[5])() = {
+    static void (TBoss6MagMine::*const handlers[STATE_COUNT])() = {
         &TBoss6MagMine::state_0, &TBoss6MagMine::state_1, &TBoss6MagMine::state_2,
         &TBoss6MagMine::state_3, &TBoss6MagMine::state_4,
     };
