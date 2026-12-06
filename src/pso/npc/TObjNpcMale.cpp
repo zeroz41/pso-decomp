@@ -26,9 +26,9 @@ void TObjNpcMale::free_resources() {
 }
 
 void TObjNpcMale::request_action(s32 action) {
-    if (action != 1) {
-        this->requested_action = 0;
+    if (action != MOTION_WALK) {
+        this->requested_action = MOTION_STAND;
         return;
     }
-    this->requested_action = 1;
+    this->requested_action = MOTION_WALK;
 }
