@@ -84,58 +84,17 @@ extern const TObjChipParams vs2_wall_debris_desc = {
 };
 
 // One body per wreck model (TOVS2::TOVS2 takes entry `index`), the last one the wall's.
+// clang-format off
 CollisionBody ovs2wall01_collision_parts[7] = {
-    { { 0.0f, 0.0f, 0.0f },
-      20.0f,
-      30.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 0.0f, 0.0f },
-      15.0f,
-      15.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 0.0f, 0.0f },
-      12.0f,
-      12.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 0.0f, 0.0f },
-      12.0f,
-      12.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 0.0f, 0.0f },
-      12.0f,
-      27.0f,
-      COLLISION_SHAPE_BOX,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 0.0f, 0.0f },
-      10.0f,
-      10.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 20.0f, 0.0f },
-      10.0f,
-      20.0f,
-      COLLISION_SHAPE_BOX,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
-          COLLISION_BODY_INTERACT,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 30.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 15.0f, 15.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 12.0f, 12.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 12.0f, 12.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 12.0f, 27.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 10.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 BmlResource *vs2_wall01_bml_resource;
 
@@ -143,7 +102,7 @@ extern "C" void vs2_wall_run_task_stub(void *);
 
 WallHitPacket *WallHitPacket::init() {
     init_collision_subcommand_header(this);
-    update_reason = 0;
+    update_reason = WALL_HIT_DAMAGED;
     remaining_hits = 0;
     header.subcommand = SUBCMD_6x86_HIT_DESTRUCTIBLE_OBJECT;
     header.size = 4;
@@ -321,7 +280,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) 
     init_collision_body_parts(this, &ovs2wall01_collision_parts[6], 1);
     set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
     register_object_by_id();
-    mode = 0;
+    mode = VS2_WALL_INTACT;
     view_range = 800.0f;
     model_radius = 50.0f + model->chunk_model->r;
     initial_hits = set_params[0];
@@ -379,11 +338,11 @@ void TOVS2Wall01::run_task() {
     }
     switch (this->mode) {
     default:
-        this->mode = 0;
-    case 0:
+        this->mode = VS2_WALL_INTACT;
+    case VS2_WALL_INTACT:
         interact_player_neg1();
         return;
-    case 1:
+    case VS2_WALL_BROKEN:
         release();
         return;
     }
@@ -409,9 +368,9 @@ f32 TOVS2Wall01::take_hit(TObjBase *attacker) {
         hits_left--;
         if ((s32)hits_left <= 0) {
             hits_left = 0;
-            save_and_send_state(1);
+            save_and_send_state(WALL_HIT_BROKEN);
         } else {
-            save_and_send_state(0);
+            save_and_send_state(WALL_HIT_DAMAGED);
         }
         spawn_particle_effect(&position, 464);
         spawn_particle_effect(&position, 1);
@@ -458,9 +417,9 @@ void TOVS2Wall01::apply_saved_state(QuestObjectEntry *state, s32 live) {
         this->mode = state->flags;
     }
     mode = this->mode;
-    if (mode != 1) {
+    if (mode != VS2_WALL_BROKEN) {
         if ((mode >= 1) || (mode < 0)) {
-            this->mode = 0;
+            this->mode = VS2_WALL_INTACT;
         }
     } else {
         this->hits_left = 0;
@@ -477,8 +436,8 @@ void TOVS2Wall01::save_and_send_state(u16 update_reason) {
     WallHitPacket pkt;
     s16 v = mode;
     WallSetEntry *entry;
-    if (update_reason == 1) {
-        v = 1;
+    if (update_reason == WALL_HIT_BROKEN) {
+        v = VS2_WALL_BROKEN;
     }
     if (set_entry != NULL && access_object_saved_state(&state, 1) != 0) {
         state.flags = v;
@@ -516,21 +475,21 @@ void handle_6x86_hit_destructible_object(game_command_header *command) {
             return;
         }
         switch (wall_hit_packet->update_reason) {
-        case 0:
+        case WALL_HIT_DAMAGED:
             switch (o->mode) {
-            case 1:
+            case VS2_WALL_BROKEN:
                 break;
             default:
-                o->mode = 0;
-            case 0:
+                o->mode = VS2_WALL_INTACT;
+            case VS2_WALL_INTACT:
                 if (wall_hit_packet->remaining_hits < o->remaining_hits()) {
                     o->set_remaining_hits(wall_hit_packet->remaining_hits);
                 }
                 break;
             }
             break;
-        case 1:
-            o->mode = 1;
+        case WALL_HIT_BROKEN:
+            o->mode = VS2_WALL_BROKEN;
             o->break_wall();
             break;
         }

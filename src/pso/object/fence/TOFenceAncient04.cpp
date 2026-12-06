@@ -35,7 +35,7 @@ void TOFenceAncient04::update_demo() {}
 
 void TOFenceAncient04::close() {
     s32 i;
-    object_state = 0;
+    object_state = FENCE_CLOSED;
     is_open = 0;
     for (i = 0; i < 4; i++) {
         clear_player_status_flag(i, COLLISION_BODY_IGNORE_PLAYER);
@@ -44,7 +44,7 @@ void TOFenceAncient04::close() {
 
 void TOFenceAncient04::open() {
     s32 i;
-    object_state = 1;
+    object_state = FENCE_OPEN;
     is_open = 1;
     for (i = 0; i < 4; i++) {
         set_indexed_flags(i, COLLISION_BODY_IGNORE_PLAYER);

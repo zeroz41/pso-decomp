@@ -59,7 +59,7 @@ TObjLazerFence4::TObjLazerFence4(TObject *parent, ObjectSetData *set_data) : TOb
     s32 i;
     m_name = lazer_fence4_class_name;
     apply_object_set_data(set_data);
-    state = 0;
+    state = LAZER_FENCE_CLOSED;
     animation_frame = 0.0f;
     id = set_params[0];
     i = scale.x;
@@ -90,10 +90,10 @@ extern "C" {
 
 void TObjLazerFence4::run_task() {
     switch (this->state) {
-    case 0:
+    case LAZER_FENCE_CLOSED:
         wait_for_switch();
         return;
-    case 1:
+    case LAZER_FENCE_OPEN:
         reset_if_door_closed();
         return;
     }
@@ -102,10 +102,10 @@ void TObjLazerFence4::run_task() {
 void TObjLazerFence4::render() {
     if (this->update_object_view_visibility(300.0f, 60.0f) != 0) {
         switch (this->state) {
-        case 0:
+        case LAZER_FENCE_CLOSED:
             draw_model();
             return;
-        case 1:
+        case LAZER_FENCE_OPEN:
             draw();
             break;
         }
@@ -118,15 +118,15 @@ void TObjLazerFence4::wait_for_switch() {
         animation_frame = 0.0f;
     }
     if (is_current_floor_switch_set(id) == 1) {
-        clear_player_status_flag(0, 1);
-        state = 1;
+        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        state = LAZER_FENCE_OPEN;
     }
 }
 
 void TObjLazerFence4::reset_if_door_closed() {
     if (!is_current_floor_switch_set(this->id)) {
-        set_indexed_flags(0, 1);
-        this->state = 0;
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        this->state = LAZER_FENCE_CLOSED;
     }
 }
 
