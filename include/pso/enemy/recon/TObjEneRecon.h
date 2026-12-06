@@ -22,6 +22,53 @@ struct ReconParams {
 };
 
 struct TObjEneRecon : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action (DESTROY runs handle_message, which
+    // takes the recon off its box and destroys it).
+    enum mode_id {
+        MODE_LAUNCH = 0,
+        MODE_SEARCH = 1,
+        MODE_ATTACK = 2,
+        MODE_BOMB_ATTACK = 3,
+        MODE_ORBIT = 4,
+        MODE_FADE_OUT = 5,
+        MODE_DAMAGE = 6,
+        MODE_DEATH = 7,
+        MODE_DESTROY = 8,
+    };
+
+    // The steps (state_step) of the modes that run in several steps.
+    enum launch_step_id {
+        LAUNCH_STEP_RISE = 0,      // climbs or sinks to its hover height
+        LAUNCH_STEP_SLOW_DOWN = 1, // loses the launch speed
+        LAUNCH_STEP_DONE = 2,
+    };
+
+    enum attack_step_id {
+        ATTACK_STEP_APPROACH = 0, // flies to a point above the target
+        ATTACK_STEP_HOVER = 1,    // waits strike_delay frames
+        ATTACK_STEP_STRIKE = 2,
+        ATTACK_STEP_DONE = 3,
+    };
+
+    enum bomb_attack_step_id {
+        BOMB_ATTACK_STEP_AIM = 0, // turns to the target
+        BOMB_ATTACK_STEP_DROP = 1,
+        BOMB_ATTACK_STEP_DONE = 2,
+    };
+
+    enum orbit_step_id {
+        ORBIT_STEP_APPROACH = 0, // flies to its point on the circle
+        ORBIT_STEP_EASE_IN = 1,  // circles at half speed
+        ORBIT_STEP_CIRCLE = 2,
+    };
+
+    enum death_step_id {
+        DEATH_STEP_FALL = 0,
+        DEATH_STEP_BOUNCE = 1,
+        DEATH_STEP_BREAK_UP = 2,
+        DEATH_STEP_DONE = 3,
+    };
+
     TObjEneRecon(TObject *parent, TObjEneRecobox *owner, u16 id, s32 index, Vec *pos, Vec *dir);
     virtual ~TObjEneRecon();
     virtual s32 acquire_target(f32);
