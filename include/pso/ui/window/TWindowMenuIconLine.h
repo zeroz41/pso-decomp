@@ -63,12 +63,12 @@ public:
     void add_text_entry(const char *text, s32 id);
     void add_inventory_item(TItem *item, s32 count, s32 id);
     // Fill the list from the player's inventory: the 31 slots of a trade
-    // offer, usable items, armor of one kind and group to equip, mags of one
-    // kind, items to appraise.
+    // offer, usable items, items of one type and group to equip (armor, shields,
+    // units), items of one type to equip (weapons, mags), items to appraise.
     void fill_trade_item_list(TradeItemEntry *entries);
     void build_usable_item_list();
-    void add_armor_equip_candidates(u16 kind, u16 sub);
-    void build_mag_item_candidates(u16 kind);
+    void add_equip_candidates_by_group(u16 item_type, u16 group);
+    void add_equip_candidates_by_type(u16 item_type);
     void populate_judgment_item_list();
     // The short list's pages: battle items, items for the item palette,
     // weapons the player can equip (the equipped one last).
@@ -78,11 +78,11 @@ public:
     void save_cursor_selection();
     void clamp_selection_to_valid_entry();
     // Rebuild the list keeping the cursor: usable items, items to appraise,
-    // armor of one kind to equip.
+    // items of one type and group to equip, items of one type to equip.
     void refresh_usable_item_list();
     void refresh_judgment_item_list();
-    void refresh_armor_equip_list(u16 kind, u16 sub);
-    void refresh_mag_item_list(u16 kind);
+    void refresh_equip_list_by_group(u16 item_type, u16 group);
+    void refresh_equip_list_by_type(u16 item_type);
     void refresh_trade_item_list(TradeItemEntry *entries);
     void refresh_battle_stat_list();
     void refresh_item_shortcut_list();
