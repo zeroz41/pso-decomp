@@ -59,12 +59,12 @@ void TObjPlayer::set_npc_controller(u16 client) {
     npc_control.controller_client_id = client;
 }
 
-void TObjPlayer::set_npc_control_state(s32 state) {
-    npc_control.state = state;
+void TObjPlayer::set_npc_type(s32 npc_type) {
+    npc_control.npc_type = npc_type;
 }
 
-s32 TObjPlayer::get_npc_control_state() {
-    return npc_control.state;
+s32 TObjPlayer::get_npc_type() {
+    return npc_control.npc_type;
 }
 
 void apply_to_battle_player_slot(u16 client, s16 photon_blast) {
@@ -124,7 +124,7 @@ void send_npc_create(s32 controller_id, s32 npc_type) {
     cmd.send();
 }
 
-void send_npc_control_notify_players(s32 controller_id, s32 npc_client_id, s32 npc_type) {
+void send_npc_create_pk(s32 controller_id, s32 npc_client_id, s32 npc_type) {
     TObjPlayer *player;
     G_NPCControl_6x69 cmd;
     s32 i;
@@ -170,7 +170,7 @@ void create_companion(u16 leader, u16 slot, s32 appearance, Vec *pos, s32 headin
     send_6x24_teleport_player(cmd.npc_client_id, pos, heading);
 }
 
-void send_npc_control_create(u16 controller_id, u16 npc_client_id, s32 npc_type, Vec *pos, s32 heading) {
+void send_npc_create_pk_at(u16 controller_id, u16 npc_client_id, s32 npc_type, Vec *pos, s32 heading) {
     TObjPlayer *player;
     G_NPCControl_6x69 cmd;
     s32 i;
@@ -233,7 +233,7 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
             }
             p->reset_motion_fields();
             p->set_npc_controller((u16)local_client_id);
-            p->set_npc_control_state(cmd->npc_type);
+            p->set_npc_type(cmd->npc_type);
             new TNpcPlayer((u16)local_client_id, cmd->npc_client_id, cmd->npc_type, tl_00);
         } else {
             p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_REMOTE,
@@ -270,7 +270,7 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
             TObjPlayer::send_enable_pk_mode(p);
             p->reset_motion_fields();
             p->set_npc_controller((u16)local_client_id);
-            p->set_npc_control_state(cmd->npc_type);
+            p->set_npc_type(cmd->npc_type);
             new TNpcPlayer((u16)local_client_id, cmd->npc_client_id, cmd->npc_type, 1, tl_00);
         } else {
             p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_REMOTE,
@@ -596,7 +596,7 @@ TNpcPartnerSpawner::TNpcPartnerSpawner(TObject *parent) : TObject(parent) {
         if (player == NULL || !player->is_local_npc() || player->get_npc_controller() == NO_ENTITY_ID) {
             continue;
         }
-        new TNpcPlayer(player->get_npc_controller(), (u16)slot, player->get_npc_control_state(), tl_00);
+        new TNpcPlayer(player->get_npc_controller(), (u16)slot, player->get_npc_type(), tl_00);
         partner_count++;
     }
 }

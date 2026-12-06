@@ -1460,7 +1460,7 @@ void TNpcPlayer::deliver_partner_action() {
     case 4:
         break;
     case AI_STATE_RECOVER:
-        dispatch_action(recovery_action);
+        perform_recovery(recovery_action);
         break;
     }
     if (ai_state != AI_STATE_ATTACK) {
@@ -2599,10 +2599,10 @@ void TNpcPlayer::deliver_partner_chatter() {
     }
 }
 
-void TNpcPlayer::handle_action(s32 action) {
+void TNpcPlayer::use_recovery_item(s32 kind) {
     s32 item;
 
-    switch (action) {
+    switch (kind) {
     case NPC_RECOVERY_HP:
         item = self_view->player->find_inventory_item_id(ITEM_TYPE_TOOL, TOOL_GROUP_MATE);
         if (item != -1) {
@@ -2653,11 +2653,11 @@ void TNpcPlayer::change_ai_state(ai_state_id state) {
     }
 }
 
-void TNpcPlayer::dispatch_action(s32 action) {
-    switch (action) {
+void TNpcPlayer::perform_recovery(s32 kind) {
+    switch (kind) {
     case NPC_RECOVERY_HP:
         if (self_view->get_condition() & NPC_CONDITION_HAS_RECOVERY_ITEM) {
-            handle_action(action);
+            use_recovery_item(kind);
         } else {
             request_technique_cast(TECHNIQUE_RESTA);
         }
@@ -2667,20 +2667,20 @@ void TNpcPlayer::dispatch_action(s32 action) {
         return;
     case NPC_RECOVERY_TP:
         if (self_view->get_condition() & NPC_CONDITION_HAS_RECOVERY_ITEM) {
-            handle_action(action);
+            use_recovery_item(kind);
             return;
         }
         break;
     case NPC_RECOVERY_AILMENT:
         if (self_view->get_condition() & NPC_CONDITION_HAS_RECOVERY_ITEM) {
-            handle_action(action);
+            use_recovery_item(kind);
             return;
         }
         request_technique_cast(TECHNIQUE_ANTI);
         return;
     case NPC_RECOVERY_STATUS_CURE_UNUSED:
         if (self_view->get_condition() & NPC_CONDITION_HAS_RECOVERY_ITEM) {
-            handle_action(action);
+            use_recovery_item(kind);
             return;
         }
         request_technique_cast(TECHNIQUE_REVERSER);

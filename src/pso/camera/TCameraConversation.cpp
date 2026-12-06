@@ -158,14 +158,14 @@ TCameraConversation *create_conversation_camera(s32 destination) {
     return new TCameraConversation(view, destination, tl_07);
 }
 
-void deactivate_local_player_collision() {
+void hide_local_player() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         player->set_hidden();
     }
 }
 
-void activate_local_player_collision() {
+void show_local_player() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         player->clear_hidden();

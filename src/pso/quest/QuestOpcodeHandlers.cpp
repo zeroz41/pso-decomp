@@ -2212,7 +2212,7 @@ void qst_op_npc_crtpk(void) {
     s32 a = qst_args[0].i;
     s32 b = qst_args[1].i;
     TLobby::free_luker_object();
-    send_npc_control_notify_players(a & 0xFFFF, 1, b);
+    send_npc_create_pk(a & 0xFFFF, 1, b);
     TLobby::clear_quest_vm_flag();
 }
 
@@ -2233,7 +2233,7 @@ void qst_op_npc_crppk(u8 regs) {
     b = qst_registers[i++].i;
     c = qst_registers[i].i;
     TLobby::free_luker_object();
-    send_npc_control_create(a, c, b, &v, angle);
+    send_npc_create_pk_at(a, c, b, &v, angle);
     TLobby::clear_quest_vm_flag();
 }
 

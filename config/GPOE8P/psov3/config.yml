@@ -5420,7 +5420,7 @@ force_active:
   - disable_cancel__19TWindowMenuIconLineFv
   - disable_channel_polling
   - disable_window_flags__6TLobbyFPCc
-  - dispatch_action__10TNpcPlayerFl
+  - perform_recovery__10TNpcPlayerFl
   - dispatch_action__12TBoss1DragonFUll
   - dispatch_action__12TObjEneReconFUll
   - dispatch_action__13TBoss5GryphonFUll
@@ -6448,7 +6448,7 @@ force_active:
   - hair_effect_selection_table
   - handleFallState__12TBoss1DragonFUl
   - handle_6x91_update_state__15TOAttackableColFv
-  - handle_action__10TNpcPlayerFl
+  - use_recovery_item__10TNpcPlayerFl
   - handle_break_state__19TObjEneEpsilonGuardFl
   - state_death__16TObjEneMe3StelthFl
   - handle_buy_confirm__20TShopArmorListWindowFv

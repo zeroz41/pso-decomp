@@ -222,27 +222,27 @@ void TObjNpcBase::update_conversation() {
             switch (object_number) {
             case 0x3E9:
                 conversation_camera = create_conversation_camera(7);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x3EA:
                 conversation_camera = create_conversation_camera(9);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x3EB:
                 conversation_camera = create_conversation_camera(8);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x41A:
                 conversation_camera = create_conversation_camera(17);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x41B:
                 conversation_camera = create_conversation_camera(18);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             case 0x41F:
                 conversation_camera = create_conversation_camera(19);
-                deactivate_local_player_collision();
+                hide_local_player();
                 break;
             default:
                 begin_conversation_camera();
@@ -268,7 +268,7 @@ void TObjNpcBase::update_conversation() {
             case 0x41A:
             case 0x41B:
             case 0x41F:
-                activate_local_player_collision();
+                show_local_player();
                 if (conversation_camera != 0) {
                     conversation_camera->queue_destruction();
                     conversation_camera = 0;

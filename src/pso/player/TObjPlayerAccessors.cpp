@@ -475,7 +475,7 @@ PhotonBlastAim::PhotonBlastAim() {
 
 PlayerNpcControl::PlayerNpcControl() {
     controller_client_id = NO_ENTITY_ID;
-    state = 0;
+    npc_type = 0;
 }
 
 s32 TObjPlayer::get_entrance_id() {

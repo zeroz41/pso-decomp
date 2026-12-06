@@ -110,7 +110,7 @@ struct UnitScale {
 struct PlayerNpcControl {
     u16 controller_client_id;
     u16 reserved;
-    s32 state;
+    s32 npc_type; // load_npc_player_template index (6x69 npc_type)
 
     PlayerNpcControl();
 };
@@ -526,8 +526,8 @@ struct TObjPlayer : public TObjChara {
     void send_warp_position();
     u16 get_npc_controller();
     void set_npc_controller(u16 client);
-    s32 get_npc_control_state();
-    void set_npc_control_state(s32 state);
+    s32 get_npc_type();
+    void set_npc_type(s32 npc_type);
     void check_state_dead();
     void reset_lobby_state();
     void try_use_mag();
