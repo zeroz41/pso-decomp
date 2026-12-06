@@ -174,7 +174,7 @@ public:
     void shuffle_order();
     void update();
 
-    static void reset_random_enemies_mode(TObject *fade);
+    static void end_quest_and_reset_rules(TObject *fade);
     static void init_instance_with_text(BattleRules *rules, const char *text);
 
     static const char *class_name;

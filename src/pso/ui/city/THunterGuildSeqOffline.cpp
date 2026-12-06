@@ -37,7 +37,7 @@
 // the rest of the file uses deferred code generation (reverse order in .text).
 #pragma defer_codegen off
 
-void THunterGuildSeqOffline::set_state_close(TShopWindowBase *) {
+void THunterGuildSeqOffline::on_challenge_quest_list_cancelled(TShopWindowBase *) {
     if (active_instance != NULL) {
         active_instance->display_guild_message(GUILD_TEXT_COME_AGAIN, 1);
         active_instance->exit_action = HUNTER_GUILD_OFFLINE_EXIT_CLOSE;
@@ -45,7 +45,7 @@ void THunterGuildSeqOffline::set_state_close(TShopWindowBase *) {
     }
 }
 
-void THunterGuildSeqOffline::set_state_4(TShopWindowBase *) {
+void THunterGuildSeqOffline::on_challenge_quest_accepted(TShopWindowBase *) {
     if (active_instance != NULL) {
         active_instance->display_guild_message(GUILD_TEXT_GOOD_LUCK, 1);
         active_instance->exit_action = HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE_REFRESH;
@@ -53,14 +53,14 @@ void THunterGuildSeqOffline::set_state_4(TShopWindowBase *) {
     }
 }
 
-void THunterGuildSeqOffline::handle_click() {
+void THunterGuildSeqOffline::handle_quest_list_error_ack() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 1);
         set_state(HUNTER_GUILD_OFFLINE_OPEN_QUEST_LIST);
     }
 }
 
-void THunterGuildSeqOffline::set_state_3() {
+void THunterGuildSeqOffline::on_download_list_finished() {
     if (active_instance != NULL) {
         active_instance->display_guild_message(GUILD_TEXT_GOOD_LUCK, 1);
         active_instance->exit_action = HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_MEMCARD_DOWNLOAD;
@@ -68,11 +68,11 @@ void THunterGuildSeqOffline::set_state_3() {
     }
 }
 
-void THunterGuildSeqOffline::init_quest_list() {
+void THunterGuildSeqOffline::on_download_list_error() {
     active_instance->set_state(HUNTER_GUILD_OFFLINE_QUEST_LIST_ERROR_ACK);
 }
 
-void THunterGuildSeqOffline::notify_close() {
+void THunterGuildSeqOffline::on_download_list_closed() {
     if (active_instance != NULL) {
         active_instance->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 1);
         active_instance->set_state(HUNTER_GUILD_OFFLINE_OPEN_QUEST_LIST);
@@ -82,13 +82,13 @@ void THunterGuildSeqOffline::notify_close() {
 void THunterGuildSeqOffline::create_quest_list_vm(TShopWindowBase *) {
     TQuestListVM *vm = new TQuestListVM(tl_05, active_instance, active_instance->player);
     if (vm != NULL) {
-        vm->on_close = notify_close;
-        vm->on_error = init_quest_list;
-        vm->on_finish = set_state_3;
+        vm->on_close = on_download_list_closed;
+        vm->on_error = on_download_list_error;
+        vm->on_finish = on_download_list_finished;
     }
 }
 
-void THunterGuildSeqOffline::set_state_close2(TShopWindowBase *) {
+void THunterGuildSeqOffline::on_quest_list_cancelled(TShopWindowBase *) {
     if (active_instance != NULL) {
         active_instance->display_guild_message(GUILD_TEXT_COME_AGAIN, 1);
         active_instance->exit_action = HUNTER_GUILD_OFFLINE_EXIT_CLOSE;
@@ -96,25 +96,25 @@ void THunterGuildSeqOffline::set_state_close2(TShopWindowBase *) {
     }
 }
 
-void THunterGuildSeqOffline::set_enemy_mode_5(TObject *) {
-    set_enemy_mode_flag();
+void THunterGuildSeqOffline::start_offline_file_refresh_quest(TObject *) {
+    set_quest_active_flag();
     quest_source = QUEST_SOURCE_OFFLINE_FILE_REFRESH;
     request_area_reload();
 }
 
-void THunterGuildSeqOffline::set_enemy_mode_1(TObject *) {
-    set_enemy_mode_flag();
+void THunterGuildSeqOffline::start_offline_file_quest(TObject *) {
+    set_quest_active_flag();
     quest_source = QUEST_SOURCE_OFFLINE_FILE;
     request_area_reload();
 }
 
-void THunterGuildSeqOffline::set_enemy_mode_0(TObject *) {
+void THunterGuildSeqOffline::end_offline_quest(TObject *) {
     TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
 }
 
-void THunterGuildSeqOffline::request_close(TShopWindowBase *) {
+void THunterGuildSeqOffline::on_quest_accepted(TShopWindowBase *) {
     if (active_instance != NULL) {
         active_instance->display_guild_message(GUILD_TEXT_GOOD_LUCK, 1);
         active_instance->exit_action = HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE;
@@ -175,11 +175,11 @@ void THunterGuildSeqOffline::close_window() {
     case HUNTER_GUILD_OFFLINE_EXIT_CLOSE:
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_NONE:
-        new TScreenFadeOut(tl_00, set_enemy_mode_0);
+        new TScreenFadeOut(tl_00, end_offline_quest);
         set_shop_slot_active(player->get_entity_id());
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE:
-        new TScreenFadeOut(tl_00, set_enemy_mode_1);
+        new TScreenFadeOut(tl_00, start_offline_file_quest);
         set_shop_slot_active(player->get_entity_id());
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_MEMCARD_DOWNLOAD:
@@ -187,7 +187,7 @@ void THunterGuildSeqOffline::close_window() {
         set_shop_slot_active(player->get_entity_id());
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE_REFRESH:
-        new TScreenFadeOut(tl_00, set_enemy_mode_5);
+        new TScreenFadeOut(tl_00, start_offline_file_refresh_quest);
         set_shop_slot_active(player->get_entity_id());
         break;
     }
@@ -206,16 +206,16 @@ void THunterGuildSeqOffline::open_quest_list() {
     case GAME_PLAY_MODE_BATTLE:
         challenge = new TQuestListChallenge(tl_05, this, player);
         if (challenge != NULL) {
-            challenge->on_accept = request_close;
-            challenge->on_cancel = set_state_close2;
+            challenge->on_accept = on_quest_accepted;
+            challenge->on_cancel = on_quest_list_cancelled;
             set_state(HUNTER_GUILD_OFFLINE_QUEST_LIST_OPEN);
         }
         break;
     case GAME_PLAY_MODE_CHALLENGE:
         challenge = new TQuestListChallenge(tl_05, this, player);
         if (challenge != NULL) {
-            challenge->on_accept = set_state_4;
-            challenge->on_cancel = set_state_close;
+            challenge->on_accept = on_challenge_quest_accepted;
+            challenge->on_cancel = on_challenge_quest_list_cancelled;
             set_state(HUNTER_GUILD_OFFLINE_QUEST_LIST_OPEN);
         }
         break;
@@ -223,8 +223,8 @@ void THunterGuildSeqOffline::open_quest_list() {
     default:
         offline = new TQuestListOffline(tl_05, this, player);
         if (offline != NULL) {
-            offline->on_accept = request_close;
-            offline->on_cancel = set_state_close2;
+            offline->on_accept = on_quest_accepted;
+            offline->on_cancel = on_quest_list_cancelled;
             offline->on_download = create_quest_list_vm;
             set_state(HUNTER_GUILD_OFFLINE_QUEST_LIST_OPEN);
         }
@@ -256,7 +256,7 @@ THunterGuildSeqOffline *THunterGuildSeqOffline::active_instance;
 
 const char *hunter_guild_seq_offline_class_name = "THunterGuildSeqOffline";
 
-void THunterGuildSeqOnline_Client::open_judgment_item_window() {
+void THunterGuildSeqOnline_Client::open_cancel_choice() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         choice_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
         choice_menu->set_selected_index(1);
@@ -266,7 +266,7 @@ void THunterGuildSeqOnline_Client::open_judgment_item_window() {
     }
 }
 
-void THunterGuildSeqOnline_Client::handle_confirm_window() {
+void THunterGuildSeqOnline_Client::handle_cancel_choice() {
     if ((choice_menu != NULL) && choice_menu->is_decided()) {
         switch (choice_menu->get_selected_value()) {
         case 0:
@@ -307,7 +307,7 @@ void THunterGuildSeqOnline_Client::close_window() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         switch (exit_action) {
         case HUNTER_GUILD_ONLINE_EXIT_CLEAR_QUEST_SOURCE: {
-            new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+            new TScreenFadeOut(tl_00, end_online_quest);
             set_shop_slot_active(player->get_entity_id());
             break;
         }
@@ -402,7 +402,7 @@ void THunterGuildSeqOffline::update_state() {
         resolve_active_quest_result();
         break;
     case HUNTER_GUILD_OFFLINE_OPEN_CANCEL_CHOICE:
-        open_judgment_window();
+        open_cancel_choice();
         break;
     case HUNTER_GUILD_OFFLINE_OPEN_QUEST_LIST:
         open_quest_list();
@@ -420,7 +420,7 @@ void THunterGuildSeqOffline::update_state() {
         handle_quest_failure_ack();
         break;
     case HUNTER_GUILD_OFFLINE_QUEST_LIST_ERROR_ACK:
-        handle_click();
+        handle_quest_list_error_ack();
         break;
     case HUNTER_GUILD_OFFLINE_QUEST_LIST_OPEN:
         break;
@@ -474,7 +474,7 @@ void THunterGuildSeqOffline::resolve_active_quest_result() {
     }
 }
 
-void THunterGuildSeqOffline::open_judgment_window() {
+void THunterGuildSeqOffline::open_cancel_choice() {
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         this->choice_menu =
             create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);

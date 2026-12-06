@@ -575,7 +575,7 @@ void start_quest_mission(void) {
         q->run_task();
     }
     setup_quest_list();
-    set_enemy_mode_flag();
+    set_quest_active_flag();
     TQuestListOnline::ensure_online_quests_loaded();
     load_area_scene_and_init(&floor_transition_state);
     unlock_main_warp_destination(get_current_floor());

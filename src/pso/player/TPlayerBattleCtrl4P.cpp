@@ -544,11 +544,11 @@ void TPlayerBattleCtrl4P::finish_battle_reload() {
 void TPlayerBattleCtrl4P::idle_reload_done() {}
 
 void TPlayerBattleCtrl4P::return_to_hunters_guild() {
-    new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+    new TScreenFadeOut(tl_00, end_quest_and_reset_rules);
     queue_destruction();
 }
 
-void TPlayerBattleCtrl4P::reset_random_enemies_mode(TObject *) {
+void TPlayerBattleCtrl4P::end_quest_and_reset_rules(TObject *) {
     TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();

@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-void set_enemy_mode_flag();
+void set_quest_active_flag();
 
 #endif

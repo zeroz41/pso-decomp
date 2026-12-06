@@ -491,7 +491,7 @@ void rebuild_area_keep_players() {
         TQuestThread *thread = new TQuestThread(quest_mission_manager, 0);
         thread->run_task();
     }
-    set_enemy_mode_flag();
+    set_quest_active_flag();
     reset_enemy_and_object_ids();
     setup_quest_list();
     TQuestListVM::load_vm();

@@ -5135,15 +5135,15 @@ void qst_op_results_window_visible_multi_cm(u8 reg) {
     qst_registers[reg].i = 0;
 }
 
-static void reset_random_enemies_mode(TObject *fade);
+static void end_quest(TObject *fade);
 
 void qst_op_qexit() {
     if (is_quest_active() == 1) {
-        new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+        new TScreenFadeOut(tl_00, end_quest);
     }
 }
 
-static void reset_random_enemies_mode(TObject *) {
+static void end_quest(TObject *) {
     TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();

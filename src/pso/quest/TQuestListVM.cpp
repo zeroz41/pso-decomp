@@ -705,7 +705,7 @@ void TQuestListVM::load_vm() {
 }
 
 void TQuestListVM::start_memcard_download_quest(TObject *) {
-    set_enemy_mode_flag();
+    set_quest_active_flag();
     quest_source = QUEST_SOURCE_MEMCARD_DOWNLOAD;
     request_area_reload();
 }

@@ -322,13 +322,13 @@ void THunterGuildSeqOnline_Server::close_window() {
         queue_destruction();
         break;
     case HUNTER_GUILD_ONLINE_EXIT_CLEAR_QUEST_SOURCE:
-        new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+        new TScreenFadeOut(tl_00, end_online_quest);
         set_shop_slot_active(player->get_entity_id());
         TShopSequence::close_window();
         queue_destruction();
         break;
     case HUNTER_GUILD_ONLINE_EXIT_SET_ONLINE_QUEST_SOURCE:
-        new TScreenFadeOut(tl_00, set_random_enemies_mode);
+        new TScreenFadeOut(tl_00, start_online_quest);
         set_shop_slot_active(player->get_entity_id());
         TShopSequence::close_window();
         queue_destruction();
@@ -388,13 +388,13 @@ void THunterGuildSeqOnline_Server::on_quest_downloaded() {
     }
 }
 
-void set_random_enemies_mode(TObject *) {
-    set_enemy_mode_flag();
+void start_online_quest(TObject *) {
+    set_quest_active_flag();
     quest_source = QUEST_SOURCE_ONLINE;
     request_area_reload();
 }
 
-void reset_random_enemies_mode(TObject *) {
+void end_online_quest(TObject *) {
     TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
     request_area_reload();
@@ -462,10 +462,10 @@ void THunterGuildSeqOnline_Client::update_state() {
         handle_quest_failure_ack();
         break;
     case HUNTER_GUILD_ONLINE_OPEN_CANCEL_CHOICE:
-        open_judgment_item_window();
+        open_cancel_choice();
         break;
     case HUNTER_GUILD_ONLINE_CANCEL_CHOICE:
-        handle_confirm_window();
+        handle_cancel_choice();
         break;
     case HUNTER_GUILD_ONLINE_CLOSE:
         close_window();

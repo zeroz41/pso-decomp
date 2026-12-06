@@ -8330,7 +8330,7 @@ force_active:
   - noop__17TObjEneMe1CanadinFv
   - notify__10TTcpSocketFss
   - notify_break__23TObjSeabedSuisoBrakableFP10NJS_OBJECT
-  - notify_close__22THunterGuildSeqOfflineFv
+  - on_download_list_closed__22THunterGuildSeqOfflineFv
   - release_player__12TObjWarpBossFl
   - notify_quest_list_vm__18TCheckRoomSequenceFP15TShopWindowBase
   - add_slow_immunity__Fi
@@ -8459,7 +8459,7 @@ force_active:
   - open_intro_window__19TPlayerBattleCtrl4PFv
   - open_item_list_window__20TShopItemTecSequenceFv
   - open_judgment_window__17TJudgmentSequenceFv
-  - open_judgment_window__22THunterGuildSeqOfflineFv
+  - open_cancel_choice__22THunterGuildSeqOfflineFv
   - open_keyboard__11TTitleSceneFv
   - open_keyboard_window__17TAdEnterPPPPassGCFv
   - open_keyboard_window__18TAdEnterPasswordGCFv
@@ -13701,7 +13701,7 @@ force_active:
   - request_action__8TItemMagFl
   - request_aram_load_state__18TGbaAramUploadTaskFv
   - request_change_game_mode__11TTitleSceneFv
-  - request_close__22THunterGuildSeqOfflineFP15TShopWindowBase
+  - on_quest_accepted__22THunterGuildSeqOfflineFP15TShopWindowBase
   - request_death_effect__18TObjEneRe4SorcererFv
   - request_default_follow_camera__11TBoss6Type2Fv
   - request_equipped_model__14TItemProShieldFv
@@ -13775,8 +13775,8 @@ force_active:
   - reset_pad_rumble_effects_and_channels__Fs
   - reset_placement_search_ring__16TPlacementSearchFv
   - on_quest_download_failed__28THunterGuildSeqOnline_ServerFv
-  - reset_random_enemies_mode__19TPlayerBattleCtrl4PFP7TObject
-  - reset_random_enemies_mode__FP7TObject
+  - end_quest_and_reset_rules__19TPlayerBattleCtrl4PFP7TObject
+  - end_online_quest__FP7TObject
   - reset_request__12TChCrLoadReqFv
   - reset_segment_points__14TBoss2TentacleFv
   - reset_selection__21TWindowSubCustomEquipFv
@@ -14559,7 +14559,7 @@ force_active:
   - set_effect_pos_above_self__16TObjEneDellBiterFv
   - set_effect_pos_above_self__17TObjEneDf2BringerFv
   - set_segment_flags__19TBoss1DragonColli_CFv
-  - set_enemy_mode_0__22THunterGuildSeqOfflineFP7TObject
+  - end_offline_quest__22THunterGuildSeqOfflineFP7TObject
   - set_entered_name__17TObjItemNameEntryFPCc
   - set_entry_item__18TChallenge4PResultFP9TItemDatal
   - set_entry_value_clamped__17TObjEneDf2BringerFlf
@@ -14658,8 +14658,8 @@ force_active:
   - set_position__15TWindowQuantityFP17WindowDrawContext
   - set_primary_p01s__12TBoss3VoloptFl
   - set_quest_label__15TOQuestTalkBaseFl
-  - set_quest_list_mode_19__18TCheckRoomSequenceFv
-  - set_random_enemies_mode__FP7TObject
+  - handle_delete_chosen__18TCheckRoomSequenceFv
+  - start_online_quest__FP7TObject
   - set_random_param__13TBoss5GryphonFP23Boss5GryphonMotionEntryP22Boss5GryphonActionStep
   - set_random_timer_15__15TObjEneSlimeOneFv
   - set_random_timer__15TObjEneSlimeOneFll
@@ -15341,7 +15341,7 @@ force_active:
   - build_file_slot_image__22TQuestVmDownLoadServerFv
   - count_download_file_blocks__22TQuestVmDownLoadServerFv
   - cull_sections_within_map_radius__6TSceneFv
-  - noop_state_17__18TCheckRoomSequenceFv
+  - wait_for_item_window__18TCheckRoomSequenceFv
   - noop_state_15__18TCheckRoomSequenceFv
   - noop_state_14__18TCheckRoomSequenceFv
   - move_toward_target__10TTecCircleFv

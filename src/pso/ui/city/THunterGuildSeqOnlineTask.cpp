@@ -260,7 +260,7 @@ void handle_quest_ready() {
         TQuestListOnline::decompress_quest_buffer(q->buffer, q->size);
         q = &quest_list_online_dat_download_state;
         decompress_online_quest_dat(q->buffer, q->size);
-        set_enemy_mode_flag();
+        set_quest_active_flag();
         r = is_challenge_mode();
         m = QUEST_SOURCE_ONLINE;
         if (r != 0) {
@@ -349,7 +349,7 @@ void close_windows_and_reset() {
 }
 
 void handle_6x73_exit_quest(game_subcommand *) {
-    new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+    new TScreenFadeOut(tl_00, end_online_quest);
 }
 
 THunterGuildSeqOnlineTask::THunterGuildSeqOnlineTask(TObject *parent) : TObject(parent) {
