@@ -9,13 +9,19 @@
 // Drawn as two 6-vertex strips of (outer, inner) pairs.
 class TObjEneDf2BringerRing : public TObject {
 public:
+    // The ring's states (state).
+    enum state_id {
+        STATE_GROW = 0,     // the radius grows to max_radius
+        STATE_FADE_OUT = 1, // the alpha falls to 0, then the ring is destroyed
+    };
+
     TObjEneDf2BringerRing(TObject *parent, const Vec *pos, f32 max_radius);
     virtual ~TObjEneDf2BringerRing();
     virtual void run_task();
     virtual void render();
     void update_vertex_colors();    // the color table rotated by frame, alpha in the top byte
     void update_vertex_positions(); // (outer, inner) pairs at radius +-3 along the direction table
-    s32 state;                      // 0 growing, 1 fading
+    state_id state;
     Vec position;
     f32 alpha;
     s32 frame; // 0..11, rotates the color table

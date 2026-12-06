@@ -210,12 +210,12 @@ void TBoss3VoloptP01::run_task() {
         }
     } else {
         if (mode != next_action) {
-            if ((s32)state != -1) {
-                state = -1;
+            if ((s32)state != STATE_LEAVE) {
+                state = STATE_LEAVE;
                 dispatch_state();
             }
             mode = next_action;
-            state = 0;
+            state = STATE_ENTER;
         }
         dispatch_state();
         VecCopy(&body_center, &position);
@@ -292,7 +292,7 @@ void TBoss3VoloptP01::update_state() {
     u32 flags;
 
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         actorFlags &= ~0x00200200;
         referenceHp = hp;
         if (is_primary != 0) {
@@ -340,7 +340,7 @@ void TBoss3VoloptP01::update_state() {
             run_idle_action();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         behavior_flags &= ~1;
         break;
     }
@@ -350,7 +350,7 @@ void TBoss3VoloptP01::update_state() {
 
 void TBoss3VoloptP01::update_breakup() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         set_flags_30();
         actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE | ACTOR_FLAG_OBJECT;
         actorFlags &= ~ACTOR_FLAG_ENEMY;
@@ -378,7 +378,7 @@ void TBoss3VoloptP01::update_breakup() {
             actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         return;
     case 2:
         break;
@@ -388,8 +388,8 @@ void TBoss3VoloptP01::update_breakup() {
 
 void TBoss3VoloptP01::update_idle() {
     switch (state) {
-    case 0:
-        actorFlags |= 0x40000;
+    case STATE_ENTER:
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE;
         this->requested_action = 0;
         advance_animation();
         y_offset = -40.0f;
@@ -398,10 +398,10 @@ void TBoss3VoloptP01::update_idle() {
         behavior_flags &= ~0x80000;
         state = 1;
         break;
-    case 1:
+    case STATE_RUN:
         break;
-    case -1:
-        actorFlags &= ~0x40000;
+    case STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         break;
     }
 }
@@ -409,7 +409,7 @@ void TBoss3VoloptP01::update_idle() {
 void TBoss3VoloptP01::run_state_machine() {
     clear_flags_30();
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         this->requested_action = 0;
         advance_animation();
         glow_effect = NULL;
@@ -460,7 +460,7 @@ void TBoss3VoloptP01::run_state_machine() {
             run_idle_action();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         if (glow_effect != NULL) {
             glow_effect->queue_destruction();
             glow_effect = NULL;
@@ -474,7 +474,7 @@ void TBoss3VoloptP01::run_state_machine() {
 void TBoss3VoloptP01::update_attack() {
     clear_flags_30();
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         charge_effect = NULL;
         if (behavior_flags & 0x10000) {
             state = resume_state;
@@ -614,7 +614,7 @@ void TBoss3VoloptP01::update_attack() {
             state = 10;
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         if (charge_effect != NULL) {
             charge_effect->queue_destruction();
             charge_effect = NULL;
@@ -623,7 +623,7 @@ void TBoss3VoloptP01::update_attack() {
     }
     submit_cursor_candidate(this, -1);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    if ((s32)state != -1) {
+    if ((s32)state != STATE_LEAVE) {
         last_state = state;
     }
 }

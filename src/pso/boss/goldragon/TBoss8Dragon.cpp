@@ -842,7 +842,7 @@ void TBoss8Dragon::select_next_action() {
         }
     continue_sequence:
         if (boss8_dragon_hold_mode != 0) {
-            this->dispatch_action(this->mode, 2);
+            this->dispatch_action(this->mode, ENEMY_STATE_DEBUG_DECIDE);
             return;
         }
         if (this->player_controlled != 0) {
@@ -1890,7 +1890,7 @@ void TBoss8Dragon::update_idle_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->select_freeze_target();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         send_action_packet(MODE_CONTROLLED_STAND);
         return;
@@ -1916,7 +1916,7 @@ void TBoss8Dragon::update_stand_state(s32 event) {
             this->play_effect_sound(0x4003AD00);
         }
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->mask_flags(this->controller_input->pressed_buttons, BUTTON_A) != 0) {
             send_action_packet(MODE_BREATH_ATTACK);
@@ -1948,7 +1948,7 @@ void TBoss8Dragon::update_walking_state(s32 event) {
         speed_param = boss8_dragon_behavior_params[0]->values[4];
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         send_action_packet(MODE_CONTROLLED_STAND);
         return;
@@ -2019,7 +2019,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
         this->breath_particles[1] = 0;
         this->breath_particles[2] = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->stateStep == 3) {
             send_action_packet(MODE_CONTROLLED_STAND);
@@ -2160,7 +2160,7 @@ void TBoss8Dragon::handle_tail_attack_state(s32 event) {
         this->stateStep = 0;
         this->tail->enable();
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->test_motion_held()) {
             send_action_packet(MODE_CONTROLLED_STAND);
@@ -2199,7 +2199,7 @@ void TBoss8Dragon::update_vanish_lift_state(s32 event) {
         this->flags |= 0x100;
         update_lift_state(event);
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->controlTimer = 0;
         if (!this->is_any_fade_visible()) {
@@ -2247,7 +2247,7 @@ void TBoss8Dragon::update_lift_state(s32 event) {
         this->stateStep = 0;
         this->impactAge = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->controlTimer = 0;
         if (this->impactAge >= 40) {
@@ -2323,7 +2323,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
         this->stateStep = 0;
         this->fallVelocity = 0.0f;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         send_action_packet(MODE_CONTROLLED_HOVER);
         break;
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -2395,7 +2395,7 @@ void TBoss8Dragon::update_air_fire_state(s32 event) {
         this->action_frames = 0;
         this->breath_particles[0] = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->stateStep == 3) {
             send_action_packet(MODE_CONTROLLED_HOVER);
@@ -2539,7 +2539,7 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
         this->action_angle = 0;
         this->fallVelocity = 13.0f;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         send_action_packet(MODE_CONTROLLED_HOVER);
         break;
@@ -2739,7 +2739,7 @@ void TBoss8Dragon::update_fall_state(s32 event) {
         this->fallVelocity = 0.0f;
         this->impactAge = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->controlTimer = 0;
         if (this->test_motion_held()) {
@@ -2912,7 +2912,7 @@ void TBoss8Dragon::update_stretch_state(s32 event) {
         this->flags = (s32)(this->flags & 0xFFFFFFF9);
         this->set_invulnerable();
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->test_motion_held()) {
             send_action_packet(MODE_CONTROLLED_STAND);
@@ -3146,7 +3146,7 @@ void TBoss8Dragon::update_burrow_inward_run(u32 event, s32 action) {
         this->fallVelocity = 0.0f;
         this->rootHeight = this->calc_step_value();
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->send_action_packet(MODE_CONTROLLED_BURROW);
         break;
@@ -3225,7 +3225,7 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
         this->impactAge = 0;
         this->rootHeight = this->calc_step_value();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         send_action_packet(MODE_CONTROLLED_BURROW);
         return;
@@ -3294,7 +3294,7 @@ void TBoss8Dragon::handle_spiral_state(s32 event) {
         this->action_speed = 350.0f;
         this->action_angle = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         send_action_packet(MODE_CONTROLLED_BURROW);
         break;
@@ -3368,7 +3368,7 @@ void TBoss8Dragon::handle_leap_state(s32 event) {
         this->stateStep = 0;
         this->impactAge = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->stateStep == 6) {
             send_action_packet(MODE_CONTROLLED_HOVER);
@@ -3531,7 +3531,7 @@ void TBoss8Dragon::update_death_state(s32 event) {
         set_scripted_camera_origin(&position, &position, &rotation);
         break;
     }
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->impactAge >= 50) {
             send_action_packet(MODE_FADE_OUT);
@@ -3614,8 +3614,8 @@ void TBoss8Dragon::update_death_state(s32 event) {
         break;
     case ENEMY_STATE_LEAVE:
         refresh_and_send_entity_flags();
-        set_story_flag_or_send_quest_flag(0x4F);
-        this->actorFlags = 0x12008;
+        set_story_flag_or_send_quest_flag(STORY_FLAG_GOL_DRAGON_DEFEATED);
+        this->actorFlags = ENEMY_STATE_BOSS_DEFEATED;
         this->sync_enemy_state(0);
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
@@ -3644,7 +3644,7 @@ void TBoss8Dragon::update_fade_state(s32 event) {
         this->flags = (s32)(this->flags | 0xB6);
         this->stateStep = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if ((s32)this->stateStep >= 6) {
             send_action_packet(MODE_FADE_OUT);
@@ -3694,7 +3694,7 @@ void TBoss8Dragon::update_fade_out_state(s32 event) {
             }
         }
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         break;
     }
@@ -3734,7 +3734,7 @@ void TBoss8Dragon::update_controlled_stand_state(s32 event) {
             send_action_packet(MODE_HEAD_DOWN_ATTACK);
         }
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         input = this->controller_input;
         if (input->stick_magnitude > 0.1f) {
             send_action_packet(MODE_CONTROLLED_WALK);
@@ -3783,7 +3783,7 @@ void TBoss8Dragon::update_controlled_walk_state(s32 event) {
         this->stateStep = 0;
         this->impactAge = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if (this->impactAge == 1) {
             send_action_packet(MODE_CONTROLLED_STAND);
             return;
@@ -3904,7 +3904,7 @@ void TBoss8Dragon::update_controlled_hover_state(s32 event) {
             send_action_packet(MODE_DIVE);
         }
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         input = this->controller_input;
         if (input->stick_magnitude > 0.1f) {
             send_action_packet(MODE_CONTROLLED_FLIGHT);
@@ -3973,7 +3973,7 @@ void TBoss8Dragon::update_controlled_flight_state(s32 event) {
             send_action_packet(MODE_DIVE);
         }
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if (this->impactAge == 1) {
             send_action_packet(MODE_CONTROLLED_HOVER);
             return;
@@ -4042,7 +4042,7 @@ void TBoss8Dragon::update_controlled_burrow_state(s32 event) {
         this->disable_body_collision();
         this->stateStep = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         input = this->controller_input;
         if (input->stick_magnitude > 0.1f) {
@@ -4099,7 +4099,7 @@ void TBoss8Dragon::handle_walk_state(s32 event) {
         this->fallVelocity = 0.0f;
         this->rootHeight = 0.0f;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if ((s32)this->impactAge == 1) {
             send_action_packet(MODE_CONTROLLED_BURROW);
@@ -4159,7 +4159,7 @@ void TBoss8Dragon::state_circle_flight(s32 event) {
         this->disable_body_collision();
         this->calc_velocity_from_angle();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (((s32)this->stateStep >= 450) ||
             (this->mask_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0)) {
@@ -4217,7 +4217,7 @@ void TBoss8Dragon::handle_fall_state(s32 event) {
         this->rotation.y =
             (s32)(RADIANS_TO_ANGLE * atan2_float((f32)(this->destination_direction.x), this->destination_direction.z));
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->rootHeight >= 680.0f) {
             send_action_packet(MODE_LEAP);
@@ -4265,7 +4265,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         speed_param = boss8_dragon_behavior_params[0]->values[4];
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         send_action_packet(MODE_CONTROLLED_STAND);
         return;
@@ -4334,7 +4334,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         this->play_effect_sound(0x4003A315);
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         send_action_packet(MODE_CONTROLLED_STAND);
         return;
@@ -4426,7 +4426,7 @@ void TBoss8Dragon::update_appearance_state(s32 event) {
         disable_all_bodies();
         break;
     }
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_AI_DECIDE:
         if (this->stateStep == 1) {
             this->send_action_packet(MODE_IDLE);
@@ -4556,7 +4556,7 @@ void TBoss8Dragon::update_parts_burrow_state(s32 event) {
         this->set_invulnerable();
         this->disable_body_collision();
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         send_action_packet(MODE_CONTROLLED_BURROW);
         break;

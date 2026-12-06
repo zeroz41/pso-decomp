@@ -1085,7 +1085,7 @@ void TBoss1Dragon::choose_next_action() {
         }
     continue_sequence:
         if (boss1_dragon_hold_mode != 0) {
-            this->dispatch_action(this->mode, 2);
+            this->dispatch_action(this->mode, ENEMY_STATE_DEBUG_DECIDE);
             return;
         }
         if ((s32)this->player_controlled != 0) {
@@ -2341,7 +2341,7 @@ void TBoss1Dragon::update_idle_state(u32 reason) {
     case ENEMY_STATE_ENTER:
         this->init_control_mode();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->request_state_change(MODE_CONTROLLED_STAND);
         return;
@@ -2365,7 +2365,7 @@ void TBoss1Dragon::update_stand_state(u32 reason) {
         this->heightOffset = (f32)this->defaultHeightOffset;
         this->play_se_at_pos(0x4003AD00);
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_A) != 0) {
             this->request_state_change(MODE_BREATH_ATTACK);
@@ -2411,7 +2411,7 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
         } break;
         }
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->request_state_change(MODE_CONTROLLED_STAND);
         break;
@@ -2519,7 +2519,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
         this->breath_particles[1] = 0;
         this->breath_particles[2] = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if ((s32)this->stateStep == 3) {
             this->request_state_change(MODE_CONTROLLED_STAND);
@@ -2659,7 +2659,7 @@ void TBoss1Dragon::update_tail_attack_state(u32 reason) {
         this->stateStep = 0;
         this->tail->enable();
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->test_motion_held()) {
             this->request_state_change(MODE_CONTROLLED_STAND);
@@ -2702,7 +2702,7 @@ void TBoss1Dragon::update_lift_state(u32 reason) {
         this->impactAge = 0;
         this->height = this->position.y;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->controlTimer = 0;
         if (this->fallVelocity < 0.0f) {
@@ -2810,7 +2810,7 @@ void TBoss1Dragon::update_flight_state(u32 reason) {
         this->stateStep = 0;
         this->fallVelocity = 0.0f;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         this->request_state_change(MODE_CONTROLLED_HOVER);
         break;
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -2881,7 +2881,7 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
         this->action_frames = 0;
         this->breath_particles[0] = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->stateStep == 3) {
             this->request_state_change(MODE_CONTROLLED_HOVER);
@@ -3019,7 +3019,7 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
         this->action_angle = 0;
         this->fallVelocity = 13.0f;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->request_state_change(MODE_CONTROLLED_HOVER);
         break;
@@ -3180,7 +3180,7 @@ void TBoss1Dragon::handleFallState(u32 reason) {
         this->fallVelocity = 0.0f;
         this->impactAge = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->controlTimer = 0;
         if (test_motion_held()) {
@@ -3384,7 +3384,7 @@ void TBoss1Dragon::update_stretch_state(u32 reason) {
         this->flags = (s32)(this->flags & ~0x280);
         this->set_invulnerable();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->test_motion_held()) {
             this->request_state_change(MODE_CONTROLLED_STAND);
@@ -3654,7 +3654,7 @@ void TBoss1Dragon::update_burrow_inward_run(u32 reason, s32 state) {
         this->fallVelocity = 0.0f;
         this->rootHeight = calc_burrow_speed();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->request_state_change(MODE_CONTROLLED_BURROW);
         return;
@@ -3741,7 +3741,7 @@ void TBoss1Dragon::update_burrow_outward_run(u32 reason) {
             this->burrow_run_count -= 1;
         }
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->request_state_change(MODE_CONTROLLED_BURROW);
         break;
@@ -3813,7 +3813,7 @@ void TBoss1Dragon::handle_spiral_state(u32 reason) {
         this->action_speed = 350.0f;
         this->action_angle = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         this->request_state_change(MODE_CONTROLLED_BURROW);
         return;
@@ -3895,7 +3895,7 @@ void TBoss1Dragon::update_emergence_state(u32 reason) {
         this->stateStep = 0;
         this->impactAge = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->stateStep == 6) {
             this->request_state_change(MODE_CONTROLLED_HOVER);
@@ -4073,7 +4073,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
             break;
         }
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->impactAge >= 50) {
             this->request_state_change(MODE_FADE);
@@ -4161,8 +4161,8 @@ void TBoss1Dragon::update_death_state(u32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         this->refresh_and_send_entity_flags();
-        set_story_flag_or_send_quest_flag(0x17);
-        this->actorFlags = 0x12008;
+        set_story_flag_or_send_quest_flag(STORY_FLAG_DRAGON_DEFEATED);
+        this->actorFlags = ENEMY_STATE_BOSS_DEFEATED;
         this->sync_enemy_state(0);
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
@@ -4203,7 +4203,7 @@ void TBoss1Dragon::update_fade_state(u32 reason) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -4259,7 +4259,7 @@ void TBoss1Dragon::update_controlled_stand_state(u32 reason) {
             this->request_state_change(MODE_HEAD_DOWN_ATTACK);
         }
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         in = this->controller_input;
         if (in->stick_magnitude > 0.1f) {
             this->request_state_change(MODE_CONTROLLED_WALK);
@@ -4312,7 +4312,7 @@ void TBoss1Dragon::update_controlled_walk_state(u32 reason) {
         this->stateStep = 0;
         this->impactAge = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if ((s32)this->impactAge == 1) {
             this->request_state_change(MODE_CONTROLLED_STAND);
             return;
@@ -4433,7 +4433,7 @@ void TBoss1Dragon::update_controlled_hover_state(u32 reason) {
             this->request_state_change(MODE_DIVE);
         }
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         in = this->controller_input;
         if (in->stick_magnitude > 0.1f) {
             this->request_state_change(MODE_CONTROLLED_FLIGHT);
@@ -4505,7 +4505,7 @@ void TBoss1Dragon::update_controlled_flight_state(u32 reason) {
             this->request_state_change(MODE_DIVE);
         }
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if ((s32)this->impactAge == 1) {
             this->request_state_change(MODE_CONTROLLED_HOVER);
             return;
@@ -4577,7 +4577,7 @@ void TBoss1Dragon::handle_state(u32 reason) {
         this->disable_body_collision();
         this->stateStep = 0;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         input = this->controller_input;
         if (input->stick_magnitude > 0.1f) {
@@ -4634,7 +4634,7 @@ void TBoss1Dragon::handle_walk_state(u32 reason) {
         this->rootHeight = 0.0f;
         this->moko_hill->start();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->impactAge == 1) {
             this->request_state_change(MODE_CONTROLLED_BURROW);
@@ -4699,7 +4699,7 @@ void TBoss1Dragon::state_circle_flight(u32 reason) {
         this->updateFacingPosition();
         this->moko_hill->start_without_hold();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (((s32)this->stateStep >= 450) ||
             (this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0)) {
@@ -4760,7 +4760,7 @@ void TBoss1Dragon::handle_fall_state(u32 reason) {
                                  atan2_float(this->destination_direction.x, this->destination_direction.z));
         this->moko_hill->start_without_hold();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
         if (this->rootHeight >= 680.0f) {
             this->request_state_change(MODE_EMERGENCE);
@@ -4848,7 +4848,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
         this->get_target_state_b();
         disable_all_bodies();
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_AI_DECIDE:
         if (this->stateStep == 4) {
             this->request_state_change(MODE_IDLE);

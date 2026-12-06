@@ -31,13 +31,11 @@
 
 static const char *TObjVoloptCage_name = "TObjVoloptCage";
 
+// clang-format off
 static CollisionBody volopt_cage_collision_body[1] = {
-    { { 0.0f, 18.0f, 0.0f },
-      20.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
+    { { 0.0f, 18.0f, 0.0f }, 20.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
 };
+// clang-format on
 
 BreakUpParamRow volopt_cage_breakup_params = {
     20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f,
@@ -123,12 +121,12 @@ void TObjVoloptCage::run_task() {
         }
     }
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != STATE_LEAVE) {
+            state = STATE_LEAVE;
             update_state();
         }
         mode = next_action;
-        state = 0;
+        state = STATE_ENTER;
     }
     update_state();
     update_prev_position();
@@ -179,12 +177,12 @@ void TObjVoloptCage::destroy() {
 
 void TObjVoloptCage::update_rise() {
     switch (state) {
-    case 0:
-        actorFlags |= 0x40000;
-        state = 1;
+    case STATE_ENTER:
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE;
+        state = STATE_RUN;
         play_sound_effect(0x4003A80A, &position, 10, 0);
         break;
-    case 1:
+    case STATE_RUN:
         position.y += 5.0f;
         if (position.y >= 0.0f) {
             position.y = 0.0f;
@@ -193,8 +191,8 @@ void TObjVoloptCage::update_rise() {
             run_move_action();
         }
         break;
-    case -1:
-        actorFlags &= ~0x40000;
+    case STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         break;
     }
 }
@@ -202,9 +200,9 @@ void TObjVoloptCage::update_rise() {
 void TObjVoloptCage::update_capture() {
     TObjPlayer *player;
     switch (state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         player = get_player_by_client_id(targetId);
         if (player != NULL) {
             if (player->is_locally_controlled()) {
@@ -213,8 +211,8 @@ void TObjVoloptCage::update_capture() {
             }
             set_volopt_cage_flag();
         }
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         if (--countdown <= 0) {
             set_actor_flags(ACTOR_FLAG_DEAD);
             run_death_reaction();
@@ -226,13 +224,13 @@ void TObjVoloptCage::update_capture() {
 void TObjVoloptCage::update_collision_state() {
     s32 count;
     switch (state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         actorFlags &= ~0x200000;
         timer = 30;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         count = countdown;
         countdown = count - 1;
         this->check_object_collisions();
@@ -252,9 +250,9 @@ void TObjVoloptCage::update_breakup() {
     Vec pos;
     s32 angle;
     switch (state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         play_sound_effect(0x4001C112, &position, 0, 0);
         create_breakup_mdl(volopt_cage_breakup_model, &volopt_cage_breakup_params, volopt_cage_textures, &body_center,
                            rotation.y);
@@ -263,9 +261,9 @@ void TObjVoloptCage::update_breakup() {
         trigger_dell_biter_events(&body_center);
         timer = 12;
         disallow_rendering();
-        state = 1;
+        state = STATE_RUN;
         break;
-    case 1:
+    case STATE_RUN:
         if (timer & 1) {
             angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
             pos.x = __fmadds(20.0f, cos_table_lookup(angle), body_center.x);

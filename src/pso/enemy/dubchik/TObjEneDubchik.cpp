@@ -371,12 +371,12 @@ void TObjEneDubchik::run_task() {
     release_destroyed_target();
     update_proximity_state();
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != STATE_LEAVE) {
+            state = STATE_LEAVE;
             run_synced_state_handler();
         }
         mode = next_action;
-        state = 0;
+        state = STATE_ENTER;
     }
     run_synced_state_handler();
     undo_large_move();
@@ -535,9 +535,9 @@ void TObjEneDubchik::update_chase() {
     f32 speed;
     s32 action;
     switch ((s32)state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         behavior_flags |= 0x01800000;
         clear_flags_30();
         if ((s32)previous_action != 0) {
@@ -603,9 +603,9 @@ void TObjEneDubchik::update_chase() {
 
 void TObjEneDubchik::update_knockback() {
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         if (TObjEneDD::check_v2_mode() && random_ratio() > 0.2f) {
-            state = -1;
+            state = STATE_LEAVE;
         } else {
             requested_action = 3;
             enemy_set_heading_velocity(-7.0f, this, rotation.y);
@@ -646,16 +646,16 @@ void TObjEneDubchik::update_knockback() {
             clear_invuln_flags();
         }
         if (action_flags != 8) {
-            state = -1;
+            state = STATE_LEAVE;
         }
         break;
     case 4:
         state_timer--;
         if (state_timer <= 0) {
-            state = -1;
+            state = STATE_LEAVE;
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         clear_invuln_flags();
         clear_actor_flags(ACTOR_FLAG_HIT);
         behavior_flags &= ~1;
@@ -676,7 +676,7 @@ void TObjEneDubchik::update_fall_apart() {
         return;
     }
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         actorFlags &= ~0x200000;
         behavior_flags &= ~0x800000;
         set_invuln_flags();
@@ -783,7 +783,7 @@ void TObjEneDubchik::update_fall_apart() {
             clear_invuln_flags();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         clear_actor_flags(ACTOR_FLAG_HIT);
         break;
     }
@@ -802,7 +802,7 @@ void TObjEneDubchik::update_scratch() {
     Vec trail0[2];
 
     switch ((s32)state) {
-    case 0: {
+    case STATE_ENTER: {
         s16 a = 2;
         if (collapsed != 0) {
             a = 12;
@@ -810,9 +810,9 @@ void TObjEneDubchik::update_scratch() {
         requested_action = a;
         actorFlags |= 0x200000;
         saver->clear_segments();
-        state = 1;
+        state = STATE_RUN;
     }
-    case 1:
+    case STATE_RUN:
         if (target != NULL) {
             VecCopy(&move_destination, &target->body_center);
             enemy_turn_toward_dest(movementParameters->turn_speed);
@@ -862,7 +862,7 @@ void TObjEneDubchik::update_scratch() {
             state = -1;
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         actorFlags &= ~0x200000;
         break;
     }
@@ -871,7 +871,7 @@ void TObjEneDubchik::update_scratch() {
 void TObjEneDubchik::update_shoot() {
     s32 fire;
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         if (parts[2] != NULL) {
             update_if_active(1);
             state = -1;
@@ -989,7 +989,7 @@ void TObjEneDubchik::update_shoot() {
             }
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         if (effect != NULL) {
             effect->queue_destruction();
             effect = NULL;
@@ -1001,24 +1001,24 @@ void TObjEneDubchik::update_shoot() {
 void TObjEneDubchik::update_timed_state() {
     s16 t;
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         requested_action = (behavior_flags & 0x1000000) ? 0 : 5;
         behavior_flags |= 0x800000;
-        state = 1;
-    case 1:
-        if (!(actorFlags & 0x800000)) {
+        state = STATE_RUN;
+    case STATE_RUN:
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         if (actorFlags & ACTOR_FLAG_UNTARGETABLE) {
             t = timer;
             timer = t - 1;
             if (t < 0) {
-                state = -1;
+                state = STATE_LEAVE;
             }
         }
         break;
-    case -1:
-        actorFlags &= 0xFFFBFFFF;
+    case STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         timer = resetTimer;
         break;
     }
@@ -1026,20 +1026,20 @@ void TObjEneDubchik::update_timed_state() {
 
 void TObjEneDubchik::update_appear() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         behavior_flags |= 4;
         actorFlags |= ACTOR_FLAG_INVULNERABLE;
         requested_action = 5;
         advance_animation();
         play_appear_effects(&body_center);
         fade.start_fade_in();
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         if (fade.advance_toward_max() == 1) {
-            state = -1;
+            state = STATE_LEAVE;
         }
         return;
-    case -1:
+    case STATE_LEAVE:
         behavior_flags &= ~5;
         actorFlags &= 0xFBFFFFFF;
         update_if_active(0);
@@ -1051,9 +1051,9 @@ void TObjEneDubchik::update_return_home() {
     f32 speed;
     s32 action;
     switch ((s32)state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         if (!TObjEneDD::check_v2_mode()) {
             if (collapsed != 0) {
                 action = 7;
@@ -1065,9 +1065,9 @@ void TObjEneDubchik::update_return_home() {
             requested_action = 0;
         }
         VecCopy(&move_destination, &home_position);
-        state = 1;
+        state = STATE_RUN;
         return;
-    case 1:
+    case STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
