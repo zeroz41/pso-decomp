@@ -106,7 +106,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
         hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
-    collisionBody.flags = 0x40003;
+    collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ATTACK;
     position.y += 5.0f;
     create_particle_emitters();
     update_technique_by_state();
@@ -119,7 +119,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecS
     s32 i;
     m_name = TTecBarta::class_name;
     init_parameters();
-    collisionBody.flags = 0x40003;
+    collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ATTACK;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         hitIds[i] = NO_ENTITY_ID;
     }

@@ -159,8 +159,20 @@ TObjMotionAction nanodrago_action_table[12] = {
 };
 EnemyMoveParams nano_drago_movement = { 150.0f, 0.46296296f, 0x300, { 0x1E0000, 0, 1, 0 } };
 CollisionBody nano_drago_bodies[2] = {
-    { { 0.0f, 15.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8001, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 12.0f, 0.0f, 0, 0xA000002, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      12.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_LOW | COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 const char *nano_drago_name = "TObjEneNanoDrago";
@@ -180,13 +192,13 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     VecCopy(&move_origin, (const Vec *)(VecCopy(&move_destination, (const Vec *)(&position))));
     motion_list = nano_drago_entry_params_resource->motions;
     variant = 0;
-    add_target_attributes(2);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     state36C = setData->state;
     load_entry_params_nanodrago(variant);
     action_table = nanodrago_action_table;
     set_action_table(action_table);
     init_collision_body_parts(this, nano_drago_bodies, 2);
-    bodies[1].flags &= ~1;
+    bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &nano_drago_movement;
     bind_enemy_combat_stats(nano_drago_base_params, nano_drago_attack_params, nano_drago_resistance_params);
     update_attack_parameters();
@@ -295,11 +307,11 @@ void TObjEneNanoDrago::run_task() {
     if (cooldown > 0) {
         cameraShakeCooldown = (cooldown - 1);
     }
-    bodies[0].flags &= ~6;
+    bodies[0].flags &= ~(COLLISION_BODY_LOW | COLLISION_BODY_HIGH);
     if (flightHeight > 5.0f) {
-        bodies[0].flags |= 4;
+        bodies[0].flags |= COLLISION_BODY_HIGH;
     } else {
-        bodies[0].flags |= 2;
+        bodies[0].flags |= COLLISION_BODY_LOW;
     }
     if (xz_distance_squared(&position, &prev_position) > 2500.0f) {
         VecCopy((Vec *)(&position), (const Vec *)(&prev_position));
@@ -363,7 +375,7 @@ void TObjEneNanoDrago::render() {
     if (is_split_screen()) {
         cameraIndex = TCameraCtrl::get_camera_mode();
     }
-    if (!(actorFlags & 0x02000000) &&
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN) &&
         (viewDetail = classify_actor_view_detail(150.0f, 400.0f, 20.0f), viewDetail != 0) &&
         ((check_demo_mode() == 1) || !(behavior_flags & 0x40000))) {
         saved_model_render_flags = model_render_flags;
@@ -703,7 +715,7 @@ void TObjEneNanoDrago::update_multi_beam_state() {
 
 void TObjEneNanoDrago::update_flight_state() {
     Vec v;
-    actorFlags &= ~0x800000;
+    actorFlags &= ~ACTOR_FLAG_ON_GROUND;
     switch (state) {
     case 0:
         state = 1;
@@ -778,7 +790,7 @@ void TObjEneNanoDrago::update_flight_state() {
         flightHeight += -2.3f;
         if (flightHeight <= 0.0f) {
             flightHeight = 0.0f;
-            actorFlags |= 0x800000;
+            actorFlags |= ACTOR_FLAG_ON_GROUND;
             actorFlags &= ~0x01000000;
             velocity.y = 0.0f;
             if (requested_action != 8) {
@@ -804,7 +816,7 @@ void TObjEneNanoDrago::update_flight_state() {
         if (next_action != 4 && next_action != 5) {
             flightHeight = 0.0f;
         }
-        bodies[1].flags &= ~1;
+        bodies[1].flags &= ~COLLISION_BODY_ENABLED;
         behavior_flags &= ~0x40000;
         break;
     }
@@ -1084,7 +1096,7 @@ void TObjEneNanoDrago::update_fade_in_state() {
     switch (state) {
     case 0:
         behavior_flags = (s32)(behavior_flags | 4);
-        flags = actorFlags | 0x04000000;
+        flags = actorFlags | ACTOR_FLAG_INVULNERABLE;
         actorFlags = flags;
         requested_action = 0;
         play_area_sound_effect(&body_center);
@@ -1110,7 +1122,7 @@ void TObjEneNanoDrago::add_target_in_front_arc(TObjChara *candidate) {
     f32 dx;
     int heading;
     if ((((beamTargetCount < 12) && (candidate != 0)) && (candidate != this)) &&
-        (!(candidate->actorFlags & 0x6000800))) {
+        (!(candidate->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE)))) {
         Vec v = candidate->position;
         subtract_vector(&v, &position);
         if (!(((v.x * v.x) + (v.z * v.z)) > 160000.0f)) {

@@ -29,9 +29,11 @@ __declspec(section ".data") const char *bm_fe_obj_o_door01l_motion_names[2] = {
 BmlResourceDescriptor bm_fe_obj_o_door01l_resource_descriptor = {
     "bm_fe_obj_o_door01l.bml", bm_fe_obj_o_door01l_model_names, bm_fe_obj_o_door01l_motion_names, 1, 1,
 };
+// clang-format off
 CollisionBody door_ancient01_collision_body[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 const char *TODoorAncient01_name = "TODoorAncient01";
 
@@ -121,7 +123,7 @@ void TODoorAncient01::render() {
 void TODoorAncient01::update_closed() {
     if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f)) {
         object_state = DOOR_OPENING;
-        set_indexed_flags(0, 8);
+        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         play_sound_effect(0x4004B708, &position, 0, 0);
     }
 }
@@ -129,7 +131,7 @@ void TODoorAncient01::update_closed() {
 void TODoorAncient01::update_open() {
     if (!(door_flags & DOOR_FLAG_UNLOCKED) || !is_any_player_within_radius_xz(10000.0f)) {
         object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, 8);
+        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
         play_sound_effect(0x4004B708, &position, 0, 0);
     }
 }

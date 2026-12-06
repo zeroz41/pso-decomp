@@ -42,8 +42,14 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/boss/derolle/RandomAngle.h"
 
-const CollisionBody city_season_collision_template = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x10003,
-                                                       { 0.0f, 0.0f, 0.0f }, 0.0f };
+const CollisionBody city_season_collision_template = { { 0.0f, 0.0f, 0.0f },
+                                                       0.0f,
+                                                       0.0f,
+                                                       COLLISION_SHAPE_SPHERE,
+                                                       COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                           COLLISION_BODY_OBJECT,
+                                                       { 0.0f, 0.0f, 0.0f },
+                                                       0.0f };
 const char *TObjCity_Season_EasterEgg::class_name = "TObjCity_Season_EasterEgg";
 const char *TObjCity_Season_ValentineHeart::class_name = "TObjCity_Season_ValentineHeart";
 const char *TObjCity_Season_XmasTree::class_name = "TObjCity_Season_XmasTree";

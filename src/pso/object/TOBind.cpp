@@ -28,10 +28,12 @@ const char *bm_o_bind_model_names[3] = { "fe_obj_bind_moto.gj", "fs_obj_bind_laz
 __declspec(section ".data") const char *bm_o_bind_motion_names[2] = { "fs_obj_bind_laz_moto.njm", NULL };
 BmlResourceDescriptor bm_o_bind_resource_descriptor = { "bm_o_bind.bml", bm_o_bind_model_names, bm_o_bind_motion_names,
                                                         2, 1 };
+// clang-format off
 CollisionBody bind_collision_body_parts[2] = {
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 20.0f, -10.0f }, 5.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, -10.0f }, 5.0f, 10.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 BmlResource *TOBind::static_model_resource;
 const char *TOBind::class_name = "TOBind";
@@ -106,7 +108,7 @@ void TOBind::run_task() {
     if ((s32)this->triggered != 1) {
         if (TQuestThread::get_register(quest_mission_manager, this->index) != 0) {
             this->triggered = 1;
-            clear_player_status_flag(0, 1);
+            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         }
         update_motion();
     }

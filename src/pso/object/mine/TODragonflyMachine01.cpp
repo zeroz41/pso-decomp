@@ -79,7 +79,7 @@ TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
     animation_step = 1.0f;
     view_range = 500.0f;
     model_radius = model->chunk_model->r;
-    object_state = 0;
+    object_state = DRAGONFLY_STATE_IDLE;
     bob_rate = __fmadds(0.1f, (f32)set_params[0], 1.0f);
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
     bob_angle = DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -124,18 +124,18 @@ void TODragonflyMachine01::run_task() {
     }
     update_anim_phase();
     switch (object_state) {
-    case 0:
+    case DRAGONFLY_STATE_IDLE:
         update_yaw_animation();
         update_idle();
         return;
-    case 1:
+    case DRAGONFLY_STATE_WANDER:
         update_wander_flight();
         return;
-    case 2:
+    case DRAGONFLY_STATE_REST:
         update_yaw_animation();
         update_rest();
         return;
-    case 3:
+    case DRAGONFLY_STATE_FLEE:
         update_flee_flight();
         return;
     }

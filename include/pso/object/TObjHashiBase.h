@@ -3,9 +3,15 @@
 #include "types.h"
 #include "pso/object/base/TObjMapObject.h"
 
+// TObjHashiBase::object_state.
+enum TObjHashiBase_state {
+    HASHI_STATE_WAIT_FOR_SWITCH = 0,
+    HASHI_STATE_RISING = 1,
+    HASHI_STATE_RAISED = 2, // its collision bodies get enabled
+    HASHI_STATE_DONE = 3,
+};
+
 // A bridge that rises into place once its floor switch is set.
-// m_ac is its phase: 0 waiting for the switch, 1 rising, 2 raised (its
-// collision bodies get enabled), 3 done.
 class TObjHashiBase : public TObjMapObject {
 public:
     TObjHashiBase(TObject *parent, ObjectSetData *set_data);

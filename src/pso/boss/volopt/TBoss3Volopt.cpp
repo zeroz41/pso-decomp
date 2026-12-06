@@ -340,7 +340,7 @@ TBoss3Volopt::TBoss3Volopt(EnemyPlacement *set_data) : TObjEnemyCustom(tl_04) {
     register_by_id();
     move_to_arena(0);
     VecCopy(&position, VecCopy(&body_center, &boss3_volopt_spawn_pos));
-    actorFlags |= 0x06040000;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     volopt_cage_id = get_part_id(32);
     volopt_cage_group = get_part_group(32);
     next_action = VOLOPT_MODE_SPAWN_PARTS;
@@ -419,10 +419,10 @@ void TBoss3Volopt::run_task() {
         queue_destruction();
         return;
     }
-    if (test_actor_flags(0x4000)) {
+    if (test_actor_flags(ACTOR_FLAG_ACTION_HOLD)) {
         if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
             status_effects[STATUS_SLOT_ACTION_HOLD].clear();
-            clear_actor_flags(0x4000);
+            clear_actor_flags(ACTOR_FLAG_ACTION_HOLD);
         }
     } else {
         if (next_action != mode) {
@@ -1285,7 +1285,7 @@ void TBoss3Volopt::push_actors_out(s32 phase2) {
             continue;
         if (actor->check_value_equals(door_vo_ship_class_name))
             continue;
-        if (!(actor->bodies->flags & 0x20000))
+        if (!(actor->bodies->flags & COLLISION_BODY_INTERACT))
             continue;
         if (fabs_float(actor->position.z - center_z) > 1000.0f) {
             Vec pos = *&actor->position;
@@ -1462,7 +1462,7 @@ s32 TBoss3Volopt::collect_candidate_players() {
     volopt_candidate_count = 0;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if ((player->actorFlags & 0x02000800) == 0) {
+        if ((player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) == 0) {
             s32 floor = get_current_floor();
             s32 room = player->get_floor();
             if (room == floor) {

@@ -36,7 +36,11 @@ NJS_TEXLIST *re4_bit_texture_list;
 const char *re4_bit_name = re4_bit_class_name_string;
 
 EnemyMoveParams re4_bit_init_params = { 225.0f, 0.0f, 0x600 };
-CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f }, 2.0f, 0.0f, 0, 0x8003 };
+CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f },
+                                          2.0f,
+                                          0.0f,
+                                          COLLISION_SHAPE_SPHERE,
+                                          COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY };
 
 __declspec(section ".data") player_stats *TObjEneRe4Bit_boss_handles[2];
 __declspec(section ".data") AttackParams *TObjEneRe4Bit_attack_handles[2];

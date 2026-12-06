@@ -124,16 +124,76 @@ s32 boss5_gryphon_attack_stat_indices[3] = { 0, 1, 2 };
 s32 boss5_gryphon_resistance_stat_indices[3] = { 0, 0, 0 };
 EnemyMoveParams boss5_gryphon_movement_params = { 225.0f, 0.0f, 0x600 };
 CollisionBody boss5_gryphon_collision_body_parts[10] = {
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 extern const Vec boss5_gryphon_arena_center = { 0.0f, 0.0f, 0.0f };
 extern const DragonAttackParams boss5_gryphon_params_b = { 0, 0.0f, 30.0f, { 7.0f, 1 } };
@@ -774,7 +834,7 @@ void TBoss5Gryphon::update_body_colliders() {
         s32 i;
         for (i = 0; i < 10; i++) {
             CollisionBody *p;
-            bodies[i].flags |= 1;
+            bodies[i].flags |= COLLISION_BODY_ENABLED;
             p = &bodies[i];
             if (p->offset.y + p->center.y >= lim) {
                 set_collider_contact_high(p);
@@ -784,15 +844,15 @@ void TBoss5Gryphon::update_body_colliders() {
         }
     }
     if (flight_mode == GAL_GRYPHON_FLIGHT_MODE_LOW_FLIGHT) {
-        bodies[0].flags |= 0x300;
-        bodies[1].flags |= 0x300;
-        bodies[2].flags |= 0x300;
-        bodies[3].flags |= 0x300;
-        bodies[2].flags |= 0x300;
-        bodies[6].flags &= ~1;
-        bodies[7].flags &= ~1;
-        bodies[8].flags &= ~1;
-        bodies[9].flags &= ~1;
+        bodies[0].flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC;
+        bodies[1].flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC;
+        bodies[2].flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC;
+        bodies[3].flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC;
+        bodies[2].flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC;
+        bodies[6].flags &= ~COLLISION_BODY_ENABLED;
+        bodies[7].flags &= ~COLLISION_BODY_ENABLED;
+        bodies[8].flags &= ~COLLISION_BODY_ENABLED;
+        bodies[9].flags &= ~COLLISION_BODY_ENABLED;
         bodies[0].radius = gryphon_one_hundred_ten;
         set_collider_contact_low(&bodies[0]);
         set_collider_contact_low(&bodies[1]);
@@ -800,15 +860,15 @@ void TBoss5Gryphon::update_body_colliders() {
         set_collider_contact_low(&bodies[3]);
         set_collider_contact_low(&bodies[2]);
     } else {
-        bodies[0].flags &= ~0x300;
-        bodies[1].flags &= ~0x300;
-        bodies[2].flags &= ~0x300;
-        bodies[3].flags &= ~0x300;
-        bodies[2].flags &= ~0x300;
-        bodies[6].flags |= 1;
-        bodies[7].flags |= 1;
-        bodies[8].flags |= 1;
-        bodies[9].flags |= 1;
+        bodies[0].flags &= ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC);
+        bodies[1].flags &= ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC);
+        bodies[2].flags &= ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC);
+        bodies[3].flags &= ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC);
+        bodies[2].flags &= ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC);
+        bodies[6].flags |= COLLISION_BODY_ENABLED;
+        bodies[7].flags |= COLLISION_BODY_ENABLED;
+        bodies[8].flags |= COLLISION_BODY_ENABLED;
+        bodies[9].flags |= COLLISION_BODY_ENABLED;
         bodies[0].radius = gryphon_ten;
     }
     bodies[0].defense = boss5_gryphon_behavior_params[2]->attack.body0_defense;

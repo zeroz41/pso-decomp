@@ -528,7 +528,7 @@ TItem *TObjPlayer::get_equipped_mag() {
 }
 
 s32 TObjPlayer::is_script_controlled() {
-    return this->control_state == 6;
+    return this->control_state == CONTROL_STATE_SCRIPT;
 }
 
 void set_first_inventory_item_flag(TPlyCharData *chr) {

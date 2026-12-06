@@ -557,8 +557,14 @@ extern const s32 boss7_derolle_c_crawfish_angles_pos_z[9] = {
 
 extern const s32 boss7_derolle_c_crawfish_angles_neg_z[9] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
 
-extern const CollisionBody boss7_derolle_c_collision_body = { { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003,
-                                                              { 0.0f, 0.0f, 0.0f }, 0.0f };
+extern const CollisionBody boss7_derolle_c_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                                              25.0f,
+                                                              0.0f,
+                                                              COLLISION_SHAPE_SPHERE,
+                                                              COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                                  COLLISION_BODY_ENEMY,
+                                                              { 0.0f, 0.0f, 0.0f },
+                                                              0.0f };
 
 extern const char boss7_de_rol_le_c_model_name_boss2_b_derorure_body_nj[] = "boss2_b_derorure_body.nj";
 
@@ -1193,7 +1199,7 @@ void TBoss7DeRolLeC::update_body_colliders() {
 }
 
 void TBoss7DeRolLeC::flee_if_disturbed() {
-    if (bodies->flags & 1) {
+    if (bodies->flags & COLLISION_BODY_ENABLED) {
         submit_default_cursor_candidate();
         add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
     }
@@ -4210,7 +4216,7 @@ void TBoss7DeRolLeC::extend_all_tentacles() {
 }
 
 void TBoss7DeRolLeC::render_shadows() {
-    if (bodies->flags & 1) {
+    if (bodies->flags & COLLISION_BODY_ENABLED) {
         this->TObjEnemy::render_shadows();
     }
 }

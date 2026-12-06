@@ -56,7 +56,7 @@ TObjLuker::TObjLuker(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     s32 i;
     m_name = luker_name;
     apply_object_set_data(set_data);
-    state = 0;
+    state = LUKER_STATE_WAIT_FOR_CONFIRMATION;
     partner_id = NO_ENTITY_ID;
     owner_id = set_params[0];
     if (owner_id > 4) {
@@ -110,7 +110,7 @@ void TObjLuker::run_task() {
             }
             play_persistent_sound(0x4002B219, this, &this->position, 0, 0);
             switch (this->state) {
-            case 0:
+            case LUKER_STATE_WAIT_FOR_CONFIRMATION:
                 player_index = 0;
                 if (is_player_in_range(10.0f) != 0) {
                     flag = 0;
@@ -127,7 +127,7 @@ void TObjLuker::run_task() {
                         }
                     }
                     if (flag != 0) {
-                        this->state = 1;
+                        this->state = LUKER_STATE_CONFIRMED;
                         offset_point_toward_camera(&this->position, &effect_position, 10.0f);
                         spawn_particle_effect(&effect_position, 179);
                         p = get_player_by_client_id(local_client_id);
@@ -140,12 +140,12 @@ void TObjLuker::run_task() {
                     }
                 }
                 break;
-            case 1:
+            case LUKER_STATE_CONFIRMED:
                 if ((this->hold_frames)++ > 10) {
-                    this->state = 2;
+                    this->state = LUKER_STATE_WARPING;
                 }
                 break;
-            case 2:
+            case LUKER_STATE_WARPING:
                 transfer_to_town();
                 queue_destruction();
                 break;

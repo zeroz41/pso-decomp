@@ -25,7 +25,13 @@ const char *TPlyPtclObjectLeftHand::class_name = "TPlyPtclObjectLeftHand";
 const char *TPlyPtclObjectRightHand::class_name = "TPlyPtclObjectRightHand";
 // The follow controller's one collision body: a sphere of radius 20.
 CollisionBody ply_follow_collision_body = {
-    { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 0.0f, 0.0f },
+    20.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 Vec *TPlyFollowParticleCtrl::get_center() {
@@ -48,7 +54,7 @@ TPlyFollowParticleCtrl::TPlyFollowParticleCtrl(TObjBase *owner) : TObjCollidable
     m_name = TPlyFollowParticleCtrl::class_name;
     set_collision_body(&ply_follow_collision_body);
     register_object_by_id();
-    bodies->flags &= ~1;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     owner_id = owner->get_entity_id();
     pad_AE = 0xFFFF;
     set_position_from(&owner->center);

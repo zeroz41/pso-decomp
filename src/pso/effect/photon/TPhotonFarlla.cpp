@@ -36,9 +36,11 @@ TObjMotionAction photon_blast_farlla_params[2] = {
     { MOTION_MODE_LOOP, 0, 8, 1.0f, 0 },
 };
 
+// clang-format off
 CollisionBody farlla_collision_bodies[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 170.0f, 30.0f, 0, 0x2003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 170.0f, 30.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_PLAYER, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 void create_farlla_photon_blast_model(void) {
     farlla_photon_blast_model_buffers = new StripBufferPair(photon_blast_shared_resource->models[0].model, 0);
@@ -222,7 +224,7 @@ void TPhotonFarlla::collect_hit_targets() {
     TObjChara *candidate;
     clear_battle_param_slots();
     mark_enemy_body_contacts();
-    if (bodies->flags & 0x100000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         for (i = 0; i < 16; i++) {
             candidate = TObjPlayer::get_battle_param(i);
             if (candidate != NULL) {

@@ -59,9 +59,25 @@ BmlResource *bm5_wolf_bml_resource;
 EnemyMoveParams bm5_wolf_decision_row = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
 CollisionBody bm5_wolf_collider_params[3] = {
-    { { 0.0f, 0.0f, 0.0f }, 6.0f, 0.0f, 0, 0x8003 },
-    { { 0.0f, 0.0f, 0.0f }, 6.0f, 0.0f, 0, 0x9d03 },
-    { { 0.0f, 0.0f, 0.0f }, 6.0f, 0.0f, 0, 0x9d03 },
+    { { 0.0f, 0.0f, 0.0f },
+      6.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f },
+      6.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f },
+      6.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY },
 };
 
 const char *bm_ene_bm5_wolf_model_names[3] = {
@@ -1354,7 +1370,8 @@ void TObjEneBm5Wolf::circling_state(s32 event) {
             this->play_speed = 1.1f * this->current_speed;
             this->turn_pose_to_target();
             this->check_collisions();
-            if (this->bodies->flags & 0x380000) {
+            if (this->bodies->flags &
+                (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 this->circle_shift_timer = 20;
             }
         }
@@ -1583,7 +1600,8 @@ void TObjEneBm5Wolf::repositioning_state(s32 event) {
             this->attack_collider->position.y = this->position.y;
             this->attack_collider->position.z = this->position.z + dz;
             this->attack_collider->update_collisions();
-            if (!(this->attack_collider->bodies->flags & 0x380000)) {
+            if (!(this->attack_collider->bodies->flags &
+                  (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT))) {
                 dx *= 2.0f;
                 dz *= 2.0f;
                 if (this->enemy_probe_wall_ahead(dx, dz, 1.0f) == NULL) {

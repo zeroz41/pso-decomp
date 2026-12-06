@@ -171,13 +171,55 @@ s32 boss1_dragon_attack_stat_indices[5] = { 0, 1, 2, 3, 4 };
 s32 boss1_dragon_resistance_stat_indices[5] = { 0, 0, 0, 0, 0 };
 EnemyMoveParams boss1_dragon_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody boss1_dragon_collision_body_parts[7] = {
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 const char *boss1_dragon_model_names[3] = {
     "boss1_s_nb_dragon.nj",
@@ -501,7 +543,7 @@ void TBoss1DragonAttackCollider::area_attack_receive_direct(TObjChara *chara, co
 
     for (i = 0; i < chara->body_count; i++) {
         e = &chara->bodies[i];
-        if (e->flags & 0x04000000) {
+        if (e->flags & COLLISION_BODY_HIT) {
             DirectAttackPayload attack = *payload;
             chara->receive_direct_attack(this->owner, attack, e, -1, -1);
             apply_dragon_hit_ailment(chara);
@@ -1939,7 +1981,10 @@ void TBoss1Dragon::emit_v2_enemy_effect(const Vec *position, const DragonAttackP
                                         AreaAttackHistory *history) {
     ((TAttackCollider *)this->attack_collider)->set_position_from(position);
     this->attack_collider->bodies->radius = params->radius;
-    this->attack_collider->bodies->flags = 0x9D03;
+    this->attack_collider->bodies->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                           COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                           COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+                                           COLLISION_BODY_ENEMY;
     this->attack_collider->call_vt16_with_default(const_cast<AreaAttackContact *>(&params->contact), history);
 }
 
@@ -1950,7 +1995,10 @@ void TBoss1Dragon::emit_v2_effect_at_position(const DragonAttackParams *params) 
 void TBoss1Dragon::setup_v2_instance(const Vec *position, DragonAttackParams *params, AreaAttackHistory *history) {
     ((TAttackCollider *)this->attack_collider)->set_position_from(position);
     this->attack_collider->bodies->radius = params->radius;
-    this->attack_collider->bodies->flags = 0x9D03;
+    this->attack_collider->bodies->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                           COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                           COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+                                           COLLISION_BODY_ENEMY;
     this->attack_collider->call_vt13_with_default(&params->contact, &params->attack, history);
 }
 
@@ -2028,7 +2076,7 @@ void TBoss1Dragon::hold_captured_player() {
         if (player_floor == current_floor) {
             player->start_freeze();
             player->protection.set_frames(20);
-            player->actorFlags = player->actorFlags & 0xFFEFFFDF;
+            player->actorFlags = player->actorFlags & ~(ACTOR_STATUS_FREEZE | ACTOR_FLAG_TARGET_NEAR);
             VecCopy(&player->position, &this->position);
             player->position.y = player->position.y - 200.0f;
             player->rotation.y = this->rotation.y;
@@ -2045,7 +2093,7 @@ void TBoss1Dragon::release_held_player() {
     player = get_player_by_client_id((s32)this->target_client_id);
     if (player != NULL) {
         player->end_camera_pan();
-        player->actorFlags = player->actorFlags & 0xFDFFFFFF;
+        player->actorFlags = player->actorFlags & ~ACTOR_FLAG_HIDDEN;
         player->protection.reset_lobby_model();
         player->position.y = 0.0f;
         client_id = this->target_client_id;

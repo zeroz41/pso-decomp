@@ -7,6 +7,16 @@
 struct TWindowMessage;
 struct TWindowSubComCardList;
 
+// TObjChallenge4PRetry::state, in TObjChallengeRetry's words (update_giveup acts only in Pioneer 2; nothing sets the
+// confirm step, which TObjChallengeRetry returns to when the menu is cancelled).
+enum TObjChallenge4PRetry_state {
+    CHALLENGE_4P_RETRY_STATE_WAIT_IN_PIONEER2 = 0,
+    CHALLENGE_4P_RETRY_STATE_CONFIRM_UNUSED = 1,
+    CHALLENGE_4P_RETRY_STATE_RETRY_MENU = 2,
+    CHALLENGE_4P_RETRY_STATE_LOSS_SEQUENCE = 3,
+    CHALLENGE_4P_RETRY_STATE_DESTROY_COUNTDOWN = 4,
+};
+
 class TObjChallenge4PRetry : public TObject {
 public:
     s32 state;

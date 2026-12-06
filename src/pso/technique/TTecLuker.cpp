@@ -56,8 +56,17 @@
 #include "pso/object/base/AttackKind.h"
 
 // The collision body every telepipe field collider starts from: a 0.01 sphere.
-CollisionBody telepipe_field_collision_body_template = { { 0.0f, 0.0f, 0.0f }, 0.01f, 0.0f, 0, 0x8031F0B,
-                                                         { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody telepipe_field_collision_body_template = {
+    { 0.0f, 0.0f, 0.0f },
+    0.01f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_NO_RESPONSE_PLAYER |
+        COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+        COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT | COLLISION_BODY_NO_LOCK_ON,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f
+};
 u8 TTecLuker::visit_counts[4] = { 0, 0, 0, 0 };
 void reset_telepipe_visit_counts(void);
 extern "C" {

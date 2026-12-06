@@ -23,7 +23,12 @@
 #include "pso/enemy/EnemyRtIndex.h"
 
 // The joint's one collision body (init_params copies it), then its class name.
-extern const CollisionBody boss7_joint_collision_body_desc = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
+extern const CollisionBody boss7_joint_collision_body_desc = { { 0.0f, 0.0f, 0.0f },
+                                                               50.0f,
+                                                               0.0f,
+                                                               COLLISION_SHAPE_SPHERE,
+                                                               COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                                   COLLISION_BODY_ENEMY };
 const char *TBoss7Joint::name = "TBoss7Joint";
 
 EnemyMoveParams boss7_joint_params = { 225.0f, 0.0f, 0x600 };
@@ -95,7 +100,7 @@ void TBoss7Joint::run_task() {
         update_status_effects();
         store_position();
         update_body_colliders();
-        if (bodies->flags & 1) {
+        if (bodies->flags & COLLISION_BODY_ENABLED) {
             submit_default_cursor_candidate();
             add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 1.2f);
         }
@@ -127,19 +132,19 @@ void TBoss7Joint::store_position() {
 void TBoss7Joint::update_body_colliders() {
     f32 y = position.y;
     if (y < (boss7_sea_level_y - 50.0f)) {
-        bodies->flags &= ~7;
+        bodies->flags &= ~(COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH);
     } else if (y >= 30.0f) {
-        bodies->flags |= 5;
-        bodies->flags &= ~2;
+        bodies->flags |= COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH;
+        bodies->flags &= ~COLLISION_BODY_LOW;
     } else {
-        bodies->flags |= 3;
-        bodies->flags &= ~4;
+        bodies->flags |= COLLISION_BODY_ENABLED | COLLISION_BODY_LOW;
+        bodies->flags &= ~COLLISION_BODY_HIGH;
     }
     transform_part_positions();
 }
 
 void TBoss7Joint::enable_body_collision() {
-    if (bodies->flags & 6) {
+    if (bodies->flags & (COLLISION_BODY_LOW | COLLISION_BODY_HIGH)) {
         TObjEneDD::enable_body_collision();
         return;
     }

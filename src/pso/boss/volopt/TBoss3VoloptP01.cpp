@@ -67,8 +67,13 @@ static TObjMotionAction volopt_p01_action_table[6] = {
     { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x10 }, { MOTION_MODE_CHAIN, 2, 12, 1.0f, 0 },
 };
 static EnemyMoveParams volopt_p01_movement = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
-static CollisionBody volopt_p01_collision_parts = { { 0.0f, 18.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003,
-                                                    { 0.0f, 0.0f, 0.0f },  0.0f };
+static CollisionBody volopt_p01_collision_parts = { { 0.0f, 18.0f, 0.0f },
+                                                    8.0f,
+                                                    0.0f,
+                                                    COLLISION_SHAPE_SPHERE,
+                                                    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                                    { 0.0f, 0.0f, 0.0f },
+                                                    0.0f };
 static BreakUpParamRow volopt_p01_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 
 void TObjVoloptShutter::open() {
@@ -153,10 +158,10 @@ void TBoss3VoloptP01::init_params() {
     register_by_id();
     load_model(17);
     start_rise();
-    bodies->flags &= ~1;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     charge_effect = NULL;
     glow_effect = NULL;
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     set_actor_flags(0x8000);
     clear_lobby_object_state();
 }
@@ -195,13 +200,13 @@ void TBoss3VoloptP01::run_task() {
     }
     if (is_actor_dead()) {
         run_death_reaction();
-    } else if (was_hit() && !(actorFlags & 0x04000000)) {
+    } else if (was_hit() && !(actorFlags & ACTOR_FLAG_INVULNERABLE)) {
         run_hit_reaction();
     }
-    if (test_actor_flags(0x4000)) {
+    if (test_actor_flags(ACTOR_FLAG_ACTION_HOLD)) {
         if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
             status_effects[STATUS_SLOT_ACTION_HOLD].clear();
-            clear_actor_flags(0x4000);
+            clear_actor_flags(ACTOR_FLAG_ACTION_HOLD);
         }
     } else {
         if (mode != next_action) {
@@ -249,7 +254,7 @@ void TBoss3VoloptP01::run_demo_task() {}
 void TBoss3VoloptP01::render() {
     u32 flags;
 
-    if (!(actorFlags & 0x02000000) && update_object_view_visibility(400.0f, 40.0f) != 0) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN) && update_object_view_visibility(400.0f, 40.0f) != 0) {
         set_texture_list(texlist);
         select_actor_lighting(this);
         toggle_particle_effect();
@@ -347,9 +352,9 @@ void TBoss3VoloptP01::update_breakup() {
     switch (state) {
     case 0:
         set_flags_30();
-        actorFlags |= 0x44040000;
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE | ACTOR_FLAG_OBJECT;
         actorFlags &= ~ACTOR_FLAG_ENEMY;
-        bodies->flags |= 0x1000;
+        bodies->flags |= COLLISION_BODY_NO_RESPONSE_ATTACK;
         this->requested_action = 4;
         state = 1;
         timer = 90;
@@ -626,7 +631,7 @@ void TBoss3VoloptP01::update_attack() {
 void TBoss3VoloptP01::start_rise() {
     rise_phase = 0;
     y_offset = -40.0f;
-    bodies->flags |= 1;
+    bodies->flags |= COLLISION_BODY_ENABLED;
 }
 
 s32 TBoss3VoloptP01::update_rise() {
@@ -744,7 +749,7 @@ s32 TBoss3VoloptP01::fire_zonde_at_players() {
         if (player == NULL || player->get_entity_id() >= FIRST_ENEMY_ID) {
             break;
         }
-        if (!(player->actorFlags & 0x02000800)) {
+        if (!(player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
             list[n] = player;
             n++;
         }
@@ -796,7 +801,8 @@ void TBoss3VoloptP01::cast_tech_on_players() {
         n = 0;
         for (i = 0; i < registered_player_count; i++) {
             player = TObjPlayer::get_player_data(i);
-            if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID && !(player->actorFlags & 0x02000800)) {
+            if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID &&
+                !(player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
                 targets.records[n].id = player->get_entity_id();
                 targets.records[n].flag = 1;
                 n++;
@@ -810,7 +816,8 @@ void TBoss3VoloptP01::cast_tech_on_players() {
     case 1:
         for (j = 0; j < registered_player_count; j++) {
             player = TObjPlayer::get_player_data(j);
-            if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID && !(player->actorFlags & 0x02000800)) {
+            if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID &&
+                !(player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
                 TTecFoie::create_ex(this, &pos, &player->body_center, 29);
             }
         }
@@ -818,7 +825,8 @@ void TBoss3VoloptP01::cast_tech_on_players() {
     case 2:
         for (k = 0; k < registered_player_count; k++) {
             target = TObjPlayer::get_player_data(k);
-            if (target != NULL && target->get_entity_id() < FIRST_ENEMY_ID && !(target->actorFlags & 0x02000800)) {
+            if (target != NULL && target->get_entity_id() < FIRST_ENEMY_ID &&
+                !(target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
                 TTecGiBarta::create(this, &pos, &target->body_center, 29);
             }
         }

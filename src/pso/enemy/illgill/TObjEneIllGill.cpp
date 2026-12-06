@@ -64,6 +64,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
+#include "pso/weapon/WeaponSpecialKind.h"
 extern "C" {
 BmlResource *illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -104,8 +105,13 @@ TObjMotionAction illGillActions[10] = {
     { MOTION_MODE_ONCE, 9, 2, 1.0f, 0x20 }, { MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x20 },
 };
 EnemyMoveParams illGillMovement = { 400.0f, 0.9f, 0x400, { 0x1e0000, 0, 1, 0 } };
-CollisionBody illGillCollisionBody = { { 0.0f, 13.200001f, 0.0f }, 7.2000003f, 0.0f, 0, 0x8003,
-                                       { 0.0f, 0.0f, 0.0f },       0.0f };
+CollisionBody illGillCollisionBody = { { 0.0f, 13.200001f, 0.0f },
+                                       7.2000003f,
+                                       0.0f,
+                                       COLLISION_SHAPE_SPHERE,
+                                       COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                       { 0.0f, 0.0f, 0.0f },
+                                       0.0f };
 AttackParams *ill_gill_combat_parameter_variants[4] = { 0, 0, 0, 0 };
 const char *TObjEneIllGill_class_name = "TObjEneIllGill";
 const NpcAnimationBinding illGillAnimBinding = { NULL, illGillActions, 0, 1, 10 };
@@ -167,7 +173,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjE
     scale.x = 1.2f;
     scale.y = 1.2f;
     scale.z = 1.2f;
-    this->add_target_attributes(8);
+    this->add_target_attributes(TARGET_ATTRIBUTE_DARK);
     init_collision_body_parts(this, &illGillCollisionBody, 1);
     this->update_prev_position();
     copy_position();
@@ -254,7 +260,7 @@ void TObjEneIllGill::run_task() {
     case 9:
         break;
     }
-    if (this->target != NULL && (((TObjChara *)this->target)->actorFlags & 0x02000800)) {
+    if (this->target != NULL && (((TObjChara *)this->target)->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         this->actionTimer = 0;
         this->actorFlags &= ~0x200000;
         this->target = NULL;
@@ -339,7 +345,7 @@ void TObjEneIllGill::refresh_target() {
                     continue;
                 if (id == entity_id)
                     continue;
-                if (pl->actorFlags & 0x02000800)
+                if (pl->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))
                     continue;
                 VecCopy(&v, &pl->body_center);
                 subtract_vector(&v, &body_center);
@@ -359,17 +365,17 @@ void TObjEneIllGill::refresh_target() {
             if (ent != 0) {
                 if (ent->get_floor() == get_current_floor()) {
                     target = ent;
-                    clear_actor_flags(0x04040000);
+                    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
                     return;
                 }
             }
             target = 0;
-            set_actor_flags(0x04040000);
+            set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
             return;
         }
         if (t < FIRST_OBJECT_ID) {
             target = get_enemy_entity(t);
-            clear_actor_flags(0x04040000);
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         }
     }
 }
@@ -385,7 +391,7 @@ s32 TObjEneIllGill::update_action_hold_status() {
             fadingIn = 0;
             phase = 0;
             requested_action = 1;
-            clear_actor_flags(0x04040000);
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
             break;
         }
         return 1;
@@ -402,7 +408,7 @@ s32 TObjEneIllGill::update_movement_status() {
             fadingIn = 0;
             phase = 0;
             requested_action = 1;
-            clear_actor_flags(0x04040000);
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
             break;
         }
         return 1;
@@ -532,7 +538,7 @@ void TObjEneIllGill::update_idle() {
         break;
     default:
         this->requested_action = 0;
-        if (!(this->actorFlags & 0x800000)) {
+        if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, (s32 *)(0), 0.0f);
         }
         break;
@@ -549,7 +555,7 @@ void TObjEneIllGill::update_forward_movement() {
     EnemyMoveParams *movement;
     this->requested_action = 0;
     this->advance_animation();
-    this->set_actor_flags(0x04040000);
+    this->set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     v.y = 0.0f;
     v.x = 0.0f;
     v.z = 1.0f;
@@ -586,7 +592,7 @@ void TObjEneIllGill::update_chase_target() {
     f32 d;
     s32 a;
     f32 t;
-    this->clear_actor_flags(0x04040000);
+    this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     r = movementParameters->move_speed;
     id = movementParameters->turn_speed;
     this->advance_animation();
@@ -645,7 +651,8 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
     u16 id;
     TObjChara *pl;
 
-    if (this->target != NULL && this->attack_params != NULL && !(this->target->actorFlags & 0x02000800)) {
+    if (this->target != NULL && this->attack_params != NULL &&
+        !(this->target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         if (test_actor_flags(0x2000)) {
             this->attackType = 3;
             bind_enemy_combat_stats(NULL, ill_gill_combat_parameter_variants[this->attackType], NULL);
@@ -725,7 +732,7 @@ void TObjEneIllGill::run_attack_action() {
         break;
     }
     this->actorFlags |= 0x200000;
-    this->actorFlags &= ~0x40000;
+    this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 
 void TObjEneIllGill::update_weapon_attack() {
@@ -753,7 +760,7 @@ void TObjEneIllGill::update_weapon_attack() {
         this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
-    this->clear_actor_flags(0x04040000);
+    this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     {
         play_speed = illGillAttackBehavior->animationSpeed * action_table[requested_action].speed;
     }
@@ -917,18 +924,18 @@ void TObjEneIllGill::free_resources() {
 }
 
 void TObjEneIllGill::run_miss_reaction() {
-    clear_actor_flags(0x100);
+    clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
 }
 
 void TObjEneIllGill::update_state_6() {
     this->clear_actor_flags((int)(0x04040000U));
     this->advance_animation();
-    if (!(this->actorFlags & 0x800000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, (s32 *)(0), 0.0f);
     }
     update_collisions();
     if (actionTimer-- < 0) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFEFF);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_ATTACK_MISSED);
         this->actionTimer = (s32)this->resetTimer;
         this->referenceHp = (s16)this->hp;
     }
@@ -940,7 +947,7 @@ void TObjEneIllGill::run_hit_reaction() {
         this->referenceHp = (s16)this->hp;
         this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
         this->hit_flags = 0;
-        bodies->flags = (s32)(bodies->flags & 0xFBFFFFFF);
+        bodies->flags = (s32)(bodies->flags & ~COLLISION_BODY_HIT);
         return;
     }
     if ((s16)this->mode != 7) {
@@ -948,12 +955,12 @@ void TObjEneIllGill::run_hit_reaction() {
         this->requested_action = 5;
         this->free_resources();
     }
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_UNTARGETABLE);
     this->actorFlags = (s32)(this->actorFlags & 0xFFDFFFFF);
 }
 
 void TObjEneIllGill::update_damage_recovery() {
-    this->clear_actor_flags(0x04040000);
+    this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->advance_animation();
     this->velocity.z = 0.0f;
     this->velocity.x = 0.0f;
@@ -963,8 +970,8 @@ void TObjEneIllGill::update_damage_recovery() {
         play_sound_effect(0x4003A350, &position, 0, 0);
     }
     if (this->action_flags != 8) {
-        this->actorFlags &= ~0x600;
-        this->bodies->flags &= ~0x04000000;
+        this->actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
+        this->bodies->flags &= ~COLLISION_BODY_HIT;
         if ((f32)this->hp < 0.25f * (f32)this->hpmax) {
             this->actorFlags |= 0x2000;
             this->target = 0;
@@ -983,7 +990,7 @@ void TObjEneIllGill::run_death_reaction() {
         this->mode = 8;
         this->phase = 0;
         this->requested_action = 6;
-        bodies->flags = (s32)(bodies->flags & 0xFFFF7FFE);
+        bodies->flags = (s32)(bodies->flags & ~(COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY));
         this->free_resources();
         spawn_particle_effect(&body_center, 242);
         refresh_lobby_state();
@@ -992,7 +999,7 @@ void TObjEneIllGill::run_death_reaction() {
 }
 
 void TObjEneIllGill::update_death_fall() {
-    this->set_actor_flags(0x04040000);
+    this->set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->advance_animation();
     switch (this->phase) {
     default:
@@ -1083,7 +1090,7 @@ void TObjEneIllGill::update_shadow_attack() {
         this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
-    this->clear_actor_flags(0x04040000);
+    this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->advance_animation();
     switch (this->phase) {
     case 0:
@@ -1136,7 +1143,7 @@ void TObjEneIllGill::update_shadow_attack() {
                 subtract_vector(&w, &shadowEffectPosition);
                 atan2_float(w.z, newton_sqrtf(w.x * w.x + w.y * w.y));
                 atan2_float(w.x, w.y);
-                if (this->action_flags != 4 && !((TObjCollidable *)target)->test_actor_flags(0x04000000)) {
+                if (this->action_flags != 4 && !((TObjCollidable *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
                     new TObjIllGillKage(tl_05, this->target);
                 }
             } else {
@@ -1180,7 +1187,7 @@ void TObjEneIllGill::update_charge_attack() {
         this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
-    this->clear_actor_flags(0x40000);
+    this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     if (this->target == NULL) {
         this->targetId = NO_ENTITY_ID;
         this->clear_actor_flags(0x4202000);
@@ -1223,8 +1230,8 @@ void TObjEneIllGill::update_charge_attack() {
                     select_enemy_destination(this, this->target->body_center, 1) != 0) {
                     this->phase = 1;
                     this->requested_action = 8;
-                    this->set_actor_flags(0x4000000);
-                    this->set_indexed_flags(0, 0x80);
+                    this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
+                    this->set_indexed_flags(0, COLLISION_BODY_IGNORE_ATTACK);
                     copy_position_if_valid(this, this->body_center);
                     this->actionTimer = 10;
                     play_sound_effect(0x4003A34E, &this->position, 0, 0);
@@ -1284,8 +1291,8 @@ void TObjEneIllGill::update_charge_attack() {
         if (this->actionTimer < 0) {
             this->phase = 2;
             this->requested_action = 9;
-            this->clear_actor_flags(0x4000000);
-            this->clear_player_status_flag(0, 0x80);
+            this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
+            this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
             if (this->primaryEffect == 0) {
                 this->primaryEffect = create_particle_emitter(&this->chargeEffectPosition1, 546);
             }
@@ -1299,8 +1306,8 @@ void TObjEneIllGill::update_charge_attack() {
         TObjChara **hit;
         TObjChara *p;
         s32 i;
-        this->clear_actor_flags(0x4000000);
-        this->clear_player_status_flag(0, 0x80);
+        this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
+        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
         {
             this->play_speed = this->action_table[this->requested_action].speed;
         }
@@ -1317,7 +1324,7 @@ void TObjEneIllGill::update_charge_attack() {
                 }
                 if (this->find_actor_body_contact(p, 10000.0f) != 0 && p->select_melee_contact_body(this, 1.0f) != 0) {
                     f32 dmg = p->receive_physical_attack(this, 1.0f);
-                    p->set_actor_flags(0x400);
+                    p->set_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE);
                     p->apply_knockback_from_attacker(this, 2.0f * dmg);
                     *hit = p;
                     if (!is_split_screen() && local_client_id == p->get_entity_id()) {

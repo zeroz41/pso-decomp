@@ -20,7 +20,13 @@ BmlResourceDescriptor bm_fs_obj_cakeya_resource_descriptor = {
     "bm_fs_obj_cakeya.bml", bm_fs_obj_cakeya_model_names, bm_fs_obj_cakeya_motion_names, 1, 0,
 };
 CollisionBody cakeshop_cave01_collision_body_part[] = {
-    { { 0.0f, 22.5f, 0.0f }, 15.0f, 35.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 22.5f, 0.0f },
+      15.0f,
+      35.0f,
+      COLLISION_SHAPE_BOX,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 const char *TOCakeshopCave01_class_name = "TOCakeshopCave01";
 BmlResource *cakeshop_cave01_model_resource;

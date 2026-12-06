@@ -117,7 +117,7 @@ void TObjEnemyCustom::update_state() {
         state = 1;
     case 1:
         advance_animation();
-        if (!(actorFlags & 0x800000)) {
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         break;
@@ -196,7 +196,7 @@ void TObjEnemyCustom::update_state_machine() {
         state = 1;
     case 1:
         advance_animation();
-        if (!(actorFlags & 0x800000)) {
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         update_collisions();
@@ -482,7 +482,7 @@ u16 TObjEnemyCustom::find_nearest_enemy(Vec *out, f32 radius) {
         if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
             continue;
         }
-        if (entity->actorFlags & 0x2000800) {
+        if (entity->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) {
             continue;
         }
         distance = calc_xz_distance_sq(this, entity, &offset);

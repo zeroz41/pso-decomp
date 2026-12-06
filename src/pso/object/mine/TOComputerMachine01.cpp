@@ -21,8 +21,14 @@ const char *bm_fs_obj_kenkyu_com_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_fs_obj_kenkyu_com_resource_descriptor = { "bm_fs_obj_kenkyu_com.bml",
                                                                    bm_fs_obj_kenkyu_com_model_names,
                                                                    bm_fs_obj_kenkyu_com_motion_names, 1, 0 };
-CollisionBody computer_machine01_collision_body = { { 0.0f, 15.0f, 0.0f }, 9.0f, 24.0f, 1, 0x30003,
-                                                    { 0.0f, 0.0f, 0.0f },  0.0f };
+CollisionBody computer_machine01_collision_body = { { 0.0f, 15.0f, 0.0f },
+                                                    9.0f,
+                                                    24.0f,
+                                                    COLLISION_SHAPE_BOX,
+                                                    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                        COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT,
+                                                    { 0.0f, 0.0f, 0.0f },
+                                                    0.0f };
 const char *TOComputerMachine01::class_name = "TOComputerMachine01";
 BmlResource *TOComputerMachine01::model_resource;
 s32 TOComputerMachine01::last_scroll_frame;

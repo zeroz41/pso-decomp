@@ -132,8 +132,20 @@ EnemyMoveParams gigue_move_params = {
 };
 
 CollisionBody gigue_collision_bodies[2] = {
-    { { 0.0f, 15.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8001, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 12.0f, 0.0f, 0, 0xA000002, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      12.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_LOW | COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 const char *me1_gi_gue_name = "TObjEneMe1GiGue";
@@ -173,7 +185,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     action_table = gigue_enemy_param_table;
     set_action_table(action_table);
     init_collision_body_parts(this, gigue_collision_bodies, 2);
-    bodies[1].flags &= ~1;
+    bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &gigue_move_params;
     bind_enemy_combat_stats(ene_me1_gigue_boss_id, gigue_attack_params, gigue_resistance_params);
     update_direction();
@@ -298,11 +310,11 @@ void TObjEneMe1GiGue::run_task() {
     if (cameraShakeCooldown > 0) {
         cameraShakeCooldown--;
     }
-    bodies[0].flags &= ~6;
+    bodies[0].flags &= ~(COLLISION_BODY_LOW | COLLISION_BODY_HIGH);
     if (flightHeight > 5.0f) {
-        bodies[0].flags |= 4;
+        bodies[0].flags |= COLLISION_BODY_HIGH;
     } else {
-        bodies[0].flags |= 2;
+        bodies[0].flags |= COLLISION_BODY_LOW;
     }
     cameraFade.update();
     if (xz_distance_squared(&position, &prev_position) > 2500.0f) {
@@ -361,7 +373,7 @@ void TObjEneMe1GiGue::render() {
     s32 vis;
     s32 ok;
 
-    if (actorFlags & 0x2000000) {
+    if (actorFlags & ACTOR_FLAG_HIDDEN) {
         return;
     }
     if (get_current_floor_area() == AREA_TOWER) {
@@ -823,7 +835,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
             this->state = 2;
             play_sound_effect(remap_sound_id(0x3A818), &this->position, 0, 0);
             this->actorFlags |= 0x1000000;
-            this->actorFlags &= ~0x800000;
+            this->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
             this->find_target_in_range(this->movementParameters->search_range);
             if (this->target != NULL) {
                 Vec d;
@@ -842,7 +854,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         break;
     case 2: {
         s32 rising;
-        this->actorFlags &= ~0x800000;
+        this->actorFlags &= ~ACTOR_FLAG_ON_GROUND;
         this->advance_animation();
         calc_velocity_toward_destination(this, this->position, this->moveDestination, get_gigue_float_parameter(0));
         rising = 1;
@@ -896,7 +908,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         this->flightHeight += -2.3f;
         if (this->flightHeight <= 0.0f) {
             this->flightHeight = 0.0f;
-            this->actorFlags |= 0x800000;
+            this->actorFlags |= ACTOR_FLAG_ON_GROUND;
             this->actorFlags &= ~0x1000000;
             this->velocity.y = 0.0f;
             if (this->requested_action != 8) {
@@ -926,7 +938,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         if (this->next_action != 4 && this->next_action != 5) {
             this->flightHeight = 0.0f;
         }
-        this->bodies[1].flags &= ~1;
+        this->bodies[1].flags &= ~COLLISION_BODY_ENABLED;
         this->behavior_flags &= ~0x40000;
         this->approachCount = 0;
         break;
@@ -1103,12 +1115,12 @@ void TObjEneMe1GiGue::update_landing_state() {
         state = 1;
     case 1:
         advance_animation();
-        bodies[1].flags |= 1;
+        bodies[1].flags |= COLLISION_BODY_ENABLED;
         flightHeight += -2.3f;
         height = flightHeight;
         if (height <= 0.0f) {
             flightHeight = 0.0f;
-            actorFlags |= 0x800000;
+            actorFlags |= ACTOR_FLAG_ON_GROUND;
             actorFlags &= ~0x1000000;
             velocity.y = 0.0f;
             if (requested_action != 8) {
@@ -1141,7 +1153,7 @@ void TObjEneMe1GiGue::init() {
     switch (state) {
     case 0:
         behavior_flags |= 4;
-        flags = actorFlags | 0x04000000;
+        flags = actorFlags | ACTOR_FLAG_INVULNERABLE;
         actorFlags = flags;
         requested_action = 0;
         play_area_sound_effect(&body_center);
@@ -1166,7 +1178,8 @@ void TObjEneMe1GiGue::init() {
 
 void TObjEneMe1GiGue::add_target_in_cone(TObjChara *target) {
     int angle;
-    if (this->targetCount < 12 && target != NULL && target != this && !(target->actorFlags & 0x06000800)) {
+    if (this->targetCount < 12 && target != NULL && target != this &&
+        !(target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE))) {
         Vec v = target->position;
         subtract_vector(&v, &this->position);
         if (!(v.x * v.x + v.z * v.z > this->attackRange * this->attackRange)) {

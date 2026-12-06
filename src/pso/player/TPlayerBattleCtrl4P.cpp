@@ -905,7 +905,7 @@ s32 TPlayerBattleCtrl4P::check_all_players_flag() {
 
     for (client_id = 0; client_id < 4; client_id++) {
         player = get_player_by_client_id(client_id);
-        if (player != NULL && player->test_actor_flags(0x02000000)) {
+        if (player != NULL && player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             return 0;
         }
     }

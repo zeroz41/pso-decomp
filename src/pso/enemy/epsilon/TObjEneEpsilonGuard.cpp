@@ -64,8 +64,20 @@ TObjMotionAction epsilon_guard_action_table[1] = {
     { MOTION_MODE_LOOP, 0, 2, 1.0f, 0 },
 };
 CollisionBody epsilon_guard_model_desc[2] = {
-    { { 0.0f, 12.0f, 0.0f }, 2.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.0f, 0.0f }, 36.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.0f, 0.0f },
+      2.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 12.0f, 0.0f },
+      36.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 s32 TObjEneEpsilon::update_movement_status() {
@@ -111,7 +123,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(epsilon_guard_boss_stat_handle, epsilon_guard_shared_handler_b, epsilon_guard_registered_object_handle);
-    set_indexed_flags(0, 0x80020);
+    set_indexed_flags(0, COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_TOUCHES_PLAYER);
     add_machine_attribute();
     movementParameters = &epsilon_guard_params;
     initialize_enemy_state(RT_INDEX_EPSIGARD);
@@ -235,7 +247,7 @@ void TObjEneEpsilonGuard::update_center_position() {
 
 void TObjEneEpsilonGuard::check_collisions() {
     TObjEneDD::check_collisions();
-    if (bodies->flags & 0x400000) {
+    if (bodies->flags & COLLISION_BODY_BLOCKED_BY_PLAYER) {
         flags |= 0x80;
     } else {
         flags &= ~0x80;
@@ -337,7 +349,7 @@ void TObjEneEpsilonGuard::update_effect_attack() {
         VecCopy(&collider->position, &position);
         clear_battle_param_slots();
         collider->check_object_collisions();
-        if (collider->bodies->flags & 0x80000) {
+        if (collider->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
             for (i = 0; i < 16; i++) {
                 p = TObjPlayer::get_battle_param(i);
                 if (p == NULL) {
@@ -564,7 +576,7 @@ void TObjEneEpsilonGuard::advance_camera_ctrl_step(NJS_OBJECT *) {
 
 void TObjEneEpsilonGuard::render() {
     s32 detail;
-    if (!check_demo_mode() && !(actorFlags & 0x02000000)) {
+    if (!check_demo_mode() && !(actorFlags & ACTOR_FLAG_HIDDEN)) {
         detail = 0;
         if (!(flags & 0x10)) {
             if (is_online()) {

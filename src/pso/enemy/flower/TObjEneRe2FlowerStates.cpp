@@ -182,7 +182,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         noop();
         break;
     case ENEMY_STATE_LEAVE:
-        actorFlags &= ~0x04000000;
+        actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         flags &= ~2;
         break;
     }

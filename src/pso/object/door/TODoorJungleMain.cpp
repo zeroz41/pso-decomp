@@ -68,9 +68,11 @@ BmlResourceDescriptor bm_o_jungle_doormain_resource_descriptor = {
     "bm_o_jungle_doormain.bml", bm_o_jungle_doormain_model_names, bm_o_jungle_doormain_motion_names, 4, 1,
 };
 
+// clang-format off
 CollisionBody TODoorJungleMain_collision_body_parts[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 20.0f, 80.0f, 1, 0x10003 },
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 80.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT },
 };
+// clang-format on
 
 // Story-flag ids of the three jungle switches (shared with TOKeyJungleMain).
 const s32 TOKeyJungleMain::story_flags[3] = { 0x46, 0x47, 0x48 };
@@ -131,7 +133,7 @@ void TODoorJungleMain::run_task() {
         animation_end_frame += this->animation_step;
         t = animation_end_frame;
         if ((f32)(u32)(motion->nbFrame - 1) - 70.0f < t && t < (f32)(u32)(motion->nbFrame - 1)) {
-            set_indexed_flags(0, 8);
+            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
             if (map_csn != NULL) {
                 map_csn->queue_destruction();
                 map_csn = NULL;
@@ -161,7 +163,7 @@ void TODoorJungleMain::run_task() {
         minimap_render_gate(&this->position, 0xFF00FF00, this->rotation.y, 0, 0);
     } else {
         minimap_render_gate(&this->position, 0xFFFF0000, this->rotation.y, 0, 0);
-        clear_player_status_flag(0, 8);
+        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
 
@@ -276,7 +278,7 @@ void TODoorJungleMain::apply_saved_state(QuestObjectEntry *state, s32 live) {
         this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
         if (live == 0) {
             this->animation_end_frame = (f32)(this->motion->nbFrame - 1);
-            set_indexed_flags(0, 8);
+            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
             if (map_csn != NULL) {
                 map_csn->queue_destruction();
                 map_csn = NULL;

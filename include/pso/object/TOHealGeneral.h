@@ -7,6 +7,13 @@
 struct BmlResource;
 class TParticleCtrl;
 
+// TOHealGeneral::object_state, named after the handler run_task calls in each.
+enum TOHealGeneral_state {
+    HEAL_GENERAL_STATE_FIND_HEAL_TARGET = 0,
+    HEAL_GENERAL_STATE_OPENING = 1,
+    HEAL_GENERAL_STATE_CLOSING = 2,
+};
+
 // The healing ring: a player standing in it is held while the ring drops and
 // gets 9 HP and 9 TP a frame until it is back up.
 struct TOHealGeneral : public TObjMapObject {

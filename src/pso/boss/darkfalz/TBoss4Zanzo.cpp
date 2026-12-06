@@ -99,7 +99,7 @@ static TBoss4Type2Action boss4_type2_action_table[14] = {
 };
 // clang-format off
 static CollisionBody boss4_type2_collision_body_parts[1] = {
-    { { 0.0f, 60.0f, 0.0f }, 40.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 60.0f, 0.0f }, 40.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 // clang-format on
 __declspec(section ".data") s32 boss4_zanzo_bml_index_table[2] = {
@@ -143,7 +143,7 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     s32 v;
 
     m_name = boss4_type2_class_name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     clear_lobby_object_state();
@@ -245,11 +245,11 @@ void TBoss4Type2::run_task() {
     update_phase_timer();
     advance_afterimage();
     if (0.0f == beam_ratio) {
-        collision_body_parts->flags |= 1;
+        collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         update_collisions();
         submit_cursor_candidate(this, -1);
     } else {
-        collision_body_parts->flags &= ~1;
+        collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     }
     add_radar_scaled_marker(&body_center, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
     if (action != BOSS4_TYPE2_ACTION_WAITKILL) {

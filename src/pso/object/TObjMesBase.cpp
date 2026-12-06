@@ -28,17 +28,17 @@ TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollid
         messageBank = QUEST_MANAGER_AREA;
     }
     messageChild = NULL;
-    messagePhase = 0;
+    messagePhase = MES_BASE_PHASE_IDLE;
 }
 
 TObjMesBase::~TObjMesBase() {}
 
 void TObjMesBase::run_task() {
     switch (this->messagePhase) {
-    case 0:
+    case MES_BASE_PHASE_IDLE:
         this->update_idle();
         return;
-    case 1:
+    case MES_BASE_PHASE_THREAD_RUNNING:
         this->clear_ref_if_destroyed();
         return;
     }
@@ -50,7 +50,7 @@ void TObjMesBase::clear_ref_if_destroyed() {
     TQuestThread *p = this->messageChild;
     if ((p != 0) && !p->all_parents_unqueued_for_destruction()) {
         this->messageChild = NULL;
-        this->messagePhase = 0;
+        this->messagePhase = MES_BASE_PHASE_IDLE;
     }
 }
 
@@ -67,15 +67,15 @@ void TObjMesBase::interact(u16) {
             break;
         }
         switch (messagePhase) {
-        case 0:
+        case MES_BASE_PHASE_IDLE:
             if (!messageChild && label != 0 && root) {
                 messageChild = new TQuestThread(root, messageLabel);
                 if (messageChild)
                     messageChild->set_parent(tl_00);
-                messagePhase = 1;
+                messagePhase = MES_BASE_PHASE_THREAD_RUNNING;
             }
             break;
-        case 1:
+        case MES_BASE_PHASE_THREAD_RUNNING:
             break;
         }
     }

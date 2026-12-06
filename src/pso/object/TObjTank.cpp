@@ -28,8 +28,13 @@ BmlResourceDescriptor fs_obj_tank_resource_descriptor = { "fs_obj_tank.bml", fs_
                                                           fs_obj_tank_motion_names, 1, 0 };
 const char *tank_class_name = "TObjTank";
 
-CollisionBody tobjtank_collision_body_parts = { { 0.0f, 0.0f, 0.0f }, 20.0f, 10.0f, 0, 0x10003,
-                                                { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody tobjtank_collision_body_parts = { { 0.0f, 0.0f, 0.0f },
+                                                20.0f,
+                                                10.0f,
+                                                COLLISION_SHAPE_SPHERE,
+                                                COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+                                                { 0.0f, 0.0f, 0.0f },
+                                                0.0f };
 
 BmlResource *tank_bml_resource;
 NJS_TEXLIST *tank_texture_list;

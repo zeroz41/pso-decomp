@@ -65,7 +65,7 @@ void TObjDeadListWin::refresh_names() {
     }
     me = get_player_by_client_id(local_client_id);
     if ((get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) &&
-        has_window_task_root() && me != NULL && !me->test_actor_flags(0x02000000)) {
+        has_window_task_root() && me != NULL && !me->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         build_dead_list_window();
         m_phase = 1;
     }
@@ -75,7 +75,7 @@ void TObjDeadListWin::update_countdown() {
     s32 countdown;
     TObjPlayer *player;
     player = get_player_by_client_id(local_client_id);
-    if ((player == NULL) || player->test_actor_flags(0x02000000)) {
+    if ((player == NULL) || player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         queue_destruction();
         return;
     }

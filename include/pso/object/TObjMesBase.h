@@ -6,6 +6,12 @@
 
 class TQuestThread;
 
+// TObjMesBase::messagePhase: interact starts the quest thread when idle and ignores input while it runs.
+enum TObjMesBase_phase {
+    MES_BASE_PHASE_IDLE = 0,
+    MES_BASE_PHASE_THREAD_RUNNING = 1,
+};
+
 struct TObjMesBase : public TObjCollidable {
     TObjMesBase(TObject *parent, ObjectSetData *placement);
     virtual ~TObjMesBase();
@@ -17,7 +23,7 @@ struct TObjMesBase : public TObjCollidable {
     TQuestThread *messageChild;
     s32 messagePhase;
     s32 messageLabel;
-    s32 messageBank;
+    s32 messageBank; // set_params[2]: the quest_manager_kind that runs messageLabel
 };
 
 LAYOUT_ASSERT(TObjMesBaseSizeCheck, sizeof(TObjMesBase) == 0xBC);

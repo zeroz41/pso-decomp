@@ -78,7 +78,13 @@ s32 *gee_node4_diffuse;
 EnemyMoveParams me1_gee_init_params = { 225.0f, 0.0f, 0x600 };
 
 CollisionBody gee_collision_body = {
-    { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 0.0f, 0.0f },
+    8.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 const char *bm_ene_me1_gee_model_names[3] = { "me1_y_mb.nj", "needle_body.gj", NULL };
@@ -499,11 +505,11 @@ void TObjEneMe1Gee::check_collisions() {
 }
 
 void TObjEneMe1Gee::set_melee_body_flags() {
-    this->bodies->flags |= 0x28;
+    this->bodies->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY;
 }
 
 void TObjEneMe1Gee::clear_melee_body_flags() {
-    this->bodies->flags &= ~0x28;
+    this->bodies->flags &= ~(COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY);
 }
 
 s32 TObjEneMe1Gee::find_attack_target(f32 *out, f32 range) {

@@ -168,10 +168,34 @@ SeabedSuisoKind seabed_suiso_kind_params[4] = {
 };
 
 CollisionBody seabed_suiso_chip_collision_bodies[4] = {
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 20.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 1.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 18.0f, 18.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      10.0f,
+      COLLISION_SHAPE_BOX,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      20.0f,
+      10.0f,
+      COLLISION_SHAPE_BOX,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      1.0f,
+      20.0f,
+      COLLISION_SHAPE_BOX,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      18.0f,
+      18.0f,
+      COLLISION_SHAPE_BOX,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 SeabedSuisoBreakSet seabed_suiso_break_sets[3] = {

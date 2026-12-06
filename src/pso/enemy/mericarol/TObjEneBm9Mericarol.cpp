@@ -91,8 +91,22 @@ EnemyMoveParams mericarol_movement_params = {
 };
 
 CollisionBody mericarol_collision_bodies[2] = {
-    { { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      25.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      50.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 __declspec(section ".data") const char *mericarol_model_names[2] = {
@@ -699,7 +713,7 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
                     VecCopy(&attack_body->position, &position);
                     clear_battle_param_slots();
                     attack_body->check_object_collisions();
-                    if (attack_body->bodies->flags & 0x80000) {
+                    if (attack_body->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                         for (i = 0; i < 16; i++) {
                             p = TObjPlayer::get_battle_param(i);
                             if (p == NULL) {
@@ -795,7 +809,8 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
                 requested_action = 1;
                 state_step = 1;
                 flags |= 0x20;
-                bodies->flags |= 0x700;
+                bodies->flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC |
+                                 COLLISION_BODY_NO_RESPONSE_ENEMY;
                 play_sound_effect(remap_sound_for_area(0x3AD0E), &position, 0, 0);
             }
             if (enemy_validate_retained_target() != 0) {
@@ -819,7 +834,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
                 hit_wall = 1;
             }
             update_enemy_collision_flags();
-            if (bodies->flags & 0x200000) {
+            if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit_wall = 1;
             }
             check_attack_hits();
@@ -849,7 +864,8 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         flags &= ~0x20;
-        bodies->flags &= ~0x700;
+        bodies->flags &=
+            ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY);
         clear_active_flags();
         break;
     }
@@ -862,7 +878,7 @@ s32 TObjEneBm9Mericarol::check_attack_hits() {
     ret = 0;
     clear_battle_param_slots();
     check_object_collisions();
-    if (bodies->flags & 0x80000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         ret = 1;
         for (i = 0; i < 16; i++) {
             p = TObjPlayer::get_battle_param(i);
@@ -875,7 +891,7 @@ s32 TObjEneBm9Mericarol::check_attack_hits() {
                 t.power = mericarol_phase_param_table[get_phase()]->attack_power;
                 DirectAttackPayload payload = t;
                 if (p->receive_direct_attack(this, payload, 0, -1, -1) > 0.0f) {
-                    p->set_actor_flags(0x600);
+                    p->set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
                 }
             }
         }
@@ -922,7 +938,7 @@ void TObjEneBm9Mericarol::state_curse(s32 reason) {
         play_move_sound();
         return;
     case ENEMY_STATE_LEAVE:
-        actorFlags &= ~0x4000000;
+        actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         flags &= ~2;
         break;
     }

@@ -194,7 +194,7 @@ void TObjCityDoorBase::begin_state_1() {
     if (check_player_in_range(params->open_range_sq)) {
         phase = 1;
         city_door_play_open_sound();
-        bodies->flags &= ~1;
+        bodies->flags &= ~COLLISION_BODY_ENABLED;
     }
 }
 
@@ -356,7 +356,7 @@ void TObjCityDoor_Warp::run_task() {
     }
     dispatch_state();
     if (!is_rader_map_active()) {
-        bodies->flags |= 1;
+        bodies->flags |= COLLISION_BODY_ENABLED;
     }
 }
 

@@ -13,7 +13,14 @@
 #include "pso/boss/dragon/TBoss1Dragon.h"
 
 CollisionBody construct_collision_body_parts = {
-    { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+        COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f
 };
 
 TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner) : TObjCollidable(parent) {
@@ -35,9 +42,9 @@ TAttackCollider::~TAttackCollider() {
     free_collision_body_parts(this);
 }
 
-// Actors flagged 0x04000000 are out of its reach.
+// Invulnerable actors are out of its reach.
 s32 TAttackCollider::is_target_eligible(u32 actor_flags) {
-    return !(actor_flags & 0x04000000);
+    return !(actor_flags & ACTOR_FLAG_INVULNERABLE);
 }
 
 void TAttackCollider::set_owner(TObjBase *actor) {
@@ -69,11 +76,11 @@ s32 TAttackCollider::area_attack_deliver_direct(const AreaAttackContact *contact
     clear_battle_param_slots();
     if (contact->contact_flags & 1) {
         update_body_contact_flag(range);
-        mask |= 0x80000;
+        mask |= COLLISION_BODY_TOUCHES_PLAYER;
     }
     if (contact->contact_flags & 2) {
         mark_enemy_body_contacts();
-        mask |= 0x100000;
+        mask |= COLLISION_BODY_TOUCHES_ENEMY;
     }
     if (bodies->flags & mask) {
         for (i = 0; i < 16; i++) {
@@ -119,11 +126,11 @@ s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *conta
     clear_battle_param_slots();
     if (contact->contact_flags & 1) {
         update_body_contact_flag(range);
-        mask |= 0x80000;
+        mask |= COLLISION_BODY_TOUCHES_PLAYER;
     }
     if (contact->contact_flags & 2) {
         mark_enemy_body_contacts();
-        mask |= 0x100000;
+        mask |= COLLISION_BODY_TOUCHES_ENEMY;
     }
     if (bodies->flags & mask) {
         for (i = 0; i < 16; i++) {
@@ -142,7 +149,7 @@ s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *conta
                 } else {
                     n = t->body_count;
                     for (j = 0; j < n; j++) {
-                        t->bodies[j].flags &= ~0x04000000;
+                        t->bodies[j].flags &= ~COLLISION_BODY_HIT;
                     }
                 }
             }

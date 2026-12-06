@@ -231,7 +231,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     s32 i;
 
     m_name = TBoss6Type1::name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     plot_falz = params->owner;
     apply_set_data(&params->set_entry);
     if (exchange_object_state(&record, 1) != 0) {
@@ -959,25 +959,25 @@ void TBoss6Type1::clear_part_flag_bit0() {
     if (p != NULL) {
         CollisionBody *end = p + 7;
         for (; p < end; p++) {
-            p->flags &= ~1;
+            p->flags &= ~COLLISION_BODY_ENABLED;
         }
     }
 }
 
 void TBoss6Type1::set_child_flags() {
     if (this->bodies != NULL) {
-        this->bodies[0].flags |= 1;
-        this->bodies[1].flags |= 1;
+        this->bodies[0].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[1].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
 void TBoss6Type1::enable_parts() {
     if (this->bodies != NULL) {
-        this->bodies[2].flags |= 1;
-        this->bodies[3].flags |= 1;
-        this->bodies[4].flags |= 1;
-        this->bodies[5].flags |= 1;
-        this->bodies[6].flags |= 1;
+        this->bodies[2].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[3].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[4].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[5].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[6].flags |= COLLISION_BODY_ENABLED;
     }
 }
 

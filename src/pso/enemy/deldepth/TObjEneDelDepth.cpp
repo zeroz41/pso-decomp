@@ -113,7 +113,13 @@ static const char *TObjEneDelDepth_motion_names[] = {
 static BmlResourceDescriptor deldepth_low_bml_descriptor = { "bm_ene_del_depth_low.bml", deldepth_low_model_names,
                                                              TObjEneDelDepth_motion_names, 3, 12 };
 static CollisionBody TObjEneDelDepth_collision_body_parts[] = {
-    { { 0.0f, 15.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 15.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 static TObjMotionAction deldepth_motion_actions[] = {
     { MOTION_MODE_LOOP, 0, 11, 0.5f, 0 }, { MOTION_MODE_CHAIN, 0, 5, 0.8f, 0 }, { MOTION_MODE_ONCE, 0, 6, 0.8f, 0 },
@@ -212,7 +218,7 @@ void TObjEneDelDepth::free_shared_data() {
 
 TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
     m_name = del_depth_name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     apply_set_data(setData);
     update_target_depth();
     init();
@@ -396,12 +402,12 @@ void TObjEneDelDepth::set_draw_mode(s32 mode) {
 }
 
 void TObjEneDelDepth::set_body_flag() {
-    this->collisionBody->flags |= 1;
+    this->collisionBody->flags |= COLLISION_BODY_ENABLED;
 }
 
 void TObjEneDelDepth::clear_body_flag_if_untargetable() {
     if (this->targetable == 0) {
-        this->collisionBody->flags &= ~1;
+        this->collisionBody->flags &= ~COLLISION_BODY_ENABLED;
     }
 }
 
@@ -664,7 +670,7 @@ void TObjEneDelDepth::update_movement() {
 #pragma fp_contract reset
 
 void TObjEneDelDepth::enter_state8() {
-    this->actorFlags = (s32)(this->actorFlags | 0x04000000);
+    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_INVULNERABLE);
     this->attackTimer = 8;
     this->motionController->set_motion(10);
     play_sound_effect(0x4003A820, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
@@ -673,7 +679,7 @@ void TObjEneDelDepth::enter_state8() {
 
 void TObjEneDelDepth::update_state() {
     if (this->motionController->is_state_complete() == 1) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFBFFFFFF);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_INVULNERABLE);
         if (get_flag_bit4() != 0) {
             set_action_state(7);
             return;
@@ -683,7 +689,7 @@ void TObjEneDelDepth::update_state() {
 }
 
 void TObjEneDelDepth::enter_appear_state() {
-    this->actorFlags = (s32)(this->actorFlags | 0x04000000);
+    this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_INVULNERABLE);
     this->attackTimer = 20;
     play_sound_effect(0x4003A820, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
     this->motionController->set_motion(11);
@@ -890,7 +896,7 @@ void TObjEneDelDepth::update_attack_cast() {
 }
 
 void TObjEneDelDepth::init_state() {
-    this->actorFlags = (s32)(this->actorFlags & 0xFBFBFFFF);
+    this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
     this->drawScale.x = 1.0f;
@@ -910,7 +916,7 @@ void TObjEneDelDepth::update_state_flag() {
 }
 
 void TObjEneDelDepth::start_attack_motion() {
-    this->actorFlags = (s32)(this->actorFlags & 0xFBFBFFFF);
+    this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
     this->drawScale.x = 1.0f;

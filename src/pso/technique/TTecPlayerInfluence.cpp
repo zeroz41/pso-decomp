@@ -2,6 +2,8 @@
 #include "pso/render/render_util.h"
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
+#include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 #include "pso/technique/TTecPlayerInfluence.h"
 #include "pso/system/vector.h"
 #include "pso/technique/TTecRaBarta.h"
@@ -52,14 +54,15 @@ TTecPlayerInfluence::TTecPlayerInfluence(TObjBase *owner, Vec *pos, s32 level) :
     collisionBody.offset.z = 0.0f;
     collisionBody.radius = 10.0f;
     collisionBody.half_width = 1.0f;
-    collisionBody.shape = 0;
-    collisionBody.flags = 0x40107;
+    collisionBody.shape = COLLISION_SHAPE_SPHERE;
+    collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH |
+                          COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_ATTACK;
     target = new TObjCollidable(this);
     if (target != NULL) {
         init_collision_body_parts(target, &collisionBody, 1);
     }
     show_effects = 1;
-    if (source != NULL && source->get_entity_id() < 4 && (source->actorFlags & 0x02000000)) {
+    if (source != NULL && source->get_entity_id() < 4 && (source->actorFlags & ACTOR_FLAG_HIDDEN)) {
         show_effects = 0;
     }
 }

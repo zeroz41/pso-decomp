@@ -49,8 +49,14 @@ TObjMotionAction balclaw_claw_actions[7] = {
     { MOTION_MODE_LOOP, 0, 14, 0.7f, 0x1 },
 };
 EnemyMoveParams balclaw_claw_movement = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
-CollisionBody bal_claw_claw_collision_body_template = { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003,
-                                                        { 0.0f, 0.0f, 0.0f },  0.0f };
+CollisionBody bal_claw_claw_collision_body_template = { { 0.0f, 18.0f, 0.0f },
+                                                        5.0f,
+                                                        0.0f,
+                                                        COLLISION_SHAPE_SPHERE,
+                                                        COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                            COLLISION_BODY_ENEMY,
+                                                        { 0.0f, 0.0f, 0.0f },
+                                                        0.0f };
 
 player_stats *balclaw_claw_base_params[1];
 AttackParams *balclaw_claw_attack_params[1];
@@ -301,7 +307,7 @@ void TObjEneBalClawClaw::update_chase() {
     case 0:
         find_target_in_range(250.0f);
         if (targetId != NO_ENTITY_ID) {
-            actorFlags &= 0xFBFFFEFF;
+            actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
             clear_flags_30();
             state = requested_action = 1;
         } else {
@@ -452,7 +458,7 @@ void TObjEneBalClawClaw::update_appear() {
     switch (state) {
     case 0:
         behavior_flags |= 4;
-        flags = actorFlags | 0x04000000;
+        flags = actorFlags | ACTOR_FLAG_INVULNERABLE;
         actorFlags = flags;
         requested_action = 0;
         play_area_se_with_particle(&position);
@@ -471,7 +477,7 @@ void TObjEneBalClawClaw::update_appear() {
         return;
     case -1:
         behavior_flags &= ~5;
-        actorFlags &= 0xFBFFFFFF;
+        actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         break;
     }
 }
@@ -497,7 +503,7 @@ void TObjEneBalClawClaw::render() {
     s32 detail;
     s32 visible;
 
-    if (!(actorFlags & 0x02000000)) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN)) {
         detail = classify_actor_view_detail(120.0f, 400.0f, 10.0f);
         if (detail != 0) {
             shadow = 1;
@@ -593,7 +599,7 @@ void TObjEneBalClawClaw::join_body(u16 body_id) {
     this->body_id = body_id;
     targetId = body_id;
     behavior_flags |= 0x20000000;
-    actorFlags &= 0xFFFBFFFF;
+    actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
     target_distance_sq = 100000.0f;
     update_if_active(10);
     clear_all_status_effects();
@@ -634,7 +640,7 @@ void TObjEneBalClawClaw::run_idle_action() {}
 void TObjEneBalClawClaw::load_params() {}
 
 void TObjEneBalClawClaw::attach() {
-    set_actor_flags(0x04040000);
+    set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     behavior_flags &= 0xDFFFFFFF;
     behavior_flags |= 0x10000000;
 }

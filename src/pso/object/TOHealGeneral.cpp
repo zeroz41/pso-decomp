@@ -39,8 +39,13 @@ const char *fe_obj_kaifuku_moto_2_motion_names[1] = { NULL };
 BmlResourceDescriptor fe_obj_kaifuku_moto_2_resource_descriptor = { "fe_obj_kaifuku_moto_2.bml",
                                                                     fe_obj_kaifuku_moto_2_model_names,
                                                                     fe_obj_kaifuku_moto_2_motion_names, 1, 0 };
-CollisionBody heal_general_collision_body_part = { { 0.0f, 20.0f, 0.0f }, 10.0f, 0.0f, 0, 0x10003,
-                                                   { 0.0f, 0.0f, 0.0f },  0.0f };
+CollisionBody heal_general_collision_body_part = { { 0.0f, 20.0f, 0.0f },
+                                                   10.0f,
+                                                   0.0f,
+                                                   COLLISION_SHAPE_SPHERE,
+                                                   COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+                                                   { 0.0f, 0.0f, 0.0f },
+                                                   0.0f };
 const char *TOHealGeneral::class_name = "TOHealGeneral";
 BmlResource *TOHealGeneral::model_resource;
 
@@ -58,7 +63,7 @@ TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
     init_collision_body_parts(this, &heal_general_collision_body_part, 1);
     refresh_collision_body_centers();
     register_object_by_id();
-    clear_player_status_flag(0, 1);
+    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     rotor_angle = 0;
     ring_drop = 0.0f;
     for (i = 0; i < 2; i++) {
@@ -158,13 +163,13 @@ void TOHealGeneral::run_task() {
         return;
     }
     switch (object_state) {
-    case 0:
+    case HEAL_GENERAL_STATE_FIND_HEAL_TARGET:
         find_heal_target();
         return;
-    case 1:
+    case HEAL_GENERAL_STATE_OPENING:
         update_opening();
         return;
-    case 2:
+    case HEAL_GENERAL_STATE_CLOSING:
         update_closing();
         return;
     }
@@ -198,7 +203,7 @@ void TOHealGeneral::find_heal_target() {
             (u32)player->get_recovery_need_flags() != 0 ||
             (player->is_alive_and_ready() && !player->are_traps_full())) {
             TParticleCtrl *effect;
-            object_state = 1;
+            object_state = HEAL_GENERAL_STATE_OPENING;
             if (is_local_player(heal_target)) {
                 send_6x2C_impose_hold(player, &position, 60, 0, r);
                 player->clear_harmful_statuses();
@@ -242,7 +247,7 @@ void TOHealGeneral::update_opening() {
     effect_pos[1].y = (22.3f + position.y) - ring_drop;
     if (22.3f <= ring_drop) {
         ring_drop = 22.3f;
-        object_state = 2;
+        object_state = HEAL_GENERAL_STATE_CLOSING;
     }
 }
 
@@ -259,7 +264,7 @@ void TOHealGeneral::update_closing() {
     effect_pos[1].y = (22.3f + position.y) - ring_drop;
     if (ring_drop <= 0.0f) {
         ring_drop = 0.0f;
-        object_state = 0;
+        object_state = HEAL_GENERAL_STATE_FIND_HEAL_TARGET;
         if (is_local_player(heal_target)) {
             player = get_player_by_client_id(heal_target);
             if (player != NULL) {

@@ -376,9 +376,27 @@ EnemyMoveParams dimedian_movement_params[3] = {
     { 300.0f, 1.0f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
 CollisionBody dimedian_collision_body_table[3] = {
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f },
+      7.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 12.5f, 0.0f },
+      7.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 void *TObjEneDimedian::create(EnemyPlacement *set_data) {
@@ -523,8 +541,8 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_target_attributes(8);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     corpse_sink_limit = -4.0f;
     if (TObjEneDD::check_v2_mode()) {
         switch (subtype) {

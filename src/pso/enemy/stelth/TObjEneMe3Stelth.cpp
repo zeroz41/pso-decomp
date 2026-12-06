@@ -111,7 +111,13 @@ u32 *me3_stelth_material_color_pointers[4];
 
 EnemyMoveParams me3_stelth_shared_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody me3_stelth_collision_body_template = {
-    { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 0.0f, 0.0f },
+    8.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 __declspec(section ".data") const char *stelth_model_names[2] = {
     stelth_model,
@@ -349,10 +355,10 @@ void TObjEneMe3StelthReal::init_common() {
     owned_objects[1] = NULL;
     projection_scroll = 0;
     if (stealthed == 1) {
-        set_indexed_flags(0, 0x08000000);
+        set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
         return;
     }
-    clear_player_status_flag(0, 0x08000000);
+    clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 #pragma pop
@@ -466,7 +472,7 @@ s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
     s->offset.z = distance;
     s->radius = distance;
     s->half_width = 8.0f;
-    s->shape = 1;
+    s->shape = COLLISION_SHAPE_BOX;
     s->flags = 0x9D01;
     rotation.y = angle;
     check_enemy_body_collisions(this);
@@ -1537,7 +1543,7 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
         if (this->state_step == 2) {
             this->stealthed = 1;
             this->behavior_flags |= 0x40000;
-            this->set_indexed_flags(0, 0x8000000);
+            this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
                     if (this->random_ratio() >
@@ -1872,7 +1878,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
             this->transition_enemy_state(6);
             this->behavior_flags &= ~1;
             this->behavior_flags |= 0x40000;
-            this->set_indexed_flags(0, 0x08000000);
+            this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -2080,22 +2086,24 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
     u8 unused[12];
     body = this->bodies;
     saved = body->flags;
-    body->flags = 0x9D01;
+    body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                  COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     VecCopy(&sp, &this->position);
     VecCopy(&this->position, pos);
     clear_battle_param_slots();
     this->check_collisions();
-    if ((body->flags & 0x80000) && get_valid_target_player(this->current_target->get_entity_id()) == 0) {
+    if ((body->flags & COLLISION_BODY_TOUCHES_PLAYER) &&
+        get_valid_target_player(this->current_target->get_entity_id()) == 0) {
         VecCopy(&this->position, &sp);
         clear_battle_param_slots();
         return 1;
     }
-    if ((body->flags & 0x100000) && get_valid_target_player(this->entity_id) == 0) {
+    if ((body->flags & COLLISION_BODY_TOUCHES_ENEMY) && get_valid_target_player(this->entity_id) == 0) {
         VecCopy(&this->position, &sp);
         clear_battle_param_slots();
         return 1;
     }
-    result = (body->flags & 0x200000) != 0;
+    result = (body->flags & COLLISION_BODY_TOUCHES_OBJECT) != 0;
     VecCopy(&this->position, &sp);
     clear_battle_param_slots();
     copy_collision_body(body, &me3_stelth_collision_body_template);

@@ -85,13 +85,56 @@ extern const TObjChipParams vs2_wall_debris_desc = {
 
 // One body per wreck model (TOVS2::TOVS2 takes entry `index`), the last one the wall's.
 CollisionBody ovs2wall01_collision_parts[7] = {
-    { { 0.0f, 0.0f, 0.0f }, 20.0f, 30.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 15.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 12.0f, 12.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 12.0f, 12.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 12.0f, 27.0f, 1, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 10.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 0.0f, 0.0f },
+      20.0f,
+      30.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      15.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      12.0f,
+      12.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      12.0f,
+      12.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      12.0f,
+      27.0f,
+      COLLISION_SHAPE_BOX,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      10.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_THIN_BOX,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 20.0f, 0.0f },
+      10.0f,
+      20.0f,
+      COLLISION_SHAPE_BOX,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
+          COLLISION_BODY_INTERACT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 BmlResource *vs2_wall01_bml_resource;
@@ -276,7 +319,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) 
     model = get_bml_model(vs2_wall01_bml_resource, 6);
     texlist = get_bml_texlist(vs2_wall01_bml_resource, 6);
     init_collision_body_parts(this, &ovs2wall01_collision_parts[6], 1);
-    set_indexed_flags(0, 0x08000000);
+    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
     register_object_by_id();
     mode = 0;
     view_range = 800.0f;
@@ -379,7 +422,7 @@ f32 TOVS2Wall01::take_hit(TObjBase *attacker) {
 void TOVS2Wall01::break_wall() {
     s32 index;
 
-    clear_player_status_flag(0, 1);
+    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     index = 7;
     do {
         spawn_debris(index);

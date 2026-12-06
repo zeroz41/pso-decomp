@@ -320,7 +320,7 @@ void send_6x3e_to_all_players(const Vec *pos, s32 angle) {
         player = get_player_by_client_id(i);
         if (player != NULL && player->obj_isState3_324() && player->get_npc_controller() != NO_ENTITY_ID) {
             near_enemy = 0;
-            if (player->test_actor_flags(0x100000)) {
+            if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
                 near_enemy = 1;
             }
             cmd.init();
@@ -398,7 +398,7 @@ void send_stop_at_position(u16 id, const Vec *pos, s32 angle) {
     player = get_player_by_client_id(id);
     near_enemy = 0;
     if (player != NULL) {
-        if (player->test_actor_flags(0x100000)) {
+        if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
             near_enemy = 1;
         }
         cmd.header.client_id = id;
@@ -444,7 +444,7 @@ void quest_player_look_at_partner(u16 src) {
     }
     cmd.init();
     near_enemy = 0;
-    if (player->test_actor_flags(0x100000)) {
+    if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
         near_enemy = 1;
     }
     angle = (s32)(RADIANS_TO_ANGLE *
@@ -474,7 +474,7 @@ void quest_player_face_actor(u16 src, u16 dst) {
         return;
     }
     cmd.init();
-    player->test_actor_flags(0x100000);
+    player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR);
     angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(target->position.x - player->position.x, target->position.z - player->position.z));
     cmd.header.client_id = src;
@@ -558,7 +558,8 @@ s32 TObjBase::is_active() {
     int active;
 
     active = 0;
-    if ((this != NULL) && all_parents_unqueued_for_destruction() && !(actorFlags & 0x02040800)) {
+    if ((this != NULL) && all_parents_unqueued_for_destruction() &&
+        !(actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN))) {
         active = 1;
     }
     return (u8)active;

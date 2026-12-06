@@ -239,7 +239,13 @@ EnemyMoveParams lappy_movement_params[2] = {
     { 150.0f, 0.537037f, 0x400, { 0x1E0000, 0, 1, 0 } },
 };
 CollisionBody lappy_collision_bodies[1] = {
-    { { 0.0f, 7.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 7.5f, 0.0f },
+      7.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 const char *lappy_class_name = "TObjEneLappy";
@@ -275,7 +281,7 @@ void TObjEneLappy::clear_flags_60() {
     if (flags & (LAPPY_DROP_IN | LAPPY_FALLING)) {
         lappy_flags = flags & ~(LAPPY_DROP_IN | LAPPY_FALLING);
         project_actor_to_ground(this, &position, 0);
-        set_actor_flags(0x800000);
+        set_actor_flags(ACTOR_FLAG_ON_GROUND);
     }
 }
 
@@ -374,7 +380,7 @@ void TObjEneLappy::run_task_stub() {}
 
 void TObjEneLappy::render() {
     s32 detail;
-    if (!test_actor_flags(0x02000000)) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         if (this->lappy_flags & LAPPY_NODE_VISIBLE) {
             rappy_visibility_node->evalflags &= ~NJD_EVAL_HIDE;
         } else {
@@ -413,7 +419,7 @@ void TObjEneLappy::render() {
             pop_matrix();
             restore_scene_lighting();
             end_effect_render();
-            if (!(this->actorFlags & ACTOR_FLAG_DEAD) && test_actor_flags(0x800000)) {
+            if (!(this->actorFlags & ACTOR_FLAG_DEAD) && test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
                 this->TObjEnemy::draw_ground_shadow(0, 0);
             }
         }
@@ -438,7 +444,7 @@ void TObjEneLappy::start_fleeing() {
 void TObjEneLappy::update_dying() {
     clear_flag_1();
     advance_animation();
-    if (!(this->actorFlags & 0x800000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, 0, 0.0f);
     }
     refresh_collision_body_centers();
@@ -517,12 +523,12 @@ void TObjEneLappy::run_hit_reaction() {
 
 void TObjEneLappy::update_invuln_timer() {
     advance_animation();
-    if (!(this->actorFlags & 0x800000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }
     update_collisions();
     if (this->timer-- < 0) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFEFF);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_ATTACK_MISSED);
         this->timer = (s16)this->resetTimer;
         this->referenceHp = (s16)this->hp;
     }
@@ -744,7 +750,7 @@ void TObjEneLappy::run_move_action() {
                 }
             }
         }
-        this->bodies->flags |= 1;
+        this->bodies->flags |= COLLISION_BODY_ENABLED;
     }
 }
 
@@ -811,12 +817,12 @@ void TObjEneLappy::update_idle_state() {
     }
     }
     refresh_collision_body_centers();
-    if (!(actorFlags & 0x800000)) {
+    if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }
-    if (actorFlags & 0x40000) {
+    if (actorFlags & ACTOR_FLAG_UNTARGETABLE) {
         if (timer-- < 0) {
-            actorFlags &= ~0x40000;
+            actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
             timer = resetTimer;
         }
     }
@@ -830,7 +836,7 @@ void TObjEneLappy::run_idle_action() {
     if (!(flags & LAPPY_FLEEING) && !(this->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD))) {
         if (flags & LAPPY_DROP_IN) {
             this->lappy_flags = flags & ~LAPPY_DROP_IN;
-            this->clear_actor_flags(0x02000000);
+            this->clear_actor_flags(ACTOR_FLAG_HIDDEN);
             Vec v = position;
             if (project_actor_to_ground(this, &v, 0) == 1) {
                 position.y = 300.0f + v.y;
@@ -945,20 +951,20 @@ void TObjEneLappy::run_task() {
     }
     update_prev_position();
     VecCopy(&center, &body_center);
-    if (!test_actor_flags(0x06000000) && !(lappy_flags & LAPPY_FLEE_KILLED)) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE) && !(lappy_flags & LAPPY_FLEE_KILLED)) {
         submit_cursor_candidate(this, -1);
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     if (lappy_flags & LAPPY_FALLING) {
         velocity.y = (velocity.y > -6.0f) ? velocity.y : -6.0f;
-        if (actorFlags & 0x800000) {
+        if (actorFlags & ACTOR_FLAG_ON_GROUND) {
             lappy_flags = (s16)(lappy_flags & ~LAPPY_FALLING);
             if (get_episode() == EPISODE_2) {
                 play_sound_effect(0x3AB44, &position, 0, 0);
             } else {
                 play_sound_effect(0x4003AB33, &position, 0, 0);
             }
-            bodies->flags |= 1;
+            bodies->flags |= COLLISION_BODY_ENABLED;
         }
     }
     if (test_actor_flags(ACTOR_FLAG_DEAD) && !(lappy_flags & LAPPY_FLEEING)) {
@@ -1208,8 +1214,8 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     register_object_by_id();
     scale = 6.0f * (1.0f + random_ratio());
     idle_timer = 30.0f * scale;
-    add_target_attributes(1);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_NATIVE);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     action_table = lappy_motion_actions;
     set_action_table(action_table);
     requested_action = 0;

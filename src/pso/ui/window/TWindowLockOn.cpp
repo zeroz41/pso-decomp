@@ -167,7 +167,7 @@ void TWindowLockOn::update_for_target(TObjCollidable *actor) {
         update_for_other_player(actor);
         return;
     }
-    if (actor->test_actor_flags(0x80000000)) {
+    if (actor->test_actor_flags(ACTOR_FLAG_ITEM)) {
         update_for_item((TItem *)actor);
         return;
     }
@@ -349,7 +349,7 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
         }
         return 0;
     }
-    if (actor->test_actor_flags(0x80000000)) {
+    if (actor->test_actor_flags(ACTOR_FLAG_ITEM)) {
         return 1;
     }
     return 0;
@@ -374,7 +374,7 @@ void TWindowLockOn::validate_target() {
                         frames_left = 15;
                     }
                 }
-            } else if (target->test_actor_flags(0x80000000) && ((TItem *)target)->get_mode() != ITEM_MODE_GROUND) {
+            } else if (target->test_actor_flags(ACTOR_FLAG_ITEM) && ((TItem *)target)->get_mode() != ITEM_MODE_GROUND) {
                 target_id = NO_ENTITY_ID;
                 if ((f32)frames_left > 15.0f) {
                     frames_left = 15;

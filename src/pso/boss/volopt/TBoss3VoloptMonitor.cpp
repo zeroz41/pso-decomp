@@ -55,10 +55,34 @@ static EnemyMoveParams volopt_monitor_movement = {
 };
 
 static CollisionBody volopt_monitor_collision[4] = {
-    { { 0.0f, 43.0f, 0.0f }, 20.0f, 0.0f, 0, 0x8005, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 43.0f, 0.0f },
+      20.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 static Vec volopt_monitor_offsets[4] = {
@@ -113,11 +137,11 @@ void TBoss3VoloptMonitor::set_model(s32 index) {
 }
 
 void TObjEnemyCustom::clear_flags_30() {
-    actorFlags &= ~0x04040000;
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
 }
 
 void TObjEnemyCustom::set_flags_30() {
-    actorFlags |= 0x04040000;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE;
 }
 
 TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObject *parent, EnemyPlacement *set_data) : TObjEnemyCustom(parent) {
@@ -152,7 +176,7 @@ TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s3
     VecCopy(&volopt_slot_positions[slot], &position);
     volopt_slot_positions[slot].y = (slot & 3) == 0 ? 43.0f : 15.0f;
     init_collision_body_parts(this, &volopt_monitor_collision[variant], 1);
-    bodies->flags |= 0x500;
+    bodies->flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY;
 }
 
 TBoss3VoloptMonitor::~TBoss3VoloptMonitor() {
@@ -172,7 +196,7 @@ void TBoss3VoloptMonitor::init_params() {
     register_by_id();
     anim_frame = 8.0f * ((1.0f / 32768.0f) * (f32)rand());
     anim_timer = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     volopt_target_slot_used[slot] = 0;
     set_actor_flags(0x8000);
     clear_lobby_object_state();
@@ -290,7 +314,7 @@ void TBoss3VoloptMonitor::run_demo_task() {}
 void TBoss3VoloptMonitor::render() {
     s32 frame;
     s32 aligned;
-    if (!(actorFlags & 0x02000000) && update_object_view_visibility(400.0f, 40.0f) != 0) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN) && update_object_view_visibility(400.0f, 40.0f) != 0) {
         if (actorFlags & ACTOR_FLAG_DEAD) {
             set_model(volopt_monitor_models[2][variant]);
             frame = MONITOR_SCREEN_BROKEN;

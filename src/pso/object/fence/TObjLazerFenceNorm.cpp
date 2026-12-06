@@ -273,7 +273,7 @@ TObjLazerFenceExtra::TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_dat
     refresh_collision_body_centers();
     if (size_valid == 0) {
         for (i = 1; i < body_count; i++) {
-            clear_player_status_flag(i, 1);
+            clear_player_status_flag(i, COLLISION_BODY_ENABLED);
         }
     }
 }

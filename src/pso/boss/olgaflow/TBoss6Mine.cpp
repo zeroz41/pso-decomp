@@ -78,7 +78,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     VecCopy(&target_pos, &set_data->offset);
     heading = set_data->heading;
     seed = set_data->seed;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     apply_set_data(&set_data->placement);
     if (exchange_object_state(&record, 1) != 0) {
         record.flags = 0;

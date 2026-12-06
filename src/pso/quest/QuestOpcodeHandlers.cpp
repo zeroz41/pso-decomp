@@ -2257,7 +2257,7 @@ void qst_op_npc_crptalk(u8 first) {
     TLobby::free_luker_object();
     player = new TObjPlayer(tl_03, 3, 6, load_npc_player_template(appearance));
     if (player != NULL) {
-        player->control_state = 6;
+        player->control_state = CONTROL_STATE_SCRIPT;
         send_6x24_teleport_player(3, &pos, heading);
         set_arrival_override_coords(3, heading, pos.x, pos.y, pos.z);
         player->reset_motion_fields();
@@ -2288,7 +2288,7 @@ void qst_op_npc_crptalk_id(u8 first) {
     TLobby::free_luker_object();
     player = new TObjPlayer(tl_03, slot, 6, load_npc_player_template(appearance));
     if (player != NULL) {
-        player->control_state = 6;
+        player->control_state = CONTROL_STATE_SCRIPT;
         send_6x24_teleport_player(slot, &pos, heading);
         set_arrival_override_coords(slot, heading, pos.x, pos.y, pos.z);
         player->reset_motion_fields();
@@ -2431,7 +2431,7 @@ void qst_op_pl_walk(u8 regs) {
         cmd.pos.x = x;
         cmd.pos.z = z;
         cmd.flags = 0;
-        if (obj->actorFlags & 0x100000) {
+        if (obj->actorFlags & ACTOR_FLAG_TARGET_NEAR) {
             cmd.flags |= 8;
         }
         cmd.send();

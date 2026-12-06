@@ -21,7 +21,7 @@ TEneParticleCtrl::TEneParticleCtrl(TObjChara *owner, s32 effect_index) : TObjCol
     m_name = class_name;
     init_collision_body_parts(this, &collision_body, 1);
     register_object_by_id();
-    bodies->flags &= ~1;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     owner_id = owner->get_entity_id();
     set_position_from(&owner->center);
     VecCopy(&effect_pos, &owner->body_center);

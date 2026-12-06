@@ -39,7 +39,11 @@ static NJS_TEXLIST *volopt_pillar_textures;
 static NJS_TEXLIST *volopt_pillar_base_textures;
 
 static CollisionBody volopt_pillar_collision_body[1] = {
-    { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8005 },
+    { { 0.0f, 18.0f, 0.0f },
+      5.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY },
 };
 
 TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl_04) {
@@ -92,7 +96,7 @@ void TObjVoloptPillar::run_task() {
             bodies->flags |= 2;
             clear_battle_param_slots();
             this->check_object_collisions();
-            if (bodies->flags & 0x80000) {
+            if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                 for (i = 0; i < 16; i++) {
                     target = TObjPlayer::get_battle_param(i);
                     if (target == NULL) {
@@ -102,7 +106,7 @@ void TObjVoloptPillar::run_task() {
                         DirectAttackPayload attack = volopt_pillar_attack;
                         attack.power = TBoss3VoloptP02::get_int_param(1);
                         target->receive_direct_attack((TObjBase *)owner, attack, NULL, -1, -1);
-                        if (!(target->actorFlags & 0x04000000)) {
+                        if (!(target->actorFlags & ACTOR_FLAG_INVULNERABLE)) {
                             push_matrix_from(identity_matrix);
                             {
                                 Vec away = *&target->position;
@@ -120,7 +124,7 @@ void TObjVoloptPillar::run_task() {
                     }
                 }
             }
-            bodies->flags &= ~1;
+            bodies->flags &= ~COLLISION_BODY_ENABLED;
             {
                 Vec pos = *&position;
                 pos.y = 5.0f;

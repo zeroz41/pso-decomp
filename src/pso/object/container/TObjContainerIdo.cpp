@@ -49,9 +49,11 @@ const char *fe_obj_hako_i_rail_model_names[3] = { "fe_obj_hako_i_rail.gj", "fe_o
 const char *fe_obj_hako_i_rail_motion_names[1] = { NULL };
 BmlResourceDescriptor container_ido_resource_descriptor = { "fe_obj_hako_i_rail.bml", fe_obj_hako_i_rail_model_names,
                                                             fe_obj_hako_i_rail_motion_names, 2, 0 };
+// clang-format off
 CollisionBody container_ido_collision_parts[] = {
-    { { 0.0f, 0.0f, 0.0f }, 20.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *obj_container_ido_class_name = "TObjContainerIdo";
 }
 

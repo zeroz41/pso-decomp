@@ -91,10 +91,38 @@ EnemyMoveParams bm5_gibon_u_movement_parameters = {
     { 0, 0, 0, 0 },
 };
 CollisionBody gibon_collision_body_templates[4] = {
-    { { 0.0f, 10.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 16.0f, 0.0f }, 12.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 6.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 6.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 10.0f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 16.0f, 0.0f },
+      12.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      6.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      6.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 const char *bm_ene_bm5_gibon_u_model_names[3] = {
     "gibon.nj",
@@ -1409,7 +1437,8 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
             face_target();
             check_collisions();
             update_enemy_collision_flags();
-            if (bodies->flags & 0x380000) {
+            if (bodies->flags &
+                (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 circle_shift_timer = 20;
             }
         }
@@ -1615,7 +1644,8 @@ void TObjEneBm5GibonU::repositioning_state(s32 msg) {
             this->attack_collider->position.y = this->position.y;
             this->attack_collider->position.z = this->position.z + dz;
             this->attack_collider->update_collisions();
-            if (!(this->attack_collider->bodies->flags & 0x380000)) {
+            if (!(this->attack_collider->bodies->flags &
+                  (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT))) {
                 dx *= 2.0f;
                 dz *= 2.0f;
                 if (enemy_probe_wall_ahead(dx, dz, 1.0f) == NULL) {
@@ -1905,7 +1935,7 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
                 this->clear_invulnerable();
                 clear_battle_param_slots();
                 this->check_object_collisions();
-                if (this->attack_collider->bodies->flags & 0x80000) {
+                if (this->attack_collider->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                     s32 i;
                     for (i = 0; i < 16; i++) {
                         TObjPlayer *p = (TObjPlayer *)TObjPlayer::get_battle_param(i);
@@ -2323,12 +2353,14 @@ s32 TObjEneBm5GibonU::check_hit_sphere(int angle, f32 scale) {
     body->offset.z = scale;
     body->radius = scale;
     body->half_width = 8.0f;
-    body->shape = 1;
-    body->flags = 0x9D01;
+    body->shape = COLLISION_SHAPE_BOX;
+    body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                  COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     rotation.y = angle;
     check_collisions();
     update_enemy_collision_flags();
-    hit = (body->flags & 0x380000) != 0;
+    hit = (body->flags &
+           (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     if (is_leader == 1) {
         copy_collision_body(body, &gibon_collision_body_templates[1]);
     } else {

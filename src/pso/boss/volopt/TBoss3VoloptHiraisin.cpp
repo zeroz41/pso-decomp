@@ -44,7 +44,13 @@ static TObjMotionAction volopt_hiraisin_motions[5] = {
 };
 static EnemyMoveParams volopt_hiraisin_movement = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
 static CollisionBody volopt_hiraisin_body_parts[1] = {
-    { { 0.0f, -5.0f, 0.0f }, 6.0f, 0.0f, 0, 0x8005, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, -5.0f, 0.0f },
+      6.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 static player_stats *volopt_hiraisin_stats;
@@ -104,7 +110,7 @@ void TBoss3VoloptHiraisin::init_params() {
     register_by_id();
     load_params_from_table(16);
     start_appear();
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     set_actor_flags(0x8000);
     clear_lobby_object_state();
 }
@@ -187,7 +193,7 @@ void TBoss3VoloptHiraisin::dispatch_state() {
 
 void TBoss3VoloptHiraisin::render() {
     f32 scale;
-    if (!(actorFlags & 0x02000000) && update_object_view_visibility(400.0f, 40.0f) != 0) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN) && update_object_view_visibility(400.0f, 40.0f) != 0) {
         set_texture_list(texlist);
         saved_model_render_flags = model_render_flags;
         model_render_flags |= 0x01000000;
@@ -318,9 +324,9 @@ void TBoss3VoloptHiraisin::update_descend() {
         this->requested_action = 0;
         advance_animation();
         position.y = 80.0f;
-        actorFlags |= 0x40000;
-        bodies->flags |= 4;
-        bodies->flags &= ~2;
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE;
+        bodies->flags |= COLLISION_BODY_HIGH;
+        bodies->flags &= ~COLLISION_BODY_LOW;
         play_sound_effect(0x4003A306, &position, 0, 0);
         state = 1;
     case 1:
@@ -328,7 +334,7 @@ void TBoss3VoloptHiraisin::update_descend() {
         if (position.y <= 50.0f) {
             position.y = 50.0f;
             behavior_flags &= ~1;
-            actorFlags &= ~0x40000;
+            actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
             run_move_action();
         }
         break;
@@ -341,9 +347,9 @@ s32 TBoss3VoloptHiraisin::is_grounded() {
 }
 
 void TBoss3VoloptHiraisin::exclude_from_lock_on() {
-    set_indexed_flags(0, 0x08000000);
+    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TBoss3VoloptHiraisin::include_in_lock_on() {
-    clear_player_status_flag(0, 0x08000000);
+    clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
 }

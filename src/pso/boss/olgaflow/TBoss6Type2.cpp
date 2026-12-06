@@ -83,7 +83,12 @@ const TBoss6Type2DefaultParams TBoss6Type2::default_battle_parameters = {
     { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f },
     120,
 };
-const s32 TBoss6Type2::initial_actor_flag_masks[4] = { 0x41, 0x42, 0x44, 0x48 };
+const s32 TBoss6Type2::initial_actor_flag_masks[4] = {
+    0x40 | TARGET_ATTRIBUTE_NATIVE,
+    0x40 | TARGET_ATTRIBUTE_A_BEAST,
+    0x40 | TARGET_ATTRIBUTE_MACHINE,
+    0x40 | TARGET_ATTRIBUTE_DARK,
+};
 const ParticleAttachment TBoss6Type2::particle_attachment_table[14] = {
     { 557, 8 },  { 557, 9 },  { 557, 10 }, { 557, 3 },  { 557, 4 },  { 557, 5 },  { 552, -1 },
     { 554, -1 }, { 311, 16 }, { 312, 16 }, { 313, 16 }, { 314, 16 }, { 315, 16 }, { 556, 13 },
@@ -123,9 +128,24 @@ const s32 boss6_type2_mag_spawn_offsets[2] = { 0x1FE, 0x1FD };
 const Vec boss6_type2_player_aim_offset = { 0.0f, 19.8f, -5.0f };
 
 CollisionBody boss6_type2_collision_parts[3] = {
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x801B },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x801B },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x801B },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC |
+          COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC |
+          COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC |
+          COLLISION_BODY_ENEMY },
 };
 
 TBoss6Type2Motion TBoss6Type2::motion_table[15] = {
@@ -625,17 +645,17 @@ f32 TBoss6Type2::receive_physical_attack(TObjChara *att, f32 scale) {
         i = 0;
         do {
             switch (((TObjPlayer *)att)->get_attribute_entry(i)->area) {
-            case 1:
-                attributes |= 1;
+            case WEAPON_ATTRIBUTE_NATIVE:
+                attributes |= TARGET_ATTRIBUTE_NATIVE;
                 break;
-            case 2:
-                attributes |= 2;
+            case WEAPON_ATTRIBUTE_A_BEAST:
+                attributes |= TARGET_ATTRIBUTE_A_BEAST;
                 break;
-            case 3:
-                attributes |= 4;
+            case WEAPON_ATTRIBUTE_MACHINE:
+                attributes |= TARGET_ATTRIBUTE_MACHINE;
                 break;
-            case 4:
-                attributes |= 8;
+            case WEAPON_ATTRIBUTE_DARK:
+                attributes |= TARGET_ATTRIBUTE_DARK;
                 break;
             }
             i++;
@@ -1332,22 +1352,22 @@ void TBoss6Type2::clear_part_flags() {
     if (p != NULL) {
         CollisionBody *end = p + 3;
         for (; p < end; p++) {
-            p->flags &= ~1;
+            p->flags &= ~COLLISION_BODY_ENABLED;
         }
     }
 }
 
 void TBoss6Type2::set_child_flags() {
     if (this->bodies != NULL) {
-        this->bodies[0].flags |= 1;
-        this->bodies[1].flags |= 1;
+        this->bodies[0].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[1].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
 void TBoss6Type2::set_owner_flag_bit0() {
     CollisionBody *bodies = this->bodies;
     if (bodies != NULL) {
-        bodies[2].flags |= 1;
+        bodies[2].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
@@ -2306,8 +2326,8 @@ void TBoss6Type2::spawn_hit_effects() {
     CollisionBody *t = this->bodies;
     if (t != NULL) {
         e = t;
-        for (i = 0; i < 3; i++, e++) {
-            if (e->flags & 0x04000000) {
+        for (i = 0; i < ARRAY_COUNT(boss6_type2_collision_parts); i++, e++) {
+            if (e->flags & COLLISION_BODY_HIT) {
                 spawn_particle_effect(&this->node_positions[boss6_type2_hit_effect_node_table[i]], 547);
                 found = 1;
             }

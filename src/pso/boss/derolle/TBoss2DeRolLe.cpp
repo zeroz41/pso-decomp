@@ -278,9 +278,27 @@ s32 TBoss2DeRolLe::shared_handler_id_table[3] = { 15, 16, 17 };
 EnemyMoveParams boss2_derolle_movement = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
 CollisionBody boss2_derolle_collision_bodies[3] = {
-    { { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      25.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 const char *bm_boss2_de_rol_le_model_names[8] = {
@@ -1369,8 +1387,8 @@ void TBoss2DeRolLe::set_flags_play_sound() {
 }
 
 void TBoss2DeRolLe::clear_play_flags() {
-    bodies[1].flags &= ~1;
-    bodies[2].flags &= ~1;
+    bodies[1].flags &= ~COLLISION_BODY_ENABLED;
+    bodies[2].flags &= ~COLLISION_BODY_ENABLED;
 }
 
 s32 TBoss2DeRolLe::is_ready() {

@@ -79,8 +79,20 @@ EnemyMoveParams epsilon_body_movement_params = {
     { 0x1E0000, 0, 1, 0 },
 };
 CollisionBody epsilon_body_collision_bodies[2] = {
-    { { 0.0f, 12.0f, 0.0f }, 12.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.0f, 0.0f }, 20.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.0f, 0.0f },
+      12.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 12.0f, 0.0f },
+      20.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 NJS_COLOR epsilon_body_debug_line_colors[2] = { { 0x80FF4040 }, { 0x80FF4040 } };
 NJS_POINT3COL epsilon_guard_debug_line_list = { epsilon_body_debug_line_points,
@@ -481,7 +493,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                         t.kind = ATTACK_KIND_FIRE;
                         t.power = epsilon_body_shared_params->fire_power;
                         if (player->receive_direct_attack(this, t, 0, -1, -1) > 0.0f) {
-                            player->set_actor_flags(0x600);
+                            player->set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
                         }
                         play_sound_effect(0x4002A828, &player->position, 0, 0);
                     }
@@ -903,7 +915,7 @@ void TObjEneEpsilonBody::render() {
         this->render_demo();
         return;
     }
-    if (!(this->actorFlags & 0x02000000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_HIDDEN)) {
         if (is_split_screen()) {
             TCameraCtrl::get_camera_mode();
         }
@@ -1104,14 +1116,14 @@ void TObjEneEpsilonBody::set_guard_state() {
         guarded = 1;
         model = get_bml_model(epsilon_bml_resource, 0);
         requested_action = 0;
-        set_indexed_flags(1, 1);
-        clear_player_status_flag(0, 1);
+        set_indexed_flags(1, COLLISION_BODY_ENABLED);
+        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     } else {
         guarded = 0;
         model = get_bml_model(epsilon_bml_resource, 1);
         requested_action = 1;
-        set_indexed_flags(0, 1);
-        clear_player_status_flag(1, 1);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        clear_player_status_flag(1, COLLISION_BODY_ENABLED);
     }
     advance_animation();
 }
@@ -1185,7 +1197,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
         player = TObjPlayer::get_player_data(id);
         if (!TObjCollidable::is_valid_and_active(player))
             continue;
-        if (player->actorFlags & 0x2000800)
+        if (player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))
             continue;
         VecCopy(&d, &player->body_center);
         subtract_vector(&d, &body_center);
@@ -1392,10 +1404,10 @@ f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionB
             show_miss_popup(&position);
             return 0.0f;
         }
-        if (test_actor_flags(0x04000000)) {
+        if (test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
             strong = 1;
         }
-        if (hit != NULL && (hit->flags & 0x02000000)) {
+        if (hit != NULL && (hit->flags & COLLISION_BODY_INVULNERABLE)) {
             strong = 1;
         }
         if (strong != 0) {

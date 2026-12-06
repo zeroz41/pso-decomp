@@ -38,6 +38,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/technique/TechniqueParams.h"
+#include "pso/item/PhotonBlast.h"
 #include "pso/system/memory.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/player/TForceOperate.h"
@@ -60,6 +61,7 @@
 #define PSO_SDK_COMPACT_MATH
 #include "pso/effect/TEffect.h"
 #include "pso/item/item_pmt.h"
+#include "pso/object/base/ActorStatusFlags.h"
 #include <ginja/DebugFont.h>
 #undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
@@ -412,7 +414,8 @@ void TLockOnCursor::publish_target_list(s32 slot) {
         cur->set_value(item->value);
         cur->set_flag(item->flag);
         cur->clear_excluded();
-        if (!is_inactive() || ent->test_body_flag(item->flag, get_target_id()) || (part->flags & 0x08000000)) {
+        if (!is_inactive() || ent->test_body_flag(item->flag, get_target_id()) ||
+            (part->flags & COLLISION_BODY_NO_LOCK_ON)) {
             cur->set_excluded();
         }
         if (mode == 1) {
@@ -435,7 +438,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
                 }
             }
         }
-        part->flags |= 0x10000000;
+        part->flags |= COLLISION_BODY_LOCK_ON_LISTED;
         ent->set_body_flag(item->flag, get_target_id());
         count++;
     }
@@ -468,10 +471,11 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
     case 1:
         if (!((TObjChara *)player)->obj_isState3_324()) {
             activate_action_channel(cur);
-            cur->set_body_include_mask(0x20000);
-            cur->set_body_exclude_mask(0x8000);
-            cur->set_actor_include_mask(0xC0000000);
-            cur->set_actor_exclude_mask(0x30040800);
+            cur->set_body_include_mask(COLLISION_BODY_INTERACT);
+            cur->set_body_exclude_mask(COLLISION_BODY_ENEMY);
+            cur->set_actor_include_mask(ACTOR_FLAG_OBJECT | ACTOR_FLAG_ITEM);
+            cur->set_actor_exclude_mask(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_PLAYER |
+                                        ACTOR_FLAG_ENEMY);
             cur->set_max_targets(1);
             VecCopy(&cur->origin, &player->body_center);
             cur->cone_apex_offset = cursor_float_zero;
@@ -507,7 +511,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         activate_action_channel(cur);
         set_cursor_color(player, cur);
         cur->set_body_exclude_mask(0);
-        cur->set_actor_exclude_mask(0x40800);
+        cur->set_actor_exclude_mask(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE);
         VecCopy(&cur->origin, &player->body_center);
         cur->cone_apex_offset = wpn->apex_offset;
         cur->lock_range = wpn->reach + cur->cone_apex_offset;
@@ -539,14 +543,14 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         case 18:
             set_cursor_color(player, cur);
             cur->set_body_exclude_mask(0);
-            cur->set_actor_exclude_mask(0x40800);
+            cur->set_actor_exclude_mask(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE);
             VecCopy(&cur->origin, &player->body_center);
             break;
-        case 14:
-            cur->set_body_include_mask(0x8000);
+        case TECHNIQUE_RYUKER:
+            cur->set_body_include_mask(COLLISION_BODY_ENEMY);
             cur->set_body_exclude_mask(0);
             cur->set_actor_include_mask(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-            cur->set_actor_exclude_mask(0x40800);
+            cur->set_actor_exclude_mask(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE);
             scratch_vec5.x = __fmadds(50.0f, sin_table_lookup(player->rotation.y), player->body_center.x);
             scratch_vec5.y = player->body_center.y;
             scratch_vec5.z = __fmadds(50.0f, cos_table_lookup(player->rotation.y), player->body_center.z);
@@ -562,14 +566,15 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         case 11:
         case 12:
             if (player->pk_state.is_enabled()) {
-                cur->set_body_include_mask(0xA000);
+                cur->set_body_include_mask(COLLISION_BODY_PLAYER | COLLISION_BODY_ENEMY);
                 cur->set_actor_include_mask(ACTOR_FLAG_PLAYER | ACTOR_FLAG_ENEMY);
             } else {
-                cur->set_body_include_mask(0x8000);
+                cur->set_body_include_mask(COLLISION_BODY_ENEMY);
                 cur->set_actor_include_mask(ACTOR_FLAG_ENEMY);
             }
-            cur->set_body_exclude_mask(0x30000);
-            cur->set_actor_exclude_mask(0xC0040800);
+            cur->set_body_exclude_mask(COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT);
+            cur->set_actor_exclude_mask(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_OBJECT |
+                                        ACTOR_FLAG_ITEM);
             VecCopy(&cur->origin, &player->body_center);
             break;
         case 17:
@@ -584,14 +589,15 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         tech = (TechniqueCursorParams *)get_photon_blast_entry(blast);
         activate_action_channel(cur);
         if (!player->pk_state.is_enabled()) {
-            cur->set_body_include_mask(0x8000);
+            cur->set_body_include_mask(COLLISION_BODY_ENEMY);
             cur->set_actor_include_mask(ACTOR_FLAG_ENEMY);
         } else {
-            cur->set_body_include_mask(0xA000);
+            cur->set_body_include_mask(COLLISION_BODY_PLAYER | COLLISION_BODY_ENEMY);
             cur->set_actor_include_mask(ACTOR_FLAG_PLAYER | ACTOR_FLAG_ENEMY);
         }
         cur->set_body_exclude_mask(0);
-        cur->set_actor_exclude_mask(0xD0040800);
+        cur->set_actor_exclude_mask(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_PLAYER | ACTOR_FLAG_OBJECT |
+                                    ACTOR_FLAG_ITEM);
         APPLY_TECH_RANGE(tech)
         switch (blast) {
         case 0:
@@ -610,34 +616,35 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
 }
 
 void TLockOnCursor::setup_flags(TObjPlayer *player, LockOnActionSlot *main_cursor) {
-    main_cursor->set_body_include_mask(0x2000);
-    main_cursor->set_body_exclude_mask(0x3C000);
+    main_cursor->set_body_include_mask(COLLISION_BODY_PLAYER);
+    main_cursor->set_body_exclude_mask(COLLISION_BODY_NPC | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
+                                       COLLISION_BODY_INTERACT);
     main_cursor->set_actor_include_mask(ACTOR_FLAG_DEAD);
-    main_cursor->set_actor_exclude_mask(0xE0000000);
+    main_cursor->set_actor_exclude_mask(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT | ACTOR_FLAG_ITEM);
 }
 
 void TLockOnCursor::set_display_flags(TObjPlayer *player, LockOnActionSlot *main_cursor) {
-    main_cursor->set_body_include_mask(0x2000);
+    main_cursor->set_body_include_mask(COLLISION_BODY_PLAYER);
     main_cursor->set_actor_include_mask(ACTOR_FLAG_PLAYER);
-    main_cursor->set_actor_exclude_mask(0xE0000800);
+    main_cursor->set_actor_exclude_mask(ACTOR_FLAG_DEAD | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT | ACTOR_FLAG_ITEM);
     if (!is_technique_ready()) {
-        main_cursor->set_body_exclude_mask(0x30000);
+        main_cursor->set_body_exclude_mask(COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT);
         return;
     }
     if (player->get_pk_team() == 1) {
-        main_cursor->set_body_exclude_mask(0x40030000);
+        main_cursor->set_body_exclude_mask(COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT | COLLISION_BODY_TEAM1);
         return;
     }
-    main_cursor->set_body_exclude_mask(0x40030000);
+    main_cursor->set_body_exclude_mask(COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT | COLLISION_BODY_TEAM1);
 }
 
 void TLockOnCursor::set_cursor_color(TObjPlayer *player, LockOnActionSlot *main_cursor) {
     if (player->pk_state.is_enabled()) {
-        main_cursor->set_body_include_mask(0xA000);
+        main_cursor->set_body_include_mask(COLLISION_BODY_PLAYER | COLLISION_BODY_ENEMY);
         main_cursor->set_actor_include_mask(ACTOR_FLAG_PLAYER | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
         return;
     }
-    main_cursor->set_body_include_mask(0x8000);
+    main_cursor->set_body_include_mask(COLLISION_BODY_ENEMY);
     main_cursor->set_actor_include_mask(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
 }
 
@@ -865,9 +872,9 @@ s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidabl
         if (c == NULL) {
             continue;
         }
-        c->flags &= ~0x10000000;
+        c->flags &= ~COLLISION_BODY_LOCK_ON_LISTED;
         candidate->clear_body_flag(i, owner->get_entity_id());
-        if (!(c->flags & 1)) {
+        if (!(c->flags & COLLISION_BODY_ENABLED)) {
             continue;
         }
         if (!(c->flags & entry->get_body_include_mask())) {
@@ -877,7 +884,7 @@ s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidabl
             continue;
         }
         dist = horizontal_distance_squared(&entry->origin, &c->center);
-        if (!(c->flags & 0x22000) && best->candidate_target_dist > dist) {
+        if (!(c->flags & (COLLISION_BODY_PLAYER | COLLISION_BODY_INTERACT)) && best->candidate_target_dist > dist) {
             best->candidate_target_dist = dist;
             best->candidate_target_id = candidate->get_entity_id();
             best->candidate_part_index = i;
@@ -888,7 +895,7 @@ s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidabl
                 continue;
             }
         }
-        if (is_technique_ready() && (c->flags & 0xA000) &&
+        if (is_technique_ready() && (c->flags & (COLLISION_BODY_PLAYER | COLLISION_BODY_ENEMY)) &&
             is_target_obstructed(entry, &c->center, &owner->bodies->center) != NULL) {
             continue;
         }
@@ -1191,7 +1198,8 @@ void TMainCursor::validate_target() {
             this->mark_target_invalid();
             return;
         }
-        if (!t->is_controls_locked() && t->test_actor_flags(0x20006)) {
+        if (!t->is_controls_locked() &&
+            t->test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED)) {
             this->mark_target_invalid();
             return;
         }
@@ -1244,7 +1252,7 @@ s32 TMainCursor::is_unpickable_item_target() {
     TObjPlayer *player;
 
     entity = find_entity_by_id(target.get_entity_id());
-    if ((entity != NULL) && ((u32)(entity->test_actor_flags(0x80000000) + 0x80000000) == 0U) &&
+    if ((entity != NULL) && ((u32)(entity->test_actor_flags(ACTOR_FLAG_ITEM) + 0x80000000) == 0U) &&
         ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
         return 1;
     }

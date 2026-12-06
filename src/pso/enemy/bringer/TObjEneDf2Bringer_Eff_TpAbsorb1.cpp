@@ -255,7 +255,7 @@ TObjEneDf2Bringer_Eff_TpAbsorb1::TObjEneDf2Bringer_Eff_TpAbsorb1(TObject *parent
     direction.y = 0.0f;
     direction.z = 0.0f;
     attack_history = history;
-    bodies->shape = 1;
+    bodies->shape = COLLISION_SHAPE_BOX;
 }
 
 TObjEneDf2Bringer_Eff_TpAbsorb1::~TObjEneDf2Bringer_Eff_TpAbsorb1() {}
@@ -316,7 +316,7 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::run_task() {
     bodies->half_width = 2.5f;
     bodies->radius = 0.5f * step;
     update_enemy_collision_flags();
-    if (bodies->flags & 0x200000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
         deactivate();
         return;
     }

@@ -37,8 +37,14 @@ static const char *bm_fs_obj_zombie_con_motion_names[1] = { NULL };
 static BmlResourceDescriptor bm_fs_obj_zombie_con_resource_descriptor = {
     "bm_fs_obj_zombie_con.bml", bm_fs_obj_zombie_con_model_names, bm_fs_obj_zombie_con_motion_names, 1, 0,
 };
-static CollisionBody ctrl_dubchik_collision_body = { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8005,
-                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
+static CollisionBody ctrl_dubchik_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                                     5.0f,
+                                                     0.0f,
+                                                     COLLISION_SHAPE_SPHERE,
+                                                     COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH |
+                                                         COLLISION_BODY_ENEMY,
+                                                     { 0.0f, 0.0f, 0.0f },
+                                                     0.0f };
 static const char *ctrl_dubchik_name = "TOCtrlDubchik";
 
 // The switch's loaded BML resource (load_shared_resource loads it).

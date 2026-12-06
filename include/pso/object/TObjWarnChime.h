@@ -3,6 +3,12 @@
 #include "pso/system/task/TObject.h"
 #include "types.h"
 
+// TObjWarnChime::m_state, named after the handler run_task calls in each.
+enum TObjWarnChime_state {
+    WARN_CHIME_STATE_RESET = 0,
+    WARN_CHIME_STATE_UPDATE_WHEN_CAMERA_ACTIVE = 1,
+};
+
 class TObjWarnChime : public TObject {
 public:
     s32 m_state;

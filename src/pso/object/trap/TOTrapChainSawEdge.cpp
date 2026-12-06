@@ -486,16 +486,16 @@ void TOTrapChainSawDamage::hit_player(TObjPlayer *player) {
     attack.kind = ATTACK_KIND_PHYSICAL;
     attack.power = scale_by_level(damage);
     player->receive_direct_attack(this, attack, NULL, -1, -1);
-    player->set_actor_flags(0x400);
+    player->set_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE);
 }
 
 void TOTrapChainSawDamage::update_state() {
     TOTrapChainSaw::update_state();
     if (switch_on == 1) {
-        clear_player_status_flag(1, 0x100);
+        clear_player_status_flag(1, COLLISION_BODY_NO_RESPONSE_PLAYER);
         return;
     }
-    set_indexed_flags(1, 0x100);
+    set_indexed_flags(1, COLLISION_BODY_NO_RESPONSE_PLAYER);
 }
 
 #pragma pop

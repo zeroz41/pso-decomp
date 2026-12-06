@@ -10,6 +10,15 @@ struct G_SelectChallengeModeFailureOption_6x97;
 struct G_SetChallengeTime_6x95;
 struct G_ShowChallengeTimeRecordsWindow_6x8A;
 
+// TObjChallengeRetry::state (update_state_0 acts only in Pioneer 2).
+enum TObjChallengeRetry_state {
+    CHALLENGE_RETRY_STATE_WAIT_IN_PIONEER2 = 0,
+    CHALLENGE_RETRY_STATE_CONFIRM = 1,
+    CHALLENGE_RETRY_STATE_RETRY_MENU = 2,
+    CHALLENGE_RETRY_STATE_LOSS_SEQUENCE = 3,
+    CHALLENGE_RETRY_STATE_DESTROY_COUNTDOWN = 4,
+};
+
 class TObjChallengeRetry : public TObject {
 public:
     s32 state;

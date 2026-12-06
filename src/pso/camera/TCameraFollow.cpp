@@ -197,7 +197,7 @@ void TCameraFollow::run_task() {
             update_manual_camera();
         } else {
             actor_flags = this->actor->actorFlags;
-            if ((actor_flags & 0x100000) || (actor_flags & ACTOR_STATUS_FREEZE)) {
+            if ((actor_flags & ACTOR_FLAG_TARGET_NEAR) || (actor_flags & ACTOR_STATUS_FREEZE)) {
                 idle_frames = 0;
             } else if (actor_flags & ACTOR_FLAG_DEAD) {
                 idle_frames = 0;
@@ -480,7 +480,7 @@ void TCameraFollow::update_follow_motion_state() {
             }
             player = this->actor;
             actor_flags = player->actorFlags;
-            if ((actor_flags & 0x100000) || (actor_flags & ACTOR_STATUS_FREEZE) ||
+            if ((actor_flags & ACTOR_FLAG_TARGET_NEAR) || (actor_flags & ACTOR_STATUS_FREEZE) ||
                 (player->mode == PLAYER_ACTION_TECHNIQUE)) {
                 idle_frames = 0;
             }

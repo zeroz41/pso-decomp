@@ -149,8 +149,20 @@ EnemyMoveParams dolmolm_movement_params[2] = {
     { 300.0f, 1.0f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
 CollisionBody dolmolm_collision_bodies[2] = {
-    { { 0.0f, 12.5f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.5f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 12.5f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 void TObjEneDolmOlm::load_params_from_table(s32 i) {
@@ -189,8 +201,8 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     VecCopy(&floor_point, &position);
     in_group = 0;
     child_count = 0;
-    add_target_attributes(2);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     switch (variant) {
     default:
         col = 0xFFDE20BD;
@@ -364,7 +376,7 @@ void TObjEneDolmOlm::run_task() {
 void TObjEneDolmOlm::render() {
     s32 vis;
     s16 saved;
-    if (actorFlags & 0x02000000) {
+    if (actorFlags & ACTOR_FLAG_HIDDEN) {
         return;
     }
     if (is_split_screen()) {
@@ -536,7 +548,7 @@ void TObjEneDolmOlm::update_retreat() {
     default:
     case 1:
         if (target != NULL) {
-            if (test_elt_flag(0, 0x300000)) {
+            if (test_elt_flag(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 if ((f32)home_chase_frames++ < 60.0f) {
                     VecCopy(&v, &home_position);
                 } else {
@@ -580,8 +592,8 @@ void TObjEneDolmOlm::update_retreat() {
     case 2:
         mode = 3;
         requested_action = 2;
-        clear_actor_flags(0x04040000);
-        clear_player_status_flag(0, 0x0A000000);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         update_target_near_flag();
         select_move_speed();
         break;
@@ -612,7 +624,7 @@ void TObjEneDolmOlm::update_special_attack() {
         targetId = NO_ENTITY_ID;
         target = 0;
     }
-    clear_actor_flags(0x4040000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     advance_animation();
     switch (phase) {
     case 0:
@@ -636,8 +648,8 @@ void TObjEneDolmOlm::update_special_attack() {
                     phase = 1;
                     requested_action = 2;
                     actorFlags &= ~0x200000;
-                    clear_actor_flags(0x4040000);
-                    clear_player_status_flag(0, 0xA000000);
+                    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+                    clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
                 }
             } else {
                 phase = 1;
@@ -676,7 +688,7 @@ void TObjEneDolmOlm::update_special_attack() {
             t = dolm_olm_behavior_params_by_variant[variant];
             if (a < t->special_angle && d < t->special_range * t->special_range) {
                 u16 id = target->get_entity_id();
-                if (!((TObjCollidable *)target)->test_actor_flags(0x4000000)) {
+                if (!((TObjCollidable *)target)->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
                     TObjPlayer *pl = get_player_by_client_id(id);
                     if (pl != 0 && pl->is_locally_controlled() && pl->all_parents_unqueued_for_destruction() &&
                         !pl->test_actor_flags(ACTOR_FLAG_DEAD) && !pl->check_player_flag1()) {
@@ -696,8 +708,8 @@ void TObjEneDolmOlm::update_special_attack() {
         mode = 3;
         phase = 1;
         requested_action = 2;
-        clear_actor_flags(0x4040000);
-        clear_player_status_flag(0, 0xA000000);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
     update_collisions();
@@ -733,8 +745,8 @@ void TObjEneDolmOlm::run_idle_action() {
         }
         this->phase = 0;
         request_stand_action();
-        set_actor_flags(0x04040000);
-        set_indexed_flags(0, 0x0A000000);
+        set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }
@@ -753,8 +765,8 @@ void TObjEneDolmOlm::run_move_action() {
             mode = 2;
             requested_action = 10;
         }
-        clear_actor_flags(0x04040000U);
-        clear_player_status_flag(0, 0x0A000000U);
+        clear_actor_flags((u32)(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
+        clear_player_status_flag(0, (u32)(COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
         return;
     case 4:
         requested_action = 5;
@@ -763,8 +775,8 @@ void TObjEneDolmOlm::run_move_action() {
         mode = 3;
         phase = 1;
         requested_action = 2;
-        clear_actor_flags(0x04040000U);
-        clear_player_status_flag(0, 0x0A000000U);
+        clear_actor_flags((u32)(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
+        clear_player_status_flag(0, (u32)(COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
         return;
     case 2:
     case 3:
@@ -795,8 +807,8 @@ void TObjEneDolmOlm::run_attack_action() {
             mode = 2;
             requested_action = 10;
         }
-        clear_actor_flags(0x04040000);
-        clear_player_status_flag(0, 0x0A000000);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     default:
         id = targetId;
@@ -825,8 +837,8 @@ void TObjEneDolmOlm::run_attack_action() {
             mode = 11;
             phase = 0;
             set_actor_flags(0x200000);
-            clear_actor_flags(0x04040000);
-            clear_player_status_flag(0, 0x0A000000);
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             return;
         }
         if (height_diff < 20.0f) {
@@ -838,8 +850,8 @@ void TObjEneDolmOlm::run_attack_action() {
                 requested_action = 4;
             }
             set_actor_flags(0x200000);
-            clear_actor_flags(0x04040000);
-            clear_player_status_flag(0, 0x0A000000);
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         }
         break;
     }

@@ -142,9 +142,27 @@ EnemyMoveParams merill_lia_movement_params[3] = {
     { 300.0f, 0.7f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
 CollisionBody merill_lia_collision_bodies[3] = {
-    { { 0.0f, 7.5f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 7.5f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 10.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 7.5f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 7.5f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 10.0f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 void TObjEneMerillLia::select_model_record(s32 i) {
@@ -183,8 +201,8 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_target_attributes(2);
-    set_actor_flags(0x40000);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
+    set_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     corpse_offset_y = 0.0f;
     far_move_speed = merill_lia_behavior_params[subtype]->far_move_speed;
     far_anim_speed = merill_lia_behavior_params[subtype]->far_anim_speed;
@@ -435,7 +453,7 @@ void TObjEneMerillLia::beast_update_approach() {
     default:
         spawn_ground_effect();
         if (target != NULL) {
-            if (test_elt_flag(0, 0x300000)) {
+            if (test_elt_flag(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 if (home_chase_frames++ < 60.0f) {
                     VecCopy(&dest, &home_position);
                 } else {
@@ -474,8 +492,8 @@ void TObjEneMerillLia::beast_update_appear() {
         } else {
             phase = 1;
             requested_action = 11;
-            set_indexed_flags(0, 0xA000000);
-            set_actor_flags(0x4000000);
+            set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            set_actor_flags(ACTOR_FLAG_INVULNERABLE);
             play_hurt_sound();
         }
         break;
@@ -488,8 +506,8 @@ void TObjEneMerillLia::beast_update_appear() {
             phase = 2;
             appearing = 0;
             requested_action = 0;
-            clear_player_status_flag(0, 0xA000000);
-            clear_actor_flags(0x4000000);
+            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
         }
         break;
     case 2:
@@ -576,8 +594,8 @@ void TObjEneMerillLia::beast_update_group_chase() {
                 mode = 1;
                 phase = 0;
                 requested_action = 10;
-                clear_actor_flags(0x4040000);
-                clear_player_status_flag(0, 0xA000000);
+                clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+                clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
                 break;
             }
             start_burrow();
@@ -698,13 +716,13 @@ void TObjEneMerillLia::beast_idle_update() {
             start_burrow();
         }
     }
-    if (!test_actor_flags(0x800000)) {
+    if (!test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }
     refresh_collision_body_centers();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x04240000);
-    clear_player_status_flag(0, 0x0A000000);
+    clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 #pragma pop
@@ -738,8 +756,8 @@ void TObjEneMerillLia::beast_update_hurt() {
         play_hurt_sound();
     }
     if (action_flags != 8) {
-        clear_actor_flags(0x600);
-        clear_player_status_flag(0, 0x04000000);
+        clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
+        clear_player_status_flag(0, COLLISION_BODY_HIT);
         if ((f32)hp <= (f32)hpmax * react_hp_ratio) {
             select_hurt_action();
         }
@@ -757,8 +775,8 @@ void TObjEneMerillLia::update_kafun_attack() {
         phase = 1;
         requested_action = 12;
         set_actor_flags(0x200000);
-        clear_actor_flags(0x04040000);
-        clear_player_status_flag(0, 0x0A000000);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     case 1:
         if (is_passing_frame(13.0f)) {
@@ -794,8 +812,8 @@ void TObjEneMerillLia::update_kafun_attack() {
             } else {
                 mode = 1;
                 phase = 0;
-                set_actor_flags(0x04040000);
-                set_indexed_flags(0, 0x0A000000);
+                set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+                set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             }
         }
         break;
@@ -815,8 +833,8 @@ void TObjEneMerillLia::update_burrow() {
         } else {
             phase = 1;
             requested_action = 13;
-            set_indexed_flags(0, 0x0A000000);
-            set_actor_flags(0x04000000);
+            set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            set_actor_flags(ACTOR_FLAG_INVULNERABLE);
             play_dig_sound();
         }
         break;
@@ -825,8 +843,8 @@ void TObjEneMerillLia::update_burrow() {
         if (action_flags != 0x20) {
             phase = 2;
             appearing = 1;
-            clear_player_status_flag(0, 0x0A000000);
-            clear_actor_flags(0x04040000);
+            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         }
         break;
     case 2:
@@ -887,8 +905,8 @@ void TObjEneMerillLia::start_kafun_attack() {
     mode = 10;
     phase = 0;
     set_actor_flags(0x200000);
-    clear_actor_flags(0x04040000);
-    clear_player_status_flag(0, 0x0A000000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+    clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjEneMerillLia::start_retreat() {
@@ -896,14 +914,14 @@ void TObjEneMerillLia::start_retreat() {
     phase = 0;
     retreat_timer = retreat_frames;
     clear_actor_flags(0x04240000);
-    clear_player_status_flag(0, 0x0A000000);
+    clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjEneMerillLia::start_burrow() {
     mode = 11;
     phase = 0;
     target = NULL;
-    clear_player_status_flag(0, 0x0A000000);
+    clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjEneMerillLia::run_idle_action() {
@@ -923,8 +941,8 @@ void TObjEneMerillLia::run_idle_action() {
             mode = 1;
         }
         phase = 0;
-        set_actor_flags(0x04040000);
-        set_indexed_flags(0, 0x0A000000);
+        set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }
@@ -948,8 +966,8 @@ void TObjEneMerillLia::run_attack_action() {
             mode = 2;
             requested_action = 10;
         }
-        clear_actor_flags(0x4040000);
-        clear_player_status_flag(0, 0xA000000);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     default:
         mode = 5;
@@ -960,8 +978,8 @@ void TObjEneMerillLia::run_attack_action() {
             requested_action = 4;
         }
         set_actor_flags(0x200000);
-        clear_actor_flags(0x4040000);
-        clear_player_status_flag(0, 0xA000000);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }
@@ -988,8 +1006,8 @@ void TObjEneMerillLia::run_move_action() {
             mode = 2;
             requested_action = 10;
         }
-        clear_actor_flags(0x4040000);
-        clear_player_status_flag(0, 0xA000000);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     case 4:
         requested_action = 5;
@@ -998,8 +1016,8 @@ void TObjEneMerillLia::run_move_action() {
         mode = 3;
         phase = 1;
         requested_action = 2;
-        clear_actor_flags(0x4040000);
-        clear_player_status_flag(0, 0xA000000);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }

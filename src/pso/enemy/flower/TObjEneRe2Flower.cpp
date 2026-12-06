@@ -60,8 +60,20 @@ EnemyMoveParams re2_flower_setup_data = { 225.0f, 0.0f, 0x200, { 0, 0, 0, 0 } };
 // The two collision part lists the constructor chooses between: the common
 // kinds, then the one is_tower_variant() selects.
 CollisionBody re2_flower_collision_bodies[2] = {
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 0.0f, 0.0f },
+      5.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      5.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 CollisionBody re2_flower_tower_collision_bodies[2] = {
@@ -312,18 +324,18 @@ void TObjEneRe2Flower::update_body_colliders() {
 
 void TObjEneRe2Flower::set_child_flags() {
     if (is_tower_variant()) {
-        bodies[0].flags |= 1;
+        bodies[0].flags |= COLLISION_BODY_ENABLED;
         return;
     }
-    bodies[1].flags |= 1;
+    bodies[1].flags |= COLLISION_BODY_ENABLED;
 }
 
 void TObjEneRe2Flower::clear_child_flags() {
     if (is_tower_variant()) {
-        bodies[0].flags &= ~1;
+        bodies[0].flags &= ~COLLISION_BODY_ENABLED;
         return;
     }
-    bodies[1].flags &= ~1;
+    bodies[1].flags &= ~COLLISION_BODY_ENABLED;
 }
 
 s32 TObjEneRe2Flower::check_hit_flag() {

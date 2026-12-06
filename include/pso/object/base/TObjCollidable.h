@@ -11,15 +11,65 @@
 struct QuestObjectEntry;
 struct CsnGroundCandidates;
 
+// CollisionBody::shape: which overlap tests and contact response the body takes.
+enum collision_body_shape {
+    COLLISION_SHAPE_SPHERE = 0, // radius
+    COLLISION_SHAPE_BOX = 1,    // half_width (x) by radius (z)
+};
+
+// CollisionBody::flags. A separate space from the actor flags, even where the numbers coincide.
+enum collision_body_flag {
+    // Two bodies are only tested against each other when both are enabled and share a height layer
+    // (check_body_flags).
+    COLLISION_BODY_ENABLED = 0x1,
+    COLLISION_BODY_LOW = 0x2,
+    COLLISION_BODY_HIGH = 0x4,
+    // No contact at all with bodies of that kind (check_body_flags).
+    COLLISION_BODY_IGNORE_PLAYER = 0x8,
+    COLLISION_BODY_IGNORE_NPC = 0x10,
+    COLLISION_BODY_IGNORE_ENEMY = 0x20,
+    COLLISION_BODY_IGNORE_OBJECT = 0x40,
+    COLLISION_BODY_IGNORE_ATTACK = 0x80,
+    // The contact with a body of that kind is noticed but not responded to: nothing is pushed out
+    // and an attack does not land (check_body_flag_pair).
+    COLLISION_BODY_NO_RESPONSE_PLAYER = 0x100,
+    COLLISION_BODY_NO_RESPONSE_NPC = 0x200,
+    COLLISION_BODY_NO_RESPONSE_ENEMY = 0x400,
+    COLLISION_BODY_NO_RESPONSE_OBJECT = 0x800,
+    COLLISION_BODY_NO_RESPONSE_ATTACK = 0x1000,
+    // The kind of body the two groups above refer to.
+    COLLISION_BODY_PLAYER = 0x2000,
+    COLLISION_BODY_NPC = 0x4000,   // NPC partners and scripted NPCs, on top of the player kind
+    COLLISION_BODY_ENEMY = 0x8000, // enemies, and the objects that take hits like one
+    COLLISION_BODY_OBJECT = 0x10000,
+    COLLISION_BODY_INTERACT = 0x20000, // what the interact cursor locks on to (items, switches, talk triggers)
+    COLLISION_BODY_ATTACK = 0x40000,   // attack colliders and technique shots
+    // Results of the last contact search of the actor's first body, per group of the entity table:
+    // it touches a body of that group / the response to that contact moved the actor.
+    COLLISION_BODY_TOUCHES_PLAYER = 0x80000,
+    COLLISION_BODY_TOUCHES_ENEMY = 0x100000,
+    COLLISION_BODY_TOUCHES_OBJECT = 0x200000,
+    COLLISION_BODY_BLOCKED_BY_PLAYER = 0x400000,
+    COLLISION_BODY_BLOCKED_BY_ENEMY = 0x800000,
+    COLLISION_BODY_BLOCKED_BY_OBJECT = 0x01000000,
+    COLLISION_BODY_INVULNERABLE = 0x02000000,   // attacks on this body do no damage
+    COLLISION_BODY_HIT = 0x04000000,            // an attack landed on this body and is not yet processed
+    COLLISION_BODY_NO_LOCK_ON = 0x08000000,     // the lock-on cursor lists it as excluded
+    COLLISION_BODY_LOCK_ON_LISTED = 0x10000000, // set by TLockOnCursor::publish_target_list
+    COLLISION_BODY_THIN_BOX = 0x20000000,       // a box that pushes players out across its thin side only
+    COLLISION_BODY_TEAM1 = 0x40000000,          // battle mode teams (set_collision_body_team1 / team0)
+    COLLISION_BODY_TEAM0 = 0x80000000,
+};
+
 // One collision body of an actor (TObjCollidable::bodies points at the actor's
 // array of them); init_collision_body_parts copies a static table of these.
 struct CollisionBody {
     Vec offset;     // from the actor's position, turned by its y rotation
     f32 radius;     // a sphere's radius, a box's half depth (z)
     f32 half_width; // a box's half width (x)
-    s32 shape;      // 0 sphere, 1 box
-    u32 flags;
-    Vec center; // offset placed in the world by refresh_collision_body_centers
+    s32 shape;      // collision_body_shape
+    u32 flags;      // collision_body_flag
+    Vec center;     // offset placed in the world by refresh_collision_body_centers
     f32 defense; // per-body defense value the bosses fill in from their parameter blocks (0 for plain bodies); name inferred
 };
 
@@ -45,7 +95,7 @@ public:
     void collision_update_stub();
     void *set_collision_body(CollisionBody *body);
     void clear_collision_bodies();
-    // Clear / set the collision flag (bit 1) of every body.
+    // Clear / set COLLISION_BODY_ENABLED on every body.
     void disable_all_bodies();
     void enable_all_bodies();
     // A per-client mark on each body: is_body_flag_valid checks the body index and client (< CLIENT_SLOT_COUNT),
@@ -103,7 +153,7 @@ void handle_6x0B_update_object_state(G_UpdateObjectState_6x0B *packet);
 
 void free_collision_body_parts(TObjCollidable *actor);
 
-// Mark body index of bodies as team 0 (bit 31) or team 1 (bit 30) for battle mode; actor is unused.
+// Mark body index of bodies as COLLISION_BODY_TEAM0 or COLLISION_BODY_TEAM1 for battle mode; actor is unused.
 void set_collision_body_team0(TObjCollidable *actor, CollisionBody *bodies, s32 index);
 void set_collision_body_team1(TObjCollidable *actor, CollisionBody *bodies, s32 index);
 

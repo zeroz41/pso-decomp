@@ -981,25 +981,29 @@ void TObjPlayer::init_collision_body() {
     this->collision_body.offset.z = player_zero;
     this->collision_body.radius = player_body_radius;
     this->collision_body.half_width = player_body_radius;
-    this->collision_body.shape = 0;
+    this->collision_body.shape = COLLISION_SHAPE_SPHERE;
     switch (this->control_state) {
-    case 1:
-    case 2:
+    case CONTROL_STATE_LOCAL:
+    case CONTROL_STATE_REMOTE:
         if (!this->pk_state.is_enabled()) {
-            this->collision_body.flags = 0x200B;
+            this->collision_body.flags =
+                COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_PLAYER;
         } else {
-            this->collision_body.flags = 0x2003;
+            this->collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_PLAYER;
         }
         break;
-    case 3:
+    case CONTROL_STATE_LOCAL_NPC:
         if (!this->pk_state.is_enabled()) {
-            this->collision_body.flags = 0x604B;
+            this->collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER |
+                                         COLLISION_BODY_IGNORE_OBJECT | COLLISION_BODY_PLAYER | COLLISION_BODY_NPC;
         } else {
-            this->collision_body.flags = 0x6043;
+            this->collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_OBJECT |
+                                         COLLISION_BODY_PLAYER | COLLISION_BODY_NPC;
         }
         break;
-    case 6:
-        this->collision_body.flags = 0x16043;
+    case CONTROL_STATE_SCRIPT:
+        this->collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_OBJECT |
+                                     COLLISION_BODY_PLAYER | COLLISION_BODY_NPC | COLLISION_BODY_OBJECT;
         break;
     }
     this->collision_body.center.x = this->position.x;
@@ -1201,16 +1205,16 @@ void TObjPlayer::reset_motion_fields() {
 
 s32 TObjPlayer::setup_control_role(s32 role) {
     this->set_control_role(role);
-    if (role < 4) {
-        this->control_state = 1;
-    } else if (role == 4) {
-        this->control_state = 2;
-    } else if (role == 5) {
-        this->control_state = 3;
-    } else if (role == 6) {
-        this->control_state = 6;
-    } else if (role == 7) {
-        this->control_state = 7;
+    if (role < PLAYER_CONTROL_ROLE_REMOTE) {
+        this->control_state = CONTROL_STATE_LOCAL;
+    } else if (role == PLAYER_CONTROL_ROLE_REMOTE) {
+        this->control_state = CONTROL_STATE_REMOTE;
+    } else if (role == PLAYER_CONTROL_ROLE_LOCAL_NPC) {
+        this->control_state = CONTROL_STATE_LOCAL_NPC;
+    } else if (role == PLAYER_CONTROL_ROLE_SCRIPT) {
+        this->control_state = CONTROL_STATE_SCRIPT;
+    } else if (role == PLAYER_CONTROL_ROLE_FIXED_POSE) {
+        this->control_state = CONTROL_STATE_FIXED_POSE;
     } else {
         return 0;
     }
@@ -1239,16 +1243,16 @@ void TObjPlayer::run_task() {
         refresh_collision_body_centers();
     } else if (!pk_state.is_enabled()) {
         switch (control_state) {
-        case 1:
+        case CONTROL_STATE_LOCAL:
             refresh_collision_body_centers();
             check_enemy_body_collisions(this);
             update_enemy_collision_flags();
             break;
-        case 6:
-        case 2:
+        case CONTROL_STATE_SCRIPT:
+        case CONTROL_STATE_REMOTE:
             refresh_collision_body_centers();
             break;
-        case 3:
+        case CONTROL_STATE_LOCAL_NPC:
             refresh_collision_body_centers();
             check_enemy_body_collisions(this);
             update_enemy_collision_flags();
@@ -1256,20 +1260,20 @@ void TObjPlayer::run_task() {
         }
     } else {
         switch (control_state) {
-        case 3:
-        case 1:
+        case CONTROL_STATE_LOCAL_NPC:
+        case CONTROL_STATE_LOCAL:
             check_object_collisions();
             check_enemy_body_collisions(this);
             update_enemy_collision_flags();
             break;
-        case 2:
+        case CONTROL_STATE_REMOTE:
             if (check_flag(4)) {
                 refresh_collision_body_centers();
             } else {
                 check_object_collisions();
             }
             break;
-        case 6:
+        case CONTROL_STATE_SCRIPT:
             refresh_collision_body_centers();
             break;
         }
@@ -1284,7 +1288,8 @@ void TObjPlayer::render_shadows() {
     if (is_in_shadow_range(&position, player_shadow_range)) {
         set_shadow_flag();
         begin_effect_render();
-        if (!test_actor_flags(0x02000000) && is_inactive() && (!check_flag_4() || (check_flag_4() && phase == 0))) {
+        if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && is_inactive() &&
+            (!check_flag_4() || (check_flag_4() && phase == 0))) {
             f = classify_actor_view_detail(player_view_detail_near, player_view_detail_far, player_front_distance);
             clear_actor_flags((u32)0x08000000);
             draw_body((s32)f);
@@ -1320,7 +1325,7 @@ void TObjPlayer::render_body_pass(f32 f) {
 void TObjPlayer::render() {
     f32 detail;
 
-    if (!test_actor_flags(0x02000000) && is_inactive() && (!check_flag_4() || (check_flag_4() && phase == 0))) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN) && is_inactive() && (!check_flag_4() || (check_flag_4() && phase == 0))) {
         detail = classify_actor_view_detail(player_view_detail_near, player_view_detail_far, player_front_distance);
         if (player_zero != detail) {
             if (((s32)main_task.get_task_flags() & 0x20) && is_central_control_area()) {
@@ -1675,8 +1680,8 @@ s32 TObjPlayer::try_status_action() {
         return 1;
     }
     if (is_status_flag_200()) {
-        if (test_actor_flags(0x400)) {
-            run_action_state_phase(PLAYER_ACTION_KNOCKED_DOWN, 5);
+        if (test_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE)) {
+            run_action_state_phase(PLAYER_ACTION_KNOCKED_DOWN, PLAYER_ACTION_PHASE_REQUEST);
         } else {
             run_action_state_phase(PLAYER_ACTION_HURT, PLAYER_ACTION_PHASE_REQUEST);
         }
@@ -1705,7 +1710,7 @@ void TObjPlayer::handle_state2_transitions() {
     this->clear_state_flags(0x10);
     control_state = this->control_state;
     switch (control_state) {
-    case 1:
+    case CONTROL_STATE_LOCAL:
         if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) && (TLobby::connection_lost != 0)) {
             goto call3;
         }
@@ -1721,7 +1726,7 @@ void TObjPlayer::handle_state2_transitions() {
     call3:
         run_action_state_phase(this->mode, 3);
         break;
-    case 2:
+    case CONTROL_STATE_REMOTE:
         if (!is_on_current_floor() && !this->check_flag_4()) {
             run_action_state_phase(PLAYER_ACTION_OFF_FLOOR, PLAYER_ACTION_PHASE_ENTER);
             return;
@@ -1733,9 +1738,9 @@ void TObjPlayer::handle_state2_transitions() {
         }
         run_action_state_phase(this->mode, 8);
         return;
-    case 3:
-    case 6:
-        run_action_state_phase(this->mode, 7);
+    case CONTROL_STATE_LOCAL_NPC:
+    case CONTROL_STATE_SCRIPT:
+        run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_STATUS_ACTION);
         if (!this->check_flag_48()) {
             run_action_state_phase(this->mode, 3);
         }
@@ -2022,7 +2027,7 @@ s32 TObjPlayer::update_target_lock() {
     lock_target_id = cursor->nearest_target.get_published_target_id();
     lock_target_distance_sq = this->lock_on_cursor->nearest_target.get_published_target_dist();
     this->lock_on_cursor->nearest_target.get_candidate_part_index();
-    if (!(this->actorFlags & 0x100000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_TARGET_NEAR)) {
         if (lock_target_id == NO_ENTITY_ID) {
             return 0;
         }
@@ -2030,12 +2035,12 @@ s32 TObjPlayer::update_target_lock() {
             return 0;
         }
         if (lock_target_distance_sq < player_lock_range_sq && is_target_in_facing_cone(target->get_position_ptr())) {
-            this->actorFlags = (s32)(this->actorFlags | 0x100000);
+            this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_TARGET_NEAR);
             return 1;
         }
     } else {
         if (lock_target_id == NO_ENTITY_ID) {
-            this->actorFlags = (s32)(this->actorFlags & 0xFFEFFFFF);
+            this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_TARGET_NEAR);
             return 0;
         }
         if ((target = (TObjPlayer *)find_entity_by_id(lock_target_id)) == NULL) {
@@ -2043,7 +2048,7 @@ s32 TObjPlayer::update_target_lock() {
         }
         if (lock_target_distance_sq > player_lock_release_range_sq ||
             !is_target_in_facing_cone(target->get_position_ptr())) {
-            this->actorFlags = (s32)(this->actorFlags & 0xFFEFFFFF);
+            this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_TARGET_NEAR);
             return 0;
         }
     }
@@ -2984,10 +2989,10 @@ void TObjPlayer::update_status_effects() {
     (this->update_attack_stat_status());
     (this->update_defense_stat_status());
     if (this->protection.get_frames() <= 0) {
-        this->clear_actor_flags((u32)(0x04000100));
+        this->clear_actor_flags((u32)(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE));
     } else {
         TObjPlayer::decrement_clamp(&this->protection.frames, 1);
-        set_actor_flags(0x04000000);
+        set_actor_flags(ACTOR_FLAG_INVULNERABLE);
     }
     if ((this->hp) <= 0) {
         set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
@@ -3405,7 +3410,11 @@ u32 TObjPlayer::resolve_move_collision() {
         clear_velocity();
         return 2;
     }
-    if (has_body_flags(this, 0, 0x380000) && has_body_flags(this, 0, 0x01C00000)) {
+    if (has_body_flags(this, 0,
+                       COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT) &&
+        has_body_flags(this, 0,
+                       COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY |
+                           COLLISION_BODY_BLOCKED_BY_OBJECT)) {
         clear_velocity();
         return 4;
     }
@@ -3424,7 +3433,7 @@ s32 TObjPlayer::check_actor_blocking_move() {
     pos.y = player_zero;
     pos.z = position.z + velocity.z;
     if (test_player_overlap_with_players(this, this, &pos, &hit) != 0) {
-        if (hit.flags & 0x100) {
+        if (hit.flags & COLLISION_BODY_NO_RESPONSE_PLAYER) {
             return 0;
         }
         diff.x = pos.x - hit.center.x;
@@ -3726,9 +3735,9 @@ s32 TObjPlayer::get_clamped_index() {
 void TObjPlayer::init_trait_flags() {
     this->target_attribute_mask = 0;
     if (get_class_flags() & CLASS_FLAG_ANDROID) {
-        this->add_target_attributes(4);
+        this->add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     } else {
-        this->add_target_attributes(1);
+        this->add_target_attributes(TARGET_ATTRIBUTE_NATIVE);
     }
     if (get_class_flags() & CLASS_FLAG_RANGER) {
         this->add_target_attributes(0x20);
@@ -3852,7 +3861,7 @@ void TObjPlayer::fill_player_record(PlayerSyncRecord *record) {
     u32 flags;
     record->client_id = get_entity_id();
     record->room_id = alt_room;
-    record->game_flags = actorFlags & ~0x02000000;
+    record->game_flags = actorFlags & ~ACTOR_FLAG_HIDDEN;
     VecCopy(&record->position, &position);
     copy_xyz(record->angle, &rotation);
     record->phase = mode;
@@ -4118,7 +4127,7 @@ void handle_6x31_use_medical_center(G_UseMedicalCenter_6x31 *command) {
 void TObjPlayer::recover_full() {
     this->restore_hp_and_tp();
     this->clear_all_status_effects();
-    this->clear_actor_flags(0xE00);
+    this->clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE | ACTOR_FLAG_DEAD);
     this->clear_state_flags(1);
 }
 
@@ -4175,7 +4184,7 @@ void handle_6xA1_revive_player_v3(G_RevivePlayer_V3_BB_6xA1 *command) {
 void TObjPlayer::revive() {
     restore_hp_tp();
     clear_all_status_effects();
-    clear_actor_flags((u32)0xE00);
+    clear_actor_flags((u32)(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE | ACTOR_FLAG_DEAD));
     clear_state_flags(1);
 }
 
@@ -5356,9 +5365,10 @@ void handle_6x1B_enable_pk_mode_for_player(G_EnablePKModeForPlayer_6x1B *command
 
 void TObjPlayer::set_state_flag_6043() {
     if (this->obj_isState3_324()) {
-        this->collision_body.flags = 0x6043;
+        this->collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_OBJECT |
+                                     COLLISION_BODY_PLAYER | COLLISION_BODY_NPC;
     } else {
-        this->collision_body.flags = 0x2003;
+        this->collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_PLAYER;
     }
     this->pk_state.enable();
 }
@@ -5393,9 +5403,11 @@ void handle_6x1C_disable_pk_mode_for_player(G_DisablePKModeForPlayer_6x1C *comma
 
 void TObjPlayer::set_state_flag_604B() {
     if (this->obj_isState3_324()) {
-        this->collision_body.flags = 0x604B;
+        this->collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER |
+                                     COLLISION_BODY_IGNORE_OBJECT | COLLISION_BODY_PLAYER | COLLISION_BODY_NPC;
     } else {
-        this->collision_body.flags = 0x200B;
+        this->collision_body.flags =
+            COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_PLAYER;
     }
     this->pk_state.disable();
 }
@@ -5470,17 +5482,17 @@ s32 TObjPlayer::is_actor_cadence_frame(s32 mask) {
 }
 
 void TObjPlayer::deactivate_body_collision() {
-    set_actor_flags(0x02000000U);
-    this->clear_player_status_flag(0, 1U);
+    set_actor_flags((u32)ACTOR_FLAG_HIDDEN);
+    this->clear_player_status_flag(0, (u32)COLLISION_BODY_ENABLED);
 }
 
 void TObjPlayer::activate_body_collision() {
-    clear_actor_flags((u32)0x02000000U);
-    set_indexed_flags(0, 1);
+    clear_actor_flags((u32)ACTOR_FLAG_HIDDEN);
+    set_indexed_flags(0, COLLISION_BODY_ENABLED);
 }
 
 s32 TObjPlayer::is_body_collision_inactive() {
-    return test_actor_flags(0x02000000);
+    return test_actor_flags(ACTOR_FLAG_HIDDEN);
 }
 
 void TObjPlayer::send_enable_stealth_suit_effect() {
@@ -5513,7 +5525,7 @@ void handle_6x7A_enable_stealth_suit_effect(G_EnableStealthSuitEffect_6x7A *comm
 
 void TObjPlayer::set_stealth_suit_flags() {
     set_state_flags(0x800000U);
-    set_indexed_flags(0, 0x08000000);
+    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjPlayer::send_disable_stealth_suit_effect() {
@@ -5546,7 +5558,7 @@ void handle_6x7B_disable_stealth_suit_effect(G_DisableStealthSuitEffect_6x7B *co
 
 void TObjPlayer::clear_stealth_suit_flags() {
     this->clear_state_flags(0x800000U);
-    this->clear_player_status_flag(0, 0x08000000);
+    this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 s32 TObjPlayer::is_stealth_suit_active() {
@@ -6289,7 +6301,7 @@ s32 TObjPlayer::is_action_available() {
         return 0;
     }
     if (is_camera_ready()) {
-        return (u32)__cntlzw(test_actor_flags(0x20000)) >> 5;
+        return (u32)__cntlzw(test_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED)) >> 5;
     }
     return is_android() ? 1 : 0;
 }

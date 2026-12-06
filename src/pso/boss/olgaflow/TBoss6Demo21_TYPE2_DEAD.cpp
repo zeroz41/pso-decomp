@@ -216,7 +216,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
                 subtract_vector(&d, &c);
                 d.y = 0.0f;
                 if (!(vector_length(&d) > 0.25f)) {
-                    p->actorFlags |= 0x600;
+                    p->actorFlags |= ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE;
                 }
             }
         }

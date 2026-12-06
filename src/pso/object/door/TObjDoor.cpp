@@ -155,7 +155,7 @@ void TObjDoor::update_state() {
             else
                 this->state = 1;
         }
-        set_indexed_flags(0, 1);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
         return;
     case 1:
         if (this->cameraMode == 1 && activate_camera_mode(CAMERA_MODE_FIXED) != 0) {

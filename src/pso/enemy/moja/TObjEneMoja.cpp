@@ -111,7 +111,13 @@ TObjMotionAction moja_motion_actions[9] = {
 };
 EnemyMoveParams moja_movement_params[2] = { { 250.0f, 0.75f, 0x400, { 0x1E0000, 0, 0, 0 } },
                                             { 250.0f, 0.75f, 0x400, { 0, 0x1E0000, 0, 0 } } };
-CollisionBody moja_collision_body = { { 0.0f, 20.0f, 0.0f }, 12.5f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody moja_collision_body = { { 0.0f, 20.0f, 0.0f },
+                                      12.5f,
+                                      0.0f,
+                                      COLLISION_SHAPE_SPHERE,
+                                      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                      { 0.0f, 0.0f, 0.0f },
+                                      0.0f };
 
 const char *moja_name = "TObjEneMoja";
 
@@ -125,7 +131,7 @@ BmlResource *moja_bml_resource;
 SampledMotionPoints *moja_punch_points;
 
 // The collision flags the Moja gets back when it can be hit again.
-static const s32 moja_hittable_body_flags = 0x8001;
+static const s32 moja_hittable_body_flags = COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY;
 
 TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
     m_name = moja_name;
@@ -168,8 +174,8 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     unused_37C = 0;
     attackSequence = -1;
     roar = 1;
-    add_target_attributes(1);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_NATIVE);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     sinkOffset = 0.0f;
     attack_trace = TAttackTraceStrip::create(0xFF303030, 0x0A303030);
     for (s32 i = 0; i < ARRAY_COUNT(camera_fades); i++) {
@@ -490,8 +496,8 @@ s32 TObjEneMoja::update_action_hold_status() {
             (this->timer) = 0;
             this->appearance = 0;
             this->requested_action = 2;
-            clear_actor_flags(0x06040000);
-            bodies->flags |= 1;
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
+            bodies->flags |= COLLISION_BODY_ENABLED;
             break;
         }
         return 1;
@@ -511,8 +517,8 @@ s32 TObjEneMoja::update_movement_status() {
             (this->timer) = 0;
             this->appearance = 0;
             this->requested_action = 2;
-            clear_actor_flags(0x06040000);
-            bodies->flags |= 1;
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
+            bodies->flags |= COLLISION_BODY_ENABLED;
             break;
         }
         return 1;
@@ -527,7 +533,7 @@ void TObjEneMoja::run_idle_action() {
     if ((m >= 3) || (m < 0)) {
         phase = 0;
         roar = 1;
-        (this->actorFlags) = (s32)((this->actorFlags) | 0x40000);
+        (this->actorFlags) = (s32)((this->actorFlags) | ACTOR_FLAG_UNTARGETABLE);
     }
     switch (appearance) {
     case 0:
@@ -576,8 +582,8 @@ void TObjEneMoja::update_appearance_jump() {
     f32 dist;
     TObjPlayer *p;
     s32 i;
-    actorFlags |= 0x06000000;
-    bodies->flags &= ~1;
+    actorFlags |= ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     switch (phase) {
     case 0:
@@ -646,7 +652,7 @@ void TObjEneMoja::update_appearance_jump() {
         apply_actor_gravity(this, 0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= 0xF9DFFFFF;
-            bodies->flags |= 1;
+            bodies->flags |= COLLISION_BODY_ENABLED;
             attackSequence = -1;
             timer = 0;
             appearance = 0;
@@ -660,8 +666,8 @@ void TObjEneMoja::update_appearance_drop() {
     f32 dist;
     TObjPlayer *p;
     s32 i;
-    actorFlags |= 0x06000000;
-    bodies->flags &= ~1;
+    actorFlags |= ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     switch (phase) {
     case 0:
@@ -726,7 +732,7 @@ void TObjEneMoja::update_appearance_drop() {
         apply_actor_gravity(this, 0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= 0xF9DFFFFF;
-            bodies->flags |= 1;
+            bodies->flags |= COLLISION_BODY_ENABLED;
             attackSequence = -1;
             timer = 0;
             appearance = 0;
@@ -749,8 +755,9 @@ void TObjEneMoja::run_move_action() {
             break;
         }
         attackSequence = -1;
-        (this->actorFlags) = (s32)((this->actorFlags) & 0xF9FBFFFF);
-        bodies->flags |= 1;
+        (this->actorFlags) =
+            (s32)((this->actorFlags) & ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE));
+        bodies->flags |= COLLISION_BODY_ENABLED;
         appearance = 0;
     }
 }
@@ -878,8 +885,8 @@ void TObjEneMoja::run_attack_action() {
     }
     phase = 0;
     actorFlags |= 0x200000;
-    actorFlags &= 0xF9FBFFFF;
-    bodies->flags |= 1;
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
+    bodies->flags |= COLLISION_BODY_ENABLED;
     appearance = 0;
 }
 
@@ -1145,8 +1152,8 @@ void TObjEneMoja::update_attack_jump() {
     s32 i;
     f32 d;
 
-    actorFlags |= 0x06000000;
-    bodies->flags &= ~1;
+    actorFlags |= ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     switch (phase) {
     case 0:
@@ -1205,7 +1212,7 @@ void TObjEneMoja::update_attack_jump() {
         apply_actor_gravity(this, 0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= ~0x06200000;
-            bodies->flags |= 1;
+            bodies->flags |= COLLISION_BODY_ENABLED;
             attackSequence = -1;
             timer = 0;
         }
@@ -1236,14 +1243,14 @@ void TObjEneMoja::update_invincibility() {
     s16 t;
 
     advance_animation();
-    if (!(actorFlags & 0x800000)) {
+    if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, 0, 0.0f);
     }
     update_collisions();
     t = timer;
     timer = t - 1;
     if (t < 0) {
-        actorFlags &= 0xFFFFFEFF;
+        actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
         bodies->flags |= moja_hittable_body_flags;
         timer = resetTimer;
         referenceHp = hp;
@@ -1290,7 +1297,7 @@ void TObjEneMoja::run_death_reaction() {
     if ((s16)this->mode != 9) {
         this->mode = 9;
         this->requested_action = 7;
-        bodies->flags &= 0xFFFF7FFE;
+        bodies->flags &= ~(COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY);
         spawn_particle_effect(&body_center, 241);
         refresh_lobby_state();
         send_entity_set_flags();
@@ -1324,7 +1331,7 @@ void TObjEneMoja::update_death_state() {
         move_with_wall_slide(this);
         velocity.x *= 0.5f;
         this->velocity.z *= 0.5f;
-    } else if (!((this->actorFlags) & 0x800000)) {
+    } else if (!((this->actorFlags) & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, 0, 0.0f);
     }
     this->sinkOffset -= 0.1f;

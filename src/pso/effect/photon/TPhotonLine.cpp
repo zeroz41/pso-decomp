@@ -18,9 +18,11 @@
 
 const char *TPhotonLine::class_name = "TPhotonLine";
 
+// clang-format off
 CollisionBody photon_line_collision_body_part[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 30.0f, 30.0f, 1, 0x8007, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 30.0f, 30.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id) : TObjChara(parent) {
     s32 i;
@@ -63,7 +65,7 @@ void TPhotonLine::run_task() {
     }
     clear_battle_param_slots();
     mark_enemy_body_contacts();
-    if (bodies->flags & 0x100000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         for (i = 0; i < 16; i++) {
             player = TObjPlayer::get_battle_param(i);
             if (player == NULL) {
