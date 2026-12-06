@@ -516,15 +516,15 @@ MagStats *MagStats::init() {
 }
 
 TItem *TObjPlayer::get_equipped_armor() {
-    return get_slot_value(equipped_items.items, 2);
+    return get_slot_value(equipped_items.items, EQUIP_SLOT_ARMOR);
 }
 
 TItem *TObjPlayer::get_equipped_shield() {
-    return get_slot_value(equipped_items.items, 3);
+    return get_slot_value(equipped_items.items, EQUIP_SLOT_SHIELD);
 }
 
 TItem *TObjPlayer::get_equipped_mag() {
-    return get_slot_value(equipped_items.items, 1);
+    return get_slot_value(equipped_items.items, EQUIP_SLOT_MAG);
 }
 
 s32 TObjPlayer::is_script_controlled() {
@@ -896,7 +896,7 @@ TItem *find_unique_combination_target(TObjPlayer *player, TItemData *item) {
     TItem *found;
     s32 i;
     TItem *e;
-    for (i = 0; i != 13; i++) {
+    for (i = 0; i != EQUIP_SLOT_COUNT; i++) {
         e = player->get_equipped_item(i);
         if (find_item_combination_recipe(item->data1.data_u8, e) != NULL) {
             found = e;

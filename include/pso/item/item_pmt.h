@@ -382,7 +382,7 @@ struct ItemPmt {
 
 extern ItemPmt *item_pmt_tbl;
 
-WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode);
+WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 attack_kind);
 ItemChoiceList *get_item_pmt_entry(u8 index);
 TechniqueBoostParam *get_shield_pmt_entry(u8 index);
 f32 get_drop_random_float(u32 channel);

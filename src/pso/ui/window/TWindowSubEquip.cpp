@@ -140,22 +140,22 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     equip_kind_window->set_flag70_bit10();
     switch (slot) {
-    case 6:
+    case EQUIP_SLOT_WEAPON:
         equip_kind_window->refresh_mag_item_list(0);
         break;
-    case 2:
+    case EQUIP_SLOT_ARMOR:
         equip_kind_window->refresh_armor_equip_list(1, 1);
         break;
-    case 9:
-    case 10:
-    case 11:
-    case 12:
+    case EQUIP_SLOT_UNIT_1:
+    case EQUIP_SLOT_UNIT_2:
+    case EQUIP_SLOT_UNIT_3:
+    case EQUIP_SLOT_UNIT_4:
         equip_kind_window->refresh_armor_equip_list(1, 3);
         break;
-    case 3:
+    case EQUIP_SLOT_SHIELD:
         equip_kind_window->refresh_armor_equip_list(1, 2);
         break;
-    case 1:
+    case EQUIP_SLOT_MAG:
         equip_kind_window->refresh_mag_item_list(2);
         break;
     }

@@ -9,6 +9,14 @@
 class TObjPlayer;
 struct PhotonBlastRequest;
 
+// step_photon_blast_sequence's states: create the next summon (hidden) once the
+// previous one is gone, start it, then deliver the results.
+enum TPhotonBlastSequence_state {
+    PHOTON_BLAST_SEQUENCE_NEXT_SUMMON = 0,
+    PHOTON_BLAST_SEQUENCE_START_SUMMON = 1,
+    PHOTON_BLAST_SEQUENCE_DELIVER_RESULTS = 2,
+};
+
 // The photon blast sequence task: new'd by
 // admit_photon_blast_sequence with the owner's client id, the chained
 // players and their counts; run by step_photon_blast_sequence while
@@ -26,7 +34,7 @@ public:
 
     TObject *summon;
     s32 summon_index;
-    s32 state;
+    TPhotonBlastSequence_state state;
     s32 summon_count;
     Vec position;
     TObjPlayer *owner;

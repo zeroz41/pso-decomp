@@ -55,4 +55,18 @@ enum player_action_mask {
     PLAYER_ACTION_MASK_LOBBY_CHAIR = 0x1000000,
 };
 
+// The phase run_action_state_phase runs on an action state, named after the
+// handlers each state has for it. Phase 3 (run last on a player this machine
+// controls: after STATUS_ACTION and INPUT while control_state is LOCAL, after
+// STATUS_ACTION while it is LOCAL_NPC or SCRIPT) and 8 (run instead while it is
+// REMOTE) have handlers with no common meaning.
+enum player_action_phase {
+    PLAYER_ACTION_PHASE_ENTER = 0,
+    PLAYER_ACTION_PHASE_UPDATE = 1, // every frame, from run_task
+    PLAYER_ACTION_PHASE_INPUT = 2,
+    PLAYER_ACTION_PHASE_REQUEST = 5, // sends the packet that enters the state
+    PLAYER_ACTION_PHASE_EXIT = 6,
+    PLAYER_ACTION_PHASE_STATUS_ACTION = 7,
+};
+
 #endif

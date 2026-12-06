@@ -678,7 +678,7 @@ s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item) {
     if (item->get_item_group() != ARMOR_GROUP_UNIT) {
         return 1;
     }
-    armor = TObjPlayer::get_slot_value(pl->equipped_items.items, 2);
+    armor = TObjPlayer::get_slot_value(pl->equipped_items.items, EQUIP_SLOT_ARMOR);
     if (armor == NULL) {
         return 0;
     }

@@ -20,6 +20,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/player/PlayerAttackKind.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/HeadingEntry.h"

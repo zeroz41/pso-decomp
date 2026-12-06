@@ -119,15 +119,16 @@ void TItemWeaponSRank::emit_marker_effects() {
     }
 }
 
-void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attack_kind, f32 scale, s32 body) {
+void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+                                   s32 body) {
     TObjPlayer *player;
     if (get_mode() == ITEM_MODE_EQUIPPED) {
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             switch (kind) {
-            case 1:
-            case 2:
-                if (attack_kind == 2) {
+            case SRANK_SPECIAL_JELLEN:
+            case SRANK_SPECIAL_ZALURE:
+                if (attack_kind == PLAYER_ATTACK_KIND_SPECIAL) {
                     send_srank_stat_extra(target, body);
                 } else {
                     TItemWeapon::deliver_hit(player, target, attack_kind, scale, body);

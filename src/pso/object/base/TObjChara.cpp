@@ -200,7 +200,7 @@ u8 TItem::get_item_group() {
 }
 
 TItem *TObjPlayer::get_equipped_weapon() {
-    return get_slot_value(equipped_items.items, 6);
+    return get_slot_value(equipped_items.items, EQUIP_SLOT_WEAPON);
 }
 
 s32 TObjPlayer::get_player_count() {

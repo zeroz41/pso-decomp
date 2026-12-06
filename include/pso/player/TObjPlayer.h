@@ -142,6 +142,12 @@ extern const f32 player_zero;
 extern f32 player_half;
 extern f32 player_one;
 
+// Where a player who leaves the field arrives in the city (TObjPlayer::return_destination).
+enum player_return_destination {
+    PLAYER_RETURN_MEDICAL_CENTER = 0,
+    PLAYER_RETURN_HUNTERS_GUILD = 1,
+};
+
 struct TObjPlayer : public TObjChara {
     TObjPlayer(TObject *parent, PlayerSyncRecord *record);
     TObjPlayer(TObject *parent, EndingPlayerRecord *src);
@@ -263,8 +269,8 @@ struct TObjPlayer : public TObjChara {
     // (GamePlayerActionProvider or LobbyPlayerActionProvider).
     PlayerActionProvider *action_provider;
     PlayerFollowParticles follow_particles;
-    s32 return_destination;           // where the player returns from the field: 0 medical center, 1 hunter's guild
-    TPlayerLobbyMarker *lobby_marker; // set_lobby_marker creates it on the lobby floor
+    player_return_destination return_destination; // where the player returns from the field
+    TPlayerLobbyMarker *lobby_marker;             // set_lobby_marker creates it on the lobby floor
     s32 language;
     s16 lobby_animation;
     u8 pad_3c2[0x2];
@@ -386,7 +392,7 @@ struct TObjPlayer : public TObjChara {
     // Where the player stood before this frame's move.
     Vec *get_prev_position_ptr();
     static void set_com_card_window(s32 client);
-    TItem *get_equipped_weapon(); // equipped_items[6]
+    TItem *get_equipped_weapon(); // equipped_items[EQUIP_SLOT_WEAPON]
     static TObjPlayer *get_player_data(int index);
     void queue_destruction();
     s32 test_action_mask(s32 bits);
@@ -414,9 +420,9 @@ struct TObjPlayer : public TObjChara {
     s32 can_pickup_item_by_id(TItem *item);
     s32 can_pickup_item(TItemData *data);
     s32 is_script_controlled();
-    // equipped_items[1], [2] and [3].
+    // equipped_items[EQUIP_SLOT_MAG], or 0.
     TItem *get_equipped_mag();
-    // The items equipped in the armor and shield slots (2 and 3), or 0.
+    // The items equipped in the armor and shield slots, or 0.
     TItem *get_equipped_armor();
     TItem *get_equipped_shield();
     static s32 count_nearby_players_with_shield(u16 idx, u8 *item);
@@ -485,10 +491,10 @@ struct TObjPlayer : public TObjChara {
     void clear_flag_4000();
     void set_flag_4000();
     s32 is_flag_4000_set();
-    void set_return_destination(s32 destination);
-    // Quest opcode set_returnhunter: return destination 1.
+    void set_return_destination(player_return_destination destination);
+    // Quest opcode set_returnhunter: sets PLAYER_RETURN_HUNTERS_GUILD.
     void set_return_hunter();
-    s32 get_return_destination();
+    player_return_destination get_return_destination();
     int is_hold_flag_set();
     void clear_action_active_flag();
     int unregister_sub();

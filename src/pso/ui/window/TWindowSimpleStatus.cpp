@@ -32,6 +32,7 @@
 #include <stdlib.h>
 #include "pso/map/area/AreaScene.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/item/PhotonBlast.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/WindowTextEntry.h"
@@ -195,7 +196,7 @@ void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
     type = -1;
     if (key != 0xFFFF) {
         r = get_photon_blast_chain(&chain, client_id);
-        if (r == 1 || r == 2) {
+        if (r == PHOTON_BLAST_CHAIN_PENDING || r == PHOTON_BLAST_CHAIN_RUNNING) {
             s32 t;
             for (i = 0; (t = chain.kinds[i]) != -1; i++) {
                 if (chain.participants[i] == key) {
@@ -205,22 +206,22 @@ void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
             type = t;
         }
         switch (type) {
-        case 5:
+        case PHOTON_BLAST_MYLLA_YOULLA:
             help->set_sprite_uv_from_pixels(0.0f, 173.0f);
             break;
-        case 4:
+        case PHOTON_BLAST_LEILLA:
             help->set_sprite_uv_from_pixels(34.0f, 173.0f);
             break;
-        case 3:
+        case PHOTON_BLAST_PILLA:
             help->set_sprite_uv_from_pixels(68.0f, 173.0f);
             break;
-        case 1:
+        case PHOTON_BLAST_ESTLLA:
             help->set_sprite_uv_from_pixels(102.0f, 173.0f);
             break;
-        case 2:
+        case PHOTON_BLAST_GOLLA:
             help->set_sprite_uv_from_pixels(136.0f, 173.0f);
             break;
-        case 0:
+        case PHOTON_BLAST_FARLLA:
             help->set_sprite_uv_from_pixels(170.0f, 173.0f);
             break;
         default:
@@ -355,7 +356,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     count = 0;
     j = 0;
     i = get_photon_blast_chain(&chain, this->client_index);
-    if (i == 1 || i == 2) {
+    if (i == PHOTON_BLAST_CHAIN_PENDING || i == PHOTON_BLAST_CHAIN_RUNNING) {
         for (i = 0; chain.kinds[i] != -1; i++) {
             if (chain.participants[i] == this->client_index) {
                 break;

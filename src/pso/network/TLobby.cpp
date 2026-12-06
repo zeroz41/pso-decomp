@@ -494,7 +494,8 @@ void handle_6x71_unblock_game_join(void) {
     s32 i;
 
     if (lobby_floor_reload_pending == 0) {
-        p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+        p = create_player_object(local_client_id, PLAYER_CONTROL_ROLE_LOCAL,
+                                 TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&TLobby::protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
         strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
@@ -506,7 +507,7 @@ void handle_6x71_unblock_game_join(void) {
                 if (get_player_by_client_id(i) == NULL) {
                     e = lobby_join_entries;
                     e += i;
-                    p = create_player_object(i, 4, &e->char_data);
+                    p = create_player_object(i, PLAYER_CONTROL_ROLE_REMOTE, &e->char_data);
                     p->guild_card_tag.copy_from((PlayerGuildCardTag *)&e->tag);
                     p->reset_motion_fields();
                     TLobby::open_udp_socket_for_player(i);
@@ -2283,14 +2284,16 @@ void TLobby::make_players() {
     TObjPlayer *p;
     TObjPlayer *q;
     if (online_lobby_check_stub() != 0) {
-        p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+        p = create_player_object(local_client_id, PLAYER_CONTROL_ROLE_LOCAL,
+                                 TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
         strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
         lobby_debug_printf_stub(lobby_debug_make_player_format, local_client_id);
         protocol_instance->send_6F_burst_done();
         lobby_state = LOBBY_STATE_BURST_DONE;
-        p = create_player_object(1 - local_client_id, 4, TAdSinglePlyChrSelectGC::get_char_index(0));
+        p = create_player_object(1 - local_client_id, PLAYER_CONTROL_ROLE_REMOTE,
+                                 TAdSinglePlyChrSelectGC::get_char_index(0));
         if (p != NULL) {
             PlayerSyncRecord record;
             p->fill_player_record(&record);
@@ -2304,7 +2307,8 @@ void TLobby::make_players() {
             }
         }
     } else if (local_client_id == designated_client_id) {
-        p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+        p = create_player_object(local_client_id, PLAYER_CONTROL_ROLE_LOCAL,
+                                 TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
         strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
@@ -2373,7 +2377,8 @@ void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id
     for (i = 0; i < count; i++) {
         if (self_id == records[i].client_id) {
             if (get_player_by_client_id(self_id) == NULL) {
-                plr = create_player_object(self_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+                plr = create_player_object(self_id, PLAYER_CONTROL_ROLE_LOCAL,
+                                           TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
                 plr->guild_card_tag.copy_from((PlayerGuildCardTag *)&records[i].tag);
                 plr->reset_motion_fields();
                 lobby_debug_printf_stub(lobby_debug_my_player_format, self_id);
@@ -2386,7 +2391,7 @@ void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id
     for (j = 0; j < count; j++) {
         if (self_id != records[j].client_id) {
             if (get_player_by_client_id(records[j].client_id) == NULL) {
-                plr = create_player_object(records[j].client_id, 4, &records[j].char_data);
+                plr = create_player_object(records[j].client_id, PLAYER_CONTROL_ROLE_REMOTE, &records[j].char_data);
                 plr->guild_card_tag.copy_from((PlayerGuildCardTag *)&records[j].tag);
                 plr->reset_motion_fields();
                 lobby_debug_printf_stub(lobby_debug_create_player_format, records[j].client_id);
@@ -2472,7 +2477,8 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     if (get_player_by_client_id(local_client_id) != NULL) {
         TLobby::send_6x70_player_data(e.client_id);
         if (get_player_by_client_id(e.client_id) == NULL) {
-            plr = create_player_object(e.client_id, 4, reinterpret_cast<TPlyCharData *>(e.char_data));
+            plr = create_player_object(e.client_id, PLAYER_CONTROL_ROLE_REMOTE,
+                                       reinterpret_cast<TPlyCharData *>(e.char_data));
             plr->guild_card_tag.copy_from((PlayerGuildCardTag *)e.tag);
             plr->reset_motion_fields();
             TLobby::open_udp_socket_for_player(e.client_id);
@@ -2547,7 +2553,7 @@ void TLobby::on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id) {
         lobby_debug_printf_stub(lobby_debug_delete_player_format, e.client_id);
     }
     strncpy(lobby_player_names[e.client_id], e.name, sizeof(lobby_player_names[0]));
-    plr = create_player_object(e.client_id, 4, reinterpret_cast<TPlyCharData *>(e.char_data));
+    plr = create_player_object(e.client_id, PLAYER_CONTROL_ROLE_REMOTE, reinterpret_cast<TPlyCharData *>(e.char_data));
     plr->guild_card_tag.copy_from((PlayerGuildCardTag *)e.tag);
     plr->reset_motion_fields();
     lobby_debug_printf_stub(lobby_debug_burst_player_format, e.client_id);

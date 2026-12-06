@@ -55,6 +55,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/item/ItemType.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;
@@ -2750,7 +2752,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
         cmd43.init();
         if (self_view != NULL) {
             cmd43.header.client_id = self_view->get_client_id();
-            cmd43.action_type = 0;
+            cmd43.action_type = PLAYER_ATTACK_KIND_NORMAL;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {
                 cmd43.angle_y = calc_angle_to(&self_view->player->position, &target->position);
@@ -2768,7 +2770,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
         cmd44.init();
         if (self_view != NULL) {
             cmd44.header.client_id = self_view->get_client_id();
-            cmd44.action_type = 1;
+            cmd44.action_type = PLAYER_ATTACK_KIND_HEAVY;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {
                 cmd44.angle_y = calc_angle_to(&self_view->player->position, &target->position);
@@ -2786,7 +2788,7 @@ void TNpcPlayer::send_partner_attack_stage_request() {
         cmd45.init();
         if (self_view != NULL) {
             cmd45.header.client_id = self_view->get_client_id();
-            cmd45.action_type = 1;
+            cmd45.action_type = PLAYER_ATTACK_KIND_HEAVY;
             target = find_active_entity_by_id(self_view->get_target_id());
             if (target != NULL) {
                 cmd45.angle_y = calc_angle_to(&self_view->player->position, &target->position);

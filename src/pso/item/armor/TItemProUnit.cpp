@@ -43,7 +43,7 @@ TItem *TItemProUnit::create(u8 *item) {
 TItemProUnit::TItemProUnit(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     UnitPmtEntry *pmt;
     m_name = item_pro_unit_class_name;
-    set_attach_slot(item[4] + 9);
+    set_attach_slot(item[4] + EQUIP_SLOT_UNIT_1);
     technique_bonus = 0;
     evp_scale = 1.0f;
     pmt = (UnitPmtEntry *)lookup_item_pmt_record(item);
@@ -166,7 +166,7 @@ void TItemProUnit::update_equipped() {
 }
 
 void TItemProUnit::on_unequip() {
-    set_attach_slot(9);
+    set_attach_slot(EQUIP_SLOT_UNIT_1);
 }
 
 void TItemProUnit::remove_owner_bonuses() {
@@ -184,7 +184,7 @@ void TItemProUnit::remove_owner_bonuses() {
 }
 
 void TItemProUnit::write_item_data(TItemData *data) {
-    data->data1.data_u8[4] = (s8)get_attach_slot() - 9;
+    data->data1.data_u8[4] = (s8)get_attach_slot() - EQUIP_SLOT_UNIT_1;
     data->set_unit_modifier(modifier);
 }
 

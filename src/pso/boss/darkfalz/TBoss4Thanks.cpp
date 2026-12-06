@@ -54,7 +54,7 @@ s32 any_player_has_listed_item(void) {
             for (j = 0; j < ARRAY_COUNT(boss4_thanks_listed_item_table); j++) {
                 const u8 *e = boss4_thanks_listed_item_table[j];
                 s32 k;
-                for (k = 0; k < 13; k++) {
+                for (k = 0; k < EQUIP_SLOT_COUNT; k++) {
                     TItem *it = pl->get_equipped_item(k);
                     if (it != NULL && e[0] == it->get_item_type() && e[1] == it->get_item_group() &&
                         e[2] == it->get_item_index()) {

@@ -75,7 +75,7 @@ TItem *TItemProShield::create(u8 *item) {
 
 TItemProShield::TItemProShield(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     m_name = TItemProShield::name;
-    set_attach_slot(3);
+    set_attach_slot(EQUIP_SLOT_SHIELD);
     pmt = (ShieldPmtEntry *)lookup_item_pmt_record(item);
     effect_entry = &shield_table[pmt->block_effect];
     technique_boosts = get_shield_pmt_entry(pmt->technique_boost);

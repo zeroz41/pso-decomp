@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
+#include "pso/player/PlayerClassFlags.h"
 
 struct ChallengeStageStart;
 struct TItemData;
@@ -13,8 +14,9 @@ struct TItemData;
 s32 get_challenge_record_window_mode();
 // Called once per frame by both main loops; does nothing.
 s32 run_challenge_frame();
-// The starting level and kit of `stage` for a hunter (class_type 0), ranger (1) or force (2).
-ChallengeStageStart *get_challenge_stage_start(s32 class_type, s32 stage);
+// The starting level and kit of `stage` for a class type (CLASS_TYPE_HUNTER, _RANGER or _FORCE; others get
+// the hunter's).
+ChallengeStageStart *get_challenge_stage_start(player_class_type class_type, s32 stage);
 // The current challenge stage, -1 outside challenge mode.
 s32 current_challenge_stage();
 
@@ -71,7 +73,7 @@ s32 record_challenge_stage_time(s32 clear_time);
 // Ranks and titles.
 s32 challenge_rank_for_total(s32 total);
 s32 show_challenge_result(s32 clear_time);
-s32 check_challenge_rank_time(s32 clear_time);
+s32 check_challenge_rank_time(s32 clear_time); // challenge_rank_check
 s32 set_challenge_rank_threshold(s32 rank, s32 time, u32 award_flags);
 s32 add_challenge_rank_override(const char *match, const char *title, s32 color);
 void set_challenge_rank_result(const char *title, s32 color);

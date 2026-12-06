@@ -24,6 +24,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 extern "C" {
 
@@ -164,7 +165,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
             }
             switch (arg) {
             case 13:
-                if (is_trap_stock_empty(this, 0)) {
+                if (is_trap_stock_empty(this, TRAP_KIND_FIRE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -172,7 +173,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 14:
-                if (is_trap_stock_empty(this, 1)) {
+                if (is_trap_stock_empty(this, TRAP_KIND_FREEZE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -180,7 +181,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 15:
-                if (is_trap_stock_empty(this, 2)) {
+                if (is_trap_stock_empty(this, TRAP_KIND_SLOW)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -188,7 +189,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 16:
-                if (is_trap_stock_empty(this, 3)) {
+                if (is_trap_stock_empty(this, TRAP_KIND_CONFUSE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {

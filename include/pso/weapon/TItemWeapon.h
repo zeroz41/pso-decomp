@@ -112,9 +112,9 @@ struct TItemWeapon : public TItemEquipBase {
     // Run for each node of the weapon model as draw_weapon_model draws it
     // (apply_weapon_node_material), to move or turn that node.
     virtual void transform_model_node();
-    // attack_kind 0 physical, 1 physical with knockback, 2 the weapon
-    // special; body indexes the target's collision bodies.
-    virtual void deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attack_kind, f32 scale, s32 body);
+    // body indexes the target's collision bodies.
+    virtual void deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+                             s32 body);
 
     // Copies what an item of this class keeps when it is replaced by a new
     // item code (replace_item_with_new_code) into the new item's data.

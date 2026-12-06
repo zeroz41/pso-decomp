@@ -247,9 +247,9 @@ int LobbyPlayerActionProvider::get_motion_file(s32 body_type, s32 motion_type, s
 
 BmlMotionEntry *LobbyPlayerActionProvider::get_motion_list(s32 body_type) {
     switch (get_gender(body_type)) {
-    case 0:
+    case GENDER_MALE:
         return lobby_male_motions;
-    case 1:
+    case GENDER_FEMALE:
         return lobby_female_motions;
     default:
         return NULL;
@@ -266,16 +266,16 @@ int LobbyPlayerActionProvider::get_gender() {
 
 int LobbyPlayerActionProvider::get_gender(s32 body_type) {
     switch (body_type) {
-    case 0:
-    case 3:
-        return 0;
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-        return 1;
+    case BODY_TYPE_MALE:
+    case BODY_TYPE_FOMAR:
+        return GENDER_MALE;
+    case BODY_TYPE_FEMALE:
+    case BODY_TYPE_FOMARL:
+    case BODY_TYPE_HUCASEAL:
+    case BODY_TYPE_RAMARL:
+        return GENDER_FEMALE;
     default:
-        return 0;
+        return GENDER_MALE;
     }
 }
 
