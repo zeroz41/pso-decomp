@@ -44,9 +44,9 @@ s32 TObjEneBalClaw::update_movement_status() {
 }
 
 void TObjEneBalClaw::clear_flag_in_state7() {
-    if (next_action == 7) {
+    if (next_action == MODE_APPEAR) {
         behavior_flags &= ~1;
-        update_if_active(0);
+        update_if_active(MODE_WAIT);
     }
 }
 
