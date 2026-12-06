@@ -221,7 +221,8 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
             r.z = ANGLE_DEGREES(90);
             p = &gifoie_emitter_bands[this->band].rows[i];
             this->particles[i] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                &this->center, &r, p->entry, (p->flags & 0x1000) ? (u16)0x2000 : (u16)0);
+                &this->center, &r, p->entry,
+                (p->flags & TECHNIQUE_EMITTER_REFRACTION) ? (u16)PARTICLE_FLAG_REFRACTION : (u16)0);
             if (this->band == 2) {
                 if (level >= 15 && level < 25) {
                     if (i <= 1 && this->particles[i] != NULL) {

@@ -963,7 +963,7 @@ void TBoss5Gryphon::emit_part_attack_effect(int part) {
     boss5_attack_floor_in_range(p, &prm);
     TObjEneDD::emit_enemy_effect(this, p, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
-    spawn_particle_effect_with_flags(p, effect_ids[2], 0x40);
+    spawn_particle_effect_with_flags(p, effect_ids[2], PARTICLE_FLAG_ANY_DISTANCE);
     spawn_attack_effect(p);
 }
 
@@ -1163,7 +1163,7 @@ void TBoss5Gryphon::spawn_ground_splash() {
         y = hit->contact->point.y;
         if (!(y > 6.0f)) {
             pos.y = y;
-            spawn_particle_effect_with_flags(&pos, effect_ids[0], 0x40);
+            spawn_particle_effect_with_flags(&pos, effect_ids[0], PARTICLE_FLAG_ANY_DISTANCE);
             play_se(0x40032D01);
         }
     }
@@ -1206,7 +1206,7 @@ void TBoss5Gryphon::spawn_lightning_effect() {
 void TBoss5Gryphon::spawn_attack_effect(const Vec *pos) {
     TParticleCtrl *particle;
 
-    particle = spawn_particle_effect_with_flags(pos, 528, 0x40);
+    particle = spawn_particle_effect_with_flags(pos, 528, PARTICLE_FLAG_ANY_DISTANCE);
     if (particle != 0) {
         attach_particle_model(particle, get_bml_model(boss5_gryphon_bml_resource, 1), boss5_gryphon_texture_list, 0, 0,
                               (f32)gryphon_one);
@@ -1216,7 +1216,7 @@ void TBoss5Gryphon::spawn_attack_effect(const Vec *pos) {
 void TBoss5Gryphon::spawn_switch_attack(const Vec *pos) {
     TParticleCtrl *particle;
 
-    particle = spawn_particle_effect_with_flags(pos, 529, 0x40);
+    particle = spawn_particle_effect_with_flags(pos, 529, PARTICLE_FLAG_ANY_DISTANCE);
     if (particle != 0) {
         attach_particle_model(particle, get_bml_model(boss5_gryphon_bml_resource, 2), boss5_gryphon_texture_list, 0, 0,
                               (f32)gryphon_one);
@@ -1435,8 +1435,8 @@ void TBoss5Gryphon::update_shockwave_attack(s32 event) {
             speed = this->get_motion_frame();
             if (this->particles[0] == NULL) {
                 if (speed >= 8.0f && speed <= gryphon_eighteen) {
-                    this->particles[0] = spawn_continuous_particle_effect_with_flags(&this->bone_positions[11],
-                                                                                     this->effect_ids[3], 0x40);
+                    this->particles[0] = spawn_continuous_particle_effect_with_flags(
+                        &this->bone_positions[11], this->effect_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
                 }
             } else if (speed <= gryphon_eighteen) {
                 this->particles[0]->set_position(&this->bone_positions[11]);
@@ -1515,7 +1515,7 @@ void TBoss5Gryphon::update_landing_attack(s32 event) {
                 at.x = this->position.x;
                 at.y = 0.0f;
                 at.z = this->position.z;
-                spawn_particle_effect_with_flags(&at, this->effect_ids[1], 0x40);
+                spawn_particle_effect_with_flags(&at, this->effect_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
                 TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->emit_landing_impact();
                 this->work.step = 2;
@@ -1603,10 +1603,10 @@ void TBoss5Gryphon::update_death_state(s32 event) {
                 v.x = this->position.x;
                 v.y = gryphon_negative_thirty;
                 v.z = this->position.z;
-                spawn_particle_effect_with_flags(&v, 513, 0x40);
-                spawn_particle_effect_with_flags(&v, 525, 0x40);
-                spawn_particle_effect_with_flags(&v, 525, 0x40);
-                spawn_particle_effect_with_flags(&v, 525, 0x40);
+                spawn_particle_effect_with_flags(&v, 513, PARTICLE_FLAG_ANY_DISTANCE);
+                spawn_particle_effect_with_flags(&v, 525, PARTICLE_FLAG_ANY_DISTANCE);
+                spawn_particle_effect_with_flags(&v, 525, PARTICLE_FLAG_ANY_DISTANCE);
+                spawn_particle_effect_with_flags(&v, 525, PARTICLE_FLAG_ANY_DISTANCE);
                 play_sound_effect(0x4003230C, 0, 0, 0);
             }
         }
@@ -1712,16 +1712,16 @@ void TBoss5Gryphon::update_demo_state(s32 event) {
             case 0:
                 if (is_passing_frame((f32)gryphon_sixty_eight)) {
                     VecCopy(&pos, boss5_gryphon_waypoint_vecs);
-                    spawn_particle_effect_with_flags(&pos, this->effect_ids[1], 0x40);
+                    spawn_particle_effect_with_flags(&pos, this->effect_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
                     start_pad_rumble_all(0x1C, 60);
                 } else if (is_passing_frame((f32)gryphon_two_hundred_ten)) {
                     VecCopy(&pos, &boss5_gryphon_waypoint_vecs[1]);
-                    spawn_particle_effect_with_flags(&pos, this->effect_ids[1], 0x40);
+                    spawn_particle_effect_with_flags(&pos, this->effect_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
                     start_pad_rumble_all(0xC0, 15);
                 } else if (is_passing_frame((f32)gryphon_four_hundred_twenty) ||
                            is_passing_frame((f32)gryphon_four_hundred_sixty_three)) {
                     VecCopy(&pos, &boss5_gryphon_waypoint_vecs[1]);
-                    spawn_particle_effect_with_flags(&pos, this->effect_ids[0], 0x40);
+                    spawn_particle_effect_with_flags(&pos, this->effect_ids[0], PARTICLE_FLAG_ANY_DISTANCE);
                 }
                 if (is_passing_frame((f32)gryphon_two_hundred_ninety)) {
                     play_sound_effect(0x40032A00, NULL, 0, 0);
@@ -2108,7 +2108,7 @@ void TBoss5Gryphon::update_bezier_descent(s32 event) {
                 at.x = this->position.x;
                 at.y = 0.0f;
                 at.z = this->position.z;
-                spawn_particle_effect_with_flags(&at, this->effect_ids[1], 0x40);
+                spawn_particle_effect_with_flags(&at, this->effect_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
                 TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->emit_landing_impact();
                 this->work.step = 1;
@@ -2308,7 +2308,7 @@ void TBoss5Gryphon::handle_descend_state(s32 event) {
                 at.x = this->position.x;
                 at.y = 0.0f;
                 at.z = this->position.z;
-                spawn_particle_effect_with_flags(&at, this->effect_ids[1], 0x40);
+                spawn_particle_effect_with_flags(&at, this->effect_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
                 TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->emit_landing_impact();
                 this->work.step = 1;
@@ -2536,7 +2536,7 @@ void TBoss5Gryphon::update_run_out(s32 event) {
             at.x = this->position.x;
             at.y = 0.0f;
             at.z = this->position.z;
-            spawn_particle_effect_with_flags(&at, this->effect_ids[1], 0x40);
+            spawn_particle_effect_with_flags(&at, this->effect_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
             this->emit_landing_impact();
             this->play_se(0x40032D0D);
         }
@@ -2909,7 +2909,7 @@ void TBoss5Gryphon::update_offscreen_dive(s32 event) {
                 p.x = this->position.x;
                 p.y = 0.0f;
                 p.z = this->position.z;
-                spawn_particle_effect_with_flags(&p, this->effect_ids[1], 0x40);
+                spawn_particle_effect_with_flags(&p, this->effect_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
                 TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->emit_landing_impact();
                 this->dive.step = 3;
@@ -3525,7 +3525,8 @@ void TBoss5Gryphon::update_ground_effects() {
             }
         }
         if (this->parts[i] == NULL) {
-            this->parts[i] = spawn_continuous_particle_effect_with_flags(q, this->effect_ids[5], 0x40);
+            this->parts[i] =
+                spawn_continuous_particle_effect_with_flags(q, this->effect_ids[5], PARTICLE_FLAG_ANY_DISTANCE);
         } else {
             this->parts[i]->set_position(q);
         }
@@ -3563,19 +3564,20 @@ void TBoss5Gryphon::update_low_flight_particles() {
     rot.x = ANGLE_DEGREES(90);
 
     if (particles[0] == NULL) {
-        particles[0] = spawn_continuous_particle_effect_with_flags(&pos, effect_ids[6], 0x2040);
+        particles[0] = spawn_continuous_particle_effect_with_flags(
+            &pos, effect_ids[6], PARTICLE_FLAG_REFRACTION | PARTICLE_FLAG_ANY_DISTANCE);
         particles[0]->set_direction(&rot);
     } else {
         particles[0]->set_position(&pos);
         particles[0]->set_direction(&rot);
     }
     if (particles[1] == NULL) {
-        particles[1] = spawn_continuous_particle_effect_with_flags(&pos, effect_ids[7], 0x40);
+        particles[1] = spawn_continuous_particle_effect_with_flags(&pos, effect_ids[7], PARTICLE_FLAG_ANY_DISTANCE);
     } else {
         particles[1]->set_position(&pos);
     }
     if (particles[2] == NULL) {
-        particles[2] = spawn_continuous_particle_effect_with_flags(&pos, effect_ids[8], 0x40);
+        particles[2] = spawn_continuous_particle_effect_with_flags(&pos, effect_ids[8], PARTICLE_FLAG_ANY_DISTANCE);
         particles[2]->set_direction(&rot);
     } else {
         particles[2]->set_position(&pos);

@@ -354,7 +354,7 @@ void TBoss6GravBall::create_emitter(s32 index) {
     if (emitters[index] == NULL) {
         emitters[index] = create_particle_emitter(&ball_position, TBoss6GravBall::emitter_id_table[index]);
         if (emitters[index] != NULL) {
-            emitters[index]->set_flags(0x40);
+            emitters[index]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }
@@ -363,7 +363,7 @@ void TBoss6GravBall::create_charge_emitter(s32 index) {
     if (emitters[index] == NULL) {
         emitters[index] = create_particle_emitter(&ball_position, TBoss6GravBall::emitter_id_table[index]);
         if (emitters[index] != NULL) {
-            emitters[index]->set_flags(0x2040);
+            emitters[index]->set_flags(PARTICLE_FLAG_REFRACTION | PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }

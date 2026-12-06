@@ -50,6 +50,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
+#include "ArrayCount.h"
 
 CollisionBody TBoss6Mine::collision_body_template[1] = {
     { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -117,7 +118,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     state = 0;
     emitter = create_particle_emitter(&position, 326);
     if (emitter != NULL) {
-        emitter->set_flags(0x40);
+        emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -297,14 +298,14 @@ void TBoss6Mine::state_5() {
 
 void TBoss6Mine::state_6() {
     explode_damage_players();
-    spawn_particle_effect_with_flags(&this->position, 251, 0x40);
-    spawn_particle_effect_with_flags(&this->position, 252, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 251, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&this->position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     TBoss6PlotFalz::apply_radial_effect_to_players(&this->position, (s16)0xC0, (s16)0xF, 100.0f);
     queue_destruction();
 }
 
 void TBoss6Mine::state_7() {
-    spawn_particle_effect_with_flags(&this->position, 252, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     queue_destruction();
 }
 

@@ -41,6 +41,7 @@
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "ArrayCount.h"
 
 CollisionBody TBoss6MagMine::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x803B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -130,7 +131,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     flight_velocity.z *= 4.166667f;
     particle_emitter = create_particle_emitter(&position, 326);
     if (particle_emitter != NULL) {
-        particle_emitter->set_flags(0x40);
+        particle_emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -247,14 +248,14 @@ void TBoss6MagMine::state_2() {
 
 void TBoss6MagMine::state_3() {
     explode();
-    spawn_particle_effect_with_flags(&position, 251, 0x40);
-    spawn_particle_effect_with_flags(&position, 252, 0x40);
+    spawn_particle_effect_with_flags(&position, 251, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
     queue_destruction();
 }
 
 void TBoss6MagMine::state_4() {
-    spawn_particle_effect_with_flags(&position, 252, 0x40);
+    spawn_particle_effect_with_flags(&position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     queue_destruction();
 }
 

@@ -68,7 +68,8 @@ void TBoss1DragonEffBullet::run_task() {
         position.y = __fmadds(direction.y, step, position.y);
         position.z = __fmadds(direction.z, step, position.z);
         if (trail == NULL) {
-            trail = spawn_continuous_particle_effect_with_flags(&position, dragon_fireball_particle_ids[0], 0x40);
+            trail = spawn_continuous_particle_effect_with_flags(&position, dragon_fireball_particle_ids[0],
+                                                                PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (trail != NULL) {
             trail->set_position(&position);
@@ -81,7 +82,7 @@ void TBoss1DragonEffBullet::run_task() {
     case 1:
         lifetime += 1;
         if (lifetime == 1) {
-            spawn_particle_effect_with_flags(&position, dragon_fireball_particle_ids[1], 0x40);
+            spawn_particle_effect_with_flags(&position, dragon_fireball_particle_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
             if (secondary_emitter != NULL) {
                 secondary_emitter->queue_destruction();
                 secondary_emitter = NULL;
@@ -94,7 +95,7 @@ void TBoss1DragonEffBullet::run_task() {
             TBoss1Dragon::get_instance()->apply_fireball_impact_damage(&position);
         }
         if (lifetime <= 2) {
-            spawn_particle_effect_with_flags(&position, dragon_fireball_particle_ids[2], 0x40);
+            spawn_particle_effect_with_flags(&position, dragon_fireball_particle_ids[2], PARTICLE_FLAG_ANY_DISTANCE);
             return;
         }
         state = 2;

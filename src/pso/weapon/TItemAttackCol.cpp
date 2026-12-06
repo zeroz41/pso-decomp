@@ -326,8 +326,8 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
         } else {
             trail_particle = NULL;
         }
-        if (params->flags & 0x10) {
-            continuous_particle = spawn_continuous_particle_effect_with_flags(&position, 414, 0x2000);
+        if (params->flags & ATTACK_COL_FLAG_REFRACTION_PARTICLE) {
+            continuous_particle = spawn_continuous_particle_effect_with_flags(&position, 414, PARTICLE_FLAG_REFRACTION);
         } else {
             continuous_particle = NULL;
         }

@@ -136,7 +136,7 @@ void TPhotonBlastSummon::begin_photon_summon_camera(s8 script) {
     }
     playback.play(ANGLE_DEGREES(93));
     set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
-    camera_state = 1;
+    camera_state = PHOTON_BLAST_SUMMON_CAMERA_SCRIPT;
 }
 
 #pragma push
@@ -298,7 +298,7 @@ void TPhotonBlastSummon::apply_fog() {
 }
 
 void TPhotonBlastSummon::update_if_active() {
-    if (!(summon_flags & 1)) {
+    if (!(summon_flags & PHOTON_SUMMON_ANOTHER_FOLLOWS)) {
         restore_camera();
         show_sky();
         restore_fog();
@@ -335,10 +335,10 @@ void TPhotonBlastSummon::hide_sky() {
 
 void TPhotonBlastSummon::update_state() {
     switch (camera_state) {
-    case 0:
+    case PHOTON_BLAST_SUMMON_CAMERA_EASE_IN:
         update_camera_pose(1.0f);
         return;
-    case 1:
+    case PHOTON_BLAST_SUMMON_CAMERA_SCRIPT:
         if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) ||
             (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED)) {
             queue_destruction();
@@ -411,7 +411,7 @@ TPhotonBlastSummon::TPhotonBlastSummon() : TObjMotion(tl_06) {
     this->pad_13C[2] = 0.0f;
     this->attachments = 0;
     this->uv_scroll = 0;
-    camera_state = 0;
+    camera_state = PHOTON_BLAST_SUMMON_CAMERA_EASE_IN;
     camera_target.x = 0.0f;
     camera_target.y = 0.0f;
     camera_target.z = 0.0f;

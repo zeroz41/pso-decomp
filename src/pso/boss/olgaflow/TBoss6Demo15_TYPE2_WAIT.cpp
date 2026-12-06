@@ -73,7 +73,7 @@ TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject
     VecCopy(&prev_position, &position);
     emitter = create_particle_emitter(&position, 549);
     if (emitter != NULL) {
-        emitter->set_flags(0x40);
+        emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
     player_near = 0;
 }

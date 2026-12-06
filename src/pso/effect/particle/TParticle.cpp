@@ -131,7 +131,7 @@ TParticle::TParticle(ParticleParam *src, TObject *parent) : TObject(parent) {
     sprite.scale_y = 0.0f;
     sprite.color = 0;
     sprite.uv_index = 0;
-    sprite.type = 0;
+    sprite.type = QUAD_SPRITE_WORLD_SPACE;
     sprite.angle = 0;
     sprite.next = 0;
     flags = 0;
@@ -224,7 +224,7 @@ void TParticle::draw_particle_refraction_quad() {
 }
 
 void TParticle::mark_active() {
-    flags |= 0x2000;
+    flags |= PARTICLE_FLAG_REFRACTION;
     request_indirect_effect(0x1F);
 }
 
@@ -278,15 +278,15 @@ void TParticleBallistic::draw_sprite_quad(s32 kind) {
     world.x = sprite.pos.x + sprite.offset.x;
     world.y = sprite.pos.y + sprite.offset.y;
     world.z = sprite.pos.z + sprite.offset.z;
-    if (sprite.type != 1) {
+    if (sprite.type != QUAD_SPRITE_SCREEN_SPACE) {
         matrix_mult_vec(0, &world, &view);
         view.y = -view.y;
     } else {
         VecCopy(&view, &world);
     }
-    if (view.z <= -1.0f || sprite.type == 1) {
+    if (view.z <= -1.0f || sprite.type == QUAD_SPRITE_SCREEN_SPACE) {
         set_constant_material_color(sprite.color);
-        if (sprite.type != 1) {
+        if (sprite.type != QUAD_SPRITE_SCREEN_SPACE) {
             z = 1.0f / -view.z;
             a = sx * z;
             b = sy * z;

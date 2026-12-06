@@ -117,7 +117,7 @@ TObjDoorKey::TObjDoorKey(TObject *parent, ObjectSetData *set_entry) : TOKey(pare
     this->register_object_by_id();
     Vec pos = this->position;
     pos.y += 10.0f;
-    particle = spawn_continuous_particle_effect_with_flags(&pos, 96, 0x40);
+    particle = spawn_continuous_particle_effect_with_flags(&pos, 96, PARTICLE_FLAG_ANY_DISTANCE);
     this->cursor_action.set_use();
 }
 

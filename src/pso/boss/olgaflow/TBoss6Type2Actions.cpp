@@ -149,7 +149,7 @@ void TBoss6Type2::update_niramu() {
     if ((state_timer == state_duration - 30) && (target_client != NO_ENTITY_ID)) {
         play_sound_effect(0x4006A10A, &position, 0, 1);
         play_sound_effect(0x69E27, &position, 0, 1);
-        spawn_particle_effect_with_flags(&node_positions[12], 547, 0x40);
+        spawn_particle_effect_with_flags(&node_positions[12], 547, PARTICLE_FLAG_ANY_DISTANCE);
     }
     if (--state_timer < 0) {
         set_action_state(ACTION_WAITNEXT);
@@ -298,8 +298,8 @@ void TBoss6Type2::update_death_sequence() {
     case 45:
     case 55:
     case 65:
-        spawn_particle_effect_with_flags(&position, 545, 0x40);
-        spawn_particle_effect_with_flags(&position, 559, 0x40);
+        spawn_particle_effect_with_flags(&position, 545, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&position, 559, PARTICLE_FLAG_ANY_DISTANCE);
         break;
     }
     if (state_timer == 65) {

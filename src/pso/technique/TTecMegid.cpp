@@ -208,8 +208,8 @@ void TTecMegid::spawn_particle_emitters() {
         mode = 0;
         row = &megid_emitter_bands[this->band].rows[i];
         flags = row->flags;
-        if (flags & 0x1000) {
-            mode = 0x2000;
+        if (flags & TECHNIQUE_EMITTER_REFRACTION) {
+            mode = PARTICLE_FLAG_REFRACTION;
         }
         if (flags & TECHNIQUE_EMITTER_FORWARD) {
             emitters[i] = spawn_particle_effect_with_rotation(&position, &dir, row->entry, mode | 0x1000);

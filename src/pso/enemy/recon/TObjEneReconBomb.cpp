@@ -124,8 +124,8 @@ void TObjEneReconBomb::run_task() {
     case 3:
     default:
         play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80B), &position, 0, 0);
-        spawn_particle_effect_with_flags(&position, 69, 0x40);
-        spawn_particle_effect_with_flags(&position, 70, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         for (i = 0; i < entity_table_count; i++) {
             pl = TObjPlayer::get_player_data(i);
             if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < FIRST_ENEMY_ID &&

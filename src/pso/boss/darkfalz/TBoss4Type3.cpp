@@ -9,6 +9,7 @@
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/boss/darkfalz/TObjDFYutai.h"
 #include "pso/system/PadRumble.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjChara.h"
@@ -564,7 +565,7 @@ void TBoss4Type3::create_particle_emitters() {
     for (i = 0; i < ARRAY_COUNT(boss4_type3_effect_ids); i++) {
         effect_parts[i] = create_particle_emitter(&position, boss4_type3_effect_ids[i]);
         if (effect_parts[i] != 0) {
-            effect_parts[i]->set_flags(0x40);
+            effect_parts[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     for (; i < ARRAY_COUNT(effect_parts); i++) {
@@ -883,7 +884,7 @@ void TBoss4Type3::handle_damage_taken() {
     for (i = 0; i < 8; i++) {
         e = spawn_particle_effect(&pos, 56);
         if (e != 0) {
-            e->set_flags(0x40);
+            e->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         vec3_add_to(&pos, &dir);
         if (xyz_distance(&pos, &tgt) <= 12.75f) {
@@ -1137,10 +1138,10 @@ void TBoss4Type3::update_homing() {
         turn_toward_player(id);
     } else if (state_timer == 147) {
         if ((effect_parts[8] = create_particle_emitter(a, 247)) != 0) {
-            effect_parts[8]->set_flags(0x40);
+            effect_parts[8]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         if ((effect_parts[9] = create_particle_emitter(b, 247)) != 0) {
-            effect_parts[9]->set_flags(0x40);
+            effect_parts[9]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         set_anim_state(6);
     } else if (state_timer == 117) {
@@ -1209,7 +1210,7 @@ void TBoss4Type3::update_light_magic() {
     if (state_timer == 73) {
         p = spawn_particle_effect(origin, 307);
         if (p != 0) {
-            p->set_flags(0x40);
+            p->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (state_timer == 69) {
@@ -1341,7 +1342,7 @@ void TBoss4Type3::update_capture() {
         h = create_particle_emitter(pos, 322);
         effect_parts[10] = h;
         if (h != 0) {
-            effect_parts[10]->set_flags(0x40);
+            effect_parts[10]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (effect_parts[10] != NULL) {
@@ -1353,7 +1354,7 @@ void TBoss4Type3::update_capture() {
     if (state_timer == 28) {
         h = spawn_particle_effect(&v, 56);
         if (h != 0) {
-            h->set_flags(0x40);
+            h->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     pos = &v;
@@ -1371,14 +1372,14 @@ void TBoss4Type3::update_capture() {
             h = create_particle_emitter(pos, 234);
             effect_parts[11] = h;
             if (h != 0) {
-                effect_parts[11]->set_flags(0x40);
+                effect_parts[11]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
         if (effect_parts[12] == 0) {
             h = create_particle_emitter(pos, 313);
             effect_parts[12] = h;
             if (h != 0) {
-                effect_parts[12]->set_flags(0x40);
+                effect_parts[12]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
     }

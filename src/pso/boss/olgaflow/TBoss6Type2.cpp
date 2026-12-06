@@ -1129,7 +1129,7 @@ void TBoss6Type2::play_phase_sound() {
 
 void TBoss6Type2::update_attack_switch() {
     if ((switch_timer % 24) == 0) {
-        spawn_particle_effect_with_flags(&position, 548, 0x2040);
+        spawn_particle_effect_with_flags(&position, 548, PARTICLE_FLAG_REFRACTION | PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -2154,11 +2154,11 @@ void TBoss6Type2::damage_possessed_player() {
             s32 r = TBoss6PlotFalz::rand_vary_count(possessed_damage, 0.1f);
             TBoss6PlotFalz::damage_player_hp(possessed_client, r);
             p->actorFlags |= ACTOR_FLAG_HIT;
-            spawn_particle_effect_with_flags(&p->position, 530, 0x40);
+            spawn_particle_effect_with_flags(&p->position, 530, PARTICLE_FLAG_ANY_DISTANCE);
             {
                 Vec v = p->position;
                 v.y += 10.0f;
-                spawn_particle_effect_with_flags(&v, 547, 0x40);
+                spawn_particle_effect_with_flags(&v, 547, PARTICLE_FLAG_ANY_DISTANCE);
             }
             if (!this->is_target_valid()) {
                 play_sound_effect(0x4000AD13, 0, 0, 0);
@@ -2238,11 +2238,11 @@ void TBoss6Type2::update_footstep_effects() {
             if (foot->y < footstep_height_threshold) {
                 foot_grounded[i] = 1;
                 play_sound_effect(0x4006A300, foot, 0, 0);
-                spawn_particle_effect_with_flags(foot, 544, 0x40);
+                spawn_particle_effect_with_flags(foot, 544, PARTICLE_FLAG_ANY_DISTANCE);
                 if ((s32)berserk == 0) {
                     spawn_particle_effect(foot, 546);
                 } else {
-                    spawn_particle_effect_with_flags(foot, 553, 0x2000);
+                    spawn_particle_effect_with_flags(foot, 553, PARTICLE_FLAG_REFRACTION);
                 }
                 TBoss6PlotFalz::apply_radial_effect_to_players(foot, (s16)0xC0, (s16)0xF, 200.0f);
             }
@@ -2288,7 +2288,7 @@ void TBoss6Type2::spawn_particle_slot(s32 slot) {
         Vec v = position;
         particle_emitters[slot] = create_particle_emitter(&v, TBoss6Type2::particle_attachment_table[slot].effect_id);
         if (particle_emitters[slot] != 0) {
-            particle_emitters[slot]->set_flags(0x40);
+            particle_emitters[slot]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }

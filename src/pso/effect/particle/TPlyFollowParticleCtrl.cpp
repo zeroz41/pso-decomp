@@ -140,7 +140,7 @@ TParticleCtrl *emit_player_model_particle(PlayerHandParticles *owner, const Vec 
 }
 
 void emit_player_sprite_particle(PlayerHandParticles *owner, const Vec *position, s32 id) {
-    spawn_particle_effect_with_flags(position, id, 0x2000);
+    spawn_particle_effect_with_flags(position, id, PARTICLE_FLAG_REFRACTION);
 }
 
 PlayerHandParticles::PlayerHandParticles() {

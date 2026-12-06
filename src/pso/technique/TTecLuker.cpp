@@ -407,13 +407,13 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
         case 2:
             VecCopy(&v, &ground_pos);
             v.y += 1.8f;
-            particles[i] = spawn_continuous_particle_effect_with_flags(&v, row[i], 0x40);
+            particles[i] = spawn_continuous_particle_effect_with_flags(&v, row[i], PARTICLE_FLAG_ANY_DISTANCE);
             if ((particles[i] != 0) && (id != 3)) {
                 particles[i]->set_tint_color(*((s32 *)(pt + off)));
             }
             break;
         default:
-            particles[i] = spawn_continuous_particle_effect_with_flags(&ground_pos, row[i], 0x40);
+            particles[i] = spawn_continuous_particle_effect_with_flags(&ground_pos, row[i], PARTICLE_FLAG_ANY_DISTANCE);
             if ((particles[i] != 0) && (id != 3)) {
                 particles[i]->set_tint_color(*((s32 *)(pt + off)));
             }

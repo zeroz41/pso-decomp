@@ -96,7 +96,7 @@ TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBlastSummon() 
     }
     reset_material_color(params->count);
     if (has_more == 1) {
-        summon_flags |= 1;
+        summon_flags |= PHOTON_SUMMON_ANOTHER_FOLLOWS;
     }
     power = params->level;
     if (is_first == 0) {

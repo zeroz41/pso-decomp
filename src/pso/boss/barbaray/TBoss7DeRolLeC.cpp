@@ -1760,7 +1760,7 @@ void TBoss7DeRolLeC::spawn_offset_particle(const Vec *pos, f32 lift, f32 back) {
     v.x = __fnmsubs(ninja_camera.vx, back, v.x);
     v.y -= __fmsubs(ninja_camera.vy, back, lift);
     v.z = __fnmsubs(ninja_camera.vz, back, v.z);
-    spawn_particle_effect_with_flags(&v, 295, 0x40);
+    spawn_particle_effect_with_flags(&v, 295, PARTICLE_FLAG_ANY_DISTANCE);
 }
 
 void TBoss7DeRolLeC::update_projectile_spawns() {
@@ -2057,18 +2057,19 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
             }
             if (is_passing_frame(83.0f)) {
                 destroy_child();
-                aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, 0x40);
+                aimed_emitter =
+                    spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, PARTICLE_FLAG_ANY_DISTANCE);
             }
             if (is_passing_frame(105.0f)) {
                 destroy_child();
             }
             if (is_passing_frame(85.0f)) {
                 Vec v = boss7_derolle_c_intro_effect_far_point;
-                spawn_particle_effect_with_flags(&v, 527, 0x40);
+                spawn_particle_effect_with_flags(&v, 527, PARTICLE_FLAG_ANY_DISTANCE);
             }
             if (is_passing_frame(98.0f)) {
                 Vec w = boss7_derolle_c_intro_effect_near_point;
-                spawn_particle_effect_with_flags(&w, 527, 0x40);
+                spawn_particle_effect_with_flags(&w, 527, PARTICLE_FLAG_ANY_DISTANCE);
                 play_sound_effect(0x39906, NULL, 0, 0);
             }
             update_attached_orientation();
@@ -2482,7 +2483,8 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                     state_ints[1] = 2;
                     state_floats[4] = -5.625f * state_floats[0];
                     state_floats[5] = FUSED_ADD_MUL(270.0f - position.z, 72.666664f, -state_floats[3]) / 1034.6666f;
-                    aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, 0x40);
+                    aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527,
+                                                                                PARTICLE_FLAG_ANY_DISTANCE);
                 }
                 break;
             case 2:
@@ -3571,12 +3573,13 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         }
         if (is_passing_frame(85.0f)) {
             Vec v = boss7_derolle_c_death_effect_point;
-            create_timed_particle_emitter_with_flags(&v, 524, 0, 160, 0x40);
+            create_timed_particle_emitter_with_flags(&v, 524, 0, 160, PARTICLE_FLAG_ANY_DISTANCE);
             play_sound_effect(0x39614, NULL, 0, 0);
         }
         if (is_passing_frame(20.0f)) {
             destroy_child();
-            aimed_emitter = spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, 0x40);
+            aimed_emitter =
+                spawn_continuous_particle_effect_with_flags(&emitter_points[0], 527, PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (is_passing_frame(123.0f)) {
             destroy_child();

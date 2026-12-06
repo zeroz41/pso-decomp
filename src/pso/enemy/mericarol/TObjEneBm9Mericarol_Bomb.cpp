@@ -157,7 +157,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
             r1.x = 0;
             r1.y = this->yaw + ANGLE_DEGREES(90);
             r1.z = 0;
-            effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r1, 519, 0x40);
+            effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r1, 519, PARTICLE_FLAG_ANY_DISTANCE);
             if (effect != NULL) {
                 effect->enable();
             }
@@ -168,7 +168,8 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
             r2.x = 0;
             r2.y = this->yaw + ANGLE_DEGREES(90);
             r2.z = 0;
-            phase_effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r2, phase_effect_id, 0x40);
+            phase_effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(&pos, &r2, phase_effect_id,
+                                                                                PARTICLE_FLAG_ANY_DISTANCE);
             if (phase_effect != NULL) {
                 phase_effect->enable();
             }

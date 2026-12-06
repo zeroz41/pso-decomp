@@ -991,7 +991,7 @@ void TBoss6Mag::update_state_effects() {
         break;
     }
     if (!(frame_counter & 0x1F) && owner->is_active()) {
-        spawn_particle_effect_with_flags(&position, 548, 0x2040);
+        spawn_particle_effect_with_flags(&position, 548, PARTICLE_FLAG_REFRACTION | PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -1015,7 +1015,7 @@ void TBoss6Mag::ensure_particle_emitter(s32 index) {
         Vec pos = position;
         emitters[index] = create_particle_emitter(&pos, TBoss6Mag::effect_emitter_id_table[index].effect_id);
         if (emitters[index] != NULL) {
-            emitters[index]->set_flags(0x40);
+            emitters[index]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }

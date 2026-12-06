@@ -87,7 +87,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
     case 1:
         emitter = create_particle_emitter(origin, 528);
         if (emitter != NULL) {
-            emitter->set_flags(0x40);
+            emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         break;
     case 428:
@@ -98,7 +98,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         }
         emitter = create_particle_emitter(origin, 529);
         if (emitter != NULL) {
-            emitter->set_flags(0x40);
+            emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         break;
     case 285:
@@ -108,7 +108,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         }
         emitter = create_particle_emitter(origin, 528);
         if (emitter != NULL) {
-            emitter->set_flags(0x40);
+            emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         break;
     }

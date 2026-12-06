@@ -7,6 +7,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/render/render_util.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/object/base/AttackKind.h"
 #include "types.h"
 #include "pso/object/TObjComputer.h"
 #include "pso/object/base/TObjMotion.h"
@@ -473,8 +474,8 @@ void TObjContainerItem::spawn_break_effects() const {
         b.floor_y = position.y;
         b.model = get_forest_box_model(0);
         b.textures = forest_box_textures;
-        spawn_particle_effect_with_flags(&position, 69, 0x40);
-        spawn_particle_effect_with_flags(&position, 70, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);
@@ -586,8 +587,8 @@ void TObjContainerEnemy::spawn_break_effects() const {
         b.floor_y = position.y;
         b.model = get_forest_box_model(0);
         b.textures = forest_box_textures;
-        spawn_particle_effect_with_flags(&position, 69, 0x40);
-        spawn_particle_effect_with_flags(&position, 70, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);
@@ -685,8 +686,8 @@ void TObjContainerNoItem::spawn_break_effects() const {
         b.floor_y = position.y;
         b.model = get_forest_box_model(0);
         b.textures = forest_box_textures;
-        spawn_particle_effect_with_flags(&position, 69, 0x40);
-        spawn_particle_effect_with_flags(&position, 70, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);
@@ -785,8 +786,8 @@ void TObjContainerAbeItem::spawn_break_effects() const {
     b.floor_y = yb;
     b.model = get_container_breakup_model(1);
     b.textures = container_breakup_textures;
-    spawn_particle_effect_with_flags(&position, 69, 0x40);
-    spawn_particle_effect_with_flags(&position, 70, 0x40);
+    spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
     new TObjChip(tl_05, &a);
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
@@ -914,8 +915,8 @@ void TObjContainerAbeEnemy::spawn_break_effects() const {
         b.floor_y = yb;
         b.model = get_container_breakup_model(1);
         b.textures = container_breakup_textures;
-        spawn_particle_effect_with_flags(&position, 69, 0x40);
-        spawn_particle_effect_with_flags(&position, 70, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);

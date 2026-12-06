@@ -118,11 +118,11 @@ void TBoss5GryphonTornado::run_task() {
         }
         if (this->particles[0] == NULL) {
             this->particles[0] = spawn_continuous_particle_effect_with_flags(
-                &this->position, gryphon_tornado_particle_id_table[0], 0x40);
+                &this->position, gryphon_tornado_particle_id_table[0], PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (this->particles[1] == NULL) {
             this->particles[1] = spawn_continuous_particle_effect_with_flags(
-                &this->position, gryphon_tornado_particle_id_table[1], 0x40);
+                &this->position, gryphon_tornado_particle_id_table[1], PARTICLE_FLAG_ANY_DISTANCE);
             if (this->particles[1] != NULL) {
                 attach_particle_model(this->particles[1], get_bml_model(boss5_gryphon_bml_resource, 0),
                                       boss5_gryphon_texture_list, get_bml_motion(boss5_gryphon_bml_resource, 0), 0,
@@ -131,7 +131,7 @@ void TBoss5GryphonTornado::run_task() {
         }
         if (this->particles[2] == NULL) {
             this->particles[2] = spawn_continuous_particle_effect_with_flags(
-                &this->position, gryphon_tornado_particle_id_table[2], 0x40);
+                &this->position, gryphon_tornado_particle_id_table[2], PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (this->particles[0] != NULL) {
             this->particles[0]->set_position(&this->position);

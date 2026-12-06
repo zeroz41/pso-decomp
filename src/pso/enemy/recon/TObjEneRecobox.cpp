@@ -674,8 +674,8 @@ void TObjEneRecobox::spawn_debris_chips() {
         recobox_static_instance->models[3].texlist,
         0x14,
     };
-    spawn_particle_effect_with_flags(&this->position, 69, 0x40);
-    spawn_particle_effect_with_flags(&this->position, 70, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&this->position, 70, PARTICLE_FLAG_ANY_DISTANCE);
     new TObjChip(tl_05, (TObjChipParams *)&chip0);
     new TObjChip(tl_05, (TObjChipParams *)&chip1);
     new TObjChip(tl_05, (TObjChipParams *)&chip2);

@@ -172,7 +172,7 @@ void handle_hit_effect(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase
         spawn_particle_effect(&node, 104);
     }
     if (phase == 1) {
-        create_timed_particle_emitter_with_flags(pos, 24, 0, 5, 0x40);
+        create_timed_particle_emitter_with_flags(pos, 24, 0, 5, PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -287,8 +287,8 @@ void weapon_dim_shadow_effect(TObjPlayer *player, TObjBase *target, Vec *pos, s3
         spawn_particle_effect(&node, 425);
     }
     if (phase == 1) {
-        spawn_particle_effect_with_flags(pos, 200, 0x40);
-        create_timed_particle_emitter_with_flags(pos, 257, 0, 30, 0x40);
+        spawn_particle_effect_with_flags(pos, 200, PARTICLE_FLAG_ANY_DISTANCE);
+        create_timed_particle_emitter_with_flags(pos, 257, 0, 30, PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 

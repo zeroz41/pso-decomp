@@ -41,6 +41,7 @@ struct NJS_OBJECT;
 #include <ginja/MatrixVector.h>
 #include <ginja/ChunkModelDraw.h>
 #include "pso/boss/darkfalz/TObjDFJisin.h"
+#include "ArrayCount.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/ui/charcreate/TCharaMaking.h"
 #include <ginja/TextureState.h>
@@ -389,7 +390,7 @@ TObjDFTenchuFuru::TObjDFTenchuFuru(TObject *parent, const Vec *position) : TObje
     VecCopy(&pos, position);
     pos.y += 300.0f;
     if ((effect = create_particle_emitter(&pos, 308)) != NULL) {
-        effect->set_flags(0x40);
+        effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -453,7 +454,7 @@ void TObjDFRecover::run_task() {
                 queue_destruction();
                 return;
             }
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             countdown = 10;
             phase = 1;
         }
@@ -497,7 +498,7 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
     speed = 1.0f;
     timer = 150;
     if ((model = create_particle_emitter(&pos, 175)) != NULL) {
-        ((TParticleCtrl *)model)->set_flags(0x40);
+        ((TParticleCtrl *)model)->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -608,7 +609,7 @@ void TObjDFJisin::spawn_particle_f3(const Vec *point) {
     position.y += 2.0f;
     effect = spawn_particle_effect(&position, 243);
     if (effect != NULL) {
-        effect->set_flags(0x40);
+        effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -671,7 +672,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     lock_distance = FUSED_MUL_ADD(-50.0f, homing_rate, 60.0f);
     for (i = 0; i < 2; i++) {
         if ((effects[i] = create_particle_emitter(&body_center, particle_emitter_id_table[i])) != NULL) {
-            effects[i]->set_flags(0x40);
+            effects[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     state = STATE_LEVEL_OUT;

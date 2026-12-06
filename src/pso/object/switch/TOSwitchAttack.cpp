@@ -119,8 +119,8 @@ void TOSwitchAttack::run_task() {
         }
         switch (effect_type) {
         case 0:
-            spawn_particle_effect_with_flags(&position, 69, 0x40);
-            spawn_particle_effect_with_flags(&position, 393, 0x40);
+            spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+            spawn_particle_effect_with_flags(&position, 393, PARTICLE_FLAG_ANY_DISTANCE);
             TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
             play_sound_effect(0x4001C112, &position, 0, 0);
             break;
@@ -131,8 +131,8 @@ void TOSwitchAttack::run_task() {
             if (effect_timer == 0) {
                 Vec v = position;
                 v.y += 10.0f;
-                spawn_particle_effect_with_flags(&v, 422, 0x40);
-                spawn_particle_effect_with_flags(&v, 423, 0x40);
+                spawn_particle_effect_with_flags(&v, 422, PARTICLE_FLAG_ANY_DISTANCE);
+                spawn_particle_effect_with_flags(&v, 423, PARTICLE_FLAG_ANY_DISTANCE);
                 effect_timer = 60;
             }
             break;

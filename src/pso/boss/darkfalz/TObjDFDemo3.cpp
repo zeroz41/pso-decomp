@@ -27,6 +27,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixVector.h>
+#include "ArrayCount.h"
 #include "AngleUnits.h"
 
 const char *TObjDFDemo3::name = "TObjDFDemo3";
@@ -107,7 +108,7 @@ void TObjDFDemo3::run_task() {
         if (particle == NULL) {
             emitters[0] = create_particle_emitter(&emitter_position, 445);
             if (emitters[0] != NULL) {
-                emitters[0]->set_flags(0x40);
+                emitters[0]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         } else if (particle != NULL) {
             particle->set_position(&emitter_position);
@@ -116,7 +117,7 @@ void TObjDFDemo3::run_task() {
     if (timer == 134) {
         particle = (TParticleCtrl *)spawn_particle_effect(&camera_position, 155);
         if (particle != NULL) {
-            particle->set_flags(0x40);
+            particle->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     current_timer = timer;
