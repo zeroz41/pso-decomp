@@ -81,7 +81,7 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneMe1GiGue();
     void move_around_center(const Vec *center, f32 radius);
-    void clear_state7_flag(); // update_action_hold_status's hook, as TObjEneNanoDrago's
+    void cancel_appearance(); // update_action_hold_status's hook, as TObjEneNanoDrago's
     virtual void run_task();
     virtual void render();
     void update_idle_state();

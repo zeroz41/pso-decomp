@@ -270,7 +270,7 @@ NJS_OBJECT *rappy_visibility_node;
 NJS_TEXLIST *rappy_alternate_texture_list;
 }
 
-void TObjEneLappy::clear_flags_60() {
+void TObjEneLappy::cancel_appearance() {
     s16 flags;
 
     flags = lappy_flags;
@@ -283,7 +283,7 @@ void TObjEneLappy::clear_flags_60() {
 
 s32 TObjEneLappy::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
-        clear_flags_60();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -291,7 +291,7 @@ s32 TObjEneLappy::update_movement_status() {
 
 s32 TObjEneLappy::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
-        clear_flags_60();
+        cancel_appearance();
         return 1;
     }
     return 0;

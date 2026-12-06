@@ -102,7 +102,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     s32 get_int_parameter(s32 index);
     f32 get_float_parameter(s32 index);
     void update_attack(); // empty
-    void clear_state7_flag();
+    void cancel_appearance();
     void update_growth_state();
     void update_circling_state();
     static void load_resources();

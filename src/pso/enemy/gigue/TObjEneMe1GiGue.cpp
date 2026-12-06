@@ -1263,13 +1263,13 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
 
 s32 TObjEneMe1GiGue::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
-        clear_state7_flag();
+        cancel_appearance();
         return 1;
     }
     return 0;
 }
 
-void TObjEneMe1GiGue::clear_state7_flag() {
+void TObjEneMe1GiGue::cancel_appearance() {
     s32 flags = behavior_flags;
     if (flags & 0x40000) {
         behavior_flags = flags & ~0x40000;

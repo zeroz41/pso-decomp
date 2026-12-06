@@ -52,7 +52,7 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     virtual void run_miss_reaction();
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
-    void clear_flag_and_update();
+    void cancel_appearance();
     void spawn_missile();
     void spawn_missile_volley();
     void update_walk_to_target();

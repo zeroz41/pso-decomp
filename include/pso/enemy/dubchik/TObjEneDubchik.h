@@ -92,7 +92,7 @@ public:
     void start_dying();
     void update_dying();
     void set_flag_start_effect();
-    void clear_state7_flag();
+    void cancel_appearance();
     void set_invuln_flags();
     void clear_invuln_flags();
     s32 undo_large_move(); // back to prev_position after an xz step over 50

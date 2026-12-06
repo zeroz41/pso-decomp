@@ -1396,7 +1396,7 @@ force_active:
   - request_shadow_pass__10TObjPlayerFv
   - summon_claws__18TObjEneBalClawBodyFv
   - __dt__12TObjEneBeastFv
-  - clear_state7_flag__17TObjEneDarkGunnerFv
+  - cancel_appearance__17TObjEneDarkGunnerFv
   - update_state_machine__17TObjEneDarkGunnerFv
   - run_demo_task__17TObjEneDarkGunnerFv
   - render__17TObjEneDarkGunnerFv
@@ -4911,10 +4911,10 @@ force_active:
   - show_selection_highlight__11TWindowMenuFv
   - clear_flag_and_notify__18CameraDistanceFadeFv
   - clear_confirmed__18TWindowInputNumberFv
-  - clear_flag_and_update__15TObjEneGyaranzoFv
+  - cancel_appearance__15TObjEneGyaranzoFv
   - clear_return_city_open__11TWindowCtrlFv
-  - clear_flag_in_state7__14TObjEneBalClawFv
-  - clear_flags_60__12TObjEneLappyFv
+  - cancel_appearance__14TObjEneBalClawFv
+  - cancel_appearance__12TObjEneLappyFv
   - clear_flags__11TItemMagSubFUl
   - clear_flags__13MagOwnerWatchFUl
   - clear_four_slots__10TChallengeFv
@@ -15401,7 +15401,7 @@ force_active:
   - initialize_path__13TObjJungleEbiFv
   - update_path_steering__17TObjSeabedDolphinFv
   - initialize_path__17TObjSeabedDolphinFv
-  - clear_state7_flag__15TObjEneMe1GiGueFv
+  - cancel_appearance__15TObjEneMe1GiGueFv
   - update_proximity_state__15TObjEneMe1GiGueFv
   - update_idle_state__15TObjEneMe1GiGueFv
   - clear_members__23TAdSinglePlyChrSelectGCFv

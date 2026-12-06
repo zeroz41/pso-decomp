@@ -82,7 +82,7 @@ struct TObjEneLappy : public TObjEnemy {
     void update_dying();
     void start_fleeing();
     void apply_variant_speeds();
-    void clear_flags_60();
+    void cancel_appearance();
     s32 advance_flee_step();
     void set_flag_and_notify();
     s16 lappy_flags; // LAPPY_* bits

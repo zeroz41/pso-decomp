@@ -49,7 +49,7 @@ struct TObjEneBalClaw : public TObjEnemyCustom {
     static void free_resources();
     static void load_resources();
     static void scroll_part_uvs(); // once a frame: scrolls the UVs of the 7 balclaw_parts
-    void clear_flag_in_state7();
+    void cancel_appearance();
     f32 wobble_offset; // 5 * sin(wobble_angle), added to hover_height
 };
 

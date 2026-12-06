@@ -91,7 +91,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     static s32 get_int_parameter(s32 index);   // its s32 entries, from +0x18
     void load_params();                        // dark_gunner_shot_speed from float param 3
     void run_demo_task();
-    void clear_state7_flag();   // empty here; the hook TObjEneDubchik::clear_state7_flag fills
+    void cancel_appearance();   // empty here; the hook TObjEneDubchik::cancel_appearance fills
     void become_death_gunner(); // the gun center's selected gunner: behavior_flags bit 26, param 0x23
     void become_dark_gunner();  // every other gunner: clears bit 26, param 0x22
     f32 render_y_offset;

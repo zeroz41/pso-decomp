@@ -1198,7 +1198,7 @@ void TObjEneNanoDrago::find_open_direction(Vec *direction) {
 
 s32 TObjEneNanoDrago::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
-        clear_state7_flag();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -1206,8 +1206,8 @@ s32 TObjEneNanoDrago::update_action_hold_status() {
 
 // The hook update_action_hold_status calls: a drago still hidden in flight (behavior_flags bit 18)
 // lands back home; otherwise a pending appear (next_action TObjEneNanoDrago::MODE_FADE_IN) is dropped, as in
-// TObjEneDubchik::clear_state7_flag.
-void TObjEneNanoDrago::clear_state7_flag() {
+// TObjEneDubchik::cancel_appearance.
+void TObjEneNanoDrago::cancel_appearance() {
     if (behavior_flags & 0x40000) {
         behavior_flags &= ~0x40000;
         VecCopy(&position, &home_position);

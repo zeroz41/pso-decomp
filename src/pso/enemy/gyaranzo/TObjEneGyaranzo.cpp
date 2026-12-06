@@ -981,7 +981,7 @@ void TObjEneGyaranzo::update_walk_to_target() {
 
 s32 TObjEneGyaranzo::update_shock_clock() {
     if (TObjChara::update_shock_clock() != 0) {
-        clear_flag_and_update();
+        cancel_appearance();
         return 1;
     }
     return 0;
@@ -989,13 +989,13 @@ s32 TObjEneGyaranzo::update_shock_clock() {
 
 s32 TObjEneGyaranzo::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
-        clear_flag_and_update();
+        cancel_appearance();
         return 1;
     }
     return 0;
 }
 
-void TObjEneGyaranzo::clear_flag_and_update() {
+void TObjEneGyaranzo::cancel_appearance() {
     if (next_action == MODE_FADE_IN) {
         behavior_flags &= ~1;
         update_if_active(MODE_IDLE);
