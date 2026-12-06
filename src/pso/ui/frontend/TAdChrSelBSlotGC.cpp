@@ -201,14 +201,14 @@ void TAdChrSelBSlotGC::run_task() {
         &TAdChrSelBSlotGC::populate_slot_entries,
         &TAdChrSelBSlotGC::update_ready,
         &TAdChrSelBSlotGC::start_checked_save,
-        &TAdChrSelBSlotGC::set_state_confirm,
+        &TAdChrSelBSlotGC::start_closing_save,
         &TAdChrSelBSlotGC::update_wait_checked_save,
         &TAdChrSelBSlotGC::update_save_failed,
         &TAdChrSelBSlotGC::update_save_done,
-        &TAdChrSelBSlotGC::reset_load_state,
+        &TAdChrSelBSlotGC::update_wait_closing_save,
         &TAdChrSelBSlotGC::start_save,
         &TAdChrSelBSlotGC::update_wait_save,
-        &TAdChrSelBSlotGC::run_state_29,
+        &TAdChrSelBSlotGC::update_save_finished,
     };
     (this->*handlers[state])();
     if (state != prev_state) {
@@ -788,7 +788,7 @@ void TAdChrSelBSlotGC::reset_plate_positions() {
 void TAdChrSelBSlotGC::populate_slot_entries() {
     u32 i;
 
-    if (plate->is_slot_value_ready(2)) {
+    if (plate->is_plate_faded_in(2)) {
         slot_gc->init_slot_entry(2, &chr_sel_b_slot_entry_position);
         for (i = 0; i < ARRAY_COUNT(chr_sel_b_slot_positions); i++) {
             player_items->set_entry_text(build_slot_entry(i, i, &chr_sel_b_slot_positions[i]));
@@ -808,7 +808,7 @@ void TAdChrSelBSlotGC::start_checked_save() {
     state = STATE_WAIT_CHECKED_SAVE;
 }
 
-void TAdChrSelBSlotGC::set_state_confirm() {
+void TAdChrSelBSlotGC::start_closing_save() {
     TAdSinglePlyChrSelectGC::encrypt_and_save();
     TAdSinglePlyChrSelectGC::open_confirm_window();
     state = STATE_WAIT_CLOSING_SAVE;
@@ -834,7 +834,7 @@ void TAdChrSelBSlotGC::update_save_done() {
     }
 }
 
-void TAdChrSelBSlotGC::reset_load_state() {
+void TAdChrSelBSlotGC::update_wait_closing_save() {
     if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
         state = STATE_CLOSED;
     }
@@ -852,7 +852,7 @@ void TAdChrSelBSlotGC::update_wait_save() {
     }
 }
 
-void TAdChrSelBSlotGC::run_state_29() {}
+void TAdChrSelBSlotGC::update_save_finished() {}
 
 PlayerSlotLabel *TAdChrSelBSlotGC::build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos) {
     CardSlotSummary *e = get_secondary_slot_summary(slot);

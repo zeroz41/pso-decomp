@@ -90,7 +90,7 @@ game_mode_scene_id previous_game_mode_scene = GAME_MODE_SCENE_NONE;
 // (run_game_mode_select_frame) then destroys the current scene object and creates the next one.
 game_mode_scene_change_state_id game_mode_scene_change_state;
 TObject *game_mode_scene_instance;
-int TAdPlayerLoadGC::load_state;
+int TAdPlayerLoadGC::restart_requested;
 
 // The scene camera's start pose (init_game_mode_select_scene). File-scope objects: they open the
 // unit's .rodata, before set_default_camera's own initialisers.

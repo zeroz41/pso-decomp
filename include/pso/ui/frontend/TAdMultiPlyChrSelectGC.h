@@ -142,7 +142,7 @@ struct TAdMultiPlyChrSelectGC : public TObject {
 
     static const char *name;
     static TAdMultiPlyChrSelectGC *instance;
-    static s32 selected_slot;
+    static s32 captured_active_player;
     static s32 select_mode;
     static s32 selected_slot_order[4];
 

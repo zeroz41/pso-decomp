@@ -105,7 +105,7 @@ void TAdChrSelPlyPlateGC::capture_card_index() {
 }
 
 void TAdChrSelPlyPlateGC::capture_active_player() {
-    TAdMultiPlyChrSelectGC::selected_slot = multi_ply_chr_select_active_player;
+    TAdMultiPlyChrSelectGC::captured_active_player = multi_ply_chr_select_active_player;
 }
 
 void TAdChrSelPlyPlateGC::set_cursor_fields(s32 field_4f4, s32 field_4f0) {
@@ -181,7 +181,7 @@ s32 TAdChrSelPlyPlateGC::get_active_card_slot() {
 }
 
 int TAdChrSelPlyPlateGC::get_captured_active_player() {
-    return TAdMultiPlyChrSelectGC::selected_slot;
+    return TAdMultiPlyChrSelectGC::captured_active_player;
 }
 
 TAdMultiPlyChrSelectGC *TAdMultiPlyChrSelectGC::get_or_create(TObject *parent, mode_id mode) {
@@ -1806,7 +1806,7 @@ void TAdMultiPlyChrSelectGC::update_save_wait_slot_a_save() {
 void TAdMultiPlyChrSelectGC::update_save_slot_a_save_failed() {
     if ((this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
-        TAdPlayerLoadGC::set_state(1);
+        TAdPlayerLoadGC::set_restart_requested(1);
         this->swap_search = 0;
         this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
     }

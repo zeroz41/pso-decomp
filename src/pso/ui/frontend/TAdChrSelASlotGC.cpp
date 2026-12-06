@@ -578,7 +578,7 @@ void TAdChrSelASlotGC::populate_slot_entries() {
     u32 i;
     u32 j;
 
-    if (this->get_plate_value_for_slot(this->mode) != 0) {
+    if (this->is_mode_plate_faded_in(this->mode) != 0) {
         switch (this->mode) {
         case CHR_SEL_A_SLOT_MODE_PLATE_A:
             slot_gc->init_slot_entry(0, &chr_sel_a_slot_label_pos);
@@ -843,13 +843,13 @@ PlayerSlotLabel *TAdChrSelASlotGC::build_slot_entry(s32 index, s32 slot, const C
     return &chr_select_a_slot_entry;
 }
 
-s32 TAdChrSelASlotGC::get_plate_value_for_slot(TAdChrSelASlotGC_mode mode) {
+s32 TAdChrSelASlotGC::is_mode_plate_faded_in(TAdChrSelASlotGC_mode mode) {
     switch (mode) {
     case CHR_SEL_A_SLOT_MODE_PLATE_A:
     case CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B:
-        return this->plate_a->is_slot_value_ready(2);
+        return this->plate_a->is_plate_faded_in(2);
     case CHR_SEL_A_SLOT_MODE_PLATE_B:
-        return this->plate_b->is_slot_value_ready(2);
+        return this->plate_b->is_plate_faded_in(2);
     }
     return 0;
 }

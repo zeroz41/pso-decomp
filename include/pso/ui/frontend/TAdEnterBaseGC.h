@@ -30,7 +30,7 @@ enum password_entry_state {
 
 struct TAdEnterBaseGC : public TObject {
     static const char *class_name;
-    static serial_entry_field entry_mode;
+    static serial_entry_field entry_field;
     TAdEnterBaseGC(TObject *parent);
     virtual ~TAdEnterBaseGC();
     void reset(serial_entry_field field);

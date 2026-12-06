@@ -107,7 +107,7 @@ typedef struct CursorJump {
     s32 v[CHR_SEL_PLATE_CURSOR_DIR_COUNT];
 } CursorJump;
 
-s32 get_status();
+s32 get_status_window_port();
 s32 is_selection_confirmed();
 void add_selected_slot();
 

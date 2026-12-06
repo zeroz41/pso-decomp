@@ -45,7 +45,7 @@ struct TAdPlyStatusGC : public TObject {
     void update_shown();
     void update_hidden();
     static TAdPlyStatusGC *get_instance(TObject *parent, s32 window_offset_index);
-    static TAdGuideButtonGC *get_player_index(); // the guide button, or NULL
+    static TAdGuideButtonGC *get_guide_button(); // the guide button, or NULL
     // Fills text with the class, section id and play time lines of the shown character.
     static void format_status_strings(char (*text)[16]);
     // The status window's draw callback: portrait, labels and format_status_strings' values.

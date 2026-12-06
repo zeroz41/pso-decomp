@@ -295,7 +295,7 @@ void wait_ready_loop() {
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
             update_state_with_location();
         }
-        TAdPlayerLoadGC::set_state(1);
+        TAdPlayerLoadGC::set_restart_requested(1);
         lobby_wait_ready_flag = 1;
         render_tick();
     }
@@ -743,8 +743,8 @@ void run_frame() {
     render_tick();
 }
 
-void TAdPlayerLoadGC::set_state(int state) {
-    load_state = state;
+void TAdPlayerLoadGC::set_restart_requested(int requested) {
+    restart_requested = requested;
 }
 
 TObject *get_load_fade_task(void) {

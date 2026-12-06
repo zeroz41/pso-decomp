@@ -6359,10 +6359,10 @@ force_active:
   - get_part_id__12TBoss3VoloptFl
   - get_particle__20TPlayerParticleOwnerFv
   - get_interacted__20TTelepipeSelectFieldFv
-  - get_plate_value_for_slot__16TAdChrSelASlotGCF21TAdChrSelASlotGC_mode
+  - is_mode_plate_faded_in__16TAdChrSelASlotGCF21TAdChrSelASlotGC_mode
   - get_player__11TPlayerSoulFv
   - get_battle_param_movement__Fll
-  - get_player_load_state__Fv
+  - is_restart_requested__Fv
   - get_player_motion_filename__Fv
   - get_player_pos_in_arc__13TBoss5GryphonFllP3VecP3Vec
   - get_pos_ptr__8TTecShotFv

@@ -61,7 +61,7 @@ struct TAdChrSelASlotGC : public TObject {
     TAdPlayerLoadGC *player_load;
     static void render(void *self);
     s32 is_character_transferred(u32 i);
-    s32 get_plate_value_for_slot(TAdChrSelASlotGC_mode mode);
+    s32 is_mode_plate_faded_in(TAdChrSelASlotGC_mode mode);
     PlayerSlotLabel *build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos);
     TWindowBase *create_format_failed_window(s32 kind);
     TWindowBase *create_not_formatted_window(s32 kind);

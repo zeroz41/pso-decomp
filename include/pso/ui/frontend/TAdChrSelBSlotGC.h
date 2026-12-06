@@ -74,14 +74,14 @@ struct TAdChrSelBSlotGC : public TObject {
     static void render(void *self);
     s32 is_character_transferred(u32 i);
     PlayerSlotLabel *build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos);
-    void run_state_29();
+    void update_save_finished();
     void update_wait_save();
     void start_save();
-    void reset_load_state();
+    void update_wait_closing_save();
     void update_save_done();
     void update_save_failed();
     void update_wait_checked_save();
-    void set_state_confirm();
+    void start_closing_save();
     void set_state(state_id value);
     state_id get_state();
     s32 is_in_format_dialog();
