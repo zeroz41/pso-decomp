@@ -350,7 +350,7 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
     TObjPlayer *p;
     s32 i;
     f32 k;
-    if (is_boss6_ship_door_open()) {
+    if (is_boss6_thanks_ready()) {
         play_sound_effect(0x40033231, 0, 0, 0);
         k = 12.5f;
         for (i = 0; i < registered_player_count; i++) {

@@ -10,8 +10,8 @@ struct NJS_MOTION;
 class TParticleCtrl;
 
 struct TBoss4Thanks : public TObject {
-    // run_task's states: it waits for a player to come near (mark_done), then for the second motion to start
-    // (advance_thanks_state), then fades out once the first motion is back (update_fade_out) and destroys itself.
+    // run_task's states: it waits for a player to come near (wait_for_player), then for the second motion to start
+    // (wait_for_second_motion), then fades out once the first motion is back (update_fade_out) and destroys itself.
     enum state_id {
         STATE_WAIT_PLAYER = 0,
         STATE_WAIT_MOTION = 1,
@@ -31,24 +31,23 @@ struct TBoss4Thanks : public TObject {
     NJS_TEXLIST *texture_list;
     NJS_MOTION *motions[2];
     TParticleCtrl *particle_emitters[4];
-    // STORY_FLAG_DARK_FALZ_THANKS_READY, set by check_ready (dispatch_main_phase) when the fight earns the thanks.
-    // int: the body widens a bool (clrlwi) and its callers test r3 with a plain cmpwi.
-    static s32 is_door_open();
+    // STORY_FLAG_DARK_FALZ_THANKS_READY, set by try_set_thanks_ready when the fight earns the thanks.
+    static s32 is_thanks_ready();
     // STORY_FLAG_DARK_FALZ_THANKS_SHOWN (set by mark_thanks_shown).
     static s32 was_thanks_shown();
     static void mark_thanks_shown();
-    static void dispatch_main_phase();
+    static void set_thanks_ready();
     void update_particle_emitters();
     void destroy_effects();
     void clear_particle_emitters();
     int is_player_nearby();
     void update_fade_out();
-    void advance_thanks_state();
-    void mark_done();
+    void wait_for_second_motion();
+    void wait_for_player();
     void run_task();
     static TBoss4Thanks *create();
-    static s32 is_door_open_and_ready();
-    static s32 check_ready();
+    static s32 is_thanks_pending();
+    static s32 try_set_thanks_ready();
     static const char *class_name;
 };
 
@@ -75,7 +74,6 @@ struct Boss4ThanksEmitter {
 
 s32 any_player_has_listed_item(void);
 
-// Takes no argument: the body calls is_door_open() without setting r3.
-s32 is_boss4_door_open(void);
+s32 is_boss4_thanks_ready(void);
 
 #endif

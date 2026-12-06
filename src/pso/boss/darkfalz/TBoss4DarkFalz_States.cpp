@@ -419,7 +419,7 @@ void TBoss4DarkFalz::begin_defeat_sequence() {
     freeze_all_players();
     stop_audio_streams();
     set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THIRD_FORM_DEFEATED);
-    TBoss4Thanks::check_ready();
+    TBoss4Thanks::try_set_thanks_ready();
     if (type3_instance != NULL) {
         TObjChara *form = type3_instance;
         TObjDFDemo5::create(this, &form->position, form->rotation.y);

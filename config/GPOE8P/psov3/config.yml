@@ -3655,8 +3655,8 @@ force_active:
   - advance_state_5_to_4__17TObjEneMe1CanadinFv
   - advance_state__16TObjEneRe7BeruraFP10NJS_OBJECT
   - update__15WindowTextEntryFv
-  - advance_thanks_state__12TBoss4ThanksFv
-  - advance_thanks_state__12TBoss6ThanksFv
+  - wait_for_second_motion__12TBoss4ThanksFv
+  - wait_for_second_motion__12TBoss6ThanksFv
   - advance_timer__14TBoss6PlotFalzFv
   - advance_to_preparation_phase__20TShopArmorListWindowFv
   - advance_toward_max__17MaterialShadeFadeFv
@@ -8149,8 +8149,8 @@ force_active:
   - mag_sub_transition_frames
   - make_players__6TLobbyFv
   - map_pad_buttons
-  - mark_done__12TBoss4ThanksFv
-  - mark_done__12TBoss6ThanksFv
+  - wait_for_player__12TBoss4ThanksFv
+  - wait_for_player__12TBoss6ThanksFv
   - matrix_identity
   - update_active__12TChallenge4PFv
   - mc_select_cursor_texture_list
