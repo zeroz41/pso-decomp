@@ -13,7 +13,7 @@ struct TObjEneBm3FlyNest;
 struct Bm3FlyParameters {
     f32 distance;
     u8 pad_04[0x18];
-    s32 attack_wind_up_frames; // frames the fly waits before the strike (execute_action step 1)
+    s32 attack_wind_up_frames; // frames the fly waits before the strike (BM3_FLY_ATTACK_STEP_WIND_UP)
 };
 
 // The motion binding the fly and the nest pass to TLobby::spawn_npc_enemy.
@@ -29,6 +29,48 @@ struct Bm3FlyAnimationBinding {
 enum {
     BM3_FLY_HIDDEN = 0x1, // render draws nothing
     BM3_FLY_SHADOW = 0x2  // render draws the ground shadow (ground found under it)
+};
+
+// The mode numbers, named after their handlers in dispatch_action (ATTACK sets attacking, BREAKUP shatters the
+// fly into a breakup model, DESTROY queues its destruction).
+enum TObjEneBm3Fly_state {
+    BM3_FLY_STATE_LAUNCH = 0,
+    BM3_FLY_STATE_ORBIT = 1,
+    BM3_FLY_STATE_CHASE = 2,
+    BM3_FLY_STATE_ATTACK = 3,
+    BM3_FLY_STATE_CIRCLE_TARGET = 4,
+    BM3_FLY_STATE_RETURN = 5,
+    BM3_FLY_STATE_RECOIL = 6,
+    BM3_FLY_STATE_BREAKUP = 7,
+    BM3_FLY_STATE_DEATH_FALL = 8,
+    BM3_FLY_STATE_DESTROY = 9,
+};
+
+// The steps (step) of the handlers that run in several steps.
+enum TObjEneBm3Fly_attack_step {
+    BM3_FLY_ATTACK_STEP_APPROACH = 0, // until can_attack_target
+    BM3_FLY_ATTACK_STEP_WIND_UP = 1,  // attack_wind_up_frames
+    BM3_FLY_ATTACK_STEP_STRIKE = 2,   // hits at frame 9, then approaches again
+    BM3_FLY_ATTACK_STEP_DONE = 3,     // after the fourth strike
+};
+
+enum TObjEneBm3Fly_circle_target_step {
+    BM3_FLY_CIRCLE_TARGET_STEP_APPROACH = 0, // flies to the circle's starting point
+    BM3_FLY_CIRCLE_TARGET_STEP_JOIN = 1,     // at half the turning speed until it is on the circle
+    BM3_FLY_CIRCLE_TARGET_STEP_CIRCLE = 2,   // circles the target, bobbing
+};
+
+enum TObjEneBm3Fly_death_fall_step {
+    BM3_FLY_DEATH_FALL_STEP_FALL = 0,   // falls to the ground
+    BM3_FLY_DEATH_FALL_STEP_BOUNCE = 1, // one bounce
+    BM3_FLY_DEATH_FALL_STEP_SINK = 2,   // on the ground: dead spot, then sinks
+};
+
+// update_launch_state keeps its step in counter (step counts frames there).
+enum TObjEneBm3Fly_launch_step {
+    BM3_FLY_LAUNCH_STEP_DRIFT = 0, // on launch_velocity for 40 frames
+    BM3_FLY_LAUNCH_STEP_FLY_TO_HOVER_POINT = 1,
+    BM3_FLY_LAUNCH_STEP_DONE = 2, // on to the orbit state
 };
 
 struct TObjEneBm3Fly : public TObjEneDD_ST {

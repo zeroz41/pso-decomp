@@ -65,13 +65,11 @@ EnemyMoveParams bm3_fly_decision_row = {
     { 0, 0, 0, 0 },
 };
 
+// clang-format off
 CollisionBody bm3_fly_collider_params[1] = {
-    { { 0.0f, 0.0f, 0.0f },
-      7.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
 };
+// clang-format on
 
 TObjMotionAction bm3_fly_action_table[5] = {
     { MOTION_MODE_LOOP, 0, 10, 0.6f, 0 }, { MOTION_MODE_LOOP, 1, 12, 0.6f, 0 }, { MOTION_MODE_ONCE, 2, 0, 1.0f, 0 },
@@ -177,7 +175,7 @@ void TObjEneBm3Fly::init_child_params() {
     this->weave_offset.x = 0.0f;
     this->weave_offset.y = 0.0f;
     this->weave_offset.z = 0.0f;
-    this->mode = 0;
+    this->mode = BM3_FLY_STATE_LAUNCH;
     this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
 }
 
@@ -214,7 +212,8 @@ void TObjEneBm3Fly::run_task() {
             if (effect != NULL) {
                 effect->enable();
             }
-        } else if (this->mode == 9 || this->mode == 8 || this->mode == 7) {
+        } else if (this->mode == BM3_FLY_STATE_DESTROY || this->mode == BM3_FLY_STATE_DEATH_FALL ||
+                   this->mode == BM3_FLY_STATE_BREAKUP) {
             effect->enable();
         } else {
             if (this->alternate_phase == 0) {
@@ -246,34 +245,34 @@ void TObjEneBm3Fly::run_task() {
 
 void TObjEneBm3Fly::dispatch_action(u32 state, s32 msg) {
     switch (state) {
-    case 0:
+    case BM3_FLY_STATE_LAUNCH:
         update_launch_state(msg);
         return;
-    case 1:
+    case BM3_FLY_STATE_ORBIT:
         update_orbit_state(msg);
         return;
-    case 2:
+    case BM3_FLY_STATE_CHASE:
         update_chase_state(msg);
         return;
-    case 3:
+    case BM3_FLY_STATE_ATTACK:
         execute_action(msg);
         return;
-    case 4:
+    case BM3_FLY_STATE_CIRCLE_TARGET:
         state_circle_target(msg);
         return;
-    case 6:
+    case BM3_FLY_STATE_RECOIL:
         update_recoil_state(msg);
         return;
-    case 8:
+    case BM3_FLY_STATE_DEATH_FALL:
         state_death_fall(msg);
         return;
-    case 5:
+    case BM3_FLY_STATE_RETURN:
         update_return_state(msg);
         return;
-    case 7:
+    case BM3_FLY_STATE_BREAKUP:
         action(msg);
         return;
-    case 9:
+    case BM3_FLY_STATE_DESTROY:
         handle_message(msg);
     default:
         return;
@@ -285,18 +284,18 @@ void TObjEneBm3Fly::refresh_target() {}
 void TObjEneBm3Fly::run_death_reaction() {
     s16 state;
     state = this->mode;
-    if ((state != 8) && (state != 9) && (state != 7)) {
+    if ((state != BM3_FLY_STATE_DEATH_FALL) && (state != BM3_FLY_STATE_DESTROY) && (state != BM3_FLY_STATE_BREAKUP)) {
         if (this->was_hit_by_ranged()) {
-            this->transition_enemy_state(7);
+            this->transition_enemy_state(BM3_FLY_STATE_BREAKUP);
             return;
         }
-        this->transition_enemy_state(8);
+        this->transition_enemy_state(BM3_FLY_STATE_DEATH_FALL);
     }
 }
 
 void TObjEneBm3Fly::run_hit_reaction() {
-    if (this->mode != 6) {
-        this->transition_enemy_state(6);
+    if (this->mode != BM3_FLY_STATE_RECOIL) {
+        this->transition_enemy_state(BM3_FLY_STATE_RECOIL);
     }
 }
 
@@ -415,11 +414,11 @@ void TObjEneBm3Fly::choose_attack() {
     s32 i;
     nest = (TObjEneBm3FlyNest *)find_entity_by_id(this->owner_id);
     if (nest == NULL) {
-        this->transition_enemy_state(4);
+        this->transition_enemy_state(BM3_FLY_STATE_CIRCLE_TARGET);
         this->attacking = 0;
     }
     if (nest->has_free_attack_slot(this->target_id)) {
-        this->transition_enemy_state(3);
+        this->transition_enemy_state(BM3_FLY_STATE_ATTACK);
         return;
     }
     count = collect_enemy_target_candidates(players, 10000.0f);
@@ -427,11 +426,11 @@ void TObjEneBm3Fly::choose_attack() {
         id = players[i].id;
         if (id != this->target_id && nest->has_free_attack_slot(id)) {
             enemy_set_target_id(id);
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(BM3_FLY_STATE_ATTACK);
             return;
         }
     }
-    this->transition_enemy_state(4);
+    this->transition_enemy_state(BM3_FLY_STATE_CIRCLE_TARGET);
     this->attacking = 0;
 }
 
@@ -478,7 +477,7 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
         this->actorFlags |= 0x01000000;
         this->pick_hover_point();
         this->step = 0;
-        this->counter = 0;
+        this->counter = BM3_FLY_LAUNCH_STEP_DRIFT;
         p->x = __fmadds(30.0f, sin_table_lookup(this->hover_angle), this->nest_position.x);
         p->y = this->hover_height;
         p->z = __fmadds(30.0f, cos_table_lookup(this->hover_angle), this->nest_position.z);
@@ -486,8 +485,8 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
         this->enemy_clear_target();
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->counter == 2) {
-            this->transition_enemy_state(1);
+        if (this->counter == BM3_FLY_LAUNCH_STEP_DONE) {
+            this->transition_enemy_state(BM3_FLY_STATE_ORBIT);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -495,7 +494,7 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->counter) {
-        case 0:
+        case BM3_FLY_LAUNCH_STEP_DRIFT:
             this->position.x += this->launch_velocity.x;
             this->flightY += this->launch_velocity.y;
             this->position.z += this->launch_velocity.z;
@@ -504,12 +503,12 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
             this->launch_velocity.z *= 0.9f;
             this->step++;
             if (this->step > 40) {
-                this->counter = 1;
+                this->counter = BM3_FLY_LAUNCH_STEP_FLY_TO_HOVER_POINT;
                 this->step = 0;
                 this->moveSpeed = 0.0f;
             }
             break;
-        case 1:
+        case BM3_FLY_LAUNCH_STEP_FLY_TO_HOVER_POINT:
             VecCopy(&this->moveDir, p);
             this->moveDir.x -= this->position.x;
             this->moveDir.y -= this->flightY;
@@ -520,7 +519,7 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
             }
             if (this->waypoint_distance < 2.0f) {
                 VecCopy(&this->position, p);
-                this->counter = 2;
+                this->counter = BM3_FLY_LAUNCH_STEP_DONE;
             } else {
                 this->position.x = __fmadds(this->moveDir.x, this->moveSpeed, this->position.x);
                 this->flightY = __fmadds(this->moveDir.y, this->moveSpeed, this->flightY);
@@ -564,7 +563,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
-            this->transition_enemy_state(2);
+            this->transition_enemy_state(BM3_FLY_STATE_CHASE);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -639,7 +638,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->destination_distance > 450.0f || this->current_target == NULL) {
-            this->transition_enemy_state(5);
+            this->transition_enemy_state(BM3_FLY_STATE_RETURN);
         } else if (this->destination_distance < 100.0f) {
             this->choose_attack();
         }
@@ -727,24 +726,24 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
         this->status_flags |= BM3_FLY_SHADOW;
         this->actorFlags &= ~0x01000000;
         this->counter = 0;
-        this->step = 0;
+        this->step = BM3_FLY_ATTACK_STEP_APPROACH;
         this->attacking = 1;
         return;
     case ENEMY_STATE_DECIDE:
         if (this->destination_distance > 450.0f) {
-            this->transition_enemy_state(5);
+            this->transition_enemy_state(BM3_FLY_STATE_RETURN);
             return;
         }
         switch (this->step) {
-        case 0:
-        case 1:
+        case BM3_FLY_ATTACK_STEP_APPROACH:
+        case BM3_FLY_ATTACK_STEP_WIND_UP:
             if (this->current_target == NULL) {
-                this->transition_enemy_state(5);
+                this->transition_enemy_state(BM3_FLY_STATE_RETURN);
             }
-        case 2:
+        case BM3_FLY_ATTACK_STEP_STRIKE:
             return;
-        case 3:
-            this->transition_enemy_state(4);
+        case BM3_FLY_ATTACK_STEP_DONE:
+            this->transition_enemy_state(BM3_FLY_STATE_CIRCLE_TARGET);
             return;
         }
         break;
@@ -754,7 +753,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             this->enemy_clear_target();
         }
         switch (this->step) {
-        case 0:
+        case BM3_FLY_ATTACK_STEP_APPROACH:
             if (this->current_target != NULL) {
                 update_height_offset();
             }
@@ -766,19 +765,19 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             this->clamp_flight_height();
             if (can_attack_target()) {
                 this->requested_action = 0;
-                this->step = 1;
+                this->step = BM3_FLY_ATTACK_STEP_WIND_UP;
             }
             break;
-        case 1:
+        case BM3_FLY_ATTACK_STEP_WIND_UP:
             this->counter++;
             if ((s32)this->counter >= bm3_fly_lobby_params->attack_wind_up_frames) {
                 this->counter = 0;
-                this->step = 2;
+                this->step = BM3_FLY_ATTACK_STEP_STRIKE;
                 this->requested_action = 2;
             }
             this->update_collide_flag();
             break;
-        case 2:
+        case BM3_FLY_ATTACK_STEP_STRIKE:
             if (is_passing_frame(9.0f)) {
                 this->strike_count++;
                 target = this->current_target;
@@ -795,10 +794,10 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             if (this->test_motion_held()) {
                 if (this->strike_count >= 4) {
                     this->strike_count = 0;
-                    this->step = 3;
+                    this->step = BM3_FLY_ATTACK_STEP_DONE;
                 } else {
                     this->requested_action = 1;
-                    this->step = 0;
+                    this->step = BM3_FLY_ATTACK_STEP_APPROACH;
                 }
             }
             this->update_collide_flag();
@@ -823,11 +822,11 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
         this->status_flags &= ~BM3_FLY_HIDDEN;
         this->status_flags |= BM3_FLY_SHADOW;
         this->actorFlags |= 0x01000000;
-        if (this->mode == 4) {
-            this->step = 2;
+        if (this->mode == BM3_FLY_STATE_CIRCLE_TARGET) {
+            this->step = BM3_FLY_CIRCLE_TARGET_STEP_CIRCLE;
             this->swept_angle = 0;
         } else {
-            this->step = 0;
+            this->step = BM3_FLY_CIRCLE_TARGET_STEP_APPROACH;
             this->circle_angle = this->rotation.y + ANGLE_DEGREES(180);
             this->circle_speed = 0;
             this->swept_angle = 0;
@@ -836,7 +835,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL) {
-            this->transition_enemy_state(5);
+            this->transition_enemy_state(BM3_FLY_STATE_RETURN);
         } else if (this->swept_angle > ANGLE_DEGREES(180) || this->swept_angle < -ANGLE_DEGREES(180)) {
             choose_attack();
         }
@@ -847,7 +846,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
             break;
         }
         switch (this->step) {
-        case 0:
+        case BM3_FLY_CIRCLE_TARGET_STEP_APPROACH:
             circle_destination(this->circle_angle);
             this->update_velocity();
             vertical = 0.0f;
@@ -858,10 +857,10 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
                 } else {
                     this->circle_speed = (s32)((65536.0f * speed) / 439.82288f);
                 }
-                this->step = 1;
+                this->step = BM3_FLY_CIRCLE_TARGET_STEP_JOIN;
             }
             break;
-        case 1:
+        case BM3_FLY_CIRCLE_TARGET_STEP_JOIN:
             this->circle_angle += this->circle_speed / 2;
             this->swept_angle += this->circle_speed / 2;
             circle_destination(this->circle_angle);
@@ -869,10 +868,10 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
             speed = this->movementParameters->move_speed;
             vertical = 0.0f;
             if (this->destination_distance < speed) {
-                this->step = 2;
+                this->step = BM3_FLY_CIRCLE_TARGET_STEP_CIRCLE;
             }
             break;
-        case 2:
+        case BM3_FLY_CIRCLE_TARGET_STEP_CIRCLE:
             this->circle_angle += this->circle_speed;
             this->swept_angle += this->circle_speed;
             circle_destination(this->circle_angle);
@@ -917,9 +916,9 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
-            this->transition_enemy_state(2);
+            this->transition_enemy_state(BM3_FLY_STATE_CHASE);
         } else if (this->destination_distance < this->arrive_distance) {
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(BM3_FLY_STATE_ORBIT);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -959,7 +958,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
             if (this->is_confused()) {
                 this->acquire_target(200.0f);
             }
-            if (this->next_mode == 3) {
+            if (this->next_mode == BM3_FLY_STATE_ATTACK) {
                 choose_attack();
             } else {
                 this->transition_enemy_state(this->next_mode);
@@ -1010,7 +1009,7 @@ void TObjEneBm3Fly::action(s32 msg) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->step >= 2) {
-            this->transition_enemy_state(9);
+            this->transition_enemy_state(BM3_FLY_STATE_DESTROY);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1035,7 +1034,7 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
             nest->remove_child(this);
         }
         enemy_death_stub();
-        this->step = 0;
+        this->step = BM3_FLY_DEATH_FALL_STEP_FALL;
         this->counter = 0;
         this->vertical_speed = 0.0f;
         this->moveDir.x = (f32)this->velocity.x;
@@ -1046,25 +1045,25 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
         return;
     case ENEMY_STATE_DECIDE:
         if ((this->flightY - this->position.y) < (-20.0f)) {
-            this->transition_enemy_state(9);
+            this->transition_enemy_state(BM3_FLY_STATE_DESTROY);
         }
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (this->step) {
-        case 0:
-        case 1:
+        case BM3_FLY_DEATH_FALL_STEP_FALL:
+        case BM3_FLY_DEATH_FALL_STEP_BOUNCE:
             update_dd_flag(this->moveDir.x, this->moveDir.z, this->slide_speed);
             this->vertical_speed = (f32)(this->vertical_speed - 0.1f);
             this->flightY = (f32)(this->flightY + this->vertical_speed);
             if (this->flightY < 1.2f + this->position.y) {
                 this->flightY = 1.2f + this->position.y;
-                if ((this->step == 0) && !this->test_motion_held()) {
-                    this->step = 1;
+                if ((this->step == BM3_FLY_DEATH_FALL_STEP_FALL) && !this->test_motion_held()) {
+                    this->step = BM3_FLY_DEATH_FALL_STEP_BOUNCE;
                     this->vertical_speed = 0.5f;
                     this->slide_speed *= 0.98f;
                 } else {
-                    this->step = 2;
+                    this->step = BM3_FLY_DEATH_FALL_STEP_SINK;
                     this->slide_speed = 0.0f;
                     this->status_flags &= ~BM3_FLY_SHADOW;
                     spawn_dead_spot_kind2_scale2_5(&position, 10);
@@ -1073,7 +1072,7 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
             }
             this->clamp_flight_height();
             break;
-        case 2:
+        case BM3_FLY_DEATH_FALL_STEP_SINK:
             this->counter++;
             this->flightY = (f32)(this->flightY - 0.1f);
             break;
