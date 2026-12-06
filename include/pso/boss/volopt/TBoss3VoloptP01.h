@@ -27,8 +27,8 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
         MODE_ATTACK = 2,
         MODE_HIT = 4,
         MODE_BREAKUP = 5,
-        // run_state_machine: rises if lowered, glows (glow_effect) for effect_timer frames and sinks again;
-        // enter_state_machine requests it (VOLOPT_ACTION_HIRAISIN_START_ATTACK).
+        // update_glow: rises if lowered, glows (glow_effect) for effect_timer frames and sinks again;
+        // start_glow requests it (VOLOPT_ACTION_HIRAISIN_START_ATTACK).
         MODE_GLOW = 9,
     };
 
@@ -47,7 +47,7 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
         BEHAVIOR_FLAG_PRIMARY_ATTACKING = 0x80000, // a primary P01 in its attack: render pulses its colour
     };
 
-    // update_state (MODE_HIT): ver.1 plays the hit motion first; a P01 that was not attacking or glowing sinks.
+    // update_hit (MODE_HIT): ver.1 plays the hit motion first; a P01 that was not attacking or glowing sinks.
     enum hit_step_id {
         HIT_STEP_MOTION = 1,
         HIT_STEP_SINK = 2,
@@ -59,7 +59,7 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
         BREAKUP_STEP_BROKEN = 2,
     };
 
-    // run_state_machine (MODE_GLOW).
+    // update_glow (MODE_GLOW).
     enum glow_step_id {
         GLOW_STEP_RISE = 1,
         GLOW_STEP_START_GLOW = 2, // creates glow_effect
@@ -94,18 +94,18 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
     s32 fire_zonde_at_players();
     void set_primary(s32 primary);
     void push_nearby_players();
-    BOOL is_mode_0();
+    BOOL is_idle();
     int is_broken();
     void get_node_position(s32 node, Vec *out);
-    void enter_state_machine();
+    void start_glow();
     s32 update_sink();
     s32 update_rise();
     void start_rise();
     void update_attack();
-    void run_state_machine();
+    void update_glow();
     void update_idle();
     void update_breakup();
-    void update_state();
+    void update_hit();
     void run_demo_task();
     void dispatch_state();
     static void destroy();

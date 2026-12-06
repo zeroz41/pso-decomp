@@ -521,7 +521,7 @@ void TObjEneDubchik::update_chase() {
         break;
     case STATE_ENTER:
         behavior_flags |= 0x01800000;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         if ((s32)previous_action != MODE_WAIT) {
             if (!TObjEneDD::check_v2_mode()) {
                 if (collapsed != 0) {

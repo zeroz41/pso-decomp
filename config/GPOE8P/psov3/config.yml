@@ -4597,14 +4597,14 @@ force_active:
   - motion_contexts
   - camera_lamp_positions
   - node_scan_index__10TObjCamera
-  - can_action__15TBoss3VoloptP02Fv
-  - can_action_wait__15TBoss3VoloptP02Fv
+  - can_attack__15TBoss3VoloptP02Fv
+  - can_back_attack__15TBoss3VoloptP02Fv
   - can_attack_target__13TObjEneBm3FlyFv
   - can_drop__9TItemDropFv
   - can_perform_action__8TItemMagFl
-  - can_set_motion__15TBoss3VoloptP02Fv
+  - can_front_attack__15TBoss3VoloptP02Fv
   - can_start_win_timer__15TObjSoloPlayWinFv
-  - can_trigger__15TBoss3VoloptP02Fv
+  - can_pillar_heal__15TBoss3VoloptP02Fv
   - can_warp__11TObjMapWarpFUs
   - canadin_leader_fade_sequence_table
   - canadin_setup_param_block
@@ -5447,7 +5447,7 @@ force_active:
   - dispatch_state__16TObjCityDoorBaseFv
   - dispatch_action__14TObjEneBm5WolfFUll
   - dispatch_state__15TBoss3VoloptP01Fv
-  - dispatch_state__15TBoss3VoloptP02Fv
+  - update_move__15TBoss3VoloptP02Fv
   - dispatch_state__15TObjEneMe1GiGueFv
   - dispatch_state__15TObjEnemyCustomFv
   - dispatch_state__19TBoss3VoloptMonitorFv
@@ -6939,8 +6939,8 @@ force_active:
   - is_locked__18TWindowInputNumberFl
   - is_logo_exit_requested__FP12TAdSoniclogo
   - is_mag_full__FP8TItemMag
-  - is_mode_0__15TBoss3VoloptP02Fv
-  - is_mode_0__16TBoss3VoloptCoreFv
+  - is_idle__15TBoss3VoloptP02Fv
+  - is_frozen__16TBoss3VoloptCoreFv
   - is_mode_bit6__11TWindowChatFv
   - is_mode_entry_enabled__21TAdMultiSelGameModeGCFlUl
   - is_move_done__24TObjWaitEntryHairMoveSimFP10TObjPlayer
@@ -13856,8 +13856,8 @@ force_active:
   - run_phase_action__14TBoss6PlotFalzFv
   - run_single_view_frame__Fv
   - run_split_screen_frame__Fv
-  - run_state__15TBoss3VoloptP02Fv
-  - run_state_machine__15TBoss3VoloptP01Fv
+  - dispatch_state__15TBoss3VoloptP02Fv
+  - update_glow__15TBoss3VoloptP01Fv
   - run_task__10TAdADXlogoFv
   - run_task__10TAdTitleGCFv
   - run_task__10TBoss4ZakoFv
@@ -15841,7 +15841,7 @@ force_active:
   - update_collision_center__14TObjEneBm5WolfFv
   - update_collision_center__16TObjEneRe7BeruraFv
   - update_collision_center__18TObjEneRe4SorcererFv
-  - update_collision_state__14TObjVoloptCageFv
+  - update_hit__14TObjVoloptCageFv
   - handle_marker_menu__6TLobbyFv
   - update_combat_action__10TNpcPlayerFv
   - update_computer_machines__13TObjLobbyMainFv
@@ -16268,9 +16268,9 @@ force_active:
   - update_state__14TBoss6GravBallFv
   - update_state__14TOTrapChainSawFv
   - update_state__14TObjEneBm5WolfFv
-  - update_state__14TObjVoloptCageFv
-  - update_state__15TBoss3VoloptP01Fv
-  - update_state__15TBoss3VoloptP02Fv
+  - dispatch_state__14TObjVoloptCageFv
+  - update_hit__15TBoss3VoloptP01Fv
+  - update_hit__15TBoss3VoloptP02Fv
   - update_emerge__15TObjEneDelDepthFv
   - update_init_state__16TObjEneDellBiterFl
   - update_state__17TOTrapChainSawKeyFv

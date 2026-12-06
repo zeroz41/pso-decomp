@@ -204,7 +204,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
         if (parameters[1] < 1.0f) {
             parameters[1] = 50.0f;
         }
-        set_flags_30();
+        set_untargetable_invulnerable();
     }
     cameraShakeCooldown = 0;
     approachCount = 0;
@@ -449,7 +449,7 @@ void TObjEneMe1GiGue::update_idle_state() {
         requested_action = 1;
         state = IDLE_STEP_WANDER;
         state_timer = 150;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
     case IDLE_STEP_WANDER:
         advance_animation();
         move_around_center(&home_position, parameters[1]);
@@ -504,7 +504,7 @@ void TObjEneMe1GiGue::update_circling_state() {
     switch (state) {
     case STATE_ENTER:
         behavior_flags &= ~0x00040000;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         requested_action = 1;
         circlingAngle = 0;
         if (target != NULL) {
@@ -569,7 +569,7 @@ void TObjEneMe1GiGue::update_missile_state() {
 
     switch (state) {
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         state_timer = attackDuration;
         if (state_timer <= 40) {
             state_timer = 40;
@@ -648,7 +648,7 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         count = 0;
         if (!(actorFlags & 0x01000000)) {
             count = collect_shot_targets();
@@ -728,7 +728,7 @@ void TObjEneMe1GiGue::update_technique_state() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         count = 0;
         if (!(actorFlags & 0x01000000)) {
             count = collect_shot_targets();
@@ -777,7 +777,7 @@ void TObjEneMe1GiGue::update_technique_state() {
 void TObjEneMe1GiGue::update_create_barrier() {
     switch (state) {
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         behavior_flags &= ~0x40000;
         requested_action = 1;
         state = CREATE_BARRIER_STEP_CREATE;
@@ -812,7 +812,7 @@ void TObjEneMe1GiGue::update_rush_attack() {
         this->requested_action = this->state = 1;
         this->flightHeight = 0.0f;
         this->rushDelay = 60;
-        this->clear_flags_30();
+        this->clear_untargetable_invulnerable();
         break;
     case RUSH_ATTACK_STEP_WAIT:
         this->actorFlags &= ~0x1000000;
@@ -1098,7 +1098,7 @@ void TObjEneMe1GiGue::update_landing_state() {
         VecCopy(&moveDestination, &home_position);
         calc_velocity_toward_destination(this, position, moveDestination, moveSpeed);
         behavior_flags &= ~0x40000;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         flightHeight = entryHeight;
         requested_action = 7;
         state = STATE_RUN;

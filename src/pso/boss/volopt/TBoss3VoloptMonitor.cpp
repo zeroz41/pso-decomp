@@ -114,11 +114,11 @@ void TBoss3VoloptMonitor::set_model(s32 index) {
     model = volopt_monitor_resources->models[index].model;
 }
 
-void TObjEnemyCustom::clear_flags_30() {
+void TObjEnemyCustom::clear_untargetable_invulnerable() {
     actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
 }
 
-void TObjEnemyCustom::set_flags_30() {
+void TObjEnemyCustom::set_untargetable_invulnerable() {
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE;
 }
 
@@ -262,9 +262,9 @@ void TBoss3VoloptMonitor::run_task() {
         }
     }
     if (in_zone != 0) {
-        clear_flags_30();
+        clear_untargetable_invulnerable();
     } else {
-        set_flags_30();
+        set_untargetable_invulnerable();
     }
     clear_all_status_effects();
 }

@@ -9,7 +9,7 @@
 // player (CAPTURE), can be hit (HIT) and breaks apart (BREAKUP).
 class TObjVoloptCage : public TObjEnemyCustom {
 public:
-    // The modes, named after their handlers in update_state; run_hit_reaction requests MODE_HIT.
+    // The modes, named after their handlers in dispatch_state; run_hit_reaction requests MODE_HIT.
     enum mode_id {
         MODE_CAPTURE = 1,
         MODE_HIT = 4,
@@ -26,12 +26,12 @@ public:
     virtual void render();
 
     void update_breakup();
-    void update_collision_state();
+    void update_hit();
     void update_capture();
     void update_rise();
     void damage_caged_player();
 
-    void update_state();
+    void dispatch_state();
     static void destroy();
     static void init_break_model();
     static s32 get_int_param(s32 index);

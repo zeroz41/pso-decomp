@@ -64,9 +64,9 @@ public:
         BEHAVIOR_FLAG_PART_A_HIT = 0x800000,          // << part: the part's body took the hit being handled
     };
 
-    // The modes, named after their handlers in run_state; run_hit_reaction requests MODE_HIT. MOVE and MISS are
-    // the base's numbers (TObjEnemyCustom::MODE_MOVE / _MISS): here MOVE goes straight back to IDLE and MISS does nothing.
-    // run_state's cases 6 and 8 are empty too (the base has no name for them).
+    // The modes, named after their handlers in dispatch_state; run_hit_reaction requests MODE_HIT. MOVE and MISS
+    // are the base's numbers (TObjEnemyCustom::MODE_MOVE / _MISS): here MOVE goes straight back to IDLE and MISS
+    // does nothing. dispatch_state's cases 6 and 8 are empty too (the base has no name for them).
     enum mode_id {
         MODE_IDLE = 0,
         MODE_MOVE = 1,
@@ -187,18 +187,18 @@ public:
     void update_front_attack();
     void update_attack();
     void update_idle();
-    void update_state();
+    void update_hit();
+    void update_move();
+    void start_back_attack(u16 target_id);
+    void start_front_attack(u16 target_id);
+    void start_pillar_heal();
+    void start_attack(u16 target_id);
+    BOOL is_idle();
+    BOOL can_front_attack();
+    BOOL can_pillar_heal();
+    BOOL can_attack();
+    BOOL can_back_attack();
     void dispatch_state();
-    void set_action_wait(u16 target_id);
-    void set_motion(u16 target_id);
-    void check_and_trigger();
-    void set_action(u16 target_id);
-    BOOL is_mode_0();
-    BOOL can_set_motion();
-    BOOL can_trigger();
-    BOOL can_action();
-    BOOL can_action_wait();
-    void run_state();
     static void free_resources();
     static void load_resources();
     static TObjEnemy *create(EnemyPlacement *set_data);

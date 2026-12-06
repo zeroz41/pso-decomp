@@ -348,13 +348,13 @@ void TBoss3VoloptP02::run_task() {
                 if (previous != STATE_LEAVE) {
                     saved_state = previous;
                     state = STATE_LEAVE;
-                    run_state();
+                    dispatch_state();
                 }
                 previous_action = mode;
                 mode = next_action;
                 state = STATE_ENTER;
             }
-            run_state();
+            dispatch_state();
             update_prev_position();
             copy_position();
             submit_cursor_candidate(this, -1);
@@ -365,19 +365,19 @@ void TBoss3VoloptP02::run_task() {
     }
 }
 
-void TBoss3VoloptP02::run_state() {
+void TBoss3VoloptP02::dispatch_state() {
     switch (mode) {
     case MODE_IDLE:
         update_idle();
         return;
     case MODE_MOVE:
-        dispatch_state();
+        update_move();
         return;
     case MODE_ATTACK:
         update_attack();
         return;
     case MODE_HIT:
-        update_state();
+        update_hit();
         return;
     case MODE_DEATH:
         update_death_sequence();
@@ -430,7 +430,7 @@ void TBoss3VoloptP02::render() {
     }
 }
 
-void TBoss3VoloptP02::set_action(u16 target_id) {
+void TBoss3VoloptP02::start_attack(u16 target_id) {
     if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN) &&
         (mode != MODE_ATTACK)) {
         check_and_notify();
@@ -440,7 +440,7 @@ void TBoss3VoloptP02::set_action(u16 target_id) {
     }
 }
 
-void TBoss3VoloptP02::check_and_trigger() {
+void TBoss3VoloptP02::start_pillar_heal() {
     if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_C_BROKEN)) {
         check_and_notify();
         behavior_flags &= ~1;
@@ -448,7 +448,7 @@ void TBoss3VoloptP02::check_and_trigger() {
     }
 }
 
-void TBoss3VoloptP02::set_motion(u16 target_id) {
+void TBoss3VoloptP02::start_front_attack(u16 target_id) {
     if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN) &&
         (mode != MODE_FRONT_ATTACK)) {
         targetId = target_id;
@@ -457,7 +457,7 @@ void TBoss3VoloptP02::set_motion(u16 target_id) {
     }
 }
 
-void TBoss3VoloptP02::set_action_wait(u16 target_id) {
+void TBoss3VoloptP02::start_back_attack(u16 target_id) {
     if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN) &&
         (mode != MODE_BACK_ATTACK)) {
         check_and_notify();
@@ -469,7 +469,7 @@ void TBoss3VoloptP02::set_action_wait(u16 target_id) {
     }
 }
 
-void TBoss3VoloptP02::dispatch_state() {
+void TBoss3VoloptP02::update_move() {
     switch (state) {
     case STATE_ENTER:
         run_idle_action();
@@ -479,7 +479,7 @@ void TBoss3VoloptP02::dispatch_state() {
     }
 }
 
-void TBoss3VoloptP02::update_state() {
+void TBoss3VoloptP02::update_hit() {
     s32 remaining;
     s32 next;
     switch (state) {
@@ -1100,7 +1100,7 @@ void TBoss3VoloptP02::update_death_sequence() {
             if (TBoss3Volopt::is_death_active()) {
                 send_entity_set_flags();
             }
-            TBoss3Volopt::update_phase();
+            TBoss3Volopt::handle_defeat();
             TBoss3Volopt::stop_rumble();
             state = DEATH_STEP_DESTROY;
             timer = 16;

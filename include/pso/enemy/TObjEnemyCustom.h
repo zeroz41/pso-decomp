@@ -52,9 +52,8 @@ struct TObjEnemyCustom : public TObjEnemy {
     // Enters MODE_APPEAR (the subclass's appear / fade-in) with the action lock set.
     void start_appear();
     void release_destroyed_target();
-    // Clears the actorFlags bits set_flags_30 sets (ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE).
-    void clear_flags_30();
-    void set_flags_30();
+    void clear_untargetable_invulnerable();
+    void set_untargetable_invulnerable();
     virtual void apply_enemy_state(EnemyStateRecord *);
     virtual void get_anim_node_position(s32 node, Vec *out);
     virtual void run_death_reaction();

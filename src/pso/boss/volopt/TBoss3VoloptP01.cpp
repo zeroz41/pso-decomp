@@ -238,10 +238,10 @@ void TBoss3VoloptP01::dispatch_state() {
         update_attack();
         return;
     case MODE_HIT:
-        update_state();
+        update_hit();
         return;
     case MODE_GLOW:
-        run_state_machine();
+        update_glow();
         return;
     case MODE_BREAKUP:
         update_breakup();
@@ -288,7 +288,7 @@ void TBoss3VoloptP01::render() {
     }
 }
 
-void TBoss3VoloptP01::update_state() {
+void TBoss3VoloptP01::update_hit() {
     u32 flags;
 
     switch (state) {
@@ -309,7 +309,7 @@ void TBoss3VoloptP01::update_state() {
                 state = last_state;
             } else if (flags & BEHAVIOR_FLAG_RESUME_GLOW) {
                 behavior_flags = flags & ~1;
-                enter_state_machine();
+                start_glow();
             } else {
                 play_sound_effect(0x4003A810, &position, 10, 0);
                 state = HIT_STEP_SINK;
@@ -326,7 +326,7 @@ void TBoss3VoloptP01::update_state() {
                     run_attack_action();
                 } else if (flags & BEHAVIOR_FLAG_RESUME_GLOW) {
                     behavior_flags = flags & ~1;
-                    enter_state_machine();
+                    start_glow();
                 } else {
                     play_sound_effect(0x4003A810, &position, 10, 0);
                     state = HIT_STEP_SINK;
@@ -351,7 +351,7 @@ void TBoss3VoloptP01::update_state() {
 void TBoss3VoloptP01::update_breakup() {
     switch (state) {
     case STATE_ENTER:
-        set_flags_30();
+        set_untargetable_invulnerable();
         actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE | ACTOR_FLAG_OBJECT;
         actorFlags &= ~ACTOR_FLAG_ENEMY;
         bodies->flags |= COLLISION_BODY_NO_RESPONSE_ATTACK;
@@ -405,8 +405,8 @@ void TBoss3VoloptP01::update_idle() {
     }
 }
 
-void TBoss3VoloptP01::run_state_machine() {
-    clear_flags_30();
+void TBoss3VoloptP01::update_glow() {
+    clear_untargetable_invulnerable();
     switch (state) {
     case STATE_ENTER:
         this->requested_action = 0;
@@ -427,7 +427,7 @@ void TBoss3VoloptP01::run_state_machine() {
         behavior_flags &= ~BEHAVIOR_FLAG_PRIMARY_ATTACKING;
         break;
     case GLOW_STEP_RISE:
-        set_flags_30();
+        set_untargetable_invulnerable();
         if (update_rise() == 1) {
             state = GLOW_STEP_START_GLOW;
         }
@@ -453,7 +453,7 @@ void TBoss3VoloptP01::run_state_machine() {
         }
         break;
     case GLOW_STEP_SINK:
-        set_flags_30();
+        set_untargetable_invulnerable();
         if (update_sink() == 1) {
             shutter->close();
             run_idle_action();
@@ -471,7 +471,7 @@ void TBoss3VoloptP01::run_state_machine() {
 }
 
 void TBoss3VoloptP01::update_attack() {
-    clear_flags_30();
+    clear_untargetable_invulnerable();
     switch (state) {
     case STATE_ENTER:
         charge_effect = NULL;
@@ -516,14 +516,14 @@ void TBoss3VoloptP01::update_attack() {
         advance_animation();
         break;
     case ATTACK_STEP_WAIT_SHUTTER:
-        set_flags_30();
+        set_untargetable_invulnerable();
         if (--timer <= 0) {
             play_sound_effect(0x4003A306, &position, 10, 0);
             state = ATTACK_STEP_RISE;
         }
         break;
     case ATTACK_STEP_RISE:
-        set_flags_30();
+        set_untargetable_invulnerable();
         if (update_rise() == 1) {
             resume_state = ATTACK_STEP_RISE_MOTION;
             state = ATTACK_STEP_RISE_MOTION;
@@ -597,11 +597,11 @@ void TBoss3VoloptP01::update_attack() {
         }
         break;
     case ATTACK_STEP_START_SINK:
-        set_flags_30();
+        set_untargetable_invulnerable();
         play_sound_effect(0x4003A810, &position, 10, 0);
         state = ATTACK_STEP_SINK;
     case ATTACK_STEP_SINK:
-        set_flags_30();
+        set_untargetable_invulnerable();
         if (update_sink() == 1) {
             shutter->close();
             run_idle_action();
@@ -668,7 +668,7 @@ s32 TBoss3VoloptP01::update_sink() {
     return 0;
 }
 
-void TBoss3VoloptP01::enter_state_machine() {
+void TBoss3VoloptP01::start_glow() {
     if (!test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
         this->update_if_active(MODE_GLOW);
     }
@@ -686,7 +686,7 @@ void TBoss3VoloptP01::get_node_position(s32 node, Vec *out) {
     pop_matrix();
 }
 
-BOOL TBoss3VoloptP01::is_mode_0() {
+BOOL TBoss3VoloptP01::is_idle() {
     return mode == MODE_IDLE;
 }
 

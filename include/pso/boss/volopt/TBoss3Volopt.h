@@ -154,7 +154,7 @@ struct TBoss3Volopt : public TObjEnemyCustom {
     static u16 find_strongest_player();
     static u16 find_random_player();
     static s32 collect_candidate_players();
-    static void update_phase();
+    static void handle_defeat();
     static void stop_rumble();
     static void start_rumble();
     static BOOL is_death_active();

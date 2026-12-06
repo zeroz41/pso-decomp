@@ -351,7 +351,7 @@ void TObjEneBalClawBody::update_chase() {
     switch (this->state) {
     case STATE_ENTER:
         this->actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
-        this->clear_flags_30();
+        this->clear_untargetable_invulnerable();
         v = 6;
         if (this->behavior_flags & 0x01000000) {
             v = 1;

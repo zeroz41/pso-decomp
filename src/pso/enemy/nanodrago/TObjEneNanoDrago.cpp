@@ -204,7 +204,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
         if (parameters[1] < 1.0f) {
             parameters[1] = 50.0f;
         }
-        set_flags_30();
+        set_untargetable_invulnerable();
     }
     cameraShakeCooldown = 0;
     alternateBeam = 0;
@@ -429,7 +429,7 @@ void TObjEneNanoDrago::update_idle_state() {
         requested_action = 1;
         (state) = IDLE_STEP_WANDER;
         state_timer = 150;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
     case IDLE_STEP_WANDER:
         advance_animation();
         wander_around(&home_position, parameters[1]);
@@ -477,7 +477,7 @@ void TObjEneNanoDrago::update_circling_state() {
         break;
     case STATE_ENTER:
         (behavior_flags) &= ~0x00040000;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         requested_action = 1;
         circlingAngle = 0;
         if (target != NULL) {
@@ -552,7 +552,7 @@ void TObjEneNanoDrago::update_single_beam_state() {
     case STATE_LEAVE:
         break;
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         state_timer = 90;
         if (!(actorFlags & 0x01000000)) {
             requested_action = 2;
@@ -618,7 +618,7 @@ void TObjEneNanoDrago::update_multi_beam_state() {
     s32 i;
     switch (state) {
     case STATE_ENTER:
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         r = 0;
         if (!(actorFlags & 0x01000000)) {
             r = collect_beam_targets();
@@ -700,7 +700,7 @@ void TObjEneNanoDrago::update_flight_state() {
                 VecCopy((Vec *)(&moveDestination), (const Vec *)(&home_position));
                 calc_velocity_toward_destination(this, position, moveDestination, speed);
                 behavior_flags &= ~0x40000;
-                clear_flags_30();
+                clear_untargetable_invulnerable();
                 flightHeight = 50.0f;
             } else {
                 find_target_in_range(movementParameters->search_range);

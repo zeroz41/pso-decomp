@@ -308,7 +308,7 @@ void TObjEneBalClawClaw::update_chase() {
         find_target_in_range(250.0f);
         if (targetId != NO_ENTITY_ID) {
             actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
-            clear_flags_30();
+            clear_untargetable_invulnerable();
             state = requested_action = 1;
         } else {
             reset_active_state();

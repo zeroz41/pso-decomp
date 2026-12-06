@@ -123,18 +123,18 @@ void TObjVoloptCage::run_task() {
     if (mode != next_action) {
         if ((s32)state != STATE_LEAVE) {
             state = STATE_LEAVE;
-            update_state();
+            dispatch_state();
         }
         mode = next_action;
         state = STATE_ENTER;
     }
-    update_state();
+    dispatch_state();
     update_prev_position();
     copy_position();
     submit_cursor_candidate(this, -1);
 }
 
-void TObjVoloptCage::update_state() {
+void TObjVoloptCage::dispatch_state() {
     switch (mode) {
     case MODE_RISE:
         update_rise();
@@ -143,7 +143,7 @@ void TObjVoloptCage::update_state() {
         update_capture();
         return;
     case MODE_HIT:
-        update_collision_state();
+        update_hit();
         return;
     case MODE_BREAKUP:
         update_breakup();
@@ -221,7 +221,7 @@ void TObjVoloptCage::update_capture() {
     }
 }
 
-void TObjVoloptCage::update_collision_state() {
+void TObjVoloptCage::update_hit() {
     switch (state) {
     case STATE_LEAVE:
         break;

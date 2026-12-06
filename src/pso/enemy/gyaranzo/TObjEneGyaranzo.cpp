@@ -436,7 +436,7 @@ void TObjEneGyaranzo::update_chase_target() {
         bodies->flags &=
             ~(COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT);
         actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
-        clear_flags_30();
+        clear_untargetable_invulnerable();
         chase_distance = 0.0f;
         mine_drop_distance = 0.0f;
         requested_action = 1;
