@@ -234,10 +234,10 @@ void TObjEneShark::render() {
         draw_chunk_object(model);
     } else {
         switch (this->mode) {
-        case 0:
-        case 1:
-        case 8:
-        case 9: {
+        case MODE_APPEAR:
+        case MODE_IDLE:
+        case MODE_DEAD:
+        case MODE_RETIRE_CORPSE: {
             s16 *p = model->child->sibling->chunk_model->polygon_list;
             s16 t = p[3];
             model->child->sibling->chunk_model->polygon_list[3] = (u8)(p[3]);
@@ -302,10 +302,10 @@ void TObjEneShark::render() {
             model->child->sibling->sibling->chunk_model->polygon_list[3] = v27;
         }
         switch (this->mode) {
-        case 0:
-        case 1:
-        case 8:
-        case 9:
+        case MODE_APPEAR:
+        case MODE_IDLE:
+        case MODE_DEAD:
+        case MODE_RETIRE_CORPSE:
             model->child->sibling->chunk_model->polygon_list[3] = v28;
             break;
         }
@@ -314,10 +314,10 @@ void TObjEneShark::render() {
     model_render_flags &= ~1;
     restore_scene_lighting();
     switch (this->mode) {
-    case 0:
-    case 1:
-    case 8:
-    case 9:
+    case MODE_APPEAR:
+    case MODE_IDLE:
+    case MODE_DEAD:
+    case MODE_RETIRE_CORPSE:
         return;
     default: {
         Vec v;

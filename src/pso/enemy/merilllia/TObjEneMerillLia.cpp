@@ -298,34 +298,34 @@ void TObjEneMerillLia::run_task() {
         return;
     }
     switch (mode) {
-    case 0:
+    case MODE_APPEAR:
         beast_update_appear();
         break;
-    case 1:
+    case MODE_IDLE:
         beast_idle_update();
         break;
-    case 2:
+    case MODE_TURN_TOWARD_TARGET:
         update_turn_toward_target();
         break;
-    case 3:
+    case MODE_APPROACH:
         beast_update_approach();
         break;
-    case 4:
+    case MODE_GROUP_CHASE:
         beast_update_group_chase();
         break;
-    case 5:
+    case MODE_ATTACK:
         beast_update_attack();
         break;
-    case 6:
+    case MODE_EMPTY_UNUSED:
         vfunc_89();
         break;
-    case 7:
+    case MODE_HURT:
         beast_update_hurt();
         break;
-    case 8:
+    case MODE_DEAD:
         beast_update_dead();
         break;
-    case 9:
+    case MODE_RETIRE_CORPSE:
         beast_retire_corpse();
         break;
     case 10:
@@ -512,7 +512,7 @@ void TObjEneMerillLia::beast_update_appear() {
         break;
     case 2:
         targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
-        mode = 1;
+        mode = MODE_IDLE;
         break;
     }
     advance_animation();
@@ -591,7 +591,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
             TObjPlayer *p = get_player_by_client_id(targetId);
             if (p != NULL && p->get_floor() == get_current_floor() &&
                 xz_distance_squared(&p->position, &position) < 10000.0f) {
-                mode = 1;
+                mode = MODE_IDLE;
                 phase = 0;
                 requested_action = 10;
                 clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
@@ -810,7 +810,7 @@ void TObjEneMerillLia::update_kafun_attack() {
             if (random_ratio() <= retreat_chance) {
                 start_retreat();
             } else {
-                mode = 1;
+                mode = MODE_IDLE;
                 phase = 0;
                 set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
                 set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
@@ -936,9 +936,9 @@ void TObjEneMerillLia::run_idle_action() {
         break;
     default:
         if (appearing != 0) {
-            mode = 0;
+            mode = MODE_APPEAR;
         } else {
-            mode = 1;
+            mode = MODE_IDLE;
         }
         phase = 0;
         set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
@@ -957,21 +957,21 @@ void TObjEneMerillLia::run_attack_action() {
     case 12:
     case 13:
         break;
-    case 1:
+    case MODE_IDLE:
         phase = 0;
         if (children == NULL) {
-            mode = 3;
+            mode = MODE_APPROACH;
             requested_action = 7;
         } else {
-            mode = 2;
+            mode = MODE_TURN_TOWARD_TARGET;
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     default:
-        mode = 5;
-        phase = 1;
+        mode = MODE_ATTACK;
+        phase = ATTACK_PHASE_STRIKE;
         if (0.5f < random_ratio()) {
             requested_action = 3;
         } else {
@@ -986,7 +986,7 @@ void TObjEneMerillLia::run_attack_action() {
 
 void TObjEneMerillLia::run_move_action() {
     if (test_actor_flags(0x1000)) {
-        mode = 4;
+        mode = MODE_GROUP_CHASE;
     }
     switch (mode) {
     case 0:
@@ -997,19 +997,19 @@ void TObjEneMerillLia::run_move_action() {
     case 12:
     case 13:
         break;
-    case 1:
+    case MODE_IDLE:
         phase = 0;
         if (children == NULL) {
-            mode = 3;
+            mode = MODE_APPROACH;
             requested_action = 7;
         } else {
-            mode = 2;
+            mode = MODE_TURN_TOWARD_TARGET;
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
-    case 4:
+    case MODE_GROUP_CHASE:
         requested_action = 5;
         break;
     default:

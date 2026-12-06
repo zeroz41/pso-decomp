@@ -148,22 +148,12 @@ EnemyMoveParams dolmolm_movement_params[2] = {
     { 225.0f, 0.75f, 0x400, { 0, 0x1E0000, 1, 0 } },
     { 300.0f, 1.0f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
+// clang-format off
 CollisionBody dolmolm_collision_bodies[2] = {
-    { { 0.0f, 12.5f, 0.0f },
-      8.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 12.5f, 0.0f },
-      8.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 void TObjEneDolmOlm::load_params_from_table(s32 i) {
     model = dolm_olm_resource_bundle->models[i].model;
@@ -323,36 +313,36 @@ void TObjEneDolmOlm::run_task() {
         return;
     }
     switch (mode) {
-    case 0:
+    case MODE_APPEAR:
         beast_update_appear();
         break;
-    case 1:
+    case MODE_IDLE:
         beast_idle_update();
         break;
-    case 2:
+    case MODE_TURN_TOWARD_TARGET:
         update_turn_toward_target();
         break;
-    case 3:
+    case MODE_APPROACH:
         beast_update_approach();
         init_body_sub();
         break;
-    case 4:
+    case MODE_GROUP_CHASE:
         beast_update_group_chase();
         init_body_sub();
         break;
-    case 5:
+    case MODE_ATTACK:
         beast_update_attack();
         break;
-    case 6:
+    case MODE_EMPTY_UNUSED:
         vfunc_89();
         break;
-    case 7:
+    case MODE_HURT:
         beast_update_hurt();
         break;
-    case 8:
+    case MODE_DEAD:
         beast_update_dead();
         break;
-    case 9:
+    case MODE_RETIRE_CORPSE:
         beast_retire_corpse();
         break;
     case 10:
@@ -395,10 +385,10 @@ void TObjEneDolmOlm::render() {
             draw_chunk_object(model);
         } else {
             switch (mode) {
-            case 0:
-            case 1:
-            case 8:
-            case 9: {
+            case MODE_APPEAR:
+            case MODE_IDLE:
+            case MODE_DEAD:
+            case MODE_RETIRE_CORPSE: {
                 s16 t;
                 s16 *chunk = model->child->sibling->chunk_model->polygon_list;
                 t = chunk[3];
@@ -434,10 +424,10 @@ void TObjEneDolmOlm::render() {
             set_chunk_model_node_callback(NULL);
             end_effect_render();
             switch (mode) {
-            case 0:
-            case 1:
-            case 8:
-            case 9:
+            case MODE_APPEAR:
+            case MODE_IDLE:
+            case MODE_DEAD:
+            case MODE_RETIRE_CORPSE:
                 model->child->sibling->chunk_model->polygon_list[3] = saved;
                 break;
             }
@@ -446,10 +436,10 @@ void TObjEneDolmOlm::render() {
         model_render_flags &= ~1;
         restore_scene_lighting();
         switch (mode) {
-        case 0:
-        case 1:
-        case 8:
-        case 9:
+        case MODE_APPEAR:
+        case MODE_IDLE:
+        case MODE_DEAD:
+        case MODE_RETIRE_CORPSE:
             break;
         default:
             if (!(floor_flags & 0x4000)) {
@@ -530,8 +520,8 @@ void TObjEneDolmOlm::select_post_attack_mode() {
 #pragma push
 #pragma opt_common_subs off
 
-// Mode 10: backs away from the target (heading turned 180 degrees) at four times its speed until it has gone 50 units or
-// is out of the target's reach, then goes back to mode 3.
+// DOLM_OLM_MODE_RETREAT: backs away from the target (heading turned 180 degrees) at four times its speed until it has
+// gone 50 units or is out of the target's reach, then goes back to TObjEneBeastBase::MODE_APPROACH.
 void TObjEneDolmOlm::update_retreat() {
     Vec v;
     f32 f;
@@ -607,8 +597,8 @@ void TObjEneDolmOlm::update_retreat() {
 #pragma push
 #pragma opt_common_subs off
 
-// Mode 11: turns to the player, plays action 12 (the odori motion) and hits a player in front of it and in range
-// with TObjPlayer::play_effect(kind 2).
+// DOLM_OLM_MODE_SPECIAL_ATTACK: turns to the player, plays action 12 (the odori motion) and hits a player in front of
+// it and in range with TObjPlayer::play_effect(kind 2).
 void TObjEneDolmOlm::update_special_attack() {
     if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *tgt = get_player_by_client_id(targetId);
@@ -636,15 +626,15 @@ void TObjEneDolmOlm::update_special_attack() {
             TObjPlayer *p = (TObjPlayer *)target;
             if (p->check_player_flag1()) {
                 if (fabs_float(p->position.y - position.y) < 20.0f) {
-                    mode = 5;
-                    phase = 1;
+                    mode = MODE_ATTACK;
+                    phase = ATTACK_PHASE_STRIKE;
                     if (0.5f < random_ratio()) {
                         requested_action = 3;
                     } else {
                         requested_action = 4;
                     }
                 } else {
-                    mode = 3;
+                    mode = MODE_APPROACH;
                     phase = 1;
                     requested_action = 2;
                     actorFlags &= ~0x200000;
@@ -705,7 +695,7 @@ void TObjEneDolmOlm::update_special_attack() {
     case 2:
         apply_actor_gravity(this, NULL, 0.0f);
         actorFlags &= ~0x200000;
-        mode = 3;
+        mode = MODE_APPROACH;
         phase = 1;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
@@ -720,7 +710,7 @@ void TObjEneDolmOlm::update_special_attack() {
 
 void TObjEneDolmOlm::run_idle_action() {
     switch (this->mode) {
-    case 1:
+    case MODE_IDLE:
         if ((s32)this->appearing != 0) {
             this->mode = 0;
             this->phase = 0;
@@ -728,7 +718,7 @@ void TObjEneDolmOlm::run_idle_action() {
         break;
     case 10:
         break;
-    case 0:
+    case MODE_APPEAR:
         switch ((s16)this->phase) {
         case 2:
             if ((s32)this->appearing != 0) {
@@ -739,9 +729,9 @@ void TObjEneDolmOlm::run_idle_action() {
         break;
     default:
         if ((s32)this->appearing != 0) {
-            this->mode = 0;
+            this->mode = MODE_APPEAR;
         } else {
-            this->mode = 1;
+            this->mode = MODE_IDLE;
         }
         this->phase = 0;
         request_stand_action();
@@ -753,26 +743,26 @@ void TObjEneDolmOlm::run_idle_action() {
 
 void TObjEneDolmOlm::run_move_action() {
     if (test_actor_flags(0x1000U)) {
-        mode = 4;
+        mode = MODE_GROUP_CHASE;
     }
     switch (mode) {
-    case 1:
+    case MODE_IDLE:
         phase = 0;
         if (children == NULL) {
-            mode = 3;
+            mode = MODE_APPROACH;
             requested_action = 7;
         } else {
-            mode = 2;
+            mode = MODE_TURN_TOWARD_TARGET;
             requested_action = 10;
         }
         clear_actor_flags((u32)(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
         clear_player_status_flag(0, (u32)(COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
         return;
-    case 4:
+    case MODE_GROUP_CHASE:
         requested_action = 5;
         return;
     default:
-        mode = 3;
+        mode = MODE_APPROACH;
         phase = 1;
         requested_action = 2;
         clear_actor_flags((u32)(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
@@ -798,13 +788,13 @@ void TObjEneDolmOlm::run_attack_action() {
     case 10:
     case 11:
         break;
-    case 1:
+    case MODE_IDLE:
         phase = 0;
         if (children == NULL) {
-            mode = 3;
+            mode = MODE_APPROACH;
             requested_action = 7;
         } else {
-            mode = 2;
+            mode = MODE_TURN_TOWARD_TARGET;
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
@@ -842,8 +832,8 @@ void TObjEneDolmOlm::run_attack_action() {
             return;
         }
         if (height_diff < 20.0f) {
-            mode = 5;
-            phase = 1;
+            mode = MODE_ATTACK;
+            phase = ATTACK_PHASE_STRIKE;
             if (0.5f < random_ratio()) {
                 requested_action = 3;
             } else {
