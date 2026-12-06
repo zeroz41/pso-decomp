@@ -523,7 +523,7 @@ void TObjBoss1MokoHill_SoloM::run_task() {
         }
         for (p = dragon_trail_raised_vertices, i = 0; i < dragon_trail_raised_count; p++, i++) {
             switch (p->state) {
-            case 0:
+            case TrailRaisedVertex::STATE_SINKING:
                 if (p->ofs < -8.0f) {
                     p->ofs = -8.0f;
                     p->state = (s32)(70.0f * ((1.0f / 32768.0f) * (f32)rand())) + 2;
@@ -531,10 +531,10 @@ void TObjBoss1MokoHill_SoloM::run_task() {
                     p->ofs = p->ofs - 0.2f;
                 }
                 break;
-            case 1:
+            case TrailRaisedVertex::STATE_RISING:
                 if (p->ofs > 0.0f) {
                     p->ofs = 0.0f;
-                    p->state = 0;
+                    p->state = TrailRaisedVertex::STATE_SINKING;
                 } else {
                     p->ofs += 2.0f;
                 }
@@ -590,7 +590,7 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     peak_height = FUSED_NEG_ADD_MUL(2.0f, 8.0f, (1.0f / 32768.0f) * (f32)rand());
     pad_3C = (s32)random_range(20.0f, 40.0f);
     timer = 0;
-    state = 0;
+    state = STATE_RISING;
     if (TObjEneDD::check_v2_mode()) {
         v2_mode = 1;
     } else {
@@ -609,21 +609,21 @@ Vec *TObjBoss1MokoHill_Solo::get_source_position() {
 
 void TObjBoss1MokoHill_Solo::run_task() {
     switch (state) {
-    case 0:
+    case STATE_RISING:
         height += 4.0f;
         if (height >= peak_height) {
             height = peak_height;
-            state = 1;
+            state = STATE_HOLDING;
         }
         VecCopy(&position, get_source_position());
         break;
-    case 1:
+    case STATE_HOLDING:
         timer++;
         if (timer > hold_time) {
-            state = 2;
+            state = STATE_SINKING;
         }
         break;
-    case 2:
+    case STATE_SINKING:
         height -= 0.5f;
         if (height < -32.0f) {
             queue_destruction();
