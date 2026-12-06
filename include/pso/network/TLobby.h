@@ -120,12 +120,12 @@ struct TLobby : public TObject {
     static void copy_player_records(TPlyChallenge *records, s32 count);
     static s32 get_option_state();
     static void install_game_join_handlers();
-    static void close_result_windows();
-    static s32 get_game_mode();
+    static void build_location_text();
+    static s32 get_registered_player_count();
     static void send_status_packet();
     // Empty free half of set_ending_callback in the scene load/free tables
     static int get_lobby_flag();
-    static void clear_counters();
+    static void clear_game_join_handlers();
     static void disconnect_protocol();
     static char *init_serial_access();
 
@@ -188,8 +188,8 @@ struct TLobby : public TObject {
     static s32 handle_msg_type1(s32 floor);
     static void init_id_tables();
     static s32 is_scene_ready();
-    static s32 update_key_machine();
-    static void clear_flag400();
+    static s32 run_current_floor_initialize_callbacks();
+    static void cancel_trade_list_send();
     static void send_modify_trade_proposal(s8 what, s32 item_id, s32 amount);
     static void send_trade_proposal_result(s8 what, s8 result);
     static s32 init_floor_enemy_count(s32 floor, EnemySetRecord *source, s32 size);
@@ -219,19 +219,19 @@ struct TLobby : public TObject {
     static void bswap_player_data(PlayerSyncRecord *record);
     static void close_all_windows();
     static void close_and_send_text_list();
-    static void close_and_set_state_12();
-    static void close_and_set_state_13(int msg);
-    static void close_com_card_window();
-    static void close_menu_windows();
+    static void enter_action_sent();
+    static void show_lobby_message(int msg);
+    static void close_current_dialog();
+    static void request_block_list();
     static SymbolChatPayload *copy_symbol_chat_entry(SymbolChatPayload *dst, SymbolChatPayload *src);
-    static void create_warp_menu();
+    static void open_team_menu();
     static void destroy_all_objects();
     static void destroy_child_recursive(TObject *task, TObject *object);
     static void destroy_lobby_ui();
     static void disable_window_flags(const char *mesg);
-    static const char *get_seq_phase(int);
-    static void handle_com_card();
-    static void handle_comcard_window();
+    static const char *get_online_message(int);
+    static void handle_transport_menu();
+    static void handle_password_keyboard();
     static void handle_create_game_window();
     static void handle_game_join(TPlyJoinGame &join_data);
     static void handle_game_list_select();
@@ -241,34 +241,34 @@ struct TLobby : public TObject {
     static void handle_register_name_result(int);
     static void handle_register_result(int);
     static void handle_short_list_input();
-    static void handle_state(int);
+    static void handle_checksum_reply(int);
     static void handle_team_select();
-    static void handle_verify_result(unsigned int);
+    static void handle_regist_check_result(unsigned int);
     static void handle_warp_menu_input();
     static void init_buffers(int floor, QuestChunkHeader *chunks);
     static void init_player_window_effect();
     static s32 load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size);
     static void on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id);
-    static void open_city_warp_menu();
+    static void open_marker_menu();
     static void open_download_list_window(int entry_count, TMenuList<QuestListEntry, 30, 0> &quest_list);
-    static s32 open_hard_keyboard(s32 client_id);
+    static s32 is_choice_search_disabled(s32 client_id);
     static void open_information_list(int entry_count, GameListEntry *entries, GameListEntry &entry_0);
     static void open_keyboard_window();
     static void open_lobby_warp_menu();
     static void open_make_team_window(int);
-    static void open_menu_window();
+    static void open_make_team_menu();
     static void open_ship_block_select_menu(int entry_count, GameListEntry *entries, GameListEntry &entry_0);
-    static void open_warp_menu();
+    static void open_transport_menu();
     static void process_deferred_player_setup();
     static void queue_static_object_destruction();
     static s8 read_byte_advance();
     static void rebuild_all(u8 *quest);
     static void remove_player(unsigned int, int, int);
     static void request_game_list();
-    static void reset_state(int msg);
+    static void disconnect_with_message(int msg);
     static void reset_state_flags();
     static void retire_lobby_player(int, int);
-    static void return_to_main_menu();
+    static void request_ship_list();
     static void run_join_lobby_connect(TObject *parent);
     static void send_6x6E_sync_game_state(int);
     static void send_6x70_player_data(int);
@@ -277,20 +277,20 @@ struct TLobby : public TObject {
     static void send_position_update();
     static void send_room_change(int);
     static void send_selected_character();
-    static void set_menu_mode_0();
-    static void set_menu_mode_1();
-    static void set_menu_mode_2();
+    static void show_select_ship_prompt();
+    static void show_select_block_prompt();
+    static void show_information_prompt();
     static void set_player_count(int);
-    static void show_seq_phase_message(int);
+    static void show_online_message(int);
     static void update();
     static void update_and_reset(u8 *quest);
     static void update_block_jump_list();
     static void update_card_list_window();
-    static void update_com_card_window();
+    static void handle_marker_menu();
     static void update_game_list_menu();
     static void update_idle_timeout(TLobbyIdleTimer *);
     static void update_make_team_menu();
-    static void update_menu_window();
+    static void handle_team_menu();
     static void update_player_window();
     static void update_scroll_close();
     static void update_ship_select_window();
@@ -326,7 +326,7 @@ struct TLobby : public TObject {
     static s32 lobby_block_high; // high byte of the 0x67 lobby join packet's block number; never read
 };
 
-// The com card menu's third choice: closes every lobby window.
+// The team menu's third choice (LOBBY_TEAM_MENU_CLOSE_UNUSED, never added): closes every lobby window.
 void close_all_windows();
 
 void send_6x75_quest_flag(u16 flag, s16 action, s32 difficulty);

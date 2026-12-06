@@ -1134,7 +1134,7 @@ void TQuestVmDownLoadServer::check_cancel_input() {
     ControllerInputContext *context;
     context = &controller_input_state.controllers[0];
     if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B)) {
-        TLobby::return_to_main_menu();
+        TLobby::request_ship_list();
         this->state = STATE_DESTROY;
     }
 }

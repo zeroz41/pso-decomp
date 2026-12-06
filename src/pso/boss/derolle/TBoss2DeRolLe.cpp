@@ -1274,7 +1274,7 @@ void TBoss2DeRolLe::pick_random_target() {
     s32 j;
     s32 i;
 
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     if (n == 0) {
         enemy_clear_target();
         return;

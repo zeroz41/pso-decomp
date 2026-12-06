@@ -1324,14 +1324,15 @@ TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
     u16 id;
     s32 n;
     s32 idx;
-    s32 hard = TLobby::open_hard_keyboard(client_id);
+    s32 disabled = TLobby::is_choice_search_disabled(client_id);
     TWindowChoiceSetting *w;
     ChoiceSearchOption *e;
     TRecvChoiceSearchOptions *l;
     w = TWindowChoiceSetting::create_choice_setting_window(get_window_layout_position(140),
                                                            (const NJS_POINT2 *)com_card_entry_list_size, 6);
     w->create_sub_window(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING));
-    w->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING), this->get_message_10(hard), 0);
+    w->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING), this->get_message_10(disabled),
+                         0);
     l = this->search_options;
     idx = -1;
     n = l->header.flags;
@@ -1342,7 +1343,7 @@ TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
             if (e->choice.choice_id >= 500) {
                 w->update_next_entry(e->text, this->find_option_text(card->choice_search.entries, idx),
                                      e->choice.choice_id);
-                if (hard != 0) {
+                if (disabled != 0) {
                     w->disable_entry_by_id(e->choice.choice_id);
                 }
             }
@@ -1366,7 +1367,7 @@ TWindowMenu *TWindowSubComCard::create_option_list_window(ChoiceSearchSelection 
     if (key == 0) {
         win->add_text_entry(this->get_message_10(0), 6, 0);
         win->add_text_entry(this->get_message_10(1), 6, 1);
-        win->set_selected_index(TLobby::open_hard_keyboard(client_id));
+        win->set_selected_index(TLobby::is_choice_search_disabled(client_id));
     } else {
         sel = find_choice_search_value(selections, key);
         cs = get_choice_search_options();
@@ -1662,7 +1663,7 @@ char *TWindowSubComCard::find_option_text(ChoiceSearchSelection *selections, s32
 void TWindowSubComCard::set_choice_search_option(ChoiceSearchSelection *selections, s32 key, s32 val) {
     s32 i;
     if (key == 0) {
-        if (val != TLobby::open_hard_keyboard(client_id)) {
+        if (val != TLobby::is_choice_search_disabled(client_id)) {
             this->dirty_flags |= 1;
             set_com_param(client_id, val);
             this->entry_list_window->set_entry_string_by_id(this->get_message_10(val), 0);

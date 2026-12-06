@@ -195,7 +195,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         trail_effect->set_effect_points(points, boss6_type2_dead_trail_colors);
     }
     if (timer == 570) {
-        s32 n = TLobby::get_game_mode();
+        s32 n = TLobby::get_registered_player_count();
         Vec c;
         s32 i;
         VecCopy(&c, &camera_position);

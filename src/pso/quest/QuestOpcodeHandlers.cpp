@@ -1980,7 +1980,7 @@ void qst_op_message(void) {
         TWindowCtrl::set_window_id((u16)speaker);
         qst_suspend_reason = QST_WAIT_MESSAGE;
     } else {
-        first = TLobby::get_game_mode();
+        first = TLobby::get_registered_player_count();
         end = first + TLobby::get_lobby_flag();
         for (i = first; i < end; i++) {
             actor = TObjPlayer::get_player_data(i);
@@ -2120,7 +2120,7 @@ void qst_op_mesend(void) {
         TWindowCtrl::close_windows_by_flags(id);
         return;
     }
-    start = TLobby::get_game_mode();
+    start = TLobby::get_registered_player_count();
     end = start + TLobby::get_lobby_flag();
     for (i = start; i < end; i++) {
         p = TObjPlayer::get_player_data(i);
@@ -4957,7 +4957,7 @@ void qst_op_get_cmode_prize_rank(u8 reg) {
 }
 
 void qst_op_get_number_of_players2(u8 a0) {
-    qst_registers[a0].i = TLobby::get_game_mode();
+    qst_registers[a0].i = TLobby::get_registered_player_count();
 }
 
 void qst_op_party_has_name(u8 reg) {
@@ -6022,7 +6022,7 @@ void qst_op_chat_bubble(void) {
         TWindowCtrl::set_window_id(id);
         return;
     }
-    start = TLobby::get_game_mode();
+    start = TLobby::get_registered_player_count();
     end = start + TLobby::get_lobby_flag();
     for (i = start; i < end; i++) {
         player = TObjPlayer::get_player_data(i);

@@ -769,7 +769,7 @@ void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
         lobby_rule_settings.set_time_limit(rule_data->time_limit);
         lobby_rule_settings.set_death_tech_level_up((u8)rule_data->death_tech_level_up);
         flag = 0;
-        if ((((s32)rule_data->is_teams) == 1) && (TLobby::get_game_mode() == 4)) {
+        if ((((s32)rule_data->is_teams) == 1) && (TLobby::get_registered_player_count() == 4)) {
             t = 1;
             for (j = 0; j < ARRAY_COUNT(player_teams); j++) {
                 p = get_player_by_client_id(j);

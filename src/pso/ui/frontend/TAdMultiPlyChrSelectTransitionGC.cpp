@@ -21,7 +21,7 @@ TAdMultiPlyChrSelectTransitionGC::TAdMultiPlyChrSelectTransitionGC(TObject *pare
     this->parent = parent;
     this->position0X = 650.0f;
     this->position0Y = 425.0f;
-    this->target0X = 616.0f + calc_phase_offset();
+    this->target0X = 616.0f + calc_clock_x_offset();
     this->target0Y = 425.0f;
     this->position1X = 650.0f;
     this->position1Y = 425.0f;
@@ -56,13 +56,13 @@ void TAdMultiPlyChrSelectTransitionGC::run_task() {
         case 150:
             this->position1X = 650.0f;
             this->position1Y = 425.0f;
-            this->target1X = 616.0f + calc_result_offset();
+            this->target1X = 616.0f + calc_location_text_x_offset();
             this->target1Y = 425.0f;
             break;
         case 300:
             this->position0X = 650.0f;
             this->position0Y = 425.0f;
-            this->target0X = 616.0f + calc_phase_offset();
+            this->target0X = 616.0f + calc_clock_x_offset();
             this->target0Y = 425.0f;
             this->timer = 0;
             break;

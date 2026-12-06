@@ -1453,7 +1453,7 @@ void TBoss7DeRolLeC::pick_random_target() {
     TObjPlayer *p;
     s32 idx;
     s32 i;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     if (n == 0) {
         enemy_clear_target();
         return;

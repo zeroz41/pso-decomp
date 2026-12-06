@@ -244,7 +244,7 @@ void TBoss6MagMine::state_4() {
 
 s32 TBoss6MagMine::is_player_in_range() {
     Vec d;
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *player;
     for (i = 0; i < n; i++) {
@@ -262,7 +262,7 @@ s32 TBoss6MagMine::is_player_in_range() {
 }
 
 void TBoss6MagMine::explode() {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *player = TObjPlayer::get_player_data(i);

@@ -188,7 +188,7 @@ void TObjBs4CutAtk::run_task() {
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
-    for (i = 0; i < TLobby::get_game_mode(); i++) {
+    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
         player = TObjPlayer::get_player_data(i);
         if (!is_player_in_boss_area(player->get_entity_id())) {
             continue;
@@ -1236,7 +1236,7 @@ void TBoss4Type3::update_dark_magic() {
     f32 s;
     if (state_timer == 70) {
         level = dispatch_shared_handler_a(56)->values.integers[1];
-        for (i = 0; i < TLobby::get_game_mode(); i++) {
+        for (i = 0; i < TLobby::get_registered_player_count(); i++) {
             player = get_player_by_client_id(i);
             if (is_player_in_boss_area(i)) {
                 Vec v = position;

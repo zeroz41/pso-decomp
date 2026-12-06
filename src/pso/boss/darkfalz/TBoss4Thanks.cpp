@@ -45,7 +45,7 @@ extern const Boss4ThanksEmitter boss4_thanks_emitter_table[4] = {
 }
 
 s32 any_player_has_listed_item(void) {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
@@ -196,7 +196,7 @@ int TBoss4Thanks::is_player_nearby() {
     s32 i;
     f32 lim;
     TObjPlayer *p;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     lim = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);

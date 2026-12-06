@@ -771,7 +771,8 @@ void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, 
     DirectAttackPayload hold2;
 
     owner = find_entity_by_id(owner_client_id);
-    for (i = TLobby::get_game_mode(); i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
+    for (i = TLobby::get_registered_player_count();
+         i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL && !(player->actorFlags & ACTOR_FLAG_OBJECT)) {
             if (is_split_screen()) {

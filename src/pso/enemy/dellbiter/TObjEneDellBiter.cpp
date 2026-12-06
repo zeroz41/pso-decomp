@@ -574,7 +574,7 @@ s32 TObjEneDellBiter::select_farthest_visible_player() {
     f32 best;
     best = 0.0f;
     id = NO_ENTITY_ID;
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player->is_alive()) {
@@ -597,7 +597,7 @@ void TObjEneDellBiter::confuse_nearby_players() {
     s32 count;
     TObjChara *player;
     s32 i;
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player->is_alive()) {

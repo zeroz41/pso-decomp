@@ -2094,9 +2094,9 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
         targets[j].entity_id = NO_ENTITY_ID;
         targets[j].distance_sq = 0.0f;
     }
-    i = TLobby::get_game_mode();
+    i = TLobby::get_registered_player_count();
     range *= range;
-    for (; i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
+    for (; i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
         if (!actor->is_active() || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
             continue;
@@ -2209,8 +2209,9 @@ s32 NpcPlayerView::probe_obstacles() {
     }
     VecCopy(&sweep->position, &player->position);
     probe->rotation.y = goal_angle;
-    for (i = TLobby::get_game_mode();
-         i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count() + get_registered_object_count(); i++) {
+    for (i = TLobby::get_registered_player_count();
+         i < TLobby::get_registered_player_count() + TObjEneDD::get_enemy_count() + get_registered_object_count();
+         i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
         if ((actor != NULL) && !(actor->actorFlags & ACTOR_FLAG_ITEM)) {
             contact = probe->find_actor_body_contact(actor, 10000.0f);

@@ -294,7 +294,7 @@ u16 TObjEneDD::enemy_nearest_visible_player_sq(f32 range) {
     s32 i;
     best = range;
     result = NO_ENTITY_ID;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = (TObjChara *)TObjPlayer::get_player_data(i);
         if (p->is_alive()) {
@@ -328,7 +328,7 @@ s32 TObjEneDD::collect_enemy_target_candidates(TargetCandidate *out, f32 range) 
     f32 d;
     s32 k;
     n = 0;
-    cnt = TLobby::get_game_mode();
+    cnt = TLobby::get_registered_player_count();
     if (range > 0.0f) {
         for (s32 i = 0; i < cnt; i++) {
             p = TObjPlayer::get_player_data(i);
@@ -386,7 +386,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
     f32 d;
 
     best = NO_ENTITY_ID;
-    base = TLobby::get_game_mode();
+    base = TLobby::get_registered_player_count();
     count = get_enemy_count();
     for (i = 0; i < count; i++) {
         p = (TObjChara *)TObjPlayer::get_player_data(base + i);
@@ -1077,7 +1077,7 @@ void TObjEneDD_ST::set_target_player(TObjChara *player) {
     s32 i;
     target_id = NO_ENTITY_ID;
     current_target = 0;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         if (player == TObjPlayer::get_player_data(i)) {
             target_id = player->get_entity_id();

@@ -693,7 +693,7 @@ void send_and_handle() {
 
 void reload_lobby_floor_scene(void) {
     TObject holder(NULL);
-    TLobby::clear_counters();
+    TLobby::clear_game_join_handlers();
     TLobby::reset_state_flags();
     TObjPlayer::send_local_player_invisible();
     stop_audio_streams();

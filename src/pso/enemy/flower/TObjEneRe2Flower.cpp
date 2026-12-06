@@ -357,7 +357,7 @@ TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
     TObjPlayer *result = NULL;
     TObjPlayer *p;
     s32 i;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p->is_valid_target() && !p->obj_isState2_324()) {

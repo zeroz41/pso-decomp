@@ -985,7 +985,7 @@ void TBoss6Type1::update_beam_attack() {
         }
     }
     init_parts();
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(p)) {
@@ -1122,7 +1122,7 @@ void TBoss6Type1::check_sweep_hits() {
             play_sound_effect(0x40038A0E, &arm_node_positions[5], 0, 0);
         }
         update_effect_points();
-        n = TLobby::get_game_mode();
+        n = TLobby::get_registered_player_count();
         for (i = 0; i < n; i++) {
             inside = 1;
             TObjPlayer *p = TObjPlayer::get_player_data(i);
@@ -1190,7 +1190,7 @@ void TBoss6Type1::check_laser_hits() {
     if (laser_scale == 0.0f) {
         return;
     }
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     b = &node_points[6];
     a = &node_points[4];
     if (xyz_distance(a, b) < 10.0f) {
@@ -1299,7 +1299,7 @@ void TBoss6Type1::check_laser_hits() {
 }
 
 void TBoss6Type1::damage_players_in_range() {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *p;
     for (i = 0; i < n; i++) {
@@ -1723,7 +1723,7 @@ void TBoss6Type1::fire_at_all_players(f32 dy) {
     f32 b;
     f32 c;
 
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     VecCopy(&me, &position);
     if (is_upside_down != 0) {
         me.y -= dy;

@@ -66,7 +66,7 @@ static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
 };
 
 s32 any_player_has_listed_equipment(void) {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *pl = TObjPlayer::get_player_data(i);
@@ -224,7 +224,7 @@ int TBoss6Thanks::is_player_near() {
     s32 n;
     TObjPlayer *p;
     f32 r;
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     r = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);

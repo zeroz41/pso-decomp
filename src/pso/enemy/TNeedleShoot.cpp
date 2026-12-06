@@ -106,7 +106,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
     a.z = 0.5f * (a.z + sd->z);
     VecCopy(&collider->position, &a);
     copy_xyz(&collider->rotation, &rotation_x);
-    for (i = TLobby::get_game_mode(); i < TLobby::get_lobby_flag(); i++) {
+    for (i = TLobby::get_registered_player_count(); i < TLobby::get_lobby_flag(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p == 0)
             continue;

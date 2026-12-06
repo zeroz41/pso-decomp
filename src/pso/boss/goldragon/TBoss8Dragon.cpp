@@ -1051,7 +1051,7 @@ s32 TBoss8Dragon::select_target_in_front() {
     s32 i;
 
     n = 0;
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     if (count > 4) {
         count = 4;
     }

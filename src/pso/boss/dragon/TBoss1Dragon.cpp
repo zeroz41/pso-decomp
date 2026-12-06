@@ -429,7 +429,7 @@ s32 TCameraCtrl::get_camera_mode() {
     return camera_mode;
 }
 
-s32 TLobby::get_game_mode() {
+s32 TLobby::get_registered_player_count() {
     return registered_player_count;
 }
 
@@ -1290,7 +1290,7 @@ s32 TBoss1Dragon::select_forward_target() {
     TObjPlayer *p;
     s32 i;
     n = 0;
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     if (count > 4) {
         count = 4;
     }

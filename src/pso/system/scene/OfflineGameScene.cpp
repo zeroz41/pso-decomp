@@ -186,7 +186,7 @@ void TLobby::clear_quest_active_flag() {
 }
 
 void init_offline_game_scene(void) {
-    s32 game_mode;
+    s32 player_count;
     s32 i;
     TObjPlayer *player_data;
     lbl_805D5CE0 = 0;
@@ -229,8 +229,8 @@ void init_offline_game_scene(void) {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    game_mode = TLobby::get_game_mode();
-    for (i = 0; i < game_mode; i++) {
+    player_count = TLobby::get_registered_player_count();
+    for (i = 0; i < player_count; i++) {
         player_data = TObjPlayer::get_player_data(i);
         if (player_data != NULL) {
             player_data->reset_motion_fields();
@@ -413,7 +413,7 @@ void run_offline_area_transfer(void) {
     reset_controller_input_state();
     render_tick();
     render_tick();
-    for (i = 0; i < TLobby::get_game_mode(); i++) {
+    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -432,7 +432,7 @@ void run_offline_area_transfer(void) {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_game_mode(); j++) {
+    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -456,7 +456,7 @@ void rebuild_area_keep_players() {
     render_tick();
     TObjPlayer::refresh_player_lobby_headers();
     TObjPlayer::create_active_players();
-    for (i = 0; i < TLobby::get_game_mode(); i++) {
+    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -505,7 +505,7 @@ void rebuild_area_keep_players() {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_game_mode(); j++) {
+    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);
@@ -527,7 +527,7 @@ void reload_offline_area() {
     render_tick();
     render_tick();
     recreate_split_screen_players();
-    for (i = 0; i < TLobby::get_game_mode(); i++) {
+    for (i = 0; i < TLobby::get_registered_player_count(); i++) {
         TObjPlayer *q = TObjPlayer::get_player_data(i);
         if (q != NULL) {
             q->set_parent(&holder);
@@ -571,7 +571,7 @@ void reload_offline_area() {
     main_task.begin_frame();
     main_task.run_task();
     main_task.render_screen_overlay();
-    for (j = 0; j < TLobby::get_game_mode(); j++) {
+    for (j = 0; j < TLobby::get_registered_player_count(); j++) {
         p = TObjPlayer::get_player_data(j);
         if (p != NULL) {
             p->set_parent(tl_03);

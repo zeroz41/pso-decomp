@@ -130,7 +130,7 @@ void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
         scale = -1.0f / size;
         color = calc_alpha_shifted(clamped);
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
-            TLobby::close_result_windows();
+            TLobby::build_location_text();
             draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x, -1.0f + y, scale);
         }
     }
@@ -168,7 +168,7 @@ s32 default_clock_offset_frames(void) {
     return 0x1A5E00;
 }
 
-f32 calc_phase_offset() {
+f32 calc_clock_x_offset() {
     f32 offset;
 
     offset = -163.0f;
@@ -178,18 +178,18 @@ f32 calc_phase_offset() {
     return offset;
 }
 
-f32 calc_result_offset() {
+f32 calc_location_text_x_offset() {
     f32 offset;
 
     offset = 0.0f;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        TLobby::close_result_windows();
+        TLobby::build_location_text();
         offset -= (f32)get_name_text_width(get_shared_text_buffer());
     }
     return offset;
 }
 
-void TLobby::close_result_windows() {
+void TLobby::build_location_text() {
     text_builder_reset();
     text_builder_append(lobby_ship_name);
     text_builder_append(":");

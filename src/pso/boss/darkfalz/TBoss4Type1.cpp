@@ -179,7 +179,7 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
     out = TBoss4Type2::tenchu_furu_array;
     cnt = 0;
     if (is_split_screen()) {
-        cnt = TLobby::get_game_mode();
+        cnt = TLobby::get_registered_player_count();
         if (cnt > 4) {
             cnt = 4;
         }
@@ -277,7 +277,7 @@ void apply_tenchu_hits(TObject *source) {
         }
         spot++;
     }
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     for (n = 0; n < count; n++) {
         player = TObjPlayer::get_player_data(n);
         hit = 0;

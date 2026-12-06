@@ -117,7 +117,7 @@ void TObjBoss2CeilJunk::run_task() {
         position.y += velocity.y;
         if (position.y - home_position.y < 30.0f) {
             hit = 0;
-            n = TLobby::get_game_mode();
+            n = TLobby::get_registered_player_count();
             top = position.y - velocity.y;
             bottom = position.y - height_offset_table[kind];
             rad = 10.0f + radius_table[kind];

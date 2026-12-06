@@ -108,7 +108,7 @@ void TBoss6RockChase::render() {
 
 void TBoss6RockChase::damage_players_in_range() {
     Vec d;
-    s32 count = TLobby::get_game_mode();
+    s32 count = TLobby::get_registered_player_count();
     s32 damage;
     s32 i;
     TObjPlayer *player;

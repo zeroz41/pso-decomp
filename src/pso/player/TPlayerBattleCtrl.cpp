@@ -640,7 +640,7 @@ void TPlayerBattleCtrl::apply_game_settings(s32 use_config) {
         lobby_rule_settings.set_time_limit(battle_config_ptr->time_limit);
         lobby_rule_settings.set_death_tech_level_up((u8)battle_config_ptr->death_tech_level_up);
         flag = 0;
-        if ((s32)battle_config_ptr->is_teams == 1 && TLobby::get_game_mode() == 4) {
+        if ((s32)battle_config_ptr->is_teams == 1 && TLobby::get_registered_player_count() == 4) {
             s32 toggle = 1;
             for (s32 i = 0; i < ARRAY_COUNT(battle_intro_value_table); i++) {
                 TObjPlayer *p = get_player_by_client_id(i);
@@ -695,7 +695,7 @@ s32 TPlayerBattleCtrl::check_team_balance(s32 check_rule) {
     s32 i;
     s32 t;
     TObjPlayer *pl;
-    if (TLobby::get_game_mode() <= 1) {
+    if (TLobby::get_registered_player_count() <= 1) {
         return 1;
     }
     if (check_rule != 0 && lobby_rule_settings.get_is_teams() == 1) {
@@ -1256,7 +1256,7 @@ void TPlayerBattleCtrl::send_battle_mode_state() {
 }
 
 s32 TPlayerBattleCtrl::check_timeout(s32 timer) {
-    if (battle_team_report_count >= TLobby::get_game_mode()) {
+    if (battle_team_report_count >= TLobby::get_registered_player_count()) {
         timed_event_state = BATTLE_TIMED_EVENT_SHOW_SCORES;
     }
     return timed_event_state == BATTLE_TIMED_EVENT_SHOW_SCORES;

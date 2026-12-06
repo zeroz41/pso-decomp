@@ -26,7 +26,7 @@
  *   12 16 1C 14                     recv_banner, recv_banner_head, recv_system_file, recv_upload: empty
  *   13 A7     TRecvDownload         recv_download, recv_vm_download (acknowledged with TSendDownloadHead)
  *   17 9B     TRecvPsoRegistConnect handle_cmd_9B (port map greeting; answered with DB)
- *   18 90 9A  packet_header         handle_cmd_90, handle_cmd_9A -> TLobby::handle_verify_result (flags)
+ *   18 90 9A  packet_header         handle_cmd_90, handle_cmd_9A -> TLobby::handle_regist_check_result (flags)
  *   19        TRecvPort             recv_port (reconnect to the address it carries)
  *   1A D5     TPlyText<1024>, TPlyText<0x1000>  recv_text, handle_cmd_D5 -> TLobby::open_scroll_text_window
  *   1B        packet_header         recv_battle_data (ignored)
@@ -50,7 +50,7 @@
  *   91        TRecvPsoRegistConnect recv_pso_regist_connect (port map greeting; answered with 90)
  *   92 9C     packet_header         handle_cmd_92, handle_cmd_9C -> TLobby::handle_register_result (flags)
  *   95        packet_header         handle_cmd_95 -> TLobby::send_selected_character (sends 61)
- *   97        packet_header         handle_cmd_97 -> TLobby::handle_state (flags)
+ *   97        packet_header         handle_cmd_97 -> TLobby::handle_checksum_reply (flags)
  *   9F        packet_header         handle_cmd_9F (answered with TSendClientConfig)
  *   A2 A4     TMenuList<QuestListEntry, 30, 0>  recv_quest_menu_list, recv_quest_list ->
  *                                   copy_quest_list_data, TLobby::open_download_list_window
@@ -64,7 +64,7 @@
  *   C4        ChoiceSearchResultList    handle_cmd_C4 -> TLobby::handle_choice_search_results
  *   C5        TRecvChallengeData    handle_cmd_C5 -> TLobby::copy_player_records
  *   D1 D4     packet_header         recv_advance_trade_state, recv_trade_result -> apply_trade_items,
- *                                   handle_reset_choice (flags)
+ *                                   handle_trade_result (flags)
  *   D3        TTradeList            handle_cmd_D3 -> handle_trade_received_items
  *   D7        packet_header         handle_cmd_D7 (sets lobby_count_value)
  *   D8        TRecvInfoBoard        handle_cmd_D8 -> TLobby::handle_info_board
@@ -232,7 +232,7 @@ enum login_result {
     LOGIN_RESULT_WRONG_PASSWORD_127 = 6,
 };
 
-// The flags of the 18 / 90 / 9A license check answers (TLobby::handle_verify_result). 0 and 2 log in, 1 registers
+// The flags of the 18 / 90 / 9A license check answers (TLobby::handle_regist_check_result). 0 and 2 log in, 1 registers
 // first (send_register_9c); the rest are named after the message each one shows: "(No.125) Your PSO Access Key is
 // invalid", "(No.126) Your PSO Serial Number is invalid", "(No.117) A valid HUNTERS LICENSE is required", "(No.116) The
 // expiration date of the HUNTERS LICENSE cuts", "(No. 112)" to "(No. 114) Hunter's license is not registered under

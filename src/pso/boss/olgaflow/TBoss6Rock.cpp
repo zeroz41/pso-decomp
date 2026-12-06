@@ -251,7 +251,7 @@ void TBoss6Rock::push_out_players(s32 landed) {
             return;
         }
     }
-    count = TLobby::get_game_mode();
+    count = TLobby::get_registered_player_count();
     radius = boss6_rock_kind_params[this->kind_index].radius;
     if (landed != 0) {
         radius += 10.0f;

@@ -4964,17 +4964,17 @@ force_active:
   - close_and_dispatch__12TAdTimeSetGCFPCclPCcPCc
   - close_and_next__12TAdTimeSetGCFllll
   - close_and_send_text_list__6TLobbyFv
-  - close_and_set_state_12__6TLobbyFv
-  - close_and_set_state_13__6TLobbyFi
+  - enter_action_sent__6TLobbyFv
+  - show_lobby_message__6TLobbyFi
   - close_child__20TWindowSubSymbolChatFP15TWindowCallBackP17WindowDrawContext
-  - close_com_card_window__6TLobbyFv
+  - close_current_dialog__6TLobbyFv
   - close_download__22TQuestVmDownLoadServerFv
   - close_giveup_window__20TObjChallenge4PRetryFv
   - close_if_done__20TShopItemTecSequenceFv
   - close_if_done__22TShopEquipmentSequenceFv
-  - close_menu_windows__6TLobbyFv
+  - request_block_list__6TLobbyFv
   - close_message__22TQuestVmDownLoadServerFv
-  - close_result_windows__6TLobbyFv
+  - build_location_text__6TLobbyFv
   - close_window_2c__18TObjChallengeRetryFv
   - close_window_30__20TAdSystemFileCheckGCFv
   - close_window__11TAdEp3ExistFv
@@ -5255,7 +5255,7 @@ force_active:
   - create_title_window__19TWindowSubTechniqueFl
   - create_trade_menu__19TWindowSubTradeMainFv
   - create_trade_window__19TWindowSubTradeMainFv
-  - create_warp_menu__6TLobbyFv
+  - open_team_menu__6TLobbyFv
   - create_window__13TObjResultWinFv
   - create_window__16TObjBagWarnWin4PFv
   - create_window__19TWindowSubShortMailFv
@@ -6380,7 +6380,7 @@ force_active:
   - get_selected_blast__19TWindowSubMagPhotonFv
   - get_selected_entry__18TWindowSubItemListFv
   - get_selected_guild_card_record__Fv
-  - get_seq_phase__6TLobbyFi
+  - get_online_message__6TLobbyFi
   - get_serial_seed__23TAdSinglePlyChrSelectGCFv
   - get_serial_result__22TAdEnterSerialAccessGCFv
   - get_serial_text__22TAdEnterSerialAccessGCFP7TObject18serial_entry_field
@@ -6463,8 +6463,8 @@ force_active:
   - handle_chat_input__11TWindowChatFv
   - handle_close_flag__17TWindowSubComCardFv
   - handle_close_input__17TJudgmentSequenceFv
-  - handle_com_card__6TLobbyFv
-  - handle_comcard_window__6TLobbyFv
+  - handle_transport_menu__6TLobbyFv
+  - handle_password_keyboard__6TLobbyFv
   - handle_confirm__17TJudgmentSequenceFv
   - handle_confirm__22TMedicalCenterSequenceFv
   - handle_confirm__22TShopEquipmentSequenceFv
@@ -6551,8 +6551,8 @@ force_active:
   - handle_state__17TObjEneDf2BringerFl
   - state_spawn__17TObjEneMe1CanadinFl
   - handle_state__18TObjEneRe4SorcererFl
-  - handle_state__6TLobbyFi
-  - handle_state_init__FP26G_ModifyTradeProposal_6xA6
+  - handle_checksum_reply__6TLobbyFi
+  - handle_incoming_trade_request__FP26G_ModifyTradeProposal_6xA6
   - handle_state_message__13TObjEneRe4BitFl
   - state_wait__18TObjEneMe3SinowZoaFl
   - handle_takeoff_state__13TBoss5GryphonFl
@@ -6566,10 +6566,10 @@ force_active:
   - handle_trade_offer_confirmation__FP26G_ModifyTradeProposal_6xA6
   - handle_trade_partner_cancel__FP26G_ModifyTradeProposal_6xA6
   - handle_trade_request_reply__FP26G_ModifyTradeProposal_6xA6
-  - handle_trade_request_state_a__FP26G_ModifyTradeProposal_6xA6
-  - handle_trade_request_state_b__FP26G_ModifyTradeProposal_6xA6
+  - handle_received_request_out_of_range__FP26G_ModifyTradeProposal_6xA6
+  - handle_received_request_cancel__FP26G_ModifyTradeProposal_6xA6
   - handle_trade_state_cancel__FP26G_ModifyTradeProposal_6xA6
-  - handle_verify_result__6TLobbyFUi
+  - handle_regist_check_result__6TLobbyFUi
   - handle_warp_menu_input__6TLobbyFv
   - handle_warp_state__18TObjEneEpsilonBodyFl
   - handle_window_input__22TMedicalCenterSequenceFv
@@ -8087,7 +8087,7 @@ force_active:
   - lobby_butterfly_bml_resource
   - lobby_checked_read_ptr_table
   - lobby_class_name
-  - lobby_com_card_window
+  - lobby_submenu_window
   - lobby_debug_printf_stub__FPCce
   - lobby_font_texture_prs_data
   - lobby_idle_timeout_text_buffer
@@ -8431,7 +8431,7 @@ force_active:
   - open_buy_window__22TShopEquipmentSequenceFv
   - open_challenge_progress_window__10TChallengeFl
   - open_challenge_window__FP10TChallengel
-  - open_city_warp_menu__6TLobbyFv
+  - open_marker_menu__6TLobbyFv
   - open_com_card_list__18TWindowSubShortCutFv
   - open_confirm_dialog__19TWindowSubShortMailFv
   - open_confirm_message__18TWindowSubShortCutFv
@@ -8476,7 +8476,7 @@ force_active:
   - open_menu__22TChallenge4PItemSelectFv
   - open_menu_window__20TShopArmorListWindowFv
   - open_menu_window__24TShopEquipmentListWindowFv
-  - open_menu_window__6TLobbyFv
+  - open_make_team_menu__6TLobbyFv
   - open_message_choice__12TAdTimeSetGCFPCclPCcPCc
   - open_message_window__14TObjBagWarnWinFv
   - open_message_window__20TObjChallenge4PRetryFv
@@ -8495,7 +8495,7 @@ force_active:
   - open_ship_block_select_menu__6TLobbyFiP13GameListEntryR13GameListEntry
   - open_status_window__19TWindowSubTradeMainFv
   - open_trade_equip_window__19TWindowSubTradeMainFv
-  - open_warp_menu__6TLobbyFv
+  - open_transport_menu__6TLobbyFv
   - open_window__15TObjNewFloorWinFv
   - open_windows__22TAdMultiPlyChrSelectGCFv
   - open_yesno_dialog__17TWindowSubComCardFv
@@ -13786,7 +13786,7 @@ force_active:
   - reset_state__16PhotonBlastGaugeFv
   - reset_state__16KeyboardKeyStateFv
   - reset_state__19TContainerAncient01Fv
-  - reset_state__6TLobbyFi
+  - disconnect_with_message__6TLobbyFi
   - start_burrow__16TObjEneMerillLiaFv
   - reset_state_fields__9TObjEneDDFv
   - reset__13TelepipeStateFv
@@ -14618,9 +14618,9 @@ force_active:
   - set_low_flight_height__13TBoss5GryphonFv
   - set_mag_mode__13TWindowSubMagF15mag_menu_action
   - set_material_node__11TItemMagSubFlP8NJS_ARGB
-  - set_menu_mode_0__6TLobbyFv
-  - set_menu_mode_1__6TLobbyFv
-  - set_menu_mode_2__6TLobbyFv
+  - show_select_ship_prompt__6TLobbyFv
+  - show_select_block_prompt__6TLobbyFv
+  - show_information_prompt__6TLobbyFv
   - set_message_by_index__9TSaveChCrFQ29TSaveChCr10message_id
   - set_min_clamped_entry_value__16TObjEneDellBiterFlf
   - __ct__26TItemWeaponDemolitionCometFP7TObjectP9TItemData
@@ -14748,7 +14748,7 @@ force_active:
   - show_intro_text__19TPlayerBattleCtrl4PFv
   - show_message_and_wait__15TObjBoss2TunnelFl
   - show_part__9TObjLukerFUs
-  - show_seq_phase_message__6TLobbyFi
+  - show_online_message__6TLobbyFi
   - show_status_message__22TQuestVmDownLoadServerFPCcl
   - show_tp_font__FP9TObjCharaP3Vecls
   - shuffle_event_entries__FP17EventShuffleTable
@@ -15842,7 +15842,7 @@ force_active:
   - update_collision_center__16TObjEneRe7BeruraFv
   - update_collision_center__18TObjEneRe4SorcererFv
   - update_collision_state__14TObjVoloptCageFv
-  - update_com_card_window__6TLobbyFv
+  - handle_marker_menu__6TLobbyFv
   - update_combat_action__10TNpcPlayerFv
   - update_computer_machines__13TObjLobbyMainFv
   - update_condition_flags__10TNpcPlayerFv
@@ -16071,7 +16071,7 @@ force_active:
   - update_make_team_menu__6TLobbyFv
   - update_max_hp_phase__12TBoss1DragonFv
   - update_mc_select__22TQuestVmDownLoadServerFv
-  - update_menu_window__6TLobbyFv
+  - handle_team_menu__6TLobbyFv
   - update_message__18TWindowMessagePageFv
   - update_mode_selection__20TAdSystemFileCheckGCFv
   - update_mode_selection_and_save__20TAdSystemFileCheckGCFv
@@ -16296,7 +16296,7 @@ force_active:
   - update_state_spin__16TBoss3VoloptCoreFv
   - update_status_display__12TAdDialingGCFv
   - update_status_message__12TAdDialingGCFv
-  - update_status_message__FP26G_ModifyTradeProposal_6xA6
+  - handle_trade_partner_busy__FP26G_ModifyTradeProposal_6xA6
   - update_stream__15PSOV3EncryptionFv
   - update_stream_buffers
   - update_stretch_state__12TBoss1DragonFUl

@@ -65,7 +65,7 @@ void call_funcs_reverse(FloorResourceCallbacks *table, unsigned int size) {
 }
 
 void LeaderSelection::find_leader_section_id(s32 client_id) {
-    s32 count = TLobby::get_game_mode();
+    s32 count = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *player;
     for (i = 0; i < count; i++) {

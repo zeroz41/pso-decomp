@@ -82,7 +82,7 @@ void TOSwitchAttack::run_task() {
     }
     r = is_current_floor_switch_set(trigger_switch);
     if (r == 1 && trigger_state == 0) {
-        n = TLobby::get_game_mode();
+        n = TLobby::get_registered_player_count();
         for (i = 0; i != n; i++) {
             p = resolve_hittable_target(i, 0);
             if (p != NULL) {

@@ -330,7 +330,7 @@ void update_trade_list_send() {
     case TRADE_PROPOSAL_STATE_ITEMS_GIVEN:
         if (!(trade_protocol_flags & TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED) ||
             !(trade_protocol_flags & TRADE_PROTOCOL_FLAG_PARTNER_FINAL_CONFIRMED)) {
-            TLobby::clear_flag400();
+            TLobby::cancel_trade_list_send();
         }
         break;
     }
@@ -387,7 +387,7 @@ const char *build_trade_partner_status_text(void) {
     return get_shared_text_buffer();
 }
 
-const char *check_trade_items_and_show_error() {
+const char *get_trade_offer_error() {
     s32 code;
     TradeSide buf;
     s32 r;
@@ -399,7 +399,7 @@ const char *check_trade_items_and_show_error() {
     if (r == TRADE_OFFER_CHECK_NOTHING_OFFERED) {
         flag = 1;
     } else if (r != TRADE_OFFER_CHECK_OK) {
-        return show_event_message(local_client_id, r, code);
+        return get_offer_check_message(local_client_id, r, code);
     }
     buf.clear();
     buf.lists[0] = trade_window_state[0].lists[0];
@@ -407,10 +407,10 @@ const char *check_trade_items_and_show_error() {
     r = check_trade_offer_inventory(&buf, &code);
     if (r == TRADE_OFFER_CHECK_NOTHING_OFFERED) {
         if (flag) {
-            return show_event_message(trade_partner_client_id, TRADE_OFFER_CHECK_NOTHING_OFFERED, code);
+            return get_offer_check_message(trade_partner_client_id, TRADE_OFFER_CHECK_NOTHING_OFFERED, code);
         }
     } else if (r != TRADE_OFFER_CHECK_OK) {
-        return show_event_message(trade_partner_client_id, r, code);
+        return get_offer_check_message(trade_partner_client_id, r, code);
     }
     return 0;
 }
@@ -577,9 +577,9 @@ void apply_trade_items(u8) {
     }
 }
 
-void handle_reset_choice(s32 choice) {
+void handle_trade_result(s32 result) {
     if ((s8)trade_proposal_state != TRADE_PROPOSAL_STATE_NONE) {
-        switch (choice) {
+        switch (result) {
         case TRADE_RESULT_FAILED:
             reset_trade_session(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_EXCHANGE_FAILED));
             return;
@@ -627,7 +627,7 @@ void handle_6xA6_modify_trade_proposal(game_subcommand *subcommand) {
     }
 }
 
-void TLobby::clear_flag400() {
+void TLobby::cancel_trade_list_send() {
     if (trade_protocol_flags & TRADE_PROTOCOL_FLAG_LIST_SENT) {
         protocol_instance->send_cancel_trade();
         trade_protocol_flags &= ~TRADE_PROTOCOL_FLAG_LIST_SENT;
@@ -673,7 +673,7 @@ const char *format_trade_out_of_range_message(s32 client_id) {
     return get_shared_text_buffer();
 }
 
-const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
+const char *get_offer_check_message(s32 client_id, s32 result, s32 item_id) {
     TItem *item;
 
     switch (result) {
@@ -953,7 +953,7 @@ void handle_trade_item_move(G_ModifyTradeProposal_6xA6 *proposal) {
     }
 }
 
-void handle_trade_request_state_a(G_ModifyTradeProposal_6xA6 *proposal) {
+void handle_received_request_out_of_range(G_ModifyTradeProposal_6xA6 *proposal) {
     switch (proposal->result) {
     case TRADE_PROPOSAL_RESULT_PROPOSED:
         TWindowTradeRequest::close_request_window();
@@ -965,7 +965,7 @@ void handle_trade_request_state_a(G_ModifyTradeProposal_6xA6 *proposal) {
     }
 }
 
-void handle_trade_request_state_b(G_ModifyTradeProposal_6xA6 *proposal) {
+void handle_received_request_cancel(G_ModifyTradeProposal_6xA6 *proposal) {
     switch (proposal->result) {
     case TRADE_PROPOSAL_RESULT_DECLINED:
         break;
@@ -976,7 +976,7 @@ void handle_trade_request_state_b(G_ModifyTradeProposal_6xA6 *proposal) {
     }
 }
 
-void update_status_message(G_ModifyTradeProposal_6xA6 *proposal) {
+void handle_trade_partner_busy(G_ModifyTradeProposal_6xA6 *proposal) {
     switch (proposal->result) {
     case TRADE_PROPOSAL_RESULT_PROPOSED:
         text_builder_reset();
@@ -1010,7 +1010,7 @@ void handle_trade_request_reply(G_ModifyTradeProposal_6xA6 *proposal) {
     }
 }
 
-void handle_state_init(G_ModifyTradeProposal_6xA6 *proposal) {
+void handle_incoming_trade_request(G_ModifyTradeProposal_6xA6 *proposal) {
     switch (proposal->result) {
     case TRADE_PROPOSAL_RESULT_PROPOSED:
         trade_partner_client_id = proposal->header.client_id;
@@ -1024,7 +1024,7 @@ void handle_state_init(G_ModifyTradeProposal_6xA6 *proposal) {
     }
 }
 
-void update_battle_mode() {
+void check_local_trade_range() {
     if ((s8)trade_proposal_state != TRADE_PROPOSAL_STATE_NONE) {
         if (get_player_by_client_id(local_client_id) == NULL) {
             cancel_trade();
@@ -1036,7 +1036,7 @@ void update_battle_mode() {
     }
 }
 
-void update_trade_partner() {
+void check_partner_trade_range() {
     if ((s8)trade_proposal_state == TRADE_PROPOSAL_STATE_NONE) {
         return;
     }
@@ -1074,9 +1074,9 @@ void reset_trade_state() {
 
 // clang-format off
 TradeProposalHandler trade_proposal_state_handlers[TRADE_PROPOSAL_STATE_COUNT][TRADE_PROPOSAL_WHAT_COUNT] = {
-    { handle_state_init, 0, 0, 0, 0, 0, 0, 0 },
-    { handle_trade_request_reply, 0, 0, 0, 0, 0, update_status_message, handle_trade_member_out_of_range },
-    { 0, 0, 0, 0, 0, handle_trade_request_state_b, 0, handle_trade_request_state_a },
+    { handle_incoming_trade_request, 0, 0, 0, 0, 0, 0, 0 },
+    { handle_trade_request_reply, 0, 0, 0, 0, 0, handle_trade_partner_busy, handle_trade_member_out_of_range },
+    { 0, 0, 0, 0, 0, handle_received_request_cancel, 0, handle_received_request_out_of_range },
     { ignore_trade_proposal_event, handle_trade_item_move, handle_trade_item_amount, handle_trade_offer_confirmation, handle_trade_final_confirmation, handle_trade_partner_cancel, 0, handle_trade_member_out_of_range },
     { ignore_trade_proposal_event, handle_trade_item_move, handle_trade_item_amount, handle_trade_offer_confirmation, handle_trade_final_confirmation, handle_trade_partner_cancel, 0, handle_trade_member_out_of_range },
     { ignore_trade_proposal_event, ignore_trade_proposal_event, ignore_trade_proposal_event, handle_trade_offer_confirmation, handle_trade_final_confirmation, handle_trade_partner_cancel, 0, ignore_trade_proposal_event },
@@ -1099,9 +1099,9 @@ void set_trade_range_bit(s32 client_id) {
     trade_protocol_flags |= 1 << client_id;
 }
 
-void update_game_modes() {
-    update_trade_partner();
-    update_battle_mode();
+void update_trade_session() {
+    check_partner_trade_range();
+    check_local_trade_range();
     update_trade_proposal_state();
     update_trade_list_send();
 }

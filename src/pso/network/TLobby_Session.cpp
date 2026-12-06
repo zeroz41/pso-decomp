@@ -230,7 +230,7 @@ s32 TLobby::load_area_resources() {
         return 1;
     }
     load_area_gsl();
-    if (update_key_machine() == 0) {
+    if (run_current_floor_initialize_callbacks() == 0) {
         close_gsl_archive();
         abort_area_load();
         return 1;

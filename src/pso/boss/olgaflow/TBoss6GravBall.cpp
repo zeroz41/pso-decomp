@@ -225,7 +225,7 @@ void TBoss6GravBall::drift_to_center() {
 
 void TBoss6GravBall::pull_players() {
     Vec v;
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *pl;
     s32 id;
@@ -276,7 +276,7 @@ void TBoss6GravBall::pull_players() {
 
 void TBoss6GravBall::push_players() {
     Vec v;
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     TObjPlayer *pl;
     s32 id;
@@ -320,7 +320,7 @@ void TBoss6GravBall::push_players() {
 }
 
 void TBoss6GravBall::clear_player_grav_flags() {
-    s32 n = TLobby::get_game_mode();
+    s32 n = TLobby::get_registered_player_count();
     s32 i;
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);

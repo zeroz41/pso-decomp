@@ -576,7 +576,7 @@ void bswap_enemy_set_row(EnemySetRecord *row) {
     bswap_enemy_set_row_fields(&row->placement);
 }
 
-s32 TLobby::update_key_machine() {
+s32 TLobby::run_current_floor_initialize_callbacks() {
     return run_floor_initialize_callbacks(get_current_floor_area());
 }
 

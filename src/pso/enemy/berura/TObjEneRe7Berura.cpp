@@ -421,7 +421,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     limit = cos_table_lookup(ANGLE_DEGREES(15));
     s = sin_table_lookup(rotation.y);
     c = cos_table_lookup(rotation.y);
-    n = TLobby::get_game_mode();
+    n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p->is_alive()) {

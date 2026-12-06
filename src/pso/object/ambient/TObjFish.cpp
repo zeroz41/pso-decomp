@@ -293,7 +293,7 @@ void TObjFish::run_task() {
         }
         if ((k & 7) == 0 && f->timer == 0) {
             TObjCollidable *pl;
-            TLobby::get_game_mode();
+            TLobby::get_registered_player_count();
             pl = find_entity_by_id(local_client_id);
             best = 900.0f;
             if (pl != NULL) {

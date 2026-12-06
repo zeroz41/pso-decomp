@@ -449,7 +449,7 @@ void TWindowSubTradeMain::run_task() {
         if (this->menu != NULL) {
             this->menu->request_close();
         }
-        if ((error_text = check_trade_items_and_show_error()) != 0) {
+        if ((error_text = get_trade_offer_error()) != 0) {
             if (this->dialog == NULL) {
                 this->dialog = open_option_dialog_thunk(error_text);
             }
@@ -509,7 +509,7 @@ void TWindowSubTradeMain::run_task() {
                    (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
                     test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            TLobby::clear_flag400();
+            TLobby::cancel_trade_list_send();
             this->timer = 900;
             this->state = STATE_RESET_TRADE_SESSION;
         }

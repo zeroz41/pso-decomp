@@ -774,7 +774,7 @@ s32 take_snapshot(void) {
         levels = (u32 *)(p + sizeof(snap->class_flags));
         name = (char *)(p + sizeof(snap->class_flags) + sizeof(snap->levels));
         memset(name, 0, sizeof(snap->names));
-        count = TLobby::get_game_mode();
+        count = TLobby::get_registered_player_count();
         me = (TObjPlayer *)find_entity_by_id(local_client_id);
         if (me != NULL) {
             *flags++ = me->appearance.classFlags;
