@@ -144,7 +144,7 @@ TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s3
     variant = slot_index & 3;
     timer = start_timer;
     init_params();
-    rotation.y = DEGREES_TO_ANGLE * (f32)((slot_index / 4) * 60);
+    rotation.y = DEGREES_TO_ANGLE * (f32)((slot_index / VOLOPT_WALL_MONITOR_COUNT) * 60);
     set_model(volopt_monitor_models[0][variant]);
     push_matrix();
     set_matrix_identity(NULL);
@@ -163,7 +163,7 @@ TBoss3VoloptMonitor::~TBoss3VoloptMonitor() {
 
 void TBoss3VoloptMonitor::init_params() {
     movementParameters = &volopt_monitor_movement;
-    volopt_monitor_stats->hp = get_monitor_hp(slot % 4 ? 1 : 0);
+    volopt_monitor_stats->hp = get_monitor_hp(slot % VOLOPT_WALL_MONITOR_COUNT ? 1 : 0);
     recalc_combat_stats((player_stats *)volopt_monitor_stats, volopt_monitor_stats_b, volopt_monitor_object_params,
                         1.0f, 1.0f);
     hp = hpmax;
@@ -257,8 +257,8 @@ void TBoss3VoloptMonitor::run_task() {
     }
     in_zone = 0;
     if (vol_opt_active_hit_zone >= 0) {
-        base = (vol_opt_active_hit_zone / 4) * 4;
-        if (slot >= base && slot < base + 4) {
+        base = (vol_opt_active_hit_zone / VOLOPT_WALL_MONITOR_COUNT) * VOLOPT_WALL_MONITOR_COUNT;
+        if (slot >= base && slot < base + VOLOPT_WALL_MONITOR_COUNT) {
             in_zone = 1;
         }
     }
@@ -298,7 +298,8 @@ void TBoss3VoloptMonitor::render() {
             frame = MONITOR_SCREEN_BROKEN;
         } else {
             aligned = 0;
-            if (vol_opt_active_hit_zone >= 0 && vol_opt_active_hit_zone / 4 == slot / 4) {
+            if (vol_opt_active_hit_zone >= 0 &&
+                vol_opt_active_hit_zone / VOLOPT_WALL_MONITOR_COUNT == slot / VOLOPT_WALL_MONITOR_COUNT) {
                 aligned = 1;
             }
             if (aligned != 0) {
@@ -360,10 +361,10 @@ void TBoss3VoloptMonitor::update_destroyed() {
         damage_player_if_aligned();
         spawn_effects();
         volopt_target_slot_used[slot] = 1;
-        if (slot % 4 > 0) {
+        if (slot % VOLOPT_WALL_MONITOR_COUNT > 0) {
             all = 1;
-            base = (slot / 4) * 4;
-            for (j = base + 1; j < base + 4; j++) {
+            base = (slot / VOLOPT_WALL_MONITOR_COUNT) * VOLOPT_WALL_MONITOR_COUNT;
+            for (j = base + 1; j < base + VOLOPT_WALL_MONITOR_COUNT; j++) {
                 if (volopt_target_slot_used[j] == 0) {
                     all = 0;
                 }
@@ -375,7 +376,7 @@ void TBoss3VoloptMonitor::update_destroyed() {
                 }
             }
         } else {
-            for (j = slot + 1; j < slot + 4; j++) {
+            for (j = slot + 1; j < slot + VOLOPT_WALL_MONITOR_COUNT; j++) {
                 other = (TBoss3VoloptMonitor *)find_entity_by_id(boss3_volopt_monitor_base_actor_id + j);
                 if (other != NULL) {
                     other->set_hit_flags_and_notify();
@@ -423,7 +424,8 @@ void TBoss3VoloptMonitor::update_wait() {
 }
 
 void TBoss3VoloptMonitor::damage_player_if_aligned() {
-    if (!(behavior_flags & 0x40000) && vol_opt_active_hit_zone >= 0 && vol_opt_active_hit_zone / 4 == slot / 4) {
+    if (!(behavior_flags & 0x40000) && vol_opt_active_hit_zone >= 0 &&
+        vol_opt_active_hit_zone / VOLOPT_WALL_MONITOR_COUNT == slot / VOLOPT_WALL_MONITOR_COUNT) {
         TBoss3VoloptCore::link_photon(attacker_id, 0);
     }
 }

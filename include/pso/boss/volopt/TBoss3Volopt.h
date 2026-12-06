@@ -2,6 +2,7 @@
 #define PSO_BOSS_VOLOPT_TBOSS3VOLOPT_H
 
 #include "types.h"
+#include "pso/boss/volopt/VoloptWalls.h"
 #include "pso/network/protocol/protocol_types.h"
 #include <dolphin/mtx.h>
 #include "pso/enemy/TObjEnemyCustom.h"
@@ -44,7 +45,7 @@ struct TBoss3VoloptActionPacket {
 // The 6x16 message: the shuffled P01 order and how many of them to make primary.
 struct TBoss3VoloptTargetsPacket {
     G_EntityIDHeader header;
-    s8 order[6];
+    s8 order[VOLOPT_WALL_COUNT];
     s16 count;
 
     void init();
@@ -55,7 +56,7 @@ struct TBoss3VoloptTargetsPacket {
 // The 6x84 message: the 6x16 targets plus the technique the primary P01s cast.
 struct TBoss3VoloptAttackPacket {
     G_EntityIDHeader header;
-    s8 order[6];
+    s8 order[VOLOPT_WALL_COUNT];
     s16 count;
     s16 tech;
     s16 reserved;
@@ -84,6 +85,61 @@ enum TBoss3Volopt_mode {
     VOLOPT_MODE_PHASE2_INTRO = 3,
     VOLOPT_MODE_PHASE2 = 4,
     VOLOPT_MODE_DEAD = 5,
+};
+
+// The steps of each mode's handler in TObjEnemyCustom::state, after ENEMY_CUSTOM_STATE_ENTER.
+
+// update_intro_cutscene.
+enum TBoss3Volopt_intro_cutscene_step {
+    VOLOPT_INTRO_CUTSCENE_STEP_HOLD_CAMERA = 1, // 210 frames on the scripted camera's first frame
+    VOLOPT_INTRO_CUTSCENE_STEP_PLAY_CAMERA = 2, // until the scripted camera is done, then the core appears
+    VOLOPT_INTRO_CUTSCENE_STEP_WAIT_CORE = 3,   // 90 frames
+};
+
+// update_phase1.
+enum TBoss3Volopt_phase1_step {
+    VOLOPT_PHASE1_STEP_FIGHT = 1,          // select_phase1_attack until every P01 is broken
+    VOLOPT_PHASE1_STEP_START_SHAKE = 2,    // camera shake and rumble; the P01s stop and the core dies
+    VOLOPT_PHASE1_STEP_SHAKE = 3,          // 150 frames of particles around the room
+    VOLOPT_PHASE1_STEP_START_FADE_OUT = 4, // creates the TBoss3VoloptFadeOut
+    VOLOPT_PHASE1_STEP_WAIT_FADE_OUT = 5,
+};
+
+// update_phase2_intro.
+enum TBoss3Volopt_phase2_intro_step {
+    VOLOPT_PHASE2_INTRO_STEP_WAIT_FADE_IN = 1,
+    VOLOPT_PHASE2_INTRO_STEP_HOLD_CAMERA = 2,  // 150 frames on the fixed camera pose
+    VOLOPT_PHASE2_INTRO_STEP_START_CAMERA = 3, // starts the scripted camera
+    VOLOPT_PHASE2_INTRO_STEP_PLAY_CAMERA = 4,  // until it is done
+};
+
+// TBoss3Volopt::attack_step in phase 1 (select_phase1_attack): the core moves to a wall, then the P01s attack until
+// a primary one is hit or broken or two rounds have gone, and the core is released.
+enum TBoss3Volopt_phase1_attack_step {
+    VOLOPT_PHASE1_ATTACK_STEP_MOVE_CORE = 0,
+    VOLOPT_PHASE1_ATTACK_STEP_WAIT_CORE = 1,
+    VOLOPT_PHASE1_ATTACK_STEP_RESET_TRIES = 2,
+    VOLOPT_PHASE1_ATTACK_STEP_P01_ATTACK = 3,
+};
+
+// TBoss3Volopt::attack_step in phase 2 (select_phase2_attack), named after the P02 action each step sends.
+enum TBoss3Volopt_phase2_attack_step {
+    VOLOPT_PHASE2_ATTACK_STEP_NONE = -1, // select_phase2_attack before its roll picks one
+    VOLOPT_PHASE2_ATTACK_STEP_BACK_ATTACK = 0,
+    VOLOPT_PHASE2_ATTACK_STEP_ATTACK = 1,
+    VOLOPT_PHASE2_ATTACK_STEP_PILLAR_HEAL = 2,
+    VOLOPT_PHASE2_ATTACK_STEP_FRONT_ATTACK = 3,
+    VOLOPT_PHASE2_ATTACK_STEP_RING_ATTACK = 4,
+};
+
+// volopt_p01_tech: the technique the primary P01s cast (TBoss3VoloptP01::cast_tech_on_players). The 6x84 message
+// sets it; the 6x16 message (ver.1) has none.
+enum volopt_p01_tech_id {
+    VOLOPT_P01_TECH_NONE = -1,
+    VOLOPT_P01_TECH_GIZONDE = 0,
+    VOLOPT_P01_TECH_FOIE = 1,
+    VOLOPT_P01_TECH_GIBARTA = 2,
+    VOLOPT_P01_TECH_COUNT = 3,
 };
 
 struct TBoss3Volopt : public TObjEnemyCustom {

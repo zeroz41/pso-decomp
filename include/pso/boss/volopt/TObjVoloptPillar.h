@@ -7,11 +7,20 @@
 #include "pso/object/base/TObjChara.h"
 #include <dolphin/mtx.h>
 
+// TObjVoloptPillar::state.
+enum TObjVoloptPillar_state {
+    VOLOPT_PILLAR_STATE_START = 0,
+    VOLOPT_PILLAR_STATE_WAIT = 1,
+    VOLOPT_PILLAR_STATE_FALL = 2,
+    VOLOPT_PILLAR_STATE_LANDED = 3,
+    VOLOPT_PILLAR_STATE_RISE = 4,
+};
+
 // A pillar Vol Opt drops on the floor: it waits, crashes down, damages and
 // pushes away every actor it hits, then rises out of sight.
 class TObjVoloptPillar : public TObjCollidable {
 public:
-    s32 state;
+    TObjVoloptPillar_state state;
     u8 pad_b0[0x4];
     s32 timer;
     f32 start_y;

@@ -21,7 +21,7 @@ static const char *TBoss3VoloptCtrl_name = "TBoss3VoloptCtrl";
 
 TBoss3VoloptCtrl::TBoss3VoloptCtrl() : TObject(tl_02) {
     m_name = TBoss3VoloptCtrl_name;
-    phase = 0;
+    phase = VOLOPT_CTRL_PHASE_START;
     countdown = 3;
 }
 
@@ -30,10 +30,10 @@ TBoss3VoloptCtrl::~TBoss3VoloptCtrl() {}
 void TBoss3VoloptCtrl::run_task() {
     countdown--;
     switch (phase) {
-    case 0:
-        phase = 1;
+    case VOLOPT_CTRL_PHASE_START:
+        phase = VOLOPT_CTRL_PHASE_COUNTDOWN;
         break;
-    case 1:
+    case VOLOPT_CTRL_PHASE_COUNTDOWN:
         if (countdown <= 0) {
             if (volopt_resources_loaded == 0) {
                 TBoss3Volopt::move_to_arena(1);
@@ -43,52 +43,52 @@ void TBoss3VoloptCtrl::run_task() {
                 if (get_main_phase() != MAIN_PHASE_ONLINE) {
                     if (is_split_screen_active() == 1) {
                         unhide_room_set_objects(get_current_floor(), 0, 1);
-                    } else if (get_story_flag(0x2F) != 0) {
-                        dispatch_state(4);
+                    } else if (get_story_flag(STORY_FLAG_RUINS_SEAL_OPEN) != 0) {
+                        dispatch_state(VOLOPT_CTRL_STATE_NO_FIGHT_SEAL_OPEN);
                     } else {
-                        dispatch_state(3);
+                        dispatch_state(VOLOPT_CTRL_STATE_NO_FIGHT_SEAL_CLOSED);
                     }
                 } else {
                     unhide_room_set_objects(get_current_floor(), 0, 1);
                 }
                 unhide_room_set_objects(get_current_floor(), 0, 3);
                 new TBoss3VoloptMusicTrigger;
-                phase = 2;
+                phase = VOLOPT_CTRL_PHASE_RELEASE_PLAYERS;
                 break;
             }
-            phase = -1;
+            phase = VOLOPT_CTRL_PHASE_DESTROY;
             break;
         }
         break;
-    case 2:
+    case VOLOPT_CTRL_PHASE_RELEASE_PLAYERS:
         restore_player_cameras();
         release_players_from_cutscene();
         queue_destruction();
         break;
-    case -1:
+    case VOLOPT_CTRL_PHASE_DESTROY:
         queue_destruction();
         break;
     }
 }
 
-void TBoss3VoloptCtrl::dispatch_state(s32 state) {
+void TBoss3VoloptCtrl::dispatch_state(TBoss3VoloptCtrl_state state) {
     switch (state) {
-    case 0:
+    case VOLOPT_CTRL_STATE_DEFEATED_ONLINE:
         unhide_room_set_objects(get_current_floor(), 0, 1);
         unhide_room_set_objects(get_current_floor(), 0, 3);
         return;
-    case 1:
+    case VOLOPT_CTRL_STATE_DEFEATED_SEAL_CLOSED:
         unhide_room_set_objects(get_current_floor(), 0, 3);
-    case 3:
+    case VOLOPT_CTRL_STATE_NO_FIGHT_SEAL_CLOSED:
         unhide_room_set_objects(get_current_floor(), 0, 2);
         set_wave_object_flags(get_current_floor(), 0, 2, -0x11, 0);
         return;
-    case 2:
+    case VOLOPT_CTRL_STATE_DEFEATED_SEAL_OPEN:
         unhide_room_set_objects(get_current_floor(), 0, 3);
-    case 4:
+    case VOLOPT_CTRL_STATE_NO_FIGHT_SEAL_OPEN:
         unhide_room_set_objects(get_current_floor(), 0, 2);
         return;
-    case 5:
+    case VOLOPT_CTRL_STATE_DEFEATED_SPLIT_SCREEN:
         unhide_room_set_objects(get_current_floor(), 0, 1);
         unhide_room_set_objects(get_current_floor(), 0, 3);
         return;

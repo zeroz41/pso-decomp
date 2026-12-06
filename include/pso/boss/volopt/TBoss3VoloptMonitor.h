@@ -2,6 +2,7 @@
 #define PSO_BOSS_VOLOPT_TBOSS3VOLOPTMONITOR_H
 
 #include "types.h"
+#include "pso/boss/volopt/VoloptWalls.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/system/vector.h"
 
@@ -12,9 +13,6 @@ enum TBoss3VoloptMonitor_mode {
     VOLOPT_MONITOR_MODE_HIT = 4,
     VOLOPT_MONITOR_MODE_DESTROYED = 5,
 };
-
-// Vol Opt's wall monitors: six walls of four, slot = wall * 4 + position.
-#define VOLOPT_MONITOR_SLOTS 24
 
 struct TBoss3VoloptMonitor : public TObjEnemyCustom {
     TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s32 slot_index, s32 start_timer);

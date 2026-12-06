@@ -13,6 +13,19 @@ enum TObjVoloptShutter_state {
     VOLOPT_SHUTTER_STATE_OPENING = 2,
 };
 
+// TObjVoloptShutter::substate while OPENING (update_shutter_state): the front panel drops by 3 (offset_y), then both
+// slide back by 18 (offset_z).
+enum TObjVoloptShutter_opening_substate {
+    VOLOPT_SHUTTER_OPENING_DROP = 0,
+    VOLOPT_SHUTTER_OPENING_SLIDE = 1,
+};
+
+// TObjVoloptShutter::substate while CLOSING (update_shutter_slide): the same two moves undone in reverse order.
+enum TObjVoloptShutter_closing_substate {
+    VOLOPT_SHUTTER_CLOSING_SLIDE = 0,
+    VOLOPT_SHUTTER_CLOSING_RISE = 1,
+};
+
 // One of the shutters of Vol Opt's room. CLOSING runs update_shutter_slide
 // (both panels return to 0), OPENING runs update_shutter_state (the panels move
 // to -3 and -18); each finishes in two phases counted by substate.
