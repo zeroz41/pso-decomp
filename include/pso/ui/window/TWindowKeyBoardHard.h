@@ -59,8 +59,9 @@ int test_keyboard_card_flag_128(s32 client);
 int test_keyboard_card_flag_64(s32 client);
 int test_keyboard_card_flag_32(s32 client);
 int test_keyboard_card_flag_16(s32 client);
-// Bit 1 of the same flags (TRaderMapCore::update_target, TWindowSubQuestBoard).
-s32 is_card_flag_set(s32 client_id);
+// The map direction option (GAME_OPTION_MAP_DIRECTION): mask 1 of the same flags (TRaderMapCore::update_target,
+// TWindowSubOption).
+s32 get_map_direction_option(s32 client_id);
 
 LAYOUT_ASSERT(TWindowKeyBoardHard_size, sizeof(TWindowKeyBoardHard) == 0x74);
 #endif

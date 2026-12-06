@@ -212,7 +212,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION));
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION_FIXED), 0);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION_NON_FIXED), 1);
-        value = is_card_flag_set(client_id);
+        value = get_map_direction_option(client_id);
         break;
     case GAME_OPTION_BUTTON_CONFIG:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG));

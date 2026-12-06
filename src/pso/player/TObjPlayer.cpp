@@ -3938,7 +3938,7 @@ void submit_target_to_player_cursor(TObjCollidable *target, s32 id) {
     if (player != NULL && player->lock_on_cursor != NULL) {
         for (i = 0; i < ARRAY_COUNT(player->lock_on_cursor->action_slots); i++) {
             entry = &player->lock_on_cursor->action_slots[i];
-            if (entry->get_selected_entry() != 0) {
+            if (entry->is_active() != 0) {
                 TMainCursor::try_add_target_candidate(entry, target, player, &player->lock_on_cursor->nearest_target);
             }
         }
@@ -3957,7 +3957,7 @@ void submit_cursor_candidate(TObjCollidable *target, s32) {
             if (o != 0 && o->lock_on_cursor != 0) {
                 for (j = 0; j < ARRAY_COUNT(o->lock_on_cursor->action_slots); j++) {
                     LockOnActionSlot *c = &o->lock_on_cursor->action_slots[j];
-                    if (c->get_selected_entry() != 0) {
+                    if (c->is_active() != 0) {
                         TMainCursor::try_add_target_candidate(c, target, o, &o->lock_on_cursor->nearest_target);
                     }
                 }

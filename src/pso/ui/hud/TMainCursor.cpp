@@ -296,7 +296,7 @@ void TLockOnCursor::render() {
     }
     for (i = 0; i < 4; i++) {
         c = get_action_slot(i);
-        if (c->get_selected_entry() != 0) {
+        if (c->is_active() != 0) {
             n = c->target_records.get_count();
             for (p = c->target_records.get_record(0), j = 0; j < n; j++, p++) {
                 if (!p->is_primary() && !p->is_excluded() && p->get_entity_id() != NO_ENTITY_ID) {
@@ -439,7 +439,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
 
 void TLockOnCursor::sort_list(s32 index) {
     LockOnActionSlot *slot = &action_slots[index];
-    if (slot->get_selected_entry() != 0) {
+    if (slot->is_active() != 0) {
         slot->quick_sort(slot->target_list.get_record(0), 0, slot->target_list.get_count() - 1);
     }
 }
@@ -742,7 +742,7 @@ LockOnActionSlot *TLockOnCursor::find_by_pos(s16 mode, s16 kind) {
     slot = action_slots;
     do {
         if ((mode == (s32)get_cursor_palette_mode(slot)) && (kind == (s32)slot->get_active()) &&
-            (slot->get_selected_entry() != 0)) {
+            (slot->is_active() != 0)) {
             return slot;
         }
         i += 1;
@@ -1756,7 +1756,7 @@ void deactivate_action_channel(LockOnActionSlot *slot) {
     set_action_channel_inactive(&slot->palette_tag);
 }
 
-int LockOnActionSlot::get_selected_entry() {
+int LockOnActionSlot::is_active() {
     return is_channel_active(&palette_tag);
 }
 
