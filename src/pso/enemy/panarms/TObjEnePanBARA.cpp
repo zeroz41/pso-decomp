@@ -117,23 +117,23 @@ const s32 panbara_retreat_angle_offset[2] = { 0x800, -0x800 };
 
 // Indexed by the half's state: set_state runs enter, run_task runs update.
 PanBARAState panarms_state_fn_table[TObjEnePanBARA::STATE_COUNT] = {
-    { &TObjEnePanBARA::reset_state, &TObjEnePanBARA::snap_to_parent_position },
-    { &TObjEnePanBARA::init_split, &TObjEnePanBARA::handle_split_flag },
-    { &TObjEnePanBARA::start_action, &TObjEnePanBARA::update_wait },
-    { &TObjEnePanBARA::init_state_1, &TObjEnePanBARA::update_move_to_target },
-    { &TObjEnePanBARA::init_state_16, &TObjEnePanBARA::update_slide_in },
-    { &TObjEnePanBARA::restore_from_linked_object, &TObjEnePanBARA::update_hit_state },
-    { &TObjEnePanBARA::enter_damage, &TObjEnePanBARA::apply_effect_if_flagged },
+    { &TObjEnePanBARA::enter_reset, &TObjEnePanBARA::snap_to_parent_position },
+    { &TObjEnePanBARA::enter_split, &TObjEnePanBARA::update_split },
+    { &TObjEnePanBARA::enter_wait, &TObjEnePanBARA::update_wait },
+    { &TObjEnePanBARA::enter_move_to_target, &TObjEnePanBARA::update_move_to_target },
+    { &TObjEnePanBARA::enter_slide_in, &TObjEnePanBARA::update_slide_in },
+    { &TObjEnePanBARA::enter_merge, &TObjEnePanBARA::update_merge },
+    { &TObjEnePanBARA::enter_damage, &TObjEnePanBARA::update_damage },
     { &TObjEnePanBARA::enter_dead, &TObjEnePanBARA::update_dead },
     { &TObjEnePanBARA::enter_vanished, &TObjEnePanBARA::update_vanished },
-    { &TObjEnePanBARA::init_state_2, &TObjEnePanBARA::update_chase_target },
-    { &TObjEnePanBARA::init_action, &TObjEnePanBARA::update_retreat },
-    { &TObjEnePanBARA::init_attack_state2, &TObjEnePanBARA::update_attack },
+    { &TObjEnePanBARA::enter_chase_target, &TObjEnePanBARA::update_chase_target },
+    { &TObjEnePanBARA::enter_retreat, &TObjEnePanBARA::update_retreat },
+    { &TObjEnePanBARA::enter_attack, &TObjEnePanBARA::update_attack },
     { &TObjEnePanBARA::enter_call_partner, &TObjEnePanBARA::update_call_partner },
-    { &TObjEnePanBARA::start_phase2_timer150, &TObjEnePanBARA::update_move_to_partner },
+    { &TObjEnePanBARA::enter_move_to_partner, &TObjEnePanBARA::update_move_to_partner },
     { &TObjEnePanBARA::start_phase3_timer12, &TObjEnePanBARA::update_move_timer },
-    { &TObjEnePanBARA::init_open_state, &TObjEnePanBARA::update_heal },
-    { &TObjEnePanBARA::init_attack_state, &TObjEnePanBARA::update_action_timer },
+    { &TObjEnePanBARA::enter_heal, &TObjEnePanBARA::update_heal },
+    { &TObjEnePanBARA::enter_partner_died, &TObjEnePanBARA::update_partner_died },
 };
 
 ModelNodePositionEntry panbara_capture_nodes[2] = {
@@ -597,7 +597,7 @@ void TObjEnePanBARA::spawn_periodic_particle() {
     }
 }
 
-void TObjEnePanBARA::reset_state() {
+void TObjEnePanBARA::enter_reset() {
     collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     move_speed = 0.0f;
     visible = 0;
@@ -611,7 +611,7 @@ void TObjEnePanBARA::snap_to_parent_position() {
     VecCopy(&body_center, &position);
 }
 
-void TObjEnePanBARA::init_split() {
+void TObjEnePanBARA::enter_split() {
     collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 0;
@@ -623,14 +623,14 @@ void TObjEnePanBARA::init_split() {
     set_requested_action(9);
 }
 
-void TObjEnePanBARA::handle_split_flag() {
+void TObjEnePanBARA::update_split() {
     if (this->motion_flags & MOTION_HELD) {
         calc_default_part_position();
         set_state(STATE_WAIT);
     }
 }
 
-void TObjEnePanBARA::start_action() {
+void TObjEnePanBARA::enter_wait() {
     this->set_random_action_timer(15, 60);
     collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->collision_enabled = 1;
@@ -660,7 +660,7 @@ void TObjEnePanBARA::update_wait() {
         this->motion_flags &= ~MOTION_NO_BLEND;
         this->set_requested_action(1);
     }
-    if (this->half_index == 1 && partner->is_phase_12()) {
+    if (this->half_index == 1 && partner->is_calling_partner()) {
         if (partner_distance < 27.5f) {
             set_state(STATE_RETREAT);
             return;
@@ -716,7 +716,7 @@ void TObjEnePanBARA::update_wait() {
         set_state(STATE_CALL_PARTNER);
         return;
     }
-    if (check_can_attack() != 0) {
+    if (is_partner_newly_dead() != 0) {
         set_state(STATE_PARTNER_DIED);
         return;
     }
@@ -730,7 +730,7 @@ void TObjEnePanBARA::update_wait() {
     }
 }
 
-void TObjEnePanBARA::init_state_1() {
+void TObjEnePanBARA::enter_move_to_target() {
     collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(1);
@@ -739,7 +739,7 @@ void TObjEnePanBARA::init_state_1() {
 void TObjEnePanBARA::update_move_to_target() {
     Vec step;
     f32 dist;
-    if (check_can_attack() != 0) {
+    if (is_partner_newly_dead() != 0) {
         set_state(STATE_PARTNER_DIED);
         return;
     }
@@ -782,7 +782,7 @@ void TObjEnePanBARA::update_move_to_target() {
     }
 }
 
-void TObjEnePanBARA::init_state_16() {
+void TObjEnePanBARA::enter_slide_in() {
     collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->action_timer = 22;
     this->motion_flags &= ~MOTION_NO_BLEND;
@@ -795,7 +795,7 @@ void TObjEnePanBARA::update_slide_in() {
     Vec step;
     f32 fraction;
     s32 frames_left;
-    if (check_can_attack() != 0) {
+    if (is_partner_newly_dead() != 0) {
         set_state(STATE_PARTNER_DIED);
         return;
     }
@@ -822,7 +822,7 @@ void TObjEnePanBARA::update_slide_in() {
 
 #pragma fp_contract reset
 
-void TObjEnePanBARA::restore_from_linked_object() {
+void TObjEnePanBARA::enter_merge() {
     collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     VecCopy(&this->position, &this->body->position);
     this->rotation.y = this->body->rotation.y;
@@ -830,7 +830,7 @@ void TObjEnePanBARA::restore_from_linked_object() {
     set_requested_action(8);
 }
 
-void TObjEnePanBARA::update_hit_state() {
+void TObjEnePanBARA::update_merge() {
     if (this->partner->is_dying()) {
         set_state(STATE_WAIT);
         return;
@@ -849,7 +849,7 @@ void TObjEnePanBARA::enter_damage() {
     set_requested_action(5);
 }
 
-void TObjEnePanBARA::apply_effect_if_flagged() {
+void TObjEnePanBARA::update_damage() {
     if (this->motion_flags & MOTION_HELD) {
         set_state(this->prev_state);
     }
@@ -905,7 +905,7 @@ void TObjEnePanBARA::enter_vanished() {
 
 void TObjEnePanBARA::update_vanished() {}
 
-void TObjEnePanBARA::init_state_2() {
+void TObjEnePanBARA::enter_chase_target() {
     collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 1;
@@ -959,14 +959,14 @@ void TObjEnePanBARA::update_chase_target() {
         set_state(STATE_CALL_PARTNER);
         return;
     }
-    if (check_can_attack() != 0) {
+    if (is_partner_newly_dead() != 0) {
         set_state(STATE_PARTNER_DIED);
         return;
     }
     spawn_periodic_particle();
 }
 
-void TObjEnePanBARA::init_action() {
+void TObjEnePanBARA::enter_retreat() {
     collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->set_random_action_timer(15, 30);
     this->visible = 1;
@@ -998,14 +998,14 @@ void TObjEnePanBARA::update_retreat() {
         set_state(STATE_CALL_PARTNER);
         return;
     }
-    if (check_can_attack() != 0) {
+    if (is_partner_newly_dead() != 0) {
         set_state(STATE_PARTNER_DIED);
         return;
     }
     this->spawn_periodic_particle();
 }
 
-void TObjEnePanBARA::init_attack_state2() {
+void TObjEnePanBARA::enter_attack() {
     collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 1;
@@ -1059,7 +1059,7 @@ void TObjEnePanBARA::update_call_partner() {
         set_state(STATE_HEAL);
         return;
     }
-    if (check_can_attack() != 0) {
+    if (is_partner_newly_dead() != 0) {
         set_state(STATE_PARTNER_DIED);
         return;
     }
@@ -1077,7 +1077,7 @@ void TObjEnePanBARA::update_call_partner() {
     this->spawn_periodic_particle();
 }
 
-void TObjEnePanBARA::start_phase2_timer150() {
+void TObjEnePanBARA::enter_move_to_partner() {
     if (this->half_index != 0) {
         collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         this->visible = 1;
@@ -1091,11 +1091,11 @@ void TObjEnePanBARA::start_phase2_timer150() {
 
 void TObjEnePanBARA::update_move_to_partner() {
     Vec v;
-    if (check_can_attack() != 0) {
+    if (is_partner_newly_dead() != 0) {
         set_state(STATE_PARTNER_DIED);
         return;
     }
-    if (--this->action_timer < 0 || !partner->is_phase_12()) {
+    if (--this->action_timer < 0 || !partner->is_calling_partner()) {
         set_state(STATE_WAIT);
         return;
     }
@@ -1146,7 +1146,7 @@ void TObjEnePanBARA::update_move_timer() {
     this->rotation.y = approach_angle_limited(this->rotation.y, this->partner_angle - 0x800, 0x200);
 }
 
-void TObjEnePanBARA::init_open_state() {
+void TObjEnePanBARA::enter_heal() {
     if (this->half_index != 1) {
         collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         this->visible = 1;
@@ -1176,7 +1176,7 @@ void TObjEnePanBARA::update_heal() {
     }
 }
 
-void TObjEnePanBARA::init_attack_state() {
+void TObjEnePanBARA::enter_partner_died() {
     collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 1;
@@ -1194,7 +1194,7 @@ void TObjEnePanBARA::init_attack_state() {
     set_requested_action(2);
 }
 
-void TObjEnePanBARA::update_action_timer() {
+void TObjEnePanBARA::update_partner_died() {
     s32 prev_rotation;
 
     if (--this->action_timer < 0) {

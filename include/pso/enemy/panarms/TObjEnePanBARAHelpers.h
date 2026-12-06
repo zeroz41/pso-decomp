@@ -50,7 +50,7 @@ s32 TObjEnePanBARA::is_moving_to_partner() {
     return (u8)(state == STATE_MOVE_TO_PARTNER);
 }
 
-s32 TObjEnePanBARA::check_can_attack() {
+s32 TObjEnePanBARA::is_partner_newly_dead() {
     u8 result = 0;
     if (partner_death_seen == 0 && partner->is_dying()) {
         result = 1;
@@ -58,7 +58,7 @@ s32 TObjEnePanBARA::check_can_attack() {
     return result;
 }
 
-s32 TObjEnePanBARA::is_phase_12() {
+s32 TObjEnePanBARA::is_calling_partner() {
     return (u8)(state == STATE_CALL_PARTNER);
 }
 

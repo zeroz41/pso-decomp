@@ -56,8 +56,8 @@ public:
     s32 is_below_half_hp();
     s32 has_reached_partner();
     s32 is_moving_to_partner();
-    s32 check_can_attack();
-    s32 is_phase_12();
+    s32 is_partner_newly_dead();
+    s32 is_calling_partner();
     virtual void run_task();
     virtual void render();
     // The half's place beside the body (pos) and its facing (rotation, may be NULL).
@@ -70,28 +70,28 @@ public:
     virtual void run_hit_reaction();
     virtual void run_miss_reaction();
     void set_random_action_timer(int minimum, int range);
-    void update_action_timer();
-    void init_attack_state();
-    void init_open_state();
+    void update_partner_died();
+    void enter_partner_died();
+    void enter_heal();
     void update_move_timer();
     void start_phase3_timer12();
-    void start_phase2_timer150();
+    void enter_move_to_partner();
     void update_attack();
-    void init_attack_state2();
-    void init_action();
+    void enter_attack();
+    void enter_retreat();
     void update_chase_target();
-    void init_state_2();
-    void apply_effect_if_flagged();
-    void update_hit_state();
-    void restore_from_linked_object();
-    void init_state_16();
+    void enter_chase_target();
+    void update_damage();
+    void update_merge();
+    void enter_merge();
+    void enter_slide_in();
     void update_move_to_target();
-    void init_state_1();
-    void start_action();
-    void handle_split_flag();
-    void init_split();
+    void enter_move_to_target();
+    void enter_wait();
+    void update_split();
+    void enter_split();
     void snap_to_parent_position();
-    void reset_state();
+    void enter_reset();
     void spawn_periodic_particle();
     void update_offset_from_parent();
     void reset_split();
@@ -129,7 +129,7 @@ public:
     s32 target_id;          // entity id of the attack target (find_entity_by_id)
     s32 split_hp;           // hp the half starts with when the body splits
     s32 heal_called;        // set by STATE_CALL_PARTNER (half 0 calls the other half to heal); blocks is_below_half_hp
-    s32 partner_death_seen; // set by STATE_PARTNER_DIED, which check_can_attack enters once the partner dies
+    s32 partner_death_seen; // set on entering STATE_PARTNER_DIED (is_partner_newly_dead)
     Vec partner_delta;      // partner position - position, y zeroed (run_task)
     s32 partner_angle;      // facing toward the partner
     f32 partner_distance;
