@@ -35,13 +35,13 @@ struct TWindowSubQuestBoard : public TObject {
 
 LAYOUT_ASSERT(TWindowSubQuestBoard_size, sizeof(TWindowSubQuestBoard) == 0x30);
 
-// The quest board option setters TWindowSubOption::update_quest_board_card_flags calls: each stores
+// The option setters TWindowSubOption::apply_option_value calls, one per GAME_OPTION_*: each stores
 // value into one bit field of client_id's CharacterSaveRecord::card_window_flags.
-void set_board_flags(s32 client_id, s32 value);
-void set_card_window_flags(s32 client_id, s32 value);
-void clear_card_window_flags(s32 client_id, s32 value);
-void set_card_flag_4(s32 client_id, s32 value);
-void set_card_flags_scaled(s32 client_id, s32 value);
-void set_card_flags_direct(s32 client_id, s32 value);
+void set_auto_disconnect_option(s32 client_id, s32 value);
+void set_message_speed_option(s32 client_id, s32 value);
+void set_rumble_option(s32 client_id, s32 value);
+void set_cursor_position_option(s32 client_id, s32 value);
+void set_button_config_option(s32 client_id, s32 value);
+void set_map_direction_option(s32 client_id, s32 value);
 
 #endif
