@@ -624,7 +624,7 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
         return;
     }
     owner->technique_state.reset_slots();
-    c = owner->lock_on_cursor->find_by_pos(ACTION_PALETTE_MODE_TECHNIQUE, kind);
+    c = owner->lock_on_cursor->find_by_palette_tag(ACTION_PALETTE_MODE_TECHNIQUE, kind);
     if (c == NULL) {
         return;
     }

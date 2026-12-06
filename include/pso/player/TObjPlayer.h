@@ -851,7 +851,7 @@ struct TObjPlayer : public TObjChara {
     s32 has_cursor_action();
     static s32 is_effect_channel_active(TObjPlayer *player, s32 index);
     void refresh_party_cursors();
-    void set_action_palette_entry(s32 secondary, s32 valid, s32 idx, action_palette_mode mode, u16 slot);
+    void set_selected_palette_tag(s32 secondary, s32 row, s32 idx, action_palette_mode mode, u16 slot);
     u16 get_selected_palette_tag_slot(s32 secondary, s32 row, s32 index);
     TPlyDispConfigSmth *refresh_effect();
     void update_ground_contact();

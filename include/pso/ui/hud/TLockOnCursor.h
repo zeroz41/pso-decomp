@@ -139,7 +139,7 @@ public:
     void store_sorted_record(TargetCursorRecord *src, TargetCursorRecord *dst);
     s32 get_body_exclude_mask();
     int is_active();
-    u8 get_active();
+    u8 get_palette_slot();
     s32 get_body_include_mask();
     s32 get_actor_exclude_mask();
     s32 get_actor_include_mask();
@@ -217,7 +217,7 @@ struct TLockOnCursor : public TObject {
     ActionPriorityList action_list;
     LockOnTasks tasks;
     MarkerColor marker;
-    LockOnActionSlot action_slots[4]; // inferred: one action palette tag and its targets each (find_by_pos)
+    LockOnActionSlot action_slots[4]; // inferred: one action palette tag and its targets each (find_by_palette_tag)
     LockOnSelection selection;
     LockOnTargetPart target_part;
     LockOnNearestTarget nearest_target;
@@ -228,7 +228,7 @@ struct TLockOnCursor : public TObject {
     u16 get_target_id();
     void set_target_id(u16 target_id);
     virtual void render();
-    void renderSecondaryCursor(CollisionBody *body, s16 type, s32 action);
+    void renderSecondaryCursor(CollisionBody *body, s16 mode, s32 tag_slot);
     virtual void run_task();
     static void free_cursor_resources();
     int is_inactive();
@@ -244,10 +244,10 @@ struct TLockOnCursor : public TObject {
     TObject *get_end_task();
     TObject *get_start_task();
     void reset_and_spawn_cursors();
-    LockOnActionSlot *find_by_pos(s16 mode, s16 kind);
+    LockOnActionSlot *find_by_palette_tag(s16 mode, s16 tag_slot);
     // Fills the four action slots from the player's action palette.
     void bind_action_channels();
-    void setup_action_channel(TObjPlayer *player, s32 slot, s16 kind, s16 id);
+    void setup_action_channel(TObjPlayer *player, s32 slot, s16 mode, s16 tag_slot);
     s32 get_action_cursor_priority(TObjPlayer *player, s32 index);
     void set_cursor_color(TObjPlayer *player, LockOnActionSlot *main_cursor);
     void set_display_flags(TObjPlayer *player, LockOnActionSlot *main_cursor);

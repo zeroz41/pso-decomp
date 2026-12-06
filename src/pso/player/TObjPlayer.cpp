@@ -1031,8 +1031,8 @@ void TObjPlayer::clear_lock_on_cursor(void *data) {
 }
 
 void TObjPlayer::init_action_palette_defaults() {
-    set_action_palette_entry(0, 0, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
-    set_action_palette_entry(0, 1, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
+    set_selected_palette_tag(0, 0, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
+    set_selected_palette_tag(0, 1, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
 }
 
 void TObjPlayer::init_player_substructs(u8 *data) {
@@ -3521,8 +3521,8 @@ void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s
     player->select_action_palette(secondary)->set_tag_slot(row, index, slot);
 }
 
-void TObjPlayer::set_action_palette_entry(s32 secondary, s32 valid, s32 idx, action_palette_mode mode, u16 slot) {
-    this->select_action_palette(secondary)->set_tag(valid, idx, mode, slot);
+void TObjPlayer::set_selected_palette_tag(s32 secondary, s32 row, s32 idx, action_palette_mode mode, u16 slot) {
+    this->select_action_palette(secondary)->set_tag(row, idx, mode, slot);
 }
 
 void TObjPlayer::refresh_party_cursors() {
@@ -4442,7 +4442,8 @@ s32 TObjPlayer::can_use_item(TItem *item) {
             break;
         case TOOL_GROUP_MOON_ATOMIZER:
             if (this->lock_on_cursor != NULL) {
-                slot = this->lock_on_cursor->find_by_pos(ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MOON_ATOMIZER);
+                slot = this->lock_on_cursor->find_by_palette_tag(ACTION_PALETTE_MODE_ITEM,
+                                                                 ACTION_PALETTE_ITEM_MOON_ATOMIZER);
                 if (slot == NULL) {
                     return 0;
                 }

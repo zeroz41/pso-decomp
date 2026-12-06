@@ -84,7 +84,7 @@ void TCustomizeMenuCtrl::run_task() {
         this->custom_equip->clear_flag_and_set_entry_state();
         state = STATE_EQUIP_LIST;
     case STATE_EQUIP_LIST:
-        this->custom_equip->get_cursor_pos(&ev);
+        this->custom_equip->get_cursor_slot_action(&ev);
         update_customize_help_text(&ev);
         if (is_custom_equip_cancelled(this->custom_equip)) {
             main_menu->on_submenu_closed();

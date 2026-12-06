@@ -56,7 +56,7 @@ enum main_cursor_phase_id {
 };
 
 struct TMainCursor : public TObject {
-    TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_palette_mode action_palette, s32 active,
+    TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_palette_mode action_palette, s32 palette_slot,
                 u16 client_id, f32 size);
     virtual ~TMainCursor();
     void set_size(f32);
@@ -78,7 +78,7 @@ struct TMainCursor : public TObject {
     void update_photon_chair();
     virtual void render();
     virtual void run_task();
-    static s32 check_visible(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 type, s32 enabled);
+    static s32 find_action_slot_for_target(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 mode, s32 tag_slot);
     static NJS_OBJECT *get_cursor_model();
     TObjPlayer *get_owner_player();
     void mark_target_invalid();
@@ -123,7 +123,7 @@ void set_cursor_mode(LockOnActionSlot *slot, u8 v);
 void load_target_cursor_models(void);
 void render_marker(TMainCursor *main_cursor);
 struct CsnHit *is_target_obstructed(class LockOnActionSlot *unused, const Vec *to, const Vec *from);
-s32 is_active_channel_matching(LockOnActionSlot *slot, u8 type, u8 enabled);
+s32 is_active_channel_matching(LockOnActionSlot *slot, u8 mode, u8 tag_slot);
 s32 is_channel_active(const gc_tag *tag);
 s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8 kind, u8 parameter);
 void set_action_channel_inactive(gc_tag *tag);

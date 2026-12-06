@@ -109,13 +109,13 @@ PaletteAction *TWindowSubCustomSelect::get_selected_action() {
     return const_cast<PaletteAction *>(&action_table[static_cast<s8>(column) + static_cast<s8>(row) * 3]);
 }
 
-TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot)
-    : TWindowBase(&custom_equip_window_descriptor, slot, get_window_layout_position(15)) {
+TWindowSubCustomEquip::TWindowSubCustomEquip(s32 client)
+    : TWindowBase(&custom_equip_window_descriptor, client, get_window_layout_position(15)) {
     WindowHeading *heading;
     this->m_name = class_name;
-    this->client_index = slot;
+    this->client_index = client;
     this->state_flags = 0;
-    this->slot = 1;
+    this->cursor_pos = 1;
     this->bank = 0;
     this->bank_swap_timer = 0;
     this->front_bank = 0;
@@ -167,8 +167,8 @@ void TWindowSubCustomEquip::render() {
 
 void TWindowSubCustomEquip::handle_cursor_input() {
     s32 controller_index = is_player_input_active(this->client_index);
-    u8 slot_now;
-    u8 slot_wrapped;
+    u8 cursor_now;
+    u8 cursor_wrapped;
     u8 timer;
     WindowSpritePart *entry_16 = static_cast<WindowSpritePart *>(get_array_entry(16));
     ControllerInputContext *window_choice_setting;
@@ -195,27 +195,27 @@ void TWindowSubCustomEquip::handle_cursor_input() {
         }
         if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-            this->slot = (this->slot - 1);
+            this->cursor_pos = (this->cursor_pos - 1);
         }
         if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
-            this->slot = (this->slot + 1);
+            this->cursor_pos = (this->cursor_pos + 1);
         }
         if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
-            this->slot = (this->slot - 1);
+            this->cursor_pos = (this->cursor_pos - 1);
         }
         if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_LEFT, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
-            this->slot = (this->slot + 1);
+            this->cursor_pos = (this->cursor_pos + 1);
         }
-        slot_now = this->slot;
-        if ((s8)slot_now < 0) {
-            this->slot = (slot_now + 3);
+        cursor_now = this->cursor_pos;
+        if ((s8)cursor_now < 0) {
+            this->cursor_pos = (cursor_now + 3);
         }
-        slot_wrapped = this->slot;
-        if ((s8)slot_wrapped >= 3) {
-            this->slot = (slot_wrapped - 3);
+        cursor_wrapped = this->cursor_pos;
+        if ((s8)cursor_wrapped >= 3) {
+            this->cursor_pos = (cursor_wrapped - 3);
         }
     }
 }
@@ -387,20 +387,20 @@ void set_relative_pos(NJS_POINT2 *position, WindowSpritePart *entry) {
 void TWindowSubCustomEquip::toggle_action_binding(PaletteAction *tag) {
     TObjPlayer *player;
     TPlyDispConfigSmth *palette;
-    s32 valid;
-    s32 idx;
+    s32 row;
+    s32 action_slot;
     if ((player = get_player_by_client_id(this->client_index)) == NULL ||
         (palette = player->select_action_palette(0)) == NULL) {
         return;
     }
-    valid = is_type_valid(this->bank);
-    idx = get_saved_slot_for_index(this->slot);
-    if (tag->mode == palette->get_tag_mode(valid, idx) && tag->slot == palette->get_tag_slot(valid, idx)) {
-        player->set_action_palette_entry(0, valid, idx, ACTION_PALETTE_MODE_NONE, 0);
+    row = get_bank_row(this->bank);
+    action_slot = get_action_slot_for_cursor(this->cursor_pos);
+    if (tag->mode == palette->get_tag_mode(row, action_slot) && tag->slot == palette->get_tag_slot(row, action_slot)) {
+        player->set_selected_palette_tag(0, row, action_slot, ACTION_PALETTE_MODE_NONE, 0);
         return;
     }
     remove_duplicate_bindings(tag);
-    player->set_action_palette_entry(0, valid, idx, (action_palette_mode)tag->mode, tag->slot);
+    player->set_selected_palette_tag(0, row, action_slot, (action_palette_mode)tag->mode, tag->slot);
 }
 
 void TWindowSubCustomEquip::remove_duplicate_bindings(const PaletteAction *tag) {
@@ -412,35 +412,35 @@ void TWindowSubCustomEquip::remove_duplicate_bindings(const PaletteAction *tag) 
     }
     if (tag->mode == palette->get_tag_mode(0, ACTION_PALETTE_SLOT_A) &&
         tag->slot == palette->get_tag_slot(0, ACTION_PALETTE_SLOT_A)) {
-        player->set_action_palette_entry(0, 0, ACTION_PALETTE_SLOT_A, ACTION_PALETTE_MODE_NONE, 0);
+        player->set_selected_palette_tag(0, 0, ACTION_PALETTE_SLOT_A, ACTION_PALETTE_MODE_NONE, 0);
     }
     if (tag->mode == palette->get_tag_mode(0, ACTION_PALETTE_SLOT_B) &&
         tag->slot == palette->get_tag_slot(0, ACTION_PALETTE_SLOT_B)) {
-        player->set_action_palette_entry(0, 0, ACTION_PALETTE_SLOT_B, ACTION_PALETTE_MODE_NONE, 0);
+        player->set_selected_palette_tag(0, 0, ACTION_PALETTE_SLOT_B, ACTION_PALETTE_MODE_NONE, 0);
     }
     if (tag->mode == palette->get_tag_mode(0, ACTION_PALETTE_SLOT_X) &&
         tag->slot == palette->get_tag_slot(0, ACTION_PALETTE_SLOT_X)) {
-        player->set_action_palette_entry(0, 0, ACTION_PALETTE_SLOT_X, ACTION_PALETTE_MODE_NONE, 0);
+        player->set_selected_palette_tag(0, 0, ACTION_PALETTE_SLOT_X, ACTION_PALETTE_MODE_NONE, 0);
     }
     if (tag->mode == palette->get_tag_mode(1, ACTION_PALETTE_SLOT_A) &&
         tag->slot == palette->get_tag_slot(1, ACTION_PALETTE_SLOT_A)) {
-        player->set_action_palette_entry(0, 1, ACTION_PALETTE_SLOT_A, ACTION_PALETTE_MODE_NONE, 0);
+        player->set_selected_palette_tag(0, 1, ACTION_PALETTE_SLOT_A, ACTION_PALETTE_MODE_NONE, 0);
     }
     if (tag->mode == palette->get_tag_mode(1, ACTION_PALETTE_SLOT_B) &&
         tag->slot == palette->get_tag_slot(1, ACTION_PALETTE_SLOT_B)) {
-        player->set_action_palette_entry(0, 1, ACTION_PALETTE_SLOT_B, ACTION_PALETTE_MODE_NONE, 0);
+        player->set_selected_palette_tag(0, 1, ACTION_PALETTE_SLOT_B, ACTION_PALETTE_MODE_NONE, 0);
     }
     if (tag->mode == palette->get_tag_mode(1, ACTION_PALETTE_SLOT_X) &&
         tag->slot == palette->get_tag_slot(1, ACTION_PALETTE_SLOT_X)) {
-        player->set_action_palette_entry(0, 1, ACTION_PALETTE_SLOT_X, ACTION_PALETTE_MODE_NONE, 0);
+        player->set_selected_palette_tag(0, 1, ACTION_PALETTE_SLOT_X, ACTION_PALETTE_MODE_NONE, 0);
     }
 }
 
-// An action palette slot reference: the tag mode and the slot it points to.
-void TWindowSubCustomEquip::get_cursor_pos(PaletteAction *tag) {
+// The palette action bound to the slot under the cursor.
+void TWindowSubCustomEquip::get_cursor_slot_action(PaletteAction *tag) {
     s32 i;
     TObjPlayer *player;
-    s32 saved_slot;
+    s32 action_slot;
     TPlyDispConfigSmth *palette;
 
     if ((player = get_player_by_client_id(this->client_index)) == NULL ||
@@ -449,14 +449,14 @@ void TWindowSubCustomEquip::get_cursor_pos(PaletteAction *tag) {
         tag->slot = 0;
         return;
     }
-    i = is_type_valid(this->bank);
-    saved_slot = get_saved_slot_for_index(this->slot);
-    tag->mode = palette->get_tag_mode(i, saved_slot);
-    tag->slot = (s16)palette->get_tag_slot(i, saved_slot);
+    i = get_bank_row(this->bank);
+    action_slot = get_action_slot_for_cursor(this->cursor_pos);
+    tag->mode = palette->get_tag_mode(i, action_slot);
+    tag->slot = (s16)palette->get_tag_slot(i, action_slot);
 }
 
-s32 TWindowSubCustomEquip::get_saved_slot_for_index(u8 slot) {
-    switch ((s8)slot) {
+s32 TWindowSubCustomEquip::get_action_slot_for_cursor(u8 cursor) {
+    switch ((s8)cursor) {
     case 0:
         return ACTION_PALETTE_SLOT_X;
     case 1:
@@ -467,7 +467,7 @@ s32 TWindowSubCustomEquip::get_saved_slot_for_index(u8 slot) {
     return ACTION_PALETTE_SLOT_B;
 }
 
-s32 TWindowSubCustomEquip::is_type_valid(u8 type) {
+s32 TWindowSubCustomEquip::get_bank_row(u8 unused_bank) {
     switch ((s8)this->bank) {
     case 0:
         return 0;
@@ -477,20 +477,20 @@ s32 TWindowSubCustomEquip::is_type_valid(u8 type) {
     }
 }
 
-void TWindowSubCustomEquip::update_palette_slot(s32 slot, u16 kind, u16 index) {
+void TWindowSubCustomEquip::update_palette_slot(s32 slot, u16 mode, u16 tag_slot) {
     TObjPlayer *pl = get_player_by_client_id(this->client_index);
     WindowSpritePart *icon;
     TWindowLayoutNumber *label;
     if (pl != NULL) {
         icon = static_cast<WindowSpritePart *>(get_array_entry(custom_equip_slot_icon_entries[slot]));
         label = static_cast<TWindowLayoutNumber *>(get_array_entry(custom_equip_slot_number_entries[slot]));
-        if (pl->can_use_palette_action(kind, index) != 0) {
+        if (pl->can_use_palette_action(mode, tag_slot) != 0) {
             icon->color = -1;
         } else {
             icon->color = 0xFF404040;
         }
-        draw_action_palette_icon(icon, kind, index);
-        update_palette_item_count_label(label, icon, kind, index, this->client_index);
+        draw_action_palette_icon(icon, mode, tag_slot);
+        update_palette_item_count_label(label, icon, mode, tag_slot, this->client_index);
     }
 }
 
@@ -503,9 +503,9 @@ void TWindowSubCustomEquip::draw_cursor(WindowDrawContext *context) {
 void TWindowSubCustomEquip::get_cursor_origin(NJS_POINT2 *position) {
     s8 idx;
     if (front_bank == 0) {
-        idx = slot + bank * 3;
+        idx = cursor_pos + bank * 3;
     } else {
-        idx = slot + (1 - bank) * 3;
+        idx = cursor_pos + (1 - bank) * 3;
     }
     WindowSpritePart *entry = static_cast<WindowSpritePart *>(get_array_entry(custom_equip_slot_icon_entries[idx]));
     set_relative_pos(position, entry);
