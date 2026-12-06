@@ -23,7 +23,7 @@ TOSwitchTimer::TOSwitchTimer(TObject *parent, ObjectSetData *set_data) : TObjBas
 }
 
 TOSwitchTimer::~TOSwitchTimer() {
-    if ((u32)this->mode == 0U) {
+    if ((u32)this->mode == MODE_CLEAR_TRIGGER) {
         clear_floor_switch_flag(this->trigger_switch, (s16)this->floor);
     }
 }
@@ -42,20 +42,20 @@ void TOSwitchTimer::run_task() {
     u32 switch_state;
 
     switch (this->state) {
-    case 0:
+    case STATE_WAIT_TRIGGER:
         switch_state = is_current_floor_switch_set(this->trigger_switch);
         if ((s32)this->trigger_state != (s32)switch_state) {
             this->trigger_state = switch_state;
             if (switch_state == 1) {
-                this->state = 1;
+                this->state = STATE_COUNT_DOWN;
                 this->timer = 0;
-                if ((u32)this->mode == 0U) {
+                if ((u32)this->mode == MODE_CLEAR_TRIGGER) {
                     this->trigger_state = 0U;
                 }
             }
         }
         return;
-    case 1:
+    case STATE_COUNT_DOWN:
         if (this->tick_sound == 1) {
             if (this->timer < this->steady_after) {
                 if ((this->timer % 30) == 0) {
@@ -69,7 +69,7 @@ void TOSwitchTimer::run_task() {
         this->timer = (elapsed + 1);
         if (elapsed == (s32)this->duration) {
             send_switch_states();
-            this->state = 0;
+            this->state = STATE_WAIT_TRIGGER;
         }
         break;
     }
@@ -90,11 +90,11 @@ void TOSwitchTimer::init_from_set_data() {
     s32 i;
     u16 *ids;
 
-    this->state = 0;
+    this->state = STATE_WAIT_TRIGGER;
     this->timer = 0;
     this->mode = (u32)this->rotation.x;
-    if (this->mode >= 2) {
-        this->mode = 1;
+    if (this->mode >= MODE_COUNT) {
+        this->mode = MODE_SET_TARGETS;
     }
     this->tick_sound = this->rotation.y;
     if ((s32)this->tick_sound > 1) {
@@ -132,7 +132,7 @@ void TOSwitchTimer::send_switch_states() {
     G_SetSwitchFlagFromTimer_6x93 set_packet;
     u16 *switch_id;
     s32 i;
-    if ((u32)this->mode == 0U) {
+    if ((u32)this->mode == MODE_CLEAR_TRIGGER) {
         if ((u16)this->trigger_switch < 256U) {
             clear_packet.init();
             clear_packet.switch_flag_floor = this->floor;

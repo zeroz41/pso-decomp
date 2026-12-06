@@ -225,7 +225,7 @@ TObjBase *TOWreckAncient07::create(ObjectSetData *set_data) {
 
 TOWreckAncientBrakable::TOWreckAncientBrakable(s32 model_index) : TOWreckAncient(model_index) {
     m_name = wreck_ancient_brakable_name;
-    state = 0;
+    state = STATE_INTACT;
     switch_id = -1;
 }
 
@@ -240,18 +240,18 @@ void TOWreckAncientBrakable::run_task() {
     }
     switch (state) {
     default:
-        state = 0;
-    case 0:
+        state = STATE_INTACT;
+    case STATE_INTACT:
         id = switch_id;
         if ((id >= 0) && (id < 256) && (is_current_floor_switch_set((u16)id) == 1)) {
-            state = 1;
+            state = STATE_BROKEN;
             play_sound_effect(0x43C11, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
             spawn_particle_effect(&this->position, 69);
             spawn_particle_effect(&this->position, 70);
             spawn_debris();
         }
         return;
-    case 1:
+    case STATE_BROKEN:
         set_flag8();
         queue_destruction();
         break;

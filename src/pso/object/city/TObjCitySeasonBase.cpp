@@ -503,7 +503,7 @@ TObjCity_Season_FireWork::TObjCity_Season_FireWork(TObject *parent, const Vec *p
     : TObject(parent) {
     m_name = class_name;
     VecCopy(&pos, position);
-    state = 0;
+    state = STATE_RISE;
     handle = NULL;
     limit = riseHeight;
     timer = 0;
@@ -520,7 +520,7 @@ TObjCity_Season_FireWork::~TObjCity_Season_FireWork() {
 
 void TObjCity_Season_FireWork::run_task() {
     switch (state) {
-    case 0:
+    case STATE_RISE:
         if (handle == NULL) {
             handle = spawn_continuous_particle_effect_with_flags(&pos, 132, PARTICLE_FLAG_ANY_DISTANCE);
         }
@@ -530,7 +530,7 @@ void TObjCity_Season_FireWork::run_task() {
             if (riseDistance >= limit) {
                 riseDistance = 0.0f;
                 timer = 0;
-                state = 1;
+                state = STATE_BURST;
                 handle->queue_destruction();
                 handle = NULL;
             } else {
@@ -538,7 +538,7 @@ void TObjCity_Season_FireWork::run_task() {
             }
         }
         break;
-    case 1:
+    case STATE_BURST:
         if (timer == 10) {
             spawn_particle_effect_with_flags(&pos, 133, PARTICLE_FLAG_ANY_DISTANCE);
             spawn_particle_effect_with_flags(&pos, 134, PARTICLE_FLAG_ANY_DISTANCE);
@@ -549,26 +549,26 @@ void TObjCity_Season_FireWork::run_task() {
             timer = 0;
             if (r < 0.33f) {
                 burstEffectId = 135;
-                state = 2;
+                state = STATE_SPARK_EFFECTS;
             } else if (r < 0.66f) {
                 burstEffectId = 136;
-                state = 2;
+                state = STATE_SPARK_EFFECTS;
             } else {
-                state = 3;
+                state = STATE_SPARK_EMITTERS;
             }
         }
         break;
-    case 2:
+    case STATE_SPARK_EFFECTS:
         if (timer == 0 || timer == 4 || timer == 8) {
             spawn_particle_effect_with_flags(&pos, burstEffectId, PARTICLE_FLAG_ANY_DISTANCE);
         }
         timer++;
         pos.y -= 0.8f;
         if (timer > 8) {
-            state = 4;
+            state = STATE_DONE;
         }
         break;
-    case 3:
+    case STATE_SPARK_EMITTERS:
         if (timer == 0 || timer == 4 || timer == 8) {
             Angle3 angle;
             angle.x = 0;
@@ -579,10 +579,10 @@ void TObjCity_Season_FireWork::run_task() {
         timer++;
         pos.y -= 0.8f;
         if (timer > 8) {
-            state = 4;
+            state = STATE_DONE;
         }
         break;
-    case 4:
+    case STATE_DONE:
         queue_destruction();
         break;
     }

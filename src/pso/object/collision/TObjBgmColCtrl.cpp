@@ -77,7 +77,7 @@ TObjBgmCol::~TObjBgmCol() {}
 void TObjBgmCol::run_task() {
     if (get_quest_bgm_issued_flag() == 0) {
         switch (check()) {
-        case 1:
+        case CHECK_ENTERED:
             if (bgm_zone_category != this->category) {
                 if (this->category == BGM_ZONE_CITY) {
                     TObjBgmColCtrl::play_lobby_theme_music();
@@ -88,31 +88,31 @@ void TObjBgmCol::run_task() {
             }
             bgm_zone_claimed = 1;
             return;
-        case 0:
+        case CHECK_INSIDE:
             bgm_zone_claimed = 1;
             break;
-        case 2:
+        case CHECK_OUTSIDE:
             break;
         }
     }
 }
 
-s32 TObjBgmCol::check() {
+TObjBgmCol::check_id TObjBgmCol::check() {
     f32 radius;
 
     radius = this->radius;
     if (is_within_distance(radius * radius)) {
         if ((s32)this->outside != 0) {
             this->outside = 0;
-            return 1;
+            return CHECK_ENTERED;
         }
-        return 0;
+        return CHECK_INSIDE;
     }
     if ((s32)this->outside != 0) {
-        return 2;
+        return CHECK_OUTSIDE;
     }
     this->outside = 1;
-    return 3;
+    return CHECK_LEFT;
 }
 
 s32 TObjBgmCol::is_within_distance(f32 distance_sq) {

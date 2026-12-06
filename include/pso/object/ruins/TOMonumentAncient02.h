@@ -10,6 +10,13 @@ struct QuestObjectEntry;
 class TParticleCtrl;
 
 struct TOMonumentAncient02 : public TObjMapObject {
+    // TOMonumentAncient02's object_state, also kept in its saved object state's flags.
+    enum state_id {
+        STATE_START = 0,     // run_task enables the effect and moves on
+        STATE_WAITING = 1,   // waiting for a player to use it
+        STATE_ACTIVATED = 2, // used: its story flag is set and it loops sound_id
+    };
+
     TOMonumentAncient02(TObject *parent, ObjectSetData *set_data);
     virtual ~TOMonumentAncient02();
     virtual void apply_saved_state(QuestObjectEntry *, s32);

@@ -27,18 +27,18 @@ TObjRaderCol::TObjRaderCol(TObject *parent, ObjectSetData *set_data) : TObjBase(
     apply_object_set_data(set_data);
     radius = scale.x;
     id = (s32)set_params[0];
-    state = 0;
+    state = STATE_BLOCK_REGION;
     delay = 3;
     disallow_rendering();
 }
 
 void TObjRaderCol::run_task() {
     switch (this->state) {
-    case 0:
+    case STATE_BLOCK_REGION:
         TRaderMapCore::block_region_by_id((s16)this->id);
-        this->state = 1;
+        this->state = STATE_WAIT_FOR_PLAYER;
         return;
-    case 1:
+    case STATE_WAIT_FOR_PLAYER:
         if (is_split_screen_active() == 1) {
             check_any_player_in_range();
             return;

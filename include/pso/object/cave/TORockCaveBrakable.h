@@ -5,6 +5,12 @@
 #include "pso/object/cave/TORockCave.h"
 
 struct TORockCaveBrakable : public TORockCave {
+    // Values of state.
+    enum state_id {
+        STATE_INTACT = 0, // waiting for switch_id
+        STATE_BROKEN = 1, // broken: removed on the next frame
+    };
+
     TORockCaveBrakable();
     virtual ~TORockCaveBrakable();
     virtual void run_task();

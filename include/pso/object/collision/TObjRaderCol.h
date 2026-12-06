@@ -5,11 +5,17 @@
 #include "pso/object/base/TObjMotion.h"
 
 struct TObjRaderCol : public TObjBase {
+    // Values of state.
+    enum state_id {
+        STATE_BLOCK_REGION = 0,    // TRaderMapCore::block_region_by_id
+        STATE_WAIT_FOR_PLAYER = 1, // check_local_player_in_range / check_any_player_in_range
+    };
+
     TObjRaderCol(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjRaderCol();
     f32 radius; // scale.x: how near a player must come
     u32 id;     // set_params[0]: the radar region it reveals
-    u32 state;  // 0 blocks its region, 1 waiting for a player
+    u32 state;  // state_id
     s32 delay;  // frames to wait after spawning
     virtual void render();
     void check_local_player_in_range();
