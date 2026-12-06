@@ -4976,7 +4976,7 @@ force_active:
   - close_message__22TQuestVmDownLoadServerFv
   - build_location_text__6TLobbyFv
   - close_window_2c__18TObjChallengeRetryFv
-  - close_window_30__20TAdSystemFileCheckGCFv
+  - close_windows__20TAdSystemFileCheckGCFv
   - close_window__11TAdEp3ExistFv
   - close_window__14TAdPlyStatusGCFv
   - close_window__16TObjOnlineEndingFv
@@ -4998,8 +4998,8 @@ force_active:
   - close_windows__12TAdTimeSetGCFv
   - close_windows__9TObjLukerFv
   - close_windows_and_advance__17TAdEnterPPPPassGCFv
-  - close_windows_and_cleanup__20TAdSystemFileCheckGCFv
-  - close_windows_and_reopen__20TAdSystemFileCheckGCFv
+  - enter_confirm__20TAdSystemFileCheckGCFv
+  - enter_notice_page_2__20TAdSystemFileCheckGCFv
   - close_windows_on_selection__20TAdSystemFileCheckGCFv
   - close_with_callback__22TChallenge4PItemSelectFv
   - cmicon_instance
@@ -5023,7 +5023,7 @@ force_active:
   - configure_scripted_camera_playback__FP14CameraPlaybackl
   - confirm_and_close_if_valid__28THunterGuildSeqOnline_ServerFv
   - confirm_and_free__17TWindowSubComCardFv
-  - confirm_mode_selection__20TAdSystemFileCheckGCFv
+  - update_no_card__20TAdSystemFileCheckGCFv
   - constant_material_color
   - __ct__12T_OWEHMS_ExpFP10TObjPlayer
   - __ct__24ItemTextureArchiveLoaderFPCcll
@@ -6509,14 +6509,14 @@ force_active:
   - handle_login_result__6TLobbyFUi
   - handle_loss_sequence__18TObjChallengeRetryFv
   - handle_lr_input__19TWindowSoundBalanceFv
-  - handle_menu_input__20TAdSystemFileCheckGCFv
+  - update_notice_page_1__20TAdSystemFileCheckGCFv
   - handle_message__13TBoss5GryphonFl
   - handle_message__13TObjEneBm3FlyFl
   - handle_message__13TObjEneMe1GeeFl
   - destroy_state__16TObjEneBm5GibonUFl
   - handle_message__19TObjEneEpsilonGuardFl
   - update_init_state__16TObjEneRe7BeruraFl
-  - handle_mode_selection__20TAdSystemFileCheckGCFv
+  - leave_if_card_unusable__20TAdSystemFileCheckGCFv
   - handle_msg_type1__6TLobbyFl
   - handle_msg_type1_for_idle_slots__6TLobbyFv
   - handle_msg_type2__6TLobbyFl
@@ -8247,10 +8247,10 @@ force_active:
   - move_toward_dest_with_detour__14TObjEneIllGillFv
   - update_approach__15TObjEneDelDepthFv
   - move_update__11TBoss4Type2Fv
-  - multi_chg_game_mode_entry_table
-  - multi_chg_game_mode_text_table_a
-  - multi_chg_game_mode_text_table_b
-  - multi_chg_game_mode_window_extent
+  - system_file_check_state_table
+  - system_file_check_text_english
+  - system_file_check_text_japanese
+  - system_file_check_window_extent
   - multi_confirm_texture_descriptor
   - multi_confirm_texture_entries
   - multi_confirm_texture_list
@@ -13712,7 +13712,7 @@ force_active:
   - request_menu__16TQuestListOnlineFv
   - request_player_camera_offsets__11TBoss6Type2Fff
   - request_scene_change__11TAdEp3ExistFv
-  - request_scene_change_vt__20TAdSystemFileCheckGCFv
+  - update_open_time_set__20TAdSystemFileCheckGCFv
   - request_timed_event__19TPlayerBattleCtrl4PFv
   - request_stand_action__14TObjEneDolmOlmFv
   - request_state_change__12TBoss1DragonFUl
@@ -15468,15 +15468,15 @@ force_active:
   - update_miss__14TObjEneIllGillFv
   - init_stub__15TObjSuisouLobbyFv
   - enter_state_10__20TAdSystemFileCheckGCFv
-  - enter_state_3__20TAdSystemFileCheckGCFv
+  - enter_notice_page_1__20TAdSystemFileCheckGCFv
   - run_state_7__20TAdSystemFileCheckGCFv
   - enter_state_7__20TAdSystemFileCheckGCFv
-  - enter_state_6__20TAdSystemFileCheckGCFv
+  - enter_start_save__20TAdSystemFileCheckGCFv
   - enter_state_2__20TAdSystemFileCheckGCFv
-  - enter_state_9__20TAdSystemFileCheckGCFv
+  - enter_open_time_set__20TAdSystemFileCheckGCFv
   - run_state_8__20TAdSystemFileCheckGCFv
   - enter_state_8__20TAdSystemFileCheckGCFv
-  - enter_state_0__20TAdSystemFileCheckGCFv
+  - enter_no_card__20TAdSystemFileCheckGCFv
   - submit_chat_text__FPc
   - submit_cursor_and_notify__16TOTrapAncient02RFv
   - submit_keyboard_input__11TWindowChatFv
@@ -15788,7 +15788,7 @@ force_active:
   - update_capture__11TBoss4Type3Fv
   - update_capture__14TObjVoloptCageFv
   - update_card_confirm__16TAdChrSelBSlotGCFv
-  - update_card_confirm_selection__20TAdSystemFileCheckGCFv
+  - update_notice_page_2__20TAdSystemFileCheckGCFv
   - update_card_list_window__6TLobbyFv
   - update_card_select__16TAdChrSelBSlotGCFv
   - update_center_position__16TObjEneBm5GibonUFv
@@ -15846,7 +15846,7 @@ force_active:
   - update_combat_action__10TNpcPlayerFv
   - update_computer_machines__13TObjLobbyMainFv
   - update_condition_flags__10TNpcPlayerFv
-  - update_confirm_selection__20TAdSystemFileCheckGCFv
+  - update_confirm__20TAdSystemFileCheckGCFv
   - update_contact_attacks__16TObjEneDellBiterFv
   - update_countdown__11TBoss6Type1Fv
   - update_countdown__11TBoss6Type2Fv
@@ -16074,7 +16074,7 @@ force_active:
   - handle_team_menu__6TLobbyFv
   - update_message__18TWindowMessagePageFv
   - update_mode_selection__20TAdSystemFileCheckGCFv
-  - update_mode_selection_and_save__20TAdSystemFileCheckGCFv
+  - update_start_save__20TAdSystemFileCheckGCFv
   - update_motion_playback__9TBoss6MagFv
   - update_motion_tracks__11TBoss6Type2Fv
   - update_move__17TObjEneMe1CanadinFv

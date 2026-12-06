@@ -27,8 +27,8 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 
-// Message text by id: table_a holds the English text, table_b the Japanese.
-const char *multi_chg_game_mode_text_table_a[11] = {
+// Message text by id, English and Japanese.
+const char *system_file_check_text_english[11] = {
     "\"PSO 1&2 Plus\" save files will overwrite\n"
     "\"PSO 1&2\" save files. When save files\n"
     "are overwritten the following will occur:\n"
@@ -72,7 +72,7 @@ const char *multi_chg_game_mode_text_table_a[11] = {
     "in the Memory Card in Slot A will be recognized.",
     "Next",
 };
-const char *multi_chg_game_mode_text_table_b[11] = {
+const char *system_file_check_text_japanese[11] = {
     "\tJ\x81u\x82o\x82r\x82n\x81@\x82"
     "d\x82o\x82P\x81\x95\x82Q\x81i\x88\xC8\x8D~\x82"
     "d\x82o\x82P\x81\x95\x82Q\x82\xC6\x8C\xC4\x8F\xCC\x81j\x81v\x82\xCC\x83Z\x81[\x83u\n"
@@ -213,29 +213,29 @@ const char *multi_chg_game_mode_text_table_b[11] = {
 };
 
 // Size of the confirm window; the window is centred on the 640-wide screen in __sinit below.
-const f32 multi_chg_game_mode_window_size[2] = { 540.0f, 280.0f };
+const f32 system_file_check_window_size[2] = { 540.0f, 280.0f };
 
-TAdSystemFileCheckGCState multi_chg_game_mode_entry_table[TAdSystemFileCheckGC::STATE_COUNT] = {
-    { &TAdSystemFileCheckGC::enter_state_0, &TAdSystemFileCheckGC::confirm_mode_selection },
+TAdSystemFileCheckGCState system_file_check_state_table[TAdSystemFileCheckGC::STATE_COUNT] = {
+    { &TAdSystemFileCheckGC::enter_no_card, &TAdSystemFileCheckGC::update_no_card },
     { &TAdSystemFileCheckGC::load_system_on_mode_default, &TAdSystemFileCheckGC::update_mode_selection },
     { &TAdSystemFileCheckGC::enter_state_2, &TAdSystemFileCheckGC::check_player_load_result },
-    { &TAdSystemFileCheckGC::enter_state_3, &TAdSystemFileCheckGC::handle_menu_input },
-    { &TAdSystemFileCheckGC::close_windows_and_reopen, &TAdSystemFileCheckGC::update_card_confirm_selection },
-    { &TAdSystemFileCheckGC::close_windows_and_cleanup, &TAdSystemFileCheckGC::update_confirm_selection },
-    { &TAdSystemFileCheckGC::enter_state_6, &TAdSystemFileCheckGC::update_mode_selection_and_save },
+    { &TAdSystemFileCheckGC::enter_notice_page_1, &TAdSystemFileCheckGC::update_notice_page_1 },
+    { &TAdSystemFileCheckGC::enter_notice_page_2, &TAdSystemFileCheckGC::update_notice_page_2 },
+    { &TAdSystemFileCheckGC::enter_confirm, &TAdSystemFileCheckGC::update_confirm },
+    { &TAdSystemFileCheckGC::enter_start_save, &TAdSystemFileCheckGC::update_start_save },
     { &TAdSystemFileCheckGC::enter_state_7, &TAdSystemFileCheckGC::run_state_7 },
     { &TAdSystemFileCheckGC::enter_state_8, &TAdSystemFileCheckGC::run_state_8 },
-    { &TAdSystemFileCheckGC::enter_state_9, &TAdSystemFileCheckGC::request_scene_change_vt },
+    { &TAdSystemFileCheckGC::enter_open_time_set, &TAdSystemFileCheckGC::update_open_time_set },
     { &TAdSystemFileCheckGC::enter_state_10, &TAdSystemFileCheckGC::close_windows_on_selection },
 };
 __declspec(section
-           ".data") f32 multi_chg_game_mode_window_extent[2] = { 0.5f * (640.0f - multi_chg_game_mode_window_size[0]),
-                                                                 70.0f };
+           ".data") f32 system_file_check_window_extent[2] = { 0.5f * (640.0f - system_file_check_window_size[0]),
+                                                               70.0f };
 __declspec(section ".data") NJS_POINT2 system_file_check_menu_pos = {
-    20.0f + multi_chg_game_mode_window_extent[0],
-    10.0f + (multi_chg_game_mode_window_extent[1] + multi_chg_game_mode_window_size[1]),
+    20.0f + system_file_check_window_extent[0],
+    10.0f + (system_file_check_window_extent[1] + system_file_check_window_size[1]),
 };
-f32 system_file_check_menu_height = multi_chg_game_mode_window_size[0] - 40.0f;
+f32 system_file_check_menu_height = system_file_check_window_size[0] - 40.0f;
 
 TAdSystemFileCheckGC::TAdSystemFileCheckGC(TObject *object) : TObject(object) {
     state = STATE_NONE;
@@ -271,20 +271,20 @@ void TAdSystemFileCheckGC::run_task() {
     if (this->status & SYSTEM_FILE_STATUS_NO_CARD) {
         set_state(STATE_OPEN_TIME_SET);
     }
-    TAdSystemFileCheckGCState *entry = &multi_chg_game_mode_entry_table[this->state];
+    TAdSystemFileCheckGCState *entry = &system_file_check_state_table[this->state];
     TAdSystemFileCheckGCAction task = entry->task;
     if (task != 0) {
         (this->*task)();
     }
 }
 
-void TAdSystemFileCheckGC::enter_state_0() {
-    close_window_30();
+void TAdSystemFileCheckGC::enter_no_card() {
+    close_windows();
     open_message_window(4);
 }
 
-void TAdSystemFileCheckGC::confirm_mode_selection() {
-    if ((handle_mode_selection()) == 0) {
+void TAdSystemFileCheckGC::update_no_card() {
+    if ((leave_if_card_unusable()) == 0) {
         set_state(STATE_LOAD_SYSTEM_FILE);
     }
 }
@@ -313,7 +313,7 @@ s32 TAdSystemFileCheckGC::check_system_file_status() {
 void TAdSystemFileCheckGC::set_state(state_id new_state) {
     if (state != new_state) {
         state = new_state;
-        TAdSystemFileCheckGCAction enter = multi_chg_game_mode_entry_table[state].enter;
+        TAdSystemFileCheckGCAction enter = system_file_check_state_table[state].enter;
         if (enter != 0) {
             (this->*enter)();
         }
@@ -326,14 +326,14 @@ void TAdSystemFileCheckGC::run_state_8() {
     TAdMultiChgGameModeGC::open_title_scene();
 }
 
-void TAdSystemFileCheckGC::enter_state_9() {}
+void TAdSystemFileCheckGC::enter_open_time_set() {}
 
-void TAdSystemFileCheckGC::request_scene_change_vt() {
+void TAdSystemFileCheckGC::update_open_time_set() {
     TAdMultiChgGameModeGC::open_time_set_scene();
 }
 
 void TAdSystemFileCheckGC::enter_state_2() {
-    if (handle_mode_selection() != 0) {
+    if (leave_if_card_unusable() != 0) {
         return;
     }
     if (TAdSinglePlyChrSelectGC::load_system_file_flag() == (u32)MEMCARD_RESULT_NO_FILE) {
@@ -342,7 +342,7 @@ void TAdSystemFileCheckGC::enter_state_2() {
 }
 
 void TAdSystemFileCheckGC::check_player_load_result() {
-    if (handle_mode_selection() != 0) {
+    if (leave_if_card_unusable() != 0) {
         return;
     }
     if (get_card_load_sequence_state() != CARD_LOAD_SEQUENCE_IDLE) {
@@ -362,10 +362,10 @@ void TAdSystemFileCheckGC::check_player_load_result() {
     }
 }
 
-void TAdSystemFileCheckGC::enter_state_6() {}
+void TAdSystemFileCheckGC::enter_start_save() {}
 
-void TAdSystemFileCheckGC::update_mode_selection_and_save() {
-    if ((handle_mode_selection()) == 0) {
+void TAdSystemFileCheckGC::update_start_save() {
+    if ((leave_if_card_unusable()) == 0) {
         TAdSinglePlyChrSelectGC::refresh_char_slots();
         if (TAdSinglePlyChrSelectGC::encrypt_save_and_write() != 0) {
             set_state(STATE_WAIT_SAVE);
@@ -378,25 +378,25 @@ void TAdSystemFileCheckGC::update_mode_selection_and_save() {
 void TAdSystemFileCheckGC::enter_state_7() {}
 
 void TAdSystemFileCheckGC::run_state_7() {
-    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
+    if ((leave_if_card_unusable() == 0) && (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
         set_state(STATE_OPEN_TITLE);
     }
 }
 
-s32 TAdSystemFileCheckGC::handle_mode_selection() {
-    s32 selection = this->status;
-    if (selection & SYSTEM_FILE_STATUS_NO_CARD) {
+s32 TAdSystemFileCheckGC::leave_if_card_unusable() {
+    s32 card_status = this->status;
+    if (card_status & SYSTEM_FILE_STATUS_NO_CARD) {
         set_state(STATE_OPEN_TIME_SET);
         return 1;
     }
-    if (selection & SYSTEM_FILE_STATUS_CARD_BUSY) {
+    if (card_status & SYSTEM_FILE_STATUS_CARD_BUSY) {
         return 0;
     }
-    if (selection & SYSTEM_FILE_STATUS_CARD_UNUSABLE) {
+    if (card_status & SYSTEM_FILE_STATUS_CARD_UNUSABLE) {
         set_state(STATE_OPEN_TIME_SET);
         return 1;
     }
-    if (selection & SYSTEM_FILE_STATUS_FILES_MISSING) {
+    if (card_status & SYSTEM_FILE_STATUS_FILES_MISSING) {
         set_state(STATE_OPEN_TIME_SET);
         return 1;
     }
@@ -404,18 +404,18 @@ s32 TAdSystemFileCheckGC::handle_mode_selection() {
 }
 
 void TAdSystemFileCheckGC::load_system_on_mode_default() {
-    if (handle_mode_selection() == 0) {
+    if (leave_if_card_unusable() == 0) {
         load_system_file(0);
     }
 }
 
 void TAdSystemFileCheckGC::update_mode_selection() {
-    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
+    if ((leave_if_card_unusable() == 0) && (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
         set_state(STATE_CHECK_CHARACTER_FILE);
     }
 }
 
-void TAdSystemFileCheckGC::enter_state_3() {
+void TAdSystemFileCheckGC::enter_notice_page_1() {
     if (menu_window != NULL) {
         menu_window->close();
         menu_window = NULL;
@@ -441,17 +441,17 @@ void TAdSystemFileCheckGC::create_back_objects() {
     }
 }
 
-void TAdSystemFileCheckGC::handle_menu_input() {
+void TAdSystemFileCheckGC::update_notice_page_1() {
     s32 selected_menu_value;
     u8 *window_menu;
-    if (handle_mode_selection() == 0) {
+    if (leave_if_card_unusable() == 0) {
         window_menu = (u8 *)menu_window;
         if (window_menu != NULL) {
             if (((TWindowMenu *)window_menu)->is_decided()) {
                 selected_menu_value = menu_window->get_selected_value();
                 switch (selected_menu_value) {
                 case 0:
-                    close_window_30();
+                    close_windows();
                     close_menu_window();
                     set_state(STATE_NOTICE_PAGE_2);
                     return;
@@ -503,7 +503,7 @@ void TAdSystemFileCheckGC::close_menu_window() {
     }
 }
 
-void TAdSystemFileCheckGC::close_window_30() {
+void TAdSystemFileCheckGC::close_windows() {
     TWindowBase *window_base = (TWindowBase *)message_window;
     if (window_base != NULL) {
         window_base->close();
@@ -517,14 +517,14 @@ void TAdSystemFileCheckGC::open_message_window(s32 index) {
         this->message_window->close();
         this->message_window = NULL;
     }
-    this->message_window = create_message_window_for_size((NJS_POINT2 *)multi_chg_game_mode_window_extent,
-                                                          (NJS_POINT2 *)multi_chg_game_mode_window_size);
+    this->message_window = create_message_window_for_size((NJS_POINT2 *)system_file_check_window_extent,
+                                                          (NJS_POINT2 *)system_file_check_window_size);
     if (this->message_window != NULL) {
         this->message_window->append_line(get_system_file_check_text(index, this->language), 3);
     }
 }
 
-void TAdSystemFileCheckGC::close_windows_and_reopen() {
+void TAdSystemFileCheckGC::enter_notice_page_2() {
     if (menu_window != NULL) {
         menu_window->close();
         menu_window = NULL;
@@ -540,16 +540,16 @@ void TAdSystemFileCheckGC::close_windows_and_reopen() {
     }
 }
 
-void TAdSystemFileCheckGC::update_card_confirm_selection() {
+void TAdSystemFileCheckGC::update_notice_page_2() {
     s32 selected_menu_value;
 
-    if (handle_mode_selection() == 0) {
+    if (leave_if_card_unusable() == 0) {
         if (menu_window != 0) {
             if (menu_window->is_decided()) {
                 selected_menu_value = menu_window->get_selected_value();
                 switch (selected_menu_value) {
                 case 0:
-                    close_window_30();
+                    close_windows();
                     close_menu_window();
                     set_state(STATE_CONFIRM);
                     return;
@@ -565,7 +565,7 @@ void TAdSystemFileCheckGC::update_card_confirm_selection() {
     }
 }
 
-void TAdSystemFileCheckGC::close_windows_and_cleanup() {
+void TAdSystemFileCheckGC::enter_confirm() {
     if (menu_window != NULL) {
         menu_window->close();
         menu_window = NULL;
@@ -581,11 +581,11 @@ void TAdSystemFileCheckGC::close_windows_and_cleanup() {
     }
 }
 
-void TAdSystemFileCheckGC::update_confirm_selection() {
+void TAdSystemFileCheckGC::update_confirm() {
     s32 selected_menu_value;
     TWindowMenu *menu;
 
-    if (handle_mode_selection() == 0) {
+    if (leave_if_card_unusable() == 0) {
         menu = menu_window;
         if (menu != NULL) {
             if (menu->is_decided()) {
@@ -593,7 +593,7 @@ void TAdSystemFileCheckGC::update_confirm_selection() {
                 switch (selected_menu_value) {
                 case 0:
                     set_state(STATE_START_SAVE);
-                    close_window_30();
+                    close_windows();
                     open_message_window(8);
                     return;
                 case 1:
@@ -609,14 +609,14 @@ void TAdSystemFileCheckGC::update_confirm_selection() {
 }
 
 void TAdSystemFileCheckGC::enter_state_10() {
-    if (handle_mode_selection() != 0) {
+    if (leave_if_card_unusable() != 0) {
         return;
     }
 }
 
 void TAdSystemFileCheckGC::close_windows_on_selection() {
     TObject *window;
-    if (handle_mode_selection() == 0) {
+    if (leave_if_card_unusable() == 0) {
         window = message_window;
         if (window != NULL) {
             window->queue_destruction();
@@ -637,7 +637,7 @@ const char *TAdSystemFileCheckGC::get_system_file_check_text(s32 index, s32 text
         return get_message_text(index);
     }
     if (text_set == 0) {
-        return multi_chg_game_mode_text_table_b[index];
+        return system_file_check_text_japanese[index];
     }
-    return multi_chg_game_mode_text_table_a[index];
+    return system_file_check_text_english[index];
 }
