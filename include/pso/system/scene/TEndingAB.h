@@ -2,6 +2,7 @@
 #define PSO_SYSTEM_SCENE_TENDINGAB_H
 
 #include "pso/system/task/TObject.h"
+#include "pso/system/scene/EndingPictureSequence.h"
 #include <stddef.h>
 #include <ginja/GinjaMaterialState.h>
 
@@ -13,7 +14,7 @@ struct EndingWallQuad {
 
 class TEndingAB : public TObject {
 public:
-    static s32 fade_sequence_state;
+    static ending_picture_state fade_sequence_state;
     TEndingAB(TObject *parent);
     virtual ~TEndingAB();
     virtual void run_task();

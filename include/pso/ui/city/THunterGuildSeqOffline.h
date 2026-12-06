@@ -64,7 +64,5 @@ s32 get_online_client_instance(s32 client_id);
 s32 get_online_server_instance(s32 client_id);
 s32 get_offline_instance(s32 client_id);
 s32 is_near_designated_player(void);
-// 2 for a one-member party, 1 when every player is near the designated client, 0 otherwise.
-s32 check_party_gathered();
 
 #endif

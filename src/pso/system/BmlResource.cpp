@@ -294,7 +294,7 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
         loaded_textures = 0;
         loaded_motions = 0;
         loaded_models = 0;
-        load_state = 0;
+        load_state = BML_LOAD_STATE_OPEN;
         pad_14 = 0;
         add_named_entry(this, descriptor->archive_filename);
     }
@@ -521,10 +521,10 @@ void free_chr_select_data() {
 s32 LoadBmlExec(BmlResource *bml, const char *name) {
     s32 n;
     switch (bml->load_state) {
-    case 0:
+    case BML_LOAD_STATE_OPEN:
         bml_archive_header = NULL;
         if (bml->flags & 0x200) {
-            bml->load_state = 9;
+            bml->load_state = BML_LOAD_STATE_CANCELLED;
             break;
         }
         bml_load_entry_index = 0;
@@ -532,7 +532,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
         lobby_bml_file_handle = ADXF_Open(name, 0);
         if (lobby_bml_file_handle == 0) {
             file_debug_printf("LoadBmlExec: %s cannot open.", name);
-            bml->load_state = 11;
+            bml->load_state = BML_LOAD_STATE_OPEN_FAILED;
             return -1;
         }
         n = ((bml->model_count + bml->motion_count + 1) * 64 + 0x7FF) / 0x800;
@@ -543,12 +543,12 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
         bml_header_record_ptr = bml_archive_header->recs;
         ADXF_ReadNw(lobby_bml_file_handle, n, bml_load_buffer);
         set_read_params(&lobby_bml_file_handle, (int)n, bml_archive_header);
-        bml->load_state = 1;
-    case 1:
+        bml->load_state = BML_LOAD_STATE_READ_HEADER;
+    case BML_LOAD_STATE_READ_HEADER:
         if (bml->flags & 0x200) {
             reset_read_state();
             ADXF_Close(lobby_bml_file_handle);
-            bml->load_state = 9;
+            bml->load_state = BML_LOAD_STATE_CANCELLED;
         } else if (ADXF_GetStat(lobby_bml_file_handle) == 3) {
             reset_read_state();
             switch (bml_archive_header->compressed) {
@@ -559,14 +559,14 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
                 bml_load_state = 0;
                 break;
             }
-            bml->load_state = 2;
+            bml->load_state = BML_LOAD_STATE_READ_MODEL;
         }
         break;
-    case 2:
+    case BML_LOAD_STATE_READ_MODEL:
         if (bml->flags & 0x200) {
             reset_read_state();
             ADXF_Close(lobby_bml_file_handle);
-            bml->load_state = 9;
+            bml->load_state = BML_LOAD_STATE_CANCELLED;
         } else if (bml->loaded_models < bml->model_count) {
             n = (bml_header_record_ptr->size + 0x7FF) / 0x800;
             switch ((s8)bml_load_state) {
@@ -579,16 +579,16 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
                 file_debug_printf("TBinModel: Illegal File Format");
                 break;
             }
-            bml->load_state = 3;
+            bml->load_state = BML_LOAD_STATE_LOAD_MODEL;
         } else {
-            bml->load_state = 4;
+            bml->load_state = BML_LOAD_STATE_READ_MOTION;
         }
         break;
-    case 3:
+    case BML_LOAD_STATE_LOAD_MODEL:
         if (bml->flags & 0x200) {
             reset_read_state();
             ADXF_Close(lobby_bml_file_handle);
-            bml->load_state = 9;
+            bml->load_state = BML_LOAD_STATE_CANCELLED;
         } else if (ADXF_GetStat(lobby_bml_file_handle) == 3) {
             reset_read_state();
             switch ((s8)bml_load_state) {
@@ -608,14 +608,14 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
                 break;
             }
             bml_header_record_ptr++;
-            bml->load_state = 2;
+            bml->load_state = BML_LOAD_STATE_READ_MODEL;
         }
         break;
-    case 4:
+    case BML_LOAD_STATE_READ_MOTION:
         if (bml->flags & 0x200) {
             reset_read_state();
             ADXF_Close(lobby_bml_file_handle);
-            bml->load_state = 9;
+            bml->load_state = BML_LOAD_STATE_CANCELLED;
         } else if (bml->loaded_motions < bml->motion_count) {
             n = (bml_header_record_ptr->size + 0x7FF) / 0x800;
             switch ((s8)bml_load_state) {
@@ -628,19 +628,19 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
                 file_debug_printf("TBinModel: Illegal File Format");
                 break;
             }
-            bml->load_state = 5;
+            bml->load_state = BML_LOAD_STATE_LOAD_MOTION;
         } else {
             reset_read_state();
             ADXF_Close(lobby_bml_file_handle);
             bml_header_record_ptr = bml_archive_header->recs;
-            bml->load_state = 6;
+            bml->load_state = BML_LOAD_STATE_READ_TEXTURE;
         }
         break;
-    case 5:
+    case BML_LOAD_STATE_LOAD_MOTION:
         if (bml->flags & 0x200) {
             reset_read_state();
             ADXF_Close(lobby_bml_file_handle);
-            bml->load_state = 9;
+            bml->load_state = BML_LOAD_STATE_CANCELLED;
         } else if (ADXF_GetStat(lobby_bml_file_handle) == 3) {
             reset_read_state();
             switch ((s8)bml_load_state) {
@@ -661,10 +661,10 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
                 break;
             }
             bml_header_record_ptr++;
-            bml->load_state = 4;
+            bml->load_state = BML_LOAD_STATE_READ_MOTION;
         }
         break;
-    case 6:
+    case BML_LOAD_STATE_READ_TEXTURE:
         while (bml->models[bml_load_entry_index].texlist == NULL) {
             bml_load_entry_index++;
             bml_header_record_ptr++;
@@ -694,17 +694,17 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
                 bml_header_record_ptr++;
                 break;
             }
-            bml->load_state = 7;
+            bml->load_state = BML_LOAD_STATE_LOAD_TEXTURE;
         } else {
             bml->set_flag_and_notify();
-            bml->load_state = 10;
+            bml->load_state = BML_LOAD_STATE_DONE;
         }
         break;
-    case 7:
+    case BML_LOAD_STATE_LOAD_TEXTURE:
         if (bml->flags & 0x200) {
             reset_read_state();
             ADXF_Close(lobby_bml_file_handle);
-            bml->load_state = 9;
+            bml->load_state = BML_LOAD_STATE_CANCELLED;
         } else if (ADXF_GetStat(lobby_bml_file_handle) == 3) {
             reset_read_state();
             load_gvm_texture_archive(lobby_bml_read_buffer, bml->models[bml_load_entry_index].texlist);
@@ -712,16 +712,16 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             bml_load_entry_index++;
             bml_header_record_ptr++;
             bml->loaded_textures++;
-            bml->load_state = 6;
+            bml->load_state = BML_LOAD_STATE_READ_TEXTURE;
         }
         break;
-    case 9:
-        bml->load_state = 10;
-    case 10:
+    case BML_LOAD_STATE_CANCELLED:
+        bml->load_state = BML_LOAD_STATE_DONE;
+    case BML_LOAD_STATE_DONE:
         tmp_buf_release("LoadBmlExec");
         bml_archive_header = NULL;
         return 1;
-    case 11:
+    case BML_LOAD_STATE_OPEN_FAILED:
         tmp_buf_release("LoadBmlExec");
         bml_archive_header = NULL;
         return -1;

@@ -34,6 +34,21 @@ struct BmlResourceDescriptor;
 
 typedef void (*BmlLoadCallback)(void *);
 
+// BmlResource::load_state: LoadBmlExec's steps through a requested archive.
+enum BmlResource_load_state {
+    BML_LOAD_STATE_OPEN = 0,         // opens the archive and reads its header
+    BML_LOAD_STATE_READ_HEADER = 1,  // waits for the header
+    BML_LOAD_STATE_READ_MODEL = 2,   // reads the next model, or moves on to the motions
+    BML_LOAD_STATE_LOAD_MODEL = 3,   // waits for it and loads it
+    BML_LOAD_STATE_READ_MOTION = 4,  // reads the next motion, or moves on to the textures
+    BML_LOAD_STATE_LOAD_MOTION = 5,  // waits for it and loads it
+    BML_LOAD_STATE_READ_TEXTURE = 6, // reads the next model's texture archive, or finishes
+    BML_LOAD_STATE_LOAD_TEXTURE = 7, // waits for it and loads it
+    BML_LOAD_STATE_CANCELLED = 9,
+    BML_LOAD_STATE_DONE = 10,
+    BML_LOAD_STATE_OPEN_FAILED = 11,
+};
+
 struct BmlResource {
     BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCallback callback, void *context, void *arena);
     ~BmlResource();
@@ -54,7 +69,7 @@ struct BmlResource {
     s32 loaded_models;
     s32 loaded_motions;
     s32 loaded_textures;
-    s32 load_state;
+    BmlResource_load_state load_state;
     s32 pad_14; // zeroed by the constructor, never read
     void *handles[256];
     s32 handle_count;

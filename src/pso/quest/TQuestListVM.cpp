@@ -1,4 +1,6 @@
+#include "pso/system/TextGroup.h"
 #include "pso/system/memory.h"
+#include "pso/map/Episode.h"
 #include "pso/system/save/CardFileInfo.h"
 #include "pso/system/save/CardSaveFile.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -28,6 +30,7 @@
 #include "pso/quest/QuestOpcodeHandlers.h"
 #include "pso/quest/QuestActiveFlag.h"
 #include "pso/ui/frontend/CardFileAccess.h"
+#include "pso/ui/CounterTextLookup.h"
 
 extern const char quest_file_prefix[] = "PSO______0";
 extern const char quest_file_99_name[] = "PSO______099";
@@ -212,17 +215,17 @@ void TQuestListVM::scan_memcard_quest_files() {
         memset(file_name, 0, sizeof(file_name));
         sprintf(file_name, quest_file_name_format, quest_file_prefix, scan_index + 1);
         switch (TAdPlayerLoadGC::find_card_file(scan_card_slot, file_name)) {
-        case 0:
+        case MEMCARD_RESULT_OK:
             has_dat = 1;
             break;
-        case -191:
+        case MEMCARD_RESULT_FILE_CORRUPT:
             has_dat = 0;
             scan_card_error = 1;
             break;
-        case -255:
-        case -253:
-        case -251:
-        case -1:
+        case MEMCARD_RESULT_NO_CARD:
+        case MEMCARD_RESULT_CORRUPT:
+        case MEMCARD_RESULT_NO_FILE:
+        case MEMCARD_RESULT_BUSY:
         default:
             has_dat = 0;
             break;
@@ -230,7 +233,7 @@ void TQuestListVM::scan_memcard_quest_files() {
         memset(file_name, 0, sizeof(file_name));
         sprintf(file_name, quest_file_name_format, quest_file_prefix, scan_index);
         switch (TAdPlayerLoadGC::find_card_file(scan_card_slot, file_name)) {
-        case 0:
+        case MEMCARD_RESULT_OK:
             if (has_dat == 0) {
                 scan_card_error = 1;
                 break;
@@ -240,17 +243,17 @@ void TQuestListVM::scan_memcard_quest_files() {
             entries[entry_count].card_slot = scan_card_slot;
             set_state(3);
             return;
-        case -191:
+        case MEMCARD_RESULT_FILE_CORRUPT:
             scan_card_error = 1;
             break;
-        case -251:
+        case MEMCARD_RESULT_NO_FILE:
             if (has_dat != 0) {
                 scan_card_error = 1;
             }
             break;
-        case -255:
-        case -253:
-        case -1:
+        case MEMCARD_RESULT_NO_CARD:
+        case MEMCARD_RESULT_CORRUPT:
+        case MEMCARD_RESULT_BUSY:
         default:
             break;
         }
@@ -311,7 +314,7 @@ void TQuestListVM::process_download_entry() {
 
     if (poll_memcard_result(entries[entry_count].card_slot) == 0) {
         switch (verify_card_save_header(&file, card_buffer)) {
-        case 0:
+        case MEMCARD_RESULT_OK:
             seed_download_rng(get_download_seed());
             TQuestVmDownLoadServer::unshuffle_and_decrypt(file.data, file.size);
             if (TQuestVmDownLoadServer::verify_checksum(file.data, file.size) == 0) {
@@ -336,12 +339,12 @@ void TQuestListVM::process_download_entry() {
                 set_state(2);
             }
             break;
-        case -0xDF:
+        case MEMCARD_RESULT_INCOMPATIBLE:
             scan_download_error = 1;
             scan_index += 2;
             set_state(2);
             break;
-        case -0xE0:
+        case MEMCARD_RESULT_BAD_HEADER_CRC:
             scan_download_error = 1;
             scan_index += 2;
             set_state(2);
@@ -468,7 +471,7 @@ void TQuestListVM::poll_quest_download() {
     if (list_window != NULL) {
         if (poll_memcard_result(entries[list_window->get_cursor_value()].card_slot) == 0) {
             switch (verify_card_save_header(&file, card_buffer)) {
-            case 0:
+            case MEMCARD_RESULT_OK:
                 seed_download_rng(get_download_seed());
                 TQuestVmDownLoadServer::unshuffle_and_decrypt(file.data, file.size);
                 if (TQuestVmDownLoadServer::verify_checksum(file.data, file.size) == 0) {
@@ -599,7 +602,7 @@ void TQuestListVM::load_downloaded_quest() {
     if (list_window != NULL) {
         if (poll_memcard_result(entries[list_window->get_cursor_value()].card_slot) == 0) {
             switch (verify_card_save_header(&file, card_buffer)) {
-            case 0:
+            case MEMCARD_RESULT_OK:
                 seed_download_rng(get_download_seed());
                 TQuestVmDownLoadServer::unshuffle_and_decrypt(file.data, file.size);
                 if (TQuestVmDownLoadServer::verify_checksum(file.data, file.size) == 0) {

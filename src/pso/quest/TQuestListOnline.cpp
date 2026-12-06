@@ -20,11 +20,13 @@
 #include <stddef.h>
 #include "pso/network/TProtocol.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
+#include "pso/system/TMemberCheck.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/quest/QuestStoryFlags.h"
+#include "pso/map/Episode.h"
 #include "pso/ui/city/TShopWindowBase.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/quest/TQuestListVM.h"
@@ -323,7 +325,7 @@ void TQuestListOnline::handle_quest_confirm() {
     if (this->confirm_window != NULL && this->confirm_window->is_decided()) {
         v = this->confirm_window->get_selected_value();
         if (v == 0) {
-            if (check_party_gathered() == 1) {
+            if (check_party_gathered() == PARTY_GATHERED) {
                 if (this->sequence != NULL) {
                     sequence->display_guild_message(20, 1);
                 }

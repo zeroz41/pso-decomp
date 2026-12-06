@@ -179,7 +179,7 @@ void TCharSaveSequence::check_memcard_space() {
     case 0:
         state = 7;
         break;
-    case -1:
+    case MEMCARD_RESULT_BUSY:
         break;
     default:
         if (flag_count <= (s32)TAdPlayerLoadGC::query_memcard_capacity(chr_select_state, 0)) {
@@ -283,7 +283,7 @@ void TCharSaveSequence::handle_load_result() {
 
 void TCharSaveSequence::start_character_read() {
     switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_character_card_filename.filename, 0)) {
-    case 0:
+    case MEMCARD_RESULT_OK:
         if (download_buffer != 0) {
             switch (start_memcard_read(chr_select_state, pso_character_card_filename.filename, download_buffer,
                                        flag_count)) {
@@ -297,10 +297,10 @@ void TCharSaveSequence::start_character_read() {
             }
         }
         break;
-    case -1:
+    case MEMCARD_RESULT_BUSY:
         break;
-    case -251:
-    case -255:
+    case MEMCARD_RESULT_NO_FILE:
+    case MEMCARD_RESULT_NO_CARD:
         report_missing_file();
         break;
     case -254:

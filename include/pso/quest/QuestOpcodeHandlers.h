@@ -5,6 +5,7 @@
 #include "pso/quest/QuestVm.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/map/Episode.h"
+#include "pso/system/GbaDownloadRuntime.h"
 
 struct TItemData;
 struct TObjPlayer;
@@ -17,7 +18,7 @@ int is_player_casting_technique(TObjPlayer *p);
 int is_player_attacking(TObjPlayer *p);
 int is_player_idle(TObjPlayer *p);
 void gba_set_identifiers(int a0, int a1);
-int get_gba_download_state(void);
+gba_download_state_id get_gba_download_state(void);
 void set_screen_bw(void);
 void clear_lobby_count(void);
 void set_ult_map(void);

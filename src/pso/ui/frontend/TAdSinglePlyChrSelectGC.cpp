@@ -246,7 +246,8 @@ void TAdSinglePlyChrSelectGC::run_state_1() {
         return;
     }
     if (poll_memcard_result(0) == 0) {
-        if ((u32)TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != 0xFFFFFF41U) {
+        if ((u32)TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) !=
+            (u32)MEMCARD_RESULT_FILE_CORRUPT) {
             if (this->card_check_message != NULL) {
                 this->card_check_message->close();
                 this->card_check_message = NULL;
@@ -280,7 +281,7 @@ void TAdSinglePlyChrSelectGC::run_state_2() {
         return;
     }
     if (poll_memcard_result(0) == 0) {
-        if (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) == 0) {
+        if (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) == MEMCARD_RESULT_OK) {
             if (this->card_load_message != NULL) {
                 this->card_load_message->close();
                 this->card_load_message = NULL;

@@ -692,14 +692,14 @@ void TQuestVmDownLoadServer::check_memcard_slot() {
     if (TAdPlayerLoadGC::probe_card_slot(slot) != 0 && TAdPlayerLoadGC::probe_and_check_card(slot) != 0) {
         cap = TAdPlayerLoadGC::query_memcard_capacity(slot, 0);
         switch (cap) {
-        case -0xFD:
+        case MEMCARD_RESULT_CORRUPT:
             seq = new TMCFormatSequence(this, slot);
             seq->done_callback = reset_state_on_format_done;
             seq->error_callback = TQuestVmDownLoadServer::reset_state_on_format_error;
             this->state = 22;
             break;
-        case -1:
-        case -0xFF:
+        case MEMCARD_RESULT_BUSY:
+        case MEMCARD_RESULT_NO_CARD:
             return;
         default:
             if (cap < this->total_blocks) {
@@ -782,9 +782,9 @@ void TQuestVmDownLoadServer::find_free_file_names() {
     for (i = quest_file_first_index; i < quest_file_index_limit; i += 2) {
         memset(buf, 0, sizeof(buf));
         sprintf(buf, "%s%02d", quest_file_prefix, i);
-        if (TAdPlayerLoadGC::find_card_file(this->memcard_slot, buf) == 0xFFFFFF05) {
+        if (TAdPlayerLoadGC::find_card_file(this->memcard_slot, buf) == (u32)MEMCARD_RESULT_NO_FILE) {
             sprintf(buf, "%s%02d", quest_file_prefix, i + 1);
-            if (TAdPlayerLoadGC::find_card_file(this->memcard_slot, buf) == 0xFFFFFF05) {
+            if (TAdPlayerLoadGC::find_card_file(this->memcard_slot, buf) == (u32)MEMCARD_RESULT_NO_FILE) {
                 sprintf(this->slot_file_name, "%s%02d", quest_file_prefix, i);
                 sprintf(this->state_file_name, "%s%02d", quest_file_prefix, i + 1);
                 this->state = 8;
@@ -1203,19 +1203,19 @@ TMCFormatSequence::~TMCFormatSequence() {
 
 void TMCFormatSequence::run_task() {
     switch (this->state) {
-    case 0:
+    case MC_FORMAT_STATE_OPEN_PROMPT:
         open_windows();
         return;
-    case 1:
+    case MC_FORMAT_STATE_CONFIRM:
         process_format_result();
         return;
-    case 2:
+    case MC_FORMAT_STATE_FORMATTING:
         check_memcard_load_result();
         return;
-    case 3:
+    case MC_FORMAT_STATE_ERROR_ACK:
         wait_confirm_and_finish();
         return;
-    case 4:
+    case MC_FORMAT_STATE_DONE_ACK:
         update_wait_confirm();
         return;
     }
@@ -1248,7 +1248,8 @@ void TMCFormatSequence::process_format_result() {
         this->state = 3;
         return;
     }
-    if ((u32)(TAdPlayerLoadGC::check_memcard_status(this->card_slot) + 0x10000) != 0xFF03U) {
+    if ((u32)(TAdPlayerLoadGC::check_memcard_status(this->card_slot) + 0x10000) !=
+        (u32)(MEMCARD_RESULT_CORRUPT + 0x10000)) {
         show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
         this->state = 3;
         return;

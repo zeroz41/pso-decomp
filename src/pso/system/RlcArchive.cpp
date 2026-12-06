@@ -27,7 +27,7 @@ s32 RlcArchive::get_buffer_size() {
     return file_size;
 }
 
-void RlcArchive::set_mode(s32 v) {
+void RlcArchive::set_mode(RlcArchive_error v) {
     error = v;
 }
 
@@ -37,7 +37,7 @@ int get_rlc_header_size() {
 
 s32 RlcArchive::start_capture(const char *file) {
     if (file == NULL) {
-        set_mode(3);
+        set_mode(RLC_ARCHIVE_ERROR_NO_FILE);
         return 0;
     }
     if (init(file) == 0) {
@@ -74,13 +74,13 @@ void RlcArchive::reset() {
     buffer = 0;
     file_size = 0;
     loaded = 0;
-    error = 0;
+    error = RLC_ARCHIVE_ERROR_NONE;
 }
 
 s32 RlcArchive::init(const char *file) {
     file_size = TGStream::get_resource_file_size(file);
     if (!has_resource_size()) {
-        set_mode(1);
+        set_mode(RLC_ARCHIVE_ERROR_NO_SIZE);
         return 0;
     }
     return 1;
@@ -89,7 +89,7 @@ s32 RlcArchive::init(const char *file) {
 s32 RlcArchive::open_stream(const char *file) {
     file_size = TGStream::read_whole_file(file, buffer);
     if (!has_resource_size()) {
-        set_mode(2);
+        set_mode(RLC_ARCHIVE_ERROR_READ_FAILED);
         free_buffer();
         return 0;
     }
@@ -99,7 +99,7 @@ s32 RlcArchive::open_stream(const char *file) {
 s32 RlcArchive::alloc_buffer() {
     buffer = new u8[get_buffer_size()];
     if (buffer == 0) {
-        set_mode(4);
+        set_mode(RLC_ARCHIVE_ERROR_NO_MEMORY);
         return 0;
     }
     return 1;
@@ -131,7 +131,7 @@ void RlcArchive::set_directory_pointer() {
 
 s32 RlcArchive::get_chunk_count() {
     if (header == NULL) {
-        set_mode(7);
+        set_mode(RLC_ARCHIVE_ERROR_NO_HEADER);
         return -1;
     }
     return header->get_chunk_count();

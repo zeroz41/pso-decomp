@@ -7,6 +7,15 @@
 struct TWindowMenu;
 struct TWindowMessagePage;
 
+// TMCFormatSequence::state
+enum TMCFormatSequence_state {
+    MC_FORMAT_STATE_OPEN_PROMPT = 0, // opens the question and the yes/no menu
+    MC_FORMAT_STATE_CONFIRM = 1,     // waits for the answer; yes starts the format
+    MC_FORMAT_STATE_FORMATTING = 2,  // waits for the card
+    MC_FORMAT_STATE_ERROR_ACK = 3,   // "format failed" shown: A calls error_callback
+    MC_FORMAT_STATE_DONE_ACK = 4,    // formatted, declined or cancelled: A calls done_callback
+};
+
 // Formats a memory card after asking for confirmation. Field names are inferred from their uses in
 // TQuestVmDownLoadServer.cpp (the class's TU).
 class TMCFormatSequence : public TObject {

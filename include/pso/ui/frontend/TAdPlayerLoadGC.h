@@ -2,6 +2,7 @@
 #define PSO_UI_FRONTEND_TADPLAYERLOADGC_H
 #include "pso/system/task/TObject.h"
 #include "types.h"
+#include "pso/system/MemCardResult.h"
 
 struct CardSaveDescriptor;
 

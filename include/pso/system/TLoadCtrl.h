@@ -6,6 +6,17 @@
 
 class TAdFadeGC;
 
+// TLoadCtrl::loading_mode: which loading screen and loading music start_loading sets up.
+enum TLoadCtrl_loading_mode {
+    LOADING_MODE_NOW_LOADING = 0, // TNowLoading
+    LOADING_MODE_QUEST = 1,       // TAdLoadQuestGC
+    // Only passed to start_loading: picks LOADING_MODE_FLOOR_MAP1/MAP2 by the area entrance, else
+    // LOADING_MODE_NOW_LOADING.
+    LOADING_MODE_FLOOR = 2,
+    LOADING_MODE_FLOOR_MAP1 = 3, // TAdFloorLoadGC
+    LOADING_MODE_FLOOR_MAP2 = 4, // TAdFloorLoadGC
+};
+
 struct TLoadCtrl : public TObject {
     TLoadCtrl(TObject *parent);
     virtual ~TLoadCtrl();
@@ -25,8 +36,7 @@ struct TLoadCtrl : public TObject {
 
     // The running loader, NULL when none is.
     static TLoadCtrl *instance;
-    // 0 now loading, 1 quest, 2 none, 3/4 floor entrance (start_loading's mode).
-    static s32 loading_mode;
+    static TLoadCtrl_loading_mode loading_mode;
     static const char *class_name;
 };
 
