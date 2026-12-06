@@ -26,6 +26,92 @@ struct TObjEneMe1GeeParams {
     s32 group_size;       // members per attack group (spawn_members, remove_member)
 };
 
+// TObjEneMe1Gee::fade_mode: what update_fade_sequence does to core_color (as TObjEneMe1Canadin_fade_mode).
+enum TObjEneMe1Gee_fade_mode {
+    GEE_FADE_NONE = 0,
+    GEE_FADE_OUT = 1,      // alpha down to 0
+    GEE_FADE_IN = 2,       // alpha up to 1
+    GEE_FADE_SEQUENCE = 3, // steps through fade_sequence's row (start_fade_sequence)
+};
+
+// The state numbers, named after their handlers in dispatch_action.
+enum TObjEneMe1Gee_state {
+    GEE_STATE_SPAWN = 0,
+    GEE_STATE_APPEAR = 1,
+    GEE_STATE_HIGH_APPEAR = 2,
+    GEE_STATE_HOVER = 3,
+    GEE_STATE_ACTIVATE = 4,
+    GEE_STATE_RISE = 5,
+    GEE_STATE_FORMATION = 6,
+    GEE_STATE_RANGED_ATTACK = 7,
+    GEE_STATE_MELEE_ATTACK = 8,
+    GEE_STATE_ORBIT = 9,
+    GEE_STATE_REGROUP = 10,
+    GEE_STATE_VANISH = 12,
+    GEE_STATE_HURT = 13,
+    GEE_STATE_DEAD = 14,
+    GEE_STATE_RETURN_HOME = 15,
+    GEE_STATE_MOTION_TEST = 17,
+    GEE_STATE_MOVE_FORWARD = 18,
+};
+
+// The stages (stage) of the handlers that run in several stages.
+enum TObjEneMe1Gee_high_appear_stage {
+    GEE_HIGH_APPEAR_STAGE_FADE_IN = 0,
+    GEE_HIGH_APPEAR_STAGE_CLIMB = 1,
+};
+
+enum TObjEneMe1Gee_activate_stage {
+    GEE_ACTIVATE_STAGE_DELAY = 0,
+    GEE_ACTIVATE_STAGE_FADE_IN = 1,
+    GEE_ACTIVATE_STAGE_UNUSED = 2,
+    GEE_ACTIVATE_STAGE_DONE = 3,
+};
+
+enum TObjEneMe1Gee_formation_stage {
+    GEE_FORMATION_STAGE_WAIT = 0,
+    GEE_FORMATION_STAGE_FADE = 1,
+    GEE_FORMATION_STAGE_HOVER = 2,
+    GEE_FORMATION_STAGE_DONE = 3,
+};
+
+enum TObjEneMe1Gee_ranged_attack_stage {
+    GEE_RANGED_ATTACK_STAGE_APPROACH = 1,
+    GEE_RANGED_ATTACK_STAGE_START_AIM = 2,
+    GEE_RANGED_ATTACK_STAGE_AIM = 3,
+    GEE_RANGED_ATTACK_STAGE_SHOOT = 4,
+    GEE_RANGED_ATTACK_STAGE_WAIT = 5, // shot_interval frames between needles
+    GEE_RANGED_ATTACK_STAGE_DONE = 6,
+};
+
+enum TObjEneMe1Gee_melee_attack_stage {
+    GEE_MELEE_ATTACK_STAGE_WAIT = 0,
+    GEE_MELEE_ATTACK_STAGE_DASH = 1,
+    GEE_MELEE_ATTACK_STAGE_APPROACH = 2,
+    GEE_MELEE_ATTACK_STAGE_START_STRIKE = 3,
+    GEE_MELEE_ATTACK_STAGE_STRIKE = 4,
+    GEE_MELEE_ATTACK_STAGE_DONE = 5,
+};
+
+enum TObjEneMe1Gee_orbit_stage {
+    GEE_ORBIT_STAGE_WAIT = 0,
+    GEE_ORBIT_STAGE_CIRCLE = 1,
+};
+
+enum TObjEneMe1Gee_return_home_stage {
+    GEE_RETURN_HOME_STAGE_WAIT = 0,
+    GEE_RETURN_HOME_STAGE_RETURN = 1,
+    GEE_RETURN_HOME_STAGE_DONE = 2,
+};
+
+// The hurt state keeps its stage in stage_timer (stage counts the frames of the last one).
+enum TObjEneMe1Gee_hurt_stage {
+    GEE_HURT_STAGE_DROP = 0,  // hit while more than 5 above its hover height: falls
+    GEE_HURT_STAGE_BRAKE = 1, // slows down and settles at the hover height
+    GEE_HURT_STAGE_WAIT = 2,  // stage counts hurt_wait_time frames
+    GEE_HURT_STAGE_DONE = 3,  // on to next_mode
+};
+
 struct TObjEneMe1Gee : public TObjEneDD_ST {
     TObjEneMe1Gee(TObject *parent, TObjEneMe1Gee *leader, Vec *pos, u16 id, s32 index);
     TObjEneMe1Gee(TObject *parent, EnemyPlacement *set_data, s32 kind);
@@ -103,7 +189,7 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     TParticleCtrl *particle_emitter;
     NJS_ARGB core_color;
     s32 core_color_packed;
-    s32 fade_mode;
+    TObjEneMe1Gee_fade_mode fade_mode;
     s32 fade_sequence;
     s32 fade_step_timer;
     s32 fade_cursor;
@@ -140,7 +226,8 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void state_melee_attack(s32 mode);
     void state_ranged_attack(s32 mode);
     void state_high_appear(s32 mode);
-    // status_flags 0x100000 (orbit alone, no regroup) | 4 (order_attack); the leader sends it to every member at formation_state 9 (name inferred)
+    // status_flags 0x100000 (orbit alone, no regroup) | 4 (order_attack); the leader sends it to every member when
+    // its formation_state reaches GEE_FORMATION_STATE_RELEASED (name inferred)
     void release_from_formation();
     void order_activation_now();
     // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
@@ -150,7 +237,8 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void play_high_appear_sound(); // persistent sound 0x3BC16 each frame of the high appear climb (name inferred)
     s32 is_hover_low();            // hover_offset < 20; gates the melee contact checks (name inferred)
     s32 find_attack_target(f32 *out, f32 range);
-    // bodies->flags 0x28, set for the 4-frame dash of state_melee_attack and cleared after it (names inferred)
+    // bodies->flags COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY, set for the 4-frame dash of
+    // state_melee_attack and cleared after it (names inferred)
     void clear_melee_body_flags();
     void set_melee_body_flags();
     void climb_toward(f32 height);
