@@ -37,7 +37,7 @@ static CollisionBody volopt_shot_collision_body[1] = {
 // clang-format on
 
 void clear_cage_shot_in_flight(TObjEnemyCustom *boss) {
-    boss->behavior_flags &= ~0x100000;
+    boss->behavior_flags &= ~TBoss3VoloptP02::BEHAVIOR_FLAG_CAGE_SHOT_IN_FLIGHT;
 }
 
 // Float twin of TObjVoloptCage::get_int_param (volopt_cage_params).

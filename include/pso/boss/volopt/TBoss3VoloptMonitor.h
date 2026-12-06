@@ -2,11 +2,9 @@
 #define PSO_BOSS_VOLOPT_TBOSS3VOLOPTMONITOR_H
 
 #include "types.h"
+#include "pso/boss/volopt/VoloptWalls.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/system/vector.h"
-
-// Vol Opt's wall monitors: six walls of four, slot = wall * 4 + position.
-#define VOLOPT_MONITOR_SLOTS 24
 
 struct TBoss3VoloptMonitor : public TObjEnemyCustom {
     // The modes, named after their handlers in dispatch_state.

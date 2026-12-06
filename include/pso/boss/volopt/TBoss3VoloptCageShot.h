@@ -33,8 +33,8 @@ public:
 
 LAYOUT_ASSERT(TBoss3VoloptCageShot_size, sizeof(TBoss3VoloptCageShot) == 0xE0);
 
-// Clears the owner's "cage shot in flight" flag (0x100000, set by
-// TBoss3VoloptP02 when it fires this shot; its state 3 waits for the clear).
+// Clears the owner's TBoss3VoloptP02::BEHAVIOR_FLAG_CAGE_SHOT_IN_FLIGHT flag (set by TBoss3VoloptP02 when it fires this shot;
+// TBoss3VoloptP02::FRONT_ATTACK_STEP_WAIT_SHOT waits for the clear).
 void clear_cage_shot_in_flight(TObjEnemyCustom *boss);
 
 #endif

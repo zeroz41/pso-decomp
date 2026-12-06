@@ -8,6 +8,8 @@
 struct BmlResource;
 class TBoss3Volopt;
 
+// The steps of each mode's handler in TObjEnemyCustom::state, after TObjEnemyCustom::STATE_ENTER.
+
 class TBoss3VoloptCore : public TObjEnemyCustom {
 public:
     // The modes, named after their handlers in dispatch_reaction_state; run_death_reaction requests
@@ -21,6 +23,27 @@ public:
         MODE_SPIN = 7,
         MODE_ORBIT_END = 9,
         MODE_TOPPLE = 10,
+    };
+
+    // update_charge_state. charge_step keeps the step, which the handler's ENTER restores after MODE_GRABBED.
+    enum charge_step_id {
+        CHARGE_STEP_AIM = 1,    // turns toward the target for 30 frames
+        CHARGE_STEP_CHASE = 2,  // flies at the target until it touches it or 150 frames pass
+        CHARGE_STEP_RETURN = 4, // flies back to home_pos
+    };
+
+    // update_orbit_end_state.
+    enum orbit_end_step_id {
+        ORBIT_END_STEP_TURN = 1, // turns around
+        ORBIT_END_STEP_WAIT = 2, // waits `timer`, then starts the particle effect
+        ORBIT_END_STEP_DONE = 3, // marks the core active and goes idle
+    };
+
+    // update_topple_state.
+    enum topple_step_id {
+        TOPPLE_STEP_WAIT = 1, // waits `delay` (set_grabbed_state)
+        TOPPLE_STEP_TURN = 2, // turns to face along the orbit
+        TOPPLE_STEP_MOVE = 3, // moves on along the orbit
     };
 
     TBoss3VoloptCore(TBoss3Volopt *parent, u16 id, s32 param);
@@ -56,7 +79,7 @@ public:
     void update_grabbed_state();
     void update_reaction_animation();
     void update_state_spin();
-    // Mode 9: entered when the last orbit move ends; turns the core around, then marks it active.
+    // MODE_ORBIT_END: entered when the last orbit move ends; turns the core around, then marks it active.
     void update_orbit_end_state();
     void update_topple_state();
 
@@ -67,7 +90,7 @@ public:
     Vec home_pos;
     s32 slot_index;
     u8 pad_3AC[0x8];
-    s32 charge_step;
+    charge_step_id charge_step;
     s32 charge_timer;
     s32 target_slot;
     s32 moves_left;

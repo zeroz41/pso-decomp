@@ -146,8 +146,8 @@ static BmlResourceDescriptor bm_boss3_volopt_ap_resource_descriptor = {
     "bm_boss3_volopt_ap.bml", bm_boss3_volopt_ap_model_names, bm_boss3_volopt_ap_motion_names, 25, 17,
 };
 
-static u16 volopt_target_entity_ids[6] = { NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID,
-                                           NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID };
+static u16 volopt_target_entity_ids[VOLOPT_WALL_COUNT] = { NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID,
+                                                           NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID };
 static Vec boss3_volopt_intro_camera_poses[4] = {
     { 0.0f, 20.0f, -4890.0f },
     { 0.0f, 20.0f, -6000.0f },
@@ -186,7 +186,7 @@ s32 volopt_p01_tech;
 static s32 volopt_candidate_count;
 
 Vec boss3_volopt_spawn_pos;
-static s8 volopt_p01_order[6];
+static s8 volopt_p01_order[VOLOPT_WALL_COUNT];
 static Vec boss3_volopt_seq2_camera_position;
 static Vec boss3_volopt_seq2_camera_target;
 static Vec boss3_volopt_seq4_camera_position;
@@ -202,19 +202,19 @@ BOOL TBoss3VoloptCore::is_mode_0() {
 }
 
 BOOL TBoss3VoloptP02::can_action_wait() {
-    return !(behavior_flags & 0x80000);
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_D_BROKEN);
 }
 
 BOOL TBoss3VoloptP02::can_action() {
-    return !(behavior_flags & 0x20000);
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_B_BROKEN);
 }
 
 BOOL TBoss3VoloptP02::can_trigger() {
-    return !(behavior_flags & 0x40000);
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_C_BROKEN);
 }
 
 BOOL TBoss3VoloptP02::can_set_motion() {
-    return !(behavior_flags & 0x10000);
+    return !(behavior_flags & BEHAVIOR_FLAG_PART_A_BROKEN);
 }
 
 BOOL TBoss3VoloptP02::is_mode_0() {
@@ -348,7 +348,7 @@ TBoss3Volopt::TBoss3Volopt(EnemyPlacement *set_data) : TObjEnemyCustom(tl_04) {
     pad_3bc = 0;
     set_story_flag_or_send_quest_flag(STORY_FLAG_VOL_OPT_APPEARED);
     volopt_camera_focus = NULL;
-    volopt_p01_tech = -1;
+    volopt_p01_tech = VOLOPT_P01_TECH_NONE;
     clear_lobby_object_state();
 }
 
@@ -544,10 +544,10 @@ void TBoss3Volopt::select_phase1_attack() {
             attack_delay--;
         } else if (is_v2_mode()) {
             switch (attack_step) {
-            case 0:
+            case PHASE1_ATTACK_STEP_MOVE_CORE:
                 found = 0;
-                for (i = 0; i < 6; i++) {
-                    if (volopt_target_slot_used[i * 4] == 0) {
+                for (i = 0; i < VOLOPT_WALL_COUNT; i++) {
+                    if (volopt_target_slot_used[i * VOLOPT_WALL_MONITOR_COUNT] == 0) {
                         found = 1;
                     }
                 }
@@ -562,33 +562,33 @@ void TBoss3Volopt::select_phase1_attack() {
                         move_core.send();
                         core_slot -= moves;
                         if (core_slot < 0) {
-                            core_slot += 6;
+                            core_slot += VOLOPT_WALL_COUNT;
                         }
                         attack_delay = 30;
-                        attack_step = 1;
+                        attack_step = PHASE1_ATTACK_STEP_WAIT_CORE;
                     }
                 } else {
-                    attack_step = 2;
+                    attack_step = PHASE1_ATTACK_STEP_RESET_TRIES;
                 }
                 break;
-            case 1:
+            case PHASE1_ATTACK_STEP_WAIT_CORE:
                 if (boss3_volopt_core_active_flag != 0) {
-                    attack_step = 2;
+                    attack_step = PHASE1_ATTACK_STEP_RESET_TRIES;
                 }
                 break;
-            case 2:
+            case PHASE1_ATTACK_STEP_RESET_TRIES:
                 breakup_tries = 0;
                 volopt_breakup_flag = 0;
-                attack_step = 3;
+                attack_step = PHASE1_ATTACK_STEP_P01_ATTACK;
                 break;
-            case 3:
+            case PHASE1_ATTACK_STEP_P01_ATTACK:
                 if (volopt_breakup_flag == 1 || breakup_tries >= 2) {
                     volopt_breakup_flag = 1;
                     release_core.init();
                     release_core.header.entity_id = entity_id;
                     release_core.action = VOLOPT_ACTION_RELEASE_CORE;
                     release_core.send();
-                    attack_step = 0;
+                    attack_step = PHASE1_ATTACK_STEP_MOVE_CORE;
                     attack_delay = 30;
                 } else {
                     breakup_tries++;
@@ -596,7 +596,7 @@ void TBoss3Volopt::select_phase1_attack() {
                     attack.init();
                     attack.header.entity_id = entity_id;
                     attack.count = max_targets < count ? max_targets : count;
-                    attack.tech = 3.0f * random_ratio();
+                    attack.tech = VOLOPT_P01_TECH_COUNT * random_ratio();
                     move_data(attack.order, volopt_p01_order, sizeof(volopt_p01_order));
                     attack.send();
                     if (max_targets < 5) {
@@ -608,10 +608,10 @@ void TBoss3Volopt::select_phase1_attack() {
             }
         } else {
             switch (attack_step) {
-            case 0:
+            case PHASE1_ATTACK_STEP_MOVE_CORE:
                 found = 0;
-                for (i = 0; i < 6; i++) {
-                    if (volopt_target_slot_used[i * 4] == 0) {
+                for (i = 0; i < VOLOPT_WALL_COUNT; i++) {
+                    if (volopt_target_slot_used[i * VOLOPT_WALL_MONITOR_COUNT] == 0) {
                         found = 1;
                     }
                 }
@@ -626,33 +626,33 @@ void TBoss3Volopt::select_phase1_attack() {
                         move_core_v1.send();
                         core_slot -= moves;
                         if (core_slot < 0) {
-                            core_slot += 6;
+                            core_slot += VOLOPT_WALL_COUNT;
                         }
                         attack_delay = 30;
-                        attack_step = 1;
+                        attack_step = PHASE1_ATTACK_STEP_WAIT_CORE;
                     }
                 } else {
-                    attack_step = 2;
+                    attack_step = PHASE1_ATTACK_STEP_RESET_TRIES;
                 }
                 break;
-            case 1:
+            case PHASE1_ATTACK_STEP_WAIT_CORE:
                 if (boss3_volopt_core_active_flag != 0) {
-                    attack_step = 2;
+                    attack_step = PHASE1_ATTACK_STEP_RESET_TRIES;
                 }
                 break;
-            case 2:
+            case PHASE1_ATTACK_STEP_RESET_TRIES:
                 breakup_tries = 0;
                 volopt_breakup_flag = 0;
-                attack_step = 3;
+                attack_step = PHASE1_ATTACK_STEP_P01_ATTACK;
                 break;
-            case 3:
+            case PHASE1_ATTACK_STEP_P01_ATTACK:
                 if (volopt_breakup_flag == 1 || breakup_tries >= 2) {
                     volopt_breakup_flag = 1;
                     release_core_v1.init();
                     release_core_v1.header.entity_id = entity_id;
                     release_core_v1.action = VOLOPT_ACTION_RELEASE_CORE;
                     release_core_v1.send();
-                    attack_step = 0;
+                    attack_step = PHASE1_ATTACK_STEP_MOVE_CORE;
                     attack_delay = 30;
                 } else {
                     breakup_tries++;
@@ -698,25 +698,25 @@ void TBoss3Volopt::select_phase2_attack() {
         if (p02->can_action_wait()) {
             total += 0.27f;
             thresholds[0] = 0.27f;
-            kinds[n++] = 0;
+            kinds[n++] = PHASE2_ATTACK_STEP_BACK_ATTACK;
         }
         if (p02->can_action()) {
             thresholds[n] = 0.15f + total;
             total += 0.15f;
-            kinds[n++] = 1;
+            kinds[n++] = PHASE2_ATTACK_STEP_ATTACK;
             thresholds[n] = 0.2f + total;
             total += 0.2f;
-            kinds[n++] = 4;
+            kinds[n++] = PHASE2_ATTACK_STEP_RING_ATTACK;
         }
         if (p02->can_trigger()) {
             thresholds[n] = 0.18f + total;
             total += 0.18f;
-            kinds[n++] = 2;
+            kinds[n++] = PHASE2_ATTACK_STEP_PILLAR_HEAL;
         }
         if (p02->can_set_motion()) {
             thresholds[n] = 0.2f + total;
             total += 0.2f;
-            kinds[n++] = 3;
+            kinds[n++] = PHASE2_ATTACK_STEP_FRONT_ATTACK;
         }
         if (n == 0) {
             return;
@@ -724,7 +724,7 @@ void TBoss3Volopt::select_phase2_attack() {
         {
             f32 roll = total * random_ratio();
             s32 i;
-            attack_step = -1;
+            attack_step = PHASE2_ATTACK_STEP_NONE;
             for (i = 0; i < n; i++) {
                 if (thresholds[i] >= roll) {
                     attack_step = kinds[i];
@@ -741,7 +741,7 @@ void TBoss3Volopt::select_phase2_attack() {
         }
         targetId = target;
         switch (attack_step) {
-        case 0:
+        case PHASE2_ATTACK_STEP_BACK_ATTACK:
             if (p02->can_action_wait()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
@@ -753,7 +753,7 @@ void TBoss3Volopt::select_phase2_attack() {
             }
             attack_step++;
             return;
-        case 1:
+        case PHASE2_ATTACK_STEP_ATTACK:
             if (p02->can_action() && targetId != NO_ENTITY_ID) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
@@ -768,7 +768,7 @@ void TBoss3Volopt::select_phase2_attack() {
             }
             attack_step++;
             return;
-        case 2:
+        case PHASE2_ATTACK_STEP_PILLAR_HEAL:
             if (p02->can_trigger()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
@@ -779,7 +779,7 @@ void TBoss3Volopt::select_phase2_attack() {
             }
             attack_step++;
             return;
-        case 3:
+        case PHASE2_ATTACK_STEP_FRONT_ATTACK:
             if (p02->can_set_motion() && target != NO_ENTITY_ID) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
@@ -789,9 +789,9 @@ void TBoss3Volopt::select_phase2_attack() {
                 packet.send();
                 attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
             }
-            attack_step = 0;
+            attack_step = PHASE2_ATTACK_STEP_BACK_ATTACK;
             return;
-        case 4:
+        case PHASE2_ATTACK_STEP_RING_ATTACK:
             if (p02->can_action()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
@@ -805,7 +805,7 @@ void TBoss3Volopt::select_phase2_attack() {
         }
     } else {
         switch (attack_step) {
-        case 0:
+        case PHASE2_ATTACK_STEP_BACK_ATTACK:
             if (p02->can_action_wait()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
@@ -817,7 +817,7 @@ void TBoss3Volopt::select_phase2_attack() {
             }
             attack_step++;
             return;
-        case 1:
+        case PHASE2_ATTACK_STEP_ATTACK:
             if (p02->can_action()) {
                 u16 target = find_nearest_visible_player(this, 0, 400.0f);
                 if (target != NO_ENTITY_ID) {
@@ -835,7 +835,7 @@ void TBoss3Volopt::select_phase2_attack() {
             }
             attack_step++;
             return;
-        case 2:
+        case PHASE2_ATTACK_STEP_PILLAR_HEAL:
             if (p02->can_trigger()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
@@ -846,7 +846,7 @@ void TBoss3Volopt::select_phase2_attack() {
             }
             attack_step++;
             return;
-        case 3:
+        case PHASE2_ATTACK_STEP_FRONT_ATTACK:
             if (p02->can_set_motion()) {
                 u16 target = find_nearest_visible_player(this, 0, 400.0f);
                 if (target != NO_ENTITY_ID) {
@@ -859,9 +859,9 @@ void TBoss3Volopt::select_phase2_attack() {
                     attack_delay = __fmadds(30.0f, (f32)p02->count_dead_parts(), 30.0f);
                 }
             }
-            attack_step = 0;
+            attack_step = PHASE2_ATTACK_STEP_BACK_ATTACK;
             return;
-        case 4:
+        case PHASE2_ATTACK_STEP_RING_ATTACK:
             if (p02->can_action()) {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
@@ -881,7 +881,7 @@ void TBoss3Volopt::start_phase1() {
     vol_opt_active_hit_zone = -1;
     move_to_arena(0);
     core_slot = 4;
-    attack_step = 0;
+    attack_step = PHASE1_ATTACK_STEP_MOVE_CORE;
     attack_delay = 0;
     pad_3f4 = 0;
     breakup_tries = 0;
@@ -902,7 +902,7 @@ void TBoss3Volopt::start_phase2() {
     }
     move_to_arena(1);
     VecCopy(&position, VecCopy(&body_center, &boss3_volopt_spawn_pos));
-    attack_step = 0;
+    attack_step = PHASE2_ATTACK_STEP_BACK_ATTACK;
     attack_delay = 0;
     clear_volopt_cage_flag();
     play_area_music("vol_opt2.adx");
@@ -932,12 +932,12 @@ void TBoss3Volopt::update_intro_cutscene() {
         first.frame_step = 0.0f;
         activate_camera_mode(CAMERA_MODE_SCRIPTED);
         first.play(ANGLE_DEGREES(55));
-        state = 1;
-    case 1:
+        state = INTRO_CUTSCENE_STEP_HOLD_CAMERA;
+    case INTRO_CUTSCENE_STEP_HOLD_CAMERA:
         play_persistent_sound(0x4003B202, this, NULL, 0, 0);
         if (--state_timer <= 0) {
             state_timer = 60;
-            state = 2;
+            state = INTRO_CUTSCENE_STEP_PLAY_CAMERA;
             TFogCtrl::update_all(0);
             second.index = 0;
             second.bank = 1;
@@ -948,17 +948,17 @@ void TBoss3Volopt::update_intro_cutscene() {
             second.play(ANGLE_DEGREES(55));
         }
         break;
-    case 2:
+    case INTRO_CUTSCENE_STEP_PLAY_CAMERA:
         if (get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) {
             TObjEnemyCustom *core = (TObjEnemyCustom *)find_entity_by_id(volopt_core_id);
             if (core != NULL) {
                 core->start_appear();
             }
             state_timer = 90;
-            state = 3;
+            state = INTRO_CUTSCENE_STEP_WAIT_CORE;
         }
         break;
-    case 3:
+    case INTRO_CUTSCENE_STEP_WAIT_CORE:
         if (--state_timer <= 0) {
             next_action = MODE_PHASE1;
         }
@@ -983,9 +983,9 @@ void TBoss3Volopt::update_phase1() {
     s32 angle;
     play_persistent_sound(0x4003C600, this, NULL, 0, 0);
     switch (state) {
-    case 0:
-        state = 1;
-    case 1:
+    case STATE_ENTER:
+        state = PHASE1_STEP_FIGHT;
+    case PHASE1_STEP_FIGHT:
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
             if (is_local_client_floor_leader()) {
                 select_phase1_attack();
@@ -994,10 +994,10 @@ void TBoss3Volopt::update_phase1() {
             select_phase1_attack();
         }
         if (are_p01s_broken()) {
-            state = 2;
+            state = PHASE1_STEP_START_SHAKE;
         }
         break;
-    case 2: {
+    case PHASE1_STEP_START_SHAKE: {
         state_timer = 150;
         start_camera_shake(180, 0.03f);
         for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
@@ -1010,12 +1010,12 @@ void TBoss3Volopt::update_phase1() {
         if (core != NULL) {
             core->actorFlags |= ACTOR_FLAG_DEAD;
         }
-        state = 3;
+        state = PHASE1_STEP_SHAKE;
         start_rumble();
     }
-    case 3:
+    case PHASE1_STEP_SHAKE:
         if (--state_timer <= 0) {
-            state = 4;
+            state = PHASE1_STEP_START_FADE_OUT;
         }
         angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         radius = __fmadds(30.0f, (1.0f / 32768.0f) * (f32)rand(), 60.0f);
@@ -1025,12 +1025,12 @@ void TBoss3Volopt::update_phase1() {
         spawn_particle_effect(&pos, 251);
         play_persistent_sound(0x4003AD21, this, NULL, 0, 0);
         break;
-    case 4:
+    case PHASE1_STEP_START_FADE_OUT:
         new TBoss3VoloptFadeOut(this, NULL);
         stop_rumble();
-        state = 5;
+        state = PHASE1_STEP_WAIT_FADE_OUT;
         break;
-    case 5:
+    case PHASE1_STEP_WAIT_FADE_OUT:
         if (volopt_fade_out_done == 1) {
             next_action = MODE_PHASE2_INTRO;
         }
@@ -1056,22 +1056,22 @@ void TBoss3Volopt::update_phase2_intro() {
                 p02->exclude_from_lock_on();
             }
         }
-        state = 1;
+        state = PHASE2_INTRO_STEP_WAIT_FADE_IN;
         return;
-    case 1:
+    case PHASE2_INTRO_STEP_WAIT_FADE_IN:
         if (volopt_fade_in_done == 1) {
             state_timer = 150;
-            state = 2;
+            state = PHASE2_INTRO_STEP_HOLD_CAMERA;
         }
         return;
-    case 2:
+    case PHASE2_INTRO_STEP_HOLD_CAMERA:
         if (--state_timer <= 0) {
             restore_player_cameras();
-            state = 3;
+            state = PHASE2_INTRO_STEP_START_CAMERA;
             return;
         }
         break;
-    case 3:
+    case PHASE2_INTRO_STEP_START_CAMERA:
         playback.index = 0;
         playback.bank = 2;
         playback.flags = 0;
@@ -1080,9 +1080,9 @@ void TBoss3Volopt::update_phase2_intro() {
         activate_camera_mode(CAMERA_MODE_SCRIPTED);
         playback.play(0x160A);
         set_scripted_camera_origin(&position, &position, &rotation);
-        state = 4;
+        state = PHASE2_INTRO_STEP_PLAY_CAMERA;
         return;
-    case 4:
+    case PHASE2_INTRO_STEP_PLAY_CAMERA:
         if (get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) {
             restore_player_cameras();
             next_action = MODE_PHASE2;
@@ -1378,7 +1378,7 @@ void handle_6x16_vol_opt_boss_actions(game_subcommand *subcommand) {
     packet->swap();
     move_data(volopt_p01_order, packet->order, sizeof(volopt_p01_order));
     TBoss3Volopt::set_primary_p01s(packet->count);
-    volopt_p01_tech = -1;
+    volopt_p01_tech = VOLOPT_P01_TECH_NONE;
 }
 
 void TBoss3Volopt::send_position(TObjPlayer *player, Vec *pos, s32 rotation_y) {
@@ -1426,18 +1426,18 @@ void TBoss3Volopt::stop_rumble() {
 void TBoss3Volopt::update_phase() {
     set_story_flag_or_send_quest_flag(STORY_FLAG_VOL_OPT_DEFEATED);
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        TBoss3VoloptCtrl::dispatch_state(0);
+        TBoss3VoloptCtrl::dispatch_state(TBoss3VoloptCtrl::STATE_DEFEATED_ONLINE);
         return;
     }
     if (is_split_screen_active() == 1) {
-        TBoss3VoloptCtrl::dispatch_state(5);
+        TBoss3VoloptCtrl::dispatch_state(TBoss3VoloptCtrl::STATE_DEFEATED_SPLIT_SCREEN);
         return;
     }
-    if (get_story_flag(0x2F) != 0) {
-        TBoss3VoloptCtrl::dispatch_state(2);
+    if (get_story_flag(STORY_FLAG_RUINS_SEAL_OPEN) != 0) {
+        TBoss3VoloptCtrl::dispatch_state(TBoss3VoloptCtrl::STATE_DEFEATED_SEAL_OPEN);
         return;
     }
-    TBoss3VoloptCtrl::dispatch_state(1);
+    TBoss3VoloptCtrl::dispatch_state(TBoss3VoloptCtrl::STATE_DEFEATED_SEAL_CLOSED);
 }
 
 void handle_6x84_vol_opt_boss_actions(game_subcommand *subcommand) {
@@ -1453,7 +1453,7 @@ void handle_6x85_vol_opt_phase2_boss_actions(game_subcommand *subcommand) {
     if (TBoss3Volopt::is_v2_mode()) {
         message->swap();
         switch (message->mode) {
-        case 0:
+        case VoloptPhase2Message::WAVE_DELAYS:
             TBoss3VoloptP02::copy_phase2_positions_to_global(message);
             break;
         }

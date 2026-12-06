@@ -8,8 +8,11 @@
 #include "pso/render/RenderFadeState.h"
 #include "pso/system/BmlResource.h"
 
-// The 6x85 message: Vol Opt ver.2 phase-2 commands (mode 0 carries the P02 wave delays).
+// The 6x85 message: Vol Opt ver.2 phase-2 commands.
 struct VoloptPhase2Message : game_subcommand {
+    // mode: the one command there is, which carries the P02 wave delays.
+    enum mode_id { WAVE_DELAYS = 0 };
+
     G_UnusedHeader header;
     s16 mode;
     s16 delays[7];
@@ -19,10 +22,20 @@ struct VoloptPhase2Message : game_subcommand {
     void send();
 };
 
+// The P02's four breakable parts, lettered as in break_off_part_b / break_off_part_c and the breakup_flags_a..d node
+// lists. bodies[part] is the part's collision body; part_hp[part] its HP.
+enum TBoss3VoloptP02_part {
+    VOLOPT_P02_PART_A = 0,
+    VOLOPT_P02_PART_B = 1,
+    VOLOPT_P02_PART_C = 2,
+    VOLOPT_P02_PART_D = 3,
+    VOLOPT_P02_PART_COUNT = 4,
+};
+
 // The 6x18 message: the P02 part HP, which breaks the parts that reached zero.
 struct VoloptPartsMessage : game_subcommand {
     G_EntityIDHeader header;
-    s16 part_hp[4];
+    s16 part_hp[VOLOPT_P02_PART_COUNT];
 
     void init();
     void swap();
@@ -34,12 +47,31 @@ struct VoloptP02Params {
     s32 int_params[6];
 };
 
+// The steps of each mode's handler in TObjEnemyCustom::state, after TObjEnemyCustom::STATE_ENTER.
+
 class TBoss3VoloptP02 : public TObjEnemyCustom {
 public:
-    // The modes, named after their handlers in run_state; run_hit_reaction requests MODE_HIT.
+    // The P02's own bits in TObjEnemyCustom::behavior_flags. A broken part takes attacks away (the can_* members and
+    // the attack starters test the bits).
+    enum behavior_flag_id {
+        BEHAVIOR_FLAG_PART_A_BROKEN = 0x10000,        // no front attack
+        BEHAVIOR_FLAG_PART_B_BROKEN = 0x20000,        // no attack and no ring attack
+        BEHAVIOR_FLAG_PART_C_BROKEN = 0x40000,        // no pillar heal
+        BEHAVIOR_FLAG_PART_D_BROKEN = 0x80000,        // no back attack
+        BEHAVIOR_FLAG_CAGE_SHOT_IN_FLIGHT = 0x100000, // until the TBoss3VoloptCageShot ends (clear_cage_shot_in_flight)
+        BEHAVIOR_FLAG_CAGE_CREATED = 0x200000,        // the shot caged its target (create_cage)
+        BEHAVIOR_FLAG_HAS_PART_HP = 0x400000,         // the parameter table gives the parts HP
+        BEHAVIOR_FLAG_PART_A_HIT = 0x800000,          // << part: the part's body took the hit being handled
+    };
+
+    // The modes, named after their handlers in run_state; run_hit_reaction requests MODE_HIT. MOVE and MISS are
+    // the base's numbers (TObjEnemyCustom::MODE_MOVE / _MISS): here MOVE goes straight back to IDLE and MISS does nothing.
+    // run_state's cases 6 and 8 are empty too (the base has no name for them).
     enum mode_id {
         MODE_IDLE = 0,
+        MODE_MOVE = 1,
         MODE_ATTACK = 2,
+        MODE_MISS = 3,
         MODE_HIT = 4,
         MODE_DEATH = 5,
         MODE_FADE = 7,
@@ -47,6 +79,70 @@ public:
         MODE_BACK_ATTACK = 10,
         MODE_PILLAR_HEAL = 11,
         MODE_RING_ATTACK = 12,
+    };
+
+    // update_attack: two cycles of three pillar waves on the players in the arc.
+    enum attack_step_id {
+        ATTACK_STEP_START_CYCLE = 1,
+        ATTACK_STEP_AIM = 2,           // turns toward the target for 90 frames, lines on the players in the arc
+        ATTACK_STEP_WIND_UP = 3,       // the attack motion up to the frame the particle emitter starts on
+        ATTACK_STEP_CHARGE = 4,        // the emitter runs for 30 frames
+        ATTACK_STEP_SPAWN_PILLARS = 5, // a TObjVoloptPillar on each player in the arc
+        ATTACK_STEP_PILLARS = 6,       // for int param 5 frames, then the lines go
+        ATTACK_STEP_WAVE_DELAY = 7,    // 20 frames, or the 6x85 message's delay for the wave (ver.2)
+        ATTACK_STEP_NEXT_WAVE = 8,     // the next wave, the next cycle, or idle
+    };
+
+    // update_front_attack: a cage shot at the target; if it cages the player, the chains light up and sweep lines hit
+    // the cage.
+    enum front_attack_step_id {
+        FRONT_ATTACK_STEP_TURN = 1,         // turns to face the target
+        FRONT_ATTACK_STEP_CHARGE_SHOT = 2,  // 45 frames, then creates the TBoss3VoloptCageShot
+        FRONT_ATTACK_STEP_WAIT_SHOT = 3,    // until the shot ends: idle if it made no cage
+        FRONT_ATTACK_STEP_WIND_UP = 4,      // the motion up to frame 30
+        FRONT_ATTACK_STEP_SHOW_CHAINS = 5,  // the chain nodes appear one by one while the pulse speeds up
+        FRONT_ATTACK_STEP_CHARGE_SWEEP = 6, // 15 frames, then damages the caged player
+        FRONT_ATTACK_STEP_SWEEP = 7,        // the TBoss3VoloptSweepLines run for 30 frames
+        FRONT_ATTACK_STEP_RECOVER = 8,      // the motion ends
+    };
+
+    // update_back_attack: missile volleys at the players behind it.
+    enum back_attack_step_id {
+        BACK_ATTACK_STEP_TURN = 1,              // turns its back to the target for 60 frames
+        BACK_ATTACK_STEP_WIND_UP = 2,           // the motion up to frame 22
+        BACK_ATTACK_STEP_WAIT_FIRST_VOLLEY = 3, // 10 frames
+        BACK_ATTACK_STEP_FIRE = 4,              // a TBoss3VoloptMissile at each player behind it
+        BACK_ATTACK_STEP_WAIT_NEXT_VOLLEY = 5,  // 15 frames, then the next volley (4, online 2) or the end
+        BACK_ATTACK_STEP_RECOVER = 6,           // the motion ends
+    };
+
+    // update_pillar_heal_state.
+    enum pillar_heal_step_id {
+        PILLAR_HEAL_STEP_WIND_UP = 1, // the motion up to frame 38
+        PILLAR_HEAL_STEP_CHARGE = 2,  // heal_emitter runs for 30 frames, then HP and part HP go up
+        PILLAR_HEAL_STEP_HEAL = 3,    // the second emitter runs for 60 frames
+        PILLAR_HEAL_STEP_RECOVER = 4, // the motion ends
+    };
+
+    // update_death_sequence.
+    enum death_step_id {
+        DEATH_STEP_START_CAMERA = 1,
+        DEATH_STEP_PLAY_CAMERA = 2, // until the scripted camera is done
+        DEATH_STEP_RISE = 3,        // rises with the death motion, then breaks up
+        DEATH_STEP_DESTROY = 4,     // 16 frames of sounds, then the task ends
+    };
+
+    // update_ring_attack: three waves of four pillars on a ring that turns around the P02.
+    enum ring_attack_step_id {
+        RING_ATTACK_STEP_WIND_UP = 1,    // the attack motion up to the frame the particle emitter starts on
+        RING_ATTACK_STEP_CHARGE = 2,     // the emitter runs for 30 frames
+        RING_ATTACK_STEP_START_WAVE = 3, // sets ring_timer
+        // the ring turns (the first wave until a player is on a point or `timer` ends)
+        RING_ATTACK_STEP_SPIN = 4,
+        RING_ATTACK_STEP_SPAWN_PILLARS = 5, // a TObjVoloptPillar on each ring position
+        RING_ATTACK_STEP_PILLARS = 6,       // for int param 5 frames
+        RING_ATTACK_STEP_WAVE_DELAY = 7,    // 20 frames
+        RING_ATTACK_STEP_NEXT_WAVE = 8,     // 5 frames, then the next wave or idle
     };
 
     TBoss3VoloptP02(TObject *parent, EnemyPlacement *set_data);
@@ -58,7 +154,7 @@ public:
                                       s32 technique, s32 flags);
     virtual void apply_enemy_state(EnemyStateRecord *);
 
-    // Body 0's flag 0x08000000: the lock-on cursor skips the body while it is set.
+    // Body 0's COLLISION_BODY_NO_LOCK_ON: the lock-on cursor skips the body while it is set.
     void include_in_lock_on();
     void exclude_from_lock_on();
     void distribute_part_damage();
@@ -131,8 +227,8 @@ public:
     s32 pulse_speed;
     f32 pulse_color[3];
     RenderFadeState fade;
-    s16 part_hp[4];
-    s16 part_hp_max[4];
+    s16 part_hp[VOLOPT_P02_PART_COUNT];
+    s16 part_hp_max[VOLOPT_P02_PART_COUNT];
     u8 pad_4BC[0x4];
     s32 ring_angle;
     s32 ring_timer;

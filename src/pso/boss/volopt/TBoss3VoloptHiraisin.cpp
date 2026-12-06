@@ -169,8 +169,8 @@ void TBoss3VoloptHiraisin::run_task() {
 
 void TBoss3VoloptHiraisin::dispatch_state() {
     switch (mode) {
-    case 0:
-    case 1:
+    case MODE_WAIT:
+    case MODE_HOVER:
         update_hover();
         break;
     case MODE_HIT:
@@ -252,29 +252,29 @@ void TBoss3VoloptHiraisin::update_drop() {
     case STATE_ENTER:
         this->requested_action = 4;
         velocity.y = -2.27f;
-        state = 1;
+        state = DROP_STEP_FALL;
         hover_angle = 0;
         break;
-    case 1:
+    case DROP_STEP_FALL:
         advance_animation();
         position.y = position.y + velocity.y;
         if (position.y <= 4.6f) {
             position.y = 4.6f;
-            state = 2;
-            bodies->flags &= ~4;
-            bodies->flags |= 2;
+            state = DROP_STEP_LAND;
+            bodies->flags &= ~COLLISION_BODY_HIGH;
+            bodies->flags |= COLLISION_BODY_LOW;
             play_sound_effect(0x4003A808, &position, 0, 0);
         }
         break;
-    case 2:
+    case DROP_STEP_LAND:
         advance_animation();
         if (this->frame >= this->frame_count - 1.5f) {
-            state = 3;
+            state = DROP_STEP_DONE;
         }
         break;
     case STATE_LEAVE:
         return;
-    case 3:
+    case DROP_STEP_DONE:
         break;
     }
     update_collisions();

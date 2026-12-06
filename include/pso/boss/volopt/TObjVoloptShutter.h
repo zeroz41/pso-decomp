@@ -18,6 +18,19 @@ public:
         STATE_OPENING = 2,
     };
 
+    // substate while OPENING (update_shutter_state): the front panel drops by 3 (offset_y), then both
+    // slide back by 18 (offset_z).
+    enum opening_substate_id {
+        OPENING_DROP = 0,
+        OPENING_SLIDE = 1,
+    };
+
+    // substate while CLOSING (update_shutter_slide): the same two moves undone in reverse order.
+    enum closing_substate_id {
+        CLOSING_SLIDE = 0,
+        CLOSING_RISE = 1,
+    };
+
     s32 index;
     s32 state;
     s32 substate;
