@@ -13,12 +13,18 @@ struct TrailUV {
     s16 v;
 };
 
+// TrailRaisedVertex::state. Larger values are the frames left to wait before it rises again.
+enum TrailRaisedVertex_state {
+    TRAIL_RAISED_VERTEX_SINKING = 0,
+    TRAIL_RAISED_VERTEX_RISING = 1,
+};
+
 // A trail model vertex higher than 15 that bobs while the mound is active (load_resources lists them).
 struct TrailRaisedVertex {
     f32 *dst;
     f32 base;
     f32 ofs;
-    s32 state; // 0 sinking, 1 rising, else frames left to wait
+    s32 state; // TrailRaisedVertex_state, else frames left to wait
 };
 
 struct Vec;
