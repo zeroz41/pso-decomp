@@ -18,8 +18,8 @@ s32 network_wait_icon_frame;
 void SymbolChatPayload::clear() {
     s32 i;
     appearance = 0;
-    for (i = 0; i < ARRAY_COUNT(facial_parts); i++) {
-        facial_parts[i] = 0xFF;
+    for (i = 0; i < ARRAY_COUNT(object_parts); i++) {
+        object_parts[i] = 0xFF;
     }
     for (i = 0; i < ARRAY_COUNT(parts); i++) {
         parts[i].id = -1;

@@ -53,9 +53,9 @@ struct TWindowSubShortMail : public TObject {
     virtual void render();
     TWindowMenuIconLine *create_list_item();
     static TKeyBoardControl *create_keyboard();
-    static TWindowMessageYesNo *open_confirm_prompt(TObject *parent, int client_id);
-    TWindowMessageYesNo *open_confirm_dialog();
-    TWindowMessageYesNo *open_delete_confirm_dialog();
+    static TWindowMessageYesNo *open_send_confirm_prompt(TObject *parent, int client_id);
+    TWindowMessageYesNo *open_delete_confirm_prompt();
+    TWindowMessageYesNo *open_response_confirm_prompt();
     void find_target_user();
     static s32 is_active();
     void close();
@@ -63,9 +63,9 @@ struct TWindowSubShortMail : public TObject {
     s32 refresh_mail_list(TWindowMenuIconLine *list);
     TWindowMenu *create_menu();
     TWindowMenu *build_menu();
-    TWindowMenu *create_confirm_menu_window();
-    TWindowMenu *create_window();
-    static TWindowMenu *open_menu();
+    TWindowMenu *create_answer_menu();
+    TWindowMenu *create_answer_status_window();
+    static TWindowMenu *create_answer_on_off_menu();
 
     static const char *class_name;
 
@@ -81,8 +81,8 @@ struct TWindowSubShortMail : public TObject {
     TWindowMessage *message_window;
     TWindowMenu *main_menu;
     TWindowMenu *action_menu;
-    TWindowMenu *auto_reply_window;
-    TWindowMenu *auto_reply_menu;
+    TWindowMenu *answer_status_window;
+    TWindowMenu *answer_on_off_menu;
     TWindowMessageYesNo *confirm_window;
     TWindowMenu *card_list;
     TWindowComCard *card_window;

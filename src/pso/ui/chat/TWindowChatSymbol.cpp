@@ -171,15 +171,15 @@ void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {
     init_window_layout_entries(entries, &symbol_chat_layout_sprite_records, player);
 }
 
-extern "C" void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur);
+extern "C" void apply_object_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur);
 
 void set_symbol_chat_parts(WindowLayoutEntries *entries, SymbolChatPayload *payload) {
     s32 i;
     s32 j;
 
     apply_face_appearance_sprite(entries, (u8)payload->appearance);
-    for (i = 0; i < ARRAY_COUNT(payload->facial_parts); i += 1) {
-        apply_facial_part_sprites(entries, payload->facial_parts[i], i);
+    for (i = 0; i < ARRAY_COUNT(payload->object_parts); i += 1) {
+        apply_object_part_sprites(entries, payload->object_parts[i], i);
     }
     j = 0;
     do {
@@ -205,7 +205,7 @@ int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b) {
 
 extern "C" {
 
-void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
+void apply_object_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
     WindowSpritePart **p = (WindowSpritePart **)entries->items + cur;
     TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)(u8)packed, (packed >> 8) & 7,
                                                      (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);

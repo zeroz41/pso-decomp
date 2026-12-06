@@ -41,9 +41,9 @@ void TWindowSubSymbolChatHelp::clear_help_feature_flag1() {
     feature_flags &= ~1;
 }
 
-void TWindowSubSymbolChatHelp::set_pos_and_flag(s32 *first, s32 *second) {
-    flip_u = first;
-    flip_v = second;
+void TWindowSubSymbolChatHelp::set_flip_targets(s32 *flip_u_flag, s32 *flip_v_flag) {
+    flip_u = flip_u_flag;
+    flip_v = flip_v_flag;
     feature_flags |= 4;
 }
 
@@ -146,17 +146,17 @@ char *SymbolChatPreset::get_name() {
     return name;
 }
 
-s32 TWindowSubSymbolChat::calc_remaining_slots() {
+s32 TWindowSubSymbolChat::count_face_parts() {
     return 12 - count_instance_empty_slots();
 }
 
-s32 TWindowSubSymbolChat::compute_total_height() {
-    s32 remaining;
+s32 TWindowSubSymbolChat::count_placed_parts() {
+    s32 face_parts;
 
-    s32 layout;
-    remaining = calc_remaining_slots();
-    layout = update_layout();
-    return layout + remaining;
+    s32 object_parts;
+    face_parts = count_face_parts();
+    object_parts = count_instance_object_parts();
+    return object_parts + face_parts;
 }
 
 SymbolChatPreset *get_symbol_chat_receive_buffer(void) {
@@ -436,7 +436,7 @@ void TWindowSubSymbolChat::run_task() {
         }
         if (this->parts == NULL) {
             this->parts = this->create_parts();
-            this->parts->init_help(&symbol_chat_mirror_mode);
+            this->parts->show_face_parts(&symbol_chat_mirror_mode);
         }
         this->parts->select_index_and_scroll(this->symbol_index);
         if (this->help_window == NULL) {
@@ -447,7 +447,7 @@ void TWindowSubSymbolChat::run_task() {
         } else {
             help_window->clear_help_feature_flag1();
         }
-        help_window->set_pos_and_flag(&symbol_chat_flip_u, &symbol_chat_flip_v);
+        help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_FACE_PARTS_LIST;
     case SYMBOL_CHAT_FACE_PARTS_LIST:
         if (this->parts->is_cancelled()) {
@@ -467,7 +467,7 @@ void TWindowSubSymbolChat::run_task() {
         }
         if (this->parts_set == NULL) {
             this->parts_set = this->create_parts_set();
-            parts_set->init_symbol_layout(&symbol_chat_mirror_mode);
+            parts_set->start_face_part_placement(&symbol_chat_mirror_mode);
         }
         this->selected_value = SYMBOL_CHAT_FACE_PARTS_PLACE;
     case SYMBOL_CHAT_FACE_PARTS_PLACE:
@@ -495,14 +495,14 @@ void TWindowSubSymbolChat::run_task() {
         }
         if (this->parts == NULL) {
             this->parts = this->create_parts();
-            this->parts->open(&symbol_chat_color);
+            this->parts->show_object_parts(&symbol_chat_color);
         }
         this->parts->select_index_and_scroll(this->symbol_index);
         if (this->help_window == NULL) {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
         help_window->set_flag60_bit2();
-        help_window->set_pos_and_flag(&symbol_chat_flip_u, &symbol_chat_flip_v);
+        help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_OBJECT_PARTS_LIST;
     case SYMBOL_CHAT_OBJECT_PARTS_LIST:
         if (this->parts->is_cancelled()) {
@@ -522,7 +522,7 @@ void TWindowSubSymbolChat::run_task() {
         }
         if (this->parts_set == NULL) {
             this->parts_set = this->create_parts_set();
-            parts_set->set_selection_and_refresh(&symbol_chat_color);
+            parts_set->start_object_part_placement(&symbol_chat_color);
         }
         this->selected_value = SYMBOL_CHAT_OBJECT_PARTS_PLACE;
     case SYMBOL_CHAT_OBJECT_PARTS_PLACE:
@@ -531,7 +531,7 @@ void TWindowSubSymbolChat::run_task() {
             return;
         }
         if (this->parts_set->is_active()) {
-            this->set_face_part_from_cursor();
+            this->set_object_part_from_cursor();
             this->symbol_window->update_visibility();
             this->selected_value = SYMBOL_CHAT_OPEN_OBJECT_PARTS_LIST;
             return;
@@ -572,7 +572,7 @@ void TWindowSubSymbolChat::run_task() {
         }
         if (this->parts == NULL) {
             this->parts = this->create_parts();
-            this->parts->update_height();
+            this->parts->show_preset_parts();
         }
         this->parts->select_index_and_scroll(this->symbol_index);
         if (this->help_window == NULL) {
@@ -602,12 +602,12 @@ void TWindowSubSymbolChat::run_task() {
         if (this->parts_set == NULL) {
             this->parts_set = this->create_parts_set();
         }
-        if (parts_set->select_symbol_chat_record(&symbol_chat_color, &symbol_chat_mirror_mode) != 0) {
+        if (parts_set->start_part_move(&symbol_chat_color, &symbol_chat_mirror_mode) != 0) {
             help_window->set_flag60_bit2();
         } else if (count_instance_empty_slots() > 0) {
             help_window->set_flag60_bit1();
         }
-        help_window->set_pos_and_flag(&symbol_chat_flip_u, &symbol_chat_flip_v);
+        help_window->set_flip_targets(&symbol_chat_flip_u, &symbol_chat_flip_v);
         this->selected_value = SYMBOL_CHAT_MOVE_PARTS_PLACE;
     case SYMBOL_CHAT_MOVE_PARTS_PLACE:
         if (this->parts_set->is_cancelled()) {
@@ -615,7 +615,7 @@ void TWindowSubSymbolChat::run_task() {
             return;
         }
         if (this->parts_set->is_active()) {
-            this->draw_selected_entry();
+            this->move_part_to_cursor();
             this->symbol_window->update_visibility();
             this->selected_value = SYMBOL_CHAT_OPEN_MOVE_PARTS_LIST;
             return;
@@ -864,7 +864,7 @@ TWindowMenu *TWindowSubSymbolChat::create_parts_edit_menu() {
 
     list = create_titled_window_menu_default(get_window_layout_position(121), 3,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_EDIT));
-    if (compute_total_height() <= 0) {
+    if (count_placed_parts() <= 0) {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_MOVE_PARTS), 6,
                             SYMBOL_CHAT_OPEN_MOVE_PARTS_LIST);
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PARTS), 6,
@@ -959,16 +959,16 @@ void TWindowSubSymbolChat::add_part_at_cursor() {
     }
 }
 
-void TWindowSubSymbolChat::set_face_part_from_cursor() {
+void TWindowSubSymbolChat::set_object_part_from_cursor() {
     s16 x;
     s16 y;
     x = parts_set->get_cursor_x();
     y = parts_set->get_cursor_pos();
-    this->selected_preset->set_entry_bits(this->symbol_index, symbol_chat_color, x + y * 2, symbol_chat_flip_u,
-                                          symbol_chat_flip_v);
+    this->selected_preset->set_object_part(this->symbol_index, symbol_chat_color, x + y * 2, symbol_chat_flip_u,
+                                           symbol_chat_flip_v);
 }
 
-void TWindowSubSymbolChat::draw_selected_entry() {
+void TWindowSubSymbolChat::move_part_to_cursor() {
     SymbolChatPayload *data;
     u8 v;
     s16 y;
@@ -977,13 +977,13 @@ void TWindowSubSymbolChat::draw_selected_entry() {
     s32 n;
     s32 pos;
     SymbolChatPreset *inst;
-    s32 rem;
+    s32 face_part_count;
     x = parts_set->get_cursor_x();
     y = parts_set->get_cursor_pos();
     inst = get_instance();
     data = inst->get_data_ptr();
-    rem = calc_remaining_slots();
-    if (rem > this->symbol_index) {
+    face_part_count = count_face_parts();
+    if (face_part_count > this->symbol_index) {
         this->selected_preset->set_entry(this->symbol_index, data->parts[this->symbol_index].id, x, y,
                                          symbol_chat_flip_u, symbol_chat_flip_v);
         if (symbol_chat_mirror_mode != 0) {
@@ -991,14 +991,14 @@ void TWindowSubSymbolChat::draw_selected_entry() {
                                        symbol_chat_flip_v);
         }
     } else {
-        n = this->symbol_index - rem;
+        n = this->symbol_index - face_part_count;
         pos = x + y * 2;
-        for (i = 0; i < ARRAY_COUNT(data->facial_parts); i++) {
-            if (is_facial_part_set(inst, i) && n-- <= 0) {
-                v = data->facial_parts[i];
-                clear_facial_part(this->selected_preset, i);
-                this->selected_preset->set_entry_bits(v, symbol_chat_color, pos, symbol_chat_flip_u,
-                                                      symbol_chat_flip_v);
+        for (i = 0; i < ARRAY_COUNT(data->object_parts); i++) {
+            if (is_object_part_set(inst, i) && n-- <= 0) {
+                v = data->object_parts[i];
+                clear_object_part(this->selected_preset, i);
+                this->selected_preset->set_object_part(v, symbol_chat_color, pos, symbol_chat_flip_u,
+                                                       symbol_chat_flip_v);
                 return;
             }
         }
@@ -1016,7 +1016,7 @@ void TWindowSubSymbolChat::update_state() {
     case SYMBOL_CHAT_OPEN_DELETE_PARTS_LIST:
         select_symbol_chat_slot(this->parts);
         this->symbol_window->update_visibility();
-        if (compute_total_height() <= 0) {
+        if (count_placed_parts() <= 0) {
             this->selected_value = SYMBOL_CHAT_OPEN_MAIN_MENU;
             return;
         }

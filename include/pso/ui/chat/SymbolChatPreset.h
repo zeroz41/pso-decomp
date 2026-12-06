@@ -15,12 +15,12 @@ struct SymbolChatPreset {
     void set_flag_bit9(s32 enable);
     void set_symbol_index(s32 symbol_index);
     s32 count_empty_slots();
-    s32 count_used_slots();
+    s32 count_object_parts();
     s32 find_free_entry(s32 i);
     void remove_slot_shift_down(s32 i);
-    void set_entry(s32 slot, s32 part_id, s32 x, s32 y, s32 part_flags, s32 flag_bit_1);
-    void add(s32 part_id, s32 x, s32 y, s32 part_flags, s32 flag_bit_1);
-    void set_entry_bits(s32 v, s32 a, s32 idx, s32 b, s32 c);
+    void set_entry(s32 slot, s32 part_id, s32 x, s32 y, s32 flip_u, s32 flip_v);
+    void add(s32 part_id, s32 x, s32 y, s32 flip_u, s32 flip_v);
+    void set_object_part(s32 part_id, s32 color, s32 corner, s32 flip_u, s32 flip_v);
     void set_symbol_flags(s32 low_bits, s32 mode);
     void update_selected_symbol();
     const char *get_symbol_chat_data();
@@ -42,8 +42,8 @@ LAYOUT_ASSERT(SymbolChatPresetPayloadOffset, offsetof(SymbolChatPreset, payload)
 SymbolChatPreset *get_symbol_chat_preset(s32 index);
 s32 is_symbol_chat_preset_in_use(const SymbolChatPreset *preset);
 int is_preset_flag_bit9_set(const SymbolChatPreset *preset);
-void clear_facial_part(SymbolChatPreset *preset, s32 index);
-s32 is_facial_part_set(const SymbolChatPreset *preset, s32 index);
+void clear_object_part(SymbolChatPreset *preset, s32 index);
+s32 is_object_part_set(const SymbolChatPreset *preset, s32 index);
 extern SymbolChatPreset symbol_chat_receive_buffer;
 extern u8 pending_symbol_chat_count;
 

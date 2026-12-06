@@ -26,8 +26,8 @@
 const char *TWindowSubSymbolChatPartsSet::class_name = "TWindowSubSymbolChatPartsSet";
 static const NJS_POINT2 parts_set_window_size = { 178.0f, 188.0f };
 
-TWindowSubSymbolChatPartsSet::TWindowSubSymbolChatPartsSet(const NJS_POINT2 *position, s16 index, s32 *first,
-                                                           s32 *second)
+TWindowSubSymbolChatPartsSet::TWindowSubSymbolChatPartsSet(const NJS_POINT2 *position, s16 index, s32 *flip_u,
+                                                           s32 *flip_v)
     : TWindowChatSymbol(position, &parts_set_window_size) {
     m_name = class_name;
     set_depth(50030.0f);
@@ -35,9 +35,9 @@ TWindowSubSymbolChatPartsSet::TWindowSubSymbolChatPartsSet(const NJS_POINT2 *pos
     cursor_x = 0;
     cursor_y = 0;
     part_id = index;
-    selection_out = NULL;
-    first_flag_out = first;
-    second_flag_out = second;
+    color_out = NULL;
+    flip_u_out = flip_u;
+    flip_v_out = flip_v;
     WindowHeading *heading =
         new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_SET_TITLE), client_index);
     heading_display = heading;
@@ -168,10 +168,10 @@ void TWindowSubSymbolChatPartsSet::toggle_selected_part() {
     case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
         if ((u32)second_part_index < 12 &&
             test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X)) {
-            if (*result_out != 0) {
-                *result_out = 0;
+            if (*mirror_mode_out != 0) {
+                *mirror_mode_out = 0;
             } else {
-                *result_out = 1;
+                *mirror_mode_out = 1;
             }
         }
         break;
@@ -195,12 +195,12 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
     case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
         e = get_entry_offset_d(first_part_index);
         set_pos(e, cursor_x, cursor_y);
-        set_part_sprite(e, part_id, *first_flag_out, *second_flag_out);
-        if (*result_out != 0) {
+        set_part_sprite(e, part_id, *flip_u_out, *flip_v_out);
+        if (*mirror_mode_out != 0) {
             e2 = get_entry_offset_d((u32)second_part_index);
             e2->flags &= ~2;
             set_pos(e2, (s16)(64 - cursor_x), cursor_y);
-            set_part_sprite(e2, part_id, *first_flag_out == 0, *second_flag_out);
+            set_part_sprite(e2, part_id, *flip_u_out == 0, *flip_v_out);
         } else if ((u32)second_part_index < 12) {
             get_entry_offset_d((u32)second_part_index)->flags |= 2;
         }
@@ -214,7 +214,7 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
         a1 = get_part_sprite(first_part_index);
         b1 = get_parts_entry(first_part_index);
         c = get_shortcut_icon_entry(this, first_part_index);
-        setup_part_sprites(a1, b1, c, part_id, *selection_out, *first_flag_out, *second_flag_out, first_part_index);
+        setup_part_sprites(a1, b1, c, part_id, *color_out, *flip_u_out, *flip_v_out, first_part_index);
         break;
     }
 }
@@ -249,15 +249,15 @@ void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *
     }
 }
 
-void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
+void TWindowSubSymbolChatPartsSet::start_face_part_placement(s32 *mirror_mode) {
     s32 sel;
     WindowSpritePart *parts_entry;
     WindowSpritePart *second_entry;
     WindowSpritePart *third_entry;
     SymbolChatPreset *instance;
-    result_out = result;
+    mirror_mode_out = mirror_mode;
     scale = 2.0f;
-    if (((s32)*result) == 1) {
+    if (((s32)*mirror_mode) == 1) {
         cursor_x = 20;
         cursor_y = 32;
     } else {
@@ -281,33 +281,33 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
     update_part_sprites();
 }
 
-void TWindowSubSymbolChatPartsSet::set_selection_and_refresh(s8 *selection) {
+void TWindowSubSymbolChatPartsSet::start_object_part_placement(s8 *color) {
     first_part_index = 0;
-    selection_out = selection;
+    color_out = color;
     selection_mode = SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART;
     update_part_sprites();
 }
 
-s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *result) {
+s32 TWindowSubSymbolChatPartsSet::start_part_move(s8 *color, s32 *mirror_mode) {
     SymbolChatPayload *data_ptr;
     s32 i;
     s16 part_index;
-    s32 free_slots;
+    s32 face_part_count;
     s32 skip;
     WindowSpritePart *part_flags;
     WindowSpritePart *second_entry;
     WindowSpritePart *third_entry;
-    u16 facial;
+    u16 object_part;
     u32 sign;
     const SymbolChatPart *part;
     SymbolChatPreset *instance;
-    result_out = result;
-    *(result_out) = 0;
+    mirror_mode_out = mirror_mode;
+    *(mirror_mode_out) = 0;
     instance = TWindowSubSymbolChat::get_instance();
     data_ptr = instance->get_data_ptr();
-    free_slots = TWindowSubSymbolChat::calc_remaining_slots();
+    face_part_count = TWindowSubSymbolChat::count_face_parts();
     part_index = part_id;
-    if (free_slots > part_index) {
+    if (face_part_count > part_index) {
         scale = 2.0f;
         part = &data_ptr->parts[part_index];
         first_part_index = (s32)part_id;
@@ -316,8 +316,8 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
         part_id = (s16)part->id;
         cursor_x = (s16)part->x;
         cursor_y = (s16)part->y;
-        *first_flag_out = part->flags & 1;
-        *second_flag_out = (part->flags >> 1U) & 1;
+        *flip_u_out = part->flags & 1;
+        *flip_v_out = (part->flags >> 1U) & 1;
         do {
             part_flags = get_part_sprite(i);
             second_entry = get_parts_entry(i);
@@ -330,23 +330,23 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
         selection_mode = SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART;
         return 0;
     }
-    selection_out = selection;
+    color_out = color;
     i = 0;
     selection_mode = SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART;
-    skip = part_id - free_slots;
-    for (; i < ARRAY_COUNT(data_ptr->facial_parts); i++) {
-        if (is_facial_part_set(instance, i)) {
+    skip = part_id - face_part_count;
+    for (; i < ARRAY_COUNT(data_ptr->object_parts); i++) {
+        if (is_object_part_set(instance, i)) {
             if (skip-- <= 0) {
                 sign = (u32)i >> 31U;
-                facial = data_ptr->facial_parts[i];
+                object_part = data_ptr->object_parts[i];
                 first_part_index = i;
                 second_part_index = i;
                 cursor_x = ((i & 1) ^ sign) - sign;
                 cursor_y = i / 2;
-                part_id = (s16)(u8)facial;
-                *selection_out = (facial >> 8U) & 7;
-                *first_flag_out = (facial >> 11U) & 1;
-                *second_flag_out = (facial >> 12U) & 1;
+                part_id = (s16)(u8)object_part;
+                *color_out = (object_part >> 8U) & 7;
+                *flip_u_out = (object_part >> 11U) & 1;
+                *flip_v_out = (object_part >> 12U) & 1;
                 return 1;
             }
         }

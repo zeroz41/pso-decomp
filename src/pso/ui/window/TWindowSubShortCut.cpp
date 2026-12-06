@@ -182,7 +182,7 @@ void TWindowSubShortCut::run_task() {
     case STATE_DELETE:
         this->menu->open();
         if (this->confirm_window == NULL) {
-            this->confirm_window = open_confirm_message();
+            this->confirm_window = open_delete_confirm_prompt();
         }
         this->state = STATE_DELETE_CONFIRM;
     case STATE_DELETE_CONFIRM:
@@ -238,7 +238,7 @@ TWindowMessageYesNo *TWindowSubShortCut::open_confirm_prompt() {
     return dialog;
 }
 
-TWindowMessageYesNo *TWindowSubShortCut::open_confirm_message() {
+TWindowMessageYesNo *TWindowSubShortCut::open_delete_confirm_prompt() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);

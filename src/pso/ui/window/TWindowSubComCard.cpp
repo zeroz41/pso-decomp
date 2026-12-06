@@ -633,7 +633,7 @@ void TWindowSubComCard::run_task() {
     case STATE_OPEN_SEND_MAIL_PROMPT:
         this->keyboard->set_position(get_window_layout_position(188));
         this->keyboard->hide();
-        this->confirm_window = TWindowSubShortMail::open_confirm_prompt(this, client_id);
+        this->confirm_window = TWindowSubShortMail::open_send_confirm_prompt(this, client_id);
         this->state = STATE_SEND_MAIL_PROMPT;
     case STATE_SEND_MAIL_PROMPT:
         if (this->confirm_window->is_cancelled()) {

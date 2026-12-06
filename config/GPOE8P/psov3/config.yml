@@ -5162,7 +5162,7 @@ force_active:
   - count_floor_event_sync_bytes__Fv
   - count_unit_star_buckets__9TItemDropFv
   - count_unlocked_difficulties__12TLevelSelectFv
-  - count_used_slots__16SymbolChatPresetFv
+  - count_object_parts__16SymbolChatPresetFv
   - countdown_and_destroy__20TObjChallenge4PRetryFv
   - create__10TBoss6RockFl
   - create__10TBoss6RockFv
@@ -5204,7 +5204,7 @@ force_active:
   - create_chat_symbol_window__20TWindowSubSymbolChatFl
   - create_children__16TAdChrSelASlotGCF21TAdChrSelASlotGC_mode
   - create_chr_warp__23TAdSinglePlyChrSelectGCFPC10NJS_POINT2
-  - create_confirm_menu_window__19TWindowSubShortMailFv
+  - create_answer_menu__19TWindowSubShortMailFv
   - create_confirm_window__20TWindowSubSymbolChatFv
   - create_count_input__14TWindowSubItemFl
   - create_dead_spot__FP3Vecllf
@@ -5258,7 +5258,7 @@ force_active:
   - open_team_menu__6TLobbyFv
   - create_window__13TObjResultWinFv
   - create_window__16TObjBagWarnWin4PFv
-  - create_window__19TWindowSubShortMailFv
+  - create_answer_status_window__19TWindowSubShortMailFv
   - create_zanzo__11TBoss4Type2FP7TObjectP17TBoss4ZanzoParams
   - creation_icon_states
   - creation_ruler_line_colors
@@ -5613,7 +5613,7 @@ force_active:
   - draw_screen__22TAdEnterSerialAccessGCFP15TWindowCallBackP17WindowDrawContext
   - draw_segment__15TEffStarLight2DFP10NJS_POINT2P10NJS_POINT2P10NJS_POINT2P10NJS_POINT2l
   - draw_selected_bar__11TWindowMenuFP17WindowDrawContext
-  - draw_selected_entry__20TWindowSubSymbolChatFv
+  - move_part_to_cursor__20TWindowSubSymbolChatFv
   - draw_selected_part_cursor__28TWindowSubSymbolChatPartsSetFP17WindowDrawContext
   - draw_serial_plates__22TAdEnterSerialAccessGCFv
   - draw_serial_separators__22TAdEnterSerialAccessGCFv
@@ -6079,7 +6079,7 @@ force_active:
   - get_shop_rare_tool_pool_count__Fl
   - is_placed__13PlacementSlotFv
   - update_area_count_text__FP11TWindowArea
-  - apply_facial_part_sprites
+  - apply_object_part_sprites
   - apply_face_appearance_sprite__FP19WindowLayoutEntriesUc
   - has_unconvertible_char__19TWindowKeyBoardBaseFPUc
   - draw_pan_arrows__21TWindowSubAreaMapDispFP17WindowDrawContext
@@ -6523,7 +6523,7 @@ force_active:
   - handle_number_input__21TShopDeleteItemWindowFv
   - handle_open__19TWindowMenuIconLineFv
   - handle_pad_transfer_done
-  - handle_page_input__24TWindowSubSymbolChatHelpFv
+  - handle_color_input__24TWindowSubSymbolChatHelpFv
   - handle_page_input__26TWindowSubQuestBoardSelectFv
   - handle_pay_confirm__23TShopJudgmentItemWindowFv
   - handle_pickup__5TItemFsP10TObjPlayer
@@ -8433,15 +8433,15 @@ force_active:
   - open_challenge_window__FP10TChallengel
   - open_marker_menu__6TLobbyFv
   - open_com_card_list__18TWindowSubShortCutFv
-  - open_confirm_dialog__19TWindowSubShortMailFv
-  - open_confirm_message__18TWindowSubShortCutFv
+  - open_delete_confirm_prompt__19TWindowSubShortMailFv
+  - open_delete_confirm_prompt__18TWindowSubShortCutFv
   - open_confirm_prompt__18TWindowSubShortCutFv
   - open_confirm_prompt__19TWindowSubTradeMainFv
   - open_confirm_prompt__20TWindowSubSymbolChatFv
   - open_confirm_window__12TQuestListVMFv
   - open_confirm_yes_no__19TWindowSubTradeMainFv
   - open_container__20TContainerAncient01RFv
-  - open_delete_confirm_dialog__19TWindowSubShortMailFv
+  - open_response_confirm_prompt__19TWindowSubShortMailFv
   - open_delete_item_window__18TCheckRoomSequenceFv
   - open_deposit_item_window__18TCheckRoomSequenceFv
   - open_destination_windows__9TObjLukerFv
@@ -8470,7 +8470,7 @@ force_active:
   - open_make_team_window__6TLobbyFi
   - open_menu__17TWindowSubComCardFv
   - open_menu__18TWindowSubShortCutFv
-  - open_menu__19TWindowSubShortMailFv
+  - create_answer_on_off_menu__19TWindowSubShortMailFv
   - open_menu__19TWindowSubTechniqueFv
   - open_menu__20TWindowSubSymbolChatFP11TWindowMenu
   - open_menu__22TChallenge4PItemSelectFv
@@ -15363,7 +15363,7 @@ force_active:
   - create_delete_entry_prompt__17TWindowSubComCardFv
   - get_cursor_origin__21TWindowSubCustomEquipFP10NJS_POINT2
   - update_slot_title__26TWindowSubQuestBoardSelectFv
-  - set_face_part_from_cursor__20TWindowSubSymbolChatFv
+  - set_object_part_from_cursor__20TWindowSubSymbolChatFv
   - add_part_at_cursor__20TWindowSubSymbolChatFv
   - state_stub__19TQuestListChallengeFv
   - empty_state_3__12TChCrLoadAfsFv

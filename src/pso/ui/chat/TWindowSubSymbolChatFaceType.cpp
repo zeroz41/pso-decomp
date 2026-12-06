@@ -42,14 +42,14 @@ WindowDescriptor symbol_chat_face_type_window_layout = {
 
 const char *TWindowSubSymbolChatFaceType::class_name = symbol_chat_face_type_class_name_string;
 
-TWindowSubSymbolChatFaceType::TWindowSubSymbolChatFaceType(const NJS_POINT2 *position, s8 *selected)
+TWindowSubSymbolChatFaceType::TWindowSubSymbolChatFaceType(const NJS_POINT2 *position, s8 *chat_color)
     : TWindowBase(&symbol_chat_face_type_window_layout, 4, position) {
     WindowHeading *heading;
     m_name = class_name;
     result_flags = 0;
     cursor_col = 0;
     cursor_row = 0;
-    selection = selected;
+    color = chat_color;
     heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_LIST_TITLE), client_index);
     status_disp = heading;
 }
@@ -96,7 +96,7 @@ void TWindowSubSymbolChatFaceType::update_parts_entries() {
     s32 i;
     for (i = 0; i < 4; i++) {
         WindowSpritePart *e = (WindowSpritePart *)get_array_entry(i);
-        e->color = TWindowSubSymbolChatPartsSet::get_parts_color(*selection);
+        e->color = TWindowSubSymbolChatPartsSet::get_parts_color(*color);
     }
 }
 

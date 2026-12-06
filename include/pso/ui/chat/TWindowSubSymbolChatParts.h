@@ -16,9 +16,9 @@ struct WindowDrawContext;
 
 // TWindowSubSymbolChatParts::view_mode: which list of parts the window shows.
 enum symbol_chat_parts_view_mode_id {
-    SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS = 0,   // init_help: the face parts to add
-    SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS = 1, // open: the object parts to add
-    SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS = 2, // update_height: the parts the symbol already has
+    SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS = 0,   // show_face_parts: the face parts to add
+    SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS = 1, // show_object_parts: the object parts to add
+    SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS = 2, // show_preset_parts: the parts the symbol already has
 };
 
 struct TWindowSubSymbolChatParts : public TWindowAddition {
@@ -40,15 +40,15 @@ struct TWindowSubSymbolChatParts : public TWindowAddition {
     s8 row_count;
     u8 pad_75;
     s16 item_count;
-    s8 *selection;
+    s8 *color;
     s32 *flip_u;
     s32 *flip_v;
-    s32 *help;
+    s32 *mirror_mode;
     WindowHeading *heading;
     WindowScrollBar *scrollbar;
     void select_index_and_scroll(s32 index);
-    void update_height();
-    void open(s8 *selected_value);
+    void show_preset_parts();
+    void show_object_parts(s8 *color);
     void handle_cancel();
     void add_part();
     void handle_add();
@@ -56,7 +56,7 @@ struct TWindowSubSymbolChatParts : public TWindowAddition {
     void draw_preset_parts(WindowDrawContext *ctx);
     void draw_part_choices(WindowDrawContext *ctx);
     void draw_part_icons(WindowDrawContext *ctx);
-    void init_help(s32 *help_value);
+    void show_face_parts(s32 *mirror_mode);
 };
 
 LAYOUT_ASSERT(TWindowSubSymbolChatParts_size, sizeof(TWindowSubSymbolChatParts) == 0x90);
@@ -64,7 +64,7 @@ LAYOUT_ASSERT(TWindowSubSymbolChatParts_size, sizeof(TWindowSubSymbolChatParts) 
 void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts);
 
 LAYOUT_ASSERT(TWindowSubSymbolChatParts_row_count_offset, offsetof(TWindowSubSymbolChatParts, row_count) == 0x74);
-LAYOUT_ASSERT(TWindowSubSymbolChatParts_selection_offset, offsetof(TWindowSubSymbolChatParts, selection) == 0x78);
+LAYOUT_ASSERT(TWindowSubSymbolChatParts_color_offset, offsetof(TWindowSubSymbolChatParts, color) == 0x78);
 LAYOUT_ASSERT(TWindowSubSymbolChatParts_flip_u_offset, offsetof(TWindowSubSymbolChatParts, flip_u) == 0x7C);
 LAYOUT_ASSERT(TWindowSubSymbolChatParts_flip_v_offset, offsetof(TWindowSubSymbolChatParts, flip_v) == 0x80);
 LAYOUT_ASSERT(TWindowSubSymbolChatParts_heading_offset, offsetof(TWindowSubSymbolChatParts, heading) == 0x88);

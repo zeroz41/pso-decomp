@@ -62,8 +62,8 @@ void SymbolChatPayload::byteswap_entry() {
     bswap_32(&appearance);
     {
         int i;
-        for (i = 0; i < ARRAY_COUNT(facial_parts); i++) {
-            bswap_16(&facial_parts[i]);
+        for (i = 0; i < ARRAY_COUNT(object_parts); i++) {
+            bswap_16(&object_parts[i]);
         }
     }
 }
@@ -109,8 +109,8 @@ void SymbolChatPreset::clear_entries() {
     flags = 0;
     name[0] = 0;
     payload.appearance = 0;
-    for (i = 0; i < ARRAY_COUNT(payload.facial_parts); i++) {
-        payload.facial_parts[i] = 0xFF;
+    for (i = 0; i < ARRAY_COUNT(payload.object_parts); i++) {
+        payload.object_parts[i] = 0xFF;
     }
     for (i = 0; i < ARRAY_COUNT(payload.parts); i++) {
         payload.parts[i].id = -1;
@@ -165,8 +165,8 @@ void TWindowSubSymbolChat::update_symbol_chat_result(s32 index) {
     selected_symbol_chat_preset = get_symbol_chat_preset(index);
 }
 
-s32 TWindowSubSymbolChat::update_layout() {
-    return get_instance()->count_used_slots();
+s32 TWindowSubSymbolChat::count_instance_object_parts() {
+    return get_instance()->count_object_parts();
 }
 
 s32 TWindowSubSymbolChat::count_instance_empty_slots() {
@@ -180,38 +180,38 @@ void SymbolChatPreset::set_symbol_flags(s32 low_bits, s32 mode) {
     flags |= 1;
 }
 
-void SymbolChatPreset::set_entry_bits(s32 v, s32 a, s32 idx, s32 b, s32 c) {
-    u16 *p = &payload.facial_parts[idx];
-    *p = v;
-    *p |= a << 8;
-    *p |= b << 11;
-    *p |= c << 12;
+void SymbolChatPreset::set_object_part(s32 part_id, s32 color, s32 corner, s32 flip_u, s32 flip_v) {
+    u16 *p = &payload.object_parts[corner];
+    *p = part_id;
+    *p |= color << 8;
+    *p |= flip_u << 11;
+    *p |= flip_v << 12;
     flags |= 1;
 }
 
-void SymbolChatPreset::add(s32 part_id, s32 x, s32 y, s32 part_flags, s32 flag_bit_1) {
+void SymbolChatPreset::add(s32 part_id, s32 x, s32 y, s32 flip_u, s32 flip_v) {
     s32 temp = find_free_entry(0);
     if (temp < 12) {
-        set_entry(temp, part_id, x, y, part_flags, flag_bit_1);
+        set_entry(temp, part_id, x, y, flip_u, flip_v);
         flags |= 1;
     }
 }
 
-void SymbolChatPreset::set_entry(s32 index, s32 part_id, s32 x, s32 y, s32 part_flags, s32 flag_bit_1) {
+void SymbolChatPreset::set_entry(s32 index, s32 part_id, s32 x, s32 y, s32 flip_u, s32 flip_v) {
     SymbolChatPart *p = &payload.parts[index];
     p->id = part_id;
     p->x = x;
     p->y = y;
-    p->flags = part_flags;
-    p->flags |= flag_bit_1 * 2;
+    p->flags = flip_u;
+    p->flags |= flip_v * 2;
 }
 
-s32 is_facial_part_set(const SymbolChatPreset *preset, s32 index) {
-    return ((u8)preset->payload.facial_parts[index] - 0xFF) != 0 ? 1 : 0;
+s32 is_object_part_set(const SymbolChatPreset *preset, s32 index) {
+    return ((u8)preset->payload.object_parts[index] - 0xFF) != 0 ? 1 : 0;
 }
 
-void clear_facial_part(SymbolChatPreset *preset, s32 index) {
-    preset->payload.facial_parts[index] = 0xFF;
+void clear_object_part(SymbolChatPreset *preset, s32 index) {
+    preset->payload.object_parts[index] = 0xFF;
 }
 
 void SymbolChatPreset::remove_slot_shift_down(s32 i) {
@@ -234,11 +234,11 @@ s32 SymbolChatPreset::find_free_entry(s32 i) {
     return i;
 }
 
-s32 SymbolChatPreset::count_used_slots() {
+s32 SymbolChatPreset::count_object_parts() {
     s32 n = 0;
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(payload.facial_parts); i++) {
-        s32 v = (u8)payload.facial_parts[i];
+    for (i = 0; i < ARRAY_COUNT(payload.object_parts); i++) {
+        s32 v = (u8)payload.object_parts[i];
         if (v != 0xFF) {
             n++;
         }
