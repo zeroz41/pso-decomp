@@ -441,7 +441,7 @@ void THunterGuildSeqOffline::open_greeting() {
     window_size.x = 332.0f;
     window_size.y = 80.0f;
     this->create_message_window(get_window_layout_position(44), &window_size);
-    this->display_guild_message(1, 1);
+    this->display_guild_message(GUILD_TEXT_WELCOME, 1);
     counter_camera = set_service_counter_camera(this, 1);
     this->set_state(2);
 }

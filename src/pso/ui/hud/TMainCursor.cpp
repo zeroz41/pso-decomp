@@ -1049,7 +1049,7 @@ void TMainCursor::refresh_target_marker() {
         queue_destruction();
         return;
     }
-    this->phase = 0;
+    this->phase = MAIN_CURSOR_SHRINKING;
     rest_height = 3.75f;
     min_height = rest_height - 1.0f;
     start_height = 5.0f + rest_height;
@@ -1077,18 +1077,18 @@ void TMainCursor::update_position() {
 }
 
 void TMainCursor::run_task() {
-    if ((s32)this->phase != 2) {
+    if ((s32)this->phase != MAIN_CURSOR_FADING_OUT) {
         validate_target();
         if (is_target_invalid()) {
-            this->phase = 2;
+            this->phase = MAIN_CURSOR_FADING_OUT;
         }
     }
     switch (this->phase) {
-    case 0:
+    case MAIN_CURSOR_SHRINKING:
         height = (f32)(height - 1.0f);
         if (!(height > min_height)) {
             height = (f32)rest_height;
-            this->phase = 1;
+            this->phase = MAIN_CURSOR_STEADY;
             if (!is_flag_8_set()) {
                 if (is_unpickable_target()) {
                     play_sound_effect(0x3816, &position, 0, 1);
@@ -1097,9 +1097,9 @@ void TMainCursor::run_task() {
                 play_sound_effect(0x3111, &position, 0, 1);
             }
         }
-    case 1:
+    case MAIN_CURSOR_STEADY:
         return;
-    case 2: {
+    case MAIN_CURSOR_FADING_OUT: {
         f32 distance = marker.get_alpha() - 0.2f;
         if (distance > cursor_float_zero) {
             marker.set_alpha(distance);
@@ -1133,11 +1133,11 @@ void TMainCursor::render() {
         return;
     }
     switch (this->phase) {
-    case 0:
-    case 1:
+    case MAIN_CURSOR_SHRINKING:
+    case MAIN_CURSOR_STEADY:
         update_position();
         break;
-    case 2:
+    case MAIN_CURSOR_FADING_OUT:
         break;
     default:
         return;

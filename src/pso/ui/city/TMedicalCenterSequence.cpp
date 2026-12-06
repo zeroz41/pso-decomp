@@ -125,7 +125,7 @@ void TMedicalCenterSequence::open_greeting_window() {
     pos.x = 332.0f;
     pos.y = 80.0f;
     create_message_window(get_window_layout_position(44), &pos);
-    display_shop_message(31, 1);
+    display_shop_message(SHOP_TEXT_MEDICAL_CENTER_WELCOME, 1);
     meseta_window = (TWindowBase *)create_meseta_window((u16)get_player_entity_id());
     set_state(2);
     counter_camera = set_service_counter_camera(this, 0);
@@ -196,7 +196,7 @@ void TMedicalCenterSequence::show_already_healthy() {
 
 void TMedicalCenterSequence::show_fee_prompt() {
     s32 id;
-    display_shop_message(32, 1);
+    display_shop_message(SHOP_TEXT_MEDICAL_CENTER_FEE, 1);
     id = player->get_entity_id();
     yes_no_menu = create_yes_no_window((const NJS_POINT2 *)(get_window_layout_position(43)), id, NULL, NULL);
     ((TWindowAddition *)yes_no_menu)->set_position_xy(get_scale(), get_scale());
@@ -259,7 +259,7 @@ void TMedicalCenterMes::run_task() {
         NJS_POINT2 pos = { 332.0f, 80.0f };
         s32 id = player->get_entity_id();
         create_message_window(get_window_layout_position(44), &pos, id);
-        format_shop_message(0x25, 1);
+        format_shop_message(SHOP_TEXT_MEDICAL_CENTER_ROUGH_TIME, 1);
         if (player != NULL) {
             player->init_effect_5f0();
         }

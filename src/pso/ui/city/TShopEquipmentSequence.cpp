@@ -115,7 +115,7 @@ void TShopEquipmentSequence::open_greeting() {
     pos.x = 332.0f;
     pos.y = 80.0f;
     create_message_window(get_window_layout_position(44), &pos);
-    display_shop_message(39, 1);
+    display_shop_message(SHOP_TEXT_ARMS_SHOP_WELCOME, 1);
     meseta_window = (TWindowBase *)create_meseta_window((s32)(unsigned short)get_player_entity_id());
     set_state(2);
     counter_camera = set_service_counter_camera(this, 3);

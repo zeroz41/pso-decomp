@@ -279,7 +279,7 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
                 set_state(0);
                 return;
             }
-            display_shop_message(60, 1);
+            display_shop_message(SHOP_TEXT_CHECK_ROOM_ITEM_STORAGE_FULL, 1);
             play_sound_effect(0x53F06, 0, 0, 0);
             this->confirm_window->close();
             this->confirm_window = 0;

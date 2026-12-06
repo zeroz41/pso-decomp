@@ -150,7 +150,7 @@ void begin_file_download(TRecvDownloadHead &file) {
     if (online_quest_download_window == NULL) {
         NJS_POINT2 p = download_window_size;
         online_quest_download_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(44), &p);
-        online_quest_download_window->append_line(get_guild_text(20), 1);
+        online_quest_download_window->append_line(get_guild_text(GUILD_TEXT_LOADING_ONLINE_QUEST), 1);
         online_quest_download_window->complete_reveal();
         online_quest_download_window->set_depth(37000.0f);
         main_task.begin_frame();
