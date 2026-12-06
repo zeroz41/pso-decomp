@@ -64,7 +64,7 @@ struct TBoss6Rock : public TObjCollidable {
     static TBoss6RockMarker *create();
     static TBoss6Rock *create(s32 index);
     static s32 is_rock_valid(s32 i);
-    static s32 is_rock_state_2(int i);
+    static s32 has_drop_command(int i);
     static void reset_rock_state(s32 i);
     static void clear_rock_state(s32 i);
     static void set_rock_target(s32 i, s32 a, s32 b);

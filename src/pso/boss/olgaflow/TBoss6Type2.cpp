@@ -1727,7 +1727,7 @@ void TBoss6Type2::drop_random_rocks(s32 force) {
     avail = 0;
     for (i = 0; i < ARRAY_COUNT(avail_tbl); i++) {
         avail_tbl[i] = 0;
-        if (!TBoss6Rock::is_rock_state_2(i)) {
+        if (!TBoss6Rock::has_drop_command(i)) {
             avail_tbl[i] = 1;
             avail++;
         }

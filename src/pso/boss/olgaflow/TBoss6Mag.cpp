@@ -186,7 +186,7 @@ void TBoss6Mag::run_task() {
         add_radar_scaled_marker(&position, marker_color, 1, 1, 2.0f);
         decay_glow_and_calc_hp_ratio();
         sync_hp_apply_damage();
-        spawn_trap_by_stat();
+        play_ramp_sound();
         update_state_effects();
         update_effect_positions();
         frame_counter += 1;
@@ -197,7 +197,7 @@ void TBoss6Mag::render() {
     render_body_effects();
 }
 
-void TBoss6Mag::spawn_trap_by_stat() {
+void TBoss6Mag::play_ramp_sound() {
     s32 sound_id;
 
     sound_id = 0x4006C919;

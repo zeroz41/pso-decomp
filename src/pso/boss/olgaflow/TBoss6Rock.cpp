@@ -401,7 +401,7 @@ s32 TBoss6Rock::is_rock_valid(s32 i) {
     return rock->fall_state == FALL_STATE_LANDED;
 }
 
-s32 TBoss6Rock::is_rock_state_2(int i) {
+s32 TBoss6Rock::has_drop_command(int i) {
     TBoss6Rock *rock;
     if (i < 0 || i >= ARRAY_COUNT(instance_table)) {
         return 0;
@@ -455,7 +455,7 @@ void TBoss6Rock::break_rocks_in_radius(Vec *point, f32 r) {
     const RockKindParams *kind;
     for (i = 0; i < ARRAY_COUNT(rock_point_table); i++) {
         kind = get_rock_entry(i);
-        if (kind != NULL && is_rock_state_2(i) && !(point->y > r + kind->height)) {
+        if (kind != NULL && has_drop_command(i) && !(point->y > r + kind->height)) {
             f32 lim = r + kind->radius;
             VecCopy(&v, &TBoss6Rock::rock_point_table[i]);
             subtract_vector(&v, point);

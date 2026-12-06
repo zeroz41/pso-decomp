@@ -15096,7 +15096,7 @@ force_active:
   - spawn_targeted_beam__16TObjEneNanoDragoFl
   - spawn_title_screen__12TAdDialingGCFv
   - play_persistent_sound_at_origin__12TBoss1DragonFl
-  - spawn_trap_by_stat__9TBoss6MagFv
+  - play_ramp_sound__9TBoss6MagFv
   - spawn_wave_ring_particles__15TBoss6SwordWaveFv
   - split_bit_index__16Boss6WaveArcMaskFlPlPl
   - standing_state__14TObjEneBm5WolfFl

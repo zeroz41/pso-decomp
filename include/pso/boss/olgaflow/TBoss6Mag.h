@@ -126,7 +126,7 @@ struct TBoss6Mag : public TObjEnemy {
     void set_action(s32 action);
     void save_position();
     void render_body_effects();
-    void spawn_trap_by_stat();
+    void play_ramp_sound();
 
     void update_revival();
     void act_revival();
