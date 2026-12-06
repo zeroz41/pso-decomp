@@ -300,7 +300,7 @@ void TObjEneEpsilonBody::init_params() {
 }
 
 void TObjEneEpsilonBody::update_guard_flag() {
-    if (update_linked_position(400.0f) == 1) {
+    if (update_target_acquisition(400.0f) == 1) {
         this->flags &= ~0x80;
         return;
     }

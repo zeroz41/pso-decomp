@@ -932,7 +932,7 @@ void TObjEneMe1Gee::state_hover(s32 mode) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         if (this->kind != 1) {
-            this->update_linked_position(200.0f);
+            this->update_target_acquisition(200.0f);
         }
         if (this->kind == 2) {
             this->hover_toward(25.0f + this->position.y);
@@ -979,7 +979,7 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(200.0f);
+        this->update_target_acquisition(200.0f);
         switch (this->stage) {
         case ACTIVATE_STAGE_UNUSED:
             break;
@@ -1035,7 +1035,7 @@ void TObjEneMe1Gee::state_rise(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        update_linked_position(200.0f);
+        update_target_acquisition(200.0f);
         update();
         update_upper_hover_height();
         this->check_collisions();
@@ -1063,7 +1063,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(200.0f);
+        this->update_target_acquisition(200.0f);
         switch (this->stage) {
         case FORMATION_STAGE_WAIT:
             if (this->status_flags & 4) {
@@ -1134,7 +1134,7 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->stage == RANGED_ATTACK_STAGE_APPROACH) {
-            if (this->update_linked_position(200.0f) == 0) {
+            if (this->update_target_acquisition(200.0f) == 0) {
                 break;
             }
         } else if (validate_target() == 0) {
@@ -1272,7 +1272,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->stage == MELEE_ATTACK_STAGE_WAIT) {
-            if (this->update_linked_position(200.0f) == 0) {
+            if (this->update_target_acquisition(200.0f) == 0) {
                 break;
             }
         } else if (validate_target() == 0) {
@@ -1448,7 +1448,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             switch (this->stage) {
             case ORBIT_STAGE_CIRCLE: {
                 if (this->stage_timer == 0) {
@@ -1661,7 +1661,7 @@ void TObjEneMe1Gee::state_return_home(s32 mode) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->stage = RETURN_HOME_STAGE_DONE;
         }
         switch (this->stage) {
@@ -2125,7 +2125,7 @@ void TObjEneMe1GeeLeader::state_activate(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(200.0f);
+        this->update_target_acquisition(200.0f);
         switch (this->stage) {
         case ACTIVATE_STAGE_DELAY:
             (this->attack_delay)--;
@@ -2175,7 +2175,7 @@ void TObjEneMe1GeeLeader::state_rise(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(200.0f);
+        this->update_target_acquisition(200.0f);
         this->update();
         this->update_upper_hover_height();
         this->check_collisions();

@@ -546,7 +546,7 @@ void TObjEneMorfos::state_appear(s32 ev) {
     case ENEMY_STATE_UPDATE:
         switch (step) {
         case APPEAR_STEP_WAIT_FOR_TARGET:
-            if (update_linked_position(400.0f) != 0) {
+            if (update_target_acquisition(400.0f) != 0) {
                 step = APPEAR_STEP_SCROLL_TEXTURE;
                 enemy_copy_target_destination();
                 update_velocity();
@@ -587,7 +587,7 @@ void TObjEneMorfos::state_hidden(s32 ev) {
         wall_fade.reset_color();
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(400.0f) != 0) {
+        if (this->update_target_acquisition(400.0f) != 0) {
             this->transition_enemy_state(STATE_FADE_IN);
         }
     case ENEMY_STATE_LEAVE:
@@ -627,7 +627,7 @@ void TObjEneMorfos::state_fade_out(s32 ev) {
         switch_step = step;
         switch (switch_step) {
         case FADE_OUT_STEP_WAIT_FOR_TARGET:
-            if (this->update_linked_position(400.0f) != 0) {
+            if (this->update_target_acquisition(400.0f) != 0) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
                 step = FADE_OUT_STEP_TARGET_FOUND;
@@ -690,7 +690,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->play_sound_in_band();
-        if (this->update_linked_position(400.0f) != 0) {
+        if (this->update_target_acquisition(400.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
         }

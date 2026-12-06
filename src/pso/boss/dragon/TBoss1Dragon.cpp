@@ -1110,7 +1110,7 @@ void TBoss1Dragon::update_body_colliders() {
 }
 
 s32 TBoss1Dragon::update_linked_epsilon_position() {
-    return this->update_linked_position(1000.0f);
+    return this->update_target_acquisition(1000.0f);
 }
 
 void TBoss1Dragon::calc_target_vector() {

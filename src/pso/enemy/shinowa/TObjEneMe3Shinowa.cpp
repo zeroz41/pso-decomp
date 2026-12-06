@@ -756,7 +756,7 @@ void TObjEneMe3Shinowa::state_t_wait(s32 reason) {
         this->advance_animation();
         step = this->state_step;
         if (step == 0) {
-            if (this->update_linked_position(200.0f) != 0) {
+            if (this->update_target_acquisition(200.0f) != 0) {
                 static const u32 color_mask = 0xFFFF00FF;
                 this->state_step = 1;
                 if (!(this->behavior_flags & 0x1000)) {
@@ -904,7 +904,7 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        if (update_linked_position(200.0f) != 0) {
+        if (update_target_acquisition(200.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
             state_value = (f32)__fmadds(destination_direction.x, sin_table_lookup(rotation.y),
@@ -1391,7 +1391,7 @@ void TObjEneMe3Shinowa::state_wait(s32 reason) {
         this->state_step = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->transition_enemy_state(MODE_CHASE_TARGET);
         } else if (this->state_step >= 90) {
             this->transition_enemy_state(MODE_VANISH);

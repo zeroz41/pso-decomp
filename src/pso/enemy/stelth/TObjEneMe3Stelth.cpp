@@ -776,7 +776,7 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
         state_values[0] = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
-        if (update_linked_position(200.0f) != 0) {
+        if (update_target_acquisition(200.0f) != 0) {
             if (destination_distance <= 40.0f) {
                 transition_enemy_state(MODE_WAIT);
                 break;
@@ -802,7 +802,7 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
     case ENEMY_STATE_UPDATE:
         state_step++;
         advance_animation();
-        if (update_linked_position(200.0f) != 0) {
+        if (update_target_acquisition(200.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
             state_values[0] = __fmadds(destination_direction.x, sin_table_lookup(rotation.y),
@@ -862,7 +862,7 @@ void TObjEneMe3Stelth::state_reveal(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         if (state_step == 0) {
-            if (update_linked_position(200.0f) != 0) {
+            if (update_target_acquisition(200.0f) != 0) {
                 state_step = 1;
                 static const u32 color_mask = 0xFFFF00FF;
                 material_color = 0x1C00FFFF;
@@ -996,7 +996,7 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        if (update_linked_position(200.0f) != 0) {
+        if (update_target_acquisition(200.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
             spawn_footstep_effects();
@@ -1364,7 +1364,7 @@ void TObjEneMe3Stelth::state_wait(s32 mode) {
         this->state_step = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->transition_enemy_state(MODE_CHASE_TARGET);
         } else if (this->state_step >= 90) {
             this->transition_enemy_state(MODE_VANISH);
@@ -1570,7 +1570,7 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
         case WARP_STEP_FADE_OUT:
             if (this->fade.decay_value_toward_floor() != 0) {
                 this->behavior_flags |= 2;
-                if (this->update_linked_position(200.0f) != 0) {
+                if (this->update_target_acquisition(200.0f) != 0) {
                     if (this->current_target == NULL) {
                         break;
                     }

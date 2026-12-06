@@ -885,7 +885,7 @@ void TBoss8Dragon::update_body_colliders() {
 }
 
 s32 TBoss8Dragon::update_linked_position() {
-    return TObjEneDD_ST::update_linked_position(1000.0f);
+    return TObjEneDD_ST::update_target_acquisition(1000.0f);
 }
 
 void TBoss8Dragon::calc_target_vector() {

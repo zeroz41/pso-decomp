@@ -1131,10 +1131,10 @@ s32 TObjEneDD_ST::select_nearest_target(f32 distance) {
     return enemy_bind_or_clear_target(target);
 }
 
-s32 TObjEneDD_ST::enemy_tick_target_acquisition(s32 *counter, s32 limit, f32 scale) {
+s32 TObjEneDD_ST::enemy_tick_target_acquisition(s32 *counter, s32 limit, f32 range) {
     s32 has_target;
     if (tick_period_counter(this, counter, limit) != 0) {
-        has_target = this->acquire_target(scale);
+        has_target = this->acquire_target(range);
     } else {
         has_target = enemy_has_live_target();
         if (has_target == 0) {
@@ -1144,8 +1144,8 @@ s32 TObjEneDD_ST::enemy_tick_target_acquisition(s32 *counter, s32 limit, f32 sca
     return has_target;
 }
 
-s32 TObjEneDD_ST::update_linked_position(f32 scale) {
-    return this->enemy_tick_target_acquisition(&acquire_counter, acquire_period, scale);
+s32 TObjEneDD_ST::update_target_acquisition(f32 range) {
+    return this->enemy_tick_target_acquisition(&acquire_counter, acquire_period, range);
 }
 
 void TObjEneDD_ST::enemy_copy_target_destination() {

@@ -733,7 +733,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
     case ENEMY_STATE_UPDATE:
         switch (step) {
         case EMERGE_STEP_WAIT_FOR_TARGET:
-            if (update_linked_position(400.0f) != 0) {
+            if (update_target_acquisition(400.0f) != 0) {
                 step = EMERGE_STEP_FADE_IN;
                 enemy_copy_target_destination();
                 update_velocity();
@@ -802,7 +802,7 @@ void TObjEneRe7Berura::update_hidden_state(s32 reason) {
         reset_turn_total();
         return;
     case ENEMY_STATE_DECIDE:
-        if (update_linked_position(400.0f) != 0) {
+        if (update_target_acquisition(400.0f) != 0) {
             transition_enemy_state(STATE_FADE_IN);
         }
     case ENEMY_STATE_LEAVE:
@@ -836,7 +836,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
         advance_animation();
         switch (step) {
         case NO_TARGET_STEP_WAIT_FOR_TARGET:
-            if (update_linked_position(400.0f) != 0) {
+            if (update_target_acquisition(400.0f) != 0) {
                 enemy_copy_target_destination();
                 update_velocity();
                 step = NO_TARGET_STEP_TARGET_FOUND;
@@ -895,7 +895,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         play_band_sound();
-        if (update_linked_position(400.0f) != 0) {
+        if (update_target_acquisition(400.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
         }

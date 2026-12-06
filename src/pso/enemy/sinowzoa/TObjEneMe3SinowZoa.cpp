@@ -830,7 +830,7 @@ void TObjEneMe3SinowZoa::state_chase(s32 mode) {
     case ENEMY_STATE_UPDATE:
         (this->state_step)++;
         this->advance_animation();
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->state_values[0] = __fmadds(this->destination_direction.x, sin_table_lookup(this->rotation.y),
@@ -891,7 +891,7 @@ void TObjEneMe3SinowZoa::state_reveal(s32 mode) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         if (this->state_step == 0) {
-            if (update_linked_position(200.0f) != 0) {
+            if (update_target_acquisition(200.0f) != 0) {
                 this->state_step = 1;
                 this->material_color = 0x1C00FFFF;
                 this->material_color &= color_mask;
@@ -1024,7 +1024,7 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
         return;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             spawn_footstep_effects();
@@ -1453,7 +1453,7 @@ void TObjEneMe3SinowZoa::state_wait(s32 mode) {
         this->state_step = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if (update_linked_position(200.0f) != 0) {
+        if (update_target_acquisition(200.0f) != 0) {
             this->transition_enemy_state(MODE_CHASE_TARGET);
         } else if (this->state_step >= 90) {
             this->transition_enemy_state(MODE_VANISH);
@@ -1654,7 +1654,7 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
         case WARP_STEP_FADE_OUT:
             if (this->fade.decay_value_toward_floor() != 0) {
                 this->behavior_flags |= 2;
-                if (this->update_linked_position(200.0f) != 0) {
+                if (this->update_target_acquisition(200.0f) != 0) {
                     if (this->current_target == NULL) {
                         break;
                     }

@@ -832,7 +832,7 @@ void TBoss5Gryphon::update_body_colliders() {
 }
 
 void TBoss5Gryphon::update_linked_ground_position() {
-    this->update_linked_position(gryphon_thousand);
+    this->update_target_acquisition(gryphon_thousand);
 }
 
 void TBoss5Gryphon::play_se(s32 se_id) {

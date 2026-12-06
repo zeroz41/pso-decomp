@@ -16,7 +16,7 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     // dispatch_state_update handler each runs. MINE_CHASE runs the chase too, dropping a mine every mine_drop_distance
     // and counting mine_chase_count.
     enum mode_id {
-        MODE_IDLE = 0,          // TObjEnemyCustom::update_state (the base's idle handler)
+        MODE_IDLE = 0,          // TObjEnemyCustom::update_idle
         MODE_CHASE = 1,         // update_chase_target
         MODE_AIM_AND_FIRE = 2,  // update_aim_and_fire
         MODE_DAMAGED = 4,       // update_damaged

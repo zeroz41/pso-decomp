@@ -283,7 +283,7 @@ void TObjEneGyaranzo::run_task() {
 void TObjEneGyaranzo::dispatch_state_update() {
     switch (mode) {
     case MODE_IDLE:
-        update_state();
+        update_idle();
         return;
     case MODE_CHASE:
         update_chase_target();

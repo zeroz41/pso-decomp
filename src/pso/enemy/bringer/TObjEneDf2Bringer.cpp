@@ -468,12 +468,12 @@ void TObjEneDf2Bringer::update_if_in_band() {
     }
 }
 
-// Without a held target (flag 8) it follows the linked position; a held target that is no
-// longer valid clears the flag.
+// Without a held target (flag 8) it re-acquires a target in range (update_target_acquisition, 300);
+// a held target that is no longer valid clears the flag.
 s32 TObjEneDf2Bringer::update_held_target() {
     s32 valid;
     if (!(status_flags & 8)) {
-        return update_linked_position(300.0f);
+        return update_target_acquisition(300.0f);
     }
     valid = enemy_validate_retained_target();
     if (valid == 0) {
@@ -631,7 +631,7 @@ void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
         this->set_intangible();
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(300.0f) != 0) {
+        if (this->update_target_acquisition(300.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)this->destination_direction.x,
@@ -669,7 +669,7 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        this->update_linked_position(300.0f);
+        this->update_target_acquisition(300.0f);
         this->step++;
         switch (this->counter) {
         case EMERGE_STEP_WALK:
@@ -726,7 +726,7 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
         this->advance_animation();
         switch (this->step) {
         case FADE_OUT_STEP_WAIT_FOR_TARGET:
-            if (this->update_linked_position(300.0f) != 0) {
+            if (this->update_target_acquisition(300.0f) != 0) {
                 this->step = FADE_OUT_STEP_TARGET_FOUND;
             } else {
                 this->counter++;

@@ -556,7 +556,7 @@ void TObjEneDellBiter::update_front_particle() {
 
 s32 TObjEneDellBiter::validate_or_update_target() {
     if (!(flags & 8)) {
-        return update_linked_position(300.0f);
+        return update_target_acquisition(300.0f);
     }
     s32 valid = enemy_validate_retained_target();
     if (valid == 0) {
@@ -727,7 +727,7 @@ void TObjEneDellBiter::update_hidden_state(s32 reason) {
         VecCopy(&position, &home_position);
         return;
     case ENEMY_STATE_DECIDE:
-        if (update_linked_position(300.0f) != 0) {
+        if (update_target_acquisition(300.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
@@ -770,7 +770,7 @@ void TObjEneDellBiter::update_emerge_walk_state(s32 reason) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        update_linked_position(300.0f);
+        update_target_acquisition(300.0f);
         state_timer = (state_timer + 1);
         switch (step) {
         case EMERGE_WALK_STEP_WALK:
@@ -899,7 +899,7 @@ void TObjEneDellBiter::update_wait_state(s32 reason) {
         advance_animation();
         switch (state_timer) {
         case WAIT_STEP_WAIT_FOR_TARGET:
-            if (update_linked_position(300.0f) != 0) {
+            if (update_target_acquisition(300.0f) != 0) {
                 state_timer = WAIT_STEP_TARGET_FOUND;
             } else {
                 step += 1;

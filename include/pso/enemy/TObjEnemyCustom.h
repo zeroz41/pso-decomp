@@ -81,7 +81,7 @@ struct TObjEnemyCustom : public TObjEnemy {
     void update_state_machine();
     void update();
     void update_wander_state();
-    void update_state();
+    void update_idle();
     void dispatch_state();
 };
 

@@ -82,7 +82,7 @@ void TObjEnemyCustom::run_task() {
 void TObjEnemyCustom::dispatch_state() {
     switch (mode) {
     case MODE_IDLE:
-        update_state();
+        update_idle();
         return;
     case MODE_MOVE:
         update_wander_state();
@@ -110,7 +110,7 @@ void TObjEnemyCustom::run_idle_action() {
     this->update_if_active(MODE_IDLE);
 }
 
-void TObjEnemyCustom::update_state() {
+void TObjEnemyCustom::update_idle() {
     switch (state) {
     case STATE_ENTER:
         this->requested_action = 0;

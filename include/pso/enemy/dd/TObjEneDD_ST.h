@@ -17,7 +17,7 @@ public:
     s32 select_and_apply_target(f32);
     s32 select_nearest_target(f32);
     s32 enemy_tick_target_acquisition(s32 *, s32, f32);
-    s32 update_linked_position(f32);
+    s32 update_target_acquisition(f32);
     void enemy_copy_target_destination();
     void enemy_init_validate_period(s32);
     virtual s32 update_status_effects();
@@ -46,7 +46,7 @@ public:
     Vec destination;           // set_target_destination's point
     Vec destination_direction; // towards destination, normalized in xz
     f32 destination_distance;  // xz distance to destination
-    s32 acquire_counter;       // update_linked_position re-picks a target every acquire_period frames
+    s32 acquire_counter;       // update_target_acquisition re-picks a target every acquire_period frames
     s32 acquire_period;
     s32 validate_counter; // the held target is re-checked every validate_period frames
     s32 validate_period;

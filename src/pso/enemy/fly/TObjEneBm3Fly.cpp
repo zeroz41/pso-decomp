@@ -551,7 +551,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->pad_3c8 = -1;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->transition_enemy_state(STATE_CHASE);
         }
         break;
@@ -902,7 +902,7 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         this->update_velocity();
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->update_linked_position(200.0f) != 0) {
+        if (this->update_target_acquisition(200.0f) != 0) {
             this->transition_enemy_state(STATE_CHASE);
         } else if (this->destination_distance < this->arrive_distance) {
             this->transition_enemy_state(STATE_ORBIT);

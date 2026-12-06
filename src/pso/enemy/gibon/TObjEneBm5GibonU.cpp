@@ -582,9 +582,9 @@ s32 TObjEneBm5GibonU::update_target() {
 
 s32 TObjEneBm5GibonU::play_sound_variant() {
     if ((s32)is_leader != 0) {
-        return this->update_linked_position(350.0f);
+        return this->update_target_acquisition(350.0f);
     }
-    return this->update_linked_position(250.0f);
+    return this->update_target_acquisition(250.0f);
 }
 
 void TObjEneBm5GibonU::spawn_recoil_dust(Vec *dir) {

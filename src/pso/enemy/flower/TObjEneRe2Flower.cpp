@@ -470,7 +470,7 @@ void TObjEneRe2Flower::state_wait(s32 reason) {
         enemy_clear_target();
         return;
     case ENEMY_STATE_DECIDE:
-        if (check_hit_flag() == 0 && update_linked_position(250.0f) != 0) {
+        if (check_hit_flag() == 0 && update_target_acquisition(250.0f) != 0) {
             transition_enemy_state(STATE_CHASE_TARGET);
         }
     case ENEMY_STATE_LEAVE:
