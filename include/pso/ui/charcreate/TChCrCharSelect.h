@@ -30,7 +30,7 @@ public:
     static TChCrCharSelect *create(TObject *parent);
     static void init_and_create(TObject *parent);
     static void reset_proportions();
-    static char_select_input_mode_id get_selected_index();
+    static char_select_input_mode_id get_input_mode();
     static int get_selected_char();
     static int get_instance();
 

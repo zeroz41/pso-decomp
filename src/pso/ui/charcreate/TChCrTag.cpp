@@ -49,7 +49,7 @@ void TChCrTag::run_task() {
                 m_fade = 1.0f;
             }
         }
-        if (TChCrCharSelect::get_selected_index() == CHAR_SELECT_INPUT_APPLY_SELECTION) {
+        if (TChCrCharSelect::get_input_mode() == CHAR_SELECT_INPUT_APPLY_SELECTION) {
             m_fade_state = FADE_STATE_OUT;
             break;
         }

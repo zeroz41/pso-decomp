@@ -597,7 +597,7 @@ void TCharaMaking::update_light_direction() {
 s32 TCharaMaking::update_main_menu() {
     s32 dressing_room;
 
-    if (creation_main_menu_obj->is_state_3()) {
+    if (creation_main_menu_obj->is_confirmed()) {
         destroy_character_creation_effects();
         dressing_room = 0;
         if (creation_dressing_room_mode_flag == 1) {
@@ -608,7 +608,7 @@ s32 TCharaMaking::update_main_menu() {
         queue_destruction();
         return 1;
     }
-    if (creation_main_menu_obj->is_state_4()) {
+    if (creation_main_menu_obj->is_cancelled()) {
         queue_destruction();
         TChCrCharSelect::create(tl_03);
         return 1;

@@ -9,8 +9,8 @@ enum cm_main_menu_state_id {
     CM_MAIN_MENU_ROOT = 0,                // handle_creation_input
     CM_MAIN_MENU_SUBMENU = 1,             // a submenu task runs; it ends with clear_task_state
     CM_MAIN_MENU_CONFIRMATION = 2,        // update_confirmation
-    CM_MAIN_MENU_CONFIRMED = 3,           // is_state_3
-    CM_MAIN_MENU_CANCELLED = 4,           // is_state_4
+    CM_MAIN_MENU_CONFIRMED = 3,           // is_confirmed
+    CM_MAIN_MENU_CANCELLED = 4,           // is_cancelled
     CM_MAIN_MENU_FINISH_CONFIRMATION = 5, // finish_confirmation
     CM_MAIN_MENU_FINISH_CANCEL = 6,       // finish_cancel
 };
@@ -104,10 +104,10 @@ public:
 
 public:
     static s32 validate_character_name(char *name);
-    s32 is_state_4();
+    s32 is_cancelled();
     // Kind of the menu_entries row the cursor is on.
     cm_appearance_kind_id get_selected_menu_entry_kind();
-    s32 is_state_3();
+    s32 is_confirmed();
     static TChCrEffFade *create_fade(s32 duration, s32 mode);
     static s32 try_pay_fee();
     void confirm_selection();
