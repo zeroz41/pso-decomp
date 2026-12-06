@@ -2,6 +2,7 @@
 #define PSO_TECHNIQUE_TTECCTRL_H
 
 #include "pso/system/task/TObject.h"
+#include "pso/technique/TechniqueLevelTier.h"
 #include "types.h"
 
 struct BmlResource;

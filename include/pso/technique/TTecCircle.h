@@ -12,6 +12,12 @@ struct TechniqueContactList;
 // TTecRaFoie, TTecRaZonde, TTecGiFoie, TTecLuker and TTecKafun derive from it.
 class TTecCircle : public TEffect {
 public:
+    // TTecCircle's use of TEffect::state.
+    enum state_id {
+        STATE_TRAVELLING = 0, // move_toward_target until it is within one step of the target
+        STATE_SPREAD = 1,     // tick_lifetime; render grows it to full scale
+    };
+
     TTecCircle(TObjBase *source, Vec *pos, s32 level);
     TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level);
     virtual ~TTecCircle();
