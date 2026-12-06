@@ -6702,7 +6702,7 @@ force_active:
   - enter_surface__15TObjEneDelDepthFv
   - enter_bomb_drop__15TObjEneDelDepthFv
   - init_drop_table__9TItemDropFv
-  - init_effect__15TObjBoss7TunnelFv
+  - update_loop__15TObjBoss7TunnelFv
   - init_effect_slot_1__11TBoss6Type1Fv
   - __ct__19TItemWeaponStingTipFP7TObjectP9TItemData
   - init_enemy__16TObjEneRe7BeruraFv

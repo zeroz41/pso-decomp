@@ -11,7 +11,7 @@ class TObjBoss7Tunnel : public TObject {
 public:
     // phase, the index into run_task's phase handlers.
     enum phase_id {
-        PHASE_LOOP = 0,    // init_effect: cycles the spawn table until the REQUEST_ARRIVAL flag
+        PHASE_LOOP = 0,    // update_loop: cycles the spawn table until the REQUEST_ARRIVAL flag
         PHASE_ARRIVAL = 1, // update_arrival
         PHASE_STOPPED = 2, // update_stopped
     };
@@ -19,7 +19,7 @@ public:
     // The tunnel's state flags (boss2_tunnel_state_flags).
     enum flag_id {
         FLAG_END_SEGMENT_SPAWNED = 0x8, // notify_end_segment_spawned: update_arrival starts braking
-        FLAG_REQUEST_ARRIVAL = 0x200,   // request_phase_1
+        FLAG_REQUEST_ARRIVAL = 0x200,   // request_arrival
         FLAG_SWAY_NEGATIVE_X = 0x1000,  // start_sway_negative_x
         FLAG_SWAY_POSITIVE_X = 0x2000,  // start_sway_positive_x
         FLAG_STOPPED = 0x8000,          // has_stopped: the tunnel reached its end
@@ -35,7 +35,7 @@ public:
     void spawn_segment_row_b();
     virtual void render();
     // run_task's phase handlers (indexed by phase)
-    void init_effect();
+    void update_loop();
     // PHASE_ARRIVAL (name inferred): spawns from table b and slows the scroll as the kind-4 segment
     // comes within 300/200/100; below 1 it stops the tunnel and moves on to PHASE_STOPPED.
     void update_arrival();
@@ -63,8 +63,8 @@ public:
     // by the side its position slot is on); stop_sway ends the sway.
     static void start_sway_negative_x();
     static void start_sway_positive_x();
-    // Sets REQUEST_ARRIVAL, which moves init_effect on to PHASE_ARRIVAL, and clears the sway.
-    static void request_phase_1();
+    // Sets REQUEST_ARRIVAL, which moves update_loop on to PHASE_ARRIVAL, and clears the sway.
+    static void request_arrival();
     static void stop_sway();
     // FLAG_STOPPED: set when the tunnel reaches its end (PHASE_STOPPED).
     static s32 has_stopped();

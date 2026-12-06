@@ -901,7 +901,7 @@ void TBoss2DeRolLe::run_task() {
             dispatch_action(mode, ENEMY_STATE_UPDATE);
         }
         advance_phase_wrap();
-        update_projectile_spawns();
+        update_sound_origins_and_loop();
     }
     save_mode();
     update_body_colliders();
@@ -1338,13 +1338,13 @@ void TBoss2DeRolLe::clear_play_flags() {
 }
 
 s32 TBoss2DeRolLe::is_ready() {
-    int ready;
+    int start;
 
-    ready = 0;
+    start = 0;
     if (body_hp <= 0 && !(state_flags & FLAG_HOLD_DEATH)) {
-        ready = 1;
+        start = 1;
     }
-    return (u8)ready;
+    return (u8)start;
 }
 
 void TBoss2DeRolLe::start_death_sequence() {
@@ -1571,7 +1571,7 @@ void TBoss2DeRolLe::spawn_offset_particle(Vec *position, f32 height, f32 distanc
     spawn_particle_effect_with_flags(&pos, 295, PARTICLE_FLAG_ANY_DISTANCE);
 }
 
-void TBoss2DeRolLe::update_projectile_spawns() {
+void TBoss2DeRolLe::update_sound_origins_and_loop() {
     Vec *mid;
 
     project_sound_origin_from_camera(&position, &sound_origins[0], 0.3f);

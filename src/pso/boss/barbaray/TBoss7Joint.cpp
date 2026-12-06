@@ -104,14 +104,14 @@ void TBoss7Joint::run_task() {
 
 void TBoss7Joint::run_hit_reaction() {
     s32 damage = hpmax - hp;
-    if (is_part_active() != 0) {
+    if (is_shell_broken() != 0) {
         TBoss7DeRolLeC::spawn_offset_particle(&position, 15.0f, 12.0f);
-        static_cast<TBoss7DeRolLeC *>(m_up)->apply_damage_and_set_effect(damage, attacker_id);
+        static_cast<TBoss7DeRolLeC *>(m_up)->apply_hp_damage_with_sound(damage, attacker_id);
     } else {
         shell_hp -= damage;
         if (shell_hp <= 0) {
             shell_hp = 0;
-            init_boss_stats();
+            break_shell();
         }
     }
     hp = hpmax;
@@ -146,7 +146,7 @@ void TBoss7Joint::enable_body_collision() {
     TObjEneDD::disable_body_collision();
 }
 
-void TBoss7Joint::init_boss_stats() {
+void TBoss7Joint::break_shell() {
     part_flags |= 1;
     reload_stats_keep_hp_tp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
     hp = 20000;
@@ -155,7 +155,7 @@ void TBoss7Joint::init_boss_stats() {
     play_sound_effect(0x3A312, &position, 0, 0);
 }
 
-u32 TBoss7Joint::is_part_active() {
+u32 TBoss7Joint::is_shell_broken() {
     return part_flags & 0x1;
 }
 

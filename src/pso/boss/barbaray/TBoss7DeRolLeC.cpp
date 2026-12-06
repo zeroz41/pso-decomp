@@ -1094,7 +1094,7 @@ void TBoss7DeRolLeC::run_task() {
             }
             dispatch_action(this->mode, ENEMY_STATE_UPDATE);
         }
-        this->update_projectile_spawns();
+        this->update_sound_origins_and_loop();
     }
     this->save_mode();
     this->update_body_colliders();
@@ -1145,7 +1145,7 @@ void TBoss7DeRolLeC::run_hit_reaction() {
         shell_hp -= damage;
         if (shell_hp < 0) {
             shell_hp = 0;
-            set_hooked_effect_target();
+            break_shell();
         }
     }
     hp = hpmax;
@@ -1494,24 +1494,24 @@ void TBoss7DeRolLeC::clear_all_intangible() {
     }
 }
 
-void TBoss7DeRolLeC::apply_damage_and_set_effect(s32 damage, u16) {
+void TBoss7DeRolLeC::apply_hp_damage_with_sound(s32 damage, u16) {
     body_hp -= (s32)(0.5f * (f32)damage);
     play_sound_at(0x3B213, &position);
 }
 
-void TBoss7DeRolLeC::set_hooked_effect_target() {
+void TBoss7DeRolLeC::break_shell() {
     state_flags |= FLAG_SHELL_BROKEN | FLAG_BODY_BREAKUP_REQUESTED;
     play_sound_at(0x3A312, &position);
 }
 
 s32 TBoss7DeRolLeC::is_ready() {
-    int ready;
+    int start;
 
-    ready = 0;
+    start = 0;
     if ((this->body_hp <= 0) && !(this->state_flags & FLAG_HOLD_DEATH)) {
-        ready = 1;
+        start = 1;
     }
-    return (u8)ready;
+    return (u8)start;
 }
 
 void TBoss7DeRolLeC::start_death_sequence() {
@@ -1726,7 +1726,7 @@ void TBoss7DeRolLeC::spawn_offset_particle(const Vec *pos, f32 lift, f32 back) {
     spawn_particle_effect_with_flags(&v, 295, PARTICLE_FLAG_ANY_DISTANCE);
 }
 
-void TBoss7DeRolLeC::update_projectile_spawns() {
+void TBoss7DeRolLeC::update_sound_origins_and_loop() {
     Vec *mid;
 
     project_sound_origin_from_camera(&position, &sound_origins[0], 0.3f);
@@ -3357,7 +3357,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
                 TObjEneDD::setup_instance(this, beam_end, &params, attack_history);
             }
             if (laser_ptcl != NULL) {
-                if (laser_ptcl->is_state_2()) {
+                if (laser_ptcl->is_finished()) {
                     state_step = LASER_ATTACK_STEP_RECOVER;
                     return;
                 }
@@ -3568,7 +3568,7 @@ void TBoss7DeRolLeC::handle_despawn_state(u32 event) {
         set_all_intangible();
         state_flags |= FLAG_HOLD_DEATH;
         state_flags &= ~FLAG_LOOP_SOUND_CUES;
-        TObjBoss7Tunnel::request_phase_1();
+        TObjBoss7Tunnel::request_arrival();
         return;
     case ENEMY_STATE_UPDATE:
         queue_destruction();
@@ -3970,7 +3970,7 @@ void TBoss7DeRolLeC::render() {
         joint = joints;
         i = 0;
         do {
-            if ((*joint)->is_part_active() != 0) {
+            if ((*joint)->is_shell_broken() != 0) {
                 hide_joint_polygons(i);
             }
             i += 1;

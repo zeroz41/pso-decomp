@@ -11,7 +11,7 @@ struct TBoss7DeRolLeC;
 struct TBoss7Joint : public TObjEneDD {
     TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, s32 index);
     virtual ~TBoss7Joint();
-    void init_boss_stats();
+    void break_shell();
     virtual void dispatch_action(u32 state, s32 reason);
     virtual void run_hit_reaction();
     virtual void clear_harmful_statuses();
@@ -34,7 +34,7 @@ struct TBoss7Joint : public TObjEneDD {
     void store_position();
     void run_task();
     s32 init_params();
-    u32 is_part_active();
+    u32 is_shell_broken();
     static const char *name;
 };
 

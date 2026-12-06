@@ -12,7 +12,7 @@ struct TBoss7LaserPtcl : public TObject {
     enum state_id {
         STATE_INITIAL = 0,   // from the constructor until init_laser
         STATE_EXTENDING = 1, // run_task adds to travel_distance
-        STATE_FINISHED = 2,  // travel_distance reached its limit: is_state_2
+        STATE_FINISHED = 2,  // travel_distance reached its limit: is_finished
     };
 
     TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target);
@@ -27,7 +27,7 @@ struct TBoss7LaserPtcl : public TObject {
     s32 yaw;
 
     virtual void run_task();
-    s32 is_state_2();
+    s32 is_finished();
     void calc_world_position(Vec *out);
     void update_position();
     void init_laser();

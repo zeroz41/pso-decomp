@@ -290,7 +290,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
 
     TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss7DeRolLeC();
-    void update_projectile_spawns();
+    void update_sound_origins_and_loop();
     virtual void run_task();
     virtual void render();
     virtual void dispatch_action(u32 state, s32 reason);
@@ -339,8 +339,8 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void pick_random_target();
     void set_all_intangible();   // the body and its ten joints (inferred name)
     void clear_all_intangible(); // the body and its ten joints (inferred name)
-    void apply_damage_and_set_effect(s32 damage, u16);
-    void set_hooked_effect_target();
+    void apply_hp_damage_with_sound(s32 damage, u16);
+    void break_shell();
     void play_sound_at(s32 id, Vec *pos);
     void play_persistent_sound_at(s32 id, Vec *pos);
     void spawn_splash_particle(Vec *pos);
@@ -414,7 +414,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     s32 pad_6B0;
     s32 action_index; // step in boss7_derolle_c_difficulty_actions[difficulty][], advanced by advance_action_sequence
     boss_run_mode run_mode;
-    s32 loop_sound_frames;  // frames the body's looping sound has played (update_projectile_spawns)
+    s32 loop_sound_frames;  // frames the body's looping sound has played (update_sound_origins_and_loop)
     s32 position_slot;      // the boss7_derolle_c_position_points point the body is at or leaves (inferred name)
     s32 next_position_slot; // the boss7_derolle_c_position_points point it moves to (handle_position_travel_state)
     // step of the moves that run motion_z, then motion_x (update_anim_state)
@@ -428,7 +428,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     Vec body_offset;              // added to position for the body's model matrix (run_task)
     s32 body_max_hp;              // boss_params->body_hp
     s32 body_hp;                  // drained by hits once the shell is broken; at 0 is_ready turns true
-    s32 shell_hp;                 // drained by hits while the shell is whole; at 0 set_hooked_effect_target breaks it
+    s32 shell_hp;                 // drained by hits while the shell is whole; at 0 break_shell breaks it
     s32 photon_pad_level;         // 0-2, cycled by handle_photon_pad_spawn_state; spawn_photon_pad's shot_level
     TBoss7LaserLight *laser_light;
     Vec laser_light_pos; // the position the laser light follows

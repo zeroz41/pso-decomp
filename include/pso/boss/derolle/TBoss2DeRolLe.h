@@ -358,7 +358,7 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     void spawn_ceil_junk(Vec *pos);
     void update_particle_ctrls();
     void release_splash_particles(TParticleCtrl *ctrl);
-    void update_projectile_spawns();
+    void update_sound_origins_and_loop();
     void position_travel_stub();
     void update_pulsing_colors();
     void handle_roll_dive_state(u32 reason, s32 side);
@@ -403,7 +403,7 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     Vec node_positions[20];  // the derolle_position_node_ids nodes, recorded while the body draws
     Vec part_points[4];      // derolle_part_transform_template placed on node 0x33; [1] made relative to [0]
     Vec sound_origins[3];    // project_sound_origin_from_camera of position and node 18, and their midpoint
-    s32 loop_sound_frames;   // frames the body's looping sound has played (update_projectile_spawns)
+    s32 loop_sound_frames;   // frames the body's looping sound has played (update_sound_origins_and_loop)
     Vec joint_positions[10]; // one per TBoss2Joint in joints
     s32 pad_5B8[10];
     TBoss2Joint *joints[10];
