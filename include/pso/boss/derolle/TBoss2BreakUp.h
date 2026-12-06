@@ -25,7 +25,7 @@ struct BreakupPiece {
     s32 spin; // added to ang_x, twice to ang_z, each frame
     s32 ang_z;
     f32 alpha;
-    s32 state;
+    state_id state;
 };
 
 class TBoss2BreakUp : public TObject {

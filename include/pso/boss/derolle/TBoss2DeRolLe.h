@@ -57,6 +57,8 @@ struct TBoss2DeRolLeParams {
     s32 volley_hold_time; // start_attack_at_target's hold_time in v2 mode (else 120)
 };
 
+// The steps of the mode handlers, in state_step (each handler's ENTER event starts it). One enum per handler.
+
 struct TBoss2DeRolLe : public TObjEneDD_ST {
     // The mode numbers, named after their handlers in dispatch_action. The numbers in the names are position_index values
     // (position_point_table); the 6x13/6x14 packets carry the mode as their state.
@@ -109,6 +111,185 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
         SEQUENCE_STEP_TENTACLE_VOLLEY = 42,
         SEQUENCE_STEP_ROLL_DIVE = 43,
         SEQUENCE_STEP_RESTART = 44,
+    };
+
+    // handle_intro_camera_state.
+    enum intro_camera_step_id {
+        INTRO_CAMERA_STEP_WAIT_UNUSED = 0, // 55 frames, then puts the body at its start point
+        INTRO_CAMERA_STEP_MOTION = 1,      // the enter motion, with ceiling junk falling, until it holds
+        INTRO_CAMERA_STEP_START_MOVE = 2,  // switches to the forward motion and aims at position 0
+        INTRO_CAMERA_STEP_MOVE = 3,        // swims to position 0
+        INTRO_CAMERA_STEP_WAIT_CAMERA = 4, // until the scripted camera is done
+        INTRO_CAMERA_STEP_DONE = 5,
+    };
+
+    // handle_position_travel_state.
+    enum travel_step_id {
+        TRAVEL_STEP_MOVE = 0, // until the route's update says it arrived
+        TRAVEL_STEP_DONE = 1,
+    };
+
+    // handle_side_jump_state.
+    enum side_jump_step_id {
+        SIDE_JUMP_STEP_WAIT_BLEND = 0, // until the jump motion has blended in
+        SIDE_JUMP_STEP_JUMP = 1,       // runs the side_jump_phase_id values
+        SIDE_JUMP_STEP_DONE = 2,
+    };
+
+    // handle_forward_jump_state.
+    enum forward_jump_step_id {
+        FORWARD_JUMP_STEP_FALL_BACK = 0,  // drifts back for 20 frames, then starts the jump motion
+        FORWARD_JUMP_STEP_WAIT_BLEND = 1, // until the jump motion has blended in
+        FORWARD_JUMP_STEP_JUMP = 2,       // runs the forward_jump_phase_id values
+        FORWARD_JUMP_STEP_DONE = 3,
+    };
+
+    // handle_bite_state. The bite motion chains into its loop motion, which is what ends the mode.
+    enum bite_step_id {
+        BITE_STEP_WAIT = 0,       // 10 frames, then starts the bite motion
+        BITE_STEP_WAIT_BLEND = 1, // until the bite motion has blended in
+        BITE_STEP_FALL_BACK = 2,  // to motion frame 6: keeps drifting back
+        BITE_STEP_CLOSE_IN = 3,   // to frame 13: moves in to x 100 on its side
+        BITE_STEP_RISE = 4,       // to frame 20: back out to x 135, lifting the body
+        BITE_STEP_ROLL = 5,       // to frame 25: in to x 100 again while rolling; ends in the shake and tunnel sway
+        BITE_STEP_HOLD = 6,       // stays there with the tentacles raised
+    };
+
+    // handle_tentacle_volley_state.
+    enum tentacle_volley_step_id {
+        TENTACLE_VOLLEY_STEP_WAIT = 0,      // 40 frames
+        TENTACLE_VOLLEY_STEP_ATTACK = 1,    // one tentacle attacks per volley interval
+        TENTACLE_VOLLEY_STEP_WAIT_REST = 2, // until every tentacle turns back to rest, or 600 frames
+        TENTACLE_VOLLEY_STEP_DONE = 3,
+    };
+
+    // handle_roll_dive_state.
+    enum roll_dive_step_id {
+        ROLL_DIVE_STEP_SINK = 0, // rolls over and sinks out of sight
+        ROLL_DIVE_STEP_RISE = 1, // comes back up at its position, upright
+        ROLL_DIVE_STEP_DONE = 2,
+    };
+
+    // handle_ceiling_pass_state.
+    enum ceiling_pass_step_id {
+        CEILING_PASS_STEP_SINK = 0,             // falls back and sinks out of sight
+        CEILING_PASS_STEP_WAIT_BEFORE_PASS = 1, // 45 frames, then moves behind the raft, turned around
+        CEILING_PASS_STEP_PASS = 2,             // swims over the raft, dropping ceiling junk
+        CEILING_PASS_STEP_SINK_AFTER_PASS = 3,  // slows down and sinks out of sight again
+        CEILING_PASS_STEP_WAIT_AFTER_PASS = 4,  // 45 frames, then moves to position 1 and requests the fog
+        CEILING_PASS_STEP_RISE = 5,             // comes back up
+        CEILING_PASS_STEP_DONE = 6,
+    };
+
+    // handle_laser_attack_state.
+    enum laser_attack_step_id {
+        LASER_ATTACK_STEP_WAIT = 0,    // 20 frames, then starts the beam motion and the laser light
+        LASER_ATTACK_STEP_CHARGE = 1,  // the charge effect at the muzzle, to motion frame 13
+        LASER_ATTACK_STEP_FIRE = 2,    // the beam grows to its full length, hitting what it reaches
+        LASER_ATTACK_STEP_RECOVER = 3, // until the motion holds (at once in v2 mode)
+        LASER_ATTACK_STEP_DONE = 4,
+    };
+
+    // handle_death_state.
+    enum death_step_id {
+        DEATH_STEP_MOTION = 0,     // the death motion to frame 100, with ceiling junk falling
+        DEATH_STEP_BOB_UNUSED = 1, // bobs up and down
+        DEATH_STEP_SINK = 2,       // sinks out of sight, then gives the cameras back
+        DEATH_STEP_DONE = 3,
+    };
+
+    // The parts of the side jump (handle_side_jump_state's state_ints[1]), each starting at a frame of the jump motion.
+    enum side_jump_phase_id {
+        SIDE_JUMP_PHASE_FALL_BACK = 0,    // to frame 10: drifts back
+        SIDE_JUMP_PHASE_SWING_OUT = 1,    // to frame 20: also moves sideways, away from the far side
+        SIDE_JUMP_PHASE_CLOSE_IN = 2,     // to frame 28: turns towards the far side and catches up with the raft
+        SIDE_JUMP_PHASE_LEAP = 3,         // to frame 45: the arc over the raft, with the motion slowed down
+        SIDE_JUMP_PHASE_LAND = 4,         // to frame 46: comes down, starting the move back to its distance
+        SIDE_JUMP_PHASE_MOVE_TO_SIDE = 5, // to frame 64: slides out to the far side's x
+        SIDE_JUMP_PHASE_SETTLE = 6,       // until the move back arrives
+    };
+
+    // The parts of the forward jump (handle_forward_jump_state's state_ints[0]), each starting at a frame of the jump
+    // motion.
+    enum forward_jump_phase_id {
+        FORWARD_JUMP_PHASE_FALL_BACK = 0, // to frame 10.5: keeps drifting back
+        FORWARD_JUMP_PHASE_CLOSE_IN = 1,  // to frame 16: catches up with the raft
+        FORWARD_JUMP_PHASE_LEAP = 2,      // to frame 22: the arc over the raft, with the motion slowed down
+        FORWARD_JUMP_PHASE_LAND = 3,      // to frame 29: slows down, then moves ahead to position 1
+        FORWARD_JUMP_PHASE_SETTLE = 4,    // as LAND, until the move arrives
+    };
+
+    // state_photon_pads' step (its state_ints[0]; state_step holds the joint that spawns the next pad).
+    enum photon_pads_step_id {
+        PHOTON_PADS_STEP_WAIT_BLEND = 0, // until the beam motion has blended in, then the first pad
+        PHOTON_PADS_STEP_SPAWN = 1,      // the next joint spawns a pad as it comes up
+        PHOTON_PADS_STEP_DONE = 2,
+    };
+
+    // The path handle_position_travel_state takes (its state_ints[0]), from the positions it travels between. A side
+    // is position 0 or 2.
+    enum travel_route_id {
+        TRAVEL_ROUTE_3_TO_SIDE = 0, // init_wave_params / update_phase_rising
+        TRAVEL_ROUTE_SIDE_TO_1 = 1, // init_head_params / update_phase_is_done
+        TRAVEL_ROUTE_1_TO_SIDE = 2, // init_movement / update_phase_settling
+        TRAVEL_ROUTE_SIDE_TO_3 = 3, // init_move_params / update_state
+    };
+
+    // Values of travel_step_zx.
+    enum travel_zx_step_id {
+        TRAVEL_ZX_STEP_Z = 0,       // motion_z alone, for a set distance
+        TRAVEL_ZX_STEP_Z_AND_X = 1, // motion_x too, until it arrives
+        TRAVEL_ZX_STEP_DONE = 2,
+    };
+
+    // Values of travel_step_xz.
+    enum travel_xz_step_id {
+        TRAVEL_XZ_STEP_X = 0,            // motion_x alone, for a set distance
+        TRAVEL_XZ_STEP_X_BACKING_UP = 1, // motion_x while motion_z runs backwards, for a set distance
+        TRAVEL_XZ_STEP_SLOW_DOWN = 2,    // slows the swim motion
+        TRAVEL_XZ_STEP_X_AND_Z = 3,      // motion_z too, until it arrives
+        TRAVEL_XZ_STEP_DONE = 4,
+    };
+
+    // The rows of boss2_derolle_action_table (TObjMotion::requested_action), named after the motion file each one
+    // plays.
+    enum motion_id {
+        MOTION_ENTER = 0,
+        MOTION_FORWARD = 1,
+        MOTION_FD02 = 2,
+        MOTION_BEAM02 = 3,
+        MOTION_FJUMP = 4,
+        MOTION_RLJUMP = 5,
+        MOTION_LRJUMP = 6,
+        MOTION_R_BITE = 7,
+        MOTION_L_BITE = 8,
+        MOTION_BITE_RLOOP = 9,
+        MOTION_BITE_LLOOP = 10,
+        MOTION_SCATTER = 11,
+        MOTION_BEAM_A = 12,
+        MOTION_BEAM_B = 13,
+        MOTION_BEAM_C = 14,
+        MOTION_BEAMWAIT = 15,
+        MOTION_DIE = 16,
+        MOTION_COUNT = 17,
+    };
+
+    // The attack stats reload_stats_for_phase loads (the rows of attack_params_table).
+    enum stat_phase_id {
+        STAT_PHASE_DEFAULT = 0,   // the boss's own attacks
+        STAT_PHASE_CEIL_JUNK = 1, // a ceiling junk piece landing on a player (switch_phase_stats)
+        STAT_PHASE_TENTACLE = 2,  // a tentacle's strike (emit_effect_and_step)
+    };
+
+    // Values of state_flags.
+    enum state_flag_id {
+        FLAG_HOLD_DEATH = 0x4,              // is_ready stays false while set
+        FLAG_SHELL_BROKEN = 0x8,            // hits drain body_hp
+        FLAG_LASER_LIGHT_ON = 0x10,         // activate_laser_light / free_laser
+        FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss2BodyBreakUp: render hides its nodes
+        FLAG_BODY_BREAKUP_REQUESTED = 0x80, // the shell broke: run_task spawns the TBoss2BodyBreakUp
+        FLAG_LOOP_SOUND_CUES = 0x100,       // the looping sound restarts on motion frames 3 and 20
+        FLAG_ALREADY_BEATEN = 0x8000,       // set from the stored object state: run_task removes the boss
     };
 
     TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data);
@@ -167,7 +348,7 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     void handle_surface_state(u32 reason, s32 set_tunnel_flag); // undoes handle_deep_sink_state (inferred name)
     void handle_deep_sink_state(u32 reason);
     void handle_despawn_state(u32 reason);
-    void reload_stats_for_phase(s32 kind);
+    void reload_stats_for_phase(stat_phase_id kind);
     void set_move_target_point(s32 index);
     void update_angle();
     void init_head_params();
@@ -211,8 +392,8 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     void init_from_param(DeRolLeActionPacket *packet);
     void set_params(DeRolLeActionTargetPacket *packet);
     void reset_action_sequence();
-    s32 state_flags;                   // 0x8 shell broken, 0x40/0x80 breakup pieces, 0x8000 already beaten
-    s32 stat_phase;                    // the stat phase reload_stats_for_phase restores after a hit
+    s32 state_flags;                   // state_flag_id
+    stat_phase_id stat_phase;          // the stat phase reload_stats_for_phase restores after a hit
     s32 debug_pad_active;              // handle_debug_pad_input drives the boss from debug_pad when set
     ControllerInputContext *debug_pad; // controller_input_state.controllers[1]
     s32 pad_3D0;
@@ -234,16 +415,18 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     TBoss2TargetMine *target_mines[3]; // launched at the target (init_launch)
     TBoss2Fin *fin;
     s32 position_index;
-    s32 next_position_index;      // where the running move ends; it becomes position_index
-    s32 travel_step_zx;           // step of the moves that run motion_z, then motion_x (update_phase_is_done)
-    s32 travel_step_xz;           // step of the moves that run motion_x, then motion_z
-    TBoss2MotionProfile motion_x; // drives position.x (TBoss7DeRolLeC's motion_x)
-    TBoss2MotionProfile motion_z; // drives position.z
-    f32 height_offset;            // body height the render matrix is translated by (render)
-    s32 body_max_hp;              // derolle_params[0]->body_hp
-    s32 body_hp;                  // drained by hits once the shell is broken; at 0 is_ready turns true
-    s32 shell_hp;                 // drained by hits while the shell is whole; at 0 the shell breaks (state_flags 0x88)
-    s32 photon_pad_level;         // 0-2, cycled by state_photon_pads; TBoss2PhotonPad's level
+    s32 next_position_index;          // where the running move ends; it becomes position_index
+    travel_zx_step_id travel_step_zx; // step of the moves that run motion_z, then motion_x
+    travel_xz_step_id travel_step_xz; // step of the moves that run motion_x, then motion_z
+    TBoss2MotionProfile motion_x;     // drives position.x (TBoss7DeRolLeC's motion_x)
+    TBoss2MotionProfile motion_z;     // drives position.z
+    f32 height_offset;                // body height the render matrix is translated by (render)
+    s32 body_max_hp;                  // derolle_params[0]->body_hp
+    s32 body_hp;                      // drained by hits once the shell is broken; at 0 is_ready turns true
+    // Drained by hits while the shell is whole; at 0 the shell breaks (FLAG_SHELL_BROKEN |
+    // FLAG_BODY_BREAKUP_REQUESTED).
+    s32 shell_hp;
+    s32 photon_pad_level; // 0-2, cycled by state_photon_pads; TBoss2PhotonPad's level
     TBoss2LaserLight *laser_light;
     Vec laser_light_pos; // the position the laser light follows
     AreaAttackHistory *attack_history;

@@ -80,13 +80,13 @@ public:
     // Empty.
     static void free_state();
     // Size 0x94 (create's operator new).
-    s32 phase;            // index into run_task's phase handlers
+    phase_id phase;       // index into run_task's phase handlers
     PiecewiseCurve curve; // update_phase_motion's sideways sway
-    s32 sway_state;       // update_phase_motion's switch (0..3)
-    f32 sway_sign;        // 1.0 or -1.0, the sway direction
-    f32 segment_x;        // get_segment_x: a segment's position.x
-    f32 scroll_offset;    // update_spawn_timer adds scroll_speed, spawns a segment per 800
-    f32 scroll_speed;     // get_scroll_speed: a segment's z step per frame
+    boss_tunnel_sway_state sway_state;
+    f32 sway_sign;     // 1.0 or -1.0, the sway direction
+    f32 segment_x;     // get_segment_x: a segment's position.x
+    f32 scroll_offset; // update_spawn_timer adds scroll_speed, spawns a segment per 800
+    f32 scroll_speed;  // get_scroll_speed: a segment's z step per frame
     u8 pad_60[0x10];
     s32 spawn_index;    // update_spawn_timer's index into its spawn table
     s32 dust_timer;     // update_dust_spawn spawns a TObjBoss7Dust every 30 frames

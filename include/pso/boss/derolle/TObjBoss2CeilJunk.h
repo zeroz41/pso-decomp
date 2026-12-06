@@ -29,9 +29,9 @@ struct TObjBoss2CeilJunk : public TObjBase {
     // prev_position holds the ground point under it and home_position.y its resting height.
     Vec velocity;
     Vec ground_normal; // spawn_effect's surface normal, the shadow's orientation
-    s32 state;         // 0 falling into the water, 1 sinking, 2 falling onto ground, 3 bouncing away
-    s32 kind;          // index into the model, height and radius tables
-    s32 fade_timer;    // frames since the bounce; it fades out after 10
+    state_id state;
+    s32 kind;       // index into the model, height and radius tables
+    s32 fade_timer; // frames since the bounce; it fades out after 10
     f32 alpha;
     static const char *name;
     static const f32 radius_table[6];

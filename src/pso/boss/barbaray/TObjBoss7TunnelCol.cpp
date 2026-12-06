@@ -93,14 +93,14 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     s32 i;
     render_nodes = new TObject(this);
     effect_nodes = new TObject(this);
-    phase = 0;
+    phase = PHASE_LOOP;
     if (!is_split_screen()) {
         half_length = 8000.0f;
     } else {
         half_length = 2666.6667f;
     }
     curve.reset_floats();
-    sway_state = 0;
+    sway_state = BOSS_TUNNEL_SWAY_REST;
     sway_sign = 1.0f;
     segment_x = 0.0f;
     scroll_speed = 0.0f;
@@ -128,7 +128,7 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     } else {
         half_length = 8000.0f;
         spawn_segment_row_a();
-        phase = 2;
+        phase = PHASE_STOPPED;
         scroll_speed = 0.0f;
         segment_x = -50.0f;
         tunnel_col = NULL;
@@ -163,41 +163,41 @@ f32 boss7_tunnel_particle_pos_table[12] = {
 void TObjBoss7Tunnel::update_phase_motion() {
     f32 distance;
     switch (sway_state) {
-    case 0:
+    case BOSS_TUNNEL_SWAY_REST:
         if (check_both()) {
             if (is_phase_active()) {
                 sway_sign = -1.0f;
             } else {
                 sway_sign = 1.0f;
             }
-            sway_state = 1;
+            sway_state = BOSS_TUNNEL_SWAY_OUT;
             curve.init(0.1f, -0.1f, 150.0f, 5.0f, 2.0f);
             segment_x = 0.0f;
         }
         break;
-    case 1:
+    case BOSS_TUNNEL_SWAY_OUT:
         if (!check_both()) {
-            sway_state = 3;
+            sway_state = BOSS_TUNNEL_SWAY_RETURN;
             distance = fabs_float(segment_x);
             curve.init(0.1f, -0.1f, segment_x, -curve.current_speed(), 2.0f);
             return;
         }
         if (curve.advance(&distance) != 0) {
-            sway_state = 2;
+            sway_state = BOSS_TUNNEL_SWAY_HOLD;
         }
         segment_x = distance * sway_sign;
         return;
-    case 2:
+    case BOSS_TUNNEL_SWAY_HOLD:
         if (!check_both()) {
-            sway_state = 3;
+            sway_state = BOSS_TUNNEL_SWAY_RETURN;
             curve.init(0.1f, -0.1f, 150.0f, 0.0f, 2.0f);
             return;
         }
         break;
-    case 3:
+    case BOSS_TUNNEL_SWAY_RETURN:
         if (curve.advance(&distance) != 0) {
             segment_x = 0.0f;
-            sway_state = 0;
+            sway_state = BOSS_TUNNEL_SWAY_REST;
             return;
         }
         segment_x = sway_sign * (150.0f - distance);
@@ -266,9 +266,9 @@ void TObjBoss7Tunnel::update_dust_spawn() {
 void TObjBoss7Tunnel::init_effect() {
     advance_effect_timer();
     update_spawn_timer(boss2_tunnel_spawn_timer_table, 31, 0);
-    if (boss2_tunnel_state_flags & 0x200) {
-        boss2_tunnel_state_flags &= ~0x200;
-        phase = 1;
+    if (boss2_tunnel_state_flags & FLAG_REQUEST_ARRIVAL) {
+        boss2_tunnel_state_flags &= ~FLAG_REQUEST_ARRIVAL;
+        phase = PHASE_ARRIVAL;
         spawn_index = 0;
     }
     update_dust_spawn();
@@ -281,7 +281,7 @@ void TObjBoss7Tunnel::update_arrival() {
     if (boss2_tunnel_state_flags & FLAG_END_SEGMENT_SPAWNED) {
         distance = kind4_position.z;
         if (distance < 1.0f) {
-            phase = 2;
+            phase = PHASE_STOPPED;
             this->scroll_speed = 0.0f;
             segment_x = -50.0f;
             object = tunnel_col;
