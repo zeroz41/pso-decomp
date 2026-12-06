@@ -10,12 +10,31 @@
 class TItemHeapObject;
 struct TechniqueBoostParam;
 
-// effect_flags bits: each equip effect has a "wanted" bit and, one above it,
+// effect_flags bits (equip_effect_flag): each equip effect has a "wanted" bit and, one above it,
 // a "started" bit (start_effect / stop_effect); bit 0 records that the
-// equipped model was requested.
-enum {
+// equipped model was requested. The effects are named after what
+// apply_equip_effects starts for them.
+typedef enum {
     EQUIP_EFFECT_MODEL_REQUESTED = 0x1,
-};
+    EQUIP_EFFECT_TIMER_EVENT = 0x2, // TItemTimerEvent::start_event_by_index
+    EQUIP_EFFECT_TIMER_EVENT_STARTED = 0x4,
+    EQUIP_EFFECT_STATUS_CLEANSE = 0x8,
+    EQUIP_EFFECT_STATUS_CLEANSE_STARTED = 0x10,
+    EQUIP_EFFECT_ATTACK_ITEM_EFFECT = 0x20, // PlayerAttackController::set_item_effect
+    EQUIP_EFFECT_ATTACK_ITEM_EFFECT_STARTED = 0x40,
+    EQUIP_EFFECT_POISON_IMMUNITY = 0x80,
+    EQUIP_EFFECT_POISON_IMMUNITY_STARTED = 0x100,
+    EQUIP_EFFECT_PARALYSIS_IMMUNITY = 0x200,
+    EQUIP_EFFECT_PARALYSIS_IMMUNITY_STARTED = 0x400,
+    EQUIP_EFFECT_SHOCK_IMMUNITY = 0x800,
+    EQUIP_EFFECT_SHOCK_IMMUNITY_STARTED = 0x1000,
+    EQUIP_EFFECT_SLOW_IMMUNITY = 0x2000,
+    EQUIP_EFFECT_SLOW_IMMUNITY_STARTED = 0x4000,
+    EQUIP_EFFECT_CONFUSION_IMMUNITY = 0x8000,
+    EQUIP_EFFECT_CONFUSION_IMMUNITY_STARTED = 0x10000,
+    EQUIP_EFFECT_FREEZE_IMMUNITY = 0x20000,
+    EQUIP_EFFECT_FREEZE_IMMUNITY_STARTED = 0x40000,
+} equip_effect_flag;
 
 // The base of every item that can be equipped: weapons, armor, shields,
 // units and mags. It keeps the stat bonuses the item gives its owner and the

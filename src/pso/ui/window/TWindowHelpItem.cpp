@@ -796,19 +796,19 @@ void TWindowHelpItem::set_percentage_rows(WeaponAttribute *attributes, void (Hel
     if (attributes != NULL) {
         for (i = 0; i < 3; i++, attributes++) {
             switch (attributes->area) {
-            case 1:
+            case WEAPON_ATTRIBUTE_NATIVE:
                 (e0->*set)(attributes->percent);
                 break;
-            case 2:
+            case WEAPON_ATTRIBUTE_A_BEAST:
                 (e1->*set)(attributes->percent);
                 break;
-            case 3:
+            case WEAPON_ATTRIBUTE_MACHINE:
                 (e2->*set)(attributes->percent);
                 break;
-            case 4:
+            case WEAPON_ATTRIBUTE_DARK:
                 (e3->*set)(attributes->percent);
                 break;
-            case 5:
+            case WEAPON_ATTRIBUTE_HIT:
                 (e4->*set)(attributes->percent);
                 break;
             }

@@ -81,7 +81,7 @@ void generate_shop_tool_stock(s32 shop) {
             generate_shop_common_tool_pool(shop);
             generate_shop_rare_tool_pool(shop);
             generate_shop_technique_pool(shop);
-            sort_shop_items(shop_tool_stock_buffers[shop], shop_tool_stock_counts[shop], 2);
+            sort_shop_items(shop_tool_stock_buffers[shop], shop_tool_stock_counts[shop], SHOP_SORT_BY_CODE);
         }
     }
 }

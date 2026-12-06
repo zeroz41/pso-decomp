@@ -44,11 +44,19 @@ public:
 
 LAYOUT_ASSERT(AfsPartitionSize, sizeof(AfsPartition) == 0x18);
 
+// AfsFileLoader::state, named after what update_state runs for each.
+enum afs_file_load_state {
+    AFS_FILE_LOAD_IDLE = 0,
+    AFS_FILE_LOAD_OPEN = 1,      // advance_load_state
+    AFS_FILE_LOAD_READ = 2,      // update_ring
+    AFS_FILE_LOAD_READ_DONE = 4, // on_loaded
+};
+
 // Reads one file of an AFS partition into the shared compressed work buffer
 // and hands it to on_loaded (update_state drives it). Name inferred.
 class AfsFileLoader : public AfsPartition {
 public:
-    s32 state;
+    afs_file_load_state state;
     FlagWord flags;
     s32 file_index;
 
@@ -102,13 +110,21 @@ enum item_model_slot_count { ITEM_MODEL_SLOT_COUNT = 12 };
 
 enum item_model_slot_size { ITEM_MODEL_SLOT_SIZE = 0x2C00 };
 
+// TItemModelLoadTask::state.
+enum item_model_load_state {
+    ITEM_MODEL_LOAD_DONE = 0, // is_done
+    ITEM_MODEL_LOAD_START = 1,
+    ITEM_MODEL_LOAD_MODEL = 2,
+    ITEM_MODEL_LOAD_TEXTURES = 3,
+};
+
 // The task request_item_model_load starts for one model slot: loads the
 // model file, then its textures, under TItemLoad's model load task root.
 // Name inferred from that root.
 class TItemModelLoadTask : public TObject {
 public:
     s32 slot;
-    s32 state;
+    item_model_load_state state;
     s32 model_index;
     s32 texture_index;
     ItemModelResource resource;

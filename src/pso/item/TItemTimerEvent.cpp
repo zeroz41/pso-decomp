@@ -50,8 +50,8 @@ void clear_timer_flag_unless_android(TObjPlayer *player) {
 }
 
 void TItemLockCountCtrl::create_instance() {
-    item_timer_event_instance =
-        new TItemLockCountCtrl(0, 12, TItemTimerEvent::notify_if_active, TItemTimerEvent::check_battle_ctrl);
+    item_timer_event_instance = new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, TItemTimerEvent::notify_if_active,
+                                                       TItemTimerEvent::check_battle_ctrl);
 }
 
 void TItemTimerEvent::clear_active() {
