@@ -34,8 +34,8 @@ inline void TCameraCtrl::reset_mode() {
     camera_mode = 0;
 }
 
-inline void TCameraCtrl::set_camera_id(int id) {
-    camera_id = id;
+inline void TCameraCtrl::set_camera_view_count(int count) {
+    camera_view_count = count;
 }
 
 inline void TCameraCtrl::set_mode(int mode) {

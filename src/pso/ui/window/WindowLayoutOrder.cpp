@@ -88,8 +88,9 @@ void TWindowBase::bring_to_front() {
 
 NJS_POINT2 *get_window_layout_position(s32 idx) {
     if (is_split_screen()) {
-        return const_cast<NJS_POINT2 *>((TCameraCtrl::get_camera_id() == 2) ? &window_layout_position_table_camera2[idx]
-                                                                            : &window_layout_position_table[idx]);
+        return const_cast<NJS_POINT2 *>((TCameraCtrl::get_camera_view_count() == 2)
+                                            ? &window_layout_position_table_two_views[idx]
+                                            : &window_layout_position_table[idx]);
     }
     return const_cast<NJS_POINT2 *>(&window_layout_rect_table[idx]);
 }

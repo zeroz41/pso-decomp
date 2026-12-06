@@ -17,7 +17,7 @@
 
 const char *TWindowShop::class_name = "TWindowShop";
 
-// Item list window position per camera id (1, 2, 3-4).
+// Item list window position per split-screen view count (1, 2, 3-4).
 static const NJS_POINT2 shop_judgment_item_list_rect_table[3] = { { 385.0f, 184.0f },
                                                                   { 385.0f, 104.0f },
                                                                   { 300.0f, 104.0f } };
@@ -63,8 +63,8 @@ TWindowShop *open_default(const char *title) {
 }
 
 TWindowShop *create_item_list_window(const char *title, s32 count, s32 client) {
-    s32 camera_id = TCameraCtrl::get_camera_id();
-    switch (camera_id) {
+    s32 camera_view_count = TCameraCtrl::get_camera_view_count();
+    switch (camera_view_count) {
     case 1:
         set_menu_icon_line_params(&shop_judgment_item_list_rect_table[0], count);
         break;
@@ -84,7 +84,7 @@ void TWindowShop::init_list_window(const char *title) {
     ensure_status_display(title);
     create_menu_scroll_bar();
     this->set_depth(39000.0f);
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         set_position_xy(0.75f, 0.75f);
     }
     this->capacity = 0;

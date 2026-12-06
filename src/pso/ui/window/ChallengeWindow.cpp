@@ -71,7 +71,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
         return;
     }
     window->set_depth(37000.0f);
-    if (TCameraCtrl::get_camera_id() >= 2) {
+    if (TCameraCtrl::get_camera_view_count() >= 2) {
         challenge_mode_state.record_window->set_position_xy(0.75f, 0.75f);
     }
     sprintf(challenge_progress_text_buffer, "< %s >\n", get_message_text(TEXT_GAME_MESSAGES_RECORDS));
@@ -102,7 +102,7 @@ void open_challenge_window(TChallenge *challenge, s32 challenge_id) {
         return;
     }
     window->set_depth(37000.0f);
-    if (TCameraCtrl::get_camera_id() >= 2) {
+    if (TCameraCtrl::get_camera_view_count() >= 2) {
         challenge_mode_state.record_window->set_position_xy(0.75f, 0.75f);
     }
     format_challenge_stage_times(challenge, challenge_id);

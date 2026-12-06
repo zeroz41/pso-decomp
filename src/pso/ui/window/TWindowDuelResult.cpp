@@ -80,10 +80,10 @@ TWindowDuelResult::TWindowDuelResult(s32 client)
     : TWindowBase(&window_duel_result_descriptor, (s16)client, get_window_layout_position(36)) {
     m_name = class_name;
     page_indicator = new PageIndicator(0, 2, client_index);
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         scale_x = 0.8f;
         scale_y = 0.8f;
-    } else if (TCameraCtrl::get_camera_id() == 2) {
+    } else if (TCameraCtrl::get_camera_view_count() == 2) {
         scale_x = 1.0f;
         scale_y = 1.0f;
     } else {

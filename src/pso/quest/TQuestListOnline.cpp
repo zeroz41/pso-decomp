@@ -216,7 +216,7 @@ void TQuestListOnline::show_info_window() {
         entity_id = player->get_entity_id();
         info_window = TWindowMessage::create(get_window_layout_position(46), size.dimensions, 1, entity_id);
         info_window->set_depth(37000.0f);
-        if (TCameraCtrl::get_camera_id() >= 2) {
+        if (TCameraCtrl::get_camera_view_count() >= 2) {
             info_window->set_position_xy(0.75f, 0.75f);
         }
     }

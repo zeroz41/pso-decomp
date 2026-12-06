@@ -125,10 +125,10 @@ TWindowActionPalette::TWindowActionPalette(s32 slot)
     u32 i;
 
     this->m_name = class_name;
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         this->scale.x = 0.5f;
         this->scale.y = 0.5f;
-    } else if (TCameraCtrl::get_camera_id() == 2) {
+    } else if (TCameraCtrl::get_camera_view_count() == 2) {
         this->scale.x = 0.7f;
         this->scale.y = 0.7f;
     } else {

@@ -135,7 +135,7 @@ void receive_quest_info(OnlineQuestInfo &info) {
                 TWindowMessage::create(get_window_layout_position(46), (const f32 *)&p, 1, local_client_id);
             online_quest_info_window->set_depth(37000.0f);
             online_quest_info_window->append_line(quest_list_online_selected_quest_info->text, 0x80);
-            if (TCameraCtrl::get_camera_id() >= 2) {
+            if (TCameraCtrl::get_camera_view_count() >= 2) {
                 online_quest_info_window->set_position_xy(0.75f, 0.75f);
             }
         }

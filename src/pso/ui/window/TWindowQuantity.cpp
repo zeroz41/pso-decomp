@@ -54,7 +54,7 @@ TWindowQuantity::TWindowQuantity(s32 client)
     e1->x = 24.0f + (12.0f + (8.0f + n));
     target_size[0] = get_base_y(width);
     this->save_position();
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         scale[0] = 0.75f;
         scale[1] = 0.75f;
     } else {

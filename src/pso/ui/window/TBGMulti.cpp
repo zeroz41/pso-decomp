@@ -29,7 +29,7 @@ extern s32 split_screen_hud_animation_frame;
 
 void load_bg_multi_textures() {
     GvplPalette palette;
-    if (TCameraCtrl::get_camera_id() == 3) {
+    if (TCameraCtrl::get_camera_view_count() == 3) {
         palette.data = tmp_buf_use_req("TBGMulti");
         TLanguage::load_palette_tlut("f128_gr.gvp", &palette, 77);
         tmp_buf_release("TBGMulti");

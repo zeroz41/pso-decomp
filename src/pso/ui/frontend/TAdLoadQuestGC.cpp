@@ -74,7 +74,7 @@ void TAdLoadQuestGC::run_task() {}
 void TAdLoadQuestGC::render() {}
 
 TWindowCost *create_cost_window(s32 client) {
-    if (TCameraCtrl::get_camera_id() <= 2) {
+    if (TCameraCtrl::get_camera_view_count() <= 2) {
         return NULL;
     }
     return new TWindowCost(get_window_layout_position(89), client,

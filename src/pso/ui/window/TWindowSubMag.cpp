@@ -426,7 +426,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     text_builder_append(get_photon_blast_name(n));
     text_builder_append(TWindowSubStatusDisp::get_message_10(76));
     n = calc_text_width(get_shared_text_buffer());
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         scale = 0.85f;
     } else {
         scale = 1.0f;

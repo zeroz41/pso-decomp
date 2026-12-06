@@ -155,7 +155,7 @@ void TQuestListChallenge::update_selection() {
             text2 = get_quest_list_text(text_group, entries[sel].confirm_text);
             info_window->append_line(text2, 0x80);
             info_window->set_depth(37000.0f);
-            if (TCameraCtrl::get_camera_id() >= 2) {
+            if (TCameraCtrl::get_camera_view_count() >= 2) {
                 info_window->set_position_xy(0.75f, 0.75f);
             }
         }

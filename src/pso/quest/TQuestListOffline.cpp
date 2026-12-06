@@ -227,7 +227,7 @@ void TQuestListOffline::update_list_navigation() {
             const char *text = get_quest_list_text(SHOP_TEXT_GROUP_OFFLINE_QUESTS, quests[sel].confirm_text);
             confirm_window->append_line(text, 0x80);
             confirm_window->set_depth(-13000.0f);
-            if (TCameraCtrl::get_camera_id() >= 2) {
+            if (TCameraCtrl::get_camera_view_count() >= 2) {
                 confirm_window->set_position_xy(0.75f, 0.75f);
             }
         }

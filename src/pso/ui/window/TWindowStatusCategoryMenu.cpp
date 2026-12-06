@@ -17,7 +17,7 @@ TWindowStatusCategoryMenu::TWindowStatusCategoryMenu(TWindowMainMenu *parent, s3
     client_id = client;
     category_menu = create_status_category_menu();
     status_disp = new TWindowSubStatusDisp(client_id);
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         category_menu->set_position_xy(0.84f, 0.84f);
         status_disp->set_scale(0.84f, 0.84f);
     }
@@ -48,7 +48,7 @@ void TWindowStatusCategoryMenu::render() {}
 // The category menu: "status" pages 266-268, titled by TEXT_MENU_SELECT_TITLE on the full-screen layouts.
 TWindowMenu *TWindowStatusCategoryMenu::create_status_category_menu() {
     TWindowMenu *menu;
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         menu = create_window_menu(get_window_layout_position(24), 3, client_id);
     } else {
         menu = create_titled_window_menu(get_window_layout_position(24), 3,

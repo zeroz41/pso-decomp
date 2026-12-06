@@ -276,7 +276,7 @@ void run_split_screen_frame(void) {
             VecCopy(&camera_ctrl_instance->view_pos[id], &camera_ctrl_instance->pos);
         }
     } else {
-        for (i = 0; i < TCameraCtrl::get_camera_id(); i++) {
+        for (i = 0; i < TCameraCtrl::get_camera_view_count(); i++) {
             TCameraCtrl::set_mode(i);
             if (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED &&
                 TCameraCtrl::get_active_controller() != CAMERA_MODE_FIXED) {
@@ -286,7 +286,7 @@ void run_split_screen_frame(void) {
                 } else if (camera_ctrl_instance != NULL) {
                     camera_ctrl_instance->run_task();
                 }
-                TCameraCtrl::set_split_viewport(TCameraCtrl::get_camera_id(), i);
+                TCameraCtrl::set_split_viewport(TCameraCtrl::get_camera_view_count(), i);
                 forward_clear_split_screen_fog();
                 main_task.render();
                 TCameraCtrl::sync_split_view_slots(i, 0);
@@ -593,12 +593,12 @@ s32 TCameraCtrl::get_camera_no() {
 
 void set_split_screen_views(int count) {
     set_view_count(count);
-    TCameraCtrl::set_camera_id(count);
+    TCameraCtrl::set_camera_view_count(count);
 }
 
 void TAdSelectGameModeGC::enable_camera() {
     set_view_count(1);
-    TCameraCtrl::set_camera_id(1);
+    TCameraCtrl::set_camera_view_count(1);
     TCameraCtrl::reset_mode();
 }
 

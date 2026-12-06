@@ -514,7 +514,7 @@ void TQuestListVM::open_confirm_window() {
             TWindowMessage::create(get_window_layout_position(46), size.dimensions, 1, player->get_entity_id());
         detail_window->append_line(((QuestBinHeader *)decrypted_quest_buffer)->long_description, 1);
         detail_window->set_depth(-13000.0f);
-        if (TCameraCtrl::get_camera_id() >= 2) {
+        if (TCameraCtrl::get_camera_view_count() >= 2) {
             detail_window->set_position_xy(0.75f, 0.75f);
         }
     }

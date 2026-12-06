@@ -83,7 +83,7 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
     count->value = death_count;
     count->calc_size();
     count->x = 233.0f + count->width;
-    if (TCameraCtrl::get_camera_id() == 4) {
+    if (TCameraCtrl::get_camera_view_count() == 4) {
         scale_x = 0.68f;
         scale_y = 0.68f;
     } else {

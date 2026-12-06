@@ -423,7 +423,7 @@ void TBoss8Dragon::get_camera_offsets(Vec *target_offset, Vec *eye_offset) {
     switch (mode) {
     case 1:
     default:
-        if (TCameraCtrl::get_camera_id() == 2) {
+        if (TCameraCtrl::get_camera_view_count() == 2) {
             VecCopy(target_offset, &boss8_dragon_follow_camera_target_offset);
             VecCopy(eye_offset, &boss8_dragon_follow_camera_eye_offset);
             break;

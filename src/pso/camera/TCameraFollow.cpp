@@ -351,7 +351,7 @@ void TCameraFollow::clear_follow_flags() {
 void TCameraFollow::update_follow_settings() {
     Vec *src;
     this->flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE;
-    if (TCameraCtrl::get_camera_id() == 2) {
+    if (TCameraCtrl::get_camera_view_count() == 2) {
         this->eye_rate = 0.56f;
     } else {
         this->eye_rate = 0.67f;
@@ -419,7 +419,7 @@ void TCameraFollow::select_follow_camera_offsets() {
             this->eye_offset.x = follow_camera_default_eye_offsets[0].x;
             this->eye_offset.y = follow_camera_default_eye_offsets[0].y;
             this->eye_offset.z = follow_camera_default_eye_offsets[0].z;
-            if (is_split_screen() && TCameraCtrl::get_camera_id() == 2) {
+            if (is_split_screen() && TCameraCtrl::get_camera_view_count() == 2) {
                 this->eye_offset.z *= 1.4f;
                 this->eye_offset.y *= 0.9f;
             }

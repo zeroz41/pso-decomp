@@ -36,7 +36,7 @@ void enable_item_texture_frame(TWindowLoadItemTexture *window) {
 TWindowLoadItemTexture::TWindowLoadItemTexture(const NJS_POINT2 *position, f32 *extent, s32 client)
     : TWindowBase(&TWindowLoadItemTexture::window_descriptor, (s16)client, position) {
     m_name = class_name;
-    switch (TCameraCtrl::get_camera_id()) {
+    switch (TCameraCtrl::get_camera_view_count()) {
     case 1:
         draw_scale[1] = draw_scale[0] = 1.0f;
         break;

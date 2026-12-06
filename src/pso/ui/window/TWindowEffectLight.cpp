@@ -92,7 +92,7 @@ void TWindowEffectLight::draw_outline_quad(s32 color) {
     f32 h;
     color |= this->calc_alpha();
     s = this->calc_scale();
-    if (TCameraCtrl::get_camera_id() <= 2 && TCameraCtrl::get_camera_id() == 2) {
+    if (TCameraCtrl::get_camera_view_count() <= 2 && TCameraCtrl::get_camera_view_count() == 2) {
         s *= 0.7f;
     }
     set_draw_texture_and_color(2, color);

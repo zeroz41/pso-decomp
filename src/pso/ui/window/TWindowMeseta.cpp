@@ -44,7 +44,7 @@ TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char 
     target_size[0] = 10.0f + b->x;
     save_position();
     width = calc_title_overflow_width(frame_size[0] - 16.0f);
-    if (TCameraCtrl::get_camera_id() > 2) {
+    if (TCameraCtrl::get_camera_view_count() > 2) {
         draw_scale[0] = 0.75f;
         draw_scale[1] = 0.75f;
     } else {

@@ -1100,7 +1100,7 @@ void TObjWarpString::render() {
 s64 TObjWarpString::get_screen_position(u16 client_id) {
     const WarpStringScreenPosition *p = warp_string_screen_position_table;
     if (is_split_screen_active() == 1) {
-        switch (TCameraCtrl::get_camera_id()) {
+        switch (TCameraCtrl::get_camera_view_count()) {
         case 2:
             p = warp_string_screen_position_table + 1;
             break;
