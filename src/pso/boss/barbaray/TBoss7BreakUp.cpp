@@ -38,14 +38,14 @@ s32 BarbaRayBreakupPiece::update() {
     f32 y;
     f32 x;
     f32 z;
-    s32 cur_state;
+    BarbaRayBreakupPiece_state cur_state;
     s32 spin;
     s32 sank;
     sank = 0;
     cur_state = state;
     spin = angles[1];
     switch (cur_state) {
-    case BARBA_RAY_BREAKUP_PIECE_FLYING:
+    case BARBA_RAY_BREAKUP_PIECE_FALLING:
         velocity.y = velocity.y - boss7_breakup_gravity;
         vec3_add_to(&position, &velocity);
         vy = velocity.y;
@@ -72,7 +72,7 @@ s32 BarbaRayBreakupPiece::update() {
         opacity = opacity - boss7_breakup_fade_step;
         if (opacity < boss7_breakup_zero) {
             opacity = boss7_breakup_zero;
-            state = BARBA_RAY_BREAKUP_PIECE_FADED;
+            state = BARBA_RAY_BREAKUP_PIECE_DONE;
         }
         angles[0] = angles[0] + spin;
         angles[2] = angles[2] + spin * 2;
@@ -156,7 +156,7 @@ TBoss7JointBreakUp::TBoss7JointBreakUp(TObject *parent, Vec *position, s32 index
             piece->angles[0] = random_angle();
             piece->angles[1] = boss7_breakup_spin_scale * rand_signed_unit();
             piece->angles[2] = random_angle();
-            piece->state = BARBA_RAY_BREAKUP_PIECE_FLYING;
+            piece->state = BARBA_RAY_BREAKUP_PIECE_FALLING;
             piece->opacity = boss7_breakup_one;
         }
     } else {
@@ -196,7 +196,7 @@ void TBoss7JointBreakUp::render() {
         rotate_matrix_by_node_angles(piece->angles, 0);
         scale_current_matrix(&scale.x);
         switch (piece->state) {
-        case BARBA_RAY_BREAKUP_PIECE_FLYING:
+        case BARBA_RAY_BREAKUP_PIECE_FALLING:
         case BARBA_RAY_BREAKUP_PIECE_SINKING:
             draw_chunk_model(node->model);
             break;
@@ -241,7 +241,7 @@ TBoss7BodyBreakUp::TBoss7BodyBreakUp(TObject *parent, GC_Mtx *matrices) : TBoss7
         piece->angles[0] = 0;
         piece->angles[1] = boss7_breakup_spin_scale * rand_signed_unit();
         piece->angles[2] = 0;
-        piece->state = BARBA_RAY_BREAKUP_PIECE_FLYING;
+        piece->state = BARBA_RAY_BREAKUP_PIECE_FALLING;
         piece->opacity = boss7_breakup_one;
         piece++;
     }
@@ -282,7 +282,7 @@ void TBoss7BodyBreakUp::render() {
         translate_matrix(0, -pivot.x, -pivot.y, -pivot.z);
         concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(matrices));
         switch (piece->state) {
-        case BARBA_RAY_BREAKUP_PIECE_FLYING:
+        case BARBA_RAY_BREAKUP_PIECE_FALLING:
         case BARBA_RAY_BREAKUP_PIECE_SINKING:
             draw_chunk_model(node->model);
             break;

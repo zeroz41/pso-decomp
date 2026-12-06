@@ -16,7 +16,7 @@ public:
     enum Request { REQUEST_NONE, REQUEST_ON, REQUEST_OFF };
 
     Vec *m_position;
-    s32 m_state;
+    State m_state;
     u32 m_request;
     f32 m_color[4];
     f32 m_range[2];

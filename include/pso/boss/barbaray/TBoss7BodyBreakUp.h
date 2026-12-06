@@ -4,7 +4,7 @@
 #include <dolphin/mtx.h>
 #include "pso/boss/barbaray/TBoss7BreakUp.h"
 
-// The body breakup TBoss7DeRolLeC starts (state flag 0x80): the pieces of archive model 2 fly off
+// The body breakup TBoss7DeRolLeC starts (BARBA_RAY_FLAG_BODY_BREAKUP_REQUESTED): the pieces of archive model 2 fly off
 // from the boss's node matrices.
 class TBoss7BodyBreakUp : public TBoss7BreakUp {
 public:
