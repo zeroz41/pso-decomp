@@ -10,15 +10,22 @@
 // target and bursts there. Field names are inferred from run_task/render/the ctor.
 class TObjEneBm3FlyNest_CarryFly : public TObject {
 public:
+    // Values of state.
+    enum state_id {
+        STATE_WAIT = 0,    // at its offset from origin until *arrived reaches its index
+        STATE_RISE = 1,    // lets go and rises
+        STATE_FLY_OFF = 2, // flies an arc to the target and bursts there
+    };
+
     static const char *name;
     TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *origin, Vec *target, Vec *unused, s32 *arrived, s32 index);
     virtual ~TObjEneBm3FlyNest_CarryFly();
     virtual void run_task();
     virtual void render();
 
-    Vec offset;         // 0x1C, drawn relative to origin (state 0) or target
+    Vec offset;         // 0x1C, drawn relative to origin (STATE_WAIT) or target
     s32 index;          // 0x28
-    s32 state;          // 0x2C
+    state_id state;     // 0x2C
     Vec *origin;        // 0x30
     Vec *target;        // 0x34
     s32 *arrived;       // 0x38

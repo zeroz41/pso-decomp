@@ -17,6 +17,40 @@ struct EnemyPlacement;
 // first, total_num in all, both from its set parameters) and sends TObjEneBm3FlyNest_CarryFly
 // effects out when it is hit.
 struct TObjEneBm3FlyNest : public TObjEneDD {
+    // The mode numbers, by what their handler in dispatch_action does. render_with_state_debug prints
+    // "STATE : NORMAL / FALLEN / DEAD" for the states of those names.
+    enum state_id {
+        STATE_APPEAR = 0,       // handle_appear
+        STATE_INITIAL_EMIT = 1, // state_initial_emit
+        STATE_NORMAL = 2,       // state_wait
+        STATE_SPAWN = 3,        // handle_event: spawn_child
+        STATE_FALL = 4,         // update_down_state
+        STATE_FALLEN = 5,       // update_state: sets fallen
+        STATE_FALLEN_SPAWN = 6, // state_spawn: spawn_child while fallen
+        STATE_DAMAGE = 7,       // handle_motion_event: run_hit_reaction starts it
+        STATE_DYING = 8,        // state_dying
+        STATE_DEAD = 9,         // handle_state
+    };
+
+    // The steps (step) of the handlers that run in several steps.
+    enum appear_step_id {
+        APPEAR_STEP_DESCEND = 0, // the carrying flies lower it to the ground
+        APPEAR_STEP_RELEASE = 1, // one carrier lets go every four frames
+        APPEAR_STEP_DONE = 2,    // waits for the motion to end
+    };
+
+    enum initial_emit_step_id {
+        INITIAL_EMIT_STEP_WAIT = 0,               // 60 frames
+        INITIAL_EMIT_STEP_PLAY_MOTION_UNUSED = 1, // to frame 15; never set
+        INITIAL_EMIT_STEP_EMIT = 2,               // a child every 10 frames until start_num are out
+        INITIAL_EMIT_STEP_DONE = 3,               // the DECIDE event moves on to the next state
+    };
+
+    enum dying_step_id {
+        DYING_STEP_COLLAPSE = 0, // death motion with particles, then the dead spot
+        DYING_STEP_SINK = 1,     // sinks 20 units into the ground
+    };
+
     TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm3FlyNest();
     virtual void run_task();
@@ -34,16 +68,16 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     void init_params();
     // dispatch_action's handlers, one per state; reason is an EnemyStateEvent: ENEMY_STATE_ENTER, ENEMY_STATE_DECIDE,
     // ENEMY_STATE_UPDATE or ENEMY_STATE_LEAVE.
-    void handle_appear(s32 reason);       // state 0
-    void state_initial_emit(s32 reason);  // state 1
-    void state_wait(s32 reason);          // state 2
-    void handle_event(s32 reason);        // state 3
-    void update_down_state(s32 reason);   // state 4
-    void update_state(s32 reason);        // state 5
-    void state_spawn(s32 reason);         // state 6
-    void handle_motion_event(s32 reason); // state 7
-    void state_dying(s32 reason);         // state 8
-    void handle_state(s32 reason);        // state 9
+    void handle_appear(s32 reason);
+    void state_initial_emit(s32 reason);
+    void state_wait(s32 reason);
+    void handle_event(s32 reason);
+    void update_down_state(s32 reason);
+    void update_state(s32 reason);
+    void state_spawn(s32 reason);
+    void handle_motion_event(s32 reason);
+    void state_dying(s32 reason);
+    void handle_state(s32 reason);
     s32 has_pending_spawns();
     Vec *get_spawn_point();
     s32 copy_target_state(s32 sound_id);
@@ -60,11 +94,11 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     static void load_resources();
     static void init_vertex_table();
 
-    s32 state;     // 0x38C "STATE : NORMAL/DEAD/FALLEN" (2/9/5) in render_with_state_debug
-    s32 start_num; // 0x390 "START NUM"
-    s32 total_num; // 0x394 "TOTAL NUM", capped by the set entry
+    state_id state; // 0x38C the state it starts in after the initial emit: NORMAL, FALLEN or DEAD
+    s32 start_num;  // 0x390 "START NUM"
+    s32 total_num;  // 0x394 "TOTAL NUM", capped by the set entry
     s32 pad_398[4];
-    s32 fallen;        // set once it has gone down (state 4/5): hits and death take the fallen motions
+    s32 fallen;        // set once it has gone down (state FALL/FALLEN): hits and death take the fallen motions
     s32 drawn;         // render drew it this frame
     s32 child_count;   // live children in child_ids
     s32 spawned_count; // children spawned so far (capped by total_num)

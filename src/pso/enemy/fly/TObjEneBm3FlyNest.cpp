@@ -63,13 +63,11 @@
 extern "C" {
 
 EnemyMoveParams bm3_fly_nest_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
+// clang-format off
 CollisionBody bm3_flynest_collider_params[1] = {
-    { { 0.0f, 0.0f, 0.0f },
-      10.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
 };
+// clang-format on
 const char *bm_ene_bm3_fly_model_names[3] = { "bm3_fly_body.nj", "bm3_s_nest.nj", NULL };
 const char *bm_ene_bm3_fly_motion_names[16] = {
     "atack_bm3_fly_body.njm", "damage_bm3_fly_body.njm", "dam_bm3_s_nest.njm",    "dead_bm3_fly_body.njm",
@@ -143,7 +141,7 @@ TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *ori
     distance = 0.0f;
     height = 0.0f;
     arc = 0.0f;
-    state = 0;
+    state = STATE_WAIT;
 }
 
 TObjEneBm3FlyNest_CarryFly::~TObjEneBm3FlyNest_CarryFly() {}
@@ -161,10 +159,10 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
         frame -= lim;
     }
     switch (state) {
-    case 0:
+    case STATE_WAIT:
         if (*arrived == index) {
             Vec tmp;
-            state = 1;
+            state = STATE_RISE;
             VecCopy(&tmp, &offset);
             vec3_add_to(&tmp, origin);
             VecCopy(&velocity, &tmp);
@@ -182,16 +180,16 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
         play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003A828), this, origin, 0, 0);
         play_effect_if_v2(-0x400);
         break;
-    case 1:
+    case STATE_RISE:
         offset.y += 1.0f;
         if (offset.y > 0.0f) {
-            state = 2;
+            state = STATE_FLY_OFF;
             velocity.y = 0.5f * distance;
         }
         play_persistent_sound(((TObjEneBm3FlyNest *)m_up)->copy_target_state(0x4003A828), this, origin, 0, 0);
         play_effect_if_v2(-0x400);
         break;
-    case 2:
+    case STATE_FLY_OFF:
         spd = distance;
         v = velocity.y;
         v = FUSED_SUB_MUL(v, 0.05f, spd);
@@ -218,7 +216,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
 void TObjEneBm3FlyNest_CarryFly::render() {
     set_texture_list(bm3_fly_nest_bml->models[0].texlist);
     push_matrix();
-    if (state == 0) {
+    if (state == STATE_WAIT) {
         post_translate_matrix(&origin->x);
     } else {
         post_translate_matrix(&target->x);
@@ -336,7 +334,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
     step = 0;
     descent_wave = 0;
     sink_depth = 0.0f;
-    mode = 0;
+    mode = STATE_APPEAR;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -351,8 +349,8 @@ void TObjEneBm3FlyNest::run_task() {
     }
     if (this->update_status_effects() != 4) {
         this->update_action_state();
-    } else if (this->mode == 0) {
-        transition_enemy_state(1);
+    } else if (this->mode == STATE_APPEAR) {
+        transition_enemy_state(STATE_INITIAL_EMIT);
     }
     this->update_body_colliders();
     this->copy_pos();
@@ -362,34 +360,34 @@ void TObjEneBm3FlyNest::run_task() {
 
 void TObjEneBm3FlyNest::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 1:
+    case STATE_INITIAL_EMIT:
         state_initial_emit(reason);
         return;
-    case 0:
+    case STATE_APPEAR:
         handle_appear(reason);
         return;
-    case 2:
+    case STATE_NORMAL:
         state_wait(reason);
         return;
-    case 3:
+    case STATE_SPAWN:
         handle_event(reason);
         return;
-    case 4:
+    case STATE_FALL:
         update_down_state(reason);
         return;
-    case 5:
+    case STATE_FALLEN:
         update_state(reason);
         return;
-    case 6:
+    case STATE_FALLEN_SPAWN:
         state_spawn(reason);
         return;
-    case 7:
+    case STATE_DAMAGE:
         handle_motion_event(reason);
         return;
-    case 8:
+    case STATE_DYING:
         state_dying(reason);
         return;
-    case 9:
+    case STATE_DEAD:
         handle_state(reason);
     default:
         return;
@@ -402,29 +400,29 @@ void TObjEneBm3FlyNest::run_death_reaction() {
     s16 m;
 
     m = mode;
-    if ((m != 9) && (m != 8) && (m != 4)) {
+    if ((m != STATE_DEAD) && (m != STATE_DYING) && (m != STATE_FALL)) {
         if (fallen == 0) {
-            transition_enemy_state(4);
+            transition_enemy_state(STATE_FALL);
             return;
         }
-        transition_enemy_state(8);
+        transition_enemy_state(STATE_DYING);
     }
 }
 
 void TObjEneBm3FlyNest::run_hit_reaction() {
     s16 m;
 
-    if ((mode == 3) && TObjEneDD::check_v2_mode()) {
+    if ((mode == STATE_SPAWN) && TObjEneDD::check_v2_mode()) {
         clear_attack_receipts();
         return;
     }
     m = mode;
-    if (m == 4) {
+    if (m == STATE_FALL) {
         clear_attack_receipts();
         return;
     }
-    if (m != 7) {
-        transition_enemy_state(7);
+    if (m != STATE_DAMAGE) {
+        transition_enemy_state(STATE_DAMAGE);
     }
 }
 
@@ -497,7 +495,7 @@ void TObjEneBm3FlyNest::init_params() {
     s32 n;
     s32 total;
 
-    state = 2;
+    state = STATE_NORMAL;
     start_num = (s32)parameters[1];
     n = start_num;
     if (n < 0) {
@@ -526,21 +524,21 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 8;
         set_intangible();
-        set_next_mode(2);
+        set_next_mode(STATE_NORMAL);
         height_offset = 100.0f;
         counter = 0;
-        step = 0;
+        step = APPEAR_STEP_DESCEND;
         descent_wave = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if (step == 2 && test_motion_held()) {
-            transition_enemy_state(1);
+        if (step == APPEAR_STEP_DONE && test_motion_held()) {
+            transition_enemy_state(STATE_INITIAL_EMIT);
         }
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
-        case 0:
+        case APPEAR_STEP_DESCEND:
             counter += 1;
             if (counter == 1) {
                 *cnt = 0;
@@ -556,19 +554,19 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
             }
             if (height_offset < -5.0f) {
                 height_offset = -5.0f;
-                step = 1;
+                step = APPEAR_STEP_RELEASE;
                 counter = 0;
                 spawn_particle_effect(&position, 240);
                 play_sound_effect(remap_sound_for_area(0x4003B72A), &position, 0, 0);
             }
             break;
-        case 1:
+        case APPEAR_STEP_RELEASE:
             counter += 1;
             if (counter > 3) {
                 counter = 0;
                 *cnt += 1;
                 if (*cnt >= 6) {
-                    step = 2;
+                    step = APPEAR_STEP_DONE;
                 }
             }
             break;
@@ -588,23 +586,23 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
-        set_next_mode(2);
+        set_next_mode(STATE_NORMAL);
         height_offset = -5.0f;
         counter = 0;
         emitted = 0;
-        step = 0;
+        step = INITIAL_EMIT_STEP_WAIT;
         break;
     case ENEMY_STATE_DECIDE:
         advance_animation();
-        if (step == 3) {
+        if (step == INITIAL_EMIT_STEP_DONE) {
             switch (state) {
-            case 2:
+            case STATE_NORMAL:
                 transition_enemy_state(state);
                 break;
-            case 5:
+            case STATE_FALLEN:
                 transition_enemy_state(state);
                 break;
-            case 9:
+            case STATE_DEAD:
                 requested_action = 7;
                 advance_animation();
                 frame = 2.0f;
@@ -623,18 +621,18 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
         advance_animation();
         counter += 1;
         switch (step) {
-        case 0:
+        case INITIAL_EMIT_STEP_WAIT:
             if (counter > 60) {
-                step = 2;
+                step = INITIAL_EMIT_STEP_EMIT;
                 requested_action = 1;
             }
             break;
-        case 1:
+        case INITIAL_EMIT_STEP_PLAY_MOTION_UNUSED:
             if (is_passing_frame(15.0f)) {
-                step = 2;
+                step = INITIAL_EMIT_STEP_EMIT;
             }
             break;
-        case 2:
+        case INITIAL_EMIT_STEP_EMIT:
             if (test_motion_held()) {
                 requested_action = 0;
             }
@@ -643,7 +641,7 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
                     spawn_child();
                     emitted += 1;
                 } else {
-                    step = 3;
+                    step = INITIAL_EMIT_STEP_DONE;
                 }
             }
             break;
@@ -657,14 +655,14 @@ void TObjEneBm3FlyNest::state_wait(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         clear_intangible();
-        set_next_mode(2);
+        set_next_mode(STATE_NORMAL);
         height_offset = -5.0f;
         replenish_count = 1;
         replenish_interval = 150;
         return;
     case ENEMY_STATE_DECIDE:
         if (has_pending_spawns()) {
-            transition_enemy_state(3);
+            transition_enemy_state(STATE_SPAWN);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -682,12 +680,12 @@ void TObjEneBm3FlyNest::handle_event(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        set_next_mode(2);
+        set_next_mode(STATE_NORMAL);
         height_offset = -5.0f;
         return;
     case ENEMY_STATE_DECIDE:
         if (motion_flags & MOTION_HELD) {
-            transition_enemy_state(2);
+            transition_enemy_state(STATE_NORMAL);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -714,12 +712,12 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         set_invulnerable();
         requested_action = 3;
         clear_intangible();
-        set_next_mode(5);
+        set_next_mode(STATE_FALLEN);
         height_offset = -5.0f;
         break;
     case ENEMY_STATE_DECIDE:
         if (motion_flags & MOTION_HELD) {
-            transition_enemy_state(5);
+            transition_enemy_state(STATE_FALLEN);
             break;
         }
         break;
@@ -756,7 +754,7 @@ void TObjEneBm3FlyNest::update_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 4;
         clear_intangible();
-        set_next_mode(5);
+        set_next_mode(STATE_FALLEN);
         height_offset = 0.0f;
         if (fallen == 0) {
             fallen = 1;
@@ -768,7 +766,7 @@ void TObjEneBm3FlyNest::update_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (has_pending_spawns()) {
-            transition_enemy_state(6);
+            transition_enemy_state(STATE_FALLEN_SPAWN);
             return;
         }
         break;
@@ -785,12 +783,12 @@ void TObjEneBm3FlyNest::state_spawn(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
-        set_next_mode(5);
+        set_next_mode(STATE_FALLEN);
         height_offset = 0.0f;
         return;
     case ENEMY_STATE_DECIDE:
         if (motion_flags & MOTION_HELD) {
-            transition_enemy_state(5);
+            transition_enemy_state(STATE_FALLEN);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -825,11 +823,11 @@ void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
             if (fallen != 0) {
-                transition_enemy_state(5);
+                transition_enemy_state(STATE_FALLEN);
                 return;
             }
             if (hp <= hpmax / 2) {
-                transition_enemy_state(4);
+                transition_enemy_state(STATE_FALL);
                 return;
             }
             transition_enemy_state(next_mode);
@@ -859,22 +857,22 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
         refresh_lobby_state();
         counter = 4;
         sound_timer = 20;
-        step = 0;
+        step = DYING_STEP_COLLAPSE;
         sink_depth = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
         if (sink_depth >= 20.0f) {
-            transition_enemy_state(9);
+            transition_enemy_state(STATE_DEAD);
         }
         break;
     case ENEMY_STATE_LEAVE:
         break;
     case ENEMY_STATE_UPDATE:
         switch (step) {
-        case 0:
+        case DYING_STEP_COLLAPSE:
             advance_animation();
             if (test_motion_held()) {
-                step = 1;
+                step = DYING_STEP_SINK;
                 v.x = -10.0f;
                 v.y = 0.0f;
                 v.z = -8.0f;
@@ -903,7 +901,7 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
             }
             update_ground_contact();
             break;
-        case 1:
+        case DYING_STEP_SINK:
             sink_depth += 0.1f;
             position.y -= 0.1f;
             break;
@@ -1003,7 +1001,7 @@ void TObjEneBm3FlyNest::render() {
         cam = TCameraCtrl::get_camera_mode();
     }
     drawn = 0;
-    if (mode != 9) {
+    if (mode != STATE_DEAD) {
         if (is_online()) {
             res = classify_actor_view_detail(25.0f + view_detail_near_depth, 50.0f + view_detail_far_depth, 120.0f);
         } else if (update_object_view_visibility(500.0f, 120.0f) != 0) {
@@ -1025,9 +1023,9 @@ void TObjEneBm3FlyNest::render() {
                     visible = 0;
                 }
             }
-            if (mode != 9) {
+            if (mode != STATE_DEAD) {
                 Vec v = { 5.0f, 1.0f, 5.0f };
-                if (mode == 0) {
+                if (mode == STATE_APPEAR) {
                     t = 10.0f / (height_offset - 2.0f);
                     if (t < 1.0f && t > 0.0f) {
                         v.x = v.z = 5.0f * t;
@@ -1043,7 +1041,7 @@ void TObjEneBm3FlyNest::render() {
                 TObjEneBm3FlyNest_attachment_point_ptr = &attachment_points[0];
                 post_translate_matrix(&position.x);
                 translate_matrix(0, 0.0f, height_offset, 0.0f);
-                if (mode == 0) {
+                if (mode == STATE_APPEAR) {
                     bm3_fly_nest_attachment_index = 0;
                     bm3_fly_nest_sample_cursor = carry_origins;
                     set_chunk_model_node_callback(TObjEneBm3FlyNest::handle_attachment_sample);
@@ -1082,13 +1080,13 @@ void TObjEneBm3FlyNest::render_with_state_debug() {
     if (get_target_info() != 0) {
         switch (this->state) {
         default:
-        case 2:
+        case STATE_NORMAL:
             debug_printf_at(pack_debug_text_position(0, 0), "STATE : NORMAL");
             break;
-        case 9:
+        case STATE_DEAD:
             debug_printf_at(pack_debug_text_position(0, 0), "STATE : DEAD");
             break;
-        case 5:
+        case STATE_FALLEN:
             debug_printf_at(pack_debug_text_position(0, 0), "STATE : FALLEN");
             break;
         }
@@ -1097,15 +1095,15 @@ void TObjEneBm3FlyNest::render_with_state_debug() {
     }
     switch (this->state) {
     default:
-    case 2:
+    case STATE_NORMAL:
         motion_frame = 0.0f;
         motion = this->motion_list[this->action_table[0].motion].motion;
         break;
-    case 9:
+    case STATE_DEAD:
         motion = this->motion_list[this->action_table[7].motion].motion;
         motion_frame = motion->nbFrame - 1;
         break;
-    case 5:
+    case STATE_FALLEN:
         motion = this->motion_list[this->action_table[3].motion].motion;
         motion_frame = motion->nbFrame - 1;
         break;
