@@ -48,7 +48,7 @@ enum {
 struct TObjEneRe7Berura : public TObjEneDD_ST {
     // The mode numbers, by what their handler in dispatch_action does.
     enum state_id {
-        STATE_INIT = 0,      // handle_message_transition: straight on to the fade-in
+        STATE_INIT = 0,      // update_init_state: straight on to the fade-in
         STATE_FADE_IN = 1,   // update_fade_in_state: body_fade.start_fade_in
         STATE_HIDDEN = 2,    // update_hidden_state
         STATE_EMERGE = 3,    // update_emerge_state
@@ -114,7 +114,7 @@ struct TObjEneRe7Berura : public TObjEneDD_ST {
     void render();
     void run_task();
     virtual void dispatch_action(u32 state, s32 reason);
-    void handle_message_transition(s32 msg);
+    void update_init_state(s32 reason);
     void update_fade_in_state(s32 reason);
     void update_hidden_state(s32 reason);
     void update_emerge_state(s32 reason);

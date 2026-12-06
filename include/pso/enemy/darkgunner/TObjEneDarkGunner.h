@@ -23,7 +23,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
         MODE_WAIT = 0,
         MODE_MOVE = 1,
         MODE_ATTACK = 2,
-        MODE_MISS = 3, // update_state_machine (never requested)
+        MODE_MISS = 3, // update_miss (never requested)
         MODE_DAMAGE = 4,
         MODE_DYING = 5,
         MODE_HIDE = 6,
@@ -58,11 +58,11 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     static TObjEnemy *create(EnemyPlacement *set_data);
     // MODE_WAIT: wait motion (upside down on the ceiling with behavior_flags bit 16)
     void update_wait();
-    void update_move();          // MODE_MOVE: drop, spin and glide (drop/move motions)
-    void update_attack();        // MODE_ATTACK: attack/await/pullback, fires the thunder shots
-    void update_state_machine(); // MODE_MISS: wait motion until timer runs out, then start_move
-    void update_damage();        // MODE_DAMAGE: damage/duckdame motions
-    void update_dying();         // MODE_DYING: die motion, then the death fade
+    void update_move();   // MODE_MOVE: drop, spin and glide (drop/move motions)
+    void update_attack(); // MODE_ATTACK: attack/await/pullback, fires the thunder shots
+    void update_miss();   // MODE_MISS: wait motion until timer runs out, then start_move
+    void update_damage(); // MODE_DAMAGE: damage/duckdame motions
+    void update_dying();  // MODE_DYING: die motion, then the death fade
     virtual void run_task();
     virtual void render();
     void load_model_and_texlist(s32 index);

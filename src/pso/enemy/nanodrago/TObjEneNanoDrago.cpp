@@ -317,7 +317,7 @@ void TObjEneNanoDrago::dispatch_action_state() {
             update_attack();
             return;
         case MODE_MISS:
-            update_state_machine();
+            update_miss();
             return;
         case MODE_KNOCKBACK:
             update_knockback_state();

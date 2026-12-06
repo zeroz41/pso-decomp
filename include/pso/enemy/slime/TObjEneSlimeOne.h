@@ -109,8 +109,8 @@ struct TObjEneSlimeOne : public TObjEnemy {
     void enter_death();
     void update_damage();
     void enter_damage();
-    void update_tick();
-    void reset_display_state();
+    void update_miss();
+    void enter_miss();
     void update_tail_attack();
     void enter_tail_attack();
     void update_water_bomb();

@@ -571,7 +571,7 @@ s32 TObjEneDf2Bringer::check_stage_advance() {
 void TObjEneDf2Bringer::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case STATE_INIT:
-        handle_state(reason);
+        update_init_state(reason);
         return;
     case STATE_HIDDEN:
         this->update_hidden_state(reason);
@@ -607,7 +607,7 @@ void TObjEneDf2Bringer::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneDf2Bringer::handle_state(s32 reason) {
+void TObjEneDf2Bringer::update_init_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->set_next_mode(STATE_INIT);

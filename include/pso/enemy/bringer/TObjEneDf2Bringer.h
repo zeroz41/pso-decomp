@@ -104,7 +104,7 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     void render();
     void run_task();
     void update_emerge_state(s32 reason);
-    void handle_state(s32 reason);
+    void update_init_state(s32 reason);
     s32 check_stage_advance();
     void update_death_state(s32 reason);
     void update_damage_state(s32 reason);

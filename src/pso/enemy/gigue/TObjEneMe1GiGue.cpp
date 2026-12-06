@@ -325,7 +325,7 @@ void TObjEneMe1GiGue::dispatch_state() {
         update_attack();
         return;
     case MODE_MISS:
-        update_state_machine();
+        update_miss();
         return;
     case MODE_HIT:
         update_hit_reaction();

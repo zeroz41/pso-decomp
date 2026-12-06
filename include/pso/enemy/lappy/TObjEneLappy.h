@@ -34,7 +34,7 @@ struct TObjEneLappy : public TObjEnemy {
         IDLE_RETURN_HOME = 2,
     };
 
-    // The mode numbers run_task dispatches on (MISS: set by run_miss_reaction, run by update_invuln_timer).
+    // The mode numbers run_task dispatches on (MISS: set by run_miss_reaction, run by update_miss).
     enum mode_id {
         MODE_IDLE = 0,
         MODE_MOVING = 1,
@@ -78,7 +78,7 @@ struct TObjEneLappy : public TObjEnemy {
     void set_flag_1();
     void clear_flag_1();
     void set_speed_params(s32);
-    void update_invuln_timer();
+    void update_miss();
     void update_dying();
     void start_fleeing();
     void apply_variant_speeds();

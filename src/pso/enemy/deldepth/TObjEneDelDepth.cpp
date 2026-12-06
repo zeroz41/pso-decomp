@@ -140,7 +140,7 @@ TObjEneDelDepth::ActionPair deldepth_actions[] = {
     { &TObjEneDelDepth::enter_approach, &TObjEneDelDepth::update_approach },
     { &TObjEneDelDepth::enter_attack_cast, &TObjEneDelDepth::update_attack_cast },
     { &TObjEneDelDepth::enter_bomb_drop, &TObjEneDelDepth::update_bomb_drop },
-    { &TObjEneDelDepth::init_state, &TObjEneDelDepth::update_state_flag },
+    { &TObjEneDelDepth::enter_miss, &TObjEneDelDepth::update_miss },
     { &TObjEneDelDepth::enter_damage, &TObjEneDelDepth::update_damage },
     { &TObjEneDelDepth::enter_death_fade, &TObjEneDelDepth::update_death_fade },
     { &TObjEneDelDepth::enter_fall_to_ground, &TObjEneDelDepth::update_fall_to_ground },
@@ -890,7 +890,7 @@ void TObjEneDelDepth::update_attack_cast() {
     }
 }
 
-void TObjEneDelDepth::init_state() {
+void TObjEneDelDepth::enter_miss() {
     this->actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
@@ -900,7 +900,7 @@ void TObjEneDelDepth::init_state() {
     this->set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
-void TObjEneDelDepth::update_state_flag() {
+void TObjEneDelDepth::update_miss() {
     if (this->motion_flags & MOTION_HELD) {
         if (get_flag_bit4() != 0) {
             set_action_state(ACTION_SPIN_SEARCH);

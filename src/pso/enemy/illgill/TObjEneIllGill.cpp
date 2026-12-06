@@ -249,7 +249,7 @@ void TObjEneIllGill::run_task() {
         update_shadow_attack();
         break;
     case MODE_MISS_UNUSED:
-        update_state_6();
+        update_miss();
         break;
     case MODE_DAMAGE_RECOVERY:
         update_damage_recovery();
@@ -921,7 +921,7 @@ void TObjEneIllGill::run_miss_reaction() {
     clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
 }
 
-void TObjEneIllGill::update_state_6() {
+void TObjEneIllGill::update_miss() {
     this->clear_actor_flags(0x04040000);
     this->advance_animation();
     if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {

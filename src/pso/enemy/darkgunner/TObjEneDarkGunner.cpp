@@ -909,7 +909,7 @@ void TObjEneDarkGunner::run_miss_reaction() {
     play_sound_effect(0x4003B22D, &position, 0, 0);
 }
 
-void TObjEneDarkGunner::update_state_machine() {
+void TObjEneDarkGunner::update_miss() {
     s16 left;
     switch ((s32)state) {
     case STATE_ENTER:
@@ -976,7 +976,7 @@ void TObjEneDarkGunner::update_state() {
         update_damage();
         return;
     case MODE_MISS:
-        update_state_machine();
+        update_miss();
         return;
     case MODE_DYING:
         update_dying();

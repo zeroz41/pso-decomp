@@ -628,7 +628,7 @@ s32 TObjEneRe7Berura::check_confused() {
 void TObjEneRe7Berura::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case STATE_INIT:
-        handle_message_transition(reason);
+        update_init_state(reason);
         return;
     case STATE_FADE_IN:
         update_fade_in_state(reason);
@@ -667,8 +667,8 @@ void TObjEneRe7Berura::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneRe7Berura::handle_message_transition(s32 msg) {
-    switch (msg) {
+void TObjEneRe7Berura::update_init_state(s32 reason) {
+    switch (reason) {
     case ENEMY_STATE_UPDATE:
         return;
     case ENEMY_STATE_DECIDE:

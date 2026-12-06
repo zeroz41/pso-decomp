@@ -660,7 +660,7 @@ s32 TObjEneDellBiter::try_howl() {
 void TObjEneDellBiter::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case STATE_INIT:
-        update_state(reason);
+        update_init_state(reason);
         return;
     case STATE_HIDDEN:
         update_hidden_state(reason);
@@ -702,7 +702,7 @@ void TObjEneDellBiter::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneDellBiter::update_state(s32 reason) {
+void TObjEneDellBiter::update_init_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         set_next_mode(STATE_INIT);

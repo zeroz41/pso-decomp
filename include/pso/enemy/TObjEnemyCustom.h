@@ -15,7 +15,7 @@ struct TObjEnemyCustom : public TObjEnemy {
         MODE_IDLE = 0,   // run_idle_action
         MODE_MOVE = 1,   // run_move_action
         MODE_ATTACK = 2, // run_attack_action
-        // update_state_machine, the handler behind the empty run_miss_reaction: it waits out `timer` and clears the
+        // update_miss, the handler behind the empty run_miss_reaction: it waits out `timer` and clears the
         // missed-attack flag (ACTOR_FLAG_ATTACK_MISSED). Nothing requests it.
         MODE_MISS = 3,
         MODE_HIT = 4,    // run_hit_reaction
@@ -78,7 +78,7 @@ struct TObjEnemyCustom : public TObjEnemy {
     void set_state(s32 action);
     void update_dying_state();
     void update_knockback_state();
-    void update_state_machine();
+    void update_miss();
     void update();
     void update_wander_state();
     void update_idle();

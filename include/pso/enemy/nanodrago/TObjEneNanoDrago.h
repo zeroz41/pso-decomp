@@ -19,7 +19,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
         MODE_IDLE = 0,
         MODE_CIRCLING = 1,
         MODE_ATTACK_UNUSED = 2,
-        MODE_MISS = 3, // TObjEnemyCustom::update_state_machine (never requested)
+        MODE_MISS = 3, // TObjEnemyCustom::update_miss (never requested)
         MODE_KNOCKBACK = 4,
         MODE_DYING = 5,
         MODE_FADE_IN = 7,

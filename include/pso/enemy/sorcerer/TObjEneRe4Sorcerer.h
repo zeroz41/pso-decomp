@@ -11,8 +11,8 @@ struct NJS_OBJECT;
 #include <stddef.h>
 
 struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
-    // The mode numbers, named after their handlers in dispatch_action (INIT: handle_state, two frames; WARP:
-    // update_state_machine, which picks the farthest player as target and warps next to it).
+    // The mode numbers, named after their handlers in dispatch_action (INIT: update_init_state, two frames; WARP:
+    // update_warp_state, which picks a target (see warp_step_id) and warps next to it).
     enum mode_id {
         MODE_INIT = 0,
         MODE_HIDDEN = 1,
@@ -55,13 +55,13 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
         CURE_STEP_DONE = 5,
     };
 
-    // The steps of update_state_machine (the warp to a new target), which it keeps in state_timer.
-    enum state_machine_step_id {
-        STATE_MACHINE_STEP_CHECK_SELF = 0,     // check_shield: targets itself
-        STATE_MACHINE_STEP_SEARCH_ENEMIES = 1, // the farthest enemy in its room
-        STATE_MACHINE_STEP_WARP = 2,
-        STATE_MACHINE_STEP_SEARCH_PLAYERS = 3, // while confused: the farthest player
-        STATE_MACHINE_STEP_DONE = 4,
+    // The steps of update_warp_state (the warp to a new target), which it keeps in state_timer.
+    enum warp_step_id {
+        WARP_STEP_CHECK_SELF = 0,     // check_shield: targets itself
+        WARP_STEP_SEARCH_ENEMIES = 1, // the farthest enemy in its room
+        WARP_STEP_WARP = 2,
+        WARP_STEP_SEARCH_PLAYERS = 3, // while confused: the farthest player
+        WARP_STEP_DONE = 4,
     };
 
     TObjEneRe4Sorcerer(TObject *parent, EnemyPlacement *set_data);
@@ -79,10 +79,10 @@ struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     void render();
     void run_task();
     static void step_effect_sequence(NJS_OBJECT *);
-    void handle_death_state(s32 mode);
-    void update_state_machine(s32 reason);
-    void state_wait(s32 mode);
-    void handle_state(s32 mode);
+    void update_death_state(s32 reason);
+    void update_warp_state(s32 reason);
+    void update_wait_state(s32 reason);
+    void update_init_state(s32 reason);
     void create_effect();
     s32 cast_resta();
     s32 cast_technique();

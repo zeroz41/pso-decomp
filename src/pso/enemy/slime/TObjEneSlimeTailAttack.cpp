@@ -165,7 +165,7 @@ static SlimeOneState slime_one_state_table[TObjEneSlimeOne::STATE_COUNT] = {
     { &TObjEneSlimeOne::enter_approach, &TObjEneSlimeOne::update_approach },
     { &TObjEneSlimeOne::enter_water_bomb, &TObjEneSlimeOne::update_water_bomb },
     { &TObjEneSlimeOne::enter_tail_attack, &TObjEneSlimeOne::update_tail_attack },
-    { &TObjEneSlimeOne::reset_display_state, &TObjEneSlimeOne::update_tick },
+    { &TObjEneSlimeOne::enter_miss, &TObjEneSlimeOne::update_miss },
     { &TObjEneSlimeOne::enter_damage, &TObjEneSlimeOne::update_damage },
     { &TObjEneSlimeOne::enter_death, &TObjEneSlimeOne::update_death },
     { &TObjEneSlimeOne::enter_launched, &TObjEneSlimeOne::update_launched },
@@ -1115,7 +1115,7 @@ void TObjEneSlimeOne::update_tail_attack() {
     }
 }
 
-void TObjEneSlimeOne::reset_display_state() {
+void TObjEneSlimeOne::enter_miss() {
     this->draw_scale.z = 1.0f;
     this->draw_scale.y = 1.0f;
     this->draw_scale.x = 1.0f;
@@ -1124,7 +1124,7 @@ void TObjEneSlimeOne::reset_display_state() {
     set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
-void TObjEneSlimeOne::update_tick() {
+void TObjEneSlimeOne::update_miss() {
     s32 timer;
 
     timer = effect_timer + 1;

@@ -1397,7 +1397,7 @@ force_active:
   - summon_claws__18TObjEneBalClawBodyFv
   - __dt__12TObjEneBeastFv
   - cancel_appearance__17TObjEneDarkGunnerFv
-  - update_state_machine__17TObjEneDarkGunnerFv
+  - update_miss__17TObjEneDarkGunnerFv
   - run_demo_task__17TObjEneDarkGunnerFv
   - render__17TObjEneDarkGunnerFv
   - update_dying__17TObjEneDarkGunnerFv
@@ -6478,7 +6478,7 @@ force_active:
   - handle_cursor_input__21TWindowSubCustomEquipFv
   - handle_cursor_input__28TWindowSubSymbolChatPartsSetFv
   - handle_damage_taken__11TBoss4Type3Fv
-  - handle_death_state__18TObjEneRe4SorcererFl
+  - update_death_state__18TObjEneRe4SorcererFl
   - handle_decide__21TWindowSubCustomEquipFv
   - handle_decide__22TWindowSubCustomSelectFv
   - handle_decide__26TWindowSubQuestBoardSelectFv
@@ -6515,7 +6515,7 @@ force_active:
   - handle_message__13TObjEneMe1GeeFl
   - destroy_state__16TObjEneBm5GibonUFl
   - handle_message__19TObjEneEpsilonGuardFl
-  - handle_message_transition__16TObjEneRe7BeruraFl
+  - update_init_state__16TObjEneRe7BeruraFl
   - handle_mode_selection__20TAdSystemFileCheckGCFv
   - handle_msg_type1__6TLobbyFl
   - handle_msg_type1_for_idle_slots__6TLobbyFv
@@ -6548,9 +6548,9 @@ force_active:
   - handle_state__12TAdDialingGCFv
   - handle_state__12TBoss1DragonFUl
   - init_state__16TObjEneBm5GibonUFl
-  - handle_state__17TObjEneDf2BringerFl
+  - update_init_state__17TObjEneDf2BringerFl
   - state_spawn__17TObjEneMe1CanadinFl
-  - handle_state__18TObjEneRe4SorcererFl
+  - update_init_state__18TObjEneRe4SorcererFl
   - handle_checksum_reply__6TLobbyFi
   - handle_incoming_trade_request__FP26G_ModifyTradeProposal_6xA6
   - handle_state_message__13TObjEneRe4BitFl
@@ -6820,7 +6820,7 @@ force_active:
   - __ct__23TItemWeaponMeteorCudgelFP7TObjectP9TItemData
   - init_state__11TBoss6Type1Fv
   - init_state__13TObjEneMe1GeeFv
-  - init_state__15TObjEneDelDepthFv
+  - enter_miss__15TObjEneDelDepthFv
   - enter_wait_search__15TObjEneSlimeOneFv
   - __ct__22TItemWeaponLavisCannonFP7TObjectP9TItemData
   - __ct__24TItemWeaponHugeBattleFanFP7TObjectP9TItemData
@@ -13746,7 +13746,7 @@ force_active:
   - reset_color__18TObjEnemyColorFadeFv
   - reset_counters__11TBoss6Type2Fv
   - enter_grow__15TObjEneSlimeOneFv
-  - reset_display_state__15TObjEneSlimeOneFv
+  - enter_miss__15TObjEneSlimeOneFv
   - reset_effect_entries__18TAdChrMoveEffectGCFv
   - reset_projection_tex_matrix__23TIndirectEffectDrawTaskFv
   - reset_effects__11TBoss6Type1Fv
@@ -15164,7 +15164,7 @@ force_active:
   - state_patrol__13TObjEneMorfosFl
   - state_return_home__13TObjEneMe1GeeFl
   - state_rotating_projectile_burst__13TObjEneMorfosFl
-  - state_wait__18TObjEneRe4SorcererFl
+  - update_wait_state__18TObjEneRe4SorcererFl
   - static_model_resource__19TObjStendGlassLobby
   - status_alphabet_metrics_table
   - status_disp_item_icon_coord_table
@@ -15465,7 +15465,7 @@ force_active:
   - get_immune_special_kind__18TObjEneEpsilonBodyFv
   - update_guard_anchor__18TObjEneEpsilonBodyFl
   - handle_wait_state__18TObjEneEpsilonBodyFl
-  - update_state_6__14TObjEneIllGillFv
+  - update_miss__14TObjEneIllGillFv
   - init_stub__15TObjSuisouLobbyFv
   - enter_state_10__20TAdSystemFileCheckGCFv
   - enter_state_3__20TAdSystemFileCheckGCFv
@@ -16024,9 +16024,9 @@ force_active:
   - update_input_number__18TShopGetItemWindowFv
   - update_intro_cutscene__12TBoss3VoloptFv
   - update_intro_phase__19TPlayerBattleCtrl4PFv
-  - update_invincibility__11TObjEneMojaFv
+  - update_miss__11TObjEneMojaFv
   - update_invincibility_action__8TItemMagFv
-  - update_invuln_timer__12TObjEneLappyFv
+  - update_miss__12TObjEneLappyFv
   - update_inward_orbit_point__19TMirrorPairParticleFv
   - update_item_colors__11ItemListRowFP9TItemData
   - update_item_select__21TShopDeleteItemWindowFv
@@ -16272,7 +16272,7 @@ force_active:
   - update_state__15TBoss3VoloptP01Fv
   - update_state__15TBoss3VoloptP02Fv
   - update_emerge__15TObjEneDelDepthFv
-  - update_state__16TObjEneDellBiterFl
+  - update_init_state__16TObjEneDellBiterFl
   - update_state__17TOTrapChainSawKeyFv
   - update_state__18TObjEneBalClawClawFv
   - update_state__18TObjSeabedSuiso_CHFv
@@ -16288,7 +16288,7 @@ force_active:
   - state_appear__16TObjEneMe3StelthFl
   - state_reveal__16TObjEneMe3StelthFl
   - update_state_flag__13TObjEneBm3FlyFv
-  - update_state_flag__15TObjEneDelDepthFv
+  - update_miss__15TObjEneDelDepthFv
   - is_keyboard_key_pressed__FUc
   - update_state_or_dispatch_tick__13TBoss5GryphonFv
   - state_cast_technique__16TObjEneMe3StelthFl
@@ -16345,7 +16345,7 @@ force_active:
   - update_technique_by_state__9TTecBartaFv
   - update_technique_state__11TObjEneMojaFv
   - update_text_color_transition__26TWindowStatusGaugeFeedbackFv
-  - update_tick__15TObjEneSlimeOneFv
+  - update_miss__15TObjEneSlimeOneFv
   - update_tilt__8TOKurageFv
   - update_timer__11TBoss6Type1Fv
   - update_timer__5TItemFv

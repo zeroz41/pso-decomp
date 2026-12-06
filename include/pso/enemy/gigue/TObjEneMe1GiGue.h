@@ -23,7 +23,7 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
         MODE_IDLE = 0,         // update_idle_state
         MODE_CIRCLE = 1,       // update_circling_state
         MODE_ATTACK = 2,       // update_attack
-        MODE_MISS = 3,         // TObjEnemyCustom::update_state_machine (never requested)
+        MODE_MISS = 3,         // TObjEnemyCustom::update_miss (never requested)
         MODE_HIT = 4,          // update_hit_reaction
         MODE_BREAK_APART = 5,  // break_apart
         MODE_APPEAR = 7,       // update_appear

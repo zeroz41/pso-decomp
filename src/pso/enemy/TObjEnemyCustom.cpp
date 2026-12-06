@@ -91,7 +91,7 @@ void TObjEnemyCustom::dispatch_state() {
         update();
         return;
     case MODE_MISS:
-        update_state_machine();
+        update_miss();
         return;
     case MODE_HIT:
         update_knockback_state();
@@ -187,7 +187,7 @@ void TObjEnemyCustom::update() {
 
 void TObjEnemyCustom::run_miss_reaction() {}
 
-void TObjEnemyCustom::update_state_machine() {
+void TObjEnemyCustom::update_miss() {
     s16 remaining;
     switch ((s32)state) {
     case STATE_ENTER:

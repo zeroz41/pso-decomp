@@ -319,7 +319,7 @@ void TObjEneMoja::run_task() {
             update_attack_jump();
             break;
         case MODE_MISS:
-            update_invincibility();
+            update_miss();
             break;
         case MODE_HIT:
             update_hit_reaction();
@@ -1231,7 +1231,7 @@ void TObjEneMoja::run_miss_reaction() {
     appearance = 0;
 }
 
-void TObjEneMoja::update_invincibility() {
+void TObjEneMoja::update_miss() {
     s16 t;
 
     advance_animation();

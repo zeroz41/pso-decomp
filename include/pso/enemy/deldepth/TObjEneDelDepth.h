@@ -152,8 +152,8 @@ struct TObjEneDelDepth : public TObjEnemy {
     void update_ground_check();
     void enter_death_fade();
     void update_damage();
-    void update_state_flag();
-    void init_state();
+    void update_miss();
+    void enter_miss();
     void update_attack_cast();
     void update_bomb_drop();
     void enter_bomb_drop();

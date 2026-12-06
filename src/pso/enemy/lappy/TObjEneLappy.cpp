@@ -516,7 +516,7 @@ void TObjEneLappy::run_hit_reaction() {
     }
 }
 
-void TObjEneLappy::update_invuln_timer() {
+void TObjEneLappy::update_miss() {
     advance_animation();
     if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
@@ -927,7 +927,7 @@ void TObjEneLappy::run_task() {
         update_attacking();
         break;
     case MODE_MISS:
-        update_invuln_timer();
+        update_miss();
         break;
     case MODE_HURT:
         update_hurt();
