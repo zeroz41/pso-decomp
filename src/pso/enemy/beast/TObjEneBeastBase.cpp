@@ -88,11 +88,11 @@ void TObjEneBeastBase::spawn_death_effect() {}
 void TObjEneBeastBase::update_attack_trail() {}
 
 void TObjEneBeastBase::beast_update_appear() {
-    mode = 1;
+    mode = BEAST_MODE_IDLE;
 }
 
 TObjEneBeastBase::TObjEneBeastBase(TObject *parent) : TObjEnemy(parent) {
-    mode = 0;
+    mode = BEAST_MODE_APPEAR;
     phase = 0;
     retreat_timer = 0;
     pad_376 = 0;
@@ -118,34 +118,34 @@ void TObjEneBeastBase::run_task() {
         return;
     }
     switch (mode) {
-    case 0:
+    case BEAST_MODE_APPEAR:
         beast_update_appear();
         break;
-    case 1:
+    case BEAST_MODE_IDLE:
         beast_idle_update();
         break;
-    case 2:
+    case BEAST_MODE_TURN_TOWARD_TARGET:
         update_turn_toward_target();
         break;
-    case 3:
+    case BEAST_MODE_APPROACH:
         beast_update_approach();
         break;
-    case 4:
+    case BEAST_MODE_GROUP_CHASE:
         beast_update_group_chase();
         break;
-    case 5:
+    case BEAST_MODE_ATTACK:
         beast_update_attack();
         break;
-    case 6:
+    case BEAST_MODE_EMPTY_UNUSED:
         vfunc_89();
         break;
-    case 7:
+    case BEAST_MODE_HURT:
         beast_update_hurt();
         break;
-    case 8:
+    case BEAST_MODE_DEAD:
         beast_update_dead();
         break;
-    case 9:
+    case BEAST_MODE_RETIRE_CORPSE:
         beast_retire_corpse();
         break;
     }
@@ -219,13 +219,13 @@ void TObjEneBeastBase::refresh_target() {
 
 void TObjEneBeastBase::run_idle_action() {
     switch (mode) {
-    case 1:
+    case BEAST_MODE_IDLE:
         if (appearing != 0) {
-            mode = 0;
+            mode = BEAST_MODE_APPEAR;
             phase = 0;
         }
         break;
-    case 0:
+    case BEAST_MODE_APPEAR:
         switch (phase) {
         case 2:
             if (appearing != 0) {
@@ -236,9 +236,9 @@ void TObjEneBeastBase::run_idle_action() {
         break;
     default:
         if (appearing != 0) {
-            mode = 0;
+            mode = BEAST_MODE_APPEAR;
         } else {
-            mode = 1;
+            mode = BEAST_MODE_IDLE;
         }
         phase = 0;
         request_stand_action();
@@ -358,29 +358,29 @@ end:
 
 void TObjEneBeastBase::run_move_action() {
     if (test_actor_flags(0x1000)) {
-        mode = 4;
+        mode = BEAST_MODE_GROUP_CHASE;
     }
     switch (mode) {
-    case 1:
+    case BEAST_MODE_IDLE:
         phase = 0;
         if (children == NULL) {
-            mode = 3;
+            mode = BEAST_MODE_APPROACH;
             requested_action = 7;
         } else {
-            mode = 2;
+            mode = BEAST_MODE_TURN_TOWARD_TARGET;
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
-    case 2:
-    case 3:
+    case BEAST_MODE_TURN_TOWARD_TARGET:
+    case BEAST_MODE_APPROACH:
         break;
-    case 4:
+    case BEAST_MODE_GROUP_CHASE:
         requested_action = 5;
         break;
     default:
-        mode = 3;
+        mode = BEAST_MODE_APPROACH;
         phase = 1;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
@@ -409,7 +409,7 @@ void TObjEneBeastBase::update_turn_toward_target() {
             subtract_vector(&d, &body_center);
             ang = turn_toward_direction(movementParameters->turn_speed, &d);
             if (d.x * d.x + d.z * d.z < BEAST_GROUP_APPROACH_DISTANCE_SQ || children == 0) {
-                mode = 3;
+                mode = BEAST_MODE_APPROACH;
                 phase = 1;
                 requested_action = 2;
             } else if (ang <= attack_params->get_attack_angle()) {
@@ -425,7 +425,7 @@ void TObjEneBeastBase::update_turn_toward_target() {
             subtract_vector(&d, &body_center);
             ang = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
             if (d.x * d.x + d.z * d.z < BEAST_GROUP_APPROACH_DISTANCE_SQ || children == 0) {
-                mode = 3;
+                mode = BEAST_MODE_APPROACH;
                 phase = 1;
                 requested_action = 2;
             } else if (attack_params->get_attack_angle() < ang) {
@@ -501,7 +501,7 @@ void TObjEneBeastBase::beast_update_group_chase() {
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         r = far_move_speed + bodies->radius;
         if (d < r * r) {
-            mode = 3;
+            mode = BEAST_MODE_APPROACH;
             phase = 0;
             clear_actor_flags(0x1000);
             retreat_timer = 0;
@@ -514,9 +514,9 @@ void TObjEneBeastBase::beast_update_group_chase() {
 s32 TObjEneBeastBase::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
         switch (mode) {
-        case 0:
+        case BEAST_MODE_APPEAR:
             appearing = 0;
-            mode = 1;
+            mode = BEAST_MODE_IDLE;
             phase = 0;
             requested_action = 0;
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
@@ -531,9 +531,9 @@ s32 TObjEneBeastBase::update_action_hold_status() {
 s32 TObjEneBeastBase::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
         switch (mode) {
-        case 0:
+        case BEAST_MODE_APPEAR:
             appearing = 0;
-            mode = 1;
+            mode = BEAST_MODE_IDLE;
             phase = 0;
             requested_action = 0;
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
@@ -547,25 +547,25 @@ s32 TObjEneBeastBase::update_movement_status() {
 
 void TObjEneBeastBase::run_attack_action() {
     switch (mode) {
-    case 0:
+    case BEAST_MODE_APPEAR:
         break;
-    case 1:
+    case BEAST_MODE_IDLE:
         phase = 0;
         if (children == NULL) {
-            mode = 3;
+            mode = BEAST_MODE_APPROACH;
             requested_action = 7;
         } else {
-            mode = 2;
+            mode = BEAST_MODE_TURN_TOWARD_TARGET;
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
-    case 2:
+    case BEAST_MODE_TURN_TOWARD_TARGET:
         break;
     default:
-        mode = 5;
-        phase = 1;
+        mode = BEAST_MODE_ATTACK;
+        phase = BEAST_ATTACK_PHASE_STRIKE;
         if (BEAST_ATTACK_CHOICE_THRESHOLD < random_ratio()) {
             requested_action = 3;
         } else {
@@ -593,9 +593,9 @@ void TObjEneBeastBase::beast_update_attack() {
     }
     advance_animation();
     switch (phase) {
-    case 0:
-        phase = 1;
-    case 1:
+    case BEAST_ATTACK_PHASE_START:
+        phase = BEAST_ATTACK_PHASE_STRIKE;
+    case BEAST_ATTACK_PHASE_STRIKE:
         if (is_passing_frame(BEAST_ATTACK_HIT_FRAME)) {
             if (target != NULL && target->select_melee_contact_body(this, BEAST_ATTACK_SCALE) != 0) {
                 target->receive_physical_attack(this, BEAST_ATTACK_SCALE);
@@ -605,12 +605,12 @@ void TObjEneBeastBase::beast_update_attack() {
         }
         update_attack_trail();
         if (action_flags != 4) {
-            phase = 2;
+            phase = BEAST_ATTACK_PHASE_REST;
             requested_action = 0;
             timer = 15;
         }
         break;
-    case 2:
+    case BEAST_ATTACK_PHASE_REST:
         timer--;
         if (timer < 0) {
             clear_actor_flags(0x200000);
@@ -632,8 +632,8 @@ void TObjEneBeastBase::run_miss_reaction() {
 void TObjEneBeastBase::vfunc_89() {}
 
 void TObjEneBeastBase::run_hit_reaction() {
-    if (mode != 7) {
-        mode = 7;
+    if (mode != BEAST_MODE_HURT) {
+        mode = BEAST_MODE_HURT;
         requested_action = 6;
     }
     clear_actor_flags(0x240000);
@@ -679,8 +679,8 @@ void TObjEneBeastBase::beast_update_hurt() {
 }
 
 void TObjEneBeastBase::run_death_reaction() {
-    if (mode != 8) {
-        mode = 8;
+    if (mode != BEAST_MODE_DEAD) {
+        mode = BEAST_MODE_DEAD;
         requested_action = 8;
         unlink_enemy_group_relations();
         clear_player_status_flag(0, COLLISION_BODY_ENABLED);

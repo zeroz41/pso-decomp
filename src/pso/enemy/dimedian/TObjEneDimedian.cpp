@@ -245,9 +245,9 @@ void TObjEneDimedian::render() {
         draw_chunk_object(model);
     } else {
         switch (mode) {
-        case 0:
-        case 1:
-        case 8: {
+        case BEAST_MODE_APPEAR:
+        case BEAST_MODE_IDLE:
+        case BEAST_MODE_DEAD: {
             s16 *strip = model->child->sibling->chunk_model->polygon_list;
             saved = strip[3];
             strip[3] = (u8)strip[3];
@@ -294,9 +294,9 @@ void TObjEneDimedian::render() {
         }
         end_effect_render();
         switch (mode) {
-        case 0:
-        case 1:
-        case 8:
+        case BEAST_MODE_APPEAR:
+        case BEAST_MODE_IDLE:
+        case BEAST_MODE_DEAD:
             model->child->sibling->chunk_model->polygon_list[3] = saved;
             break;
         }
@@ -304,10 +304,10 @@ void TObjEneDimedian::render() {
     pop_matrix();
     restore_scene_lighting();
     switch (mode) {
-    case 0:
-    case 1:
-    case 8:
-    case 9:
+    case BEAST_MODE_APPEAR:
+    case BEAST_MODE_IDLE:
+    case BEAST_MODE_DEAD:
+    case BEAST_MODE_RETIRE_CORPSE:
         break;
     default:
         pos.x = 1.5f;
