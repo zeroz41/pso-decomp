@@ -400,10 +400,10 @@ struct WsRecentState {
 extern WsRecentState ws_recent_state;
 
 // Entry counts of lookup_word_form_category's id lists (.sdata2, after the lists).
-extern const s32 category0_id_count;
-extern const s32 category2_id_count;
-extern const s32 category3_id_count;
-extern const s32 category4_id_count;
+extern const s32 question_form_id_count;
+extern const s32 conversation_form_id_count;
+extern const s32 list_all_form_id_count;
+extern const s32 answer_form_id_count;
 
 s32 get_word_select_type_state(word_select_form_column column, s32 word);
 // The confirm handler's lookups for the chosen word id: its next state and its message type.
@@ -487,7 +487,7 @@ extern const f32 mode_window_depth;
 void init_ws_data_tables();
 
 // lookup_word_form_category's id lists: an id found in a list gives that entry's category.
-struct ItemCategoryIds {
+struct WordFormIds {
     const s32 *ids;
     s32 count;
     word_select_form_category category;

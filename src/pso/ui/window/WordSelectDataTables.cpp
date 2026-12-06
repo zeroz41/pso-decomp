@@ -14,23 +14,23 @@ static const s32 word_select_type_state_table[WORD_SELECT_FORM_CATEGORY_COUNT][W
     { WORD_SELECT_MESSAGE_PHRASE, WORD_SELECT_STATE_ANSWER },
     { WORD_SELECT_MESSAGE_PHRASE, WORD_SELECT_STATE_FIXED_PHRASE },
 };
-static const s32 category0_ids[] = { WORD_SELECT_WORD_CREATE_A_QUESTION };
-static const s32 category2_ids[] = { WORD_SELECT_WORD_CREATE_A_CONVERSATION };
-static const s32 category3_ids[] = { WORD_SELECT_WORD_LIST_ALL };
+static const s32 question_form_ids[] = { WORD_SELECT_WORD_CREATE_A_QUESTION };
+static const s32 conversation_form_ids[] = { WORD_SELECT_WORD_CREATE_A_CONVERSATION };
+static const s32 list_all_form_ids[] = { WORD_SELECT_WORD_LIST_ALL };
 // "FIXED:ANSWERS", "Fixed:Reply/Confirmation" (twice), "Fixed:Recommended answer".
-static const s32 category4_ids[] = { 2, 15, 24, 47 };
+static const s32 answer_form_ids[] = { 2, 15, 24, 47 };
 
 word_select_form_category lookup_word_form_category(s32 word) {
-    static ItemCategoryIds categories[4] = {
-        { category0_ids, category0_id_count, WORD_SELECT_FORM_QUESTION },
-        { category2_ids, category2_id_count, WORD_SELECT_FORM_CONVERSATION },
-        { category3_ids, category3_id_count, WORD_SELECT_FORM_LIST_ALL },
-        { category4_ids, category4_id_count, WORD_SELECT_FORM_ANSWER },
+    static WordFormIds categories[4] = {
+        { question_form_ids, question_form_id_count, WORD_SELECT_FORM_QUESTION },
+        { conversation_form_ids, conversation_form_id_count, WORD_SELECT_FORM_CONVERSATION },
+        { list_all_form_ids, list_all_form_id_count, WORD_SELECT_FORM_LIST_ALL },
+        { answer_form_ids, answer_form_id_count, WORD_SELECT_FORM_ANSWER },
     };
     word_select_form_category r = WORD_SELECT_FORM_FIXED_PHRASE;
     s32 i;
     s32 j;
-    ItemCategoryIds *e;
+    WordFormIds *e;
     const s32 *list;
     for (i = 0; i < ARRAY_COUNT(categories); i++) {
         e = &categories[i];
@@ -107,7 +107,7 @@ void push_recent_id(s16 id) {
 // Defined after lookup_word_form_category: its local static table comes first in .data.
 WsRecentState ws_recent_state = { 0 };
 
-__declspec(section ".sdata2") extern const s32 category0_id_count = 1;
-__declspec(section ".sdata2") extern const s32 category2_id_count = 1;
-__declspec(section ".sdata2") extern const s32 category3_id_count = 1;
-__declspec(section ".sdata2") extern const s32 category4_id_count = 4;
+__declspec(section ".sdata2") extern const s32 question_form_id_count = 1;
+__declspec(section ".sdata2") extern const s32 conversation_form_id_count = 1;
+__declspec(section ".sdata2") extern const s32 list_all_form_id_count = 1;
+__declspec(section ".sdata2") extern const s32 answer_form_id_count = 4;
