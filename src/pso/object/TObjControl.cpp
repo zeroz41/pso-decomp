@@ -809,7 +809,7 @@ void TObjControl::run_task() {
             enemy->run_hit_reaction();
             return;
         }
-        if (enemy->test_flag_256() != 0) {
+        if (enemy->should_run_miss_reaction() != 0) {
             enemy->run_miss_reaction();
             return;
         }

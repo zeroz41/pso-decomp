@@ -3651,7 +3651,7 @@ int TObjChara::has_no_target() {
     return FALSE;
 }
 
-int TObjChara::test_flag_256() {
+int TObjChara::should_run_miss_reaction() {
     return this->test_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
 }
 

@@ -422,7 +422,7 @@ void TObjEneBeastBase::request_stand_action() {
     this->requested_action = 0;
 }
 
-int TObjEneBeastBase::test_flag_256() {
+int TObjEneBeastBase::should_run_miss_reaction() {
     return 0;
 }
 

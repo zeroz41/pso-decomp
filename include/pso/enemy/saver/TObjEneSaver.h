@@ -133,7 +133,7 @@ struct TObjEneSaver : public TObjEnemy {
     virtual s32 update_action_hold_status();
     virtual s32 update_movement_status();
     virtual s32 is_target_in_attack_range();
-    virtual int test_flag_256();
+    virtual int should_run_miss_reaction();
     virtual void run_miss_reaction();
     virtual void run_death_reaction();
     virtual Vec *get_center();

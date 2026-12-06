@@ -1121,7 +1121,7 @@ void TObjEneLappy::set_speed_params(s32 variant) {
     texlist = textures;
 }
 
-int TObjEneLappy::test_flag_256() {
+int TObjEneLappy::should_run_miss_reaction() {
     return 0;
 }
 

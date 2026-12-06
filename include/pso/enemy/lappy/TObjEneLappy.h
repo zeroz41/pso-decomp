@@ -68,7 +68,7 @@ struct TObjEneLappy : public TObjEnemy {
     virtual s32 update_action_hold_status();
     virtual s32 update_movement_status();
     virtual void refresh_target();
-    virtual int test_flag_256();
+    virtual int should_run_miss_reaction();
     virtual void run_idle_action();
     virtual void run_move_action();
     virtual void run_attack_action();

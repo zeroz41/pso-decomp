@@ -1222,7 +1222,7 @@ void TObjEneSaver::state_jump_attack() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
-int TObjEneSaver::test_flag_256() {
+int TObjEneSaver::should_run_miss_reaction() {
     Vec v;
     TObjPlayer *p;
     s32 i;
@@ -1299,7 +1299,7 @@ void TObjEneSaver::state_defence() {
         if (is_passing_frame(28.0f)) {
             actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
             state_flags &= ~0x20;
-            if (test_flag_256() != 0) {
+            if (should_run_miss_reaction() != 0) {
                 phase = DEFENCE_PHASE_START;
                 frame = 0.0f;
             } else {

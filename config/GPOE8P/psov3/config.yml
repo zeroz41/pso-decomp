@@ -15529,8 +15529,8 @@ force_active:
   - tenchu_update__11TBoss4Type2Fv
   - tentacle_model_nodes
   - test_body_collision__16TObjEneMe3StelthFlf
-  - test_flag_256__12TObjEneLappyFv
-  - test_flag_256__12TObjEneSaverFv
+  - should_run_miss_reaction__12TObjEneLappyFv
+  - should_run_miss_reaction__12TObjEneSaverFv
   - test_flags__13MagOwnerWatchFUl
   - test_immunity_flags__9TObjCharaFl
   - test_input_flag__18TWindowInputNumberFl

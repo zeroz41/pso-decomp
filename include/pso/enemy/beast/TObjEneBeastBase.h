@@ -63,7 +63,7 @@ public:
     virtual s32 update_action_hold_status();
     virtual s32 update_movement_status();
     virtual void run_attack_action();
-    virtual int test_flag_256();
+    virtual int should_run_miss_reaction();
     s16 retreat_timer;   // frames left of MODE_GROUP_CHASE's backing away (beast_update_group_chase)
     u16 pad_376;         // cleared by every beast ctor, read nowhere
     s32 in_group;        // has_group() when it starts idling; it then takes its group root's target

@@ -173,7 +173,7 @@ public:
     virtual void refresh_target();
     virtual int has_no_target();
     virtual s32 is_target_in_attack_range();
-    virtual int test_flag_256();
+    virtual int should_run_miss_reaction();
     virtual int was_hit();
     virtual int is_actor_dead(); // ACTOR_FLAG_DEAD, set just before run_death_reaction
     virtual int test_flag_1000();
