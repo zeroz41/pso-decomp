@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/player/PlayerTrapCounts.h"
 #include "ArrayCount.h"
+#include "pso/player/PlayerClassFlags.h"
 
 PlayerTrapCounts::PlayerTrapCounts() {
     clear();
@@ -36,62 +37,62 @@ s8 calc_trap_capacity(s32 level, s8 char_class, s32 kind) {
     level_number = level + 1;
     capacity = 0;
     switch (char_class) {
-    case 3:
+    case CHAR_CLASS_RAMAR:
         break;
-    case 2:
+    case CHAR_CLASS_HUCAST:
         switch (kind) {
-        case 2:
+        case TRAP_KIND_SLOW:
             break;
-        case 0:
+        case TRAP_KIND_FIRE:
             capacity = (level_number / 11) + 2;
             break;
-        case 1:
-        case 3:
+        case TRAP_KIND_FREEZE:
+        case TRAP_KIND_CONFUSE:
             capacity = (level_number / 7) + 2;
             break;
         }
         break;
-    case 4:
+    case CHAR_CLASS_RACAST:
         switch (kind) {
-        case 2:
+        case TRAP_KIND_SLOW:
             break;
-        case 0:
+        case TRAP_KIND_FIRE:
             capacity = (level_number / 7) + 2;
             break;
-        case 1:
+        case TRAP_KIND_FREEZE:
             capacity = (level_number / 9) + 2;
             break;
-        case 3:
+        case TRAP_KIND_CONFUSE:
             capacity = (level_number / 11) + 2;
             break;
         }
         break;
-    case 5:
+    case CHAR_CLASS_RACASEAL:
         switch (kind) {
-        case 2:
+        case TRAP_KIND_SLOW:
             break;
-        case 0:
+        case TRAP_KIND_FIRE:
             capacity = (level_number / 7) + 2;
             break;
-        case 1:
+        case TRAP_KIND_FREEZE:
             capacity = (level_number / 11) + 2;
             break;
-        case 3:
+        case TRAP_KIND_CONFUSE:
             capacity = (level_number / 9) + 2;
             break;
         }
         break;
-    case 9:
+    case CHAR_CLASS_HUCASEAL:
         switch (kind) {
-        case 2:
+        case TRAP_KIND_SLOW:
             break;
-        case 0:
+        case TRAP_KIND_FIRE:
             capacity = (level_number / 9) + 2;
             break;
-        case 1:
+        case TRAP_KIND_FREEZE:
             capacity = (level_number / 10) + 2;
             break;
-        case 3:
+        case TRAP_KIND_CONFUSE:
             capacity = (level_number / 10) + 2;
             break;
         }

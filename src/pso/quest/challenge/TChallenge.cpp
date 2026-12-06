@@ -75,13 +75,13 @@ s32 run_challenge_frame() {
     return 1;
 }
 
-ChallengeStageStart *get_challenge_stage_start(s32 class_type, s32 stage) {
+ChallengeStageStart *get_challenge_stage_start(player_class_type class_type, s32 stage) {
     switch (class_type) {
-    case 0:
+    case CLASS_TYPE_HUNTER:
         return &hunter_stage_start_parameters[stage];
-    case 1:
+    case CLASS_TYPE_RANGER:
         return &ranger_stage_start_parameters[stage];
-    case 2:
+    case CLASS_TYPE_FORCE:
         return &force_stage_start_parameters[stage];
     default:
         return &hunter_stage_start_parameters[stage];

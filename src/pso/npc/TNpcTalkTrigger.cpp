@@ -116,7 +116,8 @@ TNpcPlayerSpawner::TNpcPlayerSpawner(const Vec *position, s32 heading, s32 slot,
 }
 
 TNpcPlayerSpawner::~TNpcPlayerSpawner() {
-    TObjPlayer *player = create_player_object(slot, 6, TNpcPlayer::build_npc_player_record(record));
+    TObjPlayer *player =
+        create_player_object(slot, PLAYER_CONTROL_ROLE_SCRIPT, TNpcPlayer::build_npc_player_record(record));
     if (player != NULL) {
         player->control_state = 6;
         if (mode == 1) {

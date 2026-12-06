@@ -544,7 +544,7 @@ TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     ((TItemData *)item)->deserialize_mag(&stats);
     stats.photon_blast_flags &= ~0x40;
     set_item_index(stats.get_level());
-    set_attach_slot(1);
+    set_attach_slot(EQUIP_SLOT_MAG);
     state = 0;
     for (i = 0; i < 2; i++) {
         children[i] = NULL;

@@ -75,8 +75,8 @@ s16 LockOnTargetRecord::get_part() {
 }
 
 void PlayerAttackController::reset() {
-    queued_kind = 0;
-    attack_kind = 0;
+    queued_kind = PLAYER_ATTACK_KIND_NORMAL;
+    attack_kind = PLAYER_ATTACK_KIND_NORMAL;
     attack_speed = 1.0f;
     hit_count = 0;
     pending_stage = 0;
@@ -193,7 +193,7 @@ void PlayerAttackController::queue_physical_attack_input(TObjPlayer *player, s32
 }
 
 s32 is_valid_attack_kind(s16 kind) {
-    if ((kind < 0) || (kind >= 3)) {
+    if ((kind < 0) || (kind >= PLAYER_ATTACK_KIND_COUNT)) {
         return 0;
     }
     return 1;
@@ -203,7 +203,7 @@ s16 PlayerAttackController::get_validated_attack_kind() {
     s16 kind;
     kind = attack_kind;
     if (!is_valid_attack_kind(kind)) {
-        kind = 0;
+        kind = PLAYER_ATTACK_KIND_NORMAL;
     }
     return kind;
 }
@@ -212,7 +212,7 @@ s16 PlayerAttackController::get_validated_queued_kind() {
     s16 kind;
     kind = queued_kind;
     if (!is_valid_attack_kind(kind)) {
-        kind = 0;
+        kind = PLAYER_ATTACK_KIND_NORMAL;
     }
     return kind;
 }

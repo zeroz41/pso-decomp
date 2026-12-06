@@ -833,14 +833,14 @@ s16 calc_base_hp_bonus(u16 client) {
     TObjPlayer *player = get_player_by_client_id(client);
     s32 bonus = 0;
     if (player != NULL) {
-        s32 slot = 9;
+        s32 slot = EQUIP_SLOT_UNIT_1;
         do {
             TItemEquipBase *equipped = (TItemEquipBase *)player->get_equipped_item(slot);
             if (equipped != NULL) {
                 bonus += equipped->get_stat_bonus_ptr()->hp;
             }
             slot++;
-        } while (slot != 13);
+        } while (slot != EQUIP_SLOT_COUNT);
         return player->get_hp_bonus() - bonus;
     }
     return 0;
@@ -851,14 +851,14 @@ s16 calc_base_tp_bonus(u16 client) {
     TObjPlayer *player = get_player_by_client_id(client);
     s32 bonus = 0;
     if (player != NULL) {
-        s32 slot = 9;
+        s32 slot = EQUIP_SLOT_UNIT_1;
         do {
             TItemEquipBase *equipped = (TItemEquipBase *)player->get_equipped_item(slot);
             if (equipped != NULL) {
                 bonus += equipped->get_stat_bonus_ptr()->tp;
             }
             slot++;
-        } while (slot != 13);
+        } while (slot != EQUIP_SLOT_COUNT);
         return player->get_tp_bonus() - bonus;
     }
     return 0;
@@ -1016,14 +1016,14 @@ void TItem::set_owner_technique_level(s16 technique, s16 level) {
             s16 hp = ((TObjChara *)owner)->get_actor_hp();
             s16 tp = owner->get_actor_tp();
             s32 slot;
-            for (slot = 9; slot != 13; slot++) {
+            for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
                 TItem *equipped = owner->get_equipped_item(slot);
                 if (equipped != NULL) {
                     equipped->remove_equip_stats(1);
                 }
             }
             owner->technique_state.set_learned_level(technique, (u8)level);
-            for (slot = 9; slot != 13; slot++) {
+            for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
                 TItem *equipped = owner->get_equipped_item(slot);
                 if (equipped != NULL) {
                     equipped->add_equip_stats(1);

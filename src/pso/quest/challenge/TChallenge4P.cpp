@@ -339,18 +339,18 @@ void rebuild_players_for_stage(s32 stage) {
             hdr.copy_from(&p->guild_card_tag);
             map = (p)->get_controller_port();
             delete p;
-            switch (info.v1_flags & 0xE0) {
-            case 0x20:
-                tbl = get_challenge_stage_start(0, stage);
+            switch (info.v1_flags & CLASS_FLAG_TYPE_MASK) {
+            case CLASS_FLAG_HUNTER:
+                tbl = get_challenge_stage_start(CLASS_TYPE_HUNTER, stage);
                 break;
-            case 0x40:
-                tbl = get_challenge_stage_start(1, stage);
+            case CLASS_FLAG_RANGER:
+                tbl = get_challenge_stage_start(CLASS_TYPE_RANGER, stage);
                 break;
-            case 0x80:
-                tbl = get_challenge_stage_start(2, stage);
+            case CLASS_FLAG_FORCE:
+                tbl = get_challenge_stage_start(CLASS_TYPE_FORCE, stage);
                 break;
             default:
-                tbl = get_challenge_stage_start(0, stage);
+                tbl = get_challenge_stage_start(CLASS_TYPE_HUNTER, stage);
                 break;
             }
             {

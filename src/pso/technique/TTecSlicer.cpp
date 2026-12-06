@@ -98,7 +98,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     currentWeapon = (TItemWeapon *)find_item_by_id(weaponHandle);
     init_launch_angles(currentPlayer, launch->facing);
     set_launch_midpoint(currentPlayer, &launch->first_joint, &launch->second_joint);
-    range = get_weapon_range_record(currentWeapon, 0)->reach;
+    range = get_weapon_range_record(currentWeapon, PLAYER_ATTACK_KIND_NORMAL)->reach;
     speed = 6.0f;
     VecCopy(&origin, &this->position);
     VecCopy(&destination, &this->position);
@@ -265,7 +265,8 @@ void TTecSlicer::deliver_target_hit() {
         if (dist < reach * reach) {
             target = resolve_hittable_target(targetId, targetPart);
             if (target != NULL) {
-                currentWeapon->deliver_hit(currentPlayer, target, attackKind, damageMultiplier, targetPart);
+                currentWeapon->deliver_hit(currentPlayer, target, (player_attack_kind)attackKind, damageMultiplier,
+                                           targetPart);
             }
         }
     }

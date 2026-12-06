@@ -25,6 +25,8 @@
 #include "pso/network/TPlyOnCreated.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/technique/TechniqueId.h"
 
 void TObjPlayer::set_flag_80000() {
     set_state_flags(0x80000);
@@ -221,7 +223,7 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
     }
     p = items;
     n = 0;
-    for (i2 = 0; i2 != 13; i2++) {
+    for (i2 = 0; i2 != EQUIP_SLOT_COUNT; i2++) {
         item = get_equipped_item(i2);
         if (item != NULL) {
             item->remove_equip_stats(1);
@@ -255,7 +257,7 @@ void TObjPlayer::export_state_to_record(TPlyCharData *record) {
         overflow = record->technique_level_overflow(k);
         split_capped_value(technique_state.get_learned_level(k), record->technique_level(k), overflow);
     }
-    for (m = 0; m != 13; m++) {
+    for (m = 0; m != EQUIP_SLOT_COUNT; m++) {
         item = get_equipped_item(m);
         if (item != NULL) {
             item->add_equip_stats(1);
@@ -286,7 +288,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     character->m_inventory.m_num_items = query_state_if_present(character->m_inventory.get_items());
     hp = get_actor_hp();
     tp = get_actor_tp();
-    for (i = 0; i != 13; i++) {
+    for (i = 0; i != EQUIP_SLOT_COUNT; i++) {
         item = get_equipped_item(i);
         if (item != NULL) {
             item->remove_equip_stats(1);
@@ -307,7 +309,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
         overflow = character->technique_level_overflow(j);
         split_capped_value(technique_state.get_learned_level(j), character->technique_level(j), overflow);
     }
-    for (k = 0; k != 13; k++) {
+    for (k = 0; k != EQUIP_SLOT_COUNT; k++) {
         item = get_equipped_item(k);
         if (item != NULL) {
             item->add_equip_stats(1);

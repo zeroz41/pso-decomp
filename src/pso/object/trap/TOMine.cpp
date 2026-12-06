@@ -650,8 +650,8 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         is_current_area_item_enabled() == 1 && !is_boss_area()) {
         switch (kind) {
         default:
-            kind = 0;
-        case 0:
+            kind = TRAP_KIND_FIRE;
+        case TRAP_KIND_FIRE:
             attack.kind = ATTACK_KIND_FIRE;
             if (lobby_rule_settings.get_rules_active() == 1) {
                 attack.power = mine_trap_attack_power;
@@ -664,15 +664,15 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
                 attack.power = 0.0f;
             }
             break;
-        case 1:
+        case TRAP_KIND_FREEZE:
             attack.kind = ATTACK_KIND_ICE;
             attack.power = 0.0f;
             break;
-        case 2:
+        case TRAP_KIND_SLOW:
             attack.kind = ATTACK_KIND_SLOW;
             attack.power = 0.0f;
             break;
-        case 3:
+        case TRAP_KIND_CONFUSE:
             attack.kind = ATTACK_KIND_CONFUSE;
             attack.power = 0.0f;
             break;
@@ -747,7 +747,7 @@ TOMineTrap *TOMineTrap::create_placed_trap(TObjBase *owner, s16 kind, s16 slot) 
     TObjPlayer *player;
     if (enable_v2_features != 1 || owner == NULL || (id = owner->get_entity_id()) == NO_ENTITY_ID ||
         id >= FIRST_ENEMY_ID || (player = get_player_by_client_id(id)) == NULL ||
-        player->get_floor() != get_current_floor() || kind < 0 || kind >= 4 || slot < 0 || slot > 20) {
+        player->get_floor() != get_current_floor() || kind < 0 || kind >= TRAP_KIND_COUNT || slot < 0 || slot > 20) {
         return NULL;
     }
     if (is_boss_area() == 1 || !is_current_area_item_enabled()) {

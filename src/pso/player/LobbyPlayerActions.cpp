@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/system/data/FlagWord.h"
 #include "pso/player/LobbyPlayerActionProvider.h"
+#include "pso/player/PlayerClassFlags.h"
 
 void LobbyPlayerActionProvider::clear_loaded_motions() {
     lobby_loaded_motion_sets.reset();
@@ -225,17 +226,17 @@ u8 *LobbyPlayerActionProvider::get_motion_buffer() {
 }
 
 int LobbyPlayerActionProvider::is_female() {
-    return get_gender() == 1;
+    return get_gender() == GENDER_FEMALE;
 }
 
 int LobbyPlayerActionProvider::is_female(s32 body_type) {
-    return get_gender(body_type) == 1;
+    return get_gender(body_type) == GENDER_FEMALE;
 }
 
 int LobbyPlayerActionProvider::is_male() {
-    return get_gender() == 0;
+    return get_gender() == GENDER_MALE;
 }
 
 int LobbyPlayerActionProvider::is_male(s32 body_type) {
-    return get_gender(body_type) == 0;
+    return get_gender(body_type) == GENDER_MALE;
 }

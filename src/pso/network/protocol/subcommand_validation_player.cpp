@@ -232,7 +232,7 @@ s32 validate_6x83_place_trap(G_PlaceTrap_6x83 *packet) {
         return 0;
     }
     trap_type = packet->trap_type;
-    if ((trap_type < 0) || (trap_type >= 4)) {
+    if ((trap_type < 0) || (trap_type >= TRAP_KIND_COUNT)) {
         return 0;
     }
     return ((u32)packet->trap_index >> 31U) ^ 1;

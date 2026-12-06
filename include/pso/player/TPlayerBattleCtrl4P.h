@@ -1,6 +1,7 @@
 #ifndef PSO_PLAYER_TPLAYERBATTLECTRL4P_H
 #define PSO_PLAYER_TPLAYERBATTLECTRL4P_H
 #include "pso/system/task/TObject.h"
+#include "pso/player/BattleTimedEventState.h"
 #include "pso/player/BattleRanking.h"
 
 class TObjPlayer;
@@ -15,6 +16,67 @@ s32 are_split_screen_battle_players_tied(void);
 BattleRanking *get_split_screen_battle_rankings(void);
 
 class TPlayerBattleCtrl4P : public TObject {
+public:
+    // phase, run by run_task's handler table, and each phase's steps (phase_state,
+    // run by the handler table of update_<phase>_phase), named after the handlers.
+    enum phase_id {
+        PHASE_INITIALIZE = 0,
+        PHASE_INTRO = 1,
+        PHASE_BATTLE = 2,
+        PHASE_RESULTS = 3,
+        PHASE_RETURN = 4,
+        PHASE_RELOAD = 5,
+        PHASE_COUNT = 6,
+    };
+
+    enum intro_step_id {
+        OPEN_INTRO_WINDOW = 0,
+        SHOW_INTRO_TEXT = 1,
+        WAIT_FOR_INTRO_TEXT = 2,
+        SHOW_TEAM_MATCHUP = 3,
+        WAIT_FOR_TEAM_MATCHUP = 4,
+        BEGIN_READY_WAIT = 5,
+        UPDATE_READY_WAIT = 6,
+        WAIT_FOR_START_COUNTDOWN = 7,
+        CLOSE_INTRO_AND_START_BATTLE = 8,
+        INTRO_STEP_COUNT = 9,
+    };
+
+    enum battle_step_id {
+        START_BATTLE = 0,
+        UPDATE_BATTLE_TIME_AND_RANKINGS = 1,
+        BATTLE_STEP_COUNT = 2,
+    };
+
+    enum results_step_id {
+        BEGIN_BATTLE_RESULTS = 0,
+        WAIT_AFTER_BATTLE_END = 1,
+        WAIT_BEFORE_RECORDING_RESULTS = 2,
+        OPEN_RESULT_WINDOWS = 3,
+        WAIT_FOR_RESULT_WINDOW_CLOSE = 4,
+        UPDATE_REMATCH_MENU = 5,
+        CLOSE_REMATCH_MENU = 6,
+        WAIT_FOR_REMATCH_MENU_BUTTON = 7,
+        RECORD_BATTLE_RESULTS_AFTER_DELAY = 8,
+        CLOSE_BATTLE_RESULTS = 9,
+        RESULTS_STEP_COUNT = 10,
+    };
+
+    enum return_step_id {
+        RETURN_TO_HUNTERS_GUILD = 0,
+        IDLE_RETURN_STEP1 = 1,
+        IDLE_RETURN_STEP2 = 2,
+        RETURN_STEP_COUNT = 3,
+    };
+
+    enum reload_step_id {
+        BEGIN_BATTLE_RELOAD = 0,
+        BEGIN_BATTLE_RELOAD_FADE = 1,
+        FINISH_BATTLE_RELOAD = 2,
+        IDLE_RELOAD_DONE = 3,
+        RELOAD_STEP_COUNT = 4,
+    };
+
 private:
     TPlayerBattleCtrl4P(TObject *parent);
     virtual ~TPlayerBattleCtrl4P();
@@ -82,7 +144,7 @@ public:
     s64 battle_start_ticks;
     s32 remaining_seconds;
     s32 result_confirm_timer;
-    s32 timed_event_state;
+    battle_timed_event_state timed_event_state;
     s32 player_active[4];
     s32 player_teams[4];
     s32 battle_ctrl_default; // quest opcodes enable_win_pfx / disable_win_pfx

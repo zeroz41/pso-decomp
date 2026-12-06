@@ -171,7 +171,7 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
     TObjChara *target;
     TObjPlayer *player;
     TItem *item;
-    s32 kind;
+    player_attack_kind kind;
     f32 dealt;
     target = (TObjChara *)hit->target;
     player = get_player_by_client_id(this->client_id);
@@ -182,14 +182,14 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
         kind = this->attack_kind;
         dealt = 0.0f;
         switch (kind) {
-        case 0:
+        case PLAYER_ATTACK_KIND_NORMAL:
             dealt = target->receive_physical_attack(player, this->damage_scale);
             break;
-        case 1:
+        case PLAYER_ATTACK_KIND_HEAVY:
             dealt = target->receive_physical_attack(player, this->damage_scale);
             target->apply_knockback_from_attacker(player, 0.1f * dealt);
             break;
-        case 2:
+        case PLAYER_ATTACK_KIND_SPECIAL:
             target->receive_weapon_special_attack(player, target_body);
             break;
         }
@@ -219,7 +219,7 @@ void reset_attack_params(AttackColParams *params) {
     params->item_id = -1;
     params->accuracy = 0.0f;
     params->damage_scale = 1.0f;
-    params->attack_kind = 0;
+    params->attack_kind = PLAYER_ATTACK_KIND_NORMAL;
 }
 
 WeaponEffectDescriptor *reset_weapon_effect_descriptor(WeaponEffectDescriptor *params) {

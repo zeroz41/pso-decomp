@@ -167,8 +167,8 @@ void TWindowMenuIconLine::build_weapon_shortcut_list() {
                 add_list_entry(item, ids[i]);
             }
         }
-        // The equipped weapon (equip slot 6) is listed after the inventory.
-        weapon = TObjPlayer::get_slot_value(player->equipped_items.items, 6);
+        // The equipped weapon is listed after the inventory.
+        weapon = TObjPlayer::get_slot_value(player->equipped_items.items, EQUIP_SLOT_WEAPON);
         if (weapon != NULL) {
             weapon_id = weapon->get_item_id();
             add_list_entry(weapon, weapon_id);

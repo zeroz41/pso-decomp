@@ -228,7 +228,8 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
             return;
         }
         if (controller_id == local_client_id) {
-            p = create_player_object(cmd->npc_client_id, 5, load_npc_player_template(cmd->npc_type));
+            p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_LOCAL_NPC,
+                                     load_npc_player_template(cmd->npc_type));
             if (p == NULL) {
                 return;
             }
@@ -237,7 +238,8 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
             p->set_npc_control_state(cmd->npc_type);
             new TNpcPlayer((u16)local_client_id, cmd->npc_client_id, cmd->npc_type, tl_00);
         } else {
-            p = create_player_object(cmd->npc_client_id, 4, load_npc_player_template(cmd->npc_type));
+            p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_REMOTE,
+                                     load_npc_player_template(cmd->npc_type));
             if (p != NULL) {
                 p->reset_motion_fields();
             }
@@ -262,7 +264,8 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
             return;
         }
         if (controller_id == local_client_id) {
-            p = create_player_object(cmd->npc_client_id, 5, load_npc_player_template(cmd->npc_type));
+            p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_LOCAL_NPC,
+                                     load_npc_player_template(cmd->npc_type));
             if (p == NULL) {
                 return;
             }
@@ -272,7 +275,8 @@ void handle_6x69_npc_control(game_subcommand *subcommand) {
             p->set_npc_control_state(cmd->npc_type);
             new TNpcPlayer((u16)local_client_id, cmd->npc_client_id, cmd->npc_type, 1, tl_00);
         } else {
-            p = create_player_object(cmd->npc_client_id, 4, load_npc_player_template(cmd->npc_type));
+            p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_REMOTE,
+                                     load_npc_player_template(cmd->npc_type));
             if (p != NULL) {
                 p->reset_motion_fields();
                 TObjPlayer::send_enable_pk_mode(p);

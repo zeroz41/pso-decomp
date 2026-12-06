@@ -15,6 +15,14 @@ struct PhotonBlastRequest;
 // `animated`, else delivered after `delay` frames (update_and_destroy).
 class TPhotonBlastSequence : public TObject {
 public:
+    // step_photon_blast_sequence's states: create the next summon (hidden) once the
+    // previous one is gone, start it, then deliver the results.
+    enum state_id {
+        STATE_NEXT_SUMMON = 0,
+        STATE_START_SUMMON = 1,
+        STATE_DELIVER_RESULTS = 2,
+    };
+
     TPhotonBlastSequence(s32 owner_client_id, PhotonBlastRequest *requests, s32 *counts, s32 animated, s32 delay);
     virtual ~TPhotonBlastSequence();
     f32 calc_photon_blast_power(s32 kind, f32 value);
@@ -26,7 +34,7 @@ public:
 
     TObject *summon;
     s32 summon_index;
-    s32 state;
+    state_id state;
     s32 summon_count;
     Vec position;
     TObjPlayer *owner;

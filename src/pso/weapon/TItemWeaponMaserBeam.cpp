@@ -23,19 +23,19 @@ TItemWeaponMaserBeam::~TItemWeaponMaserBeam() {}
 
 void TItemWeaponMaserBeam::emit_marker_effects() {
     CapturedTarget *item;
-    s32 kind;
+    s32 level;
     CapturedTargetList *ext;
     s32 i;
     Vec buf;
     switch (owner->is_status_subsystem_ready()) {
-    case 1:
-        kind = 8;
+    case PLAYER_ATTACK_KIND_HEAVY:
+        level = 8;
         break;
-    case 0:
-        kind = 3;
+    case PLAYER_ATTACK_KIND_NORMAL:
+        level = 3;
         break;
     default:
-        kind = 8;
+        level = 8;
         break;
     }
     if (get_joint_position(1, &buf) != 0) {
@@ -48,7 +48,7 @@ void TItemWeaponMaserBeam::emit_marker_effects() {
                     targets.count = 1;
                     targets.records[0].id = item->uid;
                     targets.records[0].flag = item->collider_index;
-                    TTecGiZonde::create(owner, &buf, &targets, kind);
+                    TTecGiZonde::create(owner, &buf, &targets, level);
                 }
             }
         }

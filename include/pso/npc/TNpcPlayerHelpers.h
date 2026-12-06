@@ -124,7 +124,7 @@ void G_CastTechnique_6x47::send() {
 
 void G_Attack_6x43::init() {
     angle_y = 0;
-    action_type = 0;
+    action_type = PLAYER_ATTACK_KIND_NORMAL;
     header.subcommand = SUBCMD_6x43_ATTACK;
     header.size = 2;
 }
@@ -142,7 +142,7 @@ void G_Attack_6x43::send() {
 
 void G_Attack_6x44::init() {
     angle_y = 0;
-    action_type = 0;
+    action_type = PLAYER_ATTACK_KIND_NORMAL;
     header.subcommand = SUBCMD_6x44_ATTACK;
     header.size = 2;
 }
@@ -160,7 +160,7 @@ void G_Attack_6x44::send() {
 
 void G_Attack_6x45::init() {
     angle_y = 0;
-    action_type = 0;
+    action_type = PLAYER_ATTACK_KIND_NORMAL;
     header.subcommand = SUBCMD_6x45_ATTACK;
     header.size = 2;
 }

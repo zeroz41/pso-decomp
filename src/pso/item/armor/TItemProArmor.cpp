@@ -55,7 +55,7 @@ TItem *TItemProArmor::create(u8 *item) {
 
 TItemProArmor::TItemProArmor(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     m_name = item_pro_armor_class_name;
-    set_attach_slot(2);
+    set_attach_slot(EQUIP_SLOT_ARMOR);
     armor_flags = 0;
     slot_count = item[5];
     TItemData *record = reinterpret_cast<TItemData *>(item);

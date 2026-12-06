@@ -90,7 +90,7 @@ void TItemWeapon::drain_owner_hp_fraction(f32 fraction) {
 }
 
 s32 TItemWeapon::is_mode_two_and_ready() {
-    if ((owner->is_status_subsystem_ready() == 2) && (is_identified() == 1)) {
+    if ((owner->is_status_subsystem_ready() == PLAYER_ATTACK_KIND_SPECIAL) && (is_identified() == 1)) {
         return 1;
     }
     return 0;
@@ -103,18 +103,19 @@ void TItemWeapon::spawn_light_task() {
 }
 
 void TItemWeapon::restore_action_type() {
-    if (test_weapon_flags(0x04000000) != 0U) {
-        owner->attack_state.set_attack_kind(2);
-        clear_weapon_flags(0x04000000);
+    if (test_weapon_flags(WEAPON_FLAG_ATTACK_KIND_REMAPPED) != 0U) {
+        owner->attack_state.set_attack_kind(PLAYER_ATTACK_KIND_SPECIAL);
+        clear_weapon_flags(WEAPON_FLAG_ATTACK_KIND_REMAPPED);
     }
 }
 
 void TItemWeapon::remap_extra_attack_type() {
-    if ((this->test_weapon_flags(0x20) != 0U) && (owner->attack_state.get_validated_attack_kind() == 2)) {
-        if (this->test_weapon_flags(0x100000) != 0U) {
-            owner->attack_state.set_attack_kind(0);
+    if ((this->test_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY) != 0U) &&
+        (owner->attack_state.get_validated_attack_kind() == PLAYER_ATTACK_KIND_SPECIAL)) {
+        if (this->test_weapon_flags(WEAPON_FLAG_SPECIAL_AS_NORMAL) != 0U) {
+            owner->attack_state.set_attack_kind(PLAYER_ATTACK_KIND_NORMAL);
         } else {
-            owner->attack_state.set_attack_kind(1);
+            owner->attack_state.set_attack_kind(PLAYER_ATTACK_KIND_HEAVY);
         }
         set_weapon_flags(WEAPON_FLAG_ATTACK_KIND_REMAPPED);
     }
@@ -302,7 +303,7 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
                 }
             }
         }
-        if (atk.attack_kind == 2 && !this->is_identified()) {
+        if (atk.attack_kind == PLAYER_ATTACK_KIND_SPECIAL && !this->is_identified()) {
             atk.accuracy *= 0.1f;
         }
         TItemAttackCol::create(tl_05, &atk);
@@ -316,7 +317,7 @@ void TItemWeapon::fill_status_info(AttackColParams *params) {
     params->room = owner->get_room();
     params->item_id = ((TItem *)this)->get_item_id();
     params->accuracy = owner->attack_state.get_attack_accuracy_scale();
-    params->attack_kind = (s32)owner->is_status_subsystem_ready();
+    params->attack_kind = (player_attack_kind)owner->is_status_subsystem_ready();
     params->damage_scale = owner->query_extended_state();
     restore_action_type();
 }
@@ -352,7 +353,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
         Vec v;
         WeaponRangeRecord *range;
         push_matrix_from(identity_matrix);
-        range = get_weapon_range_record(this, 2);
+        range = get_weapon_range_record(this, PLAYER_ATTACK_KIND_SPECIAL);
         v.x = v.y = 0.0f;
         v.z = range->reach;
         rotate_matrix_y(0, owner->rotation.y);
@@ -378,7 +379,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
                 CapturedTarget *e2 = ext->get_captured_target_entry(i);
                 DelayedWeaponHit sp;
                 sp.reserved = 0;
-                sp.kind = 1;
+                sp.kind = PLAYER_ATTACK_KIND_HEAVY;
                 sp.source = owner->get_entity_id();
                 sp.target = t->get_entity_id();
                 sp.weapon = ((TItem *)this)->get_item_id();
@@ -457,7 +458,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
                     if (apply != 0) {
                         remap_extra_attack_type();
                         hit.reserved = 0;
-                        hit.kind = (s32)owner->is_status_subsystem_ready();
+                        hit.kind = (player_attack_kind)owner->is_status_subsystem_ready();
                         hit.source = owner->get_entity_id();
                         hit.target = aim_target->get_entity_id();
                         hit.weapon = this->get_item_id();
@@ -493,7 +494,7 @@ void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
     s32 i;
     CapturedTarget *entry;
     s32 body;
-    s32 attack_kind;
+    player_attack_kind attack_kind;
     if (is_active_in_game()) {
         remap_extra_attack_type();
         state = owner->get_extended_state();
@@ -504,7 +505,7 @@ void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
                 body = entry->get_captured_target_collider_index();
                 target = resolve_hittable_target(uid, body);
                 if (target != NULL && horizontal_distance_squared(&owner->position, &target->position) < range) {
-                    attack_kind = owner->is_status_subsystem_ready();
+                    attack_kind = (player_attack_kind)owner->is_status_subsystem_ready();
                     deliver_hit(owner, target, attack_kind, owner->query_extended_state(), body);
                 }
             }
@@ -570,14 +571,15 @@ u32 TItemWeapon::get_attack_flags() {
     } else {
         flags |= WEAPON_ATTACK_MELEE;
     }
-    range = get_weapon_range_record(this, 0);
+    range = get_weapon_range_record(this, PLAYER_ATTACK_KIND_NORMAL);
     if (range != 0 && range->max_targets > 1) {
         flags |= WEAPON_ATTACK_MULTI_TARGET;
     }
     return flags;
 }
 
-void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attack_kind, f32 scale, s32 body) {
+void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+                              s32 body) {
     ItemSoundRequest sound;
     f32 accuracy;
     f32 damage_dealt;
@@ -587,20 +589,20 @@ void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attac
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             accuracy = player->attack_state.get_attack_accuracy_scale();
-            if ((attack_kind == 2) && !is_identified()) {
+            if ((attack_kind == PLAYER_ATTACK_KIND_SPECIAL) && !is_identified()) {
                 accuracy *= 0.1f;
             }
             if (target->calc_distance_accuracy_penalty(owner, &target->bodies[body], NULL, accuracy) != 0) {
                 damage_dealt = 0.0f;
                 switch (attack_kind) {
-                case 0:
+                case PLAYER_ATTACK_KIND_NORMAL:
                     damage_dealt = target->receive_physical_attack(owner, scale);
                     break;
-                case 1:
+                case PLAYER_ATTACK_KIND_HEAVY:
                     damage_dealt = target->receive_physical_attack(owner, scale);
                     target->apply_knockback_from_attacker(owner, 0.1f * damage_dealt);
                     break;
-                case 2:
+                case PLAYER_ATTACK_KIND_SPECIAL:
                     target->receive_weapon_special_attack(owner, &target->bodies[body]);
                     break;
                 }
@@ -1102,7 +1104,7 @@ TItemWeapon::~TItemWeapon() {}
 TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     s32 identified;
     u8 special;
-    set_attach_slot(6);
+    set_attach_slot(EQUIP_SLOT_WEAPON);
     parameters = (WeaponParams *)lookup_item_pmt_record(item);
     technique_boosts = get_shield_pmt_entry(parameters->technique_boost);
     photon_color_id = (s16)(s8)parameters->photon_color;
