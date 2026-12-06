@@ -179,7 +179,7 @@ s32 get_auto_disconnect_option(u32 client) {
     return ((u32)record->card_window_flags >> 10) & 7;
 }
 
-f32 TWindowSubStatusDisp::get_card_window_scale(s32 client_id) {
+f32 TWindowSubStatusDisp::get_text_reveal_step(s32 client_id) {
     return text_reveal_step_table[get_message_speed_option(client_id)];
 }
 

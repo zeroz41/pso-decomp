@@ -24,7 +24,7 @@ HeadingEntry::HeadingEntry(f32 *position, const char *title, s8 entry_state, s32
     flags = 0;
     reveal_pos = 0.0f;
     set_state(entry_state);
-    reveal_step = TWindowSubStatusDisp::get_card_window_scale(client_id);
+    reveal_step = TWindowSubStatusDisp::get_text_reveal_step(client_id);
     if (reveal_step <= 0.0f) {
         reveal_pos = 100000.0f;
     }
