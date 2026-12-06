@@ -72,7 +72,7 @@ TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryph
     this->particles[1] = NULL;
     this->particles[2] = NULL;
     this->timer = 0;
-    this->state = 0;
+    this->state = STATE_START;
 }
 
 TBoss5GryphonTornado::~TBoss5GryphonTornado() {
@@ -101,9 +101,9 @@ void TBoss5GryphonTornado::run_task() {
         return;
     }
     switch (this->state) {
-    case 0:
-        this->state = 1;
-    case 1:
+    case STATE_START:
+        this->state = STATE_DRIFTING;
+    case STATE_DRIFTING:
         this->position.y = gryphon_max_floor_height;
         r = csnVecterUnder(&this->position, 0x16EF);
         if (r == NULL) {
@@ -143,7 +143,7 @@ void TBoss5GryphonTornado::run_task() {
             this->particles[2]->set_position(&this->position);
         }
         if (this->timer > 360) {
-            this->state = 2;
+            this->state = STATE_ENDING;
             this->timer = 0;
         }
         TBoss5Gryphon::apply_tornado_hit(TBoss5Gryphon::get_instance(), &this->position);
@@ -158,7 +158,7 @@ void TBoss5GryphonTornado::run_task() {
         play_persistent_sound(0x40032D05, this, &this->position, 0, 0);
         this->timer++;
         break;
-    case 2:
+    case STATE_ENDING:
         if (this->particles[0] != NULL) {
             this->particles[0]->enable();
         }

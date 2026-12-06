@@ -29,7 +29,7 @@ struct TObjBoss5Pillar : public TObject {
     static TObjBoss5Pillar *create(Vec *pos);
     void play_sound_once();
 
-    s32 state; // a state_id: waiting, playing the motion, smoke settling, done
+    state_id state; // waiting, playing the motion, smoke settling, done
     f32 frame;
     f32 frame_step;
     s32 timer; // frames spent in STATE_SMOKE_SETTLING

@@ -54,9 +54,9 @@ TBoss5GryphonSnarl::TBoss5GryphonSnarl(TObject *parent, Vec *origin) : TObject(p
     VecCopy(&position, origin);
     position.y = 2.0f;
     frame = 0;
-    state = 0;
-    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[3], 0x40);
-    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[2], 0x40);
+    state = STATE_EXPANDING;
+    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[3], PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[2], PARTICLE_FLAG_ANY_DISTANCE);
     for (i = 0; i < ARRAY_COUNT(children_20); i++) {
         children_20[i] = NULL;
         children_a0[i] = NULL;
@@ -89,7 +89,7 @@ void TBoss5GryphonSnarl::run_task() {
     s32 j;
 
     switch (state) {
-    case 0:
+    case STATE_EXPANDING:
         inner = 7.0f * (f32)frame;
         instance = TBoss5Gryphon::get_instance();
         scale = (f32)(30 - frame) / 30.0f;
@@ -128,10 +128,10 @@ void TBoss5GryphonSnarl::run_task() {
         frame++;
         if (frame > 30) {
             frame = 0;
-            state = 1;
+            state = STATE_ENDING;
         }
         break;
-    case 1:
+    case STATE_ENDING:
         for (j = 0; j < ARRAY_COUNT(children_20); j++) {
             if (children_20[j] != NULL) {
                 ((TParticleCtrl *)children_20[j])->enable();
