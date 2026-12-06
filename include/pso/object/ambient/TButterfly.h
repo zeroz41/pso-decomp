@@ -7,6 +7,12 @@
 struct ObjectSetData;
 
 struct TButterfly : public TObjBase {
+    enum state_id {
+        STATE_HOVER = 0,
+        STATE_DRIFT = 1,
+        STATE_TURN = 2, // drifts while turning
+    };
+
     TButterfly(TObject *parent, ObjectSetData *set_data);
     virtual ~TButterfly();
     void init_motion();
@@ -24,9 +30,9 @@ struct TButterfly : public TObjBase {
     f32 lift;
     s16 timer;   // frames left in the current state
     s16 angle;   // sine angle of the height it bobs to
-    u8 state;    // 0 hover, 1 fly ahead, 2 fly ahead turning
+    u8 state;    // state_id
     u8 alt_mode; // swaps the climb for a dive until motion_frame wraps
-    u8 turn_dir; // state 2: 0 turns one way, 1 the other
+    u8 turn_dir; // STATE_TURN: 0 turns one way, 1 the other
     u8 pad_bb[0x1];
 };
 
