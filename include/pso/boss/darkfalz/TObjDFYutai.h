@@ -7,12 +7,19 @@
 // Fades a player's model in or out over its life (TBoss4Type3::create_yutai).
 class TObjDFYutai : public TObject {
 public:
+    // Which way a TObjDFYutai fades and how fast (its ctor sets t and rate from it).
+    enum kind_id {
+        FADE_OUT_SLOW = 0,
+        FADE_IN = 1,
+        FADE_OUT_FAST = 2,
+    };
+
     TObjDFYutai(TObject *parent, s32 kind, u16 player_id);
     virtual ~TObjDFYutai();
     virtual void run_task();
     virtual void render();
 
-    s32 kind;      // 0 and 2 fade out (slow, fast), 1 fades in
+    s32 kind;      // a kind_id
     u16 player_id; // client id of the player it draws
     f32 t;         // 1 -> 0 or 0 -> 1 by rate a frame; it ends at either end
     f32 rate;

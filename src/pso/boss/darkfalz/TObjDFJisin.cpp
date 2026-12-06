@@ -103,7 +103,7 @@ TObjDFUsoTower::TObjDFUsoTower(TObject *parent) : TObjBase(parent) {
     this->texlist = get_bml_texlist(TOBoss4::model_resource, 5);
     VecCopy(&position, &uso_tower_start_position);
     fade_alpha = 0.0f;
-    fade_state = 0;
+    fade_state = FADE_BY_CAMERA_DISTANCE;
 }
 
 TObjDFUsoTower::~TObjDFUsoTower() {}
@@ -112,7 +112,7 @@ void TObjDFUsoTower::run_task() {
     f32 d;
     f32 r;
     switch (fade_state) {
-    case 0: {
+    case FADE_BY_CAMERA_DISTANCE: {
         Vec v = camera_ctrl_instance->pos;
         subtract_vector(&v, &position);
         v.y = 0.0f;
@@ -127,12 +127,12 @@ void TObjDFUsoTower::run_task() {
         fade_alpha = 0.4f * r;
         break;
     }
-    case 1:
+    case FADE_IN:
         if ((fade_alpha += 0.033333335f) > 1.0f) {
             fade_alpha = 1.0f;
         }
         break;
-    case 2:
+    case FADE_OUT:
         if ((fade_alpha += -0.033333335f) < 0.0f) {
             fade_alpha = 0.0f;
         }
@@ -418,7 +418,7 @@ TObjDFRecover::TObjDFRecover(TObject *parent, u16 id, const Vec *position) : TOb
     target_id = id;
     effect = NULL;
     VecCopy(&cached_position, position);
-    phase = 0;
+    phase = PHASE_DELAY;
     countdown = 5;
 }
 
@@ -446,7 +446,7 @@ void TObjDFRecover::run_task() {
     countdown = countdown - 1;
     current_phase = phase;
     switch (current_phase) {
-    case 0:
+    case PHASE_DELAY:
         if (countdown <= 0) {
             emitter = create_particle_emitter(&position, 235);
             effect = emitter;
@@ -456,21 +456,21 @@ void TObjDFRecover::run_task() {
             }
             effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             countdown = 10;
-            phase = 1;
+            phase = PHASE_EMITTER;
         }
         break;
-    case 1:
+    case PHASE_EMITTER:
         effect->set_position(&position);
         if (countdown <= 0) {
             TParticleCtrl::release(effect);
             effect = NULL;
             start_pad_rumble_client(0xC0, 15, (int)((s16)target_id));
             countdown = 11;
-            phase = 2;
+            phase = PHASE_SPAWN_BALLS;
             return;
         }
         break;
-    case 2:
+    case PHASE_SPAWN_BALLS:
         if ((countdown % 5) == 0) {
             play_sound_effect(0x4003AD19, 0, 0, 0);
             TObjDFRecBall::create(m_up, &position, &cached_position);
@@ -670,7 +670,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
         homing_rate = 0.5f;
     }
     lock_distance = FUSED_MUL_ADD(-50.0f, homing_rate, 60.0f);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(effects); i++) {
         if ((effects[i] = create_particle_emitter(&body_center, particle_emitter_id_table[i])) != NULL) {
             effects[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
@@ -682,7 +682,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
 
 TObjDFHorming::~TObjDFHorming() {
     s32 i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(effects); i++) {
         if (effects[i] != NULL) {
             TParticleCtrl::release(effects[i]);
             effects[i] = NULL;
@@ -737,7 +737,7 @@ void TObjDFHorming::run_task() {
             return;
         }
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(effects); i++) {
         if (effects[i] != NULL) {
             if (i == 1) {
                 VecCopy(&d, &body_center);
@@ -815,15 +815,15 @@ TObjDFYutai::TObjDFYutai(TObject *parent, s32 kind, u16 player_id) : TObject(par
     this->kind = kind;
     this->player_id = player_id;
     switch (this->kind) {
-    case 0:
+    case FADE_OUT_SLOW:
         t = 1.0f;
         rate = -0.011111111f;
         break;
-    case 1:
+    case FADE_IN:
         t = 0.0f;
         rate = 0.016666668f;
         break;
-    case 2:
+    case FADE_OUT_FAST:
         t = 1.0f;
         rate = -0.11111111f;
         break;

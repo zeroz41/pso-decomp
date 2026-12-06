@@ -388,8 +388,8 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     orbit_center.x = 0.0f;
     orbit_center.y = 0.0f;
     orbit_center.z = 0.0f;
-    state = 4;
-    collision->flags |= 1;
+    state = STATE_FALL;
+    collision->flags |= COLLISION_BODY_ENABLED;
 }
 
 #pragma fp_contract reset
@@ -446,7 +446,7 @@ void TBoss4Uro::run_task() {
     void (TBoss4Uro::*fn)() = state_handlers[state];
     if (fn) {
         (this->*fn)();
-        if (state == 2) {
+        if (state == STATE_ORBIT) {
             position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
@@ -569,7 +569,7 @@ void TBoss4Uro::vt6() {
     if (position.y < 6.0f) {
         velocity.y = 0.0f;
         position.y = 6.0f;
-        state = 2;
+        state = STATE_ORBIT;
     }
 }
 
@@ -639,7 +639,7 @@ void TBoss4Bishi::run_task() {
     void (TBoss4Bishi::*fn)() = state_handlers[state];
     if (fn) {
         (this->*fn)();
-        if (state == 2) {
+        if (state == STATE_CHARGE) {
             position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
@@ -670,7 +670,7 @@ void TBoss4Bishi::update_rise_state() {
     if (position.y < 6.0f) {
         if ((position.y += 1.1111112f) > 6.0f) {
             position.y = 6.0f;
-            state = 2;
+            state = STATE_CHARGE;
         }
     }
 }

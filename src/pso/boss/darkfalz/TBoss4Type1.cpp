@@ -93,11 +93,21 @@ CollisionBody boss4_type1_collision_body_desc[3] = {
 // clang-format on
 s32 boss4_type1_model_ids[6] = { 9, 7, 5, 4, 6, 3 };
 TBoss4Type1Motion boss4_type1_motion_states[15] = {
-    { 0, 0, { 80, 78, 77, 77, 77, 76 } },  { 1, 0, { 80, 78, 21, 21, 21, 20 } },  { 2, 3, { 80, 78, 42, 77, 77, 20 } },
-    { 0, 4, { 80, 78, 40, 77, 77, 20 } },  { 2, 0, { 80, 78, 44, 77, 77, 20 } },  { 2, 6, { 80, 78, 77, 42, 77, 20 } },
-    { 0, 7, { 80, 78, 77, 40, 77, 20 } },  { 2, 0, { 80, 78, 77, 44, 77, 20 } },  { 2, 9, { 80, 78, 77, 77, 42, 20 } },
-    { 0, 10, { 80, 78, 77, 77, 40, 20 } }, { 2, 0, { 80, 78, 77, 77, 44, 20 } },  { 2, 0, { 80, 78, 77, 77, 77, 0 } },
-    { 2, 0, { 80, 78, 77, 77, 77, 4 } },   { 2, 14, { 80, 78, 77, 77, 77, 67 } }, { 2, 0, { 80, 78, 77, 77, 77, 61 } },
+    { DARK_FALZ_MOTION_LOOP, 0, { 80, 78, 77, 77, 77, 76 } },
+    { DARK_FALZ_MOTION_HOLD, 0, { 80, 78, 21, 21, 21, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 3, { 80, 78, 42, 77, 77, 20 } },
+    { DARK_FALZ_MOTION_LOOP, 4, { 80, 78, 40, 77, 77, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 44, 77, 77, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 6, { 80, 78, 77, 42, 77, 20 } },
+    { DARK_FALZ_MOTION_LOOP, 7, { 80, 78, 77, 40, 77, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 44, 77, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 9, { 80, 78, 77, 77, 42, 20 } },
+    { DARK_FALZ_MOTION_LOOP, 10, { 80, 78, 77, 77, 40, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 44, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 77, 0 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 77, 4 } },
+    { DARK_FALZ_MOTION_CHAIN, 14, { 80, 78, 77, 77, 77, 67 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 77, 61 } },
 };
 f32 player_collider_radius_table[6] = { 75.0f, 60.0f, 60.0f, 60.0f, 40.0f, 30.0f };
 TBoss4Type1XZ boss4_type1_xz_offset_table[6] = {
@@ -458,20 +468,20 @@ void TBoss4Type1::update_boss4_phase_timer() {
     anim_looped = 0;
     anim_frame = anim_frame + anim_speed;
     switch (anim_mode) {
-    case 0:
+    case DARK_FALZ_MOTION_LOOP:
         frame = anim_frame;
         if (frame >= 30.0f) {
             anim_frame = frame - 30.0f;
             anim_looped = 1;
         }
         break;
-    case 1:
+    case DARK_FALZ_MOTION_HOLD:
         if (anim_frame >= 29.0f) {
             anim_frame = 29.0f;
             anim_looped = 1;
         }
         break;
-    case 2:
+    case DARK_FALZ_MOTION_CHAIN:
         if (anim_frame >= 29.0f) {
             anim = boss4_type1_motion_states[anim].next;
             anim_mode = boss4_type1_motion_states[anim].kind;

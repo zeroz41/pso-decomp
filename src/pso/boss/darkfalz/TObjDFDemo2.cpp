@@ -51,7 +51,7 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
     this->angle = angle;
     this->variant = variant;
     archive = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         s32 t = boss4_zanzo_bml_index_table[i];
         k = t;
         this->parts[i].model = get_bml_model(archive, t);
@@ -123,7 +123,7 @@ void TObjDFDemo2::render() {
     set_motion_packed_rotation();
     post_translate_matrix(&camera_position.x);
     rotate_matrix_y(0, angle);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         set_texture_list(parts[i].texlist);
         draw_model_motion(parts[i].model, parts[i].motion, frame);
     }

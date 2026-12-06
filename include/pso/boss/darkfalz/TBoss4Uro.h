@@ -7,6 +7,13 @@
 // The minion TBoss4Type1::update_spawn_uro spawns; it circles a point near its
 // target player (TBoss4Zako.cpp).
 struct TBoss4Uro : public TBoss4Zako {
+    // TBoss4Uro's own states (its run_task table; it sinks in STATE_SINK): it falls to its
+    // flying height (vt6), then orbits its target (vt4).
+    enum state_id {
+        STATE_ORBIT = 2,
+        STATE_FALL = 4,
+    };
+
     TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data);
     virtual ~TBoss4Uro();
     virtual void run_task();

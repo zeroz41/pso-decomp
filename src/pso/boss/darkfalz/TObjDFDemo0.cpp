@@ -71,7 +71,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
 
     m_name = TObjDFDemo0::name;
     h = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(models); i++) {
         {
             s32 t = boss4_type1_model_ids[i];
             k = t;
@@ -82,10 +82,10 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     }
     loop_frame = -0.5f;
     motion_frame = -0.5f;
-    for (j = 0; j < 5; j++) {
+    for (j = 0; j < ARRAY_COUNT(particle_emitters); j++) {
         particle_emitters[j] = NULL;
     }
-    strips.init(TObjDFDemo0::model_node_entries, 7);
+    strips.init(TObjDFDemo0::model_node_entries, ARRAY_COUNT(TObjDFDemo0::model_node_entries));
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&df_demo0_center, &df_demo0_center, &df_demo0_camera_angles);
     df_demo0_camera_playback.play(ANGLE_DEGREES(92));
@@ -99,7 +99,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
 TObjDFDemo0::~TObjDFDemo0() {
     s32 i;
     strips.destroy();
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         if (particle_emitters[i] != NULL) {
             TParticleCtrl::release(particle_emitters[i]);
             particle_emitters[i] = NULL;
@@ -111,7 +111,7 @@ TObjDFDemo0::~TObjDFDemo0() {
 void TObjDFDemo0::run_task() {
     s32 i;
     f32 v;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         DFDemo0Emitter *e = &TObjDFDemo0::entry_table[i];
         s32 t = timer;
         if (t >= e->end) {
@@ -223,7 +223,7 @@ void TObjDFDemo0::render() {
         push_matrix();
         set_motion_packed_rotation();
         post_translate_matrix((f32 *)&df_demo0_model_offset);
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ARRAY_COUNT(models); i++) {
             frame = motion_frame;
             if (i == 0 || i == 1) {
                 frame = loop_frame;

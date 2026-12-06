@@ -7,6 +7,12 @@
 // The minion TBoss4Type2::spawn_bishi_around_players spawns; it rises next to a
 // player and charges in a straight line (TBoss4Zako.cpp).
 struct TBoss4Bishi : public TBoss4Zako {
+    // TBoss4Bishi's own state (its run_task table; it rises and sinks in the TBoss4Zako states): the
+    // straight charge (vt1).
+    enum state_id {
+        STATE_CHARGE = 2,
+    };
+
     TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data);
     virtual ~TBoss4Bishi();
     virtual void run_task();

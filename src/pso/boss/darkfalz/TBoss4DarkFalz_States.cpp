@@ -181,13 +181,13 @@ void TBoss4DarkFalz::update_intro_demo() {
     }
     if (state_timer == 45) {
         if (intro_tower != NULL) {
-            intro_tower->set_fade_state(1);
+            intro_tower->set_fade_state(TObjDFUsoTower::FADE_IN);
         }
         TObjDFDemo0::create(this);
     }
     if (state_timer == 185) {
         if (intro_tower != NULL) {
-            intro_tower->set_fade_state(2);
+            intro_tower->set_fade_state(TObjDFUsoTower::FADE_OUT);
         }
         play_area_music("dark1.adx");
     }

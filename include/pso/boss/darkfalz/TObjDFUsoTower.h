@@ -5,14 +5,21 @@
 #include "pso/object/base/TObjMotion.h"
 
 struct TObjDFUsoTower : public TObjBase {
+    // What run_task does with fade_alpha: follow the camera's distance (up to 0.4), or step it to 1 or to 0.
+    enum fade_state_id {
+        FADE_BY_CAMERA_DISTANCE = 0,
+        FADE_IN = 1,
+        FADE_OUT = 2,
+    };
+
     TObjDFUsoTower(TObject *parent);
     virtual ~TObjDFUsoTower();
-    u32 fade_state;
+    fade_state_id fade_state;
     static TObjDFUsoTower *create(TObject *parent);
     virtual void render();
     virtual void run_task();
     f32 fade_alpha;
-    void set_fade_state(s32 state);
+    void set_fade_state(fade_state_id state);
     static const char *name;
 };
 
