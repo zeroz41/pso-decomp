@@ -1597,7 +1597,7 @@ s32 play_sound(s32 id, Vec *position) {
     return play_sound_effect(id, position, 0, 0);
 }
 
-s32 TBoss2DeRolLe::spawn_trap(s32 id, void *owner, Vec *pos) {
+s32 TBoss2DeRolLe::play_persistent_sound_at(s32 id, void *owner, Vec *pos) {
     return play_persistent_sound(id, owner, pos, 0, 0);
 }
 
@@ -2979,7 +2979,7 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
             if (state_ints[1] >= 30) {
                 state_ints[1] = 0;
             }
-            spawn_trap(0x40039E02, this, &sound_origins[0]);
+            play_persistent_sound_at(0x40039E02, this, &sound_origins[0]);
             position.z += 6.0f;
             if (position.z >= 360.0f) {
                 state_step = CEILING_PASS_STEP_SINK_AFTER_PASS;
@@ -3366,7 +3366,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                     TObjEneDD::setup_instance(this, hit, &r, attack_history);
                 }
             }
-            spawn_trap(0x4003B00A, this, hit);
+            play_persistent_sound_at(0x4003B00A, this, hit);
             if (state_floats[0] >= 500.0f) {
                 state_floats[0] = 500.0f;
                 state_step = LASER_ATTACK_STEP_RECOVER;

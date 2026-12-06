@@ -156,7 +156,7 @@ void TBoss4DarkFalz::check_timeout() {
     }
 }
 
-void TBoss4DarkFalz::spawn_trap() {
+void TBoss4DarkFalz::play_zako_sound() {
     play_persistent_sound(0x4003A30A, this, NULL, -24, 2);
 }
 
@@ -551,7 +551,7 @@ TBoss4DarkFalzState dark_falz_state_table[16] = {
     { dark_falz_state_name_wait_casket, 0, 0, &TBoss4DarkFalz::check_players_near_center, 0 },
     { dark_falz_state_name_demo_warp0, &TBoss4DarkFalz::start_demo, 0, 0, &TBoss4DarkFalz::update_demo_warp0 },
     { dark_falz_state_name_demo_warp1, &TBoss4DarkFalz::init_timer, 0, 0, &TBoss4DarkFalz::update_demo_warp1 },
-    { dark_falz_state_name_zako, &TBoss4DarkFalz::enter_zako, 0, &TBoss4DarkFalz::check_timeout, &TBoss4DarkFalz::spawn_trap },
+    { dark_falz_state_name_zako, &TBoss4DarkFalz::enter_zako, 0, &TBoss4DarkFalz::check_timeout, &TBoss4DarkFalz::play_zako_sound },
     { dark_falz_state_name_app_type1, &TBoss4DarkFalz::start_effect, 0, &TBoss4DarkFalz::update_leader_app_type1, &TBoss4DarkFalz::update_intro_demo },
     { dark_falz_state_name_type1, &TBoss4DarkFalz::spawn_type1, 0, &TBoss4DarkFalz::request_action_7, &TBoss4DarkFalz::spawn_ancient_trap },
     { dark_falz_state_name_app_type2, &TBoss4DarkFalz::start_demo1, 0, &TBoss4DarkFalz::update_leader_app_type2, &TBoss4DarkFalz::update_spawn_type2_countdown },

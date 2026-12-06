@@ -330,7 +330,7 @@ s32 boss8_dragon_model_node_count;
 NJS_OBJECT *boss8_dragon_capture_model;
 TBoss8Dragon *boss8_dragon_main_instance;
 f32 boss8_dragon_visibility_distance;
-s32 boss8_dragon_hold_mode;
+s32 boss8_dragon_pad_control; // only ever cleared: Gol Dragon has no enable_pad_control like TBoss1Dragon
 s32 boss8_dragon_player_control;
 u16 boss8_dragon_control_client_id;
 
@@ -484,7 +484,7 @@ void TBoss8Dragon::load_resources() {
         boss8_dragon_behavior_params[j] =
             (Boss8DragonParams *)dispatch_shared_handler_a(boss8_dragon_behavior_param_ids[j]);
     }
-    boss8_dragon_hold_mode = 0;
+    boss8_dragon_pad_control = 0;
     boss8_dragon_player_control = 0;
     boss8_dragon_control_client_id = NO_ENTITY_ID;
     TWindowCtrl::suppress_all_slots();
@@ -782,7 +782,7 @@ void TBoss8Dragon::select_next_action() {
         }
     } else if (is_primary_sequence()) {
         if (!(this->flags & 0x10)) {
-            if (check_damage_reaction() != 0) {
+            if (check_final_phase() != 0) {
                 return;
             }
             if (this->check_phase_advance() != 0) {
@@ -797,7 +797,7 @@ void TBoss8Dragon::select_next_action() {
         this->send_action_packet(MODE_DEATH);
         return;
     }
-    if (boss8_dragon_hold_mode != 0) {
+    if (boss8_dragon_pad_control != 0) {
         this->dispatch_action(this->mode, ENEMY_STATE_DEBUG_DECIDE);
         return;
     }
@@ -810,7 +810,7 @@ void TBoss8Dragon::select_next_action() {
 
 void TBoss8Dragon::check_death() {
     if (is_primary_sequence()) {
-        if (check_damage_reaction() != 0) {
+        if (check_final_phase() != 0) {
             return;
         }
     } else if (!(this->flags & 0x20) && (this->hp <= 0)) {
@@ -884,7 +884,7 @@ void TBoss8Dragon::update_body_colliders() {
     bodies[6].defense = boss8_dragon_behavior_params[0]->ints[2];
 }
 
-s32 TBoss8Dragon::update_linked_position() {
+s32 TBoss8Dragon::update_long_range_target_acquisition() {
     return TObjEneDD_ST::update_target_acquisition(1000.0f);
 }
 
@@ -1082,41 +1082,41 @@ s32 TBoss8Dragon::select_target_in_front() {
     return 1;
 }
 
-void TBoss8Dragon::play_effect_sound(s32 sound_id) {
+void TBoss8Dragon::play_se_at_origin(s32 sound_id) {
     play_sound_effect(sound_id, &this->sound_origin, 0, 0);
 }
 
-void TBoss8Dragon::spawn_trap(s32 id) {
+void TBoss8Dragon::play_persistent_sound_at_origin(s32 id) {
     play_persistent_sound(id, this, &this->sound_origin, 0, 0);
 }
 
-void TBoss8Dragon::try_spawn_trap() {
+void TBoss8Dragon::play_persistent_sound_if_closest() {
     if ((this->flags & 0x40) && is_closest_part()) {
-        this->spawn_trap(0x4003D013);
+        this->play_persistent_sound_at_origin(0x4003D013);
     }
 }
 
 void TBoss8Dragon::play_sound_if_in_band() {
     if (this->is_passing_frame(4.0f) || this->is_passing_frame(24.5f)) {
-        play_effect_sound(0x4003A801);
+        play_se_at_origin(0x4003A801);
     }
 }
 
 void TBoss8Dragon::play_flap_sound() {
     if (this->is_passing_frame(5.0f)) {
-        this->play_effect_sound(0x4003A804);
+        this->play_se_at_origin(0x4003A804);
     }
 }
 
-void TBoss8Dragon::reset_timer() {
+void TBoss8Dragon::set_phase_ground() {
     this->phase = PHASE_GROUND;
 }
 
-void TBoss8Dragon::set_state() {
+void TBoss8Dragon::set_phase_air() {
     this->phase = PHASE_AIR;
 }
 
-void TBoss8Dragon::set_action_state() {
+void TBoss8Dragon::set_phase_underground() {
     this->phase = PHASE_UNDERGROUND;
 }
 
@@ -1337,13 +1337,13 @@ void TBoss8Dragon::remap_sequence_after_recovery() {
         this->pick_next_action();
         return;
     }
-    if (this->check_damage_reaction() == 0) {
+    if (this->check_final_phase() == 0) {
         this->sequenceCursor = boss8_dragon_state_transition_table[this->sequenceCursor];
         this->pick_next_action();
     }
 }
 
-s32 TBoss8Dragon::check_damage_reaction() {
+s32 TBoss8Dragon::check_final_phase() {
     if (this->flags & 0x40) {
         return 0;
     }
@@ -1849,9 +1849,9 @@ void TBoss8Dragon::update_stand_state(s32 event) {
         this->requested_action = MOTION_STAND;
         this->stateStep = 0;
         if (this->flags & 0x40) {
-            this->try_spawn_trap();
+            this->play_persistent_sound_if_closest();
         } else {
-            this->play_effect_sound(0x4003AD00);
+            this->play_se_at_origin(0x4003AD00);
         }
         break;
     case ENEMY_STATE_DEBUG_DECIDE:
@@ -1879,7 +1879,7 @@ void TBoss8Dragon::update_walking_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_WALK;
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags = (s32)(this->flags & ~0x36);
         this->stateStep = 0;
@@ -1909,8 +1909,8 @@ void TBoss8Dragon::update_walking_state(s32 event) {
         }
         return;
     case ENEMY_STATE_OWNER_UPDATE:
-        this->try_spawn_trap();
-        this->update_linked_position();
+        this->play_persistent_sound_if_closest();
+        this->update_long_range_target_acquisition();
         this->stateStep = (this->stateStep + 1);
         if ((s32)(this->stateStep % 20) == 19) {
             if (enemy_validate_retained_target() != 0) {
@@ -1928,7 +1928,7 @@ void TBoss8Dragon::update_walking_state(s32 event) {
         return;
     case ENEMY_STATE_SEND_REQUEST:
         this->acquire_counter = (s32)this->acquire_period;
-        if (this->update_linked_position() != 0) {
+        if (this->update_long_range_target_acquisition() != 0) {
             this->enemy_copy_target_destination();
         } else {
             this->set_target_destination(&boss8_dragon_arena_center);
@@ -1947,7 +1947,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_FRIN;
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags &= ~0x36;
         this->stateStep = BREATH_ATTACK_STEP_CHARGE;
@@ -1983,7 +1983,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
         return;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        this->try_spawn_trap();
+        this->play_persistent_sound_if_closest();
         switch (this->stateStep) {
         case BREATH_ATTACK_STEP_CHARGE:
             this->update_velocity();
@@ -2016,7 +2016,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                 this->stateStep = BREATH_ATTACK_STEP_RECOVER;
                 this->impactAge = 0;
             } else if (!(this->motion_flags & MOTION_BLENDING)) {
-                this->spawn_trap(0x4003AD0D);
+                this->play_persistent_sound_at_origin(0x4003AD0D);
                 direction_to_rotation_xz(&breath_direction, &rot.x, &rot.z);
                 this->impactAge++;
                 if (this->impactAge >= 2) {
@@ -2061,7 +2061,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
         case BREATH_ATTACK_STEP_RECOVER:
             this->impactAge++;
             if (this->impactAge < 30) {
-                this->spawn_trap(0x4003AD0D);
+                this->play_persistent_sound_at_origin(0x4003AD0D);
             }
             if (this->test_motion_held()) {
                 this->stateStep = BREATH_ATTACK_STEP_DONE;
@@ -2091,7 +2091,7 @@ void TBoss8Dragon::handle_tail_attack_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_TATK;
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags &= ~0x34;
         this->flags |= 2;
@@ -2113,7 +2113,7 @@ void TBoss8Dragon::handle_tail_attack_state(s32 event) {
         this->advance_animation();
         (this->stateStep)++;
         if (this->is_passing_frame(0.0f) || this->is_passing_frame(12.0f)) {
-            this->play_effect_sound(0x4003AD09);
+            this->play_se_at_origin(0x4003AD09);
         }
         if (this->stateStep > 1) {
             if (this->is_passing_frame(10.0f)) {
@@ -2179,7 +2179,7 @@ void TBoss8Dragon::update_lift_state(s32 event) {
         this->requested_action = MOTION_LIFT;
         this->advance_animation();
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags &= ~0x36;
         this->stateStep = LIFT_STEP_MOTION;
@@ -2207,10 +2207,10 @@ void TBoss8Dragon::update_lift_state(s32 event) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->is_passing_frame(14.0f)) {
-            this->play_effect_sound(0x4003A804);
+            this->play_se_at_origin(0x4003A804);
         }
         if (this->is_passing_frame(42.0f)) {
-            this->play_effect_sound(0x4003A803);
+            this->play_se_at_origin(0x4003A803);
         }
         if (this->is_passing_frame(46.0f)) {
             this->spawn_ground_effect();
@@ -2219,7 +2219,7 @@ void TBoss8Dragon::update_lift_state(s32 event) {
         case LIFT_STEP_MOTION:
             if (this->is_passing_frame(35.0f)) {
                 this->flags |= 0x30;
-                this->set_state();
+                this->set_phase_air();
                 this->stateStep = LIFT_STEP_RISE;
                 this->impactAge = 0;
                 return;
@@ -2241,7 +2241,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_FLY;
         this->clear_intangible();
-        this->set_state();
+        this->set_phase_air();
         this->activate_attack();
         this->flags &= ~0x36;
         this->update_velocity();
@@ -2325,7 +2325,7 @@ void TBoss8Dragon::update_air_fire_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_FLY;
         this->clear_intangible();
-        this->set_state();
+        this->set_phase_air();
         this->activate_attack();
         this->flags &= ~0x36;
         this->stateStep = AIR_FIRE_STEP_AIM;
@@ -2386,10 +2386,10 @@ void TBoss8Dragon::update_air_fire_state(s32 event) {
             break;
         case AIR_FIRE_STEP_FIRE:
             if (this->is_passing_frame(2.0f)) {
-                this->play_effect_sound(0x4003A804);
+                this->play_se_at_origin(0x4003A804);
             }
             if (this->is_passing_frame(45.0f)) {
-                this->play_effect_sound(0x4003AD0A);
+                this->play_se_at_origin(0x4003AD0A);
             }
             if (this->is_passing_frame(14.0f) || this->is_passing_frame(53.0f)) {
                 this->spawn_ground_effect();
@@ -2468,7 +2468,7 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_TUKOMI;
         this->clear_intangible();
-        this->set_state();
+        this->set_phase_air();
         this->activate_attack();
         this->flags |= 0x30;
         this->flags &= ~0x6;
@@ -2503,7 +2503,7 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
             this->advance_animation();
             if (this->is_passing_frame(39.0f)) {
                 this->stateStep = SPINNING_PROJECTILE_ATTACK_STEP_PITCH;
-                this->play_effect_sound(0x4003B210);
+                this->play_se_at_origin(0x4003B210);
             }
             break;
         case SPINNING_PROJECTILE_ATTACK_STEP_PITCH:
@@ -2627,14 +2627,14 @@ void TBoss8Dragon::update_appear_fall_state(s32 event) {
         }
         this->flags = (s32)(this->flags | 0x100);
         update_fall_state(event);
-        this->play_effect_sound(0x4003A814);
+        this->play_se_at_origin(0x4003A814);
         return;
     case ENEMY_STATE_RECEIVE_REQUEST:
         move_to_on_ground(&this->position);
         return;
     case ENEMY_STATE_SEND_REQUEST:
         this->acquire_counter = (s32)this->acquire_period;
-        if (this->update_linked_position() != 0) {
+        if (this->update_long_range_target_acquisition() != 0) {
             this->enemy_copy_target_destination();
         } else {
             this->set_target_destination(&boss8_dragon_arena_center);
@@ -2674,7 +2674,7 @@ void TBoss8Dragon::update_fall_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_LAND;
         this->clear_intangible();
-        this->set_state();
+        this->set_phase_air();
         this->activate_attack();
         this->flags |= 0x36;
         this->stateStep = FALL_STEP_DESCEND;
@@ -2720,7 +2720,7 @@ void TBoss8Dragon::update_fall_state(s32 event) {
             eval_bezier_curve(boss8_dragon_bezier_points_3, 3, 0, &out, this->get_motion_frame() / 50.0f);
             this->position.y = out.y;
             if (this->is_passing_frame(2.0f)) {
-                this->play_effect_sound(0x4003A804);
+                this->play_se_at_origin(0x4003A804);
             }
             if (this->is_passing_frame(11.0f)) {
                 this->spawn_ground_effect();
@@ -2732,10 +2732,10 @@ void TBoss8Dragon::update_fall_state(s32 event) {
                 if (this->particle_ids[3] != -1) {
                     spawn_particle_effect_with_flags(&position, this->particle_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
                 }
-                this->play_effect_sound(0x4003AD0E);
+                this->play_se_at_origin(0x4003AD0E);
                 TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 apply_landing_attack();
-                this->reset_timer();
+                this->set_phase_ground();
                 this->set_active_flag();
                 this->stateStep = FALL_STEP_LAND;
             }
@@ -2759,13 +2759,13 @@ void TBoss8Dragon::update_head_down_attack_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_NKDOWN;
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags = (s32)(this->flags | 0x16);
         this->flags &= ~0x20;
         this->stateStep = 0;
         this->impactAge = HEAD_DOWN_ATTACK_STEP_FALL;
-        this->play_effect_sound(0x4003AD06);
+        this->play_se_at_origin(0x4003AD06);
         return;
     case ENEMY_STATE_PLAYER_DECIDE:
         if (((s32)this->stateStep >= 150) &&
@@ -2812,7 +2812,7 @@ void TBoss8Dragon::update_head_down_attack_state(s32 event) {
             }
             break;
         case HEAD_DOWN_ATTACK_STEP_DOWN:
-            this->spawn_trap(0x4003AD12);
+            this->play_persistent_sound_at_origin(0x4003AD12);
             this->stateStep = (s32)(this->stateStep + 1);
             if ((s32)this->stateStep >= 450) {
                 this->requested_action = MOTION_NKUP;
@@ -2848,7 +2848,7 @@ void TBoss8Dragon::update_stretch_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_NOBI;
         this->set_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags = (s32)(this->flags | 0x30);
         this->flags &= ~0x6;
@@ -2888,7 +2888,7 @@ void TBoss8Dragon::state_roar(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_FLY;
         this->clear_intangible();
-        this->set_state();
+        this->set_phase_air();
         this->activate_attack();
         this->flags = (s32)(this->flags | 0x30);
         this->flags &= ~0x6;
@@ -2926,7 +2926,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_FLY;
         this->clear_intangible();
-        this->set_state();
+        this->set_phase_air();
         this->activate_attack();
         this->flags &= ~0x36;
         this->stateStep = DIVE_STEP_START;
@@ -3007,7 +3007,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
             this->impactAge++;
             if (this->is_passing_frame(39.0f)) {
                 this->stateStep = DIVE_STEP_DIVE;
-                this->play_effect_sound(0x4003B210);
+                this->play_se_at_origin(0x4003B210);
             }
             break;
         }
@@ -3025,7 +3025,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
             this->impactAge++;
             if (this->breath_origin.y <= boss8_dragon_arena_center.y - 50.0f && this->stateStep == DIVE_STEP_DIVE) {
                 this->stateStep = DIVE_STEP_SINK;
-                this->play_effect_sound(0x4003AD0F);
+                this->play_se_at_origin(0x4003AD0F);
             }
             if (this->position.y <= 0.0f && this->ground_impact_done == 0) {
                 this->apply_ground_impact_attack();
@@ -3034,7 +3034,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
                 this->ground_impact_done = 1;
                 this->set_invulnerable();
                 this->disable_body_collision();
-                this->set_action_state();
+                this->set_phase_underground();
             }
             if (this->impactAge >= 60) {
                 this->stateStep = DIVE_STEP_DONE;
@@ -3071,7 +3071,7 @@ void TBoss8Dragon::update_burrow_inward_run(u32 event, s32 action) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags |= 0x30;
         this->flags &= ~7;
@@ -3140,7 +3140,7 @@ void TBoss8Dragon::update_burrow_inward_run(u32 event, s32 action) {
             }
             break;
         }
-        this->spawn_trap(0x4003AD11);
+        this->play_persistent_sound_at_origin(0x4003AD11);
         break;
     case ENEMY_STATE_LEAVE:
         this->clear_invulnerable();
@@ -3157,7 +3157,7 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
         this->flags &= ~0x7;
@@ -3208,7 +3208,7 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
             this->start_rumble();
             this->impactAge = 0;
         }
-        this->spawn_trap(0x4003AD11);
+        this->play_persistent_sound_at_origin(0x4003AD11);
         return;
     case ENEMY_STATE_LEAVE:
         this->clear_invulnerable();
@@ -3222,7 +3222,7 @@ void TBoss8Dragon::handle_spiral_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags |= 0x30;
         this->flags &= ~7;
@@ -3281,7 +3281,7 @@ void TBoss8Dragon::handle_spiral_state(s32 event) {
                 this->start_rumble();
                 this->impactAge = 0;
             }
-            this->spawn_trap(0x4003AD11);
+            this->play_persistent_sound_at_origin(0x4003AD11);
             return;
         case SPIRAL_STEP_DONE:
             break;
@@ -3303,7 +3303,7 @@ void TBoss8Dragon::handle_leap_state(s32 event) {
         this->requested_action = MOTION_TOBIDASI;
         this->advance_animation();
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags |= 0x30;
         this->flags &= ~7;
@@ -3368,11 +3368,11 @@ void TBoss8Dragon::handle_leap_state(s32 event) {
                 this->stateStep = LEAP_STEP_LEAP;
                 this->clear_invulnerable();
                 this->enable_body_collision();
-                this->set_state();
+                this->set_phase_air();
                 this->apply_ground_impact_attack();
                 clear_pointer_buffer(attack_history);
                 create_boss8_piller_ctrl(&position, (this->get_entity_id()), 100.0f);
-                this->play_effect_sound(0x4003AD0F);
+                this->play_se_at_origin(0x4003AD0F);
             }
             break;
         case LEAP_STEP_LEAP:
@@ -3454,7 +3454,7 @@ void TBoss8Dragon::update_death_state(s32 event) {
     case ENEMY_STATE_ENTER: {
         this->requested_action = MOTION_DEAD;
         this->set_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags |= 0x36;
         this->stateStep = DEATH_STEP_MOTION;
@@ -3581,7 +3581,7 @@ void TBoss8Dragon::update_fade_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->set_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags = (s32)(this->flags | 0xB6);
         this->stateStep = 0;
@@ -3620,7 +3620,7 @@ void TBoss8Dragon::update_fade_out_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_DEAD;
         this->set_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags |= 0x136;
         for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
@@ -3649,7 +3649,7 @@ void TBoss8Dragon::update_controlled_stand_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_STAND;
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags = (s32)(this->flags & ~0x36);
         return;
@@ -3719,7 +3719,7 @@ void TBoss8Dragon::update_controlled_walk_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_WALK;
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags &= ~0x36;
         this->stateStep = 0;
@@ -3824,7 +3824,7 @@ void TBoss8Dragon::update_controlled_hover_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_FLY;
         this->clear_intangible();
-        this->set_state();
+        this->set_phase_air();
         this->activate_attack();
         this->flags = (s32)(this->flags & ~0x36);
         return;
@@ -3892,7 +3892,7 @@ void TBoss8Dragon::update_controlled_flight_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_FLY;
         this->clear_intangible();
-        this->set_state();
+        this->set_phase_air();
         this->activate_attack();
         this->flags &= ~0x36;
         this->stateStep = 100;
@@ -3976,7 +3976,7 @@ void TBoss8Dragon::update_controlled_burrow_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
         this->flags &= ~0x7;
@@ -4025,7 +4025,7 @@ void TBoss8Dragon::handle_walk_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_LAND;
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
         this->flags &= ~0x7;
@@ -4088,7 +4088,7 @@ void TBoss8Dragon::state_circle_flight(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_LAND;
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
         this->flags &= ~0x7;
@@ -4137,7 +4137,7 @@ void TBoss8Dragon::handle_fall_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_LAND;
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
         this->flags &= ~0x7;
@@ -4186,7 +4186,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_WALK;
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags = (s32)(this->flags & ~0x36);
         for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
@@ -4207,7 +4207,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         }
         return;
     case ENEMY_STATE_OWNER_UPDATE:
-        this->update_linked_position();
+        this->update_long_range_target_acquisition();
         this->stateStep = (this->stateStep + 1);
         if ((s32)(this->stateStep % 20) == 19) {
             if (enemy_validate_retained_target() != 0) {
@@ -4225,7 +4225,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         return;
     case ENEMY_STATE_SEND_REQUEST:
         this->acquire_counter = (s32)this->acquire_period;
-        if (this->update_linked_position() != 0) {
+        if (this->update_long_range_target_acquisition() != 0) {
             this->enemy_copy_target_destination();
         } else {
             this->set_target_destination(&boss8_dragon_arena_center);
@@ -4254,7 +4254,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
     case ENEMY_STATE_ENTER:
         this->requested_action = MOTION_WALK;
         this->clear_intangible();
-        this->reset_timer();
+        this->set_phase_ground();
         this->set_active_flag();
         this->flags = (s32)(this->flags & ~0x36);
         move_to_on_ground(&this->destination);
@@ -4264,7 +4264,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         this->flags = (s32)(this->flags | 0x100);
         speed_param = boss8_dragon_behavior_params[0]->values[4];
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
-        this->play_effect_sound(0x4003A315);
+        this->play_se_at_origin(0x4003A315);
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -4280,7 +4280,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         return;
     case ENEMY_STATE_SEND_REQUEST:
         this->acquire_counter = (s32)this->acquire_period;
-        if (this->update_linked_position() != 0) {
+        if (this->update_long_range_target_acquisition() != 0) {
             this->enemy_copy_target_destination();
         } else {
             this->set_target_destination(&boss8_dragon_arena_center);
@@ -4341,7 +4341,7 @@ void TBoss8Dragon::update_appearance_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER: {
         this->requested_action = MOTION_STAND;
-        this->reset_timer();
+        this->set_phase_ground();
         this->advance_animation();
         this->breath_particles[0] = 0;
         this->stateStep = APPEARANCE_STEP_MOTION;
@@ -4476,7 +4476,7 @@ void TBoss8Dragon::update_parts_burrow_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();
-        this->set_action_state();
+        this->set_phase_underground();
         this->reset_action();
         this->flags |= 0x30;
         this->flags &= ~7;

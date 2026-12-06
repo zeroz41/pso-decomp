@@ -319,7 +319,7 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     void advance_phase_wrap();
     void backup_pos();
     // Plays sound id at pos as a persistent sound owned by owner.
-    static s32 spawn_trap(s32 id, void *owner, Vec *pos);
+    static s32 play_persistent_sound_at(s32 id, void *owner, Vec *pos);
     void disable_shell_bodies();
     s32 update_route_side_to_1();
     void init_route_1_to_side();

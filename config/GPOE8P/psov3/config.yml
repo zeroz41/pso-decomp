@@ -4887,7 +4887,7 @@ force_active:
   - cleanup_fmt1_materials__6TSceneFv
   - cleanup_fmt2_materials__6TSceneFv
   - cleanup_materials__6TSceneFv
-  - clearState__12TBoss1DragonFv
+  - set_phase_ground__12TBoss1DragonFv
   - clear_technique_level_overflows__12TPlyCharDataFv
   - clear__14PadRumbleLevelFv
   - clear__15PadRumbleEffectFv
@@ -8570,7 +8570,7 @@ force_active:
   - play_player_default_effect__18TObjChallengeRetryFv
   - play_proximity_effect__14TObjEneBm5WolfFv
   - play_se__13TBoss5GryphonFl
-  - play_se_at_pos__12TBoss1DragonFl
+  - play_se_at_origin__12TBoss1DragonFl
   - play_sifta_cast_sound__9TTecSiftaFv
   - get_owner__18TObjEneBm5WolfNodeFv
   - play_sound_events__10TObjCameraFv
@@ -14507,9 +14507,9 @@ force_active:
   - seqCrossFade
   - seqFreeKeyOffNote
   - serial_entry_status_line_position
-  - setActive__12TBoss1DragonFv
+  - set_phase_air__12TBoss1DragonFv
   - setDestinationX__12TBoss1DragonFi
-  - setPhase2__12TBoss1DragonFv
+  - set_phase_underground__12TBoss1DragonFv
   - set_action_from_table__11TBoss4Type3Fl
   - set_action_motion__8TItemMagFv
   - set_action_state__15TObjEneDelDepthFQ215TObjEneDelDepth9action_id
@@ -15095,7 +15095,7 @@ force_active:
   - spawn_sub_objects__15TBoss3VoloptP02Fv
   - spawn_targeted_beam__16TObjEneNanoDragoFl
   - spawn_title_screen__12TAdDialingGCFv
-  - spawn_trap__12TBoss1DragonFl
+  - play_persistent_sound_at_origin__12TBoss1DragonFl
   - spawn_trap_by_stat__9TBoss6MagFv
   - spawn_wave_ring_particles__15TBoss6SwordWaveFv
   - split_bit_index__16Boss6WaveArcMaskFlPlPl

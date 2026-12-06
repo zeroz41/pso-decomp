@@ -3384,7 +3384,7 @@ void qst_op_delete_bank_item(u8 regs, u8 dst) {
 }
 
 void qst_op_pad_dragon(void) {
-    TBoss1Dragon::requestActionRefresh();
+    TBoss1Dragon::enable_pad_control();
 }
 
 void qst_op_start_setevt() {

@@ -118,8 +118,8 @@ struct TBoss1Dragon : public TObjEneDD_ST {
         SECONDARY_SEQUENCE_START = 50,
     };
 
-    // Where the dragon is (phase; clearState, setActive, setPhase2). The ground modes set GROUND, the flying ones AIR, the
-    // burrowing ones UNDERGROUND; from AIR it has to fall before a ground reaction.
+    // Where the dragon is (phase; set_phase_ground, set_phase_air, set_phase_underground). The ground modes set GROUND,
+    // the flying ones AIR, the burrowing ones UNDERGROUND; from AIR it has to fall before a ground reaction.
     enum phase_id {
         PHASE_GROUND = 0,
         PHASE_AIR = 1,
@@ -270,9 +270,9 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void copySavedX(int *x);
     void restoreTargetPosition();
     void beginHeightTransition();
-    void setPhase2();
-    void setActive();
-    void clearState();
+    void set_phase_underground();
+    void set_phase_air();
+    void set_phase_ground();
     void update_damage_threshold();
     void update_spinning_projectile_attack(u32 reason);
     s32 is_secondary_sequence();
@@ -281,7 +281,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void restart_primary_sequence();
     static void clearControlOverride();
     static void setControlOverride(u16 controlId);
-    static void requestActionRefresh();
+    static void enable_pad_control();
     u32 flags; // flag_id
     TObject sub_tasks;
     boss_run_mode run_mode; // from is_local_floor_leader
@@ -434,8 +434,8 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void sweep_body_attack_spheres(f32 a, f32 b, f32 c);
     void apply_landing_attack();
     void send_state_sync();
-    void spawn_trap(s32 id);
-    void play_se_at_pos(s32 id);
+    void play_persistent_sound_at_origin(s32 id);
+    void play_se_at_origin(s32 id);
     s32 select_forward_target();
     s32 choose_burrow_ring_destination(Vec *out);
     s32 is_destination_ahead();

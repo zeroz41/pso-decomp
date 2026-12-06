@@ -21,7 +21,7 @@ enum gol_dragon_bullet_state {
 };
 
 struct TBoss8DragonEffBullet : public TObject {
-    TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 mode, u16 owner_id);
+    TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 kind, u16 owner_id);
     virtual ~TBoss8DragonEffBullet();
     virtual void render();
     virtual void run_task();
@@ -32,7 +32,7 @@ struct TBoss8DragonEffBullet : public TObject {
     gol_dragon_bullet_state state;
     f32 traveled_distance;
     f32 target_distance;
-    s32 mode; // the owner's attack_kind: ATTACK_KIND_FIRE, ATTACK_KIND_ICE or ATTACK_KIND_THUNDER
+    s32 attack_kind; // the owner's attack_kind: ATTACK_KIND_FIRE, ATTACK_KIND_ICE or ATTACK_KIND_THUNDER
     u16 owner_id;
     TParticleCtrl *trail;
     TParticleCtrl *secondary_emitter;
@@ -47,7 +47,7 @@ LAYOUT_ASSERT(TBoss8DragonEffBullet_lifetime, offsetof(TBoss8DragonEffBullet, li
 LAYOUT_ASSERT(TBoss8DragonEffBullet_state, offsetof(TBoss8DragonEffBullet, state) == 0x38);
 LAYOUT_ASSERT(TBoss8DragonEffBullet_traveled_distance, offsetof(TBoss8DragonEffBullet, traveled_distance) == 0x3C);
 LAYOUT_ASSERT(TBoss8DragonEffBullet_target_distance, offsetof(TBoss8DragonEffBullet, target_distance) == 0x40);
-LAYOUT_ASSERT(TBoss8DragonEffBullet_mode, offsetof(TBoss8DragonEffBullet, mode) == 0x44);
+LAYOUT_ASSERT(TBoss8DragonEffBullet_attack_kind, offsetof(TBoss8DragonEffBullet, attack_kind) == 0x44);
 LAYOUT_ASSERT(TBoss8DragonEffBullet_owner_id, offsetof(TBoss8DragonEffBullet, owner_id) == 0x48);
 LAYOUT_ASSERT(TBoss8DragonEffBullet_trail, offsetof(TBoss8DragonEffBullet, trail) == 0x4C);
 LAYOUT_ASSERT(TBoss8DragonEffBullet_secondary_emitter, offsetof(TBoss8DragonEffBullet, secondary_emitter) == 0x50);
