@@ -16292,7 +16292,7 @@ force_active:
   - is_keyboard_key_pressed__FUc
   - update_state_or_dispatch_tick__13TBoss5GryphonFv
   - state_cast_technique__16TObjEneMe3StelthFl
-  - update_state_serial__22TAdMultiPlyChrSelectGCFv
+  - update_wait_slot_a_window__22TAdMultiPlyChrSelectGCFv
   - update_state_spin__16TBoss3VoloptCoreFv
   - update_status_display__12TAdDialingGCFv
   - update_status_message__12TAdDialingGCFv

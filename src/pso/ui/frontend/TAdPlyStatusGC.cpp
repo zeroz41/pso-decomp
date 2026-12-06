@@ -225,7 +225,7 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
         if (summary != 0) {
             time = summary->play_time;
         }
-        plate = TAdMultiPlyChrSelectGC::get_card_instance();
+        plate = TAdMultiPlyChrSelectGC::get_ply_plate_instance();
         if (plate != NULL) {
             if (is_secondary_slot_active(plate->get_active_card_slot())) {
                 c = TAdSinglePlyChrSelectGC::get_entry(plate->get_active_card_slot());

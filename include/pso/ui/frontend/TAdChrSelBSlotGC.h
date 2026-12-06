@@ -84,7 +84,7 @@ struct TAdChrSelBSlotGC : public TObject {
     void set_state_confirm();
     void set_state(state_id value);
     state_id get_state();
-    s32 is_state_closing();
+    s32 is_in_format_dialog();
     void enter_state17();
     void run_state_20();
     void populate_slot_entries();

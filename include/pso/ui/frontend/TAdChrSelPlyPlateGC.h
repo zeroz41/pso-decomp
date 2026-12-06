@@ -35,7 +35,7 @@ struct TAdChrSelPlyPlateGC : public TObject {
     s32 get_cursor();
     void set_state_ready();
     void set_cursor_column(s32 column);
-    void restore_selection();
+    void capture_active_player();
     void capture_card_index();
     s32 is_confirm_pressed();
     s32 get_active_card_slot();
@@ -43,7 +43,7 @@ struct TAdChrSelPlyPlateGC : public TObject {
     void set_cursor_fields(s32 field_4f4, s32 field_4f0);
     void init_slot_position(const NJS_POINT2 *position, s32 row, s32 column);
     void clear_slot_entries(s32 column);
-    int get_instance();
+    int get_captured_active_player();
     void set_select_mode(int mode);
     static NJS_TEXLIST *get_cursor_texture_list();
     static TAdChrSelPlyPlateGC *create_singleton(TObject *parent, vec2f *pos);

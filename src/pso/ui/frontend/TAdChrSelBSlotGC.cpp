@@ -442,7 +442,7 @@ void TAdChrSelBSlotGC::show_card_damaged_message() {
 }
 
 void TAdChrSelBSlotGC::show_format_prompt() {
-    s32 state_result;
+    s32 port;
     if (get_published_card_check_state() > CARD_CHECK_STATE_B_CORRUPT) {
         if (wait_message[4] != NULL) {
             wait_message[4]->close();
@@ -460,18 +460,18 @@ void TAdChrSelBSlotGC::show_format_prompt() {
         return;
     }
     if ((state_frames > 10) && (format_prompt == NULL) && (get_global_slot_data() != 0)) {
-        if (TAdMultiPlyChrSelectGC::get_state() != NULL) {
-            state_result = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
+        if (TAdMultiPlyChrSelectGC::get_instance() != NULL) {
+            port = TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port();
         } else {
-            state_result = 0;
+            port = 0;
         }
-        format_prompt = get_global_slot_data()->create_message_window(1, state_result);
+        format_prompt = get_global_slot_data()->create_message_window(1, port);
         state = STATE_FORMAT_PROMPT;
     }
 }
 
 void TAdChrSelBSlotGC::update_card_confirm() {
-    s32 state_result;
+    s32 port;
 
     if (format_prompt->is_child_visible()) {
         switch (format_prompt->get_selected_value()) {
@@ -480,12 +480,12 @@ void TAdChrSelBSlotGC::update_card_confirm() {
             return;
         case 0:
             if ((format_confirm == NULL) && (get_global_slot_data() != 0)) {
-                if (TAdMultiPlyChrSelectGC::get_state() != NULL) {
-                    state_result = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
+                if (TAdMultiPlyChrSelectGC::get_instance() != NULL) {
+                    port = TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port();
                 } else {
-                    state_result = 0;
+                    port = 0;
                 }
-                format_confirm = get_global_slot_data()->open_confirm_message(1, state_result);
+                format_confirm = get_global_slot_data()->open_confirm_message(1, port);
                 state = STATE_FORMAT_CONFIRM;
                 return;
             }
@@ -588,7 +588,7 @@ void TAdChrSelBSlotGC::update_slot_state() {
 
 void TAdChrSelBSlotGC::check_cancel_and_close() {
     TWindowBase *window;
-    s32 port = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
+    s32 port = TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port();
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_A) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X) ||
@@ -614,7 +614,8 @@ void TAdChrSelBSlotGC::wait_format_failed_dismiss() {
         confirm->close();
         format_confirm = NULL;
     }
-    context = &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_state()->get_state_result()];
+    context =
+        &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_instance()->get_slot_window_port()];
     if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B) ||
         test_pressed_buttons_packed(context, BUTTON_X) || test_pressed_buttons_packed(context, BUTTON_Y)) {
         state = STATE_NO_CARD;
