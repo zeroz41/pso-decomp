@@ -695,12 +695,12 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
     this->mode = GAL_GRYPHON_MODE_NONE;
     if (is_online()) {
         if (this->is_local_floor_leader()) {
-            this->run_mode = 0;
+            this->run_mode = BOSS_RUN_MODE_OWNER;
         } else {
-            this->run_mode = 1;
+            this->run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     } else {
-        this->run_mode = 0;
+        this->run_mode = BOSS_RUN_MODE_OWNER;
     }
     this->mode = GAL_GRYPHON_MODE_DEMO;
     if (!(this->flags & 1)) {
@@ -732,7 +732,7 @@ TBoss5Gryphon::~TBoss5Gryphon() {
 }
 
 void TBoss5Gryphon::run_task() {
-    s32 run_mode;
+    boss_run_mode run_mode;
     s32 teammate_state;
     s32 i;
     if (check_demo_mode()) {
@@ -747,12 +747,12 @@ void TBoss5Gryphon::run_task() {
     if (is_online()) {
         run_mode = this->run_mode;
         if (is_local_floor_leader()) {
-            this->run_mode = 0;
+            this->run_mode = BOSS_RUN_MODE_OWNER;
             if (this->run_mode != run_mode) {
                 this->run_mode_changed = 1;
             }
         } else {
-            this->run_mode = 1;
+            this->run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     }
     teammate_state = TObjEneDD::query_teammate_state();
@@ -764,7 +764,7 @@ void TBoss5Gryphon::run_task() {
         } else {
             this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_DEAD);
         }
-        if (this->run_mode != 1) {
+        if (this->run_mode != BOSS_RUN_MODE_FOLLOWER) {
             if (was_hit()) {
                 clear_attack_receipts();
             }
@@ -3307,7 +3307,7 @@ void TBoss5Gryphon::play_animation_index(s32 index) {
 }
 
 void TBoss5Gryphon::update_target_from_state() {
-    s32 flight_mode;
+    flight_mode_id flight_mode;
 
     flight_mode = this->flight_mode;
     switch (flight_mode) {

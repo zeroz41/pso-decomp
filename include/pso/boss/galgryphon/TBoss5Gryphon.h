@@ -132,13 +132,13 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     s32 targetRefreshCounter;
     Boss5GryphonMotionEntry motions[2];
     Boss5GryphonMotionEntry *motion;
-    u32 flags;            // 1 destroy, 2 remote action pending, 0x40 get_flag_bit6
-    TObject sub_tasks;    // the Colli and Snarl tasks hang under it; run_task runs its tasks
-    s32 run_mode;         // 0 runs the actions, 1 holds them while the lobby is not ready
-    s32 flight_mode;      // a flight_mode_id, set by the enter_*_mode setters
-    Vec body_points[10];  // update_local_colliders_from_world turns them into body offsets
-    Vec sound_origin;     // projected from the camera each frame; sounds play from it
-    Vec last_body_center; // body_center, copied at the end of each run_task
+    u32 flags;         // TBoss5Gryphon_flag bits
+    TObject sub_tasks; // the Colli and Snarl tasks hang under it; run_task runs its tasks
+    boss_run_mode run_mode;
+    flight_mode_id flight_mode; // set by the enter_*_mode setters
+    Vec body_points[10];        // update_local_colliders_from_world turns them into body offsets
+    Vec sound_origin;           // projected from the camera each frame; sounds play from it
+    Vec last_body_center;       // body_center, copied at the end of each run_task
     AreaAttackHistory *attack_history;
     TBoss5GryphonColli *collider;
     RenderFadeState renderFadeStates[4];
