@@ -549,9 +549,9 @@ void TPlayerBattleCtrl4P::return_to_hunters_guild() {
 }
 
 void TPlayerBattleCtrl4P::reset_random_enemies_mode(TObject *) {
-    TLobby::clear_counter();
+    TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
-    set_keyboard_input_flag();
+    request_area_reload();
     lobby_rule_settings.reset_settings_to_default();
 }
 
@@ -698,7 +698,7 @@ void TPlayerBattleCtrl4P::destroy_dead_spots(TObject *parent) {
     while (parent->m_down != NULL && child != NULL) {
         cur = child;
         child = cur->m_next;
-        if (cur->check_value_equals(dead_spot_class_name)) {
+        if (cur->has_name(dead_spot_class_name)) {
             cur->queue_destruction();
         } else {
             destroy_dead_spots(cur);

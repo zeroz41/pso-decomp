@@ -573,9 +573,9 @@ void TPlayerBattleCtrl::end_battle_mode_cleanup() {
             delete lobby_idle_timeout_window;
             lobby_idle_timeout_window = NULL;
         }
-        TLobby::clear_counter();
+        TLobby::clear_quest_active_flag();
         quest_source = QUEST_SOURCE_NONE;
-        set_keyboard_input_flag();
+        request_area_reload();
         lobby_floor_reload_pending = 1;
         queue_destruction();
         break;
@@ -1166,7 +1166,7 @@ void finish_chr_select_scene_init(void) {
 void TLobby::destroy_matching_children() {
     TObject *down = this->m_down;
     while (down != NULL) {
-        if (down->check_value_equals(dead_spot_class_name)) {
+        if (down->has_name(dead_spot_class_name)) {
             down->queue_destruction();
         }
         ((TLobby *)down)->destroy_matching_children();

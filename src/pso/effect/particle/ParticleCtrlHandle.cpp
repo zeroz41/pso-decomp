@@ -9,7 +9,7 @@ void ParticleCtrlHandle::destroy_particle() {
 }
 
 TParticleCtrl *ParticleCtrlHandle::validate_ctrl() {
-    if (ctrl != NULL && !ctrl->check_value_equals(TParticleCtrl::class_name)) {
+    if (ctrl != NULL && !ctrl->has_name(TParticleCtrl::class_name)) {
         ctrl = NULL;
     }
     return ctrl;

@@ -707,7 +707,7 @@ void TQuestListVM::load_vm() {
 void TQuestListVM::set_enemy_mode_3(TObject *) {
     set_enemy_mode_flag();
     quest_source = QUEST_SOURCE_MEMCARD_DOWNLOAD;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 void TQuestListVM::close_windows() {

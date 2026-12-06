@@ -162,8 +162,8 @@ void TObjEneDarkGunCenter::gather_gunners() {
     gunner_count = 0;
     for (k = registered_player_count; k < registered_player_count + registered_enemy_count; k++) {
         gunner = (TObjEneDarkGunner *)TObjPlayer::get_player_data(k);
-        if (gunner != NULL && gunner->check_value_equals(dark_gunner_class_name) &&
-            parameters[0] == gunner->parameters[0] && room == gunner->room) {
+        if (gunner != NULL && gunner->has_name(dark_gunner_class_name) && parameters[0] == gunner->parameters[0] &&
+            room == gunner->room) {
             gunner->center_id = entity_id;
             gunner_ids[gunner_count++] = gunner->get_entity_id();
             if (gunner_count >= ARRAY_COUNT(gunner_ids)) {

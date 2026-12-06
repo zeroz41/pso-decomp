@@ -280,7 +280,7 @@ void TOTrapAncient01::update_holding() {
             if (!obj_is_hit_receivable(p)) {
                 break;
             }
-            if (!p->check_value_equals(TObjPlayer_name)) {
+            if (!p->has_name(TObjPlayer_name)) {
                 break;
             }
             p->receive_direct_attack(this, payload, NULL, -1, -1);

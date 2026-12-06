@@ -1113,7 +1113,7 @@ void TPositionSearch::store_position() {
 }
 
 s32 TItemList::is_item_valid(TItemList *list) {
-    return list->check_value_equals(class_name) && list->all_parents_unqueued_for_destruction();
+    return list->has_name(class_name) && list->all_parents_unqueued_for_destruction();
 }
 
 ItemDropQueue::~ItemDropQueue() {}

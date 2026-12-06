@@ -32,7 +32,7 @@ s32 init_lobby_area(void) {
     if (run_load_callback_table(lobby_floor_scene_callbacks, sizeof(lobby_floor_scene_callbacks)) == 0) {
         return 0;
     }
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();

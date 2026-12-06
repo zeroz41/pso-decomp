@@ -5144,9 +5144,9 @@ void qst_op_qexit() {
 }
 
 static void reset_random_enemies_mode(TObject *) {
-    TLobby::clear_counter();
+    TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 void qst_op_use_animation(u8 slot_reg, u8 anim_reg) {

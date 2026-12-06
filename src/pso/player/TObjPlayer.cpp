@@ -327,8 +327,7 @@ extern "C" TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot) 
         }
     }
     for (set = (TObjPlayerSet *)tl_06->m_down; set != NULL; set = (TObjPlayerSet *)set->m_next) {
-        if (set->check_value_equals(TObjPlayerSet::class_name) && slot == (s32)set->scale.x &&
-            set->set_params[0] == side) {
+        if (set->has_name(TObjPlayerSet::class_name) && slot == (s32)set->scale.x && set->set_params[0] == side) {
             return set;
         }
     }
@@ -893,7 +892,7 @@ void TObjPlayer::send_selected_spawn_position(u16 id) {
     s32 found = 0;
     TObjPlayerSet *o;
     for (o = (TObjPlayerSet *)tl_06->m_down; o != NULL; o = (TObjPlayerSet *)o->m_next) {
-        if (o->check_value_equals(TObjPlayerSet::class_name) && o->set_params[0] == 0 && (s32)o->scale.x == id) {
+        if (o->has_name(TObjPlayerSet::class_name) && o->set_params[0] == 0 && (s32)o->scale.x == id) {
             found = 1;
             break;
         }
@@ -927,7 +926,7 @@ void TObjPlayer::send_respawn_position() {
     c = list;
     count = 0;
     for (obj = (TObjPlayerSet *)tl_06->m_down; obj != NULL; obj = (TObjPlayerSet *)obj->m_next) {
-        if (obj->check_value_equals(TObjPlayerSet::class_name) && obj->set_params[0] == 0) {
+        if (obj->has_name(TObjPlayerSet::class_name) && obj->set_params[0] == 0) {
             f32 range = player_lock_range_sq;
             ok = 1;
             for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
@@ -1091,7 +1090,7 @@ void TObjPlayer::restore_state_on_area_entry() {
     }
     if (TFontSmallLobby::is_current_area_lobby()) {
         lobby_font = this->lobby_label;
-        if ((lobby_font != NULL) && lobby_font->check_value_equals(TFontSmallLobby_class_name)) {
+        if ((lobby_font != NULL) && lobby_font->has_name(TFontSmallLobby_class_name)) {
             this->lobby_label->queue_destruction();
         }
         this->lobby_label = TFontSmallLobby::create(this->get_entity_id() & 0xFFFFu);
@@ -5849,7 +5848,7 @@ void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color
 
     name = subject->get_name();
     if (name != NULL) {
-        if (subject->check_value_equals(TObjPlayer_name)) {
+        if (subject->has_name(TObjPlayer_name)) {
             draw_status_line(player, color, name, static_cast<TObjPlayer *>(subject)->calc_battle_score());
             return;
         }
@@ -5859,7 +5858,7 @@ void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color
 
 // Counts a kill unless the victim is a player on this player's own PK team.
 void TObjPlayer::record_kill(TObject *victim, s32 count) {
-    if (!victim->check_value_equals(TObjPlayer_name) || lobby_rule_settings.get_is_teams() != 1 ||
+    if (!victim->has_name(TObjPlayer_name) || lobby_rule_settings.get_is_teams() != 1 ||
         pk_state.get_team() != ((TObjPlayer *)victim)->pk_state.get_team()) {
         accumulate_damage_stats(&battle_score.kills, victim, count);
         play_sound_effect(0x4004B20A, 0, 0, 0);
@@ -5877,7 +5876,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
     TObjBase *source;
     if (is_technique_ready()) {
         source = attacker;
-        if (source->check_value_equals(TOMineTrap::class_name) &&
+        if (source->has_name(TOMineTrap::class_name) &&
             (owner = static_cast<TOMineTrap *>(source)->get_owner_entity_id()) != 0xFFFF) {
             source = find_entity_by_id(owner);
         }

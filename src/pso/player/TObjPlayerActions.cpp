@@ -1506,14 +1506,14 @@ void TObjPlayer::enter_death_state() {
     if (is_technique_ready()) {
         entity = find_entity_by_id(this->get_attacker_id());
         if (entity != NULL) {
-            if (entity->check_value_equals(TObjPlayer_name)) {
+            if (entity->has_name(TObjPlayer_name)) {
                 entity_id = (u16)this->get_entity_id();
                 other = (u16)((TObjBase *)entity)->get_entity_id();
                 if (other != entity_id) {
                     ((TObjPlayer *)entity)->record_kill(this, 1);
                 }
             }
-            if (!entity->check_value_equals(TOMineTrap::class_name)) {
+            if (!entity->has_name(TOMineTrap::class_name)) {
                 record_death(entity, 1);
             } else if ((killer = ((TOMineTrap *)entity)->get_owner_entity_id()) == 0xffffU) {
                 record_death(entity, 1);
@@ -1606,7 +1606,7 @@ void TObjPlayer::check_reopen_return_city_window() {
     TWindowCtrl::disable_client_main_menu((u16)this->get_entity_id());
     TWindowReturnCity *window = this->return_city_window;
     if ((window != NULL) && (!window->all_parents_unqueued_for_destruction() ||
-                             !return_city_window->check_value_equals(TWindowReturnCity::class_name))) {
+                             !return_city_window->has_name(TWindowReturnCity::class_name))) {
         this->return_city_window = NULL;
     }
     if ((((pad_binding.is_button_pressed(BUTTON_A) && !is_camera_mode_active()) && !is_technique_ready()) &&

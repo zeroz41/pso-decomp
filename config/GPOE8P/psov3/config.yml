@@ -4957,7 +4957,7 @@ force_active:
   - close__24TShopEquipmentSellWindowFv
   - close_all_windows__Fv
   - close_all_windows__6TLobbyFv
-  - close_and_advance__9TSaveChCrFQ29TSaveChCr10message_id
+  - show_message__9TSaveChCrFQ29TSaveChCr10message_id
   - close_and_advance_step2__9TSaveChCrFv
   - close_and_advance_to_3__9TSaveChCrFv
   - close_and_destroy__12TQuestListVMFv
@@ -13737,7 +13737,7 @@ force_active:
   - start_kafun_attack__16TObjEneMerillLiaFv
   - reset_active_state__18TObjEneBalClawClawFv
   - reset_all_tech_slots__20PlayerTechniqueStateFv
-  - reset_and_invoke__6TLobbyFv
+  - abort_area_load__6TLobbyFv
   - reset_and_recreate__14TBoss6PlotFalzFv
   - reset__11BmlResourceFv
   - reset_by_door__18TObjLazerFenceNormFv
@@ -13847,9 +13847,9 @@ force_active:
   - run_floor_initialize_callbacks__Fl
   - run_freeze_state__16TBoss3VoloptCoreFv
   - run_idle_state__16TObjEneBm5GibonUFl
-  - run_lobby_frame__Fv
+  - run_online_quest_frame__Fv
   - run_lobby_load_tables__6TLobbyFv
-  - run_main_frame__Fv
+  - run_online_non_quest_frame__Fv
   - run_offline_area_transfer__Fv
   - run_offline_game_frame__Fv
   - run_offline_transfer_frame__Fv

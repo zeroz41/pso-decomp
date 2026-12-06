@@ -23,7 +23,7 @@ struct TODoorFourLightSpace : public TODoorBase {
 
 LAYOUT_ASSERT(TODoorFourLightSpace_size, sizeof(TODoorFourLightSpace) == 0xF8);
 
-// Empty hooks the Gal Gryphon pillar demo cleanup calls.
-void cleanup_pillar_demo_stub_a(void);
-void cleanup_pillar_demo_stub_b(void);
+// Empty hooks load_gryphon_area_objects / free_gryphon_area_objects call.
+void free_gryphon_area_objects_stub(void);
+void load_gryphon_area_objects_stub(void);
 #endif

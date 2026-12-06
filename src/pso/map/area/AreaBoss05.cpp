@@ -15,18 +15,18 @@
 #include "pso/boss/galgryphon/Boss5PillarCleanup.h"
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
-FloorResourceCallbacks gryphon_area_cleanup_callbacks[1] = {
-    { cleanup_boss5_pillars, cleanup_pillar_demo },
+FloorResourceCallbacks gryphon_area_scene_callbacks[1] = {
+    { load_gryphon_area_objects, free_gryphon_area_objects },
 };
 
 s32 init_gryphon_area(void) {
     LightEntry l;
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     TParticleCtrl::init_heap(0x100000);
-    run_load_callback_table(gryphon_area_cleanup_callbacks, sizeof(gryphon_area_cleanup_callbacks));
+    run_load_callback_table(gryphon_area_scene_callbacks, sizeof(gryphon_area_scene_callbacks));
     l.direction.x = -0.46f;
     l.direction.y = 0.88f;
     l.direction.z = -0.13f;
@@ -53,7 +53,7 @@ void cleanup_gryphon_area(void) {
     refresh_render_state();
     stop_audio_streams();
     stop_cue_stream();
-    call_funcs_reverse(gryphon_area_cleanup_callbacks, sizeof(gryphon_area_cleanup_callbacks));
+    call_funcs_reverse(gryphon_area_scene_callbacks, sizeof(gryphon_area_scene_callbacks));
     TParticleCtrl::free_heap();
     update_current_floor();
     unload_current_floor_resources();

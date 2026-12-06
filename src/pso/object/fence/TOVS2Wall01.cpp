@@ -459,7 +459,7 @@ void handle_6x86_hit_destructible_object(game_subcommand *subcommand) {
     }
     o = (TOVS2Wall01 *)find_entity_by_id(id);
     if (o != NULL) {
-        if (!o->check_value_equals(vs2_wall01_class_name)) {
+        if (!o->has_name(vs2_wall01_class_name)) {
             return;
         }
         switch (wall_hit_packet->update_reason) {

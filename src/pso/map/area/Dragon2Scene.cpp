@@ -16,7 +16,7 @@
 
 s32 load_dragon2_scene(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     load_static_resource_callbacks();
@@ -39,7 +39,7 @@ void update_field_state() {
 
 s32 init_particle_model() {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();

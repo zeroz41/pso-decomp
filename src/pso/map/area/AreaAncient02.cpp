@@ -12,7 +12,7 @@
 
 s32 init_ancient2_area(void) {
     load_floor_sound_bank(get_current_floor_area());
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();

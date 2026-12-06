@@ -39,10 +39,6 @@ struct TKeyBoardControl : public TObject {
     void set_composer_flag62_bit4();
 };
 
-s32 get_key_state();
-
-s32 get_input();
-
 LAYOUT_ASSERT(TKeyBoardControl_size, sizeof(TKeyBoardControl) == 0x2C);
 
 #endif

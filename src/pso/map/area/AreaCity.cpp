@@ -46,7 +46,7 @@ FloorResourceCallbacks TLobby_scene_load_callback_table[12] = {
 s32 init_city_area(void) {
     load_floor_sound_bank(get_current_floor_area());
     init_city_area_stub();
-    if (TLobby::check_disconnect_conditions() != 0) {
+    if (TLobby::load_area_resources() != 0) {
         return 0;
     }
     init_area_lights();

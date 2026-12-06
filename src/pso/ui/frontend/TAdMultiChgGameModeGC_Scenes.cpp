@@ -243,23 +243,23 @@ void init_game_mode_select_scene(void) {
     }
     reset_controller_input_state();
     clear_resource_load_tasks();
-    reset_keyboard_state();
-    apply_phase_keyboard_mode();
+    clear_load_reset_request();
+    install_phase_reset_callback();
     run_load_callback_table(game_mode_select_scene_callbacks, sizeof(game_mode_select_scene_callbacks));
-    if (is_area_transfer_pending()) {
-        invoke_callback();
-        TLobby::clear_callback_and_reset_keyboard();
-        reset_keyboard_state();
+    if (is_load_reset_pending()) {
+        run_reset_callback();
+        TLobby::clear_reset_callback();
+        clear_load_reset_request();
         return;
     }
     run_load_callback_table(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
-    if (is_area_transfer_pending()) {
-        invoke_callback();
-        TLobby::clear_callback_and_reset_keyboard();
-        reset_keyboard_state();
+    if (is_load_reset_pending()) {
+        run_reset_callback();
+        TLobby::clear_reset_callback();
+        clear_load_reset_request();
         return;
     }
-    TLobby::clear_callback_and_reset_keyboard();
+    TLobby::clear_reset_callback();
     TParticleCtrl::init_heap(0x100000);
     init_menu_scene_lights(&default_scene_light_config, 4);
     scene_light_state.direction.y = -1.0f * sin_table_lookup(ANGLE_DEGREES(30));

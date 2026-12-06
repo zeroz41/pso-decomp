@@ -108,7 +108,7 @@ MainPhaseEntry main_phase_table[] = {
     { TEnding::start_secret_ending_scene, run_game_frame, release_ending_scene },
     { TAdMultiChgGameModeGC::init_level_select_phase, run_game_mode_select_frame, release_scene_resources },
     { init_offline_game_scene, dispatch_offline_main_frame, teardown_scene },
-    { run_online_lobby_scene, update_camera_state, cleanup_online_lobby_scene },
+    { run_online_lobby_scene, run_online_lobby_frame, cleanup_online_lobby_scene },
     { TEnding::start_ending_scene, run_game_frame, release_ending_scene },
     { NULL, NULL, NULL },
     { init_single_player_char_select_scene, run_single_player_char_select_frame, release_single_ply_chr_select_scene },
@@ -276,7 +276,7 @@ main_phase_id request_queued_main_phase(void) {
     return main_phase_state.next = main_phase_state.queued_main_phase;
 }
 
-void clear_keyboard_key_state(void) {
+void clear_area_change_pending(void) {
     keyboard_key_state = 0;
 }
 
@@ -284,15 +284,15 @@ void mark_area_change_pending(void) {
     keyboard_key_state = 1;
 }
 
-s32 get_key_state() {
+s32 is_area_change_pending() {
     return keyboard_key_state;
 }
 
-void deactivate_keyboard(void) {
+void clear_floor_reload_pending(void) {
     keyboard_active_flag = 0;
 }
 
-void activate_keyboard(void) {
+void request_floor_reload(void) {
     keyboard_active_flag = 1;
 }
 
@@ -300,15 +300,15 @@ BOOL is_keyboard_active(void) {
     return keyboard_active_flag ? TRUE : FALSE;
 }
 
-void clear_keyboard_input_flag(void) {
+void clear_area_reload_pending(void) {
     keyboard_input_flag = 0;
 }
 
-void set_keyboard_input_flag(void) {
+void request_area_reload(void) {
     keyboard_input_flag = 1;
 }
 
-s32 get_input() {
+s32 is_area_reload_pending() {
     return keyboard_input_flag;
 }
 

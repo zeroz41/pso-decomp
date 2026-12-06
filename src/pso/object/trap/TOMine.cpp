@@ -360,8 +360,8 @@ void TOMine::trigger_group() {
         for (i = registered_enemy_count; i < entity_table_count; i++) {
             mine = static_cast<TOMine *>(static_cast<TObject *>(TObjPlayer::get_player_data(i)));
             if (mine != NULL && mine != this &&
-                (mine->check_value_equals(mine_icon01_name) || mine->check_value_equals(mine_icon02_name) ||
-                 mine->check_value_equals(mine_icon03_name) || mine->check_value_equals(mine_icon04_name)) &&
+                (mine->has_name(mine_icon01_name) || mine->has_name(mine_icon02_name) ||
+                 mine->has_name(mine_icon03_name) || mine->has_name(mine_icon04_name)) &&
                 mine->behavior == BEHAVIOR_GROUP && mine->group_id == group_id) {
                 mine->update_trigger();
             }
@@ -762,7 +762,7 @@ void TOMineTrap::destroy_matching_traps() {
     s32 i;
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         obj = TObjPlayer::get_player_data(i);
-        if (obj != 0 && obj->check_value_equals(class_name)) {
+        if (obj != 0 && obj->has_name(class_name)) {
             obj->queue_destruction();
         }
     }
@@ -846,7 +846,7 @@ void TOMineTrap::run_task() {
                     }
                     target->record_attack_source(get_owner_entity_id());
                 }
-            } else if (p->check_value_equals(class_name)) {
+            } else if (p->has_name(class_name)) {
                 if (horizontal_distance_squared(&position, &p->position) < trigger_radius * trigger_radius) {
                     target = p;
                     target->receive_physical_attack(this, 1.0f);
@@ -949,7 +949,7 @@ f32 TOMineTrap::receive_physical_attack(TObjChara *attacker, f32) {
     case MODE_WAIT:
     case MODE_UNUSED:
     case MODE_ARMED:
-        if ((attacker != NULL) && attacker->check_value_equals(class_name)) {
+        if ((attacker != NULL) && attacker->has_name(class_name)) {
             set_triggered();
             if (set_params[1] > 15) {
                 set_params[1] = 15;
@@ -988,7 +988,7 @@ void handle_6x80_trigger_trap(game_subcommand *subcommand) {
         if (p == NULL) {
             continue;
         }
-        if (!p->check_value_equals(TOMineTrap::class_name)) {
+        if (!p->has_name(TOMineTrap::class_name)) {
             continue;
         }
         if (packet->trap_number != p->get_trap_number()) {

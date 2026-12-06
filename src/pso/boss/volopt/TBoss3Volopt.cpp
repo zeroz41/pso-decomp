@@ -231,7 +231,7 @@ void TObject::pause_update() {
     m_flags |= PAUSE_UPDATE;
 }
 
-BOOL TObject::check_value_equals(const char *name) const {
+BOOL TObject::has_name(const char *name) const {
     return m_name == name;
 }
 
@@ -1277,9 +1277,9 @@ void TBoss3Volopt::push_actors_out(s32 phase2) {
             continue;
         if (actor->bodies == NULL)
             continue;
-        if (actor->check_value_equals(TOCapsuleAncient01::class_name))
+        if (actor->has_name(TOCapsuleAncient01::class_name))
             continue;
-        if (actor->check_value_equals(door_vo_ship_class_name))
+        if (actor->has_name(door_vo_ship_class_name))
             continue;
         if (!(actor->bodies->flags & COLLISION_BODY_INTERACT))
             continue;

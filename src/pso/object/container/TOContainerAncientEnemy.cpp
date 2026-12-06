@@ -327,7 +327,7 @@ void TOContainerAncientItem::spawn_break_effects() const {
     b.floor_y = b.pos.y;
     b.model = get_bml_model(ancient_container_resource_bundle, 2);
     b.textures = get_bml_texlist(ancient_container_resource_bundle, 2);
-    if (check_value_equals(container_ancient_item_rare_name)) {
+    if (has_name(container_ancient_item_rare_name)) {
         a.textures = ancient_container_fragment_texture_lists[1];
         b.textures = ancient_container_fragment_texture_lists[2];
     }
@@ -505,7 +505,7 @@ void TOContainerAncientEnemy::spawn_break_effects() const {
         b.floor_y = this->position.y;
         b.model = get_bml_model(ancient_container_resource_bundle, 2);
         b.textures = get_bml_texlist(ancient_container_resource_bundle, 2);
-        if (check_value_equals(TOContainerAncientEnemyRare::class_name)) {
+        if (has_name(TOContainerAncientEnemyRare::class_name)) {
             a.textures = ancient_container_fragment_texture_lists[1];
             b.textures = ancient_container_fragment_texture_lists[2];
         }

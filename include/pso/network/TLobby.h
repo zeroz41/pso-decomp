@@ -130,7 +130,7 @@ struct TLobby : public TObject {
     static char *init_serial_access();
 
     static s32 is_idle();
-    static void clear_counter();
+    static void clear_quest_active_flag();
     static void reset_quest_counter();
     static void set_cleanup_flag();
     static void reset_door_state();
@@ -161,11 +161,12 @@ struct TLobby : public TObject {
     static void create_tasks();
     static void clear_session_buffers();
     static s32 run_lobby_load_tables();
-    static s32 check_disconnect_conditions();
-    static void reset_and_invoke();
-    static void clear_callback_and_reset_keyboard();
-    // Sets the callback invoke_callback runs (main_phase_deferred_callback).
-    static void set_keyboard_mode(void (*callback)());
+    // Returns 1 when a load step failed or a reset request arrived (the load is aborted), 0 when the area loaded.
+    static s32 load_area_resources();
+    static void abort_area_load();
+    static void clear_reset_callback();
+    // Sets the callback run_reset_callback runs (reset_callback).
+    static void set_reset_callback(void (*callback)());
     // Empties the com card list on floor load and unload.
     static void reset_state();
     static void reset_lobby_state(char *time);

@@ -57,7 +57,7 @@ public:
     TWindowMessage *owned_window;
 
 public:
-    void close_and_advance(message_id message);
+    void show_message(message_id message);
     void set_message_by_index(message_id message);
     void open_message_window(const char *text);
     void destroy_if_keyboard_idle();

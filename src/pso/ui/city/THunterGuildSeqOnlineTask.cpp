@@ -267,12 +267,12 @@ void handle_quest_ready() {
             m = QUEST_SOURCE_ONLINE_CHALLENGE;
         }
         quest_source = m;
-        set_keyboard_input_flag();
+        request_area_reload();
         TWindowCtrl::unsuppress_slot(local_client_id);
     } else {
-        TLobby::clear_counter();
+        TLobby::clear_quest_active_flag();
         quest_source = QUEST_SOURCE_NONE;
-        clear_keyboard_input_flag();
+        clear_area_reload_pending();
         q = &quest_list_online_bin_download_state;
         if (q->buffer != NULL) {
             delete[] q->buffer;
@@ -313,10 +313,10 @@ void handle_quest_ready() {
 
 void close_windows_and_reset() {
     OnlineQuestDownloadState *q;
-    if (get_input() == 0) {
-        TLobby::clear_counter();
+    if (is_area_reload_pending() == 0) {
+        TLobby::clear_quest_active_flag();
         quest_source = QUEST_SOURCE_NONE;
-        clear_keyboard_input_flag();
+        clear_area_reload_pending();
         q = &quest_list_online_bin_download_state;
         if (q->buffer != NULL) {
             delete[] q->buffer;

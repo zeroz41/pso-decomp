@@ -40,7 +40,7 @@ LeaderSelection leader_selection;
 s32 run_load_callback_table(FloorResourceCallbacks *table, u32 size) {
     s32 n = size / sizeof(FloorResourceCallbacks);
     while (n > 0) {
-        if (is_area_transfer_pending()) {
+        if (is_load_reset_pending()) {
             return 0;
         }
         if (table->load != NULL) {

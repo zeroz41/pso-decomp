@@ -181,7 +181,7 @@ UdpTestGameEntry lobby_udp_test_game_entries[2] = {
 
 s16 lobby_floor_reload_pending;
 int new_game_setup_flags;
-connect_result online_lobby_scene_handle;
+connect_result online_connect_result;
 s32 online_lobby_frame_counter;
 
 void TAdDialingSelectGC::render() {}
@@ -239,30 +239,30 @@ void run_online_lobby_scene(void) {
     TKeyBoardControl::update();
     quest_flag_sync_stub();
     reset_controller_input_state();
-    clear_keyboard_key_state();
+    clear_area_change_pending();
     set_fallback_main_phase(MAIN_PHASE_TITLE);
     set_queued_main_phase(MAIN_PHASE_ONLINE);
     clear_resource_load_tasks();
     create_map_csn_ctrl();
     create_quad_sprites();
     TLoadCtrl::poll_default();
-    reset_keyboard_state();
-    apply_phase_keyboard_mode();
+    clear_load_reset_request();
+    install_phase_reset_callback();
     run_load_callback_table(online_lobby_scene_callback_table, sizeof(online_lobby_scene_callback_table));
-    if (is_area_transfer_pending()) {
-        reset_keyboard_state();
-        invoke_callback();
-        TLobby::clear_callback_and_reset_keyboard();
+    if (is_load_reset_pending()) {
+        clear_load_reset_request();
+        run_reset_callback();
+        TLobby::clear_reset_callback();
         TLoadCtrl::cleanup_scene();
         return;
     }
-    TLobby::clear_callback_and_reset_keyboard();
+    TLobby::clear_reset_callback();
     reset_online_story_select();
     load_floor_object_set(15);
     TAdDialingGC::open();
     ((TAdDialingGC *)tl_window)->create();
-    online_lobby_scene_handle = init_network_and_connect();
-    TAdDialingGC::set_dial_result(online_lobby_scene_handle);
+    online_connect_result = init_network_and_connect();
+    TAdDialingGC::set_dial_result(online_connect_result);
     TLoadCtrl::set_poll_input(0);
     while (TAdDialingGC::get_instance() != 0) {
         begin_gx_frame();
@@ -282,7 +282,7 @@ void run_online_lobby_scene(void) {
     }
     TLoadCtrl::set_poll_input(1);
     TAdDialingGC::close();
-    if (online_lobby_scene_handle != CONNECT_RESULT_OK) {
+    if (online_connect_result != CONNECT_RESULT_OK) {
         TAdSinglePlyChrSelectGC::init();
         set_queued_main_phase(MAIN_PHASE_TITLE);
         request_main_phase(MAIN_PHASE_CHAR_SELECT);
@@ -319,19 +319,19 @@ void run_online_lobby_scene(void) {
     render_tick();
 }
 
-void run_lobby_frame();
+void run_online_quest_frame();
 
-void run_main_frame();
+void run_online_non_quest_frame();
 
-void update_camera_state() {
+void run_online_lobby_frame() {
     if (is_quest_active()) {
-        run_lobby_frame();
+        run_online_quest_frame();
         return;
     }
-    run_main_frame();
+    run_online_non_quest_frame();
 }
 
-void run_main_frame() {
+void run_online_non_quest_frame() {
     s32 frame_count;
     begin_gx_frame();
     update_controller_input();
@@ -360,17 +360,17 @@ void run_main_frame() {
         }
     }
     update_periodic_tick();
-    if (get_input() != 0) {
+    if (is_area_reload_pending() != 0) {
         start_quest_mission();
-        clear_keyboard_input_flag();
+        clear_area_reload_pending();
     }
-    if (get_key_state() != 0) {
+    if (is_area_change_pending() != 0) {
         change_floor_reload_area();
-        clear_keyboard_key_state();
+        clear_area_change_pending();
     }
     if (is_keyboard_active()) {
         reload_floor_scene();
-        deactivate_keyboard();
+        clear_floor_reload_pending();
     }
     if (lobby_floor_reload_pending == 1) {
         reload_lobby_floor_scene();
@@ -385,7 +385,7 @@ void run_main_frame() {
     render_tick();
 }
 
-void run_lobby_frame() {
+void run_online_quest_frame() {
     s32 frame_count;
     begin_gx_frame();
     update_controller_input();
@@ -420,17 +420,17 @@ void run_lobby_frame() {
         TLobby::send_logout();
         request_main_phase(MAIN_PHASE_RESET);
     }
-    if (get_key_state() != 0) {
+    if (is_area_change_pending() != 0) {
         change_floor_reload_area();
-        clear_keyboard_key_state();
+        clear_area_change_pending();
     }
     if (is_keyboard_active()) {
         reload_floor_scene();
-        deactivate_keyboard();
+        clear_floor_reload_pending();
     }
-    if (get_input() != 0) {
+    if (is_area_reload_pending() != 0) {
         reload_lobby_floor_scene();
-        clear_keyboard_input_flag();
+        clear_area_reload_pending();
     }
     render_tick();
 }
@@ -451,7 +451,7 @@ void cleanup_online_lobby_scene(void) {
         i += 1;
     } while (i < 30);
     cleanup();
-    if (online_lobby_scene_handle == CONNECT_RESULT_OK) {
+    if (online_connect_result == CONNECT_RESULT_OK) {
         run_area_scene_cleanup(&floor_transition_state);
     }
     free_single_player_chr_select();
@@ -498,7 +498,7 @@ void change_floor_reload_area(void) {
         reset_enemy_and_object_ids();
         select_game_player_actions();
         copy_game_variations(game_variations[0], 128);
-        apply_phase_keyboard_mode();
+        install_phase_reset_callback();
         run_load_callback_table(lobby_area_reload_callbacks, sizeof(lobby_area_reload_callbacks));
         reset_item_id_counters();
         reset_floor_items();
@@ -528,11 +528,11 @@ void change_floor_reload_area(void) {
     if (quest_area_manager != NULL) {
         new TQuestThread(quest_area_manager, 0);
     }
-    if (is_area_transfer_pending()) {
-        reset_keyboard_state();
-        TLobby::clear_callback_and_reset_keyboard();
+    if (is_load_reset_pending()) {
+        clear_load_reset_request();
+        TLobby::clear_reset_callback();
     }
-    TLobby::clear_callback_and_reset_keyboard();
+    TLobby::clear_reset_callback();
 }
 
 void start_quest_mission(void) {
@@ -606,7 +606,7 @@ void TLobby::free_objects() {
     }
     clear_enabled_main_warps();
     THunterGuildSeqOffline::reset_quest_result_callbacks();
-    clear_counter();
+    clear_quest_active_flag();
     reset_door_state();
     TObjDoor::reset_instance();
     set_cleanup_flag();
@@ -779,8 +779,8 @@ void reset_to_chr_select() {
     reset_controller_input_state();
     TLobby::send_logout();
     TLobby::free_objects();
-    clear_keyboard_input_flag();
-    TLobby::clear_counter();
+    clear_area_reload_pending();
+    TLobby::clear_quest_active_flag();
     TAdSinglePlyChrSelectGC::init();
     set_queued_main_phase(MAIN_PHASE_TIME_SET);
     request_main_phase(MAIN_PHASE_CHAR_SELECT);

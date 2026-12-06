@@ -421,7 +421,7 @@ TPlayerParticleOwner::~TPlayerParticleOwner() {
 }
 
 TParticleCtrl *TPlayerParticleOwner::get_particle() {
-    if (particle != 0 && !reinterpret_cast<TObject *>(particle)->check_value_equals(TParticleCtrl::class_name)) {
+    if (particle != 0 && !reinterpret_cast<TObject *>(particle)->has_name(TParticleCtrl::class_name)) {
         particle = 0;
     }
     return particle;

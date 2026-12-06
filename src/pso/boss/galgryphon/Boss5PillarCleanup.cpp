@@ -9,23 +9,23 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/door/TODoorFourLightSpace.h"
 
-void cleanup_boss5_pillars() {
+void load_gryphon_area_objects() {
     load_boss5_common_assets();
     TObjBoss5PillarDemo::update_active_pillar();
-    cleanup_pillar_demo_stub_b();
+    load_gryphon_area_objects_stub();
     TObjBoss5PillarCtrl::forward_pillar_2B710();
-    pillar_demo_stub_b();
+    load_pillar_demo_stub();
     boss5_ctrl_instance = NULL;
 }
 
-void cleanup_pillar_demo() {
+void free_gryphon_area_objects() {
     if (boss5_ctrl_instance != NULL) {
         boss5_ctrl_instance->queue_destruction();
         boss5_ctrl_instance = NULL;
     }
-    pillar_demo_stub_a();
+    free_pillar_demo_stub();
     TObjBoss5PillarCtrl::update_pillar();
-    cleanup_pillar_demo_stub_a();
+    free_gryphon_area_objects_stub();
     clear_pillar_target_refs();
     free_boss5_common_assets();
 }

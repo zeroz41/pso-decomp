@@ -55,7 +55,7 @@ struct KeyboardKeyState {
     s32 is_shift_held();
     u8 get_pending_key(u8 index);
     s32 is_key_pressed(u8 key);
-    u8 get_key_state();
+    u8 get_layout();
     static void process_raw_key(KeyboardKeyState *kb, u8 key, u32 *pressed);
     void process_key_reports();
     void reset_port_if_connected(u8 chan);

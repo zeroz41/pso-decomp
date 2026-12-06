@@ -198,7 +198,7 @@ void TWindowKeyBoardHard::set_mode3() {
 }
 
 void TWindowKeyBoardHard::update_modifier_flags() {
-    if (hardware_keyboard_state.get_key_state() != KEYBOARD_LAYOUT_JP) {
+    if (hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP) {
         if (hardware_keyboard_state.is_key_pressed(0x56) || hardware_keyboard_state.is_key_pressed(0x5B)) {
             input_flags |= 2;
         } else {
@@ -220,8 +220,8 @@ void TWindowKeyBoardHard::update_modifier_flags() {
     } else {
         input_flags &= ~0x8;
     }
-    if ((hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_FR) ||
-        (hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_DE)) {
+    if ((hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_FR) ||
+        (hardware_keyboard_state.get_layout() == KEYBOARD_LAYOUT_DE)) {
         input_flags |= 1;
     } else {
         input_flags &= ~0x1;
@@ -317,7 +317,7 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
     TWindowKeyBoardBase *w;
 
     busy = current_language;
-    switch (hardware_keyboard_state.get_key_state()) {
+    switch (hardware_keyboard_state.get_layout()) {
     case KEYBOARD_LAYOUT_JP:
         key = keyboard_jp_unshifted_map[key];
         break;
@@ -461,7 +461,7 @@ s32 TWindowKeyBoardHard::poll_input() {
     if (input_flags & 0x40) {
         return 3;
     }
-    switch ((s32)hardware_keyboard_state.get_key_state()) {
+    switch ((s32)hardware_keyboard_state.get_layout()) {
     case KEYBOARD_LAYOUT_ES:
         return 1;
     case KEYBOARD_LAYOUT_FR:
@@ -504,8 +504,8 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
     } else {
         shift = input_flags & 0x80;
     }
-    if (!(m_control->composition_flags & 1) || hardware_keyboard_state.get_key_state() != KEYBOARD_LAYOUT_JP) {
-        switch (hardware_keyboard_state.get_key_state()) {
+    if (!(m_control->composition_flags & 1) || hardware_keyboard_state.get_layout() != KEYBOARD_LAYOUT_JP) {
+        switch (hardware_keyboard_state.get_layout()) {
         case KEYBOARD_LAYOUT_JP:
             if ((input_flags & 4) && current_language == LANGUAGE_JAPANESE) {
                 *out_char = keyboard_jp_symbol_map[key];

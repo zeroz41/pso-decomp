@@ -1198,7 +1198,7 @@ TMCFormatSequence::~TMCFormatSequence() {
 void TMCFormatSequence::run_task() {
     switch (this->state) {
     case STATE_OPEN_PROMPT:
-        open_windows();
+        update_open_prompt();
         return;
     case STATE_CONFIRM:
         process_format_result();
@@ -1215,7 +1215,7 @@ void TMCFormatSequence::run_task() {
     }
 }
 
-void TMCFormatSequence::open_windows() {
+void TMCFormatSequence::update_open_prompt() {
     if (this->message_window == NULL) {
         static const NJS_POINT2 window_size = { 444.0f, 84.0f };
         NJS_POINT2 t = window_size;

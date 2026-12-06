@@ -85,11 +85,11 @@ AdxfHandle **pending_file_read_handle_ref;
 s32 pending_file_read_sector_count;
 void *pending_file_read_destination;
 s32 pending_file_read_flush_requested;
-void (*main_phase_deferred_callback)();
+void (*reset_callback)();
 s32 quest_download_server_ready;
 u8 lobby_state_byte_flag;
 u8 lobby_wait_ready_flag;
-u8 area_transfer_pending_flag;
+u8 load_reset_pending;
 char load_file_prc_buffer_tag[] = "MallocLoadFilePrc";
 // clang-format off
 DiskErrorMsg disk_error_msg_table[5] = {
@@ -112,48 +112,48 @@ NJS_TEXNAME er_mes_texnames[5] = {
 };
 __declspec(section ".data") NJS_TEXLIST er_mes_texlist = { er_mes_texnames, 5 };
 
-void reset_keyboard_state() {
-    area_transfer_pending_flag = 0;
+void clear_load_reset_request() {
+    load_reset_pending = 0;
     clear_controller_reset_request();
 }
 
-void flag_pending_area_transfer(void) {
-    if (main_phase_deferred_callback != NULL) {
-        area_transfer_pending_flag = 1;
+void request_load_reset(void) {
+    if (reset_callback != NULL) {
+        load_reset_pending = 1;
     }
 }
 
-s32 is_area_transfer_pending() {
-    return area_transfer_pending_flag ? 1 : 0;
+s32 is_load_reset_pending() {
+    return load_reset_pending ? 1 : 0;
 }
 
-void TLobby::clear_callback_and_reset_keyboard() {
-    set_keyboard_mode(0);
+void TLobby::clear_reset_callback() {
+    set_reset_callback(0);
     clear_controller_reset_request();
 }
 
-void apply_phase_keyboard_mode() {
+void install_phase_reset_callback() {
     switch (get_main_phase()) {
     case MAIN_PHASE_ONLINE:
         if (is_quest_active()) {
-            TLobby::set_keyboard_mode(init_chr_select);
+            TLobby::set_reset_callback(init_chr_select);
         } else {
-            TLobby::set_keyboard_mode(reset_to_chr_select);
+            TLobby::set_reset_callback(reset_to_chr_select);
         }
         break;
     case MAIN_PHASE_OFFLINE_GAME:
         if (is_quest_active()) {
-            TLobby::set_keyboard_mode(shutdown_keyboard_control);
+            TLobby::set_reset_callback(reset_offline_quest_game);
         } else {
-            TLobby::set_keyboard_mode(reset_keyboard_input);
+            TLobby::set_reset_callback(reset_offline_game);
         }
         break;
     case MAIN_PHASE_LOGO:
     case MAIN_PHASE_TITLE:
-        TLobby::set_keyboard_mode(reset_to_fallback_main_phase);
+        TLobby::set_reset_callback(reset_to_fallback_main_phase);
         break;
     default:
-        TLobby::set_keyboard_mode(0);
+        TLobby::set_reset_callback(0);
         break;
     }
 }
@@ -163,14 +163,14 @@ void reset_to_fallback_main_phase(void) {
     switch_to_fallback_main_phase();
 }
 
-void invoke_callback() {
-    if (main_phase_deferred_callback != NULL) {
-        main_phase_deferred_callback();
+void run_reset_callback() {
+    if (reset_callback != NULL) {
+        reset_callback();
     }
 }
 
-void TLobby::set_keyboard_mode(void (*callback)()) {
-    main_phase_deferred_callback = callback;
+void TLobby::set_reset_callback(void (*callback)()) {
+    reset_callback = callback;
 }
 
 void flush_pending() {
@@ -737,7 +737,7 @@ void run_frame() {
     }
     restore_saved_depth_alpha_state();
     if (static_cast<s8>(poll_reset_request()) != 0) {
-        flag_pending_area_transfer();
+        request_load_reset();
     }
     draw_loading_compass();
     render_tick();

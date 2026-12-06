@@ -391,13 +391,13 @@ void THunterGuildSeqOnline_Server::on_quest_downloaded() {
 void set_random_enemies_mode(TObject *) {
     set_enemy_mode_flag();
     quest_source = QUEST_SOURCE_ONLINE;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 void reset_random_enemies_mode(TObject *) {
-    TLobby::clear_counter();
+    TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 THunterGuildSeqOnline_Client::THunterGuildSeqOnline_Client(TObject *parent, TObjPlayer *player)

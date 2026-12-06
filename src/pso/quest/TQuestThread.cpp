@@ -725,7 +725,7 @@ void TQuestThread::run_task() {
         }
         break;
     case QST_WAIT_FADE:
-        if (get_quest_thread_state() == TScreenFadeController::MODE_IDLE) {
+        if (get_screen_fade_mode() == TScreenFadeController::MODE_IDLE) {
             state = QST_RUNNING;
         }
         break;
@@ -784,7 +784,7 @@ void TQuestThread::destroy_all_in(TObject *parent) {
     while (parent->m_down != NULL && child != NULL) {
         TObject *cur = child;
         child = child->m_next;
-        if (cur->check_value_equals(quest_thread_class_name)) {
+        if (cur->has_name(quest_thread_class_name)) {
             cur->queue_destruction();
         } else {
             destroy_all_in(cur);
@@ -887,7 +887,7 @@ void TQuestThreadBoard::run_task() {
         }
         break;
     case QST_WAIT_FADE:
-        if (get_quest_thread_state() == TScreenFadeController::MODE_IDLE) {
+        if (get_screen_fade_mode() == TScreenFadeController::MODE_IDLE) {
             state = QST_RUNNING;
         }
         break;

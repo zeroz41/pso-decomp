@@ -10,7 +10,7 @@ struct Vec;
 #include <stddef.h>
 
 // The output modes of sndOutputMode, which apply_sound_output_mode also gives the
-// ADX streams (mono only for SOUND_OUTPUT_MONO); set_sound_output_mode picks
+// ADX streams (mono only for SOUND_OUTPUT_MONO); set_sound_mode_option picks
 // SOUND_OUTPUT_SURROUND when the surround option is on.
 enum sound_output_mode {
     SOUND_OUTPUT_MONO,

@@ -459,6 +459,6 @@ s32 TODoorFourLightSpace::init_door_switch_binding() {
     return this->switch_id;
 }
 
-void cleanup_pillar_demo_stub_b(void) {}
+void load_gryphon_area_objects_stub(void) {}
 
-void cleanup_pillar_demo_stub_a(void) {}
+void free_gryphon_area_objects_stub(void) {}

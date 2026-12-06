@@ -32,6 +32,6 @@ public:
 };
 
 LAYOUT_ASSERT(TScreenFadeController_size, sizeof(TScreenFadeController) == 0x2C);
-TScreenFadeController::mode_id get_quest_thread_state();
+TScreenFadeController::mode_id get_screen_fade_mode();
 
 #endif

@@ -266,7 +266,7 @@ void handle_6x91_update_attackable_col_state(game_subcommand *subcommand) {
         if (command->header.entity_id != NO_ENTITY_ID && command->header.entity_id >= FIRST_OBJECT_ID) {
             col = (TOAttackableCol *)find_entity_by_id(command->header.entity_id);
             if (col != NULL) {
-                if (col->check_value_equals(attackable_col_name)) {
+                if (col->has_name(attackable_col_name)) {
                     QuestObjectEntry saved;
                     switch (command->is_destroyed) {
                     case 0:

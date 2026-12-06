@@ -587,7 +587,7 @@ s32 run_floor_initialize_callbacks(s32 area) {
         return 1;
     }
     while ((f = p->initialize) != 0) {
-        if (is_area_transfer_pending()) {
+        if (is_load_reset_pending()) {
             return 0;
         }
         f();

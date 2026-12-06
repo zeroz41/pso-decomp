@@ -99,19 +99,19 @@ void THunterGuildSeqOffline::set_state_close2(TShopWindowBase *) {
 void THunterGuildSeqOffline::set_enemy_mode_5(TObject *) {
     set_enemy_mode_flag();
     quest_source = QUEST_SOURCE_OFFLINE_FILE_REFRESH;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 void THunterGuildSeqOffline::set_enemy_mode_1(TObject *) {
     set_enemy_mode_flag();
     quest_source = QUEST_SOURCE_OFFLINE_FILE;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 void THunterGuildSeqOffline::set_enemy_mode_0(TObject *) {
-    TLobby::clear_counter();
+    TLobby::clear_quest_active_flag();
     quest_source = QUEST_SOURCE_NONE;
-    set_keyboard_input_flag();
+    request_area_reload();
 }
 
 void THunterGuildSeqOffline::request_close(TShopWindowBase *) {

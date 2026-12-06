@@ -130,7 +130,7 @@ void TSaveChCr::set_message_by_index(message_id message) {
     open_message_window(get_localized_text_entry(text->group, text->entry));
 }
 
-void TSaveChCr::close_and_advance(message_id message) {
+void TSaveChCr::show_message(message_id message) {
     close_window();
     set_message_by_index(message);
 }
@@ -186,7 +186,7 @@ s32 TSaveChCr::has_no_save_files() {
 void TSaveChCr::enter_check_state() {
     close_window();
     if (card_status & CARD_STATUS_NO_CARD) {
-        close_and_advance(MESSAGE_NO_CARD);
+        show_message(MESSAGE_NO_CARD);
     }
 }
 
@@ -197,7 +197,7 @@ void TSaveChCr::update_save_state() {
     if (!(card_status & CARD_STATUS_BUSY)) {
         if (card_status & CARD_STATUS_NO_CARD) {
             if (owned_window == NULL) {
-                close_and_advance(MESSAGE_NO_CARD);
+                show_message(MESSAGE_NO_CARD);
             }
         } else {
             if (card_status & CARD_STATUS_CHECK_FAILED) {
@@ -212,13 +212,13 @@ void TSaveChCr::update_save_state() {
 }
 
 void TSaveChCr::save_1() {
-    close_and_advance(MESSAGE_SAVE_FILE_MISSING);
+    show_message(MESSAGE_SAVE_FILE_MISSING);
 }
 
 void TSaveChCr::update_saving() {}
 
 void TSaveChCr::close_and_advance_step2() {
-    close_and_advance(MESSAGE_SAVING);
+    show_message(MESSAGE_SAVING);
 }
 
 void TSaveChCr::update_save_status() {
@@ -246,7 +246,7 @@ void TSaveChCr::update_save_status() {
 }
 
 void TSaveChCr::close_and_advance_to_3() {
-    close_and_advance(MESSAGE_SAVE_FAILED);
+    show_message(MESSAGE_SAVE_FAILED);
 }
 
 void TSaveChCr::save_if_dirty() {

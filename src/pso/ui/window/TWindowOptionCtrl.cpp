@@ -584,7 +584,7 @@ void TWindowOptionCtrl::init_selection_indices() {
 void TWindowOptionCtrl::apply_selection_change() {
     if (saved_sound_mode != sound_mode) {
         stop_audio_streams();
-        set_sound_output_mode((sound_mode_option)sound_mode);
+        set_sound_mode_option((sound_mode_option)sound_mode);
         init_layout_positions();
     }
 }
