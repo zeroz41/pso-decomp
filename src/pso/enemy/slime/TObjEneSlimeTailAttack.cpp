@@ -154,20 +154,20 @@ TObjMotionAction slime_motion_action_table[7] = {
 };
 /* State table of TObjEneSlimeOne: {enter, update} per state, indexed by state; built by the TU's __sinit. */
 static SlimeOneState slime_one_state_table[TObjEneSlimeOne::STATE_COUNT] = {
-    { &TObjEneSlimeOne::init_state, &TObjEneSlimeOne::update_wait_search },
-    { &TObjEneSlimeOne::reset_display, &TObjEneSlimeOne::update_grow },
+    { &TObjEneSlimeOne::enter_wait_search, &TObjEneSlimeOne::update_wait_search },
+    { &TObjEneSlimeOne::enter_grow, &TObjEneSlimeOne::update_grow },
     { &TObjEneSlimeOne::enter_shrink, &TObjEneSlimeOne::update_shrink },
     { &TObjEneSlimeOne::enter_slide, &TObjEneSlimeOne::update_slide },
     { &TObjEneSlimeOne::enter_emerge, &TObjEneSlimeOne::update_emerge },
-    { &TObjEneSlimeOne::enter_appear_state, &TObjEneSlimeOne::update_dive_timer },
+    { &TObjEneSlimeOne::enter_dive, &TObjEneSlimeOne::update_dive },
     { &TObjEneSlimeOne::enter_scan, &TObjEneSlimeOne::update_scan },
-    { &TObjEneSlimeOne::init_slime_state, &TObjEneSlimeOne::update_aim_at_enemy },
+    { &TObjEneSlimeOne::enter_aim_at_enemy, &TObjEneSlimeOne::update_aim_at_enemy },
     { &TObjEneSlimeOne::enter_approach, &TObjEneSlimeOne::update_approach },
-    { &TObjEneSlimeOne::begin_appear, &TObjEneSlimeOne::update_water_bomb_timer },
-    { &TObjEneSlimeOne::start_tail_attack, &TObjEneSlimeOne::tick_timer },
+    { &TObjEneSlimeOne::enter_water_bomb, &TObjEneSlimeOne::update_water_bomb },
+    { &TObjEneSlimeOne::enter_tail_attack, &TObjEneSlimeOne::update_tail_attack },
     { &TObjEneSlimeOne::reset_display_state, &TObjEneSlimeOne::update_tick },
-    { &TObjEneSlimeOne::init_split_effect, &TObjEneSlimeOne::update_damage },
-    { &TObjEneSlimeOne::enter_death, &TObjEneSlimeOne::update_effect_fade_lifetime },
+    { &TObjEneSlimeOne::enter_damage, &TObjEneSlimeOne::update_damage },
+    { &TObjEneSlimeOne::enter_death, &TObjEneSlimeOne::update_death },
     { &TObjEneSlimeOne::enter_launched, &TObjEneSlimeOne::update_launched },
 };
 __declspec(section ".data") s32 slime_one_model_by_variant[2] = {
@@ -178,11 +178,11 @@ __declspec(section ".data") s32 slime_tail_attack_id_pair[2] = {
     0x4,
     0x5,
 };
-__declspec(section ".data") s32 slime_attack_target_param_table[2] = {
+__declspec(section ".data") s32 slime_attack_param_by_variant[2] = {
     48,
     52,
 };
-__declspec(section ".data") s32 slime_tail_model_by_target[2] = {
+__declspec(section ".data") s32 slime_tail_model_by_variant[2] = {
     1,
     3,
 };
@@ -544,7 +544,7 @@ void TObjEneSlimeOne::run_task() {
             (this->parent_slime == 0 || !parent_slime->all_parents_unqueued_for_destruction())) {
             set_state(STATE_DEATH);
         }
-        set_target_flag_bit0();
+        set_body_flag();
         {
             SlimeOneState *tbl = slime_one_state_table;
             SlimeOneStateFn a = tbl[this->state].update;
@@ -560,7 +560,7 @@ void TObjEneSlimeOne::run_task() {
         animation->advance();
         play_persistent_sound(0x4003B21C, this, &position, 0, 0);
         update_trail_position();
-        clear_child_flag();
+        clear_body_flag_if_untargetable();
         if (this->state != STATE_DEATH) {
             minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
         }
@@ -642,11 +642,11 @@ void TObjEneSlimeOne::set_collision_mode(collision_mode_id mode) {
     }
 }
 
-void TObjEneSlimeOne::set_target_flag_bit0() {
+void TObjEneSlimeOne::set_body_flag() {
     collision_body_parts->flags |= COLLISION_BODY_ENABLED;
 }
 
-void TObjEneSlimeOne::clear_child_flag() {
+void TObjEneSlimeOne::clear_body_flag_if_untargetable() {
     if ((s32)this->targetable == 0) {
         collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     }
@@ -691,7 +691,7 @@ void TObjEneSlimeOne::set_random_timer_15() {
     set_random_timer(15, 15);
 }
 
-void TObjEneSlimeOne::init_state() {
+void TObjEneSlimeOne::enter_wait_search() {
     project_to_ground();
     this->draw_offset_y = -2.5f;
     this->draw_scale.z = 0.0f;
@@ -720,7 +720,7 @@ void TObjEneSlimeOne::update_wait_search() {
     }
 }
 
-void TObjEneSlimeOne::reset_display() {
+void TObjEneSlimeOne::enter_grow() {
     set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
     this->state_value = 0.0f;
@@ -882,14 +882,14 @@ void TObjEneSlimeOne::update_emerge() {
     }
 }
 
-void TObjEneSlimeOne::enter_appear_state() {
+void TObjEneSlimeOne::enter_dive() {
     effect_timer = 20;
     play_sound_effect(0x4003AD1D, &position, 0, 0);
     animation->set_state(10);
     set_collision_mode(COLLISION_MODE_UNTARGETABLE);
 }
 
-void TObjEneSlimeOne::update_dive_timer() {
+void TObjEneSlimeOne::update_dive() {
     if (--effect_timer == 0) {
         spawn_particle_effect(&body_center, 205);
     }
@@ -958,7 +958,7 @@ void TObjEneSlimeOne::update_scan() {
     }
 }
 
-void TObjEneSlimeOne::init_slime_state() {
+void TObjEneSlimeOne::enter_aim_at_enemy() {
     set_random_timer(30, 30);
     this->turn_speed = ANGLE_DEGREES(12);
     if (random_ratio() > 0.5f) {
@@ -1031,14 +1031,14 @@ void TObjEneSlimeOne::update_approach() {
     }
 }
 
-void TObjEneSlimeOne::begin_appear() {
+void TObjEneSlimeOne::enter_water_bomb() {
     this->state_timer = 90;
     effect_timer = 19;
     animation->set_state(3);
     set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
-void TObjEneSlimeOne::update_water_bomb_timer() {
+void TObjEneSlimeOne::update_water_bomb() {
     s32 timer;
 
     effect_timer -= 1;
@@ -1059,7 +1059,7 @@ void TObjEneSlimeOne::update_water_bomb_timer() {
     }
 }
 
-void TObjEneSlimeOne::start_tail_attack() {
+void TObjEneSlimeOne::enter_tail_attack() {
     f32 r;
     s32 ang;
     s32 n;
@@ -1109,7 +1109,7 @@ void TObjEneSlimeOne::start_tail_attack() {
     set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
-void TObjEneSlimeOne::tick_timer() {
+void TObjEneSlimeOne::update_tail_attack() {
     if (--this->state_timer <= 0) {
         this->set_state(STATE_DIVE);
     }
@@ -1141,7 +1141,7 @@ void TObjEneSlimeOne::update_tick() {
     }
 }
 
-void TObjEneSlimeOne::init_split_effect() {
+void TObjEneSlimeOne::enter_damage() {
     this->draw_scale.z = 1.0f;
     this->draw_scale.y = 1.0f;
     this->draw_scale.x = 1.0f;
@@ -1172,7 +1172,7 @@ void TObjEneSlimeOne::enter_death() {
     set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
-void TObjEneSlimeOne::update_effect_fade_lifetime() {
+void TObjEneSlimeOne::update_death() {
     if ((this->alpha += -0.2f) < 0.0f) {
         this->alpha = 0.0f;
     }
@@ -1323,7 +1323,7 @@ TObjEneSlimeWaterBomb::TObjEneSlimeWaterBomb(TObjEneSlimeOne *parent, TObjEneSli
     movement.z = 0.6f * c;
     lifetime = 0.0f;
     particle = create_particle_emitter(&position, 207);
-    attack_power = *(f32 *)dispatch_shared_handler_a(slime_attack_target_param_table[this->owner->get_attack_target()]);
+    attack_power = *(f32 *)dispatch_shared_handler_a(slime_attack_param_by_variant[this->owner->get_variant()]);
     if (attack_power < 0.0f) {
         attack_power = 0.0f;
     }
@@ -1365,7 +1365,7 @@ void TObjEneSlimeWaterBomb::run_task() {
     if (particle != NULL) {
         particle->set_position(&position);
     }
-    if (owner->is_in_water_bomb_states() || check_hits() != 0) {
+    if (owner->is_in_reaction_state() || check_hits() != 0) {
         die = 1;
     }
     {
@@ -1443,7 +1443,7 @@ TObjEneSlimeTailAttack::TObjEneSlimeTailAttack(TObject *parent, const Vec *posit
     m_name = slime_tail_attack_name;
     this->owner = owner;
     BmlResource *resource = TObjEneSlimeOne::get_instance();
-    u32 id = slime_tail_model_by_target[this->owner->get_attack_target()];
+    u32 id = slime_tail_model_by_variant[this->owner->get_variant()];
     texlist = get_bml_texlist(resource, id);
     model = get_bml_model(resource, id);
     action_table = slime_motion_action_table;
@@ -1478,7 +1478,7 @@ void TObjEneSlimeTailAttack::run_task() {
             queue_destruction();
             return;
         }
-        if (owner->is_in_water_bomb_states()) {
+        if (owner->is_in_reaction_state()) {
             active = 0;
         }
     } else {
@@ -1509,7 +1509,7 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     }
     hit.kind = ATTACK_KIND_PHYSICAL;
     result = 0;
-    hit.power = *(s16 *)register_boss(slime_tail_attack_param_ids[this->owner->get_attack_target()]);
+    hit.power = *(s16 *)register_boss(slime_tail_attack_param_ids[this->owner->get_variant()]);
     id = find_nearest_visible_player(this, 0, 25.0f);
     if (id != NO_ENTITY_ID && id != this->last_hit_player) {
         e = get_player_by_client_id(id);

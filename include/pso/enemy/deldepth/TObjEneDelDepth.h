@@ -159,7 +159,7 @@ struct TObjEneDelDepth : public TObjEnemy {
     void enter_bomb_drop();
     void enter_approach();
     void enter_spin_search();
-    void try_enter_appear();
+    void update_dive();
     void update_emerge();
     void enter_emerge();
     void update_slide();
@@ -184,7 +184,7 @@ struct TObjEneDelDepth : public TObjEnemy {
     int get_flag_bit4();
     int find_nearest_enemy_with_flag(Vec *direction, f32 range);
     void enter_damage();
-    void enter_appear_state();
+    void enter_dive();
     void update_shrink();
     void update_approach();
     void enter_slide();

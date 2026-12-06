@@ -36,7 +36,7 @@ struct TBoss7Crawfish : public TObjEnemy {
         MODE_ATTACK = 0,  // update_attack_state
         MODE_AIM = 1,     // aim_at_nearest_player
         MODE_WALK = 2,    // update_motion_and_release: begin, then walk
-        MODE_DIVE = 3,    // update
+        MODE_DIVE = 3,    // update_dive
         MODE_DAMAGE = 4,  // advance_to_band_check: entered when the crawfish is dead
         MODE_DESTROY = 5, // check_band_and_destroy
     };
@@ -68,7 +68,7 @@ struct TBoss7Crawfish : public TObjEnemy {
     void clear_object_state_exchange();
     void check_band_and_destroy();
     void advance_to_band_check();
-    void update();
+    void update_dive();
     void update_motion_and_release();
     void aim_at_nearest_player();
     void update_attack_state();

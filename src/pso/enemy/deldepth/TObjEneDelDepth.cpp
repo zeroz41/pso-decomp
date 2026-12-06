@@ -134,7 +134,7 @@ TObjEneDelDepth::ActionPair deldepth_actions[] = {
     { &TObjEneDelDepth::enter_shrink, &TObjEneDelDepth::update_shrink },
     { &TObjEneDelDepth::enter_slide, &TObjEneDelDepth::update_slide },
     { &TObjEneDelDepth::enter_emerge, &TObjEneDelDepth::update_emerge },
-    { &TObjEneDelDepth::enter_appear_state, &TObjEneDelDepth::try_enter_appear },
+    { &TObjEneDelDepth::enter_dive, &TObjEneDelDepth::update_dive },
     { &TObjEneDelDepth::enter_look_around, &TObjEneDelDepth::update_look_around },
     { &TObjEneDelDepth::enter_spin_search, &TObjEneDelDepth::update_spin_search },
     { &TObjEneDelDepth::enter_approach, &TObjEneDelDepth::update_approach },
@@ -684,7 +684,7 @@ void TObjEneDelDepth::update_emerge() {
     }
 }
 
-void TObjEneDelDepth::enter_appear_state() {
+void TObjEneDelDepth::enter_dive() {
     this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
     this->attackTimer = 20;
     play_sound_effect(0x4003A820, &this->position, 0, 0);
@@ -692,7 +692,7 @@ void TObjEneDelDepth::enter_appear_state() {
     this->set_collision_mode(COLLISION_MODE_UNTARGETABLE);
 }
 
-void TObjEneDelDepth::try_enter_appear() {
+void TObjEneDelDepth::update_dive() {
     if (this->motionController->is_state_complete() == 1) {
         this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
         this->set_action_state(ACTION_SLIDE);

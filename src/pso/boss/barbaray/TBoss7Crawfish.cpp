@@ -182,7 +182,7 @@ void TBoss7Crawfish::run_task() {
         update_motion_and_release();
         break;
     case MODE_DIVE:
-        update();
+        update_dive();
         break;
     case MODE_DAMAGE:
         advance_to_band_check();
@@ -305,7 +305,7 @@ void TBoss7Crawfish::update_motion_and_release() {
     play_persistent_sound_at_position(0x3A80C);
 }
 
-void TBoss7Crawfish::update() {
+void TBoss7Crawfish::update_dive() {
     if (is_passing_frame(8.0f)) {
         spawn_ground_effects();
         spawn_effect(0x39E0D);
