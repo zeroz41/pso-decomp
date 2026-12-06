@@ -3572,7 +3572,7 @@ force_active:
   - accumulate_mag_axis_oscillation__FPfPlP28MagAxisOscillationParameters
   - action__13TObjEneBm3FlyFl
   - pack_reaction_state__14TObjEneBm5WolfFl
-  - action__15TObjEneMe1GiGueFv
+  - update_create_barrier__15TObjEneMe1GiGueFv
   - pack_reaction_state__16TObjEneBm5GibonUFl
   - state_vanish__16TObjEneMe3StelthFl
   - update_stagger_state__17TObjEneDf2BringerFl
@@ -6639,7 +6639,7 @@ force_active:
   - __ct__12TMotionModelFv
   - init__15PSOV3EncryptionFUl
   - init__15TObjEneDelDepthFv
-  - init__15TObjEneMe1GiGueFv
+  - update_appear__15TObjEneMe1GiGueFv
   - __ct__15TObjEneSlimeOneFP7TObjectP12TObjEneSlimeP14EnemyPlacement
   - init__16TAdChrSelASlotGCF21TAdChrSelASlotGC_mode
   - __ct__17GuildCardSlotBaseFv

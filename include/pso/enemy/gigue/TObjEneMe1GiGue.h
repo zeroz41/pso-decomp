@@ -26,11 +26,11 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
         MODE_MISS = 3,         // TObjEnemyCustom::update_state_machine (never requested)
         MODE_HIT = 4,          // update_hit_reaction
         MODE_BREAK_APART = 5,  // break_apart
-        MODE_APPEAR = 7,       // init
+        MODE_APPEAR = 7,       // update_appear
         MODE_MULTI_SHOT = 9,   // update_multi_shot_state
         MODE_MISSILE = 10,     // update_missile_state
         MODE_TECHNIQUE = 11,   // update_technique_state
-        MODE_BARRIER = 12,     // action: creates the TObjEneMe1GiGueBarrier (picked on barrierChance)
+        MODE_BARRIER = 12,     // update_create_barrier (picked on barrierChance)
         MODE_RUSH_ATTACK = 13, // update_rush_attack
         MODE_LANDING = 14,     // update_landing_state
     };
@@ -147,10 +147,10 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     void find_open_direction(Vec *dir);
     void capture_shot_origins();
     s32 collect_shot_targets();
-    void init();
+    void update_appear();
     void update_landing_state();
     void spawn_targeted_shot(s32 index);
-    void action();
+    void update_create_barrier();
     void update_technique_state();
     void update_multi_shot_state();
     void update_missile_state();

@@ -343,13 +343,13 @@ void TObjEneMe1GiGue::dispatch_state() {
         update_technique_state();
         return;
     case MODE_BARRIER:
-        action();
+        update_create_barrier();
         return;
     case MODE_RUSH_ATTACK:
         update_rush_attack();
         return;
     case MODE_APPEAR:
-        init();
+        update_appear();
         return;
     case MODE_LANDING:
         update_landing_state();
@@ -774,7 +774,7 @@ void TObjEneMe1GiGue::update_technique_state() {
     }
 }
 
-void TObjEneMe1GiGue::action() {
+void TObjEneMe1GiGue::update_create_barrier() {
     switch (state) {
     case STATE_ENTER:
         clear_flags_30();
@@ -1136,7 +1136,7 @@ void TObjEneMe1GiGue::update_landing_state() {
     apply_actor_gravity(this, 0, 0.0f);
 }
 
-void TObjEneMe1GiGue::init() {
+void TObjEneMe1GiGue::update_appear() {
     u32 flags;
 
     switch (state) {
