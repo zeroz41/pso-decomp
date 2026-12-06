@@ -21,6 +21,53 @@ struct ReconParams {
     s32 strike_delay; // frames it hovers in range before a strike
 };
 
+// The mode numbers, named after their handlers in dispatch_action (DESTROY runs handle_message, which
+// takes the recon off its box and destroys it).
+enum TObjEneRecon_mode {
+    RECON_MODE_LAUNCH = 0,
+    RECON_MODE_SEARCH = 1,
+    RECON_MODE_ATTACK = 2,
+    RECON_MODE_BOMB_ATTACK = 3,
+    RECON_MODE_ORBIT = 4,
+    RECON_MODE_FADE_OUT = 5,
+    RECON_MODE_DAMAGE = 6,
+    RECON_MODE_DEATH = 7,
+    RECON_MODE_DESTROY = 8,
+};
+
+// The steps (state_step) of the modes that run in several steps.
+enum TObjEneRecon_launch_step {
+    RECON_LAUNCH_STEP_RISE = 0,      // climbs or sinks to its hover height
+    RECON_LAUNCH_STEP_SLOW_DOWN = 1, // loses the launch speed
+    RECON_LAUNCH_STEP_DONE = 2,
+};
+
+enum TObjEneRecon_attack_step {
+    RECON_ATTACK_STEP_APPROACH = 0, // flies to a point above the target
+    RECON_ATTACK_STEP_HOVER = 1,    // waits strike_delay frames
+    RECON_ATTACK_STEP_STRIKE = 2,
+    RECON_ATTACK_STEP_DONE = 3,
+};
+
+enum TObjEneRecon_bomb_attack_step {
+    RECON_BOMB_ATTACK_STEP_AIM = 0, // turns to the target
+    RECON_BOMB_ATTACK_STEP_DROP = 1,
+    RECON_BOMB_ATTACK_STEP_DONE = 2,
+};
+
+enum TObjEneRecon_orbit_step {
+    RECON_ORBIT_STEP_APPROACH = 0, // flies to its point on the circle
+    RECON_ORBIT_STEP_EASE_IN = 1,  // circles at half speed
+    RECON_ORBIT_STEP_CIRCLE = 2,
+};
+
+enum TObjEneRecon_death_step {
+    RECON_DEATH_STEP_FALL = 0,
+    RECON_DEATH_STEP_BOUNCE = 1,
+    RECON_DEATH_STEP_BREAK_UP = 2,
+    RECON_DEATH_STEP_DONE = 3,
+};
+
 struct TObjEneRecon : public TObjEneDD_ST {
     TObjEneRecon(TObject *parent, TObjEneRecobox *owner, u16 id, s32 index, Vec *pos, Vec *dir);
     virtual ~TObjEneRecon();

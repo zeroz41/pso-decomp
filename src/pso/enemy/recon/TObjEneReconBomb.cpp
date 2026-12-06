@@ -69,7 +69,7 @@ TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const V
     velocity.y = 0.0f;
     velocity.z = launch_speed * c;
     age = 0;
-    state = 0;
+    state = RECON_BOMB_STATE_FALLING;
 }
 
 TObjEneReconBomb::~TObjEneReconBomb() {}
@@ -85,11 +85,11 @@ void TObjEneReconBomb::run_task() {
         return;
     }
     if (++age > lifetime || owner->is_dead()) {
-        state = 3;
+        state = RECON_BOMB_STATE_BLAST;
     }
     switch (state) {
-    case 0:
-    case 1: {
+    case RECON_BOMB_STATE_FALLING:
+    case RECON_BOMB_STATE_BOUNCING: {
         velocity.x *= 0.95f;
         velocity.y += -0.1f;
         velocity.z *= 0.95f;
@@ -100,28 +100,28 @@ void TObjEneReconBomb::run_task() {
             ground_y = g.y;
             if (pos.y <= g.y) {
                 pos.y = ground_y;
-                if (state == 0) {
+                if (state == RECON_BOMB_STATE_FALLING) {
                     velocity.y *= -0.5f;
-                    state = 1;
+                    state = RECON_BOMB_STATE_BOUNCING;
                 } else {
-                    state = 2;
+                    state = RECON_BOMB_STATE_RESTING;
                 }
             } else if (csnVector(&position, &pos, 0x100) != 0) {
                 VecCopy(&pos, &position);
-                state = 3;
+                state = RECON_BOMB_STATE_BLAST;
             }
         } else {
-            state = 3;
+            state = RECON_BOMB_STATE_BLAST;
         }
         VecCopy(&position, &pos);
         break;
     }
-    case 2:
+    case RECON_BOMB_STATE_RESTING:
         if (has_player_nearby() != 0) {
-            state = 3;
+            state = RECON_BOMB_STATE_BLAST;
         }
         break;
-    case 3:
+    case RECON_BOMB_STATE_BLAST:
     default:
         play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80B), &position, 0, 0);
         spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
