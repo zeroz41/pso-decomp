@@ -4713,7 +4713,7 @@ force_active:
   - challenge_time_limit_initialized
   - challenge_time_limit_sentinel
   - change_action__11TBoss4Type2Fl
-  - change_ai_state__10TNpcPlayerFUl
+  - change_ai_state__10TNpcPlayerF19TNpcPlayer_ai_state
   - change_floor_reload_area__Fv
   - change_motion__9TBoss6MagFl
   - char_select_date_stamp
@@ -15651,7 +15651,7 @@ force_active:
   - init_packet_motion__13TBoss5GryphonFP28G_GalGryphonBossActions_6xA0
   - trigger_falz_phase__11TBoss6Type1Fv
   - try_acquire_load_slot__22TChCrLoadAfsTextureReqFv
-  - can_recover__13NpcPlayerViewFll
+  - can_recover__13NpcPlayerViewF17npc_recovery_kindl
   - try_attack__18TObjEneRe4SorcererFff
   - try_begin_load__12TChCrLoadAfsFv
   - try_begin_load__22TChCrLoadAfsTextureReqFv

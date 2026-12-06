@@ -8,11 +8,21 @@
 struct NJS_OBJECT;
 struct NJS_TEXLIST;
 
+// TObjNpcEnemyEntry::kind: how the entry draws, set by the register function that filled it (reset leaves
+// the slot empty).
+enum TObjNpcEnemyEntry_kind {
+    NPC_ENEMY_CHUNK = 0,
+    NPC_ENEMY_ANIMATED_CHUNK = 1,
+    NPC_ENEMY_GINJA = 2,
+    NPC_ENEMY_ANIMATED_GINJA = 3,
+    NPC_ENEMY_EMPTY = 4,
+};
+
 // One slot of TObjNpcEnemy::entry_table (0x24 B), filled by the register functions
 // below and read by TObjNpcEnemy::set_npc_data, which copies its fields into the NPC.
 struct TObjNpcEnemyEntry {
     s16 id;       // 0 marks a free slot; slots are sorted by id
-    u16 kind;     // 0 chunk model, 1 animated chunk, 2 Ginja model, 3 animated Ginja, 4 empty
+    u16 kind;     // TObjNpcEnemyEntry_kind
     f32 y_offset; // render height above the object (translate_matrix y)
     NJS_OBJECT *model;
     NJS_TEXLIST *texlist;

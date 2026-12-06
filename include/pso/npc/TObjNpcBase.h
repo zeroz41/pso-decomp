@@ -8,6 +8,46 @@ struct BmlMotionEntry;
 
 class TQuestThread;
 
+// TObjNpcBase's mode (TObjChara::mode), named after the handlers run_task calls for it.
+enum TObjNpcBase_mode {
+    NPC_MODE_IDLE = 0,
+    NPC_MODE_STANDING = 1,
+    NPC_MODE_WANDERING = 2,
+    NPC_MODE_CONVERSATION = 3,
+    NPC_MODE_COUNT = 4,
+};
+
+// update_standing's phases: turn back to home_rotation_y if needed, then stand still.
+enum TObjNpcBase_standing_phase {
+    NPC_STANDING_START = 0,
+    NPC_STANDING_STILL = 1,
+    NPC_STANDING_TURN_HOME = 2,
+};
+
+// update_wandering's phases: pick a point around home_position, walk there, wait 120 frames. Phase 2 has a
+// case but nothing enters it.
+enum TObjNpcBase_wandering_phase {
+    NPC_WANDERING_PICK_DESTINATION = 0,
+    NPC_WANDERING_WALK = 1,
+    NPC_WANDERING_PAUSE = 3,
+};
+
+// update_conversation's phases: turn to the player, start the conversation camera and the quest thread,
+// wait for the thread to end, then go back to NPC_MODE_IDLE.
+enum TObjNpcBase_conversation_phase {
+    NPC_CONVERSATION_FACE_PLAYER = 0,
+    NPC_CONVERSATION_BEGIN = 1,
+    NPC_CONVERSATION_WAIT_QUEST_THREAD = 2,
+    NPC_CONVERSATION_END = 3,
+};
+
+// The town NPCs' motion rows (request_action, requested_action): standing, and walking (also while turning to the
+// player or back to home_rotation_y).
+enum TObjNpcBase_motion {
+    NPC_MOTION_STAND = 0,
+    NPC_MOTION_WALK = 1,
+};
+
 struct TObjNpcBase : public TObjEnemy {
     TObjNpcBase(TObject *parent);
     virtual ~TObjNpcBase();
