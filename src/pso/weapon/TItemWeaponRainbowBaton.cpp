@@ -18,7 +18,7 @@ TItem *TItemWeaponRainbowBaton::create(u8 *item) {
 }
 
 TItemWeaponRainbowBaton::TItemWeaponRainbowBaton(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 TItemWeaponRainbowBaton::~TItemWeaponRainbowBaton() {}

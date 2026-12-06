@@ -13,7 +13,7 @@ TItem *TItemWeaponRubyBullet::create(u8 *item) {
 }
 
 TItemWeaponRubyBullet::TItemWeaponRubyBullet(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x8000);
+    set_weapon_flags(WEAPON_FLAG_SHOT_MODEL);
 }
 
 TItemWeaponRubyBullet::~TItemWeaponRubyBullet() {}

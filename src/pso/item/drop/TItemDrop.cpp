@@ -38,6 +38,7 @@
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/quest/BattleRules.h"
+#include "pso/weapon/WeaponSpecialId.h"
 
 void *TItemDrop::relocatable_load_buffer;
 void *TItemDrop::second_relocatable_load_buffer;
@@ -604,7 +605,7 @@ void TItemDrop::set_flag(TItemData *item) {
             return;
         }
         special = item->data1.data_u8[4];
-        if (special != 0) {
+        if (special != WEAPON_SPECIAL_ID_NONE) {
             item->data1.data_u8[4] = (u8)(special | item_unidentified_flag);
         }
     }

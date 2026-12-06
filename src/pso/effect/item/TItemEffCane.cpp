@@ -38,7 +38,7 @@ void TItemEffCane::run_task() {
         queue_destruction();
         return;
     }
-    if (item->get_mode() != ITEM_MODE_EQUIPPED || !item->test_weapon_flags(0x10) || effect == NULL) {
+    if (item->get_mode() != ITEM_MODE_EQUIPPED || !item->test_weapon_flags(WEAPON_FLAG_ATTACKING) || effect == NULL) {
         queue_destruction();
         return;
     }

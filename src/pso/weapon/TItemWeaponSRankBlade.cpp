@@ -16,5 +16,5 @@ TItem *TItemWeaponSRankBlade::create(u8 *item) {
 }
 
 TItemWeaponSRankBlade::TItemWeaponSRankBlade(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(0x600);
+    set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS);
 }

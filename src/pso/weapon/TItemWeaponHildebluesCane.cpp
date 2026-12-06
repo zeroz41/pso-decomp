@@ -16,9 +16,9 @@ TItem *TItemWeaponHildebluesCane::create(u8 *item) {
 }
 
 TItemWeaponHildebluesCane::TItemWeaponHildebluesCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     open_angle = 0;
-    open_state = 0;
+    open_state = WEAPON_OPEN_STATE_CLOSED;
     set_technique_roll_range(10);
 }
 
@@ -30,46 +30,46 @@ void TItemWeaponHildebluesCane::on_equipped() {
 }
 
 void TItemWeaponHildebluesCane::update_weapon() {
-    s32 open_state;
+    weapon_open_state open_state;
     s32 open_angle;
     s32 angle;
     open_state = this->open_state;
-    if (open_state == 2) {
+    if (open_state == WEAPON_OPEN_STATE_OPENING) {
         open_angle = this->open_angle;
         if (open_angle < ANGLE_DEGREES(60)) {
             this->open_angle = (open_angle + ANGLE_DEGREES(12));
             if (this->open_angle >= ANGLE_DEGREES(60)) {
                 this->open_angle = ANGLE_DEGREES(60);
-                this->open_state = 3;
+                this->open_state = WEAPON_OPEN_STATE_OPEN;
             }
         }
-    } else if (open_state == 1) {
+    } else if (open_state == WEAPON_OPEN_STATE_CLOSING) {
         angle = this->open_angle;
         if (angle > 0) {
             this->open_angle = (angle - ANGLE_DEGREES(6));
             if (this->open_angle <= 0) {
                 this->open_angle = 0;
-                this->open_state = 0;
+                this->open_state = WEAPON_OPEN_STATE_CLOSED;
             }
         }
     }
 }
 
 void TItemWeaponHildebluesCane::update_attack() {
-    s32 open_state;
+    weapon_open_state open_state;
 
     open_state = this->open_state;
-    if ((open_state == 1) || (open_state == 0)) {
-        this->open_state = 2;
+    if ((open_state == WEAPON_OPEN_STATE_CLOSING) || (open_state == WEAPON_OPEN_STATE_CLOSED)) {
+        this->open_state = WEAPON_OPEN_STATE_OPENING;
     }
 }
 
 void TItemWeaponHildebluesCane::update_idle() {
-    if (this->open_state == 3) {
-        this->open_state = 1;
+    if (this->open_state == WEAPON_OPEN_STATE_OPEN) {
+        this->open_state = WEAPON_OPEN_STATE_CLOSING;
     }
-    if ((this->open_state == 0) && (((1.0f / 32768.0f) * (f32)rand()) < 0.1f)) {
-        this->open_state = 2;
+    if ((this->open_state == WEAPON_OPEN_STATE_CLOSED) && (((1.0f / 32768.0f) * (f32)rand()) < 0.1f)) {
+        this->open_state = WEAPON_OPEN_STATE_OPENING;
     }
 }
 

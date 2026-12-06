@@ -12,7 +12,7 @@ TItem *TItemWeaponMusashi::create(u8 *item) {
 }
 
 TItemWeaponMusashi::TItemWeaponMusashi(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x201);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 void TItemWeaponMusashi::draw_held_model() {

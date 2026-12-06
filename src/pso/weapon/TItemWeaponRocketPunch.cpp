@@ -54,8 +54,8 @@ void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 targ
 void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 
 TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(0x20);
-    set_weapon_flags(0x203);
+    effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = rocket_punch_wall_impact;
     hit_callback = rocket_punch_target_impact;
     shot_callback = rocket_punch_create_shot;

@@ -19,7 +19,7 @@ TItem *TItemWeaponMechgun::create(u8 *item) {
 }
 
 TItemWeaponMechgun::TItemWeaponMechgun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    this->set_weapon_flags(0x203);
+    this->set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = spawn_weapon_impact_effect;
     this->effectJoint = -1;
     this->effectAngle = 0;

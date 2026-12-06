@@ -29,6 +29,42 @@ typedef void (*WeaponImpactCallback)(TObject *layer, TItemEquipBase *weapon, con
 class TItemShoot;
 typedef TItemShoot *(*WeaponShotCallback)(TItemWeapon *weapon, const Vec *origin, const Vec *end, f32 frames);
 
+// TItemWeapon::weapon_flags.
+enum weapon_flag {
+    WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW = 0x1, // update_trails and the shadow pass don't draw the model themselves
+    WEAPON_FLAG_NO_DEFAULT_ATTACK = 0x2,     // perform_action leaves the attack to the class (no default shot or hit)
+    WEAPON_FLAG_MODEL_LOADED = 0x4,          // on_model_loaded
+    WEAPON_FLAG_EQUIP_DONE = 0x8,            // the equip effect is over (on_equip); drawn only with MODEL_LOADED
+    WEAPON_FLAG_ATTACKING = 0x10,            // the owner is in an attack stage (update_equipped)
+    WEAPON_FLAG_SPECIAL_AS_HEAVY = 0x20,     // remap_extra_attack_type makes a special attack a heavy one
+    WEAPON_FLAG_HIDDEN = 0x80,               // not drawn (nothing sets it)
+    WEAPON_FLAG_NO_MODEL = 0x100,            // equipped without a model (on_equip); update_equipped does nothing
+    WEAPON_FLAG_BOTH_HANDS = 0x200,          // on_equip plays the equip effect at both hands
+    WEAPON_FLAG_MODEL_IN_BOTH_HANDS = 0x400, // the model is drawn, with a trail, at both hands
+    WEAPON_FLAG_DEFERRED_DRAW = 0x800,       // drawn by TEquippedWeaponDrawTask
+    WEAPON_FLAG_NO_SHADOW = 0x1000,          // (nothing sets it)
+    WEAPON_FLAG_INDIRECT_EFFECT = 0x4000,    // update_equipped requests the particle indirect effect (nothing sets it)
+    WEAPON_FLAG_SHOT_MODEL = 0x8000,         // perform_action fires second_model at the target
+    WEAPON_FLAG_RANGED = 0x10000,            // set_weapon_category_flags: without WEAPON_ATTACK_MELEE
+    WEAPON_FLAG_MELEE = 0x20000,  // set_weapon_category_flags: WEAPON_ATTACK_MELEE; perform_action hits, not shoots
+    WEAPON_FLAG_RUMBLE = 0x40000, // WEAPON_PARAM_RUMBLE: perform_action rumbles the pad
+    WEAPON_FLAG_SPECIAL_RUMBLE = 0x80000,     // WEAPON_PARAM_SPECIAL_RUMBLE: rumbles on an identified special attack
+    WEAPON_FLAG_SPECIAL_AS_NORMAL = 0x100000, // with SPECIAL_AS_HEAVY: a normal attack instead
+    WEAPON_FLAG_STATUS_SPECIAL_ATTACK = 0x400000, // the Jellen and Zalure S-rank weapons' special attack
+    WEAPON_FLAG_WHOLE_MODEL = 0x800000,           // drawn with draw_chunk_object, not node by node
+    WEAPON_FLAG_ACTION_DONE = 0x1000000,          // perform_action ran in this attack stage
+    WEAPON_FLAG_PHOTON_FADING = 0x2000000,        // photon_phase is falling (advance_weapon_photon_phase)
+    WEAPON_FLAG_ATTACK_KIND_REMAPPED = 0x4000000, // remap_extra_attack_type changed the attack kind
+};
+
+// What TItemWeapon::get_attack_flags returns: whether the weapon hits (update_active_game_effect) or shoots
+// (launch_shot), and whether it locks on to more than one target.
+enum weapon_attack_flag {
+    WEAPON_ATTACK_MELEE = 0x1,
+    WEAPON_ATTACK_RANGED = 0x2,
+    WEAPON_ATTACK_MULTI_TARGET = 0x4, // nothing reads it
+};
+
 // The base of every weapon: the equipped weapon's attacks, its trails and
 // the technique it rolls.
 struct TItemWeapon : public TItemEquipBase {
@@ -103,7 +139,7 @@ struct TItemWeapon : public TItemEquipBase {
     void set_weapon_flags(u32 mask);
     void clear_weapon_flags(u32 mask);
     void set_flag_8();
-    // Timer callback of on_equip: sets flag 8 on the weapon unless it is on the ground.
+    // Timer callback of on_equip: sets WEAPON_FLAG_EQUIP_DONE on the weapon unless it is on the ground.
     static void set_flag_8_unless_on_ground(TObject *object);
     // Calls impact_callback (if set) with the task layer, this, and both arguments.
     void call_impact_callback(const Vec *start, Vec *end);
@@ -113,7 +149,7 @@ struct TItemWeapon : public TItemEquipBase {
     NJS_ARGB get_weapon_color();
     s32 is_active_in_game();
     void roll_technique();
-    // The owner is on the third step of a combo and the weapon is identified.
+    // The owner makes a special attack and the weapon is identified.
     s32 is_mode_two_and_ready();
     u8 get_special_selector();
     void restore_action_type();
@@ -136,7 +172,7 @@ struct TItemWeapon : public TItemEquipBase {
     u8 attributes[6]; // the item's three attribute pairs
     u8 pad_1aa[0x1AC - 0x1AA];
     Vec held_position; // the owner's joint 0x30, where get_center puts it
-    u32 weapon_flags;
+    u32 weapon_flags;  // weapon_flag bits
     s32 technique_roll;
     s32 previous_technique_roll;
     s32 technique_roll_range;

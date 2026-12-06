@@ -24,7 +24,7 @@ TItem *TItemWeaponShot::create(u8 *item) {
 }
 
 TItemWeaponShot::TItemWeaponShot(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_gun_shot;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 15.0f;

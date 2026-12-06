@@ -59,7 +59,7 @@ TItem *TItemWeaponDrillLauncher::create(u8 *item) {
 TItemWeaponDrillLauncher::TItemWeaponDrillLauncher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     shot_callback = drill_launcher_create_shot;
     shot_speed = 9.0f;
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     projectile_visible = 1;
     projectile_spin = 0;
     recoil_angle = 0;
@@ -78,23 +78,23 @@ void TItemWeaponDrillLauncher::update_weapon() {
         angled->ang[1] = (s32)projectile_spin;
     }
     switch (recoil_phase) {
-    case 1:
+    case RECOIL_RETURNING:
         recoil_angle = (s32)(recoil_angle + ANGLE_DEGREES(20));
         if ((s32)recoil_angle >= 0) {
             recoil_angle = 0;
-            recoil_phase = 0;
+            recoil_phase = RECOIL_AT_REST;
         }
         return;
-    case 2:
+    case RECOIL_SWINGING_BACK:
         recoil_angle = (s32)(recoil_angle - ANGLE_DEGREES(20));
         if ((s32)recoil_angle <= -ANGLE_DEGREES(70)) {
             recoil_angle = -ANGLE_DEGREES(70);
-            recoil_phase = 3;
+            recoil_phase = RECOIL_BACK;
             return;
         }
         break;
-    case 3:
-        recoil_phase = 1;
+    case RECOIL_BACK:
+        recoil_phase = RECOIL_RETURNING;
         return;
     }
 }
@@ -123,7 +123,7 @@ void TItemWeaponDrillLauncher::emit_marker_effects() {
         TItemAttacker::spawn_item_timer(this, drill_launcher_return_timer, 30);
         projectile_visible = 0;
     }
-    recoil_phase = 2;
+    recoil_phase = RECOIL_SWINGING_BACK;
     attack_state = &owner->attack_state;
     if (attack_state->get_burst_count() == 0) {
         burst_added = 0;

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/item/TItemEquipBase.h"
+#include "pso/item/ItemType.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TMainTask.h"
@@ -49,7 +50,7 @@ TItemWeaponTalis::~TItemWeaponTalis() {}
 TItem *TItemWeaponCard::create(u8 *item) {
     if (item != NULL) {
         switch (item[1]) {
-        case 0x8C:
+        case WEAPON_GROUP_TALIS:
             switch (item[2]) {
             case 0:
                 break;
@@ -61,11 +62,11 @@ TItem *TItemWeaponCard::create(u8 *item) {
                 return new TItemWeaponDancingHitogata(tl_05, item);
             }
             break;
-        case 0x93:
+        case WEAPON_GROUP_SECTION_ID_CARD:
             return new TItemWeaponSectionIdCard(tl_05, item);
-        case 0xA4:
+        case WEAPON_GROUP_AMORE_ROSE:
             return new TItemWeaponAmoreRose(tl_05, item);
-        case 0x96:
+        case WEAPON_GROUP_GAL_WIND:
             return new TItemWeaponGalWind(tl_05, item);
         }
         return new TItemWeaponTalis(tl_05, item);
@@ -74,7 +75,7 @@ TItem *TItemWeaponCard::create(u8 *item) {
 }
 
 TItemWeaponCard::TItemWeaponCard(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(3);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     fan_flags = 0;
     effect_id = 445;
     wall_effect = start_wall_card;
@@ -83,7 +84,7 @@ TItemWeaponCard::TItemWeaponCard(TObject *parent, u8 *item) : TItemWeapon(parent
 }
 
 void TItemWeaponCard::draw_held_model() {
-    if (!test_weapon_flags(0x01000000)) {
+    if (!test_weapon_flags(WEAPON_FLAG_ACTION_DONE)) {
         draw_weapon_model();
     }
 }
@@ -136,7 +137,7 @@ void TItemWeaponCard::update_weapon() {
 void TItemWeaponCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->scale = effect_scale;
     desc->spin[2] = ANGLE_DEGREES(270);
-    desc->flags |= 2;
+    desc->flags |= ATTACK_COL_FLAG_STAR_LIGHT;
     // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
     copy_argb(&desc->color, &get_weapon_color());
@@ -393,7 +394,7 @@ void TItemWeaponAmoreRose::init_weapon_effect_descriptor(WeaponEffectDescriptor 
 
 TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
     effect_scale = 5.0f;
-    set_weapon_flags(0x20);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY);
     hit_effect = spawn_hit_effect;
     wall_effect = create_needle_pos_effect;
 }

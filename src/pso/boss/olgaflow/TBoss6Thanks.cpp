@@ -68,7 +68,7 @@ static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
 };
 
 void TItemWeaponRubyBullet::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->flags |= 0x1C;
+    desc->flags |= ATTACK_COL_FLAG_REFRACTION_PARTICLE | ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM | ATTACK_COL_FLAG_ROLL;
     // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
     copy_argb(&desc->color, &get_weapon_color());

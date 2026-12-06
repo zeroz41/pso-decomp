@@ -14,7 +14,7 @@ TItem *TItemWeaponFlameVisit::create(u8 *item) {
 }
 
 TItemWeaponFlameVisit::TItemWeaponFlameVisit(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x8000);
+    set_weapon_flags(WEAPON_FLAG_SHOT_MODEL);
     shot_speed = 5.0f;
     if (get_item_index() == 1) {
         hits = 10;

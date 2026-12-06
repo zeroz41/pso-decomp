@@ -23,7 +23,7 @@ TItemWeaponYasminkov2000H::TItemWeaponYasminkov2000H(TObject *parent, u8 *item) 
     shot_speed = 20.0f;
     shown = 0;
     scale.x = scale.y = scale.z = 1e-05f;
-    slide_state = 0;
+    slide_state = WEAPON_OPEN_STATE_CLOSED;
     slide.x = slide.y = slide.z = 0.0f;
 }
 
@@ -32,7 +32,7 @@ TItemWeaponYasminkov2000H::~TItemWeaponYasminkov2000H() {}
 void TItemWeaponYasminkov2000H::emit_marker_effects() {
     Vec muzzle;
 
-    slide_state = 2;
+    slide_state = WEAPON_OPEN_STATE_OPENING;
     get_gun_point(&muzzle);
     spawn_particle_effect(&muzzle, 9);
 }
@@ -43,22 +43,22 @@ void TItemWeaponYasminkov2000H::update_weapon() {
     s32 a;
 
     switch (slide_state) {
-    case 1:
+    case WEAPON_OPEN_STATE_CLOSING:
         slide.y -= 0.46666667f;
         if (slide.y <= 0.0f) {
             slide.y = 0.0f;
-            slide_state = 0;
+            slide_state = WEAPON_OPEN_STATE_CLOSED;
         }
         break;
-    case 2:
+    case WEAPON_OPEN_STATE_OPENING:
         slide.y += 0.46666667f;
         if (1.4f <= slide.y) {
             slide.y = 1.4f;
-            slide_state = 3;
+            slide_state = WEAPON_OPEN_STATE_OPEN;
         }
         break;
-    case 3:
-        slide_state = 1;
+    case WEAPON_OPEN_STATE_OPEN:
+        slide_state = WEAPON_OPEN_STATE_CLOSING;
         a = owner->rotation.y - ANGLE_DEGREES(90);
         dir.x = sin_table_lookup(a);
         dir.y = 1.0f;

@@ -19,7 +19,7 @@ TItem *TItemWeaponLavisCannon::create(u8 *item) {
 }
 
 TItemWeaponLavisCannon::TItemWeaponLavisCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_lavis_shot;
     shot_speed = 10.0f;
     rotation_z = 0;

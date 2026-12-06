@@ -45,7 +45,7 @@ TItem *create_s_rank_j_cutter_weapon(u8 *owner) {
 }
 
 TItemWeaponSRankJCutter::TItemWeaponSRankJCutter(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 TItemWeaponSRankJCutter::~TItemWeaponSRankJCutter() {}
