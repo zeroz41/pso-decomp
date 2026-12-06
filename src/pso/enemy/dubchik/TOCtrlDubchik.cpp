@@ -199,7 +199,7 @@ void TOCtrlDubchik::run_task() {
         update_waiting();
         break;
     case MODE_PARTS_SPREAD:
-        update_bobbing();
+        update_parts_spread();
         break;
     case MODE_EFFECT_GROW:
         update_effect_grow();
@@ -208,10 +208,10 @@ void TOCtrlDubchik::run_task() {
         update_spin();
         break;
     case MODE_EFFECT_SHRINK_UNUSED:
-        decay_timer_and_finish();
+        update_effect_shrink();
         break;
     case MODE_PARTS_CLOSE:
-        decay_timer_and_clear_flag();
+        update_parts_close();
         break;
     case MODE_DESTROY:
         complete_and_destroy();
@@ -237,7 +237,7 @@ void TOCtrlDubchik::update_waiting() {
     }
 }
 
-void TOCtrlDubchik::update_bobbing() {
+void TOCtrlDubchik::update_parts_spread() {
     bob_phase += 2184.0f;
     hover_height = 20.0f + sin_table_lookup(bob_phase);
     apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
@@ -268,7 +268,7 @@ void TOCtrlDubchik::update_spin() {
     spin_angle += 0x147;
 }
 
-void TOCtrlDubchik::decay_timer_and_finish() {
+void TOCtrlDubchik::update_effect_shrink() {
     effect_scale -= 0.1f;
     if (effect_scale < 0.0f) {
         effect_scale = 0.0f;
@@ -276,7 +276,7 @@ void TOCtrlDubchik::decay_timer_and_finish() {
     }
 }
 
-void TOCtrlDubchik::decay_timer_and_clear_flag() {
+void TOCtrlDubchik::update_parts_close() {
     part_spread -= 0.1f;
     if (part_spread < 0.0f) {
         part_spread = 0.0f;

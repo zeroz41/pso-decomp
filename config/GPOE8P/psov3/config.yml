@@ -5314,8 +5314,8 @@ force_active:
   - debug_text_record_cursor
   - debug_text_scale
   - decay_glow_and_calc_hp_ratio__9TBoss6MagFv
-  - decay_timer_and_clear_flag__13TOCtrlDubchikFv
-  - decay_timer_and_finish__13TOCtrlDubchikFv
+  - update_parts_close__13TOCtrlDubchikFv
+  - update_effect_shrink__13TOCtrlDubchikFv
   - decay_value_toward_floor__17MaterialShadeFadeFv
   - decay_value_toward_floor__18TObjEnemyColorFadeFv
   - decide_action__10TNpcPlayerFv
@@ -15768,7 +15768,7 @@ force_active:
   - update_best_time__12TObjGoGoBallFv
   - update_blink_state__16TOCakeshopCave01Fl
   - update_block_jump_list__6TLobbyFv
-  - update_bobbing__13TOCtrlDubchikFv
+  - update_parts_spread__13TOCtrlDubchikFv
   - update_bomb_drop__15TObjEneDelDepthFv
   - update_breakup__14TObjVoloptCageFv
   - update_breakup__15TBoss3VoloptP01Fv
