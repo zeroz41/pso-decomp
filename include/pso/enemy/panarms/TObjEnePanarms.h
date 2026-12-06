@@ -12,12 +12,31 @@ class TObjEnePanBARA;
 struct BmlResource;
 class TParticleCtrl;
 
+// The states, named after their {enter, update} pairs in panarms_state_table.
+enum TObjEnePanarms_state {
+    PANARMS_STATE_IDLE = 0,
+    PANARMS_STATE_WAIT_HIDDEN = 1,
+    PANARMS_STATE_RISE = 2,
+    PANARMS_STATE_MOVE = 3,
+    PANARMS_STATE_DEAD = 4,
+    PANARMS_STATE_CHARGE_BEAM_UP = 5,
+    PANARMS_STATE_BEAM_UP = 6,
+    PANARMS_STATE_CHARGE_BEAM_DOWN = 7,
+    PANARMS_STATE_BEAM_DOWN = 8,
+    PANARMS_STATE_SPLIT = 9,
+    PANARMS_STATE_SEPARATED = 10,
+    PANARMS_STATE_MERGE = 11,
+    PANARMS_STATE_REJOIN = 12,
+    PANARMS_STATE_SPIN = 13,
+    PANARMS_STATE_COUNT = 14,
+};
+
 struct TObjEnePanarms : public TObjEnemy {
     TObjEnePanarms(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEnePanarms();
     virtual void run_task();
     virtual void render();
-    // State 10 (separated) when a half starts dying while the body is up; 1 if it switched.
+    // PANARMS_STATE_SEPARATED when a half starts dying while the body is up; 1 if it switched.
     s32 check_half_dying();
     void run_death_reaction();
     void run_hit_reaction();
@@ -49,10 +68,9 @@ struct TObjEnePanarms : public TObjEnemy {
     static void *create(EnemyPlacement *setData);
     int get_state_flag();
     // State table (enter, update), named after the action each state plays (panarms_motion_param_table):
-    // 0 idle (demo), 1 wait hidden under the ground, 2 rise out of it, 3 move (walkl / walkr),
-    // 4 dead (deada / deadb), 5 charge the upper beam (btameu), 6 upper beam (beamup),
-    // 7 charge the lower beam (btamed), 8 lower beam (beamdwn), 9 split (cry), 10 separated,
-    // 11 merge, 12 rejoin (cry), 13 spin (walk).
+    // idle (demo), wait hidden under the ground, rise out of it, move (walkl / walkr), dead (deada /
+    // deadb), charge the upper beam (btameu), upper beam (beamup), charge the lower beam (btamed),
+    // lower beam (beamdwn), split (cry), separated, merge, rejoin (cry), spin (walk).
     void enter_idle();
     void try_activate();
     void enter_wait_hidden();

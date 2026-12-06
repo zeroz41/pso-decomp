@@ -12,6 +12,27 @@ class TObjEnePanarms;
 
 // One Pan Arms half (0x470 bytes, TObjEnePanarms::create_bara).
 
+// States of a Pan Arms half, named after their {enter, update} pairs in panarms_state_fn_table (14 is left unnamed).
+enum TObjEnePanBARA_state {
+    PANBARA_STATE_RESET = 0,
+    PANBARA_STATE_SPLIT = 1,
+    PANBARA_STATE_WAIT = 2,
+    PANBARA_STATE_MOVE_TO_TARGET = 3,
+    PANBARA_STATE_SLIDE_IN = 4,
+    PANBARA_STATE_MERGE = 5,
+    PANBARA_STATE_DAMAGE = 6,
+    PANBARA_STATE_DEAD = 7,
+    PANBARA_STATE_VANISHED = 8,
+    PANBARA_STATE_CHASE_TARGET = 9,
+    PANBARA_STATE_RETREAT = 10,
+    PANBARA_STATE_ATTACK = 11,
+    PANBARA_STATE_CALL_PARTNER = 12,
+    PANBARA_STATE_MOVE_TO_PARTNER = 13,
+    PANBARA_STATE_HEAL = 15,
+    PANBARA_STATE_PARTNER_DIED = 16,
+    PANBARA_STATE_COUNT = 17,
+};
+
 class TObjEnePanBARA : public TObjEnemy {
 public:
     TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 index);
@@ -19,7 +40,8 @@ public:
     void set_state(s32 next);
     // Links the half to the body and to the other half (the body's constructor).
     void set_links(TObjEnePanarms *body, TObjEnePanBARA *partner);
-    // Death: run_death_reaction enters state 7 (sink), whose update enters state 8 when it ends.
+    // Death: run_death_reaction enters PANBARA_STATE_DEAD (sink), whose update enters PANBARA_STATE_VANISHED
+    // when it ends.
     s32 is_dying();
     int get_state_flag();
     int is_slide_in_done();
@@ -104,10 +126,10 @@ public:
     Vec shadow_position;     // draw_callback_position dropped to the ground: blob shadow and dust
     f32 move_speed;          // scales the step passed to try_move_with_detour
     s32 action_timer;
-    s32 target_id;          // entity id of the attack target (find_entity_by_id)
-    s32 split_hp;           // hp the half starts with when the body splits
-    s32 heal_called;        // set by state 12 (half 0 calls the other half to heal); blocks is_below_half_hp
-    s32 partner_death_seen; // set by state 16, which check_can_attack enters once the partner dies
+    s32 target_id;   // entity id of the attack target (find_entity_by_id)
+    s32 split_hp;    // hp the half starts with when the body splits
+    s32 heal_called; // set by PANBARA_STATE_CALL_PARTNER (half 0 calls the other half to heal); blocks is_below_half_hp
+    s32 partner_death_seen; // set by PANBARA_STATE_PARTNER_DIED, which check_can_attack enters once the partner dies
     Vec partner_delta;      // partner position - position, y zeroed (run_task)
     s32 partner_angle;      // facing toward the partner
     f32 partner_distance;
