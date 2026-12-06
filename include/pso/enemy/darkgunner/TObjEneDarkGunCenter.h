@@ -6,6 +6,17 @@
 
 class TObject;
 
+// TObjEneDarkGunCenter::state.
+enum TObjEneDarkGunCenter_state {
+    DARK_GUN_CENTER_STATE_SEARCH = 0, // looks for a visible player, else send_gunners_home
+    DARK_GUN_CENTER_STATE_DELAY = 1,  // 90 frames after a player was found, then move_gunners
+    DARK_GUN_CENTER_STATE_LAND = 2,   // until all_gunners_landed
+    DARK_GUN_CENTER_STATE_SELECT = 3, // move_gunners and select_death_gunner while a player is visible
+    DARK_GUN_CENTER_STATE_MOVE = 4,   // set by move_gunners; start_gunners_attack ends it
+    DARK_GUN_CENTER_STATE_ATTACK = 5, // set by start_gunners_attack
+    DARK_GUN_CENTER_STATE_HIDE = 6,   // set by hide_gunners
+};
+
 // Groups the TObjEneDarkGunner of its room that share its parameters[0] and drives them.
 struct TObjEneDarkGunCenter : public TObjEnemy {
     TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_data);
@@ -23,7 +34,7 @@ struct TObjEneDarkGunCenter : public TObjEnemy {
     s32 select_death_gunner();
     void gather_gunners();
     void run_demo_task();
-    s32 state;           // run_task's switch
+    TObjEneDarkGunCenter_state state;
     s32 state_timer;     // counts the current state down
     s32 gunner_count;    // linked gunners, gathered each frame by gather_gunners
     s32 selected_gunner; // the one select_death_gunner picks in turn

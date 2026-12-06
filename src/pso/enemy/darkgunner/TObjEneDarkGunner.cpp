@@ -159,15 +159,11 @@ EnemyMoveParams dark_gunner_movement_params[2] = {
     { 80.0f, 0.27777776f, 0x400, { 0x1E0000, 0, 1, 0 } },
 };
 
+// clang-format off
 CollisionBody dark_gunner_collision_bodies[1] = {
-    { { 0.0f, 3.5f, 0.0f },
-      10.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 3.5f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 __declspec(section ".data") NJS_ARGB dark_gunner_constant_material = { 0.0f, 0.0f, 0.0f, 0.0f };
 
@@ -475,9 +471,9 @@ void TObjEneDarkGunner::run_task() {
 void TObjEneDarkGunner::return_home_or_wait() {
     s32 next_mode;
     if (xz_distance_squared(&position, &home_position) > 100.0f) {
-        next_mode = 8;
+        next_mode = DARK_GUNNER_MODE_RETURN_HOME;
     } else {
-        next_mode = 0;
+        next_mode = DARK_GUNNER_MODE_WAIT;
     }
     update_if_active(next_mode);
 }
@@ -492,15 +488,15 @@ void TObjEneDarkGunner::update_wait() {
         if (behavior_flags & 0x10000) {
             actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE;
             rotation.z = ANGLE_DEGREES(180);
-            state = 1;
+            state = DARK_GUNNER_WAIT_STEP_CEILING;
         } else {
             requested_action = 0;
-            state = 2;
+            state = DARK_GUNNER_WAIT_STEP_GROUND;
         }
         behavior_flags |= 0x400000;
         advance_animation();
         break;
-    case 1:
+    case DARK_GUNNER_WAIT_STEP_CEILING:
         break;
     case ENEMY_CUSTOM_STATE_LEAVE:
         break;
@@ -509,7 +505,7 @@ void TObjEneDarkGunner::update_wait() {
 
 void TObjEneDarkGunner::start_move() {
     if (!(actorFlags & ACTOR_FLAG_DEAD)) {
-        update_if_active(1);
+        update_if_active(DARK_GUNNER_MODE_MOVE);
         behavior_flags |= 0x20000;
     }
 }
@@ -531,13 +527,13 @@ void TObjEneDarkGunner::update_move() {
             velocity.z = 0.0f;
             velocity.y = 0.0f;
             velocity.x = 0.0f;
-            state = 1;
+            state = DARK_GUNNER_MOVE_STEP_DROP;
         } else {
-            actorFlags &= 0xFBFBFFFF;
-            state = 3;
+            actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+            state = DARK_GUNNER_MOVE_STEP_IDLE;
         }
         break;
-    case 1:
+    case DARK_GUNNER_MOVE_STEP_DROP:
         apply_actor_gravity(this, NULL, 0.0f);
         rotation.z -= 0x1000;
         if (rotation.z < 0) {
@@ -546,22 +542,22 @@ void TObjEneDarkGunner::update_move() {
         if (actorFlags & ACTOR_FLAG_ON_GROUND) {
             rotation.z = 0;
             requested_action = 2;
-            state = 2;
-            actorFlags &= 0xFBFBFFFF;
-            bodies->flags &= ~4;
-            bodies->flags |= 2;
+            state = DARK_GUNNER_MOVE_STEP_LAND;
+            actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+            bodies->flags &= ~COLLISION_BODY_HIGH;
+            bodies->flags |= COLLISION_BODY_LOW;
             spawn_hamon_effects(15, 0, 2.2f);
             spawn_hamon_effects(15, 3, 2.0f);
             spawn_hamon_effects(15, 6, 1.8f);
         }
         break;
-    case 2:
+    case DARK_GUNNER_MOVE_STEP_LAND:
         apply_actor_gravity(this, NULL, 0.0f);
         if (requested_action == 0) {
-            state = 3;
+            state = DARK_GUNNER_MOVE_STEP_IDLE;
         }
         break;
-    case 3:
+    case DARK_GUNNER_MOVE_STEP_IDLE:
         rotation.z = 0;
         bodies->flags &= ~COLLISION_BODY_HIGH;
         bodies->flags |= COLLISION_BODY_LOW;
@@ -571,34 +567,34 @@ void TObjEneDarkGunner::update_move() {
             behavior_flags |= 0x80000;
             if (behavior_flags & 0x40000) {
                 behavior_flags &= ~0x40000;
-                state = 4;
+                state = DARK_GUNNER_MOVE_STEP_START_SLIDE;
             } else {
                 spin_count = 0;
-                state = 6;
+                state = DARK_GUNNER_MOVE_STEP_SPIN;
             }
         } else {
             behavior_flags &= ~0x80000;
         }
         break;
-    case 6:
+    case DARK_GUNNER_MOVE_STEP_SPIN:
         rotation.y += 0x555;
         spin_count++;
         if (spin_count >= 4) {
-            state = 4;
+            state = DARK_GUNNER_MOVE_STEP_START_SLIDE;
         }
         break;
-    case 4:
+    case DARK_GUNNER_MOVE_STEP_START_SLIDE:
         move_heading = rotation.y;
         move_speed = get_float_parameter(0);
         move_distance = 0.0f;
         turn_delay = 0;
         pad_39e = 0;
         requested_action = 1;
-        state = 5;
+        state = DARK_GUNNER_MOVE_STEP_SLIDE;
         rotation.z = 0;
-        bodies->flags &= ~4;
-        bodies->flags |= 2;
-    case 5:
+        bodies->flags &= ~COLLISION_BODY_HIGH;
+        bodies->flags |= COLLISION_BODY_LOW;
+    case DARK_GUNNER_MOVE_STEP_SLIDE:
         advance_animation();
         enemy_set_heading_velocity(move_speed, this, move_heading);
         step_along_ground();
@@ -606,7 +602,7 @@ void TObjEneDarkGunner::update_move() {
         move_speed = max_f32(-0.2f + move_speed, 0.5f);
         if (move_distance >= get_float_parameter(1)) {
             behavior_flags &= ~0x80000;
-            state = 3;
+            state = DARK_GUNNER_MOVE_STEP_IDLE;
         }
         play_persistent_sound(0x4003AD28, this, &position, 0, 0);
         if (turn_delay > 0) {
@@ -644,9 +640,9 @@ void TObjEneDarkGunner::update_attack() {
         requested_action = 3;
         play_sound_effect(0x4003B52F, &position, 0, 0);
         play_sound_effect(0x4003AD29, &position, 0, 0);
-        state = 1;
+        state = DARK_GUNNER_ATTACK_STEP_OPEN;
         break;
-    case 1:
+    case DARK_GUNNER_ATTACK_STEP_OPEN:
         if (frame >= 5.0f) {
             hover_speed = 1.6088889f;
         }
@@ -654,7 +650,7 @@ void TObjEneDarkGunner::update_attack() {
             break;
         behavior_flags |= 0x200000;
         attack_timer = get_int_parameter(0);
-        state = 2;
+        state = DARK_GUNNER_ATTACK_STEP_CHARGE;
         play_sound_effect(0x4003B52A, &position, 0, 0);
         {
             s32 i;
@@ -663,7 +659,7 @@ void TObjEneDarkGunner::update_attack() {
             }
         }
         break;
-    case 2:
+    case DARK_GUNNER_ATTACK_STEP_CHARGE:
         hover_speed = 1.6088889f;
         if (--attack_timer > 0)
             break;
@@ -679,43 +675,43 @@ void TObjEneDarkGunner::update_attack() {
                 }
             }
         }
-        state = 3;
+        state = DARK_GUNNER_ATTACK_STEP_FLASH;
         if (is_death_gunner()) {
             spawn_particle_effect(&shadow_pos, 216);
         } else {
             spawn_particle_effect(&shadow_pos, 210);
         }
         break;
-    case 3:
+    case DARK_GUNNER_ATTACK_STEP_FLASH:
         hover_speed = 1.6088889f;
         if (--attack_timer > 0)
             break;
         attack_count++;
         attack_timer = 15;
-        state = 4;
+        state = DARK_GUNNER_ATTACK_STEP_RECOIL;
         find_target_in_range(200.0f);
         if (targetId == NO_ENTITY_ID)
             break;
         new TObjEneDarkGunnerShot(this, &shadow_pos, &target->body_center);
         play_sound_effect(0x40039E2B, &position, 0, 0);
         break;
-    case 4:
+    case DARK_GUNNER_ATTACK_STEP_RECOIL:
         hover_speed = 1.6088889f;
         if (--attack_timer > 0)
             break;
-        state = 5;
+        state = DARK_GUNNER_ATTACK_STEP_CLOSE;
         requested_action = 13;
         hover_speed = 0.0f;
         break;
-    case 5:
+    case DARK_GUNNER_ATTACK_STEP_CLOSE:
         if (requested_action != 0)
             break;
         if (attack_count < 2) {
-            state = 1;
+            state = DARK_GUNNER_ATTACK_STEP_OPEN;
             requested_action = 3;
             break;
         }
-        update_if_active(1);
+        update_if_active(DARK_GUNNER_MODE_MOVE);
         break;
     case ENEMY_CUSTOM_STATE_LEAVE:
         behavior_flags &= ~0x200000;
@@ -748,13 +744,13 @@ void TObjEneDarkGunner::run_hit_reaction() {
     s16 cur_mode;
     TObjEneDarkGunCenter *center;
     cur_mode = this->mode;
-    if (cur_mode != 4) {
-        if ((cur_mode == 2) && is_death_gunner() &&
+    if (cur_mode != DARK_GUNNER_MODE_DAMAGE) {
+        if ((cur_mode == DARK_GUNNER_MODE_ATTACK) && is_death_gunner() &&
             (center = (TObjEneDarkGunCenter *)get_enemy_entity(center_id)) != NULL) {
             center->hide_gunners();
             return;
         }
-        this->set_state(4);
+        this->set_state(DARK_GUNNER_MODE_DAMAGE);
     }
 }
 
@@ -1012,7 +1008,7 @@ void TObjEneDarkGunner::update_hover() {
     lo = 5.0f + hover_height;
     t.y = lo + render_y_offset;
     matrix_mult_vec(0, &t, &shadow_pos);
-    if (mode == 2) {
+    if (mode == DARK_GUNNER_MODE_ATTACK) {
         for (i = 0; i < ARRAY_COUNT(dark_gunner_child_local_offsets); i++) {
             matrix_mult_vec(0, &dark_gunner_child_local_offsets[i], &child_offsets[i]);
         }
@@ -1022,28 +1018,28 @@ void TObjEneDarkGunner::update_hover() {
 
 void TObjEneDarkGunner::update_state() {
     switch (mode) {
-    case 0:
+    case DARK_GUNNER_MODE_WAIT:
         update_wait();
         return;
-    case 1:
+    case DARK_GUNNER_MODE_MOVE:
         update_move();
         return;
-    case 2:
+    case DARK_GUNNER_MODE_ATTACK:
         update_attack();
         return;
-    case 4:
+    case DARK_GUNNER_MODE_DAMAGE:
         update_damage();
         return;
-    case 3:
+    case DARK_GUNNER_MODE_MISS:
         update_state_machine();
         return;
-    case 5:
+    case DARK_GUNNER_MODE_DYING:
         update_dying();
         return;
-    case 6:
+    case DARK_GUNNER_MODE_HIDE:
         update_hide_sequence();
         return;
-    case 8:
+    case DARK_GUNNER_MODE_RETURN_HOME:
         update_return_home();
         break;
     }
@@ -1051,7 +1047,7 @@ void TObjEneDarkGunner::update_state() {
 
 void TObjEneDarkGunner::start_hide() {
     if (!(actorFlags & ACTOR_FLAG_DEAD) && !(behavior_flags & 0x800000)) {
-        update_if_active(6);
+        update_if_active(DARK_GUNNER_MODE_HIDE);
     }
 }
 
