@@ -219,11 +219,11 @@ void TItemProShield::apply_shield_effect_flags() {
         shield_flags |= SHIELD_FLAG_BLOCK_RECOVERY;
         break;
     case 22:
-        effect_flags.set(0x80);
+        effect_flags.set(EQUIP_EFFECT_POISON_IMMUNITY);
         break;
     case 49:
         set_attach_joint(58);
-        effect_flags.set(0x2);
+        effect_flags.set(EQUIP_EFFECT_TIMER_EVENT);
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
         break;
     case 48:

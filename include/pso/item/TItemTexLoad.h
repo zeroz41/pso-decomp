@@ -6,10 +6,18 @@ struct AdxfHandle;
 #include <ginja/GinjaMaterialState.h>
 #include "pso/item/TItemData.h"
 
+// TItemTexLoad::m_state.
+enum item_tex_load_state {
+    ITEM_TEX_LOAD_IDLE = 0,
+    ITEM_TEX_LOAD_READING = 1,      // the ADXF read of the archive
+    ITEM_TEX_LOAD_READY = 2,        // ready_texture_list returns the list
+    ITEM_TEX_LOAD_WAIT_TMP_BUF = 3, // until tmp_buf_is_free
+};
+
 class TItemTexLoad : public TObject {
 public:
     void *m_archive_buffer;
-    s32 m_state;
+    item_tex_load_state m_state;
     s32 m_texture_index;
     AdxfHandle *m_archive_handle;
     NJS_TEXLIST m_texture_list;

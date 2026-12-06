@@ -43,10 +43,10 @@ void TItemProArmor::free() {}
 TItem *TItemProArmor::create(u8 *item) {
     if (item != NULL) {
         switch (((ArmorPmtEntry *)lookup_item_pmt_record(item))->model_type) {
-        case 0:
-        case 1:
+        case ARMOR_MODEL_PLAIN:
+        case ARMOR_MODEL_REFRESH_STATS:
             return new TItemProArmor(tl_05, item);
-        case 2:
+        case ARMOR_MODEL_PARTICLE:
             return new TItemProArmorParticle(tl_05, item);
         }
     }
@@ -146,19 +146,19 @@ void TItemProArmor::carry_over_stats(TItemData *data, TItem *item) {
 void TItemProArmor::apply_armor_effect_flags() {
     switch (get_item_index()) {
     case 35:
-        effect_flags.set(0x2);
+        effect_flags.set(EQUIP_EFFECT_TIMER_EVENT);
         break;
     case 51:
-        effect_flags.set(0x200);
+        effect_flags.set(EQUIP_EFFECT_PARALYSIS_IMMUNITY);
         break;
     }
     switch (pmt->model_type) {
-    case 0:
+    case ARMOR_MODEL_PLAIN:
         break;
-    case 1:
+    case ARMOR_MODEL_REFRESH_STATS:
         armor_flags |= ARMOR_FLAG_REFRESH_STATS;
         break;
-    case 2:
+    case ARMOR_MODEL_PARTICLE:
         break;
     }
 }

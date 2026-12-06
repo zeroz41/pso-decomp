@@ -692,29 +692,29 @@ u8 roll_weapon_special_channel15(u8 stars) {
 int check_class_equip_permission(TObjPlayer *player, s32 perm) {
     s32 t = player->appearance.classFlags;
     if (t & CLASS_FLAG_HUNTER) {
-        if (!(perm & 1))
+        if (!(perm & EQUIP_CLASS_HUNTER))
             return 0;
     } else if (t & CLASS_FLAG_RANGER) {
-        if (!(perm & 2))
+        if (!(perm & EQUIP_CLASS_RANGER))
             return 0;
-    } else if (!(perm & 4)) {
+    } else if (!(perm & EQUIP_CLASS_FORCE)) {
         return 0;
     }
     if (t & CLASS_FLAG_ANDROID) {
-        if (!(perm & 0x10))
+        if (!(perm & EQUIP_CLASS_ANDROID))
             return 0;
     } else if (t & CLASS_FLAG_NEWMAN) {
-        if (!(perm & 0x20))
+        if (!(perm & EQUIP_CLASS_NEWMAN))
             return 0;
     } else if (t & CLASS_FLAG_HUMAN) {
-        if (!(perm & 8))
+        if (!(perm & EQUIP_CLASS_HUMAN))
             return 0;
     }
     if (t & CLASS_FLAG_MALE) {
-        if (!(perm & 0x40))
+        if (!(perm & EQUIP_CLASS_MALE))
             return 0;
     } else if (t & CLASS_FLAG_FEMALE) {
-        if (!(perm & 0x80))
+        if (!(perm & EQUIP_CLASS_FEMALE))
             return 0;
     }
     return 1;
@@ -813,19 +813,19 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
             } else {
                 flags |= 0x20;
             }
-        } else if (check_class_equip_permission((TObjPlayer *)player, 0xd7)) {
+        } else if (check_class_equip_permission((TObjPlayer *)player, EQUIP_CLASS_ANY_ANDROID)) {
             UnitPmtEntry *unit;
             if ((unit = (UnitPmtEntry *)lookup_item_pmt_record((u8 *)item)) != 0) {
                 switch (unit->stat) {
-                case 1:
+                case UNIT_EFFECT_MST:
 
-                case 5:
+                case UNIT_EFFECT_TP:
 
-                case 16:
+                case UNIT_EFFECT_TP_REGEN:
 
-                case 18:
+                case UNIT_EFFECT_TECHNIQUE_LEVELS:
 
-                case 21:
+                case UNIT_EFFECT_TIMER_EVENT:
                     flags |= 1;
                     break;
 
@@ -864,7 +864,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
             break;
 
         case TOOL_GROUP_TRAP_VISION:
-            if (check_class_equip_permission((TObjPlayer *)player, 0xd7)) {
+            if (check_class_equip_permission((TObjPlayer *)player, EQUIP_CLASS_ANY_ANDROID)) {
                 flags |= 1;
             }
             break;
@@ -1209,6 +1209,7 @@ void handle_player_event(s32 client, s32 slot) {
         case 5:
         case 6:
         case 7:
+            // Units 4-7 -> EQUIP_SLOT_UNIT_1..EQUIP_SLOT_UNIT_4.
             item = player->get_equipped_item(slot + 5);
             break;
         default:

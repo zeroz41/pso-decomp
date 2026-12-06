@@ -778,7 +778,7 @@ void TItemWeapon::update_owned() {
     if (this->parameters->max_grind < this->grind) {
         this->grind = 0;
     }
-    if (this->parameters->flags & 8) {
+    if (this->parameters->flags & WEAPON_PARAM_NO_ATTRIBUTES) {
         p = this->attributes;
         for (i = 0; i < 3; i++) {
             u8 a = p[0];
@@ -903,7 +903,7 @@ void TItemWeapon::remove_owner_bonuses() {
     i = 0;
     do {
         attribute_entry = ((TObjPlayer *)(this->owner))->get_attribute_entry(i);
-        attribute_entry->area = 0;
+        attribute_entry->area = WEAPON_ATTRIBUTE_NONE;
         i += 1;
         attribute_entry->percent = 0;
     } while (i != 3);
@@ -921,7 +921,7 @@ void TItemWeapon::on_unequip() {
 void TItemWeapon::apply_owner_bonuses() {
     s32 i;
     apply_model_params();
-    if (!(this->parameters->flags & 8)) {
+    if (!(this->parameters->flags & WEAPON_PARAM_NO_ATTRIBUTES)) {
         for (i = 0; i != 3; i++) {
             owner->set_attribute_entry(i, (WeaponAttribute *)&this->attributes[i * 2]);
         }
@@ -1144,8 +1144,8 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
         photon_phase = 0.0f;
     }
     set_weapon_category_flags();
-    if (parameters->flags & 1) {
-        effect_flags.set(0x20);
+    if (parameters->flags & WEAPON_PARAM_ATTACK_ITEM_EFFECT) {
+        effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     }
     if (parameters->flags & 2) {
         this->set_weapon_flags(0x40000);

@@ -561,7 +561,7 @@ TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     this->control_state = 0;
     this->owner_entity_id = NO_ENTITY_ID;
     for (i = 0; i < ARRAY_COUNT(attack_attributes); i++) {
-        attack_attributes[i].area = 0;
+        attack_attributes[i].area = WEAPON_ATTRIBUTE_NONE;
         attack_attributes[i].percent = 0;
     }
     for (j = 0; j < ARRAY_COUNT(this->status_effects); j++) {
