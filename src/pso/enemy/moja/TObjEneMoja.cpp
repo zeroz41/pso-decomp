@@ -137,8 +137,8 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     m_name = moja_name;
     apply_set_data(setData);
     init_position_vectors();
-    mode = 0;
-    phase = 0;
+    mode = MODE_IDLE;
+    phase = IDLE_PHASE_START;
     techniqueChance = 0.3f + parameters[1];
     if (techniqueChance < 0.0f) {
         techniqueChance = 0.0f;
@@ -161,8 +161,8 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &moja_collision_body, 1);
-    attack = 0;
-    bind_enemy_combat_stats(moja_boss_stats_handles[variant], moja_attack_params[attack + variant * 3],
+    attack = ATTACK_PUNCH;
+    bind_enemy_combat_stats(moja_boss_stats_handles[variant], moja_attack_params[attack + variant * ATTACK_COUNT],
                             moja_object_handles[variant]);
     movementParameters = &moja_movement_params[variant];
     referenceHp = hp;
@@ -300,34 +300,34 @@ void TObjEneMoja::run_task() {
     }
     {
         switch (this->mode) {
-        case 0:
+        case MODE_IDLE:
             update_idle_state();
             break;
-        case 1:
+        case MODE_APPEARANCE_JUMP:
             update_appearance_jump();
             break;
-        case 2:
+        case MODE_APPEARANCE_DROP_UNUSED:
             update_appearance_drop();
             break;
-        case 3:
+        case MODE_APPROACH:
             update_approach_state();
             break;
-        case 4:
+        case MODE_PUNCH_ATTACK:
             update_punch_attack();
             break;
-        case 5:
+        case MODE_TECHNIQUE:
             update_technique_state();
             break;
-        case 6:
+        case MODE_ATTACK_JUMP:
             update_attack_jump();
             break;
-        case 7:
+        case MODE_MISS:
             update_invincibility();
             break;
-        case 8:
+        case MODE_HIT:
             update_ground_effect();
             break;
-        case 9:
+        case MODE_DEATH:
             update_death_state();
             break;
         }
@@ -336,7 +336,7 @@ void TObjEneMoja::run_task() {
     copy_position();
     submit_cursor_candidate(this, -1);
     t = this->target;
-    if ((t != NULL) && (t->actorFlags & 0x02000800)) {
+    if ((t != NULL) && (t->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         this->attackSequence = -1;
         (this->timer) = 0;
         (this->actorFlags) = (s32)((this->actorFlags) & 0xFFDFFFFF);
@@ -408,9 +408,9 @@ void TObjEneMoja::render() {
     model_render_flags = saved_model_render_flags;
     restore_scene_lighting();
     switch (mode) {
-    case 0:
-    case 1:
-    case 9:
+    case MODE_IDLE:
+    case MODE_APPEARANCE_JUMP:
+    case MODE_DEATH:
         break;
     default:
         pos.x = 2.0f;
@@ -432,7 +432,7 @@ void TObjEneMoja::refresh_target() {
     f32 d;
     TObjPlayer *q;
     u16 tid;
-    if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(30))) {
+    if (appearance != 1 && ((mode != MODE_IDLE && target == NULL) || is_actor_cadence_frame(30))) {
         if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
             i = 0;
             best_id = NO_ENTITY_ID;
@@ -444,7 +444,8 @@ void TObjEneMoja::refresh_target() {
                     break;
                 }
                 id = p->get_entity_id();
-                if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id &&
+                    !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
                     f32 xx;
                     f32 zz;
                     VecCopy(&v, &p->body_center);
@@ -487,10 +488,10 @@ void TObjEneMoja::refresh_target() {
 s32 TObjEneMoja::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
         switch (this->mode) {
-        case 0:
-        case 1:
-            this->mode = 0;
-            this->phase = 0;
+        case MODE_IDLE:
+        case MODE_APPEARANCE_JUMP:
+            this->mode = MODE_IDLE;
+            this->phase = IDLE_PHASE_START;
             this->roar = 1;
             this->attackSequence = -1;
             (this->timer) = 0;
@@ -508,10 +509,10 @@ s32 TObjEneMoja::update_action_hold_status() {
 s32 TObjEneMoja::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
         switch (this->mode) {
-        case 0:
-        case 1:
-            this->mode = 0;
-            this->phase = 0;
+        case MODE_IDLE:
+        case MODE_APPEARANCE_JUMP:
+            this->mode = MODE_IDLE;
+            this->phase = IDLE_PHASE_START;
             this->roar = 1;
             this->attackSequence = -1;
             (this->timer) = 0;
@@ -530,22 +531,22 @@ void TObjEneMoja::run_idle_action() {
     s32 m;
 
     m = mode;
-    if ((m >= 3) || (m < 0)) {
+    if ((m >= MODE_APPROACH) || (m < 0)) {
         phase = 0;
         roar = 1;
         (this->actorFlags) = (s32)((this->actorFlags) | ACTOR_FLAG_UNTARGETABLE);
     }
     switch (appearance) {
     case 0:
-        mode = 0;
+        mode = MODE_IDLE;
         this->requested_action = 2;
         return;
     case 1:
-        mode = 1;
+        mode = MODE_APPEARANCE_JUMP;
         this->requested_action = 5;
         return;
     default:
-        mode = 0;
+        mode = MODE_IDLE;
         this->requested_action = 0;
         return;
     }
@@ -553,19 +554,19 @@ void TObjEneMoja::run_idle_action() {
 
 void TObjEneMoja::update_idle_state() {
     switch (phase) {
-    case 0:
+    case IDLE_PHASE_START:
     default: {
         if (select_enemy_destination(this, home_position, 7) != 0) {
             copy_position_if_valid(this, body_center);
         }
         switch (appearance) {
         case 0:
-            phase = 1;
+            phase = IDLE_PHASE_WANDER;
             break;
         }
         break;
     }
-    case 1:
+    case IDLE_PHASE_WANDER:
         advance_animation();
         enemy_wander_home(movementParameters->move_speed, 100.0f, 100.0f, movementParameters->turn_speed);
         break;
@@ -586,7 +587,7 @@ void TObjEneMoja::update_appearance_jump() {
     bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     switch (phase) {
-    case 0:
+    case APPEARANCE_JUMP_PHASE_START:
     default:
         off.x = 0.0f;
         off.y = -500.0f;
@@ -611,16 +612,16 @@ void TObjEneMoja::update_appearance_jump() {
         jumpSpeed = jumpSpeed / ticks;
         calc_velocity_toward_destination(this, move_origin, move_destination, jumpSpeed);
         velocity.y = delta.y / ticks;
-        phase = 1;
+        phase = APPEARANCE_JUMP_PHASE_LEAP;
         break;
-    case 1:
+    case APPEARANCE_JUMP_PHASE_LEAP:
         position.x += velocity.x;
         position.y += velocity.y;
         position.z += velocity.z;
         if (!is_passing_frame(20.0f)) {
             return;
         }
-        phase = 2;
+        phase = APPEARANCE_JUMP_PHASE_LAND;
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
             if (p == NULL) {
@@ -648,7 +649,7 @@ void TObjEneMoja::update_appearance_jump() {
         play_sound_effect(remap_sound_for_area(0x3AD03), &position, 0, 0);
         play_effect_if_v2(-0x300);
         break;
-    case 2:
+    case APPEARANCE_JUMP_PHASE_LAND:
         apply_actor_gravity(this, 0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= 0xF9DFFFFF;
@@ -670,7 +671,7 @@ void TObjEneMoja::update_appearance_drop() {
     bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     switch (phase) {
-    case 0:
+    case APPEARANCE_DROP_PHASE_START:
     default:
         VecCopy((Vec *)&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
@@ -691,16 +692,16 @@ void TObjEneMoja::update_appearance_drop() {
         jumpSpeed = jumpSpeed / ticks;
         calc_velocity_toward_destination(this, move_origin, move_destination, jumpSpeed);
         velocity.y = scratch_vec.y / ticks;
-        phase = 1;
+        phase = APPEARANCE_DROP_PHASE_LEAP;
         break;
-    case 1:
+    case APPEARANCE_DROP_PHASE_LEAP:
         position.x += velocity.x;
         position.y += velocity.y;
         position.z += velocity.z;
         if (!is_passing_frame(20.0f)) {
             return;
         }
-        phase = 2;
+        phase = APPEARANCE_DROP_PHASE_LAND;
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
             if (p == NULL) {
@@ -728,7 +729,7 @@ void TObjEneMoja::update_appearance_drop() {
         play_sound_effect(remap_sound_for_area(0x3AD03), &position, 0, 0);
         play_effect_if_v2(-0x300);
         break;
-    case 2:
+    case APPEARANCE_DROP_PHASE_LAND:
         apply_actor_gravity(this, 0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= 0xF9DFFFFF;
@@ -742,15 +743,15 @@ void TObjEneMoja::update_appearance_drop() {
 }
 
 void TObjEneMoja::run_move_action() {
-    if ((s16)mode != 3) {
-        mode = 3;
+    if ((s16)mode != MODE_APPROACH) {
+        mode = MODE_APPROACH;
         switch ((s32)roar) {
         case 1:
-            phase = 0;
+            phase = APPROACH_PHASE_START;
             this->requested_action = 1;
             break;
         default:
-            phase = 0;
+            phase = APPROACH_PHASE_START;
             this->requested_action = 2;
             break;
         }
@@ -765,7 +766,7 @@ void TObjEneMoja::run_move_action() {
 void TObjEneMoja::update_approach_state() {
     TObjChara *t;
     switch (phase) {
-    case 0:
+    case APPROACH_PHASE_START:
         apply_actor_gravity(this, 0, 0.0f);
         if (is_passing_frame(0.0f)) {
             play_sound_effect(remap_sound_for_area(0x3AD0A), &position, 0, 0);
@@ -777,12 +778,12 @@ void TObjEneMoja::update_approach_state() {
             if (select_enemy_destination(this, target->body_center, 1) != 0) {
                 copy_position_if_valid(this, body_center);
             }
-            phase = 1;
+            phase = APPROACH_PHASE_PURSUE;
             roar = 0;
             timer = 150;
         }
         break;
-    case 1:
+    case APPROACH_PHASE_PURSUE:
     default:
         t = target;
         if (t != NULL) {
@@ -818,7 +819,8 @@ s32 TObjEneMoja::is_target_in_attack_range() {
     TObjChara *t;
     CollisionBody *c;
     Vec d;
-    if (this->mode > 1 && (t = this->target) != NULL && this->attack_params != NULL && !(t->actorFlags & 0x02000800)) {
+    if (this->mode > MODE_APPEARANCE_JUMP && (t = this->target) != NULL && this->attack_params != NULL &&
+        !(t->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         dist = calc_xz_distance_sq(this, t, &d);
         angd = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
         c = this->target->bodies;
@@ -827,20 +829,20 @@ s32 TObjEneMoja::is_target_in_attack_range() {
         } else {
             radius = 10.0f;
         }
-        for (i = 0; i < 3; i++) {
-            this->attack_params = moja_attack_params[i + (this->variant) * 3];
+        for (i = 0; i < ATTACK_COUNT; i++) {
+            this->attack_params = moja_attack_params[i + (this->variant) * ATTACK_COUNT];
             sq =
                 (radius + this->attack_params->get_attack_range()) * (radius + this->attack_params->get_attack_range());
             lim = this->attack_params->get_attack_angle();
             if (dist <= sq && angd <= lim) {
                 this->attack = i;
                 switch (this->attack) {
-                case 0:
+                case ATTACK_PUNCH:
                     if (this->attackSequence == -1) {
                         this->attackSequence = 0;
                     }
                     return 1;
-                case 1:
+                case ATTACK_TECHNIQUE:
                     if (this->attackSequence != -1 && !(this->techniqueChance < 0.00001f)) {
                         if (random_ratio() < this->techniqueChance) {
                             return 1;
@@ -850,7 +852,7 @@ s32 TObjEneMoja::is_target_in_attack_range() {
                         copy_position_if_valid(this, body_center);
                     }
                     break;
-                case 2:
+                case ATTACK_JUMP:
                     if (this->attackSequence != -1) {
                         if (22500.0f < dist && random_ratio() < this->jumpChance) {
                             return 1;
@@ -869,17 +871,17 @@ s32 TObjEneMoja::is_target_in_attack_range() {
 
 void TObjEneMoja::run_attack_action() {
     switch (attack) {
-    case 2:
-        mode = 6;
+    case ATTACK_JUMP:
+        mode = MODE_ATTACK_JUMP;
         requested_action = 5;
         break;
-    case 1:
-        mode = 5;
+    case ATTACK_TECHNIQUE:
+        mode = MODE_TECHNIQUE;
         requested_action = 2;
         break;
-    case 0:
+    case ATTACK_PUNCH:
     default:
-        mode = 4;
+        mode = MODE_PUNCH_ATTACK;
         requested_action = 3;
         break;
     }
@@ -899,10 +901,10 @@ void TObjEneMoja::update_punch_attack() {
     TAttackTraceStrip *trace;
     Vec *e;
     switch (phase) {
-    case 0:
+    case PUNCH_ATTACK_PHASE_START:
         set_override_speed(moja_behavior_params[variant]->values.floats[0]);
-        phase = 1;
-    case 1:
+        phase = PUNCH_ATTACK_PHASE_PUNCH;
+    case PUNCH_ATTACK_PHASE_PUNCH:
         advance_animation();
         if (is_passing_frame(9.0f)) {
             play_sound_effect(remap_sound_for_area(0x3AD04), &position, 0, 0);
@@ -919,7 +921,7 @@ void TObjEneMoja::update_punch_attack() {
                 if (p == NULL || p == this) {
                     break;
                 }
-                if (obj_is_hit_receivable(p) && !(p->actorFlags & 0x02000800) &&
+                if (obj_is_hit_receivable(p) && !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) &&
                     (p->select_melee_contact_body(this, 1.0f) != 0)) {
                     f32 damage = p->receive_physical_attack(this, 1.0f);
                     p->apply_knockback_from_attacker(this, damage);
@@ -946,7 +948,7 @@ void TObjEneMoja::update_punch_attack() {
         }
         if (action_flags != 4U) {
             attackSequence += 1;
-            phase = 2;
+            phase = PUNCH_ATTACK_PHASE_REST;
             switch (roar) {
             case 1:
                 requested_action = 1;
@@ -959,7 +961,7 @@ void TObjEneMoja::update_punch_attack() {
             }
         }
         break;
-    case 2:
+    case PUNCH_ATTACK_PHASE_REST:
         advance_animation();
         if (is_passing_frame(0.0f) && (roar == 1)) {
             play_sound_effect(remap_sound_for_area(0x3AD0A), &position, 0, 0);
@@ -968,7 +970,7 @@ void TObjEneMoja::update_punch_attack() {
         if (action_flags != 0x20U) {
             if ((f32)--timer < 0.0f) {
                 timer = 0;
-                phase = 1;
+                phase = PUNCH_ATTACK_PHASE_PUNCH;
                 roar = 0;
                 targetId = NO_ENTITY_ID;
                 target = NULL;
@@ -1012,10 +1014,10 @@ void TObjEneMoja::update_technique_state() {
     }
     advance_animation();
     switch (phase) {
-    case 0:
+    case TECHNIQUE_PHASE_TURN:
     default:
         if (target == NULL) {
-            phase = 2;
+            phase = TECHNIQUE_PHASE_DONE;
             attackSequence = -1;
             actorFlags &= 0xFFDFFFFF;
         } else {
@@ -1030,14 +1032,14 @@ void TObjEneMoja::update_technique_state() {
                 a = turn_toward_direction(movementParameters->turn_speed, &dir);
             }
             if (a < 256) {
-                phase = 1;
+                phase = TECHNIQUE_PHASE_CAST;
                 requested_action = 4;
             } else {
                 requested_action = 2;
             }
         }
         break;
-    case 1:
+    case TECHNIQUE_PHASE_CAST:
         if (is_passing_frame(22.0f)) {
             pos.x = 0.0f;
             pos.y = 3.0f;
@@ -1125,17 +1127,17 @@ void TObjEneMoja::update_technique_state() {
             }
         }
         if (action_flags != 4) {
-            phase = 2;
+            phase = TECHNIQUE_PHASE_DONE;
             timer = 30;
         }
         break;
-    case 2:
+    case TECHNIQUE_PHASE_DONE:
         attackSequence++;
         if (attackSequence >= 2) {
             attackSequence = -1;
             actorFlags &= 0xFFDFFFFF;
         } else {
-            phase = 0;
+            phase = TECHNIQUE_PHASE_TURN;
             timer = 0;
         }
         break;
@@ -1156,7 +1158,7 @@ void TObjEneMoja::update_attack_jump() {
     bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     switch (phase) {
-    case 0:
+    case ATTACK_JUMP_PHASE_START:
     default:
         apply_actor_gravity(this, 0, 0.0f);
         if (is_passing_frame(8.0f)) {
@@ -1167,22 +1169,22 @@ void TObjEneMoja::update_attack_jump() {
                     subtract_vector(&delta, &body_center);
                     jumpSpeed = -20.0f + newton_sqrtf(delta.x * delta.x + delta.z * delta.z);
                     jumpSpeed = jumpSpeed / (12.0f / play_speed);
-                    phase = 1;
+                    phase = ATTACK_JUMP_PHASE_LEAP;
                 } else {
-                    phase = 2;
+                    phase = ATTACK_JUMP_PHASE_LAND;
                 }
             } else {
-                phase = 2;
+                phase = ATTACK_JUMP_PHASE_LAND;
             }
             spawn_particle_effect(&position, 243);
             play_sound_effect(remap_sound_for_area(0x3A802), &position, 0, 0);
         }
         break;
-    case 1:
+    case ATTACK_JUMP_PHASE_LEAP:
         calc_velocity_toward_destination(this, move_origin, move_destination, jumpSpeed);
         move_with_wall_slide(this);
         if (is_passing_frame(20.0f)) {
-            phase = 2;
+            phase = ATTACK_JUMP_PHASE_LAND;
             for (i = 0; i < entity_table_count; i++) {
                 p = TObjPlayer::get_player_data(i);
                 if (p == NULL || (u16)p->get_entity_id() >= FIRST_ENEMY_ID) {
@@ -1208,7 +1210,7 @@ void TObjEneMoja::update_attack_jump() {
             play_effect_if_v2(-0x300);
         }
         break;
-    case 2:
+    case ATTACK_JUMP_PHASE_LAND:
         apply_actor_gravity(this, 0, 0.0f);
         if (action_flags != 4) {
             actorFlags &= ~0x06200000;
@@ -1222,16 +1224,16 @@ void TObjEneMoja::update_attack_jump() {
 
 void TObjEneMoja::run_miss_reaction() {
     switch (mode) {
-    case 4:
-        (this->actorFlags) &= 0xFFFFFEFF;
+    case MODE_PUNCH_ATTACK:
+        (this->actorFlags) &= ~ACTOR_FLAG_ATTACK_MISSED;
         ((this->bodies))->flags |= moja_hittable_body_flags;
         referenceHp = (s16)hp;
         roar = 0;
         break;
     default:
-        mode = 7;
+        mode = MODE_MISS;
         (this->timer) = 15;
-    case 7:
+    case MODE_MISS:
         this->requested_action = 0;
         (this->actorFlags) = (s32)((this->actorFlags) & 0xFF9BFFFF);
         break;
@@ -1259,15 +1261,16 @@ void TObjEneMoja::update_invincibility() {
 
 void TObjEneMoja::run_hit_reaction() {
     switch (mode) {
-    case 4:
-        (this->actorFlags) = (s32)((this->actorFlags) & 0xF9FFF9FF);
-        bodies->flags &= 0xFBFFFFFF;
+    case MODE_PUNCH_ATTACK:
+        (this->actorFlags) = (s32)((this->actorFlags) & ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE | ACTOR_FLAG_HIDDEN |
+                                                          ACTOR_FLAG_INVULNERABLE));
+        bodies->flags &= ~COLLISION_BODY_HIT;
         referenceHp = (s16)hp;
         roar = 0;
         break;
     default:
-        mode = 8;
-    case 8:
+        mode = MODE_HIT;
+    case MODE_HIT:
         this->requested_action = 6;
         (this->actorFlags) = (s32)((this->actorFlags) & 0xFFDBFFFF);
         break;
@@ -1286,16 +1289,16 @@ void TObjEneMoja::update_ground_effect() {
     apply_actor_gravity(this, 0, 0.0f);
     update_collisions();
     if (action_flags != 8U) {
-        actorFlags &= 0xFBFFF9FF;
-        bodies->flags &= 0xFBFFFFFF;
+        actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE | ACTOR_FLAG_INVULNERABLE);
+        bodies->flags &= ~COLLISION_BODY_HIT;
         referenceHp = hp;
         roar = 0;
     }
 }
 
 void TObjEneMoja::run_death_reaction() {
-    if ((s16)this->mode != 9) {
-        this->mode = 9;
+    if ((s16)this->mode != MODE_DEATH) {
+        this->mode = MODE_DEATH;
         this->requested_action = 7;
         bodies->flags &= ~(COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY);
         spawn_particle_effect(&body_center, 241);

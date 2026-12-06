@@ -10,6 +10,71 @@ struct BmlResource;
 extern BmlResource *moja_bml_resource;
 
 struct TObjEneMoja : public TObjEnemy {
+    // The mode numbers, named after their handlers in run_task; MISS and HIT are the reactions run_miss_reaction and
+    // run_hit_reaction enter.
+    enum mode_id {
+        MODE_IDLE = 0,
+        MODE_APPEARANCE_JUMP = 1,
+        MODE_APPEARANCE_DROP_UNUSED = 2,
+        MODE_APPROACH = 3,
+        MODE_PUNCH_ATTACK = 4,
+        MODE_TECHNIQUE = 5,
+        MODE_ATTACK_JUMP = 6,
+        MODE_MISS = 7,
+        MODE_HIT = 8,
+        MODE_DEATH = 9,
+    };
+
+    // attack: the row of a variant's moja_attack_params, named after the mode
+    // run_attack_action starts for it.
+    enum attack_id {
+        ATTACK_PUNCH = 0,
+        ATTACK_TECHNIQUE = 1,
+        ATTACK_JUMP = 2,
+        ATTACK_COUNT = 3,
+    };
+
+    // The phases (phase) of the handlers that run in several phases.
+    enum idle_phase_id {
+        IDLE_PHASE_START = 0,
+        IDLE_PHASE_WANDER = 1,
+    };
+
+    enum appearance_jump_phase_id {
+        APPEARANCE_JUMP_PHASE_START = 0,
+        APPEARANCE_JUMP_PHASE_LEAP = 1,
+        APPEARANCE_JUMP_PHASE_LAND = 2,
+    };
+
+    enum appearance_drop_phase_id {
+        APPEARANCE_DROP_PHASE_START = 0,
+        APPEARANCE_DROP_PHASE_LEAP = 1,
+        APPEARANCE_DROP_PHASE_LAND = 2,
+    };
+
+    enum approach_phase_id {
+        APPROACH_PHASE_START = 0,
+        APPROACH_PHASE_PURSUE = 1,
+    };
+
+    enum punch_attack_phase_id {
+        PUNCH_ATTACK_PHASE_START = 0,
+        PUNCH_ATTACK_PHASE_PUNCH = 1,
+        PUNCH_ATTACK_PHASE_REST = 2,
+    };
+
+    enum technique_phase_id {
+        TECHNIQUE_PHASE_TURN = 0,
+        TECHNIQUE_PHASE_CAST = 1,
+        TECHNIQUE_PHASE_DONE = 2,
+    };
+
+    enum attack_jump_phase_id {
+        ATTACK_JUMP_PHASE_START = 0,
+        ATTACK_JUMP_PHASE_LEAP = 1,
+        ATTACK_JUMP_PHASE_LAND = 2,
+    };
+
     TObjEneMoja(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneMoja();
     void set_appearance_from_param();
@@ -29,7 +94,7 @@ struct TObjEneMoja : public TObjEnemy {
     s32 appearance;
     f32 jumpSpeed;
     s32 unused_37C;
-    s32 attack;
+    s32 attack; // attack_id
     s32 attackSequence;
     s32 roar;
     f32 sinkOffset;
