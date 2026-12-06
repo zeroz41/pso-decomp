@@ -10,6 +10,102 @@ struct TEneParticleCtrl;
 class TAttackTraceStrip;
 
 struct TObjEneSaver : public TObjEnemy {
+    // The modes, named after their handlers in run_task.
+    enum mode_id {
+        MODE_HIDDEN = 0,          // init_render_flags: hidden at its home position
+        MODE_WAIT_FOR_TARGET = 1, // advance_motion_state: hidden until the target is within 200 units
+        MODE_APPEAR = 2,
+        MODE_MOVE_TOWARD_TARGET = 3,
+        MODE_ATTACK = 4,
+        MODE_NAIL = 5,
+        MODE_JUMP_ATTACK = 6,
+        MODE_DEFENCE = 7,
+        MODE_KNOCKBACK = 8,
+        MODE_ENTRY_MOTION = 9, // update_entry_motion: the reaction to a hit from outside the front 60 degrees
+        MODE_COLLAPSE = 10,
+        MODE_DISAPPEAR = 11,
+    };
+
+    // The attack is_target_in_attack_range picks (attack_index): a row of the attack parameter array, and
+    // the mode run_attack_action enters.
+    enum attack_index_id {
+        ATTACK_INDEX_SLASH = 0,       // MODE_ATTACK
+        ATTACK_INDEX_JUMP_ATTACK = 1, // MODE_JUMP_ATTACK; state flag 0x10
+        ATTACK_INDEX_NAIL = 2,        // MODE_NAIL; state flag 8
+    };
+
+    // The phases (phase) of the handlers that run in several phases.
+    enum disappear_phase_id {
+        DISAPPEAR_PHASE_WAIT = 0,
+        DISAPPEAR_PHASE_FADE_OUT = 1,
+        DISAPPEAR_PHASE_DONE = 2,
+    };
+
+    enum advance_motion_state_phase_id {
+        ADVANCE_MOTION_STATE_PHASE_START = 0,
+        ADVANCE_MOTION_STATE_PHASE_WAIT_FOR_TARGET = 1,
+        ADVANCE_MOTION_STATE_PHASE_DONE = 2,
+    };
+
+    enum appear_phase_id {
+        APPEAR_PHASE_START = 0,
+        APPEAR_PHASE_FADE_IN = 1,
+        APPEAR_PHASE_DONE = 2,
+    };
+
+    enum move_toward_target_phase_id {
+        MOVE_TOWARD_TARGET_PHASE_PICK_DESTINATION = 0,
+        MOVE_TOWARD_TARGET_PHASE_APPROACH = 1,
+        MOVE_TOWARD_TARGET_PHASE_ARRIVE = 2,
+    };
+
+    enum attack_phase_id {
+        ATTACK_PHASE_TURN = 0,
+        ATTACK_PHASE_WIND_UP = 1,
+        ATTACK_PHASE_SLASH_1 = 2,
+        ATTACK_PHASE_ADVANCE_2 = 3,
+        ATTACK_PHASE_SLASH_2 = 4,
+        ATTACK_PHASE_ADVANCE_3 = 5,
+        ATTACK_PHASE_SLASH_3 = 6,
+        ATTACK_PHASE_REST = 7,
+    };
+
+    enum nail_phase_id {
+        NAIL_PHASE_START = 0,
+        NAIL_PHASE_STRIKE = 1,
+        NAIL_PHASE_DONE = 2,
+    };
+
+    enum jump_attack_phase_id {
+        JUMP_ATTACK_PHASE_START = 0,
+        JUMP_ATTACK_PHASE_LEAP = 1,
+        JUMP_ATTACK_PHASE_LAND = 2,
+    };
+
+    enum defence_phase_id {
+        DEFENCE_PHASE_START = 0,
+        DEFENCE_PHASE_GUARD = 1,
+        DEFENCE_PHASE_DONE = 2,
+    };
+
+    enum knockback_phase_id {
+        KNOCKBACK_PHASE_START = 0,
+        KNOCKBACK_PHASE_SLIDE = 1,
+        KNOCKBACK_PHASE_RECOVER = 2,
+    };
+
+    enum entry_motion_phase_id {
+        ENTRY_MOTION_PHASE_START = 0,
+        ENTRY_MOTION_PHASE_MOTION = 1,
+        ENTRY_MOTION_PHASE_RECOVER = 2,
+    };
+
+    enum collapse_phase_id {
+        COLLAPSE_PHASE_START = 0,
+        COLLAPSE_PHASE_FADE_OUT = 1,
+        COLLAPSE_PHASE_DESTROY = 2,
+    };
+
     virtual ~TObjEneSaver();
     static void free_resources();
     void turn_toward_target();
@@ -49,7 +145,7 @@ struct TObjEneSaver : public TObjEnemy {
     virtual void refresh_target();
     u32 state_flags;
     s32 parameter_mask;
-    s16 attack_index;
+    s16 attack_index; // attack_index_id
     s16 step_counter;
     u32 particle_type;
     u32 particle_type_b;
