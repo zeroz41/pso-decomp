@@ -24,7 +24,7 @@ WindowSpritePart::WindowSpritePart(SpritePartLayoutRecord *source, s32 client) :
     depth = source->depth;
     color = source->color;
     texture_list_slot = source->texture_list_slot;
-    kind = source->texture;
+    texture = source->texture;
     flags = (u16)source->flags;
 }
 
@@ -38,7 +38,7 @@ WindowSpritePart::WindowSpritePart(DirectSpritePartLayoutRecord *source, s32 cli
     depth = source->depth;
     color = source->color;
     texture_list_slot = source->texture_list_slot;
-    kind = source->texture;
+    texture = source->texture;
     flags = (u16)source->flags;
 }
 
@@ -82,7 +82,7 @@ void WindowSpritePart::render(WindowDrawContext *context) {
         begin_screen_draw(0);
     }
     set_texture_list(*this->texture_list_slot);
-    set_draw_texture_and_color(this->kind, this->color);
+    set_draw_texture_and_color(this->texture, this->color);
     w = this->w;
     lo = 0.5f - len;
     hi = 0.5f + len;

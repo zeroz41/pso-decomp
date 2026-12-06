@@ -135,7 +135,7 @@ void TWindowSubSymbolChatParts::show_face_parts(s32 *mirror_mode) {
     *(u16 *)e2 |= 2;
     e0->set_sprite_dimensions(32.0f, 32.0f);
     e0->set_sprite_uv_from_pixels(185.0f, 22.0f);
-    e0->kind = 0;
+    e0->texture = 0;
     item_count = 68;
     update_row_count();
     view_mode = SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS;
@@ -252,13 +252,13 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     e1 = (WindowSpritePart *)get_array_entry(1);
     e2 = (WindowSpritePart *)get_array_entry(2);
     e0 = (WindowSpritePart *)get_array_entry(0);
-    e1->kind = 10;
+    e1->texture = 10;
     e1->color = -1;
     e0->color = -1;
     e0->w = 32.0f;
     e0->h = 32.0f;
     e0->set_sprite_uv_from_pixels(185.0f, 22.0f);
-    e0->kind = 0;
+    e0->texture = 0;
     e0->depth = 0.5f;
     e0->show();
     slot = chat->parts;
@@ -278,7 +278,7 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
         }
     }
     i -= n;
-    e0->kind = 10;
+    e0->texture = 10;
     for (; i < ARRAY_COUNT(chat->object_parts); i++) {
         v = chat->object_parts[i];
         if ((u8)v != 0xFF) {

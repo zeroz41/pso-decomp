@@ -173,7 +173,7 @@ public:
     s32 character_file_check;                 // 0x28: character file check, same values
     s32 guild_card_file_check;                // 0x2C: Guild Card file check, same values
     s32 format_finished_message_closed;       // 0x30: set when the FORMAT_FINISHED message was closed
-    s32 state12_message_closed;               // 0x34: set when the CREATE_SYSTEM_FILE message was closed
+    s32 create_system_file_message_closed;    // 0x34: set when the CREATE_SYSTEM_FILE message was closed
     s32 create_character_file_message_closed; // 0x38: set when the CREATE_CHARACTER_FILE message was closed
     s32 guild_card_file_write_ended;          // 0x3C: set when WAIT_GUILD_CARD_FILE_WRITE saw the write end
     s32 busy_count;                           // 0x40: consecutive poll_load_status() calls that found the card busy

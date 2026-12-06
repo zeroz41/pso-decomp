@@ -261,7 +261,7 @@ void TAdTimeSetGC::update_check_card() {
     }
     flags = load_status;
     if (flags & TIME_SET_LOAD_STATUS_NO_SYSTEM_FILE) {
-        if (state12_message_closed != 0) {
+        if (create_system_file_message_closed != 0) {
             change_state(STATE_CARD_UNUSABLE);
             return;
         }
@@ -487,7 +487,7 @@ void TAdTimeSetGC::update_create_system_file() {
         if (message_frames == 0) {
             close_windows();
             if (timer == 0) {
-                state12_message_closed = 1;
+                create_system_file_message_closed = 1;
                 change_state(STATE_CHECK_CARD);
             }
         }
@@ -737,7 +737,7 @@ void TAdTimeSetGC::reset_check_state() {
     character_file_check = -1;
     guild_card_file_check = -1;
     format_finished_message_closed = 0;
-    state12_message_closed = 0;
+    create_system_file_message_closed = 0;
     create_character_file_message_closed = 0;
     guild_card_file_write_ended = 0;
 }

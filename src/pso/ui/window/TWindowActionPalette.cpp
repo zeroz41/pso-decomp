@@ -35,7 +35,7 @@
 LAYOUT_ASSERT(palette_children_offset, offsetof(TWindowActionPalette, entry_list) == 0x24);
 LAYOUT_ASSERT(palette_x_offset, offsetof(TWindowActionPalette, frame_position[0]) == 0x40);
 LAYOUT_ASSERT(palette_resources_offset, offsetof(TWindowActionPalette, resources) == 0x60);
-LAYOUT_ASSERT(palette_state_offset, offsetof(TWindowActionPalette, state) == 0x6C);
+LAYOUT_ASSERT(palette_help_highlight_frames_offset, offsetof(TWindowActionPalette, help_highlight_frames) == 0x6C);
 LAYOUT_ASSERT(palette_scale_offset, offsetof(TWindowActionPalette, scale) == 0x70);
 LAYOUT_ASSERT(palette_size, sizeof(TWindowActionPalette) == 0x78);
 
@@ -46,7 +46,7 @@ const PaletteItemKind action_palette_item_kinds[13] = {
     { 6, 1 }, { 3, 0 }, { 4, 0 }, { 5, 0 }, { 7, 0 }, { 8, 0 },
 };
 
-PaletteIconUV action_palette_icon_uv_tables[19] = {
+PaletteIconUV action_palette_technique_icon_uvs[19] = {
     { 50.0f, 0.0f },   { 50.0f, 43.0f },  { 50.0f, 86.0f },  { 100.0f, 0.0f },  { 100.0f, 43.0f },
     { 100.0f, 86.0f }, { 0.0f, 0.0f },    { 0.0f, 43.0f },   { 0.0f, 86.0f },   { 200.0f, 0.0f },
     { 0.0f, 129.0f },  { 50.0f, 172.0f }, { 0.0f, 172.0f },  { 50.0f, 129.0f }, { 200.0f, 86.0f },
@@ -66,7 +66,7 @@ PaletteIconUV action_palette_attack_icon_uvs[3] = {
     { 200.0f, 0.0f },
     { 200.0f, 86.0f },
 };
-PaletteIconUV action_palette_group7_icon_uvs[8] = {
+PaletteIconUV action_palette_cursor_action_icon_uvs[8] = {
     { 0.0f, 0.0f },     { 100.0f, 129.0f }, { 100.0f, 172.0f }, { 200.0f, 129.0f },
     { 200.0f, 172.0f }, { 100.0f, 86.0f },  { 100.0f, 86.0f },  { 50.0f, 0.0f },
 };
@@ -136,7 +136,7 @@ TWindowActionPalette::TWindowActionPalette(s32 slot)
         this->scale.y = 1.0f;
     }
     this->display_age = -1.0f;
-    this->state = 0;
+    this->help_highlight_frames = 0;
     this->client_index = slot;
     for (i = 0; i < 3; i++) {
         set_action_palette_tag_mode(this->resources, ACTION_PALETTE_MODE_NONE);
@@ -163,13 +163,13 @@ void TWindowActionPalette::run_task() {
     slot = is_player_input_active(client_index);
     if (test_previous_buttons_packed(&controller_input_state.controllers[slot],
                                      get_control_button_mask(client_index))) {
-        state = 3;
+        help_highlight_frames = 3;
     }
     help = static_cast<WindowSpritePart *>(get_array_entry(0));
     set_help_icon_uv(help, client_index);
-    cnt = state;
+    cnt = help_highlight_frames;
     if ((s8)cnt > 0) {
-        state = cnt - 1;
+        help_highlight_frames = cnt - 1;
         help->color = -1;
     } else {
         help->color = 0xFF666666;
@@ -367,51 +367,51 @@ void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
     TWindowEffectLight::create(&pt, kind, palette->client_index);
 }
 
-void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index) {
+void draw_action_palette_icon(WindowSpritePart *icon, u16 mode, u16 slot) {
     PaletteIconUV *row;
-    switch (group) {
+    switch (mode) {
     case ACTION_PALETTE_MODE_NONE:
-        icon->kind = 4;
+        icon->texture = 4;
         icon->u0 = 150.0f;
         icon->v0 = 86.0f;
         break;
     case ACTION_PALETTE_MODE_ATTACK:
-        icon->kind = 4;
+        icon->texture = 4;
         row = action_palette_attack_icon_uvs;
-        icon->u0 = row[index].u;
-        icon->v0 = row[index].v;
+        icon->u0 = row[slot].u;
+        icon->v0 = row[slot].v;
         break;
     case ACTION_PALETTE_MODE_TECHNIQUE:
-        icon->kind = 3;
-        row = action_palette_icon_uv_tables;
-        icon->u0 = row[index].u;
-        icon->v0 = row[index].v;
+        icon->texture = 3;
+        row = action_palette_technique_icon_uvs;
+        icon->u0 = row[slot].u;
+        icon->v0 = row[slot].v;
         break;
     case ACTION_PALETTE_MODE_ITEM:
-        if (index >= ACTION_PALETTE_ITEM_FIRE_TRAP) {
-            icon->kind = 5;
+        if (slot >= ACTION_PALETTE_ITEM_FIRE_TRAP) {
+            icon->texture = 5;
         } else {
-            icon->kind = 4;
+            icon->texture = 4;
         }
         row = action_palette_item_icon_uvs;
-        icon->u0 = row[index].u;
-        icon->v0 = row[index].v;
+        icon->u0 = row[slot].u;
+        icon->v0 = row[slot].v;
         break;
     case ACTION_PALETTE_MODE_PHOTON_BLAST:
-        icon->kind = 3;
+        icon->texture = 3;
         row = action_palette_photon_blast_icon_uvs;
-        icon->u0 = row[index].u;
-        icon->v0 = row[index].v;
+        icon->u0 = row[slot].u;
+        icon->v0 = row[slot].v;
         break;
     case ACTION_PALETTE_MODE_CURSOR_ACTION:
-        if (index >= 7) {
-            icon->kind = 5;
+        if (slot >= 7) {
+            icon->texture = 5;
         } else {
-            icon->kind = 4;
+            icon->texture = 4;
         }
-        row = action_palette_group7_icon_uvs;
-        icon->u0 = row[index].u;
-        icon->v0 = row[index].v;
+        row = action_palette_cursor_action_icon_uvs;
+        icon->u0 = row[slot].u;
+        icon->v0 = row[slot].v;
         break;
     }
     icon->u1 = 50.0f + icon->u0;
@@ -425,23 +425,23 @@ void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index) {
 #pragma push
 #pragma fp_contract on
 
-void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 group, u16 index,
+void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 mode, u16 slot,
                                      s32 client_id) {
     s32 v;
     TObjPlayer *p;
-    if (group != ACTION_PALETTE_MODE_ITEM) {
+    if (mode != ACTION_PALETTE_MODE_ITEM) {
         label->hide();
         return;
     }
-    if (index >= ACTION_PALETTE_ITEM_FIRE_TRAP) {
+    if (slot >= ACTION_PALETTE_ITEM_FIRE_TRAP) {
         p = get_player_by_client_id(client_id);
         if (p == NULL) {
             v = 0;
         } else {
-            v = p->trap_counts.get_count(index - ACTION_PALETTE_ITEM_FIRE_TRAP);
+            v = p->trap_counts.get_count(slot - ACTION_PALETTE_ITEM_FIRE_TRAP);
         }
     } else {
-        v = get_palette_item_amount(index, client_id);
+        v = get_palette_item_amount(slot, client_id);
     }
     if (v <= 0) {
         label->hide();
