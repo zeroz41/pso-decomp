@@ -9,11 +9,18 @@ struct TWindowMenu;
 
 class TChallenge4PItemSelect : public TObject {
 public:
+    // state, named after run_task's handlers.
+    enum state_id {
+        STATE_OPEN_MENU = 0,
+        STATE_SUBMIT_SELECTED_ITEM = 1,
+        STATE_CLOSE_WITH_CALLBACK = 2,
+    };
+
     void close_with_callback();
     void submit_selected_item();
     void open_menu();
     void (*onClosed)(TChallenge4PResult *);
-    s32 state;
+    state_id state;
     s32 waitFrames;
     TChallenge4PResult *result;
     TChallenge4PItemSelect(TObject *parent, TChallenge4PResult *resultOwner);

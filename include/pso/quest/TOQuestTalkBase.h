@@ -13,6 +13,15 @@ class TQuestThread;
 // for that role.
 class TOQuestTalkBase : public TObjMapObject {
 public:
+    // TOQuestTalkBase's object_state: waits for an active state and a player nearby, then is offered as a cursor
+    // target until interact() holds the player, then runs the quest label's conversation.
+    enum state_id {
+        STATE_WAIT = 0,
+        STATE_READY = 1,
+        STATE_INTERACT = 2,
+        STATE_CONVERSATION = 3,
+    };
+
     TOQuestTalkBase(TObject *parent);
     virtual ~TOQuestTalkBase();
     virtual void run_task();

@@ -50,7 +50,7 @@ void TBoss6PlotFalz::init_proto1_adx() {
     TBoss6PlotFalz::freeze_all_players();
     shake_active = 0;
     state_timer = 0;
-    set_story_flag_or_send_quest_flag(0x56);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_APPEARED);
     TBoss6Demo10_TYPE1_APPEAR::create(this);
 }
 
@@ -210,7 +210,7 @@ void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
     TBoss6PlotFalz::freeze_all_players();
     shake_active = 0;
     state_timer = 0;
-    set_story_flag_or_send_quest_flag(0x57);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_DEFEATED);
     TBoss6Thanks::try_dispatch_darkfalz_phase();
     TBoss6Demo21_TYPE2_DEAD::create(this, &target);
 }

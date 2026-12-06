@@ -29,7 +29,7 @@ char challenge_progress_text_buffer[256];
 const char *challenge_grade_letter_table[4] = { "", "B", "A", "S" };
 
 void TChallenge::clear_challenge_record_window() {
-    challenge_mode_state.record_window_mode = 0;
+    challenge_mode_state.record_window_mode = CHALLENGE_RECORD_WINDOW_CLOSED;
     challenge_mode_state.record_window = NULL;
 }
 
@@ -39,7 +39,7 @@ void TChallenge::show_challenge_record_window(s32 mode) {
         return;
     }
     if (challenge_mode_state.record_window != NULL) {
-        if (mode == 0) {
+        if (mode == CHALLENGE_RECORD_WINDOW_CLOSED) {
             challenge_mode_state.record_window->close();
         } else {
             challenge_mode_state.record_window->queue_destruction();
@@ -47,12 +47,12 @@ void TChallenge::show_challenge_record_window(s32 mode) {
         clear_challenge_record_window();
     }
     switch (mode) {
-    case 0:
+    case CHALLENGE_RECORD_WINDOW_CLOSED:
         return;
-    case 1:
+    case CHALLENGE_RECORD_WINDOW_EP1_PROGRESS:
         open_challenge_progress_window(0);
         break;
-    case 2:
+    case CHALLENGE_RECORD_WINDOW_EP2_PROGRESS:
         open_challenge_progress_window(1);
         break;
     default:

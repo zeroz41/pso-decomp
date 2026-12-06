@@ -19,6 +19,7 @@
 #include "AngleUnits.h"
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
+#include "pso/object/base/ActorStatusFlags.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -699,7 +700,7 @@ void TBoss1Dragon::load_resources() {
 #pragma pop
 
 void *TBoss1Dragon::create(EnemyPlacement *set_data) {
-    set_story_flag_or_send_quest_flag(0x16);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_DRAGON_APPEARED);
     return new TBoss1Dragon(tl_04, set_data);
 }
 

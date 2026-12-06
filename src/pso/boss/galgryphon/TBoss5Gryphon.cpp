@@ -1631,7 +1631,7 @@ void TBoss5Gryphon::update_death_state(s32 event) {
         VecCopy(&this->position, &boss5_gryphon_death_position);
         this->update_prev_position();
         this->refresh_and_send_entity_flags();
-        set_story_flag_or_send_quest_flag(0x52);
+        set_story_flag_or_send_quest_flag(STORY_FLAG_GAL_GRYPHON_DEFEATED);
         VecCopy(&this->position, &tmp);
         this->update_prev_position();
         this->actorFlags = 0x12008;

@@ -575,7 +575,7 @@ void TPlayerBattleCtrl::end_battle_mode_cleanup() {
             lobby_idle_timeout_window = NULL;
         }
         TLobby::clear_counter();
-        evt2_random_enemies_mode = 0;
+        quest_source = QUEST_SOURCE_NONE;
         set_keyboard_input_flag();
         lobby_floor_reload_pending = 1;
         queue_destruction();

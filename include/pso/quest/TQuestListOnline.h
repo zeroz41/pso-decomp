@@ -32,6 +32,14 @@ enum quest_list_online_state_id {
     QUEST_LIST_ONLINE_WAIT = 12,
 };
 
+// TQuestListOnline::get_list_state: which list the leader has open at the counter.
+enum quest_list_online_open_list_id {
+    QUEST_LIST_ONLINE_OPEN_NONE = 0,
+    QUEST_LIST_ONLINE_OPEN_CATEGORIES = 1, // the first list
+    QUEST_LIST_ONLINE_OPEN_EPISODE_1 = 2,  // the quests of the chosen entry: Episode 1 (challenge stages 1-9)
+    QUEST_LIST_ONLINE_OPEN_EPISODE_2 = 3,  // Episode 2 (challenge stages 1-5)
+};
+
 struct TQuestListOnline : public TShopWindowBase {
     TQuestListOnline(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player);
     virtual ~TQuestListOnline();
@@ -64,7 +72,7 @@ struct TQuestListOnline : public TShopWindowBase {
     s32 get_selection_stage();
     static int get_quest_size();
     static u8 *get_quest_data();
-    static s32 get_list_state();
+    static quest_list_online_open_list_id get_list_state();
     static const char *get_selected_entry();
     static int get_selected_quest_id();
     u8 get_unlocked_tier();

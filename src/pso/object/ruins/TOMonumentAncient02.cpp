@@ -70,15 +70,15 @@ TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_dat
     area = get_current_floor_area();
     switch (area) {
     default:
-        story_flag = 0x2C;
+        story_flag = STORY_FLAG_FOREST_MONUMENT;
         sound_id = 0x4C119;
         break;
     case AREA_CAVE2:
-        story_flag = 0x2D;
+        story_flag = STORY_FLAG_CAVE_MONUMENT;
         sound_id = 0x44116;
         break;
     case AREA_MINE2:
-        story_flag = 0x2E;
+        story_flag = STORY_FLAG_MINE_MONUMENT;
         sound_id = 0x4004C10F;
         break;
     }
@@ -241,8 +241,9 @@ void TOMonumentAncient02::apply_saved_state(QuestObjectEntry *state, s32) {
         }
         break;
     }
-    if (get_story_flag(0x2C) != 0 && get_story_flag(0x2D) != 0 && get_story_flag(0x2E) != 0) {
-        set_story_flag_or_send_quest_flag(0x2F);
+    if (get_story_flag(STORY_FLAG_FOREST_MONUMENT) != 0 && get_story_flag(STORY_FLAG_CAVE_MONUMENT) != 0 &&
+        get_story_flag(STORY_FLAG_MINE_MONUMENT) != 0) {
+        set_story_flag_or_send_quest_flag(STORY_FLAG_RUINS_SEAL_OPEN);
     }
     access_object_saved_state(state, 0);
 }

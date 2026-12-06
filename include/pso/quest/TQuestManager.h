@@ -6,16 +6,24 @@
 
 struct QuestBinHeader;
 
+// Which of the two quest managers a script runs under. TObjMesBase::messageBank and the quest collision triggers'
+// manager_kind (set_params entries clamped to this range) pick one the same way. TObjMesBase::debug_draw_label
+// prints them as "QUEST" and "RICO".
+enum quest_manager_kind {
+    QUEST_MANAGER_MISSION = 0, // quest_mission_manager: the quest script
+    QUEST_MANAGER_AREA = 1,    // quest_area_manager: the area's dialogue script (area_dialogue_script_files)
+};
+
 class TQuestManager : public TObject {
 public:
     u8 pad_1C[0x24 - 0x1C];
     QuestVmContext ctx;
     QuestBinHeader *script;
     u8 pad_19C[4];
-    s32 kind;
+    quest_manager_kind kind;
 
     TQuestManager(TObject *parent, void *script, s32 size);
-    TQuestManager(TObject *parent, const char *filename, s32 kind);
+    TQuestManager(TObject *parent, const char *filename, quest_manager_kind kind);
     TQuestManager(TObject *parent, const char *filename);
     virtual ~TQuestManager();
     virtual void run_task();

@@ -288,17 +288,17 @@ void TBoss6Thanks::update_particle_emitters() {
 }
 
 void TBoss6Thanks::dispatch_darkfalz_phase() {
-    set_story_flag_or_send_quest_flag(0x98);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_THANKS_READY);
 }
 
 void TBoss6Thanks::mark_thanks_shown() {
-    set_story_flag_or_send_quest_flag(0x9A);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_OLGA_FLOW_THANKS_SHOWN);
 }
 
 s32 TBoss6Thanks::check_ship_door() {
-    return get_story_flag(0x98) != 0;
+    return get_story_flag(STORY_FLAG_OLGA_FLOW_THANKS_READY) != 0;
 }
 
 s32 TBoss6Thanks::was_thanks_shown() {
-    return get_story_flag(0x9A) != 0;
+    return get_story_flag(STORY_FLAG_OLGA_FLOW_THANKS_SHOWN) != 0;
 }

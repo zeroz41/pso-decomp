@@ -108,7 +108,7 @@ s32 TObjBagWarnWin::should_show_warning() {
     if (get_guild_quest_list_stage() != 3) {
         return 0;
     }
-    if (get_challenge_record_window_mode() != 0) {
+    if (get_challenge_record_window_mode() != CHALLENGE_RECORD_WINDOW_CLOSED) {
         return 0;
     }
     ctrl = get_player_by_client_id(local_client_id);

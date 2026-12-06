@@ -249,18 +249,18 @@ void TBoss4Thanks::update_particle_emitters() {
 }
 
 void TBoss4Thanks::dispatch_main_phase() {
-    set_story_flag_or_send_quest_flag(0x97);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THANKS_READY);
 }
 
 void TBoss4Thanks::mark_thanks_shown() {
-    set_story_flag_or_send_quest_flag(0x99);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THANKS_SHOWN);
 }
 
 s32 TBoss4Thanks::is_door_open() {
-    return get_story_flag(0x97) != 0;
+    return get_story_flag(STORY_FLAG_DARK_FALZ_THANKS_READY) != 0;
 }
 
 s32 TBoss4Thanks::was_thanks_shown() {
-    return get_story_flag(0x99) != 0;
+    return get_story_flag(STORY_FLAG_DARK_FALZ_THANKS_SHOWN) != 0;
 }
 }

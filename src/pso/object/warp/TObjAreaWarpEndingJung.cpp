@@ -938,7 +938,7 @@ void dispatch_select_phase(TObject *) {
     switch (TAdStorySelectGC::get_story_select()) {
     case EPISODE_1:
         if (should_record_episode1_quest_completion()) {
-            set_story_flag_or_send_quest_flag(0x3FE);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_EPISODE1_SECRET_ENDING_SEEN);
             request_main_phase(MAIN_PHASE_EPISODE1_SECRET_ENDING);
         } else {
             request_main_phase(MAIN_PHASE_EPISODE1_ENDING);

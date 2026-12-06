@@ -28,7 +28,7 @@ void CursorAction::set_talk() {
 TOQuestTalkBase::TOQuestTalkBase(TObject *parent) : TObjMapObject(parent) {
     switch_id = -1;
     activation = 0;
-    object_state = 0;
+    object_state = STATE_WAIT;
     active = 0;
     script_id = 0;
     quest_label = 0;
@@ -68,17 +68,17 @@ void TOQuestTalkBase::run_task() {
         return;
     }
     switch (object_state) {
-    case 0:
+    case STATE_WAIT:
         if (update_active_state() != 0 && is_any_player_within_radius_xz(4900.0f) && quest_label > 0) {
-            object_state = 1;
+            object_state = STATE_READY;
         }
         break;
-    case 1:
+    case STATE_READY:
         submit_cursor_candidate(this, -1);
         break;
-    case 2:
+    case STATE_INTERACT:
         if (interactor == local_client_id) {
-            object_state = 3;
+            object_state = STATE_CONVERSATION;
             begin_conversation_camera();
             if (script_id >= 100 && script_id < 1000 && quest_mission_manager != NULL &&
                 quest_mission_manager->all_parents_unqueued_for_destruction()) {
@@ -93,13 +93,13 @@ void TOQuestTalkBase::run_task() {
                 }
             }
         } else {
-            object_state = 1;
+            object_state = STATE_READY;
             interactor = NO_ENTITY_ID;
         }
         break;
-    case 3:
+    case STATE_CONVERSATION:
         if ((quest_thread != NULL && !quest_thread->all_parents_unqueued_for_destruction()) || quest_thread == NULL) {
-            object_state = 0;
+            object_state = STATE_WAIT;
             quest_thread = NULL;
             end_conversation_camera();
             if (interactor == local_client_id) {
@@ -175,10 +175,10 @@ void TOQuestTalkBase::interact(u16 client) {
     if (quest_label > 0) {
         if (client == local_client_id) {
             player = get_player_by_client_id(client);
-            if (player == NULL || (s32)object_state != 1) {
+            if (player == NULL || (s32)object_state != STATE_READY) {
                 return;
             }
-            object_state = 2;
+            object_state = STATE_INTERACT;
             interactor = client;
             send_impose_hold(player, -1);
         } else {

@@ -346,7 +346,7 @@ TBoss3Volopt::TBoss3Volopt(EnemyPlacement *set_data) : TObjEnemyCustom(tl_04) {
     next_action = MODE_SPAWN_PARTS;
     mode = MODE_SPAWN_PARTS;
     pad_3bc = 0;
-    set_story_flag_or_send_quest_flag(0x29);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_VOL_OPT_APPEARED);
     volopt_camera_focus = NULL;
     volopt_p01_tech = -1;
     clear_lobby_object_state();
@@ -1424,7 +1424,7 @@ void TBoss3Volopt::stop_rumble() {
 }
 
 void TBoss3Volopt::update_phase() {
-    set_story_flag_or_send_quest_flag(0x2A);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_VOL_OPT_DEFEATED);
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TBoss3VoloptCtrl::dispatch_state(0);
         return;

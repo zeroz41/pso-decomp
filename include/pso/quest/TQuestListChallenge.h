@@ -16,6 +16,17 @@ struct QuestListStageEntry {
     const char *filename;
 };
 
+// TQuestListChallenge's state, the row of update_state's handler table: create_quest_list_window, update_selection,
+// handle_confirm_select, invoke_callback_and_destroy (on_accept) and destroy (on_cancel). Nothing sets the sixth row,
+// state_stub.
+enum quest_list_challenge_state_id {
+    QUEST_LIST_CHALLENGE_CREATE_LIST = 0,
+    QUEST_LIST_CHALLENGE_SELECT = 1,
+    QUEST_LIST_CHALLENGE_CONFIRM = 2,
+    QUEST_LIST_CHALLENGE_ACCEPT = 3,
+    QUEST_LIST_CHALLENGE_CANCEL = 4,
+};
+
 struct TQuestListChallenge : public TShopWindowBase {
     TQuestListChallenge(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player);
     virtual ~TQuestListChallenge();

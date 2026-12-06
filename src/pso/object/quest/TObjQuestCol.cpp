@@ -518,17 +518,17 @@ TObjQuestColALock2::TObjQuestColALock2(TObject *parent, ObjectSetData *set_data)
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     manager_kind = set_params[1];
-    if (manager_kind < 0) {
-        manager_kind = 0;
+    if (manager_kind < QUEST_MANAGER_MISSION) {
+        manager_kind = QUEST_MANAGER_MISSION;
     }
-    if (manager_kind > 1) {
-        manager_kind = 1;
+    if (manager_kind > QUEST_MANAGER_AREA) {
+        manager_kind = QUEST_MANAGER_AREA;
     }
     switch (manager_kind) {
-    case 0:
+    case QUEST_MANAGER_MISSION:
         thread_root = quest_mission_manager;
         break;
-    case 1:
+    case QUEST_MANAGER_AREA:
         thread_root = quest_area_manager;
         break;
     default:
@@ -605,17 +605,17 @@ const char *quest_col2_name = "TObjQuestCol2";
 TObjQuestCol2::TObjQuestCol2(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = quest_col2_name;
     manager_kind = set_params[1];
-    if (manager_kind < 0) {
-        manager_kind = 0;
+    if (manager_kind < QUEST_MANAGER_MISSION) {
+        manager_kind = QUEST_MANAGER_MISSION;
     }
-    if (manager_kind > 1) {
-        manager_kind = 1;
+    if (manager_kind > QUEST_MANAGER_AREA) {
+        manager_kind = QUEST_MANAGER_AREA;
     }
     switch (manager_kind) {
-    case 0:
+    case QUEST_MANAGER_MISSION:
         thread_root = quest_mission_manager;
         break;
-    case 1:
+    case QUEST_MANAGER_AREA:
         thread_root = quest_area_manager;
         break;
     default:
