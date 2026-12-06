@@ -54,6 +54,44 @@ LAYOUT_ASSERT(DelDepthMotionTextureOffset, offsetof(DelDepthMotion, texture) == 
 LAYOUT_ASSERT(DelDepthMotionSecondTextureOffset, offsetof(DelDepthMotion, secondTexture) == 0x18);
 
 struct TObjEneDelDepth : public TObjEnemy {
+    // The actions (action): rows of deldepth_actions, an enter and an update handler each.
+    enum action_id {
+        ACTION_RELOCATE = 0,               // hidden; surfaces when a player is near, moves home after five tries
+        ACTION_SURFACE = 1,                // grows from flat_scale to full_scale, then moves or sinks
+        ACTION_SHRINK = 2,                 // shrinks back to nothing, then relocates
+        ACTION_SLIDE = 3,                  // slides toward a point near the player, then emerges or moves again
+        ACTION_EMERGE = 4,                 // motion 10 to its end, then looks around or spins
+        ACTION_DIVE = 5,                   // motion 11 to its end, then moves
+        ACTION_LOOK_AROUND = 6,            // sweeps rotation.y looking for a player
+        ACTION_SPIN_SEARCH = 7,            // spins until a flagged enemy is in line
+        ACTION_APPROACH = 8,               // turns and creeps toward the target player, then casts or drops a bomb
+        ACTION_ATTACK_CAST = 9,            // Barta, or Megid on Ultimate
+        ACTION_BOMB_DROP = 10,             // creates a TObjEneDelDepthBomb
+        ACTION_MISS = 11,                  // run_miss_reaction
+        ACTION_DAMAGE = 12,                // run_hit_reaction
+        ACTION_DEATH_FADE = 13,            // run_death_reaction
+        ACTION_FALL_TO_GROUND_UNUSED = 14, // falls until it lands, then surfaces; never set
+    };
+
+    // The phases (actionPhase) of the death fade.
+    enum death_fade_phase_id {
+        DEATH_FADE_PHASE_WAIT = 0,     // until the death motion's timer runs out
+        DEATH_FADE_PHASE_FADE_OUT = 1, // five frames of falling opacity
+        DEATH_FADE_PHASE_DESTROY = 2,  // sends the dead state, leaves a dead spot and goes
+    };
+
+    // What set_draw_mode sets up: the collision body flags and targetable.
+    enum draw_mode_id {
+        // Ignores players and enemies and does not respond to them; invulnerable, no lock-on.
+        DRAW_MODE_UNTARGETABLE_NO_RESPONSE = 0,
+        // Ignores players and enemies; invulnerable, no lock-on.
+        DRAW_MODE_UNTARGETABLE = 1,
+        // Full collision; a lock-on candidate.
+        DRAW_MODE_TARGETABLE = 2,
+        // A lock-on candidate; contact with players and enemies gets no response.
+        DRAW_MODE_TARGETABLE_NO_RESPONSE = 3,
+    };
+
     TObjEneDelDepth(TObject *, EnemyPlacement *);
     static void *create(EnemyPlacement *setData);
     virtual ~TObjEneDelDepth();
@@ -68,22 +106,27 @@ struct TObjEneDelDepth : public TObjEnemy {
     void enter_fall_to_ground();
     void update_death_fade();
     void enter_attack_cast();
-    void update_spin_search(); // action 7: spins until an enemy flagged ahead (500 units) is in line
-    void update_look_around(); // action 6: sweeps rotation_y looking for a player within 162.5 units
-    void enter_look_around();  // action 6 enter: random sweep angle and turn direction
-    void update_surface();     // action 1: grows from flat_scale to full_scale, then attacks or idles
+    // ACTION_SPIN_SEARCH: spins until an enemy flagged ahead (500 units) is in line.
+    void update_spin_search();
+    // ACTION_LOOK_AROUND: sweeps rotation_y looking for a player within 162.5 units.
+    void update_look_around();
+    // ACTION_LOOK_AROUND enter: random sweep angle and turn direction.
+    void enter_look_around();
+    // ACTION_SURFACE: grows from flat_scale to full_scale, then slides toward a player within 200 units or
+    // shrinks back (ACTION_SLIDE / _SHRINK).
+    void update_surface();
     s32 adjust_height_to_ground();
     void render_in_demo(); // render() in demo mode; empty
-    void set_action_state(s32);
-    void set_draw_mode(s32);
+    void set_action_state(action_id);
+    void set_draw_mode(draw_mode_id);
     void set_depth_offset(s32, s32);
-    void set_body_flag();                   // collisionBody flag 1, set before each update
+    void set_body_flag();                   // COLLISION_BODY_ENABLED, set before each update
     void clear_body_flag_if_untargetable(); // clears it again after the update unless targetable
     virtual void run_death_reaction();
     virtual void run_hit_reaction();
     virtual void run_miss_reaction();
-    s32 action;
-    s32 actionPhase;
+    action_id action;
+    death_fade_phase_id actionPhase;
     DelDepthMotion *motionController;
     CollisionBody *collisionBody;
     s32 timer;

@@ -14512,7 +14512,7 @@ force_active:
   - setPhase2__12TBoss1DragonFv
   - set_action_from_table__11TBoss4Type3Fl
   - set_action_motion__8TItemMagFv
-  - set_action_state__15TObjEneDelDepthFl
+  - set_action_state__15TObjEneDelDepthFQ215TObjEneDelDepth9action_id
   - set_active_flag__11TWindowChatFv
   - set_active_flag__11TWindowMenuFv
   - set_segment_flags__20TBoss5GryphonColli_CFv
@@ -14555,7 +14555,7 @@ force_active:
   - set_displayed_item__14TWindowSubItemFl
   - set_displayed_item__19TWindowSubTradeMainFl
   - set_displayed_item_data__15TWindowHelpItemFP9TItemDatal
-  - set_draw_mode__15TObjEneDelDepthFl
+  - set_draw_mode__15TObjEneDelDepthFQ215TObjEneDelDepth12draw_mode_id
   - set_effect_pos_above_self__16TObjEneDellBiterFv
   - set_effect_pos_above_self__17TObjEneDf2BringerFv
   - set_segment_flags__19TBoss1DragonColli_CFv
