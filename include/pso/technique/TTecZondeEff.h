@@ -7,6 +7,13 @@
 
 struct ParticleStripVertex;
 
+// The component of TTecZondeEff::direction with the largest magnitude (calc_dominant_axis).
+enum TTecZondeEff_axis {
+    ZONDE_AXIS_X = 0,
+    ZONDE_AXIS_Y = 1,
+    ZONDE_AXIS_Z = 2,
+};
+
 class TTecZondeEff : public TObject {
 public:
     static s32 beam_texture_id;
@@ -15,14 +22,14 @@ public:
     TTecZondeEff(TObject *parent, Vec *from, Vec *dir, f32 length);
     virtual ~TTecZondeEff();
     void randomize_bolt_jitter();
-    void calc_lightning_scatter_direction(s32 axis, Vec *out);
+    void calc_lightning_scatter_direction(TTecZondeEff_axis axis, Vec *out);
     s32 build_lightning_strip(ParticleStripVertex *out, Vec *points, f32 *widths, f32 *heights);
     s32 project_lightning_points(Vec *out, f32 *strip_widths, f32 *strip_heights);
     virtual void run_task();
     virtual void render();
 
 public:
-    s32 calc_dominant_axis();
+    TTecZondeEff_axis calc_dominant_axis();
     void init_bolt_points();
     static void init_resources();
 

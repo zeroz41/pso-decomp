@@ -116,11 +116,11 @@ TTecCircle::~TTecCircle() {
 
 void TTecCircle::run_task() {
     switch (this->state) {
-    case 0:
+    case TEC_CIRCLE_STATE_TRAVELLING:
         move_toward_target();
         count_if_within_range();
         return;
-    case 1:
+    case TEC_CIRCLE_STATE_SPREAD:
         this->tick_lifetime();
         return;
     }
@@ -141,7 +141,7 @@ void TTecCircle::count_if_within_range() {
 }
 
 void TTecCircle::tick_lifetime() {
-    this->state = 1;
+    this->state = TEC_CIRCLE_STATE_SPREAD;
     this->age = (this->age + 1);
     if ((f32)this->age > this->lifetime) {
         queue_destruction();
@@ -151,9 +151,9 @@ void TTecCircle::tick_lifetime() {
 void TTecCircle::render() {
     Vec full_scale = { 50.0f, 50.0f, 50.0f }; // the scale it grows to once it has arrived
     switch (this->state) {
-    case 0:
+    case TEC_CIRCLE_STATE_TRAVELLING:
         break;
-    case 1:
+    case TEC_CIRCLE_STATE_SPREAD:
         approach_vector_in_place(&scale, &full_scale, 2.75f);
         break;
     }

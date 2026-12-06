@@ -174,7 +174,7 @@ void TTecZondeEff::init_bolt_points() {
 
 void TTecZondeEff::randomize_bolt_jitter() {
     Vec *dir;
-    s32 axis;
+    TTecZondeEff_axis axis;
     s32 i;
     f32 k;
     axis = calc_dominant_axis();
@@ -190,7 +190,7 @@ void TTecZondeEff::randomize_bolt_jitter() {
     widths[point_count - 1] = 0.0f;
 }
 
-s32 TTecZondeEff::calc_dominant_axis() {
+TTecZondeEff_axis TTecZondeEff::calc_dominant_axis() {
     f32 abs_z;
     f32 abs_x;
     f32 abs_y;
@@ -200,19 +200,19 @@ s32 TTecZondeEff::calc_dominant_axis() {
     abs_z = fabs_float(this->direction.z);
     if (abs_x > abs_y) {
         if (abs_x > abs_z) {
-            return 0;
+            return ZONDE_AXIS_X;
         }
-        return 2;
+        return ZONDE_AXIS_Z;
     }
     if (abs_y > abs_z) {
-        return 1;
+        return ZONDE_AXIS_Y;
     }
-    return 2;
+    return ZONDE_AXIS_Z;
 }
 
-void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
+void TTecZondeEff::calc_lightning_scatter_direction(TTecZondeEff_axis axis, Vec *out) {
     switch (axis) {
-    case 0: {
+    case ZONDE_AXIS_X: {
         f32 a, inv, q, p, b;
         inv = 1.0f / direction.x;
         p = direction.y;
@@ -225,7 +225,7 @@ void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
         normalize_vector_safe(out);
         break;
     }
-    case 1: {
+    case ZONDE_AXIS_Y: {
         f32 a, inv, q, p, b;
         inv = 1.0f / direction.y;
         p = direction.z;
@@ -238,7 +238,7 @@ void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
         normalize_vector_safe(out);
         break;
     }
-    case 2: {
+    case ZONDE_AXIS_Z: {
         f32 a, inv, q, p, b;
         inv = 1.0f / direction.z;
         p = direction.x;

@@ -4,10 +4,11 @@
 #include "types.h"
 #include "pso/technique/TTecShot.h"
 #include "pso/technique/TechniqueEmitterTable.h"
+#include "pso/technique/TechniqueLevelTier.h"
 
 struct TTecFoie : public TTecShot {
     static const char *name;
-    static const TechniqueEmitterSourceTable emitter_bands[6];
+    static const TechniqueEmitterSourceTable emitter_bands[TECHNIQUE_LEVEL_TIER_COUNT];
     TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level);
     TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecFoie();

@@ -24,18 +24,20 @@
 
 // foie_emitter_rows_N: the particle parts entry N of
 // TTecFoie::emitter_bands spawns; the scale of part 20 grows with the band.
-static const TechniqueEmitterSourceRow foie_emitter_rows_0[1] = { { 20, 2, 1.0f } };
-static const TechniqueEmitterSourceRow foie_emitter_rows_1[1] = { { 20, 2, 1.2f } };
-static const TechniqueEmitterSourceRow foie_emitter_rows_2[1] = { { 20, 2, 1.4f } };
-static const TechniqueEmitterSourceRow foie_emitter_rows_3[2] = { { 20, 2, 1.6f }, { 172, 1, 1.0f } };
-static const TechniqueEmitterSourceRow foie_emitter_rows_4[2] = { { 20, 2, 1.8f }, { 172, 1, 1.0f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_0[1] = { { 20, TECHNIQUE_EMITTER_FORWARD, 1.0f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_1[1] = { { 20, TECHNIQUE_EMITTER_FORWARD, 1.2f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_2[1] = { { 20, TECHNIQUE_EMITTER_FORWARD, 1.4f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_3[2] = { { 20, TECHNIQUE_EMITTER_FORWARD, 1.6f },
+                                                                  { 172, TECHNIQUE_EMITTER_BACKWARD, 1.0f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_4[2] = { { 20, TECHNIQUE_EMITTER_FORWARD, 1.8f },
+                                                                  { 172, TECHNIQUE_EMITTER_BACKWARD, 1.0f } };
 static const TechniqueEmitterSourceRow foie_emitter_rows_5[4] = {
-    { 414, 0x1000, 1.0f },
-    { 20, 2, 2.2f },
-    { 172, 1, 1.0f },
-    { 412, 2, 1.0f },
+    { 414, TECHNIQUE_EMITTER_REFRACTION, 1.0f },
+    { 20, TECHNIQUE_EMITTER_FORWARD, 2.2f },
+    { 172, TECHNIQUE_EMITTER_BACKWARD, 1.0f },
+    { 412, TECHNIQUE_EMITTER_FORWARD, 1.0f },
 };
-const TechniqueEmitterSourceTable TTecFoie::emitter_bands[6] = {
+const TechniqueEmitterSourceTable TTecFoie::emitter_bands[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { foie_emitter_rows_0, 1 }, { foie_emitter_rows_1, 1 }, { foie_emitter_rows_2, 1 },
     { foie_emitter_rows_3, 2 }, { foie_emitter_rows_4, 2 }, { foie_emitter_rows_5, 4 },
 };
@@ -145,14 +147,14 @@ void TTecFoie::create_particle_emitters() {
             rev.z = angles[2];
             emitters[i] =
                 spawn_particle_effect_with_rotation(&position, &rev, TTecFoie::emitter_bands[band].rows[i].entry, f);
-        } else if (TTecFoie::emitter_bands[band].rows[i].flags & 2) {
+        } else if (TTecFoie::emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_FORWARD) {
             emitters[i] =
                 spawn_particle_effect_with_rotation(&position, &fwd, TTecFoie::emitter_bands[band].rows[i].entry, f);
         } else {
             emitters[i] = spawn_continuous_particle_effect_with_flags(&position, b->entry, f);
         }
         if (emitters[i] != 0) {
-            if (TTecFoie::emitter_bands[band].rows[i].flags & 0x20) {
+            if (TTecFoie::emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_MODEL) {
                 attach_particle_model(static_cast<TParticleCtrl *>(emitters[i]), TParticleCtrl::get_particle_model(0),
                                       technique_texture_list, 0, 1, 1.0f);
             }

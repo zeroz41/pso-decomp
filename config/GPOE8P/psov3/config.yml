@@ -4555,7 +4555,7 @@ force_active:
   - calc_i8_tiled_texel_offset__FUcUcUl
   - gba_calc_joyboot_checksum__Fv
   - calc_large_tp__14TItemToolFluidFv
-  - calc_lightning_scatter_direction__12TTecZondeEffFlP3Vec
+  - calc_lightning_scatter_direction__12TTecZondeEffF17TTecZondeEff_axisP3Vec
   - calc_loading_cursor_pos__FP11TLoadingCur
   - calc_move_state__12TObjEneSaverFv
   - calc_move_vector__17TObjEneMe1CanadinFP3Vec
