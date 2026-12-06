@@ -6,6 +6,12 @@
 
 struct QuestObjectEntry;
 
+// The containers' mode, also kept in their saved object state's flags.
+enum TObjContainerBase_mode {
+    CONTAINER_INTACT = 0,
+    CONTAINER_BROKEN = 1,
+};
+
 // The containers' common base: its constructor stores "TObjContainerBase" in m_name (TObjContainerItem's TU
 // emits its vtable).
 class TObjContainerBase : public TObjChara {

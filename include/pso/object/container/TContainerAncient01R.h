@@ -7,6 +7,14 @@
 
 struct QuestObjectEntry;
 
+// TContainerAncient01R::mode, in TContainerAncient01's words (check_open_trigger waits for a player as
+// update_wait_for_player does).
+enum TContainerAncient01R_mode {
+    CONTAINER_ANCIENT01R_WAIT_FOR_PLAYER = 0,
+    CONTAINER_ANCIENT01R_SPAWNING = 1,
+    CONTAINER_ANCIENT01R_BLAST = 2,
+};
+
 struct TContainerAncient01R : public TObjChara {
     TContainerAncient01R(TObject *parent, ObjectSetData *set_data);
     virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
