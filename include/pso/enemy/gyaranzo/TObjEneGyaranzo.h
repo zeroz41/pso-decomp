@@ -9,11 +9,30 @@
 
 struct BmlResource;
 
-// Modes (TObjChara::mode): 0 idle, 1 chase, 2 aim and fire, 4 damaged, 5 death,
-// 7 fade in, 8 walk home, 9 chase dropping mines.
 struct EnemyPlacement;
 
 struct TObjEneGyaranzo : public TObjEnemyCustom {
+    // The Gyaranzo's modes (TObjEnemyCustom::mode, next_action and resume_action); the comments name the
+    // dispatch_state_update handler each runs. MINE_CHASE runs the chase too, dropping a mine every mine_drop_distance
+    // and counting mine_chase_count.
+    enum mode_id {
+        MODE_IDLE = 0,          // TObjEnemyCustom::update_state (the base's idle handler)
+        MODE_CHASE = 1,         // update_chase_target
+        MODE_AIM_AND_FIRE = 2,  // update_aim_and_fire
+        MODE_DAMAGED = 4,       // update_damaged
+        MODE_DEATH_BREAKUP = 5, // update_death_breakup
+        MODE_FADE_IN = 7,       // update_fade_in
+        MODE_RETURN_HOME = 8,   // update_walk_to_target
+        MODE_MINE_CHASE = 9,    // update_chase_target
+    };
+
+    // The steps (state) of the handler that runs in several steps.
+    enum aim_and_fire_step_id {
+        AIM_AND_FIRE_STEP_AIM = 1,  // turns until the target is within 20 degrees
+        AIM_AND_FIRE_STEP_FIRE = 2, // motion 2 to frame 28: the missile volley
+        AIM_AND_FIRE_STEP_WAIT = 3, // timer frames, then idle
+    };
+
     TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneGyaranzo();
     // Throws three chips of the hahen01-03 fragment models from above the body.
@@ -40,11 +59,11 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     void dispatch_state_update();
     void update_death_breakup();
     void update_aim_and_fire();
-    // Modes 1 and 9: walk after the target (mode 9 drops a mine every 20 units).
+    // MODE_CHASE and MODE_MINE_CHASE: walk after the target (MINE_CHASE drops a mine every 20 units).
     void update_chase_target();
-    // Mode 4: the damage02 action while the knockback velocity dies down.
+    // MODE_DAMAGED: the damage02 action while the knockback velocity dies down.
     void update_damaged();
-    // Mode 7: fade the body in (appear_fade).
+    // MODE_FADE_IN: fade the body in (appear_fade).
     void update_fade_in();
     // Hides the first broken_part_count parts and, from break stage 1, two more nodes.
     void hide_broken_parts();

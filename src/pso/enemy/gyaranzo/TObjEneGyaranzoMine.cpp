@@ -56,7 +56,7 @@ TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s
     pad_B8 = 0;
     yaw = angle + ANGLE_DEGREES(180);
     pitch = -ANGLE_DEGREES(90);
-    state = 0;
+    state = STATE_FALLING;
     timer = 0;
     push_matrix_from(identity_matrix);
     velocity.x = 0.0f;
@@ -80,7 +80,7 @@ TObjEneGyaranzoMine::~TObjEneGyaranzoMine() {
 void TObjEneGyaranzoMine::run_task() {
     timer++;
     switch (state) {
-    case 0:
+    case STATE_FALLING:
         pitch += 0x200;
         if (pitch >= 0) {
             pitch = 0;
@@ -99,10 +99,10 @@ void TObjEneGyaranzoMine::run_task() {
             pop_matrix();
             pitch = 0;
             spawn_particle_effect(&position, 243);
-            state = 1;
+            state = STATE_ROLLING;
         }
         break;
-    case 1: {
+    case STATE_ROLLING: {
         Vec next = probe_position;
         next.x += velocity.x;
         next.z += velocity.z;
@@ -110,7 +110,7 @@ void TObjEneGyaranzoMine::run_task() {
             position.x = next.x;
             position.z = next.z;
         } else {
-            state = 2;
+            state = STATE_STOPPED;
         }
         update_ground_fall(NULL, 0.0f);
         if (arm_delay > 0) {
@@ -125,11 +125,11 @@ void TObjEneGyaranzoMine::run_task() {
         }
         roll_distance += 0.8f;
         if (roll_distance >= 50.0f) {
-            state = 2;
+            state = STATE_STOPPED;
         }
         break;
     }
-    case 2:
+    case STATE_STOPPED:
         update_ground_fall(NULL, 0.0f);
         break;
     }

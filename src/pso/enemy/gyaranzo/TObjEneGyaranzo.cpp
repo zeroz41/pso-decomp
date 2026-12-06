@@ -111,15 +111,11 @@ EnemyMoveParams gyaranzo_move_params = {
     { 0x1E0000, 0, 1, 0 },
 };
 
+// clang-format off
 CollisionBody gyaranzo_collision_bodies[1] = {
-    { { 0.0f, 18.0f, 0.0f },
-      18.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 18.0f, 0.0f }, 18.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 // Node indices of the me4 model: the first 13 are the parts that break off.
 s16 gyaranzo_resource_index_table[22] = {
@@ -295,28 +291,28 @@ void TObjEneGyaranzo::run_task() {
 
 void TObjEneGyaranzo::dispatch_state_update() {
     switch (mode) {
-    case 0:
+    case MODE_IDLE:
         update_state();
         return;
-    case 1:
+    case MODE_CHASE:
         update_chase_target();
         return;
-    case 2:
+    case MODE_AIM_AND_FIRE:
         update_aim_and_fire();
         return;
-    case 4:
+    case MODE_DAMAGED:
         update_damaged();
         return;
-    case 5:
+    case MODE_DEATH_BREAKUP:
         update_death_breakup();
         return;
-    case 7:
+    case MODE_FADE_IN:
         update_fade_in();
         return;
-    case 9:
+    case MODE_MINE_CHASE:
         update_chase_target();
         return;
-    case 8:
+    case MODE_RETURN_HOME:
         update_walk_to_target();
         break;
     }
@@ -326,8 +322,8 @@ void TObjEneGyaranzo::update_target_selection() {
     s32 next;
     u16 found;
     switch (mode) {
-    case 0:
-    case 8:
+    case MODE_IDLE:
+    case MODE_RETURN_HOME:
         if (is_actor_cadence_frame(30)) {
             select_targets();
             if (target_count > 0) {
@@ -335,44 +331,44 @@ void TObjEneGyaranzo::update_target_selection() {
                 case 0:
                     if (hp <= low_hp_threshold) {
                         targetId = target_ids[3];
-                        next = 9;
+                        next = MODE_MINE_CHASE;
                     } else {
                         targetId = target_ids[1];
-                        next = 1;
+                        next = MODE_CHASE;
                     }
                     if (targetId != NO_ENTITY_ID) {
                         update_if_active(next);
-                        resume_action = 2;
+                        resume_action = MODE_AIM_AND_FIRE;
                     }
                     break;
                 case 1:
                     targetId = target_ids[1];
                     if (targetId != NO_ENTITY_ID) {
-                        update_if_active(9);
-                        resume_action = 2;
+                        update_if_active(MODE_MINE_CHASE);
+                        resume_action = MODE_AIM_AND_FIRE;
                     }
                     break;
                 case 2:
                     targetId = target_ids[0];
                     if (targetId != NO_ENTITY_ID) {
-                        update_if_active(9);
-                        resume_action = 2;
+                        update_if_active(MODE_MINE_CHASE);
+                        resume_action = MODE_AIM_AND_FIRE;
                     }
                     break;
                 }
             } else if (is_actor_cadence_frame(30) && xz_distance_squared(&position, &home_position) > 100.0f) {
-                update_if_active(8);
+                update_if_active(MODE_RETURN_HOME);
             }
         }
         break;
-    case 1:
+    case MODE_CHASE:
         if (is_actor_cadence_frame(30)) {
             found = find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range);
             if (targetId == NO_ENTITY_ID) {
                 targetId = found;
             }
             if (targetId == NO_ENTITY_ID) {
-                update_if_active(8);
+                update_if_active(MODE_RETURN_HOME);
             }
         }
         break;
@@ -457,7 +453,7 @@ void TObjEneGyaranzo::update_chase_target() {
         chase_distance = 0.0f;
         mine_drop_distance = 0.0f;
         requested_action = 1;
-        if (mode == 1) {
+        if (mode == MODE_CHASE) {
             chase_distance_limit = get_gyaranzo_missile_float_parameter(0);
         } else {
             chase_distance_limit = 120.0f;
@@ -482,7 +478,7 @@ void TObjEneGyaranzo::update_chase_target() {
         chase_distance += movementParameters->move_speed;
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
-        if (mode == 9) {
+        if (mode == MODE_MINE_CHASE) {
             mine_drop_distance += movementParameters->move_speed;
             if (mine_drop_distance >= 20.0f) {
                 mine_drop_distance -= 20.0f;
@@ -512,7 +508,7 @@ void TObjEneGyaranzo::update_chase_target() {
 
 void TObjEneGyaranzo::run_hit_reaction() {
     unsigned long low_hp;
-    if (mode != 4) {
+    if (mode != MODE_DAMAGED) {
         if (fragment_cooldown <= 0) {
             fragment_cooldown = 60;
             spawn_hit_fragments();
@@ -532,7 +528,7 @@ void TObjEneGyaranzo::run_hit_reaction() {
         referenceHp = hp;
         play_sound_effect(remap_sound_for_area(0x4003AD0F), &position, 0, 0);
         if (!(behavior_flags & 0x40000)) {
-            set_state(4);
+            set_state(MODE_DAMAGED);
             behavior_flags |= 1;
             return;
         }
@@ -568,13 +564,13 @@ void TObjEneGyaranzo::update_damaged() {
     case STATE_LEAVE:
         actorFlags &= ~ACTOR_FLAG_HIT;
         behavior_flags &= ~1;
-        next_action = 1;
+        next_action = MODE_CHASE;
         break;
     }
 }
 
 void TObjEneGyaranzo::run_death_reaction() {
-    set_state(5);
+    set_state(MODE_DEATH_BREAKUP);
     behavior_flags |= 1;
 }
 
@@ -628,8 +624,8 @@ void TObjEneGyaranzo::update_aim_and_fire() {
     case STATE_ENTER:
         behavior_flags |= 0x40000;
         requested_action = 0;
-        state = 1;
-    case 1:
+        state = AIM_AND_FIRE_STEP_AIM;
+    case AIM_AND_FIRE_STEP_AIM:
         aimed = 0;
         if (is_actor_cadence_frame(30)) {
             find_target_in_range(300.0f);
@@ -647,20 +643,20 @@ void TObjEneGyaranzo::update_aim_and_fire() {
         if (aimed != 0) {
             timer = get_gyaranzo_missile_int_parameter(0);
             requested_action = 2;
-            state = 2;
+            state = AIM_AND_FIRE_STEP_FIRE;
         }
         break;
-    case 2:
+    case AIM_AND_FIRE_STEP_FIRE:
         if (frame >= 28.0f) {
             spawn_missile_volley();
-            state = 3;
+            state = AIM_AND_FIRE_STEP_WAIT;
         }
         break;
-    case 3:
+    case AIM_AND_FIRE_STEP_WAIT:
         timer--;
         if (timer <= 0) {
-            state = -1;
-            update_if_active(0);
+            state = STATE_LEAVE;
+            update_if_active(MODE_IDLE);
         }
         break;
     case STATE_LEAVE:
@@ -961,8 +957,8 @@ void TObjEneGyaranzo::update_fade_in() {
         return;
     case STATE_LEAVE:
         behavior_flags &= ~5;
-        actorFlags &= ~0x04000000;
-        update_if_active(0);
+        actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
+        update_if_active(MODE_IDLE);
         break;
     }
 }
@@ -974,7 +970,7 @@ void TObjEneGyaranzo::init_params_from_table() {
     gyaranzo_missile_max_range = get_gyaranzo_missile_float_parameter(4);
 }
 
-// Mode 8: walk back to home_position, then resume through update_if_active.
+// TObjEneGyaranzo::MODE_RETURN_HOME: walk back to home_position, then resume through update_if_active.
 void TObjEneGyaranzo::update_walk_to_target() {
     switch ((s32)state) {
     case STATE_LEAVE:
@@ -995,7 +991,7 @@ void TObjEneGyaranzo::update_walk_to_target() {
         move_with_wall_slide(this);
         update_collisions();
         if (xz_distance_squared(&position, &home_position) <= 100.0f) {
-            update_if_active(0);
+            update_if_active(MODE_IDLE);
         }
         break;
     }
@@ -1018,8 +1014,8 @@ s32 TObjEneGyaranzo::update_movement_status() {
 }
 
 void TObjEneGyaranzo::clear_flag_and_update() {
-    if (next_action == 7) {
+    if (next_action == MODE_FADE_IN) {
         behavior_flags &= ~1;
-        update_if_active(0);
+        update_if_active(MODE_IDLE);
     }
 }
