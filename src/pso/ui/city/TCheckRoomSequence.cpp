@@ -601,7 +601,7 @@ void TCheckRoomSequence::open_bank() {
     position.x = 332.0f;
     position.y = 80.0f;
     create_message_window(get_window_layout_position(44), &position);
-    display_shop_message(49, 1);
+    display_shop_message(SHOP_TEXT_CHECK_ROOM_WELCOME, 1);
     meseta_window = create_meseta_window(get_player_entity_id());
     deposit_window = new TWindowDeposit(get_player_entity_id());
     deposit_window->set_meseta(get_room_data(get_split_screen_slot()));
@@ -803,7 +803,7 @@ void TCheckRoomSequence::open_deposit_item_window() {
         set_state(16);
         return;
     }
-    display_shop_message(56, 1);
+    display_shop_message(SHOP_TEXT_CHECK_ROOM_WHICH_ITEM, 1);
     window = new TShopKeepItemWindow(tl_05, this, player);
     window->ok_callback = finish_room_check;
     window->cancel_callback = init_check_params;
@@ -969,7 +969,7 @@ void TCheckRoomSequence::init_check(TShopWindowBase *sequence) {
 
 void TCheckRoomSequence::finish_room_check(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        sequence->display_shop_message(70, 1);
+        sequence->display_shop_message(SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP, 1);
     }
     if (sequence != NULL) {
         sequence->set_state(2);

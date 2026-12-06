@@ -316,7 +316,7 @@ void TShopEquipmentSellWindow::handle_sell_confirm() {
                 set_state(0);
                 return;
             }
-            display_shop_message(28, 1);
+            display_shop_message(SHOP_TEXT_WALLET_FULL, 1);
             this->confirm_menu->close();
             this->confirm_menu = NULL;
             set_state(4);

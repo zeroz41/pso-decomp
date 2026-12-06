@@ -164,7 +164,7 @@ void TQuestListOnline::build_list_window() {
     if (sequence->is_message_ready()) {
         if (list_window == NULL) {
             id = player->get_entity_id();
-            list_window = create_item_list_window(get_guild_text(0), 64, id);
+            list_window = create_item_list_window(get_guild_text(GUILD_TEXT_TITLE), 64, id);
         } else {
             list_window->reset_list();
         }
@@ -280,7 +280,7 @@ void TQuestListOnline::handle_list_selection() {
                 confirm_window = create_yes_no_window(get_window_layout_position(43), id, NULL, NULL);
                 confirm_window->set_position_xy(get_scale(), get_scale());
                 if (sequence != NULL) {
-                    sequence->display_guild_message(5, 1);
+                    sequence->display_guild_message(GUILD_TEXT_TAKE_OFFER, 1);
                 }
                 set_state(QUEST_LIST_ONLINE_CONFIRM);
             }
@@ -327,7 +327,7 @@ void TQuestListOnline::handle_quest_confirm() {
         if (v == 0) {
             if (check_party_gathered() == PARTY_GATHERED) {
                 if (this->sequence != NULL) {
-                    sequence->display_guild_message(20, 1);
+                    sequence->display_guild_message(GUILD_TEXT_LOADING_ONLINE_QUEST, 1);
                 }
                 TLobby::protocol_instance->send_action(selected_entry, 0, "", "");
                 this->confirm_window->queue_destruction();
@@ -348,7 +348,7 @@ void TQuestListOnline::handle_quest_confirm() {
                 return;
             }
             if (this->sequence != NULL) {
-                sequence->display_guild_message(16, 1);
+                sequence->display_guild_message(GUILD_TEXT_PARTY_NOT_READY, 1);
             }
             ((TWindowMenu *)(this->confirm_window))->clear_flag_and_release();
             return;
@@ -367,7 +367,7 @@ void TQuestListOnline::handle_quest_confirm() {
             selection_stage = n - 1;
             close_windows();
             if (this->sequence != NULL) {
-                sequence->display_guild_message(25, 1);
+                sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 1);
             }
             set_state(QUEST_LIST_ONLINE_BUILD_LIST);
             return;
@@ -387,7 +387,7 @@ void TQuestListOnline::handle_quest_confirm() {
         selection_stage = n - 1;
         close_windows();
         if (this->sequence != NULL) {
-            sequence->display_guild_message(25, 1);
+            sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 1);
         }
         set_state(QUEST_LIST_ONLINE_BUILD_LIST);
     }

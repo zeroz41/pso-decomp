@@ -40,7 +40,7 @@ int get_window_count_ratio_value(void) {
 }
 
 void TRaderMapCore::clear() {
-    TRaderMapCore::view_mode = 0;
+    TRaderMapCore::view_mode = RADAR_VIEW_FOLLOW;
 }
 
 void TWindowCtrl::clear_active_flag() {

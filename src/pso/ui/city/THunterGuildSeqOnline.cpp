@@ -338,7 +338,7 @@ void THunterGuildSeqOnline_Server::open_quest_list() {
     TQuestListOnline *l;
     l = new TQuestListOnline(tl_05, this, player);
     if (l != 0) {
-        display_guild_message(4, 1);
+        display_guild_message(GUILD_TEXT_RECOMMENDATIONS_REGISTERED, 1);
         l->cancelled_callback = on_quest_list_cancelled;
         l->callback2c = on_quest_list_state_10;
         l->downloaded_callback = on_quest_downloaded;
@@ -484,7 +484,7 @@ void THunterGuildSeqOnline_Client::open_greeting() {
     window_size.x = 332.0f;
     window_size.y = 80.0f;
     create_message_window(get_window_layout_position(44), &window_size);
-    display_guild_message(1, 1);
+    display_guild_message(GUILD_TEXT_WELCOME, 1);
     check_step = 0;
     set_state(2);
 }

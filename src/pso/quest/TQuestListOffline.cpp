@@ -142,7 +142,7 @@ void TQuestListOffline::init_quest_list_window() {
     }
     refresh_story_quest_availability(story_quest_list_resource);
     if (list_window == NULL) {
-        const char *title = get_guild_text(0);
+        const char *title = get_guild_text(GUILD_TEXT_TITLE);
         list_window = create_item_list_window(title, 64, player->get_entity_id());
         if (are_all_story_quests_complete() == 1) {
             OfflineQuestEntry *quest = quests;
@@ -235,7 +235,7 @@ void TQuestListOffline::update_list_navigation() {
             confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
             confirm_menu->set_position_xy(get_scale(), get_scale());
             if (sequence != NULL) {
-                sequence->display_guild_message(5, 1);
+                sequence->display_guild_message(GUILD_TEXT_TAKE_OFFER, 1);
             }
             set_state(QUEST_LIST_OFFLINE_CONFIRM);
         }
@@ -255,7 +255,7 @@ void TQuestListOffline::handle_confirm_dialog() {
             if (choice == 1) {
                 close_sub_windows();
                 if (sequence != NULL) {
-                    sequence->display_guild_message(25, 1);
+                    sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 1);
                 }
                 set_state(QUEST_LIST_OFFLINE_CREATE_LIST);
                 return;
@@ -264,7 +264,7 @@ void TQuestListOffline::handle_confirm_dialog() {
         if (confirm_menu != NULL && confirm_menu->is_cancelled()) {
             close_sub_windows();
             if (sequence != NULL) {
-                sequence->display_guild_message(25, 1);
+                sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 1);
             }
             set_state(QUEST_LIST_OFFLINE_CREATE_LIST);
         }

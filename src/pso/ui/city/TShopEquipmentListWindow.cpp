@@ -187,7 +187,7 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
             c->set_cost(this->stock[0].data2.price);
         }
     }
-    display_shop_message(11, 1);
+    display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
 }
 
 #pragma pop
@@ -260,7 +260,7 @@ void TShopEquipmentListWindow::handle_selection() {
 
 void TShopEquipmentListWindow::handle_select() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(11, 1);
+        display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
         this->item_list->clear_decided();
         this->TShopWindowBase::set_state(1);
     }
@@ -268,7 +268,7 @@ void TShopEquipmentListWindow::handle_select() {
 
 void TShopEquipmentListWindow::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(11, 1);
+        display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
         this->item_list->clear_decided();
         this->TShopWindowBase::set_state(1);
     }
@@ -369,7 +369,7 @@ void TShopEquipmentListWindow::handle_equip_offer() {
         r = confirm_menu->get_selected_value();
         if (r == 0 && item_list != NULL) {
             if (can_equip != 0) {
-                display_shop_message(24, 1);
+                display_shop_message(SHOP_TEXT_EQUIP_NOW, 1);
                 confirm_menu->close();
                 confirm_menu =
                     create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);

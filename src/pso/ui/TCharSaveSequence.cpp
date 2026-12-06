@@ -466,7 +466,7 @@ void TCharSaveSequence::close_message_window() {
 }
 
 void TCharSaveSequence::run_task() {
-    static Handler table[15] = {
+    static Handler table[CHAR_SAVE_STATE_COUNT] = {
         &TCharSaveSequence::start_check_memory_card, &TCharSaveSequence::wait_card_check,
         &TCharSaveSequence::start_character_read,    &TCharSaveSequence::handle_load_result,
         &TCharSaveSequence::update_select_state,     &TCharSaveSequence::wait_character_file_write,

@@ -127,7 +127,7 @@ void TLogo::exit_logo_scene() {
 
 TLogo::TLogo(TObject *parent) : TObject(parent) {
     m_name = logo_class_name;
-    state = 0;
+    state = LOGO_SEQUENCE_CHECK_VIDEO_MODE;
     vi_config = NULL;
     modem_check = NULL;
     sega_logo = NULL;
@@ -139,63 +139,63 @@ TLogo::~TLogo() {}
 
 void TLogo::run_task() {
     switch (state) {
-    case 0:
+    case LOGO_SEQUENCE_CHECK_VIDEO_MODE:
         if (TLogo::check_progressive_ready() != 0) {
             if (is_logo_clear_flag_set()) {
                 vi_config = new TAdVIConfigGC(this);
-                state = 1U;
+                state = LOGO_SEQUENCE_VI_CONFIG;
                 return;
             }
             sega_logo = new TAdSEGAlogo(this);
-            state = 4U;
+            state = LOGO_SEQUENCE_SEGA_LOGO;
             return;
         }
         sega_logo = new TAdSEGAlogo(this);
-        state = 4U;
+        state = LOGO_SEQUENCE_SEGA_LOGO;
         return;
-    case 1:
+    case LOGO_SEQUENCE_VI_CONFIG:
         if ((vi_config != NULL) && vi_config->is_answered()) {
             sega_logo = new TAdSEGAlogo(this);
-            state = 4U;
+            state = LOGO_SEQUENCE_SEGA_LOGO;
             return;
         }
         break;
-    case 2:
-        if (has_network_adapter(1) == 0) {
+    case LOGO_SEQUENCE_CHECK_MODEM_UNUSED:
+        if (has_network_adapter(NETWORK_ADAPTER_MODE_MODEM) == 0) {
             modem_check = new TAdTrialModemChkGC(this);
-            state = 3U;
+            state = LOGO_SEQUENCE_TRIAL_MODEM_CHECK;
             return;
         }
         sega_logo = new TAdSEGAlogo(this);
-        state = 4U;
+        state = LOGO_SEQUENCE_SEGA_LOGO;
         return;
-    case 4:
+    case LOGO_SEQUENCE_SEGA_LOGO:
         if (is_sega_logo_done(sega_logo)) {
             sega_logo->queue_destruction();
             sega_logo = NULL;
             sonic_logo = new TAdSoniclogo(this);
-            state = 5U;
+            state = LOGO_SEQUENCE_SONIC_LOGO;
             return;
         }
         break;
-    case 5:
+    case LOGO_SEQUENCE_SONIC_LOGO:
         if (is_logo_exit_requested(sonic_logo)) {
             sonic_logo->queue_destruction();
             sonic_logo = NULL;
             adx_logo = new TAdADXlogo(this);
-            state = 6U;
+            state = LOGO_SEQUENCE_ADX_LOGO;
             return;
         }
         break;
-    case 6:
+    case LOGO_SEQUENCE_ADX_LOGO:
         if (is_adx_logo_done(adx_logo)) {
             adx_logo->queue_destruction();
             adx_logo = NULL;
-            state = 7U;
+            state = LOGO_SEQUENCE_EXIT;
             return;
         }
         break;
-    case 7:
+    case LOGO_SEQUENCE_EXIT:
         request_main_phase(MAIN_PHASE_TRIAL_AGREEMENT);
         break;
     }

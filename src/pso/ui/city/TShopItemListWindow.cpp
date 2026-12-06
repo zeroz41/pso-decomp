@@ -259,7 +259,7 @@ void TShopItemListWindow::handle_tool_list_select() {
 
 void TShopItemListWindow::update() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(11, 1);
+        display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
         this->item_list->clear_decided();
         set_state(1);
     }
@@ -267,7 +267,7 @@ void TShopItemListWindow::update() {
 
 void TShopItemListWindow::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(11, 1);
+        display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
         this->item_list->clear_decided();
         set_state(1);
     }

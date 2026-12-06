@@ -124,7 +124,7 @@ void TShopDeleteItemWindow::open_item_list() {
         }
         return;
     }
-    display_shop_message(76, 1);
+    display_shop_message(SHOP_TEXT_DELETE_WHICH_ITEM, 1);
     if (item_list == NULL) {
         TItemData item;
         s32 count;
