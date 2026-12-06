@@ -31,6 +31,7 @@
 
 const char *TWindowSubSymbolChatParts::class_name = "TWindowSubSymbolChatParts";
 
+// clang-format off
 SymbolChatPartsWindowLayout symbol_chat_parts_layout_entries = {
     3,
     1,
@@ -40,6 +41,7 @@ SymbolChatPartsWindowLayout symbol_chat_parts_layout_entries = {
         { 6, { 94.0f, 14.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.6f, -1, &hud_texlist, 0xA, 4 },
     },
 };
+// clang-format on
 WindowDescriptor symbol_chat_parts_window_layout = {
     { 178.0f, 188.0f },
     50050.0f,
@@ -106,13 +108,13 @@ void TWindowSubSymbolChatParts::render() {
     ctx = get_draw_context();
     draw_window_frame(ctx);
     switch ((s8)view_mode) {
-    case 0:
+    case SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS:
         draw_part_icons(ctx);
         break;
-    case 1:
+    case SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS:
         draw_part_choices(ctx);
         break;
-    case 2:
+    case SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS:
         draw_preset_parts(ctx);
         break;
     }
@@ -134,20 +136,20 @@ void TWindowSubSymbolChatParts::init_help(s32 *help_value) {
     e0->kind = 0;
     item_count = 68;
     update_row_count();
-    view_mode = 0;
+    view_mode = SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS;
 }
 
 void TWindowSubSymbolChatParts::open(s8 *selected_value) {
     selection = selected_value;
     item_count = 192;
     update_row_count();
-    view_mode = 1;
+    view_mode = SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS;
 }
 
 void TWindowSubSymbolChatParts::update_height() {
     item_count = TWindowSubSymbolChat::compute_total_height();
     update_row_count();
-    view_mode = 2;
+    view_mode = SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS;
 }
 
 #pragma push
@@ -380,7 +382,7 @@ void TWindowSubSymbolChatParts::add_part() {
     s32 symbol_index;
 
     symbol_index = this->calc_symbol_index();
-    if (((s8)this->view_mode != 0) || (symbol_index >= (s16)this->item_count) ||
+    if (((s8)this->view_mode != SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS) || (symbol_index >= (s16)this->item_count) ||
         (TWindowSubSymbolChat::count_instance_empty_slots() < 2)) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;

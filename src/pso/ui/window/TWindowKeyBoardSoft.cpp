@@ -704,7 +704,7 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
     if (code >= 3 && code <= 14) {
         if (m_control->get_flag62_bit8() != 0) {
             play_sound_effect(0x53F06, 0, 0, 0);
-        } else if (*(u32 *)get_chat_shortcut(code + 5) != 3) {
+        } else if (*(u32 *)get_chat_shortcut(code + (CHAT_SHORTCUT_F1 - 3)) != CHAT_SHORTCUT_KIND_SYMBOL_CHAT) {
             play_sound_effect(0x52D01, 0, 0, 0);
         }
     } else if (code == 2 && (state_flags & 8)) {

@@ -17,6 +17,55 @@ struct TWindowSubSymbolChatPartsSet;
 struct TWindowCallBack;
 struct TWindowSubSymbolChatHelp;
 
+// TWindowSubSymbolChat::selected_value, which holds the window's state. The menus' entry values are
+// states: run_task stores the selected value. An OPEN_ state builds its window and falls into the next
+// one.
+enum symbol_chat_state_id {
+    SYMBOL_CHAT_INIT = 0,
+    SYMBOL_CHAT_OPEN_PRESET_LIST = 1,
+    SYMBOL_CHAT_PRESET_LIST = 2,
+    SYMBOL_CHAT_PRESET_SELECTED = 3, // a preset was picked
+    SYMBOL_CHAT_OPEN_MAIN_MENU = 4,
+    SYMBOL_CHAT_MAIN_MENU = 5,
+    SYMBOL_CHAT_OPEN_FACE_TYPE_MENU = 6, // the main menu's "Face Type"
+    SYMBOL_CHAT_FACE_TYPE_MENU = 7,
+    SYMBOL_CHAT_OPEN_FACE_TYPE_CHANGE = 8, // "Change"
+    SYMBOL_CHAT_FACE_TYPE_CHANGE = 9,
+    SYMBOL_CHAT_OPEN_NEW_PARTS_MENU = 10, // "New Parts"
+    SYMBOL_CHAT_NEW_PARTS_MENU = 11,
+    SYMBOL_CHAT_OPEN_FACE_PARTS_LIST = 12, // "Face Parts": up to 12, placed freely
+    SYMBOL_CHAT_FACE_PARTS_LIST = 13,
+    SYMBOL_CHAT_OPEN_FACE_PARTS_PLACE = 14,
+    SYMBOL_CHAT_FACE_PARTS_PLACE = 15,
+    SYMBOL_CHAT_OPEN_OBJECT_PARTS_LIST = 16, // "Object Parts": one per corner
+    SYMBOL_CHAT_OBJECT_PARTS_LIST = 17,
+    SYMBOL_CHAT_OPEN_OBJECT_PARTS_PLACE = 18,
+    SYMBOL_CHAT_OBJECT_PARTS_PLACE = 19,
+    SYMBOL_CHAT_OPEN_PARTS_EDIT_MENU = 20, // "Parts Edit"
+    SYMBOL_CHAT_PARTS_EDIT_MENU = 21,
+    SYMBOL_CHAT_OPEN_MOVE_PARTS_LIST = 22, // "Move Parts"
+    SYMBOL_CHAT_PARTS_EDIT_LIST = 23,      // for both Move Parts and Delete Parts
+    SYMBOL_CHAT_OPEN_MOVE_PARTS_PLACE = 24,
+    SYMBOL_CHAT_MOVE_PARTS_PLACE = 25,
+    SYMBOL_CHAT_OPEN_DELETE_PARTS_LIST = 26,   // "Delete Parts"
+    SYMBOL_CHAT_DELETE_PARTS_LIST_UNUSED = 27, // shares PARTS_EDIT_LIST's case
+    SYMBOL_CHAT_DELETE_ALL_PARTS = 28,         // "Delete All"
+    SYMBOL_CHAT_DELETE_ALL_PARTS_APPLY = 29,
+    SYMBOL_CHAT_OPEN_COPY_LIST = 30, // "Copy"
+    SYMBOL_CHAT_COPY_LIST = 31,
+    SYMBOL_CHAT_USE_CAPTURE = 32, // "Capture": take the captured symbol chat
+    SYMBOL_CHAT_USE_CAPTURE_APPLY = 33,
+    SYMBOL_CHAT_OPEN_SE_MENU = 34, // "Change SE"
+    SYMBOL_CHAT_SE_MENU = 35,
+    SYMBOL_CHAT_OPEN_SE_CONFIRM = 36, // "Is this SE okay?"
+    SYMBOL_CHAT_SE_CONFIRM = 37,
+    SYMBOL_CHAT_OPEN_CAPTURE_OPTION = 38, // the main menu's "Capture": TRUE / FALSE
+    SYMBOL_CHAT_CAPTURE_OPTION = 39,
+    SYMBOL_CHAT_OPEN_NAME_KEYBOARD = 40, // "Register Symbols": the name entry
+    SYMBOL_CHAT_NAME_KEYBOARD = 41,
+    SYMBOL_CHAT_CLOSED = 42,
+};
+
 struct TWindowSubSymbolChat : public TObject {
     static void *instance;
     TWindowSubSymbolChat(TObject *parent, s32 client);

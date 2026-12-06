@@ -138,9 +138,9 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     set_text_entry_string(preview_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONTENTS_TITLE), 0);
 
     switch (kind) {
-    case 0:
+    case CHAT_SHORTCUT_KIND_NONE:
         break;
-    case 1: {
+    case CHAT_SHORTCUT_KIND_TEXT: {
         char *text = get_chat_shortcut_text(shortcut + 1);
         set_text_entry_string(preview, text, 0);
         preview->measure_text(200.0f);
@@ -154,7 +154,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         preview_window->set_depth(50060.0f);
         break;
     }
-    case 2: {
+    case CHAT_SHORTCUT_KIND_WORD_SELECT: {
         char *buffer = get_shared_text_buffer();
         u16 player = (u16)local_client_id;
         TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(shortcut + 1), buffer, player);
@@ -170,7 +170,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         preview_window->set_depth(50060.0f);
         break;
     }
-    case 3: {
+    case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
         SymbolChatPreset *preset = TWindowChat::open_symbol_chat(shortcut + 1);
         set_text_entry_string(preview, (const char *)preset->get_symbol_chat_data(), 0);
         f32 height;
