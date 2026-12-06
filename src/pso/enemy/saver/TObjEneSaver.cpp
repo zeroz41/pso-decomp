@@ -290,10 +290,10 @@ void TObjEneSaver::run_task() {
     {
         switch (mode) {
         case MODE_HIDDEN:
-            init_render_flags();
+            state_hidden();
             break;
         case MODE_WAIT_FOR_TARGET:
-            advance_motion_state();
+            state_wait_for_target();
             break;
         case MODE_APPEAR:
             state_appear();
@@ -639,7 +639,7 @@ void TObjEneSaver::run_idle_action() {
     }
 }
 
-void TObjEneSaver::init_render_flags() {
+void TObjEneSaver::state_hidden() {
     set_position_from(&home_position);
     refresh_collision_body_centers();
     actorFlags &= ~0x200000;
@@ -701,7 +701,7 @@ void TObjEneSaver::run_move_action() {
             actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
         } else if (state_flags & 1) {
             mode = MODE_WAIT_FOR_TARGET;
-            phase = ADVANCE_MOTION_STATE_PHASE_START;
+            phase = WAIT_FOR_TARGET_PHASE_START;
             actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
         }
         bodies->flags |= COLLISION_BODY_ENABLED;
@@ -725,7 +725,7 @@ void TObjEneSaver::run_move_action() {
     case MODE_MOVE_TOWARD_TARGET:
         if (state_flags & 3) {
             mode = MODE_WAIT_FOR_TARGET;
-            phase = ADVANCE_MOTION_STATE_PHASE_START;
+            phase = WAIT_FOR_TARGET_PHASE_START;
             actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
             state_flags &= 0xFFFF0000;
             state_flags |= 1;
@@ -736,21 +736,21 @@ void TObjEneSaver::run_move_action() {
     }
 }
 
-void TObjEneSaver::advance_motion_state() {
+void TObjEneSaver::state_wait_for_target() {
     actorFlags &= ~0x200000;
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     bodies->flags &= ~COLLISION_BODY_ENABLED;
     switch (phase) {
-    case ADVANCE_MOTION_STATE_PHASE_START:
-        phase = ADVANCE_MOTION_STATE_PHASE_WAIT_FOR_TARGET;
+    case WAIT_FOR_TARGET_PHASE_START:
+        phase = WAIT_FOR_TARGET_PHASE_WAIT;
         apply_actor_gravity(this, NULL, 0.0f);
         return;
-    case ADVANCE_MOTION_STATE_PHASE_WAIT_FOR_TARGET:
+    case WAIT_FOR_TARGET_PHASE_WAIT:
         if (horizontal_distance_squared(&target->body_center, &body_center) < 40000.0f) {
-            phase = ADVANCE_MOTION_STATE_PHASE_DONE;
+            phase = WAIT_FOR_TARGET_PHASE_DONE;
         }
         return;
-    case ADVANCE_MOTION_STATE_PHASE_DONE:
+    case WAIT_FOR_TARGET_PHASE_DONE:
         state_flags &= 0xFFFF0000;
         state_flags |= 2;
         break;

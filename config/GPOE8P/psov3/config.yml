@@ -3634,7 +3634,7 @@ force_active:
   - advance_motion_frame__13TObjLobbyMainFv
   - advance_motion_position__14TBoss2TentacleFv
   - advance_motion_row
-  - advance_motion_state__12TObjEneSaverFv
+  - state_wait_for_target__12TObjEneSaverFv
   - advance_motion_timer__13TBoss5GryphonFv
   - advance_needle_timer__20TBoss7TentacleNeedleFv
   - advance_past_disabled_menu_rows__11TWindowMenuFv
@@ -6792,7 +6792,7 @@ force_active:
   - init_proto1_adx__14TBoss6PlotFalzFv
   - init_queue_from_start__15TObjBoss2TunnelFv
   - init_range__11TBoss6Type2Fv
-  - init_render_flags__12TObjEneSaverFv
+  - state_hidden__12TObjEneSaverFv
   - init_render_globals__10TObjPlayerFv
   - init_reset_fields__19PhotonBlastDonationFv
   - show_inventory_full__18TChallenge4PResultFv
