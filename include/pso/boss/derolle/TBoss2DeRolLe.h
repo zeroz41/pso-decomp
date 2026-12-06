@@ -216,9 +216,9 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     s32 debug_pad_active;              // handle_debug_pad_input drives the boss from debug_pad when set
     ControllerInputContext *debug_pad; // controller_input_state.controllers[1]
     s32 pad_3D0;
-    s32 action_index;        // the action sequence step, sent in the 6x13/6x14 packets
-    TObject part_group;      // parent of the tentacles, mines, fin and laser light
-    s32 run_mode;            // 0 runs the action sequence, 1 holds it (lobby not ready), 2 checks is_ready only
+    s32 action_index;   // the action sequence step, sent in the 6x13/6x14 packets
+    TObject part_group; // parent of the tentacles, mines, fin and laser light
+    boss_run_mode run_mode;
     Vec node_positions[20];  // the derolle_position_node_ids nodes, recorded while the body draws
     Vec part_points[4];      // derolle_part_transform_template placed on node 0x33; [1] made relative to [0]
     Vec sound_origins[3];    // project_sound_origin_from_camera of position and node 18, and their midpoint

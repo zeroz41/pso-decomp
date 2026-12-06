@@ -785,12 +785,12 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     debug_pad = &controller_input_state.controllers[1];
     if (is_online()) {
         if (is_local_floor_leader()) {
-            run_mode = 0;
+            run_mode = BOSS_RUN_MODE_OWNER;
         } else {
-            run_mode = 1;
+            run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     } else {
-        run_mode = 0;
+        run_mode = BOSS_RUN_MODE_OWNER;
     }
     reset_action_sequence();
     if (!(state_flags & 0x8000)) {
@@ -880,22 +880,22 @@ void TBoss2DeRolLe::run_task() {
     }
     if (is_online() && (debug_pad_active == 0)) {
         if (is_local_floor_leader()) {
-            run_mode = 0;
+            run_mode = BOSS_RUN_MODE_OWNER;
         } else {
-            run_mode = 1;
+            run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     }
     if ((debug_pad_active != 0) && (debug_pad->pressed_buttons & BUTTON_R)) {
         switch (run_mode) {
-        case 1:
-            run_mode = 0;
+        case BOSS_RUN_MODE_FOLLOWER:
+            run_mode = BOSS_RUN_MODE_OWNER;
             advance_action_sequence();
             break;
-        case 0:
-            run_mode = 2;
+        case BOSS_RUN_MODE_OWNER:
+            run_mode = BOSS_RUN_MODE_DEBUG;
             break;
-        case 2:
-            run_mode = 1;
+        case BOSS_RUN_MODE_DEBUG:
+            run_mode = BOSS_RUN_MODE_FOLLOWER;
             break;
         }
     }
@@ -908,8 +908,8 @@ void TBoss2DeRolLe::run_task() {
         } else {
             actorFlags &= ~ACTOR_FLAG_DEAD;
         }
-        if (run_mode != 1) {
-            if (run_mode == 2) {
+        if (run_mode != BOSS_RUN_MODE_FOLLOWER) {
+            if (run_mode == BOSS_RUN_MODE_DEBUG) {
                 if (is_ready()) {
                     start_death_sequence();
                 } else {
