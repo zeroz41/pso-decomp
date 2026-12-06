@@ -2446,7 +2446,7 @@ void qst_op_particle2() {
     v.z = p[2].f;
     TParticleCtrl *r = create_timed_particle_emitter(&v, qst_args[1].i, 0, (s32)qst_args[2].f);
     if (r != NULL) {
-        r->set_flags(0x40);
+        r->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -2492,7 +2492,7 @@ void qst_op_particle_effect_nc(u8 regs) {
     v.z = z;
     r = create_timed_particle_emitter(&v, kind, 0, extra);
     if (r != 0) {
-        r->set_flags(0x40);
+        r->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -2548,7 +2548,7 @@ void qst_op_player_effect_nc(u8 regs) {
         v.y += dy;
         r = create_timed_particle_emitter(&v, kind, 0, extra);
         if (r != 0) {
-            r->set_flags(0x40);
+            r->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }

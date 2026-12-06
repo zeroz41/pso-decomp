@@ -140,8 +140,8 @@ void TTecFoie::create_particle_emitters() {
     emitters = new void *[TTecFoie::emitter_bands[band].count];
     for (i = 0; i < TTecFoie::emitter_bands[band].count; i++) {
         const TechniqueEmitterSourceRow *b = &TTecFoie::emitter_bands[band].rows[i];
-        f = (b->flags & 0x1000) ? (0x2000) : (0);
-        if (TTecFoie::emitter_bands[band].rows[i].flags & 1) {
+        f = (b->flags & TECHNIQUE_EMITTER_REFRACTION) ? (int)PARTICLE_FLAG_REFRACTION : 0;
+        if (TTecFoie::emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_BACKWARD) {
             rev.x = angles[0] + ANGLE_DEGREES(180);
             rev.y = 0;
             rev.z = angles[2];

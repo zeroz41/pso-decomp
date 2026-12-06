@@ -1061,8 +1061,8 @@ void TBoss6Type1::update_beam_attack() {
         dlt.y *= s;
         dlt.z *= s;
         for (j = 0; j < cnt; j++) {
-            spawn_particle_effect_with_flags(&e, 530, 0x40);
-            spawn_particle_effect_with_flags(&e, 531, 0x40);
+            spawn_particle_effect_with_flags(&e, 530, PARTICLE_FLAG_ANY_DISTANCE);
+            spawn_particle_effect_with_flags(&e, 531, PARTICLE_FLAG_ANY_DISTANCE);
             vec3_add_to(&e, &dlt);
         }
         VecCopy(&last_beam_point, &c);
@@ -2112,7 +2112,7 @@ void TBoss6Type1::spawn_effect_slot(s32 slot) {
         Vec v = position;
         effect_slots[slot] = create_particle_emitter(&v, TBoss6Type1::effect_slot_table[slot].effect_id);
         if (effect_slots[slot] != 0) {
-            effect_slots[slot]->set_flags(0x40);
+            effect_slots[slot]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }

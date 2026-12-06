@@ -431,7 +431,7 @@ void TBoss3VoloptP01::run_state_machine() {
     case 2:
         if (glow_effect == NULL) {
             glow_effect = create_particle_emitter(&body_center, 33);
-            glow_effect->set_flags(0x40U);
+            glow_effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         state = 3;
     case 3:

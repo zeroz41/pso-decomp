@@ -97,9 +97,11 @@ static TBoss4Type2Action boss4_type2_action_table[14] = {
     { "MD_STOP4", 0, &TBoss4Type2::md_stop4_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update },
     { "MD_RECOVER", 3, &TBoss4Type2::md_recover_enter, &TBoss4Type2::md_recover_idle, &TBoss4Type2::md_recover_update },
 };
+// clang-format off
 static CollisionBody boss4_type2_collision_body_parts[1] = {
     { { 0.0f, 60.0f, 0.0f }, 40.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 __declspec(section ".data") s32 boss4_zanzo_bml_index_table[2] = {
     0xb,
     0xa,
@@ -165,13 +167,13 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     anim_speed = 0.4f;
     anim_frame = 0.0f;
     node_capture = ModelNodePositionCapture::create(boss4_type2_node_capture_entries, node_positions);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_type2_emitter_ids); i++) {
         parts[i] = create_particle_emitter(&position, boss4_type2_emitter_ids[i]);
     }
     for (; i < ARRAY_COUNT(parts); i++) {
         parts[i] = 0;
     }
-    node_tables.init(boss4_type2_model_node_table, 6);
+    node_tables.init(boss4_type2_model_node_table, ARRAY_COUNT(boss4_type2_model_node_table));
     angle = 0;
     move_count = 0;
     target_player = NO_ENTITY_ID;
@@ -350,7 +352,7 @@ void TBoss4Type2::set_attack_pattern_by_index(s32 index) {
 void TBoss4Type2::draw_hanger() {
     s32 i;
     set_motion_packed_rotation();
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_zanzo_bml_index_table); i++) {
         set_texture_list(get_bml_texlist(archive, boss4_zanzo_bml_index_table[i]));
         switch (i) {
         case 1:
@@ -454,7 +456,7 @@ void TBoss4Type2::apply_packed_state(u32 code) {
     }
     calc_grid_target_position();
     next_action = code & 0xF;
-    if (next_action < 0 || next_action >= 14) {
+    if (next_action < 0 || next_action >= ARRAY_COUNT(boss4_type2_action_table)) {
         return;
     }
     change_action(next_action);
@@ -645,7 +647,7 @@ void TBoss4Type2::spawn_afterimages() {
     z.fade_start = 0.75f;
     z.fade_end = 0.0f;
     z.lifetime = 10;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_zanzo_bml_index_table); i++) {
         z.texlist = get_bml_texlist(archive, boss4_zanzo_bml_index_table[i]);
         z.model = get_bml_model(archive, boss4_zanzo_bml_index_table[i]);
         z.motion = get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]);
@@ -803,7 +805,7 @@ void TBoss4Type2::beam_update() {
             }
         } else if (t >= 8.0f && parts[2] == 0) {
             if ((parts[2] = create_particle_emitter(&v, 247)) != 0) {
-                parts[2]->set_flags(0x40);
+                parts[2]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
         if (anim_frame >= 8.0f && anim_frame <= 17.0f) {
@@ -813,7 +815,7 @@ void TBoss4Type2::beam_update() {
     if (action_timer == 38) {
         effect = spawn_particle_effect(&v, 253);
         if (effect != 0) {
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         play_sound_effect(0x4003A813, &position, 0, 1);
         start_pad_rumble_all(0xC0, 15);
@@ -895,12 +897,12 @@ void TBoss4Type2::tenchu_update() {
         } else if (frame >= 15.0f) {
             if (parts[3] == 0) {
                 if ((parts[3] = create_particle_emitter(&left, 322)) != 0) {
-                    parts[3]->set_flags(0x40);
+                    parts[3]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[5] == 0) {
                 if ((parts[5] = create_particle_emitter(&right, 322)) != 0) {
-                    parts[5]->set_flags(0x40);
+                    parts[5]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }
@@ -933,23 +935,23 @@ void TBoss4Type2::tenchu_update() {
         } else if (frame >= 2.0f) {
             if (parts[3] == 0) {
                 if ((parts[3] = create_particle_emitter(&left, 314)) != 0) {
-                    parts[3]->set_flags(0x40);
+                    parts[3]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
                 play_sound_effect(0x40039717, &position, 0, 1);
             }
             if (parts[4] == 0) {
                 if ((parts[4] = create_particle_emitter(&left, 315)) != 0) {
-                    parts[4]->set_flags(0x40);
+                    parts[4]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[5] == 0) {
                 if ((parts[5] = create_particle_emitter(&right, 314)) != 0) {
-                    parts[5]->set_flags(0x40);
+                    parts[5]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[6] == 0) {
                 if ((parts[6] = create_particle_emitter(&right, 315)) != 0) {
-                    parts[6]->set_flags(0x40);
+                    parts[6]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }
@@ -1030,13 +1032,13 @@ void TBoss4Type2::md_recover_update() {
         }
     } else if (parts[7] == 0) {
         if ((parts[7] = create_particle_emitter(&node_positions[2], 323)) != 0) {
-            parts[7]->set_flags(0x40);
+            parts[7]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (action_timer == 70) {
         effect = spawn_particle_effect(&node_positions[2], 318);
         if (effect != 0) {
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (target_player != NO_ENTITY_ID) {
             player = get_player_by_client_id(target_player);
@@ -1045,7 +1047,7 @@ void TBoss4Type2::md_recover_update() {
                 pos.y += 10.0f;
                 effect = spawn_particle_effect(&pos, 56);
                 if (effect != 0) {
-                    effect->set_flags(0x40);
+                    effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }

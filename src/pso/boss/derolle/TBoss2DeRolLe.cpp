@@ -1602,7 +1602,7 @@ void TBoss2DeRolLe::spawn_offset_particle(Vec *position, f32 height, f32 distanc
     pos.x = __fnmsubs(ninja_camera.vx, distance, pos.x);
     pos.y -= __fmsubs(ninja_camera.vy, distance, height);
     pos.z = __fnmsubs(ninja_camera.vz, distance, pos.z);
-    spawn_particle_effect_with_flags(&pos, 295, 0x40);
+    spawn_particle_effect_with_flags(&pos, 295, PARTICLE_FLAG_ANY_DISTANCE);
 }
 
 void TBoss2DeRolLe::update_projectile_spawns() {
@@ -3297,7 +3297,8 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             }
             if (frame <= 12.0f) {
                 if (state_emitter == NULL) {
-                    state_emitter = spawn_continuous_particle_effect_with_flags(&part_points[0], 290, 0x40);
+                    state_emitter =
+                        spawn_continuous_particle_effect_with_flags(&part_points[0], 290, PARTICLE_FLAG_ANY_DISTANCE);
                     if (state_emitter != NULL) {
                         state_emitter->enable();
                     }
@@ -3322,7 +3323,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                 vel->y = 0.0f;
                 state_ints[4] = RADIANS_TO_ANGLE * atan2_float(vel->x, vel->z);
                 state_floats[0] = 80.0f;
-                spawn_particle_effect_with_flags(&part_points[0], 294, 0x40);
+                spawn_particle_effect_with_flags(&part_points[0], 294, PARTICLE_FLAG_ANY_DISTANCE);
             }
             break;
         case 2: {
@@ -3333,7 +3334,8 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             frame = 13.0f;
             state_floats[0] += 30.0f;
             if (state_emitter == NULL) {
-                state_emitter = spawn_continuous_particle_effect_with_flags(&part_points[0], 375, 0x40);
+                state_emitter =
+                    spawn_continuous_particle_effect_with_flags(&part_points[0], 375, PARTICLE_FLAG_ANY_DISTANCE);
                 if (state_emitter != NULL) {
                     state_emitter->enable();
                 }
@@ -3383,7 +3385,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                 d.y *= k;
                 d.z *= k;
                 for (; dist > s; s += k) {
-                    spawn_particle_effect_with_flags(&p, 374, 0x40);
+                    spawn_particle_effect_with_flags(&p, 374, PARTICLE_FLAG_ANY_DISTANCE);
                     vec3_add_to(&p, &d);
                 }
                 col = csnVector(&c, hit, 0x16EF);

@@ -100,6 +100,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_hp_stats[5];
@@ -1389,7 +1390,7 @@ void TBoss8Dragon::apply_foot_step_attack(int side) {
     this->emit_effect(a, &params, this->attack_history);
     this->emit_effect(b, &params, this->attack_history);
     this->reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
-    spawn_particle_effect_with_flags(b, this->particle_ids[4], 0x40);
+    spawn_particle_effect_with_flags(b, this->particle_ids[4], PARTICLE_FLAG_ANY_DISTANCE);
 }
 
 void TBoss8Dragon::apply_foot_attack_pair_0() {
@@ -1435,7 +1436,7 @@ void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     VecCopy(&pos, &base);
     pos.x = __fmadds(sn, d, pos.x);
     pos.z = __fmadds(cs, d, pos.z);
-    spawn_particle_effect_with_flags(&pos, this->particle_ids[4], 0x40);
+    spawn_particle_effect_with_flags(&pos, this->particle_ids[4], PARTICLE_FLAG_ANY_DISTANCE);
     this->reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
     c = c - a;
     d = b - a;
@@ -1543,7 +1544,7 @@ void TBoss8Dragon::spawn_ground_effect() {
         floor_y = hit->contact->point.y;
         if (!(floor_y > 30.0f)) {
             pos.y = floor_y;
-            spawn_particle_effect_with_flags(&pos, this->particle_ids[1], 0x40);
+            spawn_particle_effect_with_flags(&pos, this->particle_ids[1], PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }
@@ -2408,8 +2409,8 @@ void TBoss8Dragon::update_air_fire_state(s32 event) {
             }
             if (this->breath_particles[0] == 0) {
                 if (this->frame >= 20.0f) {
-                    this->breath_particles[0] =
-                        spawn_continuous_particle_effect_with_flags(&breath_origin, this->particle_ids[8], (s32)(0x40));
+                    this->breath_particles[0] = spawn_continuous_particle_effect_with_flags(
+                        &breath_origin, this->particle_ids[8], (s32)(PARTICLE_FLAG_ANY_DISTANCE));
                 }
             } else if (this->frame <= 40.0f) {
                 this->breath_particles[0]->set_position(&breath_origin);
@@ -2736,9 +2737,9 @@ void TBoss8Dragon::update_fall_state(s32 event) {
             if (this->is_passing_frame(50.0f)) {
                 fill_value_array(this->attack_history);
                 create_boss8_piller_ctrl(&position, (this->get_entity_id()), 100.0f);
-                spawn_particle_effect_with_flags(&position, this->particle_ids[2], 0x40);
+                spawn_particle_effect_with_flags(&position, this->particle_ids[2], PARTICLE_FLAG_ANY_DISTANCE);
                 if (this->particle_ids[3] != -1) {
-                    spawn_particle_effect_with_flags(&position, this->particle_ids[3], 0x40);
+                    spawn_particle_effect_with_flags(&position, this->particle_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
                 }
                 this->play_effect_sound(0x4003AD0E);
                 TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
@@ -3526,9 +3527,9 @@ void TBoss8Dragon::update_death_state(s32 event) {
                 reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
                 emit_effect(&v, &e, 0);
                 reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
-                spawn_particle_effect_with_flags(&v, this->particle_ids[2], (s32)(0x40));
+                spawn_particle_effect_with_flags(&v, this->particle_ids[2], (s32)(PARTICLE_FLAG_ANY_DISTANCE));
                 if (this->particle_ids[3] != -1) {
-                    spawn_particle_effect_with_flags(&position, this->particle_ids[3], 0x40);
+                    spawn_particle_effect_with_flags(&position, this->particle_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (this->is_passing_frame(88.0f)) {
@@ -3540,9 +3541,9 @@ void TBoss8Dragon::update_death_state(s32 event) {
                 reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
                 emit_effect(&v, &e, 0);
                 reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
-                spawn_particle_effect_with_flags(&v, this->particle_ids[2], (s32)(0x40));
+                spawn_particle_effect_with_flags(&v, this->particle_ids[2], (s32)(PARTICLE_FLAG_ANY_DISTANCE));
                 if (this->particle_ids[3] != -1) {
-                    spawn_particle_effect_with_flags(&position, this->particle_ids[3], 0x40);
+                    spawn_particle_effect_with_flags(&position, this->particle_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (this->is_passing_frame(97.0f)) {
@@ -4410,9 +4411,11 @@ void TBoss8Dragon::update_appearance_state(s32 event) {
                     v.z = 0.5f * (this->node_positions[3].z + this->node_positions[5].z);
                     fill_value_array(this->attack_history);
                     create_boss8_piller_ctrl(&v, (this->get_entity_id()), 100.0f);
-                    spawn_particle_effect_with_flags(&this->position, this->particle_ids[2], 0x40);
+                    spawn_particle_effect_with_flags(&this->position, this->particle_ids[2],
+                                                     PARTICLE_FLAG_ANY_DISTANCE);
                     if (this->particle_ids[3] != -1) {
-                        spawn_particle_effect_with_flags(&this->position, this->particle_ids[3], 0x40);
+                        spawn_particle_effect_with_flags(&this->position, this->particle_ids[3],
+                                                         PARTICLE_FLAG_ANY_DISTANCE);
                     }
                     this->action_frames++;
                 }

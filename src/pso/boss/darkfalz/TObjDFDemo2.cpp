@@ -25,6 +25,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
+#include "ArrayCount.h"
 #include "AngleUnits.h"
 
 const char *TObjDFDemo2::name = "TObjDFDemo2";
@@ -78,7 +79,7 @@ void TObjDFDemo2::run_task() {
     if (timer == 144) {
         effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 195);
         if (effect != NULL) {
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         play_sound_effect(0x4003AD15, &camera_position, 0, 1);
         start_pad_rumble_all(0xC0, 15);
@@ -87,7 +88,7 @@ void TObjDFDemo2::run_task() {
         if (variant != 0 || timer <= 220) {
             effect = (TParticleCtrl *)spawn_particle_effect(&camera_position, 334);
             if (effect != NULL) {
-                effect->set_flags(0x40);
+                effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
         break;

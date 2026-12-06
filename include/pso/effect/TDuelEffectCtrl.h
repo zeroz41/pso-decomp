@@ -4,6 +4,12 @@
 #include "pso/system/task/TObject.h"
 #include <stddef.h>
 
+// What a TDuelEffectCtrl runs (m_state, given to the constructor).
+enum TDuelEffectCtrl_state {
+    DUEL_EFFECT_START_COUNTDOWN, // update_duel_start_countdown
+    DUEL_EFFECT_END,             // update_duel_end_effect
+};
+
 class TDuelEffectCtrl : public TObject {
 public:
     static const char *class_name;
@@ -13,7 +19,7 @@ public:
     void update_duel_start_countdown();
     virtual void run_task();
     virtual void render();
-    u8 m_state;
+    u8 m_state; // TDuelEffectCtrl_state
     u8 m_padding[3];
     s32 m_frameCount;
     TObject *m_effect;

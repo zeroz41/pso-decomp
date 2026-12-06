@@ -137,12 +137,12 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
     play_persistent_sound(0x4003C627, this, NULL, 0, 0);
     switch (timer) {
     case 185:
-        spawn_particle_effect_with_flags(&effect_positions[3], 544, 0x40);
-        spawn_particle_effect_with_flags(&effect_positions[7], 544, 0x40);
+        spawn_particle_effect_with_flags(&effect_positions[3], 544, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&effect_positions[7], 544, PARTICLE_FLAG_ANY_DISTANCE);
         break;
     case 237:
-        spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 545, 0x40);
-        spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 549, 0x40);
+        spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 545, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&boss6_type2_appear_origin, 549, PARTICLE_FLAG_ANY_DISTANCE);
         break;
     }
     for (i = 0; i < ARRAY_COUNT(boss6_type2_appear_particle_schedule); i++) {
@@ -157,7 +157,7 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
             if (emitters[i] == NULL) {
                 emitters[i] = create_particle_emitter(p, e->id);
                 if (emitters[i] != NULL) {
-                    emitters[i]->set_flags(0x40);
+                    emitters[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             } else {
                 emitters[i]->set_position(const_cast<Vec *>(p));

@@ -34,7 +34,7 @@ CollisionBody TBoss2Joint::body = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003
 
 void TBoss2DeRolLeLaserTrail::run_task() {
     if (m_particle == NULL) {
-        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, 0x40);
+        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
         if (m_particle != NULL) {
             m_particle->enable();
         }

@@ -96,7 +96,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     set_param(RT_INDEX_UNKNOWN);
     target_id = 0;
     if ((emitter = create_particle_emitter(&position, 259)) != 0) {
-        emitter->set_flags(0x40);
+        emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
     speed = 0.0f;
     velocity.z = 0.0f;

@@ -516,7 +516,7 @@ void TObjCity_Season_FireWork::run_task() {
     switch (state) {
     case 0:
         if (handle == NULL) {
-            handle = spawn_continuous_particle_effect_with_flags(&pos, 132, 0x40);
+            handle = spawn_continuous_particle_effect_with_flags(&pos, 132, PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (handle != NULL) {
             riseDistance += 4.0f;
@@ -534,8 +534,8 @@ void TObjCity_Season_FireWork::run_task() {
         break;
     case 1:
         if (timer == 10) {
-            spawn_particle_effect_with_flags(&pos, 133, 0x40);
-            spawn_particle_effect_with_flags(&pos, 134, 0x40);
+            spawn_particle_effect_with_flags(&pos, 133, PARTICLE_FLAG_ANY_DISTANCE);
+            spawn_particle_effect_with_flags(&pos, 134, PARTICLE_FLAG_ANY_DISTANCE);
         }
         timer++;
         if (timer >= 15) {
@@ -554,7 +554,7 @@ void TObjCity_Season_FireWork::run_task() {
         break;
     case 2:
         if (timer == 0 || timer == 4 || timer == 8) {
-            spawn_particle_effect_with_flags(&pos, burstEffectId, 0x40);
+            spawn_particle_effect_with_flags(&pos, burstEffectId, PARTICLE_FLAG_ANY_DISTANCE);
         }
         timer++;
         pos.y -= 0.8f;

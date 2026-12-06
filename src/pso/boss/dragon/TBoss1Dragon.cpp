@@ -1710,7 +1710,7 @@ void TBoss1Dragon::apply_foot_step_attack(int side) {
         break;
     }
     reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
-    spawn_particle_effect_with_flags(b, this->effectResource->particle_ids[3], 0x40);
+    spawn_particle_effect_with_flags(b, this->effectResource->particle_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
 }
 
 void TBoss1Dragon::apply_foot_attack_pair_0() {
@@ -1771,7 +1771,7 @@ void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     VecCopy(&pos, &base);
     pos.x = __fmadds(s0, d, pos.x);
     pos.z = __fmadds(s1, d, pos.z);
-    spawn_particle_effect_with_flags(&pos, this->effectResource->particle_ids[3], 0x40);
+    spawn_particle_effect_with_flags(&pos, this->effectResource->particle_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
     this->reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
     c = c - a;
     d = b - a;
@@ -1955,7 +1955,8 @@ void TBoss1Dragon::setup_v2_instance(const Vec *position, DragonAttackParams *pa
 }
 
 void TBoss1Dragon::update_switch_attack() {
-    spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[1], 0x40);
+    spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[1],
+                                     PARTICLE_FLAG_ANY_DISTANCE);
 }
 
 void TBoss1Dragon::update_flap_effect() {
@@ -2692,7 +2693,7 @@ void TBoss1Dragon::update_lift_state(u32 reason) {
         }
         if (this->is_passing_frame(46.0f)) {
             spawn_particle_effect_with_flags((const Vec *)&this->position.x, this->effectResource->particle_ids[1],
-                                             0x40);
+                                             PARTICLE_FLAG_ANY_DISTANCE);
         }
         switch (this->impactAge) {
         case 1:
@@ -2892,7 +2893,7 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
             if (this->breath_particles[0] == NULL) {
                 if (this->frame >= 20.0f) {
                     this->breath_particles[0] = spawn_continuous_particle_effect_with_flags(
-                        &this->breath_origin, this->effectResource->particle_ids[6], 0x40);
+                        &this->breath_origin, this->effectResource->particle_ids[6], PARTICLE_FLAG_ANY_DISTANCE);
                 }
             } else if (this->frame <= 40.0f) {
                 this->breath_particles[0]->set_position(&this->breath_origin);
@@ -3207,7 +3208,8 @@ void TBoss1Dragon::handleFallState(u32 reason) {
         case 2:
             this->impactAge = (this->impactAge + 1);
             if ((s32)this->impactAge == 4) {
-                spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2], 0x40);
+                spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2],
+                                                 PARTICLE_FLAG_ANY_DISTANCE);
                 TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->apply_landing_attack();
                 return;
@@ -4068,7 +4070,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                     break;
                 }
                 reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
-                spawn_particle_effect_with_flags(&v, this->effectResource->particle_ids[2], 0x40);
+                spawn_particle_effect_with_flags(&v, this->effectResource->particle_ids[2], PARTICLE_FLAG_ANY_DISTANCE);
             }
             if (this->is_passing_frame(88.0f)) {
                 DragonAttackParams eff2 = boss1_dragon_head_fall_attack_params;
@@ -4086,7 +4088,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                     break;
                 }
                 reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
-                spawn_particle_effect_with_flags(&v, this->effectResource->particle_ids[2], 0x40);
+                spawn_particle_effect_with_flags(&v, this->effectResource->particle_ids[2], PARTICLE_FLAG_ANY_DISTANCE);
             }
             if (this->is_passing_frame(97.0f)) {
                 this->sweep_death_body_attack();
@@ -4823,7 +4825,8 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
                     play_sound_effect(0x4003AD0E, 0, 0, 0);
                 }
                 if (this->is_passing_frame(35.0f)) {
-                    spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2], 0x40);
+                    spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2],
+                                                     PARTICLE_FLAG_ANY_DISTANCE);
                     this->action_frames++;
                 }
                 break;
@@ -4839,7 +4842,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
                     this->impactAge++;
                     if (this->impactAge % 4 == 0) {
                         spawn_particle_effect_with_flags(&this->breath_origin, this->effectResource->particle_ids[7],
-                                                         0x40);
+                                                         PARTICLE_FLAG_ANY_DISTANCE);
                     }
                 } else {
                     this->action_frames++;
@@ -4890,7 +4893,8 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
                 }
                 if (this->is_passing_frame(64.0f)) {
                     play_sound_effect(0x4003A804, 0, 0, 0);
-                    spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2], 0x40);
+                    spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2],
+                                                     PARTICLE_FLAG_ANY_DISTANCE);
                     this->action_frames++;
                 }
                 break;
@@ -4906,7 +4910,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
                     this->impactAge++;
                     if (this->impactAge % 4 == 0) {
                         spawn_particle_effect_with_flags(&this->breath_origin, this->effectResource->particle_ids[7],
-                                                         0x40);
+                                                         PARTICLE_FLAG_ANY_DISTANCE);
                     }
                 } else {
                     this->action_frames++;
@@ -4959,8 +4963,9 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
                     play_sound_effect(0x4003AD0E, 0, 0, 0);
                 }
                 if (this->is_passing_frame(63.0f)) {
-                    spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2], 0x40);
-                    spawn_particle_effect_with_flags(&this->position, 515, 0x40);
+                    spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2],
+                                                     PARTICLE_FLAG_ANY_DISTANCE);
+                    spawn_particle_effect_with_flags(&this->position, 515, PARTICLE_FLAG_ANY_DISTANCE);
                     this->action_frames++;
                 }
                 break;

@@ -285,7 +285,7 @@ void TPlayerBattleCtrl4P::update_ready_wait() {
         if (this->intro_window != NULL) {
             this->intro_window->close();
             this->intro_window = 0U;
-            new TDuelEffectCtrl(this, 0);
+            new TDuelEffectCtrl(this, DUEL_EFFECT_START_COUNTDOWN);
             frame_timer = 150;
             set_phase_state(BATTLE_4P_WAIT_FOR_START_COUNTDOWN);
         }
@@ -342,7 +342,7 @@ void TPlayerBattleCtrl4P::begin_battle_results() {
     s32 i;
     TObjPlayer *p;
     update();
-    new TDuelEffectCtrl(this, 1);
+    new TDuelEffectCtrl(this, DUEL_EFFECT_END);
     frame_timer = 30;
     TWindowCtrl::close_timer_window();
     for (i = 0; i < 4; i++) {

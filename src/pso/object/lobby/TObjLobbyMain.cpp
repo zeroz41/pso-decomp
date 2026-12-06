@@ -68,12 +68,12 @@ TObjLobbyMain::TObjLobbyMain(TObject *parent, ObjectSetData *set_data) : TObjMap
     apply_object_set_data(set_data);
     emitter0 = create_particle_emitter(&position, 546);
     if (emitter0 != NULL) {
-        emitter0->set_flags(0x40);
+        emitter0->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         emitter0->enable();
     }
     emitter1 = create_particle_emitter(&position, 546);
     if (emitter1 != NULL) {
-        emitter1->set_flags(0x40);
+        emitter1->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         emitter1->enable();
     }
     set_mode_index_from_state();

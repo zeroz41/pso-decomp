@@ -100,7 +100,8 @@ void TBoss5GryphonSnarl::run_task() {
             angle = (i << 16) / 32;
             if (children_20[i] == NULL) {
                 children_20[i] = (TObject *)spawn_continuous_particle_effect_with_flags(
-                    &position, TBoss5GryphonSnarl::effect_table[0], 0x2040);
+                    &position, TBoss5GryphonSnarl::effect_table[0],
+                    PARTICLE_FLAG_REFRACTION | PARTICLE_FLAG_ANY_DISTANCE);
             }
             if (children_20[i] != NULL) {
                 v.x = __fmadds(inner, sin_table_lookup(angle), position.x);
@@ -110,7 +111,7 @@ void TBoss5GryphonSnarl::run_task() {
             }
             if (children_a0[i] == NULL) {
                 children_a0[i] = (TObject *)spawn_continuous_particle_effect_with_flags(
-                    &position, TBoss5GryphonSnarl::effect_table[1], 0x40);
+                    &position, TBoss5GryphonSnarl::effect_table[1], PARTICLE_FLAG_ANY_DISTANCE);
                 if (children_a0[i] != NULL) {
                     attach_particle_model(static_cast<TParticleCtrl *>(children_a0[i]),
                                           get_bml_model(boss5_gryphon_bml_resource, 1), boss5_gryphon_texture_list, 0,

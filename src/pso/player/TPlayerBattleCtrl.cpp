@@ -310,7 +310,7 @@ void TPlayerBattleCtrl::update_battle_intro() {
     case BATTLE_INTRO_WAIT_FOR_PLAYERS_READY:
         timeout--;
         if (check_all_players_ready() || timeout <= 0) {
-            new TDuelEffectCtrl(this, 0);
+            new TDuelEffectCtrl(this, DUEL_EFFECT_START_COUNTDOWN);
             timer = 150;
             state_20 = BATTLE_INTRO_WAIT_FOR_START_COUNTDOWN;
         }
@@ -379,7 +379,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         init();
         lbl_805D5DA8 = 0;
         battle_scores_received = 0;
-        new TDuelEffectCtrl((TObject *)this, 1);
+        new TDuelEffectCtrl((TObject *)this, DUEL_EFFECT_END);
         timer = 120;
         TWindowCtrl::close_timer_window();
         TWindowCtrl::suppress_slot(local_client_id);

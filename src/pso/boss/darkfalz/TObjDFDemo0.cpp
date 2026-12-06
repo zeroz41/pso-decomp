@@ -25,6 +25,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
+#include "ArrayCount.h"
 #include "AngleUnits.h"
 
 const char *TObjDFDemo0::name = "TObjDFDemo0";
@@ -122,7 +123,7 @@ void TObjDFDemo0::run_task() {
             if (particle_emitters[i] == NULL) {
                 particle_emitters[i] = create_particle_emitter(&e->position, e->effect_id);
                 if (particle_emitters[i] != NULL) {
-                    particle_emitters[i]->set_flags(0x40);
+                    particle_emitters[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             switch (i) {
@@ -153,7 +154,7 @@ void TObjDFDemo0::run_task() {
             vec3_add_to(&c, &df_demo0_burst_offsets[t - 140]);
             p = spawn_particle_effect(&c, 330);
             if (p != NULL) {
-                p->set_flags(0x40);
+                p->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
     }

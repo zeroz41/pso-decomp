@@ -62,8 +62,8 @@ TBoss7LaserPtcl::TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target) : TO
     VecCopy(&position, origin);
     VecCopy(&direction, target);
     update_position();
-    particles[0] = spawn_continuous_particle_effect_with_flags(origin, 516, 0x40);
-    particles[1] = spawn_continuous_particle_effect_with_flags(origin, 517, 0x40);
+    particles[0] = spawn_continuous_particle_effect_with_flags(origin, 516, PARTICLE_FLAG_ANY_DISTANCE);
+    particles[1] = spawn_continuous_particle_effect_with_flags(origin, 517, PARTICLE_FLAG_ANY_DISTANCE);
 }
 
 TBoss7LaserPtcl::~TBoss7LaserPtcl() {

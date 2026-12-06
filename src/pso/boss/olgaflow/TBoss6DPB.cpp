@@ -108,8 +108,8 @@ void TBoss6DPB::apply_shower_damage_to_players() {
 void TBoss6DPB::spawn_shower() {
     Vec v = position;
     v.y = 5.0f;
-    spawn_particle_effect_with_flags(&v, 540, 0x40);
-    spawn_particle_effect_with_flags(&v, 541, 0x40);
+    spawn_particle_effect_with_flags(&v, 540, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&v, 541, PARTICLE_FLAG_ANY_DISTANCE);
     create_TDPBShower(tl_02, &position);
 }
 
@@ -125,7 +125,7 @@ TDPBShower::TDPBShower(TObject *parent, const Vec *pos) : TObject(parent) {
     VecCopy(&position, pos);
     position.y += 300.0f;
     if ((particle_emitter = create_particle_emitter(&position, 308)) != NULL) {
-        particle_emitter->set_flags(0x40);
+        particle_emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 

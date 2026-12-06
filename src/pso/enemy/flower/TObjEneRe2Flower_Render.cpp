@@ -217,7 +217,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
             transition_enemy_state(10);
             VecCopy(&v, &position);
             v.y += re2_flower_five;
-            spawn_particle_effect_with_flags(&v, 211, 0x40);
+            spawn_particle_effect_with_flags(&v, 211, PARTICLE_FLAG_ANY_DISTANCE);
             {
                 DragonAttackParams prm = re2_flower_tower_attack_params;
                 prm.contact.recoil = prm.attack.power = re2_flower_movement_params->values.floats[0];

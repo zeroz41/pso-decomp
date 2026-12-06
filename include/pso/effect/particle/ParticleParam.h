@@ -12,18 +12,26 @@ struct ParticleOrbitRates {
     f32 angular_speed_range;
 };
 
+// Which particles an emitter of a ParticleParam creates (generator_kind),
+// named after the create_*_particle function it calls.
+enum particle_generator_kind {
+    PARTICLE_GENERATOR_BALLISTIC,
+    PARTICLE_GENERATOR_ORBIT,
+    PARTICLE_GENERATOR_RADIAL,
+};
+
 // One 0x98-byte record in particleentry.dat or a floor particle-entry file.
 // The particles a generator kind creates read some slots differently.
 struct ParticleParam {
     u8 pad_00[0x10];
-    s32 generator_kind;
-    s32 sprite_id;    // 0x14, looked up with find_particle_texture_index
-    Vec spawn_spread; // 0x18, random spawn offset around the emitter
-    f32 size_min;     // 0x24
-    f32 size_range;   // 0x28
-    f32 scale_decay;  // 0x2C, size factor per frame
-    f32 speed_min;    // 0x30, orbit particles: angular speed in degrees
-    f32 rise_min;     // 0x34, upward speed
+    s32 generator_kind; // particle_generator_kind
+    s32 sprite_id;      // 0x14, looked up with find_particle_texture_index
+    Vec spawn_spread;   // 0x18, random spawn offset around the emitter
+    f32 size_min;       // 0x24
+    f32 size_range;     // 0x28
+    f32 scale_decay;    // 0x2C, size factor per frame
+    f32 speed_min;      // 0x30, orbit particles: angular speed in degrees
+    f32 rise_min;       // 0x34, upward speed
 
     union {
         f32 speed_range;      // 0x38

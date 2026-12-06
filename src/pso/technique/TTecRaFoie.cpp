@@ -400,8 +400,8 @@ void TFireExplosion::spawn_rafoie_explosion_bursts() {
         const TechniqueEmitter *row = &rafoie_burst_table[band].emitters[i];
         u16 mode = 0;
         TParticleCtrl *p;
-        if (row->flags & 0x1000) {
-            mode = 0x2000;
+        if (row->flags & TECHNIQUE_EMITTER_REFRACTION) {
+            mode = PARTICLE_FLAG_REFRACTION;
         }
         if (row->flags & TECHNIQUE_EMITTER_AT_BASE) {
             p = spawn_particle_effect_with_flags(&position, row->entry, mode);

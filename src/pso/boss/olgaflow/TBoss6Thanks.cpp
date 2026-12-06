@@ -276,7 +276,7 @@ void TBoss6Thanks::update_particle_emitters() {
             if (particle_emitters[i] == NULL) {
                 particle_emitters[i] = create_particle_emitter(&boss6_thanks_position, e->id);
                 if (particle_emitters[i] != NULL) {
-                    particle_emitters[i]->set_flags(0x40);
+                    particle_emitters[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         } else {

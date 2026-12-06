@@ -238,8 +238,8 @@ void TObjContainerJung::spawn_break_effects() const {
         b.floor_y = qy;
         b.model = get_bml_model(jungle_container_archive, 2);
         b.textures = jungle_container_textures;
-        spawn_particle_effect_with_flags(&position, 69, 0x40);
-        spawn_particle_effect_with_flags(&position, 70, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);
@@ -367,8 +367,8 @@ void TObjContainerJungEx::spawn_break_effects() const {
     b.floor_y = qy;
     b.model = TObjContainerJungEx::get_model(2);
     b.textures = TObjContainerJungEx::get_textures(0);
-    spawn_particle_effect_with_flags(&position, 69, 0x40);
-    spawn_particle_effect_with_flags(&position, 70, 0x40);
+    spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
     new TObjChip(tl_05, &a);
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
@@ -517,8 +517,8 @@ void TObjContainerJungEnemy::spawn_break_effects() const {
         b.floor_y = yb;
         b.model = small_fragment_model;
         b.textures = texlist;
-        spawn_particle_effect_with_flags(&position, 69, 0x40);
-        spawn_particle_effect_with_flags(&position, 70, 0x40);
+        spawn_particle_effect_with_flags(&position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&position, 70, PARTICLE_FLAG_ANY_DISTANCE);
         new TObjChip(tl_05, &a);
         new TObjChip(tl_05, &b);
         play_container_break_sound(this);

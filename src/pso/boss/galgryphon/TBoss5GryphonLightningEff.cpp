@@ -88,7 +88,7 @@ void TBoss5GryphonLightningEff::run_task() {
     TTecZondeEff::run_task();
     if ((1.0f / 32768.0f) * (f32)rand() > 0.95f) {
         s32 i = (f32)this->point_count * ((1.0f / 32768.0f) * (f32)rand());
-        spawn_particle_effect_with_flags(&this->points[i], 533, 0x40);
+        spawn_particle_effect_with_flags(&this->points[i], 533, PARTICLE_FLAG_ANY_DISTANCE);
     }
     this->frame++;
 }

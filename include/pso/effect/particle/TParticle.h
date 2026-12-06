@@ -20,7 +20,7 @@ public:
     void apply_particle_model_fade_color(s32);
     void draw_particle_refraction_quad();
     s32 is_particle_sprite_additive(s32 render_flags);
-    // Sets flags 0x2000 and requests indirect effect 0x1F (the refraction quad).
+    // Sets PARTICLE_FLAG_REFRACTION and requests indirect effect 0x1F (the refraction quad).
     void mark_active();
     // Sets the model rotation angles.
     void set_rotation(Angle3 *rotation);
@@ -46,7 +46,7 @@ public:
     f32 speed;            // 0x68
     // 0x6C: the particle's entry in the draw list of its sprite (append_node_to_tail); pos is where it is,
     // offset the distance to the followed entity, scale_x/scale_y the quad size, uv_index the sprite frame,
-    // type 1 when pos is already in screen space, angle the roll of the quad.
+    // type QUAD_SPRITE_SCREEN_SPACE when pos is already in screen space, angle the roll of the quad.
     QuadSpriteNode sprite;
     s32 rot_x;             // 0x98, model rotation angles
     s32 rot_y;             // 0x9C
