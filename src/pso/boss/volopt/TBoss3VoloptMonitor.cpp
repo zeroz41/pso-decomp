@@ -54,36 +54,14 @@ static EnemyMoveParams volopt_monitor_movement = {
     { 0x1E0000, 0, 1, 0 },
 };
 
+// clang-format off
 static CollisionBody volopt_monitor_collision[4] = {
-    { { 0.0f, 43.0f, 0.0f },
-      20.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 15.0f, 0.0f },
-      10.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 15.0f, 0.0f },
-      15.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 15.0f, 0.0f },
-      10.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 43.0f, 0.0f }, 20.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 15.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 static Vec volopt_monitor_offsets[4] = {
     { 0.0f, 0.0f, -110.0f },
@@ -243,12 +221,12 @@ void TBoss3VoloptMonitor::run_task() {
         run_hit_reaction();
     }
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != ENEMY_CUSTOM_STATE_LEAVE) {
+            state = ENEMY_CUSTOM_STATE_LEAVE;
             dispatch_state();
         }
         mode = next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     dispatch_state();
     update_prev_position();
@@ -348,9 +326,9 @@ void TBoss3VoloptMonitor::render() {
 
 void TBoss3VoloptMonitor::update_hit() {
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags |= 1;
         anim_timer = 3;
         anim_frame = 0;
@@ -359,9 +337,9 @@ void TBoss3VoloptMonitor::update_hit() {
         damage_player_if_aligned();
         referenceHp = hp;
         timer = 3;
-        state = 1;
+        state = ENEMY_CUSTOM_STATE_RUN;
         break;
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         if (--timer <= 0) {
             clear_actor_flags(0x200200);
             this->update_if_active(VOLOPT_MONITOR_MODE_WAIT);
@@ -377,7 +355,7 @@ void TBoss3VoloptMonitor::update_destroyed() {
     s32 j;
     TBoss3VoloptMonitor *other;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         play_sound_effect(0x4003A804, &position, 0, 0);
         damage_player_if_aligned();
         spawn_effects();
@@ -404,11 +382,11 @@ void TBoss3VoloptMonitor::update_destroyed() {
                 }
             }
         }
-        state = 1;
+        state = ENEMY_CUSTOM_STATE_RUN;
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         return;
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         break;
     case 2:
         break;
@@ -417,29 +395,29 @@ void TBoss3VoloptMonitor::update_destroyed() {
 
 void TBoss3VoloptMonitor::update_idle() {
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
-        actorFlags &= ~0x40000;
-        state = 1;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
+        state = ENEMY_CUSTOM_STATE_RUN;
         break;
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         break;
     }
 }
 
 void TBoss3VoloptMonitor::update_wait() {
     switch (state) {
-    case 0:
-        actorFlags |= 0x02040000;
-        state = 1;
-    case 1:
+    case ENEMY_CUSTOM_STATE_ENTER:
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN;
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         if (--timer <= 0) {
             run_move_action();
         }
         break;
-    case -1:
-        actorFlags &= ~0x02040000;
+    case ENEMY_CUSTOM_STATE_LEAVE:
+        actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN);
         break;
     }
 }

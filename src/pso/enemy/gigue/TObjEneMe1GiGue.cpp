@@ -286,19 +286,19 @@ void TObjEneMe1GiGue::run_task() {
     release_destroyed_target();
     update_proximity_state();
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != ENEMY_CUSTOM_STATE_LEAVE) {
+            state = ENEMY_CUSTOM_STATE_LEAVE;
             dispatch_state();
         }
         mode = next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     dispatch_state();
-    if ((s32)state == -1) {
-        state = -1;
+    if ((s32)state == ENEMY_CUSTOM_STATE_LEAVE) {
+        state = ENEMY_CUSTOM_STATE_LEAVE;
         dispatch_state();
         mode = next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     VecCopy(&body_center, &position);
     body_center.y += 15.0f + flightHeight;
@@ -453,9 +453,9 @@ void TObjEneMe1GiGue::update_idle_state() {
         return;
     }
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         requested_action = 1;
         state = 1;
         state_timer = 150;
@@ -481,7 +481,7 @@ void TObjEneMe1GiGue::update_idle_state() {
         update_enemy_collision_flags();
         state_timer -= 1;
         if (state_timer <= 0) {
-            state = 0;
+            state = ENEMY_CUSTOM_STATE_ENTER;
         }
         break;
     }
@@ -512,7 +512,7 @@ void TObjEneMe1GiGue::run_death_reaction() {
 void TObjEneMe1GiGue::update_circling_state() {
     actorFlags &= ~0x01000000;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags &= ~0x00040000;
         clear_flags_30();
         requested_action = 1;
@@ -552,7 +552,7 @@ void TObjEneMe1GiGue::update_circling_state() {
             state = 2;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     case 2:
         enemy_wander_home(moveSpeed, 100.0f, 50.0f, movementParameters->turn_speed);
@@ -578,7 +578,7 @@ void TObjEneMe1GiGue::update_missile_state() {
     TParticleCtrl *particle;
 
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         clear_flags_30();
         state_timer = attackDuration;
         if (state_timer <= 40) {
@@ -646,7 +646,7 @@ void TObjEneMe1GiGue::update_missile_state() {
             update_if_active(0);
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
 }
@@ -656,9 +656,9 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
     s32 count;
 
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         clear_flags_30();
         count = 0;
         if (!(actorFlags & 0x01000000)) {
@@ -711,7 +711,7 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
                 requested_action = 1;
                 state = 4;
             } else {
-                state = 0;
+                state = ENEMY_CUSTOM_STATE_ENTER;
                 frame = 0.0f;
             }
         }
@@ -736,9 +736,9 @@ void TObjEneMe1GiGue::update_multi_shot_state() {
 void TObjEneMe1GiGue::update_technique_state() {
     s32 count;
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         clear_flags_30();
         count = 0;
         if (!(actorFlags & 0x01000000)) {
@@ -787,7 +787,7 @@ void TObjEneMe1GiGue::update_technique_state() {
 
 void TObjEneMe1GiGue::action() {
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         clear_flags_30();
         behavior_flags &= ~0x40000;
         requested_action = 1;
@@ -810,15 +810,15 @@ void TObjEneMe1GiGue::action() {
         if (state_timer <= 0) {
             update_if_active(0);
         }
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         return;
     }
 }
 
 void TObjEneMe1GiGue::update_rush_attack() {
     switch (this->state) {
-    case 0:
-        this->actorFlags |= 0x800000;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        this->actorFlags |= ACTOR_FLAG_ON_GROUND;
         this->actorFlags &= ~0x1000000;
         this->requested_action = this->state = 1;
         this->flightHeight = 0.0f;
@@ -951,7 +951,7 @@ void TObjEneMe1GiGue::update_hit_reaction() {
     TObjBase *entity;
     s32 retaliate;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         action = 4;
         actorFlags &= ~0x200000;
         if (actorFlags & 0x01000000) {
@@ -959,8 +959,8 @@ void TObjEneMe1GiGue::update_hit_reaction() {
         }
         requested_action = action;
         spawn_particle_effect(&body_center, 242);
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         if (!(actorFlags & 0x01000000)) {
             Vec v = body_center;
@@ -977,10 +977,10 @@ void TObjEneMe1GiGue::update_hit_reaction() {
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
         if (action_flags != 8) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         retaliate = 0;
         actorFlags &= ~ACTOR_FLAG_HIT;
         behavior_flags &= ~1;
@@ -1105,15 +1105,15 @@ void TObjEneMe1GiGue::update_landing_state() {
     f32 height;
     s32 whole_frame;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         VecCopy(&moveDestination, &home_position);
         calc_velocity_toward_destination(this, position, moveDestination, moveSpeed);
         behavior_flags &= ~0x40000;
         clear_flags_30();
         flightHeight = entryHeight;
         requested_action = 7;
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         bodies[1].flags |= COLLISION_BODY_ENABLED;
         flightHeight += -2.3f;
@@ -1124,7 +1124,7 @@ void TObjEneMe1GiGue::update_landing_state() {
             actorFlags &= ~0x1000000;
             velocity.y = 0.0f;
             if (requested_action != 8) {
-                state = -1;
+                state = ENEMY_CUSTOM_STATE_LEAVE;
                 play_sound_effect(remap_sound_id(0x3A345), &position, 0, 0);
             }
         } else if (requested_action == 7) {
@@ -1151,23 +1151,23 @@ void TObjEneMe1GiGue::init() {
     u32 flags;
 
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags |= 4;
         flags = actorFlags | ACTOR_FLAG_INVULNERABLE;
         actorFlags = flags;
         requested_action = 0;
         play_area_sound_effect(&body_center);
         appearFade.start_fade_in();
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         if (appearFade.advance_toward_max() == 1) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
             play_sound_effect(remap_sound_id(0x3A345), &position, 0, 0);
         }
         update_collisions();
         return;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         flags = behavior_flags;
         behavior_flags = flags & ~5;
         actorFlags &= ~0x04000000;

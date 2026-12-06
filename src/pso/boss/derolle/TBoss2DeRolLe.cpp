@@ -913,7 +913,7 @@ void TBoss2DeRolLe::run_task() {
                 if (is_ready()) {
                     start_death_sequence();
                 } else {
-                    dispatch_action(mode, 2);
+                    dispatch_action(mode, ENEMY_STATE_DEBUG_DECIDE);
                 }
             } else {
                 update_or_dispatch();
@@ -1820,7 +1820,7 @@ void TBoss2DeRolLe::handle_opening_state(u32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         set_state_and_send(DE_ROL_LE_MODE_INTRO_CAMERA);
         return;
     case ENEMY_STATE_UPDATE:
@@ -2009,7 +2009,7 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
         state_ints[1] = 0;
         state_step = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         switch (position_index) {
         case 0:
             b = debug_pad->pressed_buttons;
@@ -2613,7 +2613,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         state_emitter = 0;
         state_ints[2] = 0;
         break;
-    case 2: {
+    case ENEMY_STATE_DEBUG_DECIDE: {
         u32 buttons = debug_pad->pressed_buttons;
         if (buttons & BUTTON_X) {
             if (position_index == 0) {
@@ -3116,7 +3116,7 @@ void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
             photon_pad_level = 0;
         }
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if (test_motion_held()) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
             return;
@@ -3167,7 +3167,7 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         position_index = 1;
         set_position_index(position_index);
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if (test_motion_held()) {
             set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
@@ -3523,7 +3523,7 @@ void TBoss2DeRolLe::handle_deep_sink_state(u32 reason) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3570,7 +3570,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         cam.play(ANGLE_DEGREES(60));
         set_scripted_camera_origin(&position, &position, &rotation);
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if (debug_pad->pressed_buttons & BUTTON_X) {
             actorFlags &= ~ACTOR_FLAG_DEAD;
             clear_all_intangible();
@@ -3657,7 +3657,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         set_story_flag_or_send_quest_flag(STORY_FLAG_DE_ROL_LE_DEFEATED);
         VecCopy(&position, &save);
         update_prev_position();
-        actorFlags = 0x12008;
+        actorFlags = ENEMY_STATE_BOSS_DEFEATED;
         sync_enemy_state(0);
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
@@ -3688,7 +3688,7 @@ void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;

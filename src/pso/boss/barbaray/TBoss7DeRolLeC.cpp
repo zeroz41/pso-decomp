@@ -1082,7 +1082,7 @@ void TBoss7DeRolLeC::run_task() {
                 if (is_ready()) {
                     this->start_death_sequence();
                 } else {
-                    dispatch_action(this->mode, 2);
+                    dispatch_action(this->mode, ENEMY_STATE_DEBUG_DECIDE);
                 }
             } else {
                 this->update_or_dispatch();
@@ -1994,7 +1994,7 @@ void TBoss7DeRolLeC::handle_opening_state(u32 event) {
     case ENEMY_STATE_ENTER:
         set_requested_action(1);
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         set_state_and_send(BARBA_RAY_MODE_INTRO_CAMERA);
         return;
     case ENEMY_STATE_UPDATE:
@@ -2110,7 +2110,7 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
         state_ints[1] = 0;
         state_step = 0;
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         switch (position_slot) {
         case 0:
             b = debug_pad->pressed_buttons;
@@ -2810,7 +2810,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         state_emitter = NULL;
         state_ints[2] = 0;
         break;
-    case 2: {
+    case ENEMY_STATE_DEBUG_DECIDE: {
         u32 f = debug_pad->pressed_buttons;
         if (f & BUTTON_X) {
             if (position_slot == 0) {
@@ -3215,7 +3215,7 @@ void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index
             photon_pad_level = 0;
         }
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if (test_motion_held()) {
             set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
             return;
@@ -3509,7 +3509,7 @@ void TBoss7DeRolLeC::handle_deep_sink_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3557,7 +3557,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
             cam.play(ANGLE_DEGREES(40));
         }
         break;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         if (debug_pad->pressed_buttons & BUTTON_X) {
             actorFlags &= ~ACTOR_FLAG_DEAD;
             clear_all_intangible();
@@ -3605,7 +3605,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         set_story_flag_or_send_quest_flag(STORY_FLAG_BARBA_RAY_DEFEATED);
         VecCopy(&position, &saved);
         update_prev_position();
-        actorFlags = 0x12008;
+        actorFlags = ENEMY_STATE_BOSS_DEFEATED;
         sync_enemy_state(0);
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
@@ -3628,7 +3628,7 @@ void TBoss7DeRolLeC::handle_despawn_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3671,7 +3671,7 @@ void TBoss7DeRolLeC::handle_crawfish_spawn_state(u32 event, s32 variant) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3705,7 +3705,7 @@ void TBoss7DeRolLeC::handle_crawfish_drain_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3733,7 +3733,7 @@ void TBoss7DeRolLeC::handle_wait_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3867,7 +3867,7 @@ void TBoss7DeRolLeC::handle_retract_tentacles_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -3895,7 +3895,7 @@ void TBoss7DeRolLeC::handle_extend_tentacles_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;

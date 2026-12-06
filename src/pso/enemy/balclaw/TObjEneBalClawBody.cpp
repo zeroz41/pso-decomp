@@ -182,12 +182,12 @@ void TObjEneBalClawBody::run_task() {
         update_attack_distance_state();
     }
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != ENEMY_CUSTOM_STATE_LEAVE) {
+            state = ENEMY_CUSTOM_STATE_LEAVE;
             update_state();
         }
         mode = next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     update_state();
     update_wobble();
@@ -349,20 +349,20 @@ void TObjEneBalClawBody::run_demo_task() {}
 void TObjEneBalClawBody::update_chase() {
     s16 v;
     switch (this->state) {
-    case 0:
-        this->actorFlags &= 0xFBFFFEFF;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        this->actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
         this->clear_flags_30();
         v = 6;
         if (this->behavior_flags & 0x01000000) {
             v = 1;
         }
         this->requested_action = v;
-        this->state = 1;
+        this->state = ENEMY_CUSTOM_STATE_RUN;
         if (this->target != NULL) {
             VecCopy(&this->move_destination, &((TObjChara *)this->target)->body_center);
         }
         break;
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         if (this->target == NULL) {
             this->reset_enemy_state();
             break;
@@ -378,7 +378,7 @@ void TObjEneBalClawBody::update_chase() {
         apply_actor_gravity(this, NULL, 0.0f);
         this->update_collisions();
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
 }
@@ -387,13 +387,13 @@ void TObjEneBalClawBody::update_damage() {
     s32 next_mode;
     s32 percent;
     switch (this->state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         this->actorFlags &= ~0x200000;
         this->requested_action = this->is_form_1() ? 3 : 8;
-        this->state = 1;
-    case 1: {
+        this->state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN: {
         this->advance_animation();
         this->velocity.y = 0.0f;
         Vec v = this->body_center;
@@ -437,7 +437,7 @@ void TObjEneBalClawBody::run_death_sequence() {
     s32 i;
     TObjEnemy *claw;
     switch (this->state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         refresh_lobby_state();
         this->behavior_flags &= ~0x20000;
         if (this->is_form_1()) {
@@ -491,7 +491,7 @@ void TObjEneBalClawBody::run_death_sequence() {
 
 void TObjEneBalClawBody::update_attack() {
     switch (this->state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         if (this->is_form_1()) {
             this->reset_enemy_state();
             return;
@@ -593,7 +593,7 @@ void TObjEneBalClawBody::update_attack() {
             this->set_actor_flags(ACTOR_FLAG_DEAD);
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         if (this->effects[2] != NULL) {
             this->effects[2]->queue_destruction();
             this->effects[2] = NULL;
@@ -613,7 +613,7 @@ void TObjEneBalClawBody::update_attack() {
 
 void TObjEneBalClawBody::update_combined_attack() {
     switch (this->state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         if (!this->is_form_1()) {
             this->reset_enemy_state();
             return;
@@ -685,7 +685,7 @@ void TObjEneBalClawBody::update_combined_attack() {
             }
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
     this->advance_animation();
@@ -714,25 +714,25 @@ void TObjEneBalClawBody::update_appear() {
     s32 cleared;
     s32 flags;
     switch (this->state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         this->behavior_flags |= 4;
         this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
         this->requested_action = (this->behavior_flags & 0x01000000) ? 0 : 5;
         play_area_se_with_particle(&this->position);
         this->fade.start_fade_in();
-        this->state = 1;
-    case 1:
+        this->state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         if ((&this->fade)->advance_toward_max() == 1) {
             flags = this->behavior_flags;
             cleared = flags & ~5;
             this->behavior_flags = cleared;
-            this->state = -1;
+            this->state = ENEMY_CUSTOM_STATE_LEAVE;
             this->reset_enemy_state();
         }
         return;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         this->behavior_flags &= ~5;
         this->actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         break;
@@ -741,16 +741,16 @@ void TObjEneBalClawBody::update_appear() {
 
 void TObjEneBalClawBody::update_wait() {
     switch (state) {
-    case 0:
-        actorFlags |= 0x40000;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE;
         requested_action = (behavior_flags & 0x01000000) ? 0 : 5;
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         return;
-    case -1:
-        actorFlags &= ~0x40000;
+    case ENEMY_CUSTOM_STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         return;
     }
 }
@@ -900,7 +900,7 @@ void TObjEneBalClawBody::update_combine() {
     TObjEneBalClawClaw *claw;
     f32 lim;
     switch (this->state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         if (this->is_form_1()) {
             this->reset_enemy_state();
             return;
@@ -986,7 +986,7 @@ void TObjEneBalClawBody::update_combine() {
             this->reset_enemy_state();
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         if (this->behavior_flags & 0x04000000) {
             this->set_form(1);
             this->advance_animation();
@@ -1014,9 +1014,9 @@ void TObjEneBalClawBody::update_combine() {
 
 void TObjEneBalClawBody::update_split() {
     switch (this->state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         if (!this->is_form_1()) {
             this->reset_enemy_state();
             return;
@@ -1024,9 +1024,9 @@ void TObjEneBalClawBody::update_split() {
         this->form_timer = 0;
         this->set_form(0);
         this->timer = 30;
-        this->state = 1;
+        this->state = ENEMY_CUSTOM_STATE_RUN;
         return;
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         this->timer--;
@@ -1075,18 +1075,18 @@ s32 TObjEneBalClawBody::summon_claws() {
 
 void TObjEneBalClawBody::update_retreat() {
     switch (this->state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0: {
-        this->actorFlags &= ~0x100;
+    case ENEMY_CUSTOM_STATE_ENTER: {
+        this->actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
         this->requested_action = this->is_form_1() ? 1 : 6;
         Vec d = this->body_center;
         subtract_vector(&d, &((TObjChara *)this->target)->body_center);
         this->pick_open_direction((f32 *)&d, 60.0f, 30.0f);
-        this->state = 1;
+        this->state = ENEMY_CUSTOM_STATE_RUN;
         break;
     }
-    case 1: {
+    case ENEMY_CUSTOM_STATE_RUN: {
         if (this->target == NULL) {
             reset_enemy_state();
             break;
@@ -1117,17 +1117,17 @@ void TObjEneBalClawBody::update_retreat() {
 void TObjEneBalClawBody::update_return_home() {
     s16 mode;
     switch (this->state) {
-    case 0:
-        this->actorFlags &= 0xFFFBFEFF;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        this->actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_UNTARGETABLE);
         mode = 6;
         if (this->behavior_flags & 0x01000000) {
             mode = 1;
         }
         this->requested_action = mode;
-        this->state = 1;
+        this->state = ENEMY_CUSTOM_STATE_RUN;
         VecCopy(&this->move_destination, (const Vec *)&this->home_position);
         break;
-    case 1: {
+    case ENEMY_CUSTOM_STATE_RUN: {
         this->velocity.y = 0.0f;
         VecCopy(&this->move_origin, &this->body_center);
         calc_velocity_toward_destination(this, this->move_origin, this->move_destination,
@@ -1146,7 +1146,7 @@ void TObjEneBalClawBody::update_return_home() {
         apply_actor_gravity(this, NULL, 0.0f);
         break;
     }
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
 }

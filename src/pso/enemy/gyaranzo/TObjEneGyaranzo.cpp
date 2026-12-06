@@ -279,12 +279,12 @@ void TObjEneGyaranzo::run_task() {
         fragment_cooldown = cooldown - 1;
     }
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != ENEMY_CUSTOM_STATE_LEAVE) {
+            state = ENEMY_CUSTOM_STATE_LEAVE;
             dispatch_state_update();
         }
         mode = next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     dispatch_state_update();
     update_prev_position();
@@ -449,9 +449,10 @@ void TObjEneGyaranzo::update_chase_target() {
     Vec node;
     target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
     switch ((s32)state) {
-    case 0:
-        bodies->flags &= ~0x380000;
-        actorFlags &= ~0x100;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        bodies->flags &=
+            ~(COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT);
+        actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
         clear_flags_30();
         chase_distance = 0.0f;
         mine_drop_distance = 0.0f;
@@ -466,9 +467,9 @@ void TObjEneGyaranzo::update_chase_target() {
         if (target != NULL) {
             VecCopy(&move_destination, &target->body_center);
         }
-        state = 1;
+        state = ENEMY_CUSTOM_STATE_RUN;
         break;
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         if (target != NULL) {
             VecCopy(&chase_destination, &target->body_center);
             VecCopy(&move_destination, &target->body_center);
@@ -496,13 +497,14 @@ void TObjEneGyaranzo::update_chase_target() {
             spawn_particle_effect(&node, 243);
         }
         update_collisions();
-        if (bodies->flags & 0x380000) {
-            state = -1;
+        if (bodies->flags &
+            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         } else if (chase_distance >= chase_distance_limit) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         update_if_active(resume_action);
         break;
     }
@@ -540,11 +542,11 @@ void TObjEneGyaranzo::run_hit_reaction() {
 
 void TObjEneGyaranzo::update_damaged() {
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         actorFlags &= ~0x200000;
         requested_action = 3;
-        state = 1;
-    case 1: {
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN: {
         advance_animation();
         Vec next = body_center;
         next.x += velocity.x;
@@ -559,11 +561,11 @@ void TObjEneGyaranzo::update_damaged() {
         apply_actor_gravity(this, NULL, 0.0f);
         update_collisions();
         if (action_flags != 8) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
     }
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         actorFlags &= ~ACTOR_FLAG_HIT;
         behavior_flags &= ~1;
         next_action = 1;
@@ -578,14 +580,14 @@ void TObjEneGyaranzo::run_death_reaction() {
 
 void TObjEneGyaranzo::update_death_breakup() {
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         requested_action = 4;
         refresh_lobby_state();
         timer = 90;
         create_dead_spot(&body_center, 90, 20.0f);
         create_dead_spot(&body_center, 90, 20.0f);
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         timer--;
         if (timer < 0) {
@@ -597,7 +599,7 @@ void TObjEneGyaranzo::update_death_breakup() {
             queue_destruction();
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         return;
     }
 }
@@ -623,7 +625,7 @@ void TObjEneGyaranzo::update_aim_and_fire() {
     s32 turn;
     s32 aimed;
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags |= 0x40000;
         requested_action = 0;
         state = 1;
@@ -661,7 +663,7 @@ void TObjEneGyaranzo::update_aim_and_fire() {
             update_if_active(0);
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         behavior_flags &= ~0x40000;
         break;
     }
@@ -944,20 +946,20 @@ void TObjEneGyaranzo::select_targets() {
 
 void TObjEneGyaranzo::update_fade_in() {
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags |= 4;
         actorFlags |= ACTOR_FLAG_INVULNERABLE;
         requested_action = 0;
         play_appear_effects(&body_center);
         appear_fade.start_fade_in();
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         if (appear_fade.advance_toward_max() == 1) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         return;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         behavior_flags &= ~5;
         actorFlags &= ~0x04000000;
         update_if_active(0);
@@ -975,15 +977,16 @@ void TObjEneGyaranzo::init_params_from_table() {
 // Mode 8: walk back to home_position, then resume through update_if_active.
 void TObjEneGyaranzo::update_walk_to_target() {
     switch ((s32)state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
-        bodies->flags &= ~0x380000;
-        actorFlags &= ~0x100;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        bodies->flags &=
+            ~(COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT);
+        actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
         requested_action = 1;
         VecCopy(&move_destination, &home_position);
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         VecCopy(&move_origin, &body_center);

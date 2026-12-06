@@ -374,14 +374,14 @@ void TBoss3VoloptP02::run_task() {
         } else {
             if (mode != next_action) {
                 previous = state;
-                if (previous != -1) {
+                if (previous != ENEMY_CUSTOM_STATE_LEAVE) {
                     saved_state = previous;
-                    state = -1;
+                    state = ENEMY_CUSTOM_STATE_LEAVE;
                     run_state();
                 }
                 previous_action = mode;
                 mode = next_action;
-                state = 0;
+                state = ENEMY_CUSTOM_STATE_ENTER;
             }
             run_state();
             update_prev_position();
@@ -497,10 +497,10 @@ void TBoss3VoloptP02::set_action_wait(u16 target_id) {
 
 void TBoss3VoloptP02::dispatch_state() {
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         run_idle_action();
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
 }
@@ -509,11 +509,11 @@ void TBoss3VoloptP02::update_state() {
     s32 remaining;
     s32 next;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         hit_timer = 6;
         distribute_part_damage();
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         position.y = 0.75f * sin_table_lookup(hit_timer * 0x3000);
         remaining = hit_timer - 1;
         hit_timer = remaining;
@@ -526,7 +526,7 @@ void TBoss3VoloptP02::update_state() {
             state = saved_state;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         position.y = 0.0f;
         break;
     }
@@ -534,15 +534,15 @@ void TBoss3VoloptP02::update_state() {
 
 void TBoss3VoloptP02::update_idle() {
     switch (state) {
-    case 0:
-        actorFlags &= ~0x40000;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         this->requested_action = 0;
         reset_visual_state();
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
 }
@@ -559,7 +559,7 @@ void TBoss3VoloptP02::update_attack() {
     }
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         this->requested_action = 0;
         cycle_count = 0;
     case 1:
@@ -690,7 +690,7 @@ void TBoss3VoloptP02::update_attack() {
             }
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         destroy_children();
         if (emitter != NULL) {
             emitter->queue_destruction();
@@ -712,7 +712,7 @@ void TBoss3VoloptP02::update_front_attack() {
     duration = max_s32(TBoss3VoloptP02::get_int_param(4) + 120, 10);
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         this->requested_action = 0;
         behavior_flags &= ~0x300000;
         for (i = 0; i < ARRAY_COUNT(chain_nodes_a); i++) {
@@ -854,7 +854,7 @@ void TBoss3VoloptP02::update_front_attack() {
             run_idle_action();
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         if (emitter != NULL) {
             emitter->queue_destruction();
             emitter = NULL;
@@ -882,7 +882,7 @@ void TBoss3VoloptP02::update_back_attack() {
     }
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         timer = 60;
         volley_count = 0;
         state = 1;
@@ -955,7 +955,7 @@ void TBoss3VoloptP02::update_back_attack() {
             run_idle_action();
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
 }
@@ -967,7 +967,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
         next_action = VOLOPT_P02_MODE_IDLE;
     }
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         this->requested_action = 5;
         state = 1;
         push_players_out_of_radius();
@@ -1043,7 +1043,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
             run_idle_action();
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         if (heal_emitter != NULL) {
             heal_emitter->queue_destruction();
             heal_emitter = NULL;
@@ -1056,8 +1056,8 @@ void TBoss3VoloptP02::update_fade_state() {
     f32 frame;
     s8 alpha;
     switch (state) {
-    case 0:
-        actorFlags |= 0x40000;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE;
         this->requested_action = 8;
         state = 2;
     case 2:
@@ -1079,8 +1079,8 @@ void TBoss3VoloptP02::update_fade_state() {
         }
     case 1:
         break;
-    case -1:
-        actorFlags &= ~0x40000;
+    case ENEMY_CUSTOM_STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         break;
     }
 }
@@ -1088,7 +1088,7 @@ void TBoss3VoloptP02::update_fade_state() {
 void TBoss3VoloptP02::update_death_sequence() {
     CameraPlayback cam;
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         destroy_children();
         this->requested_action = 0;
         advance_animation();
@@ -1151,7 +1151,7 @@ void TBoss3VoloptP02::update_death_sequence() {
             queue_destruction();
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         return;
     }
     play_persistent_sound(0x4003AD21, this, NULL, 0, 0);
@@ -1582,7 +1582,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         next_action = VOLOPT_P02_MODE_IDLE;
     }
     switch ((s32)state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         advance_animation();
         this->requested_action = 2;
         cycle_count = 0;
@@ -1710,7 +1710,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         }
         spawn_sub_objects();
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         destroy_sub_objects();
         if (emitter != NULL) {
             emitter->queue_destruction();

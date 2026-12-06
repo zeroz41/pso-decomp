@@ -43,15 +43,11 @@ static TObjMotionAction volopt_hiraisin_motions[5] = {
     { MOTION_MODE_ONCE, 4, 7, 0.5f, 0x10 },
 };
 static EnemyMoveParams volopt_hiraisin_movement = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
+// clang-format off
 static CollisionBody volopt_hiraisin_body_parts[1] = {
-    { { 0.0f, -5.0f, 0.0f },
-      6.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, -5.0f, 0.0f }, 6.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 static player_stats *volopt_hiraisin_stats;
 static AttackParams *volopt_hiraisin_stats_b;
@@ -151,12 +147,12 @@ void TBoss3VoloptHiraisin::run_task() {
             }
         }
         if (mode != next_action) {
-            if ((s32)state != -1) {
-                state = -1;
+            if ((s32)state != ENEMY_CUSTOM_STATE_LEAVE) {
+                state = ENEMY_CUSTOM_STATE_LEAVE;
                 dispatch_state();
             }
             mode = next_action;
-            state = 0;
+            state = ENEMY_CUSTOM_STATE_ENTER;
         }
         dispatch_state();
         VecCopy(&body_center, &position);
@@ -232,13 +228,13 @@ void TBoss3VoloptHiraisin::render() {
 
 void TBoss3VoloptHiraisin::update_hit() {
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         actorFlags &= ~0x200000;
         this->requested_action = 3;
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         if (this->action_flags != 8) {
             referenceHp = hp;
@@ -253,7 +249,7 @@ void TBoss3VoloptHiraisin::update_hit() {
 
 void TBoss3VoloptHiraisin::update_drop() {
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         this->requested_action = 4;
         velocity.y = -2.27f;
         state = 1;
@@ -276,7 +272,7 @@ void TBoss3VoloptHiraisin::update_drop() {
             state = 3;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         return;
     case 3:
         break;
@@ -286,13 +282,13 @@ void TBoss3VoloptHiraisin::update_drop() {
 
 void TBoss3VoloptHiraisin::update_hover() {
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         this->requested_action = 0;
-        state = 1;
+        state = ENEMY_CUSTOM_STATE_RUN;
         break;
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
     refresh_collision_body_centers();
@@ -317,9 +313,9 @@ void TBoss3VoloptHiraisin::start_attack() {
 
 void TBoss3VoloptHiraisin::update_descend() {
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags |= 1;
         this->requested_action = 0;
         advance_animation();
@@ -328,8 +324,8 @@ void TBoss3VoloptHiraisin::update_descend() {
         bodies->flags |= COLLISION_BODY_HIGH;
         bodies->flags &= ~COLLISION_BODY_LOW;
         play_sound_effect(0x4003A306, &position, 0, 0);
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         position.y -= 0.5f;
         if (position.y <= 50.0f) {
             position.y = 50.0f;

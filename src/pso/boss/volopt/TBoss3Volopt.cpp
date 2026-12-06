@@ -426,12 +426,12 @@ void TBoss3Volopt::run_task() {
         }
     } else {
         if (next_action != mode) {
-            if ((s32)state != -1) {
-                state = -1;
+            if ((s32)state != ENEMY_CUSTOM_STATE_LEAVE) {
+                state = ENEMY_CUSTOM_STATE_LEAVE;
                 dispatch_mode();
             }
             mode = next_action;
-            state = 0;
+            state = ENEMY_CUSTOM_STATE_ENTER;
         }
         dispatch_mode();
     }
@@ -913,7 +913,7 @@ void TBoss3Volopt::update_intro_cutscene() {
     CameraPlayback first;
     CameraPlayback second;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         start_phase1();
         TObjPlayer::freeze_all_players();
         TWindowCtrl::suppress_all_slots();
@@ -963,7 +963,7 @@ void TBoss3Volopt::update_intro_cutscene() {
             next_action = VOLOPT_MODE_PHASE1;
         }
         break;
-    case -1: {
+    case ENEMY_CUSTOM_STATE_LEAVE: {
         TBoss3VoloptHiraisin *hiraisin = (TBoss3VoloptHiraisin *)find_entity_by_id(volopt_hiraisin_id);
         if (hiraisin != NULL) {
             hiraisin->include_in_lock_on();
@@ -1035,7 +1035,7 @@ void TBoss3Volopt::update_phase1() {
             next_action = VOLOPT_MODE_PHASE2_INTRO;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         new TBoss3VoloptFadeIn(this, NULL);
         break;
     }
@@ -1044,7 +1044,7 @@ void TBoss3Volopt::update_phase1() {
 void TBoss3Volopt::update_phase2_intro() {
     CameraPlayback playback;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         start_phase2();
         activate_camera_mode(CAMERA_MODE_FIXED);
         set_active_camera_pose(&boss3_volopt_intro_camera_poses[0], &boss3_volopt_intro_camera_poses[1]);
@@ -1089,7 +1089,7 @@ void TBoss3Volopt::update_phase2_intro() {
             return;
         }
         break;
-    case -1: {
+    case ENEMY_CUSTOM_STATE_LEAVE: {
         TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
         if (p02 != NULL) {
             p02->include_in_lock_on();
@@ -1103,9 +1103,9 @@ void TBoss3Volopt::update_phase2_intro() {
 
 void TBoss3Volopt::update_phase2() {
     switch (state) {
-    case 0:
-        state = 1;
-    case 1:
+    case ENEMY_CUSTOM_STATE_ENTER:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
             if (is_local_client_floor_leader()) {
                 select_phase2_attack();
@@ -1122,7 +1122,7 @@ void TBoss3Volopt::update_phase2() {
         }
         play_persistent_sound(0x4003C601, this, NULL, 0, 0);
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     case 2:
         break;
@@ -1139,7 +1139,7 @@ void TBoss3Volopt::spawn_parts() {
     s32 j;
 
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {
             volopt_target_entity_ids[i] = get_part_id(i + 1);
             new TBoss3VoloptP01(this, i, volopt_target_entity_ids[i], get_part_group(i + 1));

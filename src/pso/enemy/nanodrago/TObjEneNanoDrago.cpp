@@ -282,19 +282,19 @@ void TObjEneNanoDrago::run_task() {
     release_destroyed_target();
     update_proximity_state();
     if ((s16)mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != ENEMY_CUSTOM_STATE_LEAVE) {
+            state = ENEMY_CUSTOM_STATE_LEAVE;
             dispatch_action_state();
         }
         mode = (s16)next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     dispatch_action_state();
-    if ((s32)state == -1) {
-        state = -1;
+    if ((s32)state == ENEMY_CUSTOM_STATE_LEAVE) {
+        state = ENEMY_CUSTOM_STATE_LEAVE;
         dispatch_action_state();
         mode = (s16)next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     VecCopy((Vec *)(&body_center), (const Vec *)(&position));
     body_center.y = (f32)(body_center.y + (15.0f + flightHeight));
@@ -441,9 +441,9 @@ void TObjEneNanoDrago::update_idle_state() {
         return;
     }
     switch ((state)) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         requested_action = 1;
         (state) = 1;
         state_timer = 150;
@@ -468,7 +468,7 @@ void TObjEneNanoDrago::update_idle_state() {
         check_object_collisions();
         state_timer = state_timer - 1;
         if (state_timer <= 0) {
-            (state) = 0;
+            (state) = ENEMY_CUSTOM_STATE_ENTER;
         }
         break;
     }
@@ -495,9 +495,9 @@ void TObjEneNanoDrago::run_death_reaction() {
 void TObjEneNanoDrago::update_circling_state() {
     (actorFlags) &= ~0x01000000;
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         (behavior_flags) &= ~0x00040000;
         clear_flags_30();
         requested_action = 1;
@@ -573,9 +573,9 @@ void TObjEneNanoDrago::update_single_beam_state() {
     s32 phase;
     phase = state;
     switch (phase) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         clear_flags_30();
         state_timer = 90;
         if (!(actorFlags & 0x01000000)) {
@@ -641,7 +641,7 @@ void TObjEneNanoDrago::update_multi_beam_state() {
     s32 r;
     s32 i;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         clear_flags_30();
         r = 0;
         if (!(actorFlags & 0x01000000)) {
@@ -708,7 +708,7 @@ void TObjEneNanoDrago::update_multi_beam_state() {
             }
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
 }
@@ -827,11 +827,11 @@ void TObjEneNanoDrago::update_growth_state() {
     f32 v;
 
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         if (!((actorFlags) & 0x01000000) && growth_count < 4) {
             growth_count++;
             requested_action = 5;
-            state = 1;
+            state = ENEMY_CUSTOM_STATE_RUN;
             scale.y = 0.1f + scale.x;
             spawn_particle_effect(&body_center, 250);
             speed = movementParameters->move_speed * scale.x;
@@ -840,9 +840,9 @@ void TObjEneNanoDrago::update_growth_state() {
             base_atp += 8;
         } else {
             scale.y = scale.x;
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
@@ -850,10 +850,10 @@ void TObjEneNanoDrago::update_growth_state() {
         v = 0.0016000001f + scale.x;
         scale.x = (v < t) ? v : t;
         if (requested_action != 5) {
-            (state) = -1;
+            (state) = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         scale.x = scale.y;
         (behavior_flags) &= 0xFFFDFFFE;
         (next_action) = 1;
@@ -867,7 +867,7 @@ void TObjEneNanoDrago::update_knockback_state() {
     TObjBase *entity;
     s32 retaliate;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         animation = 3;
         actorFlags = (s32)(actorFlags & 0xFFDFFFFF);
         if (actorFlags & 0x01000000) {
@@ -876,8 +876,8 @@ void TObjEneNanoDrago::update_knockback_state() {
         requested_action = animation;
         spawn_particle_effect(&body_center, 242);
         play_sound_effect(0x40039E22, &position, 0, 0);
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         if (!(actorFlags & 0x01000000)) {
             Vec v = body_center;
@@ -894,10 +894,10 @@ void TObjEneNanoDrago::update_knockback_state() {
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
         if ((u32)action_flags != 8U) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         retaliate = 0;
         actorFlags = (s32)(actorFlags & ~ACTOR_FLAG_HIT);
         behavior_flags = (s32)(behavior_flags & 0xFFFFFFFE);
@@ -933,7 +933,7 @@ void TObjEneNanoDrago::update_knockback_state() {
 
 void TObjEneNanoDrago::update_dying_state() {
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         refresh_lobby_state();
         send_entity_set_flags();
         timer = 30;
@@ -1094,22 +1094,22 @@ void TObjEneNanoDrago::update_fade_in_state() {
     s32 stateFlags;
 
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags = (s32)(behavior_flags | 4);
         flags = actorFlags | ACTOR_FLAG_INVULNERABLE;
         actorFlags = flags;
         requested_action = 0;
         play_area_sound_effect(&body_center);
         ((TObjEnemyColorFade *)(&appearFade))->start_fade_in();
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         if (appearFade.advance_toward_max() == 1) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         update_collisions();
         return;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         stateFlags = behavior_flags;
         behavior_flags = (s32)(stateFlags & ~5);
         actorFlags = (s32)(actorFlags & 0xFBFFFFFF);

@@ -1305,7 +1305,7 @@ void TBoss5Gryphon::update_idle_state(u32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -1361,7 +1361,7 @@ void TBoss5Gryphon::update_ground_pursuit(s32 event) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -1438,7 +1438,7 @@ void TBoss5Gryphon::update_ground_takeoff(u32 event) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -1529,7 +1529,7 @@ void TBoss5Gryphon::update_shockwave_attack(u32 event) {
         }
         break;
     case 1:
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_DECIDE:
     case ENEMY_STATE_SEND_REQUEST:
     case ENEMY_STATE_RECEIVE_REQUEST:
@@ -1596,7 +1596,7 @@ void TBoss5Gryphon::update_landing_attack(u32 event) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -1692,14 +1692,14 @@ void TBoss5Gryphon::update_death_state(u32 event) {
         set_story_flag_or_send_quest_flag(STORY_FLAG_GAL_GRYPHON_DEFEATED);
         VecCopy(&this->position, &tmp);
         this->update_prev_position();
-        this->actorFlags = 0x12008;
+        this->actorFlags = ENEMY_STATE_BOSS_DEFEATED;
         this->sync_enemy_state(0);
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -1751,7 +1751,7 @@ void TBoss5Gryphon::update_demo_state(u32 event) {
         TWindowCtrl::suppress_all_slots();
         this->get_target_state_b();
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
     case ENEMY_STATE_AI_DECIDE:
         if (this->work.step == 1) {
             init_state_zero();
@@ -1904,7 +1904,7 @@ void TBoss5Gryphon::circle_arena(s32 event) {
         break;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
@@ -2542,7 +2542,7 @@ void TBoss5Gryphon::state_move(s32 event) {
         return;
     case 1:
         return;
-    case 2:
+    case ENEMY_STATE_DEBUG_DECIDE:
         return;
     case ENEMY_STATE_DECIDE:
         return;
