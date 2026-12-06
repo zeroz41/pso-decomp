@@ -4,6 +4,13 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
+// The web's states, named after the handlers run_task calls for them (GRASS_WEB_DONE destroys it).
+enum TObjGrassWeb_state {
+    GRASS_WEB_APPLY_TO_PLAYER = 0,
+    GRASS_WEB_HOLD = 1,
+    GRASS_WEB_DONE = 2,
+};
+
 // The web a TObjGrass spits at its target (TObjGrass::update_web_attack); it
 // applies its effect to the player it hit, then waits out a timer.
 struct TObjGrassWeb : public TObjBase {
@@ -11,7 +18,7 @@ struct TObjGrassWeb : public TObjBase {
     virtual ~TObjGrassWeb();
     virtual void run_task();
     virtual void render();
-    u32 state; // 0 apply the web to the player, 1 hold, 2 done
+    u32 state; // TObjGrassWeb_state
     u8 _pad94[0x10];
     u16 target_id; // entity id of the player it holds
     void queue_destruction();
