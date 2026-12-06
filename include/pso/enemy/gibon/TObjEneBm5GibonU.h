@@ -38,6 +38,81 @@ struct TObjEneBm5GibonUList {
     TObjEneBm5GibonUNode *tail;
 };
 
+// The state numbers, named after their handlers in dispatch_action (INIT: handle_state
+// picks one of the two appearances; DESTROY: handle_message queues the destruction; CIRCLING runs run_idle_state;
+// PACK_REACTION runs action, entered when reaction_delay runs out, as the Wolf's).
+enum TObjEneBm5GibonU_state {
+    GIBON_STATE_INIT = 0,
+    GIBON_STATE_APPEARING = 1,
+    GIBON_STATE_SPOT_APPEARING = 2,
+    GIBON_STATE_SLEEPING = 3,
+    GIBON_STATE_EMPTY = 4,
+    GIBON_STATE_ALERTED = 5,
+    GIBON_STATE_STANDING = 6,
+    GIBON_STATE_HOWLING = 7,
+    GIBON_STATE_ROAMING = 8,
+    GIBON_STATE_CHASING = 9,
+    GIBON_STATE_FLANKING = 10,
+    GIBON_STATE_CIRCLING = 11,
+    GIBON_STATE_LUNGE = 12,
+    GIBON_STATE_RETURNING = 13,
+    GIBON_STATE_REPOSITIONING = 14,
+    GIBON_STATE_PACK_REACTION = 15,
+    GIBON_STATE_HURT = 16,
+    GIBON_STATE_DYING = 17,
+    GIBON_STATE_DESTROY = 18,
+    GIBON_STATE_BACKJUMP = 19,
+    GIBON_STATE_CAST_TECHNIQUE = 20,
+};
+
+// TObjEneBm5GibonU::appear_mode, named after render_debug's texts.
+enum TObjEneBm5GibonU_appear_mode {
+    GIBON_APPEAR_JUMP = 0,
+    GIBON_APPEAR_SPOT = 1,
+};
+
+// The steps (substate) of the handlers that run in several steps; other handlers count frames in it.
+enum TObjEneBm5GibonU_roaming_substate {
+    GIBON_ROAMING_SUBSTATE_WALK = 0,
+    GIBON_ROAMING_SUBSTATE_SLOW_DOWN = 1,
+    GIBON_ROAMING_SUBSTATE_REST = 2,
+};
+
+enum TObjEneBm5GibonU_lunge_substate {
+    GIBON_LUNGE_SUBSTATE_LEAP = 0,
+    GIBON_LUNGE_SUBSTATE_DONE = 1,
+};
+
+enum TObjEneBm5GibonU_repositioning_substate {
+    GIBON_REPOSITIONING_SUBSTATE_PICK_DIRECTION = 0,
+    GIBON_REPOSITIONING_SUBSTATE_HOP = 1,
+    GIBON_REPOSITIONING_SUBSTATE_DONE = 2,
+};
+
+enum TObjEneBm5GibonU_dying_substate {
+    GIBON_DYING_SUBSTATE_FALL_DOWN = 0,
+    GIBON_DYING_SUBSTATE_SINK = 1,
+    GIBON_DYING_SUBSTATE_DONE = 2,
+};
+
+enum TObjEneBm5GibonU_backjump_substate {
+    GIBON_BACKJUMP_SUBSTATE_JUMP = 0,
+    GIBON_BACKJUMP_SUBSTATE_DONE = 1,
+};
+
+enum TObjEneBm5GibonU_cast_technique_substate {
+    GIBON_CAST_TECHNIQUE_SUBSTATE_AIM = 0,
+    GIBON_CAST_TECHNIQUE_SUBSTATE_CAST = 1,
+    GIBON_CAST_TECHNIQUE_SUBSTATE_DONE = 2,
+};
+
+// random_phase in run_idle_state, which circles the target (the roaming handler keeps a random number in it).
+enum TObjEneBm5GibonU_circling_random_phase {
+    GIBON_CIRCLING_RANDOM_PHASE_START = 0, // picks the circle around the target
+    GIBON_CIRCLING_RANDOM_PHASE_CIRCLE = 1,
+    GIBON_CIRCLING_RANDOM_PHASE_BLOCKED = 2, // ten failed moves: 80 frames on another heading
+};
+
 struct TObjEneBm5GibonU : public TObjEneDD_ST {
     TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm5GibonU();
@@ -57,10 +132,10 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     TObjEneBm5GibonUNode instance_node;
     TObjEnemyColorFade appear_fade;
     RenderFadeState camera_fades[4];
-    s32 is_leader;      // render_debug "L/M:LEADER" / "MEMBER"
-    s32 technique_type; // state_cast_technique switch, case 1 casts GiBarta
-    s32 group_id;       // render_debug "GROUP:%2d"
-    s32 appear_mode;    // render_debug 1 = "SPOT APPEAR", else "JUMP APPEAR"
+    s32 is_leader;                            // render_debug "L/M:LEADER" / "MEMBER"
+    s32 technique_type;                       // state_cast_technique switch, case 1 casts GiBarta
+    s32 group_id;                             // render_debug "GROUP:%2d"
+    TObjEneBm5GibonU_appear_mode appear_mode; // render_debug "SPOT APPEAR" / "JUMP APPEAR"
     u16 leader_id;
     u8 _pad476[0x2];
     s32 turn_offset;
@@ -69,7 +144,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     f32 desired_speed;
     f32 current_speed;
     f32 run_distance;     // distance run since the last RUN_FOIE roll (every 50 units)
-    f32 backjump_chance;  // 0.4 + parameters[2] ("BACKJUMP(+0.4f)"), picks state 19 over the lunge
+    f32 backjump_chance;  // 0.4 + parameters[2] ("BACKJUMP(+0.4f)"), picks GIBON_STATE_BACKJUMP over the lunge
     f32 run_foie_chance;  // 0.3 + parameters[3] ("RUN_FOIE(+0.3f)"), foie while running
     f32 back_foie_chance; // 0.3 + parameters[4] ("BACK_FOIE(+0.3f)"), foie after a back jump
     s32 status_flags;
