@@ -89,8 +89,8 @@ void TItemWeapon::drain_owner_hp_fraction(f32 fraction) {
     }
 }
 
-s32 TItemWeapon::is_mode_two_and_ready() {
-    if ((owner->is_status_subsystem_ready() == PLAYER_ATTACK_KIND_SPECIAL) && (is_identified() == 1)) {
+s32 TItemWeapon::is_special_attack() {
+    if ((owner->get_attack_kind() == PLAYER_ATTACK_KIND_SPECIAL) && (is_identified() == 1)) {
         return 1;
     }
     return 0;
@@ -160,11 +160,11 @@ void TItemWeapon::roll_technique() {
     send_activate_effect((s32)((f32)technique_roll_range * ((1.0f / 32768.0f) * (f32)rand())));
 }
 
-void TItemWeapon::set_flag_8_unless_on_ground(TObject *object) {
+void TItemWeapon::set_equip_done_unless_on_ground(TObject *object) {
     if (object != NULL) {
         TItemWeapon *weapon = static_cast<TItemWeapon *>(object);
         if (weapon->get_mode() != ITEM_MODE_GROUND) {
-            weapon->set_flag_8();
+            weapon->set_equip_done();
         }
     }
 }
@@ -268,13 +268,13 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
     Vec v;
     WeaponEffectDescriptor atk;
     WeaponRangeRecord *range;
-    CapturedTargetList *state;
+    CapturedTargetList *lockon_targets;
     CapturedTarget *item;
     TObjCollidable *ph;
     CsnHit *hit;
     s32 off;
     if (is_active_in_game()) {
-        range = get_weapon_range_record(this, owner->is_status_subsystem_ready());
+        range = get_weapon_range_record(this, owner->get_attack_kind());
         reset_weapon_effect_descriptor(&atk);
         fill_status_info(&atk);
         VecCopy(&atk.position, origin);
@@ -289,8 +289,9 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
         if (hit != NULL) {
             VecCopy(&atk.position, &hit->contact->point);
             atk.flags |= ATTACK_COL_FLAG_INSTANT;
-        } else if ((state = owner->get_extended_state()) != 0 && state->get_captured_target_count() > 0) {
-            if ((item = state->get_captured_target_entry(0)) != 0) {
+        } else if ((lockon_targets = owner->get_lockon_targets()) != 0 &&
+                   lockon_targets->get_captured_target_count() > 0) {
+            if ((item = lockon_targets->get_captured_target_entry(0)) != 0) {
                 if ((ph = find_entity_by_id(item->get_uid())) != NULL && ph->bodies != NULL) {
                     VecCopy(&v, &ph->bodies[item->get_captured_target_collider_index()].center);
                     subtract_vector(&v, origin);
@@ -316,13 +317,13 @@ void TItemWeapon::fill_status_info(AttackColParams *params) {
     params->room = owner->get_room();
     params->item_id = get_item_id();
     params->accuracy = owner->attack_state.get_attack_accuracy_scale();
-    params->attack_kind = (player_attack_kind)owner->is_status_subsystem_ready();
-    params->damage_scale = owner->query_extended_state();
+    params->attack_kind = (player_attack_kind)owner->get_attack_kind();
+    params->damage_scale = owner->get_attack_damage_scale();
     restore_action_type();
 }
 
 void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale) {
-    CapturedTargetList *ext;
+    CapturedTargetList *lockon_targets;
     Vec pos;
     f32 dist;
     s32 found;
@@ -330,16 +331,16 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
     if (!is_active_in_game()) {
         return;
     }
-    ext = owner->get_extended_state();
-    if (ext == NULL) {
+    lockon_targets = owner->get_lockon_targets();
+    if (lockon_targets == NULL) {
         return;
     }
     if (origin == NULL) {
         origin = &owner->body_center;
     }
     found = 0;
-    if (ext->get_captured_target_count() != 0) {
-        CapturedTarget *e = ext->get_captured_target_entry(ext->get_captured_target_count() - 1);
+    if (lockon_targets->get_captured_target_count() != 0) {
+        CapturedTarget *e = lockon_targets->get_captured_target_entry(lockon_targets->get_captured_target_count() - 1);
         TObjChara *t = ((TObjChara * (*)(u16, s16)) resolve_hittable_target)(e->get_uid(),
                                                                              e->get_captured_target_collider_index());
         if (t != NULL) {
@@ -369,13 +370,13 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
         }
     }
     if (enable != 0) {
-        for (s32 i = 0; i != ext->get_captured_target_count(); i++) {
-            CapturedTarget *e = ext->get_captured_target_entry(i);
+        for (s32 i = 0; i != lockon_targets->get_captured_target_count(); i++) {
+            CapturedTarget *e = lockon_targets->get_captured_target_entry(i);
             TObjChara *t = ((TObjChara * (*)(u16, s16))
                                 resolve_hittable_target)(e->get_uid(), e->get_captured_target_collider_index());
             if (t != NULL) {
                 CollisionBody *part = &t->bodies[e->get_captured_target_collider_index()];
-                CapturedTarget *e2 = ext->get_captured_target_entry(i);
+                CapturedTarget *e2 = lockon_targets->get_captured_target_entry(i);
                 DelayedWeaponHit sp;
                 sp.reserved = 0;
                 sp.kind = PLAYER_ATTACK_KIND_HEAVY;
@@ -383,7 +384,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
                 sp.target = t->get_entity_id();
                 sp.weapon = get_item_id();
                 sp.collider = e2->get_captured_target_collider_index();
-                sp.damage = scale * owner->query_extended_state();
+                sp.damage = scale * owner->get_attack_damage_scale();
                 spawn_item_attacker(tl_05, &owner->position, (s32)(xyz_distance(origin, &part->center) / shot_speed),
                                     &sp);
             }
@@ -413,7 +414,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
     TObjChara *aim_target;
     launched = 0;
     if (is_active_in_game()) {
-        targets = owner->get_extended_state();
+        targets = owner->get_lockon_targets();
         if (targets != 0) {
             has_aim_target = 0;
             aim_target = NULL;
@@ -437,7 +438,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
             if (has_aim_target == 0) {
                 Vec fallback;
                 push_matrix_from(identity_matrix);
-                range_record = get_weapon_range_record(this, owner->is_status_subsystem_ready());
+                range_record = get_weapon_range_record(this, owner->get_attack_kind());
                 fallback.y = 0.0f;
                 fallback.x = 0.0f;
                 fallback.z = range_record->reach;
@@ -457,12 +458,12 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
                     if (apply != 0) {
                         remap_extra_attack_type();
                         hit.reserved = 0;
-                        hit.kind = (player_attack_kind)owner->is_status_subsystem_ready();
+                        hit.kind = (player_attack_kind)owner->get_attack_kind();
                         hit.source = owner->get_entity_id();
                         hit.target = aim_target->get_entity_id();
                         hit.weapon = this->get_item_id();
                         hit.collider = last_entry->get_captured_target_collider_index();
-                        hit.damage = owner->query_extended_state();
+                        hit.damage = owner->get_attack_damage_scale();
                         spawn_item_attacker(tl_05, origin, (s32)flight_frames, &hit);
                         launched = 1;
                         this->restore_action_type();
@@ -489,23 +490,23 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
 void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
     TObjChara *target;
     u16 uid;
-    CapturedTargetList *state;
+    CapturedTargetList *lockon_targets;
     s32 i;
     CapturedTarget *entry;
     s32 body;
     player_attack_kind attack_kind;
     if (is_active_in_game()) {
         remap_extra_attack_type();
-        state = owner->get_extended_state();
-        if (state != NULL) {
-            for (i = 0; i != state->get_captured_target_count(); i++) {
-                entry = state->get_captured_target_entry(i);
+        lockon_targets = owner->get_lockon_targets();
+        if (lockon_targets != NULL) {
+            for (i = 0; i != lockon_targets->get_captured_target_count(); i++) {
+                entry = lockon_targets->get_captured_target_entry(i);
                 uid = entry->get_uid();
                 body = entry->get_captured_target_collider_index();
                 target = resolve_hittable_target(uid, body);
                 if (target != NULL && horizontal_distance_squared(&owner->position, &target->position) < range) {
-                    attack_kind = (player_attack_kind)owner->is_status_subsystem_ready();
-                    deliver_hit(owner, target, attack_kind, owner->query_extended_state(), body);
+                    attack_kind = (player_attack_kind)owner->get_attack_kind();
+                    deliver_hit(owner, target, attack_kind, owner->get_attack_damage_scale(), body);
                 }
             }
         }
@@ -637,7 +638,7 @@ void TItemWeapon::perform_action() {
         play_weapon_owner_sounds(&sound);
         if (test_weapon_flags(WEAPON_FLAG_RUMBLE)) {
             start_pad_rumble_client(0x80, 5, (s16)owner->get_entity_id());
-        } else if (test_weapon_flags(WEAPON_FLAG_SPECIAL_RUMBLE) && is_mode_two_and_ready()) {
+        } else if (test_weapon_flags(WEAPON_FLAG_SPECIAL_RUMBLE) && is_special_attack()) {
             start_pad_rumble_client(0x80, 5, (s16)owner->get_entity_id());
         }
         emit_marker_effects();
@@ -748,7 +749,7 @@ void TItemWeapon::update_equipped() {
             this->set_weapon_flags(WEAPON_FLAG_ATTACKING);
         else
             clear_weapon_flags(WEAPON_FLAG_ATTACKING);
-        if (stage >= 0 || this->owner->is_lock_on_flag_set())
+        if (stage >= 0 || this->owner->is_target_near())
             this->update_attack();
         else
             this->update_idle();
@@ -947,7 +948,7 @@ void TItemWeapon::on_equip() {
         if (is_hidden() || owner->is_in_fixed_pose()) {
             set_weapon_flags(WEAPON_FLAG_EQUIP_DONE);
         } else {
-            TItemAttacker::spawn_item_timer(this, set_flag_8_unless_on_ground, 20);
+            TItemAttacker::spawn_item_timer(this, set_equip_done_unless_on_ground, 20);
             TItemEffEquip::create(tl_05, owner->get_entity_id(), 48, 157, 158);
             if (test_weapon_flags(WEAPON_FLAG_BOTH_HANDS) != 0) {
                 TItemEffEquip::create(tl_05, owner->get_entity_id(), 35, 157, 158);
@@ -1194,7 +1195,7 @@ void TItemWeapon::clear_weapon_flags(u32 mask) {
     weapon_flags &= ~mask;
 }
 
-void TItemWeapon::set_flag_8() {
+void TItemWeapon::set_equip_done() {
     set_weapon_flags(WEAPON_FLAG_EQUIP_DONE);
 }
 
@@ -1211,19 +1212,19 @@ void TObjChara::set_model_id(s16 v) {
     this->special_kind = v;
 }
 
-s16 TObjPlayer::is_status_subsystem_ready() {
+s16 TObjPlayer::get_attack_kind() {
     return attack_state.get_validated_attack_kind();
 }
 
-CapturedTargetList *TObjPlayer::get_extended_state() {
+CapturedTargetList *TObjPlayer::get_lockon_targets() {
     return attack_state.get_lockon_targets();
 }
 
-f32 TObjPlayer::query_extended_state() {
+f32 TObjPlayer::get_attack_damage_scale() {
     return attack_state.get_attack_damage_scale();
 }
 
-int TObjPlayer::is_lock_on_flag_set() {
+int TObjPlayer::is_target_near() {
     return test_actor_flags(ACTOR_FLAG_TARGET_NEAR);
 }
 

@@ -60,7 +60,7 @@ void TItemWeaponTwinBlaze::on_unequipped() {
 
 void TItemWeaponTwinBlaze::emit_marker_effects() {
     Vec pos;
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         if ((owner->attack_state.get_hit_count() == 0) && (get_joint_position(0, &pos) != 0)) {
             TTecGiFoie::create(owner, &pos, get_tp());
             roll_technique();

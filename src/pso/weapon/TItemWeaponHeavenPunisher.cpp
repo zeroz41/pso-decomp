@@ -55,8 +55,8 @@ u32 *copy_attack_targets(u32 *dst, u32 *src) {
 void TItemWeaponHeavenPunisher::emit_marker_effects() {
     Vec origin;
     s32 effect;
-    if (is_mode_two_and_ready()) {
-        copy_attack_targets((u32 *)&captured_targets, (u32 *)owner->get_extended_state());
+    if (is_special_attack()) {
+        copy_attack_targets((u32 *)&captured_targets, (u32 *)owner->get_lockon_targets());
         get_gun_point(&captured_muzzle);
         effect = 0;
         if (!((get_internet_beat() / 100) & 1)) {

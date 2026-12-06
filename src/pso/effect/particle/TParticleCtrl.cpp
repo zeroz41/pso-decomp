@@ -394,7 +394,7 @@ void TParticleCtrl::run_task() {
                     }
                 }
                 if (emit_flags & PARTICLE_FLAG_REFRACTION) {
-                    p->mark_active();
+                    p->enable_refraction();
                 }
             }
         }

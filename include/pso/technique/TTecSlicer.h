@@ -66,7 +66,7 @@ public:
     s32 spinVelocity;
     s32 useColorOverride;
     NJS_OBJECT *get_model();
-    s16 get_remain_count();
+    s16 get_combo_stage();
     static void destroy_if_set(TObject *object);
     void deliver_target_hit();
     void destroy_on_collision();

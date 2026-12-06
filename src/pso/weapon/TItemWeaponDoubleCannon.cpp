@@ -62,7 +62,7 @@ void TItemWeaponDoubleCannon::transform_model_node() {
 }
 
 void TItemWeaponDoubleCannon::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         if (owner->attack_state.get_hit_count() == 0) {
             drain_owner_hp_fraction(0.05f);
             fire_special_shots();
@@ -73,7 +73,7 @@ void TItemWeaponDoubleCannon::emit_marker_effects() {
 }
 
 void TItemWeaponDoubleCannon::fire_special_shots() {
-    CapturedTargetList *ext;
+    CapturedTargetList *lockon_targets;
     Vec *pos;
     CapturedTarget *e;
     TObjChara *t;
@@ -81,15 +81,15 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
     DelayedWeaponHit atk;
     s32 i;
     CsnHit *hit;
-    ext = owner->get_extended_state();
-    if (ext == NULL) {
+    lockon_targets = owner->get_lockon_targets();
+    if (lockon_targets == NULL) {
         return;
     }
     found = 0;
     pos = &owner->body_center;
     Vec dst = *pos;
-    if (ext->get_captured_target_count() != 0) {
-        e = ext->get_captured_target_entry(ext->get_captured_target_count() - 1);
+    if (lockon_targets->get_captured_target_count() != 0) {
+        e = lockon_targets->get_captured_target_entry(lockon_targets->get_captured_target_count() - 1);
         t = resolve_hittable_target(e->get_uid(), e->get_captured_target_collider_index());
         if (t != NULL) {
             CollisionBody *pp = &t->bodies[e->get_captured_target_collider_index()];
@@ -114,19 +114,19 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
     } else {
         xyz_distance(pos, &dst);
     }
-    for (i = 0; i != ext->get_captured_target_count(); i++) {
-        e = ext->get_captured_target_entry(i);
+    for (i = 0; i != lockon_targets->get_captured_target_count(); i++) {
+        e = lockon_targets->get_captured_target_entry(i);
         t = resolve_hittable_target(e->get_uid(), e->get_captured_target_collider_index());
         if (t != NULL) {
             CollisionBody *part = &t->bodies[e->get_captured_target_collider_index()];
-            CapturedTarget *e2 = ext->get_captured_target_entry(i);
+            CapturedTarget *e2 = lockon_targets->get_captured_target_entry(i);
             atk.reserved = 0;
             atk.kind = PLAYER_ATTACK_KIND_HEAVY;
             atk.source = owner->get_entity_id();
             atk.target = t->get_entity_id();
             atk.weapon = get_item_id();
             atk.collider = e2->get_captured_target_collider_index();
-            atk.damage = owner->query_extended_state();
+            atk.damage = owner->get_attack_damage_scale();
             spawn_item_attacker(tl_05, &owner->position, (s32)(xyz_distance(pos, &part->center) / shot_speed), &atk);
         }
     }

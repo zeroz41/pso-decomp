@@ -21,7 +21,7 @@ public:
     void draw_particle_refraction_quad();
     s32 is_particle_sprite_additive(s32 render_flags);
     // Sets PARTICLE_FLAG_REFRACTION and requests indirect effect 0x1F (the refraction quad).
-    void mark_active();
+    void enable_refraction();
     // Sets the model rotation angles.
     void set_rotation(Angle3 *rotation);
     // Draws model (texlist, motion) instead of the sprite; loop repeats the motion.

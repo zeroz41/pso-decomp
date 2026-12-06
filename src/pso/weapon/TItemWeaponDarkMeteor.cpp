@@ -54,7 +54,7 @@ void TItemWeaponDarkMeteor::transform_model_node() {
 void TItemWeaponDarkMeteor::emit_marker_effects() {
     OrgaFlowShotParams info;
     Vec origin;
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         remap_extra_attack_type();
         info.reset_defaults();
         fill_status_info(&info);

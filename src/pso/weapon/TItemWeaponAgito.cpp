@@ -29,7 +29,7 @@ TItemWeaponAgito::~TItemWeaponAgito() {}
 
 void TItemWeaponAgito::emit_marker_effects() {
     if (get_item_index() == 0) {
-        if (is_mode_two_and_ready()) {
+        if (is_special_attack()) {
             drain_owner_hp_fraction(0.07f);
             launch_rare_weapon_special(0, 1, 3.5f);
             play_sound_effect(0x4001A341, &owner->position, 0, 0);

@@ -21,7 +21,7 @@ struct SlicerLaunchState {
     s32 item_id;           // get_item_id(), -1 for none
     s16 attack_kind;       // -1 for none
     s16 combo_stage;       // get_validated_attack_stage, -1 for none
-    f32 damage_multiplier; // query_extended_state, 1.0 by default
+    f32 damage_multiplier; // get_attack_damage_scale, 1.0 by default
     NJS_ARGB color;        // get_weapon_color, all 0.0 by default
     s32 facing;            // the owner's rotation_y
     s32 spin_velocity;     // -60 degrees by default

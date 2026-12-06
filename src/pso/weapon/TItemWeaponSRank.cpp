@@ -102,7 +102,7 @@ void TItemWeaponSRank::emit_marker_effects() {
         switch (kind) {
         case KIND_JELLEN:
         case KIND_ZALURE:
-            if (is_mode_two_and_ready()) {
+            if (is_special_attack()) {
                 send_srank_stat_extra_to_locks();
                 return;
             }
@@ -168,15 +168,15 @@ void TItemWeaponSRank::send_srank_stat_extra(TObjChara *target, s32 body) {
 }
 
 void TItemWeaponSRank::send_srank_stat_extra_to_locks() {
-    CapturedTargetList *st = owner->get_extended_state();
+    CapturedTargetList *lockon_targets = owner->get_lockon_targets();
     s32 i;
     CapturedTarget *e;
     u16 uid;
     TObjChara *r;
     s32 v;
-    if (st != 0) {
-        for (i = 0; i != st->get_captured_target_count(); i++) {
-            e = st->get_captured_target_entry(i);
+    if (lockon_targets != 0) {
+        for (i = 0; i != lockon_targets->get_captured_target_count(); i++) {
+            e = lockon_targets->get_captured_target_entry(i);
             uid = e->get_uid();
             v = e->get_captured_target_collider_index();
             r = resolve_hittable_target(uid, v);

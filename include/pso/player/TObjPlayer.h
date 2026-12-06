@@ -421,10 +421,10 @@ struct TObjPlayer : public TObjChara {
     static s32 count_nearby_players_with_shield(u16 idx, const TItemData *item);
     void set_flag_10000();
     void set_state_flags(u32 v);
-    s16 is_status_subsystem_ready();
-    CapturedTargetList *get_extended_state();
-    f32 query_extended_state();
-    int is_lock_on_flag_set();
+    s16 get_attack_kind();
+    CapturedTargetList *get_lockon_targets();
+    f32 get_attack_damage_scale();
+    int is_target_near();
     s16 get_kill_count();
     void set_kill_count(s16 count);
     // Plays the music of a bgm_zone_category_id unless it is already the current zone.

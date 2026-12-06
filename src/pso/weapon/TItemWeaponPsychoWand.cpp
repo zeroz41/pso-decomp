@@ -83,7 +83,7 @@ void TItemWeaponPsychoWand::emit_marker_effects() {
     if (get_attack_stage() == 0) {
         TItemEffCane::spawn(tl_05, this, 4);
     }
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         psycho_wand_roll_extra();
         return;
     }
@@ -108,13 +108,13 @@ void TItemWeaponPsychoWand::update_weapon() {
 }
 
 void TItemWeaponPsychoWand::psycho_wand_roll_extra() {
-    CapturedTargetList *ext;
+    CapturedTargetList *lockon_targets;
     CapturedTarget *target;
 
     get_joint_position(4, &cast_point);
-    ext = owner->get_extended_state();
-    target = ext->get_captured_target_entry(0);
-    if (ext->get_captured_target_count() != 0) {
+    lockon_targets = owner->get_lockon_targets();
+    target = lockon_targets->get_captured_target_entry(0);
+    if (lockon_targets->get_captured_target_count() != 0) {
         targets.count = 1;
         targets.records[0].id = target->get_uid();
         targets.records[0].flag = target->get_captured_target_collider_index();

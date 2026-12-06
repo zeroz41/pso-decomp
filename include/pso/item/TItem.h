@@ -141,7 +141,7 @@ struct TItem : public TObjCollidable {
     // use the item for.
     u32 get_usable_action_flags(u32 mask, TObjPlayer *player);
     void unregister_from_world();
-    void register_in_world(s32 clear_status);
+    void register_in_world(s32 disable_collision);
     void set_mode(s8 new_mode);
     int calc_display_grade();
     // Nonzero when player may equip the item; *result (if given) gets

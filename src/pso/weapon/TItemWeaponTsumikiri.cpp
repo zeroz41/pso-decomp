@@ -31,7 +31,7 @@ TItemWeaponTsumikiri::~TItemWeaponTsumikiri() {}
 
 void TItemWeaponTsumikiri::emit_marker_effects() {
     s32 charge;
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         charge = owner->get_photon_blast_charge();
         if (charge >= 20) {
             send_activate_effect(charge);

@@ -96,7 +96,7 @@ void TItemWeaponWindmill::transform_model_node() {
 }
 
 void TItemWeaponWindmill::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         get_gun_point(&gun_point);
         if (spin_speed > ANGLE_DEGREES(36)) {
             send_activate_effect(0);

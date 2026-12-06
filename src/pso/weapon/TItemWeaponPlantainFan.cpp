@@ -23,7 +23,7 @@ TItemWeaponPlantainFan::~TItemWeaponPlantainFan() {}
 void TItemWeaponPlantainFan::emit_marker_effects() {
     Vec pos;
 
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         get_gun_point(&pos);
         launch_shot(&pos, 0, 0, 1);
         return;

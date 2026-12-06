@@ -53,7 +53,7 @@ void TItemWeaponFrozenShooter::emit_marker_effects() {
     get_gun_point(&point);
     skip_freeze = 0;
     p = &point;
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         fire_shot_at_target(&point, second_model, 0);
     } else if (get_item_index() == 1) {
         skip_freeze = 1;

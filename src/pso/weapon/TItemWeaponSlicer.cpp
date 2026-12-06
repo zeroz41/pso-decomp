@@ -87,7 +87,7 @@ void TItemWeaponSlicer::emit_marker_effects() {
     launch.model = second_model;
     launch.attack_kind = owner->attack_state.get_validated_attack_kind();
     launch.combo_stage = owner->attack_state.get_validated_attack_stage();
-    launch.damage_multiplier = owner->query_extended_state();
+    launch.damage_multiplier = owner->get_attack_damage_scale();
     // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
     copy_argb(&launch.color, &get_weapon_color());

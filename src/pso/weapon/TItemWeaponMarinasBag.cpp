@@ -28,7 +28,7 @@ void TItemWeaponMarinasBag::on_equipped() {
 void TItemWeaponMarinasBag::emit_marker_effects() {
     Vec pos;
 
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         get_joint_position(2, &pos);
         spawn_particle_effect(&pos, 446);
     }

@@ -96,7 +96,7 @@ void TItemWeaponPartisan::transform_model_node() {
 void TItemWeaponPartisan::emit_marker_effects() {
     switch (get_item_index()) {
     case 6:
-        if (is_mode_two_and_ready() && owner->get_actor_meseta() >= 10000) {
+        if (is_special_attack() && owner->get_actor_meseta() >= 10000) {
             owner->try_spend_actor_meseta(10000);
             show_meseta_label(owner, &owner->body_center, 0, -10000);
             apply_scale_if_active(3.0f);

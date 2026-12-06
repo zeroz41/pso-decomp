@@ -28,7 +28,7 @@ TItemWeaponPlantainHugeFan::TItemWeaponPlantainHugeFan(TObject *parent, TItemDat
 TItemWeaponPlantainHugeFan::~TItemWeaponPlantainHugeFan() {}
 
 void TItemWeaponPlantainHugeFan::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         launch_rare_weapon_special(NULL, 1, 1.0f);
         return;
     }

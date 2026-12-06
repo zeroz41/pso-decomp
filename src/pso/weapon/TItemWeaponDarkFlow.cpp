@@ -32,7 +32,7 @@ void TItemWeaponDarkFlow::update_weapon() {
 }
 
 void TItemWeaponDarkFlow::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         if (owner->get_actor_hp() * 8 < owner->get_hpmax()) {
             fire_shot_at_target(&owner->position, NULL, -ANGLE_DEGREES(50));
             fire_shot_at_target(&owner->position, NULL, -ANGLE_DEGREES(25));

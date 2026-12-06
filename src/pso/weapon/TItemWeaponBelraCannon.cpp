@@ -86,7 +86,7 @@ void TItemWeaponBelraCannon::update_weapon() {
 
 void TItemWeaponBelraCannon::emit_marker_effects() {
     Vec v;
-    if (is_mode_two_and_ready()) {
+    if (is_special_attack()) {
         shot_callback = belra_cannon_create_extra_shot;
         shot_ready = 0;
         TItemAttacker::spawn_item_timer(this, belra_cannon_return_timer, 30);

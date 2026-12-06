@@ -37,7 +37,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-// The z rotation init_launch_angles gives a slicer, by remaining count + 3 * has_valid_handle.
+// The z rotation init_launch_angles gives a slicer, by combo stage + 3 * has_valid_handle.
 static const s32 launch_angle_table[18] = {
     -ANGLE_DEGREES(30), ANGLE_DEGREES(90),   ANGLE_DEGREES(165), ANGLE_DEGREES(45),   -ANGLE_DEGREES(135),
     -ANGLE_DEGREES(30), ANGLE_DEGREES(15),   ANGLE_DEGREES(90),  -ANGLE_DEGREES(15),  -ANGLE_DEGREES(30),
@@ -56,7 +56,7 @@ void TTecSlicer::destroy_if_set(TObject *object) {
     }
 }
 
-s16 TTecSlicer::get_remain_count() {
+s16 TTecSlicer::get_combo_stage() {
     return comboStage;
 }
 
@@ -99,7 +99,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     VecCopy(&origin, &this->position);
     VecCopy(&destination, &this->position);
     radius = 0.0f;
-    captured = currentPlayer->get_extended_state();
+    captured = currentPlayer->get_lockon_targets();
     if (captured != NULL) {
         if (captured->get_captured_target_count() == 0) {
             flags.set(FLAG_NO_TARGET_LEFT);
@@ -213,8 +213,8 @@ void TTecSlicer::init_launch_angles(TObjPlayer *player, s32 angle) {
     push_matrix();
     rotation.y = angle;
     rotation.x = -ANGLE_DEGREES(90);
-    s32 remaining = get_remain_count();
-    rotation.z = launch_angle_table[remaining + player->has_valid_handle() * 3];
+    s32 stage = get_combo_stage();
+    rotation.z = launch_angle_table[stage + player->has_valid_handle() * 3];
     pop_matrix();
 }
 
