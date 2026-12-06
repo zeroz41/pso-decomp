@@ -24,6 +24,47 @@ struct TObjEneDubchikBehaviorParams {
     s32 int_params[4];   // 0 state_timer on collapsing, 1 shoot delay, 2 knockback timer, 3 shot power
 };
 
+// The mode numbers, named after the handlers run_synced_state_handler calls for them.
+enum TObjEneDubchik_mode {
+    DUBCHIK_MODE_WAIT = 0,
+    DUBCHIK_MODE_CHASE = 1,
+    DUBCHIK_MODE_SCRATCH = 2,
+    DUBCHIK_MODE_KNOCKBACK = 4,
+    DUBCHIK_MODE_FALL_APART = 5,
+    DUBCHIK_MODE_APPEAR = 7,
+    DUBCHIK_MODE_RETURN_HOME = 8,
+    DUBCHIK_MODE_SHOOT = 9,
+};
+
+// The steps (state) of the handlers that run in several steps.
+enum TObjEneDubchik_chase_step {
+    DUBCHIK_CHASE_STEP_START = 1, // out of the wait mode: plays motion 0 to its end first
+    DUBCHIK_CHASE_STEP_WALK = 2,  // walks at the target
+};
+
+enum TObjEneDubchik_knockback_step {
+    DUBCHIK_KNOCKBACK_STEP_SLIDE = 1,       // slides back until the knockback motion hands over to motion 14
+    DUBCHIK_KNOCKBACK_STEP_UNUSED = 2,      // empty case, never set
+    DUBCHIK_KNOCKBACK_STEP_GET_UP = 3,      // until the motion ends
+    DUBCHIK_KNOCKBACK_STEP_WAIT_UNUSED = 4, // counts state_timer down; never set
+};
+
+enum TObjEneDubchik_fall_apart_step {
+    DUBCHIK_FALL_APART_STEP_SLIDE = 1,      // slides back while the parts fly off
+    DUBCHIK_FALL_APART_STEP_COLLAPSED = 2,  // lies in pieces for state_timer frames
+    DUBCHIK_FALL_APART_STEP_REASSEMBLE = 3, // the chosen parts fly back
+    DUBCHIK_FALL_APART_STEP_GET_UP = 4,     // back to full HP when the motion ends
+};
+
+enum TObjEneDubchik_shoot_step {
+    DUBCHIK_SHOOT_STEP_NEXT_SHOT = 1, // picks the last shot's motion
+    DUBCHIK_SHOOT_STEP_AIM = 2,       // turns to the target until the motion's fire frame
+    DUBCHIK_SHOOT_STEP_CHARGE = 3,    // muzzle emitter for timer frames, then the shot
+    DUBCHIK_SHOOT_STEP_RECOIL = 4,    // the motion plays on
+    DUBCHIK_SHOOT_STEP_PAUSE = 5,     // 15 frames before the next shot
+    DUBCHIK_SHOOT_STEP_REST = 6,      // 30 frames after the last shot
+};
+
 class TObjEneDubchik : public TObjEnemyCustom {
 public:
     TObjEneDubchik(TObject *parent, EnemyPlacement *set_data);
@@ -39,14 +80,14 @@ public:
     void apply_broken_part_visibility(); // hides the node lists of detached parts
     // The state handlers run_synced_state_handler picks by mode (names from the motions they play).
     void run_synced_state_handler();
-    void update_timed_state(); // mode 0: wait
-    void update_chase();       // mode 1: walk toward the target
-    void update_scratch();     // mode 2: scratch01/scratch02 swing at the target
-    void update_knockback();   // mode 4: damage motion, pushed back
-    void update_return_home(); // mode 8: walks back to home_position
-    void update_fall_apart();  // state 5 (TObjEnemyCustom::run_death_reaction): falls apart into parts, reassembles
-    void update_appear();      // mode 7: starting motion while it fades in
-    void update_shoot();       // mode 9: kamae then shoot01/shoot02 volleys
+    void update_timed_state(); // wait
+    void update_chase();       // walks toward the target
+    void update_scratch();     // scratch01/scratch02 swing at the target
+    void update_knockback();   // damage motion, pushed back
+    void update_return_home(); // walks back to home_position
+    void update_fall_apart();  // TObjEnemyCustom::run_death_reaction: falls apart into parts, reassembles
+    void update_appear();      // starting motion while it fades in
+    void update_shoot();       // kamae then shoot01/shoot02 volleys
     void run_demo_task();
     void start_dying();
     void update_dying();

@@ -127,15 +127,11 @@ TObjMotionAction dubchik_action_table[20] = {
     { MOTION_MODE_CHAIN, 6, 9, 0.4f, 0x4 },   { MOTION_MODE_LOOP, 19, 13, 1.0f, 0x1 },
 };
 
+// clang-format off
 CollisionBody dubchik_collision_body[1] = {
-    { { 0.0f, 9.0f, 0.0f },
-      5.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 9.0f, 0.0f }, 5.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 BreakUpParamRow dubchik_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 
@@ -390,28 +386,28 @@ void TObjEneDubchik::run_task() {
 
 void TObjEneDubchik::run_synced_state_handler() {
     switch (mode) {
-    case 0:
+    case DUBCHIK_MODE_WAIT:
         update_timed_state();
         return;
-    case 1:
+    case DUBCHIK_MODE_CHASE:
         update_chase();
         return;
-    case 2:
+    case DUBCHIK_MODE_SCRATCH:
         update_scratch();
         return;
-    case 9:
+    case DUBCHIK_MODE_SHOOT:
         update_shoot();
         return;
-    case 4:
+    case DUBCHIK_MODE_KNOCKBACK:
         update_knockback();
         return;
-    case 5:
+    case DUBCHIK_MODE_FALL_APART:
         update_fall_apart();
         return;
-    case 7:
+    case DUBCHIK_MODE_APPEAR:
         update_appear();
         return;
-    case 8:
+    case DUBCHIK_MODE_RETURN_HOME:
         update_return_home();
         break;
     }
@@ -486,19 +482,19 @@ void TObjEneDubchik::run_demo_task() {}
 void TObjEneDubchik::update_proximity_state() {
     TObjChara *current_target;
     switch (this->mode) {
-    case 8:
-    case 0:
+    case DUBCHIK_MODE_RETURN_HOME:
+    case DUBCHIK_MODE_WAIT:
         if (this->is_actor_cadence_frame(30) && (find_target_in_range(this->search_range) != 0)) {
-            this->update_if_active(1);
+            this->update_if_active(DUBCHIK_MODE_CHASE);
         }
         break;
-    case 1:
+    case DUBCHIK_MODE_CHASE:
         if (this->is_actor_cadence_frame(30)) {
             find_target_in_range((f32)(50.0f + this->search_range));
         }
         current_target = target;
         if (current_target == NULL) {
-            this->update_if_active(8);
+            this->update_if_active(DUBCHIK_MODE_RETURN_HOME);
             return;
         }
         if (this->chase_distance >= 80.0f) {
@@ -507,7 +503,7 @@ void TObjEneDubchik::update_proximity_state() {
                 this->targetId = pick_random_nearby_player(150.0f);
                 if (this->targetId != NO_ENTITY_ID) {
                     target = static_cast<TObjChara *>(find_active_entity_by_id(this->targetId));
-                    this->update_if_active(9);
+                    this->update_if_active(DUBCHIK_MODE_SHOOT);
                     return;
                 }
                 find_target_in_range((f32)(50.0f + this->search_range));
@@ -521,7 +517,7 @@ void TObjEneDubchik::update_proximity_state() {
                     this->attack_count = 0;
                     this->target_nearest_player(40.0f);
                 }
-                this->update_if_active(2);
+                this->update_if_active(DUBCHIK_MODE_SCRATCH);
                 return;
             }
         } else if (this->is_actor_cadence_frame(30)) {
@@ -540,7 +536,7 @@ void TObjEneDubchik::update_chase() {
     case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags |= 0x01800000;
         clear_flags_30();
-        if ((s32)previous_action != 0) {
+        if ((s32)previous_action != DUBCHIK_MODE_WAIT) {
             if (!TObjEneDD::check_v2_mode()) {
                 if (collapsed != 0) {
                     action = 7;
@@ -551,16 +547,16 @@ void TObjEneDubchik::update_chase() {
             } else {
                 requested_action = 0;
             }
-            state = 2;
+            state = DUBCHIK_CHASE_STEP_WALK;
         } else {
             play_sound_effect(remap_sound_for_area(0x4003B205), &position, 0, 0);
-            state = 1;
+            state = DUBCHIK_CHASE_STEP_START;
         }
         if (target != NULL) {
             VecCopy(&move_destination, &target->body_center);
         }
         break;
-    case 1:
+    case DUBCHIK_CHASE_STEP_START:
         advance_animation();
         if (requested_action == 0) {
             if (!TObjEneDD::check_v2_mode()) {
@@ -571,10 +567,10 @@ void TObjEneDubchik::update_chase() {
                 }
                 requested_action = action;
             }
-            state = 2;
+            state = DUBCHIK_CHASE_STEP_WALK;
         }
         break;
-    case 2:
+    case DUBCHIK_CHASE_STEP_WALK:
         advance_animation();
         if (collapsed != 0) {
             action = remap_sound_for_area(0x4003A801);
@@ -592,7 +588,7 @@ void TObjEneDubchik::update_chase() {
             chase_distance += speed;
             turn_toward_direction(movementParameters->turn_speed, &velocity);
         } else {
-            update_if_active(0);
+            update_if_active(DUBCHIK_MODE_WAIT);
         }
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
@@ -609,13 +605,13 @@ void TObjEneDubchik::update_knockback() {
         } else {
             requested_action = 3;
             enemy_set_heading_velocity(-7.0f, this, rotation.y);
-            state = 1;
+            state = DUBCHIK_KNOCKBACK_STEP_SLIDE;
             play_sound_effect(remap_sound_for_area(0x4003A806), &position, 0, 0);
             knockback_timer = get_int_parameter(2);
         }
         actorFlags &= ~0x200000;
         break;
-    case 1:
+    case DUBCHIK_KNOCKBACK_STEP_SLIDE:
         advance_animation();
         if (--knockback_timer <= 0) {
             set_invuln_flags();
@@ -634,13 +630,13 @@ void TObjEneDubchik::update_knockback() {
         velocity.z *= 0.75f;
         if (requested_action == 14) {
             velocity.x = velocity.z = 0.0f;
-            state = 3;
+            state = DUBCHIK_KNOCKBACK_STEP_GET_UP;
             set_invuln_flags();
         }
         break;
-    case 2:
+    case DUBCHIK_KNOCKBACK_STEP_UNUSED:
         break;
-    case 3:
+    case DUBCHIK_KNOCKBACK_STEP_GET_UP:
         advance_animation();
         if (frame >= 25.0f) {
             clear_invuln_flags();
@@ -649,7 +645,7 @@ void TObjEneDubchik::update_knockback() {
             state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
-    case 4:
+    case DUBCHIK_KNOCKBACK_STEP_WAIT_UNUSED:
         state_timer--;
         if (state_timer <= 0) {
             state = ENEMY_CUSTOM_STATE_LEAVE;
@@ -660,7 +656,7 @@ void TObjEneDubchik::update_knockback() {
         clear_actor_flags(ACTOR_FLAG_HIT);
         behavior_flags &= ~1;
         referenceHp = hp;
-        update_if_active(1);
+        update_if_active(DUBCHIK_MODE_CHASE);
         return;
     }
     apply_actor_gravity(this, NULL, 0.0f);
@@ -693,8 +689,8 @@ void TObjEneDubchik::update_fall_apart() {
         play_sound_effect(remap_sound_for_area(0x4003A806), &position, 0, 0);
         set_invuln_flags();
         reassemble_count++;
-        state = 1;
-    case 1: {
+        state = DUBCHIK_FALL_APART_STEP_SLIDE;
+    case DUBCHIK_FALL_APART_STEP_SLIDE: {
         advance_animation();
         Vec pos = body_center;
         pos.x += velocity.x;
@@ -713,12 +709,12 @@ void TObjEneDubchik::update_fall_apart() {
                 velocity.x = velocity.z = 0.0f;
                 collapsed = 1;
                 state_timer = get_int_parameter(0);
-                state = 2;
+                state = DUBCHIK_FALL_APART_STEP_COLLAPSED;
             }
         }
         break;
     }
-    case 2:
+    case DUBCHIK_FALL_APART_STEP_COLLAPSED:
         state_timer--;
         if (state_timer <= 0) {
             s32 j;
@@ -744,10 +740,10 @@ void TObjEneDubchik::update_fall_apart() {
                 parts[k]->cancel_action();
             }
             behavior_flags |= 0x800000;
-            state = 3;
+            state = DUBCHIK_FALL_APART_STEP_REASSEMBLE;
         }
         break;
-    case 3: {
+    case DUBCHIK_FALL_APART_STEP_REASSEMBLE: {
         s32 all_done;
         render_model_and_set_attach_points();
         play_persistent_sound(remap_sound_for_area(0x4003AD07), this, &position, 0, 0);
@@ -765,11 +761,11 @@ void TObjEneDubchik::update_fall_apart() {
         }
         if (all_done != 0) {
             play_sound_effect(remap_sound_for_area(0x4003A808), &position, 0, 0);
-            state = 4;
+            state = DUBCHIK_FALL_APART_STEP_GET_UP;
         }
         break;
     }
-    case 4:
+    case DUBCHIK_FALL_APART_STEP_GET_UP:
         advance_animation();
         if (!test_actor_flags(ACTOR_FLAG_DEAD) && frame >= 25.0f) {
             clear_invuln_flags();
@@ -779,7 +775,7 @@ void TObjEneDubchik::update_fall_apart() {
             hp = referenceHp = hpmax;
             clear_harmful_statuses();
             behavior_flags &= ~1;
-            update_if_active(1);
+            update_if_active(DUBCHIK_MODE_CHASE);
             clear_invuln_flags();
         }
         break;
@@ -858,8 +854,8 @@ void TObjEneDubchik::update_scratch() {
         }
         pop_matrix();
         if (action_flags != 4) {
-            update_if_active(1);
-            state = -1;
+            update_if_active(DUBCHIK_MODE_CHASE);
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
     case ENEMY_CUSTOM_STATE_LEAVE:
@@ -873,8 +869,8 @@ void TObjEneDubchik::update_shoot() {
     switch ((s32)state) {
     case ENEMY_CUSTOM_STATE_ENTER:
         if (parts[2] != NULL) {
-            update_if_active(1);
-            state = -1;
+            update_if_active(DUBCHIK_MODE_CHASE);
+            state = ENEMY_CUSTOM_STATE_LEAVE;
             break;
         }
         shot_count = (s16)parameters[0];
@@ -888,7 +884,7 @@ void TObjEneDubchik::update_shoot() {
             }
             requested_action = v;
         }
-    case 1:
+    case DUBCHIK_SHOOT_STEP_NEXT_SHOT:
         if (shot_count == 1) {
             s16 v = 17;
             if (collapsed != 0) {
@@ -896,8 +892,8 @@ void TObjEneDubchik::update_shoot() {
             }
             requested_action = v;
         }
-        state = 2;
-    case 2:
+        state = DUBCHIK_SHOOT_STEP_AIM;
+    case DUBCHIK_SHOOT_STEP_AIM:
         if (target != NULL) {
             VecCopy(&move_destination, &target->body_center);
             enemy_turn_toward_dest(movementParameters->turn_speed);
@@ -919,10 +915,10 @@ void TObjEneDubchik::update_shoot() {
             get_anim_node_position(34, &muzzle_position);
             effect = create_particle_emitter(&muzzle_position, 281);
             timer = get_int_parameter(1);
-            state = 3;
+            state = DUBCHIK_SHOOT_STEP_CHARGE;
         }
         break;
-    case 3:
+    case DUBCHIK_SHOOT_STEP_CHARGE:
         if (target != NULL) {
             VecCopy(&move_destination, &target->body_center);
             enemy_turn_toward_dest(movementParameters->turn_speed);
@@ -938,7 +934,7 @@ void TObjEneDubchik::update_shoot() {
         if (--timer <= 0) {
             shot_count--;
             new TDubchikShot(&muzzle_position, rotation.y, this, get_int_parameter(3));
-            state = 4;
+            state = DUBCHIK_SHOOT_STEP_RECOIL;
             if (effect != NULL) {
                 effect->queue_destruction();
                 effect = NULL;
@@ -946,7 +942,7 @@ void TObjEneDubchik::update_shoot() {
             play_sound_effect(remap_sound_for_area(0x4003AD04), &position, 0, 0);
         }
         break;
-    case 4:
+    case DUBCHIK_SHOOT_STEP_RECOIL:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
@@ -959,33 +955,33 @@ void TObjEneDubchik::update_shoot() {
             }
             if (fire != 0) {
                 timer = 15;
-                state = 5;
+                state = DUBCHIK_SHOOT_STEP_PAUSE;
             }
         } else if (action_flags != 4U) {
             timer = 30;
-            state = 6;
+            state = DUBCHIK_SHOOT_STEP_REST;
         }
         break;
-    case 5:
+    case DUBCHIK_SHOOT_STEP_PAUSE:
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
         check_enemy_body_collisions(this);
         timer = timer - 1;
         if (timer <= 0) {
-            state = 1;
+            state = DUBCHIK_SHOOT_STEP_NEXT_SHOT;
         }
         break;
-    case 6:
+    case DUBCHIK_SHOOT_STEP_REST:
         apply_actor_gravity(this, NULL, 0.0f);
         check_object_collisions();
         check_enemy_body_collisions(this);
         timer = timer - 1;
         if (timer <= 0) {
             if (shot_count > 0) {
-                state = 1;
+                state = DUBCHIK_SHOOT_STEP_NEXT_SHOT;
             } else {
-                update_if_active(1);
-                state = -1;
+                update_if_active(DUBCHIK_MODE_CHASE);
+                state = ENEMY_CUSTOM_STATE_LEAVE;
             }
         }
         break;
@@ -1041,8 +1037,8 @@ void TObjEneDubchik::update_appear() {
         return;
     case ENEMY_CUSTOM_STATE_LEAVE:
         behavior_flags &= ~5;
-        actorFlags &= 0xFBFFFFFF;
-        update_if_active(0);
+        actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
+        update_if_active(DUBCHIK_MODE_WAIT);
         break;
     }
 }
@@ -1085,7 +1081,7 @@ void TObjEneDubchik::update_return_home() {
             requested_action = 5;
             advance_animation();
             behavior_flags &= 0xFE7FFFFF;
-            update_if_active(0);
+            update_if_active(DUBCHIK_MODE_WAIT);
         }
         return;
     }
@@ -1093,7 +1089,7 @@ void TObjEneDubchik::update_return_home() {
 
 void TObjEneDubchik::start_dying() {
     behavior_flags |= 0x02000000;
-    set_actor_flags(0x800U);
+    set_actor_flags(ACTOR_FLAG_DEAD);
 }
 
 void TObjEneDubchik::load_params() {
@@ -1145,9 +1141,9 @@ s32 TObjEneDubchik::update_movement_status() {
 }
 
 void TObjEneDubchik::clear_state7_flag() {
-    if (next_action == 7) {
+    if (next_action == DUBCHIK_MODE_APPEAR) {
         behavior_flags &= 0xFFFFFFFE;
-        update_if_active(0);
+        update_if_active(DUBCHIK_MODE_WAIT);
     }
 }
 
