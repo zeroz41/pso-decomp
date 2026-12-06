@@ -304,7 +304,7 @@ void TObjEneGyaranzo::dispatch_state_update() {
         update_chase_target();
         return;
     case MODE_RETURN_HOME:
-        update_walk_to_target();
+        update_return_home();
         break;
     }
 }
@@ -953,7 +953,7 @@ void TObjEneGyaranzo::init_params_from_table() {
 }
 
 // TObjEneGyaranzo::MODE_RETURN_HOME: walk back to home_position, then resume through update_if_active.
-void TObjEneGyaranzo::update_walk_to_target() {
+void TObjEneGyaranzo::update_return_home() {
     switch ((s32)state) {
     case STATE_LEAVE:
         break;

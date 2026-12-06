@@ -6443,7 +6443,7 @@ force_active:
   - gx_blend_mode_table
   - gx_default_light_obj
   - gx_tlut_region_table
-  - gyaranzo_missile_collision_body_b
+  - gyaranzo_missile_collision_body
   - hair_bone_rotation_descriptor
   - hair_effect_selection_table
   - handleFallState__12TBoss1DragonFUl

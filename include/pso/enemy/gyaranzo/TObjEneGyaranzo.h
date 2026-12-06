@@ -22,7 +22,7 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
         MODE_DAMAGED = 4,       // update_damaged
         MODE_DEATH_BREAKUP = 5, // update_death_breakup
         MODE_FADE_IN = 7,       // update_fade_in
-        MODE_RETURN_HOME = 8,   // update_walk_to_target
+        MODE_RETURN_HOME = 8,   // update_return_home
         MODE_MINE_CHASE = 9,    // update_chase_target
     };
 
@@ -55,7 +55,7 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     void cancel_appearance();
     void spawn_missile();
     void spawn_missile_volley();
-    void update_walk_to_target();
+    void update_return_home();
     void dispatch_state_update();
     void update_death_breakup();
     void update_aim_and_fire();

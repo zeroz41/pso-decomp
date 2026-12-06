@@ -37,7 +37,7 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-CollisionBody gyaranzo_missile_collision_body_b = {
+CollisionBody gyaranzo_missile_collision_body = {
     { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY,
     { 0.0f, 0.0f, 0.0f }, 0.0f
 };
@@ -48,7 +48,7 @@ static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = { { ATTAC
 TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target)
     : TObjCollidable(tl_04) {
     m_name = gyaranzo_missile_class_name;
-    init_collision_body_parts(this, &gyaranzo_missile_collision_body_b, 1);
+    init_collision_body_parts(this, &gyaranzo_missile_collision_body, 1);
     bodies->radius = 4.0f;
     VecCopy(&position, launch->position);
     target_id = target;

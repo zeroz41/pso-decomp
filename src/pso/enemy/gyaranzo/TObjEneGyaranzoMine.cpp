@@ -33,16 +33,16 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-CollisionBody gyaranzo_missile_collision_body = { { 0.0f, 0.0f, 0.0f },
-                                                  0.0f,
-                                                  0.0f,
-                                                  COLLISION_SHAPE_SPHERE,
-                                                  COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
-                                                      COLLISION_BODY_NO_RESPONSE_PLAYER |
-                                                      COLLISION_BODY_NO_RESPONSE_ENEMY |
-                                                      COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_OBJECT,
-                                                  { 0.0f, 0.0f, 0.0f },
-                                                  0.0f };
+CollisionBody gyaranzo_mine_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                               0.0f,
+                                               0.0f,
+                                               COLLISION_SHAPE_SPHERE,
+                                               COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                   COLLISION_BODY_NO_RESPONSE_PLAYER |
+                                                   COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                                   COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_OBJECT,
+                                               { 0.0f, 0.0f, 0.0f },
+                                               0.0f };
 
 TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin) : TObjCollidable(tl_04) {
     VecCopy(&position, pos);
@@ -66,7 +66,7 @@ TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s
     rotate_vector_by_matrix(0, &velocity, &velocity);
     pop_matrix();
     roll_distance = 0.0f;
-    init_collision_body_parts(this, &gyaranzo_missile_collision_body, 1);
+    init_collision_body_parts(this, &gyaranzo_mine_collision_body, 1);
     bodies->radius = 3.0f;
     register_object_by_id();
     arm_delay = 15;
