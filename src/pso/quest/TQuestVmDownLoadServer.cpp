@@ -399,7 +399,7 @@ const char *quest_download_server_class_name = "TQuestVmDownLoadServer";
 
 TQuestVmDownLoadServer::TQuestVmDownLoadServer(TObject *parent) : TObject(parent) {
     m_name = quest_download_server_class_name;
-    state = 0;
+    state = QUEST_DOWNLOAD_STATE_TALLY_FILE_BLOCKS;
     pad_22c = 0;
     total_blocks = 0;
     card_mask = 0;
@@ -442,19 +442,19 @@ TQuestVmDownLoadServer::~TQuestVmDownLoadServer() {
 void TQuestVmDownLoadServer::run_task() {
     this->check_client_connections();
     switch (state) {
-    case 0:
+    case QUEST_DOWNLOAD_STATE_TALLY_FILE_BLOCKS:
         this->count_download_file_blocks();
         break;
-    case 1:
+    case QUEST_DOWNLOAD_STATE_CLOSE_WINDOW:
         this->close_window();
         break;
-    case 2:
+    case QUEST_DOWNLOAD_STATE_OPEN:
         this->open();
         break;
-    case 3:
+    case QUEST_DOWNLOAD_STATE_UPDATE_MC_SELECT_UNUSED:
         this->update_mc_select();
         break;
-    case 4:
+    case QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT:
         if (TLobby::connection_lost != 0) {
             if (status_window != NULL) {
                 status_window->suspend_update();
@@ -472,61 +472,61 @@ void TQuestVmDownLoadServer::run_task() {
             this->handle_confirm_input();
         }
         break;
-    case 5:
+    case QUEST_DOWNLOAD_STATE_CHECK_MEMCARD_SLOT:
         this->check_memcard_slot();
         break;
-    case 6:
+    case QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_WINDOW:
         this->handle_confirm_window();
         break;
-    case 7:
+    case QUEST_DOWNLOAD_STATE_FIND_FREE_FILE_NAMES:
         this->find_free_file_names();
         break;
-    case 8:
+    case QUEST_DOWNLOAD_STATE_BUILD_FILE_SLOT_IMAGE:
         this->build_file_slot_image();
         break;
-    case 9:
+    case QUEST_DOWNLOAD_STATE_LOAD_QUEST_DATA:
         this->load_quest_data();
         break;
-    case 10:
+    case QUEST_DOWNLOAD_STATE_ABORT_DOWNLOAD:
         this->abort_download();
         break;
-    case 11:
+    case QUEST_DOWNLOAD_STATE_WRITE_MEMCARD_FILE:
         this->write_memcard_file();
         break;
-    case 12:
+    case QUEST_DOWNLOAD_STATE_WRITE_QUEST_DATA_NAMED:
         this->write_quest_data_named();
         break;
-    case 13:
+    case QUEST_DOWNLOAD_STATE_FINISH_DOWNLOAD:
         this->finish_download();
         break;
-    case 14:
+    case QUEST_DOWNLOAD_STATE_BUILD_FILE_INFO_IMAGE:
         this->build_file_info_image();
         break;
-    case 15:
+    case QUEST_DOWNLOAD_STATE_WRITE_QUEST_DATA:
         this->write_quest_data();
         break;
-    case 16:
+    case QUEST_DOWNLOAD_STATE_CLOSE_DOWNLOAD:
         this->close_download();
         break;
-    case 19:
+    case QUEST_DOWNLOAD_STATE_HANDLE_DOWNLOAD_DONE_INPUT:
         this->handle_download_done_input();
         break;
-    case 20:
+    case QUEST_DOWNLOAD_STATE_CHECK_CANCEL_INPUT:
         this->check_cancel_input();
         break;
-    case 17:
+    case QUEST_DOWNLOAD_STATE_CLOSE:
         this->close();
         break;
-    case 18:
+    case QUEST_DOWNLOAD_STATE_HANDLE_STATUS_MESSAGE_INPUT:
         this->handle_status_message_input();
         break;
-    case 21:
+    case QUEST_DOWNLOAD_STATE_DESTROY:
         this->destroy();
         break;
-    case 22:
+    case QUEST_DOWNLOAD_STATE_CLOSE_MESSAGE:
         this->close_message();
         break;
-    case 23:
+    case QUEST_DOWNLOAD_STATE_CHECK_DISMISS_TO_CLOSE_INPUT:
         this->check_dismiss_to_close_input();
         break;
     }
@@ -549,7 +549,7 @@ void TQuestVmDownLoadServer::count_download_file_blocks() {
             this->state_file_blocks = n;
             this->file_count += 1;
         } else {
-            this->state = 21;
+            this->state = QUEST_DOWNLOAD_STATE_DESTROY;
             return;
         }
     }
@@ -561,7 +561,7 @@ void TQuestVmDownLoadServer::count_download_file_blocks() {
             this->slot_file_blocks = n;
             this->file_count += 1;
         } else {
-            this->state = 21;
+            this->state = QUEST_DOWNLOAD_STATE_DESTROY;
             return;
         }
     }
@@ -573,20 +573,20 @@ void TQuestVmDownLoadServer::count_download_file_blocks() {
             this->info_file_blocks = n;
             this->file_count += 1;
         } else {
-            this->state = 21;
+            this->state = QUEST_DOWNLOAD_STATE_DESTROY;
             return;
         }
     }
     if (this->total_blocks > 0) {
-        this->state = 1;
+        this->state = QUEST_DOWNLOAD_STATE_CLOSE_WINDOW;
         return;
     }
-    this->state = 21;
+    this->state = QUEST_DOWNLOAD_STATE_DESTROY;
 }
 
 void TQuestVmDownLoadServer::close_window() {
     TWindowBase *window;
-    this->state = 2;
+    this->state = QUEST_DOWNLOAD_STATE_OPEN;
     window = this->status_window;
     if (window != NULL) {
         window->close();
@@ -613,8 +613,8 @@ void TQuestVmDownLoadServer::update_mc_select() {
         }
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
             TAdMcSelectGC::select_if_mc_present();
-            show_status_message((get_message_text(66)), 1);
-            this->state = 20;
+            show_status_message((get_message_text(TEXT_GAME_MESSAGES_HOW_TO_PLAY_DOWNLOADED_QUEST)), 1);
+            this->state = QUEST_DOWNLOAD_STATE_CHECK_CANCEL_INPUT;
             return;
         }
         if (this->message_window == 0) {
@@ -659,8 +659,9 @@ void TQuestVmDownLoadServer::open() {
         }
         this->mc_select = TAdMcSelectGC::create(tl_03);
     }
-    this->state = 4;
-    show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1), 1);
+    this->state = QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT;
+    show_status_message(
+        get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD), 1);
 }
 
 void TQuestVmDownLoadServer::handle_confirm_input() {
@@ -668,13 +669,13 @@ void TQuestVmDownLoadServer::handle_confirm_input() {
     context = &controller_input_state.controllers[0];
     if (test_pressed_buttons_packed(context, BUTTON_A)) {
         TAdMcSelectGC::select_if_mc_present();
-        this->state = 5;
+        this->state = QUEST_DOWNLOAD_STATE_CHECK_MEMCARD_SLOT;
         return;
     }
     if (test_pressed_buttons_packed(context, BUTTON_B)) {
         TAdMcSelectGC::select_if_mc_present();
-        this->show_status_message(get_message_text(66), 1);
-        this->state = 20;
+        this->show_status_message(get_message_text(TEXT_GAME_MESSAGES_HOW_TO_PLAY_DOWNLOADED_QUEST), 1);
+        this->state = QUEST_DOWNLOAD_STATE_CHECK_CANCEL_INPUT;
     }
 }
 
@@ -696,20 +697,20 @@ void TQuestVmDownLoadServer::check_memcard_slot() {
             seq = new TMCFormatSequence(this, slot);
             seq->done_callback = reset_state_on_format_done;
             seq->error_callback = TQuestVmDownLoadServer::reset_state_on_format_error;
-            this->state = 22;
+            this->state = QUEST_DOWNLOAD_STATE_CLOSE_MESSAGE;
             break;
         case MEMCARD_RESULT_BUSY:
         case MEMCARD_RESULT_NO_CARD:
             return;
         default:
             if (cap < this->total_blocks) {
-                show_status_message(get_message_text(69), 1);
-                this->state = 18;
+                show_status_message(get_message_text(TEXT_GAME_MESSAGES_DOWNLOAD_NO_FREE_SPACE), 1);
+                this->state = QUEST_DOWNLOAD_STATE_HANDLE_STATUS_MESSAGE_INPUT;
                 return;
             }
             if (get_memcard_free_files(slot) < this->file_count) {
-                show_status_message(get_message_text(96), 1);
-                this->state = 18;
+                show_status_message(get_message_text(TEXT_GAME_MESSAGES_DOWNLOAD_NO_FREE_SPACE_2), 1);
+                this->state = QUEST_DOWNLOAD_STATE_HANDLE_STATUS_MESSAGE_INPUT;
                 return;
             }
             if (this->status_window != NULL) {
@@ -719,13 +720,14 @@ void TQuestVmDownLoadServer::check_memcard_slot() {
             this->status_window = (TWindowBase *)init_shop_judgment_window(get_window_layout_position(43));
             show_status_message(get_message_text(TEXT_GAME_MESSAGES_MEMORY_CARD_OK_PROMPT), 1);
             this->memcard_slot = slot;
-            this->state = 6;
+            this->state = QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_WINDOW;
             return;
         }
     } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
         TAdMcSelectGC::update_state();
-        show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1), 1);
-        this->state = 4;
+        show_status_message(
+            get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD), 1);
+        this->state = QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT;
     }
 }
 
@@ -742,7 +744,7 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
                     ((TWindowBase *)this->status_window)->close();
                     this->status_window = 0U;
                 }
-                this->state = 7;
+                this->state = QUEST_DOWNLOAD_STATE_FIND_FREE_FILE_NAMES;
                 return;
             }
             if (selected_menu_value == 1) {
@@ -754,8 +756,10 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
                     ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
                 }
                 TAdMcSelectGC::update_state();
-                show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1), 1);
-                this->state = 4;
+                show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD,
+                                                             TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD),
+                                    1);
+                this->state = QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT;
                 return;
             }
         }
@@ -768,8 +772,10 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
                 ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
             }
             TAdMcSelectGC::update_state();
-            show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1), 1);
-            this->state = 4;
+            show_status_message(
+                get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD),
+                1);
+            this->state = QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT;
         }
     }
 }
@@ -787,12 +793,12 @@ void TQuestVmDownLoadServer::find_free_file_names() {
             if (TAdPlayerLoadGC::find_card_file(this->memcard_slot, buf) == (u32)MEMCARD_RESULT_NO_FILE) {
                 sprintf(this->slot_file_name, "%s%02d", quest_file_prefix, i);
                 sprintf(this->state_file_name, "%s%02d", quest_file_prefix, i + 1);
-                this->state = 8;
+                this->state = QUEST_DOWNLOAD_STATE_BUILD_FILE_SLOT_IMAGE;
                 return;
             }
         }
     }
-    this->state = 17;
+    this->state = QUEST_DOWNLOAD_STATE_CLOSE;
 }
 
 void TQuestVmDownLoadServer::build_file_slot_image() {
@@ -823,20 +829,20 @@ void TQuestVmDownLoadServer::build_file_slot_image() {
                 release_card_banner_and_icon(&req);
                 switch (r) {
                 case -0x100:
-                    this->state = 17;
+                    this->state = QUEST_DOWNLOAD_STATE_CLOSE;
                     break;
                 default:
                     if (r != this->slot_file_blocks) {
                         this->slot_file_blocks = r;
                     }
-                    this->state = 9;
+                    this->state = QUEST_DOWNLOAD_STATE_LOAD_QUEST_DATA;
                     break;
                 }
             } else {
-                this->state = 17;
+                this->state = QUEST_DOWNLOAD_STATE_CLOSE;
             }
         } else {
-            this->state = 17;
+            this->state = QUEST_DOWNLOAD_STATE_CLOSE;
         }
     }
 }
@@ -846,13 +852,14 @@ void TQuestVmDownLoadServer::load_quest_data() {
     memcard_access_active = 1;
     if (write_card_file_protected(this->memcard_slot, this->slot_file_name, this->save_image,
                                   (s32)(this->slot_file_blocks)) == 0) {
-        this->state = 10;
-        show_status_message(get_message_text(12), 1);
+        this->state = QUEST_DOWNLOAD_STATE_ABORT_DOWNLOAD;
+        show_status_message(get_message_text(TEXT_GAME_MESSAGES_SAVING), 1);
         quest_download_in_progress = 1;
         return;
     }
-    show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 2), 1);
-    this->state = 23;
+    show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_CARD_DAMAGED),
+                        1);
+    this->state = QUEST_DOWNLOAD_STATE_CHECK_DISMISS_TO_CLOSE_INPUT;
     memcard_access_active = 0;
 }
 
@@ -863,7 +870,7 @@ void TQuestVmDownLoadServer::abort_download() {
             safe_free(this->save_image);
             this->save_image = 0U;
         }
-        this->state = 11;
+        this->state = QUEST_DOWNLOAD_STATE_WRITE_MEMCARD_FILE;
         memcard_access_active = 0;
     }
 }
@@ -896,20 +903,20 @@ void TQuestVmDownLoadServer::write_memcard_file() {
                 release_card_banner_and_icon(&req);
                 switch (r) {
                 case -0x100:
-                    this->state = 17;
+                    this->state = QUEST_DOWNLOAD_STATE_CLOSE;
                     break;
                 default:
                     if (r != this->state_file_blocks) {
                         this->state_file_blocks = r;
                     }
-                    this->state = 12;
+                    this->state = QUEST_DOWNLOAD_STATE_WRITE_QUEST_DATA_NAMED;
                     break;
                 }
             } else {
-                this->state = 17;
+                this->state = QUEST_DOWNLOAD_STATE_CLOSE;
             }
         } else {
-            this->state = 17;
+            this->state = QUEST_DOWNLOAD_STATE_CLOSE;
         }
     }
 }
@@ -919,12 +926,13 @@ void TQuestVmDownLoadServer::write_quest_data_named() {
     memcard_access_active = 1;
     if (write_card_file_protected(this->memcard_slot, this->state_file_name, this->save_image,
                                   this->state_file_blocks) == 0) {
-        this->state = 13;
-        show_status_message(get_message_text(12), 1);
+        this->state = QUEST_DOWNLOAD_STATE_FINISH_DOWNLOAD;
+        show_status_message(get_message_text(TEXT_GAME_MESSAGES_SAVING), 1);
         return;
     }
-    show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 2), 1);
-    this->state = 23;
+    show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_CARD_DAMAGED),
+                        1);
+    this->state = QUEST_DOWNLOAD_STATE_CHECK_DISMISS_TO_CLOSE_INPUT;
     memcard_access_active = 0;
 }
 
@@ -938,7 +946,7 @@ void TQuestVmDownLoadServer::finish_download() {
         if (this->icon_menu != NULL) {
             ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
         }
-        this->state = 14;
+        this->state = QUEST_DOWNLOAD_STATE_BUILD_FILE_INFO_IMAGE;
         memcard_access_active = 0;
     }
 }
@@ -946,9 +954,9 @@ void TQuestVmDownLoadServer::finish_download() {
 void TQuestVmDownLoadServer::build_file_info_image() {
     CardSaveDescriptor req;
     s32 r;
-    if (quest_download_kind != 1) {
-        this->show_status_message(get_message_text(65), 1);
-        this->state = 19;
+    if (quest_download_kind != QUEST_DOWNLOAD_KIND_QUEST_WITH_IMAGE) {
+        this->show_status_message(get_message_text(TEXT_GAME_MESSAGES_DOWNLOAD_COMPLETE), 1);
+        this->state = QUEST_DOWNLOAD_STATE_HANDLE_DOWNLOAD_DONE_INPUT;
         return;
     }
     if (this->memcard_slot >= 0 && quest_download_file_info.size > 0) {
@@ -977,24 +985,24 @@ void TQuestVmDownLoadServer::build_file_info_image() {
                     release_card_banner_and_icon(&req);
                     switch (r) {
                     case -0x100:
-                        this->state = 17;
+                        this->state = QUEST_DOWNLOAD_STATE_CLOSE;
                         break;
                     default:
                         if (r != this->info_file_blocks) {
                             this->info_file_blocks = r;
                         }
-                        this->state = 15;
+                        this->state = QUEST_DOWNLOAD_STATE_WRITE_QUEST_DATA;
                         break;
                     }
                 } else {
-                    this->state = 17;
+                    this->state = QUEST_DOWNLOAD_STATE_CLOSE;
                 }
             } else {
-                this->state = 17;
+                this->state = QUEST_DOWNLOAD_STATE_CLOSE;
             }
         }
     } else {
-        this->state = 17;
+        this->state = QUEST_DOWNLOAD_STATE_CLOSE;
     }
 }
 
@@ -1003,12 +1011,13 @@ void TQuestVmDownLoadServer::write_quest_data() {
     memcard_access_active = 1;
     if (write_card_file_protected(this->memcard_slot, quest_file_99_name, this->save_image,
                                   (s32)(this->info_file_blocks)) == 0) {
-        this->state = 16;
-        show_status_message(get_message_text(12), 1);
+        this->state = QUEST_DOWNLOAD_STATE_CLOSE_DOWNLOAD;
+        show_status_message(get_message_text(TEXT_GAME_MESSAGES_SAVING), 1);
         return;
     }
-    show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 2), 1);
-    this->state = 23;
+    show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_CARD_DAMAGED),
+                        1);
+    this->state = QUEST_DOWNLOAD_STATE_CHECK_DISMISS_TO_CLOSE_INPUT;
     memcard_access_active = 0;
 }
 
@@ -1022,8 +1031,8 @@ void TQuestVmDownLoadServer::close_download() {
         if (this->icon_menu != NULL) {
             ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
         }
-        show_status_message((get_message_text(65)), 1);
-        this->state = 19;
+        show_status_message((get_message_text(TEXT_GAME_MESSAGES_DOWNLOAD_COMPLETE)), 1);
+        this->state = QUEST_DOWNLOAD_STATE_HANDLE_DOWNLOAD_DONE_INPUT;
         memcard_access_active = 0;
     }
 }
@@ -1046,8 +1055,9 @@ void TQuestVmDownLoadServer::close() {
         ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
     }
     TAdMcSelectGC::update_state();
-    show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1)), 1);
-    this->state = 4;
+    show_status_message(
+        (get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD)), 1);
+    this->state = QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT;
     quest_download_in_progress = 0;
 }
 
@@ -1057,7 +1067,8 @@ void TQuestVmDownLoadServer::check_client_connections() {
     s32 chan;
 
     state_now = this->state;
-    if ((state_now == 0) || (state_now == 21) || (state_now == 22)) {
+    if ((state_now == QUEST_DOWNLOAD_STATE_TALLY_FILE_BLOCKS) || (state_now == QUEST_DOWNLOAD_STATE_DESTROY) ||
+        (state_now == QUEST_DOWNLOAD_STATE_CLOSE_MESSAGE)) {
         return;
     }
     {
@@ -1082,10 +1093,10 @@ void TQuestVmDownLoadServer::check_client_connections() {
                 this->prev_card_mask = card_mask_now;
                 if (quest_download_in_progress != 0) {
                     quest_download_in_progress = 0;
-                    show_status_message((get_message_text(11)), 1);
-                    this->state = 18;
+                    show_status_message((get_message_text(TEXT_GAME_MESSAGES_SAVE_FAILED)), 1);
+                    this->state = QUEST_DOWNLOAD_STATE_HANDLE_STATUS_MESSAGE_INPUT;
                 } else {
-                    this->state = 1;
+                    this->state = QUEST_DOWNLOAD_STATE_CLOSE_WINDOW;
                 }
             }
         }
@@ -1114,8 +1125,10 @@ void TQuestVmDownLoadServer::handle_status_message_input() {
         p = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(p, BUTTON_A) || test_pressed_buttons_packed(p, BUTTON_B)) {
             TAdMcSelectGC::update_state();
-            this->show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1)), 1);
-            this->state = 4;
+            this->show_status_message(
+                (get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD)),
+                1);
+            this->state = QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT;
         }
     }
 }
@@ -1126,13 +1139,14 @@ void TQuestVmDownLoadServer::handle_download_done_input() {
     quest_download_in_progress = 0;
     if (test_pressed_buttons_packed(context, BUTTON_A)) {
         TAdMcSelectGC::update_state();
-        this->show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1)), 1);
-        this->state = 4;
+        this->show_status_message(
+            (get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_SELECT_MEMORY_CARD)), 1);
+        this->state = QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT;
     }
     if (test_pressed_buttons_packed(context, BUTTON_B)) {
         TAdMcSelectGC::select_if_mc_present();
-        this->show_status_message((get_message_text(66)), 1);
-        this->state = 20;
+        this->show_status_message((get_message_text(TEXT_GAME_MESSAGES_HOW_TO_PLAY_DOWNLOADED_QUEST)), 1);
+        this->state = QUEST_DOWNLOAD_STATE_CHECK_CANCEL_INPUT;
     }
 }
 
@@ -1141,7 +1155,7 @@ void TQuestVmDownLoadServer::check_cancel_input() {
     context = &controller_input_state.controllers[0];
     if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B)) {
         TLobby::return_to_main_menu();
-        this->state = 21;
+        this->state = QUEST_DOWNLOAD_STATE_DESTROY;
     }
 }
 
@@ -1160,13 +1174,13 @@ s32 TQuestVmDownLoadServer::get_total_blocks() {
 
 void reset_state_on_format_done(TMCFormatSequence *) {
     if (quest_vm_download_server_instance != NULL) {
-        quest_vm_download_server_instance->state = 0;
+        quest_vm_download_server_instance->state = QUEST_DOWNLOAD_STATE_TALLY_FILE_BLOCKS;
     }
 }
 
 void TQuestVmDownLoadServer::reset_state_on_format_error(TMCFormatSequence *) {
     if (quest_vm_download_server_instance != NULL) {
-        quest_vm_download_server_instance->state = 0;
+        quest_vm_download_server_instance->state = QUEST_DOWNLOAD_STATE_TALLY_FILE_BLOCKS;
     }
 }
 
@@ -1174,7 +1188,7 @@ void TQuestVmDownLoadServer::check_dismiss_to_close_input() {
     if (this->message_window == 0 || TMessageWindowController::is_ready()) {
         ControllerInputContext *p = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(p, BUTTON_A) || test_pressed_buttons_packed(p, BUTTON_B)) {
-            this->state = 17;
+            this->state = QUEST_DOWNLOAD_STATE_CLOSE;
         }
     }
 }
@@ -1183,7 +1197,7 @@ const char *mc_format_sequence_class_name = "TMCFormatSequence";
 
 TMCFormatSequence::TMCFormatSequence(TObject *parent, s32 card_slot) : TObject(parent) {
     this->m_name = mc_format_sequence_class_name;
-    this->state = 0;
+    this->state = MC_FORMAT_STATE_OPEN_PROMPT;
     this->card_slot = card_slot;
     this->done_callback = NULL;
     this->error_callback = NULL;
@@ -1232,7 +1246,7 @@ void TMCFormatSequence::open_windows() {
     if (this->confirm_menu == NULL) {
         this->confirm_menu = init_shop_judgment_window(get_window_layout_position(43));
     }
-    this->state = 1;
+    this->state = MC_FORMAT_STATE_CONFIRM;
 }
 
 void TMCFormatSequence::process_format_result() {
@@ -1240,39 +1254,39 @@ void TMCFormatSequence::process_format_result() {
 
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
         show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
-        this->state = 3;
+        this->state = MC_FORMAT_STATE_ERROR_ACK;
         return;
     }
     if (TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) {
         show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
-        this->state = 3;
+        this->state = MC_FORMAT_STATE_ERROR_ACK;
         return;
     }
     if ((u32)(TAdPlayerLoadGC::check_memcard_status(this->card_slot) + 0x10000) !=
         (u32)(MEMCARD_RESULT_CORRUPT + 0x10000)) {
         show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
-        this->state = 3;
+        this->state = MC_FORMAT_STATE_ERROR_ACK;
         return;
     }
     if ((this->confirm_menu != NULL) && this->confirm_menu->is_decided()) {
         selected_menu_value = this->confirm_menu->get_selected_value();
         if (selected_menu_value == 0) {
             if (start_memcard_format(this->card_slot, 0, 0, 0, 0) == 0) {
-                this->state = 2;
+                this->state = MC_FORMAT_STATE_FORMATTING;
             } else {
                 show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
-                this->state = 3;
+                this->state = MC_FORMAT_STATE_ERROR_ACK;
             }
         }
         if (selected_menu_value == 1) {
             close_window();
-            this->state = 4;
+            this->state = MC_FORMAT_STATE_DONE_ACK;
         }
         this->confirm_menu->close();
         this->confirm_menu = NULL;
     }
     if ((this->confirm_menu != NULL) && this->confirm_menu->is_cancelled()) {
-        this->state = 4;
+        this->state = MC_FORMAT_STATE_DONE_ACK;
         this->confirm_menu->close();
         this->confirm_menu = NULL;
         close_window();
@@ -1282,12 +1296,12 @@ void TMCFormatSequence::process_format_result() {
 void TMCFormatSequence::check_memcard_load_result() {
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
         show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
-        this->state = 3;
+        this->state = MC_FORMAT_STATE_ERROR_ACK;
         return;
     }
     if (poll_memcard_result(this->card_slot) == 0) {
         show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_CARD_FORMATTED)), 0);
-        this->state = 4;
+        this->state = MC_FORMAT_STATE_DONE_ACK;
     }
 }
 

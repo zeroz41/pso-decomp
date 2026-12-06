@@ -24,7 +24,7 @@ s32 init_ancient1_area(void) {
     } else {
         init_music_sequencer(MUSIC_PROGRAM_ANCIENT);
     }
-    set_story_flag_or_send_quest_flag(0x30);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_RUINS_REACHED);
     return 1;
 }
 

@@ -338,7 +338,7 @@ void unlock_main_warp_destination(s32 id) {
     if (get_episode() == EPISODE_1) {
         TObjCityMainWarp::set_active_bit(id);
         if (id == 8) {
-            set_story_flag_or_send_quest_flag(0x30);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_RUINS_REACHED);
         }
     } else {
         switch (id) {

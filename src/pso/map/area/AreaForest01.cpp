@@ -24,7 +24,7 @@ s32 init_forest1_area(void) {
     } else {
         init_music_sequencer(MUSIC_PROGRAM_FOREST);
     }
-    set_story_flag_or_send_quest_flag(0x14);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_FOREST_REACHED);
     return 1;
 }
 

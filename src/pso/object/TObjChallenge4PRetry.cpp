@@ -65,7 +65,7 @@ s32 init_jungle_area(void) {
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         switch (((s32)get_current_floor_area())) {
         case AREA_CENTRAL_CONTROL_AREA:
-            set_story_flag_or_send_quest_flag(0x51);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_CENTRAL_CONTROL_AREA_REACHED);
             break;
         }
     }
@@ -110,10 +110,10 @@ s32 initialize_boss_scene(void) {
         area = get_current_floor_area();
         switch (area) {
         case AREA_SEABED_UPPER:
-            set_story_flag_or_send_quest_flag(0x54);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_SEABED_UPPER_REACHED);
             break;
         case AREA_SEABED_LOWER:
-            set_story_flag_or_send_quest_flag(0x55);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_SEABED_LOWER_REACHED);
             break;
         }
     }
@@ -246,7 +246,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
         queue_destruction();
         if (is_quest_active() == 1) {
             TLobby::clear_counter();
-            evt2_random_enemies_mode = 0;
+            quest_source = QUEST_SOURCE_NONE;
             set_keyboard_input_flag();
         }
         return;

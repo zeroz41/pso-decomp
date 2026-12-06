@@ -1,5 +1,6 @@
 #pragma defer_codegen off
 #include "pso/object/quest/TObjTagChallenge.h"
+#include "pso/player/PlayerClassFlags.h"
 #include "pso/map/Episode.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/window/TObjCHTimeWin.h"
@@ -244,7 +245,7 @@ void apply_challenge_rank_title() {
     ChallengeRankOverride *entry;
 
     record = get_character_save_record(0xFFFF);
-    if (resolve_challenge_record_set(RECORD_SET_CURRENT) != 0) {
+    if (resolve_challenge_record_set(RECORD_SET_CURRENT) != RECORD_SET_EP1) {
         return;
     }
     if (challenge_mode_state.rank_result_title[0] == 0) {
@@ -285,7 +286,7 @@ s32 record_challenge_stage_time(s32 clear_time) {
     improved = 0;
     const s32 stage = challenge_mode_state.stage;
     if (times[stage] == 0) {
-        if (resolve_challenge_record_set(RECORD_SET_CURRENT) == 0) {
+        if (resolve_challenge_record_set(RECORD_SET_CURRENT) == RECORD_SET_EP1) {
             apply_challenge_rank_title();
         }
         improved = 1;
@@ -522,7 +523,7 @@ void TChallenge::update_card_save_info() {
     if (player == NULL) {
         return;
     }
-    record->challenge.tombstone.phase = resolve_challenge_record_set(-1);
+    record->challenge.tombstone.phase = resolve_challenge_record_set(RECORD_SET_CURRENT);
     record->challenge.tombstone.layout = challenge_mode_state.stage;
     record->challenge.tombstone.floor = get_current_floor();
     if (record->challenge.tombstone.deaths < 0) {
@@ -592,7 +593,7 @@ void spawn_challenge_tombstones() {
         rec = &challenge_mode_state.client_records[i];
         if (rec->present != 0 && get_player_by_client_id(i) != NULL) {
             info = &rec->records.tombstone;
-            if (info->deaths > 0 && info->phase == resolve_challenge_record_set(-1) &&
+            if (info->deaths > 0 && info->phase == resolve_challenge_record_set(RECORD_SET_CURRENT) &&
                 info->layout == challenge_mode_state.stage &&
                 static_cast<s8>(info->floor) == challenge_mode_state.current_floor) {
                 TObjTombstone::create(tl_07, i, info);
@@ -651,7 +652,7 @@ TChallenge::TChallenge(TObject *parent) : TObject(parent) {
     missing_records_timer = 0;
     records_save_pending = 1;
     quest_send_timer = 0;
-    state = 0;
+    state = TCHALLENGE_STATE_INITIALIZE_WINDOWS;
 }
 
 TChallenge::~TChallenge() {
@@ -666,7 +667,7 @@ void TChallenge::run_task() {
         return;
     }
     request_missing_challenge_records();
-    static ChallengeStepFn table[3] = {
+    static ChallengeStepFn table[TCHALLENGE_STATE_COUNT] = {
         &TChallenge::initialize_windows,
         &TChallenge::wait_for_quest,
         &TChallenge::update_active,
@@ -720,7 +721,7 @@ void TChallenge::initialize_windows() {
     if (flag != 0) {
         create_obj_tag_challenge(tl_07);
         TObjBagWarnWin::create(tl_07);
-        state = 1;
+        state = TCHALLENGE_STATE_WAIT_FOR_QUEST;
     }
 }
 
@@ -732,7 +733,7 @@ void TChallenge::wait_for_quest() {
             clear_challenge_record_window();
             free_chat_last_line();
             TObjWarnChime::create(this);
-            this->state = 2;
+            this->state = TCHALLENGE_STATE_UPDATE_ACTIVE;
         }
     }
 }
@@ -844,41 +845,42 @@ void TChallenge::update_quest_challenge_state() {
     s32 id;
     s32 n;
 
-    n = 0;
+    n = CHALLENGE_RECORD_WINDOW_CLOSED;
     if (local_client_id == designated_client_id) {
         switch (TQuestListOnline::get_list_state()) {
-        case 1:
+        case QUEST_LIST_ONLINE_OPEN_CATEGORIES:
             break;
-        case 2:
+        case QUEST_LIST_ONLINE_OPEN_EPISODE_1:
             id = get_selected_quest_id();
-            n = 1;
+            n = CHALLENGE_RECORD_WINDOW_EP1_PROGRESS;
             if (id >= 0x33 && id <= 0x3B) {
                 n = id - 0x30;
             }
             break;
-        case 3:
+        case QUEST_LIST_ONLINE_OPEN_EPISODE_2:
             id = get_selected_quest_id();
-            n = 2;
+            n = CHALLENGE_RECORD_WINDOW_EP2_PROGRESS;
             if (id >= 0x3D && id <= 0x41) {
                 n = id - 0x31;
             }
             break;
         }
-        if (n == 0) {
+        if (n == CHALLENGE_RECORD_WINDOW_CLOSED) {
             if (--quest_send_timer < 0) {
                 quest_send_timer = 0;
             }
         } else {
             quest_send_timer = 30;
         }
-        if ((quest_send_timer <= 0 || n != 0) && n != challenge_mode_state.record_window_mode) {
+        if ((quest_send_timer <= 0 || n != CHALLENGE_RECORD_WINDOW_CLOSED) &&
+            n != challenge_mode_state.record_window_mode) {
             send_challenge_with_value(this, n);
         }
     }
 }
 
 void TChallenge::set_challenge_record_page(s32 mode) {
-    if (mode < 0 || mode >= 17) {
+    if (mode < 0 || mode >= CHALLENGE_RECORD_WINDOW_MODE_COUNT) {
         return;
     }
     if (challenge_mode_state.record_window_mode != mode) {

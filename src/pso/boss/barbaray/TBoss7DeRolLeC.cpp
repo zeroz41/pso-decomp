@@ -3593,7 +3593,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
             assign_slots_from_list(joints[i]);
         }
         refresh_and_send_entity_flags();
-        set_story_flag_or_send_quest_flag(0x4C);
+        set_story_flag_or_send_quest_flag(STORY_FLAG_BARBA_RAY_DEFEATED);
         VecCopy(&position, &saved);
         update_prev_position();
         actorFlags = 0x12008;

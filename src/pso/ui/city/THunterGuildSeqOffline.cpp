@@ -31,6 +31,7 @@
 #include "pso/player/OtherPlayersHold.h"
 #include "pso/quest/QuestActiveFlag.h"
 #include "ArrayCount.h"
+#include "pso/ui/CounterTextLookup.h"
 
 // The quest-list callbacks before the guild sequence proper are built in source order;
 // the rest of the file uses deferred code generation (reverse order in .text).
@@ -98,19 +99,19 @@ void THunterGuildSeqOffline::set_state_close2(TShopWindowBase *) {
 
 void THunterGuildSeqOffline::set_enemy_mode_5(TObject *) {
     set_enemy_mode_flag();
-    evt2_random_enemies_mode = 5;
+    quest_source = QUEST_SOURCE_OFFLINE_FILE_REFRESH;
     set_keyboard_input_flag();
 }
 
 void THunterGuildSeqOffline::set_enemy_mode_1(TObject *) {
     set_enemy_mode_flag();
-    evt2_random_enemies_mode = 1;
+    quest_source = QUEST_SOURCE_OFFLINE_FILE;
     set_keyboard_input_flag();
 }
 
 void THunterGuildSeqOffline::set_enemy_mode_0(TObject *) {
     TLobby::clear_counter();
-    evt2_random_enemies_mode = 0;
+    quest_source = QUEST_SOURCE_NONE;
     set_keyboard_input_flag();
 }
 

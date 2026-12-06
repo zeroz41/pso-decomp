@@ -3634,7 +3634,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
             assign_slots_from_list(joints[i]);
         }
         refresh_and_send_entity_flags();
-        set_story_flag_or_send_quest_flag(0x20);
+        set_story_flag_or_send_quest_flag(STORY_FLAG_DE_ROL_LE_DEFEATED);
         VecCopy(&position, &save);
         update_prev_position();
         actorFlags = 0x12008;

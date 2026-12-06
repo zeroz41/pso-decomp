@@ -79,7 +79,7 @@ TQuestListOffline::TQuestListOffline(TObject *parent, TShopWindowBase *sequence,
     } else {
         quests = offline_quest_entries;
     }
-    set_state(0);
+    set_state(QUEST_LIST_OFFLINE_CREATE_LIST);
 }
 
 TQuestListOffline::~TQuestListOffline() {
@@ -104,28 +104,28 @@ TQuestListOffline::~TQuestListOffline() {
 
 void TQuestListOffline::update_state() {
     switch (state) {
-    case 0:
+    case QUEST_LIST_OFFLINE_CREATE_LIST:
         init_quest_list_window();
         break;
-    case 1:
+    case QUEST_LIST_OFFLINE_SELECT:
         update_list_navigation();
         break;
-    case 2:
+    case QUEST_LIST_OFFLINE_CONFIRM:
         handle_confirm_dialog();
         break;
-    case 3:
+    case QUEST_LIST_OFFLINE_ACCEPT:
         if (on_accept) {
             on_accept(sequence);
         }
         queue_destruction();
         break;
-    case 5:
+    case QUEST_LIST_OFFLINE_CANCEL:
         if (on_cancel) {
             on_cancel(sequence);
         }
         queue_destruction();
         break;
-    case 4:
+    case QUEST_LIST_OFFLINE_DOWNLOAD:
         if (on_download) {
             on_download(sequence);
         }
@@ -191,7 +191,7 @@ void TQuestListOffline::init_quest_list_window() {
             shown_index = 0;
         }
     }
-    set_state(1);
+    set_state(QUEST_LIST_OFFLINE_SELECT);
 }
 
 void TQuestListOffline::update_list_navigation() {
@@ -212,13 +212,13 @@ void TQuestListOffline::update_list_navigation() {
         }
     }
     if (list_window != NULL && list_window->is_cancelled()) {
-        set_state(5);
+        set_state(QUEST_LIST_OFFLINE_CANCEL);
         return;
     }
     if (list_window != NULL && list_window->is_decided()) {
         sel = list_window->get_cursor_value();
         if (quests[sel].flags & 1) {
-            set_state(4);
+            set_state(QUEST_LIST_OFFLINE_DOWNLOAD);
             return;
         }
         if (confirm_window == NULL) {
@@ -237,7 +237,7 @@ void TQuestListOffline::update_list_navigation() {
             if (sequence != NULL) {
                 sequence->display_guild_message(5, 1);
             }
-            set_state(2);
+            set_state(QUEST_LIST_OFFLINE_CONFIRM);
         }
     }
 }
@@ -249,7 +249,7 @@ void TQuestListOffline::handle_confirm_dialog() {
             if (choice == 0) {
                 s32 cursor = list_window->get_cursor_value();
                 prepare_offline_quest_filenames(quests[cursor].filename);
-                set_state(3);
+                set_state(QUEST_LIST_OFFLINE_ACCEPT);
                 return;
             }
             if (choice == 1) {
@@ -257,7 +257,7 @@ void TQuestListOffline::handle_confirm_dialog() {
                 if (sequence != NULL) {
                     sequence->display_guild_message(25, 1);
                 }
-                set_state(0);
+                set_state(QUEST_LIST_OFFLINE_CREATE_LIST);
                 return;
             }
         }
@@ -266,7 +266,7 @@ void TQuestListOffline::handle_confirm_dialog() {
             if (sequence != NULL) {
                 sequence->display_guild_message(25, 1);
             }
-            set_state(0);
+            set_state(QUEST_LIST_OFFLINE_CREATE_LIST);
         }
     }
 }

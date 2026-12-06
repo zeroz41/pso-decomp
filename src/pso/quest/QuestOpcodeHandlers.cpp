@@ -1053,7 +1053,7 @@ s8 *quest_script_read_ptr;
 char *quest_string_append_cursor;
 
 int quest_active_flag;
-int evt2_random_enemies_mode;
+quest_source_id quest_source;
 
 enum qst_npc_technique {
     QST_NPC_TECHNIQUE_NONE = 0x00,
@@ -3608,7 +3608,7 @@ void qst_op_cmode_stage() {
     u32 layout_id;
 
     stage = (u32)qst_args[0].i;
-    layout_id = challenge_set_stage_count(-1);
+    layout_id = challenge_set_stage_count(RECORD_SET_CURRENT);
     if (is_split_screen() == 1) {
         if (stage < layout_id) {
             clamp_and_store_layout_index(stage);
@@ -4185,25 +4185,25 @@ void qst_op_check_rank_time(u8 src, u8 dst) {
         r = check_challenge_rank_time(qst_registers[src].i);
     }
     switch (r) {
-    case 2:
+    case CHALLENGE_RANK_CHECK_RANK_S:
         qst_registers[dst].i = 2;
         break;
-    case 1:
+    case CHALLENGE_RANK_CHECK_RANK_A:
         qst_registers[dst].i = 1;
         break;
-    case 0:
+    case CHALLENGE_RANK_CHECK_RANK_B:
         qst_registers[dst].i = 0;
         break;
-    case -1:
+    case CHALLENGE_RANK_CHECK_NO_PRIZE:
         qst_registers[dst].i = 3;
         break;
-    case -2:
+    case CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED:
         qst_registers[dst].i = 4;
         break;
-    case -3:
+    case CHALLENGE_RANK_CHECK_INVENTORY_FULL:
         qst_registers[dst].i = 5;
         break;
-    case -4:
+    case CHALLENGE_RANK_CHECK_ERROR:
     default:
         qst_registers[dst].i = 6;
         break;
@@ -5157,7 +5157,7 @@ void qst_op_qexit() {
 
 void TLobby::reset_random_enemies_mode(TObject *) {
     TLobby::clear_counter();
-    evt2_random_enemies_mode = 0;
+    quest_source = QUEST_SOURCE_NONE;
     set_keyboard_input_flag();
 }
 

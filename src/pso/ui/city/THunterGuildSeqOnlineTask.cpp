@@ -254,7 +254,7 @@ void handle_quest_ready() {
     TObjPlayer *p;
     OnlineQuestDownloadState *q;
     s32 r;
-    s32 m;
+    quest_source_id m;
     if (TQuestListOnline::init() != 0) {
         q = &quest_list_online_bin_download_state;
         TQuestListOnline::decompress_quest_buffer(q->buffer, q->size);
@@ -262,16 +262,16 @@ void handle_quest_ready() {
         decompress_online_quest_dat(q->buffer, q->size);
         set_enemy_mode_flag();
         r = is_challenge_mode();
-        m = 2;
+        m = QUEST_SOURCE_ONLINE;
         if (r != 0) {
-            m = 4;
+            m = QUEST_SOURCE_ONLINE_CHALLENGE;
         }
-        evt2_random_enemies_mode = m;
+        quest_source = m;
         set_keyboard_input_flag();
         TWindowCtrl::unsuppress_slot(local_client_id);
     } else {
         TLobby::clear_counter();
-        evt2_random_enemies_mode = 0;
+        quest_source = QUEST_SOURCE_NONE;
         clear_keyboard_input_flag();
         q = &quest_list_online_bin_download_state;
         if (q->buffer != NULL) {
@@ -315,7 +315,7 @@ void close_windows_and_reset() {
     OnlineQuestDownloadState *q;
     if (get_input() == 0) {
         TLobby::clear_counter();
-        evt2_random_enemies_mode = 0;
+        quest_source = QUEST_SOURCE_NONE;
         clear_keyboard_input_flag();
         q = &quest_list_online_bin_download_state;
         if (q->buffer != NULL) {

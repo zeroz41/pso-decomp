@@ -28,7 +28,7 @@ s32 init_cave1_area(void) {
         init_music_sequencer(MUSIC_PROGRAM_CAVE);
     }
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
-        set_story_flag_or_send_quest_flag(0x1E);
+        set_story_flag_or_send_quest_flag(STORY_FLAG_CAVE_REACHED);
     }
     return 1;
 }

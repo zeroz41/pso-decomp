@@ -20,12 +20,12 @@ enum TMCFormatSequence_state {
 // TQuestVmDownLoadServer.cpp (the class's TU).
 class TMCFormatSequence : public TObject {
 public:
-    void (*done_callback)(TMCFormatSequence *sequence);  // called in state 4: formatted, declined or cancelled
-    void (*error_callback)(TMCFormatSequence *sequence); // called in state 3, after the error message
-    s32 state;                                           // run_task's switch, 0-4
-    s32 card_slot;                                       // the card channel probed and formatted
-    s32 message_group;                                   // get_localized_text_entry(message_group, message_id):
-    s32 message_id;                                      // the question open_windows shows
+    void (*done_callback)(TMCFormatSequence *sequence);  // called in MC_FORMAT_STATE_DONE_ACK
+    void (*error_callback)(TMCFormatSequence *sequence); // called in MC_FORMAT_STATE_ERROR_ACK
+    TMCFormatSequence_state state;
+    s32 card_slot;     // the card channel probed and formatted
+    s32 message_group; // get_localized_text_entry(message_group, message_id):
+    s32 message_id;    // the question open_windows shows
     TWindowMessagePage *message_window;
     TWindowMenu *confirm_menu; // init_shop_judgment_window's yes/no menu
 

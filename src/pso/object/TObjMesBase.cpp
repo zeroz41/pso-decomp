@@ -21,11 +21,11 @@ TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollid
     apply_object_set_data(placement);
     messageLabel = set_params[0];
     messageBank = set_params[2];
-    if (messageBank < 0) {
-        messageBank = 0;
+    if (messageBank < QUEST_MANAGER_MISSION) {
+        messageBank = QUEST_MANAGER_MISSION;
     }
-    if (messageBank > 1) {
-        messageBank = 1;
+    if (messageBank > QUEST_MANAGER_AREA) {
+        messageBank = QUEST_MANAGER_AREA;
     }
     messageChild = NULL;
     messagePhase = 0;
@@ -59,10 +59,10 @@ void TObjMesBase::interact(u16) {
     if (label != 0) {
         TQuestManager *root = NULL;
         switch (messageBank) {
-        case 0:
+        case QUEST_MANAGER_MISSION:
             root = quest_mission_manager;
             break;
-        case 1:
+        case QUEST_MANAGER_AREA:
             root = quest_area_manager;
             break;
         }
@@ -84,11 +84,11 @@ void TObjMesBase::interact(u16) {
 void TObjMesBase::debug_draw_label() {
     messageLabel = set_params[0];
     messageBank = set_params[2];
-    if (messageBank < 0) {
-        messageBank = 0;
+    if (messageBank < QUEST_MANAGER_MISSION) {
+        messageBank = QUEST_MANAGER_MISSION;
     }
-    if (messageBank > 1) {
-        messageBank = 1;
+    if (messageBank > QUEST_MANAGER_AREA) {
+        messageBank = QUEST_MANAGER_AREA;
     }
     const char *names[2] = { "QUEST", "RICO" };
     set_debug_text_color(0xFF00FF);

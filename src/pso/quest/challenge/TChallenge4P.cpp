@@ -1,5 +1,6 @@
 #pragma defer_codegen off
 #include "pso/quest/challenge/ChallengeStageLoadouts.h"
+#include "pso/player/PlayerClassFlags.h"
 #include "pso/object/quest/TObjTagChallenge.h"
 #include <string.h>
 #include "pso/ui/window/TObjCHTimeWin.h"
@@ -205,8 +206,8 @@ s32 challenge_check_rank_time(s32 seed, s32 card) {
     s32 r;
     if (!is_challenge_mode_active() || challenge4p_mode_state.stage == -1 ||
         get_character_save_record((u16)card) == NULL) {
-        challenge4p_mode_state.result_rank = -4;
-        return -4;
+        challenge4p_mode_state.result_rank = CHALLENGE_RANK_CHECK_ERROR;
+        return CHALLENGE_RANK_CHECK_ERROR;
     }
     fabs_float(seed - challenge4p_mode_state.base_time);
     if (TLobby::is_value_out_of_range(seed)) {
@@ -214,17 +215,17 @@ s32 challenge_check_rank_time(s32 seed, s32 card) {
     }
     r = record_challenge_stage_clear(seed, card);
     if (r == -1) {
-        challenge4p_mode_state.result_rank = -1;
-        return -1;
+        challenge4p_mode_state.result_rank = CHALLENGE_RANK_CHECK_NO_PRIZE;
+        return CHALLENGE_RANK_CHECK_NO_PRIZE;
     }
     if (r < 0) {
-        challenge4p_mode_state.result_rank = -2;
-        return -2;
+        challenge4p_mode_state.result_rank = CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED;
+        return CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED;
     }
     CharacterSaveRecord *record = get_character_save_record((u16)card);
     if (record != 0 && record->is_bank_full()) {
-        challenge4p_mode_state.result_rank = -3;
-        return -3;
+        challenge4p_mode_state.result_rank = CHALLENGE_RANK_CHECK_INVENTORY_FULL;
+        return CHALLENGE_RANK_CHECK_INVENTORY_FULL;
     }
     challenge4p_mode_state.result_rank = r;
     return r;
@@ -237,11 +238,12 @@ s32 challenge_set_rank_threshold(s32 idx, s32 value, s32 arg) {
     ChallengeRankThreshold *e;
     ChallengeRankThreshold *p;
     ChallengeRankThreshold *end;
-    if (idx < 0 || idx >= ARRAY_COUNT(challenge4p_mode_state.rank_thresholds) || value < challenge_set_min_time(-1)) {
+    if (idx < 0 || idx >= ARRAY_COUNT(challenge4p_mode_state.rank_thresholds) ||
+        value < challenge_set_min_time(RECORD_SET_CURRENT)) {
         return 0;
     }
     if (idx == 0) {
-        value = challenge_set_max_time(-1);
+        value = challenge_set_max_time(RECORD_SET_CURRENT);
     }
     e = &challenge4p_mode_state.rank_thresholds[idx];
     if (e->time != 0) {
@@ -276,7 +278,7 @@ s32 challenge_create_reward_item(TItemData *item, u16 slot_index) {
     }
     if (record->register_in_free_room_slot(item) != 0) {
         threshold = &challenge4p_mode_state.rank_thresholds[challenge4p_mode_state.result_rank];
-        set = resolve_challenge_record_set(-1);
+        set = resolve_challenge_record_set(RECORD_SET_CURRENT);
         challenge_set_rank(&record->challenge, set)->award_flags |= threshold->award_flags;
         return 1;
     }
@@ -390,7 +392,7 @@ void clamp_and_store_layout_index(s32 stage) {
     s32 index;
 
     index = stage;
-    layout_id = challenge_set_stage_count(-1);
+    layout_id = challenge_set_stage_count(RECORD_SET_CURRENT);
     if ((index < 0) || (index >= layout_id)) {
         index = 0;
     }
@@ -515,7 +517,7 @@ s32 count_card_layout_entries(s32 client) {
     if (win == NULL) {
         return 0;
     }
-    id = resolve_challenge_record_set(-1);
+    id = resolve_challenge_record_set(RECORD_SET_CURRENT);
     arr = challenge_set_stage_times(&win->challenge, id);
     layout = challenge_set_stage_count(id);
     n = 0;
@@ -533,7 +535,7 @@ s32 calc_min_challenge_progress() {
     s32 min_progress;
     s32 i;
 
-    min_progress = challenge_set_stage_count(resolve_challenge_record_set(-1));
+    min_progress = challenge_set_stage_count(resolve_challenge_record_set(RECORD_SET_CURRENT));
     i = 0;
     do {
         if (get_player_by_client_id(i) != NULL) {
@@ -713,7 +715,7 @@ void save_challenge_tombstone_spot(s32 client) {
         ChallengeClientRecords *r = &challenge4p_mode_state.client_records[client];
         if (r->present != 0) {
             TObjTombstoneSpot *spot = &r->records.tombstone_spot;
-            spot->phase = resolve_challenge_record_set(-1);
+            spot->phase = resolve_challenge_record_set(RECORD_SET_CURRENT);
             spot->layout = challenge4p_mode_state.stage;
             spot->floor = challenge4p_mode_state.current_floor;
             VecCopy(&spot->position, &p->position);
@@ -752,8 +754,8 @@ void spawn_player_tombstones2() {
         r = &challenge4p_mode_state.client_records[i];
         if (r->present != 0 && get_player_by_client_id(i) != NULL) {
             t = &r->records.tombstone_spot;
-            if (t->phase == resolve_challenge_record_set(-1) && t->layout == challenge4p_mode_state.stage &&
-                t->floor == challenge4p_mode_state.current_floor) {
+            if (t->phase == resolve_challenge_record_set(RECORD_SET_CURRENT) &&
+                t->layout == challenge4p_mode_state.stage && t->floor == challenge4p_mode_state.current_floor) {
                 TObjTombstone::create_tombstone(tl_07, i, t);
             }
         }

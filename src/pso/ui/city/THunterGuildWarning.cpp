@@ -138,11 +138,11 @@ s32 get_guild_quest_list_stage(void) {
     }
     if (designated_client_id == local_client_id) {
         switch (TQuestListOnline::get_list_state()) {
-        case 0:
+        case QUEST_LIST_ONLINE_OPEN_NONE:
             return 3;
-        case 1:
+        case QUEST_LIST_ONLINE_OPEN_CATEGORIES:
             return 1;
-        case 2:
+        case QUEST_LIST_ONLINE_OPEN_EPISODE_1:
             return 2;
         default:
             return 0;

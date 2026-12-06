@@ -25,7 +25,7 @@ s32 init_temple_area(void) {
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         switch (get_current_floor_area()) {
         case AREA_VR_TEMPLE_BETA:
-            set_story_flag_or_send_quest_flag(0x4B);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_VR_TEMPLE_BETA_REACHED);
             break;
         }
     }

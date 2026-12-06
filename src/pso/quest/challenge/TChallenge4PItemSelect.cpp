@@ -53,7 +53,7 @@ TChallenge4PResult::TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode
     m_name = challenge_4p_result_class_name;
     slot_index = slot;
     result_code = resultCode;
-    state_1c = 0;
+    state_1c = CHALLENGE4P_RESULT_UPDATE_INPUT;
     message_window = 0;
     wait_frames = 90;
     pad_30 = 0;
@@ -72,19 +72,19 @@ TChallenge4PResult::~TChallenge4PResult() {
 void TChallenge4PResult::run_task() {
     if ((get_current_floor_area() != AREA_DARK_FALZ) || (TBoss4DarkFalz::has_instance() != 1)) {
         switch (state_1c) {
-        case 0:
+        case CHALLENGE4P_RESULT_UPDATE_INPUT:
             update_input();
             return;
-        case 1:
+        case CHALLENGE4P_RESULT_HANDLE_RESULT_CODE:
             handle_result_code();
             return;
-        case 2:
+        case CHALLENGE4P_RESULT_UPDATE_WAIT_INPUT:
             update_wait_input();
             return;
-        case 3:
+        case CHALLENGE4P_RESULT_QUEUE_DESTRUCTION:
             queue_destruction();
             return;
-        case 5:
+        case CHALLENGE4P_RESULT_WAIT_FOR_REWARD_MESSAGE:
             wait_for_reward_message();
             break;
         }
@@ -110,40 +110,40 @@ void TChallenge4PResult::update_input() {
         if (player != NULL) {
             if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
                                             BUTTON_A)) {
-                this->state_1c = 1;
+                this->state_1c = CHALLENGE4P_RESULT_HANDLE_RESULT_CODE;
             }
         } else {
-            this->state_1c = 3;
+            this->state_1c = CHALLENGE4P_RESULT_QUEUE_DESTRUCTION;
         }
     }
 }
 
 void TChallenge4PResult::handle_result_code() {
     switch (challenge_check_rank_time((this->result_code), (this->slot_index))) {
-    case 2:
+    case CHALLENGE_RANK_CHECK_RANK_S:
         handle_third_reward();
         return;
-    case 1:
+    case CHALLENGE_RANK_CHECK_RANK_A:
         handle_second_reward();
         return;
-    case 0:
+    case CHALLENGE_RANK_CHECK_RANK_B:
         handle_first_reward();
         return;
-    case -1:
+    case CHALLENGE_RANK_CHECK_NO_PRIZE:
         finish_result();
         return;
-    case -2:
+    case CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED:
         init();
         return;
-    case -3:
+    case CHALLENGE_RANK_CHECK_INVENTORY_FULL:
         init_result_state();
         return;
-    case -4:
+    case CHALLENGE_RANK_CHECK_ERROR:
         init_timer();
         return;
     case -10:
     default:
-        this->state_1c = 2;
+        this->state_1c = CHALLENGE4P_RESULT_UPDATE_WAIT_INPUT;
         return;
     }
 }
@@ -153,10 +153,10 @@ void TChallenge4PResult::update_wait_input() {
     player = get_player_by_client_id(this->slot_index);
     if (player != NULL) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], BUTTON_A)) {
-            this->state_1c = 3;
+            this->state_1c = CHALLENGE4P_RESULT_QUEUE_DESTRUCTION;
         }
     } else {
-        this->state_1c = 3;
+        this->state_1c = CHALLENGE4P_RESULT_QUEUE_DESTRUCTION;
     }
 }
 
@@ -169,7 +169,7 @@ void TChallenge4PResult::wait_for_reward_message() {
     wait_frames = this->wait_frames - 1;
     this->wait_frames = wait_frames;
     if (wait_frames < 0) {
-        this->state_1c = 2;
+        this->state_1c = CHALLENGE4P_RESULT_UPDATE_WAIT_INPUT;
     }
 }
 
@@ -179,49 +179,49 @@ void TChallenge4PResult::handle_third_reward() {
         show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_S_CLEARED));
         challenge_create_reward_item(&reward_items[2], slot_index);
         wait_frames = 90;
-        state_1c = 5;
+        state_1c = CHALLENGE4P_RESULT_WAIT_FOR_REWARD_MESSAGE;
         return;
     }
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_SELECT_ITEM));
     selector = new TChallenge4PItemSelect(this, this);
     selector->onClosed = resume_challenge_result_processing;
-    state_1c = 4;
+    state_1c = CHALLENGE4P_RESULT_ITEM_SELECT;
 }
 
 void TChallenge4PResult::handle_second_reward() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_A_CLEARED));
     challenge_create_reward_item(&reward_items[1], slot_index);
     this->wait_frames = 90;
-    this->state_1c = 5;
+    this->state_1c = CHALLENGE4P_RESULT_WAIT_FOR_REWARD_MESSAGE;
 }
 
 void TChallenge4PResult::handle_first_reward() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_B_CLEARED));
     challenge_create_reward_item(&reward_items[0], slot_index);
     this->wait_frames = 90;
-    this->state_1c = 5;
+    this->state_1c = CHALLENGE4P_RESULT_WAIT_FOR_REWARD_MESSAGE;
 }
 
 void TChallenge4PResult::finish_result() {
-    this->state_1c = 3;
+    this->state_1c = CHALLENGE4P_RESULT_QUEUE_DESTRUCTION;
 }
 
 void TChallenge4PResult::init() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_PRIZE_ALREADY_RECEIVED));
     this->wait_frames = 90;
-    this->state_1c = 5;
+    this->state_1c = CHALLENGE4P_RESULT_WAIT_FOR_REWARD_MESSAGE;
 }
 
 void TChallenge4PResult::init_result_state() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_INVENTORY_FULL));
     this->wait_frames = 90;
-    this->state_1c = 5;
+    this->state_1c = CHALLENGE4P_RESULT_WAIT_FOR_REWARD_MESSAGE;
 }
 
 void TChallenge4PResult::init_timer() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_ERROR));
     this->wait_frames = 90;
-    this->state_1c = 5;
+    this->state_1c = CHALLENGE4P_RESULT_WAIT_FOR_REWARD_MESSAGE;
 }
 
 void TChallenge4PResult::show_message(const char *text_handle) {
@@ -320,7 +320,7 @@ void TChallenge4PResult::update_entries(TItemData *item, s32 slot) {
 
 void resume_challenge_result_processing(TChallenge4PResult *result) {
     if (result != NULL) {
-        result->state_1c = 1;
+        result->state_1c = CHALLENGE4P_RESULT_HANDLE_RESULT_CODE;
     }
 }
 
@@ -329,7 +329,7 @@ const char *challenge4p_item_select_name = "TChallenge4PItemSelect";
 TChallenge4PItemSelect::TChallenge4PItemSelect(TObject *parent, TChallenge4PResult *resultOwner) : TObject(parent) {
     m_name = challenge4p_item_select_name;
     result = resultOwner;
-    state = 0;
+    state = CHALLENGE4P_ITEM_SELECT_OPEN_MENU;
     onClosed = 0;
     menu_window = 0;
     waitFrames = 90;
@@ -347,13 +347,13 @@ TChallenge4PItemSelect::~TChallenge4PItemSelect() {
 
 void TChallenge4PItemSelect::run_task() {
     switch (state) {
-    case 0:
+    case CHALLENGE4P_ITEM_SELECT_OPEN_MENU:
         open_menu();
         return;
-    case 1:
+    case CHALLENGE4P_ITEM_SELECT_SUBMIT_SELECTED_ITEM:
         submit_selected_item();
         return;
-    case 2:
+    case CHALLENGE4P_ITEM_SELECT_CLOSE_WITH_CALLBACK:
         close_with_callback();
         return;
     }
@@ -381,7 +381,7 @@ void TChallenge4PItemSelect::open_menu() {
             if (TCameraCtrl::get_view_count() > 2) {
                 menu_window->set_position_xy(0.9f, 0.9f);
             }
-            state = 1;
+            state = CHALLENGE4P_ITEM_SELECT_SUBMIT_SELECTED_ITEM;
         }
     }
 }
@@ -402,7 +402,7 @@ void TChallenge4PItemSelect::submit_selected_item() {
         if (owner != NULL) {
             owner->set_entry_item(&item, 2);
         }
-        state = 2;
+        state = CHALLENGE4P_ITEM_SELECT_CLOSE_WITH_CALLBACK;
     }
 }
 

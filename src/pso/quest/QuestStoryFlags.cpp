@@ -13,7 +13,12 @@
 
 u8 quest_story_flags_by_difficulty[DIFFICULTY_COUNT][128];
 
-const s32 lobby_story_flag_clear_list[6] = { 151, 152, 153, 154, -1, 0 };
+const s32 lobby_story_flag_clear_list[6] = { STORY_FLAG_DARK_FALZ_THANKS_READY,
+                                             STORY_FLAG_OLGA_FLOW_THANKS_READY,
+                                             STORY_FLAG_DARK_FALZ_THANKS_SHOWN,
+                                             STORY_FLAG_OLGA_FLOW_THANKS_SHOWN,
+                                             -1,
+                                             0 };
 
 void clear_all_story_flags(void) {
     memset(quest_story_flags_by_difficulty, 0, sizeof(quest_story_flags_by_difficulty));

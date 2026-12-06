@@ -1847,7 +1847,7 @@ force_active:
   - __ct__18TItemWeaponMechgunFP7TObjectPUc
   - __ct__25TItemWeaponYasminkov7000VFP7TObjectPUc
   - __ct__13TQuestManagerFP7TObjectPCc
-  - __ct__13TQuestManagerFP7TObjectPCcl
+  - __ct__13TQuestManagerFP7TObjectPCc18quest_manager_kind
   - __ct__13TQuestManagerFP7TObjectPvl
   - __ct__13TOpeningMovieFv
   - __ct__22TBoss8DragonLeaderPartFP7TObjectP14EnemyPlacement

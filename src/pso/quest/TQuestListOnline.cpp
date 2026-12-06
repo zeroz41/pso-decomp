@@ -50,7 +50,7 @@ u8 *online_quest_bin_data;
 u8 *online_quest_dat_buffer;
 s32 quest_bin_decompressed_size;
 s32 online_quest_list_decompressed_size;
-s32 online_quest_list_state;
+episode_id online_quest_list_state; // the episode of the chosen list entry
 
 void TWindowMenu::clear_flag_and_release() {
     WindowHeading *temp;
@@ -247,13 +247,13 @@ void TQuestListOnline::handle_list_selection() {
                                                           &quest_list_online_quest_list_buffer->entries[idx].tag);
             switch (quest_list_online_quest_list_buffer->entries[idx].tag.m_tag0) {
             case 1:
-                online_quest_list_state = 0;
+                online_quest_list_state = EPISODE_1;
                 break;
             case 2:
-                online_quest_list_state = 1;
+                online_quest_list_state = EPISODE_2;
                 break;
             default:
-                online_quest_list_state = 0;
+                online_quest_list_state = EPISODE_1;
                 break;
             }
             TLobby::protocol_instance->send_action(selected_entry, get_unlocked_tier(), "", "");
@@ -487,24 +487,24 @@ void TQuestListOnline::close_windows() {
 u8 TQuestListOnline::get_unlocked_tier() {
     if (is_challenge_mode()) {
         switch (online_quest_list_state) {
-        case 0:
-            return (u8)party_min_cleared_stages(0);
-        case 1:
-            return (u8)party_min_cleared_stages(1);
+        case EPISODE_1:
+            return (u8)party_min_cleared_stages(RECORD_SET_EP1);
+        case EPISODE_2:
+            return (u8)party_min_cleared_stages(RECORD_SET_EP2);
         default:
             return 0U;
         }
     } else {
-        if (get_story_flag(0x33) != 0) {
+        if (get_story_flag(STORY_FLAG_DARK_FALZ_FIRST_FORM_DEFEATED) != 0) {
             return 4U;
         }
-        if (get_story_flag(0x2A) != 0) {
+        if (get_story_flag(STORY_FLAG_VOL_OPT_DEFEATED) != 0) {
             return 3U;
         }
-        if (get_story_flag(0x20) != 0) {
+        if (get_story_flag(STORY_FLAG_DE_ROL_LE_DEFEATED) != 0) {
             return 2U;
         }
-        return (u8)(get_story_flag(0x17) != 0);
+        return (u8)(get_story_flag(STORY_FLAG_DRAGON_DEFEATED) != 0);
     }
 }
 
@@ -526,27 +526,27 @@ const char *TQuestListOnline::get_selected_entry() {
     return NULL;
 }
 
-s32 TQuestListOnline::get_list_state() {
+quest_list_online_open_list_id TQuestListOnline::get_list_state() {
     if ((void *)quest_list_online_instance == NULL) {
-        return 0;
+        return QUEST_LIST_ONLINE_OPEN_NONE;
     }
     if (quest_list_online_instance->list_window == NULL) {
-        return 0;
+        return QUEST_LIST_ONLINE_OPEN_NONE;
     }
     switch (quest_list_online_instance->get_selection_stage()) {
     case 0:
-        return 1;
+        return QUEST_LIST_ONLINE_OPEN_CATEGORIES;
     case 1:
     case 2:
         switch (online_quest_list_state) {
-        case 0:
-            return 2;
-        case 1:
-            return 3;
+        case EPISODE_1:
+            return QUEST_LIST_ONLINE_OPEN_EPISODE_1;
+        case EPISODE_2:
+            return QUEST_LIST_ONLINE_OPEN_EPISODE_2;
         default:
-            return 2;
+            return QUEST_LIST_ONLINE_OPEN_EPISODE_1;
         }
     default:
-        return 0;
+        return QUEST_LIST_ONLINE_OPEN_NONE;
     }
 }

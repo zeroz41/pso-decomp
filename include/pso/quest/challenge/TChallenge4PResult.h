@@ -7,6 +7,18 @@
 
 struct TWindowMessagePage;
 
+// TChallenge4PResult::state_1c, named after run_task's handlers. ITEM_SELECT has no handler: the state waits
+// while a TChallenge4PItemSelect is open, whose callback (resume_challenge_result_processing) sets
+// HANDLE_RESULT_CODE again.
+enum TChallenge4PResult_state {
+    CHALLENGE4P_RESULT_UPDATE_INPUT = 0,
+    CHALLENGE4P_RESULT_HANDLE_RESULT_CODE = 1,
+    CHALLENGE4P_RESULT_UPDATE_WAIT_INPUT = 2,
+    CHALLENGE4P_RESULT_QUEUE_DESTRUCTION = 3,
+    CHALLENGE4P_RESULT_ITEM_SELECT = 4,
+    CHALLENGE4P_RESULT_WAIT_FOR_REWARD_MESSAGE = 5,
+};
+
 class TChallenge4PResult : public TObject {
 public:
     TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode);
@@ -19,7 +31,7 @@ public:
     void show_message(const char *text);
     void handle_third_reward();
     s32 get_slot_index();
-    s32 state_1c;
+    TChallenge4PResult_state state_1c;
     s32 wait_frames;
     u16 slot_index;
     u8 pad_26[2];

@@ -1,5 +1,6 @@
 #include "pso/system/TScreenFadeOut.h"
 #include "pso/quest/TQuestManager.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
@@ -34,6 +35,7 @@
 #include "pso/quest/QuestActiveFlag.h"
 #include "pso/player/TObjPlayer.h"
 #include "ArrayCount.h"
+#include "pso/ui/CounterTextLookup.h"
 
 // Online quest download state, read by TQuestListOnline (THunterGuildSeqOnlineTask.cpp).
 OnlineQuestDownloadState quest_list_online_dat_download_state;
@@ -386,13 +388,13 @@ void THunterGuildSeqOnline_Server::on_quest_downloaded() {
 
 void set_random_enemies_mode(TObject *) {
     set_enemy_mode_flag();
-    evt2_random_enemies_mode = 2;
+    quest_source = QUEST_SOURCE_ONLINE;
     set_keyboard_input_flag();
 }
 
 void reset_random_enemies_mode(TObject *) {
     TLobby::clear_counter();
-    evt2_random_enemies_mode = 0;
+    quest_source = QUEST_SOURCE_NONE;
     set_keyboard_input_flag();
 }
 
