@@ -8,6 +8,13 @@
 // the run_task and render slots.
 class TLobbyIdleTimer : public TObject {
 public:
+    // state: WARNING once the "(No.121) Your controller was inactive" window is shown, 30 seconds before
+    // the limit; any input goes back to COUNTING.
+    enum state_id {
+        STATE_COUNTING = 0,
+        STATE_WARNING = 1,
+    };
+
     TLobbyIdleTimer(TObject *parent) : TObject(parent) {}
 
     virtual ~TLobbyIdleTimer();
@@ -17,7 +24,7 @@ public:
     int now;   // DateToSeconds of the current date, every frame
     s32 start; // the time of the last key or pad input
     u32 limit; // the idle time allowed
-    u8 state;  // 1 once the warning window is shown
+    u8 state;  // a state_id
     u8 pad_29[0x3];
 };
 

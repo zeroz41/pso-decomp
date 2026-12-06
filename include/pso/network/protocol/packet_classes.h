@@ -281,11 +281,18 @@ public:
 
 LAYOUT_ASSERT(TRecvDownloadSize, sizeof(TRecvDownload) == 0x418);
 
+// TRecvDownloadHead::download_kind, the files that make up an A6 download: .dat and .bin, .dat, .bin and .pvr, or
+// .gba.
+enum quest_download_kind_id {
+    QUEST_DOWNLOAD_KIND_QUEST = 0,
+    QUEST_DOWNLOAD_KIND_QUEST_WITH_IMAGE = 1,
+    QUEST_DOWNLOAD_KIND_GBA_PROGRAM = 2,
+};
+
 // 44 and A6: the start of a file download: the file's name and size. TProtocol::recv_download_head and
 // recv_vm_download_head acknowledge it with a TSendDownloadHead of the same command and pass it to
 // begin_file_download and TQuestVmDownLoadServer::begin_file_download.
-// download_kind (A6 only, not byte-swapped) says which files make up the download:
-// 0 = .dat and .bin, 1 = .dat, .bin and .pvr, 2 = .gba.
+// download_kind (A6 only, not byte-swapped) is a quest_download_kind_id.
 class TRecvDownloadHead {
 public:
     packet_header header;

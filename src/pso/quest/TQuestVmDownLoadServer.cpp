@@ -201,7 +201,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
             memset(s->data, 0, s->size);
             quest_bin_download_complete = 0;
             quest_total_download_bytes += (s32)head->file_size;
-            if (head->download_kind == 0) {
+            if (head->download_kind == QUEST_DOWNLOAD_KIND_QUEST) {
                 TDLGraph::update_graph(quest_received_file_bytes, quest_total_download_bytes);
             }
         } else if (strncmp(ext, "pvr", 4) == 0) {
@@ -212,7 +212,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
             memset(quest_download_file_info.data, 0, (s32)head->file_size);
             quest_pvr_download_complete = 0;
             quest_total_download_bytes += (s32)head->file_size;
-            if (head->download_kind == 1) {
+            if (head->download_kind == QUEST_DOWNLOAD_KIND_QUEST_WITH_IMAGE) {
                 TDLGraph::update_graph(quest_received_file_bytes, quest_total_download_bytes);
             }
         } else if (strncmp(ext, "gba", 4) == 0) {
@@ -260,7 +260,7 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
         }
     }
     switch (quest_download_kind) {
-    case 0:
+    case QUEST_DOWNLOAD_KIND_QUEST:
         if (quest_dat_download_complete != 0 && quest_bin_download_complete != 0) {
             if (quest_download_window != NULL) {
                 quest_download_window->close();
@@ -279,7 +279,7 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
             TQuestVmDownLoadServer::create();
         }
         break;
-    case 1:
+    case QUEST_DOWNLOAD_KIND_QUEST_WITH_IMAGE:
         if (quest_dat_download_complete != 0 && quest_bin_download_complete != 0 && quest_pvr_download_complete != 0) {
             if (quest_download_window != NULL) {
                 quest_download_window->close();
@@ -298,7 +298,7 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
             TQuestVmDownLoadServer::create();
         }
         break;
-    case 2:
+    case QUEST_DOWNLOAD_KIND_GBA_PROGRAM:
         if (quest_gba_download_complete != 0) {
             if (quest_download_window != NULL) {
                 quest_download_window->close();
