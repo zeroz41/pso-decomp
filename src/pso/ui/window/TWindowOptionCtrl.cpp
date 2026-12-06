@@ -450,17 +450,20 @@ TWindowCheckBox *TWindowOptionCtrl::create_sound_mode_menu() {
 
     const NJS_POINT2 *option_position = TWindowOptionCtrl::get_option_entry(207);
     check_box_window = create_check_box_window_for_local_client(option_position, &sound_mode_menu_window_size);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 14), 0);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 13), 1);
-    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 15), 2);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_STEREO),
+                                    SOUND_MODE_OPTION_STEREO);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_MONAURAL),
+                                    SOUND_MODE_OPTION_MONO);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_DOLBY_SURROUND),
+                                    SOUND_MODE_OPTION_SURROUND);
     switch (sound_mode) {
-    case 0:
+    case SOUND_MODE_OPTION_STEREO:
         check_box_window->set_selected_index(0);
         break;
-    case 1:
+    case SOUND_MODE_OPTION_MONO:
         check_box_window->set_selected_index(1);
         break;
-    case 2:
+    case SOUND_MODE_OPTION_SURROUND:
         check_box_window->set_selected_index(2);
         break;
     }
@@ -577,7 +580,7 @@ void TWindowOptionCtrl::init_selection_indices() {
 void TWindowOptionCtrl::apply_selection_change() {
     if (saved_sound_mode != sound_mode) {
         stop_audio_streams();
-        set_sound_output_mode(sound_mode);
+        set_sound_output_mode((sound_mode_option)sound_mode);
         init_layout_positions();
     }
 }

@@ -33,12 +33,22 @@ FloorEventSet *get_area_event_data(s32 floor);
 
 class TEnemyTaskList;
 
+// TSetEvtDestroy::m_phase.
+enum TSetEvtDestroy_phase {
+    // Count m_countdown down, then spawn the event's enemies.
+    SET_EVT_DESTROY_COUNTDOWN,
+    // Until every spawned enemy is defeated.
+    SET_EVT_DESTROY_WAIT_DEFEATED,
+    // Run the event's action stream once, then end.
+    SET_EVT_DESTROY_RUN_ACTIONS,
+};
+
 class TSetEvtDestroy : public TObject {
 public:
     SetDestroyEventRecord *m_event_record;
     WaveEventContext m_event_context;
     s32 m_countdown;
-    s32 m_phase;
+    s32 m_phase; // TSetEvtDestroy_phase
     TEnemyTaskList *m_enemy_tasks;
 
 public:

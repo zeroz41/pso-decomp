@@ -1,6 +1,7 @@
 #pragma defer_codegen off
 #include "pso/system/SoundEffect.h"
 #include "pso/audio/SoundControlState.h"
+#include "pso/audio/SoundRequestVoice.h"
 #include "types.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/player/TObjPlayer.h"
@@ -22,7 +23,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "ArrayCount.h"
 
-s8 sound_mode_value = 1;
+s8 sound_mode_value = SOUND_MODE_OPTION_MONO;
 s32 last_sound_effect_slot = -1;
 
 void play_effect_if_v2(s32 pitch) {
@@ -81,7 +82,7 @@ void close_option_window() {
 void init_layout_positions() {
     music_gain_offset = -80;
     lobby_layout_start_position = -90;
-    if (init_sound_mode() == 1) {
+    if (init_sound_mode() == SOUND_MODE_OPTION_MONO) {
         music_gain_offset -= 50;
     }
     cue_gain_offset = -10;
@@ -142,24 +143,24 @@ int init_sound_output_mode(void) {
     return init_sound_mode();
 }
 
-int init_sound_mode() {
+sound_mode_option init_sound_mode() {
     SystemSaveData *p;
     if (OSGetSoundMode() == OS_SOUND_MODE_MONO) {
-        sound_mode_value = 1;
-        apply_sound_output_mode(0);
+        sound_mode_value = SOUND_MODE_OPTION_MONO;
+        apply_sound_output_mode(SOUND_OUTPUT_MONO);
     } else {
-        apply_sound_output_mode(1);
-        sound_mode_value = 0;
+        apply_sound_output_mode(SOUND_OUTPUT_STEREO);
+        sound_mode_value = SOUND_MODE_OPTION_STEREO;
         p = TAdSinglePlyChrSelectGC::get_global_state();
         if (p != NULL && p != NULL && p->surround_sound != 0) {
-            sound_mode_value = 2;
-            apply_sound_output_mode(2);
+            sound_mode_value = SOUND_MODE_OPTION_SURROUND;
+            apply_sound_output_mode(SOUND_OUTPUT_SURROUND);
         }
     }
-    return sound_mode_value;
+    return (sound_mode_option)sound_mode_value;
 }
 
-void set_sound_output_mode(s32 mode) {
+void set_sound_output_mode(sound_mode_option mode) {
     s32 mode_id;
     SystemSaveData *global_state;
     global_state = TAdSinglePlyChrSelectGC::get_global_state();
@@ -167,20 +168,20 @@ void set_sound_output_mode(s32 mode) {
         global_state->surround_sound = 0;
     }
     switch (mode) {
-    case 0:
-        mode_id = 1;
+    case SOUND_MODE_OPTION_STEREO:
+        mode_id = SOUND_OUTPUT_STEREO;
         OSSetSoundMode(OS_SOUND_MODE_STEREO);
         break;
-    case 2:
+    case SOUND_MODE_OPTION_SURROUND:
         OSSetSoundMode(OS_SOUND_MODE_STEREO);
         if (global_state != NULL) {
             global_state->surround_sound = 1;
         }
-        mode_id = 2;
+        mode_id = SOUND_OUTPUT_SURROUND;
         break;
-    case 1:
+    case SOUND_MODE_OPTION_MONO:
         OSSetSoundMode(OS_SOUND_MODE_MONO);
-        mode_id = 0;
+        mode_id = SOUND_OUTPUT_MONO;
         break;
     }
     apply_sound_output_mode(mode_id);
@@ -383,7 +384,7 @@ void update_sound_request_slots(void) {
         if (sound_request_expiry_suspended == 0) {
             for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
                 r = get_sound_voice_state(i);
-                if (r == -1 || r == 1) {
+                if (r == SOUND_VOICE_STARTING || r == SOUND_VOICE_PLAYING) {
                     e = &sound_pitch_requests[i];
                     t = &e->timer;
                     e->flags &= ~0x200;

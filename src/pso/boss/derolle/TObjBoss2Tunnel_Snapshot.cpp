@@ -1188,7 +1188,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     win->complete_reveal();
     graph = TDLGraph::create();
     if (graph != NULL) {
-        graph->set_graph_param(2);
+        graph->set_graph_param(DL_GRAPH_SHOW_PERCENT);
     }
     frames = 0;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
