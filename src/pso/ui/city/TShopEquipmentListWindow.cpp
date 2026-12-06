@@ -65,7 +65,7 @@ TShopEquipmentListWindow::TShopEquipmentListWindow(TObject *parent, TShopWindowB
     this->unused_40 = 0;
     this->last_cursor = 0;
     this->can_equip = 0;
-    this->state = 0;
+    this->state = SHOP_BUY_LIST_BUILD_LIST;
     this->on_close = NULL;
     calc_item_count(this->player, &count);
     generate_shop_weapon_stock_at_level(get_split_screen_slot(), count);
@@ -97,33 +97,33 @@ TShopEquipmentListWindow::~TShopEquipmentListWindow() {
 void TShopEquipmentListWindow::update_state() {
     void (*callback)(TShopWindowBase *);
     switch (this->state) {
-    case 0:
+    case SHOP_BUY_LIST_BUILD_LIST:
         create_buy_list_windows();
-        set_state(1);
+        set_state(SHOP_BUY_LIST_SELECT);
         return;
-    case 1:
+    case SHOP_BUY_LIST_SELECT:
         handle_selection();
         return;
-    case 2:
+    case SHOP_BUY_LIST_BUY_MENU:
         handle_equip_offer();
         return;
-    case 5:
+    case SHOP_BUY_LIST_NOT_ENOUGH_MESETA:
         handle_select();
         return;
-    case 6:
+    case SHOP_BUY_LIST_INVENTORY_FULL:
         handle_confirm();
         return;
-    case 7:
+    case SHOP_BUY_LIST_EQUIP_WARNING:
         get_list_item8();
         return;
-    case 8:
+    case SHOP_BUY_LIST_OPEN_BUY_MENU:
         open_menu_window();
         return;
-    case 9:
+    case SHOP_BUY_LIST_EQUIP_NOW:
         handle_buy_confirm();
         return;
-    case 3:
-    case 10:
+    case SHOP_BUY_LIST_CLOSE:
+    case SHOP_BUY_LIST_CLOSE_UNUSED:
         callback = this->on_close;
         if (callback != NULL) {
             callback(this->sequence);
@@ -198,21 +198,21 @@ s32 TShopEquipmentListWindow::check_purchase_eligibility() {
     TItemData *r;
     this->can_equip = 0;
     if (this->item_list == NULL) {
-        return 0;
+        return SHOP_PURCHASE_NOT_ENOUGH_MESETA;
     }
     i = this->item_list->get_cursor_value();
     if (this->stock[i].data2.price > this->player->get_actor_meseta()) {
-        return 0;
+        return SHOP_PURCHASE_NOT_ENOUGH_MESETA;
     }
     r = &this->stock[i];
     if (this->player->can_inventory_accept_item(r) == 0) {
-        return 1;
+        return SHOP_PURCHASE_INVENTORY_FULL;
     }
     if (check_equip_requirements(this->player, r, (s32 *)&res) == 0) {
-        return (res & 1) ? 2 : 3;
+        return (res & 1) ? (s32)SHOP_PURCHASE_CANNOT_EQUIP : (s32)SHOP_PURCHASE_SKILL_TOO_LOW;
     }
     this->can_equip = 1;
-    return 4;
+    return SHOP_PURCHASE_OK;
 }
 
 void TShopEquipmentListWindow::handle_selection() {
@@ -228,31 +228,31 @@ void TShopEquipmentListWindow::handle_selection() {
         this->last_cursor = i;
     }
     if (is_cancel_pressed()) {
-        set_state(3);
+        set_state(SHOP_BUY_LIST_CLOSE);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
     if (is_decide_pressed()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         switch (check_purchase_eligibility()) {
-        case 0:
-            display_shop_message(15, 1);
-            set_state(5);
+        case SHOP_PURCHASE_NOT_ENOUGH_MESETA:
+            display_shop_message(SHOP_TEXT_NOT_ENOUGH_MESETA, 1);
+            set_state(SHOP_BUY_LIST_NOT_ENOUGH_MESETA);
             break;
-        case 1:
-            display_shop_message(25, 1);
-            set_state(6);
+        case SHOP_PURCHASE_INVENTORY_FULL:
+            display_shop_message(SHOP_TEXT_INVENTORY_FULL, 1);
+            set_state(SHOP_BUY_LIST_INVENTORY_FULL);
             break;
-        case 2:
-            display_shop_message(18, 1);
-            set_state(7);
+        case SHOP_PURCHASE_CANNOT_EQUIP:
+            display_shop_message(SHOP_TEXT_CANNOT_EQUIP, 1);
+            set_state(SHOP_BUY_LIST_EQUIP_WARNING);
             break;
-        case 3:
-            display_shop_message(17, 1);
-            set_state(7);
+        case SHOP_PURCHASE_SKILL_TOO_LOW:
+            display_shop_message(SHOP_TEXT_SKILL_TOO_LOW, 1);
+            set_state(SHOP_BUY_LIST_EQUIP_WARNING);
             break;
-        case 4:
-            set_state(8);
+        case SHOP_PURCHASE_OK:
+            set_state(SHOP_BUY_LIST_OPEN_BUY_MENU);
             break;
         }
     }
@@ -262,7 +262,7 @@ void TShopEquipmentListWindow::handle_select() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
         this->item_list->clear_decided();
-        this->TShopWindowBase::set_state(1);
+        this->TShopWindowBase::set_state(SHOP_BUY_LIST_SELECT);
     }
 }
 
@@ -270,12 +270,12 @@ void TShopEquipmentListWindow::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
         this->item_list->clear_decided();
-        this->TShopWindowBase::set_state(1);
+        this->TShopWindowBase::set_state(SHOP_BUY_LIST_SELECT);
     }
 }
 
 void TShopEquipmentListWindow::get_list_item8() {
-    set_state(8);
+    set_state(SHOP_BUY_LIST_OPEN_BUY_MENU);
 }
 
 void TShopEquipmentListWindow::open_menu_window() {
@@ -293,7 +293,7 @@ void TShopEquipmentListWindow::open_menu_window() {
         scale = get_scale();
         confirm_menu->set_position_xy(get_scale(), scale);
     }
-    set_state(2);
+    set_state(SHOP_BUY_LIST_BUY_MENU);
 }
 
 void TShopEquipmentListWindow::handle_buy_confirm() {
@@ -322,7 +322,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
             }
             confirm_menu->close();
             confirm_menu = NULL;
-            set_state(0);
+            set_state(SHOP_BUY_LIST_BUILD_LIST);
         }
         if (r == 1) {
             if (item_list != NULL) {
@@ -339,7 +339,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
             }
             confirm_menu->close();
             confirm_menu = NULL;
-            set_state(0);
+            set_state(SHOP_BUY_LIST_BUILD_LIST);
         }
     }
     if (confirm_menu != NULL && confirm_menu->is_cancelled()) {
@@ -357,7 +357,7 @@ void TShopEquipmentListWindow::handle_buy_confirm() {
         }
         confirm_menu->close();
         confirm_menu = NULL;
-        set_state(0);
+        set_state(SHOP_BUY_LIST_BUILD_LIST);
     }
 }
 
@@ -375,7 +375,7 @@ void TShopEquipmentListWindow::handle_equip_offer() {
                     create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
                 sc = get_scale();
                 confirm_menu->set_position_xy(get_scale(), sc);
-                set_state(9);
+                set_state(SHOP_BUY_LIST_EQUIP_NOW);
             } else {
                 i = item_list->get_cursor_value();
                 TItemData c = stock[i];
@@ -388,19 +388,19 @@ void TShopEquipmentListWindow::handle_equip_offer() {
                 }
                 confirm_menu->close();
                 confirm_menu = NULL;
-                set_state(0);
+                set_state(SHOP_BUY_LIST_BUILD_LIST);
             }
         }
         if (r == 1) {
             confirm_menu->close();
             confirm_menu = NULL;
-            set_state(0);
+            set_state(SHOP_BUY_LIST_BUILD_LIST);
         }
     }
     if (confirm_menu != NULL && confirm_menu->is_cancelled()) {
         confirm_menu->close();
         confirm_menu = NULL;
-        set_state(0);
+        set_state(SHOP_BUY_LIST_BUILD_LIST);
     }
 }
 

@@ -20,6 +20,17 @@ struct TShopKeepItemEntry {
     s32 inventory_index;
 };
 
+// TShopKeepItemWindow::state (the check room's deposit list), named after update_state's handlers.
+enum shop_keep_item_state_id {
+    SHOP_KEEP_ITEM_BUILD_LIST = 0,
+    SHOP_KEEP_ITEM_SELECT = 1,
+    SHOP_KEEP_ITEM_CONFIRM = 2,
+    SHOP_KEEP_ITEM_RETURN_TO_LIST = 3,
+    SHOP_KEEP_ITEM_NUMBER_INPUT = 4,
+    SHOP_KEEP_ITEM_CLOSE_OK = 5,     // runs ok_callback
+    SHOP_KEEP_ITEM_CLOSE_CANCEL = 7, // runs cancel_callback
+};
+
 struct TShopKeepItemWindow : public TShopWindowBase {
     static const char *class_name;
     TShopKeepItemWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player);

@@ -23,6 +23,18 @@ struct TShopSellEntry {
     s32 index;
 };
 
+// TShopEquipmentSellWindow::state, named after update_state's handlers.
+enum shop_sell_state_id {
+    SHOP_SELL_BUILD_LIST = 0,
+    SHOP_SELL_SELECT = 1,
+    SHOP_SELL_SELL_CONFIRM = 2,
+    SHOP_SELL_AMOUNT_INPUT = 3,
+    SHOP_SELL_WALLET_FULL = 4,
+    SHOP_SELL_RETURN_TO_LIST = 5,
+    SHOP_SELL_CLOSE_EMPTY = 7, // runs on_empty
+    SHOP_SELL_CLOSE = 8,       // runs on_close
+};
+
 struct TShopEquipmentSellWindow : public TShopWindowBase {
     static const char *class_name;
     TShopEquipmentSellWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player, s32 title_text);

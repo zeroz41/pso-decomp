@@ -35,7 +35,7 @@ const char *shop_delete_item_window_name = "TShopDeleteItemWindow";
 TShopDeleteItemWindow::TShopDeleteItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player)
     : TShopWindowBase(parent) {
     m_name = shop_delete_item_window_name;
-    state = 0;
+    state = SHOP_DELETE_ITEM_BUILD_LIST;
     this->player = player;
     delete_count = 1;
     unused_54 = 0;
@@ -73,29 +73,29 @@ void TShopDeleteItemWindow::update_state() {
     void (*callback)(TShopWindowBase *);
     void (*empty_callback)(TShopWindowBase *);
     switch (state) {
-    case 0:
+    case SHOP_DELETE_ITEM_BUILD_LIST:
         open_item_list();
         return;
-    case 1:
+    case SHOP_DELETE_ITEM_SELECT:
         update_item_select();
         return;
-    case 2:
+    case SHOP_DELETE_ITEM_NUMBER_INPUT:
         handle_number_input();
         return;
-    case 3:
+    case SHOP_DELETE_ITEM_CONFIRM:
         handle_confirm_dialog();
         return;
-    case 4:
+    case SHOP_DELETE_ITEM_RETURN_TO_LIST:
         destroy();
         return;
-    case 6:
+    case SHOP_DELETE_ITEM_CLOSE_EMPTY:
         empty_callback = on_empty;
         if (empty_callback != NULL) {
             empty_callback(sequence);
         }
         queue_destruction();
         return;
-    case 7:
+    case SHOP_DELETE_ITEM_CLOSE:
         callback = on_close;
         if (callback != NULL) {
             callback(sequence);
@@ -117,8 +117,8 @@ void TShopDeleteItemWindow::open_item_list() {
     base = get_split_screen_slot();
     room_table_entry = TCheckRoomSequence::get_room_table_entry(base);
     if (room_table_entry == 0) {
-        display_shop_message(62, 1);
-        set_state(6);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_NO_ITEMS_STORED, 1);
+        set_state(SHOP_DELETE_ITEM_CLOSE_EMPTY);
         if (item_list != NULL) {
             item_list->reset_list();
         }
@@ -174,7 +174,7 @@ void TShopDeleteItemWindow::open_item_list() {
         help_window->set_displayed_item_colored(&displayed_item_colored);
         last_cursor = cursor;
     }
-    set_state(1);
+    set_state(SHOP_DELETE_ITEM_SELECT);
 }
 
 #pragma pop
@@ -197,7 +197,7 @@ void TShopDeleteItemWindow::update_item_select() {
         }
     }
     if (is_cancel_pressed()) {
-        set_state(7);
+        set_state(SHOP_DELETE_ITEM_CLOSE);
     } else if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, base) != 0) {
             if (item.data1.data_u8[0] == ITEM_TYPE_TOOL && count > 1) {
@@ -206,15 +206,15 @@ void TShopDeleteItemWindow::update_item_select() {
                 if (number_input != NULL && get_active_view_count() > 2) {
                     number_input->set_scale(0.75f, 0.75f);
                 }
-                set_state(2);
+                set_state(SHOP_DELETE_ITEM_NUMBER_INPUT);
             } else {
                 confirm_menu =
                     create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
                 confirm_menu->set_ready_flag();
                 confirm_menu->set_selected_index(1);
                 confirm_menu->set_position_xy(get_scale(), get_scale());
-                set_state(3);
-                display_shop_message(77, 1);
+                set_state(SHOP_DELETE_ITEM_CONFIRM);
+                display_shop_message(SHOP_TEXT_DELETE_CONFIRM, 1);
             }
         }
     }
@@ -234,14 +234,14 @@ void TShopDeleteItemWindow::handle_number_input() {
         delete_count = number_input->get_value();
         number_input->close();
         number_input = NULL;
-        set_state(3);
-        display_shop_message(77, 1);
+        set_state(SHOP_DELETE_ITEM_CONFIRM);
+        display_shop_message(SHOP_TEXT_DELETE_CONFIRM, 1);
         return;
     }
     if (number_input != NULL && number_input->is_cancelled()) {
         number_input->close();
         number_input = NULL;
-        set_state(4);
+        set_state(SHOP_DELETE_ITEM_RETURN_TO_LIST);
     }
 }
 
@@ -262,7 +262,7 @@ void TShopDeleteItemWindow::handle_confirm_dialog() {
                 TCheckRoomSequence::remove_bank_item_amount(idx, delete_count, slot);
                 TCheckRoomSequence::compact_items(slot);
                 copy_bank_to_card_window(slot);
-                set_state(0);
+                set_state(SHOP_DELETE_ITEM_BUILD_LIST);
             }
             confirm_menu->close();
             confirm_menu = NULL;
@@ -271,7 +271,7 @@ void TShopDeleteItemWindow::handle_confirm_dialog() {
         if (sel == 1) {
             confirm_menu->close();
             confirm_menu = NULL;
-            set_state(4);
+            set_state(SHOP_DELETE_ITEM_RETURN_TO_LIST);
             return;
         }
     }
@@ -279,7 +279,7 @@ void TShopDeleteItemWindow::handle_confirm_dialog() {
     if (menu2 != NULL && menu2->is_cancelled()) {
         confirm_menu->close();
         confirm_menu = NULL;
-        set_state(4);
+        set_state(SHOP_DELETE_ITEM_RETURN_TO_LIST);
     }
 }
 
@@ -287,8 +287,8 @@ void TShopDeleteItemWindow::destroy() {
     if (item_list != NULL) {
         item_list->clear_decided();
     }
-    set_state(1);
-    display_shop_message(76, 1);
+    set_state(SHOP_DELETE_ITEM_SELECT);
+    display_shop_message(SHOP_TEXT_DELETE_WHICH_ITEM, 1);
 }
 
 void TShopDeleteItemWindow::display_shop_message(s32 id, s32 flags) {

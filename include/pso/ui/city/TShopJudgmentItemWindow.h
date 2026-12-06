@@ -19,6 +19,22 @@ struct TShopJudgmentItemEntry {
     s32 index;
 };
 
+// TShopJudgmentItemWindow::state, named after what update_state runs for each one and the
+// message shown on entry.
+enum judgment_item_window_state_id {
+    JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST = 0,
+    JUDGMENT_ITEM_WINDOW_SELECT_ITEM = 1,
+    JUDGMENT_ITEM_WINDOW_FEE_CONFIRM = 2,
+    JUDGMENT_ITEM_WINDOW_EXAMINING = 3, // waits for the timer, then shows the result
+    JUDGMENT_ITEM_WINDOW_ACCEPT_RESULT_CHOICE = 4,
+    JUDGMENT_ITEM_WINDOW_PAID_ANYWAY_ACK = 5,
+    JUDGMENT_ITEM_WINDOW_PAY_ANYWAY_CHOICE = 6,
+    JUDGMENT_ITEM_WINDOW_EQUIP_NOW_CHOICE = 7,
+    JUDGMENT_ITEM_WINDOW_CALLBACK_16C_UNUSED = 8, // calls m_16c and closes
+    JUDGMENT_ITEM_WINDOW_CANCELLED = 10,          // on_cancel
+    JUDGMENT_ITEM_WINDOW_CLOSED = 11,             // on_close
+};
+
 // The tekker's item list: picks an unidentified item, charges 100 meseta and swaps it for the
 // identified one.
 struct TShopJudgmentItemWindow : public TShopWindowBase {
@@ -42,8 +58,8 @@ struct TShopJudgmentItemWindow : public TShopWindowBase {
     TShopWindowBase *sequence; // the TJudgmentSequence that opened it; messages go to it
     s32 at_tekker;
     void (*m_16c)(TShopWindowBase *sequence);
-    void (*on_cancel)(TShopWindowBase *sequence); // state 10: the player backed out of the list
-    void (*on_close)(TShopWindowBase *sequence);  // state 11: nothing to judge, no meseta, or done
+    void (*on_cancel)(TShopWindowBase *sequence); // the player backed out of the list
+    void (*on_close)(TShopWindowBase *sequence);  // nothing to judge, no meseta, or done
     void invoke_on_close_and_destroy();
     void invoke_callback_16C_and_destroy();
     void invoke_on_cancel_and_destroy();

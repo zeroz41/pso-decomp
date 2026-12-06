@@ -11,6 +11,17 @@ class TWindowShop;
 struct TWindowInputNumber;
 struct TWindowHelpItem;
 
+// TShopDeleteItemWindow::state (the check room's delete list), named after update_state's handlers.
+enum shop_delete_item_state_id {
+    SHOP_DELETE_ITEM_BUILD_LIST = 0,
+    SHOP_DELETE_ITEM_SELECT = 1,
+    SHOP_DELETE_ITEM_NUMBER_INPUT = 2,
+    SHOP_DELETE_ITEM_CONFIRM = 3,
+    SHOP_DELETE_ITEM_RETURN_TO_LIST = 4,
+    SHOP_DELETE_ITEM_CLOSE_EMPTY = 6, // runs on_empty
+    SHOP_DELETE_ITEM_CLOSE = 7,       // runs on_close
+};
+
 struct TShopDeleteItemWindow : public TShopWindowBase {
     TShopDeleteItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player);
     virtual ~TShopDeleteItemWindow();
