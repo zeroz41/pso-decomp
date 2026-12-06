@@ -9,14 +9,26 @@ class TFontSmallTask;
 struct TFontSmallTask;
 
 struct TOCtrlDubchik : public TObjEnemy {
+    // mode, by what the handler run_task picks does.
+    enum mode_id {
+        MODE_WAITING = 0,              // update_waiting
+        MODE_PARTS_SPREAD = 1,         // update_bobbing: part_spread grows to 1
+        MODE_EFFECT_GROW = 2,          // update_effect_grow: effect_scale grows to 1
+        MODE_SPIN = 3,                 // update_spin
+        MODE_EFFECT_SHRINK_UNUSED = 4, // decay_timer_and_finish: effect_scale shrinks to 0
+        // decay_timer_and_clear_flag: part_spread shrinks to 0; only set by the EFFECT_SHRINK_UNUSED handler
+        MODE_PARTS_CLOSE = 5,
+        MODE_DESTROY = 6, // complete_and_destroy, once it is dead
+    };
+
     TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data);
     virtual ~TOCtrlDubchik();
     virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
     // The handlers run_task picks by mode.
-    void update_waiting();     // mode 0: hovers high until a Dubchik of its room goes down
-    void update_bobbing();     // mode 1: sinks and spreads the parts apart
-    void update_effect_grow(); // mode 2: grows the effect part, then becomes hittable
-    void update_spin();        // mode 3: spins the effect part
+    void update_waiting();     // hovers high until a Dubchik of its room goes down
+    void update_bobbing();     // sinks and spreads the parts apart
+    void update_effect_grow(); // grows the effect part, then becomes hittable
+    void update_spin();        // spins the effect part
     void kill_room_dubchiks(); // start_dying on every Dubchik (variant 0) of its room
     void run_demo_task();      // run_task's demo branch (empty)
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
