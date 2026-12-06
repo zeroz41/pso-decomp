@@ -141,29 +141,13 @@ EnemyMoveParams merill_lia_movement_params[3] = {
     { 250.0f, 0.55f, 0x400, { 0, 0x1E0000, 1, 0 } },
     { 300.0f, 0.7f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
+// clang-format off
 CollisionBody merill_lia_collision_bodies[3] = {
-    { { 0.0f, 7.5f, 0.0f },
-      8.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 7.5f, 0.0f },
-      8.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 10.0f, 0.0f },
-      8.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 7.5f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 7.5f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 10.0f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 void TObjEneMerillLia::select_model_record(s32 i) {
     model = merill_lia_bml_resource->models[i].model;
@@ -196,7 +180,7 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     resetTimer = 15;
     timer = resetTimer;
-    phase = 0;
+    phase = MERILL_LIA_FADE_IN_PHASE_START;
     retreat_timer = 0;
     pad_376 = 0;
     in_group = 0;
@@ -211,7 +195,7 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     retreat_speed = merill_lia_behavior_params[subtype]->retreat_speed;
     react_hp_ratio = merill_lia_behavior_params[subtype]->react_hp_percent / 100.0f;
     appearing = 1;
-    mode = 13;
+    mode = MERILL_LIA_MODE_FADE_IN;
     requested_action = 1;
     clear_lobby_object_state();
 }
@@ -328,16 +312,16 @@ void TObjEneMerillLia::run_task() {
     case BEAST_MODE_RETIRE_CORPSE:
         beast_retire_corpse();
         break;
-    case 10:
+    case MERILL_LIA_MODE_KAFUN_ATTACK:
         update_kafun_attack();
         break;
-    case 11:
+    case MERILL_LIA_MODE_BURROW:
         update_burrow();
         break;
-    case 12:
+    case MERILL_LIA_MODE_SEARCH_TARGET:
         search_target();
         break;
-    case 13:
+    case MERILL_LIA_MODE_FADE_IN:
         update_fade_in();
         break;
     }
@@ -400,7 +384,7 @@ void TObjEneMerillLia::render() {
             toggle_particle_effect();
             visible = 1;
             fading = 0;
-            if (mode == 13) {
+            if (mode == MERILL_LIA_MODE_FADE_IN) {
                 fading = 1;
                 visible = fade.has_visible_opacity();
             }
@@ -429,7 +413,7 @@ void TObjEneMerillLia::render() {
         pop_matrix();
         restore_scene_lighting();
         state = mode;
-        if (state >= 10 || state < 8) {
+        if (state >= MERILL_LIA_MODE_KAFUN_ATTACK || state < BEAST_MODE_DEAD) {
             scale.x = 1.5f;
             scale.y = 1.0f;
             scale.z = 2.0f;
@@ -442,11 +426,11 @@ void TObjEneMerillLia::beast_update_approach() {
     Vec dest;
     f32 r;
     switch (phase) {
-    case 0:
+    case MERILL_LIA_APPROACH_PHASE_START:
         apply_actor_gravity(this, NULL, 0.0f);
         advance_animation();
         if (action_flags != 0x20) {
-            phase = 1;
+            phase = MERILL_LIA_APPROACH_PHASE_MOVE;
             requested_action = 2;
         }
         break;
@@ -485,32 +469,32 @@ void TObjEneMerillLia::beast_update_approach() {
 
 void TObjEneMerillLia::beast_update_appear() {
     switch (phase) {
-    case 0:
+    case MERILL_LIA_APPEAR_PHASE_START:
     default:
         if (appearing != 1) {
-            phase = 2;
+            phase = MERILL_LIA_APPEAR_PHASE_DONE;
         } else {
-            phase = 1;
+            phase = MERILL_LIA_APPEAR_PHASE_MOTION;
             requested_action = 11;
             set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             set_actor_flags(ACTOR_FLAG_INVULNERABLE);
             play_hurt_sound();
         }
         break;
-    case 1:
+    case MERILL_LIA_APPEAR_PHASE_MOTION:
         spawn_ground_effect();
         if (is_passing_frame(10.0f)) {
             play_dig_sound();
         }
         if (action_flags != 0x20) {
-            phase = 2;
+            phase = MERILL_LIA_APPEAR_PHASE_DONE;
             appearing = 0;
             requested_action = 0;
             clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
         }
         break;
-    case 2:
+    case MERILL_LIA_APPEAR_PHASE_DONE:
         targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         mode = BEAST_MODE_IDLE;
         break;
@@ -525,11 +509,11 @@ void TObjEneMerillLia::beast_update_group_chase() {
     f32 dist;
     advance_animation();
     switch (phase) {
-    case 0:
-        phase = 1;
+    case MERILL_LIA_GROUP_CHASE_PHASE_START:
+        phase = MERILL_LIA_GROUP_CHASE_PHASE_MOVE;
         play_group_chase_sound();
         break;
-    case 1:
+    case MERILL_LIA_GROUP_CHASE_PHASE_MOVE:
         if (target != NULL) {
             spawn_ground_effect();
             save.x = position.x;
@@ -543,13 +527,14 @@ void TObjEneMerillLia::beast_update_group_chase() {
             turn_toward_direction(movementParameters->turn_speed, &velocity);
             retreat_timer--;
             if (dist < (far_move_speed + bodies->radius) * (far_move_speed + bodies->radius) || retreat_timer < 0) {
-                phase = 2;
+                phase = MERILL_LIA_GROUP_CHASE_PHASE_DONE;
                 retreat_timer = 0;
             }
             update_collisions();
             update_enemy_collision_flags();
-            if (bodies->flags & 0x380000) {
-                phase = 2;
+            if (bodies->flags &
+                (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
+                phase = MERILL_LIA_GROUP_CHASE_PHASE_DONE;
                 retreat_timer = 0;
                 break;
             }
@@ -561,7 +546,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
             to.y = __fmadds(30.0f, d.y, position.y);
             to.z = __fmadds(30.0f, d.z, position.z);
             if (csnVector(&save, &to, 0x88E0) != NULL) {
-                phase = 2;
+                phase = MERILL_LIA_GROUP_CHASE_PHASE_DONE;
                 retreat_timer = 0;
             }
             break;
@@ -582,7 +567,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
         target = NULL;
         start_burrow();
         break;
-    case 2:
+    case MERILL_LIA_GROUP_CHASE_PHASE_DONE:
         clear_actor_flags(0x1000);
         if (is_actor_cadence_frame(30)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
@@ -771,14 +756,14 @@ void TObjEneMerillLia::update_kafun_attack() {
     advance_animation();
     switch (phase) {
     default:
-    case 0:
-        phase = 1;
+    case MERILL_LIA_KAFUN_ATTACK_PHASE_START:
+        phase = MERILL_LIA_KAFUN_ATTACK_PHASE_CAST;
         requested_action = 12;
         set_actor_flags(0x200000);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
-    case 1:
+    case MERILL_LIA_KAFUN_ATTACK_PHASE_CAST:
         if (is_passing_frame(13.0f)) {
             advance_animation();
             push_matrix_from(identity_matrix);
@@ -797,12 +782,12 @@ void TObjEneMerillLia::update_kafun_attack() {
             play_kafun_sound();
         }
         if (action_flags != 4) {
-            phase = 2;
+            phase = MERILL_LIA_KAFUN_ATTACK_PHASE_REST;
             requested_action = 0;
             timer = 15;
         }
         break;
-    case 2:
+    case MERILL_LIA_KAFUN_ATTACK_PHASE_REST:
         timer--;
         if (timer < 0) {
             clear_actor_flags(0x200000);
@@ -826,29 +811,29 @@ void TObjEneMerillLia::update_kafun_attack() {
 void TObjEneMerillLia::update_burrow() {
     advance_animation();
     switch (phase) {
-    case 0:
+    case MERILL_LIA_BURROW_PHASE_START:
     default:
         if (appearing == 1) {
-            phase = 2;
+            phase = MERILL_LIA_BURROW_PHASE_DONE;
         } else {
-            phase = 1;
+            phase = MERILL_LIA_BURROW_PHASE_MOTION;
             requested_action = 13;
             set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             set_actor_flags(ACTOR_FLAG_INVULNERABLE);
             play_dig_sound();
         }
         break;
-    case 1:
+    case MERILL_LIA_BURROW_PHASE_MOTION:
         spawn_ground_effect();
         if (action_flags != 0x20) {
-            phase = 2;
+            phase = MERILL_LIA_BURROW_PHASE_DONE;
             appearing = 1;
             clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         }
         break;
-    case 2:
-        mode = 12;
+    case MERILL_LIA_BURROW_PHASE_DONE:
+        mode = MERILL_LIA_MODE_SEARCH_TARGET;
         requested_action = 1;
         break;
     }
@@ -870,8 +855,8 @@ void TObjEneMerillLia::search_target() {
             if (player_floor == floor) {
                 if (xz_distance_squared(&p->position, &position) < notice_range * notice_range) {
                     target = p;
-                    mode = 0;
-                    phase = 0;
+                    mode = BEAST_MODE_APPEAR;
+                    phase = MERILL_LIA_APPEAR_PHASE_START;
                 }
             }
         }
@@ -881,58 +866,58 @@ void TObjEneMerillLia::search_target() {
 
 void TObjEneMerillLia::update_fade_in() {
     switch (phase) {
-    case 0:
+    case MERILL_LIA_FADE_IN_PHASE_START:
     default:
-        phase = 1;
+        phase = MERILL_LIA_FADE_IN_PHASE_FADE_IN;
         requested_action = 1;
         fade.start_fade_in();
         play_area_sound_effect(&position);
         break;
-    case 1:
+    case MERILL_LIA_FADE_IN_PHASE_FADE_IN:
         spawn_ground_effect();
         if (fade.advance_toward_max() != 0) {
-            phase = 2;
+            phase = MERILL_LIA_FADE_IN_PHASE_DONE;
         }
         break;
-    case 2:
-        mode = 12;
+    case MERILL_LIA_FADE_IN_PHASE_DONE:
+        mode = MERILL_LIA_MODE_SEARCH_TARGET;
         break;
     }
     advance_animation();
 }
 
 void TObjEneMerillLia::start_kafun_attack() {
-    mode = 10;
-    phase = 0;
+    mode = MERILL_LIA_MODE_KAFUN_ATTACK;
+    phase = MERILL_LIA_KAFUN_ATTACK_PHASE_START;
     set_actor_flags(0x200000);
     clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjEneMerillLia::start_retreat() {
-    mode = 4;
-    phase = 0;
+    mode = BEAST_MODE_GROUP_CHASE;
+    phase = MERILL_LIA_GROUP_CHASE_PHASE_START;
     retreat_timer = retreat_frames;
     clear_actor_flags(0x04240000);
     clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjEneMerillLia::start_burrow() {
-    mode = 11;
-    phase = 0;
+    mode = MERILL_LIA_MODE_BURROW;
+    phase = MERILL_LIA_BURROW_PHASE_START;
     target = NULL;
     clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjEneMerillLia::run_idle_action() {
     switch (mode) {
-    case 0:
-    case 1:
-    case 2:
-    case 4:
-    case 11:
-    case 12:
-    case 13:
+    case BEAST_MODE_APPEAR:
+    case BEAST_MODE_IDLE:
+    case BEAST_MODE_TURN_TOWARD_TARGET:
+    case BEAST_MODE_GROUP_CHASE:
+    case MERILL_LIA_MODE_BURROW:
+    case MERILL_LIA_MODE_SEARCH_TARGET:
+    case MERILL_LIA_MODE_FADE_IN:
         break;
     default:
         if (appearing != 0) {
@@ -949,13 +934,13 @@ void TObjEneMerillLia::run_idle_action() {
 
 void TObjEneMerillLia::run_attack_action() {
     switch (mode) {
-    case 0:
-    case 2:
-    case 4:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
+    case BEAST_MODE_APPEAR:
+    case BEAST_MODE_TURN_TOWARD_TARGET:
+    case BEAST_MODE_GROUP_CHASE:
+    case MERILL_LIA_MODE_KAFUN_ATTACK:
+    case MERILL_LIA_MODE_BURROW:
+    case MERILL_LIA_MODE_SEARCH_TARGET:
+    case MERILL_LIA_MODE_FADE_IN:
         break;
     case BEAST_MODE_IDLE:
         phase = 0;
@@ -989,13 +974,13 @@ void TObjEneMerillLia::run_move_action() {
         mode = BEAST_MODE_GROUP_CHASE;
     }
     switch (mode) {
-    case 0:
-    case 2:
-    case 3:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
+    case BEAST_MODE_APPEAR:
+    case BEAST_MODE_TURN_TOWARD_TARGET:
+    case BEAST_MODE_APPROACH:
+    case MERILL_LIA_MODE_KAFUN_ATTACK:
+    case MERILL_LIA_MODE_BURROW:
+    case MERILL_LIA_MODE_SEARCH_TARGET:
+    case MERILL_LIA_MODE_FADE_IN:
         break;
     case BEAST_MODE_IDLE:
         phase = 0;
@@ -1013,8 +998,8 @@ void TObjEneMerillLia::run_move_action() {
         requested_action = 5;
         break;
     default:
-        mode = 3;
-        phase = 1;
+        mode = BEAST_MODE_APPROACH;
+        phase = MERILL_LIA_APPROACH_PHASE_MOVE;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
@@ -1024,12 +1009,12 @@ void TObjEneMerillLia::run_move_action() {
 
 void TObjEneMerillLia::select_subtype() {
     if ((s32)subtype < 0) {
-        subtype = 0;
-    } else if ((s32)subtype > 1) {
-        subtype = 1;
+        subtype = MERILL_LIA_SUBTYPE_MERILLIA;
+    } else if ((s32)subtype > MERILL_LIA_SUBTYPE_MERILTAS) {
+        subtype = MERILL_LIA_SUBTYPE_MERILTAS;
     }
     switch (subtype) {
-    case 1:
+    case MERILL_LIA_SUBTYPE_MERILTAS:
         variant = 1;
         set_param(RT_INDEX_MERILTAS);
         break;
