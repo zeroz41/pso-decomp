@@ -800,12 +800,14 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
             params.paraArray = ctl;
             ctl[0].ctrl = 0x80;
             ctl[0].paraData.value14 = v->pitch;
-            if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
+            if (!(lobby_state_flags & LOBBY_STATE_FLAG_SOUND_START_UNMASKED) &&
+                gba_joyboot_states[0].device_present == 0) {
                 level = OSDisableInterrupts();
             }
             v->token = sndFXStartParaInfo(v->effect, 0x7F, v->pan, v->studio, &params);
             send_voice_controller_updates(v);
-            if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
+            if (!(lobby_state_flags & LOBBY_STATE_FLAG_SOUND_START_UNMASKED) &&
+                gba_joyboot_states[0].device_present == 0) {
                 OSRestoreInterrupts(level);
             }
             send_sound_request_reverb((v));

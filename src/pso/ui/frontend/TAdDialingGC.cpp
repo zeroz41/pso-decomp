@@ -156,66 +156,66 @@ void TAdDialingGC::refresh_display() {
 
 void TAdDialingGC::update_status_display() {
     switch (this->status_code) {
-    case 1:
+    case CONNECT_RESULT_NO_MODEM_SETTINGS:
         refresh_display();
         return;
-    case 2:
-        TAdDialingGC::update_dialing_display(9);
+    case CONNECT_RESULT_PPP_INIT_FAILED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_PPP_OPEN_ERROR);
         return;
-    case 3:
-        TAdDialingGC::update_dialing_display(10);
+    case CONNECT_RESULT_NO_PHONE_NUMBER:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_NO_CARRIER);
         return;
-    case 4:
-        TAdDialingGC::update_dialing_display(12);
+    case CONNECT_RESULT_PPP_FAILED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_SERVER_CONNECT_FAILED);
         return;
-    case 5:
-        TAdDialingGC::update_dialing_display(11);
+    case CONNECT_RESULT_NO_LINE:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_PHONE_LINE);
         return;
-    case 6:
-        TAdDialingGC::update_dialing_display(13);
+    case CONNECT_RESULT_NO_MODEM_ADAPTER:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_MODEM_ADAPTER);
         return;
-    case 7:
-        TAdDialingGC::update_dialing_display(6);
+    case CONNECT_RESULT_LINE_BUSY:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_LINE_BUSY);
         return;
-    case 16:
-        TAdDialingGC::update_dialing_display(5);
+    case CONNECT_RESULT_CANCELLED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECT);
         return;
-    case 8:
-        TAdDialingGC::update_dialing_display(15);
+    case CONNECT_RESULT_LOGIN_REJECTED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_WRONG_ISP_LOGIN);
         return;
-    case 9:
-        TAdDialingGC::update_dialing_display(16);
+    case CONNECT_RESULT_DEVICE_ERROR:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
         return;
-    case 10:
-        TAdDialingGC::update_dialing_display(16);
+    case CONNECT_RESULT_DEVICE_ERROR_UNUSED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
         return;
-    case 0:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 17:
+    case CONNECT_RESULT_OK:
+    case CONNECT_RESULT_DNS_FAILED:
+    case CONNECT_RESULT_DHCP_FAILED:
+    case CONNECT_RESULT_BAD_IP_ADDRESS:
+    case CONNECT_RESULT_NO_BROADBAND_SETTINGS:
+    case CONNECT_RESULT_LINK_TIMEOUT:
+    case CONNECT_RESULT_RESET:
         return;
     }
 }
 
 void TAdDialingGC::handle_state() {
     switch (this->status_code) {
-    case 11:
-        TAdDialingGC::update_dialing_display(17);
+    case CONNECT_RESULT_DNS_FAILED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DNS_FAILED);
         return;
-    case 12:
-        TAdDialingGC::update_dialing_display(18);
+    case CONNECT_RESULT_DHCP_FAILED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DHCP_FAILED);
         return;
-    case 13:
-        TAdDialingGC::update_dialing_display(19);
+    case CONNECT_RESULT_BAD_IP_ADDRESS:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_BAD_IP_ADDRESS);
         return;
-    case 14:
+    case CONNECT_RESULT_NO_BROADBAND_SETTINGS:
         refresh_display();
         return;
-    case 15:
-        TAdDialingGC::update_dialing_display(22);
+    case CONNECT_RESULT_LINK_TIMEOUT:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_NETWORK_CABLE);
         return;
     default:
         TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
@@ -225,23 +225,23 @@ void TAdDialingGC::handle_state() {
 
 void TAdDialingGC::update_status_message() {
     switch (this->status_code) {
-    case 11:
-        TAdDialingGC::update_dialing_display(17);
+    case CONNECT_RESULT_DNS_FAILED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DNS_FAILED);
         return;
-    case 12:
-        TAdDialingGC::update_dialing_display(18);
+    case CONNECT_RESULT_DHCP_FAILED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DHCP_FAILED);
         return;
-    case 13:
-        TAdDialingGC::update_dialing_display(19);
+    case CONNECT_RESULT_BAD_IP_ADDRESS:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_BAD_IP_ADDRESS);
         return;
-    case 14:
+    case CONNECT_RESULT_NO_BROADBAND_SETTINGS:
         refresh_display();
         return;
-    case 8:
-        TAdDialingGC::update_dialing_display(15);
+    case CONNECT_RESULT_LOGIN_REJECTED:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_WRONG_ISP_LOGIN);
         return;
-    case 15:
-        TAdDialingGC::update_dialing_display(22);
+    case CONNECT_RESULT_LINK_TIMEOUT:
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_NETWORK_CABLE);
         return;
     default:
         TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
@@ -286,9 +286,9 @@ void TAdDialingGC::set_dial_result(s32 status) {
         case 1:
         case 2:
             switch (status) {
-            case 0:
-            case 16:
-            case 17:
+            case CONNECT_RESULT_OK:
+            case CONNECT_RESULT_CANCELLED:
+            case CONNECT_RESULT_RESET:
                 return;
             }
             TAdDialingGC::instance->spawn_title_screen();
@@ -364,7 +364,7 @@ void TAdDialingGC::update_state_display() {
 
 void TAdDialingGC::update_selection() {
     this->prev_selection = this->selection;
-    if ((s32)net_session_mode != 0) {
+    if ((s32)net_session_mode != NET_SESSION_MODEM) {
         this->selection = 0;
         return;
     }
@@ -411,8 +411,8 @@ void TAdDialingGC::update_idle_dial_state() {
         }
         this->wait_frames = (this->wait_frames + 1);
         switch (this->status_code) {
-        case 16:
-        case 0:
+        case CONNECT_RESULT_CANCELLED:
+        case CONNECT_RESULT_OK:
             if ((s32)this->wait_frames > 90) {
                 this->dial_step = 3;
                 return;

@@ -181,7 +181,7 @@ UdpTestGameEntry lobby_udp_test_game_entries[2] = {
 
 s16 lobby_floor_reload_pending;
 int new_game_setup_flags;
-s32 online_lobby_scene_handle;
+connect_result online_lobby_scene_handle;
 s32 online_lobby_frame_counter;
 
 void TAdDialingSelectGC::render() {}
@@ -225,7 +225,8 @@ void set_floor_transition_ready(FloorTransition *transition) {
 }
 
 void update_periodic_tick() {
-    if ((lobby_state_flags & 1) && ((actor_frame_tick % 900) == 0) && (TLobby::protocol_instance != NULL)) {
+    if ((lobby_state_flags & LOBBY_STATE_FLAG_KEEPALIVE) && ((actor_frame_tick % 900) == 0) &&
+        (TLobby::protocol_instance != NULL)) {
         TLobby::protocol_instance->send_keepalive();
     }
 }
@@ -281,7 +282,7 @@ void run_online_lobby_scene(void) {
     }
     TLoadCtrl::set_poll_input(1);
     TAdDialingGC::close();
-    if (online_lobby_scene_handle != 0) {
+    if (online_lobby_scene_handle != CONNECT_RESULT_OK) {
         TAdSinglePlyChrSelectGC::init();
         set_queued_main_phase(MAIN_PHASE_TITLE);
         request_main_phase(MAIN_PHASE_CHAR_SELECT);
@@ -450,7 +451,7 @@ void cleanup_online_lobby_scene(void) {
         i += 1;
     } while (i < 30);
     cleanup();
-    if (online_lobby_scene_handle == 0) {
+    if (online_lobby_scene_handle == CONNECT_RESULT_OK) {
         run_area_scene_cleanup(&floor_transition_state);
     }
     free_single_player_chr_select();

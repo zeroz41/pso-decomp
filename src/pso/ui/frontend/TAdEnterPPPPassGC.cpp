@@ -56,7 +56,7 @@ TAdEnterPPPPassGC::TAdEnterPPPPassGC(TObject *parent) : TAdEnterBaseGC(parent) {
         } else {
             ok = 1;
         }
-    } else if (has_network_adapter(1) != 0 && *get_modem_login_password() != 0) {
+    } else if (has_network_adapter(NETWORK_ADAPTER_MODE_MODEM) != 0 && *get_modem_login_password() != 0) {
         ok = 1;
     }
     if (ok != 0) {

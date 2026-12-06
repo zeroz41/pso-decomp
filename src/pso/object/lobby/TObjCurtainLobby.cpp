@@ -3,6 +3,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -107,9 +108,9 @@ void TObjCurtainLobby::demo_step() {}
 s32 TObjCurtainLobby::get_lobby_theme_clamped() {
     s32 theme = TLobby::get_filtered_event_theme();
     switch (theme) {
-    case 12:
-    case 13:
-        theme = 12;
+    case LOBBY_EVENT_KOUHAKU:
+    case LOBBY_EVENT_SAKURA_KOUHAKU:
+        theme = LOBBY_EVENT_KOUHAKU;
         break;
     }
     return theme;

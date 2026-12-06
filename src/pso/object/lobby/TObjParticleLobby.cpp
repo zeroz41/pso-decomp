@@ -182,9 +182,9 @@ void TObjParticleLobby::demo_step() {}
 s32 TObjParticleLobby::get_event_theme_index() {
     s32 theme = TLobby::get_filtered_event_theme();
     switch (theme) {
-    case 12:
+    case LOBBY_EVENT_KOUHAKU:
         return LOBBY_EVENT_NONE;
-    case 13:
+    case LOBBY_EVENT_SAKURA_KOUHAKU:
         return LOBBY_EVENT_SAKURA;
     }
     return theme;

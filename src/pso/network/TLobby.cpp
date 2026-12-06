@@ -119,6 +119,21 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/network/TLobbyHelperDecls.h"
 
+// Entry values of the lobby menus (TLobby_warp_menu_window, then the team and transport menus it opens),
+// named after the entry texts (TEXT_ONLINE_MESSAGES_ORGANIZE_TEAM, _TRANSPORT and _CHANGE_MARKER, _JOIN_A_TEAM and
+// _CREATE_A_TEAM, _CHANGE_SHIP and _CHANGE_BLOCK). The episode menu of "Create a TEAM" uses EPISODE_1 and EPISODE_2
+// (TEXT_ONLINE_MESSAGES_EPISODE_1 and _EPISODE_2).
+enum lobby_warp_menu_id {
+    LOBBY_WARP_MENU_ORGANIZE_TEAM = 0,
+    LOBBY_WARP_MENU_TRANSPORT = 1,
+    LOBBY_WARP_MENU_SEND_TEXT_LIST_UNUSED = 2,
+    LOBBY_WARP_MENU_CHANGE_MARKER = 3,
+};
+
+enum lobby_team_menu_id { LOBBY_TEAM_MENU_JOIN = 0, LOBBY_TEAM_MENU_CREATE = 1, LOBBY_TEAM_MENU_CLOSE_UNUSED = 2 };
+
+enum lobby_transport_menu_id { LOBBY_TRANSPORT_MENU_CHANGE_SHIP = 0, LOBBY_TRANSPORT_MENU_CHANGE_BLOCK = 1 };
+
 typedef char LobbyPlayerName[16];
 
 void lobby_debug_printf_stub(const char *fmt, ...);
@@ -400,7 +415,7 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
     }
     if (hardware_keyboard_state.has_any_key_pressed() || any_pad_input_active()) {
         t->start = t->now;
-        t->state = 0;
+        t->state = TLOBBY_IDLE_TIMER_COUNTING;
         if (lobby_idle_timeout_window != 0) {
             delete lobby_idle_timeout_window;
             lobby_idle_timeout_window = 0;
@@ -409,9 +424,9 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
     t->limit = get_idle_timeout_limit(local_client_id);
     elapsed = t->now - t->start;
     switch (t->state) {
-    case 0:
+    case TLOBBY_IDLE_TIMER_COUNTING:
         if (t->limit != 0 && elapsed + 30 > t->limit) {
-            t->state = 1;
+            t->state = TLOBBY_IDLE_TIMER_WARNING;
             if (lobby_idle_timeout_window == 0 && has_window_task_root()) {
                 sprintf(lobby_idle_timeout_text_buffer,
                         (const char *)TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN),
@@ -424,7 +439,7 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
             }
         }
         break;
-    case 1:
+    case TLOBBY_IDLE_TIMER_WARNING:
         limit = t->limit;
         if (elapsed > limit) {
             delete lobby_idle_timeout_window;
@@ -454,7 +469,7 @@ u8 *init_idle_timeout_timer(u8 *timer, TObject *parent) {
     DateToSeconds(&date, &t->now);
     t->start = t->now;
     t->limit = get_idle_timeout_limit(local_client_id);
-    t->state = 0;
+    t->state = TLOBBY_IDLE_TIMER_COUNTING;
     lobby_idle_timeout_window = 0;
     return timer;
 }
@@ -983,16 +998,16 @@ void TLobby::handle_warp_menu_input() {
         if (TLobby_warp_menu_window->is_decided()) {
             selected_menu_value = TLobby_warp_menu_window->get_selected_value();
             switch (selected_menu_value) {
-            case 0:
+            case LOBBY_WARP_MENU_ORGANIZE_TEAM:
                 TLobby::create_warp_menu();
                 return;
-            case 1:
+            case LOBBY_WARP_MENU_TRANSPORT:
                 TLobby::open_warp_menu();
                 return;
-            case 2:
+            case LOBBY_WARP_MENU_SEND_TEXT_LIST_UNUSED:
                 TLobby::close_and_send_text_list();
                 return;
-            case 3:
+            case LOBBY_WARP_MENU_CHANGE_MARKER:
                 TLobby::open_city_warp_menu();
                 return;
             }
@@ -1011,13 +1026,13 @@ void TLobby::update_menu_window() {
         selected_menu_value = lobby_com_card_window->get_selected_value();
         if (lobby_com_card_window->is_decided()) {
             switch (selected_menu_value) {
-            case 0:
+            case LOBBY_TEAM_MENU_JOIN:
                 TLobby::request_game_list();
                 return;
-            case 1:
+            case LOBBY_TEAM_MENU_CREATE:
                 TLobby::open_menu_window();
                 return;
-            case 2:
+            case LOBBY_TEAM_MENU_CLOSE_UNUSED:
                 // The callee is called with no argument here; the (void *) in its symbol is a guess
                 ((void (*)())(void (*)(void *))TLobby::close_all_windows)();
                 return;
@@ -1067,10 +1082,10 @@ void TLobby::handle_com_card() {
             TLobby::close_com_card_window();
             selected_value = lobby_com_card_window->get_selected_value();
             switch (selected_value) {
-            case 0:
+            case LOBBY_TRANSPORT_MENU_CHANGE_SHIP:
                 TLobby::return_to_main_menu();
                 return;
-            case 1:
+            case LOBBY_TRANSPORT_MENU_CHANGE_BLOCK:
                 TLobby::close_menu_windows();
                 return;
             }
@@ -1478,13 +1493,18 @@ void TLobby::open_lobby_warp_menu() {
     window_layout_position = get_window_layout_position(180);
     if ((s32)lobby_number < 13) {
         TLobby_warp_menu_window = create_window_menu_default(window_layout_position, 2);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(53), 6, 0);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(54), 6, 1);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_ORGANIZE_TEAM), 6,
+                                                LOBBY_WARP_MENU_ORGANIZE_TEAM);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_TRANSPORT), 6,
+                                                LOBBY_WARP_MENU_TRANSPORT);
     } else {
         TLobby_warp_menu_window = create_window_menu_default(window_layout_position, 3);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(53), 6, 0);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(54), 6, 1);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(71), 6, 3);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_ORGANIZE_TEAM), 6,
+                                                LOBBY_WARP_MENU_ORGANIZE_TEAM);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_TRANSPORT), 6,
+                                                LOBBY_WARP_MENU_TRANSPORT);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_CHANGE_MARKER), 6,
+                                                LOBBY_WARP_MENU_CHANGE_MARKER);
     }
     TLobby_warp_menu_window->calc_window_size();
     TLobby_warp_menu_window->align_menu_entry_positions();
@@ -1556,8 +1576,10 @@ void TLobby::create_warp_menu() {
     TLobby_warp_menu_window->open();
     window_layout_position = get_window_layout_position(181);
     lobby_com_card_window = create_window_menu_default(window_layout_position, 2);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(57), 6, 0);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(58), 6, 1);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_JOIN_A_TEAM), 6,
+                                          LOBBY_TEAM_MENU_JOIN);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_CREATE_A_TEAM), 6,
+                                          LOBBY_TEAM_MENU_CREATE);
     lobby_com_card_window->calc_window_size();
     lobby_com_card_window->align_menu_entry_positions();
     lobby_com_card_window->set_ready_flag();
@@ -1608,8 +1630,10 @@ void TLobby::open_warp_menu() {
     TLobby_warp_menu_window->open();
     window_layout_position = get_window_layout_position(181);
     lobby_com_card_window = create_window_menu_default(window_layout_position, 2);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(62), 6, 0);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(63), 6, 1);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_CHANGE_SHIP), 6,
+                                          LOBBY_TRANSPORT_MENU_CHANGE_SHIP);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_CHANGE_BLOCK), 6,
+                                          LOBBY_TRANSPORT_MENU_CHANGE_BLOCK);
     lobby_com_card_window->calc_window_size();
     lobby_com_card_window->align_menu_entry_positions();
     lobby_com_card_window->set_ready_flag();
@@ -1900,61 +1924,61 @@ void TLobby::handle_regist_check(int ok) {
 void TLobby::handle_verify_result(unsigned int result) {
     s32 option_state;
     switch (result) {
-    case 0:
-    case 2:
+    case REGIST_CHECK_OK:
+    case REGIST_CHECK_OK_2:
         lobby_debug_printf_stub(lobby_msg_regist_check_ok);
         TLobby::dispatch_by_index(1);
         option_state = TLobby::get_option_state();
         protocol_instance->send_login_9e_extended(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.name,
                                                   (int)option_state);
         return;
-    case 1:
+    case REGIST_CHECK_NOT_REGISTERED:
         protocol_instance->send_register_9c();
         return;
-    case 3:
+    case REGIST_CHECK_BAD_ACCESS_KEY:
         TLobby::dispatch_by_index(0);
         TLobby::reset_state(TEXT_ONLINE_MESSAGES_INVALID_ACCESS_KEY);
         return;
-    case 4:
+    case REGIST_CHECK_BAD_SERIAL_NUMBER:
         TLobby::dispatch_by_index(0);
         TLobby::reset_state(TEXT_ONLINE_MESSAGES_INVALID_SERIAL_NUMBER);
         return;
-    case 7:
-        TLobby::reset_state(27);
+    case REGIST_CHECK_LICENSE_REQUIRED:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_REQUIRED);
         return;
-    case 8:
-        TLobby::reset_state(26);
+    case REGIST_CHECK_LICENSE_EXPIRED:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_EXPIRED);
         return;
-    case 11:
-        TLobby::reset_state(22);
+    case REGIST_CHECK_NO_LICENSE_112:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_NOT_REGISTERED_112);
         return;
-    case 12:
-        TLobby::reset_state(23);
+    case REGIST_CHECK_NO_LICENSE_113:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_NOT_REGISTERED_113);
         return;
-    case 13:
-        TLobby::reset_state(24);
+    case REGIST_CHECK_NO_LICENSE_114:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_NOT_REGISTERED_114);
         return;
-    case 14:
-        TLobby::reset_state(25);
+    case REGIST_CHECK_CONNECTION_ERROR:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_CONNECTION_ERROR);
         return;
-    case 15:
-    case 16:
-        TLobby::reset_state(21);
+    case REGIST_CHECK_SUSPENDED:
+    case REGIST_CHECK_SUSPENDED_2:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_CONNECTION_SUSPENDED);
         return;
-    case 17:
-        TLobby::reset_state(26);
+    case REGIST_CHECK_LICENSE_EXPIRED_2:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_EXPIRED);
         return;
-    case 18:
-        TLobby::reset_state(27);
+    case REGIST_CHECK_LICENSE_REQUIRED_2:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_REQUIRED);
         return;
-    case 19:
-        TLobby::reset_state(28);
+    case REGIST_CHECK_MAINTENANCE:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_ALL_FACILITIES_MAINTENANCE);
         return;
-    case 26:
-        TLobby::reset_state(29);
+    case REGIST_CHECK_NETWORK_ERROR:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_NETWORK_ERROR);
         return;
-    case 27:
-        TLobby::reset_state(30);
+    case REGIST_CHECK_LINE_BUSY:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LINE_BUSY_120);
         return;
     default:
         TLobby::reset_state(TEXT_ONLINE_MESSAGES_NETWORK_ERROR);
@@ -1992,7 +2016,7 @@ void TLobby::handle_register_result(int registered) {
 void TLobby::handle_login_result(unsigned int result) {
     s32 event_counter;
     switch (result) {
-    case 0:
+    case LOGIN_RESULT_OK:
         lobby_debug_printf_stub(lobby_msg_login_success);
         store_serial_access_key(protocol_instance->m_serial_number2, protocol_instance->m_access_key2,
                                 protocol_instance->m_password);
@@ -2002,26 +2026,26 @@ void TLobby::handle_login_result(unsigned int result) {
             login_pending_flag = 0;
         }
         break;
-    case 1:
-        TLobby::reset_state(10);
+    case LOGIN_RESULT_LINE_BUSY:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LINE_BUSY);
         break;
-    case 2:
+    case LOGIN_RESULT_ALREADY_LOGGED_IN:
         TLobby::dispatch_by_index(0);
         TLobby::reset_state(TEXT_ONLINE_MESSAGES_ALREADY_LOGGED_IN);
         break;
-    case 3:
+    case LOGIN_RESULT_WRONG_PASSWORD:
         TLobby::dispatch_by_index(2);
         TLobby::reset_state(TEXT_ONLINE_MESSAGES_WRONG_PASSWORD);
         break;
-    case 4:
+    case LOGIN_RESULT_SUSPENDED:
         TLobby::dispatch_by_index(0);
         TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERIAL_NUMBER_SUSPENDED);
         break;
-    case 5:
+    case LOGIN_RESULT_MAINTENANCE:
         TLobby::dispatch_by_index(0);
         TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERVER_MAINTENANCE);
         break;
-    case 6:
+    case LOGIN_RESULT_WRONG_PASSWORD_127:
         lobby_login_result_flag = 1;
         TLobby::dispatch_by_index(2);
         TLobby::reset_state(TEXT_ONLINE_MESSAGES_WRONG_PASSWORD_127);
@@ -2605,7 +2629,7 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
     DateStamp date;
     void *p;
     TAdDialingMessageWindow *win;
-    s32 res;
+    server_connect_result res;
 
     if (TLobby::connection_lost == 0) {
         reset_controller_input_state();
@@ -2635,13 +2659,13 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
             win->queue_destruction();
         }
         switch (res) {
-        case 0:
+        case SERVER_CONNECT_OK:
             return;
-        case 1:
-            TLobby::reset_state(8);
+        case SERVER_CONNECT_OPEN_FAILED:
+            TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERVER_CONNECT_FAILED);
             break;
-        case 2:
-            TLobby::reset_state(9);
+        case SERVER_CONNECT_RESOLVE_FAILED:
+            TLobby::reset_state(TEXT_ONLINE_MESSAGES_CHECK_PROVIDER_SETTINGS);
             break;
         default:
             TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERVER_CONNECT_FAILED);
