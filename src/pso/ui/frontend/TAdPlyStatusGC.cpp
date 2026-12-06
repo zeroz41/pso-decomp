@@ -70,7 +70,7 @@ TAdPlyStatusGC *TAdPlyStatusGC::get_instance(TObject *parent, s32 window_offset_
 
 TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(parent) {
     m_name = TAdPlyStatusGC::class_name;
-    state = 0;
+    state = PLY_STATUS_STATE_CLOSED;
     prev_state = state;
     window = NULL;
     ply_status_preview = NULL;
@@ -114,7 +114,7 @@ TAdPlyStatusGC::~TAdPlyStatusGC() {
 }
 
 void TAdPlyStatusGC::run_task() {
-    static void (TAdPlyStatusGC::*tbl[3])() = {
+    static void (TAdPlyStatusGC::*tbl[PLY_STATUS_STATE_COUNT])() = {
         &TAdPlyStatusGC::close_window,
         &TAdPlyStatusGC::update_shown,
         &TAdPlyStatusGC::update_hidden,
@@ -151,7 +151,7 @@ void TAdPlyStatusGC::update_shown() {
         }
         port = get_status();
         if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
-            state = 2;
+            state = PLY_STATUS_STATE_HIDDEN;
         }
     }
 }
@@ -172,24 +172,24 @@ void TAdPlyStatusGC::update_hidden() {
         }
         port = get_status();
         if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
-            state = 1;
+            state = PLY_STATUS_STATE_SHOWN;
         }
     }
 }
 
 void TAdPlyStatusGC::set_load_state(s32 load_result) {
-    s32 new_state;
+    TAdPlyStatusGC_state new_state;
     if (load_result > 0) {
-        if (state == 0) {
-            new_state = 2;
+        if (state == PLY_STATUS_STATE_CLOSED) {
+            new_state = PLY_STATUS_STATE_HIDDEN;
             if ((s32)TAdPlyStatusGC::is_shown != 0) {
-                new_state = 1;
+                new_state = PLY_STATUS_STATE_SHOWN;
             }
             state = new_state;
         }
         return;
     }
-    state = 0;
+    state = PLY_STATUS_STATE_CLOSED;
 }
 
 TWindowBase *TAdPlyStatusGC::create_status_window(const NJS_POINT2 *position) {
@@ -214,15 +214,15 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
     memset(text[2], 0, sizeof(text[2]));
     c = 0;
     switch (TAdPlyStatusGC::window_offset_index) {
-    case 0:
-    case 2:
+    case CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE:
+    case CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER:
         record = get_character_save_record(0xFFFF);
         if (record != 0) {
             time = record->play_time;
         }
         c = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
         break;
-    case 1:
+    case CHR_SEL_PLAYER_LAYOUT_ENTRY_CENTER:
         summary = get_secondary_slot_summary(ply_status_index);
         if (summary != 0) {
             time = summary->play_time;

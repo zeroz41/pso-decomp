@@ -8,6 +8,16 @@ struct TWindowCallBack;
 
 class TAdSelectCurGC;
 
+// The update_state states, named after the code each case runs.
+enum TAdAgreementBaseGC_state {
+    AGREEMENT_STATE_OPEN = 0,    // create_agreement_callback
+    AGREEMENT_STATE_SELECT = 1,  // waits for the cursor's choice or B
+    AGREEMENT_STATE_CLOSING = 2, // closes the window, then enters next_state
+    AGREEMENT_STATE_AGREE = 3,   // on_agree
+    AGREEMENT_STATE_DECLINE = 4, // on_decline
+    AGREEMENT_STATE_CANCEL = 5,  // on_cancel
+};
+
 struct TAdAgreementBaseGC : public TObject {
     TAdAgreementBaseGC(TObject *parent);
     virtual ~TAdAgreementBaseGC();

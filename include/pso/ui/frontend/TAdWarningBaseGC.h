@@ -8,6 +8,15 @@ struct TWindowMessage;
 
 class TWindowBase;
 
+// The update_state states, named after the code each case runs.
+enum TAdWarningBaseGC_state {
+    WARNING_STATE_OPEN = 0,        // create_message_window
+    WARNING_STATE_PLAY_SOUND = 1,  // plays the warning sound
+    WARNING_STATE_WAIT_BUTTON = 2, // waits for A or B
+    WARNING_STATE_CLOSING = 3,     // closes the window, then enters next_state
+    WARNING_STATE_CLOSE = 4,       // on_close
+};
+
 struct TAdWarningBaseGC : public TObject {
     static int aram_alloc_size;
     static u32 aram_capacity;

@@ -39,7 +39,7 @@ TAdTrialAgreementGC::TAdTrialAgreementGC(TObject *parent) : TAdAgreementBaseGC(p
         queue_destruction();
         return;
     }
-    scroll_window = new TAdScrollWinGC(this, 1, 0);
+    scroll_window = new TAdScrollWinGC(this, SCROLL_WIN_MODE_LICENSE_TERMS, 0);
 }
 
 TAdTrialAgreementGC::~TAdTrialAgreementGC() {}
@@ -63,7 +63,7 @@ s32 TAdTrialAgreementGC::check_card_file() {
     }
     wait_for_load();
     card_file = TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename);
-    if ((card_file == 0) || ((card_file + 0x10000) == 0xFF41U)) {
+    if ((card_file == MEMCARD_RESULT_OK) || ((card_file + 0x10000) == (u32)(MEMCARD_RESULT_FILE_CORRUPT + 0x10000))) {
         return 1;
     }
     return 0;

@@ -9,6 +9,16 @@ struct TWindowCallBack;
 class TAdSelectCurGC;
 class TAdScrollWinGC;
 
+// The run_task states, named after the code each case runs.
+enum TAdEp3Exist_state {
+    EP3_EXIST_STATE_OPEN = 0,                     // create_callback_window
+    EP3_EXIST_STATE_SELECT = 1,                   // waits for the cursor's choice or B
+    EP3_EXIST_STATE_CLOSING = 2,                  // closes the windows, then enters next_state
+    EP3_EXIST_STATE_OPEN_PPP_PASS_SCENE = 3,      // request_ppp_pass_scene
+    EP3_EXIST_STATE_OPEN_TIME_SET_SCENE = 4,      // request_scene_change
+    EP3_EXIST_STATE_OPEN_LIC_AGREEMENT_SCENE = 5, // request_game_mode_transition
+};
+
 struct TAdEp3Exist : public TObject {
     static const char *name;
     TAdEp3Exist(TObject *parent);

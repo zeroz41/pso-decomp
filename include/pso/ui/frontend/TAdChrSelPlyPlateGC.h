@@ -94,8 +94,17 @@ u32 get_multiplayer_controller_active_index(int index);
 s32 is_multiplayer_character_slot_selected(s32 slot);
 NJS_TEXLIST *get_player_tex_texture_list(void);
 
+// The direction of a cursor move in TAdChrSelPlyPlateGC::move_cursor: the index of CursorJump::v.
+enum chr_sel_plate_cursor_dir {
+    CHR_SEL_PLATE_CURSOR_UP,    // dy -1
+    CHR_SEL_PLATE_CURSOR_DOWN,  // dy 1
+    CHR_SEL_PLATE_CURSOR_LEFT,  // dx -1
+    CHR_SEL_PLATE_CURSOR_RIGHT, // dx 1
+    CHR_SEL_PLATE_CURSOR_DIR_COUNT,
+};
+
 typedef struct CursorJump {
-    s32 v[4];
+    s32 v[CHR_SEL_PLATE_CURSOR_DIR_COUNT];
 } CursorJump;
 
 s32 get_status();

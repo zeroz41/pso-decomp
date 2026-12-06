@@ -19,7 +19,7 @@ static const NJS_POINT2 quest_load_panel_overlay_offsets[2] = { { 455.0f, 332.0f
 // The class name; its string sits after the tables above in .rodata.
 const char *load_quest_cell_name = "TAdLoadQuestCellGC";
 
-__declspec(section ".data") TAdLoadQuestCellGC *ad_load_quest_cell_table[3] = { 0, 0, 0 };
+__declspec(section ".data") TAdLoadQuestCellGC *ad_load_quest_cell_table[QUEST_LOAD_CELL_COUNT] = { 0, 0, 0 };
 
 TAdLoadQuestCellGC *TAdLoadQuestGC::get_or_create_cell(int slot) {
     if (ad_load_quest_cell_table[slot] == NULL) {
@@ -59,13 +59,13 @@ static void draw_quest_load_scanlines(void);
 
 void TAdLoadQuestCellGC::render_state() {
     switch (this->m_state) {
-    case 0:
+    case QUEST_LOAD_CELL_SCANLINES:
         draw_quest_load_scanlines();
         return;
-    case 1:
+    case QUEST_LOAD_CELL_LETTERBOX_BARS:
         draw_quest_load_letterbox_bars();
         return;
-    case 2:
+    case QUEST_LOAD_CELL_PANEL_OVERLAYS:
         draw_quest_load_panel_overlays();
         return;
     }

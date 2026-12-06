@@ -4,6 +4,13 @@
 #include "types.h"
 #include <stddef.h>
 
+// The fade_mode values (start_fade, run_task, draw_fade).
+enum TAdFadeGC_mode {
+    TAD_FADE_MODE_WIPE = 0,       // white lines that widen by wipe_width each frame
+    TAD_FADE_MODE_TO_WHITE = 1,   // white, opacity rising to 1
+    TAD_FADE_MODE_FROM_BLACK = 2, // black, opacity falling to 0
+};
+
 class TAdFadeGC : public TObject {
 public:
     static const char *name;

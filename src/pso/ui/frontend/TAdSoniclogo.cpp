@@ -4,6 +4,7 @@
 #include "pso/ui/frontend/TAdSoniclogo.h"
 
 #include "types.h"
+#include "pso/ui/frontend/LogoState.h"
 #include "pso/ui/TLogo.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/network/TLobby.h"
@@ -27,7 +28,7 @@ void free_sonic_logo_texture() {}
 TAdSoniclogo::TAdSoniclogo(TObject *parent) : TObject(parent) {
     m_name = TAdSoniclogo::class_name;
     m_wait_frames = 0;
-    TAdSoniclogo::state = 0;
+    TAdSoniclogo::state = LOGO_STATE_FADE_IN;
     TLogo::exit_requested_flag = 0;
     init_logo_state(1);
     new TScreenFadeIn(tl_00, request_destroy);
@@ -37,15 +38,15 @@ TAdSoniclogo::~TAdSoniclogo() {}
 
 void TAdSoniclogo::run_task() {
     switch (TAdSoniclogo::state) {
-    case 0:
+    case LOGO_STATE_FADE_IN:
         break;
-    case 1:
+    case LOGO_STATE_SHOW:
         if (++m_wait_frames > 60) {
-            TAdSoniclogo::state = 2;
+            TAdSoniclogo::state = LOGO_STATE_FADE_OUT;
             new TScreenFadeOut(tl_00, TLogo::request_exit);
         }
         break;
-    case 2:
+    case LOGO_STATE_FADE_OUT:
         break;
     }
 }
@@ -56,5 +57,5 @@ void TAdSoniclogo::render() {
 
 void TAdSoniclogo::request_destroy(TObject *fade) {
     fade->queue_destruction();
-    TAdSoniclogo::state = 1;
+    TAdSoniclogo::state = LOGO_STATE_SHOW;
 }

@@ -5,9 +5,17 @@
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/frontend/TAdSelectTxtGC.h"
+#include "pso/ui/frontend/GameModeScene.h"
 
 class TAdGuideTxtGC;
 class TAdSelectCurGC;
+
+// The cursor's menu lines, in TEXT_GROUP_MULTI_GAME_MODE_CHANGE order (their guide texts 0-2).
+enum TAdMultiChgGameModeGC_menu {
+    MULTI_CHG_MENU_GAME_SET_UP = 0,      // "Returning to Game Set Up Selection screen"
+    MULTI_CHG_MENU_CHARACTER_SELECT = 1, // "Returning to Character Selection screen"
+    MULTI_CHG_MENU_END_GAME = 2,         // "Ending game."
+};
 
 class TAdMultiChgGameModeGC : public TObject {
 public:
@@ -26,14 +34,14 @@ public:
     static void apply_bgm_col_ctrl(const char *name);
     static void open_pso_pass_save_scene();
     static void open_enter_ppp_pass_scene();
-    static void set_mode_18();
+    static void open_multi_ply_chr_change_scene();
     static void open_trial_agreement_scene();
     static void open_ex_net_confirm_scene();
     static void open_sn_ak_pass_confirm_scene();
     static void open_lic_agreement_scene();
     static void open_enter_serial_access_scene();
-    static void set_mode_state_0e();
-    static void set_mode_state_0d();
+    static void open_multi_ply_chr_save_scene();
+    static void open_multi_sel_game_mode_change_scene();
     static void open_multi_sel_game_mode_scene();
     static void open_multi_chg_game_mode_scene();
     static void open_multi_confirm_scene();
@@ -91,7 +99,7 @@ struct MultiChgGameModePositions {
 };
 
 extern s32 multi_chr_select_state;
-// The game mode state TAdMultiChgGameModeGC::sync_mode_state copies from multi_chg_game_mode_state.
-extern int chg_game_mode_state_synced;
+// The scene before the current one: TAdMultiChgGameModeGC::sync_mode_state copies it from multi_chg_game_mode_state.
+extern game_mode_scene_id chg_game_mode_state_synced;
 
 #endif

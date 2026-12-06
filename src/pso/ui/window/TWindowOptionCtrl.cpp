@@ -93,7 +93,7 @@ TWindowOptionCtrl::TWindowOptionCtrl(TObject *parent) : TObject(parent) {
     yes_no_window = NULL;
     serial_info_window = NULL;
     card_format_dialog = NULL;
-    player_load = new TAdPlayerLoadGC(this, 2);
+    player_load = new TAdPlayerLoadGC(this, PLAYER_LOAD_MODE_OPTION_WINDOW);
     init_selection_indices();
     dial_selection = 4;
     flags = 0;

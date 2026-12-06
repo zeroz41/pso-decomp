@@ -44,7 +44,7 @@ const char *TAdChrSelBSlotGC::name = "TAdChrSelBSlotGC";
 
 PlayerSlotLabel chr_select_b_slot_entry;
 
-int TAdChrSelBSlotGC::global_state;
+card_check_state TAdChrSelBSlotGC::published_card_check_state;
 
 s32 get_battle_ctrl_default() {
     return are_split_screen_battle_players_tied() ? 0 : battle_ctrl_default_value;
@@ -54,8 +54,8 @@ TAdChrSelASlotGC *TAdChrSelBSlotGC::get_global_slot_data() {
     return chr_sel_a_slot_instance;
 }
 
-int TAdChrSelBSlotGC::get_global_state() {
-    return global_state;
+card_check_state TAdChrSelBSlotGC::get_published_card_check_state() {
+    return published_card_check_state;
 }
 
 TAdChrSelBSlotGC *TAdChrSelBSlotGC::create(TObject *parent) {
@@ -136,8 +136,8 @@ TAdChrSelBSlotGC::~TAdChrSelBSlotGC() {
 }
 
 void TAdChrSelBSlotGC::clear_all_fields() {
-    state = 0;
-    prev_state = 0;
+    state = CHR_SEL_B_SLOT_STATE_CLOSED;
+    prev_state = CHR_SEL_B_SLOT_STATE_CLOSED;
     state_frames = -1;
     slot_gc = NULL;
     plate = NULL;
@@ -171,14 +171,14 @@ void TAdChrSelBSlotGC::create_children() {
 }
 
 void TAdChrSelBSlotGC::run_task() {
-    if (state < 0 || state >= 30) {
-        state = 1;
+    if (state < 0 || state >= CHR_SEL_B_SLOT_STATE_COUNT) {
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
     }
     prev_state = state;
-    if (get_global_state() <= 13 && state > 1) {
-        state = 1;
+    if (get_published_card_check_state() <= CARD_CHECK_STATE_B_NO_CARD && state > CHR_SEL_B_SLOT_STATE_NO_CARD) {
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
     }
-    static void (TAdChrSelBSlotGC::*handlers[30])() = {
+    static void (TAdChrSelBSlotGC::*handlers[CHR_SEL_B_SLOT_STATE_COUNT])() = {
         &TAdChrSelBSlotGC::reset_windows,
         &TAdChrSelBSlotGC::close_windows,
         &TAdChrSelBSlotGC::show_unsupported_device_message,
@@ -277,7 +277,7 @@ void TAdChrSelBSlotGC::reset_windows() {
     draw_line[0] = create_draw_line_ctrl(this, 14, 0.0f);
     draw_line[1] = create_draw_line_ctrl(this, 21, 0.0f);
     state_frames = -1;
-    state = 1;
+    state = CHR_SEL_B_SLOT_STATE_NO_CARD;
 }
 
 void TAdChrSelBSlotGC::close_windows() {
@@ -345,21 +345,21 @@ void TAdChrSelBSlotGC::close_windows() {
     player_items->hide_all_entries();
     move_plate->clear_entries();
     slot_gc->hide_slot_entry(2);
-    if (get_global_state() > 13) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_NO_CARD) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 2;
+        state = CHR_SEL_B_SLOT_STATE_UNSUPPORTED_DEVICE;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
         state_frames = 0;
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (wait_message[0] == NULL)) {
@@ -370,20 +370,20 @@ void TAdChrSelBSlotGC::close_windows() {
 }
 
 void TAdChrSelBSlotGC::show_unsupported_device_message() {
-    if (get_global_state() > 14) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_UNSUPPORTED_DEVICE) {
         if (wait_message[1] != NULL) {
             wait_message[1]->close();
             wait_message[1] = NULL;
         }
-        state = 3;
+        state = CHR_SEL_B_SLOT_STATE_INCOMPATIBLE;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (wait_message[1] == NULL)) {
@@ -394,20 +394,20 @@ void TAdChrSelBSlotGC::show_unsupported_device_message() {
 }
 
 void TAdChrSelBSlotGC::show_card_incompatible_message() {
-    if (get_global_state() > 15) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_INCOMPATIBLE) {
         if (wait_message[2] != NULL) {
             wait_message[2]->close();
             wait_message[2] = NULL;
         }
-        state = 4;
+        state = CHR_SEL_B_SLOT_STATE_DAMAGED;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (wait_message[2] == NULL)) {
@@ -418,20 +418,20 @@ void TAdChrSelBSlotGC::show_card_incompatible_message() {
 }
 
 void TAdChrSelBSlotGC::show_card_damaged_message() {
-    if (get_global_state() > 16) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_DAMAGED) {
         if (wait_message[3] != NULL) {
             wait_message[3]->close();
             wait_message[3] = NULL;
         }
-        state = 5;
+        state = CHR_SEL_B_SLOT_STATE_CORRUPT;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (wait_message[3] == NULL)) {
@@ -443,20 +443,20 @@ void TAdChrSelBSlotGC::show_card_damaged_message() {
 
 void TAdChrSelBSlotGC::show_format_prompt() {
     s32 state_result;
-    if (get_global_state() > 17) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_CORRUPT) {
         if (wait_message[4] != NULL) {
             wait_message[4]->close();
             wait_message[4] = NULL;
         }
-        state = 12;
+        state = CHR_SEL_B_SLOT_STATE_CHARACTER_FILE_CORRUPT;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (format_prompt == NULL) && (get_global_slot_data() != 0)) {
@@ -466,7 +466,7 @@ void TAdChrSelBSlotGC::show_format_prompt() {
             state_result = 0;
         }
         format_prompt = get_global_slot_data()->create_message_window(1, state_result);
-        state = 6;
+        state = CHR_SEL_B_SLOT_STATE_FORMAT_PROMPT;
     }
 }
 
@@ -476,7 +476,7 @@ void TAdChrSelBSlotGC::update_card_confirm() {
     if (format_prompt->is_child_visible()) {
         switch (format_prompt->get_selected_value()) {
         case 1:
-            state = 7;
+            state = CHR_SEL_B_SLOT_STATE_NOT_FORMATTED;
             return;
         case 0:
             if ((format_confirm == NULL) && (get_global_slot_data() != 0)) {
@@ -486,22 +486,22 @@ void TAdChrSelBSlotGC::update_card_confirm() {
                     state_result = 0;
                 }
                 format_confirm = get_global_slot_data()->open_confirm_message(1, state_result);
-                state = 8;
+                state = CHR_SEL_B_SLOT_STATE_FORMAT_CONFIRM;
                 return;
             }
             break;
         }
     } else {
         if (format_prompt->is_cancelled()) {
-            state = 7;
+            state = CHR_SEL_B_SLOT_STATE_NOT_FORMATTED;
             return;
         }
-        if (get_global_state() < 12) {
+        if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
             if (wait_message[0] != NULL) {
                 wait_message[0]->close();
                 wait_message[0] = NULL;
             }
-            state = 1;
+            state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         }
     }
 }
@@ -515,12 +515,12 @@ void TAdChrSelBSlotGC::show_not_formatted_message() {
         format_confirm->close();
         format_confirm = NULL;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (not_formatted_message == NULL) && (get_global_slot_data() != 0)) {
@@ -536,28 +536,28 @@ void TAdChrSelBSlotGC::update_card_select() {
     if (format_confirm->is_child_visible()) {
         switch (format_confirm->get_selected_value()) {
         case 1:
-            state = 7;
+            state = CHR_SEL_B_SLOT_STATE_NOT_FORMATTED;
             return;
         case 0:
             if (start_memcard_format(1, 0, 0, 0, 0) == 0) {
-                state = 9;
+                state = CHR_SEL_B_SLOT_STATE_FORMATTING;
                 return;
             }
             format_failed_message = get_global_slot_data()->create_format_failed_window(1);
-            state = 11;
+            state = CHR_SEL_B_SLOT_STATE_FORMAT_FAILED;
             return;
         }
     } else {
         if (format_confirm->is_cancelled()) {
-            state = 7;
+            state = CHR_SEL_B_SLOT_STATE_NOT_FORMATTED;
             return;
         }
-        if (get_global_state() < 12) {
+        if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
             if (wait_message[0] != NULL) {
                 wait_message[0]->close();
                 wait_message[0] = NULL;
             }
-            state = 1;
+            state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         }
     }
 }
@@ -570,19 +570,19 @@ void TAdChrSelBSlotGC::update_slot_state() {
     if ((u32)(poll_memcard_result(1) + 0x10000) != 0xFFFFU) {
         if ((TAdPlayerLoadGC::check_card_result_code(1) != 0) && (poll_memcard_result(1) == 0)) {
             formatted_message = get_global_slot_data()->create_formatted_window(1);
-            state = 10;
+            state = CHR_SEL_B_SLOT_STATE_FORMATTED;
             return;
         }
         format_failed_message = get_global_slot_data()->create_format_failed_window(1);
-        state = 11;
+        state = CHR_SEL_B_SLOT_STATE_FORMAT_FAILED;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
     }
 }
 
@@ -594,16 +594,16 @@ void TAdChrSelBSlotGC::check_cancel_and_close() {
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_Y)) {
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         window = wait_message[0];
         if (window != NULL) {
             window->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
     }
 }
 
@@ -619,34 +619,34 @@ void TAdChrSelBSlotGC::wait_format_failed_dismiss() {
     context = &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_state()->get_state_result()];
     if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B) ||
         test_pressed_buttons_packed(context, BUTTON_X) || test_pressed_buttons_packed(context, BUTTON_Y)) {
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         window = wait_message[0];
         if (window != NULL) {
             window->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
     }
 }
 
 void TAdChrSelBSlotGC::show_character_file_corrupt_message() {
-    if (get_global_state() > 18) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_CHARACTER_FILE_CORRUPT) {
         if (wait_message[5] != NULL) {
             wait_message[5]->close();
             wait_message[5] = NULL;
         }
-        state = 13;
+        state = CHR_SEL_B_SLOT_STATE_NO_CHARACTER_FILE;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 15;
+        state = CHR_SEL_B_SLOT_STATE_NO_SYSTEM_FILE;
         return;
     }
     if ((state_frames > 10) && (wait_message[5] == NULL)) {
@@ -657,20 +657,20 @@ void TAdChrSelBSlotGC::show_character_file_corrupt_message() {
 }
 
 void TAdChrSelBSlotGC::show_no_character_data_message() {
-    if (get_global_state() > 19) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_NO_CHARACTER_FILE) {
         if (wait_message[6] != NULL) {
             wait_message[6]->close();
             wait_message[6] = NULL;
         }
-        state = 14;
+        state = CHR_SEL_B_SLOT_STATE_SYSTEM_FILE_CORRUPT;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 15;
+        state = CHR_SEL_B_SLOT_STATE_NO_SYSTEM_FILE;
         return;
     }
     if ((state_frames > 10) && (wait_message[6] == NULL)) {
@@ -681,20 +681,20 @@ void TAdChrSelBSlotGC::show_no_character_data_message() {
 }
 
 void TAdChrSelBSlotGC::show_system_file_corrupt_message() {
-    if (get_global_state() > 20) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_SYSTEM_FILE_CORRUPT) {
         if (wait_message[7] != NULL) {
             wait_message[7]->close();
             wait_message[7] = NULL;
         }
-        state = 15;
+        state = CHR_SEL_B_SLOT_STATE_NO_SYSTEM_FILE;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 15;
+        state = CHR_SEL_B_SLOT_STATE_NO_SYSTEM_FILE;
         return;
     }
     if ((state_frames > 10) && (wait_message[7] == NULL)) {
@@ -705,20 +705,20 @@ void TAdChrSelBSlotGC::show_system_file_corrupt_message() {
 }
 
 void TAdChrSelBSlotGC::show_no_system_file_message() {
-    if (get_global_state() > 21) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_NO_SYSTEM_FILE) {
         if (wait_message[8] != NULL) {
             wait_message[8]->close();
             wait_message[8] = NULL;
         }
-        state = 16;
+        state = CHR_SEL_B_SLOT_STATE_CHARACTER_DATA_CORRUPT;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (wait_message[8] == NULL)) {
@@ -729,20 +729,20 @@ void TAdChrSelBSlotGC::show_no_system_file_message() {
 }
 
 void TAdChrSelBSlotGC::show_character_data_corrupt_message() {
-    if (get_global_state() > 23) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_CHARACTER_DATA_CORRUPT) {
         if (wait_message[10] != NULL) {
             wait_message[10]->close();
             wait_message[10] = NULL;
         }
-        state = 17;
+        state = CHR_SEL_B_SLOT_STATE_PSO12_CHARACTER_FILE;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (wait_message[10] == NULL)) {
@@ -753,20 +753,20 @@ void TAdChrSelBSlotGC::show_character_data_corrupt_message() {
 }
 
 void TAdChrSelBSlotGC::show_pso12_character_message() {
-    if (get_global_state() > 24) {
+    if (get_published_card_check_state() > CARD_CHECK_STATE_B_PSO12_CHARACTER_FILE) {
         if (wait_message[9] != NULL) {
             wait_message[9]->close();
             wait_message[9] = NULL;
         }
-        state = 18;
+        state = CHR_SEL_B_SLOT_STATE_WAIT_CARD_READY;
         return;
     }
-    if (get_global_state() < 12) {
+    if (get_published_card_check_state() < CARD_CHECK_STATE_A_READY) {
         if (wait_message[0] != NULL) {
             wait_message[0]->close();
             wait_message[0] = NULL;
         }
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
         return;
     }
     if ((state_frames > 10) && (wait_message[9] == NULL)) {
@@ -777,12 +777,12 @@ void TAdChrSelBSlotGC::show_pso12_character_message() {
 }
 
 void TAdChrSelBSlotGC::reset_plate_positions() {
-    if (get_global_state() == 25) {
+    if (get_published_card_check_state() == CARD_CHECK_STATE_B_READY) {
         plate->push_plate_position(&chr_sel_b_slot_positions[0]);
         plate->push_plate_position(&chr_sel_b_slot_positions[1]);
         plate->push_plate_position(&chr_sel_b_slot_positions[2]);
         plate->push_plate_position(&chr_sel_b_slot_positions[3]);
-        state = 19;
+        state = CHR_SEL_B_SLOT_STATE_FILL_SLOT_ENTRIES;
     }
 }
 
@@ -797,7 +797,7 @@ void TAdChrSelBSlotGC::populate_slot_entries() {
                 move_plate->add_plate_rect(const_cast<CharacterSlotPosition *>(&chr_sel_b_slot_positions[i]));
             }
         }
-        state = 20;
+        state = CHR_SEL_B_SLOT_STATE_READY;
     }
 }
 
@@ -806,49 +806,50 @@ void TAdChrSelBSlotGC::run_state_20() {}
 void TAdChrSelBSlotGC::enter_state17() {
     TAdSinglePlyChrSelectGC::encrypt_and_save();
     TAdSinglePlyChrSelectGC::open_confirm_window();
-    state = 23;
+    state = CHR_SEL_B_SLOT_STATE_WAIT_CHECKED_SAVE;
 }
 
 void TAdChrSelBSlotGC::set_state_confirm() {
     TAdSinglePlyChrSelectGC::encrypt_and_save();
     TAdSinglePlyChrSelectGC::open_confirm_window();
-    state = 26;
+    state = CHR_SEL_B_SLOT_STATE_WAIT_CLOSING_SAVE;
 }
 
 void TAdChrSelBSlotGC::update_load_state() {
-    if (get_card_load_sequence_state() == 0) {
-        if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) == 0xFF83U) {
-            state = 24;
+    if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
+        if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) ==
+            (u32)(MEMCARD_RESULT_UNSUPPORTED_DEVICE + 0x10000)) {
+            state = CHR_SEL_B_SLOT_STATE_SAVE_FAILED;
             return;
         }
-        state = 25;
+        state = CHR_SEL_B_SLOT_STATE_SAVE_DONE;
     }
 }
 
 void TAdChrSelBSlotGC::run_state_24() {}
 
 void TAdChrSelBSlotGC::reset_slot_state() {
-    if (get_global_state() <= 13) {
+    if (get_published_card_check_state() <= CARD_CHECK_STATE_B_NO_CARD) {
         state_frames = 0;
-        state = 1;
+        state = CHR_SEL_B_SLOT_STATE_NO_CARD;
     }
 }
 
 void TAdChrSelBSlotGC::reset_load_state() {
-    if (get_card_load_sequence_state() == 0) {
-        state = 0;
+    if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
+        state = CHR_SEL_B_SLOT_STATE_CLOSED;
     }
 }
 
 void TAdChrSelBSlotGC::init() {
     TAdSinglePlyChrSelectGC::encrypt_and_save();
     TAdSinglePlyChrSelectGC::open_confirm_window();
-    state = 28;
+    state = CHR_SEL_B_SLOT_STATE_WAIT_SAVE;
 }
 
 void TAdChrSelBSlotGC::set_load_state() {
-    if (get_card_load_sequence_state() == 0) {
-        state = 29;
+    if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
+        state = CHR_SEL_B_SLOT_STATE_SAVE_FINISHED;
     }
 }
 

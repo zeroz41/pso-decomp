@@ -59,7 +59,7 @@ public:
     void *download_buffer;
     s32 chr_select_state; // TAdSinglePlyChrSelectGC::get_chr_select_state() at construction
     s32 flag_count;       // TAdSinglePlyChrSelectGC::get_flag_count() at construction
-    s32 state;            // run_task's handler index
+    char_save_state_id state;
     s32 unk_30;
     s32 unk_34;
     TWindowMessage *message_window; // the handlers append lines to it

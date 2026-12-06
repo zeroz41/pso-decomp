@@ -60,14 +60,14 @@ TAdFadeGC::~TAdFadeGC() {}
 
 void TAdFadeGC::start_fade(s32 mode) {
     switch (mode) {
-    case 0:
+    case TAD_FADE_MODE_WIPE:
         break;
-    case 1:
+    case TAD_FADE_MODE_TO_WHITE:
         opacity = 0.0f;
         fade_color = 0;
         opacity_step = 0.025f;
         break;
-    case 2:
+    case TAD_FADE_MODE_FROM_BLACK:
         opacity = 1.0f;
         fade_color = 0;
         opacity_step = -0.06666667f;
@@ -80,11 +80,11 @@ void TAdFadeGC::run_task() {
     if (all_parents_unqueued_for_destruction()) {
         elapsed_frames = (elapsed_frames + 1);
         switch (fade_mode) {
-        case 0:
+        case TAD_FADE_MODE_WIPE:
             wipe_width += 60.0f;
             wipe_width = (wipe_width > 640.0f) ? 640.0f : wipe_width;
             return;
-        case 1: {
+        case TAD_FADE_MODE_TO_WHITE: {
             opacity = (f32)(opacity + opacity_step);
             if (opacity > 1.0f) {
                 opacity = 1.0f;
@@ -94,7 +94,7 @@ void TAdFadeGC::run_task() {
             fade_color = (s32)(((s32)(255.0f * (opacity)) << 24) | 0xFF0000 | 0xFFFF);
             return;
         }
-        case 2: {
+        case TAD_FADE_MODE_FROM_BLACK: {
             opacity = (f32)(opacity + opacity_step);
             new_opacity = opacity;
             if (new_opacity < 0.0f) {
@@ -129,7 +129,7 @@ void TAdFadeGC::draw_fade() {
     d.tex = NULL;
     d.count = 4;
     switch (fade_mode) {
-    case 0:
+    case TAD_FADE_MODE_WIPE:
         set_color_blending_mode(0, 11);
         set_color_blending_mode(1, 4);
         for (i = 0; i < 120; i++) {
@@ -156,8 +156,8 @@ void TAdFadeGC::draw_fade() {
         set_color_blending_mode(0, 8);
         set_color_blending_mode(1, 6);
         break;
-    case 1:
-    case 2:
+    case TAD_FADE_MODE_TO_WHITE:
+    case TAD_FADE_MODE_FROM_BLACK:
         d.verts[0].x = 0.0f;
         d.verts[0].y = 0.0f;
         c = fade_color;

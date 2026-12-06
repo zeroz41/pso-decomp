@@ -150,7 +150,7 @@ void TBoss6Mine::run_task() {
         return;
     }
     VecCopy(&this->prev_position, &this->position);
-    static void (TBoss6Mine::*const handlers[8])() = {
+    static void (TBoss6Mine::*const handlers[BOSS6_MINE_STATE_COUNT])() = {
         &TBoss6Mine::state_0, &TBoss6Mine::state_1, &TBoss6Mine::state_2, &TBoss6Mine::state_3,
         &TBoss6Mine::state_4, &TBoss6Mine::state_5, &TBoss6Mine::state_6, &TBoss6Mine::state_7,
     };

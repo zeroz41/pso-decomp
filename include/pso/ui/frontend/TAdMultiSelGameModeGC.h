@@ -10,10 +10,33 @@ class TAdSelectTxtGC;
 class TAdSelectCurGC;
 class TAdGuideTxtGC;
 
+// The run_task steps (its handler table).
+enum TAdMultiSelGameModeGC_state {
+    MULTI_SEL_STATE_INIT = 0,   // run_state_0
+    MULTI_SEL_STATE_CURSOR = 1, // run_state_1: moves between the menu lines
+    MULTI_SEL_STATE_MENU = 2,   // run_state_2: a line's option menu is open
+    MULTI_SEL_STATE_LEAVE = 3,  // update_transition_state (B)
+    MULTI_SEL_STATE_START = 4,  // exit_keyboard_mode: the offline game starts
+};
+
+// The cursor's menu lines, in TEXT_GROUP_MULTI_GAME_MODE_SELECT order (their guide texts 0-3).
+enum TAdMultiSelGameModeGC_menu {
+    MULTI_SEL_MENU_DIFFICULTY = 0,
+    MULTI_SEL_MENU_RULE = 1,
+    MULTI_SEL_MENU_EPISODE = 2,
+    MULTI_SEL_MENU_START = 3, // "Game will start."
+};
+
+// The constructor mode: where the screen was opened from, which is where B goes back to (update_transition_state).
+enum TAdMultiSelGameModeGC_mode {
+    MULTI_SEL_MODE_FROM_CONFIRM = 0,     // back to the confirm scene
+    MULTI_SEL_MODE_FROM_CHANGE_MENU = 1, // back to the change menu ("Returning to Game Set Up Selection screen")
+};
+
 class TAdMultiSelGameModeGC : public TObject {
 public:
     static const char *name;
-    TAdMultiSelGameModeGC(TObject *parent, s32 mode);
+    TAdMultiSelGameModeGC(TObject *parent, TAdMultiSelGameModeGC_mode mode);
     virtual ~TAdMultiSelGameModeGC();
     virtual void run_task();
 
@@ -28,8 +51,8 @@ public:
     void run_state_1();
     void run_state_0();
 
-    s32 state;                       // 0x1C: run_task's step: 0 start, 1 cursor, 2 menu open, 3 leave, 4 exit
-    s32 mode;                        // 0x20: the ctor's mode; update_transition_state picks the next scene by it
+    s32 state;                       // 0x1C: run_task's step (TAdMultiSelGameModeGC_state)
+    TAdMultiSelGameModeGC_mode mode; // 0x20: the ctor's mode; update_transition_state picks the next scene by it
     s32 selection;                   // 0x24: the cursor's line this frame
     s32 prev_selection;              // 0x28: last frame's; the guide text follows a change
     TWindowMenu *menu;               // 0x2C: the open option menu (build_mode_menu)

@@ -4,24 +4,33 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
+#include "pso/ui/frontend/TAdChrSelPlayerLayoutMode.h"
 
 class CharacterPreview;
+
+// The run_task states.
+enum TAdChrSelPlayerGC_state {
+    CHR_SEL_PLAYER_STATE_NONE = 0,    // no preview: deletes preview_data
+    CHR_SEL_PLAYER_STATE_LOAD = 1,    // creates the CharacterPreview for layout_mode
+    CHR_SEL_PLAYER_STATE_LOADING = 2, // waits for the preview's loads to finish
+    CHR_SEL_PLAYER_STATE_SHOWN = 3,   // drawn and animated (is_player_model_shown)
+};
 
 // One player model of the multi-player character select; get_or_create_player
 // keeps them in multi_chr_select_player_slot_table.
 class TAdChrSelPlayerGC : public TObjMotion {
 public:
-    TAdChrSelPlayerGC(TObject *parent, s32, s32, s32 slot);
+    TAdChrSelPlayerGC(TObject *parent, TAdChrSelPlayerGC_layout_mode, s32, s32 slot);
     virtual ~TAdChrSelPlayerGC();
-    void place_model_for_mode(s32 index);
+    void place_model_for_mode(TAdChrSelPlayerGC_layout_mode mode);
     void init_model_animation();
     void set_cursor_index(s32);
     void reset_cursor();
     void set_cursor_index_1();
     void set_cursor_index_2();
-    // Requests state value - 1 for run_task to switch to; 0 cancels the request.
+    // Requests state value - 1 (a TAdChrSelPlayerGC_state plus one) for run_task to switch to; 0 cancels the request.
     void request_state(s32 value);
-    void set_index_and_close_status(s32 index);
+    void set_index_and_close_status(TAdChrSelPlayerGC_layout_mode mode);
     void set_status_value(s32 value);
     virtual void run_task();
     virtual void render();
@@ -30,10 +39,10 @@ public:
     // Draws a part model tinted with the appearance's colour at the given alpha.
     void draw_model_tinted(NJS_OBJECT *model, CharacterAppearanceFields *appearance, f32 alpha);
     void draw_model_tinted_opaque(NJS_OBJECT *model, CharacterAppearanceFields *appearance);
-    void init_selection_model(s32);
-    s32 state;         // run_task switches on it; render draws in state 3
+    void init_selection_model(TAdChrSelPlayerGC_layout_mode);
+    s32 state;         // run_task switches on it; render draws in CHR_SEL_PLAYER_STATE_SHOWN
     s32 pending_state; // zero for no request, otherwise the state plus one
-    s32 layout_mode;
+    TAdChrSelPlayerGC_layout_mode layout_mode;
     s32 formation_index;
     s32 slot; // its index in multi_chr_select_player_slot_table
     s32 status_index;

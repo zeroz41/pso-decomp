@@ -31,8 +31,8 @@ static const f32 warning_window_size[2] = { 548.0f, 220.0f };
 TAdWarningBaseGC::TAdWarningBaseGC(TObject *parent) : TObject(parent) {
     m_name = TAdWarningBaseGC_class_name;
     frames = 0;
-    state = 0;
-    next_state = 0;
+    state = WARNING_STATE_OPEN;
+    next_state = WARNING_STATE_OPEN;
     message_window = NULL;
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
@@ -50,23 +50,23 @@ void TAdWarningBaseGC::update_state() {
     ControllerInputContext *b;
     prev_state = state;
     switch (state) {
-    case 0:
+    case WARNING_STATE_OPEN:
         message_window = create_message_window();
-        state = 1;
+        state = WARNING_STATE_PLAY_SOUND;
         break;
-    case 1:
+    case WARNING_STATE_PLAY_SOUND:
         play_sound_effect(0x53F06, 0, 0, 0);
-        state = 2;
+        state = WARNING_STATE_WAIT_BUTTON;
         break;
-    case 2:
+    case WARNING_STATE_WAIT_BUTTON:
         if (test_pressed_buttons_packed(a = &controller_physical_port_bank.controllers[0], BUTTON_A) ||
             test_controller_flag_4c_color(b = &controller_input_state.keyboard, BUTTON_A) ||
             test_pressed_buttons_packed(a, BUTTON_B) || test_controller_flag_4c_color(b, BUTTON_B)) {
-            state = 3;
-            next_state = 4;
+            state = WARNING_STATE_CLOSING;
+            next_state = WARNING_STATE_CLOSE;
         }
         break;
-    case 3:
+    case WARNING_STATE_CLOSING:
         if (message_window != NULL) {
             message_window->close();
             message_window = NULL;
@@ -75,7 +75,7 @@ void TAdWarningBaseGC::update_state() {
             state = next_state;
         }
         break;
-    case 4:
+    case WARNING_STATE_CLOSE:
         on_close();
         break;
     }

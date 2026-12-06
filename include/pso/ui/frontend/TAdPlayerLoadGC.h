@@ -3,6 +3,7 @@
 #include "pso/system/task/TObject.h"
 #include "types.h"
 #include "pso/system/MemCardResult.h"
+#include "pso/ui/frontend/CardCheckState.h"
 
 struct CardSaveDescriptor;
 
@@ -10,11 +11,19 @@ struct CardSaveDescriptor;
 // mount and file checks of slot A and, depending on mode, of slot B.
 struct CardFileInfo;
 
+// TAdPlayerLoadGC::mode: which slots the creator has it check.
+enum TAdPlayerLoadGC_mode {
+    PLAYER_LOAD_MODE_SLOT_A,        // slot A only
+    PLAYER_LOAD_MODE_SLOTS_A_AND_B, // slot A, then slot B once slot A is ready
+    // TWindowOptionCtrl's: slot A only, and a card in slot A is taken up only while poll_memcard_result(1) is 0
+    PLAYER_LOAD_MODE_OPTION_WINDOW,
+};
+
 class TAdPlayerLoadGC : public TObject {
 public:
     static const char *class_name;
     static int load_state;
-    TAdPlayerLoadGC(TObject *parent, int mode);
+    TAdPlayerLoadGC(TObject *parent, TAdPlayerLoadGC_mode mode);
     // render is declared first: it is the class's key function, so the vtable is emitted
     // with it (ahead of run_task's switch table), as in the original data.
     virtual void render();
@@ -40,15 +49,15 @@ public:
 public:
     static s32 get_card_file_info(s32 channel, const char *name, CardFileInfo *info);
     // Defined at the end of TAdChrSelASlotGC.cpp, its only user (the original's last function there).
-    s32 get_slot_index();
+    card_check_state get_card_check_state();
 
-    u32 state;
-    int mode; // 0, 1 or 2, given by the creator; from state 12 on, mode 1 also watches slot B
+    card_check_state state;
+    TAdPlayerLoadGC_mode mode; // given by the creator
 };
 
 LAYOUT_ASSERT(TAdPlayerLoadGCExtent, sizeof(TAdPlayerLoadGC) == 0x24);
 
 int get_player_load_state(void);
-void set_character_select_b_slot_state(int a0);
+void publish_card_check_state(card_check_state state);
 
 #endif
