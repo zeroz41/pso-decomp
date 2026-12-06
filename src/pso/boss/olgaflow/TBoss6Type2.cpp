@@ -10,6 +10,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjChara.h"
+#include "pso/boss/olgaflow/Boss6MotionMode.h"
 #include "pso/boss/olgaflow/TBoss6Mag.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"
 #include "pso/boss/olgaflow/Boss6PlayerSnapshots.h"
@@ -115,7 +116,8 @@ const ModelNodePositionEntry boss6_type2_effect_desc_table[20] = {
     { 81, { 0.0f, 1.0f, 0.0f } },
     { -1 },
 };
-const s32 boss6_type2_variant_id_table[4] = { 1, 2, 3, 4 };
+const s32 boss6_type2_variant_id_table[4] = { ATTACK_KIND_FIRE, ATTACK_KIND_ICE, ATTACK_KIND_THUNDER,
+                                              ATTACK_KIND_LIGHT };
 const s32 boss6_type2_body_model_indices[2] = { 4, 5 };
 const Boss6StripDesc boss6_type2_plot_falz_entry_table[2] = { { 4, 0x69, 0 }, { 5, 0x69, 0 } };
 const s32 boss6_type2_zero_vec[4] = { 0, 0, 0, 0 };
@@ -127,32 +129,23 @@ const s32 TBoss6Type2::player_hit_rock_indices[6] = { 3, 4, 5, 8, 9, 10 };
 const s32 boss6_type2_mag_spawn_offsets[2] = { 0x1FE, 0x1FD };
 const Vec boss6_type2_player_aim_offset = { 0.0f, 19.8f, -5.0f };
 
+// clang-format off
 CollisionBody boss6_type2_collision_parts[3] = {
-    { { 0.0f, 0.0f, 0.0f },
-      15.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC |
-          COLLISION_BODY_ENEMY },
-    { { 0.0f, 0.0f, 0.0f },
-      15.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC |
-          COLLISION_BODY_ENEMY },
-    { { 0.0f, 0.0f, 0.0f },
-      15.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC |
-          COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY },
+    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY },
 };
+// clang-format on
 
 TBoss6Type2Motion TBoss6Type2::motion_table[15] = {
-    { 0, 0, { 0x37 }, 0.6f },  { 2, 0, { 0x27 }, 0.2f },   { 0, 2, { 0x3A }, 0.28f },   { 0, 3, { 0x3B }, 0.25f },
-    { 2, 5, { 0x18 }, 0.48f }, { 0, 5, { 0x19 }, 0.6f },   { 2, 0, { 0x10 }, 0.35f },   { 2, 0, { 0x06 }, 0.3f },
-    { 2, 0, { 0x1B }, 0.42f }, { 2, 0, { 0x1A }, 0.42f },  { 2, 0, { 0x1C }, 0.45f },   { 2, 0xD, { 0x02 }, 0.5f },
-    { 2, 0, { 0x01 }, 0.6f },  { 0, 0xD, { 0x39 }, 0.6f }, { 0, 0xE, { 0x3C }, 0.32f },
+    { BOSS6_MOTION_MODE_LOOP, 0, { 0x37 }, 0.6f },    { BOSS6_MOTION_MODE_CHAIN, 0, { 0x27 }, 0.2f },
+    { BOSS6_MOTION_MODE_LOOP, 2, { 0x3A }, 0.28f },   { BOSS6_MOTION_MODE_LOOP, 3, { 0x3B }, 0.25f },
+    { BOSS6_MOTION_MODE_CHAIN, 5, { 0x18 }, 0.48f },  { BOSS6_MOTION_MODE_LOOP, 5, { 0x19 }, 0.6f },
+    { BOSS6_MOTION_MODE_CHAIN, 0, { 0x10 }, 0.35f },  { BOSS6_MOTION_MODE_CHAIN, 0, { 0x06 }, 0.3f },
+    { BOSS6_MOTION_MODE_CHAIN, 0, { 0x1B }, 0.42f },  { BOSS6_MOTION_MODE_CHAIN, 0, { 0x1A }, 0.42f },
+    { BOSS6_MOTION_MODE_CHAIN, 0, { 0x1C }, 0.45f },  { BOSS6_MOTION_MODE_CHAIN, 0xD, { 0x02 }, 0.5f },
+    { BOSS6_MOTION_MODE_CHAIN, 0, { 0x01 }, 0.6f },   { BOSS6_MOTION_MODE_LOOP, 0xD, { 0x39 }, 0.6f },
+    { BOSS6_MOTION_MODE_LOOP, 0xE, { 0x3C }, 0.32f },
 };
 
 // The two offsets request_default_follow_camera hands to request_follow_camera_offsets.
@@ -242,7 +235,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     VecCopy(&position, &TBoss6Type2::initial_position);
     copy_xyz(&rotation, (void *)TBoss6Type2::initial_rotation);
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, boss6_type2_collision_parts, 3);
+    init_collision_body_parts(this, boss6_type2_collision_parts, ARRAY_COUNT(boss6_type2_collision_parts));
     advance_position();
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -268,7 +261,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     }
     init_motion_entries();
     node_capture[0] = ModelNodePositionCapture::create(boss6_type2_effect_desc_table, node_positions);
-    scroll_strips.build_tables(boss6_type2_plot_falz_entry_table, 2);
+    scroll_strips.build_tables(boss6_type2_plot_falz_entry_table, ARRAY_COUNT(boss6_type2_plot_falz_entry_table));
     trail_effect = TBoss6Zanzo::create(this, 7, 15);
     random_factor = 0;
     next_motion = BOSS6_TYPE2_ACTION_IAI_F;
@@ -840,14 +833,14 @@ void TBoss6Type2::update_motion_tracks() {
     n = (f32)e->motion->nbFrame;
     e->frame += e->speed;
     switch (motion_mode) {
-    case 0:
+    case BOSS6_MOTION_MODE_LOOP:
         if (e->frame >= n) {
             e->frame -= n;
         }
         break;
     case 1:
         break;
-    case 2:
+    case BOSS6_MOTION_MODE_CHAIN:
         lim = n - 1.0f;
         if (e->frame >= lim) {
             e->frame = lim;
@@ -1125,19 +1118,19 @@ void TBoss6Type2::play_phase_sound() {
 
     if (!is_target_valid()) {
         switch (variant) {
-        case 1:
+        case ATTACK_KIND_FIRE:
             sound = 0x6852C;
             break;
-        case 2:
+        case ATTACK_KIND_ICE:
             sound = 0x6852D;
             break;
-        case 3:
+        case ATTACK_KIND_THUNDER:
             sound = 0x6852E;
             break;
-        case 4:
+        case ATTACK_KIND_LIGHT:
             sound = 0x6852F;
             break;
-        case 5:
+        case ATTACK_KIND_DARK:
         default:
             sound = 0x6852B;
             break;
@@ -1265,19 +1258,19 @@ void TBoss6Type2::update_segments() {
     params_copy.values[2] = max;
     params_copy.values[1] = max;
     switch ((s32)variant) {
-    case 1:
+    case ATTACK_KIND_FIRE:
         params_copy.values[1] = segment_min;
         break;
-    case 2:
+    case ATTACK_KIND_ICE:
         params_copy.values[2] = segment_min;
         break;
-    case 3:
+    case ATTACK_KIND_THUNDER:
         params_copy.values[3] = segment_min;
         break;
-    case 4:
+    case ATTACK_KIND_LIGHT:
         params_copy.values[4] = segment_min;
         break;
-    case 5:
+    case ATTACK_KIND_DARK:
         params_copy.values[5] = segment_min;
         break;
     }
@@ -1350,7 +1343,7 @@ void TBoss6Type2::update_parts_flags() {
 void TBoss6Type2::clear_part_flags() {
     CollisionBody *p = this->bodies;
     if (p != NULL) {
-        CollisionBody *end = p + 3;
+        CollisionBody *end = p + ARRAY_COUNT(boss6_type2_collision_parts);
         for (; p < end; p++) {
             p->flags &= ~COLLISION_BODY_ENABLED;
         }

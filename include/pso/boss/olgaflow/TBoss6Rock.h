@@ -28,6 +28,14 @@ enum TBoss6Rock_fall_state {
     BOSS6_ROCK_LANDED = 2,
 };
 
+// TBoss6Rock::command.
+enum TBoss6Rock_command {
+    BOSS6_ROCK_COMMAND_NONE = 0, // a waiting rock stays up; a landed rock breaks
+    // set_rock_target: a waiting rock falls; once landed it stays until the command is cleared (a fast fall clears
+    // it on landing).
+    BOSS6_ROCK_COMMAND_DROP = 2,
+};
+
 // One of the 32 rocks of the Olga Flow arena (TBoss6Type2): it waits at its
 // point until commanded (set_rock_target), then falls from 450 units, lands
 // as a TObjMapCsn collision box and later breaks into TBoss6CrushRock pieces.
@@ -39,19 +47,19 @@ struct TBoss6Rock : public TObjCollidable {
     virtual void run_task();
     virtual void render();
     void create_map_csn();
-    s32 rock_index;           // index into TBoss6Rock__instance_table and the point table
-    TObjMapCsn *map_csn;      // the TObjMapCsn made when it lands
-    s32 kind_index;           // kind (index into boss6_rock_kind_params)
-    s32 next_kind_index;      // kind of the next fall
-    s32 fast_fall;            // fast fall (1)
-    s32 next_fast_fall;       // fast fall of the next fall
-    s32 fall_state;           // a TBoss6Rock_fall_state
-    s32 command;              // command: 0 none, 2 hold the landed rock
-    f32 fall_speed;           // fall speed
-    s32 spin_speed;           // y spin per frame
-    Vec rock_point;           // its point
-    s32 push_timer;           // frame counter of the landed push-out
-    TBoss6RockMarker *marker; // the marker object
+    s32 rock_index;             // index into TBoss6Rock__instance_table and the point table
+    TObjMapCsn *map_csn;        // the TObjMapCsn made when it lands
+    s32 kind_index;             // kind (index into boss6_rock_kind_params)
+    s32 next_kind_index;        // kind of the next fall
+    s32 fast_fall;              // fast fall (1)
+    s32 next_fast_fall;         // fast fall of the next fall
+    s32 fall_state;             // a TBoss6Rock_fall_state
+    TBoss6Rock_command command; // BOSS6_ROCK_COMMAND_DROP also holds the landed rock
+    f32 fall_speed;             // fall speed
+    s32 spin_speed;             // y spin per frame
+    Vec rock_point;             // its point
+    s32 push_timer;             // frame counter of the landed push-out
+    TBoss6RockMarker *marker;   // the marker object
     static const char *class_name;
     static TBoss6RockMarker *create();
     static TBoss6Rock *create(s32 index);

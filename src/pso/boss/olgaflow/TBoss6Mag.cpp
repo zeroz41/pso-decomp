@@ -11,6 +11,7 @@
 #include "pso/system/ModelNodePositionCapture.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/network/TLobby.h"
+#include "pso/boss/olgaflow/Boss6MotionMode.h"
 #include "pso/boss/olgaflow/TBoss6Mag.h"
 #include "pso/boss/olgaflow/TBoss6MagMine.h"
 #include "pso/object/base/TObjMotion.h"
@@ -68,7 +69,9 @@ CollisionBody TBoss6Mag::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x807B, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 TBoss6MagMotionEntry boss6_type2_motion_table[5] = {
-    { 0, 0, 54, 0.8f }, { 0, 1, 49, 0.8f }, { 2, 3, 3, 0.4f }, { 0, 3, 50, 0.4f }, { 2, 0, 12, 0.5f },
+    { BOSS6_MOTION_MODE_LOOP, 0, 54, 0.8f },  { BOSS6_MOTION_MODE_LOOP, 1, 49, 0.8f },
+    { BOSS6_MOTION_MODE_CHAIN, 3, 3, 0.4f },  { BOSS6_MOTION_MODE_LOOP, 3, 50, 0.4f },
+    { BOSS6_MOTION_MODE_CHAIN, 0, 12, 0.5f },
 };
 __declspec(section ".data") TBoss6Mag *TBoss6Mag::instance_slots[2] = {
     NULL,
@@ -105,7 +108,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     texlist = 0;
     model = NULL;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Mag::collision_body_parts, 1);
+    init_collision_body_parts(this, TBoss6Mag::collision_body_parts, ARRAY_COUNT(TBoss6Mag::collision_body_parts));
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -331,14 +334,14 @@ void TBoss6Mag::update_motion_playback() {
     n = (f32)motion_state.track.motion->nbFrame;
     motion_state.track.frame += motion_state.track.speed;
     switch (motion_state.mode) {
-    case 0:
+    case BOSS6_MOTION_MODE_LOOP:
         if (motion_state.track.frame >= n) {
             motion_state.track.frame -= n;
         }
         break;
     case 1:
         break;
-    case 2:
+    case BOSS6_MOTION_MODE_CHAIN:
         lim = n - 1.0f;
         if (motion_state.track.frame >= lim) {
             motion_state.track.frame = lim;
@@ -474,19 +477,19 @@ void TBoss6Mag::update_segment_angles() {
     param_copy.values[2] = value;
     param_copy.values[1] = value;
     switch (segment_variant) {
-    case 1:
+    case ATTACK_KIND_FIRE:
         param_copy.values[1] = value_min;
         break;
-    case 2:
+    case ATTACK_KIND_ICE:
         param_copy.values[2] = value_min;
         break;
-    case 3:
+    case ATTACK_KIND_THUNDER:
         param_copy.values[3] = value_min;
         break;
-    case 4:
+    case ATTACK_KIND_LIGHT:
         param_copy.values[4] = value_min;
         break;
-    case 5:
+    case ATTACK_KIND_DARK:
         param_copy.values[5] = value_min;
         break;
     }
@@ -967,10 +970,10 @@ void TBoss6Mag::update_all_parts() {
 
 void TBoss6Mag::update_state_effects() {
     switch (owner->get_state()) {
-    case 14:
-    case 24:
-    case 25:
-    case 26:
+    case BOSS6_TYPE2_ACTION_DPB:
+    case BOSS6_TYPE2_ACTION_CHG_TO_BSK:
+    case BOSS6_TYPE2_ACTION_BSK_AGAIN:
+    case BOSS6_TYPE2_ACTION_CHG_TO_CMN:
         if (is_phase_active()) {
             ensure_particle_emitter(1);
         } else {
@@ -978,10 +981,10 @@ void TBoss6Mag::update_state_effects() {
         }
         destroy_part_object(2);
         break;
-    case 5:
-    case 9:
-    case 10:
-    case 11:
+    case BOSS6_TYPE2_ACTION_WALK_DEF:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X1:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X2:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X3:
         destroy_part_object(1);
         ensure_particle_emitter(2);
         break;
