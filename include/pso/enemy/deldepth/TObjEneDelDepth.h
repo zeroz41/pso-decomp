@@ -80,16 +80,16 @@ struct TObjEneDelDepth : public TObjEnemy {
         DEATH_FADE_PHASE_DESTROY = 2,  // sends the dead state, leaves a dead spot and goes
     };
 
-    // What set_draw_mode sets up: the collision body flags and targetable.
-    enum draw_mode_id {
+    // What set_collision_mode sets up: the collision body flags and targetable.
+    enum collision_mode_id {
         // Ignores players and enemies and does not respond to them; invulnerable, no lock-on.
-        DRAW_MODE_UNTARGETABLE_NO_RESPONSE = 0,
+        COLLISION_MODE_UNTARGETABLE_NO_RESPONSE = 0,
         // Ignores players and enemies; invulnerable, no lock-on.
-        DRAW_MODE_UNTARGETABLE = 1,
+        COLLISION_MODE_UNTARGETABLE = 1,
         // Full collision; a lock-on candidate.
-        DRAW_MODE_TARGETABLE = 2,
+        COLLISION_MODE_TARGETABLE = 2,
         // A lock-on candidate; contact with players and enemies gets no response.
-        DRAW_MODE_TARGETABLE_NO_RESPONSE = 3,
+        COLLISION_MODE_TARGETABLE_NO_RESPONSE = 3,
     };
 
     TObjEneDelDepth(TObject *, EnemyPlacement *);
@@ -118,8 +118,8 @@ struct TObjEneDelDepth : public TObjEnemy {
     s32 adjust_height_to_ground();
     void render_in_demo(); // render() in demo mode; empty
     void set_action_state(action_id);
-    void set_draw_mode(draw_mode_id);
-    void set_depth_offset(s32, s32);
+    void set_collision_mode(collision_mode_id);
+    void set_random_timer(s32, s32);
     void set_body_flag();                   // COLLISION_BODY_ENABLED, set before each update
     void clear_body_flag_if_untargetable(); // clears it again after the update unless targetable
     virtual void run_death_reaction();
@@ -150,24 +150,24 @@ struct TObjEneDelDepth : public TObjEnemy {
     u8 pad_3f4[0x40];
     f32 get_bomb_speed();
     void update_ground_check();
-    void init_move();
-    void update_ai_state();
+    void enter_death_fade();
+    void update_damage();
     void update_state_flag();
     void init_state();
     void update_attack_cast();
     void update_bomb_drop();
-    void init_draw_state();
-    void setup_depth_draw();
-    void init_depth();
+    void enter_bomb_drop();
+    void enter_approach();
+    void enter_spin_search();
     void try_enter_appear();
-    void update_state();
-    void enter_state8();
-    void update_movement();
-    void init_draw_mode_and_motion();
-    void init_draw_params();
-    void try_relocate_on_timer();
-    void init_params();
-    void set_default_depth_offset();
+    void update_emerge();
+    void enter_emerge();
+    void update_slide();
+    void enter_shrink();
+    void enter_surface();
+    void update_relocate();
+    void enter_relocate();
+    void set_random_timer_15();
     s32 draw_if_visible();
     virtual void render();
     virtual void run_task();
@@ -183,11 +183,11 @@ struct TObjEneDelDepth : public TObjEnemy {
     static BmlResource *shared_resource;
     int get_flag_bit4();
     int find_nearest_enemy_with_flag(Vec *direction, f32 range);
-    void start_attack_motion();
+    void enter_damage();
     void enter_appear_state();
-    void update_scale_pulse();
-    void move_toward_target();
-    void start_move_toward_player();
+    void update_shrink();
+    void update_approach();
+    void enter_slide();
 };
 
 LAYOUT_ASSERT(TObjEneDelDepth_size, sizeof(TObjEneDelDepth) == 0x434);

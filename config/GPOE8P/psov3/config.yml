@@ -5773,8 +5773,8 @@ force_active:
   - enter_release_state__11TBoss6Type1Fv
   - enter_request_state__18TGbaAramUploadTaskFv
   - enter_serial_formatted_buffer
-  - enter_slime_state__15TObjEneSlimeOneFv
-  - enter_state8__15TObjEneDelDepthFv
+  - enter_emerge__15TObjEneSlimeOneFv
+  - enter_emerge__15TObjEneDelDepthFv
   - enter_state_3__11TBoss4BishiFv
   - __ct__23TItemWeaponSambaMaracasFP7TObjectP9TItemData
   - environment_sound_tables_by_area
@@ -6690,7 +6690,7 @@ force_active:
   - __ct__19TCameraConversationFllP7TObject
   - reset_phase__19TPlayerBattleCtrl4PFv
   - init_cursor_record__18TargetCursorRecordFv
-  - init_depth__15TObjEneDelDepthFv
+  - enter_spin_search__15TObjEneDelDepthFv
   - init_dialog__12TAdDialingGCFv
   - init_dice_state__11TBoss6Type1Fv
   - init_door_switch_binding__12TODoorCave01Fv
@@ -6698,9 +6698,9 @@ force_active:
   - init_door_switch_binding__15TODoorAncient09Fv
   - init_door_switch_binding__20TODoorFourLightRuinsFv
   - init_door_switch_binding__20TODoorFourLightSpaceFv
-  - init_draw_mode_and_motion__15TObjEneDelDepthFv
-  - init_draw_params__15TObjEneDelDepthFv
-  - init_draw_state__15TObjEneDelDepthFv
+  - enter_shrink__15TObjEneDelDepthFv
+  - enter_surface__15TObjEneDelDepthFv
+  - enter_bomb_drop__15TObjEneDelDepthFv
   - init_drop_table__9TItemDropFv
   - init_effect__15TObjBoss7TunnelFv
   - init_effect_slot_1__11TBoss6Type1Fv
@@ -6747,7 +6747,7 @@ force_active:
   - init_models__15TObjLazerFence4Fv
   - init_motion_entries__11TBoss6Type2Fv
   - init_motion_from_table__14TBoss2TentacleFv
-  - init_move__15TObjEneDelDepthFv
+  - enter_death_fade__15TObjEneDelDepthFv
   - init_move__15TObjEneMe1GiGueFv
   - init_move_attack__11TBoss6Type1Fv
   - init_network_config_defaults__Fv
@@ -6770,7 +6770,7 @@ force_active:
   - init_params__15TBoss3VoloptP01Fv
   - init_params__15TBoss3VoloptP02Fv
   - init_params__15TOAttackableColFv
-  - init_params__15TObjEneDelDepthFv
+  - enter_relocate__15TObjEneDelDepthFv
   - init_params__16TBoss3VoloptCoreFv
   - init_params__16TObjEneDellBiterFv
   - init_params__17TObjEneBm3FlyNestFv
@@ -6802,7 +6802,7 @@ force_active:
   - init_segments__14TBoss7TentacleFv
   - init_selection__16TAdChrSelASlotGCFv
   - init_size_tier_and_offsets__19TObjEneBm9MericarolFv
-  - init_slime_display__15TObjEneSlimeOneFv
+  - enter_shrink__15TObjEneSlimeOneFv
   - init_slime_state__15TObjEneSlimeOneFv
   - init_slot_entries__14TAdSelectTxtGCFP18TAdSelectTxtLayoutl
   - init_slots__12TObjEneSlimeFv
@@ -8245,7 +8245,7 @@ force_active:
   - move_mine__16TBoss2TargetMineFv
   - move_to_motion_destination__13TBoss5GryphonFl
   - move_toward_dest_with_detour__14TObjEneIllGillFv
-  - move_toward_target__15TObjEneDelDepthFv
+  - update_approach__15TObjEneDelDepthFv
   - move_update__11TBoss4Type2Fv
   - multi_chg_game_mode_entry_table
   - multi_chg_game_mode_text_table_a
@@ -14543,19 +14543,19 @@ force_active:
   - set_cursor_index__17TAdChrSelPlayerGCFl
   - set_cursor_row_for_mode__14TWindowSubItemFl
   - set_target_offset__18TOTrapChainSawEdgeFl
-  - set_default_depth_offset__15TObjEneDelDepthFv
+  - set_random_timer_15__15TObjEneDelDepthFv
   - set_depth__15TAdDrawLineTaskFf
   - set_depth_all_nodes__15TAdDrawLineCtrlFf
-  - set_depth_offset__15TObjEneDelDepthFll
+  - set_random_timer__15TObjEneDelDepthFll
   - set_destroy_event_id__Fi
   - set_battle_param_episode__Fl
   - set_display_flags__13TLockOnCursorFP10TObjPlayerP16LockOnActionSlot
-  - set_display_mode__15TObjEneSlimeOneFQ215TObjEneSlimeOne15display_mode_id
+  - set_collision_mode__15TObjEneSlimeOneFQ215TObjEneSlimeOne17collision_mode_id
   - mark_selected_value__11TWindowMenuFv
   - set_displayed_item__14TWindowSubItemFl
   - set_displayed_item__19TWindowSubTradeMainFl
   - set_displayed_item_data__15TWindowHelpItemFP9TItemDatal
-  - set_draw_mode__15TObjEneDelDepthFQ215TObjEneDelDepth12draw_mode_id
+  - set_collision_mode__15TObjEneDelDepthFQ215TObjEneDelDepth17collision_mode_id
   - set_effect_pos_above_self__16TObjEneDellBiterFv
   - set_effect_pos_above_self__17TObjEneDf2BringerFv
   - set_segment_flags__19TBoss1DragonColli_CFv
@@ -14713,7 +14713,7 @@ force_active:
   - setup__13TObjTombstoneFlPC19TObjTombstoneRecord
   - setup_actor_draw_lighting__Fv
   - setup_counter_camera__17TJudgmentSequenceFv
-  - setup_depth_draw__15TObjEneDelDepthFv
+  - enter_approach__15TObjEneDelDepthFv
   - setup_draw_material__15TObjEneDelDepthFffff
   - setup_draw_material_default__15TObjEneDelDepthFf
   - setup_emitter__17TObjParticleLobbyFv
@@ -15104,7 +15104,7 @@ force_active:
   - start_action__8TItemMagFl
   - start_action_if_idle__11TBoss6Type1Fv
   - start_attack__11TBoss6Type1Fv
-  - start_attack_motion__15TObjEneDelDepthFv
+  - enter_damage__15TObjEneDelDepthFv
   - start_bone_rotation__12T_OWEHMS_ExpFv
   - start_bone_rotation_sequence__19TObjEZBoneRotPlayerFl
   - start_check_memory_card__17TCharSaveSequenceFv
@@ -15123,7 +15123,7 @@ force_active:
   - start_lines_for_key__15TAdDrawLineCtrlFl
   - act_shoot__9TBoss6MagFv
   - show_score_results__19TPlayerBattleCtrl4PFv
-  - start_move_toward_player__15TObjEneDelDepthFv
+  - enter_slide__15TObjEneDelDepthFv
   - start_phase1__12TBoss3VoloptFv
   - start_phase2__12TBoss3VoloptFv
   - start_preview_loads__12TChCrLoadReqFv
@@ -15657,7 +15657,7 @@ force_active:
   - run_death_reaction__11TBoss4BishiFv
   - try_hit_target__12TDubchikShotFP10TObjPlayer
   - try_open__11TObjDoaEx01Fv
-  - try_relocate_on_timer__15TObjEneDelDepthFv
+  - update_relocate__15TObjEneDelDepthFv
   - try_spawn_child__12TObjEneSlimeFP3Vec
   - try_spawn_ground_effect__16TObjEneMe3StelthFPC3Vec
   - try_start_action__11TOVS2Wall01FP9TObjCharalf
@@ -15714,7 +15714,7 @@ force_active:
   - update_active_controller__11TCameraCtrlFv
   - update_active_flag__14TBoss6PlotFalzFv
   - update_ai__9TObjGrassFv
-  - update_ai_state__15TObjEneDelDepthFv
+  - update_damage__15TObjEneDelDepthFv
   - update_air_fire_state__12TBoss1DragonFUl
   - update_all_parts__9TBoss6MagFv
   - collect_hit_targets__13TPhotonFarllaFv
@@ -16083,7 +16083,7 @@ force_active:
   - update_return_home__18TObjEneBalClawClawFv
   - update_move_to_target_state__10TBoss4ZakoFv
   - update_move_toward_target__12TObjEneSaverFv
-  - update_movement__15TObjEneDelDepthFv
+  - update_slide__15TObjEneDelDepthFv
   - update_movement_status__12TObjEneLappyFv
   - update_movement_status__12TObjEneSaverFv
   - update_movement_status__14TObjEneIllGillFv
@@ -16207,7 +16207,7 @@ force_active:
   - update_rotation_ramp__9TBoss6MagFv
   - update_save_state__9TSaveChCrFv
   - update_save_status__9TSaveChCrFv
-  - update_scale_pulse__15TObjEneDelDepthFv
+  - update_shrink__15TObjEneDelDepthFv
   - update_scale_sound__11TBoss4Type3Fv
   - update_scroll_close__6TLobbyFv
   - update_scroll_mode__16TEffIndirectCtrlFv
@@ -16239,7 +16239,7 @@ force_active:
   - update_single_beam_state__16TObjEneNanoDragoFv
   - update_sink__15TBoss3VoloptP01Fv
   - update_sink_state__10TBoss4ZakoFv
-  - update_slime_timer__15TObjEneSlimeOneFv
+  - update_emerge__15TObjEneSlimeOneFv
   - update_slot1__16TAdChrSelASlotGCFv
   - update_slot2__16TAdChrSelASlotGCFv
   - update_slot3__16TAdChrSelASlotGCFv
@@ -16271,7 +16271,7 @@ force_active:
   - update_state__14TObjVoloptCageFv
   - update_state__15TBoss3VoloptP01Fv
   - update_state__15TBoss3VoloptP02Fv
-  - update_state__15TObjEneDelDepthFv
+  - update_emerge__15TObjEneDelDepthFv
   - update_state__16TObjEneDellBiterFl
   - update_state__17TOTrapChainSawKeyFv
   - update_state__18TObjEneBalClawClawFv

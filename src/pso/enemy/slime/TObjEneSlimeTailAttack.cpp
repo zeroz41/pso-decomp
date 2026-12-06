@@ -156,9 +156,9 @@ TObjMotionAction slime_motion_action_table[7] = {
 static SlimeOneState slime_one_state_table[TObjEneSlimeOne::STATE_COUNT] = {
     { &TObjEneSlimeOne::init_state, &TObjEneSlimeOne::update_wait_search },
     { &TObjEneSlimeOne::reset_display, &TObjEneSlimeOne::update_grow },
-    { &TObjEneSlimeOne::init_slime_display, &TObjEneSlimeOne::update_shrink },
+    { &TObjEneSlimeOne::enter_shrink, &TObjEneSlimeOne::update_shrink },
     { &TObjEneSlimeOne::enter_slide, &TObjEneSlimeOne::update_slide },
-    { &TObjEneSlimeOne::enter_slime_state, &TObjEneSlimeOne::update_slime_timer },
+    { &TObjEneSlimeOne::enter_emerge, &TObjEneSlimeOne::update_emerge },
     { &TObjEneSlimeOne::enter_appear_state, &TObjEneSlimeOne::update_dive_timer },
     { &TObjEneSlimeOne::enter_scan, &TObjEneSlimeOne::update_scan },
     { &TObjEneSlimeOne::init_slime_state, &TObjEneSlimeOne::update_aim_at_enemy },
@@ -619,24 +619,24 @@ s32 TObjEneSlimeOne::project_to_ground() {
 
 #pragma fp_contract reset
 
-void TObjEneSlimeOne::set_display_mode(display_mode_id mode) {
+void TObjEneSlimeOne::set_collision_mode(collision_mode_id mode) {
     collision_body_parts->flags &=
         ~(COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
           COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
           COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
     switch (mode) {
-    case DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE:
+    case COLLISION_MODE_UNTARGETABLE_NO_RESPONSE:
         collision_body_parts->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY |
                                        COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
                                        COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON;
         targetable = 0;
         return;
-    case DISPLAY_MODE_UNTARGETABLE:
+    case COLLISION_MODE_UNTARGETABLE:
         collision_body_parts->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY |
                                        COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON;
         targetable = 0;
         return;
-    case DISPLAY_MODE_TARGETABLE:
+    case COLLISION_MODE_TARGETABLE:
         targetable = 1;
         return;
     }
@@ -700,7 +700,7 @@ void TObjEneSlimeOne::init_state() {
     this->alpha = 0.0f;
     this->search_count = 0;
     animation->set_state(7);
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
     this->actorFlags = (this->actorFlags | ACTOR_FLAG_UNTARGETABLE);
     this->set_random_timer_15();
 }
@@ -721,7 +721,7 @@ void TObjEneSlimeOne::update_wait_search() {
 }
 
 void TObjEneSlimeOne::reset_display() {
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
     this->state_value = 0.0f;
     this->draw_offset_y = -2.5f;
@@ -759,10 +759,10 @@ void TObjEneSlimeOne::update_grow() {
     }
 }
 
-void TObjEneSlimeOne::init_slime_display() {
+void TObjEneSlimeOne::enter_shrink() {
     this->state_value = 1.0f;
     this->draw_offset_y = 0.0f;
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
     animation->set_state(7);
 }
 
@@ -812,7 +812,7 @@ void TObjEneSlimeOne::enter_slide() {
     this->state_value = __fmadds(20.0f, this->random_ratio(), 50.0f);
     this->alpha = 1.0f;
     this->animation->set_state(8);
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE);
 }
 
 void TObjEneSlimeOne::update_slide() {
@@ -862,14 +862,14 @@ void TObjEneSlimeOne::update_slide() {
     }
 }
 
-void TObjEneSlimeOne::enter_slime_state() {
+void TObjEneSlimeOne::enter_emerge() {
     effect_timer = 8;
     animation->set_state(9);
     play_sound_effect(0x4003AD1D, &position, 0, 0);
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE);
 }
 
-void TObjEneSlimeOne::update_slime_timer() {
+void TObjEneSlimeOne::update_emerge() {
     if (--effect_timer == 0) {
         spawn_particle_effect(&body_center, 205);
     }
@@ -886,7 +886,7 @@ void TObjEneSlimeOne::enter_appear_state() {
     effect_timer = 20;
     play_sound_effect(0x4003AD1D, &position, 0, 0);
     animation->set_state(10);
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE);
 }
 
 void TObjEneSlimeOne::update_dive_timer() {
@@ -909,7 +909,7 @@ void TObjEneSlimeOne::enter_scan() {
         this->turn_speed *= -next_state;
     }
     animation->set_state(next_state);
-    set_display_mode(DISPLAY_MODE_TARGETABLE);
+    set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_scan() {
@@ -966,7 +966,7 @@ void TObjEneSlimeOne::init_slime_state() {
         this->turn_speed *= 0xFFFFFFFF;
     }
     animation->set_state(1);
-    set_display_mode(DISPLAY_MODE_TARGETABLE);
+    set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_aim_at_enemy() {
@@ -990,7 +990,7 @@ void TObjEneSlimeOne::update_aim_at_enemy() {
 void TObjEneSlimeOne::enter_approach() {
     set_random_timer(30, 30);
     animation->set_state(0);
-    set_display_mode(DISPLAY_MODE_TARGETABLE);
+    set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_approach() {
@@ -1035,7 +1035,7 @@ void TObjEneSlimeOne::begin_appear() {
     this->state_timer = 90;
     effect_timer = 19;
     animation->set_state(3);
-    set_display_mode(DISPLAY_MODE_TARGETABLE);
+    set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_water_bomb_timer() {
@@ -1106,7 +1106,7 @@ void TObjEneSlimeOne::start_tail_attack() {
     animation->set_state(0);
     play_sound_effect(0x4003A318, &this->attack_position, 0, 0);
     TObjEneSlimeTailAttack::create(this, &this->attack_position, this->rotation.y, this);
-    set_display_mode(DISPLAY_MODE_TARGETABLE);
+    set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::tick_timer() {
@@ -1121,7 +1121,7 @@ void TObjEneSlimeOne::reset_display_state() {
     this->draw_scale.x = 1.0f;
     effect_timer = 0;
     animation->set_state(4);
-    set_display_mode(DISPLAY_MODE_TARGETABLE);
+    set_collision_mode(COLLISION_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_tick() {
@@ -1148,7 +1148,7 @@ void TObjEneSlimeOne::init_split_effect() {
     spawn_particle_effect(&body_center, 206);
     play_sound_effect(0x4003A61A, &position, 0, 0);
     animation->set_state(5);
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
 void TObjEneSlimeOne::update_damage() {
@@ -1169,7 +1169,7 @@ void TObjEneSlimeOne::enter_death() {
     play_sound_effect(0x4003A81B, &position, 0, 0);
     spawn_particle_effect(&body_center, 254);
     animation->set_state(5);
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
 void TObjEneSlimeOne::update_effect_fade_lifetime() {
@@ -1189,7 +1189,7 @@ void TObjEneSlimeOne::enter_launched() {
     this->draw_scale.x = 0.0f;
     this->alpha = 0.0f;
     animation->set_state(7);
-    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
+    set_collision_mode(COLLISION_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
 void TObjEneSlimeOne::update_launched() {

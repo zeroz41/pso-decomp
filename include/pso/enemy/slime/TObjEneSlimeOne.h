@@ -33,14 +33,14 @@ struct TObjEneSlimeOne : public TObjEnemy {
         STATE_COUNT = 15,
     };
 
-    // What set_display_mode sets up: the collision body flags and targetable.
-    enum display_mode_id {
+    // What set_collision_mode sets up: the collision body flags and targetable.
+    enum collision_mode_id {
         // Ignores players and enemies and does not respond to them; invulnerable, no lock-on.
-        DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE = 0,
+        COLLISION_MODE_UNTARGETABLE_NO_RESPONSE = 0,
         // Ignores players and enemies; invulnerable, no lock-on.
-        DISPLAY_MODE_UNTARGETABLE = 1,
+        COLLISION_MODE_UNTARGETABLE = 1,
         // Full collision; a lock-on candidate.
-        DISPLAY_MODE_TARGETABLE = 2,
+        COLLISION_MODE_TARGETABLE = 2,
     };
 
     TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlacement *set_data);
@@ -74,7 +74,7 @@ struct TObjEneSlimeOne : public TObjEnemy {
     Vec attack_position;
     Vec launch_velocity;     // the ctor's start vector; falls by 0.075 per frame, added to position
     TParticleCtrl *particle; // TParticleCtrl, released in the dtor
-    // 1 only in DISPLAY_MODE_TARGETABLE (fully out): run_task submits it as a lock-on candidate; while 0,
+    // 1 only in COLLISION_MODE_TARGETABLE (fully out): run_task submits it as a lock-on candidate; while 0,
     // clear_child_flag clears COLLISION_BODY_ENABLED.
     u32 targetable;
     TObjEneSlime *parent_slime; // the ctor's spawner; try_spawn_child is called on it when this one is hit
@@ -88,7 +88,7 @@ struct TObjEneSlimeOne : public TObjEnemy {
     void clear_parent_slime();
     void set_random_timer_15();
     void set_random_timer(s32 minimum, s32 range);
-    void set_display_mode(display_mode_id mode);
+    void set_collision_mode(collision_mode_id mode);
     s32 project_to_ground();
     void clear_child_flag();
     void set_target_flag_bit0();
@@ -123,12 +123,12 @@ struct TObjEneSlimeOne : public TObjEnemy {
     void enter_scan();
     void update_dive_timer();
     void enter_appear_state();
-    void update_slime_timer();
-    void enter_slime_state();
+    void update_emerge();
+    void enter_emerge();
     void update_slide();
     void enter_slide();
     void update_shrink();
-    void init_slime_display();
+    void enter_shrink();
     void update_grow();
     void reset_display();
     void update_wait_search();
