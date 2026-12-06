@@ -58,7 +58,7 @@ int get_quest_bgm_issued_flag(void) {
 }
 
 s32 TObjBgmColCtrl::is_active() {
-    return (u8)((u8)(music_state != 0));
+    return (u8)((u8)(music_state != MUSIC_STATE_STOPPED));
 }
 
 TObjBgmCol::TObjBgmCol(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {

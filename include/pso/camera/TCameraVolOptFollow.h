@@ -8,6 +8,13 @@
 // units of the focus it locks the target and eye offsets from the player instead.
 class TCameraVolOptFollow : public TCameraFollow {
 public:
+    // Values of follow_state.
+    enum state_id {
+        STATE_TRACK_FOCUS,
+        // Holding locked_target_offset and locked_eye_offset.
+        STATE_LOCK_OFFSETS,
+    };
+
     TCameraVolOptFollow();
     virtual ~TCameraVolOptFollow();
     static TCameraController *create();
@@ -15,7 +22,7 @@ public:
     virtual void update_follow_settings();
     void update_target_follow();
     s32 pad_110;
-    s32 follow_state;         // 0 tracking the focus, 1 holding the offsets below
+    s32 follow_state;         // state_id
     Vec locked_target_offset; // target minus the player's position when the lock began
     Vec locked_eye_offset;    // position minus the player's position when the lock began
 };

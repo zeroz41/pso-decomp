@@ -6,6 +6,7 @@
 #include "types.h"
 #include <cri/adx/AdxManager.h>
 #include "pso/audio/SoundPlayback.h"
+#include "pso/object/base/EntityId.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/network/TLobby.h"
 #include "pso/map/FloorArea.h"
@@ -202,13 +203,13 @@ s32 get_sound_voice_volume_adjustment(void) {
 
 void apply_sound_output_mode(s32 mode) {
     switch (mode) {
-    case 0:
+    case SOUND_OUTPUT_MONO:
         adxt_set_output_mono(1);
         break;
-    case 1:
+    case SOUND_OUTPUT_STEREO:
         adxt_set_output_mono(0);
         break;
-    case 2:
+    case SOUND_OUTPUT_SURROUND:
         adxt_set_output_mono(0);
         break;
     }
@@ -227,7 +228,7 @@ void handle_6xB2_play_sound_from_player(game_subcommand *subcommand) {
     G_PlaySound_6xB2 *command = static_cast<G_PlaySound_6xB2 *>(subcommand);
     bswap_6xB2_play_sound(command);
     if (command->area == get_current_floor_area()) {
-        if (reinterpret_cast<const s16 &>(command->client_id) == 0xFFFF) {
+        if (reinterpret_cast<const s16 &>(command->client_id) == NO_ENTITY_ID) {
             play_sound_effect(command->sound_id, 0, 0, 0);
             return;
         }

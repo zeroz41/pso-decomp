@@ -263,7 +263,7 @@ void gba_download_create_graph() {
         graph = TDLGraph::create();
         gba_download_graph = graph;
         if (graph != NULL) {
-            graph->set_graph_param(2);
+            graph->set_graph_param(DL_GRAPH_SHOW_PERCENT);
         }
     }
 }

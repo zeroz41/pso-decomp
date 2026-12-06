@@ -4,6 +4,14 @@
 #include "types.h"
 #include "dolphin/mtx.h"
 
+// The choices of the Sound option, in its menu order (Stereo, Monaural, Dolby Surround; sound_output_mode has
+// MusyX's): what init_sound_mode returns and set_sound_output_mode takes.
+enum sound_mode_option {
+    SOUND_MODE_OPTION_STEREO = 0,
+    SOUND_MODE_OPTION_MONO = 1,
+    SOUND_MODE_OPTION_SURROUND = 2,
+};
+
 void set_cue_stream_user_gain(s32 gain);
 int init_sound_output_mode(void);
 void reset_sound_pitch_requests(void);
@@ -28,12 +36,12 @@ struct SetSoundPitchRequestSndEnt {
 
 void close_option_window();
 int get_music_user_gain();
-void set_sound_output_mode(s32 mode);
+void set_sound_output_mode(sound_mode_option mode);
 void update_lobby_subsystems();
 void set_and_notify(int a0);
 void init_layout_positions();
 void reset_global();
-int init_sound_mode();
+sound_mode_option init_sound_mode();
 
 // The flag bits a sound pitch request keeps when it is cleared (bit 0)
 extern const u32 sound_pitch_request_keep_mask;
