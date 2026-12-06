@@ -32,6 +32,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/weapon/WeaponSpecialId.h"
 
 static const Vec zonde_bolt_direction = { 0.0f, -1.0f, 0.0f };
 static const Angle3 inward_orbit_particle_dir = { 0, 0, ANGLE_DEGREES(90) };
@@ -82,8 +83,8 @@ void weapon_fractional_hp_effect(TObjPlayer *player, TObjBase *target, Vec *pos,
 
 void weapon_hell_effect(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase);
 
-// Indexed by TItemWeapon::get_special_selector(); slot 0 is a weapon without a special.
-WeaponSpecialEffect weapon_special_effect_callbacks[41] = {
+// Indexed by TItemWeapon::get_special_selector() (a weapon_special_id); slot 0 is a weapon without a special.
+WeaponSpecialEffect weapon_special_effect_callbacks[WEAPON_SPECIAL_ID_COUNT] = {
     NULL,
     dispatch_effect_by_type,
     dispatch_effect_by_type,
@@ -150,7 +151,7 @@ void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *
     if (((TItem *)weapon)->get_item_type() != ITEM_TYPE_WEAPON) {
         return;
     }
-    if (weapon->test_weapon_flags(0x400020) != 0U) {
+    if (weapon->test_weapon_flags(WEAPON_FLAG_STATUS_SPECIAL_ATTACK | WEAPON_FLAG_SPECIAL_AS_HEAVY) != 0U) {
         update_battle_control_on_unlock(player, target, pos, phase);
         return;
     }

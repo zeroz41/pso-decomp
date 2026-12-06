@@ -11,7 +11,7 @@ TItem *TItemWeaponTwinChakram::create(u8 *item) {
 }
 
 TItemWeaponTwinChakram::TItemWeaponTwinChakram(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x600);
+    set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS);
 }
 
 TItemWeaponTwinChakram::~TItemWeaponTwinChakram() {}

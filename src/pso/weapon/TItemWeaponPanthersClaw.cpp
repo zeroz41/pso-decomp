@@ -14,7 +14,7 @@ TItem *TItemWeaponPanthersClaw::create(u8 *item) {
 }
 
 TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x201);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     scale.x = scale.y = scale.z = 0.0f;
 }
 

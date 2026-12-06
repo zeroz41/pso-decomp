@@ -25,7 +25,7 @@ TItem *TItemWeaponSlicer::create(u8 *item) {
 }
 
 TItemWeaponSlicer::TItemWeaponSlicer(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation = 0;
     switch (item[2]) {
     case 6:

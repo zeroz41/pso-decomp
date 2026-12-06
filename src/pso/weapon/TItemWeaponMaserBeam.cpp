@@ -16,7 +16,7 @@ TItem *TItemWeaponMaserBeam::create(u8 *item) {
 }
 
 TItemWeaponMaserBeam::TItemWeaponMaserBeam(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 TItemWeaponMaserBeam::~TItemWeaponMaserBeam() {}

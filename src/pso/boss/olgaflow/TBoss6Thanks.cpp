@@ -69,7 +69,7 @@ static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
 
 void TItemWeaponRubyBullet::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     NJS_ARGB color;
-    desc->flags |= 0x1C;
+    desc->flags |= ATTACK_COL_FLAG_REFRACTION_PARTICLE | ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM | ATTACK_COL_FLAG_ROLL;
     // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
 #ifdef __MWERKS__
     get_weapon_color__11TItemWeaponFv(&color, this);

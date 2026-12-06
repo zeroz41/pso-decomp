@@ -285,7 +285,7 @@ TItem *create_guardianna(u8 *item) {
 }
 
 TItemWeaponGuardianna::TItemWeaponGuardianna(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 void TItemWeaponGuardianna::emit_marker_effects() {

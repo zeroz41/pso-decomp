@@ -49,6 +49,7 @@
 #include "pso/item/ItemType.h"
 #include "pso/system/TextGroup.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/weapon/WeaponSpecialId.h"
 
 static const ItemIconIndexTable item_icon_index_by_category_table = { { 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,
                                                                         1, 3, 2 } };
@@ -427,7 +428,7 @@ const char *TItemData::calc_buy_price() {
 
     if ((u8)this->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         special = this->data1.data_u8[4];
-        if ((special != 0) && (special < 0x29U) && !is_rare_item()) {
+        if ((special != WEAPON_SPECIAL_ID_NONE) && (special < (u32)WEAPON_SPECIAL_ID_COUNT) && !is_rare_item()) {
             if (check_item_flags() == 1) {
                 return get_item_description_text(this->data1.data_u8[4] + 0x1CB);
             }

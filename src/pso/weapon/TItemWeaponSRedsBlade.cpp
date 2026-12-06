@@ -21,7 +21,8 @@ TItem *TItemWeaponSRedsBlade::create(u8 *item) {
 
 TItemWeaponSRedsBlade::TItemWeaponSRedsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     rotation_x = ANGLE_DEGREES(60);
-    set_weapon_flags(0x622);
+    set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_SPECIAL_AS_HEAVY |
+                     WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(2);
 }
 

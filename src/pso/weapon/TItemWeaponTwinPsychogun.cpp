@@ -15,7 +15,8 @@ TItem *TItemWeaponTwinPsychogun::create(u8 *item) {
 }
 
 TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x223);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK |
+                     WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 TItemWeaponTwinPsychogun::~TItemWeaponTwinPsychogun() {}

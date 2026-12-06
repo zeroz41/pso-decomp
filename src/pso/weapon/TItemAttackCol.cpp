@@ -250,7 +250,7 @@ void TItemAttackCol::create(TObject *parent, WeaponEffectDescriptor *params) {
 TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) : TItemAttackColBase(parent, params) {
     m_name = TItemAttackCol::name;
     VecCopy(&start_position, &params->position);
-    if (params->flags & 1) {
+    if (params->flags & ATTACK_COL_FLAG_AIMED) {
         VecCopy(&velocity, &params->direction);
         normalize_vector(&velocity);
         rotation[0] = -(s32)(RADIANS_TO_ANGLE *
@@ -283,7 +283,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     extra_scale[1] = 1.0f;
     extra_scale[2] = 1.0f;
     hit_wall_flags.reset();
-    if (params->flags & 2) {
+    if (params->flags & ATTACK_COL_FLAG_STAR_LIGHT) {
         const StarLightParameters star = {
             params->star_width,
             7.0f,
@@ -298,7 +298,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     hit_wall = params->wall_effect;
     hit_object = params->hit_effect;
     flags = params->flags;
-    if (params->flags & 0x800) {
+    if (params->flags & ATTACK_COL_FLAG_INSTANT) {
         check_object_hits();
         if (hit_wall != NULL) {
             hit_wall(item_id, &position, &velocity);
@@ -359,10 +359,10 @@ void TItemAttackCol::run_task() {
         disallow_rendering();
         return;
     }
-    if (flags & 4) {
+    if (flags & ATTACK_COL_FLAG_ROLL) {
         shift_collision_bounds();
     }
-    if (flags & 0x20) {
+    if (flags & ATTACK_COL_FLAG_SPIN) {
         spin[1] += ANGLE_DEGREES(12);
     }
     this->move_by_velocity();
@@ -432,12 +432,12 @@ void TItemAttackCol::move_by_velocity() {
 }
 
 void TItemAttackCol::on_hit(ActorBodyHit *hit) {
-    if (!(flags & 0x80)) {
+    if (!(flags & ATTACK_COL_FLAG_NO_DIRECT_HIT)) {
         if (resolve_attack_col_hit(hit) != 0) {
             if (hit_object != NULL) {
                 hit_object(item_id, hit, &velocity);
             }
-            if (flags & 0x100) {
+            if (flags & ATTACK_COL_FLAG_DAMAGE_FALLOFF) {
                 damage_scale *= 0.75f;
             }
         }
@@ -445,7 +445,7 @@ void TItemAttackCol::on_hit(ActorBodyHit *hit) {
         if (hit_object != NULL) {
             hit_object(item_id, hit, &velocity);
         }
-        if (flags & 0x200) {
+        if (flags & ATTACK_COL_FLAG_WEAPON_HIT) {
             TItemWeapon *weapon = (TItemWeapon *)find_item_by_id(item_id);
             TObjPlayer *attacker = get_player_by_client_id(client_id);
             if (weapon != NULL) {
@@ -466,9 +466,9 @@ void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) {
 }
 
 // Called for each node of the model before add_to_active_list counts it:
-// with flag 8 the second node drawn gets the collider's extra rotation and scale.
+// with ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM the second node drawn gets the collider's extra rotation and scale.
 void apply_extra_node_transform(TItemAttackCol *col, NJS_OBJECT *node) {
-    if ((col->flags & 8) && attack_collider_active_count == 1) {
+    if ((col->flags & ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM) && attack_collider_active_count == 1) {
         rotate_matrix_by_node_angles(col->extra_rotation, 1);
         scale_current_matrix(col->extra_scale);
     }

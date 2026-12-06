@@ -2,6 +2,7 @@
 #define PSO_WEAPON_TITEMWEAPONHILDEBEARSCANE_H
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
+#include "pso/weapon/WeaponOpenState.h"
 
 class TItemWeaponHildebearsCane : public TItemWeapon {
 public:
@@ -15,7 +16,7 @@ public:
     TItemWeaponHildebearsCane(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
     s32 open_angle; // BAMS, 0 to 60 degrees, rotate_matrix_x in transform_model_node
-    s32 open_state; // 0 closed, 1 closing, 2 opening, 3 open
+    weapon_open_state open_state;
 };
 
 #endif

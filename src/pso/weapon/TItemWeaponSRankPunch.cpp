@@ -52,8 +52,8 @@ TItem *TItemWeaponSRankPunch::create(u8 *item) {
 }
 
 TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    this->effect_flags.set(0x20);
-    set_weapon_flags(0x203);
+    this->effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = notify_hit_target;
     hit_callback = (WeaponHitCallback)s_rank_punch_hit_effect;
     shot_callback = spawn_shot_effect;

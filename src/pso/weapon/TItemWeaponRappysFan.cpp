@@ -47,7 +47,7 @@ TItem *TItemWeaponRappysFan::create(u8 *item) {
 
 TItemWeaponRappysFan::TItemWeaponRappysFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     hit_callback = (WeaponHitCallback)TObjPlayer::spawn_particle_at_entity_slot;
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 TItemWeaponRappysFan::~TItemWeaponRappysFan() {}
@@ -103,7 +103,7 @@ TItem *TItemWeaponRikasClaw::create(u8 *item) {
 }
 
 TItemWeaponRikasClaw::TItemWeaponRikasClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     spin_angle = ANGLE_DEGREES(75);
 }
 
