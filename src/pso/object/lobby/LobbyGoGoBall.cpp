@@ -164,8 +164,9 @@ TObjGoGoBall::TObjGoGoBall(TObject *parent) : TObjChara(parent) {
     collision_body.offset.z = 0.0f;
     collision_body.radius = 2.0f;
     collision_body.half_width = 1.0f;
-    collision_body.shape = 1;
-    collision_body.flags = 0x40107;
+    collision_body.shape = COLLISION_SHAPE_BOX;
+    collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH |
+                           COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_ATTACK;
     set_collision_body(&collision_body);
     register_object_by_id();
     rest_count = 0;

@@ -52,8 +52,10 @@ TItemAttackColBase::TItemAttackColBase(TObject *parent, AttackColParams *params)
     body.offset.z = 0.0f;
     body.radius = params->radius;
     body.half_width = 0.0f;
-    body.shape = 0;
-    body.flags = 0x41F07;
+    body.shape = COLLISION_SHAPE_SPHERE;
+    body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
+                 COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+                 COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ATTACK;
     body.center.x = 0.0f;
     body.center.y = 0.0f;
     body.center.z = 0.0f;
@@ -135,8 +137,9 @@ s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
         this->room != hit->target->get_room()) {
         ok = 0;
     }
-    if (hit->target->test_actor_flags(0x04000000) || ((flags = hit->target->bodies[hit->body].flags) & 0x02000000) ||
-        (flags & 0x1000) || (flags & 0x80)) {
+    if (hit->target->test_actor_flags(ACTOR_FLAG_INVULNERABLE) ||
+        ((flags = hit->target->bodies[hit->body].flags) & COLLISION_BODY_INVULNERABLE) ||
+        (flags & COLLISION_BODY_NO_RESPONSE_ATTACK) || (flags & COLLISION_BODY_IGNORE_ATTACK)) {
         ok = 0;
     }
     if (ok != 0) {

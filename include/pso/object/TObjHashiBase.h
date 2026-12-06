@@ -4,10 +4,16 @@
 #include "pso/object/base/TObjMapObject.h"
 
 // A bridge that rises into place once its floor switch is set.
-// m_ac is its phase: 0 waiting for the switch, 1 rising, 2 raised (its
-// collision bodies get enabled), 3 done.
 class TObjHashiBase : public TObjMapObject {
 public:
+    // Values of object_state.
+    enum state_id {
+        STATE_WAIT_FOR_SWITCH = 0,
+        STATE_RISING = 1,
+        STATE_RAISED = 2, // its collision bodies get enabled
+        STATE_DONE = 3,
+    };
+
     TObjHashiBase(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjHashiBase();
     virtual void run_task();

@@ -66,9 +66,31 @@ EnemyMoveParams bringer_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 // The body (init_model) and the two blade bodies of the attack collider, which the slash moves
 // onto the sampled blade points (update_attack_child).
 CollisionBody bringer_collision_bodies[3] = {
-    { { 0.0f, 20.0f, 8.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 8.0f },
+      7.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      3.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      3.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 // The Bringer's model and motions, and the archive that holds them.
 __declspec(section ".data") const char *bm_ene_df2_bringer_model_names[2] = { "bm8_s_kb_body.nj", NULL };
@@ -410,7 +432,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
     clear_battle_param_slots();
     check_object_collisions();
     check_enemy_body_collisions(this);
-    if (bodies->flags & 0x180000) {
+    if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
         for (i = 0; i < 16; i++) {
             player = (TObjPlayer *)TObjPlayer::get_battle_param(i);
@@ -838,7 +860,8 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 requested_action = 2;
                 step = 1;
                 status_flags |= 4;
-                bodies->flags |= 0x700;
+                bodies->flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC |
+                                 COLLISION_BODY_NO_RESPONSE_ENEMY;
             }
             if (enemy_validate_retained_target() != 0) {
                 enemy_copy_target_destination();
@@ -863,7 +886,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 hit = 1;
             }
             update_enemy_collision_flags();
-            if (bodies->flags & 0x200000) {
+            if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit = 1;
             }
             if (check_rush_hits() != 0) {
@@ -910,7 +933,8 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         status_flags &= ~4;
-        bodies->flags &= ~0x700;
+        bodies->flags &=
+            ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY);
         clear_active_flags();
         break;
     }

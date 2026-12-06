@@ -64,7 +64,11 @@ extern "C" {
 
 EnemyMoveParams bm3_fly_nest_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody bm3_flynest_collider_params[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003 },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
 };
 const char *bm_ene_bm3_fly_model_names[3] = { "bm3_fly_body.nj", "bm3_s_nest.nj", NULL };
 const char *bm_ene_bm3_fly_motion_names[16] = {

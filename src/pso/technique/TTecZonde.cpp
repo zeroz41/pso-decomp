@@ -163,7 +163,7 @@ void TTecZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = ATTACK_KIND_THUNDER;
     hit.power = this->params.power;
-    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, 0x80)) {
+    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, COLLISION_BODY_IGNORE_ATTACK)) {
         target->receive_direct_attack(source, hit, 0, TECHNIQUE_ZONDE, -1);
     }
 }

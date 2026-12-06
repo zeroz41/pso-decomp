@@ -93,9 +93,27 @@ const char *rock_cave_bl03_name = "TORockCaveBL03";
 
 // One sphere each for the small, middle and large rocks (S, M and L models).
 CollisionBody cave_rock_collision_body_templates[3] = {
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      25.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      30.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 BmlResource *cave_rock_resource_bundle; // the floor's rock models

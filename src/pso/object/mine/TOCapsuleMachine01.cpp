@@ -20,9 +20,11 @@ const char *bm_fs_obj_cap_moto_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_cap_moto_resource_descriptor = {
     "bm_fs_obj_cap_moto.bml", bm_fs_obj_cap_moto_model_names, bm_fs_obj_cap_moto_motion_names, 1, 0,
 };
+// clang-format off
 CollisionBody capsule_machine01_collision_body[] = {
-    { { 0.0f, 32.5f, 0.0f }, 22.0f, 13.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 32.5f, 0.0f }, 22.0f, 13.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *TOCapsuleMachine01_class_name = "TOCapsuleMachine01";
 BmlResource *capsule_machine01_model_resource;
 s32 lbl_805D58C4;

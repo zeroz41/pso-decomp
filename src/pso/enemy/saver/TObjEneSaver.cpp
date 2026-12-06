@@ -128,7 +128,13 @@ EnemyMoveParams saver_move_params = {
     { 0, 0x64, 0, 0 },
 };
 CollisionBody saver_collision_body_part_table[1] = {
-    { { 0.0f, 12.5f, 0.0f }, 6.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f },
+      6.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 }
 
@@ -184,8 +190,8 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     last_attacker = NULL;
     VecCopy(&particle_position, &body_center);
     facing_angle = 0;
-    add_target_attributes(8);
-    actorFlags |= 0x06040000;
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     particle_type = 0x101;
     particle_type_b = 0x101;
     particle_ctrl = new TEneParticleCtrl(this, particle_type);
@@ -326,7 +332,7 @@ void TObjEneSaver::run_task() {
             break;
         }
     }
-    if (target != NULL && (target->actorFlags & 0x02000800)) {
+    if (target != NULL && (target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         step_counter = 0;
         actorFlags &= ~0x200000;
         state_flags &= 0xFFFF0000;
@@ -471,7 +477,8 @@ void TObjEneSaver::refresh_target() {
             p = TObjPlayer::get_player_data(i);
             if (p != NULL && p != (TObjChara *)this) {
                 id = p->get_entity_id();
-                if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != entity_id &&
+                    !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
                     VecCopy(&v, &p->body_center);
                     subtract_vector(&v, &body_center);
                     d = v.x * v.x + v.z * v.z;
@@ -526,7 +533,7 @@ void TObjEneSaver::refresh_target() {
                 continue;
             if (p->get_floor() != get_current_floor())
                 continue;
-            if (p->actorFlags & 0x02000800)
+            if (p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))
                 continue;
             VecCopy(&v, &p->body_center);
             subtract_vector(&v, &body_center);
@@ -615,10 +622,10 @@ void TObjEneSaver::run_idle_action() {
             phase = 0;
             requested_action = 0;
             clear_actor_flags(0x200000);
-            set_actor_flags(0x06040000);
+            set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             state_flags &= 0xFFFF0000;
             state_flags |= 0x40;
-            bodies->flags &= ~1;
+            bodies->flags &= ~COLLISION_BODY_ENABLED;
         }
         return;
     case 11:
@@ -632,7 +639,7 @@ void TObjEneSaver::run_idle_action() {
         phase = 0;
         requested_action = 0;
         clear_actor_flags(0x200000);
-        set_actor_flags(0x06040000);
+        set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
         state_flags &= 0xFFFF0000;
         state_flags |= 0x40;
         break;
@@ -643,15 +650,15 @@ void TObjEneSaver::init_render_flags() {
     set_position_from(&home_position);
     refresh_collision_body_centers();
     actorFlags &= ~0x200000;
-    actorFlags |= 0x06040000;
-    bodies->flags &= ~1;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
 }
 
 void TObjEneSaver::state_disappear() {
     actorFlags &= ~0x200000;
-    actorFlags |= 0x06040000;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
     state_flags &= ~7;
-    bodies->flags &= ~1;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     switch (phase) {
     case 0:
@@ -698,13 +705,13 @@ void TObjEneSaver::run_move_action() {
             mode = 3;
             phase = 0;
             requested_action = 1;
-            actorFlags &= 0xF9FBFFFF;
+            actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
         } else if (state_flags & 1) {
             mode = 1;
             phase = 0;
             actorFlags |= 0x06040000;
         }
-        bodies->flags |= 1;
+        bodies->flags |= COLLISION_BODY_ENABLED;
         return;
     case 1:
         if (state_flags & 2) {
@@ -718,7 +725,7 @@ void TObjEneSaver::run_move_action() {
             mode = 3;
             phase = 0;
             requested_action = 1;
-            actorFlags &= 0xF9FBFFFF;
+            actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
             return;
         }
         break;
@@ -729,7 +736,7 @@ void TObjEneSaver::run_move_action() {
             actorFlags |= 0x06040000;
             state_flags &= 0xFFFF0000;
             state_flags |= 1;
-            bodies->flags |= 1;
+            bodies->flags |= COLLISION_BODY_ENABLED;
             return;
         }
         break;
@@ -738,8 +745,8 @@ void TObjEneSaver::run_move_action() {
 
 void TObjEneSaver::advance_motion_state() {
     actorFlags &= ~0x200000;
-    actorFlags |= 0x06040000;
-    bodies->flags &= ~1;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     switch (phase) {
     case 0:
         phase = 1;
@@ -759,8 +766,8 @@ void TObjEneSaver::advance_motion_state() {
 
 void TObjEneSaver::state_appear() {
     actorFlags &= ~0x200000;
-    actorFlags |= 0x06040000;
-    bodies->flags &= ~1;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     switch (phase) {
     case 0:
@@ -787,7 +794,7 @@ void TObjEneSaver::update_move_toward_target() {
     f32 reach;
     f32 dist;
     TObjChara *t;
-    bodies->flags |= 1;
+    bodies->flags |= COLLISION_BODY_ENABLED;
     actorFlags &= 0xF9DBFFFF;
     t = target;
     if (t != NULL) {
@@ -841,7 +848,7 @@ s32 TObjEneSaver::is_target_in_attack_range() {
     CollisionBody *body;
     if (mode >= 3) {
         tgt = target;
-        if (tgt != NULL && attack_params != NULL && !(tgt->actorFlags & 0x02000800)) {
+        if (tgt != NULL && attack_params != NULL && !(tgt->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
             dist = calc_xz_distance_sq(this, tgt, &v);
             ang = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             body = target->bodies;
@@ -908,8 +915,8 @@ void TObjEneSaver::run_attack_action() {
         break;
     }
     bind_enemy_combat_stats(NULL, player_object_ptr_array[attack_index], NULL);
-    bodies->flags |= 1;
-    actorFlags &= 0xF9FBFFFF;
+    bodies->flags |= COLLISION_BODY_ENABLED;
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
     actorFlags |= 0x200000;
 }
 
@@ -929,7 +936,7 @@ void TObjEneSaver::damage_targets_in_reach() {
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (TObjCollidable::is_valid_and_active(p) && p != this && p->get_entity_id() < limit &&
-            !(p->actorFlags & 0x02000800) && p->select_melee_contact_body(this, 1.0f) != 0) {
+            !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) && p->select_melee_contact_body(this, 1.0f) != 0) {
             f32 damage = p->receive_physical_attack(this, 1.0f);
             p->apply_knockback_from_attacker(this, damage);
         }
@@ -938,8 +945,8 @@ void TObjEneSaver::damage_targets_in_reach() {
 
 // Mode 4: the walk-in slash combo (actions 1/2, motion 1 "atack").
 void TObjEneSaver::state_attack() {
-    bodies->flags |= 1;
-    actorFlags &= 0xF9FBFFFF;
+    bodies->flags |= COLLISION_BODY_ENABLED;
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
     if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
         if (p != NULL && p->get_floor() == get_current_floor()) {
@@ -965,7 +972,7 @@ void TObjEneSaver::state_attack() {
             VecCopy(&d, &target->body_center);
             subtract_vector(&d, &body_center);
             a = turn_toward_direction(movementParameters->turn_speed, &d);
-            if (!(actorFlags & 0x800000)) {
+            if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
                 apply_actor_gravity(this, NULL, 0.0f);
             }
             if (a < 16) {
@@ -1076,8 +1083,8 @@ void TObjEneSaver::state_nail() {
         targetId = NO_ENTITY_ID;
         target = NULL;
     }
-    bodies->flags |= 1;
-    actorFlags &= 0xF9FBFFFF;
+    bodies->flags |= COLLISION_BODY_ENABLED;
+    actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
     advance_animation();
     step_angle_clamped(0);
     switch (phase) {
@@ -1157,8 +1164,8 @@ void TObjEneSaver::state_jump_attack() {
         targetId = NO_ENTITY_ID;
         target = NULL;
     }
-    actorFlags |= 0x06000000;
-    bodies->flags &= ~1;
+    actorFlags |= ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE;
+    bodies->flags &= ~COLLISION_BODY_ENABLED;
     advance_animation();
     step_angle_clamped(0);
     switch (phase) {
@@ -1223,7 +1230,7 @@ void TObjEneSaver::state_jump_attack() {
         if (action_flags != 4) {
             enemy_set_heading_velocity(0.0f, this, rotation.y);
             actorFlags &= ~0x06200000;
-            bodies->flags |= 1;
+            bodies->flags |= COLLISION_BODY_ENABLED;
         }
         break;
     }
@@ -1272,7 +1279,7 @@ void TObjEneSaver::run_miss_reaction() {
         phase = 0;
         requested_action = 5;
     }
-    bodies->flags |= 1;
+    bodies->flags |= COLLISION_BODY_ENABLED;
     actorFlags &= ~0x06640000;
 }
 
@@ -1280,7 +1287,7 @@ void TObjEneSaver::run_miss_reaction() {
 void TObjEneSaver::state_defence() {
     advance_animation();
     step_angle_clamped(0);
-    if (!(actorFlags & 0x800000)) {
+    if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }
     switch (phase) {
@@ -1298,7 +1305,7 @@ void TObjEneSaver::state_defence() {
                 state_flags |= 8;
             }
         }
-        actorFlags |= 0x04000000;
+        actorFlags |= ACTOR_FLAG_INVULNERABLE;
         play_sound_effect(remap_sound_for_area(0x4003AD05), &position, 0, 0);
         break;
     case 1:
@@ -1306,7 +1313,7 @@ void TObjEneSaver::state_defence() {
             particle_type = 0x107;
         }
         if (is_passing_frame(28.0f)) {
-            actorFlags &= 0xFBFFFEFF;
+            actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
             state_flags &= ~0x20;
             if (test_flag_256() != 0) {
                 phase = 0;
@@ -1319,7 +1326,7 @@ void TObjEneSaver::state_defence() {
         break;
     case 2:
     default:
-        actorFlags &= 0xFBFFFEFF;
+        actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
         state_flags &= ~0x20;
         break;
     }
@@ -1351,7 +1358,7 @@ void TObjEneSaver::run_hit_reaction() {
         }
         phase = 0;
     }
-    bodies->flags |= 1;
+    bodies->flags |= COLLISION_BODY_ENABLED;
     actorFlags &= ~0x06240000;
 }
 
@@ -1380,7 +1387,7 @@ void TObjEneSaver::update_knockback_state() {
             if (guard_hp <= 0) {
                 state_flags |= 8;
             }
-            actorFlags &= ~0x600;
+            actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
             referenceHp = hp;
         }
         break;
@@ -1412,8 +1419,8 @@ void TObjEneSaver::update_entry_motion() {
         if (!(actorFlags & 0x800000)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
-        actorFlags &= ~0x600;
-        bodies->flags &= ~0x04000000;
+        actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
+        bodies->flags &= ~COLLISION_BODY_HIT;
         referenceHp = hp;
         break;
     }
@@ -1433,7 +1440,7 @@ void TObjEneSaver::run_death_reaction() {
         } else {
             requested_action = 10;
         }
-        bodies->flags &= ~1;
+        bodies->flags &= ~COLLISION_BODY_ENABLED;
         refresh_lobby_state();
         send_entity_set_flags();
     }

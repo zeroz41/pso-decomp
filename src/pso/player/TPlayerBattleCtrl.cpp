@@ -1377,7 +1377,7 @@ s32 TPlayerBattleCtrl::check_all_battle_flags() {
 
     for (client = 0; client < 4; client++) {
         player = get_player_by_client_id(client);
-        if ((player != NULL) && player->test_actor_flags(0x02000000)) {
+        if ((player != NULL) && player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             return 0;
         }
     }

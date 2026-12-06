@@ -66,8 +66,13 @@ TObjMotionAction crawfish_action_table[6] = {
     { MOTION_MODE_LOOP, 0, 3, 0.6f, 0 },  { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 }, { MOTION_MODE_LOOP, 0, 5, 1.9f, 0 },
 };
 const char *TBoss7Crawfish::class_name = "TBoss7Crawfish";
-const CollisionBody crawfish_collision_body_desc = { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003,
-                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
+const CollisionBody crawfish_collision_body_desc = { { 0.0f, 0.0f, 0.0f },
+                                                     10.0f,
+                                                     0.0f,
+                                                     COLLISION_SHAPE_SPHERE,
+                                                     COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                                     { 0.0f, 0.0f, 0.0f },
+                                                     0.0f };
 // is_visible measures the crawfish's distance from here (the arena centre is inferred).
 const Vec boss7_arena_center = { 0.0f, 0.0f, 0.0f };
 
@@ -119,7 +124,7 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     set_anim_timer(2);
     set_animation(requested_action);
     set_requested_action(requested_action);
-    add_target_attributes(2);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     apply_set_data(set);
     if (is_small_variant()) {
         set_param(RT_INDEX_PIG_RAY);
@@ -183,7 +188,7 @@ void TBoss7Crawfish::run_task() {
         break;
     }
     refresh_collision_body_centers();
-    if (!(bodies->flags & 0x02000000)) {
+    if (!(bodies->flags & COLLISION_BODY_INVULNERABLE)) {
         submit_cursor_candidate(this, -1);
     }
     add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
@@ -193,7 +198,7 @@ void TBoss7Crawfish::run_task() {
 void TBoss7Crawfish::change_state(s32 state) {
     s32 i;
     mode = state;
-    bodies->flags |= 0x02000000;
+    bodies->flags |= COLLISION_BODY_INVULNERABLE;
     switch (mode) {
     case 0:
         attack_timer = params->wait_time - 10;
@@ -251,8 +256,8 @@ void TBoss7Crawfish::update_attack_state() {
     }
     if ((get_requested_action() == 2) && is_passing_frame(9.0f)) {
         CollisionBody *body = bodies;
-        if (body->flags & 0x02000000) {
-            body->flags &= ~0x02000000;
+        if (body->flags & COLLISION_BODY_INVULNERABLE) {
+            body->flags &= ~COLLISION_BODY_INVULNERABLE;
         }
         if (is_small_variant()) {
             spawn_effect(0x3A80A);
@@ -260,7 +265,7 @@ void TBoss7Crawfish::update_attack_state() {
             spawn_effect(0x3A80B);
         }
     }
-    if (bodies->flags & 0x02000000) {
+    if (bodies->flags & COLLISION_BODY_INVULNERABLE) {
         register_attack_hits();
     }
 }

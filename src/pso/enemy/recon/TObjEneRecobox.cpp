@@ -103,7 +103,13 @@ ActorParamBlock *recobox_shared_object_handle;
 EnemyMoveParams TObjEneRecobox::movement = { 225.0f, 0.0f, 0x600 };
 
 CollisionBody recobox_collision_body = {
-    { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 0.0f, 0.0f },
+    10.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 const char *recobox_model_names[7] = {

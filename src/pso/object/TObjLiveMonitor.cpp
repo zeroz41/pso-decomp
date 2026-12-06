@@ -320,7 +320,7 @@ TObjLiveMonitor::TObjLiveMonitor(TObject *parent) : TObject(parent) {
     m_name = live_monitor_name;
     model = get_bml_model(live_monitor_shared_resource, 1);
     texlist = get_bml_texlist(live_monitor_shared_resource, 0);
-    screen = 5;
+    screen = SCREEN_NONE;
     screen_timer = 0;
 }
 
@@ -351,9 +351,9 @@ void TObjLiveMonitor::choose_next_screen() {
     if (this->screen_timer >= 0) {
         if (--this->screen_timer <= 0) {
             if (is_split_screen()) {
-                this->screen = (u32)FUSED_MUL_ADD(3.0f, ((1.0f / 32768.0f) * (f32)rand()), 1.0f);
+                this->screen = (screen_id)(u32)FUSED_MUL_ADD(3.0f, ((1.0f / 32768.0f) * (f32)rand()), 1.0f);
             } else {
-                this->screen = (u32)(5.0f * ((1.0f / 32768.0f) * (f32)rand()));
+                this->screen = (screen_id)(u32)(5.0f * ((1.0f / 32768.0f) * (f32)rand()));
             }
             r = (1.0f / 32768.0f) * (f32)rand();
             this->screen_timer = (s32)__fmadds(300.0f, r, 300.0f);
@@ -367,7 +367,7 @@ int TObjLiveMonitor::render_live_monitor_screen() {
     TObjLiveCameraCtrl *camera;
     s32 slot;
     switch (screen) {
-    case 0:
+    case SCREEN_LIVE_CAMERA:
         camera = TObjLiveCameraCtrl::get_instance(screen);
         if (camera != NULL && camera->is_enabled()) {
             camera->load_view_texture();
@@ -378,21 +378,21 @@ int TObjLiveMonitor::render_live_monitor_screen() {
         }
         slot = 0;
         break;
-    case 1:
+    case SCREEN_PICTURE_1:
         set_texlist(texlist);
         slot = 2 - ((u32)screen_timer / 3 % 3);
         break;
-    case 2:
+    case SCREEN_PICTURE_2:
         set_texlist(texlist);
         slot = 2 - ((u32)screen_timer / 90 % 3);
         slot += 3;
         break;
-    case 3:
+    case SCREEN_PICTURE_3:
         set_texlist(texlist);
         slot = 4 - ((u32)screen_timer / 3 % 5);
         slot += 6;
         break;
-    case 4:
+    case SCREEN_PLAYER_VIEW:
         if (!is_split_screen()) {
             load_capture_texture();
         }

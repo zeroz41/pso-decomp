@@ -105,10 +105,38 @@ extern const char *dell_biter_low_motion_names[11];
 
 EnemyMoveParams TObjEneDellBiter::param_table = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody dell_biter_collision_bodies[4] = {
-    { { 0.0f, 12.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 12.0f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+          COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+          COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 12.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 __declspec(section ".data") const char *dell_biter_model_names[2] = {
     "biter_body.nj",
@@ -217,7 +245,7 @@ void TObjEneDellBiter::init_params() {
     model = dell_biter_shared_model_resource->models->model;
     texlist = dell_biter_shared_model_resource->models->texlist;
     init_model(dell_biter_collision_bodies, 1);
-    bodies->flags |= 0x400000;
+    bodies->flags |= COLLISION_BODY_BLOCKED_BY_PLAYER;
     set_action_table(dell_biter_param_table);
     set_motion_list(dell_biter_shared_model_resource->motions);
     this->requested_action = 0;
@@ -440,7 +468,7 @@ s32 TObjEneDellBiter::check_rush_collisions() {
     VecCopy(&rush_body->position, &position);
     clear_battle_param_slots();
     rush_body->check_object_collisions();
-    if (rush_body->bodies->flags & 0x180000) {
+    if (rush_body->bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
@@ -461,8 +489,8 @@ s32 TObjEneDellBiter::check_rush_collisions() {
                     attack.power = dell_biter_movement_params->attack_power;
                 }
                 target->receive_direct_attack(this, attack, NULL, -1, -1);
-                if (!target->test_actor_flags(0x04000000)) {
-                    target->set_actor_flags(0x600);
+                if (!target->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
+                    target->set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
                 }
                 new TObjEneDellBiter_Eff_Rush(this, this, target, 12.0f);
             }
@@ -808,7 +836,8 @@ void TObjEneDellBiter::update_emerge_run_state(s32 reason) {
         this->set_next_mode(5);
         flags &= ~1;
         flags |= 6;
-        bodies->flags |= 0x700;
+        bodies->flags |=
+            COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY;
         clear_intangible();
         fade.reset_obstruction_fade();
         current_speed = dell_biter_movement_params->rush_speed;
@@ -868,7 +897,8 @@ void TObjEneDellBiter::update_emerge_run_state(s32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         flags &= ~4;
-        bodies->flags &= ~0x700;
+        bodies->flags &=
+            ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY);
         this->clear_active_flags();
         break;
     }
@@ -1041,7 +1071,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
                 hit = 1;
             }
             update_enemy_collision_flags();
-            if (bodies->flags & 0x200000) {
+            if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit = 1;
             }
             if (check_rush_collisions() != 0) {
@@ -1082,7 +1112,8 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         flags &= ~4;
-        bodies->flags &= ~0x700;
+        bodies->flags &=
+            ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY);
         this->clear_active_flags();
         break;
     }

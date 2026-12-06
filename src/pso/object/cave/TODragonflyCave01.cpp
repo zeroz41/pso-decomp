@@ -63,16 +63,16 @@ void TODragonfly::run_task() {
     }
     update_anim_phase();
     switch (object_state) {
-    case 0:
+    case STATE_IDLE:
         update_idle();
         return;
-    case 1:
+    case STATE_WANDER:
         update_wander_flight();
         return;
-    case 2:
+    case STATE_REST:
         update_rest();
         return;
-    case 3:
+    case STATE_FLEE:
         update_flee_flight();
         return;
     }
@@ -94,7 +94,7 @@ void TODragonfly::update_idle() {
     s32 wait;
     if (is_any_player_within_radius_xz(900.0f) == 1) {
         if (pick_random_destination(30.0f + scale.y) == 1) {
-            object_state = 3;
+            object_state = STATE_FLEE;
             wait_timer = 0;
         }
     } else {
@@ -102,7 +102,7 @@ void TODragonfly::update_idle() {
         wait_timer = wait + 1;
         if (30.0f < (f32)wait &&
             pick_random_destination(scale.y * __fmsubs(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f)) == 1) {
-            object_state = 1;
+            object_state = STATE_WANDER;
             wait_timer = 0;
         }
     }
@@ -113,14 +113,14 @@ void TODragonfly::update_wander_flight() {
     f32 d;
     if (is_any_player_within_radius_xz(900.0f) == 1) {
         if (pick_random_destination(30.0f + scale.y) == 1) {
-            object_state = 3;
+            object_state = STATE_FLEE;
             wait_timer = 0;
         }
     } else {
         d = horizontal_distance_squared(&destination, &position);
         reach = 1e-05f + scale.z;
         if (d < reach * reach) {
-            object_state = 0;
+            object_state = STATE_IDLE;
             return;
         }
         vec3_add_to(&position, &step);
@@ -134,11 +134,11 @@ void TODragonfly::update_rest() {
     if (30.0f < (f32)wait) {
         if (is_any_player_within_radius_xz(1225.0f) == 1) {
             if (pick_random_destination(30.0f + scale.y) == 1) {
-                object_state = 3;
+                object_state = STATE_FLEE;
                 wait_timer = 0;
             }
         } else if (pick_random_destination(scale.y * __fmsubs(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f)) == 1) {
-            object_state = 1;
+            object_state = STATE_WANDER;
             wait_timer = 0;
         }
     }
@@ -147,7 +147,7 @@ void TODragonfly::update_rest() {
 void TODragonfly::update_flee_flight() {
     f32 d = horizontal_distance_squared(&destination, &position);
     if (d < (1e-05f + scale.z) * (1e-05f + scale.z)) {
-        object_state = 2;
+        object_state = STATE_REST;
     } else {
         vec3_add_to(&position, &step);
     }
@@ -166,7 +166,7 @@ s32 TODragonfly::pick_random_destination(f32 height) {
     VecCopy(&destination, &scratch_vec);
     subtract_vector(&scratch_vec, &position);
     if (normalize_if_nonzero(&scratch_vec) == 1) {
-        object_state = 1;
+        object_state = STATE_WANDER;
         wait_timer = 0;
         rotation.y = RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z);
         step.x = scratch_vec.x * scale.z;
@@ -189,7 +189,7 @@ TODragonflyCave01::TODragonflyCave01(ObjectSetData *set_data) {
     animation_step = 1.1f;
     view_range = 500.0f;
     model_radius = model->chunk_model->r;
-    object_state = 0;
+    object_state = STATE_IDLE;
     bob_rate = __fmadds(0.1f, (f32)set_params[0], 1.0f);
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
     bob_angle = DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()));

@@ -53,7 +53,13 @@ __declspec(section ".data") const char *bm_obj_lobby_main_motion_names[6] = {
 };
 BmlResourceDescriptor bm_obj_lobby_main_resource_descriptor = { "bm_obj_lobby_main.bml", bm_obj_lobby_main_model_names,
                                                                 bm_obj_lobby_main_motion_names, 18, 5 };
-CollisionBody lobby_main_collision_body = { { 0.0f, 0.0f, 0.0f }, 32.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody lobby_main_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                            32.0f,
+                                            0.0f,
+                                            COLLISION_SHAPE_SPHERE,
+                                            COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+                                            { 0.0f, 0.0f, 0.0f },
+                                            0.0f };
 // The motion each model plays (5: none).
 extern const s32 lobby_main_model_motions[18] = { 5, 5, 5, 5, 5, 5, 5, 0, 1, 2, 5, 5, 5, 5, 5, 3, 4, 4 };
 const char *obj_lobby_main_class_name = "TObjLobbyMain";

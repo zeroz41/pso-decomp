@@ -377,7 +377,7 @@ void PhotonBlastGauge::set_blast_level(s16 blast, s8 level) {
 }
 
 s32 TObjChara::is_in_fixed_pose() {
-    return control_state == 7;
+    return control_state == CONTROL_STATE_FIXED_POSE;
 }
 
 s32 TObjPlayer::get_photon_blast_charge() {

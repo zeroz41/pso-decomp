@@ -429,7 +429,7 @@ s32 TObjTombstone::check_all_players_active() {
     }
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->test_actor_flags(0x02000000)) {
+        if (player != NULL && player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             return 0;
         }
     }

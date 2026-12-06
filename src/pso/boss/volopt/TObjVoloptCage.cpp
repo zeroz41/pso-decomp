@@ -32,7 +32,11 @@
 static const char *TObjVoloptCage_name = "TObjVoloptCage";
 
 static CollisionBody volopt_cage_collision_body[1] = {
-    { { 0.0f, 18.0f, 0.0f }, 20.0f, 0.0f, 0, 0x8003 },
+    { { 0.0f, 18.0f, 0.0f },
+      20.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
 };
 
 BreakUpParamRow volopt_cage_breakup_params = {
@@ -54,11 +58,11 @@ s32 TObjPlayer::check_player_flag1() {
 }
 
 void obj_clear_flag30_20000(TObjBase *actor) {
-    actor->clear_actor_flags(0x20000);
+    actor->clear_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED);
 }
 
 void obj_set_flag_20000(TObjBase *actor) {
-    actor->set_actor_flags(0x20000);
+    actor->set_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED);
 }
 
 void set_volopt_cage_flag() {
@@ -86,7 +90,7 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
     set_param(RT_INDEX_VOL_OPT);
     position.y = -25.0f;
     recalc_combat_stats(volopt_cage_combat_stats, NULL, NULL, 1.0f, 1.0f);
-    actorFlags |= 0x40000 | 0x8000;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | 0x8000;
     actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     next_action = MODE_RISE;
     mode = MODE_RISE;

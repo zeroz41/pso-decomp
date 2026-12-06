@@ -43,9 +43,11 @@ TObjMotionAction photon_blast_golla_params[2] = {
     { MOTION_MODE_LOOP, 0, 0xB, 1.0f, 0 },
 };
 
+// clang-format off
 CollisionBody golla_collision_bodies[1] = {
-    { { 0.0f, -30.0f, 0.0f }, 500.0f, 500.0f, 0, 0x18007, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, -30.0f, 0.0f }, 500.0f, 500.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 void create_golla_photon_blast_model(void) {
     golla_photon_blast_buffer_pair = new StripBufferPair(photon_blast_shared_resource->models[4].model, 0);
@@ -213,7 +215,7 @@ void TPhotonGolla::collect_hit_targets() {
     TObjChara *candidate;
     clear_battle_param_slots();
     mark_enemy_body_contacts();
-    if (bodies->flags & 0x100000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         for (i = 0; i < 16; i++) {
             candidate = TObjPlayer::get_battle_param(i);
             if (candidate != NULL) {

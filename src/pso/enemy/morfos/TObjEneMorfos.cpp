@@ -79,7 +79,13 @@ extern Vec *morfos_camera_path_cursor;
 
 EnemyMoveParams morfos_movement_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody morfos_collision_bodies[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 const char *bm_ene_morfos_model_names[4] = {
     "kabe_arm.nj",

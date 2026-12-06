@@ -53,7 +53,13 @@ BmlResourceDescriptor bm_fs_obj_o_monument03_resource_descriptor = {
     "bm_fs_obj_o_monument03.bml", bm_fs_obj_o_monument03_model_names, bm_fs_obj_o_monument03_motion_names, 1, 0,
 };
 CollisionBody monument_ancient02_collision_parts[] = {
-    { { 0.0f, 10.0f, 0.0f }, 20.0f, 0.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 10.0f, 0.0f },
+      20.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 const char *monument_ancient02_class_name = "TOMonumentAncient02";
 BmlResource *monument_ancient02_bml_resource;

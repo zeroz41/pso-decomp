@@ -87,7 +87,11 @@ s32 *canadin_node3_diffuse;
 s32 *canadin_node2_diffuse;
 
 EnemyMoveParams canadin_setup_param_block = { 225.0f, 0.0f, 0x600 };
-CollisionBody canadin_collision_body = { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003 };
+CollisionBody canadin_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                         8.0f,
+                                         0.0f,
+                                         COLLISION_SHAPE_SPHERE,
+                                         COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY };
 // The Canadin's two models and six motions, and the archive that holds them.
 const char *bm_ene_me1_mb_model_names[3] = { "me1n_y_mb.nj", "me1_y_mb.nj", NULL };
 const char *bm_ene_me1_mb_motion_names[7] = { "change02_me1_y_mb.njm",
@@ -458,11 +462,11 @@ void TObjEneMe1Canadin::check_collisions() {
 }
 
 void TObjEneMe1Canadin::set_melee_body_flags() {
-    bodies->flags |= 0x28;
+    bodies->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY;
 }
 
 void TObjEneMe1Canadin::clear_melee_body_flags() {
-    bodies->flags &= ~0x28;
+    bodies->flags &= ~(COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY);
 }
 
 s32 TObjEneMe1Canadin::find_attack_target(f32 *out, f32 squared_range) {

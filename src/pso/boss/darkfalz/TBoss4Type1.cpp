@@ -86,9 +86,9 @@ TBoss4Type1State boss4_type1_states[11] = {
 // clang-format on
 // clang-format off
 CollisionBody boss4_type1_collision_body_desc[3] = {
-    { { 135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 25.0f, 135.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { -135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 25.0f, 135.0f }, 30.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { -135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 // clang-format on
 s32 boss4_type1_model_ids[6] = { 9, 7, 5, 4, 6, 3 };
@@ -311,7 +311,7 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     s32 j;
 
     m_name = TBoss4Type1::name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     clear_lobby_object_state();
@@ -653,7 +653,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
             if (xyz_distance(pl->get_position_ptr(), &pos) > 0.0f) {
                 pl->set_position_from(&pos);
                 pl->save_previous_position();
-                pl->set_indexed_flags(0, 0x900000);
+                pl->set_indexed_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
                 pl->actorFlags &= ~ACTOR_STATUS_FREEZE;
             }
         }

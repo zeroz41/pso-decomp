@@ -13,17 +13,17 @@ TObjTailsTailsMove *TObjTailsTailsMove::create(TObjPlayer *player) {
 TObjTailsTailsMove::TObjTailsTailsMove(TObjPlayer *player) : TObject(player) {
     m_name = TObjTailsTailsMove_name;
     m_player = player;
-    m_state = 0;
+    m_state = STATE_FIND_VERTEX_LIST;
 }
 
 TObjTailsTailsMove::~TObjTailsTailsMove() {}
 
 void TObjTailsTailsMove::run_task() {
     switch (m_state) {
-    case 0:
+    case STATE_FIND_VERTEX_LIST:
         find_vertex_list();
         return;
-    case 1:
+    case STATE_ADVANCE_PHASE:
         advance_phase();
         return;
     }
@@ -45,7 +45,7 @@ void TObjTailsTailsMove::find_vertex_list() {
     if (model == NULL || model->vertex_list == NULL)
         return;
     m_vertices = (u32 *)model->vertex_list;
-    m_state = 1;
+    m_state = STATE_ADVANCE_PHASE;
 }
 
 void TObjTailsTailsMove::advance_phase() {

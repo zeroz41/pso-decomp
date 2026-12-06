@@ -47,9 +47,14 @@ TObjMotionAction photon_pilla_action_table[2] = {
     { MOTION_MODE_ONCE, 0, 3, 1.0f, 0 },
     { MOTION_MODE_LOOP, 0, 0xA, 1.0f, 0 },
 };
-CollisionBody photon_pilla_collision_body = {
-    { 0.0f, 0.0f, 0.0f }, 120.0f, 30.0f, 0, 0x8007, { 0.0f, 0.0f, 0.0f }, 0.0f
-};
+CollisionBody photon_pilla_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                              120.0f,
+                                              30.0f,
+                                              COLLISION_SHAPE_SPHERE,
+                                              COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH |
+                                                  COLLISION_BODY_ENEMY,
+                                              { 0.0f, 0.0f, 0.0f },
+                                              0.0f };
 // Where spawn_laser places each of the six lasers around the summon, 300 up.
 Vec photon_pilla_laser_offset_table[6] = {
     { 0.0f, 300.0f, 50.0f },  { 25.0f, 300.0f, 25.0f },   { 25.0f, 300.0f, -25.0f },
@@ -224,7 +229,7 @@ void TPhotonPilla::apply_photon_blast_effects() {
 
     clear_battle_param_slots();
     mark_enemy_body_contacts();
-    if (bodies->flags & 0x100000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         index = 0;
         do {
             TObjChara *player = TObjPlayer::get_battle_param(index);

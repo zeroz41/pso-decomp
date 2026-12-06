@@ -128,7 +128,13 @@ TObjMotionAction dubchik_action_table[20] = {
 };
 
 CollisionBody dubchik_collision_body[1] = {
-    { { 0.0f, 9.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 9.0f, 0.0f },
+      5.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 BreakUpParamRow dubchik_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
@@ -150,13 +156,13 @@ s32 TObjEneDubchik::undo_large_move() {
 }
 
 void TObjEneDubchik::set_invuln_flags() {
-    bodies->flags |= 0x0A000000;
-    set_actor_flags(0x04000000U);
+    bodies->flags |= COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON;
+    set_actor_flags((u32)ACTOR_FLAG_INVULNERABLE);
 }
 
 void TObjEneDubchik::clear_invuln_flags() {
-    bodies->flags &= 0xF5FFFFFF;
-    clear_actor_flags(0x04000000U);
+    bodies->flags &= ~(COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+    clear_actor_flags((u32)ACTOR_FLAG_INVULNERABLE);
 }
 
 void AttackParams::set_attack_range(f32 range) {
@@ -208,7 +214,7 @@ TObjEneDubchik::TObjEneDubchik(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     update_prev_position();
     initialize_enemy_photon_effect(this);
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     attack_count = 0;
     chase_distance = 0.0f;
     if (variant != 0) {
@@ -376,7 +382,7 @@ void TObjEneDubchik::run_task() {
     undo_large_move();
     update_prev_position();
     VecCopy(&center, &body_center);
-    if (!test_actor_flags(0x04000000)) {
+    if (!test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
         submit_cursor_candidate(this, -1);
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -418,7 +424,7 @@ void TObjEneDubchik::render() {
     s32 detail;
     s32 drew;
     s32 visible;
-    if (!(actorFlags & 0x02000000)) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN)) {
         detail = classify_actor_view_detail(120.0f, 400.0f, 20.0f);
         if (detail != 0) {
             select_actor_lighting(this);
@@ -1003,7 +1009,7 @@ void TObjEneDubchik::update_timed_state() {
         if (!(actorFlags & 0x800000)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
-        if (actorFlags & 0x40000) {
+        if (actorFlags & ACTOR_FLAG_UNTARGETABLE) {
             t = timer;
             timer = t - 1;
             if (t < 0) {
@@ -1022,7 +1028,7 @@ void TObjEneDubchik::update_appear() {
     switch (state) {
     case 0:
         behavior_flags |= 4;
-        actorFlags |= 0x04000000;
+        actorFlags |= ACTOR_FLAG_INVULNERABLE;
         requested_action = 5;
         advance_animation();
         play_appear_effects(&body_center);

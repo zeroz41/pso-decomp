@@ -71,7 +71,14 @@ TrapAncient02ResourceRecord trap_ancient02_resources[3] = {
 // clang-format on
 
 CollisionBody trap_ancient02_collision_body = {
-    { 0.0f, 8.5f, 0.0f }, 2.0f, 0.0f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 8.5f, 0.0f },
+    2.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
+        COLLISION_BODY_INTERACT,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 const char *trap_ancient02_name = "TOTrapAncient02";
 const char *trap_ancient02_r_name = "TOTrapAncient02R";
@@ -558,7 +565,7 @@ f32 TOTrapAncient02R::receive_physical_attack(TObjChara *, f32) {
 }
 
 void TOTrapAncient02R::find_target_player() {
-    clear_player_status_flag(0, 1);
+    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     calc_attach_pos();
     if (switch_id == -1 || is_current_floor_switch_set((u16)switch_id) == 1) {
         player = find_nearest_visible_player(this, NULL, range);
@@ -583,7 +590,7 @@ void TOTrapAncient02R::find_target_player() {
 void TOTrapAncient02R::update_springing() {
     f32 d;
     s32 ang;
-    set_indexed_flags(0, 1);
+    set_indexed_flags(0, COLLISION_BODY_ENABLED);
     submit_cursor_candidate(this, -1);
     switch (phase) {
     case 0:
@@ -693,7 +700,7 @@ void TOTrapAncient02R::update_springing() {
 #pragma fp_contract reset
 
 void TOTrapAncient02R::update_holding() {
-    set_indexed_flags(0, 1);
+    set_indexed_flags(0, COLLISION_BODY_ENABLED);
     submit_cursor_candidate(this, -1);
     switch (phase) {
     case 0:

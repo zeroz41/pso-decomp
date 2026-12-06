@@ -160,7 +160,13 @@ EnemyMoveParams dark_gunner_movement_params[2] = {
 };
 
 CollisionBody dark_gunner_collision_bodies[1] = {
-    { { 0.0f, 3.5f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 3.5f, 0.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 __declspec(section ".data") NJS_ARGB dark_gunner_constant_material = { 0.0f, 0.0f, 0.0f, 0.0f };
@@ -275,7 +281,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     initialize_enemy_photon_effect(this);
     variant = 0;
     set_param(RT_INDEX_DARK_GUNNER);
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     state36C = set_data->state;
     resetTimer = 15;
     timer = resetTimer;
@@ -300,15 +306,15 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     referenceHp = hp;
     update_prev_position();
     behavior_flags = 0x550000;
-    set_actor_flags(0x04040000);
+    set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     rotation.z = ANGLE_DEGREES(180);
     render_y_offset = 0.0f;
     hover_speed = 0.0f;
     hover_height = 0.0f;
     trail_emitter = NULL;
     glow_emitter = NULL;
-    bodies->flags |= 4;
-    bodies->flags &= ~2;
+    bodies->flags |= COLLISION_BODY_HIGH;
+    bodies->flags &= ~COLLISION_BODY_LOW;
     pad_39e = 0;
     for (i = 0; i < ARRAY_COUNT(children); i++) {
         children[i] = NULL;
@@ -397,7 +403,7 @@ void TObjEneDarkGunner::run_task() {
         run_death_reaction();
     } else if (was_hit()) {
         run_hit_reaction();
-    } else if (test_actor_flags(0x100)) {
+    } else if (test_actor_flags(ACTOR_FLAG_ATTACK_MISSED)) {
         run_miss_reaction();
     }
     update_attack_stat_status();
@@ -484,7 +490,7 @@ void TObjEneDarkGunner::update_wait() {
     switch (state) {
     case 0:
         if (behavior_flags & 0x10000) {
-            actorFlags |= 0x04040000;
+            actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE;
             rotation.z = ANGLE_DEGREES(180);
             state = 1;
         } else {
@@ -515,7 +521,7 @@ void TObjEneDarkGunner::start_move() {
 extern "C" {
 
 void TObjEneDarkGunner::update_move() {
-    clear_actor_flags(0x40000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     switch ((s32)state) {
     case 0:
         behavior_flags &= ~0x00200000;
@@ -537,7 +543,7 @@ void TObjEneDarkGunner::update_move() {
         if (rotation.z < 0) {
             rotation.z = 0;
         }
-        if (actorFlags & 0x800000) {
+        if (actorFlags & ACTOR_FLAG_ON_GROUND) {
             rotation.z = 0;
             requested_action = 2;
             state = 2;
@@ -557,8 +563,8 @@ void TObjEneDarkGunner::update_move() {
         break;
     case 3:
         rotation.z = 0;
-        bodies->flags &= ~4;
-        bodies->flags |= 2;
+        bodies->flags &= ~COLLISION_BODY_HIGH;
+        bodies->flags |= COLLISION_BODY_LOW;
         advance_animation();
         if (behavior_flags & 0x20000) {
             behavior_flags &= ~0x20000;
@@ -605,7 +611,7 @@ void TObjEneDarkGunner::update_move() {
         play_persistent_sound(0x4003AD28, this, &position, 0, 0);
         if (turn_delay > 0) {
             turn_delay--;
-            if (bodies->flags & 0x300000) {
+            if (bodies->flags & (COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 move_heading += ANGLE_DEGREES(90);
                 turn_delay = 5;
             }
@@ -726,7 +732,7 @@ void TObjEneDarkGunner::update_attack() {
         }
         break;
     }
-    clear_actor_flags(0x40000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     advance_animation();
     apply_actor_gravity(this, NULL, 0.0f);
     update_collisions();
@@ -792,7 +798,7 @@ void TObjEneDarkGunner::update_damage() {
         apply_actor_gravity(this, NULL, 0.0f);
         update_collisions();
         if (action_flags != 8U) {
-            clear_actor_flags(0x40300);
+            clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_HIT | ACTOR_FLAG_UNTARGETABLE);
             behavior_flags = behavior_flags & 0xFF7FFFFE;
             referenceHp = hp;
             start_move();
@@ -839,7 +845,7 @@ void TObjEneDarkGunner::render() {
     BOOL cancel;
     s32 i;
 
-    if (!test_actor_flags(0x02000000)) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         view = classify_actor_view_detail(150.0f, 400.0f, 15.0f);
         if (view != 0) {
             select_actor_lighting(this);
@@ -908,7 +914,7 @@ void TObjEneDarkGunner::render() {
                     }
                 }
             }
-            if (!test_actor_flags(ACTOR_FLAG_DEAD) && drawn != 0 && test_actor_flags(0x800000)) {
+            if (!test_actor_flags(ACTOR_FLAG_DEAD) && drawn != 0 && test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
                 Vec offset = dark_gunner_shadow_scale;
                 draw_ground_shadow(&offset, 0);
             }
@@ -967,14 +973,14 @@ void TObjEneDarkGunner::update_state_machine() {
     switch ((s32)state) {
     case 0:
         behavior_flags = behavior_flags | 1;
-        clear_actor_flags(0x100);
+        clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
         timer = resetTimer;
         requested_action = 0;
         actorFlags = actorFlags & 0xFF9FFFFF;
         state = 1;
     case 1:
         advance_animation();
-        if (!(actorFlags & 0x800000)) {
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         update_collisions();
@@ -1062,7 +1068,7 @@ void TObjEneDarkGunner::update_hide_sequence() {
         state = 1;
     case 1:
         advance_animation();
-        if (!(this->actorFlags & 0x800000)) {
+        if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, (s32 *)(0), 0.0f);
         }
         update_collisions();
@@ -1091,7 +1097,7 @@ void TObjEneDarkGunner::update_return_home() {
         state = 1;
     case 1: {
         advance_animation();
-        if (!(actorFlags & 0x800000)) {
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, (s32 *)(0), 0.0f);
         }
         calc_velocity_toward_destination(this, position, home_position, get_float_parameter(0));

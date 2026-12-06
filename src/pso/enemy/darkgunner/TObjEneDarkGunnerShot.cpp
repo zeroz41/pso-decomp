@@ -19,9 +19,11 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/AttackKind.h"
 
+// clang-format off
 CollisionBody dark_gunner_shot_collision_body[] = {
-    { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *start, Vec *target)
     : TObjCollidable(tl_04) {
@@ -84,12 +86,12 @@ s32 TObjEneDarkGunnerShot::check_player_hits(u16 id) {
     if (owner == NULL) {
         return 0;
     }
-    owner->bodies->flags &= ~1;
+    owner->bodies->flags &= ~COLLISION_BODY_ENABLED;
     clear_battle_param_slots();
     check_object_collisions();
     check_enemy_body_collisions(this);
-    owner->bodies->flags |= 1;
-    if (bodies->flags & 0x180000) {
+    owner->bodies->flags |= COLLISION_BODY_ENABLED;
+    if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {

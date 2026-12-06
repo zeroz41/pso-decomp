@@ -59,7 +59,13 @@ static EnemyMoveParams core_movement = {
     { 0x1E0000, 0, 1, 0 },
 };
 static CollisionBody core_body_parts[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 0.001f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      0.001f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 void TObjEnemyCustom::set_state(s32 action) {
@@ -128,9 +134,9 @@ void TBoss3VoloptCore::init_params() {
     load_entry_params_volopt(24);
     behavior_flags |= 0x10000;
     orbit_angle = 0;
-    bodies->flags |= 0xC00;
+    bodies->flags |= COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT;
     run_idle_action();
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     hit_cooldown = 0;
     set_actor_flags(0x8000);
     if (TBoss3Volopt::is_v2_mode()) {
@@ -179,10 +185,10 @@ void TBoss3VoloptCore::run_task() {
             run_hit_reaction();
         }
     }
-    if (test_actor_flags(0x4000)) {
+    if (test_actor_flags(ACTOR_FLAG_ACTION_HOLD)) {
         if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
             status_effects[STATUS_SLOT_ACTION_HOLD].clear();
-            clear_actor_flags(0x4000);
+            clear_actor_flags(ACTOR_FLAG_ACTION_HOLD);
         }
     } else {
         if (mode != next_action) {
@@ -233,7 +239,7 @@ void TBoss3VoloptCore::dispatch_reaction_state() {
 void TBoss3VoloptCore::run_demo_task() {}
 
 void TBoss3VoloptCore::render() {
-    if (!(actorFlags & 0x02000000) && update_object_view_visibility(400.0f, 40.0f) != 0) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN) && update_object_view_visibility(400.0f, 40.0f) != 0) {
         set_texture_list(texlist);
         push_matrix();
         model_render_flags &= ~0x400;
@@ -397,7 +403,7 @@ s32 TBoss3VoloptCore::check_target_collision() {
     found = 0;
     clear_battle_param_slots();
     this->check_object_collisions();
-    if (bodies->flags & 0x80000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
             object = TObjPlayer::get_battle_param(i);
             if (object == NULL) {
@@ -436,7 +442,7 @@ void TBoss3VoloptCore::update_state_spin() {
     case 1:
         advance_animation();
         if (--timer <= 0) {
-            actorFlags &= ~0x40000;
+            actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
             behavior_flags &= ~1;
             run_idle_action();
         }
@@ -625,7 +631,7 @@ void TBoss3VoloptCore::link_photon(u16 id, s32) {
     if (core != NULL && core->hit_cooldown <= 0) {
         TObjChara *source = (TObjChara *)find_entity_by_id(id);
         if (source != NULL) {
-            core->bodies->flags |= 0x04000000;
+            core->bodies->flags |= COLLISION_BODY_HIT;
             core->receive_physical_attack(source, 1.0f);
         }
     }

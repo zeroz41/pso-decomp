@@ -70,7 +70,14 @@ BmlResourceDescriptor container_ancient01_resource_descriptor_2 = {
 };
 
 CollisionBody container_ancient01_collision_body_parts = {
-    { 0.0f, 8.0f, 0.0f }, 10.0f, 10.0f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 8.0f, 0.0f },
+    10.0f,
+    10.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
+        COLLISION_BODY_INTERACT,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 TObjMotionAction container_ancient01_anim_table[3] = {
@@ -307,7 +314,7 @@ f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
 void TContainerAncient01::open_container() {
     if ((s32)opened == 0) {
         opened = 1;
-        clear_player_status_flag(0, 1);
+        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         spawn_effect(&this->position, container_ancient01_effect_id_table[0]);
         spawn_effect(&this->position, container_ancient01_effect_id_table[1]);
         if (!TContainerAncient01::is_global_state_in_table()) {
@@ -592,7 +599,7 @@ f32 TContainerAncient01R::receive_physical_attack(TObjChara *, f32) {
 void TContainerAncient01R::open_container() {
     if (opened == 0) {
         opened = 1;
-        clear_player_status_flag(0, 1);
+        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         trigger_spawn(&this->position, container_ancient01_open_effect_table[0]);
         trigger_spawn(&this->position, container_ancient01_open_effect_table[1]);
         if (!TContainerAncient01::is_global_state_in_table()) {

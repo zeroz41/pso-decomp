@@ -63,9 +63,11 @@ __declspec(section ".data") const char *bm_obj_labodoor_nrm_motion_names[2] = { 
 BmlResourceDescriptor labo_door_resource_descriptor_2 = { "bm_obj_labodoor_nrm.bml", bm_obj_labodoor_nrm_model_names,
                                                           bm_obj_labodoor_nrm_motion_names, 1, 1 };
 }
+// clang-format off
 CollisionBody labo_door_collision_body_parts[] = {
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 // The BML archives and texture lists the door classes load and free (TODoorFourLightSeabed,
 // TODoorFourLightSeabedU, TODoorLabo, TODoorLaboNormal), in address order.
 BmlResource *door_labo_bml_resource;
@@ -190,19 +192,19 @@ void TODoorFourLightBase::draw_node_tree(u8 *node_data) {
             end_effect_render();
         }
         push_matrix();
-        if (!(eval_flags & 1)) {
+        if (!(eval_flags & NJD_EVAL_UNIT_POS)) {
             post_translate_matrix(cur->pos);
         }
-        if (!(eval_flags & 2)) {
-            rotate_matrix_by_node_angles(cur->ang, eval_flags & 0x20);
+        if (!(eval_flags & NJD_EVAL_UNIT_ANG)) {
+            rotate_matrix_by_node_angles(cur->ang, eval_flags & NJD_EVAL_ZXY_ANG);
         }
-        if (!(eval_flags & 4)) {
+        if (!(eval_flags & NJD_EVAL_UNIT_SCL)) {
             scale_current_matrix(cur->scl);
         }
-        if (!(eval_flags & 8)) {
+        if (!(eval_flags & NJD_EVAL_HIDE)) {
             draw_ginja_model(cur->model);
         }
-        if (!(eval_flags & 0x10)) {
+        if (!(eval_flags & NJD_EVAL_BREAK)) {
             child = cur->child;
             if (child != NULL) {
                 draw_node_tree((u8 *)child);

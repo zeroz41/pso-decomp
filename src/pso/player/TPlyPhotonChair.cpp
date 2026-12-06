@@ -63,7 +63,7 @@ void TMotionModel::reset() {
     frame = 0.0f;
     frame_count = 0.0f;
     speed = 0.0f;
-    state = 0;
+    state = STATE_LOOP;
 }
 
 TMotionModel::TMotionModel() {
@@ -85,7 +85,7 @@ void TMotionModel::set_frame_count_from_motion() {
 }
 
 void TMotionModel::play_to_end() {
-    state = 2;
+    state = STATE_PLAY_TO_END;
 }
 
 void TMotionModel::set_speed(f32 speed) {

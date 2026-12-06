@@ -121,7 +121,13 @@ TBoss4Type3State boss4_type3_states[17] = {
 };
 // clang-format on
 CollisionBody boss4_type3_collision_body_desc[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 45.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f },
+      45.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 s32 boss4_type3_model_ids[3] = { 0xc, 0xd, 0xd };
 s32 boss4_type3_index_table[3] = { 0xe, 0xf, 0xf };
@@ -216,7 +222,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     NJS_OBJECT *body;
 
     m_name = TBoss4Type3_name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     archive = TBoss4DarkFalz::get_dat_resource();
@@ -348,7 +354,7 @@ void TBoss4Type3::run_task() {
         update_collisions();
         submit_cursor_candidate(this, -1);
     } else {
-        collision->flags &= ~1;
+        collision->flags &= ~COLLISION_BODY_ENABLED;
     }
     update_radar_markers();
     update_scale_sound();

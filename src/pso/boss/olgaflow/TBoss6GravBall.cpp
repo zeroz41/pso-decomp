@@ -270,7 +270,7 @@ void TBoss6GravBall::pull_players() {
         project_actor_to_ground(this, &v, NULL);
         TBoss6PlotFalz::move_player_to(pl, &v);
         if (flag != 0) {
-            pl->actorFlags |= 0x20000;
+            pl->actorFlags |= ACTOR_FLAG_ACTIONS_DISABLED;
             create_emitter(id);
         }
     }
@@ -316,7 +316,7 @@ void TBoss6GravBall::push_players() {
         project_actor_to_ground(this, &v, NULL);
         TBoss6PlotFalz::move_player_to(pl, &v);
         if (flag != 0) {
-            pl->actorFlags |= 0x20000;
+            pl->actorFlags |= ACTOR_FLAG_ACTIONS_DISABLED;
             create_emitter(id);
         }
     }
@@ -328,7 +328,7 @@ void TBoss6GravBall::clear_player_grav_flags() {
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_in_olga_flow_area(p)) {
-            p->actorFlags &= 0xFFFDFFFF;
+            p->actorFlags &= ~ACTOR_FLAG_ACTIONS_DISABLED;
         }
     }
 }

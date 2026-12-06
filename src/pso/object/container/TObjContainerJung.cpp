@@ -76,7 +76,14 @@ BmlResourceDescriptor fe_obj_hako02_resource_descriptor = {
 };
 
 CollisionBody container_jung_collision_desc = {
-    { 0.0f, 6.0f, 0.0f }, 9.0f, 9.0f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 6.0f, 0.0f },
+    9.0f,
+    9.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
+        COLLISION_BODY_INTERACT,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 const char *container_jung_name = "TObjContainerJung";
@@ -194,7 +201,7 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
         if (state->flags == 1) {
             this->spawn_break_effects();
             request_box_item_drop(&position, 1);
-            this->clear_player_status_flag(0, 1);
+            this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
             this->mode = 1;
@@ -531,7 +538,7 @@ void TObjContainerJungEnemy::apply_saved_state(QuestObjectEntry *state, s32 live
     if (live != 0) {
         if (state->flags == 1) {
             this->spawn_break_effects();
-            this->clear_player_status_flag(0, 1);
+            this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
             this->mode = 1;

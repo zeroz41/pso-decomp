@@ -16,9 +16,27 @@ BmlResourceDescriptor bm_fd_obj_n_saku_4x2_resource_descriptor = { "bm_fd_obj_n_
                                                                    bm_fd_obj_n_saku_4x2_motion_names, 1, 1 };
 // The fence's 50-wide box and the two posts at its ends.
 CollisionBody fence_ancient01_collision_bodies[3] = {
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 25.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { -20.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 20.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      5.0f,
+      25.0f,
+      COLLISION_SHAPE_BOX,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { -20.0f, 0.0f, 0.0f },
+      3.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 20.0f, 0.0f, 0.0f },
+      3.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 const char *TOFenceAncient01::class_name = "TOFenceAncient01";
 BmlResource *TOFenceAncient01::model_resource;
@@ -29,13 +47,13 @@ void TOFenceAncient01::update_demo() {}
 void TOFenceAncient01::close() {
     object_state = 0;
     is_open = 0;
-    clear_player_status_flag(0, 8);
+    clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 void TOFenceAncient01::open() {
     object_state = 1;
     is_open = 1;
-    set_indexed_flags(0, 8);
+    set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 TObjBase *TOFenceAncient01::create(ObjectSetData *set_data) {

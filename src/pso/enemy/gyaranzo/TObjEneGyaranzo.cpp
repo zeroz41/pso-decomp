@@ -112,7 +112,13 @@ EnemyMoveParams gyaranzo_move_params = {
 };
 
 CollisionBody gyaranzo_collision_bodies[1] = {
-    { { 0.0f, 18.0f, 0.0f }, 18.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 18.0f, 0.0f },
+      18.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 // Node indices of the me4 model: the first 13 are the parts that break off.
@@ -182,10 +188,10 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
     mine_chase_count = 0;
     fragment_cooldown = 0;
     set_param(RT_INDEX_GARANZ);
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     update_prev_position();
     initialize_enemy_photon_effect(this);
-    actorFlags |= 0x40000;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     model = gyaranzo_bml_resource->models[3].model;
     texlist = gyaranzo_bml_resource->models[3].texlist;
     if (set_data->wave != 0) {
@@ -379,7 +385,7 @@ void TObjEneGyaranzo::render() {
     s32 detail;
     RenderFadeState *fade;
     s32 draw_shadow;
-    if (!(actorFlags & 0x02000000)) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN)) {
         s32 camera = 0;
         if (is_split_screen()) {
             camera = TCameraCtrl::get_camera_mode();
@@ -880,7 +886,7 @@ void TObjEneGyaranzo::select_targets() {
             continue;
         if (p == this)
             continue;
-        if (p->actorFlags & 0x2000800)
+        if (p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))
             continue;
         VecCopy(&d, &p->body_center);
         subtract_vector(&d, &body_center);
@@ -940,7 +946,7 @@ void TObjEneGyaranzo::update_fade_in() {
     switch ((s32)state) {
     case 0:
         behavior_flags |= 4;
-        actorFlags |= 0x04000000;
+        actorFlags |= ACTOR_FLAG_INVULNERABLE;
         requested_action = 0;
         play_appear_effects(&body_center);
         appear_fade.start_fade_in();

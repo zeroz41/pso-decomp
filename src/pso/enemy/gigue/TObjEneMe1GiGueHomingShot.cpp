@@ -130,7 +130,7 @@ void TObjEneMe1GiGueHomingShot::run_task() {
             queue_destruction();
             return;
         }
-        if (tgt != NULL && !(tgt->actorFlags & 0x04000A00) &&
+        if (tgt != NULL && !(tgt->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) &&
             xyz_distance_squared(&pos, &tgt->body_center) <= gigue_shot_speed * gigue_shot_speed) {
             DirectAttackPayload hit = { ATTACK_KIND_FIRE, (f32)gigue_shot_power };
             tgt->receive_direct_attack(src, hit, 0, -1, -1);

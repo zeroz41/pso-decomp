@@ -113,7 +113,13 @@ Vec re4_sorcerer_zero_vector; // zeroed by the resource loader, never read
 EnemyMoveParams re4_sorcerer_init_params = { 225.0f, 0.0f, 0x600 };
 
 CollisionBody re4_sorcerer_collision_body_part_table[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 const char *bm_ene_re4_sorcerer_model_names[3] = { "re4_b_sorcer_body.nj", "re4_b_bit.nj", NULL };

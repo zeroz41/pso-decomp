@@ -63,13 +63,13 @@ void clear_bodies_collision_flag(CollisionBody *arr, s32 n) {
 
 void set_collision_body_team1(TObjCollidable *actor, CollisionBody *bodies, s32 index) {
     if (bodies != NULL) {
-        bodies[index].flags |= 0x40000000;
+        bodies[index].flags |= COLLISION_BODY_TEAM1;
     }
 }
 
 void set_collision_body_team0(TObjCollidable *actor, CollisionBody *bodies, s32 index) {
     if (bodies != NULL) {
-        bodies[index].flags |= 0x80000000;
+        bodies[index].flags |= COLLISION_BODY_TEAM0;
     }
 }
 

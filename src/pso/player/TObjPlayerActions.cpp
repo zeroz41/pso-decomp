@@ -563,7 +563,7 @@ void TObjPlayer::init_effects() {
     clear_flag_20000();
     clear_state_flags(5);
     activate_body_collision();
-    set_indexed_flags(0, 1);
+    set_indexed_flags(0, COLLISION_BODY_ENABLED);
     render_material_state.reset_opacity();
 }
 
@@ -631,8 +631,8 @@ void TObjPlayer::update_off_floor_state() {
             alpha = 0.0f;
             phase_ptr = &this->phase;
             *phase_ptr = 1;
-            this->set_actor_flags(0x02000000);
-            this->clear_player_status_flag(0, 1);
+            this->set_actor_flags(ACTOR_FLAG_HIDDEN);
+            this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         }
         this->render_material_state.fade_color.a = alpha;
     case 1:
@@ -711,7 +711,7 @@ void TObjPlayer::start_action_21() {
     this->action_state = PLAYER_ACTION_SET_POSITION;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     cleanup_idle_entry();
-    clear_player_status_flag(0, 1);
+    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     this->render_material_state.fade_color.a = 0.0f;
     refresh_equipment_slot();
     this->update_actor_ground_y();
@@ -799,7 +799,7 @@ void send_6x55_intra_map_warp(u16 id, const Vec *destination, s32 yaw) {
 }
 
 void TObjPlayer::init_flags_vec4() {
-    set_indexed_flags(0, 1);
+    set_indexed_flags(0, COLLISION_BODY_ENABLED);
     render_material_state.reset_fade_color();
 }
 
@@ -868,7 +868,7 @@ void TObjPlayer::set_dead_state() {
     this->action_state = PLAYER_ACTION_WARP;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     clear_velocity();
-    clear_player_status_flag(0, 1);
+    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     this->phase = 0;
     this->play_sound_if_on_floor(0x40003205);
     this->set_action_state(PLAYER_ACTION_WARP, this->get_idle_animation());
@@ -1184,8 +1184,8 @@ void TObjPlayer::service_hold_phase2_nop() {}
 
 void TObjPlayer::set_motion() {
     if (is_status_flag_200()) {
-        if (test_actor_flags(0x400)) {
-            run_action_state_phase(PLAYER_ACTION_KNOCKED_DOWN, 5);
+        if (test_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE)) {
+            run_action_state_phase(PLAYER_ACTION_KNOCKED_DOWN, PLAYER_ACTION_PHASE_REQUEST);
             return;
         }
         run_action_state_phase(PLAYER_ACTION_HURT, PLAYER_ACTION_PHASE_REQUEST);
@@ -1859,7 +1859,7 @@ void TObjPlayer::run_fall_reaction_phase(s16 phase) {
 
 void TObjPlayer::set_flag_100000() {
     clear_velocity();
-    set_actor_flags(0x100000);
+    set_actor_flags(ACTOR_FLAG_TARGET_NEAR);
 }
 
 void TObjPlayer::update_move_state() {
@@ -2145,8 +2145,8 @@ void TObjPlayer::run_switch_interaction_phase(s16 phase) {
 }
 
 s32 TObjPlayer::can_guard() {
-    if (((TObjCollidable *)((u8 *)this))->test_actor_flags(0x100) &&
-        !((TObjCollidable *)((u8 *)this))->test_actor_flags(0x04000000)) {
+    if (((TObjCollidable *)((u8 *)this))->test_actor_flags(ACTOR_FLAG_ATTACK_MISSED) &&
+        !((TObjCollidable *)((u8 *)this))->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
         return 1;
     }
     return 0;
@@ -2154,7 +2154,7 @@ s32 TObjPlayer::can_guard() {
 
 void TObjPlayer::stop_and_set_lock_on_flag() {
     clear_velocity();
-    set_actor_flags(0x100000);
+    set_actor_flags(ACTOR_FLAG_TARGET_NEAR);
 }
 
 void TObjPlayer::apply_damped_velocity_if_free() {
@@ -2235,8 +2235,8 @@ void TObjPlayer::select_hit_action() {
         return;
     }
     if (is_status_flag_200()) {
-        if (test_actor_flags(0x400)) {
-            run_action_state_phase(PLAYER_ACTION_KNOCKED_DOWN, 5);
+        if (test_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE)) {
+            run_action_state_phase(PLAYER_ACTION_KNOCKED_DOWN, PLAYER_ACTION_PHASE_REQUEST);
             return;
         }
         run_action_state_phase(PLAYER_ACTION_HURT, PLAYER_ACTION_PHASE_REQUEST);
@@ -3452,10 +3452,10 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
             continue;
         }
         if (pk_state.is_enabled() && obj_isState2_324() &&
-            !((TObjEneBeastBase *)target)->test_elt_flag(collider, 0x2000)) {
+            !((TObjEneBeastBase *)target)->test_elt_flag(collider, COLLISION_BODY_PLAYER)) {
             continue;
         }
-        if ((bodies->flags ^ target->bodies[collider].flags) & 6) {
+        if ((bodies->flags ^ target->bodies[collider].flags) & (COLLISION_BODY_LOW | COLLISION_BODY_HIGH)) {
             continue;
         }
         f32 accuracy;
@@ -3986,7 +3986,7 @@ void TObjPlayer::select_run_request() {
             return;
         } else {
             heading = calc_scaled_value(stick_angle);
-            if (this->test_actor_flags(0x100000) || (magnitude < 0.5f)) {
+            if (this->test_actor_flags(ACTOR_FLAG_TARGET_NEAR) || (magnitude < 0.5f)) {
                 move_speed.set_run_counter(0);
                 if (move_speed.flags.test_flags_any(4)) {
                     this->target_heading = heading;
@@ -4210,7 +4210,7 @@ void TObjPlayer::send_6x40_walk_to_position() {
     if (update_combat_stats() != 0) {
         calc_movement_target(target_heading, &move_target.x, &move_target.z);
         move_speed.flags.reset();
-        if (test_actor_flags(0x100000)) {
+        if (test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
             move_speed.flags.set(8);
         }
         if ((this == NULL) || !obj_isState2_324()) {
@@ -4227,8 +4227,9 @@ void TObjPlayer::send_6x40_walk_to_position() {
 void TObjPlayer::handle_ring_hit() {
     if (move_speed.flags.test_flags_any(4)) {
         move_speed.flags.clear(4);
-        this->clear_player_status_flag(0, 0x01C00000);
-        run_action_state_phase(PLAYER_ACTION_IDLE, 0);
+        this->clear_player_status_flag(0, COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY |
+                                              COLLISION_BODY_BLOCKED_BY_OBJECT);
+        run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
     }
 }
 
@@ -4259,7 +4260,7 @@ void TObjPlayer::select_walk_request() {
             if (magnitude > 0.5f) {
                 move_speed.increment_run_counter();
             }
-            if (this->test_actor_flags(0x100000)) {
+            if (this->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
                 if (move_speed.flags.test_flags_any(4)) {
                     this->target_heading = heading;
                     run_action_state_phase(PLAYER_ACTION_WALK, PLAYER_ACTION_PHASE_REQUEST);
@@ -4312,14 +4313,14 @@ void TObjPlayer::run_walk_state_phase(s16 phase) {
 }
 
 s16 TObjPlayer::get_idle_animation() {
-    if (this->actorFlags & 0x100000) {
+    if (this->actorFlags & ACTOR_FLAG_TARGET_NEAR) {
         return action_provider->get_lock_on_idle_action();
     }
     return action_provider->get_idle_action();
 }
 
 void TObjPlayer::cleanup_idle_entry() {
-    clear_actor_flags(0xF00);
+    clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE | ACTOR_FLAG_DEAD);
     clear_state_flags(0x80);
     move_speed.set_run_counter(0);
     this->resume_motion();
@@ -4375,9 +4376,9 @@ void handle_6x3F_set_position(game_subcommand *subcommand) {
             }
             p->rotation.y = m.angle;
             if (m.is_near_enemy != 1) {
-                p->clear_actor_flags((u32)0x100000);
+                p->clear_actor_flags((u32)ACTOR_FLAG_TARGET_NEAR);
             } else {
-                p->set_actor_flags(0x100000);
+                p->set_actor_flags(ACTOR_FLAG_TARGET_NEAR);
             }
             p->run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
         }
@@ -4414,10 +4415,10 @@ void handle_6x3E_stop_at_position(game_subcommand *subcommand) {
     }
     switch (m.is_near_enemy) {
     case 0:
-        p->clear_actor_flags((u32)0x100000);
+        p->clear_actor_flags((u32)ACTOR_FLAG_TARGET_NEAR);
         break;
     case 1:
-        p->set_actor_flags(0x100000);
+        p->set_actor_flags(ACTOR_FLAG_TARGET_NEAR);
         break;
     }
     p->run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
@@ -4433,7 +4434,7 @@ void TObjPlayer::send_6x3F_set_position(const Vec *pos, s32 angle) {
     G_SetPosition_6x3F m;
     s32 near_enemy;
     if ((this == NULL) || !obj_isState2_324()) {
-        near_enemy = test_actor_flags(0x100000) ? 1 : 0;
+        near_enemy = test_actor_flags(ACTOR_FLAG_TARGET_NEAR) ? 1 : 0;
         m.init();
         m.header.client_id = get_entity_id();
         m.is_near_enemy = near_enemy;
@@ -4449,7 +4450,7 @@ void TObjPlayer::send_6x3E_stop_at_position() {
     G_StopAtPosition_6x3E m;
     s32 near_enemy;
     if ((this == NULL) || !obj_isState2_324()) {
-        near_enemy = test_actor_flags(0x100000) ? 1 : 0;
+        near_enemy = test_actor_flags(ACTOR_FLAG_TARGET_NEAR) ? 1 : 0;
         m.init();
         m.header.client_id = get_entity_id();
         m.is_near_enemy = near_enemy;

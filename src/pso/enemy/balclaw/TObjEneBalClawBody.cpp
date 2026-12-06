@@ -65,7 +65,13 @@ EnemyMoveParams balclaw_body_movement[2] = {
 };
 
 // The body's one collision sphere (init_collision_body_parts in the ctor).
-CollisionBody balclaw_body_collision = { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody balclaw_body_collision = { { 0.0f, 18.0f, 0.0f },
+                                         5.0f,
+                                         0.0f,
+                                         COLLISION_SHAPE_SPHERE,
+                                         COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                         { 0.0f, 0.0f, 0.0f },
+                                         0.0f };
 
 player_stats *balclaw_body_base_params[2];
 AttackParams *balclaw_body_attack_params[2];
@@ -493,7 +499,8 @@ void TObjEneBalClawBody::update_attack() {
         if (this->attacker_id < FIRST_ENEMY_ID) {
             this->targetId = this->attacker_id;
             this->target = static_cast<TObjChara *>(find_active_entity_by_id(this->targetId));
-            if (this->target != NULL && (((TObjChara *)this->target)->actorFlags & 0x04000800)) {
+            if (this->target != NULL &&
+                (((TObjChara *)this->target)->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE))) {
                 this->targetId = NO_ENTITY_ID;
                 this->target = NULL;
             }
@@ -709,7 +716,7 @@ void TObjEneBalClawBody::update_appear() {
     switch (this->state) {
     case 0:
         this->behavior_flags |= 4;
-        this->actorFlags |= 0x04000000;
+        this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
         this->requested_action = (this->behavior_flags & 0x01000000) ? 0 : 5;
         play_area_se_with_particle(&this->position);
         this->fade.start_fade_in();
@@ -727,7 +734,7 @@ void TObjEneBalClawBody::update_appear() {
         return;
     case -1:
         this->behavior_flags &= ~5;
-        this->actorFlags &= 0xFBFFFFFF;
+        this->actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         break;
     }
 }
@@ -828,7 +835,7 @@ void TObjEneBalClawBody::render() {
     s32 detail;
     s32 visible;
 
-    if (!(actorFlags & 0x02000000)) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN)) {
         saved_model_render_flags = model_render_flags;
         detail = classify_actor_view_detail(150.0f, 400.0f, 30.0f);
         if (detail != 0) {

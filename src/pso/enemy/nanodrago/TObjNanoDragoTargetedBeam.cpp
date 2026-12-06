@@ -118,7 +118,7 @@ void TObjNanoDragoTargetedBeam::run_task() {
         if (target == NULL) {
             return;
         }
-        if (target->actorFlags & 0x4000A00) {
+        if (target->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
             return;
         }
         if (xyz_distance_squared(&beam_pos, &target->body_center) <= nano_drago_beam_speed * nano_drago_beam_speed) {

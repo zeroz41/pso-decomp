@@ -94,7 +94,13 @@ void TObjNpcBase::draw_debug_info() {
 
 player_stats npc_default_battle_stats = { { 0 }, 0, 20.0f, 0.0f, 0, 0, 0 };
 EnemyMoveParams npc_movement_parameters = { 100.0f, 0.5f, 0x400 };
-CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f }, 5.0f, 0.0f, 0, 0x30203 };
+CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f },
+                                               5.0f,
+                                               0.0f,
+                                               COLLISION_SHAPE_SPHERE,
+                                               COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                   COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_OBJECT |
+                                                   COLLISION_BODY_INTERACT };
 
 void TObjNpcBase::setup_common() {
     set_motion_params(&npc_default_battle_stats);
@@ -329,9 +335,10 @@ void TObjNpcBase::update_wandering() {
         {
             f32 dist = horizontal_distance_squared(&move_destination, &body_center);
             r = movementParameters->move_speed + bodies->radius;
-            if (dist < r * r || (bodies->flags & 0x380000)) {
-                phase = 3;
-                request_action(0);
+            if (dist < r * r || (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY |
+                                                  COLLISION_BODY_TOUCHES_OBJECT))) {
+                phase = WANDERING_PAUSE;
+                request_action(MOTION_STAND);
             }
         }
         break;
@@ -442,7 +449,7 @@ void TObjNpcBase::run_task() {
     TQuestManager *root;
     if (disp_on_flag <= 0 && disp_off_flag <= 0) {
         visible = 1;
-        set_indexed_flags(0, 1);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
     } else {
         if (uses_area_flags == 0) {
             root = quest_mission_manager;
@@ -453,16 +460,16 @@ void TObjNpcBase::run_task() {
         if (on_flag > 0) {
             if (TQuestThread::get_register(root, on_flag) != 0) {
                 visible = 1;
-                set_indexed_flags(0, 1);
+                set_indexed_flags(0, COLLISION_BODY_ENABLED);
             } else {
                 visible = 0;
-                clear_player_status_flag(0, 1U);
+                clear_player_status_flag(0, (u32)COLLISION_BODY_ENABLED);
             }
         }
         off_flag = disp_off_flag;
         if ((off_flag > 0) && (TQuestThread::get_register(root, off_flag) != 0)) {
             visible = 0;
-            clear_player_status_flag(0, 1U);
+            clear_player_status_flag(0, (u32)COLLISION_BODY_ENABLED);
         }
     }
     switch (mode) {
@@ -517,8 +524,8 @@ TObjNpcBase::TObjNpcBase(TObject *parent) : TObjEnemy(parent) {
         draws_chunk_model = 0;
         break;
     }
-    mode = 0;
-    actorFlags = 0x44000000;
+    mode = MODE_IDLE;
+    actorFlags = ACTOR_FLAG_INVULNERABLE | ACTOR_FLAG_OBJECT;
     uses_area_flags = 0;
     if (1000.0f <= parameters[1]) {
         uses_area_flags = 1;

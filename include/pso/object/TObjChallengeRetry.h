@@ -12,6 +12,15 @@ struct G_ShowChallengeTimeRecordsWindow_6x8A;
 
 class TObjChallengeRetry : public TObject {
 public:
+    // state (update_state_0 acts only in Pioneer 2).
+    enum state_id {
+        STATE_WAIT_IN_PIONEER2 = 0,
+        STATE_CONFIRM = 1,
+        STATE_RETRY_MENU = 2,
+        STATE_LOSS_SEQUENCE = 3,
+        STATE_DESTROY_COUNTDOWN = 4,
+    };
+
     s32 state;
     s32 is_designated;  // is_designated_client(), refreshed every frame
     s32 selection_sent; // set once the retry choice went out

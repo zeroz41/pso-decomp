@@ -1457,7 +1457,7 @@ void TNpcPlayer::deliver_partner_action() {
         if (len <= 1.0f) {
             return;
         }
-        if (self_view->player->actorFlags & 0x100000) {
+        if (self_view->player->actorFlags & ACTOR_FLAG_TARGET_NEAR) {
             send_walk_request();
         } else if (len <= ai_params.max_distance_from_player) {
             if (!(ai_flags & NPC_AI_RUNNING)) {
@@ -1502,7 +1502,7 @@ void TNpcPlayer::send_walk_request() {
         m.pos.x = move_target.x;
         m.pos.z = move_target.z;
         m.flags = 0;
-        if (self_view->player->actorFlags & 0x100000) {
+        if (self_view->player->actorFlags & ACTOR_FLAG_TARGET_NEAR) {
             m.flags |= 8;
         }
         m.send();
@@ -2070,8 +2070,9 @@ NpcPlayerView::NpcPlayerView(s32 id) {
     probe_body.offset.z = 5.0f;
     probe_body.radius = 19.0f;
     probe_body.half_width = 5.0f;
-    probe_body.shape = 0;
-    probe_body.flags = 0x1103;
+    probe_body.shape = COLLISION_SHAPE_SPHERE;
+    probe_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+                       COLLISION_BODY_NO_RESPONSE_ATTACK;
     probe = new TObjCollidable(tl_05);
     if (probe != 0) {
         init_collision_body_parts(probe, &probe_body, 1);
@@ -2135,7 +2136,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
             if (actor->bodies == 0) {
                 break;
             }
-            if (!(actor->bodies[c].flags & 0x8000)) {
+            if (!(actor->bodies[c].flags & COLLISION_BODY_ENEMY)) {
                 continue;
             }
             d = horizontal_distance_squared(&origin, &actor->bodies[c].center);
@@ -2243,7 +2244,7 @@ s32 NpcPlayerView::probe_obstacles() {
     for (i = TLobby::get_game_mode();
          i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count() + get_registered_object_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
-        if ((actor != NULL) && !(actor->actorFlags & 0x80000000)) {
+        if ((actor != NULL) && !(actor->actorFlags & ACTOR_FLAG_ITEM)) {
             contact = (CollisionBody *)probe->find_actor_body_contact(actor, 10000.0f);
             if (contact != NULL) {
                 if (actor->actorFlags & ACTOR_FLAG_OBJECT) {
@@ -2386,8 +2387,8 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
     Vec toSelf;
     f32 r;
     copy_collision_body(&info, &self_view->obstacle_body);
-    if (info.shape == 0 || info.shape == 0 ||
-        (info.half_width <= 12.0f && info.shape == 1 && info.half_width == info.radius)) {
+    if (info.shape == COLLISION_SHAPE_SPHERE || info.shape == COLLISION_SHAPE_SPHERE ||
+        (info.half_width <= 12.0f && info.shape == COLLISION_SHAPE_BOX && info.half_width == info.radius)) {
         TObjPlayer *t = self_view->player;
         r = 20.0f + info.radius;
         to.x = t->position.x - info.center.x;

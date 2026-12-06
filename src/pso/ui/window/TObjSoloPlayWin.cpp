@@ -75,7 +75,7 @@ void TObjSoloPlayWin::open_result_window() {
 s32 TObjSoloPlayWin::can_start_win_timer() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (has_window_task_root() == 1 && area_allows_win_timer() && player != NULL &&
-        !player->test_actor_flags(0x02000000)) {
+        !player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         return 1;
     }
     return 0;

@@ -104,11 +104,11 @@ void TObjEneRe2Flower_Bomb::run_task() {
         position.z = start_position.z;
         d = start_position.y - position.y;
         if (d > 20.0f) {
-            bodies->flags |= 4;
-            bodies->flags &= ~2;
+            bodies->flags |= COLLISION_BODY_HIGH;
+            bodies->flags &= ~COLLISION_BODY_LOW;
         } else {
-            bodies->flags &= ~4;
-            bodies->flags |= 2;
+            bodies->flags &= ~COLLISION_BODY_HIGH;
+            bodies->flags |= COLLISION_BODY_LOW;
         }
         bodies->offset.y = d;
         if (age >= 20) {
@@ -158,11 +158,11 @@ s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *c
     clear_battle_param_slots();
     if (contact->contact_flags & 1) {
         this->update_body_contact_flag(range);
-        flags |= 0x80000;
+        flags |= COLLISION_BODY_TOUCHES_PLAYER;
     }
     if (contact->contact_flags & 2) {
         this->mark_enemy_body_contacts();
-        flags |= 0x100000;
+        flags |= COLLISION_BODY_TOUCHES_ENEMY;
     }
     if (this->bodies->flags & flags) {
         for (i = 0; i < 16; i++) {

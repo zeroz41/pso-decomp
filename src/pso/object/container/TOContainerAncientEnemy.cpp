@@ -93,8 +93,15 @@ AncientContainerBml ancient_container_bmls[3] = {
     { { ep2_box_model, ep2_box_fragment1_model, ep2_box_fragment2_model, NULL }, { "fe_obj_ex_box1.bml", ancient_container_bmls[2].model_filenames, fe_obj_ex_box1_motion_names, 3, 0 } },
 };
 // clang-format on
-CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f }, 7.5f, 7.5f, 0, 0x38003,
-                                                                { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f },
+                                                                7.5f,
+                                                                7.5f,
+                                                                COLLISION_SHAPE_SPHERE,
+                                                                COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                                    COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
+                                                                    COLLISION_BODY_INTERACT,
+                                                                { 0.0f, 0.0f, 0.0f },
+                                                                0.0f };
 
 const char *container_ancient_item_common_name = "TOContainerAncientItemCommon";
 const char *container_ancient_item_rare_name = "TOContainerAncientItemRare";

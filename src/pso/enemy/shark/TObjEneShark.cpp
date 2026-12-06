@@ -206,7 +206,7 @@ void TObjEneShark::render() {
     s32 v28;
     s16 v27;
     s16 v26;
-    if (actorFlags & 0x02000000) {
+    if (actorFlags & ACTOR_FLAG_HIDDEN) {
         return;
     }
     mode = 0;
@@ -387,9 +387,27 @@ EnemyMoveParams shark_movement_params[3] = {
 };
 // Per-subtype collision body the ctor hands init_collision_body_parts.
 CollisionBody shark_collision_body_table[3] = {
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f },
+      7.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 12.5f, 0.0f },
+      7.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 
 void *TObjEneShark::create(EnemyPlacement *setData) {
@@ -551,8 +569,8 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_target_attributes(2);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     if (TObjEneDD::check_v2_mode()) {
         switch ((s32)subtype) {
         case 0:

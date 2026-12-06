@@ -79,7 +79,11 @@ const char *bm_o_mine_motion_names[1] = { NULL };
 BmlResourceDescriptor mine_resource_desc = { "bm_o_mine.bml", bm_o_mine_model_names, bm_o_mine_motion_names, 8, 0 };
 // TOMineTrap and the four TOMineIcon constructors install this one sphere.
 CollisionBody mine_collision_body_parts[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x18005 },
+    { { 0.0f, 0.0f, 0.0f },
+      3.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT },
 };
 const char *mine_name = "TOMine";
 int mine_trap_instance_id = 1;
@@ -198,7 +202,7 @@ TOMine::TOMine(TObject *parent) : TObjChara(parent) {
     float_flags = 0;
     facing = 0;
     set_actor_flags(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    actorFlags &= ~0x40000;
+    actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 
 TOMine::~TOMine() {}
@@ -303,7 +307,7 @@ void TOMine::submit_cursor_target(s32 client) {
 void TOMine::detonate() {
     s32 i;
     TObjChara *obj;
-    set_indexed_flags(0, 2);
+    set_indexed_flags(0, COLLISION_BODY_LOW);
     bodies->radius = this->trigger_radius;
     clear_battle_param_slots();
     this->check_object_collisions();
@@ -477,8 +481,8 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
     if (mode == 3) {
         this->mode = mode;
-        set_indexed_flags(0, 1);
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_UNTARGETABLE);
         this->calc_attach_pos();
         refresh_collision_body_centers();
         this->play_effect_sound();
@@ -798,7 +802,7 @@ void TOMineTrap::run_task() {
         }
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p == NULL || p == (TObjChara *)this || p->test_actor_flags(0x4000800)) {
+            if (p == NULL || p == (TObjChara *)this || p->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
                 continue;
             }
             if (p->alt_room != alt_room && p->room != room && p->room != alt_room) {

@@ -24,9 +24,11 @@ const char *bm_fs_obj_o_doorswitch01_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_o_doorswitch01_resource_descriptor = {
     "bm_fs_obj_o_doorswitch01.bml", bm_fs_obj_o_doorswitch01_model_names, bm_fs_obj_o_doorswitch01_motion_names, 2, 0,
 };
+// clang-format off
 CollisionBody key_ancient02_collision_body[] = {
-    { { 0.0f, 10.0f, 0.0f }, 3.0f, 0.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 10.0f, 0.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *key_ancient02_class_name = "TOKeyAncient02";
 BmlResource *key_ancient02_model_archive;
 NJS_OBJECT *key_ancient02_glass_model;

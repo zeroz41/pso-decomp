@@ -61,14 +61,20 @@ __declspec(section ".rodata") extern HangCeilingCaveDamageScale hang_ceiling_cav
 extern const char hangceiling_cave01_normal_class_name_string[] = "TOHangceilingCave01Normal";
 extern const char hangceiling_cave01_key_class_name_string[] = "TOHangceilingCave01Key";
 extern const char hangceiling_cave01_key_quick_class_name_string[] = "TOHangceilingCave01KeyQuick";
-CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f }, 17.0f, 17.0f, 0, 0x10003,
-                                                          { 0.0f, 0.0f, 0.0f },  0.0f };
+CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f },
+                                                          17.0f,
+                                                          17.0f,
+                                                          COLLISION_SHAPE_SPHERE,
+                                                          COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                              COLLISION_BODY_OBJECT,
+                                                          { 0.0f, 0.0f, 0.0f },
+                                                          0.0f };
 
 const char *hangceiling_cave01_normal_class_name = hangceiling_cave01_normal_class_name_string;
 const char *hangceiling_cave01_key_class_name = hangceiling_cave01_key_class_name_string;
 const char *hangceiling_cave01_key_quick_class_name = hangceiling_cave01_key_quick_class_name_string;
 
-static const s32 hang_flag_8 = 8;
+static const s32 hang_flag_8 = COLLISION_BODY_IGNORE_PLAYER;
 
 void TOHangceilingCaveBase::set_damage(f32 v) {
     damage = v;
@@ -92,7 +98,7 @@ TOHangceilingCaveBase::TOHangceilingCaveBase(TObject *parent, ObjectSetData *set
     refresh_collision_body_centers();
     register_object_by_id();
     clear_hit_players();
-    bodies->flags |= 0x1080;
+    bodies->flags |= COLLISION_BODY_IGNORE_ATTACK | COLLISION_BODY_NO_RESPONSE_ATTACK;
 }
 
 TOHangceilingCaveBase::~TOHangceilingCaveBase() {
@@ -289,7 +295,7 @@ void TOHangceilingCaveBase::hit_touching_players() {
                 attack.kind = ATTACK_KIND_PHYSICAL;
                 attack.power = calc_damage(damage);
                 player->receive_direct_attack(this, attack, NULL, -1, -1);
-                player->set_actor_flags(0x400);
+                player->set_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE);
                 add_hit_player(player);
             }
         }
@@ -416,7 +422,7 @@ void TOHangceilingCave01Normal::update_state() {
         advance_frame();
         hit_touching_players();
         if (4.0f == frame) {
-            bodies->flags &= ~8;
+            bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
             return;
         }
         if (23.0f == frame) {
@@ -467,7 +473,7 @@ void TOHangceilingCave01Key::update_state() {
         advance_frame();
         hit_touching_players();
         if (4.0f == frame) {
-            bodies->flags &= ~8;
+            bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
         } else if (23.0f == frame) {
             begin_wait();
             clear_current_floor_switch((u16)switch_id);
@@ -517,7 +523,7 @@ void TOHangceilingCave01KeyQuick::update_state() {
         advance_frame();
         hit_touching_players();
         if (4.0f < frame) {
-            bodies->flags &= ~8;
+            bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
         }
         if (23.0f == frame) {
             begin_wait();

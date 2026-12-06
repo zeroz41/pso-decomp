@@ -135,11 +135,11 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
         position.z = pos.z;
         d = pos.y - position.y;
         if (d > 20.0f) {
-            bodies->flags |= 4;
-            bodies->flags &= ~2;
+            bodies->flags |= COLLISION_BODY_HIGH;
+            bodies->flags &= ~COLLISION_BODY_LOW;
         } else {
-            bodies->flags &= ~4;
-            bodies->flags |= 2;
+            bodies->flags &= ~COLLISION_BODY_HIGH;
+            bodies->flags |= COLLISION_BODY_LOW;
         }
         bodies->offset.y = d;
         if (this->deliver_direct_no_history(&this->contact, &this->attack) != 0) {
@@ -201,11 +201,11 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
     clear_battle_param_slots();
     if (contact->contact_flags & 1) {
         update_body_contact_flag(range);
-        mask |= 0x80000;
+        mask |= COLLISION_BODY_TOUCHES_PLAYER;
     }
     if (contact->contact_flags & 2) {
         mark_enemy_body_contacts();
-        mask |= 0x100000;
+        mask |= COLLISION_BODY_TOUCHES_ENEMY;
     }
     if (this->bodies->flags & mask) {
         for (i = 0; i < 16; i++) {

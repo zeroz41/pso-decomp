@@ -1225,7 +1225,7 @@ f32 TObjPlayer::query_extended_state() {
 }
 
 int TObjPlayer::is_lock_on_flag_set() {
-    return test_actor_flags(0x100000);
+    return test_actor_flags(ACTOR_FLAG_TARGET_NEAR);
 }
 
 MtxP get_model_joint_matrix(TObjPlayer *player, int joint) {

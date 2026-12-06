@@ -88,7 +88,7 @@ s32 is_player_in_boss_area(u16 id) {
     TObjPlayer *p;
     if (id != NO_ENTITY_ID) {
         p = get_player_by_client_id(id);
-        if (p != 0 && !(p->actorFlags & 0x2000800) && p->get_area() == AREA_DARK_FALZ) {
+        if (p != 0 && !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) && p->get_area() == AREA_DARK_FALZ) {
             return 1;
         }
     }

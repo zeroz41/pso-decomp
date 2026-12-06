@@ -28,7 +28,7 @@ const char *door_vo_ship_class_name = "TODoorVoShip";
 
 // clang-format off
 static CollisionBody door_vo_ship_collision_body[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT },
 };
 // clang-format on
 
@@ -66,7 +66,7 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapOb
     }
     if (get_story_flag(STORY_FLAG_RUINS_SEAL_OPEN) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
         light_flags &= ~SEAL_LIGHTS;
-        clear_player_status_flag(0, 1);
+        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     }
 }
 
@@ -164,7 +164,7 @@ void TODoorVoShip::run_task() {
         }
         if (get_story_flag(STORY_FLAG_RUINS_SEAL_OPEN) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
             light_flags &= ~SEAL_LIGHTS;
-            clear_player_status_flag(0, 1);
+            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         }
     }
 }

@@ -175,7 +175,7 @@ void TBoss2Joint::update_position_history() {
 void TBoss2Joint::update_body_colliders() {
     if (position.y < boss2_water_level - 50.0f) {
         TObjEneDD::disable_body_collision();
-        bodies->flags &= ~6;
+        bodies->flags &= ~(COLLISION_BODY_LOW | COLLISION_BODY_HIGH);
     } else {
         TObjEneDD::enable_body_collision();
         if (position.y >= 30.0f) {
@@ -188,7 +188,7 @@ void TBoss2Joint::update_body_colliders() {
 }
 
 void TBoss2Joint::enable_body_collision() {
-    if (bodies->flags & 6) {
+    if (bodies->flags & (COLLISION_BODY_LOW | COLLISION_BODY_HIGH)) {
         TObjEneDD::enable_body_collision();
         return;
     }

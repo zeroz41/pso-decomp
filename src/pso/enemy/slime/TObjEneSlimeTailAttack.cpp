@@ -143,7 +143,13 @@ __declspec(section ".data") s32 slime_model_index_by_type[2] = {
     0x5,
 };
 CollisionBody slime_one_collision_body[1] = {
-    { { 0.0f, 15.0f, 0.0f }, 7.5f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f },
+      7.5f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 TObjMotionAction slime_motion_action_table[7] = {
     { MOTION_MODE_LOOP, 0, 10, 0.5f, 0 }, { MOTION_MODE_CHAIN, 2, 10, 0.5f, 0 }, { MOTION_MODE_LOOP, 0, 13, 0.5f, 0 },
@@ -281,7 +287,7 @@ TObjEneSlime::TObjEneSlime(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     } else if (child_limit > 4) {
         child_limit = 4;
     }
-    actorFlags |= 0x02000000;
+    actorFlags |= ACTOR_FLAG_HIDDEN;
     init_slots();
 }
 
@@ -467,7 +473,7 @@ TObjEneSlimeOne *TObjEneSlimeOne::create(TObjEneSlime *owner, EnemyPlacement *se
 TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlacement *set_data) : TObjEnemy(parent) {
     EnemyStateRecord state;
     m_name = TObjEneSlimeOne_class_name;
-    add_target_attributes(2);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     apply_set_data(set_data);
     if (exchange_object_state(&state, 1) != 0) {
         state.flags = 0;
@@ -490,7 +496,7 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
     : TObjEnemy(parent) {
     EnemyStateRecord state;
     m_name = TObjEneSlimeOne_class_name;
-    add_target_attributes(2);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     apply_set_data(set_data);
     if (exchange_object_state(&state, 1) != 0) {
         state.flags = 0;
@@ -657,12 +663,12 @@ void TObjEneSlimeOne::set_display_mode(s32 mode) {
 }
 
 void TObjEneSlimeOne::set_target_flag_bit0() {
-    collision_body_parts->flags |= 1;
+    collision_body_parts->flags |= COLLISION_BODY_ENABLED;
 }
 
 void TObjEneSlimeOne::clear_child_flag() {
     if ((s32)this->targetable == 0) {
-        collision_body_parts->flags &= ~1;
+        collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     }
 }
 

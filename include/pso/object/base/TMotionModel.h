@@ -8,15 +8,22 @@
 // (TPlyPhotonChair's two seat halves).
 class TMotionModel : public TDrawableModel {
 public:
+    // state: how play_forward/play_backward step the frame.
+    enum state_id {
+        STATE_LOOP = 0,
+        STATE_STOPPED = 1,     // stop
+        STATE_PLAY_TO_END = 2, // play_to_end: stops at the last (first) frame
+    };
+
     NJS_MOTION *motion;
     f32 frame;
     f32 frame_count;
     f32 speed;
-    s32 state; // 0 loop, 1 stopped, 2 play to the end and stop
+    s32 state; // state_id
     virtual void draw_model();
     virtual ~TMotionModel();
     // Steps the frame back (forward) by speed, looping, or stops at the
-    // first (last) frame in state 2.
+    // first (last) frame in STATE_PLAY_TO_END.
     void play_backward();
     void play_forward();
     f32 get_frame();

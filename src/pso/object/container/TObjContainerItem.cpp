@@ -106,7 +106,14 @@ static BmlResourceDescriptor bm_obj_seabed_con_rare_resource_descriptor = {
 };
 
 CollisionBody forest_box_collision_body_parts = {
-    { 0.0f, 6.0f, 0.0f }, 9.0f, 9.0f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 6.0f, 0.0f },
+    9.0f,
+    9.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
+        COLLISION_BODY_INTERACT,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 // clang-format off
@@ -487,7 +494,7 @@ void TObjContainerItem::apply_saved_state(QuestObjectEntry *state, s32 live) {
         if (state->flags == 1) {
             this->spawn_break_effects();
             request_box_item_drop(&position, 1);
-            this->clear_player_status_flag(0, 1);
+            this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
             this->mode = 1;
@@ -599,7 +606,7 @@ void TObjContainerEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
         if (state->flags == 1) {
             this->spawn_break_effects();
-            this->clear_player_status_flag(0, 1);
+            this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
             this->mode = 1;
@@ -698,7 +705,7 @@ void TObjContainerNoItem::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
         if (state->flags == 1) {
             this->spawn_break_effects();
-            this->clear_player_status_flag(0, 1);
+            this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
             this->mode = 1;

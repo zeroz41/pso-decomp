@@ -66,7 +66,11 @@ EnemyMoveParams bm3_fly_decision_row = {
 };
 
 CollisionBody bm3_fly_collider_params[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 7.0f, 0.0f, 0, 0x8003 },
+    { { 0.0f, 0.0f, 0.0f },
+      7.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
 };
 
 TObjMotionAction bm3_fly_action_table[5] = {

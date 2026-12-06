@@ -279,7 +279,7 @@ u16 TBoss6PlotFalz::pick_random_active_player() {
 }
 
 s32 TBoss6PlotFalz::is_active(TObjPlayer *player) {
-    if (is_in_olga_flow_area(player) && !(player->actorFlags & 0x02000800)) {
+    if (is_in_olga_flow_area(player) && !(player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         return 1;
     }
     return 0;
@@ -346,10 +346,10 @@ void TBoss6PlotFalz::set_state(s32 state) {
 
 void TBoss6PlotFalz::set_visible_flag() {
     if (is_local_client_floor_leader()) {
-        not_floor_leader = 0;
+        not_floor_leader = FALSE;
         return;
     }
-    not_floor_leader = 1;
+    not_floor_leader = TRUE;
 }
 
 void TBoss6PlotFalz::spawn_player_hit_effects() {
@@ -772,7 +772,7 @@ void TBoss6PlotFalz::warp_nearby_players() {
     TObjPlayer *p;
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && p->bodies != NULL && (p->bodies->flags & 0x20000) &&
+        if (p != NULL && p->bodies != NULL && (p->bodies->flags & COLLISION_BODY_INTERACT) &&
             !(xyz_distance(&boss6_plot_falz_warp_origin, &p->position) > 150.0f) &&
             !(xyz_distance(&boss6_plot_falz_arena_center, &p->position) <= 300.0f)) {
             VecCopy(&v, &p->position);
@@ -865,7 +865,7 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     }
     player->set_position_from(pos);
     player->save_previous_position();
-    player->set_indexed_flags(0, 0x900000);
+    player->set_indexed_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
     player->actorFlags &= ~ACTOR_STATUS_FREEZE;
 }
 }
@@ -977,7 +977,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     resistance_params = register_object(44);
     bind_enemy_combat_stats(base_params, attack_params, resistance_params);
     register_entity_by_id(this);
-    actorFlags = (s32)(actorFlags | 0x02000000);
+    actorFlags = (s32)(actorFlags | ACTOR_FLAG_HIDDEN);
     set_visible_flag();
     TBoss6PlotFalz::update_active_flag();
     state_timer = 0;

@@ -20,8 +20,14 @@ const char *bm_fe_obj_o_capsule01_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_fe_obj_o_capsule01_resource_descriptor = { "bm_fe_obj_o_capsule01.bml",
                                                                     bm_fe_obj_o_capsule01_model_names,
                                                                     bm_fe_obj_o_capsule01_motion_names, 1, 0 };
-CollisionBody capsule_ancient01_collision_body = { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x30003,
-                                                   { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody capsule_ancient01_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                                   3.0f,
+                                                   0.0f,
+                                                   COLLISION_SHAPE_SPHERE,
+                                                   COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT |
+                                                       COLLISION_BODY_INTERACT,
+                                                   { 0.0f, 0.0f, 0.0f },
+                                                   0.0f };
 const char *TOCapsuleAncient01::class_name = "TOCapsuleAncient01";
 BmlResource *TOCapsuleAncient01::model_resource;
 
@@ -36,7 +42,8 @@ TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data)
     model = model_resource->models->model;
     texlist = model_resource->models->texlist;
     init_collision_body_parts(this, &capsule_ancient01_collision_body, 1);
-    set_indexed_flags(0, 0x1288);
+    set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ATTACK | COLLISION_BODY_NO_RESPONSE_NPC |
+                             COLLISION_BODY_NO_RESPONSE_ATTACK);
     refresh_collision_body_centers();
     register_object_by_id();
     read_set_params();

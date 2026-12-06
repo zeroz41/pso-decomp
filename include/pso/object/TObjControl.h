@@ -11,6 +11,14 @@ class TObjChara;
 
 class TObjControl : public TObject {
 public:
+    // m_decision_mode: how run_task picks the controlled enemy's next action. 1 is never set (it shares AI's
+    // case).
+    enum decision_mode_id {
+        DECISION_MODE_CONTROLLER_INPUT = 0, // the enemy's controller_input: A attacks, the stick moves
+        DECISION_MODE_UNUSED = 1,
+        DECISION_MODE_AI = 2, // refresh_target, then attack in range or move
+    };
+
     TObjControl(TObject *parent);
     s16 m_decision_mode;
     u16 m_reserved;

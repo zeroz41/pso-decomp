@@ -96,7 +96,13 @@ EnemyMoveParams TObjEneMe3ShinowaMirage::init_params = {
 };
 
 CollisionBody shinowa_mirage_model_init_data[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f },
+      8.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 extern "C" {
 
@@ -451,11 +457,13 @@ s32 TObjEneMe3Shinowa::check_body_collision_at(s32 angle, f32 length) {
     body->offset.z = length;
     body->radius = length;
     body->half_width = 8.0f;
-    body->shape = 1;
-    body->flags = 0x9D01;
+    body->shape = COLLISION_SHAPE_BOX;
+    body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                  COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     rotation.y = angle;
     check_enemy_body_collisions(this);
-    res = (body->flags & 0x380000) != 0;
+    res = (body->flags &
+           (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     copy_collision_body(body, shinowa_mirage_model_init_data);
     body->flags = b;
     rotation.y = a;

@@ -79,11 +79,41 @@ static TObjMotionAction action_entries[9] = {
 };
 static EnemyMoveParams movement_params = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
 static CollisionBody collision_bodies[5] = {
-    { { 0.0f, 23.0f, 29.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 36.0f, 26.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { -36.0f, 26.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 25.0f, -35.0f }, 18.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 26.0f, 0.0f }, 24.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 23.0f, 29.0f },
+      10.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 36.0f, 26.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { -36.0f, 26.0f, 0.0f },
+      15.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 25.0f, -35.0f },
+      18.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
+    { { 0.0f, 26.0f, 0.0f },
+      24.0f,
+      0.0f,
+      COLLISION_SHAPE_SPHERE,
+      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+      { 0.0f, 0.0f, 0.0f },
+      0.0f },
 };
 static f32 pulse_color_start[3] = { 0.0f, 178.0f, 255.0f };
 static f32 pulse_color_end[3] = { 255.0f, 0.0f, 0.0f };
@@ -215,7 +245,7 @@ void TBoss3VoloptP02::init_params() {
     volopt_p02_id = entity_id;
     heal_emitter = NULL;
     emitter = NULL;
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     if (part_params[6] > 0) {
         for (i = 0; i < ARRAY_COUNT(part_hp); i++) {
             part_hp[i] = part_params[6 + i];
@@ -336,10 +366,10 @@ void TBoss3VoloptP02::run_task() {
                 run_hit_reaction();
             }
         }
-        if (test_actor_flags(0x4000)) {
+        if (test_actor_flags(ACTOR_FLAG_ACTION_HOLD)) {
             if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
                 status_effects[STATUS_SLOT_ACTION_HOLD].clear();
-                clear_actor_flags(0x4000);
+                clear_actor_flags(ACTOR_FLAG_ACTION_HOLD);
             }
         } else {
             if (mode != next_action) {
@@ -406,7 +436,7 @@ void TBoss3VoloptP02::run_state() {
 }
 
 void TBoss3VoloptP02::render() {
-    if (!(actorFlags & 0x02000000) && (this->update_object_view_visibility(400.0f, 40.0f) != 0)) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN) && (this->update_object_view_visibility(400.0f, 40.0f) != 0)) {
         if (fade.updateFromCamera(&body_center) != 0) {
             fade.set_flags_and_apply_damage_color();
         }
@@ -1282,7 +1312,7 @@ s16 TBoss3VoloptP02::collect_targets_in_front() {
         if (player->get_area() != AREA_VOL_OPT) {
             continue;
         }
-        if (player->actorFlags & 0x02000800) {
+        if (player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) {
             continue;
         }
         {
@@ -1315,7 +1345,7 @@ u16 TBoss3VoloptP02::find_facing_player() {
         if (player->get_area() != AREA_VOL_OPT) {
             continue;
         }
-        if (player->actorFlags & 0x02000800) {
+        if (player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) {
             continue;
         }
         {
@@ -1450,7 +1480,7 @@ void TBoss3VoloptP02::collect_targets_in_arc() {
         if (player->get_entity_id() >= FIRST_ENEMY_ID) {
             continue;
         }
-        if (player->actorFlags & 0x02000800) {
+        if (player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) {
             continue;
         }
         {
@@ -1753,9 +1783,9 @@ void TBoss3VoloptP02::distribute_part_damage() {
 }
 
 void TBoss3VoloptP02::exclude_from_lock_on() {
-    set_indexed_flags(0, 0x08000000);
+    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TBoss3VoloptP02::include_in_lock_on() {
-    clear_player_status_flag(0, 0x08000000);
+    clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
 }

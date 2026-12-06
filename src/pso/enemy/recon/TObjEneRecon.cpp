@@ -83,9 +83,13 @@ s32 recon_intro_stage;
 Vec *recon_model_matrix_ptr;
 
 EnemyMoveParams recon_ai_parameters = { 225.0f, 0.9259259f, 0x600, { 0, 0, 0, 0 } };
-CollisionBody recon_collision_body_template = {
-    { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f
-};
+CollisionBody recon_collision_body_template = { { 0.0f, 0.0f, 0.0f },
+                                                5.0f,
+                                                0.0f,
+                                                COLLISION_SHAPE_SPHERE,
+                                                COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                                { 0.0f, 0.0f, 0.0f },
+                                                0.0f };
 TObjMotionAction recon_animation_entries[6] = {
     { MOTION_MODE_LOOP, 0, 8, 0.7f, 0 }, { MOTION_MODE_LOOP, 1, 9, 0.7f, 0 }, { MOTION_MODE_ONCE, 2, 4, 0.8f, 0 },
     { MOTION_MODE_ONCE, 3, 5, 0.7f, 0 }, { MOTION_MODE_ONCE, 4, 6, 0.6f, 0 }, { MOTION_MODE_LOOP, 5, 7, 0.7f, 0 },
