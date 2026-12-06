@@ -32,13 +32,13 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
         attack.kind = ATTACK_KIND_DARK;
     } else {
         switch (owner->get_phase()) {
-        case 1:
+        case TObjEneBm9Mericarol::PHASE_MERIKLE:
             attack.kind = ATTACK_KIND_ICE;
             break;
-        case 2:
+        case TObjEneBm9Mericarol::PHASE_MERICUS:
             attack.kind = ATTACK_KIND_THUNDER;
             break;
-        case 0:
+        case TObjEneBm9Mericarol::PHASE_MERICAROL:
         default:
             this->final_blast = final_blast;
             attack.kind = ATTACK_KIND_PHYSICAL;
@@ -47,13 +47,13 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     }
     this->attack.power = power;
     switch (owner->get_phase()) {
-    case 1:
+    case TObjEneBm9Mericarol::PHASE_MERIKLE:
         phase_effect_id = 522;
         break;
-    case 2:
+    case TObjEneBm9Mericarol::PHASE_MERICUS:
         phase_effect_id = 521;
         break;
-    case 0:
+    case TObjEneBm9Mericarol::PHASE_MERICAROL:
     default:
         phase_effect_id = 520;
         break;
