@@ -69,7 +69,7 @@ void TAdSelectCurGC::lock_navigation() {
 }
 
 game_mode_scene_id TAdMultiPlyChrSelectGC::get_previous_scene() {
-    return chg_game_mode_state_synced;
+    return previous_game_mode_scene;
 }
 
 TAdChrMoveEffectGC *TAdMultiPlyChrSelectGC::get_global_state() {

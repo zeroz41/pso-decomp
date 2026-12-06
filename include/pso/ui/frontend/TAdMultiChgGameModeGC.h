@@ -67,7 +67,7 @@ public:
     // Load and free entry of game_mode_select_scene_callbacks.
     static void load_scene_resources();
     static void free_scene_resources();
-    static void sync_mode_state();
+    static void save_previous_scene();
 
 public:
     s32 pad_1C;
@@ -99,7 +99,7 @@ struct MultiChgGameModePositions {
 };
 
 extern s32 multi_chr_select_state;
-// The scene before the current one: TAdMultiChgGameModeGC::sync_mode_state copies it from multi_chg_game_mode_state.
-extern game_mode_scene_id chg_game_mode_state_synced;
+// The scene before the current one: TAdMultiChgGameModeGC::save_previous_scene copies it from current_game_mode_scene.
+extern game_mode_scene_id previous_game_mode_scene;
 
 #endif

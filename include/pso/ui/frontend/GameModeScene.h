@@ -1,7 +1,7 @@
 #ifndef PSO_UI_FRONTEND_GAMEMODESCENE_H
 #define PSO_UI_FRONTEND_GAMEMODESCENE_H
 
-// The front-end scenes of the game mode select scene machine (multi_chg_game_mode_state): each is named after the
+// The front-end scenes of the game mode select scene machine (current_game_mode_scene): each is named after the
 // scene object TAdMultiChgGameModeGC::create_mode_scene builds for it.
 enum game_mode_scene_id {
     GAME_MODE_SCENE_TITLE = 0,
@@ -17,7 +17,7 @@ enum game_mode_scene_id {
     GAME_MODE_SCENE_MULTI_CHG_GAME_MODE = 11,
     GAME_MODE_SCENE_MULTI_SEL_GAME_MODE = 12, // TAdMultiSelGameModeGC mode 0
     // The game set-up screen again, from the change menu ("Returning to Game Set Up Selection screen"):
-    // TAdMultiSelGameModeGC mode 1 (set_mode_state_0d).
+    // TAdMultiSelGameModeGC mode 1 (TAdMultiChgGameModeGC::open_multi_sel_game_mode_change_scene).
     GAME_MODE_SCENE_MULTI_SEL_GAME_MODE_CHANGE = 13,
     // The multi-player character select with the "Save Character Data" title, from the change menu's "Ending game."
     // once check_players_ready: TAdMultiPlyChrSelectGC mode 1.
