@@ -9,6 +9,37 @@ struct EnemyPlacement;
 
 class TParticleCtrl;
 
+// The body's own modes beside TObjEneBalClaw_mode.
+enum TObjEneBalClawBody_mode {
+    BALCLAW_BODY_MODE_COMBINED_ATTACK = 9,
+    BALCLAW_BODY_MODE_COMBINE = 10,
+    BALCLAW_BODY_MODE_SPLIT = 11,
+};
+
+// The steps (state) of the handlers that run in several steps.
+enum TObjEneBalClawBody_death_sequence_step {
+    BALCLAW_DEATH_SEQUENCE_STEP_FALL_DOWN = 1,  // combined form: death motion to frame 20
+    BALCLAW_DEATH_SEQUENCE_STEP_DESCEND = 2,    // body alone: comes down from hover_height
+    BALCLAW_DEATH_SEQUENCE_STEP_START_FADE = 3, // starts the fade out and the particles
+    BALCLAW_DEATH_SEQUENCE_STEP_FADE_OUT = 4,   // then the dead spot
+};
+
+enum TObjEneBalClawBody_attack_step {
+    BALCLAW_ATTACK_STEP_APPROACH = 1, // until the target is in attack range
+    BALCLAW_ATTACK_STEP_STRIKE = 2,   // hits at frame 10; the body dies when the motion ends
+};
+
+enum TObjEneBalClawBody_combined_attack_step {
+    BALCLAW_COMBINED_ATTACK_STEP_APPROACH = 1, // until the target is in attack range
+    BALCLAW_COMBINED_ATTACK_STEP_STRIKE = 2,   // hits at frame 10
+};
+
+enum TObjEneBalClawBody_combine_step {
+    BALCLAW_COMBINE_STEP_GATHER = 1, // until every summoned claw is close (at most state_timer frames)
+    BALCLAW_COMBINE_STEP_MERGE = 2,  // attaches the claws; motion 11 to its end, then the combined form
+    BALCLAW_COMBINE_STEP_REST = 3,   // 30 frames
+};
+
 struct TObjEneBalClawBody : public TObjEneBalClaw {
     TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBalClawBody();
@@ -46,7 +77,8 @@ struct TObjEneBalClawBody : public TObjEneBalClaw {
     u32 child_ids[4];       // entity ids of the claws; the dtor destroys the first child_count of them
     s32 form_timer;         // frames since the last merge/split (not counted while idle or returning home)
     s16 child_count;        // how many of child_ids are in use (the ctor sets 4)
-    s16 melee_hit_count;    // melee hits landed since set_form(1); at 2, update_attack_distance_state moves to mode 0xB
+    // melee hits landed since set_form(1); at 2 update_attack_distance_state requests BALCLAW_BODY_MODE_SPLIT
+    s16 melee_hit_count;
     TParticleCtrl *effects[4];  // queue_destruction'd by the dtor
     Vec attack_effect_position; // node 8, where effects[2] and [3] (particles 0x12B/0x12C) sit
     Angle3 attack_effect_angle; // their direction

@@ -152,7 +152,7 @@ void TObjEneBalClaw::free_resources() {
 }
 
 void TObjEneBalClaw::run_hit_reaction() {
-    set_state(4);
+    set_state(BALCLAW_MODE_DAMAGE);
     behavior_flags |= 1;
 }
 

@@ -8,6 +8,19 @@ struct EnemyPlacement;
 
 struct TObjEneBalClawBody;
 
+// The claw's own modes beside TObjEneBalClaw_mode.
+enum TObjEneBalClawClaw_mode {
+    BALCLAW_CLAW_MODE_ATTACHED = 9,     // update_drop: requested while attach()'s behavior flag is set
+    BALCLAW_CLAW_MODE_FOLLOW_BODY = 10, // update_follow_parent: requested by join_body
+    BALCLAW_CLAW_MODE_DETACHED = 11,    // run_active_state: requested by detach(), fades the claw back in
+};
+
+// The steps (state) of update_drop.
+enum TObjEneBalClawClaw_drop_step {
+    BALCLAW_CLAW_DROP_STEP_FADE_OUT = 1, // until the fade value reaches its floor
+    BALCLAW_CLAW_DROP_STEP_HIDDEN = 2,   // stays hidden
+};
+
 struct TObjEneBalClawClaw : public TObjEneBalClaw {
     TObjEneBalClawClaw(TObject *parent, TObjEneBalClawBody *body, u16 id, s32 index, const Vec *pos, s32 rot_y, s32);
     TObjEneBalClawClaw(TObject *parent, EnemyPlacement *set_data);

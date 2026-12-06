@@ -369,7 +369,7 @@ s32 TObjEnemyCustom::turn_toward_point(Vec *point, s32 max_step, s32 angle_offse
 
 void TObjEneBalClawBody::return_home_or_idle() {
     if (xz_distance_squared(&position, &home_position) > 100.0f) {
-        this->update_if_active(8);
+        this->update_if_active(BALCLAW_MODE_RETURN_HOME);
         return;
     }
     run_idle_action();
