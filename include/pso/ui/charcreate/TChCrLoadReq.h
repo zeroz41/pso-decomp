@@ -26,6 +26,17 @@ struct CharacterPreviewLoadArgs {
 
 LAYOUT_ASSERT(CharacterPreviewLoadArgs_size, sizeof(CharacterPreviewLoadArgs) == 0x20);
 
+// run_task's handlers.
+enum TChCrLoadReq_state {
+    // update_load_progress: claims the load slot, then requests the model and texture loads
+    CHCR_LOAD_REQ_STATE_WAIT_LOAD_SLOT = 0,
+    // try_advance_state: until the completion flags of those loads are clear; then start_preview_loads
+    CHCR_LOAD_REQ_STATE_WAIT_REQUESTED_LOADS = 1,
+    // close_and_destroy: until the preview loads are complete; loads the preview models and destroys itself
+    CHCR_LOAD_REQ_STATE_WAIT_PREVIEW_LOADS = 2,
+    CHCR_LOAD_REQ_STATE_COUNT = 3,
+};
+
 class TChCrLoadReq : public TObject {
 public:
     static const char *name;
@@ -46,7 +57,7 @@ public:
     CharacterPreviewLoadArgs inputs;
     NJS_OBJECT **head_model_slot; // the slot of part_models that receives the head model
     CharacterClassAppearance *class_appearance;
-    s32 state;
+    TChCrLoadReq_state state;
     s32 timer;
     u32 calc_preview_last_index(s32 display_index, s32 region_index);
     u32 calc_preview_offset(s32 display_index, s32 head, s32 region_index);

@@ -7,6 +7,14 @@ struct AdxfHandle;
 #include "types.h"
 #include <stddef.h>
 
+// run_task's handlers.
+enum TChCrLoadAfs_load_state {
+    CHCR_LOAD_AFS_STATE_START = 0,   // start_download: takes the load slot, opens the entry and starts the read
+    CHCR_LOAD_AFS_STATE_READING = 1, // poll_load: until ADXF_GetStat says the read ended
+    CHCR_LOAD_AFS_STATE_DONE = 2,    // is_load_complete
+    CHCR_LOAD_AFS_STATE_FAILED = 3,  // open, allocation or read failed, or the timer ran out
+};
+
 class TChCrLoadAfs : public TObject {
 public:
     static const char *name;
@@ -23,7 +31,7 @@ public:
     u32 source_20;
     u32 source_24;
     u8 *buffer_address;
-    s32 load_state;
+    TChCrLoadAfs_load_state load_state;
     s32 state_30;
     s32 timer;
 

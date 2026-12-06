@@ -54,10 +54,10 @@ void create_hex_tile_grid(void) {
 TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     s32 v;
     this->m_name = cm_hex_tile_name;
-    this->state_end_frame[0] = v = FUSED_MUL_ADD(22.0f, (1.0f / 32768.0f) * (f32)rand(), 7.0f);
-    this->state_end_frame[1] = v = (f32)v + __fmadds(7.0f, (1.0f / 32768.0f) * (f32)rand(), 22.0f);
+    this->state_end_frame[CM_HEX_TILE_FADE_IN] = v = FUSED_MUL_ADD(22.0f, (1.0f / 32768.0f) * (f32)rand(), 7.0f);
+    this->state_end_frame[CM_HEX_TILE_HOLD] = v = (f32)v + __fmadds(7.0f, (1.0f / 32768.0f) * (f32)rand(), 22.0f);
     v = (f32)v + FUSED_MUL_ADD(45.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
-    this->state_end_frame[2] = v;
+    this->state_end_frame[CM_HEX_TILE_FADE_OUT] = v;
     this->scale_rate = FUSED_MUL_ADD(0.033333335f, (1.0f / 32768.0f) * (f32)rand(), 0.008333334f);
     this->drift_offset.x = __fmsubs(20.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
     this->drift_offset.y = __fmsubs(20.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
@@ -65,7 +65,7 @@ TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     this->alpha = 0.0f;
     this->scale = 1.0f;
     this->frame = 0;
-    this->state = 0;
+    this->state = CM_HEX_TILE_FADE_IN;
 }
 
 #pragma pop
@@ -83,23 +83,23 @@ void TObjCMHexTile::run_task() {
     s32 cur_state;
     s32 next_frame;
     switch (state) {
-    case 0:
-        t = (f32)frame / (f32)state_end_frame[0];
+    case CM_HEX_TILE_FADE_IN:
+        t = (f32)frame / (f32)state_end_frame[CM_HEX_TILE_FADE_IN];
         alpha = t;
         inv_t = 1.0f - t;
         offset.x = (f32)(inv_t * drift_offset.x);
         offset.y = (f32)(inv_t * drift_offset.y);
         break;
-    case 1:
+    case CM_HEX_TILE_HOLD:
         alpha = 1.0f;
         scale = 1.0f;
         offset.y = 0.0f;
         offset.x = 0.0f;
         break;
-    case 2:
+    case CM_HEX_TILE_FADE_OUT:
         scale = (f32)(scale + scale_rate);
-        end_frame = state_end_frame[2];
-        fade_t = (f32)(end_frame - frame) / (f32)(end_frame - state_end_frame[1]);
+        end_frame = state_end_frame[CM_HEX_TILE_FADE_OUT];
+        fade_t = (f32)(end_frame - frame) / (f32)(end_frame - state_end_frame[CM_HEX_TILE_HOLD]);
         alpha = (f32)(fade_t * fade_t);
         neg_inv_t = -(1.0f - fade_t);
         offset.x = (f32)(neg_inv_t * drift_offset.x);
@@ -111,7 +111,7 @@ void TObjCMHexTile::run_task() {
     cur_state = state;
     if (next_frame >= state_end_frame[cur_state]) {
         state = (cur_state + 1);
-        if ((s32)state == 3) {
+        if ((s32)state == CM_HEX_TILE_STATE_COUNT) {
             queue_destruction();
         }
     }

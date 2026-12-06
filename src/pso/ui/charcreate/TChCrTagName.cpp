@@ -158,7 +158,7 @@ void TChCrTagName::render() {
 f32 TChCrTagName::calc_highlight_scale() {
     s32 r;
     switch (TChCrCharSelect::get_selected_index()) {
-    case 0:
+    case CHAR_SELECT_INPUT_CURSOR:
         r = 0;
         break;
     default:
@@ -203,13 +203,13 @@ void TChCrTagName::run_task() {
 
 s32 TChCrTagName::is_selected() {
     switch (TChCrCharSelect::get_selected_index()) {
-    case 0:
+    case CHAR_SELECT_INPUT_CURSOR:
         if (m_index / 4 == TChCrCharSelect::get_selected_char()) {
             return 1;
         }
         break;
-    case 1:
-    case 2:
+    case CHAR_SELECT_INPUT_MENU:
+    case CHAR_SELECT_INPUT_APPLY_SELECTION:
         if (m_index == TChCrCharSelect::get_instance()) {
             return 1;
         }
