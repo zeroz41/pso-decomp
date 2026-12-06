@@ -11,6 +11,17 @@ struct TWindowMessage;
 // Main-menu technique list: a category menu, the technique menu of the chosen
 // category and a help window describing the technique under the cursor.
 struct TWindowSubTechnique : public TObject {
+    // The states of run_task.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_OPEN_CATEGORY_MENU = 1,
+        STATE_CATEGORY_MENU = 2,
+        STATE_OPEN_TECHNIQUE_MENU = 3,
+        STATE_TECHNIQUE_MENU = 4,
+        STATE_TECHNIQUE_DECIDED = 5,
+        STATE_CLOSED = 6,
+    };
+
     TWindowSubTechnique(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubTechnique();
     s32 category_changed(); // 1 when category_menu moved to another category

@@ -56,7 +56,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
             // CodeWarrior: the entry classes are abstract there (their vtables keep calc_bar_width 0),
             // so each one is allocated and constructed by hand.
             switch (*rec) {
-            case 0:
+            case LAYOUT_RECORD_RECT:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(24));
                 if (o != NULL) {
@@ -68,18 +68,18 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += 20 / 4;
                 break;
-            case 1:
+            case LAYOUT_RECORD_STATUS_GAUGE:
                 o = (WindowSpritePart *)(new TWindowStatusGauge(reinterpret_cast<StatusGaugeLayout *>(rec), client));
                 *out = o;
                 rec += sizeof(StatusGaugeLayout) / 4;
                 break;
-            case 2:
+            case LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK:
                 o = (WindowSpritePart *)(new TWindowStatusGaugeFeedback(reinterpret_cast<LayoutEntryCopyRecord *>(rec),
                                                                         client));
                 *out = o;
                 rec += sizeof(LayoutEntryCopyRecord) / 4;
                 break;
-            case 3:
+            case LAYOUT_RECORD_TEXT:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(44));
                 if (o != NULL) {
@@ -92,7 +92,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += sizeof(TextLayoutRecord) / 4;
                 break;
-            case 4:
+            case LAYOUT_RECORD_NUMBER:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(36));
                 if (o != NULL) {
@@ -105,7 +105,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += 28 / 4;
                 break;
-            case 5:
+            case LAYOUT_RECORD_COUNTING_NUMBER:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(48));
                 if (o != NULL) {
@@ -119,7 +119,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += 28 / 4;
                 break;
-            case 6:
+            case LAYOUT_RECORD_SPRITE_PART:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(sizeof(WindowSpritePart)));
                 if (o != NULL) {
@@ -132,7 +132,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += sizeof(SpritePartLayoutRecord) / 4;
                 break;
-            case 7:
+            case LAYOUT_RECORD_DIRECT_SPRITE_PART:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(sizeof(WindowSpritePart)));
                 if (o != NULL) {
@@ -146,7 +146,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += sizeof(DirectSpritePartLayoutRecord) / 4;
                 break;
-            case 8:
+            case LAYOUT_RECORD_ITEM_LIST_ROW:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(56));
                 if (o != NULL) {
@@ -158,7 +158,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += 1;
                 break;
-            case 9:
+            case LAYOUT_RECORD_LABEL_VALUE_ROW:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(40));
                 if (o != NULL) {
@@ -170,7 +170,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += 1;
                 break;
-            case 10:
+            case LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(20));
                 if (o != NULL) {
@@ -183,7 +183,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += 12 / 4;
                 break;
-            case 11:
+            case LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(36));
                 if (o != NULL) {
@@ -197,7 +197,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 *out = o;
                 rec += 12 / 4;
                 break;
-            case 12:
+            case LAYOUT_RECORD_GAME_LIST_ROW:
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(40));
                 if (o != NULL) {

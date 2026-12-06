@@ -28,7 +28,7 @@ static const s32 number_input_decimal_place_values[7] = { 1, 10, 100, 1000, 1000
 InputNumberWindowLayout window_input_number_layout_entries = {
     1,
     6,
-    { 4, { 52.0f, 18.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_NUMBER, { 52.0f, 18.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
 };
 
 WindowDescriptor window_input_number_layout = {
@@ -326,7 +326,7 @@ void TWindowInputNumber::confirm_input() {
     this->inputFlags = (u16)(this->inputFlags | 2);
     heading_window = this->heading;
     if (heading_window != NULL) {
-        heading_window->set_state(2);
+        heading_window->set_state(HEADING_STATE_DECIDED);
     }
 }
 

@@ -9,6 +9,17 @@ struct TWindowMainMenu;
 class TWindowMenuIconLine;
 
 struct TWindowSubEquip : public TObject {
+    // The states of run_task.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_OPEN_EQUIP_LIST = 1,
+        STATE_EQUIP_LIST = 2,
+        STATE_OPEN_EQUIP_KIND_LIST = 3,
+        STATE_EQUIP_KIND_LIST = 4,
+        STATE_APPLY_SLOT_SELECTION = 5,
+        STATE_CLOSED = 6,
+    };
+
     TWindowSubEquip(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubEquip();
     static const char *class_name;

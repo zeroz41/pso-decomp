@@ -14,6 +14,22 @@ class TWindowChat;
 struct TWindowShortCut;
 
 struct TWindowSubShortCut : public TObject {
+    // The states of run_task. The register and delete entries of the menu carry the state they start as their value.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_OPEN_SHORTCUT_LIST = 1,
+        STATE_SHORTCUT_LIST = 2,
+        STATE_OPEN_MENU = 3,
+        STATE_MENU = 4,
+        STATE_REGISTER = 5,
+        STATE_CHAT_INPUT = 6,
+        STATE_OPEN_REGISTER_CONFIRM = 7,
+        STATE_REGISTER_CONFIRM = 8,
+        STATE_DELETE = 9,
+        STATE_DELETE_CONFIRM = 10,
+        STATE_CLOSED = 11,
+    };
+
     TWindowSubShortCut(TObject *parent, s32 client);
     virtual ~TWindowSubShortCut();
     static const char *class_name;

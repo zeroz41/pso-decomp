@@ -55,24 +55,42 @@ static const NJS_POINT2 custom_equip_cursor_frame_uv_table[16] = {
 CustomEquipLayout custom_equip_layout_entries = {
     18,
     1,
-    { 6, { 51.0f, 59.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 2, 4 },
-    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
-    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
-    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
-    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
-    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
-    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
-    { 6, { 96.0f, 112.0f }, { 91.0f, 54.0f }, 92.0f, 0.0f, 0.6f, 0xFF666666, &hud_texlist, 0, 6 },
-    { 6, { 96.0f, 112.0f }, { 91.0f, 54.0f }, 93.0f, 108.0f, 0.6f, -1, &hud_texlist, 2, 6 },
-    { 6, { 3.0f, 9.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 2, 4 },
-    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
-    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
-    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
-    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
-    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
-    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
-    { 6, { 48.0f, 62.0f }, { 91.0f, 54.0f }, 92.0f, 0.0f, 0.6f, 0xFF666666, &hud_texlist, 0, 6 },
-    { 6, { 48.0f, 62.0f }, { 91.0f, 54.0f }, 93.0f, 108.0f, 0.6f, -1, &hud_texlist, 2, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 51.0f, 59.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 2, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
+    { LAYOUT_RECORD_NUMBER, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { LAYOUT_RECORD_NUMBER, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { LAYOUT_RECORD_NUMBER, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 96.0f, 112.0f },
+      { 91.0f, 54.0f },
+      92.0f,
+      0.0f,
+      0.6f,
+      0xFF666666,
+      &hud_texlist,
+      0,
+      6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 112.0f }, { 91.0f, 54.0f }, 93.0f, 108.0f, 0.6f, -1, &hud_texlist, 2, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 3.0f, 9.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 2, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+    { LAYOUT_RECORD_NUMBER, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { LAYOUT_RECORD_NUMBER, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { LAYOUT_RECORD_NUMBER, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 48.0f, 62.0f },
+      { 91.0f, 54.0f },
+      92.0f,
+      0.0f,
+      0.6f,
+      0xFF666666,
+      &hud_texlist,
+      0,
+      6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 48.0f, 62.0f }, { 91.0f, 54.0f }, 93.0f, 108.0f, 0.6f, -1, &hud_texlist, 2, 6 },
 };
 
 WindowDescriptor custom_equip_window_descriptor = {
@@ -210,7 +228,7 @@ void TWindowSubCustomEquip::handle_cursor_input() {
 void TWindowSubCustomEquip::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
     this->state_flags = (u8)(this->state_flags | 1);
-    status_disp->set_state(2);
+    status_disp->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubCustomEquip::handle_cancel() {
@@ -292,12 +310,18 @@ void TWindowSubCustomEquip::refresh_palette_slots() {
     if (player == NULL || (palette = player->select_action_palette(0)) == NULL) {
         return;
     }
-    update_palette_slot(0, palette->get_tag_mode(this->front_bank, 2), palette->get_tag_slot(this->front_bank, 2));
-    update_palette_slot(1, palette->get_tag_mode(this->front_bank, 1), palette->get_tag_slot(this->front_bank, 1));
-    update_palette_slot(2, palette->get_tag_mode(this->front_bank, 3), palette->get_tag_slot(this->front_bank, 3));
-    update_palette_slot(3, palette->get_tag_mode(this->back_bank, 2), palette->get_tag_slot(this->back_bank, 2));
-    update_palette_slot(4, palette->get_tag_mode(this->back_bank, 1), palette->get_tag_slot(this->back_bank, 1));
-    update_palette_slot(5, palette->get_tag_mode(this->back_bank, 3), palette->get_tag_slot(this->back_bank, 3));
+    update_palette_slot(0, palette->get_tag_mode(this->front_bank, ACTION_PALETTE_SLOT_X),
+                        palette->get_tag_slot(this->front_bank, ACTION_PALETTE_SLOT_X));
+    update_palette_slot(1, palette->get_tag_mode(this->front_bank, ACTION_PALETTE_SLOT_A),
+                        palette->get_tag_slot(this->front_bank, ACTION_PALETTE_SLOT_A));
+    update_palette_slot(2, palette->get_tag_mode(this->front_bank, ACTION_PALETTE_SLOT_B),
+                        palette->get_tag_slot(this->front_bank, ACTION_PALETTE_SLOT_B));
+    update_palette_slot(3, palette->get_tag_mode(this->back_bank, ACTION_PALETTE_SLOT_X),
+                        palette->get_tag_slot(this->back_bank, ACTION_PALETTE_SLOT_X));
+    update_palette_slot(4, palette->get_tag_mode(this->back_bank, ACTION_PALETTE_SLOT_A),
+                        palette->get_tag_slot(this->back_bank, ACTION_PALETTE_SLOT_A));
+    update_palette_slot(5, palette->get_tag_mode(this->back_bank, ACTION_PALETTE_SLOT_B),
+                        palette->get_tag_slot(this->back_bank, ACTION_PALETTE_SLOT_B));
 }
 
 void TWindowSubCustomEquip::reset_selection() {
@@ -379,11 +403,11 @@ void TWindowSubCustomEquip::toggle_action_binding(PaletteAction *tag) {
     valid = is_type_valid(this->bank);
     idx = get_saved_slot_for_index(this->slot);
     if (tag->mode == (u16)palette->get_tag_mode(valid, idx) && tag->slot == (u16)palette->get_tag_slot(valid, idx)) {
-        player->set_action_palette_entry(0, valid, idx, 0, 0);
+        player->set_action_palette_entry(0, valid, idx, ACTION_PALETTE_MODE_NONE, 0);
         return;
     }
     remove_duplicate_bindings(tag);
-    player->set_action_palette_entry(0, valid, idx, tag->mode, tag->slot);
+    player->set_action_palette_entry(0, valid, idx, (action_palette_mode)tag->mode, tag->slot);
 }
 
 void TWindowSubCustomEquip::remove_duplicate_bindings(const PaletteAction *tag) {
@@ -393,23 +417,29 @@ void TWindowSubCustomEquip::remove_duplicate_bindings(const PaletteAction *tag) 
         (palette = player->select_action_palette(0)) == NULL) {
         return;
     }
-    if (tag->mode == (u16)palette->get_tag_mode(0, 1) && tag->slot == (u16)palette->get_tag_slot(0, 1)) {
-        player->set_action_palette_entry(0, 0, 1, 0, 0);
+    if (tag->mode == (u16)palette->get_tag_mode(0, ACTION_PALETTE_SLOT_A) &&
+        tag->slot == (u16)palette->get_tag_slot(0, ACTION_PALETTE_SLOT_A)) {
+        player->set_action_palette_entry(0, 0, ACTION_PALETTE_SLOT_A, ACTION_PALETTE_MODE_NONE, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(0, 3) && tag->slot == (u16)palette->get_tag_slot(0, 3)) {
-        player->set_action_palette_entry(0, 0, 3, 0, 0);
+    if (tag->mode == (u16)palette->get_tag_mode(0, ACTION_PALETTE_SLOT_B) &&
+        tag->slot == (u16)palette->get_tag_slot(0, ACTION_PALETTE_SLOT_B)) {
+        player->set_action_palette_entry(0, 0, ACTION_PALETTE_SLOT_B, ACTION_PALETTE_MODE_NONE, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(0, 2) && tag->slot == (u16)palette->get_tag_slot(0, 2)) {
-        player->set_action_palette_entry(0, 0, 2, 0, 0);
+    if (tag->mode == (u16)palette->get_tag_mode(0, ACTION_PALETTE_SLOT_X) &&
+        tag->slot == (u16)palette->get_tag_slot(0, ACTION_PALETTE_SLOT_X)) {
+        player->set_action_palette_entry(0, 0, ACTION_PALETTE_SLOT_X, ACTION_PALETTE_MODE_NONE, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(1, 1) && tag->slot == (u16)palette->get_tag_slot(1, 1)) {
-        player->set_action_palette_entry(0, 1, 1, 0, 0);
+    if (tag->mode == (u16)palette->get_tag_mode(1, ACTION_PALETTE_SLOT_A) &&
+        tag->slot == (u16)palette->get_tag_slot(1, ACTION_PALETTE_SLOT_A)) {
+        player->set_action_palette_entry(0, 1, ACTION_PALETTE_SLOT_A, ACTION_PALETTE_MODE_NONE, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(1, 3) && tag->slot == (u16)palette->get_tag_slot(1, 3)) {
-        player->set_action_palette_entry(0, 1, 3, 0, 0);
+    if (tag->mode == (u16)palette->get_tag_mode(1, ACTION_PALETTE_SLOT_B) &&
+        tag->slot == (u16)palette->get_tag_slot(1, ACTION_PALETTE_SLOT_B)) {
+        player->set_action_palette_entry(0, 1, ACTION_PALETTE_SLOT_B, ACTION_PALETTE_MODE_NONE, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(1, 2) && tag->slot == (u16)palette->get_tag_slot(1, 2)) {
-        player->set_action_palette_entry(0, 1, 2, 0, 0);
+    if (tag->mode == (u16)palette->get_tag_mode(1, ACTION_PALETTE_SLOT_X) &&
+        tag->slot == (u16)palette->get_tag_slot(1, ACTION_PALETTE_SLOT_X)) {
+        player->set_action_palette_entry(0, 1, ACTION_PALETTE_SLOT_X, ACTION_PALETTE_MODE_NONE, 0);
     }
 }
 
@@ -422,7 +452,7 @@ void TWindowSubCustomEquip::get_cursor_pos(PaletteAction *tag) {
 
     if ((player = get_player_by_client_id(this->client_index)) == NULL ||
         (palette = player->select_action_palette(0)) == NULL) {
-        tag->mode = 0;
+        tag->mode = ACTION_PALETTE_MODE_NONE;
         tag->slot = 0;
         return;
     }
@@ -435,13 +465,13 @@ void TWindowSubCustomEquip::get_cursor_pos(PaletteAction *tag) {
 s32 TWindowSubCustomEquip::get_saved_slot_for_index(u8 slot) {
     switch ((s8)slot) {
     case 0:
-        return 2;
+        return ACTION_PALETTE_SLOT_X;
     case 1:
-        return 1;
+        return ACTION_PALETTE_SLOT_A;
     case 2:
         break;
     }
-    return 3;
+    return ACTION_PALETTE_SLOT_B;
 }
 
 s32 TWindowSubCustomEquip::is_type_valid(u8 type) {
@@ -520,7 +550,7 @@ void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContex
 
 void TWindowSubCustomEquip::clear_flag_and_set_entry_state() {
     this->state_flags &= ~1;
-    status_disp->set_state(1);
+    status_disp->set_state(HEADING_STATE_ACTIVE);
 }
 
 int is_custom_equip_cancelled(TWindowSubCustomEquip *custom_equip) {

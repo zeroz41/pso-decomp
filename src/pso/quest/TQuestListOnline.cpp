@@ -57,7 +57,7 @@ void TWindowMenu::clear_flag_and_release() {
     menu_flags &= ~2;
     temp = heading;
     if (temp != NULL) {
-        temp->set_state(1);
+        temp->set_state(HEADING_STATE_ACTIVE);
     }
 }
 

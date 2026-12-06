@@ -28,7 +28,7 @@ struct TWindowSubCustomSelect : public TWindowAddition {
     u8 row_count;
     u8 state_flags;
     u32 cursor_frame;
-    const PaletteAction *action_table; // three actions per row, ended by mode 8
+    const PaletteAction *action_table; // three actions per row, ended by ACTION_PALETTE_MODE_TABLE_END
     WindowHeading *status_display;
     WindowScrollBar *scroll_bar;
     void handle_cancel();

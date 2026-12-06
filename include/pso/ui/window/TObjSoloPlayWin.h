@@ -7,6 +7,12 @@ struct TWindowMessage;
 
 class TObjSoloPlayWin : public TObject {
 public:
+    // m_state, named after the handler run_task calls in each.
+    enum state_id {
+        STATE_START_WIN_TIMER = 0,
+        STATE_UPDATE_CLOSE_TIMER = 1,
+    };
+
     static const char *class_name;
     s32 m_state;
     TWindowMessage *m_result_window;

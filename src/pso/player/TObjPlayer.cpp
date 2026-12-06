@@ -1039,8 +1039,8 @@ void TObjPlayer::clear_lock_on_cursor(void *data) {
 }
 
 void TObjPlayer::init_action_palette_defaults() {
-    set_action_palette_entry(0, 0, 0, 1, 0);
-    set_action_palette_entry(0, 1, 0, 1, 0);
+    set_action_palette_entry(0, 0, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
+    set_action_palette_entry(0, 1, ACTION_PALETTE_SLOT_TARGET, ACTION_PALETTE_MODE_INTERACT, 0);
 }
 
 void TObjPlayer::init_player_substructs(u8 *data) {
@@ -3499,7 +3499,7 @@ void TObjPlayer::select_contextual_pickup_action() {
                             TItem *item = (TItem *)find_entity_by_id(cursor->get_entity_id());
                             if (this->can_pickup_item_by_id(item) != 0) {
                                 if (is_action_input_disabled()) {
-                                    enable_palette_slot(1);
+                                    enable_palette_slot(ACTION_PALETTE_SLOT_A);
                                 }
                             } else {
                                 type = CURSOR_ACTION_NONE;
@@ -3516,8 +3516,8 @@ void TObjPlayer::select_contextual_pickup_action() {
         if (type == CURSOR_ACTION_NONE && is_action_input_disabled()) {
             type = 2;
         }
-        set_selected_palette_tag_slot(this, 0, 0, 0, type);
-        set_selected_palette_tag_slot(this, 0, 1, 0, type);
+        set_selected_palette_tag_slot(this, 0, 0, ACTION_PALETTE_SLOT_TARGET, type);
+        set_selected_palette_tag_slot(this, 0, 1, ACTION_PALETTE_SLOT_TARGET, type);
     }
 }
 
@@ -3567,7 +3567,7 @@ void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s
 #pragma push
 #pragma scheduling off
 
-void TObjPlayer::set_action_palette_entry(s32 secondary, s32 valid, s32 idx, s32 mode, u16 slot) {
+void TObjPlayer::set_action_palette_entry(s32 secondary, s32 valid, s32 idx, action_palette_mode mode, u16 slot) {
     this->select_action_palette(secondary)->set_tag(valid, idx, mode, slot);
 }
 
@@ -3582,7 +3582,7 @@ s32 TObjPlayer::is_effect_channel_active(TObjPlayer *player, s32 index) {
 }
 
 s32 TObjPlayer::is_action_channel_available(s32 channel) {
-    if (channel == 1) {
+    if (channel == ACTION_PALETTE_SLOT_A) {
         if (is_action_input_disabled()) {
             return 1;
         }
@@ -3594,7 +3594,7 @@ s32 TObjPlayer::is_action_channel_available(s32 channel) {
 }
 
 s32 TObjPlayer::has_action_palette_entry() {
-    if ((this->lock_on_cursor != NULL) && (((u16)get_action_palette_entry(0)) != 0)) {
+    if ((this->lock_on_cursor != NULL) && (((u16)get_action_palette_entry(ACTION_PALETTE_SLOT_TARGET)) != 0)) {
         return 1;
     }
     return 0;
@@ -3604,7 +3604,7 @@ s32 TObjPlayer::is_quest_interaction_blocked() {
     if (this->lock_on_cursor == NULL) {
         return 0;
     }
-    switch ((u16)get_action_palette_entry(0)) {
+    switch ((u16)get_action_palette_entry(ACTION_PALETTE_SLOT_TARGET)) {
     case 0:
     case 2:
         return 0;
@@ -3652,10 +3652,10 @@ s32 TObjPlayer::get_camera_field() {
 
 void TObjPlayer::reset_equip_slots() {
     pad_binding.disable_buttons(0x406);
-    disable_palette_slot(0);
-    disable_palette_slot(1);
-    disable_palette_slot(2);
-    disable_palette_slot(3);
+    disable_palette_slot(ACTION_PALETTE_SLOT_TARGET);
+    disable_palette_slot(ACTION_PALETTE_SLOT_A);
+    disable_palette_slot(ACTION_PALETTE_SLOT_X);
+    disable_palette_slot(ACTION_PALETTE_SLOT_B);
     this->set_state_flags(0x100);
 }
 
@@ -4298,17 +4298,17 @@ void TObjPlayer::stop_battle_music() {
     battle_music.stop_music();
 }
 
-s32 TObjPlayer::execute_palette_action(s32 mode, TObjCollidable *target) {
+s32 TObjPlayer::execute_palette_action(s32 slot, TObjCollidable *target) {
     s16 kind;
     s16 act;
-    kind = get_action_palette_mode(this, mode);
-    act = get_action_palette_entry(mode);
+    kind = get_action_palette_mode(this, slot);
+    act = get_action_palette_entry(slot);
     action_palette_state.set_mode(kind);
     action_palette_state.set_slot(act);
     switch (kind) {
-    case 0:
+    case ACTION_PALETTE_MODE_NONE:
         return 0;
-    case 1:
+    case ACTION_PALETTE_MODE_INTERACT:
         if (target == NULL) {
             return 0;
         }
@@ -4317,7 +4317,7 @@ s32 TObjPlayer::execute_palette_action(s32 mode, TObjCollidable *target) {
             return 1;
         }
         break;
-    case 2:
+    case ACTION_PALETTE_MODE_ATTACK:
         this->attack_state.set_attack_kind(act);
         if (this->check_mode_action(act)) {
             if (pad_binding.get_stick_magnitude() >= player_stick_deadzone) {
@@ -4327,26 +4327,26 @@ s32 TObjPlayer::execute_palette_action(s32 mode, TObjCollidable *target) {
             return 1;
         }
         break;
-    case 3:
+    case ACTION_PALETTE_MODE_TECHNIQUE:
         if (this->try_camera_action((s32)act) != 0) {
             technique_state.set_technique_id(act);
             run_action_state_phase(PLAYER_ACTION_TECHNIQUE, PLAYER_ACTION_PHASE_REQUEST);
             return 1;
         }
         break;
-    case 4:
+    case ACTION_PALETTE_MODE_ITEM:
         if (can_use_camera_field() && dispatch_palette_action(act) != 0) {
             return 1;
         }
         break;
-    case 5:
+    case ACTION_PALETTE_MODE_PHOTON_BLAST:
         if (check_conditions(act)) {
             this->photon_blast_gauge.set_blast(act);
             run_action_state_phase(PLAYER_ACTION_PHOTON_BLAST, PLAYER_ACTION_PHASE_REQUEST);
             return 1;
         }
         break;
-    case 6:
+    case ACTION_PALETTE_MODE_PALETTEX:
         if (TObjPlayer::is_player_valid_target(this->get_entity_id())) {
             run_palettex_callback(this->get_entity_id());
         }
@@ -4358,32 +4358,32 @@ s32 TObjPlayer::execute_palette_action(s32 mode, TObjCollidable *target) {
 }
 
 s32 TObjPlayer::handle_palette_button_input() {
-    if (pad_binding.is_button_pressed(BUTTON_A) && is_palette_slot_enabled(1)) {
-        s32 mode;
+    if (pad_binding.is_button_pressed(BUTTON_A) && is_palette_slot_enabled(ACTION_PALETTE_SLOT_A)) {
+        s32 slot;
         TObjCollidable *target;
         if (has_action_palette_entry()) {
             target = find_entity_by_id(this->lock_on_cursor->selection.target.get_entity_id());
-            mode = 0;
+            slot = ACTION_PALETTE_SLOT_TARGET;
         } else {
             target = 0;
-            mode = 1;
+            slot = ACTION_PALETTE_SLOT_A;
         }
-        if (execute_palette_action(mode, target) != 0) {
-            TWindowCtrl::dispatch_to_child(this->get_entity_id(), 1);
+        if (execute_palette_action(slot, target) != 0) {
+            TWindowCtrl::dispatch_to_child(this->get_entity_id(), ACTION_PALETTE_SLOT_A);
             return 1;
         }
-    } else if (pad_binding.is_button_pressed(BUTTON_X) && is_palette_slot_enabled(2)) {
+    } else if (pad_binding.is_button_pressed(BUTTON_X) && is_palette_slot_enabled(ACTION_PALETTE_SLOT_X)) {
         if (is_palettex_activated(this->get_entity_id()) && this->action_palettes.is_primary_first_bank()) {
             if (TObjPlayer::is_player_valid_target(this->get_entity_id())) {
                 run_palettex_callback(this->get_entity_id());
             }
-        } else if (this->execute_palette_action(2, 0) != 0) {
-            TWindowCtrl::dispatch_to_child(this->get_entity_id(), 2);
+        } else if (this->execute_palette_action(ACTION_PALETTE_SLOT_X, 0) != 0) {
+            TWindowCtrl::dispatch_to_child(this->get_entity_id(), ACTION_PALETTE_SLOT_X);
             return 1;
         }
-    } else if (pad_binding.is_button_pressed(BUTTON_B) && is_palette_slot_enabled(3) &&
-               this->execute_palette_action(3, 0) != 0) {
-        TWindowCtrl::dispatch_to_child(this->get_entity_id(), 3);
+    } else if (pad_binding.is_button_pressed(BUTTON_B) && is_palette_slot_enabled(ACTION_PALETTE_SLOT_B) &&
+               this->execute_palette_action(ACTION_PALETTE_SLOT_B, 0) != 0) {
+        TWindowCtrl::dispatch_to_child(this->get_entity_id(), ACTION_PALETTE_SLOT_B);
         return 1;
     }
     return 0;
@@ -4407,41 +4407,41 @@ s32 TObjPlayer::is_palette_slot_enabled(s32 slot) {
 
 s32 TObjPlayer::dispatch_palette_action(u32 act) {
     switch (act) {
-    case 0:
-        return ((s32)try_use_item_by_type(3, 0, 0));
-    case 1:
-        return ((s32)try_use_item_by_type(3, 0, 1));
-    case 2:
-        return ((s32)try_use_item_by_type(3, 0, 2));
-    case 3:
-        return ((s32)try_use_item_by_type(3, 1, 0));
-    case 4:
-        return ((s32)try_use_item_by_type(3, 1, 1));
-    case 5:
-        return ((s32)try_use_item_by_type(3, 1, 2));
-    case 6:
-        return ((s32)try_use_item_by_type(3, 6, 0));
-    case 7:
-        return ((s32)try_use_item_by_type(3, 6, 1));
-    case 8:
-        return check_can_add_item((s8)(3), (s8)(3));
-    case 9:
-        return check_can_add_item((s8)(3), (s8)(4));
-    case 10:
+    case ACTION_PALETTE_ITEM_MONOMATE:
+        return ((s32)try_use_item_by_type(ITEM_TYPE_TOOL, TOOL_GROUP_MATE, 0));
+    case ACTION_PALETTE_ITEM_DIMATE:
+        return ((s32)try_use_item_by_type(ITEM_TYPE_TOOL, TOOL_GROUP_MATE, 1));
+    case ACTION_PALETTE_ITEM_TRIMATE:
+        return ((s32)try_use_item_by_type(ITEM_TYPE_TOOL, TOOL_GROUP_MATE, 2));
+    case ACTION_PALETTE_ITEM_MONOFLUID:
+        return ((s32)try_use_item_by_type(ITEM_TYPE_TOOL, TOOL_GROUP_FLUID, 0));
+    case ACTION_PALETTE_ITEM_DIFLUID:
+        return ((s32)try_use_item_by_type(ITEM_TYPE_TOOL, TOOL_GROUP_FLUID, 1));
+    case ACTION_PALETTE_ITEM_TRIFLUID:
+        return ((s32)try_use_item_by_type(ITEM_TYPE_TOOL, TOOL_GROUP_FLUID, 2));
+    case ACTION_PALETTE_ITEM_ANTIDOTE:
+        return ((s32)try_use_item_by_type(ITEM_TYPE_TOOL, TOOL_GROUP_STATUS_CURE, 0));
+    case ACTION_PALETTE_ITEM_ANTIPARALYSIS:
+        return ((s32)try_use_item_by_type(ITEM_TYPE_TOOL, TOOL_GROUP_STATUS_CURE, 1));
+    case ACTION_PALETTE_ITEM_SOL_ATOMIZER:
+        return check_can_add_item((s8)ITEM_TYPE_TOOL, (s8)TOOL_GROUP_SOL_ATOMIZER);
+    case ACTION_PALETTE_ITEM_MOON_ATOMIZER:
+        return check_can_add_item((s8)ITEM_TYPE_TOOL, (s8)TOOL_GROUP_MOON_ATOMIZER);
+    case ACTION_PALETTE_ITEM_STAR_ATOMIZER:
         technique_state.reset_slots();
-        return check_can_add_item((s8)(3), (s8)(5));
-    case 11:
-        return check_can_add_item((s8)(3), (s8)(7));
-    case 12:
-        return check_can_add_item((s8)(3), (s8)(8));
-    case 13:
-        return send_trap_packet(0);
-    case 14:
-        return send_trap_packet(1);
-    case 15:
-        return send_trap_packet(2);
-    case 16:
-        return send_trap_packet(3);
+        return check_can_add_item((s8)ITEM_TYPE_TOOL, (s8)TOOL_GROUP_STAR_ATOMIZER);
+    case ACTION_PALETTE_ITEM_TELEPIPE:
+        return check_can_add_item((s8)ITEM_TYPE_TOOL, (s8)TOOL_GROUP_TELEPIPE);
+    case ACTION_PALETTE_ITEM_TRAP_VISION:
+        return check_can_add_item((s8)ITEM_TYPE_TOOL, (s8)TOOL_GROUP_TRAP_VISION);
+    case ACTION_PALETTE_ITEM_FIRE_TRAP:
+        return send_trap_packet(TRAP_KIND_FIRE);
+    case ACTION_PALETTE_ITEM_FREEZE_TRAP:
+        return send_trap_packet(TRAP_KIND_FREEZE);
+    case ACTION_PALETTE_ITEM_SLOW_TRAP:
+        return send_trap_packet(TRAP_KIND_SLOW);
+    case ACTION_PALETTE_ITEM_CONFUSE_TRAP:
+        return send_trap_packet(TRAP_KIND_CONFUSE);
     default:
         return 0;
     }
@@ -4493,7 +4493,7 @@ s32 TObjPlayer::can_use_item(TItem *item) {
             break;
         case TOOL_GROUP_MOON_ATOMIZER:
             if (this->lock_on_cursor != NULL) {
-                slot = this->lock_on_cursor->find_by_pos(4, 9);
+                slot = this->lock_on_cursor->find_by_pos(ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MOON_ATOMIZER);
                 if (slot == NULL) {
                     return 0;
                 }
@@ -4571,14 +4571,14 @@ int TObjPlayer::try_use_item_by_type(int kind, int group, int subgroup) {
 
 void TObjPlayer::disable_action_input() {
     this->set_state_flags(0x400);
-    disable_palette_slot(1);
-    disable_palette_slot(2);
-    disable_palette_slot(3);
+    disable_palette_slot(ACTION_PALETTE_SLOT_A);
+    disable_palette_slot(ACTION_PALETTE_SLOT_X);
+    disable_palette_slot(ACTION_PALETTE_SLOT_B);
 }
 
 void TObjPlayer::disable_primary_action_input() {
     this->set_state_flags(0x400);
-    disable_palette_slot(1);
+    disable_palette_slot(ACTION_PALETTE_SLOT_A);
 }
 
 void TObjPlayer::enable_action_input() {

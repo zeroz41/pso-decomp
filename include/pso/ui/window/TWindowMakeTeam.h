@@ -9,7 +9,32 @@ struct TKeyBoardControl;
 class TWindowMenuInfomation;
 class TWindowMenu;
 
+// The entry ids of the menu create_menu builds (its labels name them).
+enum make_team_entry_id {
+    MAKE_TEAM_ENTRY_TEAM_NAME = 0,
+    MAKE_TEAM_ENTRY_PASSWORD = 1,
+    MAKE_TEAM_ENTRY_PLAY_MODE = 2,
+    MAKE_TEAM_ENTRY_DIFFICULTY = 3,
+    MAKE_TEAM_ENTRY_REGISTRATION = 4,
+};
+
 struct TWindowMakeTeam : public TObject {
+    // state, named after what run_task does in each.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_RETURN_TO_MENU = 1, // close the keyboard or submenu
+        STATE_MENU = 2,
+        STATE_OPEN_TEAM_NAME_KEYBOARD = 3,
+        STATE_TEAM_NAME_KEYBOARD = 4,
+        STATE_OPEN_PASSWORD_KEYBOARD = 5,
+        STATE_PASSWORD_KEYBOARD = 6,
+        STATE_OPEN_PLAY_MODE_MENU = 7,
+        STATE_PLAY_MODE_MENU = 8,
+        STATE_OPEN_DIFFICULTY_MENU = 9,
+        STATE_DIFFICULTY_MENU = 10,
+        STATE_DONE = 11,
+    };
+
     TWindowMakeTeam(TObject *parent, s32 kind);
     virtual ~TWindowMakeTeam();
     static const char *class_name;

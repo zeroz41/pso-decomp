@@ -109,7 +109,7 @@ s32 TWindowSubTechnique::lookup_technique(s32 technique, s32 client) {
     if (player == NULL) {
         return 0;
     }
-    return player->can_use_palette_action(3, technique);
+    return player->can_use_palette_action(ACTION_PALETTE_MODE_TECHNIQUE, technique);
 }
 
 // The technique id reaches the name lookup and the three menu entries as a short (CodeWarrior: the original
@@ -241,8 +241,8 @@ void TWindowSubTechnique::run_task() {
     s32 port = is_player_input_active(playerIndex);
     TObjPlayer *player = get_player_by_client_id(playerIndex);
     switch (state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_OPEN_CATEGORY_MENU:
         if (help_window != NULL) {
             help_window->close();
             help_window = NULL;
@@ -255,8 +255,8 @@ void TWindowSubTechnique::run_task() {
         technique_menu->set_status_flag_80();
         TWindowSubTechnique::get_current_selection(&shown_tp, &shown_hold_status, playerIndex);
         category_menu->clear_flag_and_release();
-        state = 2;
-    case 2: {
+        state = STATE_CATEGORY_MENU;
+    case STATE_CATEGORY_MENU: {
         s32 r = category_changed();
         if (r == 1 || TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
             rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
@@ -266,13 +266,13 @@ void TWindowSubTechnique::run_task() {
         }
         if (category_menu->is_cancelled()) {
             parent_menu->on_submenu_closed();
-            state = 6;
+            state = STATE_CLOSED;
         } else if (category_menu->is_decided()) {
-            state = 3;
+            state = STATE_OPEN_TECHNIQUE_MENU;
         }
         break;
     }
-    case 3:
+    case STATE_OPEN_TECHNIQUE_MENU:
         help_window =
             TWindowMessage::create(get_window_layout_position(20), technique_help_window_size, 1, (s32)playerIndex);
         help_window->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 2));
@@ -281,33 +281,33 @@ void TWindowSubTechnique::run_task() {
         technique_menu->show_selection_highlight();
         technique_menu->clear_flag_and_release();
         technique_menu->clear_cancelled();
-        state = 4;
-    case 4:
+        state = STATE_TECHNIQUE_MENU;
+    case STATE_TECHNIQUE_MENU:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
             rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
         }
         update_selected_help((s16)technique_menu->get_selected_value());
         if (technique_menu->is_cancelled()) {
-            state = 1;
+            state = STATE_OPEN_CATEGORY_MENU;
         }
         if (technique_menu->is_decided()) {
-            state = 5;
+            state = STATE_TECHNIQUE_DECIDED;
         }
         break;
-    case 5:
+    case STATE_TECHNIQUE_DECIDED:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (TWindowSubTechnique::is_technique_available((s16)technique_menu->get_selected_value(), playerIndex) == 0 ||
             test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
-            state = 1;
+            state = STATE_OPEN_CATEGORY_MENU;
         } else if (player->try_equip_item((s16)technique_menu->get_selected_value()) != 0) {
-            state = 1;
+            state = STATE_OPEN_CATEGORY_MENU;
         }
         break;
-    case 6:
+    case STATE_CLOSED:
         break;
     }
 }
@@ -336,7 +336,7 @@ TWindowSubTechnique::TWindowSubTechnique(TWindowMainMenu *parent, s32 client) : 
     help_window = NULL;
     current_category = -1;
     help_technique = TECHNIQUE_NONE;
-    state = 0;
+    state = STATE_INIT;
 }
 
 const char *get_technique_description_text(s32 technique) {

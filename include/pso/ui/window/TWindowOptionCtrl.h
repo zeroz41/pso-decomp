@@ -20,12 +20,45 @@ struct NJS_POINT2;
 class TWindowCheckBox;
 
 struct TWindowOptionCtrl : public TObject {
+    // The states of run_task. The entries of the main menu and of the network option menu carry the state they start
+    // as their value.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_OPEN_MAIN_MENU = 1,
+        STATE_MAIN_MENU = 2,
+        STATE_OPEN_LANGUAGE = 3,
+        STATE_LANGUAGE = 4,
+        STATE_OPEN_BGM_TEST = 5,
+        STATE_BGM_TEST = 6,
+        STATE_OPEN_SOUND = 7,
+        STATE_SOUND = 8,
+        STATE_OPEN_SOUND_BALANCE = 9,
+        STATE_SOUND_BALANCE = 10,
+        STATE_CHECK_SNAPSHOT_FILE = 11,
+        STATE_READ_SNAPSHOT = 12,
+        STATE_SNAPSHOT_WINDOW = 13,
+        STATE_OPEN_CARD_SETUP = 14,
+        STATE_CARD_SETUP = 15,
+        STATE_OPEN_NETWORK_OPTION = 16,
+        STATE_NETWORK_OPTION = 17,
+        STATE_OPEN_UDP_OPTION = 18,
+        STATE_UDP_OPTION = 19,
+        STATE_PROVIDER_OPTION = 20,
+        STATE_BUY_LICENSE = 21,
+        STATE_CONFIRM_MENU_UNUSED = 22,
+        STATE_OPEN_YES_NO = 23,
+        STATE_YES_NO = 24,
+        STATE_OPEN_SERIAL_INFO = 25,
+        STATE_SERIAL_INFO = 26,
+        STATE_END = 27,
+    };
+
     TWindowOptionCtrl(TObject *parent);
     virtual ~TWindowOptionCtrl();
     s8 state;
     u8 flags;
-    s16 saved_sound_mode; // the sound output mode when the window opened
-    s16 sound_mode;
+    s16 saved_sound_mode; // the sound_mode_option when the window opened
+    s16 sound_mode;       // sound_mode_option
     u8 pad_22[0x2];
     s32 dial_selection; // read by TAdDialingSelectGC: 1 network setup, 3 license purchase (web mode), 4 none
     TWindowMenu *main_menu;

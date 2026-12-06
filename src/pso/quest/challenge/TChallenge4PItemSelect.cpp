@@ -275,10 +275,10 @@ s32 update_challenge_result_player_locks() {
             if (player && !(player)->check_player_flag1()) {
                 send_impose_hold(player, (int)(-1));
                 obj_set_flag_20000(player);
-                player->disable_palette_slot(0);
-                player->disable_palette_slot(1);
-                player->disable_palette_slot(2);
-                player->disable_palette_slot(3);
+                player->disable_palette_slot(ACTION_PALETTE_SLOT_TARGET);
+                player->disable_palette_slot(ACTION_PALETTE_SLOT_A);
+                player->disable_palette_slot(ACTION_PALETTE_SLOT_X);
+                player->disable_palette_slot(ACTION_PALETTE_SLOT_B);
                 if (!(player)->is_hold_flag_set())
                     set_player_hold_flag(player);
                 TWindowCtrl::disable_client_main_menu(player->get_entity_id());

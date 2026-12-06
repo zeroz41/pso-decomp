@@ -56,7 +56,8 @@ enum main_cursor_phase_id {
 };
 
 struct TMainCursor : public TObject {
-    TMainCursor(TObject *parent, u16 entity_id, s32 target_id, s32 action_palette, s32 active, u16 client_id, f32 size);
+    TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_palette_mode action_palette, s32 active,
+                u16 client_id, f32 size);
     virtual ~TMainCursor();
     void set_size(f32);
     u32 phase; // main_cursor_phase_id

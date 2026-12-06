@@ -430,14 +430,14 @@ s32 TWindowChat::update_word_select_window() {
         return 0;
     }
     mode_code = word_window->get_mode_code();
-    if (mode_code == 0) {
+    if (mode_code == WORD_SELECT_RESULT_NONE) {
         return 0;
     }
-    if (mode_code == 2) {
+    if (mode_code == WORD_SELECT_RESULT_CLOSED) {
         this->set_input_active();
         return 1;
     }
-    if (mode_code != 1) {
+    if (mode_code != WORD_SELECT_RESULT_FINISHED) {
         return 0;
     }
     this->set_active_flag();

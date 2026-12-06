@@ -52,9 +52,9 @@ TCustomizeMenuCtrl::TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client) : TO
     help_window->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 2));
     call_if_split_screen(help_window, client_id);
     custom_select = NULL;
-    help_kind = 0;
+    help_kind = ACTION_PALETTE_MODE_NONE;
     help_id = 0;
-    state = 0;
+    state = STATE_INIT;
 }
 
 TCustomizeMenuCtrl::~TCustomizeMenuCtrl() {
@@ -75,40 +75,40 @@ TCustomizeMenuCtrl::~TCustomizeMenuCtrl() {
 void TCustomizeMenuCtrl::run_task() {
     PaletteAction ev;
     switch (state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_CLOSE_SELECT:
         if (custom_select != NULL) {
             custom_select->close();
             custom_select = NULL;
         }
         this->custom_equip->clear_flag_and_set_entry_state();
-        state = 2;
-    case 2:
+        state = STATE_EQUIP_LIST;
+    case STATE_EQUIP_LIST:
         this->custom_equip->get_cursor_pos(&ev);
         update_customize_help_text(&ev);
         if (is_custom_equip_cancelled(this->custom_equip)) {
             main_menu->on_submenu_closed();
-            state = 5;
+            state = STATE_CLOSED;
         } else if (this->custom_equip->is_selected()) {
-            state = 3;
+            state = STATE_OPEN_SELECT;
         }
         break;
-    case 3:
+    case STATE_OPEN_SELECT:
         custom_select = new TWindowSubCustomSelect(client_id);
         custom_select->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 1));
-        state = 4;
-    case 4:
+        state = STATE_SELECT;
+    case STATE_SELECT:
         update_customize_help_text(custom_select->get_selected_action());
         if (custom_select->is_cancelled()) {
-            state = 1;
+            state = STATE_CLOSE_SELECT;
         }
         if (custom_select->is_active()) {
             PaletteAction *e = const_cast<PaletteAction *>(custom_select->get_selected_action());
             this->custom_equip->toggle_action_binding(e);
-            state = 1;
+            state = STATE_CLOSE_SELECT;
         }
         break;
-    case 5:
+    case STATE_CLOSED:
         break;
     }
 }
@@ -133,10 +133,10 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
     help_id = ev->slot;
     text_builder_reset();
     switch (ev->mode) {
-    case 0:
+    case ACTION_PALETTE_MODE_NONE:
         break;
-    case 2:
-        if (ev->slot == 2) {
+    case ACTION_PALETTE_MODE_ATTACK:
+        if (ev->slot == PLAYER_ATTACK_KIND_SPECIAL) {
             TItem *weapon = pl->get_equipped_weapon();
             if (weapon == NULL || weapon_has_extra_attack((TItemWeapon *)weapon) != 1) {
                 break;
@@ -144,12 +144,12 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
         }
         text_builder_append(get_help_text_string(ev->slot + TEXT_HELP_ATTACK));
         break;
-    case 3:
+    case ACTION_PALETTE_MODE_TECHNIQUE:
         if (TObjPlayer::validate_and_clear_slot(&pl->technique_state, ev->slot) != 0) {
             break;
         }
         text_builder_append(get_technique_name(ev->slot));
-        if (ev->slot != 17 && ev->slot != 14) {
+        if (ev->slot != TECHNIQUE_REVERSER && ev->slot != TECHNIQUE_RYUKER) {
             lvl = pl->technique_state.get_cast_technique_level(ev->slot);
             if (current_language != LANGUAGE_JAPANESE) {
                 append_text_space();
@@ -161,13 +161,13 @@ void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
         text_builder_append_int(calc_technique_parameters(ev->slot, lvl, NO_ENTITY_ID)->tp_cost);
         text_builder_append(get_help_text_string(ev->slot));
         break;
-    case 4:
+    case ACTION_PALETTE_MODE_ITEM:
         if (get_palette_consumable_count(ev->slot, client_id) == -1) {
             break;
         }
         text_builder_append(get_help_text_string(ev->slot + TEXT_HELP_MONOMATE));
         break;
-    case 7:
+    case ACTION_PALETTE_MODE_CURSOR_ACTION:
         break;
     }
     help_window->append_line(get_shared_text_buffer(), 0x82);

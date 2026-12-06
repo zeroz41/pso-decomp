@@ -31,8 +31,8 @@ const char *TWindowSnapShot::class_name = "TWindowSnapShot";
 SnapShotWindowLayout window_snapshot_layout_entries = {
     2,
     1,
-    { 6, { 372.0f, 240.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 4 },
-    { 3, { 399.0f, 240.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_SPRITE_PART, { 372.0f, 240.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_TEXT, { 399.0f, 240.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 WindowDescriptor window_snapshot_layout = {

@@ -38,7 +38,7 @@ TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
     }
     TWindowCtrl::disable_client_main_menu(local_client_id);
     TWindowCtrl::hide_client_lock_on_window(local_client_id);
-    state = 0;
+    state = STATE_INIT;
 }
 
 TWindowTradeRequest::~TWindowTradeRequest() {
@@ -52,7 +52,7 @@ TWindowTradeRequest::~TWindowTradeRequest() {
     if (player != NULL) {
         player->init_parts();
     }
-    if (state == 2U) {
+    if (state == (u32)STATE_ACCEPTED) {
         TWindowCtrl::try_open_battle_menu(local_client_id, 0x1D);
     }
 }
@@ -60,12 +60,12 @@ TWindowTradeRequest::~TWindowTradeRequest() {
 void TWindowTradeRequest::run_task() {
     s32 slot;
     switch (state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_PROMPT:
         if (dialog->is_cancelled()) {
             TWindowTradeRequest::reset_trade();
             TWindowTradeRequest::close_request_window();
-            state = 3;
+            state = STATE_DECLINED;
             break;
         }
         if (dialog->is_child_visible()) {
@@ -73,17 +73,17 @@ void TWindowTradeRequest::run_task() {
             if (slot == 0) {
                 send_trade_proposal_modify();
                 TWindowTradeRequest::close_request_window();
-                state = 2;
+                state = STATE_ACCEPTED;
             }
             if (slot == 1) {
                 TWindowTradeRequest::reset_trade();
                 TWindowTradeRequest::close_request_window();
-                state = 3;
+                state = STATE_DECLINED;
             }
         }
         break;
-    case 2:
-    case 3:
+    case STATE_ACCEPTED:
+    case STATE_DECLINED:
     default:
         break;
     }

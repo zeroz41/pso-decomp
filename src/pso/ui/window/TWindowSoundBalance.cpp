@@ -26,10 +26,10 @@
 SoundBalanceWindowLayout window_sound_balance_layout_entries = {
     4,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "BGM" },
-    { 3, { 0.0f, 18.0f }, 0.5f, 0xFFFFFFFF, 0, "SE" },
-    { 1, { 288.0f, 4.0f }, 0.5f, 0xFFFF0000, 8, 100.0f, 250.0f, 250.0f },
-    { 1, { 288.0f, 22.0f }, 0.5f, 0xFF0000FF, 8, 100.0f, 100.0f, 100.0f },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "BGM" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 18.0f }, 0.5f, 0xFFFFFFFF, 0, "SE" },
+    { LAYOUT_RECORD_STATUS_GAUGE, { 288.0f, 4.0f }, 0.5f, 0xFFFF0000, 8, 100.0f, 250.0f, 250.0f },
+    { LAYOUT_RECORD_STATUS_GAUGE, { 288.0f, 22.0f }, 0.5f, 0xFF0000FF, 8, 100.0f, 100.0f, 100.0f },
 };
 WindowDescriptor window_sound_balance_settings = {
     { 470.0f, 60.0f },

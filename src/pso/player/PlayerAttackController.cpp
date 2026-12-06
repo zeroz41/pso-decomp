@@ -102,7 +102,7 @@ CapturedTargetList *PlayerAttackController::capture_lockon_targets(TObjPlayer *p
     slot = player->find_palette_lockon_slot();
     if (slot == 0)
         return 0;
-    if (get_cursor_palette_mode(slot) != 2)
+    if (get_cursor_palette_mode(slot) != ACTION_PALETTE_MODE_ATTACK)
         return 0;
     lock_range = slot->lock_range;
     horizontal_cone_cos = slot->horizontal_cone_cos;
@@ -186,7 +186,7 @@ void PlayerAttackController::queue_physical_attack_input(TObjPlayer *player, s32
             set_saved_attack_stage(maximum_stage);
         }
         kind = player->get_action_palette_entry(channel);
-        player->set_action_palette_state_mode(2);
+        player->set_action_palette_state_mode(ACTION_PALETTE_MODE_ATTACK);
         set_queued_kind(kind);
         TWindowCtrl::dispatch_to_child((u16)player->get_entity_id(), channel);
     }

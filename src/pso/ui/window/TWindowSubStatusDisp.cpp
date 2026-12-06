@@ -31,157 +31,168 @@ const char *TWindowSubStatusDisp::class_name = "TWindowSubStatusDisp";
 SummaryPageLayout TWindowSubStatusDisp::summary_page_layout = {
     18,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 210.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "Lv" },
-    { 4, { 269.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 1 },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 7, { 271.0f, 20.0f }, { 32.0f, 32.0f }, 0.0f, 0.0f, 1.0f, 1.0f, 0.5f, 0xFFFFFFFF, NULL, 0, 4 },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 128.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 128.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 128.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 210.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "Lv" },
+    { LAYOUT_RECORD_NUMBER, { 269.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 1 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_DIRECT_SPRITE_PART,
+      { 271.0f, 20.0f },
+      { 32.0f, 32.0f },
+      0.0f,
+      0.0f,
+      1.0f,
+      1.0f,
+      0.5f,
+      0xFFFFFFFF,
+      NULL,
+      0,
+      4 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 128.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 128.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 128.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 StatPageLayout TWindowSubStatusDisp::stat_page_layout = {
     36,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
 };
 
 ResistanceLayout TWindowSubStatusDisp::resistance_layout = {
     30,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
 };
 
 RecordSummaryLayout TWindowSubStatusDisp::record_summary_layout = {
     16,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 138.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 138.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 138.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 138.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 134.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 216.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 138.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 138.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 138.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 138.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 134.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 216.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
 };
 
 RankTimeRecordsLayout TWindowSubStatusDisp::rank_time_records_layout = {
     16,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
 };
 
 NumberedTimesLayout TWindowSubStatusDisp::numbered_times_layout = {
     10,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 160.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 160.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 160.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 160.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 160.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 160.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 160.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 160.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
 };
 
 void *TWindowSubStatusDisp::window_layout[5] = {
@@ -209,7 +220,7 @@ TWindowSubStatusDisp::TWindowSubStatusDisp(s32 client)
     : TWindowBase((u8 *)TWindowSubStatusDisp::window_layout, client, (u8 *)get_window_layout_position(25)) {
     m_name = TWindowSubStatusDisp::class_name;
     client_index = client;
-    page = 0;
+    page = PAGE_PLAYER_PARAMETER;
     requested_page = page;
     scale_x = 1.0f;
     scale_y = 1.0f;
@@ -269,13 +280,13 @@ void TWindowSubStatusDisp::dispatch_page_init() {
     };
 
     switch (page) {
-    case 0:
+    case PAGE_PLAYER_PARAMETER:
         (this->*page0[page_indicator->get_type()])();
         break;
-    case 1:
+    case PAGE_ONLINE_SCORE:
         (this->*page1[page_indicator->get_type()])();
         break;
-    case 2:
+    case PAGE_OFFLINE_SCORE:
         (this->*page2[page_indicator->get_type()])();
         break;
     }
@@ -301,13 +312,13 @@ void TWindowSubStatusDisp::dispatch_page_update() {
     };
 
     switch (page) {
-    case 0:
+    case PAGE_PLAYER_PARAMETER:
         (this->*page0[page_indicator->get_type()])();
         break;
-    case 1:
+    case PAGE_ONLINE_SCORE:
         (this->*page1[page_indicator->get_type()])();
         break;
-    case 2:
+    case PAGE_OFFLINE_SCORE:
         (this->*page2[page_indicator->get_type()])();
         break;
     }
@@ -549,7 +560,7 @@ void TWindowSubStatusDisp::vt18() {}
 // rank letters by clear rank
 const char *challenge_rank_letters[4] = { "", "B", "A", "S" };
 
-// Best-time records page: STATUS_PAGE_OFFLINE_SCORE shows the split-screen record sets.
+// Best-time records page: TWindowSubStatusDisp::PAGE_OFFLINE_SCORE shows the split-screen record sets.
 void TWindowSubStatusDisp::vt4() {
     enum { RecordEntryHidden = 2 };
 
@@ -558,7 +569,7 @@ void TWindowSubStatusDisp::vt4() {
     }
     init_window_layout_entries(&entry_list, &TWindowSubStatusDisp::rank_time_records_layout, client_index);
     page_indicator->get_type();
-    s32 slot = page == 2 ? RECORD_SET_EP1_SPLIT : RECORD_SET_EP1;
+    s32 slot = page == PAGE_OFFLINE_SCORE ? RECORD_SET_EP1_SPLIT : RECORD_SET_EP1;
     WindowTextEntry *title = (WindowTextEntry *)get_array_entry(0);
     if (slot == RECORD_SET_EP1) {
         set_text_entry_string(title, TWindowSubStatusDisp::get_message_10(TEXT_MENU_ONLINE_CHALLENGE_RANK), 0);
@@ -628,7 +639,7 @@ void TWindowSubStatusDisp::vt4() {
     }
 
     slot = RECORD_SET_EP2;
-    if (page == 2) {
+    if (page == PAGE_OFFLINE_SCORE) {
         slot = RECORD_SET_EP2_SPLIT;
     }
     title = (WindowTextEntry *)get_array_entry(10);
@@ -708,10 +719,10 @@ void TWindowSubStatusDisp::vt5() {
 
 void TWindowSubStatusDisp::vt16() {}
 
-// The record set this page shows: STATUS_PAGE_OFFLINE_SCORE shows the split-screen sets.
+// The record set this page shows: TWindowSubStatusDisp::PAGE_OFFLINE_SCORE shows the split-screen sets.
 s32 TWindowSubStatusDisp::get_display_mode() {
     s32 r;
-    if (page == 2) {
+    if (page == PAGE_OFFLINE_SCORE) {
         s8 t = page_indicator->get_type();
         r = RECORD_SET_EP2_SPLIT;
         if (t == 2)

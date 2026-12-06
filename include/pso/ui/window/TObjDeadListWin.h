@@ -12,6 +12,12 @@ struct DeadPlayerName {
 
 class TObjDeadListWin : public TObject {
 public:
+    // m_phase, named after the handler run_task calls in each.
+    enum phase_id {
+        PHASE_REFRESH_NAMES = 0,
+        PHASE_UPDATE_COUNTDOWN = 1,
+    };
+
     static const char *class_name;
     s32 m_phase;
     TWindowMessage *m_window_handle;

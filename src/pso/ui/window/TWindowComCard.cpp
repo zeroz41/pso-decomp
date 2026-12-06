@@ -30,12 +30,12 @@ ComCardLayout com_card_layout_entries = {
     6,
     1,
     {
-        { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-        { 3, { 198.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-        { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-        { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-        { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-        { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { LAYOUT_RECORD_TEXT, { 198.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
     },
 };
 
@@ -59,18 +59,18 @@ const ComCardHelpRect com_card_help_panel_rect_table[14] = {
 void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card);
 
 s32 get_chain_help_mode(s32 chain_slot) {
-    return chain_slot + 10;
+    return chain_slot + STATUS_EFFECT_ICON_CHAIN_FIRST;
 }
 
 void WindowSpritePart::set_help_mode(s32 help_mode) {
     const ComCardHelpRect *rect;
 
-    if (help_mode == 14) {
+    if (help_mode == STATUS_EFFECT_ICON_NONE) {
         flags = (u16)(flags | 2);
         return;
     }
     flags = (u16)(flags & 0xFFFFFFFD);
-    if (help_mode < 10) {
+    if (help_mode < STATUS_EFFECT_ICON_CHAIN_FIRST) {
         kind = 1;
     } else {
         kind = 2;

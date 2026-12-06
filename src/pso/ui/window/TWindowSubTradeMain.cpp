@@ -62,7 +62,7 @@ void TWindowInputNumber::disable_input() {
 TWindowSubTradeMain::TWindowSubTradeMain(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     TObjPlayer *player;
     this->m_name = TWindowSubTradeMain::class_name;
-    this->state = 0;
+    this->state = STATE_INIT;
     this->flags = 0;
     this->timer = 0;
     client_id = client;
@@ -162,8 +162,8 @@ void TWindowSubTradeMain::run_task() {
         this->flags &= ~1;
     }
     switch (this->state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_OPEN_MENU:
         if (this->offer == NULL) {
             this->offer = this->create_trade_window();
         }
@@ -176,15 +176,15 @@ void TWindowSubTradeMain::run_task() {
         this->menu->request_show();
         this->menu->clear_flag_and_release();
         this->menu->clear_cancelled();
-        this->state = 2;
-    case 2:
+        this->state = STATE_MENU;
+    case STATE_MENU:
         if (this->menu->is_cancelled()) {
-            this->state = 23;
+            this->state = STATE_CANCEL_TRADE;
         } else if (this->menu->is_decided()) {
             this->state = this->menu->get_selected_value();
         }
         break;
-    case 3:
+    case STATE_ADD_ITEM:
         if (this->menu != NULL) {
             this->menu->request_close();
         }
@@ -201,16 +201,16 @@ void TWindowSubTradeMain::run_task() {
             this->help_item = this->create_help_item();
         }
         this->list->clear_decided();
-        this->state = 4;
-    case 4:
+        this->state = STATE_ADD_ITEM_LIST;
+    case STATE_ADD_ITEM_LIST:
         this->set_displayed_item(this->list->get_cursor_value());
         if (this->list->is_cancelled()) {
-            this->state = 5;
+            this->state = STATE_CLOSE_ADD_ITEM_LIST;
         } else if (this->list->is_decided()) {
-            this->state = 6;
+            this->state = STATE_ADD_ITEM_DECIDED;
         }
         break;
-    case 5:
+    case STATE_CLOSE_ADD_ITEM_LIST:
         if (this->help_item != NULL) {
             this->help_item->close();
             this->help_item = NULL;
@@ -225,9 +225,9 @@ void TWindowSubTradeMain::run_task() {
         if (this->request != NULL) {
             this->request->slide_to((f32 *)get_window_layout_position(97));
         }
-        this->state = 1;
+        this->state = STATE_OPEN_MENU;
         break;
-    case 6:
+    case STATE_ADD_ITEM_DECIDED:
         if (this->help_item != NULL) {
             this->help_item->close();
             this->help_item = NULL;
@@ -236,38 +236,38 @@ void TWindowSubTradeMain::run_task() {
         n = get_trade_list_items()->get_item_count(entry);
         if (n <= 1) {
             TWindowSubTradeMain::draw_request(entry, 1);
-            this->state = 9;
+            this->state = STATE_ADD_ITEM_DONE;
             break;
         }
         if (this->input_number == NULL) {
             this->input_number = this->create_input_number(n);
         }
-        this->state = 7;
-    case 7:
+        this->state = STATE_ADD_ITEM_AMOUNT;
+    case STATE_ADD_ITEM_AMOUNT:
         if (this->input_number->is_cancelled()) {
-            this->state = 8;
+            this->state = STATE_ADD_ITEM_AMOUNT_CANCELLED;
         }
         if (this->input_number->is_confirmed()) {
             n = this->input_number->get_value();
             TWindowSubTradeMain::draw_request(this->list->get_cursor_value(), n);
-            this->state = 9;
+            this->state = STATE_ADD_ITEM_DONE;
         }
         break;
-    case 8:
+    case STATE_ADD_ITEM_AMOUNT_CANCELLED:
         if (this->input_number != NULL) {
             this->input_number->close();
             this->input_number = NULL;
         }
-        this->state = 3;
+        this->state = STATE_ADD_ITEM;
         break;
-    case 9:
+    case STATE_ADD_ITEM_DONE:
         if (this->input_number != NULL) {
             this->input_number->close();
             this->input_number = NULL;
         }
-        this->state = 5;
+        this->state = STATE_CLOSE_ADD_ITEM_LIST;
         break;
-    case 10:
+    case STATE_CANCEL_CANDIDATE:
         if (this->menu != NULL) {
             this->menu->request_close();
         }
@@ -278,16 +278,16 @@ void TWindowSubTradeMain::run_task() {
             this->help_item = this->create_help_item();
         }
         this->request->clear_decided();
-        this->state = 11;
-    case 11:
+        this->state = STATE_CANCEL_CANDIDATE_LIST;
+    case STATE_CANCEL_CANDIDATE_LIST:
         this->set_displayed_item(this->request->get_cursor_value());
         if (this->request->is_cancelled()) {
-            this->state = 12;
+            this->state = STATE_CLOSE_CANCEL_CANDIDATE_LIST;
         } else if (this->request->is_decided()) {
-            this->state = 13;
+            this->state = STATE_CANCEL_CANDIDATE_DECIDED;
         }
         break;
-    case 12:
+    case STATE_CLOSE_CANCEL_CANDIDATE_LIST:
         if (this->help_item != NULL) {
             this->help_item->close();
             this->help_item = NULL;
@@ -297,9 +297,9 @@ void TWindowSubTradeMain::run_task() {
             this->request->clear_flag4();
             this->request->deactivate();
         }
-        this->state = 1;
+        this->state = STATE_OPEN_MENU;
         break;
-    case 13:
+    case STATE_CANCEL_CANDIDATE_DECIDED:
         if (this->help_item != NULL) {
             this->help_item->close();
             this->help_item = NULL;
@@ -308,38 +308,38 @@ void TWindowSubTradeMain::run_task() {
         n = get_trade_window_state()->get_item_count(entry);
         if (n <= 1) {
             TWindowSubTradeMain::draw_offer(entry, 1);
-            this->state = 16;
+            this->state = STATE_CANCEL_CANDIDATE_DONE;
             break;
         }
         if (this->input_number == NULL) {
             this->input_number = this->create_input_number(n);
         }
-        this->state = 14;
-    case 14:
+        this->state = STATE_CANCEL_CANDIDATE_AMOUNT;
+    case STATE_CANCEL_CANDIDATE_AMOUNT:
         if (this->input_number->is_cancelled()) {
-            this->state = 15;
+            this->state = STATE_CANCEL_CANDIDATE_AMOUNT_CANCELLED;
         }
         if (this->input_number->is_confirmed()) {
             n = this->input_number->get_value();
             TWindowSubTradeMain::draw_offer(this->request->get_cursor_value(), n);
-            this->state = 16;
+            this->state = STATE_CANCEL_CANDIDATE_DONE;
         }
         break;
-    case 15:
+    case STATE_CANCEL_CANDIDATE_AMOUNT_CANCELLED:
         if (this->input_number != NULL) {
             this->input_number->close();
             this->input_number = NULL;
         }
-        this->state = 10;
+        this->state = STATE_CANCEL_CANDIDATE;
         break;
-    case 16:
+    case STATE_CANCEL_CANDIDATE_DONE:
         if (this->input_number != NULL) {
             this->input_number->close();
             this->input_number = NULL;
         }
-        this->state = 12;
+        this->state = STATE_CLOSE_CANCEL_CANDIDATE_LIST;
         break;
-    case 17:
+    case STATE_VERIFY_ITEMS:
         if (this->menu != NULL) {
             this->menu->request_close();
         }
@@ -349,16 +349,16 @@ void TWindowSubTradeMain::run_task() {
         if (this->help_item == NULL) {
             this->help_item = this->create_help_item();
         }
-        this->state = 18;
-    case 18:
+        this->state = STATE_VERIFY_ITEMS_LIST;
+    case STATE_VERIFY_ITEMS_LIST:
         this->set_displayed_item(this->offer->get_cursor_value());
         if (this->offer->is_cancelled()) {
-            this->state = 19;
+            this->state = STATE_CLOSE_VERIFY_ITEMS_LIST;
         } else if (this->offer->is_decided()) {
-            this->state = 19;
+            this->state = STATE_CLOSE_VERIFY_ITEMS_LIST;
         }
         break;
-    case 19:
+    case STATE_CLOSE_VERIFY_ITEMS_LIST:
         if (this->help_item != NULL) {
             this->help_item->close();
             this->help_item = NULL;
@@ -369,12 +369,12 @@ void TWindowSubTradeMain::run_task() {
             this->offer->deactivate();
         }
         if (is_local_trade_offer_confirmation_requested()) {
-            this->state = 20;
+            this->state = STATE_CONFIRMED;
         } else {
-            this->state = 1;
+            this->state = STATE_OPEN_MENU;
         }
         break;
-    case 20:
+    case STATE_CONFIRMED:
         if (this->menu != NULL) {
             this->menu->open();
         }
@@ -385,15 +385,15 @@ void TWindowSubTradeMain::run_task() {
         this->confirm->request_show();
         this->confirm->clear_flag_and_release();
         set_local_trade_offer_confirmation();
-        this->state = 21;
-    case 21:
+        this->state = STATE_CONFIRMED_MENU;
+    case STATE_CONFIRMED_MENU:
         if (are_both_trade_offers_confirmed()) {
             this->confirm->enable_row(2, 0xFFEE946E);
         } else {
             this->confirm->disable_row(2);
         }
         if (this->confirm->is_cancelled()) {
-            this->state = 22;
+            this->state = STATE_CANCEL_CONFIRMATION;
         } else if (this->confirm->is_decided()) {
             this->state = this->confirm->get_selected_value();
             if (this->confirm != NULL) {
@@ -404,7 +404,7 @@ void TWindowSubTradeMain::run_task() {
             }
         }
         break;
-    case 22:
+    case STATE_CANCEL_CONFIRMATION:
         if (this->confirm != NULL) {
             this->confirm->close();
             this->confirm = NULL;
@@ -413,40 +413,40 @@ void TWindowSubTradeMain::run_task() {
             this->menu->clear_transition_flag();
         }
         clear_local_trade_offer_confirmation();
-        this->state = 1;
+        this->state = STATE_OPEN_MENU;
         break;
-    case 23:
+    case STATE_CANCEL_TRADE:
         if (this->menu != NULL) {
             this->menu->request_close();
         }
         if (this->dialog == NULL) {
             this->dialog = this->open_confirm_prompt();
         }
-        this->state = 24;
-    case 24:
+        this->state = STATE_CANCEL_TRADE_PROMPT;
+    case STATE_CANCEL_TRADE_PROMPT:
         if (this->dialog->is_cancelled()) {
-            this->state = 25;
+            this->state = STATE_CLOSE_CANCEL_TRADE_PROMPT;
         } else if (this->dialog->is_child_visible()) {
             if (this->dialog->get_selected_value() == 0) {
                 this->parent_menu->on_submenu_closed();
-                this->state = 34;
+                this->state = STATE_CLOSED;
             } else {
-                this->state = 25;
+                this->state = STATE_CLOSE_CANCEL_TRADE_PROMPT;
             }
         }
         break;
-    case 25:
+    case STATE_CLOSE_CANCEL_TRADE_PROMPT:
         if (this->dialog != NULL) {
             this->dialog->close();
             this->dialog = NULL;
         }
         if (is_local_trade_offer_confirmation_requested()) {
-            this->state = 20;
+            this->state = STATE_CONFIRMED;
         } else {
-            this->state = 1;
+            this->state = STATE_OPEN_MENU;
         }
         break;
-    case 26:
+    case STATE_FINAL_CONFIRMATION:
         if (this->menu != NULL) {
             this->menu->request_close();
         }
@@ -454,56 +454,56 @@ void TWindowSubTradeMain::run_task() {
             if (this->dialog == NULL) {
                 this->dialog = open_option_dialog_thunk(error_text);
             }
-            this->state = 28;
+            this->state = STATE_WAIT_FOR_FINAL_CONFIRMATION;
         } else {
             if (this->dialog == NULL) {
                 this->dialog = open_confirm_yes_no();
             }
-            this->state = 27;
+            this->state = STATE_FINAL_CONFIRMATION_PROMPT;
         }
-    case 27:
+    case STATE_FINAL_CONFIRMATION_PROMPT:
         if (!are_both_trade_offers_confirmed()) {
-            this->state = 29;
+            this->state = STATE_CLOSE_FINAL_CONFIRMATION_DIALOG;
         }
         if (this->dialog->is_cancelled()) {
-            this->state = 29;
+            this->state = STATE_CLOSE_FINAL_CONFIRMATION_DIALOG;
         } else if (this->dialog->is_child_visible()) {
             if (this->dialog->get_selected_value() == 0) {
                 this->dialog->close();
                 this->dialog = update_from_lobby();
                 set_local_trade_final_confirmation();
-                this->state = 28;
+                this->state = STATE_WAIT_FOR_FINAL_CONFIRMATION;
             } else {
-                this->state = 29;
+                this->state = STATE_CLOSE_FINAL_CONFIRMATION_DIALOG;
             }
         }
         break;
-    case 28:
+    case STATE_WAIT_FOR_FINAL_CONFIRMATION:
         if (!are_both_trade_offers_confirmed() ||
             (!(this->flags & 1) &&
              (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
               test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             clear_local_trade_final_confirmation();
-            this->state = 29;
+            this->state = STATE_CLOSE_FINAL_CONFIRMATION_DIALOG;
         }
         break;
-    case 29:
+    case STATE_CLOSE_FINAL_CONFIRMATION_DIALOG:
         if (this->dialog != NULL) {
             this->dialog->close();
             this->dialog = NULL;
         }
-        this->state = 20;
+        this->state = STATE_CONFIRMED;
         break;
-    case 30:
+    case STATE_OPEN_TRADE_STATUS:
         if (this->dialog != NULL) {
             this->dialog->close();
             this->dialog = NULL;
         }
         this->dialog = open_status_window();
         this->timer = 900;
-        this->state = 31;
-    case 31:
+        this->state = STATE_TRADE_STATUS;
+    case STATE_TRADE_STATUS:
         if (this->timer > 0) {
             this->timer--;
         } else if (!(this->flags & 1) &&
@@ -512,19 +512,19 @@ void TWindowSubTradeMain::run_task() {
             play_sound_effect(0x52F16, 0, 0, 0);
             TLobby::clear_flag400();
             this->timer = 900;
-            this->state = 32;
+            this->state = STATE_RESET_TRADE_SESSION;
         }
         break;
-    case 32:
+    case STATE_RESET_TRADE_SESSION:
         if (this->timer > 0) {
             this->timer--;
         } else {
             reset_trade_session();
-            this->state = 34;
+            this->state = STATE_CLOSED;
         }
         break;
     case 33:
-    case 34:
+    case STATE_CLOSED:
         break;
     }
 }
@@ -533,13 +533,19 @@ void TWindowSubTradeMain::render() {}
 
 TWindowMenu *TWindowSubTradeMain::build_trade_menu() {
     TWindowMenu *titled_window_menu;
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(92), 5,
-                                                   (0, TWindowSubStatusDisp::get_message_10(38)), client_id);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(218)), 6, 3);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(219)), 6, 10);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(220)), 6, 17);
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(221), 6, 20, (int)0xFFEE946E);
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(223), 6, 23, (int)0xFFEE6ED8);
+    titled_window_menu =
+        create_titled_window_menu(get_window_layout_position(92), 5,
+                                  (0, TWindowSubStatusDisp::get_message_10(TEXT_MENU_PURPOSE_TITLE)), client_id);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_ADD_ITEM)), 6,
+                                       STATE_ADD_ITEM);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_CANDIDATE)), 6,
+                                       STATE_CANCEL_CANDIDATE);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_VERIFY_ITEMS)), 6,
+                                       STATE_VERIFY_ITEMS);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CONFIRMED), 6,
+                                       STATE_CONFIRMED, (int)0xFFEE946E);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_TRADE), 6,
+                                       STATE_CANCEL_TRADE, (int)0xFFEE6ED8);
     titled_window_menu->update_layout_height(282.0f);
     titled_window_menu->align_menu_entry_positions();
     return titled_window_menu;
@@ -547,12 +553,17 @@ TWindowMenu *TWindowSubTradeMain::build_trade_menu() {
 
 TWindowMenu *TWindowSubTradeMain::create_trade_menu() {
     TWindowMenu *titled_window_menu;
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(94), 4,
-                                                   (0, TWindowSubStatusDisp::get_message_10(221)), client_id);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(220)), 6, 17);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(227)), 6, 22);
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(222), 6, 26, (int)0xFFEE946E);
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(223), 6, 23, (int)0xFFEE6ED8);
+    titled_window_menu =
+        create_titled_window_menu(get_window_layout_position(94), 4,
+                                  (0, TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CONFIRMED)), client_id);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_VERIFY_ITEMS)), 6,
+                                       STATE_VERIFY_ITEMS);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_CONFIRMATION)), 6,
+                                       STATE_CANCEL_CONFIRMATION);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_FINAL_CONFIRMATION), 6,
+                                       STATE_FINAL_CONFIRMATION, (int)0xFFEE946E);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_TRADE), 6,
+                                       STATE_CANCEL_TRADE, (int)0xFFEE6ED8);
     titled_window_menu->update_layout_height(282.0f);
     titled_window_menu->align_menu_entry_positions();
     return titled_window_menu;
@@ -694,7 +705,7 @@ void TWindowSubTradeMain::set_labels(s32 labels) {
 
 void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
     switch (this->state) {
-    case 2:
+    case STATE_MENU:
         if (this->menu != NULL) {
             if (on != 0) {
                 this->menu->enable_input();
@@ -703,7 +714,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
             }
         }
         break;
-    case 4:
+    case STATE_ADD_ITEM_LIST:
         if (this->help_item != NULL) {
             if (on != 0) {
                 this->help_item->unlock_page_flip();
@@ -719,8 +730,8 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
             }
         }
         break;
-    case 7:
-    case 14:
+    case STATE_ADD_ITEM_AMOUNT:
+    case STATE_CANCEL_CANDIDATE_AMOUNT:
         if (this->input_number != NULL) {
             if (on != 0) {
                 this->input_number->enable_input();
@@ -729,7 +740,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
             }
         }
         break;
-    case 11:
+    case STATE_CANCEL_CANDIDATE_LIST:
         if (this->help_item != NULL) {
             if (on != 0) {
                 this->help_item->unlock_page_flip();
@@ -745,7 +756,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
             }
         }
         break;
-    case 18:
+    case STATE_VERIFY_ITEMS_LIST:
         if (this->help_item != NULL) {
             if (on != 0) {
                 this->help_item->unlock_page_flip();
@@ -761,7 +772,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
             }
         }
         break;
-    case 21:
+    case STATE_CONFIRMED_MENU:
         if (this->confirm != NULL) {
             if (on != 0) {
                 this->confirm->enable_input();
@@ -770,8 +781,8 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
             }
         }
         break;
-    case 24:
-    case 27:
+    case STATE_CANCEL_TRADE_PROMPT:
+    case STATE_FINAL_CONFIRMATION_PROMPT:
         if (this->dialog != NULL) {
             if (on != 0) {
                 this->dialog->enable_choice_input();
@@ -780,7 +791,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
             }
         }
         break;
-    case 34:
+    case STATE_CLOSED:
         break;
     }
 }
@@ -819,10 +830,10 @@ void TWindowSubTradeMain::forward_to_child(s32 trade_state) {
 }
 
 void TWindowSubTradeMain::show_trade_status() {
-    state = 30;
+    state = STATE_OPEN_TRADE_STATUS;
 }
 
 void TWindowSubTradeMain::finish() {
     parent_menu->on_submenu_closed();
-    state = 34;
+    state = STATE_CLOSED;
 }

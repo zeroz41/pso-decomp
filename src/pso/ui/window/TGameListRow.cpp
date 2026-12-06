@@ -17,7 +17,7 @@ int TGameListRow::get_flag_4_bit() {
 
 TGameListRow::TGameListRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
     this->height = 18.0f;
-    this->icon = 51;
+    this->icon = ITEM_LIST_ICON_NONE;
     this->episode = -1;
     this->mode = -1;
     this->difficulty = -1;
@@ -100,7 +100,7 @@ void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_pl
     if (locked != 0) {
         this->icon = 24;
     } else {
-        this->icon = 51;
+        this->icon = ITEM_LIST_ICON_NONE;
     }
     len = measure_string_len(name);
     this->text = new char[len + 1];

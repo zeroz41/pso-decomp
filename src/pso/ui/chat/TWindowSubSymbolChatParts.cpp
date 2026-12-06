@@ -36,9 +36,9 @@ SymbolChatPartsWindowLayout symbol_chat_parts_layout_entries = {
     3,
     1,
     {
-        { 6, { 89.0f, 14.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.4f, -1, &hud_texlist, 0xA, 4 },
-        { 6, { 14.0f, 14.0f }, { 32.0f, 32.0f }, 0.0f, 192.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { 6, { 94.0f, 14.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.6f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 89.0f, 14.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.4f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 14.0f, 14.0f }, { 32.0f, 32.0f }, 0.0f, 192.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 94.0f, 14.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.6f, -1, &hud_texlist, 0xA, 4 },
     },
 };
 // clang-format on
@@ -375,7 +375,7 @@ void TWindowSubSymbolChatParts::handle_add() {
     }
     play_sound_effect(0x52D01, 0, 0, 0);
     this->result_flags = (u8)(this->result_flags | 1);
-    this->heading->set_state(2);
+    this->heading->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatParts::add_part() {
@@ -390,7 +390,7 @@ void TWindowSubSymbolChatParts::add_part() {
     play_sound_effect(0x52D01, 0, 0, 0);
     *help = 1;
     this->result_flags = (u8)(this->result_flags | 1);
-    this->heading->set_state(2);
+    this->heading->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatParts::handle_cancel() {

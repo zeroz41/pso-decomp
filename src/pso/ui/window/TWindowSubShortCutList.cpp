@@ -81,8 +81,8 @@ void TWindowSubShortCutList::refresh_entries() {
     do {
         chat_shortcut = (s32 *)get_chat_shortcut(index);
         switch (*chat_shortcut) {
-        case 0:
-            draw_entry(index, 51, 0, index);
+        case CHAT_SHORTCUT_KIND_NONE:
+            draw_entry(index, ITEM_LIST_ICON_NONE, 0, index);
             break;
         case CHAT_SHORTCUT_KIND_TEXT:
             text = get_chat_shortcut_text(chat_shortcut + 1);

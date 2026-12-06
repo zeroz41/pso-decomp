@@ -26,10 +26,10 @@ SymbolChatFaceTypeWindowLayout symbol_chat_face_type_layout_entries = {
     4,
     1,
     {
-        { 6, { 16.0f, 16.0f }, { 60.0f, 60.0f }, 2.0f, 194.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { 6, { 96.0f, 16.0f }, { 60.0f, 60.0f }, 2.0f, 130.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { 6, { 16.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 130.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { 6, { 96.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 194.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 16.0f, 16.0f }, { 60.0f, 60.0f }, 2.0f, 194.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 16.0f }, { 60.0f, 60.0f }, 2.0f, 130.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 16.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 130.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 96.0f, 96.0f }, { 60.0f, 60.0f }, 66.0f, 194.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
     },
 };
 // clang-format on
@@ -222,7 +222,7 @@ void TWindowSubSymbolChatFaceType::handle_input() {
 void TWindowSubSymbolChatFaceType::confirm_selection() {
     play_sound_effect(0x52D01, 0, 0, 0);
     this->result_flags = (u8)(this->result_flags | 1);
-    status_disp->set_state(2);
+    status_disp->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatFaceType::close_when_chat_closed() {
