@@ -10,6 +10,22 @@ class TParticleCtrl;
 class TObjPlayer;
 
 struct TObjEneRe2Flower : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action.
+    enum state_id {
+        STATE_HIDDEN = 0,
+        STATE_FADE_IN = 1,
+        STATE_WAIT = 2,
+        STATE_CHASE_TARGET = 3,
+        STATE_SHOOT = 4,
+        STATE_ATTACK = 5,
+        STATE_CURSE = 6,
+        STATE_LAUGH = 7,
+        STATE_SELF_DESTRUCT = 8,
+        STATE_DAMAGED = 9,
+        STATE_DIE = 10,
+        STATE_DESTROY = 11,
+    };
+
     TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneRe2Flower();
     virtual void run_task();
@@ -26,7 +42,7 @@ struct TObjEneRe2Flower : public TObjEneDD_ST {
     s32 is_rare_variant();
     void init_stub();
     s32 remap_sound_for_variant(s32 sound_id);
-    // dispatch_action's states 0-11, named by the motions they request through
+    // dispatch_action's states (state_id), named by the motions they request through
     // re2_flower_animation_descriptors (attack0 damege1 die2 laugh3 waitc4 waito5 wake6)
     // and by what they do.
     void state_hidden(s32 reason);
