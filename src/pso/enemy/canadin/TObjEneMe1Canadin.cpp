@@ -273,14 +273,14 @@ void TObjEneMe1Canadin::setup_enemy() {
     particle_emitter = 0;
     copy_argb(&core_color, (NJS_ARGB *)&me1_canadin_map_core_default_vec4);
     core_color.a = 0.0f;
-    fade_mode = 0;
+    fade_mode = CANADIN_FADE_NONE;
     core_color_packed = 0;
     fade_sequence = 0;
     fade_step_timer = 0;
     fade_cursor = 0;
     copy_pos();
     TObjEneDD::set_part_position(this, &bodies->offset, 0);
-    mode = 0;
+    mode = CANADIN_STATE_SPAWN;
     dispatch_action(mode, ENEMY_STATE_ENTER);
     if (leader != NULL) {
         leader_id = leader->get_entity_id();
@@ -323,14 +323,14 @@ void TObjEneMe1Canadin::run_task() {
 void TObjEneMe1Canadin::refresh_target() {}
 
 void TObjEneMe1Canadin::run_death_reaction() {
-    if ((mode != 13) && (mode != 11)) {
-        transition_enemy_state(13);
+    if ((mode != CANADIN_STATE_DEAD) && (mode != CANADIN_STATE_VANISH)) {
+        transition_enemy_state(CANADIN_STATE_DEAD);
     }
 }
 
 void TObjEneMe1Canadin::run_hit_reaction() {
-    if (mode != 12) {
-        transition_enemy_state(12);
+    if (mode != CANADIN_STATE_HURT) {
+        transition_enemy_state(CANADIN_STATE_HURT);
     }
 }
 
@@ -441,20 +441,20 @@ void TObjEneMe1Canadin::update_move() {
 
 void TObjEneMe1Canadin::select_next_attack_state() {
     if (status_flags & 0x100) {
-        transition_enemy_state(7);
+        transition_enemy_state(CANADIN_STATE_MELEE_ATTACK);
         return;
     }
     if (kind == 0) {
         if (attack_pattern < 2) {
-            transition_enemy_state(6);
+            transition_enemy_state(CANADIN_STATE_RANGED_ATTACK);
             attack_pattern += 1;
             return;
         }
-        transition_enemy_state(7);
+        transition_enemy_state(CANADIN_STATE_MELEE_ATTACK);
         attack_pattern = 0;
         return;
     }
-    transition_enemy_state(6);
+    transition_enemy_state(CANADIN_STATE_RANGED_ATTACK);
 }
 
 void TObjEneMe1Canadin::check_collisions() {
@@ -532,13 +532,13 @@ void TObjEneMe1Canadin::spawn_members() {}
 s32 TObjEneMe1Canadin::check_retreat_trigger() {
     if (status_flags & 0x20) {
         status_flags &= 0xFFFFFFDF;
-        transition_enemy_state(10);
+        transition_enemy_state(CANADIN_STATE_SELF_DESTRUCT);
         pad_40c = 0;
         return 1;
     }
     if (status_flags & 0x40) {
         status_flags &= 0xFFFFFFBF;
-        transition_enemy_state(11);
+        transition_enemy_state(CANADIN_STATE_VANISH);
         return 1;
     }
     return 0;
@@ -546,7 +546,7 @@ s32 TObjEneMe1Canadin::check_retreat_trigger() {
 
 s32 TObjEneMe1Canadin::try_trigger_action() {
     if (current_target == NULL) {
-        transition_enemy_state(14);
+        transition_enemy_state(CANADIN_STATE_RETURN_HOME);
         return 1;
     }
     return 0;
@@ -560,27 +560,27 @@ s32 TObjEneMe1Canadin::acquire_target(f32 range) {
 
 void TObjEneMe1Canadin::update_fade_sequence() {
     switch (this->fade_mode) {
-    case 0:
+    case CANADIN_FADE_NONE:
         break;
-    case 1:
+    case CANADIN_FADE_OUT:
         if (this->core_color.a > 0.0f) {
             this->core_color.a = this->core_color.a - 0.06f;
         } else {
             this->core_color.a = 0.0f;
-            this->fade_mode = 0;
+            this->fade_mode = CANADIN_FADE_NONE;
         }
         this->pack_color_rgba();
         break;
-    case 2:
+    case CANADIN_FADE_IN:
         if (this->core_color.a < 1.0f) {
             this->core_color.a += 0.06f;
         } else {
             this->core_color.a = 1.0f;
-            this->fade_mode = 0;
+            this->fade_mode = CANADIN_FADE_NONE;
         }
         this->pack_color_rgba();
         break;
-    case 3:
+    case CANADIN_FADE_SEQUENCE:
         this->fade_step_timer++;
         if ((f32)this->fade_step_timer >= 2.0f) {
             this->fade_step_timer = 0;
@@ -589,7 +589,7 @@ void TObjEneMe1Canadin::update_fade_sequence() {
                 this->core_color.a = 0.0f;
                 break;
             case 'c':
-                this->fade_mode = 0;
+                this->fade_mode = CANADIN_FADE_NONE;
                 copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
                 break;
             case 'a':
@@ -604,7 +604,7 @@ void TObjEneMe1Canadin::update_fade_sequence() {
 
 void TObjEneMe1Canadin::start_fade_sequence(s32 sequence) {
     set_core_color(&canadin_formation_fade_start_color);
-    fade_mode = 3;
+    fade_mode = CANADIN_FADE_SEQUENCE;
     fade_sequence = sequence;
     fade_step_timer = 2;
     fade_cursor = 0;
@@ -630,7 +630,7 @@ int TObjEneMe1Canadin::has_no_members() {
 }
 
 void TObjEneMe1Canadin::wake_leader() {
-    if (mode == 2) {
+    if (mode == CANADIN_STATE_HOVER) {
         leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
         leader->order_activation_now();
     }
@@ -717,55 +717,55 @@ void TObjEneMe1Canadin::deliver_discharge_attack(Vec *pos) {
 // (spins 150 frames, hp = 0), vanish, return home, motion test (steps through every action), move forward.
 void TObjEneMe1Canadin::dispatch_action(u32 which, s32 arg) {
     switch (which) {
-    case 0:
+    case CANADIN_STATE_SPAWN:
         state_spawn(arg);
         break;
-    case 1:
+    case CANADIN_STATE_APPEAR:
         state_appear(arg);
         break;
-    case 2:
+    case CANADIN_STATE_HOVER:
         state_hover(arg);
         break;
-    case 3:
+    case CANADIN_STATE_ACTIVATE:
         state_activate(arg);
         break;
-    case 4:
+    case CANADIN_STATE_RISE:
         state_rise(arg);
         break;
-    case 5:
+    case CANADIN_STATE_FORMATION:
         state_formation(arg);
         break;
-    case 6:
+    case CANADIN_STATE_RANGED_ATTACK:
         state_ranged_attack(arg);
         break;
-    case 7:
+    case CANADIN_STATE_MELEE_ATTACK:
         state_melee_attack(arg);
         break;
-    case 8:
+    case CANADIN_STATE_ORBIT:
         state_orbit(arg);
         break;
-    case 9:
+    case CANADIN_STATE_REGROUP:
         state_regroup(arg);
         break;
-    case 10:
+    case CANADIN_STATE_SELF_DESTRUCT:
         state_self_destruct(arg);
         break;
-    case 11:
+    case CANADIN_STATE_VANISH:
         state_vanish(arg);
         break;
-    case 12:
+    case CANADIN_STATE_HURT:
         hurt_state(arg);
         break;
-    case 13:
+    case CANADIN_STATE_DEAD:
         state_dead(arg);
         break;
-    case 14:
+    case CANADIN_STATE_RETURN_HOME:
         state_return_home(arg);
         break;
-    case 16:
+    case CANADIN_STATE_MOTION_TEST:
         state_motion_test(arg);
         break;
-    case 17:
+    case CANADIN_STATE_MOVE_FORWARD:
         state_move_forward(arg);
         break;
     }
@@ -775,11 +775,11 @@ void TObjEneMe1Canadin::state_spawn(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        set_next_mode(2);
+        set_next_mode(CANADIN_STATE_HOVER);
         this->set_intangible();
         status_flags |= 0x400000;
         move_action = 4;
-        fade_mode = 1;
+        fade_mode = CANADIN_FADE_OUT;
         stage = 0;
         return;
     case ENEMY_STATE_DECIDE:
@@ -787,7 +787,7 @@ void TObjEneMe1Canadin::state_spawn(s32 msg) {
             if (kind == 0) {
                 status_flags |= 0x100000;
             }
-            transition_enemy_state(1);
+            transition_enemy_state(CANADIN_STATE_APPEAR);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -805,18 +805,18 @@ void TObjEneMe1Canadin::state_appear(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(2);
+        this->set_next_mode(CANADIN_STATE_HOVER);
         this->status_flags &= ~0x400000;
         this->set_intangible();
         this->actorFlags |= 0x01000000;
         this->move_action = 4;
-        this->fade_mode = 1;
+        this->fade_mode = CANADIN_FADE_OUT;
         this->fade.start_fade_in();
         play_appear_effects(&this->position);
         return;
     case ENEMY_STATE_DECIDE:
         if (this->fade.advance_toward_max() != 0) {
-            this->transition_enemy_state(2);
+            this->transition_enemy_state(CANADIN_STATE_HOVER);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -836,20 +836,20 @@ void TObjEneMe1Canadin::state_hover(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        set_next_mode(2);
+        set_next_mode(CANADIN_STATE_HOVER);
         status_flags &= ~0x400000;
         this->set_intangible();
         actorFlags &= ~0x1000000;
         move_action = 4;
-        fade_mode = 1;
+        fade_mode = CANADIN_FADE_OUT;
         break;
     case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (status_flags & 1) {
                 status_flags &= 0xFFFFFFFE;
-                transition_enemy_state(3);
+                transition_enemy_state(CANADIN_STATE_ACTIVATE);
             } else if (enemy_has_live_target() != 0) {
-                transition_enemy_state(3);
+                transition_enemy_state(CANADIN_STATE_ACTIVATE);
             }
         }
         break;
@@ -875,7 +875,7 @@ void TObjEneMe1Canadin::state_activate(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
-        set_next_mode(3);
+        set_next_mode(CANADIN_STATE_ACTIVATE);
         status_flags &= ~0x400000;
         this->clear_intangible();
         actorFlags &= ~0x1000000;
@@ -886,16 +886,16 @@ void TObjEneMe1Canadin::state_activate(s32 msg) {
             core_color.b = p[3];
             pack_color_rgba();
         }
-        stage = 0;
+        stage = CANADIN_ACTIVATE_STAGE_DELAY;
         return;
     case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (status_flags & 2) {
                 status_flags &= ~2;
                 if (kind == 1) {
-                    transition_enemy_state(5);
+                    transition_enemy_state(CANADIN_STATE_FORMATION);
                 } else {
-                    transition_enemy_state(4);
+                    transition_enemy_state(CANADIN_STATE_RISE);
                 }
             }
         }
@@ -905,30 +905,30 @@ void TObjEneMe1Canadin::state_activate(s32 msg) {
         advance_animation();
         update_linked_position(200.0f);
         switch (stage) {
-        case 2:
+        case CANADIN_ACTIVATE_STAGE_UNUSED:
             break;
-        case 0:
+        case CANADIN_ACTIVATE_STAGE_DELAY:
             attack_delay -= 1;
             if (attack_delay <= 0) {
-                fade_mode = 2;
-                stage = 1;
+                fade_mode = CANADIN_FADE_IN;
+                stage = CANADIN_ACTIVATE_STAGE_FADE_IN;
                 play_sound_effect(0x4003B21A, &body_center, 0, 0);
             }
             break;
-        case 1:
-            if (fade_mode == 0) {
+        case CANADIN_ACTIVATE_STAGE_FADE_IN:
+            if (fade_mode == CANADIN_FADE_NONE) {
                 status_flags |= 0x8000;
                 switch (kind) {
                 case 0:
                     this->start_formation();
                 case 1:
-                    stage = 3;
+                    stage = CANADIN_ACTIVATE_STAGE_DONE;
                     break;
                 }
             }
             update_move();
             break;
-        case 3:
+        case CANADIN_ACTIVATE_STAGE_DONE:
             update_move();
             break;
         }
@@ -945,7 +945,7 @@ void TObjEneMe1Canadin::state_rise(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
-        set_next_mode(4);
+        set_next_mode(CANADIN_STATE_RISE);
         status_flags &= ~0x400000;
         this->clear_intangible();
         actorFlags |= 0x01000000;
@@ -973,14 +973,14 @@ void TObjEneMe1Canadin::state_formation(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
-        set_next_mode(5);
+        set_next_mode(CANADIN_STATE_FORMATION);
         status_flags &= ~0x400000;
         this->clear_intangible();
         actorFlags |= 0x01000000;
-        stage = 0;
+        stage = CANADIN_FORMATION_STAGE_WAIT;
         return;
     case ENEMY_STATE_DECIDE:
-        if ((this->check_retreat_trigger() == 0) && (stage == 3)) {
+        if ((this->check_retreat_trigger() == 0) && (stage == CANADIN_FORMATION_STAGE_DONE)) {
             attack_count = 0;
             this->select_next_attack_state();
         }
@@ -991,14 +991,14 @@ void TObjEneMe1Canadin::state_formation(s32 msg) {
         advance_animation();
         update_linked_position(200.0f);
         switch (stage) {
-        case 0:
+        case CANADIN_FORMATION_STAGE_WAIT:
             if (status_flags & 4) {
                 status_flags &= 0xFFFFFFFB;
                 if (has_status_flag(0x200)) {
-                    stage = 1;
+                    stage = CANADIN_FORMATION_STAGE_FADE;
                     start_fade_sequence(1);
                 } else {
-                    stage = 2;
+                    stage = CANADIN_FORMATION_STAGE_HOVER;
                     advance_state_4_to_5();
                     start_fade_sequence(3);
                 }
@@ -1006,21 +1006,21 @@ void TObjEneMe1Canadin::state_formation(s32 msg) {
             update_move();
             update_upper_hover_height();
             break;
-        case 1:
-            if (fade_mode == 0) {
-                stage = 3;
+        case CANADIN_FORMATION_STAGE_FADE:
+            if (fade_mode == CANADIN_FADE_NONE) {
+                stage = CANADIN_FORMATION_STAGE_DONE;
             }
             update_move();
             update_upper_hover_height();
             break;
-        case 2:
+        case CANADIN_FORMATION_STAGE_HOVER:
             update_move();
-            if (fade_mode != 0) {
+            if (fade_mode != CANADIN_FADE_NONE) {
                 update_upper_hover_height();
             } else {
                 hover_toward(position.y + random_hover_height);
                 if (status_flags & 0x80000) {
-                    stage = 3;
+                    stage = CANADIN_FORMATION_STAGE_DONE;
                 }
             }
             break;
@@ -1036,29 +1036,30 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
     pos = &this->work_point;
     switch (msg) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(6);
+        this->set_next_mode(CANADIN_STATE_RANGED_ATTACK);
         this->status_flags |= 0x10000;
         this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->actorFlags |= 0x01000000;
         this->set_core_color(&canadin_formation_reset_vec4);
-        this->stage = 1;
+        this->stage = CANADIN_RANGED_ATTACK_STAGE_APPROACH;
         this->stage_timer = 0;
         this->eff_line = 0;
         this->particle_emitter = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->check_retreat_trigger() == 0 && this->try_trigger_action() == 0 && this->stage == 6) {
+        if (this->check_retreat_trigger() == 0 && this->try_trigger_action() == 0 &&
+            this->stage == CANADIN_RANGED_ATTACK_STAGE_DONE) {
             if (this->status_flags & 0x100000) {
-                this->transition_enemy_state(8);
+                this->transition_enemy_state(CANADIN_STATE_ORBIT);
             } else {
-                this->transition_enemy_state(9);
+                this->transition_enemy_state(CANADIN_STATE_REGROUP);
             }
         }
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        if (this->stage == 1) {
+        if (this->stage == CANADIN_RANGED_ATTACK_STAGE_APPROACH) {
             if (this->update_linked_position(200.0f) == 0) {
                 break;
             }
@@ -1067,10 +1068,10 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
         }
         this->enemy_copy_target_destination();
         switch (this->stage) {
-        case 1:
+        case CANADIN_RANGED_ATTACK_STAGE_APPROACH:
             this->update_velocity();
             if (this->check_target() != 0) {
-                this->stage = 2;
+                this->stage = CANADIN_RANGED_ATTACK_STAGE_START_AIM;
                 this->status_flags |= 0x40000;
                 this->advance_state_4_to_5();
             } else {
@@ -1078,11 +1079,11 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
             }
             enemy_turn_and_move_xz_slide(512, 0.5f);
             break;
-        case 2:
+        case CANADIN_RANGED_ATTACK_STAGE_START_AIM:
             this->update_velocity();
             this->update_angle();
             if (this->requested_action == 1) {
-                this->stage = 3;
+                this->stage = CANADIN_RANGED_ATTACK_STAGE_AIM;
                 this->set_core_color(&me1_canadin_map_core_default_vec4);
                 VecCopy(pos, &this->destination);
                 this->eff_line = new TObjEneMe1Canadin_EffLine(this, this->node_points, pos);
@@ -1090,7 +1091,7 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
                 play_sound_effect(0x4002B51E, &this->body_center, 0, 0);
             }
             break;
-        case 3: {
+        case CANADIN_RANGED_ATTACK_STAGE_AIM: {
             Vec v;
             this->update_velocity();
             this->update_angle();
@@ -1113,7 +1114,7 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
             }
             this->stage_timer++;
             if (this->stage_timer > this->kind_params->aim_time) {
-                this->stage = 4;
+                this->stage = CANADIN_RANGED_ATTACK_STAGE_SHOOT;
                 this->stage_timer = 0;
                 this->eff_line->queue_destruction();
                 this->eff_line = 0;
@@ -1124,10 +1125,10 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
             }
             break;
         }
-        case 4:
+        case CANADIN_RANGED_ATTACK_STAGE_SHOOT:
             this->stage_timer++;
             if (this->stage_timer >= this->kind_params->fire_delay) {
-                this->stage = 5;
+                this->stage = CANADIN_RANGED_ATTACK_STAGE_WAIT;
                 this->stage_timer = 0;
                 this->status_flags &= ~0x40000;
                 this->set_core_color(&canadin_formation_reset_vec4);
@@ -1136,14 +1137,14 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
                 play_sound_effect(0x4002A408, &this->body_center, 0, 0);
             }
             break;
-        case 5:
+        case CANADIN_RANGED_ATTACK_STAGE_WAIT:
             this->stage_timer++;
             if (this->stage_timer > this->kind_params->shot_interval) {
                 this->stage_timer = 0;
                 if (this->attack_count >= this->kind_params->shots_per_attack) {
-                    this->stage = 6;
+                    this->stage = CANADIN_RANGED_ATTACK_STAGE_DONE;
                 } else {
-                    this->stage = 1;
+                    this->stage = CANADIN_RANGED_ATTACK_STAGE_APPROACH;
                 }
             }
             break;
@@ -1175,25 +1176,26 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->advance_state_4_to_5();
-        this->set_next_mode(7);
+        this->set_next_mode(CANADIN_STATE_MELEE_ATTACK);
         this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->actorFlags &= ~0x1000000;
         this->status_flags &= ~0x80000;
-        this->stage = 0;
+        this->stage = CANADIN_MELEE_ATTACK_STAGE_WAIT;
         this->stage_timer = 40;
         this->stage_counter = 0;
         this->work_speed = 0.0f;
         this->orbit_radius = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->check_retreat_trigger() == 0 && this->try_trigger_action() == 0 && this->stage == 4) {
-            this->transition_enemy_state(8);
+        if (this->check_retreat_trigger() == 0 && this->try_trigger_action() == 0 &&
+            this->stage == CANADIN_MELEE_ATTACK_STAGE_DONE) {
+            this->transition_enemy_state(CANADIN_STATE_ORBIT);
         }
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        if (this->stage == 0) {
+        if (this->stage == CANADIN_MELEE_ATTACK_STAGE_WAIT) {
             if (this->update_linked_position(200.0f) == 0) {
                 break;
             }
@@ -1201,9 +1203,9 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
             break;
         }
         switch (this->stage) {
-        case 4:
+        case CANADIN_MELEE_ATTACK_STAGE_DONE:
             break;
-        case 0: {
+        case CANADIN_MELEE_ATTACK_STAGE_WAIT: {
             f32 d;
             this->enemy_copy_target_destination();
             this->update_velocity();
@@ -1211,10 +1213,10 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
             this->stage_timer++;
             if (this->stage_timer > 40) {
                 this->stage_timer = 0;
-                this->stage = 1;
+                this->stage = CANADIN_MELEE_ATTACK_STAGE_DASH;
                 if (this->status_flags & 0x40000) {
                     if (this->destination_distance < 40.0f) {
-                        this->stage = 2;
+                        this->stage = CANADIN_MELEE_ATTACK_STAGE_APPROACH;
                         this->set_core_color(&me1_canadin_map_core_default_vec4);
                     }
                 } else if (this->destination_distance < 100.0f) {
@@ -1226,14 +1228,14 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
                             this->status_flags |= 0x40000;
                         }
                     } else {
-                        this->stage = 4;
+                        this->stage = CANADIN_MELEE_ATTACK_STAGE_DONE;
                     }
                 }
             }
             this->hover_toward(this->position.y + this->hover_offset);
             break;
         }
-        case 1:
+        case CANADIN_MELEE_ATTACK_STAGE_DASH:
             if (this->stage_timer == 0) {
                 f32 s, c, inv, len;
                 this->enemy_copy_target_destination();
@@ -1264,7 +1266,7 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
             this->stage_timer++;
             if (this->stage_timer >= 4) {
                 this->stage_timer = 0;
-                this->stage = 0;
+                this->stage = CANADIN_MELEE_ATTACK_STAGE_WAIT;
                 this->clear_melee_body_flags();
             }
             this->hover_y += this->orbit_radius;
@@ -1272,7 +1274,7 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
                                                    this->work_speed);
             this->eff_light->push_history_entry(1.2f, this->node_points, this->core_color_packed);
             break;
-        case 2:
+        case CANADIN_MELEE_ATTACK_STAGE_APPROACH:
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->update_angle();
@@ -1280,17 +1282,17 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
             if (this->destination_distance < 18.0f) {
                 if (this->is_hover_low()) {
                     this->stage_timer = 0;
-                    this->stage = 3;
+                    this->stage = CANADIN_MELEE_ATTACK_STAGE_STRIKE;
                 }
             } else {
                 if (this->destination_distance > 40.0f) {
-                    this->stage = 1;
+                    this->stage = CANADIN_MELEE_ATTACK_STAGE_DASH;
                 }
                 enemy_turn_and_move_xz_clamped(512, this->kind_params->melee_speed);
             }
             this->noop();
             break;
-        case 3:
+        case CANADIN_MELEE_ATTACK_STAGE_STRIKE:
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->update_angle();
@@ -1317,15 +1319,15 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
                 play_sound_effect(0x4003B219, &this->body_center, 0, 0);
             } else if (this->stage_timer > 50) {
                 if (this->attack_count >= 3) {
-                    this->stage = 4;
+                    this->stage = CANADIN_MELEE_ATTACK_STAGE_DONE;
                 } else {
                     this->stage_timer = 0;
                     if (this->destination_distance < 13.0f) {
-                        this->stage = 3;
+                        this->stage = CANADIN_MELEE_ATTACK_STAGE_STRIKE;
                     } else if (this->destination_distance < 40.0f) {
-                        this->stage = 2;
+                        this->stage = CANADIN_MELEE_ATTACK_STAGE_APPROACH;
                     } else {
-                        this->stage = 1;
+                        this->stage = CANADIN_MELEE_ATTACK_STAGE_DASH;
                         this->set_core_color(&canadin_formation_reset_vec4);
                         if (this->destination_distance > 100.0f) {
                             this->status_flags &= ~0x40000;
@@ -1354,11 +1356,11 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->advance_state_4_to_5();
-        this->set_next_mode(8);
+        this->set_next_mode(CANADIN_STATE_ORBIT);
         this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->attack_count = 0;
-        this->stage = 1;
+        this->stage = CANADIN_ORBIT_STAGE_CIRCLE;
         this->set_melee_body_flags();
         this->stage_timer = 0;
         this->stage_counter = 0;
@@ -1379,7 +1381,7 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
         this->advance_animation();
         if (this->update_linked_position(200.0f) != 0) {
             switch (this->stage) {
-            case 1: {
+            case CANADIN_ORBIT_STAGE_CIRCLE: {
                 if (this->stage_timer == 0) {
                     f32 t;
                     this->enemy_copy_target_destination();
@@ -1401,7 +1403,7 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
                 this->stage_timer++;
                 if (this->stage_timer >= 8) {
                     this->stage_counter++;
-                    this->stage = 0;
+                    this->stage = CANADIN_ORBIT_STAGE_WAIT;
                     this->clear_melee_body_flags();
                 }
                 this->hover_y += this->work_speed;
@@ -1420,7 +1422,7 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
                 this->eff_light->push_history_entry(0.8f, this->node_points, this->core_color_packed);
                 break;
             }
-            case 0:
+            case CANADIN_ORBIT_STAGE_WAIT:
                 this->enemy_copy_target_destination();
                 this->update_velocity();
                 this->update_angle();
@@ -1428,7 +1430,7 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
                 this->stage_timer++;
                 if (this->stage_timer > 30) {
                     this->stage_timer = 0;
-                    this->stage = 1;
+                    this->stage = CANADIN_ORBIT_STAGE_CIRCLE;
                 }
                 break;
             }
@@ -1445,7 +1447,7 @@ void TObjEneMe1Canadin::state_regroup(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
-        set_next_mode(9);
+        set_next_mode(CANADIN_STATE_REGROUP);
         status_flags &= ~0x400000;
         set_intangible();
         actorFlags |= 0x01000000;
@@ -1457,7 +1459,7 @@ void TObjEneMe1Canadin::state_regroup(s32 msg) {
         return;
     case ENEMY_STATE_DECIDE:
         if ((check_retreat_trigger() == 0) && (destination_distance < 1.0f)) {
-            transition_enemy_state(5);
+            transition_enemy_state(CANADIN_STATE_FORMATION);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1488,14 +1490,14 @@ void TObjEneMe1Canadin::hurt_state(s32 msg) {
         this->actorFlags &= ~0x1000000;
         this->stage = 0;
         if (this->hover_y > 5.0f + (this->position.y + this->hover_height)) {
-            this->stage_timer = 0;
+            this->stage_timer = CANADIN_HURT_STAGE_DROP;
         } else {
-            this->stage_timer = 2;
+            this->stage_timer = CANADIN_HURT_STAGE_WAIT;
         }
         this->orbit_radius = this->work_speed = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->stage_timer == 3) {
+        if (this->stage_timer == CANADIN_HURT_STAGE_DONE) {
             this->transition_enemy_state(this->next_mode);
         }
         break;
@@ -1508,35 +1510,35 @@ void TObjEneMe1Canadin::hurt_state(s32 msg) {
         this->velocity.x = v.x * f;
         this->velocity.z = v.z * f;
         switch (this->stage_timer) {
-        case 0:
+        case CANADIN_HURT_STAGE_DROP:
             this->work_speed -= 0.13f;
             if (this->work_speed < -4.0f) {
                 this->work_speed = -4.0f;
             }
             this->hover_y += this->work_speed;
             if (this->hover_y < 12.0f + (this->position.y + this->hover_height)) {
-                this->stage_timer = 1;
+                this->stage_timer = CANADIN_HURT_STAGE_BRAKE;
                 if (this->work_speed > -2.0f) {
                     this->work_speed = -2.0f;
                 }
                 this->orbit_radius = this->work_speed * this->work_speed / 30.0f;
             }
             break;
-        case 1:
+        case CANADIN_HURT_STAGE_BRAKE:
             this->work_speed += this->orbit_radius;
             this->hover_y += this->work_speed;
             if (this->work_speed >= 0.0f) {
                 if (this->hover_y > this->position.y + this->hover_height) {
                     this->hover_y = this->position.y + this->hover_height;
                     this->stage = 0;
-                    this->stage_timer = 2;
+                    this->stage_timer = CANADIN_HURT_STAGE_WAIT;
                 }
             }
             break;
-        case 2:
+        case CANADIN_HURT_STAGE_WAIT:
             this->stage++;
             if (this->stage >= this->kind_params->hurt_wait_time) {
-                this->stage_timer = 3;
+                this->stage_timer = CANADIN_HURT_STAGE_DONE;
             }
             break;
         }
@@ -1557,7 +1559,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->advance_state_4_to_5();
-        this->set_next_mode(10);
+        this->set_next_mode(CANADIN_STATE_SELF_DESTRUCT);
         this->clear_intangible();
         this->status_flags &= ~0x400000;
         this->status_flags |= 0x200000;
@@ -1566,7 +1568,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->stage >= 150) {
-            this->transition_enemy_state(13);
+            this->transition_enemy_state(CANADIN_STATE_DEAD);
             this->hp = 0;
             this->actorFlags |= ACTOR_FLAG_DEAD;
             play_sound_effect(0x4003AD1F, &this->body_center, 0, 0);
@@ -1610,7 +1612,7 @@ void TObjEneMe1Canadin::state_vanish(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(11);
+        this->set_next_mode(CANADIN_STATE_VANISH);
         this->set_intangible();
         this->status_flags &= ~0x400000;
         this->actorFlags |= ACTOR_FLAG_DEAD;
@@ -1639,13 +1641,13 @@ void TObjEneMe1Canadin::state_vanish(s32 msg) {
 void TObjEneMe1Canadin::state_return_home(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(14);
+        this->set_next_mode(CANADIN_STATE_RETURN_HOME);
         this->status_flags &= ~0x400000;
         this->clear_intangible();
-        this->stage = 0;
+        this->stage = CANADIN_RETURN_HOME_STAGE_WAIT;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->stage == 2) {
+        if (this->stage == CANADIN_RETURN_HOME_STAGE_DONE) {
             this->select_next_attack_state();
         }
     case ENEMY_STATE_LEAVE:
@@ -1653,18 +1655,18 @@ void TObjEneMe1Canadin::state_return_home(s32 msg) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->update_linked_position(200.0f) != 0) {
-            this->stage = 2;
+            this->stage = CANADIN_RETURN_HOME_STAGE_DONE;
         }
         switch (this->stage) {
-        case 0:
+        case CANADIN_RETURN_HOME_STAGE_WAIT:
             this->stage_timer += 1;
             if (this->stage_timer >= 60) {
-                this->stage = 1;
+                this->stage = CANADIN_RETURN_HOME_STAGE_RETURN;
                 this->advance_state_5_to_4();
             }
             this->hover_toward(this->position.y + this->hover_offset);
             break;
-        case 1:
+        case CANADIN_RETURN_HOME_STAGE_RETURN:
             this->set_target_destination(&this->home_position);
             this->update_velocity();
             this->update_angle();
@@ -1804,14 +1806,14 @@ void TObjEneMe1Canadin::render() {
         translate_matrix(0, 0.0f, hover_offset, 0.0f);
         rotate_matrix_y(0, rotation.y);
         draw_now = 1;
-        if ((mode == 1) || (mode == 11)) {
+        if ((mode == CANADIN_STATE_APPEAR) || (mode == CANADIN_STATE_VANISH)) {
             fade.set_flags_and_apply_damage_color();
             if (defer_render() != 0) {
                 draw_now = 0;
             }
         }
         if (draw_now != 0) {
-            if ((s16)mode != 10) {
+            if ((s16)mode != CANADIN_STATE_SELF_DESTRUCT) {
                 me1_canadin_render_node_index = 0;
                 me1_canadin_render_point_cursor = node_points;
                 VecCopy(&node_points[3], &canadin_node3_axis);
@@ -1834,7 +1836,7 @@ void TObjEneMe1Canadin::render() {
                 set_chunk_model_node_callback(NULL);
             }
         }
-        if ((mode == 1) || (mode == 11)) {
+        if ((mode == CANADIN_STATE_APPEAR) || (mode == CANADIN_STATE_VANISH)) {
             fade.clear_flag_and_notify();
         }
         pop_matrix();
@@ -1902,7 +1904,7 @@ TObjEneMe1CanadinLeader::TObjEneMe1CanadinLeader(TObject *parent, EnemyPlacement
     for (i = 0; i < ARRAY_COUNT(members); i++) {
         members[i] = 0;
     }
-    formation_state = 0;
+    formation_state = CANADIN_FORMATION_STATE_NONE;
     initialize_enemy_state(RT_INDEX_CANANE);
 }
 
@@ -1933,11 +1935,11 @@ void TObjEneMe1CanadinLeader::select_next_attack_state() {
     case 0:
     case 1:
         attack_pattern++;
-        transition_enemy_state(6);
+        transition_enemy_state(CANADIN_STATE_RANGED_ATTACK);
         break;
     case 2:
         attack_pattern = 0;
-        transition_enemy_state(7);
+        transition_enemy_state(CANADIN_STATE_MELEE_ATTACK);
         break;
     }
 }
@@ -1983,7 +1985,7 @@ s32 TObjEneMe1CanadinLeader::check_retreat_trigger() {
     s32 i;
     if (status_flags & 0x40) {
         status_flags &= ~0x40;
-        transition_enemy_state(11);
+        transition_enemy_state(CANADIN_STATE_VANISH);
         for (i = 0; i < member_count; i++) {
             members[i]->set_flag3c8_bit40();
         }
@@ -2003,7 +2005,7 @@ void TObjEneMe1CanadinLeader::remove_member(TObjEneMe1Canadin *member) {
             break;
         }
     }
-    if (formation_state == 3) {
+    if (formation_state == CANADIN_FORMATION_STATE_FIRST_WAVE_OUT) {
         s32 k = ceil_to_float((f32)member_total / (f32)kind_params->group_size);
         if (member_count <= member_total - k) {
             leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
@@ -2046,17 +2048,17 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
     s32 j;
     if (this->status_flags & 0x10) {
         this->status_flags &= ~0x10;
-        this->formation_state = 7;
+        this->formation_state = CANADIN_FORMATION_STATE_SIGNAL_RELEASE;
     }
     switch (this->formation_state) {
-    case 1:
+    case CANADIN_FORMATION_STATE_SIGNAL_FIRST_WAVE:
         this->start_fade_sequence(0);
-        this->formation_state = 2;
+        this->formation_state = CANADIN_FORMATION_STATE_ORDER_FIRST_WAVE;
         play_sound_effect(0x4003AD1B, &this->body_center, 0, 0);
         break;
-    case 2:
-        if (this->fade_mode == 0) {
-            this->formation_state = 3;
+    case CANADIN_FORMATION_STATE_ORDER_FIRST_WAVE:
+        if (this->fade_mode == CANADIN_FADE_NONE) {
+            this->formation_state = CANADIN_FORMATION_STATE_FIRST_WAVE_OUT;
             this->status_flags &= ~8;
             copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
             for (i = 0; i < this->member_count; i++) {
@@ -2066,20 +2068,20 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
             }
         }
         break;
-    case 3:
+    case CANADIN_FORMATION_STATE_FIRST_WAVE_OUT:
         if (this->status_flags & 8) {
-            this->formation_state = 4;
+            this->formation_state = CANADIN_FORMATION_STATE_SIGNAL_SECOND_WAVE;
         }
         break;
-    case 4:
+    case CANADIN_FORMATION_STATE_SIGNAL_SECOND_WAVE:
         this->start_fade_sequence(2);
-        this->formation_state = 5;
+        this->formation_state = CANADIN_FORMATION_STATE_ORDER_SECOND_WAVE;
         play_sound_effect(0x4003AD1C, &this->body_center, 0, 0);
         break;
-    case 5:
-        if (this->fade_mode == 0) {
+    case CANADIN_FORMATION_STATE_ORDER_SECOND_WAVE:
+        if (this->fade_mode == CANADIN_FADE_NONE) {
             copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
-            this->formation_state = 6;
+            this->formation_state = CANADIN_FORMATION_STATE_SECOND_WAVE_OUT;
             for (i = 0; i < this->member_count; i++) {
                 if (this->members[i]->has_status_flag(0x100)) {
                     this->members[i]->order_attack();
@@ -2087,16 +2089,16 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
             }
         }
         break;
-    case 6:
+    case CANADIN_FORMATION_STATE_SECOND_WAVE_OUT:
         break;
-    case 7:
+    case CANADIN_FORMATION_STATE_SIGNAL_RELEASE:
         this->start_fade_sequence(4);
-        this->formation_state = 8;
+        this->formation_state = CANADIN_FORMATION_STATE_RELEASE;
         play_sound_effect(0x4003AD1B, &this->body_center, 0, 0);
         break;
-    case 8:
-        if (this->fade_mode == 0) {
-            this->formation_state = 9;
+    case CANADIN_FORMATION_STATE_RELEASE:
+        if (this->fade_mode == CANADIN_FADE_NONE) {
+            this->formation_state = CANADIN_FORMATION_STATE_RELEASED;
             copy_argb(&this->core_color, (NJS_ARGB *)&canadin_formation_reset_vec4);
             for (j = 0; j < this->member_count; j++) {
                 this->members[j]->release_from_formation();
@@ -2104,8 +2106,8 @@ void TObjEneMe1CanadinLeader::update_formation_state() {
             this->release_from_formation();
         }
         break;
-    case 0:
-    case 9:
+    case CANADIN_FORMATION_STATE_NONE:
+    case CANADIN_FORMATION_STATE_RELEASED:
         break;
     }
 }
@@ -2118,13 +2120,13 @@ void TObjEneMe1CanadinLeader::state_activate(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER: {
         advance_state_5_to_4();
-        set_next_mode(3);
+        set_next_mode(CANADIN_STATE_ACTIVATE);
         clear_intangible();
         const f32 *p = (const f32 *)&canadin_formation_reset_vec4;
         core_color.r = p[1];
         core_color.g = p[2];
         core_color.b = p[3];
-        stage = 0;
+        stage = CANADIN_ACTIVATE_STAGE_DELAY;
         for (k = 2, i = 0; i < member_count; k += 2, i++) {
             members[i]->order_activation(current_target, k);
         }
@@ -2133,24 +2135,24 @@ void TObjEneMe1CanadinLeader::state_activate(s32 msg) {
     case ENEMY_STATE_DECIDE:
         if (status_flags & 2) {
             status_flags &= ~2;
-            formation_state = 1;
-            transition_enemy_state(4);
+            formation_state = CANADIN_FORMATION_STATE_SIGNAL_FIRST_WAVE;
+            transition_enemy_state(CANADIN_STATE_RISE);
         }
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
         update_linked_position(200.0f);
         switch (stage) {
-        case 0:
+        case CANADIN_ACTIVATE_STAGE_DELAY:
             attack_delay--;
             if (attack_delay <= 0) {
-                fade_mode = 2;
-                stage = 1;
+                fade_mode = CANADIN_FADE_IN;
+                stage = CANADIN_ACTIVATE_STAGE_FADE_IN;
                 play_sound_effect(0x4003B21A, &body_center, 0, 0);
             }
             break;
-        case 1:
-            if (fade_mode == 0) {
+        case CANADIN_ACTIVATE_STAGE_FADE_IN:
+            if (fade_mode == CANADIN_FADE_NONE) {
                 status_flags |= 0x8000;
                 for (j = 0; j < member_count; j++) {
                     if (!members[j]->is_activated()) {
@@ -2181,7 +2183,7 @@ void TObjEneMe1CanadinLeader::state_rise(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
-        set_next_mode(4);
+        set_next_mode(CANADIN_STATE_RISE);
         clear_intangible();
         break;
     case ENEMY_STATE_DECIDE:
