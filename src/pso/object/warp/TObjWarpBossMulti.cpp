@@ -1,5 +1,6 @@
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
+#include "pso/object/warp/BossWarpState.h"
 #include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/system/task/TMainTask.h"
@@ -212,13 +213,13 @@ TObjWarpBoss::TObjWarpBoss(TObject *parent, ObjectSetData *set_data) : TObjAreaW
         key_id = set_params[1];
     }
     if (key_id >= 0) {
-        next_state = 4;
-        state = 4;
+        next_state = BOSS_WARP_STATE_WAIT_FLOOR_SWITCH;
+        state = BOSS_WARP_STATE_WAIT_FLOOR_SWITCH;
     } else {
-        next_state = 0;
-        state = 0;
+        next_state = BOSS_WARP_STATE_CONFIRM;
+        state = BOSS_WARP_STATE_CONFIRM;
     }
-    state_step = 0;
+    state_step = BOSS_WARP_STEP_ENTER;
     state_flags = 0;
     model = NULL;
     motion = NULL;
@@ -238,13 +239,13 @@ TObjWarpBoss::~TObjWarpBoss() {
 
 void TObjWarpBoss::run_task() {
     if (check_demo_mode() != 1) {
-        if (!(state_flags & 1) && (state != next_state)) {
-            if (state_step != -1) {
-                state_step = -1;
+        if (!(state_flags & BOSS_WARP_FLAG_HOLD_STATE) && (state != next_state)) {
+            if (state_step != BOSS_WARP_STEP_LEAVE) {
+                state_step = BOSS_WARP_STEP_LEAVE;
                 update();
             }
             state = next_state;
-            state_step = 0;
+            state_step = BOSS_WARP_STEP_ENTER;
         }
         update_warp_occupants();
         update();
@@ -296,19 +297,19 @@ void TObjWarpBoss::debug_print_area_num() {
 void TObjWarpBoss::update() {
     update_warp_boss_visibility();
     switch (state) {
-    case 0:
+    case BOSS_WARP_STATE_CONFIRM:
         this->update_warp_confirmation();
         return;
-    case 1:
+    case BOSS_WARP_STATE_ACTIVATED:
         this->update_warp_state();
         return;
-    case 2:
+    case BOSS_WARP_STATE_AREA_TRANSFER:
         this->update_state();
         return;
-    case 3:
+    case BOSS_WARP_STATE_BATTLE_IN_NEXT_AREA:
         warp_boss_handle_window();
         return;
-    case 4:
+    case BOSS_WARP_STATE_WAIT_FLOOR_SWITCH:
         this->update_floor_switch_state();
         return;
     }
@@ -322,7 +323,7 @@ void TObjWarpBoss::update_warp_dialogs() {
     f32 pos[2];
     void *p;
     switch (state) {
-    case 0:
+    case BOSS_WARP_STATE_CONFIRM:
         if ((TObjWarpBossMulti::is_lobby_active() == 0) && (yes_no_window == 0)) {
             yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (yes_no_window != 0) {
@@ -337,7 +338,7 @@ void TObjWarpBoss::update_warp_dialogs() {
             }
         }
         break;
-    case 1:
+    case BOSS_WARP_STATE_ACTIVATED:
         if (yes_no_window == 0) {
             i = 54;
             yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
@@ -367,7 +368,8 @@ void TObjWarpBoss::update_warp_dialogs() {
             player_list_window->advance_matching_entries(player_in_range[j] != 0, j);
             color = 0xF0F0F0FF;
             TObjPlayer *player;
-            if (state == 1 && (player = get_player_by_client_id(j)) != NULL && player->check_player_flag1()) {
+            if (state == BOSS_WARP_STATE_ACTIVATED && (player = get_player_by_client_id(j)) != NULL &&
+                player->check_player_flag1()) {
                 color = 0xFFFF00FF;
             }
             player_list_window->set_item_color(color, j);
@@ -429,22 +431,22 @@ void TObjWarpBoss::update_warp_occupants() {
 void TObjWarpBoss::update_warp_confirmation() {
     s32 r;
     if (player_on_dest_floor == 1) {
-        next_state = 3;
+        next_state = BOSS_WARP_STATE_BATTLE_IN_NEXT_AREA;
         return;
     }
     switch (state_step) {
-    case 0:
+    case BOSS_WARP_STEP_ENTER:
         warp_triggered = 0;
         warp_effect_timer = 0;
-        state_step = 1;
+        state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER;
         model = boss_warp_confirmation_model;
         motion = warp_boss_motion;
         break;
-    case 1:
+    case BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER:
         if (is_warp_cancelled() == 0 && find_local_boss_warp_player(this, warp_range) != NULL) {
             update_warp_dialogs();
             warp_player(local_client_id);
-            state_step = 2;
+            state_step = BOSS_WARP_CONFIRM_STEP_ASK;
             break;
         }
         if (menu_window != NULL) {
@@ -456,54 +458,54 @@ void TObjWarpBoss::update_warp_confirmation() {
             player_list_window = NULL;
         }
         break;
-    case 2:
+    case BOSS_WARP_CONFIRM_STEP_ASK:
         update_warp_dialogs();
         if (yes_no_window != NULL) {
             if (yes_no_window->is_cancelled()) {
-                state_step = 3;
+                state_step = BOSS_WARP_CONFIRM_STEP_RELEASE;
             } else if (yes_no_window->is_child_visible()) {
                 r = yes_no_window->get_selected_value();
                 if (r == 0) {
                     warp_player(local_client_id);
                     warp_triggered = 1;
-                    send_cmd_6A(1);
-                    state_step = 5;
+                    send_cmd_6A(BOSS_WARP_STATE_ACTIVATED);
+                    state_step = BOSS_WARP_CONFIRM_STEP_SENT;
                 } else if (r == 1) {
-                    state_step = 3;
+                    state_step = BOSS_WARP_CONFIRM_STEP_RELEASE;
                 }
             }
         }
         if (is_warp_cancelled() != 0) {
-            state_step = 3;
+            state_step = BOSS_WARP_CONFIRM_STEP_RELEASE;
         }
         if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
             is_local_client_floor_leader() && are_all_players_in_range()) {
-            send_cmd_6A(2);
-            state_step = 5;
+            send_cmd_6A(BOSS_WARP_STATE_AREA_TRANSFER);
+            state_step = BOSS_WARP_CONFIRM_STEP_SENT;
         }
-        if (state_step != 2) {
+        if (state_step != BOSS_WARP_CONFIRM_STEP_ASK) {
             close_windows();
         }
         break;
-    case 3:
+    case BOSS_WARP_CONFIRM_STEP_RELEASE:
         release_player(local_client_id);
-        state_step = 4;
+        state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER_LEAVE;
         break;
-    case 4:
+    case BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER_LEAVE:
         if (find_local_boss_warp_player(this, warp_range) == NULL) {
-            state_step = 1;
+            state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER;
             break;
         }
         if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
             is_local_client_floor_leader() && are_all_players_in_range()) {
-            send_cmd_6A(2);
-            state_step = 5;
+            send_cmd_6A(BOSS_WARP_STATE_AREA_TRANSFER);
+            state_step = BOSS_WARP_CONFIRM_STEP_SENT;
         }
         break;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         close_windows();
         break;
-    case 5:
+    case BOSS_WARP_CONFIRM_STEP_SENT:
         break;
     }
 }
@@ -512,16 +514,16 @@ void TObjWarpBoss::update_warp_state() {
     s32 warp_now;
 
     switch (state_step) {
-    case 2:
+    case BOSS_WARP_ACTIVATED_STEP_SENT:
         break;
-    case 0:
+    case BOSS_WARP_STEP_ENTER:
         warp_countdown = 300;
         play_sound_effect(0x40003205, &position, 0, 0);
-        state_step = 1;
+        state_step = BOSS_WARP_ACTIVATED_STEP_COUNTDOWN;
         model = warp_boss_model;
         motion = warp_boss_bml_motion;
         return;
-    case 1:
+    case BOSS_WARP_ACTIVATED_STEP_COUNTDOWN:
         if (find_local_boss_warp_player(this, warp_range) != NULL) {
             update_warp_dialogs();
             if (warp_triggered == 0) {
@@ -537,12 +539,12 @@ void TObjWarpBoss::update_warp_state() {
                 warp_now = are_all_players_in_range();
             }
             if (warp_now != 0) {
-                send_cmd_6A(2);
-                state_step = 2;
+                send_cmd_6A(BOSS_WARP_STATE_AREA_TRANSFER);
+                state_step = BOSS_WARP_ACTIVATED_STEP_SENT;
             }
         }
         break;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         close_windows();
         break;
     }
@@ -552,42 +554,42 @@ void TObjWarpBoss::update_state() {
     TObjPlayer *player;
 
     switch (state_step) {
-    case 0:
+    case BOSS_WARP_STEP_ENTER:
         state_timer = 150;
-        state_step = 1;
-        state_flags |= 1;
+        state_step = BOSS_WARP_TRANSFER_STEP_WAIT;
+        state_flags |= BOSS_WARP_FLAG_HOLD_STATE;
         model = warp_boss_model;
         motion = warp_boss_bml_motion;
         return;
-    case 1:
+    case BOSS_WARP_TRANSFER_STEP_WAIT:
         if (TObjWarpBossMulti::get_boss_warp_flag() == 0) {
             player = find_local_boss_warp_player(this, warp_range);
             if (player != 0) {
                 release_player(local_client_id);
                 confirm_area_transfer(player);
-                state_step = 2;
+                state_step = BOSS_WARP_TRANSFER_STEP_FINISH;
             }
         }
         if (--state_timer <= 0) {
-            state_step = 2;
+            state_step = BOSS_WARP_TRANSFER_STEP_FINISH;
         }
         break;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         break;
-    case 2:
-        state_flags &= ~1;
-        next_state = 3;
+    case BOSS_WARP_TRANSFER_STEP_FINISH:
+        state_flags &= ~BOSS_WARP_FLAG_HOLD_STATE;
+        next_state = BOSS_WARP_STATE_BATTLE_IN_NEXT_AREA;
         break;
     }
 }
 
 void TObjWarpBoss::warp_boss_handle_window() {
     switch (state_step) {
-    case 0:
-        state_step = 1;
+    case BOSS_WARP_STEP_ENTER:
+        state_step = BOSS_WARP_STEP_RUN;
         model = NULL;
         return;
-    case 1:
+    case BOSS_WARP_STEP_RUN:
         if (find_local_boss_warp_player(this, warp_range) != NULL) {
             if (menu_window == NULL) {
                 menu_window = create_window_menu_default(get_window_layout_position(53), 7);
@@ -612,10 +614,10 @@ void TObjWarpBoss::warp_boss_handle_window() {
             TWindowCtrl::unsuppress_slot(local_client_id);
         }
         if (player_on_dest_floor == 0) {
-            next_state = 0;
+            next_state = BOSS_WARP_STATE_CONFIRM;
         }
         return;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         if (menu_window != NULL) {
             menu_window->close();
             menu_window = NULL;
@@ -629,16 +631,16 @@ void TObjWarpBoss::warp_boss_handle_window() {
 
 void TObjWarpBoss::update_floor_switch_state() {
     switch (state_step) {
-    case 0:
+    case BOSS_WARP_STEP_ENTER:
         model = NULL;
-        state_step = 1;
+        state_step = BOSS_WARP_STEP_RUN;
         return;
-    case 1:
+    case BOSS_WARP_STEP_RUN:
         if (key_id >= 0 && is_current_floor_switch_set((u16)key_id) == 1) {
-            next_state = 0;
+            next_state = BOSS_WARP_STATE_CONFIRM;
         }
         return;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         break;
     }
 }
@@ -838,19 +840,19 @@ void TObjWarpBossMulti::run_task() {
     }
     if (key_id >= 0) {
         if (is_current_floor_switch_set((u16)key_id) == 1) {
-            state = 1;
+            state = WARP_BOSS_MULTI_STATE_USABLE;
         } else {
-            state = 0;
+            state = WARP_BOSS_MULTI_STATE_WAIT_FLOOR_SWITCH;
         }
     }
     switch (state) {
-    case 0:
+    case WARP_BOSS_MULTI_STATE_WAIT_FLOOR_SWITCH:
         frame += frame_step;
         if (frame > (motion->nbFrame - 1)) {
             frame = 0.0f;
         }
         break;
-    case 1:
+    case WARP_BOSS_MULTI_STATE_USABLE:
         frame += frame_step;
         if (frame > (bml_motion->nbFrame - 1)) {
             frame = 0.0f;
@@ -876,10 +878,10 @@ void TObjWarpBossMulti::render() {
     begin_effect_render();
     set_texture_list(effect_textures);
     switch (state) {
-    case 0:
+    case WARP_BOSS_MULTI_STATE_WAIT_FLOOR_SWITCH:
         draw_ginja_model_with_motion(confirmation_model, motion, frame);
         break;
-    case 1:
+    case WARP_BOSS_MULTI_STATE_USABLE:
         draw_ginja_model_with_motion(warp_model, bml_motion, frame);
         break;
     }
@@ -911,10 +913,10 @@ void TObjWarpBossMulti::update() {
         }
     }
     if (key_id >= 0) {
-        state = 0;
+        state = WARP_BOSS_MULTI_STATE_WAIT_FLOOR_SWITCH;
         return;
     }
-    state = 1;
+    state = WARP_BOSS_MULTI_STATE_USABLE;
 }
 
 void TObjWarpBossMulti::init_warp_params() {

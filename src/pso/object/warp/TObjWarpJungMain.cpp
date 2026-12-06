@@ -108,14 +108,14 @@ s32 TObjWarpJung::update_warp_display() {
 s32 TObjWarpJung::set_beam_texture(s32 color) {
     s32 i;
     switch (color) {
-    case 0:
+    case WARP_JUNG_BEAM_RED:
         if (warp_jung_beam_entry_index >= 0) {
             for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
                 set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
             }
         }
         break;
-    case 1:
+    case WARP_JUNG_BEAM_BLUE:
         if (warp_jung_beam_blue_tex_entry >= 0) {
             for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
                 set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
@@ -146,8 +146,8 @@ f32 TObjWarpJung::get_static_field4_as_float() {
 TObjWarpJung::TObjWarpJung(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
     m_name = warp_jung_name;
     beam_frame = 0.0f;
-    set_params[2] = fabs_float(set_params[2] % 2);
-    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && set_params[2] == 1) {
+    set_params[2] = fabs_float(set_params[2] % WARP_JUNG_BEAM_COLOR_COUNT);
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && set_params[2] == WARP_JUNG_BEAM_BLUE) {
         this->queue_destruction();
         return;
     }
@@ -179,11 +179,11 @@ void TObjWarpJung::render() {
             PPCSync();
         }
         switch (set_params[2]) {
-        case 0:
-            set_beam_texture(0);
+        case WARP_JUNG_BEAM_RED:
+            set_beam_texture(WARP_JUNG_BEAM_RED);
             break;
-        case 1:
-            set_beam_texture(1);
+        case WARP_JUNG_BEAM_BLUE:
+            set_beam_texture(WARP_JUNG_BEAM_BLUE);
             break;
         }
         TObjWarpJung::set_global_render_param();
@@ -205,8 +205,8 @@ void *TObjWarpJung::create(ObjectSetData *set_data) {
 TObjWarpJungMain::TObjWarpJungMain(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
     m_name = warp_jung_main_name;
     beam_frame = 0.0f;
-    set_params[2] = fabs_float(set_params[2] % 2);
-    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && set_params[2] == 0) {
+    set_params[2] = fabs_float(set_params[2] % WARP_JUNG_BEAM_COLOR_COUNT);
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && set_params[2] == WARP_JUNG_BEAM_RED) {
         this->queue_destruction();
         return;
     }
@@ -277,14 +277,14 @@ void TObjWarpJungMain::render() {
             PPCSync();
         }
         switch (set_params[2]) {
-        case 0:
+        case WARP_JUNG_BEAM_RED:
             if (warp_jung_beam_entry_index >= 0) {
                 for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
                     set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
                 }
             }
             break;
-        case 1:
+        case WARP_JUNG_BEAM_BLUE:
             if (warp_jung_beam_blue_tex_entry >= 0) {
                 for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
                     set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));

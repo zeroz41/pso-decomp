@@ -22,9 +22,12 @@ struct TObjCityMainWarpChallenge : public TObjAreaWarp {
     void trigger_warp_effect(s32);
     void send_6x6A_set_boss_warp_state(u16);
     void release_warp_effect(s32 client); // undoes trigger_warp_effect's hold on the player
-    void update_floor_switch_state();     // state 4: waits for the key_id floor switch
-    void update_warp_window();            // state 3: the menu window while a player stands on the warp
-    void update_area_transfer();          // state 2: sends the local player on to city_main_warp_destination_id
+    // BOSS_WARP_STATE_WAIT_FLOOR_SWITCH: waits for the key_id floor switch.
+    void update_floor_switch_state();
+    // BOSS_WARP_STATE_BATTLE_IN_NEXT_AREA: the menu window while a player stands on the warp.
+    void update_warp_window();
+    // BOSS_WARP_STATE_AREA_TRANSFER: sends the local player on to city_main_warp_destination_id.
+    void update_area_transfer();
     s32 are_all_players_in_range();
     f32 frame; // motion frame: run_task steps it by 4 and wraps at the motion's frame count
     u8 pad_c8[0x8];
@@ -33,8 +36,8 @@ struct TObjCityMainWarpChallenge : public TObjAreaWarp {
     u8 _padD8[0x4];
     s16 next_state;
     s16 state;
-    s16 state_step;  // step inside state: update_state runs once with -1 to leave it, then from 0 (run_task)
-    s16 state_flags; // bit 0: run_task does not switch state to next_state while it is set
+    s16 state_step;  // step inside state: boss_warp_step (LEAVE, ENTER, RUN) or the state's own boss_warp_*_step
+    s16 state_flags; // boss_warp_flag bits
     char player_names[4][24];
     s32 player_in_range[4];
     s32 player_count;

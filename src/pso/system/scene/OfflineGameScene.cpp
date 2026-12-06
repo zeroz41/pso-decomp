@@ -581,7 +581,7 @@ void reload_offline_area() {
         }
     }
     load_battle_param_entry();
-    update_main_warp_visible_mask(0);
+    update_main_warp_visible_mask(CITY_MAIN_WARP_SELECT_NORMAL);
 }
 
 s32 TCameraCtrl::get_camera_no() {

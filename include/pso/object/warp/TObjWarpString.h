@@ -3,6 +3,14 @@
 #include "pso/system/task/TObject.h"
 #include "types.h"
 
+// TObjWarpString::state values, named after the function run_task calls in each.
+enum TObjWarpString_state {
+    WARP_STRING_STATE_DELAY_BEFORE_FADE_IN = 0,
+    WARP_STRING_STATE_FADE_IN = 1,
+    WARP_STRING_STATE_DELAY_BEFORE_FADE_OUT = 2,
+    WARP_STRING_STATE_FADE_AND_DESTROY = 3,
+};
+
 // The warp id text ("%xF") a forced map warp shows: fades in, holds, fades out.
 class TObjWarpString : public TObject {
 public:
@@ -23,7 +31,7 @@ public:
     s32 timer;
     f32 alpha;
     u16 client_id;
-    s32 state;
+    s32 state; // a TObjWarpString_state
 };
 
 LAYOUT_ASSERT(TObjWarpStringSize, sizeof(TObjWarpString) == 0x50);
