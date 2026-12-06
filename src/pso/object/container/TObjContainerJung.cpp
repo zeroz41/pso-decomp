@@ -150,7 +150,7 @@ NJS_TEXLIST *TObjContainerJungEx::get_textures(s32 index) {
 
 TObjContainerJung::TObjContainerJung(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
     m_name = container_jung_name;
-    mode = 0;
+    mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_jung_collision_desc, 1);
     register_object_by_id();
@@ -166,11 +166,11 @@ TObjContainerJung::~TObjContainerJung() {
 
 void TObjContainerJung::update_state() {
     switch (this->mode) {
-    case 0:
+    case MODE_INTACT:
         if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
-    case 1:
+    case MODE_BROKEN:
         return;
     }
 }
@@ -178,7 +178,7 @@ void TObjContainerJung::update_state() {
 void TObjContainerJung::draw_model() {
     if (jungle_container_archive != NULL) {
         switch (this->mode) {
-        case 0:
+        case MODE_INTACT:
             set_texture_list(jungle_container_textures);
             push_matrix();
             post_translate_matrix(&this->position.x);
@@ -190,7 +190,7 @@ void TObjContainerJung::draw_model() {
             end_effect_render();
             pop_matrix();
             break;
-        case 1:
+        case MODE_BROKEN:
             break;
         }
     }
@@ -198,19 +198,19 @@ void TObjContainerJung::draw_model() {
 
 void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
-        if (state->flags == 1) {
+        if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
             request_box_item_drop(&position, 1);
             this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
-            this->mode = 1;
+            this->mode = MODE_BROKEN;
         }
-    } else if (state->flags == 1) {
-        this->clear_player_status_flag(0, 1);
+    } else if (state->flags == MODE_BROKEN) {
+        this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         this->set_flag8();
         this->queue_destruction();
-        this->mode = 1;
+        this->mode = MODE_BROKEN;
     }
 }
 
@@ -218,7 +218,7 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
 #pragma opt_propagation off
 
 void TObjContainerJung::spawn_break_effects() const {
-    if (mode != 1) {
+    if (mode != MODE_BROKEN) {
         TObjChipParams a = container_jung_debris_desc;
         f32 pz;
         f32 py;
@@ -285,7 +285,7 @@ NJS_TEXLIST *TObjContainerJung::get_textures(s32) {
 TObjContainerJungEx::TObjContainerJungEx(TObject *parent, ObjectSetData *set_data)
     : TObjContainerBase(parent, set_data) {
     m_name = container_jung_ex_name;
-    mode = 0;
+    mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_jung_collision_desc, 1);
     register_object_by_id();
@@ -301,18 +301,18 @@ TObjContainerJungEx::~TObjContainerJungEx() {
 
 void TObjContainerJungEx::update_state() {
     switch (this->mode) {
-    case 0:
+    case MODE_INTACT:
         if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
-    case 1:
+    case MODE_BROKEN:
         return;
     }
 }
 
 void TObjContainerJungEx::draw_model() {
     switch (this->mode) {
-    case 0:
+    case MODE_INTACT:
         set_texture_list(TObjContainerJungEx::get_textures(0));
         push_matrix();
         post_translate_matrix(&this->position.x);
@@ -323,24 +323,24 @@ void TObjContainerJungEx::draw_model() {
         draw_ginja_object(TObjContainerJungEx::get_model(3));
         end_effect_render();
         pop_matrix();
-    case 1:
+    case MODE_BROKEN:
         return;
     }
 }
 
 void TObjContainerJungEx::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
-        if (state->flags == 1) {
+        if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
             request_configured_item_drop(this);
             this->set_flag8();
             this->queue_destruction();
-            this->mode = 1;
+            this->mode = MODE_BROKEN;
         }
-    } else if (state->flags == 1) {
+    } else if (state->flags == MODE_BROKEN) {
         this->set_flag8();
         this->queue_destruction();
-        this->mode = 1;
+        this->mode = MODE_BROKEN;
     }
 }
 
@@ -391,7 +391,7 @@ TObjContainerJungEnemy::TObjContainerJungEnemy(TObject *parent, ObjectSetData *s
     : TObjContainerBase(parent, set_data) {
     m_name = container_jung_enemy_name;
     load_models();
-    mode = 0;
+    mode = MODE_INTACT;
     actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_jung_collision_desc, 1);
     register_object_by_id();
@@ -441,18 +441,18 @@ void TObjContainerJungEnemy::load_models() {
 
 void TObjContainerJungEnemy::update_state() {
     switch (this->mode) {
-    case 0:
+    case MODE_INTACT:
         if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
-    case 1:
+    case MODE_BROKEN:
         return;
     }
 }
 
 void TObjContainerJungEnemy::draw_model() {
     switch (this->mode) {
-    case 0:
+    case MODE_INTACT:
         set_texture_list(this->texlist);
         push_matrix();
         post_translate_matrix(&this->position.x);
@@ -463,7 +463,7 @@ void TObjContainerJungEnemy::draw_model() {
         draw_ginja_object(this->light_model);
         end_effect_render();
         pop_matrix();
-    case 1:
+    case MODE_BROKEN:
         return;
     }
 }
@@ -480,7 +480,7 @@ f32 TObjContainerJungEnemy::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
     G_FloorEvent_6x67 pkt;
     if ((this->entity_id >= 0x1000U) && (set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
-        saved_state.flags = 1;
+        saved_state.flags = MODE_BROKEN;
         access_object_saved_state(&saved_state, 0);
         send_object_state_update(&saved_state);
         pkt.init();
@@ -497,7 +497,7 @@ f32 TObjContainerJungEnemy::receive_physical_attack(TObjChara *, f32) {
 #pragma opt_propagation off
 
 void TObjContainerJungEnemy::spawn_break_effects() const {
-    if (mode != 1) {
+    if (mode != MODE_BROKEN) {
         TObjChipParams a = container_jung_enemy_spawn_params_a;
         f32 za;
         f32 ya;
@@ -536,17 +536,17 @@ void TObjContainerJungEnemy::spawn_break_effects() const {
 
 void TObjContainerJungEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
-        if (state->flags == 1) {
+        if (state->flags == MODE_BROKEN) {
             this->spawn_break_effects();
             this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             this->set_flag8();
             this->queue_destruction();
-            this->mode = 1;
+            this->mode = MODE_BROKEN;
         }
-    } else if (state->flags == 1) {
-        this->clear_player_status_flag(0, 1);
+    } else if (state->flags == MODE_BROKEN) {
+        this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         this->set_flag8();
         this->queue_destruction();
-        this->mode = 1;
+        this->mode = MODE_BROKEN;
     }
 }

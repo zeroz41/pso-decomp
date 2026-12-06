@@ -174,7 +174,7 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
     VecCopy(&center, &position);
     center.y = (f32)__fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
     VecCopy(&body_center, &center);
-    this->mode = 0;
+    this->mode = MODE_WAIT_FOR_PLAYER;
     this->init_state_vectors();
 }
 
@@ -221,17 +221,17 @@ void TContainerAncient01::run_task() {
     if (!check_demo_mode()) {
         if ((s32)this->opened == 0) {
             switch (this->mode) {
-            case 0:
+            case MODE_WAIT_FOR_PLAYER:
                 this->update_wait_for_player();
                 break;
-            case 1:
+            case MODE_SPAWNING:
                 this->update_spawning();
                 break;
-            case 2:
+            case MODE_BLAST:
                 this->update_blast();
                 break;
             default:
-                this->mode = 0;
+                this->mode = MODE_WAIT_FOR_PLAYER;
                 this->requested_action = (s16)this->mode;
                 this->frame_timer = (f32)(-1.0f);
                 this->update_wait_for_player();
@@ -291,7 +291,8 @@ f32 TContainerAncient01::receive_direct_attack(TObjBase *, DirectAttackPayload p
     s32 kind;
 
     kind = payload.kind;
-    if ((kind == 0) || ((kind - 1) <= 3U) || (kind == 19)) {
+    if ((kind == ATTACK_KIND_PHYSICAL) || ((kind - ATTACK_KIND_FIRE) <= (u32)(ATTACK_KIND_LIGHT - ATTACK_KIND_FIRE)) ||
+        (kind == ATTACK_KIND_ICE_NO_FREEZE)) {
         receive_physical_attack(NULL, ancient01_one[0]);
     }
     return ancient01_zero[0];
@@ -371,7 +372,7 @@ void TContainerAncient01::update_wait_for_player() {
         }
     }
     if (flag != 0) {
-        this->mode = 1;
+        this->mode = MODE_SPAWNING;
         requested_action = this->mode;
         this->frame_timer = -1.0f;
     }
@@ -383,7 +384,7 @@ void TContainerAncient01::update_spawning() {
         spawn_effect(&this->lower_effect_position, 125);
     }
     if (60.0f <= (this->frame_timer)) {
-        this->mode = 2;
+        this->mode = MODE_BLAST;
         this->requested_action = this->mode;
         this->frame_timer = (f32)(-1.0f);
     }
@@ -435,7 +436,7 @@ void TContainerAncient01::update_blast() {
 }
 
 void TContainerAncient01::reset_state() {
-    this->mode = 0;
+    this->mode = MODE_WAIT_FOR_PLAYER;
     this->requested_action = this->mode;
     this->frame_timer = -1.0f;
 }
@@ -478,7 +479,7 @@ TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_d
     VecCopy(&center, &position);
     center.y = __fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
     VecCopy(&body_center, &center);
-    mode = 0;
+    mode = MODE_WAIT_FOR_PLAYER;
     init_positions();
 }
 
@@ -507,17 +508,17 @@ void TContainerAncient01R::run_task() {
     if (!check_demo_mode()) {
         if ((s32)this->opened == 0) {
             switch (this->mode) {
-            case 0:
+            case MODE_WAIT_FOR_PLAYER:
                 this->check_open_trigger();
                 break;
-            case 1:
+            case MODE_SPAWNING:
                 this->update_spawning();
                 break;
-            case 2:
+            case MODE_BLAST:
                 this->update_blast();
                 break;
             default:
-                this->mode = 0;
+                this->mode = MODE_WAIT_FOR_PLAYER;
                 this->requested_action = (s16)this->mode;
                 this->frame_timer = (f32)(-1.0f);
                 this->check_open_trigger();
@@ -577,7 +578,8 @@ f32 TContainerAncient01R::receive_direct_attack(TObjBase *, DirectAttackPayload 
     s32 kind;
 
     kind = payload.kind;
-    if ((kind == 0) || ((kind - 1) <= 3U) || (kind == 19)) {
+    if ((kind == ATTACK_KIND_PHYSICAL) || ((kind - ATTACK_KIND_FIRE) <= (u32)(ATTACK_KIND_LIGHT - ATTACK_KIND_FIRE)) ||
+        (kind == ATTACK_KIND_ICE_NO_FREEZE)) {
         receive_physical_attack(NULL, ancient01_one[0]);
     }
     return ancient01_zero[0];
@@ -664,7 +666,7 @@ void TContainerAncient01R::check_open_trigger() {
         }
     }
     if (hit != 0) {
-        this->mode = 1;
+        this->mode = MODE_SPAWNING;
         this->requested_action = this->mode;
         this->frame_timer = -1.0f;
     }
@@ -676,7 +678,7 @@ void TContainerAncient01R::update_spawning() {
         trigger_spawn(&this->lower_effect_position, 125);
     }
     if (60.0f <= (this->frame_timer)) {
-        this->mode = 2;
+        this->mode = MODE_BLAST;
         this->requested_action = this->mode;
         this->frame_timer = (f32)(-1.0f);
     }
@@ -729,7 +731,7 @@ void TContainerAncient01R::update_blast() {
 }
 
 void TContainerAncient01R::reset_state() {
-    this->mode = 0;
+    this->mode = MODE_WAIT_FOR_PLAYER;
     this->requested_action = this->mode;
     this->frame_timer = -1.0f;
 }

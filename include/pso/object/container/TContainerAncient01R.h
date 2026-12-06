@@ -8,6 +8,14 @@
 struct QuestObjectEntry;
 
 struct TContainerAncient01R : public TObjChara {
+    // mode, in TContainerAncient01's words (check_open_trigger waits for a player as
+    // update_wait_for_player does).
+    enum mode_id {
+        MODE_WAIT_FOR_PLAYER = 0,
+        MODE_SPAWNING = 1,
+        MODE_BLAST = 2,
+    };
+
     TContainerAncient01R(TObject *parent, ObjectSetData *set_data);
     virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
     virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
