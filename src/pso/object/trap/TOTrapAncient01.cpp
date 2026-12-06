@@ -82,7 +82,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     calc_attach_pos();
     model = get_bml_model(trap_ancient01_bml_resource, 3);
     texlist = get_bml_texlist(trap_ancient01_bml_resource, 3);
-    mode = 0;
+    mode = MODE_FIND_TARGET;
     range = FUSED_MUL_ADD(0.5f, scale.x, 30.0f);
     if (scale.y < 0.0f) {
         scale.y = 0.0f;
@@ -231,7 +231,7 @@ void TOTrapAncient01::update_springing() {
             break;
         }
     } else {
-        mode = 3;
+        mode = MODE_HOLDING;
         scale.y = 0.0f;
         calc_attach_pos();
         clear_player_status_flag(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
@@ -452,7 +452,7 @@ void TOTrapAncient01::release_trapped_player() {
 }
 
 void TOTrapAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    if (state->flags == 4) {
+    if (state->flags == MODE_DESTROYED) {
         if (live == 1) {
             this->play_sounds();
         }

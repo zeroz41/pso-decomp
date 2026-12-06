@@ -116,7 +116,7 @@ TOTrapSeabed01::~TOTrapSeabed01() {
 }
 
 void TOTrapSeabed01::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    if (state->flags == 4) {
+    if (state->flags == MODE_DESTROYED) {
         if (live == 1) {
             this->play_sounds();
         }
@@ -187,7 +187,7 @@ void TOTrapSeabed01::clamp_params_and_init() {
     scale.x = clamp_f32(0.1f, 10.0f, scale.x);
     set_params[0] = CLAMPI(set_params[0], 1, 60);
     set_params[1] = CLAMPI(set_params[1], 0, 1);
-    mode = 0;
+    mode = MODE_FIND_TARGET;
     range = 15.0f;
     dist = 15.0f;
     strike_timer = (s32)(30.0f * (f32)set_params[0]);
@@ -211,12 +211,12 @@ void TOTrapSeabed01::render() {
     if (TMainTask::get_render_pass() != 1 &&
         (projected == 0 || is_split_screen() || TDeferredRenderQueue::enqueue_in_instance(this) == 0) && visible == 1) {
         switch (mode) {
-        case 0:
-        case 1:
+        case MODE_FIND_TARGET:
+        case MODE_SPOTTED:
             draw();
             break;
-        case 2:
-        case 3:
+        case MODE_SPRINGING:
+        case MODE_HOLDING:
             render_effect_layers();
             break;
         }
@@ -316,7 +316,7 @@ void TOTrapSeabed01::update_springing() {
     frame += play_speed;
     if (frame > (current_motion->nbFrame - 1)) {
         frame = (current_motion->nbFrame - 1);
-        mode = 3;
+        mode = MODE_HOLDING;
         calc_attach_pos();
         clear_player_status_flag(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
                                         COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY |
