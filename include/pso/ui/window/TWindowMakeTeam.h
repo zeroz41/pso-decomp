@@ -40,29 +40,29 @@ struct TWindowMakeTeam : public TObject {
     static const char *class_name;
     u8 state;
     u8 flags;
-    s8 mode;           // game_play_mode_id picked for the new game
-    s8 selected_value; // difficulty_id picked for the new game
+    s8 mode;       // game_play_mode_id picked for the new game
+    s8 difficulty; // difficulty_id picked for the new game
     s32 kind;
     char *name;
-    char *comment;
+    char *password;
     TWindowMenuInfomation *m_menu; // 0x2C: the window create_menu() returns; its entries are marked, disabled and named
     TWindowMenu *sub_menu;
     TKeyBoardControl *keyboard;
-    static const char *get_value_label(s8 index);
+    static const char *get_difficulty_label(s8 index);
     static const char *get_mode_label(s8 index);
-    s32 is_enabled();
+    s32 get_difficulty();
     u8 get_mode();
     const char *get_name();
-    const char *get_comment();
+    const char *get_password();
     u8 read_mode();
     s32 get_kind();
     int is_closed();
     int is_registered();
-    void set_state(s32 state);
-    void send_state();
+    void open_entry(s32 entry);
+    void update_difficulty_entry();
     void update_ok_button();
-    TWindowMenu *create_status_menu_window();
-    TWindowMenu *create_entry_menu_window();
+    TWindowMenu *create_difficulty_menu_window();
+    TWindowMenu *create_play_mode_menu_window();
     TWindowMenuInfomation *create_menu();
     virtual void render();
     virtual void run_task();

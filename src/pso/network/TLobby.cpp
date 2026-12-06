@@ -1168,9 +1168,9 @@ void TLobby::handle_create_game_window() {
         if (lobby_make_team_window->is_registered()) {
             name = lobby_make_team_window->get_name();
             if (name != NULL) {
-                password = lobby_make_team_window->get_comment();
+                password = lobby_make_team_window->get_password();
                 battle_mode = (s8)lobby_make_team_window->read_mode() == GAME_PLAY_MODE_BATTLE;
-                difficulty = lobby_make_team_window->is_enabled();
+                difficulty = lobby_make_team_window->get_difficulty();
                 challenge_mode = (s8)lobby_make_team_window->get_mode() == GAME_PLAY_MODE_CHALLENGE;
                 episode = lobby_make_team_window->get_kind();
                 protocol_instance->send_create_game(name, password, difficulty, battle_mode, challenge_mode, episode);
