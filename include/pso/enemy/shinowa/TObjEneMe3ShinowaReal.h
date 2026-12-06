@@ -6,6 +6,14 @@
 
 struct TObjEneMe3ShinowaMirage;
 
+// The steps (state_step) of the handlers that run in several steps.
+enum TObjEneMe3ShinowaReal_toggle_cloak_step {
+    SHINOWA_TOGGLE_CLOAK_STEP_MOTION = 0,
+    SHINOWA_TOGGLE_CLOAK_STEP_FADE_IN = 1,
+    SHINOWA_TOGGLE_CLOAK_STEP_FADE_OUT = 2,
+    SHINOWA_TOGGLE_CLOAK_STEP_DONE = 3,
+};
+
 struct TObjEneMe3ShinowaReal : public TObjEneMe3Shinowa {
     TObjEneMe3ShinowaReal(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneMe3ShinowaReal();

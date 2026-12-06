@@ -21,6 +21,75 @@ struct TObjEneMe3ShinowaParams {
     s32 sword_hold_frames;  // frames state_sword_attack holds frame 25
 };
 
+// The mode numbers, named after their handlers in dispatch_action (RESET runs action, which resets
+// the Sinow like the Sinow Zoa's state_reset).
+enum TObjEneMe3Shinowa_mode {
+    SHINOWA_MODE_RESET = 0,
+    SHINOWA_MODE_FADE_APPEAR = 1,
+    SHINOWA_MODE_T_WAIT = 2,
+    SHINOWA_MODE_DROP_APPEAR = 3,
+    SHINOWA_MODE_CHASE_TARGET = 4,
+    SHINOWA_MODE_F_ATTACK = 5,
+    SHINOWA_MODE_SWORD_ATTACK = 6,
+    SHINOWA_MODE_BACKSTEP = 7,
+    SHINOWA_MODE_SCATTER = 8,
+    SHINOWA_MODE_VANISH = 9,
+    SHINOWA_MODE_CAST_SUPPORT = 10,
+    SHINOWA_MODE_WAIT = 11,
+    SHINOWA_MODE_DAMAGE = 12,
+    SHINOWA_MODE_BREAK_APART = 13,
+    SHINOWA_MODE_SPLIT_MIRAGES = 14,
+    SHINOWA_MODE_FADE_OUT = 15,
+    SHINOWA_MODE_TOGGLE_CLOAK = 16,
+};
+
+// The steps (state_step) of the handlers that run in several steps.
+enum TObjEneMe3Shinowa_drop_appear_step {
+    SHINOWA_DROP_APPEAR_STEP_START = 0,
+    SHINOWA_DROP_APPEAR_STEP_FALL = 1,
+    SHINOWA_DROP_APPEAR_STEP_LAND = 2,
+    SHINOWA_DROP_APPEAR_STEP_DONE = 3,
+};
+
+enum TObjEneMe3Shinowa_f_attack_step {
+    SHINOWA_F_ATTACK_STEP_BLEND_IN = 0,
+    SHINOWA_F_ATTACK_STEP_TURN = 1,
+    SHINOWA_F_ATTACK_STEP_CHECK_PATH = 2,
+    SHINOWA_F_ATTACK_STEP_LEAP = 3,
+    SHINOWA_F_ATTACK_STEP_LAND = 4,
+    SHINOWA_F_ATTACK_STEP_CANCEL = 5, // the leap is called off (blocked path, no ground there)
+};
+
+enum TObjEneMe3Shinowa_sword_attack_step {
+    SHINOWA_SWORD_ATTACK_STEP_SWING = 0,
+    SHINOWA_SWORD_ATTACK_STEP_HOLD = 1,
+};
+
+enum TObjEneMe3Shinowa_backstep_step {
+    SHINOWA_BACKSTEP_STEP_TURN = 0,
+    SHINOWA_BACKSTEP_STEP_JUMP = 1,
+    SHINOWA_BACKSTEP_STEP_LAND = 2,
+    SHINOWA_BACKSTEP_STEP_DONE = 3,
+};
+
+enum TObjEneMe3Shinowa_cast_support_step {
+    SHINOWA_CAST_SUPPORT_STEP_CAST = 0,
+    SHINOWA_CAST_SUPPORT_STEP_WAIT = 1,
+    SHINOWA_CAST_SUPPORT_STEP_SUPPORT = 2, // Shifta, then Deband
+};
+
+enum TObjEneMe3Shinowa_vanish_step {
+    SHINOWA_VANISH_STEP_MOTION_UNUSED = 0,
+    SHINOWA_VANISH_STEP_FADE_OUT = 1,
+    SHINOWA_VANISH_STEP_DONE = 2,
+};
+
+enum TObjEneMe3Shinowa_break_apart_step {
+    SHINOWA_BREAK_APART_STEP_FALL_DOWN = 0,
+    SHINOWA_BREAK_APART_STEP_DELAY = 1,
+    SHINOWA_BREAK_APART_STEP_DESTROY = 2,
+};
+
 struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     TObjEneMe3Shinowa(TObject *parent);
     virtual ~TObjEneMe3Shinowa();
@@ -39,8 +108,9 @@ struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     virtual void on_target_lost();
     virtual void apply_effect_pair();
     virtual void action(s32);
-    // inferred: states 14-16. 14 plays the transform motion and sends the mirages out (Real), 15 fades a mirage out
-    // and parks it (Mirage), 16 plays the transform motion and toggles the cloak (behavior_flags 0x80000, Real).
+    // SHINOWA_MODE_SPLIT_MIRAGES plays the transform motion and sends the mirages out (Real), SHINOWA_MODE_FADE_OUT
+    // fades a mirage out and parks it (Mirage), SHINOWA_MODE_TOGGLE_CLOAK plays the transform motion and toggles the
+    // cloak (behavior_flags 0x80000, Real).
     virtual void state_split_mirages(s32);
     virtual void state_fade_out(s32);
     virtual void state_toggle_cloak(s32);
