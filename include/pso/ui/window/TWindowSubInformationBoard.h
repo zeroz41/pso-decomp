@@ -11,6 +11,23 @@ struct TWindowMenu;
 struct TWindowMessage;
 struct TWindowMessageYesNo;
 
+// The states of run_task. The view and write entries of the menu carry the state they start as their value.
+enum TWindowSubInformationBoard_state {
+    INFO_BOARD_STATE_INIT = 0,
+    INFO_BOARD_STATE_OPEN_MENU = 1,
+    INFO_BOARD_STATE_MENU = 2,
+    INFO_BOARD_STATE_VIEW_BOARD = 3,
+    INFO_BOARD_STATE_WAIT_FOR_BOARD = 4,
+    INFO_BOARD_STATE_RELEASE_BOARD = 5,
+    INFO_BOARD_STATE_OPEN_BOARD_PAGES = 6,
+    INFO_BOARD_STATE_BOARD_PAGES = 7,
+    INFO_BOARD_STATE_CLOSE_BOARD_PAGES = 8,
+    INFO_BOARD_STATE_WRITE = 9,
+    INFO_BOARD_STATE_KEYBOARD = 10,
+    INFO_BOARD_STATE_CLOSE_KEYBOARD = 11,
+    INFO_BOARD_STATE_CLOSED = 12,
+};
+
 struct TWindowSubInformationBoard : public TObject {
     static const char *class_name;
     TWindowSubInformationBoard(TObject *parent, s32 client);

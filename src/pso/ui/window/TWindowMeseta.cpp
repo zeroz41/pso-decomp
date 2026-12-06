@@ -20,8 +20,8 @@ const char *TWindowMeseta::class_name = "TWindowMeseta";
 MesetaWindowLayout window_meseta_layout_entries = {
     2,
     1,
-    { 3, { 10.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
-    { 5, { 152.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 8, 0 },
+    { LAYOUT_RECORD_TEXT, { 10.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_COUNTING_NUMBER, { 152.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 8, 0 },
 };
 WindowDescriptor TWindowMeseta::window_descriptor = {
     { 226.0f, 27.0f },

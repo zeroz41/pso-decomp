@@ -26,17 +26,17 @@ TObjSoloPlayWin *TObjSoloPlayWin::create(TObject *parent) {
 TObjSoloPlayWin::TObjSoloPlayWin(TObject *parent) : TObject(parent) {
     m_name = class_name;
     m_result_window = 0;
-    m_state = 0;
+    m_state = SOLO_PLAY_WIN_STATE_START_WIN_TIMER;
 }
 
 TObjSoloPlayWin::~TObjSoloPlayWin() {}
 
 void TObjSoloPlayWin::run_task() {
     switch (m_state) {
-    case 0:
+    case SOLO_PLAY_WIN_STATE_START_WIN_TIMER:
         start_win_timer();
         return;
-    case 1:
+    case SOLO_PLAY_WIN_STATE_UPDATE_CLOSE_TIMER:
         update_close_timer();
         return;
     }
@@ -46,7 +46,7 @@ void TObjSoloPlayWin::start_win_timer() {
     if (m_result_window == 0 && can_start_win_timer() && has_at_most_one_player()) {
         open_result_window();
         m_countdown = 300;
-        m_state = 1;
+        m_state = SOLO_PLAY_WIN_STATE_UPDATE_CLOSE_TIMER;
     }
 }
 

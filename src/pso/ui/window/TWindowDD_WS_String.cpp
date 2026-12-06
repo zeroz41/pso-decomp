@@ -17,7 +17,7 @@ const char *TWindowDD_WS_String::class_name = "TWindowDD_WS_String";
 TWindowDD_WS_StringLayout word_select_string_layout_entries = {
     1,
     1,
-    { 3, { 0.0f, 0.0f }, 0.2f, window_dd_color_white, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.2f, window_dd_color_white, 0x40, NULL },
 };
 
 // Size is written by TWindowDD_WS_String::create before each window is built.

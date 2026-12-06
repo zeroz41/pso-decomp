@@ -156,6 +156,15 @@ s32 TWindowBase::is_window_reveal_complete() {
 }
 
 NJS_TEXLIST *hud_texlist;
+
+// window_ui_theme_index: what the scanline that sweeps over the windows is doing
+// (update_window_scanline).
+enum window_scanline_state {
+    WINDOW_SCANLINE_STATE_START_WAIT = 0, // picks a random window_scanline_timer
+    WINDOW_SCANLINE_STATE_WAIT = 1,       // counts the timer down; nothing is drawn
+    WINDOW_SCANLINE_STATE_SWEEP = 2,      // the timer counts up and places the scanline
+};
+
 u16 window_ui_theme_index;
 s16 window_scanline_timer;
 
@@ -354,8 +363,8 @@ void draw_selection_bar(WindowDrawContext *context, TWindowLayoutRect *entry, s3
 
 void end_window_sweep_draw(s32 texture) {
     switch (window_ui_theme_index) {
-    case 0:
-    case 1:
+    case WINDOW_SCANLINE_STATE_START_WAIT:
+    case WINDOW_SCANLINE_STATE_WAIT:
         return;
     }
     end_screen_textured_draw();
@@ -374,8 +383,8 @@ void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
     s32 alpha;
     u32 color;
     switch (window_ui_theme_index) {
-    case 0:
-    case 1:
+    case WINDOW_SCANLINE_STATE_START_WAIT:
+    case WINDOW_SCANLINE_STATE_WAIT:
         return;
     }
     z = -1.0f / context->depth;
@@ -431,8 +440,8 @@ void draw_window_sweep_strip(TexturedQuad *quad, WindowDrawContext *context) {
 
 void begin_window_sweep_draw(s32 texture) {
     switch (window_ui_theme_index) {
-    case 0:
-    case 1:
+    case WINDOW_SCANLINE_STATE_START_WAIT:
+    case WINDOW_SCANLINE_STATE_WAIT:
         return;
     }
     set_additive_blend();
@@ -602,8 +611,8 @@ void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
     f32 step;
     f32 y;
     switch (window_ui_theme_index) {
-    case 0:
-    case 1:
+    case WINDOW_SCANLINE_STATE_START_WAIT:
+    case WINDOW_SCANLINE_STATE_WAIT:
         return;
     }
     n1 = trunc_float((12.0f + window->frame_position[1]) / 4.0f);
@@ -741,19 +750,19 @@ void TWindowBase::update_fade() {
 
 void update_window_scanline(void) {
     switch (window_ui_theme_index) {
-    case 0:
+    case WINDOW_SCANLINE_STATE_START_WAIT:
         window_scanline_timer = __fmadds(60.0f, (1.0f / 32768.0f) * rand(), 60.0f);
-        window_ui_theme_index = 1;
-    case 1:
+        window_ui_theme_index = WINDOW_SCANLINE_STATE_WAIT;
+    case WINDOW_SCANLINE_STATE_WAIT:
         if (window_scanline_timer-- < 0) {
             window_scanline_timer = 0;
-            window_ui_theme_index = 2;
+            window_ui_theme_index = WINDOW_SCANLINE_STATE_SWEEP;
         }
         break;
-    case 2:
+    case WINDOW_SCANLINE_STATE_SWEEP:
         window_scanline_timer++;
         if (5.0f * __fnmsubs(0.2f, trunc_float(120.0f), (f32)window_scanline_timer) >= 840.0f) {
-            window_ui_theme_index = 0;
+            window_ui_theme_index = WINDOW_SCANLINE_STATE_START_WAIT;
         }
         break;
     }
@@ -878,7 +887,7 @@ void load_hud_palette_textures(void) {
     set_context_texture_palette_bank(8, 1);
     set_context_texture_palette_bank(9, 1);
     set_context_texture_palette_bank(10, 1);
-    window_ui_theme_index = 0;
+    window_ui_theme_index = WINDOW_SCANLINE_STATE_START_WAIT;
 }
 
 // The HUD texture archives, defined after their use so load_hud_palette_textures

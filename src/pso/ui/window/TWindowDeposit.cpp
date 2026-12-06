@@ -20,8 +20,8 @@
 DepositWindowLayout window_deposit_layout_entries = {
     2,
     1,
-    { 3, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
-    { 4, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_NUMBER, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0, 0 },
 };
 
 WindowDescriptor window_deposit_layout = {

@@ -5,6 +5,19 @@
 #include "types.h"
 #include <stddef.h>
 
+// TWindowEffectLight::effect_kind: what the flash is drawn as.
+enum TWindowEffectLight_kind {
+    // Outlines in one colour, over an action palette slot.
+    EFFECT_LIGHT_KIND_GREEN_OUTLINE = 0,
+    EFFECT_LIGHT_KIND_RED_OUTLINE = 1,
+    EFFECT_LIGHT_KIND_WHITE_OUTLINE = 2,
+    // Bars over a soft keyboard key, named after the columns the key spans.
+    EFFECT_LIGHT_KIND_KEY_1_COLUMN = 3,
+    EFFECT_LIGHT_KIND_KEY_2_COLUMNS = 4,
+    EFFECT_LIGHT_KIND_KEY_4_COLUMNS = 5,
+    EFFECT_LIGHT_KIND_KEY_10_COLUMNS = 6,
+};
+
 class TWindowEffectLight : public TObject {
 public:
     static const char *class_name;

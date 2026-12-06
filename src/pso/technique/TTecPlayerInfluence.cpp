@@ -137,18 +137,18 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
     {
         VecCopy(&pos, &player->position);
         switch (params.effect_kind) {
-        case 8:
+        case ATTACK_KIND_REVIVE:
             break;
-        case 6:
+        case ATTACK_KIND_HEAL:
             kind = TECHNIQUE_RESTA;
             break;
-        case 7:
+        case ATTACK_KIND_ANTI:
             kind = TECHNIQUE_ANTI;
             break;
-        case 9:
+        case ATTACK_KIND_SHIFTA:
             kind = TECHNIQUE_SHIFTA;
             break;
-        case 10:
+        case ATTACK_KIND_DEBAND:
             kind = TECHNIQUE_DEBAND;
             break;
         }
@@ -164,21 +164,21 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
             case TECHNIQUE_RYUKER:
                 break;
             case TECHNIQUE_ANTI:
-                for (i = 0; i < 3; i++) {
+                for (i = 0; i < ARRAY_COUNT(fx.w); i++) {
                     if (fx.w[i] != NULL) {
                         fx.w[i]->set_tint_color(0xFF4DFF99);
                     }
                 }
                 break;
             case TECHNIQUE_SHIFTA:
-                for (j = 0; j < 3; j++) {
+                for (j = 0; j < ARRAY_COUNT(fx.w); j++) {
                     if (fx.w[j] != NULL) {
                         fx.w[j]->set_tint_color(0xFFFF9999);
                     }
                 }
                 break;
             case TECHNIQUE_DEBAND:
-                for (k = 0; k < 3; k++) {
+                for (k = 0; k < ARRAY_COUNT(fx.w); k++) {
                     if (fx.w[k] != NULL) {
                         fx.w[k]->set_tint_color(0xFF337FFF);
                     }

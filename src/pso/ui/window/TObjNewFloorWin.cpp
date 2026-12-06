@@ -51,7 +51,7 @@ TObjNewFloorWin::TObjNewFloorWin(TObject *object, s32 client_id) : TObject(objec
     window = NULL;
     open_timer = 450;
     close_timer = 150;
-    state = 0;
+    state = NEW_FLOOR_WIN_STATE_WAIT_OPEN;
 }
 
 TObjNewFloorWin::~TObjNewFloorWin() {}
@@ -77,7 +77,7 @@ void TObjNewFloorWin::open_window() {
 
 void TObjNewFloorWin::run_task() {
     switch (state) {
-    case 0:
+    case NEW_FLOOR_WIN_STATE_WAIT_OPEN:
         if (window == NULL) {
             if (!has_window_task_root()) {
                 if (--open_timer <= 0) {
@@ -87,20 +87,20 @@ void TObjNewFloorWin::run_task() {
                 return;
             } else {
                 open_window();
-                state = 1;
+                state = NEW_FLOOR_WIN_STATE_OPEN;
             }
         }
         break;
-    case 1:
+    case NEW_FLOOR_WIN_STATE_OPEN:
         if (--close_timer == 60) {
             if (window != NULL) {
                 window->close();
                 window = NULL;
             }
-            state = 2;
+            state = NEW_FLOOR_WIN_STATE_CLOSED;
         }
         break;
-    case 2:
+    case NEW_FLOOR_WIN_STATE_CLOSED:
         if (--close_timer <= 0) {
             queue_destruction();
         }

@@ -97,7 +97,7 @@ TWindowOptionCtrl::TWindowOptionCtrl(TObject *parent) : TObject(parent) {
     init_selection_indices();
     dial_selection = 4;
     flags = 0;
-    state = 0;
+    state = OPTION_STATE_INIT;
 }
 
 TWindowOptionCtrl::~TWindowOptionCtrl() {
@@ -138,8 +138,8 @@ TWindowOptionCtrl::~TWindowOptionCtrl() {
 
 void TWindowOptionCtrl::run_task() {
     switch (state) {
-    case 0:
-    case 1:
+    case OPTION_STATE_INIT:
+    case OPTION_STATE_OPEN_MAIN_MENU:
         if (serial_info_window != NULL) {
             serial_info_window->close();
             serial_info_window = NULL;
@@ -169,36 +169,36 @@ void TWindowOptionCtrl::run_task() {
         }
         main_menu->clear_transition_flag();
         main_menu->clear_flag_and_release();
-        state = 2;
-    case 2:
+        state = OPTION_STATE_MAIN_MENU;
+    case OPTION_STATE_MAIN_MENU:
         if (main_menu->is_cancelled()) {
-            state = 27;
+            state = OPTION_STATE_END;
         } else if (main_menu->is_decided()) {
             state = main_menu->get_selected_value();
         }
         break;
-    case 3:
+    case OPTION_STATE_OPEN_LANGUAGE:
         main_menu->open();
         if (option_menu == NULL) {
             option_menu = create_select_menu_window();
         }
-        state = 4;
-    case 4:
+        state = OPTION_STATE_LANGUAGE;
+    case OPTION_STATE_LANGUAGE:
         if (option_menu->is_cancelled()) {
-            state = 1;
+            state = OPTION_STATE_OPEN_MAIN_MENU;
         }
         if (handle_input(option_menu->update_selected_item()) != 0) {
-            state = 1;
+            state = OPTION_STATE_OPEN_MAIN_MENU;
         }
         break;
-    case 5:
+    case OPTION_STATE_OPEN_BGM_TEST:
         start_music_crossfade(30);
         main_menu->open();
         if (sub_menu == NULL) {
             sub_menu = create_list_window();
         }
-        state = 6;
-    case 6:
+        state = OPTION_STATE_BGM_TEST;
+    case OPTION_STATE_BGM_TEST:
         if (sub_menu->is_cancelled()) {
             if (flags & 2) {
                 start_music_crossfade(30);
@@ -208,7 +208,7 @@ void TWindowOptionCtrl::run_task() {
                 stop_audio_streams();
                 close_option_window();
                 play_area_music("advr.adx");
-                state = 1;
+                state = OPTION_STATE_OPEN_MAIN_MENU;
                 break;
             }
         }
@@ -217,79 +217,79 @@ void TWindowOptionCtrl::run_task() {
             sub_menu->clear_flag_and_release();
         }
         break;
-    case 7:
+    case OPTION_STATE_OPEN_SOUND:
         main_menu->open();
         if (option_menu == NULL) {
             option_menu = create_sound_mode_menu();
         }
-        state = 8;
-    case 8:
+        state = OPTION_STATE_SOUND;
+    case OPTION_STATE_SOUND:
         sound_mode = option_menu->update_selected_item();
         if (option_menu->is_cancelled()) {
-            state = 1;
+            state = OPTION_STATE_OPEN_MAIN_MENU;
         }
         break;
-    case 9:
+    case OPTION_STATE_OPEN_SOUND_BALANCE:
         main_menu->open();
         if (sound_balance_window == NULL) {
             sound_balance_window = create_sound_balance_window();
         }
-        state = 10;
-    case 10:
+        state = OPTION_STATE_SOUND_BALANCE;
+    case OPTION_STATE_SOUND_BALANCE:
         if (sound_balance_window->is_cancelled()) {
             s16 b = sound_balance_window->get_sound_effect_gain();
             set_sound_balance(sound_balance_window->get_music_gain(), b);
-            state = 1;
+            state = OPTION_STATE_OPEN_MAIN_MENU;
         } else if (sound_balance_window->is_active()) {
             s16 b = sound_balance_window->get_sound_effect_gain();
             set_sound_balance(sound_balance_window->get_music_gain(), b);
-            state = 1;
+            state = OPTION_STATE_OPEN_MAIN_MENU;
         }
         break;
-    case 11:
-        if (TObjBoss2Tunnel::save_snapshot() != 1) {
-            state = 14;
+    case OPTION_STATE_CHECK_SNAPSHOT_FILE:
+        if (TObjBoss2Tunnel::save_snapshot() != SNAPSHOT_FILE_CHECK_FOUND) {
+            state = OPTION_STATE_OPEN_CARD_SETUP;
         } else {
             save_screen_snapshot();
-            state = 12;
+            state = OPTION_STATE_READ_SNAPSHOT;
         }
         break;
-    case 12:
+    case OPTION_STATE_READ_SNAPSHOT:
         if (TObjBoss2Tunnel::load_snapshot() != 0) {
             main_menu->open();
             if (snap_shot_window == NULL) {
                 snap_shot_window = create_snap_shot_window();
             }
-            state = 13;
+            state = OPTION_STATE_SNAPSHOT_WINDOW;
         }
         break;
-    case 13:
+    case OPTION_STATE_SNAPSHOT_WINDOW:
         if (snap_shot_window->is_done()) {
-            state = 1;
+            state = OPTION_STATE_OPEN_MAIN_MENU;
         }
         break;
-    case 14:
+    case OPTION_STATE_OPEN_CARD_SETUP:
         if (card_format_dialog == NULL) {
             card_format_dialog = new TSnapshotFileSetup(this);
         }
         main_menu->open();
-        state = 15;
-    case 15: {
-        s32 r = card_format_dialog->get_result();
-        if (r == 1 || r == 2) {
+        state = OPTION_STATE_CARD_SETUP;
+    case OPTION_STATE_CARD_SETUP: {
+        TSnapshotFileSetup_result r = card_format_dialog->get_result();
+        if (r == SNAPSHOT_FILE_SETUP_FILE_READY || r == SNAPSHOT_FILE_SETUP_CANCELLED) {
             card_format_dialog->queue_destruction();
             card_format_dialog = NULL;
-            if (r == 1) {
-                state = 11;
+            if (r == SNAPSHOT_FILE_SETUP_FILE_READY) {
+                state = OPTION_STATE_CHECK_SNAPSHOT_FILE;
             } else {
-                state = 1;
+                state = OPTION_STATE_OPEN_MAIN_MENU;
             }
-        } else if (r == 3) {
+        } else if (r == SNAPSHOT_FILE_SETUP_MANAGE_MEMORY_CARD) {
             request_main_phase(MAIN_PHASE_RESET);
         }
         break;
     }
-    case 16:
+    case OPTION_STATE_OPEN_NETWORK_OPTION:
         if (yes_no_window != NULL) {
             yes_no_window->close();
             yes_no_window = NULL;
@@ -308,82 +308,82 @@ void TWindowOptionCtrl::run_task() {
         main_menu->open();
         sub_menu->clear_transition_flag();
         sub_menu->clear_flag_and_release();
-        state = 17;
-    case 17:
+        state = OPTION_STATE_NETWORK_OPTION;
+    case OPTION_STATE_NETWORK_OPTION:
         if (sub_menu->is_cancelled()) {
-            state = 1;
+            state = OPTION_STATE_OPEN_MAIN_MENU;
         } else if (sub_menu->is_decided()) {
             state = sub_menu->get_selected_value();
         }
         break;
-    case 18:
+    case OPTION_STATE_OPEN_UDP_OPTION:
         sub_menu->open();
         if (option_menu == NULL) {
             option_menu = create_udp_option_menu();
         }
-        state = 19;
-    case 19:
+        state = OPTION_STATE_UDP_OPTION;
+    case OPTION_STATE_UDP_OPTION:
         set_udp_option(option_menu->update_selected_item());
         if (option_menu->is_cancelled()) {
-            state = 16;
+            state = OPTION_STATE_OPEN_NETWORK_OPTION;
         }
         break;
-    case 20:
-    case 21:
-        state = 23;
+    case OPTION_STATE_PROVIDER_OPTION:
+    case OPTION_STATE_BUY_LICENSE:
+        state = OPTION_STATE_OPEN_YES_NO;
         break;
-    case 22:
+    case OPTION_STATE_CONFIRM_MENU_UNUSED:
         if (confirm_menu->is_cancelled()) {
-            state = 16;
+            state = OPTION_STATE_OPEN_NETWORK_OPTION;
         }
         if (confirm_menu->is_decided()) {
-            state = 23;
+            state = OPTION_STATE_OPEN_YES_NO;
         }
         break;
-    case 23:
+    case OPTION_STATE_OPEN_YES_NO:
         if (yes_no_window == NULL) {
             switch (sub_menu->get_selected_value()) {
-            case 20:
-                yes_no_window = open_yes_no_window(34, 208);
+            case OPTION_STATE_PROVIDER_OPTION:
+                yes_no_window = open_yes_no_window(TEXT_OPTIONS_NETWORK_SETUP_PROMPT, 208);
                 break;
-            case 21:
-                yes_no_window = open_yes_no_window(36, 208);
+            case OPTION_STATE_BUY_LICENSE:
+                yes_no_window = open_yes_no_window(TEXT_OPTIONS_LICENSE_PURCHASE_PROMPT, 208);
                 break;
             }
         }
         sub_menu->open();
-        state = 24;
-    case 24:
+        state = OPTION_STATE_YES_NO;
+    case OPTION_STATE_YES_NO:
         if (yes_no_window->is_cancelled()) {
-            state = 16;
+            state = OPTION_STATE_OPEN_NETWORK_OPTION;
         } else if (yes_no_window->is_child_visible()) {
             if (yes_no_window->get_selected_value() == 0) {
-                if (sub_menu->get_selected_value() == 20) {
+                if (sub_menu->get_selected_value() == OPTION_STATE_PROVIDER_OPTION) {
                     dial_selection = 1;
                 } else {
                     dial_selection = 3;
                 }
-                state = 27;
+                state = OPTION_STATE_END;
             } else {
-                state = 16;
+                state = OPTION_STATE_OPEN_NETWORK_OPTION;
             }
         }
         break;
-    case 25:
+    case OPTION_STATE_OPEN_SERIAL_INFO:
         if (serial_info_window == NULL) {
             serial_info_window =
                 TWindowOptionCtrl::create_serial_info_window(TWindowOptionCtrl::get_option_entry(207), 1);
         }
         main_menu->open();
-        state = 26;
-    case 26:
+        state = OPTION_STATE_SERIAL_INFO;
+    case OPTION_STATE_SERIAL_INFO:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            state = 1;
+            state = OPTION_STATE_OPEN_MAIN_MENU;
         }
         break;
-    case 27:
+    case OPTION_STATE_END:
         flags |= 1;
         break;
     }
@@ -395,14 +395,20 @@ TWindowMenu *TWindowOptionCtrl::create_menu() {
     TWindowMenu *menu;
 
     menu = create_window_menu_default(TWindowOptionCtrl::get_option_entry(206), 9);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 0), 6, 3);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 1), 6, 7);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 2), 6, 5);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 3), 6, 9);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 4), 6, 11);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 5), 6, 16);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 6), 6, 25);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 7), 6, 27);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_LANGUAGE), 6,
+                         OPTION_STATE_OPEN_LANGUAGE);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SOUND), 6, OPTION_STATE_OPEN_SOUND);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_BGM_TEST), 6,
+                         OPTION_STATE_OPEN_BGM_TEST);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SOUND_BALANCE), 6,
+                         OPTION_STATE_OPEN_SOUND_BALANCE);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SNAPSHOT), 6,
+                         OPTION_STATE_CHECK_SNAPSHOT_FILE);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_NETWORK_OPTION), 6,
+                         OPTION_STATE_OPEN_NETWORK_OPTION);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_SERIAL_NUMBER_ACCESS_KEY_PASSWORD),
+                         6, OPTION_STATE_OPEN_SERIAL_INFO);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_END), 6, OPTION_STATE_END);
     menu->update_layout_height(470.0f);
     menu->align_menu_entry_positions();
     return menu;
@@ -481,9 +487,12 @@ TWindowSnapShot *TWindowOptionCtrl::create_snap_shot_window() {
 TWindowMenu *TWindowOptionCtrl::create_sub_menu_window() {
     TWindowMenu *menu;
     menu = create_window_menu_default(TWindowOptionCtrl::get_option_entry(207), 3);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 26), 6, 18);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 27), 6, 20);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 28), 6, 21);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_UDP_OPTION), 6,
+                         OPTION_STATE_OPEN_UDP_OPTION);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_PROVIDER_OPTION), 6,
+                         OPTION_STATE_PROVIDER_OPTION);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_BUY_HUNTERS_LICENSE), 6,
+                         OPTION_STATE_BUY_LICENSE);
     menu->update_layout_height(470.0f);
     menu->align_menu_entry_positions();
     return menu;

@@ -12,6 +12,52 @@ struct TWindowHelpItem;
 struct TWindowSubItemList;
 struct TObjPlayer;
 
+// The actions of the purpose menu (open_purpose_window), named after their menu texts; the menu entry values.
+enum item_purpose_action {
+    ITEM_PURPOSE_USE = 0,
+    ITEM_PURPOSE_EQUIP = 1,
+    ITEM_PURPOSE_REMOVE = 2,
+    ITEM_PURPOSE_DROP = 3,
+    ITEM_PURPOSE_SET_TRAP = 4,
+    ITEM_PURPOSE_SET_SONAR = 5,
+    ITEM_PURPOSE_DROP_MESETA = 6,
+    ITEM_PURPOSE_SORT = 7,
+};
+
+// The entries of the sort menu.
+enum item_sort_mode {
+    ITEM_SORT_AUTOMATICALLY = 0,
+    ITEM_SORT_MANUALLY = 1,
+};
+
+// The states of run_task.
+enum TWindowSubItem_state {
+    SUB_ITEM_STATE_INIT = 0,
+    SUB_ITEM_STATE_OPEN_ITEM_LIST = 1,
+    SUB_ITEM_STATE_ITEM_LIST = 2,
+    SUB_ITEM_STATE_OPEN_PURPOSE_MENU = 3,
+    SUB_ITEM_STATE_PURPOSE_MENU = 4,
+    SUB_ITEM_STATE_ITEM_COMMAND = 5,
+    SUB_ITEM_STATE_OPEN_SORT_MENU = 6,
+    SUB_ITEM_STATE_SORT_MENU = 7,
+    SUB_ITEM_STATE_OPEN_MANUAL_SORT_LIST = 8,
+    SUB_ITEM_STATE_MANUAL_SORT_LIST = 9,
+    SUB_ITEM_STATE_MANUAL_SORT_SELECT = 10,
+    SUB_ITEM_STATE_MANUAL_SORT_SWAP = 11,
+    SUB_ITEM_STATE_OPEN_DROP_AMOUNT = 12,
+    SUB_ITEM_STATE_DROP_AMOUNT = 13,
+    SUB_ITEM_STATE_DROP_ITEM = 14,
+    SUB_ITEM_STATE_OPEN_SET_TRAP = 15,
+    SUB_ITEM_STATE_SET_TRAP = 16,
+    SUB_ITEM_STATE_OPEN_SET_SONAR = 17,
+    SUB_ITEM_STATE_SET_SONAR = 18,
+    SUB_ITEM_STATE_OPEN_MESETA_AMOUNT = 19,
+    SUB_ITEM_STATE_MESETA_AMOUNT = 20,
+    SUB_ITEM_STATE_DROP_MESETA = 21,
+    SUB_ITEM_STATE_WAIT_FOR_ACTION = 22,
+    SUB_ITEM_STATE_CLOSED = 23,
+};
+
 struct TWindowSubItem : public TObject {
     TWindowSubItem(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubItem();
@@ -30,7 +76,7 @@ struct TWindowSubItem : public TObject {
     static const char *class_name;
     void set_displayed_item(s32 id);
     void use_selected_item();
-    void close_windows(s32 mode);
+    void close_windows(item_sort_mode mode);
     void exec_item_command(s32 item_id, s32 command);
     void set_cursor_row_for_mode(s32 mode);
     void draw_slot(TWindowMenu *titled_window_menu, s32 item_id);

@@ -82,7 +82,7 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
 #pragma pop
 
 WindowHeading::WindowHeading(const char *title, s32 client_id)
-    : HeadingEntry((f32 *)heading_title_offset, title, 1, client_id) {}
+    : HeadingEntry((f32 *)heading_title_offset, title, HEADING_STATE_ACTIVE, client_id) {}
 
 WindowHeading::~WindowHeading() {}
 

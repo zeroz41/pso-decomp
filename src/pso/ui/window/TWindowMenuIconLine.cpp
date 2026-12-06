@@ -445,7 +445,7 @@ void TWindowMenuIconLine::handle_open() {
     }
     this->state_flags = (u16)(this->state_flags | 2);
     if (this->status_display != NULL) {
-        this->status_display->set_state(2);
+        this->status_display->set_state(HEADING_STATE_DECIDED);
     }
 }
 
@@ -575,7 +575,7 @@ void TWindowMenuIconLine::add_status_entry(s8 flags, const char *src, s32 item) 
         } else if (flags & 4) {
             category_icon = 15;
         } else {
-            category_icon = 51;
+            category_icon = ITEM_LIST_ICON_NONE;
         }
         ItemListRow *row = static_cast<ItemListRow *>(get_array_entry(index));
         row->init_status_entry(category_icon, src, item);
@@ -750,7 +750,7 @@ void TWindowMenuIconLine::deactivate() {
     disable_input();
     set_close_flag();
     if (status_display != NULL) {
-        status_display->set_state(0);
+        status_display->set_state(HEADING_STATE_INACTIVE);
     }
 }
 
@@ -758,9 +758,9 @@ void TWindowMenuIconLine::deactivate() {
 void TWindowMenuIconLine::activate() {
     if (status_display != NULL) {
         if (is_decided()) {
-            status_display->set_state(2);
+            status_display->set_state(HEADING_STATE_DECIDED);
         } else {
-            status_display->set_state(1);
+            status_display->set_state(HEADING_STATE_ACTIVE);
         }
     }
     clear_close_flag();

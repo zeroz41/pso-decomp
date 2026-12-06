@@ -52,7 +52,7 @@ TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObj
     yes_no_window->open_yes_no_prompt_with_text(text, get_window_layout_position(23), width);
     yes_no_window->set_menu_selected_index(1);
     yes_no_window->set_choice_menu_flag70_bit10();
-    state = 0;
+    state = SUB_GAME_END_STATE_INIT;
 }
 
 TWindowSubGameEnd::~TWindowSubGameEnd() {
@@ -65,8 +65,8 @@ TWindowSubGameEnd::~TWindowSubGameEnd() {
 void TWindowSubGameEnd::run_task() {
     s32 slot;
     switch (state) {
-    case 0:
-    case 1:
+    case SUB_GAME_END_STATE_INIT:
+    case SUB_GAME_END_STATE_PROMPT:
         if (yes_no_window->is_cancelled()) {
             parent_menu->on_submenu_closed();
             return;
@@ -80,14 +80,14 @@ void TWindowSubGameEnd::run_task() {
                     TLobby::send_logout();
                     window_sub_game_end_active_flag = 1;
                 }
-                state = 2;
+                state = SUB_GAME_END_STATE_LOGGING_OUT;
             }
             if (slot == 1) {
                 parent_menu->on_submenu_closed();
             }
         }
         break;
-    case 2:
+    case SUB_GAME_END_STATE_LOGGING_OUT:
         break;
     }
 }

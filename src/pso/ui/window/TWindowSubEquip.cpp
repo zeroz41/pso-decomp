@@ -46,7 +46,7 @@ TWindowSubEquip::TWindowSubEquip(TWindowMainMenu *parent, s32 client) : TObject(
     this->equip_kind_list = 0;
     this->shown_item_id = -1;
     this->shown_kind_item_id = -1;
-    this->state = 0;
+    this->state = SUB_EQUIP_STATE_INIT;
 }
 
 TWindowSubEquip::~TWindowSubEquip() {
@@ -68,8 +68,8 @@ void TWindowSubEquip::run_task() {
     s32 controller_index;
     controller_index = is_player_input_active(this->client_id);
     switch ((s32)this->state) {
-    case 0:
-    case 1:
+    case SUB_EQUIP_STATE_INIT:
+    case SUB_EQUIP_STATE_OPEN_EQUIP_LIST:
         if (this->equip_kind_list != NULL) {
             equip_window_stub(this->parent, 1);
             this->equip_kind_list->close();
@@ -81,51 +81,51 @@ void TWindowSubEquip::run_task() {
         equip_list->refresh_equipment_list();
         this->equip_list->clear_decided();
         equip_list->start_scroll(188.0f);
-        this->state = 2U;
-    case 2:
+        this->state = SUB_EQUIP_STATE_EQUIP_LIST;
+    case SUB_EQUIP_STATE_EQUIP_LIST:
         update();
         if (this->equip_list->is_cancelled()) {
             this->parent->on_submenu_closed();
-            this->state = 6U;
+            this->state = SUB_EQUIP_STATE_CLOSED;
             return;
         }
         if (this->equip_list->is_decided()) {
-            this->state = 3U;
+            this->state = SUB_EQUIP_STATE_OPEN_EQUIP_KIND_LIST;
         }
         break;
-    case 3:
+    case SUB_EQUIP_STATE_OPEN_EQUIP_KIND_LIST:
         this->equip_list->shrink_to_selected_entry();
         if (this->equip_kind_list == NULL) {
             this->equip_kind_list = open_equip_kind_list(this->equip_list->get_cursor_value());
         }
         this->equip_kind_list->clear_decided();
-        this->state = 4U;
-    case 4:
+        this->state = SUB_EQUIP_STATE_EQUIP_KIND_LIST;
+    case SUB_EQUIP_STATE_EQUIP_KIND_LIST:
         update_displayed_item();
         if (this->equip_kind_list->is_cancelled()) {
-            this->state = 1U;
+            this->state = SUB_EQUIP_STATE_OPEN_EQUIP_LIST;
             return;
         }
         if (this->equip_kind_list->is_decided()) {
-            this->state = 5U;
+            this->state = SUB_EQUIP_STATE_APPLY_SLOT_SELECTION;
             return;
         }
         break;
-    case 5:
+    case SUB_EQUIP_STATE_APPLY_SLOT_SELECTION:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            this->state = 3U;
+            this->state = SUB_EQUIP_STATE_OPEN_EQUIP_KIND_LIST;
             return;
         }
         TObjPlayer *selected_player;
         if (((selected_player = get_player_by_client_id(this->client_id)) != 0U) &&
             TWindowSubItem::is_usable(selected_player)) {
             apply_slot_selection();
-            this->state = 1U;
+            this->state = SUB_EQUIP_STATE_OPEN_EQUIP_LIST;
         }
         break;
-    case 6:
+    case SUB_EQUIP_STATE_CLOSED:
         break;
     }
 }

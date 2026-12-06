@@ -2407,8 +2407,9 @@ void TObjPlayer::send_6x37_photon_blast() {
 }
 
 s32 TObjPlayer::check_conditions(s16 blast) {
-    if (this->test_actor_flags(0x20006) || !this->test_action_mask(0x11E) ||
-        !this->photon_blast_gauge.has_ready_flag() || !this->photon_blast_gauge.check_flag_clear() ||
+    if (this->test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
+        !this->test_action_mask(0x11E) || !this->photon_blast_gauge.has_ready_flag() ||
+        !this->photon_blast_gauge.check_flag_clear() ||
         (this->is_locally_controlled() && (is_controls_locked() || (this->get_camera_field() == 0))) ||
         !this->is_item_area_enabled_here()) {
         return 0;
@@ -2693,8 +2694,9 @@ void TObjPlayer::update_cursor(s32 parameter) {
     TLockOnCursor *cursor;
 
     cursor = this->lock_on_cursor;
-    if ((cursor != NULL) && (canSetMenuCursorAction(&cursor->palette_override, this, 3, (u8)parameter) != 0)) {
-        set_action_palette_tag_mode(&lock_on_cursor->palette_override, 3);
+    if ((cursor != NULL) &&
+        (canSetMenuCursorAction(&cursor->palette_override, this, ACTION_PALETTE_MODE_TECHNIQUE, (u8)parameter) != 0)) {
+        set_action_palette_tag_mode(&lock_on_cursor->palette_override, ACTION_PALETTE_MODE_TECHNIQUE);
         set_action_palette_tag_slot(&lock_on_cursor->palette_override, static_cast<u8>(parameter));
         set_action_channel_active(&this->lock_on_cursor->palette_override);
     }
@@ -2821,8 +2823,10 @@ s32 TObjPlayer::can_equip_item(s32 tech) {
 }
 
 s32 TObjPlayer::can_start_technique(s32 tech) {
-    if (technique_state.test_flag_2() || this->test_actor_flags(0x20006) || this->test_actor_flags(0x2000000) ||
-        !this->test_action_mask(0x11E) || (tech == TECHNIQUE_RYUKER && !is_warp_enabled()) ||
+    if (technique_state.test_flag_2() ||
+        this->test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
+        this->test_actor_flags(ACTOR_FLAG_HIDDEN) || !this->test_action_mask(0x11E) ||
+        (tech == TECHNIQUE_RYUKER && !is_warp_enabled()) ||
         (tech == TECHNIQUE_REVERSER && TObjPlayer::is_camera_mode_active()) ||
         TObjPlayer::validate_and_clear_slot(&this->technique_state, tech) != 0 || !this->is_item_area_enabled_here()) {
         return 0;
@@ -3561,15 +3565,17 @@ void TObjPlayer::send_attack_target_packet() {
 
 s32 TObjPlayer::select_attack_palette_slot() {
     s32 r = -1;
-    if (get_action_palette_mode(this, 1) == 2 && pad_binding.is_button_pressed(BUTTON_A)) {
-        r = 1;
+    if (get_action_palette_mode(this, ACTION_PALETTE_SLOT_A) == ACTION_PALETTE_MODE_ATTACK &&
+        pad_binding.is_button_pressed(BUTTON_A)) {
+        r = ACTION_PALETTE_SLOT_A;
     }
-    if (get_action_palette_mode(this, 2) == 2 && pad_binding.is_button_pressed(BUTTON_X) &&
-        !is_palettex_activated(this->get_entity_id())) {
-        r = 2;
+    if (get_action_palette_mode(this, ACTION_PALETTE_SLOT_X) == ACTION_PALETTE_MODE_ATTACK &&
+        pad_binding.is_button_pressed(BUTTON_X) && !is_palettex_activated(this->get_entity_id())) {
+        r = ACTION_PALETTE_SLOT_X;
     }
-    if (get_action_palette_mode(this, 3) == 2 && pad_binding.is_button_pressed(BUTTON_B)) {
-        r = 3;
+    if (get_action_palette_mode(this, ACTION_PALETTE_SLOT_B) == ACTION_PALETTE_MODE_ATTACK &&
+        pad_binding.is_button_pressed(BUTTON_B)) {
+        r = ACTION_PALETTE_SLOT_B;
     }
     return this->check_mode_action((u16)this->get_action_palette_entry(r)) ? r : -1;
 }
@@ -3589,7 +3595,8 @@ s32 TObjPlayer::check_mode_action(s32 action) {
 }
 
 s32 TObjPlayer::can_perform_physical_action() {
-    if (this->test_actor_flags(0x20006) || this->test_actor_flags(0x02000000) || this->check_flag(2) ||
+    if (this->test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
+        this->test_actor_flags(ACTOR_FLAG_HIDDEN) || this->check_flag(2) ||
         this->test_action_mask(PLAYER_ACTION_MASK_DEATH | PLAYER_ACTION_MASK_REVIVAL | PLAYER_ACTION_MASK_WARP |
                                PLAYER_ACTION_MASK_OFF_FLOOR) ||
         (this->is_locally_controlled() && (is_controls_locked() || (this->get_camera_field() == 0))) ||

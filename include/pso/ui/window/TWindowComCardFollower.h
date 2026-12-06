@@ -32,10 +32,30 @@ LAYOUT_ASSERT(ComCardFollowerPositionOffset, offsetof(TWindowComCardFollower, of
 LAYOUT_ASSERT(ComCardFollowerModeOffset, offsetof(TWindowComCardFollower, help_mode) == 0x70);
 LAYOUT_ASSERT(TWindowComCardFollower_size, sizeof(TWindowComCardFollower) == 0x74);
 
-// The help-icon column a TObjChara status effect type is shown with.
-s32 get_status_effect_icon_index(u32 effect_type);
+// The status effect icons a TWindowComCardFollower shows beside a status window (WindowSpritePart::set_help_mode): the
+// columns of com_card_help_panel_rect_table.
+enum status_effect_icon_id {
+    STATUS_EFFECT_ICON_CONFUSE = 0,       // ATTACK_KIND_CONFUSE
+    STATUS_EFFECT_ICON_THUNDER = 1,       // ATTACK_KIND_THUNDER
+    STATUS_EFFECT_ICON_ICE = 2,           // ATTACK_KIND_ICE
+    STATUS_EFFECT_ICON_POISON = 3,        // ATTACK_KIND_POISON
+    STATUS_EFFECT_ICON_PARALYSIS = 4,     // ATTACK_KIND_PARALYSIS
+    STATUS_EFFECT_ICON_SLOW = 5,          // ATTACK_KIND_SLOW
+    STATUS_EFFECT_ICON_SHIFTA = 6,        // ATTACK_KIND_SHIFTA
+    STATUS_EFFECT_ICON_JELLEN = 7,        // ATTACK_KIND_JELLEN
+    STATUS_EFFECT_ICON_DEBAND = 8,        // ATTACK_KIND_DEBAND
+    STATUS_EFFECT_ICON_ZALURE = 9,        // ATTACK_KIND_ZALURE
+    STATUS_EFFECT_ICON_CHAIN_FIRST = 10,  // first in a photon blast chain (get_chain_help_mode)
+    STATUS_EFFECT_ICON_CHAIN_SECOND = 11, // second in the chain
+    STATUS_EFFECT_ICON_CHAIN_THIRD = 12,  // third in the chain
+    STATUS_EFFECT_ICON_CHAIN_FOURTH = 13, // fourth in the chain
+    STATUS_EFFECT_ICON_NONE = 14,         // no icon: the sprite is hidden
+};
 
-// The help-icon column of the player's place in a photon blast chain (columns from 10 on).
+// The status icon a TObjChara status effect type (an attack_kind) is shown with.
+status_effect_icon_id get_status_effect_icon_index(u32 effect_type);
+
+// The status icon of the player's place in a photon blast chain.
 s32 get_chain_help_mode(s32 chain_slot);
 
 // Defined in TWindowComCardFollower.cpp.

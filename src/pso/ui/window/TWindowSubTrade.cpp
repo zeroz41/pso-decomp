@@ -43,7 +43,7 @@ TWindowSubTrade::TWindowSubTrade(TWindowMainMenu *parent, s32 client) : TObject(
     this->m_message_window = NULL;
     this->m_confirm_prompt = NULL;
     claim_trade_sub_window(this);
-    this->state = 0;
+    this->state = SUB_TRADE_STATE_INIT;
 }
 
 TWindowSubTrade::~TWindowSubTrade() {
@@ -67,8 +67,8 @@ void TWindowSubTrade::run_task() {
     s32 controller_index;
     controller_index = is_player_input_active((this->client_id));
     switch (this->state) {
-    case 0:
-    case 1:
+    case SUB_TRADE_STATE_INIT:
+    case SUB_TRADE_STATE_OPEN_PLAYER_LIST:
         if (this->m_confirm_prompt != NULL) {
             this->m_confirm_prompt->close();
             this->m_confirm_prompt = NULL;
@@ -81,35 +81,35 @@ void TWindowSubTrade::run_task() {
             m_player_list = create_trade_partner_menu(this);
         }
         m_player_list->clear_flag_and_release();
-        this->state = 2U;
-    case 2:
+        this->state = SUB_TRADE_STATE_PLAYER_LIST;
+    case SUB_TRADE_STATE_PLAYER_LIST:
         if (this->m_player_list->is_cancelled()) {
             parent_menu->on_submenu_closed();
-            this->state = 7U;
+            this->state = SUB_TRADE_STATE_CLOSED;
         } else if (m_player_list->is_decided()) {
-            this->state = 3U;
+            this->state = SUB_TRADE_STATE_OPEN_CONFIRM_PROMPT;
         }
         break;
-    case 3:
+    case SUB_TRADE_STATE_OPEN_CONFIRM_PROMPT:
         if (this->m_player_list != NULL) {
             this->selected_player = m_player_list->get_selected_value();
         }
         if (this->m_confirm_prompt == NULL) {
             this->m_confirm_prompt = this->open_trade_confirm_prompt(this->selected_player);
         }
-        this->state = 4U;
-    case 4:
+        this->state = SUB_TRADE_STATE_CONFIRM_PROMPT;
+    case SUB_TRADE_STATE_CONFIRM_PROMPT:
         if (this->m_confirm_prompt->is_cancelled()) {
-            this->state = 1U;
+            this->state = SUB_TRADE_STATE_OPEN_PLAYER_LIST;
         } else if (m_confirm_prompt->is_child_visible()) {
             if (this->m_confirm_prompt->get_selected_value() == 0) {
-                this->state = 5U;
+                this->state = SUB_TRADE_STATE_SEND_TRADE_PROPOSAL;
             } else {
-                this->state = 1U;
+                this->state = SUB_TRADE_STATE_OPEN_PLAYER_LIST;
             }
         }
         break;
-    case 5:
+    case SUB_TRADE_STATE_SEND_TRADE_PROPOSAL:
         if (this->m_confirm_prompt != NULL) {
             this->m_confirm_prompt->close();
             this->m_confirm_prompt = NULL;
@@ -119,16 +119,16 @@ void TWindowSubTrade::run_task() {
                 this->selected_player, TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSAL_SENT));
         }
         send_6xA6_modify_trade_proposal((this->selected_player));
-        this->state = 6U;
-    case 6:
+        this->state = SUB_TRADE_STATE_PROPOSAL_SENT;
+    case SUB_TRADE_STATE_PROPOSAL_SENT:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             cancel_trade();
-            this->state = 1U;
+            this->state = SUB_TRADE_STATE_OPEN_PLAYER_LIST;
         }
         break;
-    case 7:
+    case SUB_TRADE_STATE_CLOSED:
         break;
     }
 }
@@ -202,5 +202,5 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
 
 void TWindowSubTrade::finish() {
     parent_menu->on_submenu_closed();
-    state = 7;
+    state = SUB_TRADE_STATE_CLOSED;
 }

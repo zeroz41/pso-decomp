@@ -9,6 +9,27 @@ struct Vec;
 
 struct RotatedQuadSpriteRect;
 
+// TWindowFukidasi::state, named after what run_task and render do in each.
+enum TWindowFukidasi_state {
+    FUKIDASI_STATE_PLACE = 0, // render places the balloon at the speaker's head
+    FUKIDASI_STATE_OPEN = 1,
+    FUKIDASI_STATE_OPENING = 2,
+    FUKIDASI_STATE_SHOW = 3,
+    FUKIDASI_STATE_SHOWN = 4,
+    FUKIDASI_STATE_RESTART = 5, // shrink, then open again with the new content
+    FUKIDASI_STATE_RESTARTING = 6,
+    FUKIDASI_STATE_CLOSE = 7,
+    FUKIDASI_STATE_CLOSING = 8,
+    FUKIDASI_STATE_DESTROY = 9,
+};
+
+// TWindowFukidasi::content_kind.
+enum TWindowFukidasi_content_kind {
+    FUKIDASI_CONTENT_TEXT = 0,
+    FUKIDASI_CONTENT_SYMBOL_CHAT = 1,
+    FUKIDASI_CONTENT_NONE = 2,
+};
+
 class TWindowFukidasi : public TWindowAddition {
 public:
     static const char *class_name;
@@ -79,11 +100,11 @@ public:
     void set_text(const char *str, s32 flags);
     void open(u32 *symbol, s32 flags);
 
-    u8 state;         // run_task's state machine
+    u8 state;         // TWindowFukidasi_state
     u8 balloon_flags; // bit 0 shown, 1 reveal, 2 active, 5 balloon visible
-    u8 content_kind;  // 0 text entry, 1 symbol chat, 2 none (calc_text_size)
+    u8 content_kind;  // TWindowFukidasi_content_kind
     s8 slot;          // the balloon slot taken from TWindowCtrl (alloc_nearest_free_slot)
-    s16 hide_ticks;   // frames left before the balloon starts to close (counts down in run_task state 4)
+    s16 hide_ticks;   // frames left before the balloon starts to close (counts down in FUKIDASI_STATE_SHOWN)
     u16 speaker_id;   // Speaker entity ID, or NO_ENTITY_ID for no entity.
     char *name;       // speaker name, drawn by draw_name_plate
     f32 scale;

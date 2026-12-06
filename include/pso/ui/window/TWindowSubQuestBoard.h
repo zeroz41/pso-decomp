@@ -8,6 +8,16 @@ class TQuestThreadBoard;
 struct TWindowMainMenu;
 struct TWindowSubQuestBoardSelect;
 
+// The states of run_task.
+enum TWindowSubQuestBoard_state {
+    QUEST_BOARD_STATE_INIT = 0,
+    QUEST_BOARD_STATE_OPEN_SELECT = 1,
+    QUEST_BOARD_STATE_SELECT = 2,
+    QUEST_BOARD_STATE_OPEN_THREAD_BOARD = 3,
+    QUEST_BOARD_STATE_THREAD_BOARD = 4,
+    QUEST_BOARD_STATE_CLOSED = 5,
+};
+
 struct TWindowSubQuestBoard : public TObject {
     TWindowSubQuestBoard(TObject *object, s32 client);
     virtual ~TWindowSubQuestBoard();

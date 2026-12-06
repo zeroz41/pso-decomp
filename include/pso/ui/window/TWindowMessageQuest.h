@@ -6,6 +6,13 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/window/TWindowMessage.h"
 
+// The frame modes (set_frame_mode; quest scripts pick one), named after what render draws.
+enum TWindowMessageQuest_frame_mode {
+    QUEST_MESSAGE_FRAME_QUEST = 0,
+    QUEST_MESSAGE_FRAME_WINDOW = 1,
+    QUEST_MESSAGE_FRAME_NONE = 2,
+};
+
 struct TWindowMessageQuest : public TWindowMessage {
     TWindowMessageQuest(const NJS_POINT2 *position);
     virtual ~TWindowMessageQuest();

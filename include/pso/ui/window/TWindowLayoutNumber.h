@@ -5,7 +5,7 @@
 #include "pso/ui/window/TWindowLayoutRect.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 
-// A window part that draws a number right-aligned (case 4 of init_window_layout_entries).
+// A window part that draws a number right-aligned (LAYOUT_RECORD_NUMBER in init_window_layout_entries).
 class TWindowLayoutNumber : public TWindowLayoutRect {
 public:
     f32 depth;
@@ -22,7 +22,7 @@ public:
 
 LAYOUT_ASSERT(TWindowLayoutNumber_size, sizeof(TWindowLayoutNumber) == 0x24);
 
-// A number part that counts towards its target (case 5 of init_window_layout_entries).
+// A number part that counts towards its target (LAYOUT_RECORD_COUNTING_NUMBER in init_window_layout_entries).
 class TWindowLayoutCountingNumber : public TWindowLayoutNumber {
 public:
     f32 current;

@@ -32,17 +32,17 @@ const char *TWindowShortCut::class_name = "TWindowShortCut";
 ShortCutWindowLayout window_short_cut_layout_entries = {
     11,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-    { 3, { 100.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
-    { 6, { 112.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
-    { 6, { 130.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-    { 3, { 100.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
-    { 6, { 112.0f, 20.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
-    { 3, { 130.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-    { 3, { 100.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
-    { 3, { 112.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 100.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { LAYOUT_RECORD_SPRITE_PART, { 112.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 130.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 100.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { LAYOUT_RECORD_SPRITE_PART, { 112.0f, 20.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_TEXT, { 130.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 100.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { LAYOUT_RECORD_TEXT, { 112.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
 };
 WindowDescriptor window_short_cut_layout = {
     { 405.0f, 188.0f },
@@ -116,7 +116,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     kind = shortcut[0];
     set_text_entry_string(shortcut_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_KEY), 0);
     get_shortcut_entry_codes(index, &icon, &icon_detail, client_index);
-    if (icon != 51) {
+    if (icon != ITEM_LIST_ICON_NONE) {
         const NJS_POINT2 *origin = get_entry_ptr(icon);
         shortcut_icon->flags &= ~2;
         shortcut_icon->set_sprite_uv_from_pixels(origin->x, origin->y);

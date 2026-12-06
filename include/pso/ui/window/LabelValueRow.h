@@ -6,7 +6,7 @@
 
 struct WindowDrawContext;
 
-// A menu information line (case 9 of init_window_layout_entries): a label, ":" unless flag 0x10
+// A menu information line (LAYOUT_RECORD_LABEL_VALUE_ROW in init_window_layout_entries): a label, ":" unless flag 0x10
 // is set, and a value string, both owned copies. TWindowMenuInfomation finds lines by id.
 // Flag 1: marked, 4: filled, 0x10: centred label without value.
 // Label/value row (class name from what render draws).

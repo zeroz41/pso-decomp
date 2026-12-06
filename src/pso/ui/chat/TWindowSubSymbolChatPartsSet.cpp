@@ -221,7 +221,7 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
 void TWindowSubSymbolChatPartsSet::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
     this->result_flags = (u8)(this->result_flags | 1);
-    this->heading_display->set_state(2);
+    this->heading_display->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatPartsSet::handle_cancel() {

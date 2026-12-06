@@ -2179,7 +2179,7 @@ s32 TPlyDispConfigSmth::is_channel_active(s32 index) {
     return is_channel_active_at(bank, index);
 }
 
-void TPlyDispConfigSmth::set_tag(s32 row, s32 index, s32 mode, u16 slot) {
+void TPlyDispConfigSmth::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     ActionPaletteTag *tag = get_row(row) + index;
     set_action_palette_tag_mode(tag, static_cast<u8>(mode));
     set_action_palette_tag_slot(tag, static_cast<u8>(slot));
@@ -2189,7 +2189,7 @@ void TPlyDispConfigSmth::set_tag_slot(s32 row, s32 index, u16 slot) {
     set_action_palette_tag_slot(get_row(row) + index, static_cast<u8>(slot));
 }
 
-void TPlyDispConfigSmth::set_tag_mode(s32 row, s32 index, s32 mode) {
+void TPlyDispConfigSmth::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
     set_action_palette_tag_mode(get_row(row) + index, static_cast<u8>(mode));
 }
 

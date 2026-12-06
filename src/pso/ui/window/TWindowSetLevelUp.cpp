@@ -28,7 +28,7 @@ TWindowSetLevelUp::TWindowSetLevelUp(TObject *parent, const PlayerLevelStats *st
     stat_gains.copy_stat_block(stats);
     timer = 0;
     this->client = client;
-    state = 0;
+    state = SET_LEVEL_UP_STATE_INIT;
 }
 
 TWindowSetLevelUp::~TWindowSetLevelUp() {}
@@ -47,78 +47,78 @@ void TWindowSetLevelUp::update_stat_messages() {
     text_builder_reset();
     text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(70)));
     switch (state) {
-    case 0:
-    case 1:
+    case SET_LEVEL_UP_STATE_INIT:
+    case SET_LEVEL_UP_STATE_LEVEL:
         player = get_player_by_client_id(client);
         if (player != NULL && player->get_stats() != 0) {
             text_builder_append("LEVEL ");
             text_builder_append_int(player->get_actor_level_index() + 1);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
-            state = 2;
+            state = SET_LEVEL_UP_STATE_HP;
         }
         break;
-    case 2:
+    case SET_LEVEL_UP_STATE_HP:
         if (stat_gains.hp_max > 0) {
             text_builder_append("HP +");
             text_builder_append_int(stat_gains.hp_max);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
-            state = 3;
+            state = SET_LEVEL_UP_STATE_TP;
             break;
         }
-    case 3:
+    case SET_LEVEL_UP_STATE_TP:
         if (stat_gains.tp_max > 0) {
             text_builder_append("TP +");
             text_builder_append_int(stat_gains.tp_max);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
-            state = 4;
+            state = SET_LEVEL_UP_STATE_ATP;
             break;
         }
-    case 4:
+    case SET_LEVEL_UP_STATE_ATP:
         if (stat_gains.atp > 0) {
             text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATP)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.atp);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
-            state = 5;
+            state = SET_LEVEL_UP_STATE_DFP;
             break;
         }
-    case 5:
+    case SET_LEVEL_UP_STATE_DFP:
         if (stat_gains.dfp > 0) {
             text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DFP)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.dfp);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
-            state = 6;
+            state = SET_LEVEL_UP_STATE_MST;
             break;
         }
-    case 6:
+    case SET_LEVEL_UP_STATE_MST:
         if (stat_gains.mst > 0) {
             text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MST)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.mst);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
-            state = 7;
+            state = SET_LEVEL_UP_STATE_ATA;
             break;
         }
-    case 7:
+    case SET_LEVEL_UP_STATE_ATA:
         if (stat_gains.ata > 0) {
             text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATA)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.ata);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
-            state = 8;
+            state = SET_LEVEL_UP_STATE_EVP;
             break;
         }
-    case 8:
+    case SET_LEVEL_UP_STATE_EVP:
         if (stat_gains.evp > 0) {
             text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EVP)));
             text_builder_append(" +");
             text_builder_append_int(stat_gains.evp);
             TWindowCtrl::append_client_message(client, get_shared_text_buffer());
-            state = 9;
+            state = SET_LEVEL_UP_STATE_DONE;
             break;
         }
-    case 9:
+    case SET_LEVEL_UP_STATE_DONE:
         queue_destruction();
         break;
     }

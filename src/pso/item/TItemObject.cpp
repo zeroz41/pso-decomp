@@ -160,7 +160,7 @@ void send_star_atomizer_targets(TObjPlayer *player) {
     LockOnActionSlot *slot;
     s32 i;
     if (player != NULL && player->is_local_or_split_screen() && player->lock_on_cursor != NULL) {
-        slot = player->lock_on_cursor->find_by_pos(4, 10);
+        slot = player->lock_on_cursor->find_by_pos(ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_STAR_ATOMIZER);
         if (slot != NULL) {
             cmd.init_header();
             cmd.target_client_ids[0] = player->get_entity_id();
@@ -227,44 +227,44 @@ s32 get_tool_palette_index(TItem *item) {
         u8 group = item->get_item_group();
         u8 index = item->get_item_index();
         switch (group) {
-        case 0:
+        case TOOL_GROUP_MATE:
             switch (index) {
             case 0:
-                return 0;
+                return ACTION_PALETTE_ITEM_MONOMATE;
             case 1:
-                return 1;
+                return ACTION_PALETTE_ITEM_DIMATE;
             case 2:
-                return 2;
+                return ACTION_PALETTE_ITEM_TRIMATE;
             }
             break;
-        case 1:
+        case TOOL_GROUP_FLUID:
             switch (index) {
             case 0:
-                return 3;
+                return ACTION_PALETTE_ITEM_MONOFLUID;
             case 1:
-                return 4;
+                return ACTION_PALETTE_ITEM_DIFLUID;
             case 2:
-                return 5;
+                return ACTION_PALETTE_ITEM_TRIFLUID;
             }
             break;
-        case 6:
+        case TOOL_GROUP_STATUS_CURE:
             switch (index) {
             case 0:
-                return 6;
+                return ACTION_PALETTE_ITEM_ANTIDOTE;
             case 1:
-                return 7;
+                return ACTION_PALETTE_ITEM_ANTIPARALYSIS;
             }
             break;
-        case 3:
-            return 8;
-        case 4:
-            return 9;
-        case 5:
-            return 10;
-        case 7:
-            return 11;
-        case 8:
-            return 12;
+        case TOOL_GROUP_SOL_ATOMIZER:
+            return ACTION_PALETTE_ITEM_SOL_ATOMIZER;
+        case TOOL_GROUP_MOON_ATOMIZER:
+            return ACTION_PALETTE_ITEM_MOON_ATOMIZER;
+        case TOOL_GROUP_STAR_ATOMIZER:
+            return ACTION_PALETTE_ITEM_STAR_ATOMIZER;
+        case TOOL_GROUP_TELEPIPE:
+            return ACTION_PALETTE_ITEM_TELEPIPE;
+        case TOOL_GROUP_TRAP_VISION:
+            return ACTION_PALETTE_ITEM_TRAP_VISION;
         default:
             return -1;
         }

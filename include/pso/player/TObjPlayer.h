@@ -839,7 +839,7 @@ struct TObjPlayer : public TObjChara {
     s32 can_use_item(TItem *item);
     s32 dispatch_palette_action(u32 act);
     s32 handle_palette_button_input();
-    s32 execute_palette_action(s32 mode, TObjCollidable *target);
+    s32 execute_palette_action(s32 slot, TObjCollidable *target);
     void hold_battle_music();
     void release_battle_music();
     void start_battle_music();
@@ -873,7 +873,7 @@ struct TObjPlayer : public TObjChara {
     s32 has_action_palette_entry();
     static s32 is_effect_channel_active(TObjPlayer *player, s32 index);
     void refresh_party_cursors();
-    void set_action_palette_entry(s32 secondary, s32 valid, s32 idx, s32 mode, u16 slot);
+    void set_action_palette_entry(s32 secondary, s32 valid, s32 idx, action_palette_mode mode, u16 slot);
     u16 select_action_palette_and_apply(s32 secondary, s32 row, s32 index);
     TPlyDispConfigSmth *refresh_effect();
     void update_ground_contact();
