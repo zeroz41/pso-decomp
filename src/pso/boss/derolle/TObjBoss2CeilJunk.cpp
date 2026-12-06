@@ -48,7 +48,7 @@ TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TOb
     m_name = name;
     VecCopy(&this->position, position);
     kind = (s32)(6.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    if (TObjBoss2Tunnel::spawn_effect(&this->position, &prev_position, &ground_normal) == 0) {
+    if (TObjBoss2Tunnel::adjust_to_ground_with_normal(&this->position, &prev_position, &ground_normal) == 0) {
         state = STATE_FALLING_INTO_WATER;
     } else {
         state = STATE_FALLING_ONTO_GROUND;
@@ -130,7 +130,7 @@ void TObjBoss2CeilJunk::run_task() {
                         subtract_vector(&d, &position);
                         if (normalize_vector_xz(&d) < rad) {
                             hit = 1;
-                            TBoss2DeRolLe::forward_switch_phase_stats((TObjChara *)pl);
+                            TBoss2DeRolLe::forward_ceil_junk_hit((TObjChara *)pl);
                         }
                     }
                 }

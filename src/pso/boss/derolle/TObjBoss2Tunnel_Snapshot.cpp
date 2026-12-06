@@ -110,7 +110,7 @@ u8 boss2_tunnel_state_flag;
 u16 TObjBoss2Tunnel::snapshot_state;
 ScreenSnapshot *boss2_tunnel_snapshot_buffer;
 void *TObjBoss2Tunnel::snapshot_buffer;
-s32 TObjBoss2Tunnel::snapshot_saved_flag;
+s32 TObjBoss2Tunnel::snapshot_file_corrupt;
 
 // The snapshot's memory card file: name, comment and icon; screen.bin is the same capture on disc.
 const char snapshot_card_filename[32] = "PSO_SCREEN";
@@ -307,7 +307,7 @@ s32 TObjBoss2Tunnel::adjust_to_ground(const Vec *from, Vec *out) {
     return 0;
 }
 
-s32 TObjBoss2Tunnel::spawn_effect(const Vec *from, Vec *out, Vec *normal) {
+s32 TObjBoss2Tunnel::adjust_to_ground_with_normal(const Vec *from, Vec *out, Vec *normal) {
     CsnHit *hit;
 
     VecCopy(out, from);
@@ -530,7 +530,7 @@ void TObjBoss2Tunnel::reset_state() {
     snapshot_frame_center.y = 240.0f;
     snapshot_buffer = 0;
     snapshot_state = SNAPSHOT_STATE_IDLE;
-    snapshot_saved_flag = 0;
+    snapshot_file_corrupt = 0;
     TQuestListVM::reset();
 }
 
@@ -954,7 +954,7 @@ void load_data_buffers(void) {
     u8 *file;
     ScreenSnapshot *buf;
 
-    TObjBoss2Tunnel::snapshot_saved_flag = 0;
+    TObjBoss2Tunnel::snapshot_file_corrupt = 0;
     TObjBoss2Tunnel::snapshot_buffer = xmalloc(TObjBoss2Tunnel::SNAPSHOT_CARD_BLOCKS * CARD_BLOCK_SIZE);
     TObjBoss2Tunnel::snapshot_state = TObjBoss2Tunnel::SNAPSHOT_STATE_IDLE;
     init_capture_texture(0);
@@ -976,7 +976,7 @@ void load_data_buffers(void) {
 }
 
 void TObjBoss2Tunnel::free_buffers() {
-    snapshot_saved_flag = 0;
+    snapshot_file_corrupt = 0;
     if (boss2_tunnel_snapshot_buffer != NULL) {
         xfree(boss2_tunnel_snapshot_buffer);
         boss2_tunnel_snapshot_buffer = NULL;
@@ -988,31 +988,31 @@ void TObjBoss2Tunnel::free_buffers() {
     }
 }
 
-s32 TObjBoss2Tunnel::save_snapshot() {
+s32 TObjBoss2Tunnel::check_snapshot_file() {
     s32 status;
 
     memcard_check_snapshot(1, &status);
     if (status == SNAPSHOT_FILE_CHECK_FOUND) {
-        if ((s32)snapshot_saved_flag != 0) {
+        if ((s32)snapshot_file_corrupt != 0) {
             return SNAPSHOT_FILE_CHECK_FILE_CORRUPT;
         }
-        save_screen_snapshot();
+        start_snapshot_read();
         do {
             if (TAdPlayerLoadGC::probe_card_slot(1) == 0) {
-                snapshot_saved_flag = 0;
+                snapshot_file_corrupt = 0;
                 return SNAPSHOT_FILE_CHECK_CARD_REMOVED;
             }
-        } while (load_snapshot() == 0);
+        } while (poll_snapshot_card_access() == 0);
         if (!verify_snapshot_checksum()) {
-            snapshot_saved_flag = 1;
+            snapshot_file_corrupt = 1;
             return SNAPSHOT_FILE_CHECK_FILE_CORRUPT;
         }
     }
-    snapshot_saved_flag = 0;
+    snapshot_file_corrupt = 0;
     return status;
 }
 
-s32 TObjBoss2Tunnel::save_snapshot_to_card() {
+s32 TObjBoss2Tunnel::start_snapshot_write() {
     CardSaveDescriptor c;
     u32 *checksum;
     if (memcard_check_snapshot(1, 0) == 0) {
@@ -1047,7 +1047,7 @@ s32 TObjBoss2Tunnel::save_snapshot_to_card() {
     return 1;
 }
 
-s32 save_screen_snapshot(void) {
+s32 start_snapshot_read(void) {
     if (memcard_check_snapshot(1, 0) == 0) {
         return 0;
     }
@@ -1058,7 +1058,7 @@ s32 save_screen_snapshot(void) {
     return 1;
 }
 
-s32 TObjBoss2Tunnel::load_snapshot() {
+s32 TObjBoss2Tunnel::poll_snapshot_card_access() {
     CardSaveDescriptor file;
     void *buf;
     if (poll_memcard_result(1) == 0) {

@@ -247,15 +247,15 @@ void TWindowOptionCtrl::run_task() {
         }
         break;
     case STATE_CHECK_SNAPSHOT_FILE:
-        if (TObjBoss2Tunnel::save_snapshot() != SNAPSHOT_FILE_CHECK_FOUND) {
+        if (TObjBoss2Tunnel::check_snapshot_file() != SNAPSHOT_FILE_CHECK_FOUND) {
             state = STATE_OPEN_CARD_SETUP;
         } else {
-            save_screen_snapshot();
+            start_snapshot_read();
             state = STATE_READ_SNAPSHOT;
         }
         break;
     case STATE_READ_SNAPSHOT:
-        if (TObjBoss2Tunnel::load_snapshot() != 0) {
+        if (TObjBoss2Tunnel::poll_snapshot_card_access() != 0) {
             main_menu->open();
             if (snap_shot_window == NULL) {
                 snap_shot_window = create_snap_shot_window();

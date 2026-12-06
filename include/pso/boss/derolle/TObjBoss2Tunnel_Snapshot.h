@@ -5,7 +5,7 @@
 
 // pos is the top-left corner (x, y); NULL draws at 192, 144.
 void draw_screen_snapshot(f32 *pos);
-s32 save_screen_snapshot(void);
+s32 start_snapshot_read(void);
 
 // Takes a snapshot of the screen inside the C stick frame and saves it to the memory card.
 s32 take_snapshot(void);

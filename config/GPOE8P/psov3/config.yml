@@ -891,7 +891,7 @@ force_active:
   - TObjBoss2DustCtrl_dust_counter
   - __ct__15TObjBoss2TunnelFP7TObject
   - snapshot_buffer__15TObjBoss2Tunnel
-  - snapshot_saved_flag__15TObjBoss2Tunnel
+  - snapshot_file_corrupt__15TObjBoss2Tunnel
   - snapshot_state__15TObjBoss2Tunnel
   - move_snapshot_frame__Fv
   - init_6xB2_play_sound__FP16G_PlaySound_6xB2

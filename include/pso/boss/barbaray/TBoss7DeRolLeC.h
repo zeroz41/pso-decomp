@@ -228,11 +228,11 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     // The path handle_position_travel_state takes (its state_ints[0]), from the position slots it travels between. A
     // side is slot 0 or 2; the slots under water (5-9) take the route of the slot above them.
     enum travel_route_id {
-        TRAVEL_ROUTE_3_TO_SIDE = 0, // update_phase_rising
-        TRAVEL_ROUTE_SIDE_TO_1 = 1, // update_anim_state
-        TRAVEL_ROUTE_1_TO_SIDE = 2, // update_phase_settling
-        TRAVEL_ROUTE_SIDE_TO_3 = 3, // update_tail_anim_state; also any move that ends at neither slot 1 nor 3
-        TRAVEL_ROUTE_VERTICAL = 4,  // between a slot and the one under it (SUBMERGE, EMERGE): is_all_parts_done
+        TRAVEL_ROUTE_3_TO_SIDE = 0, // update_route_3_to_side
+        TRAVEL_ROUTE_SIDE_TO_1 = 1, // update_route_side_to_1
+        TRAVEL_ROUTE_1_TO_SIDE = 2, // update_route_1_to_side
+        TRAVEL_ROUTE_SIDE_TO_3 = 3, // update_route_side_to_3; also any move that ends at neither slot 1 nor 3
+        TRAVEL_ROUTE_VERTICAL = 4,  // between a slot and the one under it (SUBMERGE, EMERGE): update_route_vertical
     };
 
     // Values of travel_step_zx.
@@ -253,7 +253,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
 
     // Values of state_flags.
     enum state_flag_id {
-        FLAG_HOLD_DEATH = 0x4,              // is_ready stays false while set
+        FLAG_HOLD_DEATH = 0x4,              // should_start_death stays false while set
         FLAG_SHELL_BROKEN = 0x8,            // hits drain body_hp
         FLAG_LASER_LIGHT_ON = 0x10,         // turn_on_laser_light / turn_off_laser_light
         FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss7BodyBreakUp: render hides its nodes
@@ -304,8 +304,8 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     static TBoss7DeRolLeC *get_instance();
     static NJS_OBJECT *get_archive_model(s32 index);
     void emit_hit_effect(const Vec *position);
-    s32 is_ready();              // name from the TBoss2DeRolLe twin
-    void start_death_sequence(); // once is_ready: the death or deep-sink state, unless one runs (inferred name)
+    s32 should_start_death();
+    void start_death_sequence(); // if should_start_death: the death or deep-sink state, unless one runs (inferred name)
     void handle_position_travel_state(u32 event, s32 slot, s32 next_slot);
     void advance_action_sequence();
     // Resets the node-walk state that record_node_transforms advances during a draw.
@@ -329,11 +329,11 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void refresh_target();
     void sync_position_vectors();
     void update_wobble_angle();
-    s32 is_all_parts_done();
-    u32 update_anim_state();
-    u32 update_phase_settling();
-    u32 update_tail_anim_state();
-    u32 update_phase_rising();
+    s32 update_route_vertical();
+    u32 update_route_side_to_1();
+    u32 update_route_1_to_side();
+    u32 update_route_side_to_3();
+    u32 update_route_3_to_side();
     void turn_on_laser_light();
     void turn_off_laser_light();
     void pick_random_target();
@@ -417,17 +417,17 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     s32 loop_sound_frames;  // frames the body's looping sound has played (update_sound_origins_and_loop)
     s32 position_slot;      // the boss7_derolle_c_position_points point the body is at or leaves (inferred name)
     s32 next_position_slot; // the boss7_derolle_c_position_points point it moves to (handle_position_travel_state)
-    // step of the moves that run motion_z, then motion_x (update_anim_state)
+    // step of the moves that run motion_z, then motion_x (update_route_side_to_1)
     travel_zx_step_id travel_step_zx;
     s32 motion_y_done; // set once motion_y finishes the running move
-    // step of the moves that run motion_x, then motion_z (update_phase_settling)
+    // step of the moves that run motion_x, then motion_z (update_route_1_to_side)
     travel_xz_step_id travel_step_xz;
     GC_Mtx *node_matrices;        // 12 matrices, allocated by the ctor (freed by the destructor)
     GC_Mtx *tentacle_matrices;    // 4 matrices, one per tentacle root (freed by the destructor)
     TBoss7Tentacle *tentacles[4]; // released by the destructor
     Vec body_offset;              // added to position for the body's model matrix (run_task)
     s32 body_max_hp;              // boss_params->body_hp
-    s32 body_hp;                  // drained by hits once the shell is broken; at 0 is_ready turns true
+    s32 body_hp;                  // drained by hits once the shell is broken; at 0 should_start_death turns true
     s32 shell_hp;                 // drained by hits while the shell is whole; at 0 break_shell breaks it
     s32 photon_pad_level;         // 0-2, cycled by handle_photon_pad_spawn_state; spawn_photon_pad's shot_level
     TBoss7LaserLight *laser_light;

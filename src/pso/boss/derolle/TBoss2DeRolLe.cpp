@@ -881,7 +881,7 @@ void TBoss2DeRolLe::run_task() {
         }
         if (run_mode != BOSS_RUN_MODE_FOLLOWER) {
             if (run_mode == BOSS_RUN_MODE_DEBUG) {
-                if (is_ready()) {
+                if (should_start_death()) {
                     start_death_sequence();
                 } else {
                     dispatch_action(mode, ENEMY_STATE_DEBUG_DECIDE);
@@ -915,7 +915,7 @@ void TBoss2DeRolLe::run_task() {
 }
 
 void TBoss2DeRolLe::update_or_dispatch() {
-    if (is_ready()) {
+    if (should_start_death()) {
         start_death_sequence();
         return;
     }
@@ -937,7 +937,7 @@ void TBoss2DeRolLe::run_hit_reaction() {
         shell_hp -= damage;
         if (shell_hp < 0) {
             shell_hp = 0;
-            set_flags_play_sound();
+            break_shell();
         }
     }
     hp = hpmax;
@@ -1005,14 +1005,14 @@ void TBoss2DeRolLe::reload_stats_for_phase(stat_phase_id kind) {
 }
 
 // A ceiling junk piece that lands on a player (TObjBoss2CeilJunk) hits it through the boss.
-void TBoss2DeRolLe::forward_switch_phase_stats(TObjChara *victim) {
+void TBoss2DeRolLe::forward_ceil_junk_hit(TObjChara *victim) {
     if (instance != NULL) {
-        instance->switch_phase_stats(victim);
+        instance->hit_with_ceil_junk_stats(victim);
     }
 }
 
 // Hits victim with the TBoss2DeRolLe::STAT_PHASE_CEIL_JUNK stats, then restores the running phase's stats.
-void TBoss2DeRolLe::switch_phase_stats(TObjChara *victim) {
+void TBoss2DeRolLe::hit_with_ceil_junk_stats(TObjChara *victim) {
     if (victim->bodies != NULL) {
         victim->bodies->flags |= COLLISION_BODY_HIT;
         reload_stats_for_phase(STAT_PHASE_CEIL_JUNK);
@@ -1022,7 +1022,7 @@ void TBoss2DeRolLe::switch_phase_stats(TObjChara *victim) {
 }
 
 // A tentacle's strike (TBoss2Tentacle) emits its effect at pos with the TBoss2DeRolLe::STAT_PHASE_TENTACLE stats.
-void TBoss2DeRolLe::emit_effect_and_step(Vec *pos) {
+void TBoss2DeRolLe::emit_tentacle_hit_effect(Vec *pos) {
     reload_stats_for_phase(STAT_PHASE_TENTACLE);
     emit_effect(pos, &derolle_effect_params);
     reload_stats_for_phase(stat_phase);
@@ -1109,13 +1109,13 @@ void TBoss2DeRolLe::update_angle() {
     height_offset = 0.0f;
 }
 
-void TBoss2DeRolLe::init_head_params() {
+void TBoss2DeRolLe::init_route_side_to_1() {
     travel_step_zx = TRAVEL_ZX_STEP_Z;
     motion_x.init_params(3.0f, fabs_float(-position.x), 0.08f);
     motion_z.init_params(5.0f, fabs_float(500.0f - position.z), 0.08f);
 }
 
-s32 TBoss2DeRolLe::update_phase_is_done() {
+s32 TBoss2DeRolLe::update_route_side_to_1() {
     motion_z.advance();
     switch (travel_step_zx) {
     case TRAVEL_ZX_STEP_Z:
@@ -1136,13 +1136,13 @@ s32 TBoss2DeRolLe::update_phase_is_done() {
     return travel_step_zx == TRAVEL_ZX_STEP_DONE;
 }
 
-void TBoss2DeRolLe::init_movement() {
+void TBoss2DeRolLe::init_route_1_to_side() {
     travel_step_xz = TRAVEL_XZ_STEP_X;
     motion_x.init_params(3.0f, fabs_float(-175.0f - position.x), 0.08f);
     motion_z.set_move_params(7.0f, fabs_float(25.0f - position.z), 0.2f, 0.05f);
 }
 
-s32 TBoss2DeRolLe::update_phase_settling() {
+s32 TBoss2DeRolLe::update_route_1_to_side() {
     motion_x.advance();
     switch (travel_step_xz) {
     case TRAVEL_XZ_STEP_X:
@@ -1169,13 +1169,13 @@ s32 TBoss2DeRolLe::update_phase_settling() {
     return travel_step_xz == TRAVEL_XZ_STEP_DONE;
 }
 
-void TBoss2DeRolLe::init_move_params() {
+void TBoss2DeRolLe::init_route_side_to_3() {
     travel_step_zx = TRAVEL_ZX_STEP_Z;
     motion_x.init_params(3.0f, fabs_float(-position.x), 0.08f);
     motion_z.set_move_params(7.0f, fabs_float(-250.0f - position.z), 0.2f, 0.05f);
 }
 
-s32 TBoss2DeRolLe::update_state() {
+s32 TBoss2DeRolLe::update_route_side_to_3() {
     motion_z.advance();
     switch (travel_step_zx) {
     case TRAVEL_ZX_STEP_Z:
@@ -1196,13 +1196,13 @@ s32 TBoss2DeRolLe::update_state() {
     return travel_step_zx == TRAVEL_ZX_STEP_DONE;
 }
 
-void TBoss2DeRolLe::init_wave_params() {
+void TBoss2DeRolLe::init_route_3_to_side() {
     travel_step_xz = TRAVEL_XZ_STEP_X_BACKING_UP;
     motion_x.init_params(3.0f, fabs_float(-175.0f - position.x), 0.08f);
     motion_z.init_params(5.0f, fabs_float(25.0f - position.z), 0.08f);
 }
 
-s32 TBoss2DeRolLe::update_phase_rising() {
+s32 TBoss2DeRolLe::update_route_3_to_side() {
     f32 speed;
     motion_x.advance();
     switch (travel_step_xz) {
@@ -1317,7 +1317,7 @@ void TBoss2DeRolLe::clear_all_intangible() {
 void TBoss2DeRolLe::enable_body_collision() {
     TObjEneDD::enable_body_collision();
     if ((state_flags & FLAG_SHELL_BROKEN) || check_v2_mode()) {
-        clear_play_flags();
+        disable_shell_bodies();
     }
 }
 
@@ -1326,18 +1326,18 @@ void TBoss2DeRolLe::apply_hp_damage_with_sound(s32 damage, u16) {
     play_sound(0x4003A80F, &position);
 }
 
-void TBoss2DeRolLe::set_flags_play_sound() {
+void TBoss2DeRolLe::break_shell() {
     state_flags |= FLAG_SHELL_BROKEN | FLAG_BODY_BREAKUP_REQUESTED;
-    clear_play_flags();
+    disable_shell_bodies();
     play_sound(0x4003AA06, &position);
 }
 
-void TBoss2DeRolLe::clear_play_flags() {
+void TBoss2DeRolLe::disable_shell_bodies() {
     bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     bodies[2].flags &= ~COLLISION_BODY_ENABLED;
 }
 
-s32 TBoss2DeRolLe::is_ready() {
+s32 TBoss2DeRolLe::should_start_death() {
     int start;
 
     start = 0;
@@ -2012,7 +2012,7 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
             } else if (b & BUTTON_A) {
                 set_state_and_send(MODE_CEILING_ATTACK);
             } else if (b & BUTTON_Y) {
-                if (TObjBoss2Tunnel::is_active()) {
+                if (TObjBoss2Tunnel::is_fog_on()) {
                     TObjBoss2Tunnel::request_fog_restore();
                 } else {
                     TObjBoss2Tunnel::request_fog_on();
@@ -2119,19 +2119,19 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
         }
         switch (state_ints[0]) {
         case TRAVEL_ROUTE_3_TO_SIDE:
-            init_wave_params();
+            init_route_3_to_side();
             state_floats[3] = 1.0f;
             break;
         case TRAVEL_ROUTE_SIDE_TO_1:
-            init_head_params();
+            init_route_side_to_1();
             state_floats[3] = 1.0f;
             break;
         case TRAVEL_ROUTE_1_TO_SIDE:
-            init_movement();
+            init_route_1_to_side();
             state_floats[3] = -1.0f;
             break;
         case TRAVEL_ROUTE_SIDE_TO_3:
-            init_move_params();
+            init_route_side_to_3();
             state_floats[3] = -1.0f;
             break;
         }
@@ -2152,18 +2152,18 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
         r = 0;
         switch (state_ints[0]) {
         case TRAVEL_ROUTE_3_TO_SIDE:
-            r = update_phase_rising();
+            r = update_route_3_to_side();
             break;
         case TRAVEL_ROUTE_SIDE_TO_1:
-            r = update_phase_is_done();
+            r = update_route_side_to_1();
             position.z = state_floats[1] + motion_z.travelled;
             break;
         case TRAVEL_ROUTE_1_TO_SIDE:
-            r = update_phase_settling();
+            r = update_route_1_to_side();
             position.z = state_floats[1] - motion_z.travelled;
             break;
         case TRAVEL_ROUTE_SIDE_TO_3:
-            r = update_state();
+            r = update_route_side_to_3();
             position.z = state_floats[1] - motion_z.travelled;
             break;
         }
@@ -3619,7 +3619,7 @@ void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
         state_flags |= FLAG_HOLD_DEATH;
         state_flags &= ~FLAG_LOOP_SOUND_CUES;
         TObjBoss2Tunnel::request_brake();
-        if (TObjBoss2Tunnel::is_active()) {
+        if (TObjBoss2Tunnel::is_fog_on()) {
             TObjBoss2Tunnel::request_fog_restore();
         }
         break;
@@ -3737,7 +3737,7 @@ void TBoss2DeRolLe::render() {
         NJS_ARGB saved;
         col = &scene_light_state.color;
         copy_argb(&saved, col);
-        if (TObjBoss2Tunnel::is_active()) {
+        if (TObjBoss2Tunnel::is_fog_on()) {
             scene_light_state.color.r = 0.3f;
             scene_light_state.color.g = 0.4f;
             scene_light_state.color.b = 0.5f;

@@ -1075,7 +1075,7 @@ void TBoss7DeRolLeC::run_task() {
         }
         if (this->run_mode != BOSS_RUN_MODE_FOLLOWER) {
             if (this->run_mode == BOSS_RUN_MODE_DEBUG) {
-                if (is_ready()) {
+                if (should_start_death()) {
                     this->start_death_sequence();
                 } else {
                     dispatch_action(this->mode, ENEMY_STATE_DEBUG_DECIDE);
@@ -1123,7 +1123,7 @@ void TBoss7DeRolLeC::run_task() {
 void boss7_run_task_stub(void) {}
 
 void TBoss7DeRolLeC::update_or_dispatch() {
-    if (is_ready()) {
+    if (should_start_death()) {
         start_death_sequence();
         return;
     }
@@ -1291,7 +1291,7 @@ void TBoss7DeRolLeC::update_wobble_angle() {
     }
 }
 
-s32 TBoss7DeRolLeC::is_all_parts_done() {
+s32 TBoss7DeRolLeC::update_route_vertical() {
     motion_z.advance();
     motion_x.advance();
     motion_y.advance();
@@ -1302,7 +1302,7 @@ s32 TBoss7DeRolLeC::is_all_parts_done() {
     return 0;
 }
 
-u32 TBoss7DeRolLeC::update_anim_state() {
+u32 TBoss7DeRolLeC::update_route_side_to_1() {
     motion_z.advance();
     if (motion_y.advance() == TBoss2MotionProfile::STATE_ARRIVED) {
         motion_y_done = 1;
@@ -1326,7 +1326,7 @@ u32 TBoss7DeRolLeC::update_anim_state() {
     return travel_step_zx == TRAVEL_ZX_STEP_DONE && motion_y_done == 1;
 }
 
-u32 TBoss7DeRolLeC::update_phase_settling() {
+u32 TBoss7DeRolLeC::update_route_1_to_side() {
     motion_x.advance();
     if (motion_y.advance() == TBoss2MotionProfile::STATE_ARRIVED) {
         motion_y_done = 1;
@@ -1356,7 +1356,7 @@ u32 TBoss7DeRolLeC::update_phase_settling() {
     return travel_step_xz == TRAVEL_XZ_STEP_DONE && motion_y_done == 1;
 }
 
-u32 TBoss7DeRolLeC::update_tail_anim_state() {
+u32 TBoss7DeRolLeC::update_route_side_to_3() {
     motion_z.advance();
     if (motion_y.advance() == TBoss2MotionProfile::STATE_ARRIVED) {
         motion_y_done = 1;
@@ -1380,7 +1380,7 @@ u32 TBoss7DeRolLeC::update_tail_anim_state() {
     return travel_step_zx == TRAVEL_ZX_STEP_DONE && motion_y_done == 1;
 }
 
-u32 TBoss7DeRolLeC::update_phase_rising() {
+u32 TBoss7DeRolLeC::update_route_3_to_side() {
     f32 speed;
     motion_x.advance();
     if (motion_y.advance() == TBoss2MotionProfile::STATE_ARRIVED) {
@@ -1504,7 +1504,7 @@ void TBoss7DeRolLeC::break_shell() {
     play_sound_at(0x3A312, &position);
 }
 
-s32 TBoss7DeRolLeC::is_ready() {
+s32 TBoss7DeRolLeC::should_start_death() {
     int start;
 
     start = 0;
@@ -2325,23 +2325,23 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 slot, s32 next_
         done = 0;
         switch (state_ints[0]) {
         case TRAVEL_ROUTE_3_TO_SIDE:
-            done = update_phase_rising();
+            done = update_route_3_to_side();
             break;
         case TRAVEL_ROUTE_SIDE_TO_1:
-            done = update_anim_state();
+            done = update_route_side_to_1();
             position.z = state_floats[1] + motion_z.travelled;
             break;
         case TRAVEL_ROUTE_1_TO_SIDE:
-            done = update_phase_settling();
+            done = update_route_1_to_side();
             position.z = state_floats[1] - motion_z.travelled;
             break;
         case TRAVEL_ROUTE_SIDE_TO_3:
-            done = update_tail_anim_state();
+            done = update_route_side_to_3();
             position.z = state_floats[1] - motion_z.travelled;
             break;
         case TRAVEL_ROUTE_VERTICAL:
             done = 0;
-            if (is_all_parts_done()) {
+            if (update_route_vertical()) {
                 play_speed += 0.1f;
                 if (play_speed > 0.9f) {
                     done = 1;
