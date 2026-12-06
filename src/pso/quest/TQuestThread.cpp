@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/system/memory.h"
 #include "pso/system/ResourceFile.h"
 #include "pso/system/Difficulty.h"
@@ -393,17 +394,17 @@ TQuestManager::TQuestManager(TObject *parent, const char *filename) : TObject(pa
         copy_name("..");
         quest_mission_manager = this;
         init_quest_script_context(script, &ctx);
-        kind = 0;
+        kind = QUEST_MANAGER_MISSION;
     }
     TQuestThread::clear_thread_state();
 }
 
-TQuestManager::TQuestManager(TObject *parent, const char *filename, s32 kind) : TObject(parent) {
+TQuestManager::TQuestManager(TObject *parent, const char *filename, quest_manager_kind kind) : TObject(parent) {
     s32 size;
     this->kind = kind;
     script = NULL;
     switch (this->kind) {
-    case 0:
+    case QUEST_MANAGER_MISSION:
         copy_name("QUEST");
         size = get_resource_file_size(filename);
         if (size < 0) {
@@ -418,7 +419,7 @@ TQuestManager::TQuestManager(TObject *parent, const char *filename, s32 kind) : 
         }
         TQuestThread::clear_thread_state();
         break;
-    case 1:
+    case QUEST_MANAGER_AREA:
         size = get_resource_file_size(filename);
         if (size < 0) {
             queue_destruction();
@@ -445,25 +446,25 @@ TQuestManager::TQuestManager(TObject *parent, void *data, s32 size) : TObject(pa
         memcpy(script, data, alloc_size);
         quest_mission_manager = this;
         init_quest_script_context(script, &ctx);
-        kind = 0;
+        kind = QUEST_MANAGER_MISSION;
     }
     TQuestThread::clear_thread_state();
 }
 
 TQuestManager *TQuestThread::create_by_mode() {
-    switch (evt2_random_enemies_mode) {
-    case 1:
+    switch (quest_source) {
+    case QUEST_SOURCE_OFFLINE_FILE:
         return new TQuestManager(tl_su, get_offline_quest_filename());
-    case 2:
+    case QUEST_SOURCE_ONLINE:
         return new TQuestManager(tl_su, TQuestListOnline::get_quest_data(), TQuestListOnline::get_quest_size());
-    case 3: {
+    case QUEST_SOURCE_MEMCARD_DOWNLOAD: {
         TQuestManager *root = new TQuestManager(tl_su, TQuestListVM::get_quest_bin(), TQuestListVM::get_quest_size());
         TQuestListVM::reset();
         return root;
     }
-    case 4:
+    case QUEST_SOURCE_ONLINE_CHALLENGE:
         return new TQuestManager(tl_su, TQuestListOnline::get_quest_data(), TQuestListOnline::get_quest_size());
-    case 5:
+    case QUEST_SOURCE_OFFLINE_FILE_REFRESH:
         return new TQuestManager(tl_su, get_offline_quest_filename());
     default:
         return NULL;
@@ -534,9 +535,9 @@ void load_area_dialogue_script() {
         return;
     }
     if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
-        new TQuestManager(tl_04, area_dialogue_ultimate_script_files[current_language][bank], 1);
+        new TQuestManager(tl_04, area_dialogue_ultimate_script_files[current_language][bank], QUEST_MANAGER_AREA);
     } else {
-        new TQuestManager(tl_04, area_dialogue_script_files[current_language][bank], 1);
+        new TQuestManager(tl_04, area_dialogue_script_files[current_language][bank], QUEST_MANAGER_AREA);
     }
 }
 
@@ -548,7 +549,7 @@ void TQuestThread::destroy_quest_obj() {
 }
 
 TQuestManager::~TQuestManager() {
-    if (kind == 0) {
+    if (kind == QUEST_MANAGER_MISSION) {
         quest_mission_manager = NULL;
         TQuestThread::clear_thread_state();
     } else {
@@ -724,7 +725,7 @@ void TQuestThread::run_task() {
         }
         break;
     case QST_WAIT_FADE:
-        if (get_quest_thread_state() == 0) {
+        if (get_quest_thread_state() == SCREEN_FADE_CONTROLLER_MODE_IDLE) {
             state = QST_RUNNING;
         }
         break;
@@ -919,7 +920,7 @@ void TQuestThreadBoard::run_task() {
         }
         break;
     case QST_WAIT_FADE:
-        if (get_quest_thread_state() == 0) {
+        if (get_quest_thread_state() == SCREEN_FADE_CONTROLLER_MODE_IDLE) {
             state = QST_RUNNING;
         }
         break;
@@ -989,7 +990,7 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     }
     prompt_menu = create_window_menu_default(get_window_layout_position(86), 1);
     if (prompt_menu != NULL) {
-        prompt_menu->add_text_entry(get_message_text(71), 0x81, 0);
+        prompt_menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_REWARD_NAME_NOTICE), 0x81, 0);
     }
     prompt_menu->set_scroll_target(442.0f, 64.0f);
     prompt_menu->align_menu_entry_positions();
@@ -1055,7 +1056,7 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
     pos.y = 80.0f;
     message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
     if (message_window != NULL) {
-        ((TWindowMessage *)message_window)->append_line(get_message_text(70), 0x81);
+        ((TWindowMessage *)message_window)->append_line(get_message_text(TEXT_GAME_MESSAGES_CHOOSE_REWARD_TYPE), 0x81);
     }
 }
 
@@ -1125,7 +1126,8 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     pos.y = 80.0f;
     message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
     if (message_window != NULL) {
-        ((TWindowMessage *)message_window)->append_line(get_message_text(72), 0x81);
+        ((TWindowMessage *)message_window)
+            ->append_line(get_message_text(TEXT_GAME_MESSAGES_REWARD_CONFIRM_PROMPT), 0x81);
     }
 }
 

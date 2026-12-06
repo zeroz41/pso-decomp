@@ -23,6 +23,10 @@ LAYOUT_ASSERT(EnemyStateRecord_size, sizeof(EnemyStateRecord) == 0xC);
 LAYOUT_ASSERT(EnemyStateRecord_damage_offset, offsetof(EnemyStateRecord, damage) == 6);
 LAYOUT_ASSERT(EnemyStateRecord_attack_status_offset, offsetof(EnemyStateRecord, attack_status) == 8);
 
+// The actorFlags word a defeated boss stores in place of its flags before it sends its state: the boss
+// constructors find it in the record and start out beaten. It is tested as one word, not as separate flags.
+#define ENEMY_STATE_BOSS_DEFEATED 0x12008
+
 extern EnemyStateRecord *enemy_state_records;
 
 #endif

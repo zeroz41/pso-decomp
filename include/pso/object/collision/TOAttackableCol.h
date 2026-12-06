@@ -6,6 +6,13 @@
 
 struct QuestObjectEntry;
 
+// TOAttackableCol's TObjChara::mode (also its saved QuestObjectEntry::flags): run_task calls check_door_trigger
+// while it is intact and release once it is broken.
+enum TOAttackableCol_mode {
+    ATTACKABLE_COL_MODE_INTACT = 0,
+    ATTACKABLE_COL_MODE_BROKEN = 1,
+};
+
 struct TOAttackableCol : public TObjChara {
     TOAttackableCol(ObjectSetData *set_data);
     virtual ~TOAttackableCol();

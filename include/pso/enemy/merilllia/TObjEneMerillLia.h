@@ -5,6 +5,14 @@
 #include "pso/enemy/beast/TObjEneBeastBase.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
+// The modes the Merill Lia adds to TObjEneBeastBase_mode, named after their handlers in run_task.
+enum TObjEneMerillLia_mode {
+    MERILL_LIA_MODE_KAFUN_ATTACK = 10,
+    MERILL_LIA_MODE_BURROW = 11,
+    MERILL_LIA_MODE_SEARCH_TARGET = 12,
+    MERILL_LIA_MODE_FADE_IN = 13,
+};
+
 // The row of merill_lia_behavior_params a Merill Lia's subtype picks (what
 // dispatch_shared_handler_a(74 + subtype) returns).
 struct MerillLiaBehaviorParams {
@@ -15,6 +23,48 @@ struct MerillLiaBehaviorParams {
     f32 kafun_value; // TTecKafun::create's value for its pollen attack
     f32 retreat_speed;
     s32 react_hp_percent; // a hit at or below this share of its hp picks a reaction
+};
+
+// The phases (phase) of the handlers that run in several phases.
+enum TObjEneMerillLia_approach_phase {
+    MERILL_LIA_APPROACH_PHASE_START = 0,
+    MERILL_LIA_APPROACH_PHASE_MOVE = 1,
+};
+
+enum TObjEneMerillLia_appear_phase {
+    MERILL_LIA_APPEAR_PHASE_START = 0,
+    MERILL_LIA_APPEAR_PHASE_MOTION = 1,
+    MERILL_LIA_APPEAR_PHASE_DONE = 2,
+};
+
+enum TObjEneMerillLia_group_chase_phase {
+    MERILL_LIA_GROUP_CHASE_PHASE_START = 0,
+    MERILL_LIA_GROUP_CHASE_PHASE_MOVE = 1,
+    MERILL_LIA_GROUP_CHASE_PHASE_DONE = 2,
+};
+
+enum TObjEneMerillLia_kafun_attack_phase {
+    MERILL_LIA_KAFUN_ATTACK_PHASE_START = 0,
+    MERILL_LIA_KAFUN_ATTACK_PHASE_CAST = 1,
+    MERILL_LIA_KAFUN_ATTACK_PHASE_REST = 2,
+};
+
+enum TObjEneMerillLia_burrow_phase {
+    MERILL_LIA_BURROW_PHASE_START = 0,
+    MERILL_LIA_BURROW_PHASE_MOTION = 1,
+    MERILL_LIA_BURROW_PHASE_DONE = 2,
+};
+
+enum TObjEneMerillLia_fade_in_phase {
+    MERILL_LIA_FADE_IN_PHASE_START = 0,
+    MERILL_LIA_FADE_IN_PHASE_FADE_IN = 1,
+    MERILL_LIA_FADE_IN_PHASE_DONE = 2,
+};
+
+// The subtypes (subtype, from the set data), named after the rt index each one registers.
+enum TObjEneMerillLia_subtype {
+    MERILL_LIA_SUBTYPE_MERILLIA = 0,
+    MERILL_LIA_SUBTYPE_MERILTAS = 1,
 };
 
 struct TObjEneMerillLia : public TObjEneBeastBase {
@@ -39,7 +89,7 @@ struct TObjEneMerillLia : public TObjEneBeastBase {
     virtual void run_attack_action();
     virtual void run_move_action();
     virtual void run_idle_action();
-    TObjEnemyColorFade fade; // the fade-in of its first appearance (mode 13)
+    TObjEnemyColorFade fade; // the fade-in of its first appearance (MERILL_LIA_MODE_FADE_IN)
     s32 get_clamped_level();
     void select_subtype();
     void start_burrow();

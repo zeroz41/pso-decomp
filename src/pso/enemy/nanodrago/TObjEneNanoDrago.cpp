@@ -158,10 +158,12 @@ TObjMotionAction nanodrago_action_table[12] = {
     { MOTION_MODE_CHAIN, 7, 1, 0.8f, 0x8 }, { MOTION_MODE_ONCE, 11, 4, 0.5f, 0x10 },
 };
 EnemyMoveParams nano_drago_movement = { 150.0f, 0.46296296f, 0x300, { 0x1E0000, 0, 1, 0 } };
+// clang-format off
 CollisionBody nano_drago_bodies[2] = {
-    { { 0.0f, 15.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8001, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 12.0f, 0.0f, 0, 0xA000002, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 15.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 12.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_LOW | COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 const char *nano_drago_name = "TObjEneNanoDrago";
 
@@ -180,13 +182,13 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     VecCopy(&move_origin, (const Vec *)(VecCopy(&move_destination, (const Vec *)(&position))));
     motion_list = nano_drago_entry_params_resource->motions;
     variant = 0;
-    add_target_attributes(2);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     state36C = setData->state;
     load_entry_params_nanodrago(variant);
     action_table = nanodrago_action_table;
     set_action_table(action_table);
     init_collision_body_parts(this, nano_drago_bodies, 2);
-    bodies[1].flags &= ~1;
+    bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &nano_drago_movement;
     bind_enemy_combat_stats(nano_drago_base_params, nano_drago_attack_params, nano_drago_resistance_params);
     update_attack_parameters();
@@ -270,19 +272,19 @@ void TObjEneNanoDrago::run_task() {
     release_destroyed_target();
     update_proximity_state();
     if ((s16)mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != ENEMY_CUSTOM_STATE_LEAVE) {
+            state = ENEMY_CUSTOM_STATE_LEAVE;
             dispatch_action_state();
         }
         mode = (s16)next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     dispatch_action_state();
-    if ((s32)state == -1) {
-        state = -1;
+    if ((s32)state == ENEMY_CUSTOM_STATE_LEAVE) {
+        state = ENEMY_CUSTOM_STATE_LEAVE;
         dispatch_action_state();
         mode = (s16)next_action;
-        state = 0;
+        state = ENEMY_CUSTOM_STATE_ENTER;
     }
     VecCopy((Vec *)(&body_center), (const Vec *)(&position));
     body_center.y = (f32)(body_center.y + (15.0f + flightHeight));
@@ -295,11 +297,11 @@ void TObjEneNanoDrago::run_task() {
     if (cooldown > 0) {
         cameraShakeCooldown = (cooldown - 1);
     }
-    bodies[0].flags &= ~6;
+    bodies[0].flags &= ~(COLLISION_BODY_LOW | COLLISION_BODY_HIGH);
     if (flightHeight > 5.0f) {
-        bodies[0].flags |= 4;
+        bodies[0].flags |= COLLISION_BODY_HIGH;
     } else {
-        bodies[0].flags |= 2;
+        bodies[0].flags |= COLLISION_BODY_LOW;
     }
     if (xz_distance_squared(&position, &prev_position) > 2500.0f) {
         VecCopy((Vec *)(&position), (const Vec *)(&prev_position));
@@ -312,37 +314,37 @@ void TObjEneNanoDrago::dispatch_action_state() {
     action = mode;
     {
         switch (action) {
-        case 0:
+        case NANO_DRAGO_MODE_IDLE:
             update_idle_state();
             return;
-        case 1:
+        case NANO_DRAGO_MODE_CIRCLING:
             update_circling_state();
             return;
-        case 2:
+        case NANO_DRAGO_MODE_ATTACK_UNUSED:
             update_attack();
             return;
-        case 3:
+        case NANO_DRAGO_MODE_MISS:
             update_state_machine();
             return;
-        case 4:
+        case NANO_DRAGO_MODE_KNOCKBACK:
             update_knockback_state();
             return;
-        case 5:
+        case NANO_DRAGO_MODE_DYING:
             update_dying_state();
             return;
-        case 9:
+        case NANO_DRAGO_MODE_MULTI_BEAM:
             update_multi_beam_state();
             return;
-        case 10:
+        case NANO_DRAGO_MODE_SINGLE_BEAM:
             update_single_beam_state();
             return;
-        case 11:
+        case NANO_DRAGO_MODE_FLIGHT:
             update_flight_state();
             return;
-        case 12:
+        case NANO_DRAGO_MODE_GROWTH:
             update_growth_state();
             return;
-        case 7:
+        case NANO_DRAGO_MODE_FADE_IN:
             update_fade_in_state();
             break;
         }
@@ -363,7 +365,7 @@ void TObjEneNanoDrago::render() {
     if (is_split_screen()) {
         cameraIndex = TCameraCtrl::get_camera_mode();
     }
-    if (!(actorFlags & 0x02000000) &&
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN) &&
         (viewDetail = classify_actor_view_detail(150.0f, 400.0f, 20.0f), viewDetail != 0) &&
         ((check_demo_mode() == 1) || !(behavior_flags & 0x40000))) {
         saved_model_render_flags = model_render_flags;
@@ -429,14 +431,14 @@ void TObjEneNanoDrago::update_idle_state() {
         return;
     }
     switch ((state)) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         requested_action = 1;
-        (state) = 1;
+        (state) = NANO_DRAGO_IDLE_STEP_WANDER;
         state_timer = 150;
         clear_flags_30();
-    case 1:
+    case NANO_DRAGO_IDLE_STEP_WANDER:
         advance_animation();
         wander_around(&home_position, parameters[1]);
         if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
@@ -445,34 +447,34 @@ void TObjEneNanoDrago::update_idle_state() {
         state_timer = state_timer - 1;
         if (state_timer <= 0) {
             requested_action = 0;
-            (state) = 2;
+            (state) = NANO_DRAGO_IDLE_STEP_REST;
             state_timer = 90;
         }
         check_object_collisions();
         apply_actor_gravity(this, 0, 0.0f);
         break;
-    case 2:
+    case NANO_DRAGO_IDLE_STEP_REST:
         advance_animation();
         check_object_collisions();
         state_timer = state_timer - 1;
         if (state_timer <= 0) {
-            (state) = 0;
+            (state) = ENEMY_CUSTOM_STATE_ENTER;
         }
         break;
     }
 }
 
 void TObjEneNanoDrago::run_hit_reaction() {
-    this->set_state(4);
+    this->set_state(NANO_DRAGO_MODE_KNOCKBACK);
     previous_action = (s32)resume_action;
-    resume_action = 4;
+    resume_action = NANO_DRAGO_MODE_KNOCKBACK;
     behavior_flags = (s32)(behavior_flags | 0x10000 | 1);
 }
 
 void TObjEneNanoDrago::run_death_reaction() {
-    this->set_state(5);
+    this->set_state(NANO_DRAGO_MODE_DYING);
     previous_action = (s32)resume_action;
-    resume_action = 5;
+    resume_action = NANO_DRAGO_MODE_DYING;
     behavior_flags = (s32)(behavior_flags | 1);
 }
 
@@ -483,9 +485,9 @@ void TObjEneNanoDrago::run_death_reaction() {
 void TObjEneNanoDrago::update_circling_state() {
     (actorFlags) &= ~0x01000000;
     switch (state) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         (behavior_flags) &= ~0x00040000;
         clear_flags_30();
         requested_action = 1;
@@ -493,8 +495,8 @@ void TObjEneNanoDrago::update_circling_state() {
         if (target != NULL) {
             VecCopy(&move_destination, &target->body_center);
         }
-        state = 1;
-    case 1:
+        state = NANO_DRAGO_CIRCLING_STEP_CIRCLE;
+    case NANO_DRAGO_CIRCLING_STEP_CIRCLE:
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
@@ -508,11 +510,11 @@ void TObjEneNanoDrago::update_circling_state() {
                     ANGLE_DEGREES(15)) {
                 s32 next;
                 if (hp <= hpmax / 4) {
-                    next = 10;
+                    next = NANO_DRAGO_MODE_SINGLE_BEAM;
                 } else {
-                    s32 n = 9;
+                    s32 n = NANO_DRAGO_MODE_MULTI_BEAM;
                     if (alternateBeam != 0) {
-                        n = 10;
+                        n = NANO_DRAGO_MODE_SINGLE_BEAM;
                     }
                     next = n;
                     alternateBeam ^= 1;
@@ -527,12 +529,12 @@ void TObjEneNanoDrago::update_circling_state() {
         circlingAngle += movementParameters->turn_speed / 2;
         if (circlingAngle > ANGLE_DEGREES(360)) {
             wanderDistance = 0.0f;
-            state = 2;
+            state = NANO_DRAGO_CIRCLING_STEP_WANDER;
         }
         check_object_collisions();
         check_enemy_body_collisions(this);
         break;
-    case 2:
+    case NANO_DRAGO_CIRCLING_STEP_WANDER:
         enemy_wander_home(speed, 100.0f, 50.0f, movementParameters->turn_speed);
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
@@ -543,9 +545,9 @@ void TObjEneNanoDrago::update_circling_state() {
         if (wanderDistance > 100.0f) {
             if (select_nearest_target(movementParameters->search_range) != 0) {
                 circlingAngle = 0;
-                state = 1;
+                state = NANO_DRAGO_CIRCLING_STEP_CIRCLE;
             } else {
-                this->update_if_active(0);
+                this->update_if_active(NANO_DRAGO_MODE_IDLE);
             }
         }
         check_object_collisions();
@@ -561,9 +563,9 @@ void TObjEneNanoDrago::update_single_beam_state() {
     s32 phase;
     phase = state;
     switch (phase) {
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         clear_flags_30();
         state_timer = 90;
         if (!(actorFlags & 0x01000000)) {
@@ -571,33 +573,33 @@ void TObjEneNanoDrago::update_single_beam_state() {
         } else {
             requested_action = 9;
         }
-        state = 1;
+        state = NANO_DRAGO_SINGLE_BEAM_STEP_WIND_UP;
         advance_animation();
         behavior_flags = (s32)(behavior_flags & 0xFFFBFFFF);
         break;
-    case 3:
-    case 2:
-    case 1:
+    case NANO_DRAGO_SINGLE_BEAM_STEP_HOLD:
+    case NANO_DRAGO_SINGLE_BEAM_STEP_CHARGE:
+    case NANO_DRAGO_SINGLE_BEAM_STEP_WIND_UP:
         if (target == NULL) {
-            state = 4;
+            state = NANO_DRAGO_SINGLE_BEAM_STEP_DONE;
             return;
         }
         switch (phase) {
-        case 1:
+        case NANO_DRAGO_SINGLE_BEAM_STEP_WIND_UP:
             if (frame >= 5.0f) {
                 capture_beam_origins();
                 spawn_particle_effect((&beamOrigins[0]), 247);
-                state = 2;
+                state = NANO_DRAGO_SINGLE_BEAM_STEP_CHARGE;
             }
             break;
-        case 2:
+        case NANO_DRAGO_SINGLE_BEAM_STEP_CHARGE:
             play_persistent_sound(0x4003AD1E, this, &position, 0, 0);
             if (frame >= 20.0f) {
                 capture_beam_origins();
                 new TObjNanoDragoSingleBeam(&beamOrigins[0], &target->body_center, !(actorFlags & 0x01000000), this);
                 spawn_beam_particle(0);
                 play_sound_effect(0x4003A527, &position, 0, 0);
-                state = 3;
+                state = NANO_DRAGO_SINGLE_BEAM_STEP_HOLD;
             }
             break;
         }
@@ -611,16 +613,16 @@ void TObjEneNanoDrago::update_single_beam_state() {
         remainingFrames = state_timer - 1;
         state_timer = remainingFrames;
         if (remainingFrames <= 0) {
-            state = 4;
+            state = NANO_DRAGO_SINGLE_BEAM_STEP_DONE;
         }
         break;
-    case 4:
+    case NANO_DRAGO_SINGLE_BEAM_STEP_DONE:
         if (actorFlags & 0x01000000) {
-            resume_action = 0;
-            this->update_if_active(11);
+            resume_action = NANO_DRAGO_MODE_IDLE;
+            this->update_if_active(NANO_DRAGO_MODE_FLIGHT);
             return;
         }
-        this->update_if_active(0);
+        this->update_if_active(NANO_DRAGO_MODE_IDLE);
         break;
     }
 }
@@ -629,7 +631,7 @@ void TObjEneNanoDrago::update_multi_beam_state() {
     s32 r;
     s32 i;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         clear_flags_30();
         r = 0;
         if (!(actorFlags & 0x01000000)) {
@@ -638,34 +640,34 @@ void TObjEneNanoDrago::update_multi_beam_state() {
         if (r > 0) {
             requested_action = 2;
             state_timer = 90;
-            state = 1;
+            state = NANO_DRAGO_MULTI_BEAM_STEP_WIND_UP;
         } else if (actorFlags & 0x01000000) {
-            this->update_if_active(11);
+            this->update_if_active(NANO_DRAGO_MODE_FLIGHT);
         } else {
-            this->update_if_active(0);
+            this->update_if_active(NANO_DRAGO_MODE_IDLE);
         }
         behavior_flags &= ~0x40000;
         break;
-    case 1:
-    case 2:
-    case 3:
+    case NANO_DRAGO_MULTI_BEAM_STEP_WIND_UP:
+    case NANO_DRAGO_MULTI_BEAM_STEP_CHARGE:
+    case NANO_DRAGO_MULTI_BEAM_STEP_HOLD:
         switch (state) {
-        case 1:
+        case NANO_DRAGO_MULTI_BEAM_STEP_WIND_UP:
             if (frame >= 5.0f) {
                 capture_beam_origins();
                 spawn_particle_effect(&beamOrigins[0], 247);
                 spawn_particle_effect(&beamOrigins[1], 247);
-                state = 2;
+                state = NANO_DRAGO_MULTI_BEAM_STEP_CHARGE;
             }
             break;
-        case 2:
+        case NANO_DRAGO_MULTI_BEAM_STEP_CHARGE:
             play_persistent_sound(0x4003AD1E, this, &position, 0, 0);
             if (frame >= 20.0f) {
                 capture_beam_origins();
                 for (i = 0; i < beamTargetCount; i++) {
                     spawn_targeted_beam(i);
                 }
-                state = 3;
+                state = NANO_DRAGO_MULTI_BEAM_STEP_HOLD;
             }
             break;
         }
@@ -676,10 +678,10 @@ void TObjEneNanoDrago::update_multi_beam_state() {
         if (state_timer <= 0) {
             state_timer = 45;
             requested_action = 1;
-            state = 4;
+            state = NANO_DRAGO_MULTI_BEAM_STEP_WANDER;
         }
         break;
-    case 4:
+    case NANO_DRAGO_MULTI_BEAM_STEP_WANDER:
         enemy_wander_home(speed, 100.0f, 100.0f, movementParameters->turn_speed);
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
@@ -688,25 +690,25 @@ void TObjEneNanoDrago::update_multi_beam_state() {
             play_sound_effect(0x4003AD23, &position, 0, 0);
         }
         if (find_nearest_visible_player(this, NULL, 50.0f) != NO_ENTITY_ID) {
-            this->update_if_active(11);
+            this->update_if_active(NANO_DRAGO_MODE_FLIGHT);
         } else {
             state_timer--;
             if (state_timer <= 0) {
-                this->update_if_active(0);
+                this->update_if_active(NANO_DRAGO_MODE_IDLE);
             }
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         break;
     }
 }
 
 void TObjEneNanoDrago::update_flight_state() {
     Vec v;
-    actorFlags &= ~0x800000;
+    actorFlags &= ~ACTOR_FLAG_ON_GROUND;
     switch (state) {
-    case 0:
-        state = 1;
+    case ENEMY_CUSTOM_STATE_ENTER:
+        state = NANO_DRAGO_FLIGHT_STEP_FLY;
         if (actorFlags & 0x01000000) {
             if (behavior_flags & 0x40000) {
                 VecCopy((Vec *)(&moveDestination), (const Vec *)(&home_position));
@@ -735,7 +737,7 @@ void TObjEneNanoDrago::update_flight_state() {
             }
         }
         break;
-    case 1:
+    case NANO_DRAGO_FLIGHT_STEP_FLY:
         advance_animation();
         calc_velocity_toward_destination(this, position, moveDestination, get_float_parameter(0));
         if (flightHeight < 50.0f) {
@@ -757,7 +759,7 @@ void TObjEneNanoDrago::update_flight_state() {
             vec3_add_to(&position, &velocity);
             if (xz_distance_squared((Vec *)(&position), (Vec *)(&moveDestination)) <=
                 (10.0f + speed) * (10.0f + speed)) {
-                state = 2;
+                state = NANO_DRAGO_FLIGHT_STEP_LAND;
                 velocity.z = 0.0f;
                 velocity.x = 0.0f;
             }
@@ -772,17 +774,17 @@ void TObjEneNanoDrago::update_flight_state() {
         }
         project_actor_to_ground(this, &position, 0);
         break;
-    case 2:
-        bodies[1].flags |= 1;
+    case NANO_DRAGO_FLIGHT_STEP_LAND:
+        bodies[1].flags |= COLLISION_BODY_ENABLED;
         advance_animation();
         flightHeight += -2.3f;
         if (flightHeight <= 0.0f) {
             flightHeight = 0.0f;
-            actorFlags |= 0x800000;
+            actorFlags |= ACTOR_FLAG_ON_GROUND;
             actorFlags &= ~0x01000000;
             velocity.y = 0.0f;
             if (requested_action != 8) {
-                this->update_if_active(0);
+                this->update_if_active(NANO_DRAGO_MODE_IDLE);
             }
         } else if (requested_action == 7) {
             if (flightHeight <= 2.3f * (40.0f + 1.0f / blend_speed)) {
@@ -800,11 +802,11 @@ void TObjEneNanoDrago::update_flight_state() {
         check_object_collisions();
         apply_actor_gravity(this, 0, 0.0f);
         break;
-    case -1:
-        if (next_action != 4 && next_action != 5) {
+    case ENEMY_CUSTOM_STATE_LEAVE:
+        if (next_action != NANO_DRAGO_MODE_KNOCKBACK && next_action != NANO_DRAGO_MODE_DYING) {
             flightHeight = 0.0f;
         }
-        bodies[1].flags &= ~1;
+        bodies[1].flags &= ~COLLISION_BODY_ENABLED;
         behavior_flags &= ~0x40000;
         break;
     }
@@ -815,11 +817,11 @@ void TObjEneNanoDrago::update_growth_state() {
     f32 v;
 
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         if (!((actorFlags) & 0x01000000) && growth_count < 4) {
             growth_count++;
             requested_action = 5;
-            state = 1;
+            state = ENEMY_CUSTOM_STATE_RUN;
             scale.y = 0.1f + scale.x;
             spawn_particle_effect(&body_center, 250);
             speed = movementParameters->move_speed * scale.x;
@@ -828,9 +830,9 @@ void TObjEneNanoDrago::update_growth_state() {
             base_atp += 8;
         } else {
             scale.y = scale.x;
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
-    case 1:
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
@@ -838,13 +840,13 @@ void TObjEneNanoDrago::update_growth_state() {
         v = 0.0016000001f + scale.x;
         scale.x = (v < t) ? v : t;
         if (requested_action != 5) {
-            (state) = -1;
+            (state) = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         scale.x = scale.y;
         (behavior_flags) &= 0xFFFDFFFE;
-        (next_action) = 1;
+        (next_action) = NANO_DRAGO_MODE_CIRCLING;
         break;
     }
 }
@@ -855,7 +857,7 @@ void TObjEneNanoDrago::update_knockback_state() {
     TObjBase *entity;
     s32 retaliate;
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         animation = 3;
         actorFlags = (s32)(actorFlags & 0xFFDFFFFF);
         if (actorFlags & 0x01000000) {
@@ -864,8 +866,8 @@ void TObjEneNanoDrago::update_knockback_state() {
         requested_action = animation;
         spawn_particle_effect(&body_center, 242);
         play_sound_effect(0x40039E22, &position, 0, 0);
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         if (!(actorFlags & 0x01000000)) {
             Vec v = body_center;
@@ -882,14 +884,14 @@ void TObjEneNanoDrago::update_knockback_state() {
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
         if ((u32)action_flags != 8U) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         break;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         retaliate = 0;
         actorFlags = (s32)(actorFlags & ~ACTOR_FLAG_HIT);
         behavior_flags = (s32)(behavior_flags & 0xFFFFFFFE);
-        resume_action = 1;
+        resume_action = NANO_DRAGO_MODE_CIRCLING;
         previousHp = referenceHp;
         if (((s32)(previousHp - hp) > (s32)(previousHp / 4)) && !(actorFlags & 2)) {
             entity = find_entity_by_id(attacker_id);
@@ -903,12 +905,12 @@ void TObjEneNanoDrago::update_knockback_state() {
         }
         if (retaliate == 1) {
             targetId = (u16)attacker_id;
-            next_action = 10;
+            next_action = NANO_DRAGO_MODE_SINGLE_BEAM;
         } else if (actorFlags & 0x01000000) {
-            this->update_if_active(11);
+            this->update_if_active(NANO_DRAGO_MODE_FLIGHT);
             resume_action = (s32)previous_action;
         } else {
-            this->update_if_active(0);
+            this->update_if_active(NANO_DRAGO_MODE_IDLE);
         }
         referenceHp = (s16)hp;
         break;
@@ -921,7 +923,7 @@ void TObjEneNanoDrago::update_knockback_state() {
 
 void TObjEneNanoDrago::update_dying_state() {
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         refresh_lobby_state();
         send_entity_set_flags();
         timer = 30;
@@ -929,22 +931,22 @@ void TObjEneNanoDrago::update_dying_state() {
         if (actorFlags & 0x01000000) {
             descentSpeed = (f32)(0.015384615f * -flightHeight);
             requested_action = 11;
-            state = 2;
+            state = NANO_DRAGO_DYING_STEP_FALL_FROM_FLIGHT;
             return;
         }
         requested_action = 4;
-        state = 1;
+        state = NANO_DRAGO_DYING_STEP_FALL_DOWN;
         return;
-    case 1:
+    case NANO_DRAGO_DYING_STEP_FALL_DOWN:
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         if (frame >= 30.0f) {
             spawn_particle_effect((&position), 240);
-            state = 3;
+            state = NANO_DRAGO_DYING_STEP_DELAY;
             return;
         }
         break;
-    case 2:
+    case NANO_DRAGO_DYING_STEP_FALL_FROM_FLIGHT:
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         {
@@ -954,20 +956,20 @@ void TObjEneNanoDrago::update_dying_state() {
         if (frame >= 30.0f) {
             spawn_particle_effect((&position), 240);
             play_sound_effect(0x40039E22, &position, 0, 0);
-            state = 3;
+            state = NANO_DRAGO_DYING_STEP_DELAY;
             return;
         }
         break;
-    case 3:
+    case NANO_DRAGO_DYING_STEP_DELAY:
         timer = (timer - 1);
         if (timer <= 0) {
             spawn_ground_effect(&position, 30);
             spawn_dead_spot_kind1_scale7_5(&position, 15);
-            state = 4;
+            state = NANO_DRAGO_DYING_STEP_SINK;
             return;
         }
         break;
-    case 4:
+    case NANO_DRAGO_DYING_STEP_SINK:
         sinkingOffset = (f32)(sinkingOffset - 0.3f);
         if (sinkingOffset < (-15.0f)) {
             queue_destruction();
@@ -1021,33 +1023,33 @@ void TObjEneNanoDrago::spawn_targeted_beam(s32 targetIndex) {
 
 void TObjEneNanoDrago::request_growth() {
     if (!(behavior_flags & 0x20000)) {
-        this->update_if_active(12);
+        this->update_if_active(NANO_DRAGO_MODE_GROWTH);
         behavior_flags = (s32)(behavior_flags | 0x20000 | 1);
     }
 }
 
 void TObjEneNanoDrago::update_proximity_state() {
     switch (mode) {
-    case 0:
+    case NANO_DRAGO_MODE_IDLE:
         if (is_actor_cadence_frame(30)) {
             if (find_nearest_visible_player(this, NULL, movementParameters->search_range) != NO_ENTITY_ID) {
                 select_nearest_target(movementParameters->search_range);
                 if (behavior_flags & 0x40000) {
                     begin_hidden_flight();
                 } else {
-                    this->update_if_active(1);
+                    this->update_if_active(NANO_DRAGO_MODE_CIRCLING);
                 }
             }
         }
         break;
-    case 11:
+    case NANO_DRAGO_MODE_FLIGHT:
         break;
-    case 1:
+    case NANO_DRAGO_MODE_CIRCLING:
         if (find_nearest_visible_player(this, NULL, 50.0f) != NO_ENTITY_ID) {
-            this->update_if_active(11);
-            resume_action = 1;
+            this->update_if_active(NANO_DRAGO_MODE_FLIGHT);
+            resume_action = NANO_DRAGO_MODE_CIRCLING;
         } else if (find_nearest_visible_player(this, NULL, 50.0f + movementParameters->search_range) == NO_ENTITY_ID) {
-            this->update_if_active(0);
+            this->update_if_active(NANO_DRAGO_MODE_IDLE);
         }
         break;
     }
@@ -1065,8 +1067,8 @@ void TObjEneNanoDrago::begin_hidden_flight() {
     vec3_add_to(&position, &v);
     VecCopy((Vec *)&prev_position, (const Vec *)&position);
     actorFlags |= 0x01000000;
-    this->update_if_active(11);
-    resume_action = 1;
+    this->update_if_active(NANO_DRAGO_MODE_FLIGHT);
+    resume_action = NANO_DRAGO_MODE_CIRCLING;
     refresh_collision_body_centers();
 }
 
@@ -1082,26 +1084,26 @@ void TObjEneNanoDrago::update_fade_in_state() {
     s32 stateFlags;
 
     switch (state) {
-    case 0:
+    case ENEMY_CUSTOM_STATE_ENTER:
         behavior_flags = (s32)(behavior_flags | 4);
-        flags = actorFlags | 0x04000000;
+        flags = actorFlags | ACTOR_FLAG_INVULNERABLE;
         actorFlags = flags;
         requested_action = 0;
         play_area_sound_effect(&body_center);
         ((TObjEnemyColorFade *)(&appearFade))->start_fade_in();
-        state = 1;
-    case 1:
+        state = ENEMY_CUSTOM_STATE_RUN;
+    case ENEMY_CUSTOM_STATE_RUN:
         advance_animation();
         if (appearFade.advance_toward_max() == 1) {
-            state = -1;
+            state = ENEMY_CUSTOM_STATE_LEAVE;
         }
         update_collisions();
         return;
-    case -1:
+    case ENEMY_CUSTOM_STATE_LEAVE:
         stateFlags = behavior_flags;
         behavior_flags = (s32)(stateFlags & ~5);
-        actorFlags = (s32)(actorFlags & 0xFBFFFFFF);
-        this->update_if_active(0);
+        actorFlags = (s32)(actorFlags & ~ACTOR_FLAG_INVULNERABLE);
+        this->update_if_active(NANO_DRAGO_MODE_IDLE);
         break;
     }
 }
@@ -1110,7 +1112,7 @@ void TObjEneNanoDrago::add_target_in_front_arc(TObjChara *candidate) {
     f32 dx;
     int heading;
     if ((((beamTargetCount < 12) && (candidate != 0)) && (candidate != this)) &&
-        (!(candidate->actorFlags & 0x6000800))) {
+        (!(candidate->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE)))) {
         Vec v = candidate->position;
         subtract_vector(&v, &position);
         if (!(((v.x * v.x) + (v.z * v.z)) > 160000.0f)) {
@@ -1225,7 +1227,7 @@ s32 TObjEneNanoDrago::update_action_hold_status() {
 }
 
 // The hook update_action_hold_status calls: a drago still hidden in flight (behavior_flags bit 18)
-// lands back home; otherwise a pending appear (next action 7) is dropped, as in
+// lands back home; otherwise a pending appear (next_action NANO_DRAGO_MODE_FADE_IN) is dropped, as in
 // TObjEneDubchik::clear_state7_flag.
 void TObjEneNanoDrago::clear_state7_flag() {
     if (behavior_flags & 0x40000) {
@@ -1234,8 +1236,8 @@ void TObjEneNanoDrago::clear_state7_flag() {
         project_actor_to_ground(this, &position, NULL);
         return;
     }
-    if (next_action == 7) {
+    if (next_action == NANO_DRAGO_MODE_FADE_IN) {
         behavior_flags &= ~1;
-        update_if_active(0);
+        update_if_active(NANO_DRAGO_MODE_IDLE);
     }
 }

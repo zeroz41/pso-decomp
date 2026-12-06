@@ -18,18 +18,18 @@ TObjCollision::TObjCollision(TObject *parent, ObjectSetData *set_data) : TObjCol
     VecCopy(&position, &set_data->position);
     copy_xyz(&rotation, set_data->rotation);
     VecCopy(&scale, &set_data->scale);
-    actorFlags |= 0x02000000;
+    actorFlags |= ACTOR_FLAG_HIDDEN;
     body.offset.x = 0.0f;
     body.offset.y = 0.0f;
     body.offset.z = 0.0f;
     body.radius = scale.x;
     body.half_width = scale.y;
-    body.shape = scale.z < 0.0f ? 1 : 0;
-    body.flags = 0x10001;
+    body.shape = scale.z < 0.0f ? COLLISION_SHAPE_BOX : COLLISION_SHAPE_SPHERE;
+    body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_OBJECT;
     if (fabs_float(scale.z) < 1000.0f) {
-        body.flags &= ~0x100;
+        body.flags &= ~COLLISION_BODY_NO_RESPONSE_PLAYER;
     } else {
-        body.flags |= 0x100;
+        body.flags |= COLLISION_BODY_NO_RESPONSE_PLAYER;
     }
     init_collision_body_parts(this, &body, 1);
     register_object_by_id();

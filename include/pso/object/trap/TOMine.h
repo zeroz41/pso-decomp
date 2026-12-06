@@ -11,6 +11,26 @@ struct QuestObjectEntry;
 struct NJS_TEXLIST;
 struct NJS_OBJECT;
 
+// TOMine::mode values, shared by TOMineTrap. WAIT and ARMED both look for a target; set_armed sets ARMED,
+// update_trigger/set_triggered TRIGGERED, run_task detonates in DETONATE, detonate() ends in DETONATED; DESTROYED is
+// the saved state receive_physical_attack sends (the mine is removed).
+enum TOMine_mode {
+    MINE_MODE_WAIT = 0,
+    MINE_MODE_UNUSED = 1,
+    MINE_MODE_ARMED = 2,
+    MINE_MODE_TRIGGERED = 3,
+    MINE_MODE_DETONATE = 4,
+    MINE_MODE_DESTROYED = 5,
+    MINE_MODE_DETONATED = 6,
+};
+
+// TOMine::behavior values (from scale.z), named after the function run_task calls for each.
+enum TOMine_behavior {
+    MINE_BEHAVIOR_STAY = 0,
+    MINE_BEHAVIOR_GROUP = 1,
+    MINE_BEHAVIOR_FOLLOW = 2,
+};
+
 struct TOMine : public TObjChara {
     TOMine(TObject *parent);
     virtual ~TOMine();
@@ -46,8 +66,8 @@ struct TOMine : public TObjChara {
     virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
     Vec float_position;         // copied from position on spawn; y bobs in update_float_height
     u32 float_flags;            // bit 2: it has reached its float height
-    s32 behavior;               // 0 stays put, 1 triggered with its group, 2 follows its target (from scale.z)
-    s32 group_id;               // scale.z: mines of one group are triggered together (behavior 1)
+    s32 behavior;               // a TOMine_behavior (from scale.z)
+    s32 group_id;               // scale.z: mines of one group are triggered together (MINE_BEHAVIOR_GROUP)
     f32 detect_radius;          // inferred: detection radius (find_target_in_range squares it)
     f32 trigger_radius;         // trigger radius (squared against horizontal_distance_squared)
     DirectAttackPayload attack; // passed by value to receive_direct_attack

@@ -5,6 +5,12 @@
 
 struct NJS_OBJECT;
 
+enum TObjEneGyaranzoMine_state {
+    GYARANZO_MINE_STATE_FALLING = 0,
+    GYARANZO_MINE_STATE_ROLLING = 1,
+    GYARANZO_MINE_STATE_STOPPED = 2,
+};
+
 class TObjEneGyaranzoMine : public TObjCollidable {
 public:
     // TObjEneGyaranzo::spawn_missile's mine (me4_y_mine.nj): owner's room and id, launch
@@ -23,7 +29,7 @@ public:
     s32 pitch; // tips from -90 degrees up to 0 while it falls
     NJS_OBJECT *mine_model;
     NJS_TEXLIST *mine_textures;
-    s32 state;         // 0 falling, 1 rolling, 2 stopped
+    TObjEneGyaranzoMine_state state;
     s32 timer;         // goes off at 150 frames
     f32 roll_distance; // stops rolling at 50
     u16 owner_id;      // get_entity_id of the owner, find_entity_by_id'd on impact

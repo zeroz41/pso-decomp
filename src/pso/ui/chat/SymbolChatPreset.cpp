@@ -98,7 +98,7 @@ void CharacterSaveRecord::load_symbol_chat_data() {
     for (i = 0; i < 6; i++) {
         e[i].bswap_entry();
         preset = get_symbol_chat_preset(i);
-        preset->set_entry_name((const char *)(TWindowSubStatusDisp::get_message_10(i + 198)));
+        preset->set_entry_name((const char *)(TWindowSubStatusDisp::get_message_10(i + TEXT_MENU_SYMBOL_PRESET_HELLO)));
     }
     for (; i < 12; i++) {
         e[i].bswap_entry();
@@ -142,10 +142,10 @@ s32 is_symbol_chat_preset_in_use(const SymbolChatPreset *preset) {
 
 u8 *SymbolChatPreset::get_symbol_chat_data() {
     if (!is_symbol_chat_preset_in_use(this)) {
-        return (u8 *)(TWindowSubStatusDisp::get_message_10(204));
+        return (u8 *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SYMBOL_NOT_IN_USE));
     }
     if (name[0] == 0) {
-        return (u8 *)(TWindowSubStatusDisp::get_message_10(205));
+        return (u8 *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_SYMBOL_UNTITLED));
     }
     return reinterpret_cast<u8 *>(name);
 }

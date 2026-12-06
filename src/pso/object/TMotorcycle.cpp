@@ -39,9 +39,11 @@ __declspec(section ".data")
 const char *fe_obj_baiku_model_names[3] = { "fe_obj_baiku.gj", "fe_obj_baiku_jimen.gj", NULL };
 BmlResourceDescriptor motorcycle_resource_descriptor = { "fe_obj_baiku.bml", fe_obj_baiku_model_names,
                                                          fe_obj_baiku_motion_names, 2, 0 };
+// clang-format off
 CollisionBody motorcycle_collision_parts[1] = {
-    { { 0.0f, 5.0f, 0.0f }, 24.0f, 7.0f, 1, 0x30003 },
+    { { 0.0f, 5.0f, 0.0f }, 24.0f, 7.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT },
 };
+// clang-format on
 // model index picked by placement parity (TMotorcycle__ct; debug_draw_label prints it)
 const s32 motorcycle_model_ids[2] = { 1, 0 };
 __declspec(section ".sdata") const char *fe_obj_baiku_motion_names[1] = { NULL };

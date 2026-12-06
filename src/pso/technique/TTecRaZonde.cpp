@@ -40,7 +40,7 @@
 extern const TechniqueEmitter razonde_emitters_low[1] = { { 147 } };
 extern const TechniqueEmitter razonde_emitters_mid[2] = { { 170 }, { 173 } };
 extern const TechniqueEmitter razonde_emitters_high[2] = { { 171 }, { 174 } };
-extern const TechniqueEmitterSet razonde_band_emitter_table[6] = {
+extern const TechniqueEmitterSet razonde_band_emitter_table[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { razonde_emitters_low, 1 }, { razonde_emitters_low, 1 }, { razonde_emitters_low, 1 },
     { razonde_emitters_mid, 2 }, { razonde_emitters_mid, 2 }, { razonde_emitters_high, 2 },
 };

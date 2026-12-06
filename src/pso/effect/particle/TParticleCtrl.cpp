@@ -223,7 +223,7 @@ void TParticleCtrl::run_task() {
         emit_flags &= ~1;
         return;
     }
-    if (((emit_flags & 0x200) || (emit_flags & 0x2000)) && particle_parent == tl_07) {
+    if (((emit_flags & 0x200) || (emit_flags & PARTICLE_FLAG_REFRACTION)) && particle_parent == tl_07) {
         particle_parent = tl_particlemodel;
     }
     if (emitter_entry == NULL) {
@@ -236,7 +236,7 @@ void TParticleCtrl::run_task() {
         emit_count =
             __fmadds(emit_rate, emitter_entry->emission_rate * fabs_float(sin_table_lookup(emit_phase)), emit_count);
     }
-    if (camera_ctrl_instance != NULL && !(emit_flags & 0x40)) {
+    if (camera_ctrl_instance != NULL && !(emit_flags & PARTICLE_FLAG_ANY_DISTANCE)) {
         if (is_split_screen()) {
             if (!TLoadCtrl::is_loading()) {
                 f32 lim = 10000.0f;
@@ -262,7 +262,7 @@ void TParticleCtrl::run_task() {
     while (emit_count >= step) {
         emit_count -= step;
         kind = emitter_entry->generator_kind;
-        if (kind == 0) {
+        if (kind == PARTICLE_GENERATOR_BALLISTIC) {
             TParticle *q =
                 create_ballistic_particle(emitter_entry, &position, &direction, particle_parent, emit_flags, owner_id);
             if (q != NULL) {
@@ -285,7 +285,7 @@ void TParticleCtrl::run_task() {
                 }
             }
         } else if (emit_flags & 0x10) {
-            if (kind == 1) {
+            if (kind == PARTICLE_GENERATOR_ORBIT) {
                 p = create_orbit_particle(emitter_entry, &position, &direction, particle_parent, 0x10, owner_id);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
@@ -306,7 +306,7 @@ void TParticleCtrl::run_task() {
                         }
                     }
                 }
-            } else if (kind == 2) {
+            } else if (kind == PARTICLE_GENERATOR_RADIAL) {
                 p = create_radial_particle(emitter_entry, &position, particle_parent, 0x10, owner_id);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
@@ -329,7 +329,7 @@ void TParticleCtrl::run_task() {
                 }
             }
         } else if (emit_flags & 0x80) {
-            if (kind == 1) {
+            if (kind == PARTICLE_GENERATOR_ORBIT) {
                 p = create_orbit_particle(emitter_entry, &position, &direction, particle_parent, 0x80, NO_ENTITY_ID);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
@@ -350,7 +350,7 @@ void TParticleCtrl::run_task() {
                         }
                     }
                 }
-            } else if (kind == 2) {
+            } else if (kind == PARTICLE_GENERATOR_RADIAL) {
                 p = create_radial_particle(emitter_entry, &position, particle_parent, 0x80, NO_ENTITY_ID);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
@@ -393,7 +393,7 @@ void TParticleCtrl::run_task() {
                         p->attach_model(model, texlist, motion, 0, motion_frame);
                     }
                 }
-                if (emit_flags & 0x2000) {
+                if (emit_flags & PARTICLE_FLAG_REFRACTION) {
                     p->mark_active();
                 }
             }

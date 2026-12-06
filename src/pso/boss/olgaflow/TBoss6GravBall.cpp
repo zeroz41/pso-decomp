@@ -46,7 +46,7 @@ TBoss6GravBall::TBoss6GravBall(TBoss6Type1 *owner, const Vec *position) : TObjCo
     this->owner = owner;
     VecCopy(&ball_position, position);
     age = 0;
-    state = 0;
+    state = BOSS6_GRAV_BALL_STATE_PULL;
     pull_strength = 0.0f;
     pull_flags = 0;
     burst_played = 0;
@@ -69,7 +69,7 @@ void TBoss6GravBall::run_task() {
         return;
     }
     typedef void (TBoss6GravBall::*Handler)();
-    static Handler handlers[3] = {
+    static Handler handlers[BOSS6_GRAV_BALL_STATE_COUNT] = {
         &TBoss6GravBall::update_state,
         &TBoss6GravBall::update_charge_effects,
         &TBoss6GravBall::update_lifetime,
@@ -111,7 +111,7 @@ void TBoss6GravBall::update_state() {
             create_charge_emitter(4);
             charge_age = 0;
             age = 0;
-            state = 1;
+            state = BOSS6_GRAV_BALL_STATE_CHARGE;
             play_sound_effect(0x4003B516, &ball_position, 0, 0);
             break;
         case BOSS6_TYPE1_ACTION_TKOF_CENTOP:
@@ -176,7 +176,7 @@ void TBoss6GravBall::update_charge_effects() {
         destroy_part(8);
         age = 0;
         clear_player_grav_flags();
-        state = 2;
+        state = BOSS6_GRAV_BALL_STATE_EXPIRE;
         play_sound_effect(0x4003C417, &ball_position, 0, 0);
         return;
     default:
@@ -270,7 +270,7 @@ void TBoss6GravBall::pull_players() {
         project_actor_to_ground(this, &v, NULL);
         TBoss6PlotFalz::move_player_to(pl, &v);
         if (flag != 0) {
-            pl->actorFlags |= 0x20000;
+            pl->actorFlags |= ACTOR_FLAG_ACTIONS_DISABLED;
             create_emitter(id);
         }
     }
@@ -316,7 +316,7 @@ void TBoss6GravBall::push_players() {
         project_actor_to_ground(this, &v, NULL);
         TBoss6PlotFalz::move_player_to(pl, &v);
         if (flag != 0) {
-            pl->actorFlags |= 0x20000;
+            pl->actorFlags |= ACTOR_FLAG_ACTIONS_DISABLED;
             create_emitter(id);
         }
     }
@@ -328,7 +328,7 @@ void TBoss6GravBall::clear_player_grav_flags() {
     for (i = 0; i < n; i++) {
         TObjPlayer *p = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_in_olga_flow_area(p)) {
-            p->actorFlags &= 0xFFFDFFFF;
+            p->actorFlags &= ~ACTOR_FLAG_ACTIONS_DISABLED;
         }
     }
 }
@@ -354,7 +354,7 @@ void TBoss6GravBall::create_emitter(s32 index) {
     if (emitters[index] == NULL) {
         emitters[index] = create_particle_emitter(&ball_position, TBoss6GravBall::emitter_id_table[index]);
         if (emitters[index] != NULL) {
-            emitters[index]->set_flags(0x40);
+            emitters[index]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }
@@ -363,7 +363,7 @@ void TBoss6GravBall::create_charge_emitter(s32 index) {
     if (emitters[index] == NULL) {
         emitters[index] = create_particle_emitter(&ball_position, TBoss6GravBall::emitter_id_table[index]);
         if (emitters[index] != NULL) {
-            emitters[index]->set_flags(0x2040);
+            emitters[index]->set_flags(PARTICLE_FLAG_REFRACTION | PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }

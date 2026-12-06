@@ -4,6 +4,13 @@
 #include "pso/system/task/TObject.h"
 #include "pso/render/RgbaColor.h"
 
+enum TScreenFadeController_mode {
+    SCREEN_FADE_CONTROLLER_MODE_IDLE = 0,
+    SCREEN_FADE_CONTROLLER_MODE_FADE_IN = 1,          // step_fade_opacity_decrease
+    SCREEN_FADE_CONTROLLER_MODE_FADE_OUT = 2,         // step_fade_opacity_increase
+    SCREEN_FADE_CONTROLLER_MODE_HALF_FADE_UNUSED = 3, // tick_fade_counter: fades to alpha 128; nothing sets it
+};
+
 class TScreenFadeController : public TObject {
 public:
     TScreenFadeController(TObject *parent);
@@ -20,11 +27,11 @@ public:
         RgbaBytes color;
     };
 
-    s32 mode;           // 0 idle, 1 fade in, 2 fade out, 3 tick
+    TScreenFadeController_mode mode;
     void (*callback)(); // called once the fade ends
 };
 
 LAYOUT_ASSERT(TScreenFadeController_size, sizeof(TScreenFadeController) == 0x2C);
-s32 get_quest_thread_state();
+TScreenFadeController_mode get_quest_thread_state();
 
 #endif

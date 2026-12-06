@@ -6,6 +6,13 @@
 
 struct TWindowMenu;
 
+// TObjNewFloorWin::state, named after what run_task does in each.
+enum TObjNewFloorWin_state {
+    NEW_FLOOR_WIN_STATE_WAIT_OPEN = 0, // waits for the window task root, then open_window
+    NEW_FLOOR_WIN_STATE_OPEN = 1,
+    NEW_FLOOR_WIN_STATE_CLOSED = 2, // window closed, destroyed when close_timer runs out
+};
+
 class TObjNewFloorWin : public TObject {
 public:
     TObjNewFloorWin(TObject *object, s32 client_id);

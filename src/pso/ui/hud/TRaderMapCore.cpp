@@ -87,7 +87,7 @@ s32 lbl_805D5F2C;
 s32 radar_marker_count;
 s8 lbl_805D5F34;
 s32 lbl_805D5F38;
-s32 TRaderMapCore::view_mode;
+radar_view_mode_id TRaderMapCore::view_mode;
 void *TRaderMapCore::instance;
 s32 TRaderMapCore::render_mode;
 BmlResource *radar_frame_model_resource;
@@ -302,9 +302,9 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     }
     follow_marker = 0;
     view_flags = 2;
-    zoom_state = 0;
+    zoom_state = RADAR_ZOOM_DEFAULT_HEIGHT;
     zoom_step = radar_camera_rise_speed;
-    TRaderMapCore::view_mode = 0;
+    TRaderMapCore::view_mode = RADAR_VIEW_FOLLOW;
     map_angle = 0;
     TRaderMapCore::instance = this;
     countdown = 60;
@@ -316,7 +316,7 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     zoom_speed = 0.0f;
     if (is_split_screen_active() == 1) {
         radar_render_flags = 0x800810;
-        TRaderMapCore::view_mode = 2;
+        TRaderMapCore::view_mode = RADAR_VIEW_SPLIT_SCREEN;
     } else {
         radar_render_flags = 0x800810;
     }
@@ -348,13 +348,13 @@ void TRaderMapCore::run_task() {
             return;
         }
         switch (TRaderMapCore::view_mode) {
-        case 0:
+        case RADAR_VIEW_FOLLOW:
             update_target();
             break;
-        case 1:
+        case RADAR_VIEW_FREE_MAP:
             update_target();
             break;
-        case 2:
+        case RADAR_VIEW_SPLIT_SCREEN:
             update_pan_zoom_input();
             break;
         }
@@ -484,7 +484,7 @@ void TRaderMapCore::set_default_view_size() {
     viewport.screen_height = 480.0f;
 }
 
-s32 TRaderMapCore::is_render_admitted(s32 mode) {
+s32 TRaderMapCore::is_render_admitted(radar_view_mode_id mode) {
     s32 i;
     TObjPlayer *p;
     if (TRaderMapCore::render_mode == 0) {
@@ -494,7 +494,7 @@ s32 TRaderMapCore::is_render_admitted(s32 mode) {
         if (target_player->is_body_collision_inactive()) {
             return 0;
         }
-        if (target_player->is_controls_locked() && TRaderMapCore::view_mode != 1) {
+        if (target_player->is_controls_locked() && TRaderMapCore::view_mode != RADAR_VIEW_FREE_MAP) {
             return 0;
         }
     } else {
@@ -513,7 +513,7 @@ s32 TRaderMapCore::is_render_admitted(s32 mode) {
     }
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
-        if (p != NULL && p->is_controls_locked() && mode == 2) {
+        if (p != NULL && p->is_controls_locked() && mode == RADAR_VIEW_SPLIT_SCREEN) {
             return 0;
         }
     }
@@ -528,7 +528,7 @@ void TRaderMapCore::render() {
             return;
         }
         switch (TRaderMapCore::view_mode) {
-        case 0:
+        case RADAR_VIEW_FOLLOW:
             draw_backdrop(this, TRaderMapCore::view_mode);
             begin_map_view(TRaderMapCore::view_mode);
             render_region_records(TRaderMapCore::view_mode);
@@ -537,7 +537,7 @@ void TRaderMapCore::render() {
             setup_view(TRaderMapCore::view_mode);
             draw_compass(TRaderMapCore::view_mode);
             break;
-        case 1:
+        case RADAR_VIEW_FREE_MAP:
             TCameraCtrl::restore_full_screen_view();
             draw_backdrop(this, TRaderMapCore::view_mode);
             TCameraCtrl::restore_saved_view();
@@ -551,7 +551,7 @@ void TRaderMapCore::render() {
             draw_compass(TRaderMapCore::view_mode);
             TCameraCtrl::restore_saved_view();
             break;
-        case 2:
+        case RADAR_VIEW_SPLIT_SCREEN:
             draw_backdrop(this, TRaderMapCore::view_mode);
             begin_map_view(TRaderMapCore::view_mode);
             render_region_records(TRaderMapCore::view_mode);
@@ -565,7 +565,7 @@ void TRaderMapCore::render() {
     }
 }
 
-void TRaderMapCore::render_region_records(s32 mode) {
+void TRaderMapCore::render_region_records(radar_view_mode_id mode) {
     TRaderMapCore *core = this;
     RadarBackdropRecord *r;
     s32 i;
@@ -608,7 +608,7 @@ void TRaderMapCore::render_region_records(s32 mode) {
 #pragma push
 #pragma opt_common_subs off
 
-void TRaderMapCore::begin_map_view(int mode) {
+void TRaderMapCore::begin_map_view(radar_view_mode_id mode) {
     RadarViewportParameters viewport;
     TCameraCtrl::restore_full_screen_view();
     memset(&viewport, 0, sizeof(viewport));
@@ -629,7 +629,7 @@ void TRaderMapCore::begin_map_view(int mode) {
 
 #pragma pop
 
-void TRaderMapCore::setup_view(s32 mode) {
+void TRaderMapCore::setup_view(radar_view_mode_id mode) {
     GXSetScissorBoxOffset(0, 0);
     set_screen_center(320.0f, 240.0f);
     camera_ctrl_instance->setup_default_view(0);
@@ -638,7 +638,7 @@ void TRaderMapCore::setup_view(s32 mode) {
     end_effect_render();
 }
 
-void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, s32 mode) {
+void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, radar_view_mode_id mode) {
     NJS_POINT2 pos[4];
     NJS_POINT2COL desc;
     NJS_COLOR colors[4];
@@ -671,7 +671,7 @@ void TRaderMapCore::draw_backdrop(TRaderMapCore *unused, s32 mode) {
     end_effect_render();
 }
 
-void TRaderMapCore::draw_compass(s32 mode) {
+void TRaderMapCore::draw_compass(radar_view_mode_id mode) {
     NJS_SPRITE sprite;
     RgbaColor color;
     f32 *compass_xy;
@@ -723,7 +723,7 @@ void RadarMapViewState::copy_transform(const RadarMapViewState *source) {
 
 #pragma pop
 
-void TRaderMapCore::update_follow_projection(s32 mode) {
+void TRaderMapCore::update_follow_projection(radar_view_mode_id mode) {
     RadarMapViewState *view = &radar_map_view_state[0];
     RadarMapViewState *free_view = view + 1;
     RadarMapViewState *out = view + 2;
@@ -751,21 +751,21 @@ void TRaderMapCore::update_follow_projection(s32 mode) {
     }
     if (this->view_flags & 2) {
         switch (this->zoom_state) {
-        case 0:
+        case RADAR_ZOOM_DEFAULT_HEIGHT:
             this->zoom_step *= 1.2f;
             view->camera.py += this->zoom_step;
             if (view->camera.py > radar_camera_height_default) {
                 view->camera.py = radar_camera_height_default;
             }
             break;
-        case 1:
+        case RADAR_ZOOM_MAX_HEIGHT:
             this->zoom_step *= 1.2f;
             view->camera.py += this->zoom_step;
             if (view->camera.py > radar_camera_height_max) {
                 view->camera.py = radar_camera_height_max;
             }
             break;
-        case 2:
+        case RADAR_ZOOM_MIN_HEIGHT:
             this->zoom_step *= 1.2f;
             view->camera.py -= this->zoom_step;
             if (view->camera.py < radar_camera_height_min) {
@@ -776,7 +776,7 @@ void TRaderMapCore::update_follow_projection(s32 mode) {
     } else {
         view->camera.py = radar_camera_height_default;
     }
-    if (mode == 2) {
+    if (mode == RADAR_VIEW_SPLIT_SCREEN) {
         out->copy_transform(free_view);
     } else {
         out->copy_transform(view);
@@ -924,17 +924,17 @@ void TRaderMapCore::gather_player_markers() {
         e++;
     }
     switch (zoom_state) {
-    case 0:
+    case RADAR_ZOOM_DEFAULT_HEIGHT:
         for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 22.0f;
         }
         break;
-    case 1:
+    case RADAR_ZOOM_MAX_HEIGHT:
         for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 22.0f;
         }
         break;
-    case 2:
+    case RADAR_ZOOM_MIN_HEIGHT:
         for (s32 j = 0; j < ARRAY_COUNT(player_marker_records); j++) {
             player_marker_records[j].scale = 15.4f;
         }
@@ -1124,7 +1124,8 @@ s32 add_radar_scaled_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags, f32
 
 // Dead-stripped from the DOL: no code of it survives, only its literal 22.0f (pooled
 // between pan_horizontal's and add_radar_scaled_gate's). It gives every player marker the scale
-// that the constructor and gather_player_markers (map modes 0 and 1) store. Name inferred.
+// that the constructor and gather_player_markers (RADAR_ZOOM_DEFAULT_HEIGHT and RADAR_ZOOM_MAX_HEIGHT)
+// store. Name inferred.
 void TRaderMapCore::reset_marker_scale() {
     for (s32 i = 0; i < ARRAY_COUNT(player_marker_records); i++) {
         player_marker_records[i].scale = 22.0f;
@@ -1132,7 +1133,7 @@ void TRaderMapCore::reset_marker_scale() {
 }
 
 void TRaderMapCore::pan_horizontal(f32 delta) {
-    if (TRaderMapCore::view_mode == 1 || TRaderMapCore::view_mode == 2) {
+    if (TRaderMapCore::view_mode == RADAR_VIEW_FREE_MAP || TRaderMapCore::view_mode == RADAR_VIEW_SPLIT_SCREEN) {
         NJS_CAMERA *camera = &radar_map_view_state[1].camera;
         camera->px -= delta;
         switch (get_current_floor_area()) {
@@ -1154,7 +1155,7 @@ void TRaderMapCore::pan_horizontal(f32 delta) {
 }
 
 void TRaderMapCore::pan_vertical(f32 delta) {
-    if (TRaderMapCore::view_mode == 1 || TRaderMapCore::view_mode == 2) {
+    if (TRaderMapCore::view_mode == RADAR_VIEW_FREE_MAP || TRaderMapCore::view_mode == RADAR_VIEW_SPLIT_SCREEN) {
         NJS_CAMERA *camera = &radar_map_view_state[1].camera;
         camera->pz -= delta;
         switch (get_current_floor_area()) {
@@ -1177,7 +1178,7 @@ void TRaderMapCore::pan_vertical(f32 delta) {
 
 void TRaderMapCore::open_free_map_view() {
     NJS_CAMERA *camera = &radar_map_view_state[1].camera;
-    TRaderMapCore::view_mode = 1;
+    TRaderMapCore::view_mode = RADAR_VIEW_FREE_MAP;
     {
         NJS_POINT2 p = get_follow_marker_position((TRaderMapCore *)TRaderMapCore::instance);
         camera->px = p.x;
@@ -1187,7 +1188,7 @@ void TRaderMapCore::open_free_map_view() {
 
 void TRaderMapCore::add_zoom_distance(f32 delta) {
     f32 py;
-    if ((TRaderMapCore::view_mode == 1) || (TRaderMapCore::view_mode == 2)) {
+    if ((TRaderMapCore::view_mode == RADAR_VIEW_FREE_MAP) || (TRaderMapCore::view_mode == RADAR_VIEW_SPLIT_SCREEN)) {
         py = radar_map_view_state[1].camera.py + delta;
         radar_map_view_state[1].camera.py = py;
         if (py < radar_camera_height_min) {

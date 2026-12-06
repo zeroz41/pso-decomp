@@ -9,6 +9,17 @@
 struct TWindowMenu;
 struct TWindowMessage;
 
+// TWindowGetComCard::state, named after what run_task does in each.
+enum TWindowGetComCard_state {
+    GET_COM_CARD_STATE_START = 0,
+    GET_COM_CARD_STATE_REVEAL_MESSAGE = 1,
+    GET_COM_CARD_STATE_OPEN_CONFIRMATION = 2,
+    GET_COM_CARD_STATE_CONFIRMATION = 3,
+    GET_COM_CARD_STATE_LOAD_CARD = 4,      // waits for the card load sequence, then start_player_data_load
+    GET_COM_CARD_STATE_INVENTORY_FULL = 5, // "your inventory was full" shown until timer runs out
+    GET_COM_CARD_STATE_DONE = 6,
+};
+
 struct TWindowGetComCard : public TObject {
     static GuildCardEntry received_guild_card_tags[4];
     explicit TWindowGetComCard(TObject *parent);

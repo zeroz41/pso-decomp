@@ -16,7 +16,7 @@ struct TObjSuisouLobby : public TObjMapObject {
     virtual ~TObjSuisouLobby();
     virtual void render();
     virtual void run_task();
-    s32 fade_state; // 0 hidden, 2 fading in, 3 shown, 1 fading out
+    s32 fade_state; // lobby_theme_fade_state
     f32 fade_scale; // 0..1, the xz scale it fades in and out with
     u8 pad_d0[0x4];
     TParticleCtrl *emitter0; // the bubbles in front of it

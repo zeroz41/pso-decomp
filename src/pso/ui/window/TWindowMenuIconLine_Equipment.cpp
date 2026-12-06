@@ -21,22 +21,22 @@ void TWindowMenuIconLine::build_equipment_list() {
     player = get_player_by_client_id(client_index);
     if (player != NULL) {
         weapon_icon = get_class_weapon_icon_index(player);
-        item = TObjPlayer::get_slot_value(player->equipped_items.items, 6);
-        add_status_line(weapon_icon, item, 6);
-        item = TObjPlayer::get_slot_value(player->equipped_items.items, 2);
-        add_status_line(11, item, 2);
+        item = TObjPlayer::get_slot_value(player->equipped_items.items, EQUIP_SLOT_WEAPON);
+        add_status_line(weapon_icon, item, EQUIP_SLOT_WEAPON);
+        item = TObjPlayer::get_slot_value(player->equipped_items.items, EQUIP_SLOT_ARMOR);
+        add_status_line(11, item, EQUIP_SLOT_ARMOR);
         if (item != NULL) {
             item->copy_to_item_data(&data);
             slots = (s8)data.data1.data_u8[5];
             for (i = 0; i < slots; i++) {
-                item = TObjPlayer::get_slot_value(player->equipped_items.items, i + 9);
-                add_status_line(4, item, i + 9);
+                item = TObjPlayer::get_slot_value(player->equipped_items.items, i + EQUIP_SLOT_UNIT_1);
+                add_status_line(4, item, i + EQUIP_SLOT_UNIT_1);
             }
         }
-        item = TObjPlayer::get_slot_value(player->equipped_items.items, 3);
-        add_status_line(10, item, 3);
-        item = TObjPlayer::get_slot_value(player->equipped_items.items, 1);
-        add_status_line(3, item, 1);
+        item = TObjPlayer::get_slot_value(player->equipped_items.items, EQUIP_SLOT_SHIELD);
+        add_status_line(10, item, EQUIP_SLOT_SHIELD);
+        item = TObjPlayer::get_slot_value(player->equipped_items.items, EQUIP_SLOT_MAG);
+        add_status_line(3, item, EQUIP_SLOT_MAG);
     }
 }
 
@@ -58,7 +58,7 @@ void TWindowMenuIconLine::add_status_line(u8 category_icon, TItem *item, s32 slo
 u8 TWindowMenuIconLine::get_class_weapon_icon_index(TObjPlayer *player) {
     CharacterAppearanceFields *appearance = &player->appearance;
     if (appearance == NULL)
-        return 51;
+        return ITEM_LIST_ICON_NONE;
     if (appearance->classFlags & CLASS_FLAG_HUNTER)
         return 0;
     if (appearance->classFlags & CLASS_FLAG_RANGER)

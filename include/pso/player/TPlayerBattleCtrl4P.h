@@ -1,6 +1,7 @@
 #ifndef PSO_PLAYER_TPLAYERBATTLECTRL4P_H
 #define PSO_PLAYER_TPLAYERBATTLECTRL4P_H
 #include "pso/system/task/TObject.h"
+#include "pso/player/BattleTimedEventState.h"
 #include "pso/player/BattleRanking.h"
 
 class TObjPlayer;
@@ -13,6 +14,66 @@ extern BattleRanking split_screen_battle_rankings[4];
 
 s32 are_split_screen_battle_players_tied(void);
 BattleRanking *get_split_screen_battle_rankings(void);
+
+// phase, run by run_task's handler table, and each phase's steps (phase_state,
+// run by the handler table of update_<phase>_phase), named after the handlers.
+enum TPlayerBattleCtrl4P_phase {
+    BATTLE_4P_PHASE_INITIALIZE = 0,
+    BATTLE_4P_PHASE_INTRO = 1,
+    BATTLE_4P_PHASE_BATTLE = 2,
+    BATTLE_4P_PHASE_RESULTS = 3,
+    BATTLE_4P_PHASE_RETURN = 4,
+    BATTLE_4P_PHASE_RELOAD = 5,
+    BATTLE_4P_PHASE_COUNT = 6,
+};
+
+enum TPlayerBattleCtrl4P_intro_step {
+    BATTLE_4P_OPEN_INTRO_WINDOW = 0,
+    BATTLE_4P_SHOW_INTRO_TEXT = 1,
+    BATTLE_4P_WAIT_FOR_INTRO_TEXT = 2,
+    BATTLE_4P_SHOW_TEAM_MATCHUP = 3,
+    BATTLE_4P_WAIT_FOR_TEAM_MATCHUP = 4,
+    BATTLE_4P_BEGIN_READY_WAIT = 5,
+    BATTLE_4P_UPDATE_READY_WAIT = 6,
+    BATTLE_4P_WAIT_FOR_START_COUNTDOWN = 7,
+    BATTLE_4P_CLOSE_INTRO_AND_START_BATTLE = 8,
+    BATTLE_4P_INTRO_STEP_COUNT = 9,
+};
+
+enum TPlayerBattleCtrl4P_battle_step {
+    BATTLE_4P_START_BATTLE = 0,
+    BATTLE_4P_UPDATE_BATTLE_TIME_AND_RANKINGS = 1,
+    BATTLE_4P_BATTLE_STEP_COUNT = 2,
+};
+
+enum TPlayerBattleCtrl4P_results_step {
+    BATTLE_4P_BEGIN_BATTLE_RESULTS = 0,
+    BATTLE_4P_WAIT_AFTER_BATTLE_END = 1,
+    BATTLE_4P_WAIT_BEFORE_RECORDING_RESULTS = 2,
+    BATTLE_4P_OPEN_RESULT_WINDOWS = 3,
+    BATTLE_4P_WAIT_FOR_RESULT_WINDOW_CLOSE = 4,
+    BATTLE_4P_UPDATE_REMATCH_MENU = 5,
+    BATTLE_4P_CLOSE_REMATCH_MENU = 6,
+    BATTLE_4P_WAIT_FOR_REMATCH_MENU_BUTTON = 7,
+    BATTLE_4P_RECORD_BATTLE_RESULTS_AFTER_DELAY = 8,
+    BATTLE_4P_CLOSE_BATTLE_RESULTS = 9,
+    BATTLE_4P_RESULTS_STEP_COUNT = 10,
+};
+
+enum TPlayerBattleCtrl4P_return_step {
+    BATTLE_4P_RETURN_TO_HUNTERS_GUILD = 0,
+    BATTLE_4P_IDLE_RETURN_STEP1 = 1,
+    BATTLE_4P_IDLE_RETURN_STEP2 = 2,
+    BATTLE_4P_RETURN_STEP_COUNT = 3,
+};
+
+enum TPlayerBattleCtrl4P_reload_step {
+    BATTLE_4P_BEGIN_BATTLE_RELOAD = 0,
+    BATTLE_4P_BEGIN_BATTLE_RELOAD_FADE = 1,
+    BATTLE_4P_FINISH_BATTLE_RELOAD = 2,
+    BATTLE_4P_IDLE_RELOAD_DONE = 3,
+    BATTLE_4P_RELOAD_STEP_COUNT = 4,
+};
 
 class TPlayerBattleCtrl4P : public TObject {
 private:
@@ -82,7 +143,7 @@ public:
     s64 battle_start_ticks;
     s32 remaining_seconds;
     s32 result_confirm_timer;
-    s32 timed_event_state;
+    battle_timed_event_state timed_event_state;
     s32 player_active[4];
     s32 player_teams[4];
     s32 battle_ctrl_default; // quest opcodes enable_win_pfx / disable_win_pfx

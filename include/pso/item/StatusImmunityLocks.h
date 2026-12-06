@@ -3,6 +3,19 @@
 
 #include "types.h"
 
+// The lock-counted item effects of item_effect_object_table (lock_effect /
+// unlock_effect), named after the add/remove callbacks each one runs.
+enum item_lock_effect_id {
+    ITEM_LOCK_STATUS_CLEANSE = 0,
+    ITEM_LOCK_POISON_IMMUNITY = 1,
+    ITEM_LOCK_PARALYSIS_IMMUNITY = 2,
+    ITEM_LOCK_SHOCK_IMMUNITY = 3,
+    ITEM_LOCK_SLOW_IMMUNITY = 4,
+    ITEM_LOCK_CONFUSION_IMMUNITY = 5,
+    ITEM_LOCK_FREEZE_IMMUNITY = 6,
+    ITEM_LOCK_EFFECT_COUNT = 7,
+};
+
 void remove_freeze_immunity(int client);
 void remove_slow_immunity(int client);
 void remove_shock_immunity(int client);

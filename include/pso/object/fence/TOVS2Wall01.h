@@ -7,6 +7,12 @@
 
 struct QuestObjectEntry;
 
+// TOVS2Wall01::mode, also kept in its saved object state's flags.
+enum TOVS2Wall01_mode {
+    VS2_WALL_INTACT = 0,
+    VS2_WALL_BROKEN = 1,
+};
+
 struct TOVS2Wall01 : public TObjChara {
     TOVS2Wall01(ObjectSetData *set_data);
     virtual ~TOVS2Wall01();

@@ -19,9 +19,9 @@ TItem *TItemWeaponBelraCannon::create(u8 *item) {
 }
 
 TItemWeaponBelraCannon::TItemWeaponBelraCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(0x20);
+    effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     shot_speed = 7.0f;
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_ready = 1;
 }
 

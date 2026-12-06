@@ -5,6 +5,30 @@
 
 class TObjPlayer;
 
+// The update_state numbers of the weapon and armor buy lists (TShopEquipmentListWindow,
+// TShopArmorListWindow).
+enum shop_buy_list_state_id {
+    SHOP_BUY_LIST_BUILD_LIST = 0,
+    SHOP_BUY_LIST_SELECT = 1,
+    SHOP_BUY_LIST_BUY_MENU = 2, // the Buy / Cancel menu
+    SHOP_BUY_LIST_CLOSE = 3,
+    SHOP_BUY_LIST_NOT_ENOUGH_MESETA = 5,
+    SHOP_BUY_LIST_INVENTORY_FULL = 6,
+    SHOP_BUY_LIST_EQUIP_WARNING = 7, // either equip warning; goes on to the menu
+    SHOP_BUY_LIST_OPEN_BUY_MENU = 8,
+    SHOP_BUY_LIST_EQUIP_NOW = 9,     // the "equip it now?" yes / no
+    SHOP_BUY_LIST_CLOSE_UNUSED = 10, // closes the window like SHOP_BUY_LIST_CLOSE
+};
+
+// What check_purchase_eligibility returns in the weapon and armor buy lists.
+enum shop_purchase_check_id {
+    SHOP_PURCHASE_NOT_ENOUGH_MESETA = 0,
+    SHOP_PURCHASE_INVENTORY_FULL = 1,
+    SHOP_PURCHASE_CANNOT_EQUIP = 2,
+    SHOP_PURCHASE_SKILL_TOO_LOW = 3,
+    SHOP_PURCHASE_OK = 4,
+};
+
 class TShopWindowBase : public TObject {
 public:
     static const char *class_name;

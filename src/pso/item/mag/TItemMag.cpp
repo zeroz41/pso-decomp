@@ -45,6 +45,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/technique/TechniqueId.h"
 
 const char *item_mag_class_name = "TItemMag";
 
@@ -376,7 +377,7 @@ void PhotonBlastGauge::set_blast_level(s16 blast, s8 level) {
 }
 
 s32 TObjChara::is_in_fixed_pose() {
-    return control_state == 7;
+    return control_state == CONTROL_STATE_FIXED_POSE;
 }
 
 s32 TObjPlayer::get_photon_blast_charge() {
@@ -543,7 +544,7 @@ TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     ((TItemData *)item)->deserialize_mag(&stats);
     stats.photon_blast_flags &= ~0x40;
     set_item_index(stats.get_level());
-    set_attach_slot(1);
+    set_attach_slot(EQUIP_SLOT_MAG);
     state = 0;
     for (i = 0; i < 2; i++) {
         children[i] = NULL;
@@ -588,7 +589,7 @@ void TItemMag::on_equip() {
     }
     owner_watch.hp = ((TObjChara *)owner)->get_actor_hp();
     owner_watch.tp = owner->get_actor_tp();
-    if (effect_flags.test_flags_any(1)) {
+    if (effect_flags.test_flags_any(EQUIP_EFFECT_MODEL_REQUESTED)) {
         state &= ~MAG_INACTIVE;
     } else {
         state |= MAG_INACTIVE;
@@ -926,16 +927,16 @@ void TItemMag::cast_support_technique(s32 technique) {
         return;
     }
     switch (technique) {
-    case 13:
+    case TECHNIQUE_SHIFTA:
         TTecSifta::create(owner, &owner->position, level);
         break;
-    case 10:
+    case TECHNIQUE_DEBAND:
         TTecDeband::create(owner, &owner->position, level);
         break;
-    case 15:
+    case TECHNIQUE_RESTA:
         TTecResta::create(owner, &owner->position, level);
         break;
-    case 17: {
+    case TECHNIQUE_REVERSER: {
         TargetCursorList targets;
         targets.count = 1;
         targets.records[0].id = owner->get_entity_id();
@@ -943,13 +944,13 @@ void TItemMag::cast_support_technique(s32 technique) {
         TTecReverser::create(owner, &owner->position, &targets, level);
         break;
     }
-    case 11:
+    case TECHNIQUE_JELLEN:
         return;
-    case 12:
+    case TECHNIQUE_ZALURE:
         return;
-    case 14:
+    case TECHNIQUE_RYUKER:
         return;
-    case 16:
+    case TECHNIQUE_ANTI:
         return;
     }
 }
@@ -1165,15 +1166,15 @@ void TItemMag::evolve_first_form() {
 
     player = owner;
     if (player != NULL) {
-        if (check_class_equip_permission(player, 0xF9)) {
+        if (check_class_equip_permission(player, EQUIP_CLASS_ANY_HUNTER)) {
             evolve_into(MAG_ID_VARUNA);
             return;
         }
-        if (check_class_equip_permission(owner, 0xFA)) {
+        if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_RANGER)) {
             evolve_into(MAG_ID_KALKI);
             return;
         }
-        if (check_class_equip_permission(owner, 0xFC)) {
+        if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_FORCE)) {
             evolve_into(MAG_ID_VRITRA);
         }
     }
@@ -1246,7 +1247,7 @@ void TItemMag::evolve_third_form() {
         dex = get_dex_level();
         mind = get_mind_level();
         def = get_def_level();
-        if (check_class_equip_permission(owner, 0xF9)) {
+        if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_HUNTER)) {
             if (dominant & 0x108) {
                 if (!(section_id & 1)) {
                     if (mind <= dex) {
@@ -1294,7 +1295,7 @@ void TItemMag::evolve_third_form() {
                 }
                 evolve_into(MAG_ID_SOMA);
             }
-        } else if (check_class_equip_permission(owner, 0xFA)) {
+        } else if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_RANGER)) {
             if (dominant & 0x110) {
                 if (!(section_id & 1)) {
                     if (pow <= mind) {
@@ -1342,7 +1343,7 @@ void TItemMag::evolve_third_form() {
                 }
                 evolve_into(MAG_ID_DURGA);
             }
-        } else if (check_class_equip_permission(owner, 0xFC)) {
+        } else if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_FORCE)) {
             if (dominant & 0x120) {
                 if (def <= 44) {
                     if (!(section_id & 1)) {
@@ -1422,16 +1423,16 @@ s32 TItemMag::evolve_rare_form() {
         dex = get_dex_level();
         mind = get_mind_level();
         def = get_def_level();
-        index = (u32)__cntlzw(check_class_equip_permission(owner, 0x7F)) >> 5;
+        index = (u32)__cntlzw(check_class_equip_permission(owner, EQUIP_CLASS_ANY_MALE)) >> 5;
         index += section * 2;
-        if (!check_class_equip_permission(owner, 0xF9)) {
-            if (check_class_equip_permission(owner, 0xFA)) {
+        if (!check_class_equip_permission(owner, EQUIP_CLASS_ANY_HUNTER)) {
+            if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_RANGER)) {
                 index += 6;
-            } else if (check_class_equip_permission(owner, 0xFC)) {
+            } else if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_FORCE)) {
                 index += 12;
             }
         }
-        if (check_class_equip_permission(owner, 0xF9)) {
+        if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_HUNTER)) {
             switch (section) {
             case 0:
                 if (pow + mind == def + dex) {
@@ -1449,7 +1450,7 @@ s32 TItemMag::evolve_rare_form() {
                 }
                 break;
             }
-        } else if (check_class_equip_permission(owner, 0xFA)) {
+        } else if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_RANGER)) {
             switch (section) {
             case 0:
                 if (pow + mind == def + dex) {
@@ -1467,7 +1468,7 @@ s32 TItemMag::evolve_rare_form() {
                 }
                 break;
             }
-        } else if (check_class_equip_permission(owner, 0xFC)) {
+        } else if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_FORCE)) {
             switch (section) {
             case 0:
                 if (pow + mind == def + dex) {
@@ -1699,30 +1700,30 @@ void TItemMag::evolve_special_form(u8 kind) {
 
     before = get_item_group();
     switch (kind) {
-    case 0:
+    case MAG_CELL_OF_MAG_502:
         if (owner->appearance.section & 1) {
             evolve_into(MAG_ID_PITRI);
         } else {
             evolve_into(MAG_ID_SONITI);
         }
         break;
-    case 1:
+    case MAG_CELL_OF_MAG_213:
         if (owner->appearance.section & 1) {
             evolve_into(MAG_ID_PRETA);
         } else {
             evolve_into(MAG_ID_CHUREL);
         }
         break;
-    case 2:
+    case MAG_CELL_PARTS_OF_ROBOCHAO:
         evolve_into(MAG_ID_ROBOCHAO);
         break;
-    case 3:
+    case MAG_CELL_HEART_OF_OPA_OPA:
         evolve_into(MAG_ID_OPA_OPA);
         break;
-    case 4:
+    case MAG_CELL_HEART_OF_PIAN:
         evolve_into(MAG_ID_PIAN);
         break;
-    case 5:
+    case MAG_CELL_HEART_OF_CHAO:
         evolve_into(MAG_ID_CHAO);
         break;
     }
@@ -1865,17 +1866,17 @@ s32 TItemMag::check_evolution_cond(TObjPlayer *player, s32 kind) {
 
     if (player != NULL && (mag = (TItemMag *)player->get_equipped_mag()) != NULL) {
         switch (kind) {
-        case 0:
+        case MAG_CELL_OF_MAG_502:
             if (mag->get_item_index() >= 100) {
                 return 1;
             }
             break;
-        case 1:
+        case MAG_CELL_OF_MAG_213:
             if (mag->get_item_index() >= 100) {
                 return 1;
             }
             break;
-        case 2:
+        case MAG_CELL_PARTS_OF_ROBOCHAO:
             count = 0;
             if (mag->get_def_level() >= 70) {
                 count = 1;
@@ -1893,17 +1894,17 @@ s32 TItemMag::check_evolution_cond(TObjPlayer *player, s32 kind) {
                 return 1;
             }
             break;
-        case 3:
+        case MAG_CELL_HEART_OF_OPA_OPA:
             if (mag->get_item_index() >= 100) {
                 return 1;
             }
             break;
-        case 4:
+        case MAG_CELL_HEART_OF_PIAN:
             if (mag->get_item_index() >= 120 && mag->get_iq() >= 180 && mag->get_synchro() >= 110) {
                 return 1;
             }
             break;
-        case 5:
+        case MAG_CELL_HEART_OF_CHAO:
             if (mag->get_def_level() >= 35 && mag->get_pow_level() >= 35 && mag->get_dex_level() >= 35 &&
                 mag->get_mind_level() >= 35) {
                 return 1;
@@ -1943,7 +1944,7 @@ void TItemMag::carry_over_stats(TItemData *data, TItem *mag) {
 void TItemMag::resolve_color() {
     u8 color;
 
-    if (check_class_equip_permission(owner, 0xD7)) {
+    if (check_class_equip_permission(owner, EQUIP_CLASS_ANY_ANDROID)) {
         color = owner->appearance.skin;
     } else {
         color = owner->appearance.costume;

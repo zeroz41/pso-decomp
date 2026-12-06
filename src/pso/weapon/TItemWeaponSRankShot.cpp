@@ -24,7 +24,7 @@ TItem *TItemWeaponSRankShot::create(u8 *item) {
 
 TItemWeaponSRankShot::TItemWeaponSRankShot(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
     barrel_angle = ANGLE_DEGREES(45);
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_gun_shot;
     shot_speed = 15.0f;
 }

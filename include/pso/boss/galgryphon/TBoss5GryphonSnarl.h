@@ -4,6 +4,12 @@
 #include "pso/system/vector.h"
 #include <stddef.h>
 
+// TBoss5GryphonSnarl::state.
+enum TBoss5GryphonSnarl_state {
+    GRYPHON_SNARL_STATE_EXPANDING = 0, // the ring of particles grows and hits, for 30 frames
+    GRYPHON_SNARL_STATE_ENDING = 1,    // 30 more frames, then queue_destruction
+};
+
 class TBoss5GryphonSnarl : public TObject {
 public:
     TBoss5GryphonSnarl(TObject *parent, Vec *origin);
@@ -12,7 +18,7 @@ public:
     virtual void render();
     static void release_effect_table(); // TBoss5Gryphon::cleanup's counterpart, empty
     static void select_effect_table();  // load_boss5_gryphon_resources picks the effect ids
-    s32 state;
+    TBoss5GryphonSnarl_state state;
     TObject *children_20[32];
     TObject *children_a0[32];
     Vec position;

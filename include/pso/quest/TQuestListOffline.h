@@ -20,6 +20,18 @@ struct OfflineQuestEntry {
     const char *filename; // 0x18: prepare_offline_quest_filenames
 };
 
+// TQuestListOffline::state, in TQuestListChallenge's words: update_state's handlers (init_quest_list_window,
+// update_list_navigation, handle_confirm_dialog) and the callbacks it calls before queue_destruction. 6 has an empty
+// case but nothing sets it, so it has no name.
+enum quest_list_offline_state_id {
+    QUEST_LIST_OFFLINE_CREATE_LIST = 0,
+    QUEST_LIST_OFFLINE_SELECT = 1,
+    QUEST_LIST_OFFLINE_CONFIRM = 2,
+    QUEST_LIST_OFFLINE_ACCEPT = 3,
+    QUEST_LIST_OFFLINE_DOWNLOAD = 4,
+    QUEST_LIST_OFFLINE_CANCEL = 5,
+};
+
 // Offline Hunter's Guild quest list, created by THunterGuildSeqOffline::open_quest_list.
 class TQuestListOffline : public TShopWindowBase {
 public:
@@ -33,9 +45,9 @@ public:
     static void reset_global_if_not_split_screen();
     static void free_global();
 
-    void (*on_cancel)(TShopWindowBase *);   // 0x28: state 5
-    void (*on_accept)(TShopWindowBase *);   // 0x2C: state 3
-    void (*on_download)(TShopWindowBase *); // 0x30: state 4
+    void (*on_cancel)(TShopWindowBase *);   // 0x28: QUEST_LIST_OFFLINE_CANCEL
+    void (*on_accept)(TShopWindowBase *);   // 0x2C: QUEST_LIST_OFFLINE_ACCEPT
+    void (*on_download)(TShopWindowBase *); // 0x30: QUEST_LIST_OFFLINE_DOWNLOAD
     TShopWindowBase *sequence;              // 0x34: the guild sequence; passed to the callbacks
     TWindowMenu *confirm_menu;              // 0x38: create_yes_no_window
     TWindowMenuIconLine *list_window;       // 0x3C

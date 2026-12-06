@@ -18,7 +18,7 @@ TWindowSubTradeMessage::TWindowSubTradeMessage(TWindowMainMenu *parent, s32 inde
     playerIndex = index;
     messageWindow = 0;
     set_trade_message_controller(this);
-    state = 0;
+    state = SUB_TRADE_MESSAGE_STATE_INIT;
 }
 
 TWindowSubTradeMessage::~TWindowSubTradeMessage() {
@@ -32,17 +32,17 @@ TWindowSubTradeMessage::~TWindowSubTradeMessage() {
 void TWindowSubTradeMessage::run_task() {
     s32 idx = is_player_input_active(playerIndex);
     switch (state) {
-    case 0:
-        state = 1;
-    case 1:
+    case SUB_TRADE_MESSAGE_STATE_INIT:
+        state = SUB_TRADE_MESSAGE_STATE_MESSAGE;
+    case SUB_TRADE_MESSAGE_STATE_MESSAGE:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             parentWindow->on_submenu_closed();
-            state = 2;
+            state = SUB_TRADE_MESSAGE_STATE_CLOSED;
         }
         break;
-    case 2:
+    case SUB_TRADE_MESSAGE_STATE_CLOSED:
         break;
     }
 }
@@ -59,10 +59,10 @@ TWindowMessage *TWindowSubTradeMessage::create_message_window(const char *text) 
 void TWindowSubTradeMessage::show_message(const char *text) {
     if (messageWindow == 0)
         messageWindow = create_message_window(text);
-    state = 1;
+    state = SUB_TRADE_MESSAGE_STATE_MESSAGE;
 }
 
 void TWindowSubTradeMessage::finish() {
     parentWindow->on_submenu_closed();
-    state = 2;
+    state = SUB_TRADE_MESSAGE_STATE_CLOSED;
 }

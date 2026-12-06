@@ -5,6 +5,13 @@
 struct TWindowMainMenu;
 class TWindowMessage;
 
+// The states of run_task.
+enum TWindowSubTradeMessage_state {
+    SUB_TRADE_MESSAGE_STATE_INIT = 0,
+    SUB_TRADE_MESSAGE_STATE_MESSAGE = 1,
+    SUB_TRADE_MESSAGE_STATE_CLOSED = 2,
+};
+
 class TWindowSubTradeMessage : public TObject {
 public:
     TWindowSubTradeMessage(TWindowMainMenu *parent, s32 playerIndex);

@@ -14,6 +14,7 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 #include "pso/system/Difficulty.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *mine_icon02_name = "TOMineIcon02";
 
@@ -28,14 +29,14 @@ TOMineIcon02::TOMineIcon02(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     texlist = get_bml_texlist(mine_model_archive, 5);
     light_model = get_bml_model(mine_model_archive, 0);
     light_textures = get_bml_texlist(mine_model_archive, 0);
-    mode = 0;
+    mode = MINE_MODE_WAIT;
     if (set_params[0] < 0) {
         set_params[0] = 0;
     }
-    if (set_params[1] < 15) {
-        set_params[1] = 15;
-    } else if (set_params[1] > 18) {
-        set_params[1] = 18;
+    if (set_params[1] < ATTACK_KIND_POISON) {
+        set_params[1] = ATTACK_KIND_POISON;
+    } else if (set_params[1] > ATTACK_KIND_CONFUSE) {
+        set_params[1] = ATTACK_KIND_CONFUSE;
     }
     if (set_params[2] < 0) {
         set_params[2] = 0;

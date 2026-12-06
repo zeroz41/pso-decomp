@@ -143,16 +143,16 @@ void TObjEneBeast::update_attack_trail() {
 void TObjEneBeast::select_subtype() {
     s32 kind = subtype;
     if (kind < 0) {
-        subtype = 0;
-    } else if (kind > 2) {
-        subtype = 2;
+        subtype = BOOMA_SUBTYPE_BOOMA;
+    } else if (kind > BOOMA_SUBTYPE_GIGOBOOMA) {
+        subtype = BOOMA_SUBTYPE_GIGOBOOMA;
     }
     switch (subtype) {
-    case 2:
+    case BOOMA_SUBTYPE_GIGOBOOMA:
         variant = 1;
         set_param(RT_INDEX_GIGOBOOMA);
         return;
-    case 1:
+    case BOOMA_SUBTYPE_GOBOOMA:
         variant = 2;
         set_param(RT_INDEX_GOBOOMA);
         return;
@@ -165,29 +165,29 @@ void TObjEneBeast::select_subtype() {
 
 void TObjEneBeast::beast_update_appear() {
     switch (phase) {
-    case 0:
+    case BOOMA_APPEAR_PHASE_START:
     default:
         if (appearing != 1) {
-            phase = 2;
+            phase = BOOMA_APPEAR_PHASE_DONE;
         } else {
-            phase = 1;
+            phase = BOOMA_APPEAR_PHASE_MOTION;
             requested_action = 11;
-            set_indexed_flags(0, 0x0A000000);
-            set_actor_flags(0x04000000);
+            set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            set_actor_flags(ACTOR_FLAG_INVULNERABLE);
             play_sound_effect(0x4003AB32, &position, 0, 0);
         }
         break;
-    case 1:
+    case BOOMA_APPEAR_PHASE_MOTION:
         if (action_flags != 0x20U) {
-            phase = 2;
+            phase = BOOMA_APPEAR_PHASE_DONE;
             appearing = 0;
             requested_action = 0;
-            clear_player_status_flag(0, 0x0A000000);
-            clear_actor_flags(0x04000000);
+            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
         }
         break;
-    case 2:
-        mode = 1;
+    case BOOMA_APPEAR_PHASE_DONE:
+        mode = BEAST_MODE_IDLE;
         break;
     }
     advance_animation();
@@ -297,11 +297,13 @@ EnemyMoveParams beast_movement_params[3] = {
     { 250.0f, 0.55f, 0x400, { 0, 0x1E0000, 1, 0 } },
     { 300.0f, 0.7f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
+// clang-format off
 CollisionBody beast_collision_body_table[3] = {
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 void *TObjEneBeast::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
@@ -458,13 +460,13 @@ TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneB
     move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     resetTimer = 15;
     timer = resetTimer;
-    phase = 0;
+    phase = BOOMA_APPEAR_PHASE_START;
     retreat_timer = 0;
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_target_attributes(1);
-    set_actor_flags(0x40000);
+    add_target_attributes(TARGET_ATTRIBUTE_NATIVE);
+    set_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     corpse_offset_y = 0.0f;
     attack_trails[0] = TAttackTraceStrip::create(0xA0303030, 0xFF303030);
     attack_trails[1] = TAttackTraceStrip::create(0xA0303030, 0xFF303030);

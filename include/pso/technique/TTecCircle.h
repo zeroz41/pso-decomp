@@ -8,6 +8,12 @@
 class TObjChara;
 struct TechniqueContactList;
 
+// TTecCircle's use of TEffect::state.
+enum TTecCircle_state {
+    TEC_CIRCLE_STATE_TRAVELLING = 0, // move_toward_target until it is within one step of the target
+    TEC_CIRCLE_STATE_SPREAD = 1,     // tick_lifetime; render grows it to full scale
+};
+
 // Base of the area techniques: TTecGrants, TTecJelin, TTecZarua, TTecReverser, TTecRaBarta,
 // TTecRaFoie, TTecRaZonde, TTecGiFoie, TTecLuker and TTecKafun derive from it.
 class TTecCircle : public TEffect {

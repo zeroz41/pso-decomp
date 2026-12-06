@@ -5,6 +5,7 @@
 #include "types.h"
 struct NJS_POINT2;
 #include "pso/system/task/TObject.h"
+#include "pso/ui/frontend/TAdChrSelASlotMode.h"
 
 struct CharacterSlotPosition;
 
@@ -18,21 +19,49 @@ class TWindowBase;
 struct TWindowMessageYesNo;
 struct PlayerSlotLabel;
 
+// TAdChrSelASlotGC::state: the index into run_task's handler table.
+enum TAdChrSelASlotGC_state {
+    CHR_SEL_A_SLOT_STATE_CLOSED = 0, // close_windows: everything closed
+    // The slot A card checks: each shows its slot message while the card check state stays there.
+    CHR_SEL_A_SLOT_STATE_NO_CARD = 1,
+    CHR_SEL_A_SLOT_STATE_UNSUPPORTED_DEVICE = 2,
+    CHR_SEL_A_SLOT_STATE_INCOMPATIBLE = 3,
+    CHR_SEL_A_SLOT_STATE_DAMAGED = 4,
+    CHR_SEL_A_SLOT_STATE_CORRUPT = 5,
+    CHR_SEL_A_SLOT_STATE_CHARACTER_FILE_CORRUPT = 6,
+    CHR_SEL_A_SLOT_STATE_NO_CHARACTER_FILE = 7,
+    CHR_SEL_A_SLOT_STATE_SYSTEM_FILE_CORRUPT = 8,
+    CHR_SEL_A_SLOT_STATE_NO_SYSTEM_FILE = 9,
+    CHR_SEL_A_SLOT_STATE_CHARACTER_DATA_CORRUPT = 10,
+    CHR_SEL_A_SLOT_STATE_PSO12_CHARACTER_FILE = 11,
+    // Until the card check reaches CARD_CHECK_STATE_A_READY; then places the plates.
+    CHR_SEL_A_SLOT_STATE_WAIT_CARD_READY = 12,
+    CHR_SEL_A_SLOT_STATE_FILL_SLOT_ENTRIES = 13,  // until the plate is ready; then fills in the character entries
+    CHR_SEL_A_SLOT_STATE_READY = 14,              // the creator polls for this
+    CHR_SEL_A_SLOT_STATE_START_SAVE = 15,         // set by the creator: saves the character file ...
+    CHR_SEL_A_SLOT_STATE_WAIT_SAVE = 16,          // ... and goes back to NO_CARD when the card is idle
+    CHR_SEL_A_SLOT_STATE_START_CHECKED_SAVE = 17, // set by the creator: saves the character file ...
+    CHR_SEL_A_SLOT_STATE_WAIT_CHECKED_SAVE = 18,  // ... and waits for the card
+    CHR_SEL_A_SLOT_STATE_SAVE_FAILED = 19,        // the save found the card damaged
+    CHR_SEL_A_SLOT_STATE_SAVE_DONE = 20,
+    CHR_SEL_A_SLOT_STATE_COUNT = 21,
+};
+
 struct TAdChrSelASlotGC : public TObject {
     static const char *name;
-    TAdChrSelASlotGC(TObject *parent, s32 mode);
+    TAdChrSelASlotGC(TObject *parent, TAdChrSelASlotGC_mode mode);
     virtual ~TAdChrSelASlotGC();
     virtual void render();
     virtual void run_task();
     s32 state_frames;
-    s32 mode;
-    s32 state;
-    s32 prev_state;
+    TAdChrSelASlotGC_mode mode;
+    TAdChrSelASlotGC_state state;
+    TAdChrSelASlotGC_state prev_state;
     TAdChrSelSlotGC *slot_gc; // 0x2C
     TAdPlayerLoadGC *player_load;
     static void render(void *self);
     s32 is_character_transferred(u32 i);
-    s32 get_plate_value_for_slot(s32 k);
+    s32 get_plate_value_for_slot(TAdChrSelASlotGC_mode mode);
     PlayerSlotLabel *build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos);
     TWindowBase *create_format_failed_window(s32 kind);
     TWindowBase *create_not_formatted_window(s32 kind);
@@ -48,8 +77,8 @@ struct TAdChrSelASlotGC : public TObject {
     void run_state_19();
     void update_load_state();
     void set_state();
-    s32 get_state();
-    void set_state(s32 value);
+    TAdChrSelASlotGC_state get_state();
+    void set_state(TAdChrSelASlotGC_state value);
     void check_load_state();
     void init_selection();
     void run_state_14();
@@ -67,11 +96,11 @@ struct TAdChrSelASlotGC : public TObject {
     void update_slot1();
     void show_no_card_message();
     void close_windows();
-    void create_children(s32 new_mode);
-    void init(s32 new_mode);
+    void create_children(TAdChrSelASlotGC_mode new_mode);
+    void init(TAdChrSelASlotGC_mode new_mode);
     void forward_slot_selection(void *a1, void *a2);
-    TAdPlyChrSelPlateGC *plate_a; // 0x34  slot A plate (modes 0 and 1)
-    TAdPlyChrSelPlateGC *plate_b; // 0x38  slot B plate (modes 1 and 2)
+    TAdPlyChrSelPlateGC *plate_a; // 0x34  slot A plate (modes PLATE_A and PLATES_A_AND_B)
+    TAdPlyChrSelPlateGC *plate_b; // 0x38  slot B plate (modes PLATES_A_AND_B and PLATE_B)
     TAdSubPlyItemGC *player_items;
     TAdSubPlyItemGC *player_items_b;  // 0x40
     TAdChrSelMovePlateGC *move_plate; // 0x44

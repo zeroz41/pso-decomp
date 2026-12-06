@@ -17,6 +17,67 @@ struct IllGillAttackBehavior {
     s32 thirdSpecialParameter;
 };
 
+// The mode numbers, named after their handlers in run_task (mode 9 runs nothing).
+enum TObjEneIllGill_mode {
+    ILL_GILL_MODE_IDLE = 0,
+    ILL_GILL_MODE_FORWARD_MOVEMENT = 1,
+    ILL_GILL_MODE_CHASE_TARGET = 2,
+    ILL_GILL_MODE_WEAPON_ATTACK = 3,
+    ILL_GILL_MODE_CHARGE_ATTACK = 4,
+    ILL_GILL_MODE_SHADOW_ATTACK = 5,
+    // update_state_6: waits out actionTimer and clears ACTOR_FLAG_ATTACK_MISSED (as TObjEnemyCustom's
+    // ENEMY_CUSTOM_MODE_MISS); never set
+    ILL_GILL_MODE_MISS_UNUSED = 6,
+    ILL_GILL_MODE_DAMAGE_RECOVERY = 7,
+    ILL_GILL_MODE_DEATH_FALL = 8,
+};
+
+// The special the weapon attack hits with (weaponSpecial; 0 before the first weapon attack).
+enum TObjEneIllGill_weapon_special {
+    ILL_GILL_WEAPON_SPECIAL_FREEZE = 1,
+    ILL_GILL_WEAPON_SPECIAL_THUNDER = 2,
+    ILL_GILL_WEAPON_SPECIAL_INSTANT_DEATH = 3,
+};
+
+// The phases (phase) of the handlers that run in several phases.
+enum TObjEneIllGill_idle_phase {
+    ILL_GILL_IDLE_PHASE_START = 0,
+    ILL_GILL_IDLE_PHASE_FADE_IN = 1,
+    ILL_GILL_IDLE_PHASE_WANDER = 2,
+};
+
+enum TObjEneIllGill_chase_target_phase {
+    ILL_GILL_CHASE_TARGET_PHASE_APPROACH = 0,
+    ILL_GILL_CHASE_TARGET_PHASE_PURSUE = 2,
+};
+
+enum TObjEneIllGill_weapon_attack_phase {
+    ILL_GILL_WEAPON_ATTACK_PHASE_TURN = 0,
+    ILL_GILL_WEAPON_ATTACK_PHASE_SWING = 2,
+    ILL_GILL_WEAPON_ATTACK_PHASE_REST = 3,
+};
+
+enum TObjEneIllGill_death_fall_phase {
+    ILL_GILL_DEATH_FALL_PHASE_START = 0,
+    ILL_GILL_DEATH_FALL_PHASE_SLIDE = 2,
+    ILL_GILL_DEATH_FALL_PHASE_FALL_DOWN = 3,
+    ILL_GILL_DEATH_FALL_PHASE_DELAY = 4,
+};
+
+enum TObjEneIllGill_shadow_attack_phase {
+    ILL_GILL_SHADOW_ATTACK_PHASE_TURN = 0,
+    ILL_GILL_SHADOW_ATTACK_PHASE_WIND_UP = 1,
+    ILL_GILL_SHADOW_ATTACK_PHASE_CAST = 2,
+    ILL_GILL_SHADOW_ATTACK_PHASE_REST = 4,
+};
+
+enum TObjEneIllGill_charge_attack_phase {
+    ILL_GILL_CHARGE_ATTACK_PHASE_AIM = 0,
+    ILL_GILL_CHARGE_ATTACK_PHASE_WIND_UP = 1,
+    ILL_GILL_CHARGE_ATTACK_PHASE_CHARGE = 2,
+    ILL_GILL_CHARGE_ATTACK_PHASE_RECOVER = 4,
+};
+
 struct TObjEneIllGill : public TObjEnemy {
     TObjEneIllGill(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneIllGill();
@@ -34,7 +95,7 @@ struct TObjEneIllGill : public TObjEnemy {
     TObjEnemyColorFade fade;
     s32 fadingIn;
     s32 attackType;
-    s32 weaponSpecial;
+    s32 weaponSpecial; // TObjEneIllGill_weapon_special
     s32 actionTimer;
     s32 deathTimer;
     s32 hitFrame;

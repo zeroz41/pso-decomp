@@ -2,6 +2,7 @@
 #define PSO_WEAPON_TITEMWEAPONYASMINKOV2000H_H
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
+#include "pso/weapon/WeaponOpenState.h"
 
 // The Yasminkov 2000H weapon class (old names
 // yasminkov_2000h_node_callback, yasminkov_2000h_ct): update_attack and
@@ -19,10 +20,10 @@ public:
     virtual ~TItemWeaponYasminkov2000H();
     TItemWeaponYasminkov2000H(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    s32 shown;       // 0x1F8: 1 while scale is full size (inferred name)
-    Vec scale;       // scale_current_matrix in transform_model_node
-    s32 slide_state; // 2 opening, 3 open, 1 closing, 0 closed
-    Vec slide;       // post_translate_matrix in transform_model_node
+    s32 shown; // 0x1F8: 1 while scale is full size (inferred name)
+    Vec scale; // scale_current_matrix in transform_model_node
+    weapon_open_state slide_state;
+    Vec slide; // post_translate_matrix in transform_model_node
 };
 
 #endif

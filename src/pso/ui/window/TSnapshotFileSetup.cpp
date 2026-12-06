@@ -21,9 +21,9 @@
 extern "C" {
 
 TSnapshotFileSetup::TSnapshotFileSetup(TObject *parent) : TObject(parent) {
-    this->state = 0;
+    this->state = SNAPSHOT_FILE_SETUP_STATE_START;
     this->flags = 0;
-    this->result = 0;
+    this->result = SNAPSHOT_FILE_SETUP_NONE;
     this->shown_message = 14;
     this->message_window = NULL;
 }
@@ -36,69 +36,71 @@ TSnapshotFileSetup::~TSnapshotFileSetup() {
 }
 
 void TSnapshotFileSetup::run_task() {
-    s32 state;
-    s32 current_state;
+    TSnapshotFileSetup_state state;
+    TSnapshotFileSetup_state current_state;
     if (!(this->flags & 1)) {
         switch (TObjBoss2Tunnel::save_snapshot()) {
-        case 1:
+        case SNAPSHOT_FILE_CHECK_FOUND:
             this->flags = (s32)(this->flags | 2);
-            this->result = 1;
-            this->state = 16;
+            this->result = SNAPSHOT_FILE_SETUP_FILE_READY;
+            this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
             break;
-        case -4:
+        case SNAPSHOT_FILE_CHECK_NO_CARD:
             if (this->flags & 2) {
-                this->result = 0;
-                this->state = 3;
+                this->result = SNAPSHOT_FILE_SETUP_NONE;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_BEGIN_CARD_CHECK;
             }
-            if (this->state == 4) {
-                set_option_and_confirm(1, 0);
-            }
-            break;
-        case -3:
-            if (this->state == 4) {
-                set_option_and_confirm(2, 1);
-                this->state = 11;
+            if (this->state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) {
+                set_option_and_confirm(TEXT_SNAPSHOT_INSERT_CARD, 0);
             }
             break;
-        case -2:
-            if (this->state == 4) {
-                set_option_and_confirm(3, 0);
+        case SNAPSHOT_FILE_CHECK_CORRUPT:
+            if (this->state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) {
+                set_option_and_confirm(TEXT_SNAPSHOT_FORMAT_PROMPT, 1);
+                this->state = SNAPSHOT_FILE_SETUP_STATE_OPEN_FORMAT_PROMPT;
             }
             break;
-        case -9:
+        case SNAPSHOT_FILE_CHECK_DAMAGED:
+            if (this->state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) {
+                set_option_and_confirm(TEXT_SNAPSHOT_CARD_DAMAGED, 0);
+            }
+            break;
+        case SNAPSHOT_FILE_CHECK_FILE_CORRUPT:
             state = this->state;
-            if ((state == 4) || (state == 0)) {
-                set_option_and_confirm(7, 1);
-                this->state = 9;
+            if ((state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) || (state == SNAPSHOT_FILE_SETUP_STATE_START)) {
+                set_option_and_confirm(TEXT_SNAPSHOT_SNAPSHOT_FILE_CORRUPT, 1);
+                this->state = SNAPSHOT_FILE_SETUP_STATE_OPEN_CORRUPT_FILE_PROMPT;
             }
             break;
-        case -1:
-            if (this->state == 4) {
-                set_option_and_confirm(4, 1);
-                this->state = 7;
+        case SNAPSHOT_FILE_CHECK_NO_SPACE:
+            if (this->state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) {
+                set_option_and_confirm(TEXT_SNAPSHOT_NO_SPACE, 1);
+                this->state = SNAPSHOT_FILE_SETUP_STATE_OPEN_MANAGE_PROMPT;
             }
             break;
-        case -7:
-            if (this->state == 4) {
-                set_option_and_confirm(5, 1);
-                this->state = 7;
+        case SNAPSHOT_FILE_CHECK_NO_FREE_FILE:
+            if (this->state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) {
+                set_option_and_confirm(TEXT_SNAPSHOT_NO_SPACE_2, 1);
+                this->state = SNAPSHOT_FILE_SETUP_STATE_OPEN_MANAGE_PROMPT;
             }
             break;
-        case 0:
-            if (this->state == 4) {
-                set_option_and_confirm(6, 0);
-                this->state = 5;
+        case SNAPSHOT_FILE_CHECK_NO_FILE:
+            if (this->state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) {
+                set_option_and_confirm(TEXT_SNAPSHOT_CREATING_FILE, 0);
+                this->state = SNAPSHOT_FILE_SETUP_STATE_BEGIN_CREATE_FILE;
             }
             break;
-        case -6:
-            if (this->state == 4) {
-                set_option_and_confirm(10, 0);
+        case SNAPSHOT_FILE_CHECK_UNSUPPORTED_DEVICE:
+            if (this->state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) {
+                set_option_and_confirm(TEXT_SNAPSHOT_DEVICE_NOT_SUPPORTED, 0);
             }
             break;
-        case -8:
-            if ((this->state == 4) && ((s32)this->shown_message != 15)) {
+        case SNAPSHOT_FILE_CHECK_INCOMPATIBLE:
+            if ((this->state == SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK) && ((s32)this->shown_message != 15)) {
                 this->shown_message = 15;
-                open_confirm_dialog(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 5), 0);
+                open_confirm_dialog(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS,
+                                                             TEXT_CHARACTER_CARD_ERRORS_CARD_NOT_COMPATIBLE_SLOT_B),
+                                    0);
             }
             break;
         }
@@ -106,153 +108,153 @@ void TSnapshotFileSetup::run_task() {
     current_state = this->state;
     {
         switch (current_state) {
-        case 0:
-        case 1:
-            set_option_and_confirm(0, 1);
-            this->state = 2;
-        case 2:
+        case SNAPSHOT_FILE_SETUP_STATE_START:
+        case SNAPSHOT_FILE_SETUP_STATE_OPEN_CREATE_PROMPT:
+            set_option_and_confirm(TEXT_SNAPSHOT_CREATE_FILE_PROMPT, 1);
+            this->state = SNAPSHOT_FILE_SETUP_STATE_CREATE_PROMPT;
+        case SNAPSHOT_FILE_SETUP_STATE_CREATE_PROMPT:
             if (this->message_window->is_cancelled()) {
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             if (this->message_window->is_child_visible()) {
                 if (this->message_window->get_selected_value() == 0) {
-                    this->state = 3;
+                    this->state = SNAPSHOT_FILE_SETUP_STATE_BEGIN_CARD_CHECK;
                     return;
                 }
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             break;
-        case 3:
+        case SNAPSHOT_FILE_SETUP_STATE_BEGIN_CARD_CHECK:
             this->flags = (s32)(this->flags & 0xFFFFFFFD);
-            this->state = 4;
-        case 4:
+            this->state = SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK;
+        case SNAPSHOT_FILE_SETUP_STATE_CARD_CHECK:
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
                 test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             break;
-        case 5:
+        case SNAPSHOT_FILE_SETUP_STATE_BEGIN_CREATE_FILE:
             this->flags = (s32)(this->flags | 1);
             TObjBoss2Tunnel::save_snapshot_to_card();
-            this->state = 6;
-        case 6:
+            this->state = SNAPSHOT_FILE_SETUP_STATE_CREATING_FILE;
+        case SNAPSHOT_FILE_SETUP_STATE_CREATING_FILE:
             if (TObjBoss2Tunnel::load_snapshot() != 0) {
                 this->flags = (s32)(this->flags & 0xFFFFFFFE);
-                this->state = 3;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_BEGIN_CARD_CHECK;
                 return;
             }
             break;
-        case 7:
+        case SNAPSHOT_FILE_SETUP_STATE_OPEN_MANAGE_PROMPT:
             this->flags = (s32)(this->flags | 2);
-            this->state = 8;
-        case 8:
+            this->state = SNAPSHOT_FILE_SETUP_STATE_MANAGE_PROMPT;
+        case SNAPSHOT_FILE_SETUP_STATE_MANAGE_PROMPT:
             if (this->message_window->is_cancelled()) {
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             if (this->message_window->is_child_visible()) {
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
-                    this->result = 3;
-                    this->state = 16;
+                    this->result = SNAPSHOT_FILE_SETUP_MANAGE_MEMORY_CARD;
+                    this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                     return;
                 }
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             break;
-        case 9:
+        case SNAPSHOT_FILE_SETUP_STATE_OPEN_CORRUPT_FILE_PROMPT:
             this->flags = (s32)(this->flags | 2);
-            this->state = 10;
-        case 10:
+            this->state = SNAPSHOT_FILE_SETUP_STATE_CORRUPT_FILE_PROMPT;
+        case SNAPSHOT_FILE_SETUP_STATE_CORRUPT_FILE_PROMPT:
             if (this->message_window->is_cancelled()) {
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             if (this->message_window->is_child_visible()) {
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
                     TObjBoss2Tunnel::poll_pso_screen_load();
-                    this->result = 2;
-                    this->state = 16;
+                    this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                    this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                     return;
                 }
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             break;
-        case 11:
+        case SNAPSHOT_FILE_SETUP_STATE_OPEN_FORMAT_PROMPT:
             this->flags = (s32)(this->flags | 2);
-            this->state = 12;
-        case 12:
+            this->state = SNAPSHOT_FILE_SETUP_STATE_FORMAT_PROMPT;
+        case SNAPSHOT_FILE_SETUP_STATE_FORMAT_PROMPT:
             if (this->message_window->is_cancelled()) {
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             if (this->message_window->is_child_visible()) {
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
-                    this->state = 13;
+                    this->state = SNAPSHOT_FILE_SETUP_STATE_START_FORMAT;
                     return;
                 }
-                this->result = 2;
-                this->state = 16;
+                this->result = SNAPSHOT_FILE_SETUP_CANCELLED;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_DONE;
                 return;
             }
             break;
-        case 13:
+        case SNAPSHOT_FILE_SETUP_STATE_START_FORMAT:
             if (start_memcard_format(1, 0, 0, 0, 0) == 0) {
-                set_option_and_confirm(8, 0);
+                set_option_and_confirm(TEXT_SNAPSHOT_FORMATTING, 0);
                 this->flags = (s32)(this->flags | 1);
-                this->state = 14;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_FORMATTING;
                 return;
             }
-            set_option_and_confirm(9, 0);
-            this->state = 15;
+            set_option_and_confirm(TEXT_SNAPSHOT_FORMAT_FAILED, 0);
+            this->state = SNAPSHOT_FILE_SETUP_STATE_FORMAT_FAILED;
             return;
-        case 14:
+        case SNAPSHOT_FILE_SETUP_STATE_FORMATTING:
             if (poll_memcard_result(1) == 0) {
-                if ((u32)TAdPlayerLoadGC::get_load_result(1) == 0xFFFFFF81U) {
-                    set_option_and_confirm(9, 0);
-                    this->state = 15;
+                if ((u32)TAdPlayerLoadGC::get_load_result(1) == (u32)MEMCARD_RESULT_DAMAGED) {
+                    set_option_and_confirm(TEXT_SNAPSHOT_FORMAT_FAILED, 0);
+                    this->state = SNAPSHOT_FILE_SETUP_STATE_FORMAT_FAILED;
                     return;
                 }
                 this->flags = (s32)(this->flags & 0xFFFFFFFE);
-                this->state = 0;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_START;
                 return;
             }
             break;
-        case 15:
+        case SNAPSHOT_FILE_SETUP_STATE_FORMAT_FAILED:
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
                 test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
-                this->state = 3;
+                this->state = SNAPSHOT_FILE_SETUP_STATE_BEGIN_CARD_CHECK;
             }
             break;
-        case 16:
+        case SNAPSHOT_FILE_SETUP_STATE_DONE:
             break;
         }
     }
 }
 
 void TSnapshotFileSetup::render() {
-    if (this->state == 6) {
+    if (this->state == SNAPSHOT_FILE_SETUP_STATE_CREATING_FILE) {
         update_pulse_colors(1);
         draw_loading_overlay();
     }
@@ -278,7 +280,7 @@ void TSnapshotFileSetup::open_confirm_dialog(const char *message, s32 yes_no) {
     initialize_option_dialog(this->message_window, message, TWindowOptionCtrl::get_option_entry(207), 470.0f);
 }
 
-s32 TSnapshotFileSetup::get_result() {
+TSnapshotFileSetup_result TSnapshotFileSetup::get_result() {
     return this->result;
 }
 }

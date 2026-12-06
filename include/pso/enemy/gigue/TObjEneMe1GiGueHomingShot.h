@@ -6,6 +6,11 @@
 
 class TParticleCtrl;
 
+enum TObjEneMe1GiGueHomingShot_state {
+    GIGUE_HOMING_SHOT_STATE_WAIT = 0,
+    GIGUE_HOMING_SHOT_STATE_FLY = 1,
+};
+
 // GiGue's homing shot: waits `timer` frames, then flies from *start toward target_id and hits it
 // (made by TObjEneMe1GiGue; it overrides only the dtor and run_task).
 class TObjEneMe1GiGueHomingShot : public TObjCollidable {
@@ -23,7 +28,7 @@ public:
     f32 speed;
     TParticleCtrl *ptcl0;
     TParticleCtrl *ptcl1;
-    s32 state;
+    TObjEneMe1GiGueHomingShot_state state;
     s32 double_hit; // 1: a second ATTACK_KIND_CONFUSE hit follows
     u16 target_id;
     u16 src_id;

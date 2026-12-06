@@ -24,6 +24,12 @@ struct SlicerTargetList {
     void add_target(u16 id, s8 part);
 };
 
+// Bits of TTecSlicer::flags.
+enum TTecSlicer_flag {
+    TEC_SLICER_FLAG_NO_TARGET_LEFT = 0x1, // the captured list is used up: it only flies on
+    TEC_SLICER_FLAG_DONE = 0x2,           // run_task destroys it; no setter found
+};
+
 // The blade a slicer-type weapon throws: it flies from target to target of
 // the owner's captured list, hitting each, and leaves a TSlicerHistory
 // afterimage every frame.
@@ -42,7 +48,7 @@ public:
     Vec origin;      // where it was thrown; hits land within range of it
     Vec destination; // the target it flies at
     f32 speed, range, radius;
-    FlagWord flags; // 1 no target left, 2 done
+    FlagWord flags; // TTecSlicer_flag
     u16 targetId;
     s8 targetPart;
     u8 paddingC7;

@@ -16,7 +16,7 @@ struct TWindowShortCut : public TWindowBase {
     virtual ~TWindowShortCut();
     static const char *class_name;
     virtual void render();
-    WindowHeading *heading;              // type-1 status heading titled with message 0x35
+    WindowHeading *heading;              // type-1 status heading titled TEXT_MENU_CONTENTS_TITLE
     TWindowMessageQuest *preview_window; // text preview of a text or word-select shortcut
     TWindowChatSymbol *symbol_preview;   // preview of a symbol-chat shortcut
     s32 shortcut_index;

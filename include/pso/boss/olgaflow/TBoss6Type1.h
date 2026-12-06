@@ -54,8 +54,8 @@ struct Boss6BodySpawnParams;
 
 // A row of TBoss6Type1__motion_set_table: how the main part motion ends and the two motions.
 struct Boss6Type1MotionSet {
-    s32 mode;     // TBoss6Type1::motion_mode
-    s32 next_set; // the set mode 2 goes on to
+    s32 mode;     // TBoss6Type1::motion_mode, a boss6_motion_mode
+    s32 next_set; // the set a BOSS6_MOTION_MODE_CHAIN row goes on to
     s32 ids[2];   // BML motion indices of the two part motions
 };
 
@@ -65,9 +65,15 @@ struct Boss6EffectSlotDesc {
     s32 node;
 };
 
-// A row of TBoss6Type1__part_position_sources: kind 1 reads node_points, 0 arm_node_positions, at idx.
+// Boss6PartPositionSource::kind: the position array a collision body follows.
+enum Boss6PartPositionSource_kind {
+    BOSS6_PART_SOURCE_ARM_NODE_POSITIONS = 0, // TBoss6Type1::arm_node_positions
+    BOSS6_PART_SOURCE_NODE_POINTS = 1,        // TBoss6Type1::node_points
+};
+
+// A row of TBoss6Type1__part_position_sources: the array (kind) and the index in it (idx) of the body's position.
 struct Boss6PartPositionSource {
-    s32 kind;
+    Boss6PartPositionSource_kind kind;
     s32 idx;
 };
 
@@ -117,6 +123,23 @@ enum TBoss6Type1_action {
     BOSS6_TYPE1_ACTION_COUNT = 41,
 };
 
+// TBoss6Type1::active_parts bits (the param column of boss6_type1_action_table): the collision bodies
+// update_parts_flags enables during the action.
+enum TBoss6Type1_active_parts {
+    BOSS6_TYPE1_ACTIVE_PARTS_NODE_POINT_BODIES = 0x1, // bodies 0 and 1, which follow node_points (set_child_flags)
+    BOSS6_TYPE1_ACTIVE_PARTS_ARM_NODE_BODIES = 0x2,   // bodies 2 to 6, which follow arm_node_positions (enable_parts)
+};
+
+// TBoss6Type1::target_mode: which of the two damage thresholds the first form is working towards.
+enum TBoss6Type1_target_mode {
+    // From the start and after RET_RND_UD / RET_RND_DU: RND_FLOAT lasts 90 frames and picks SWORD, SWORD2, KAKUSAN
+    // or RND_MOVE; scream_threshold sends SCREAM.
+    BOSS6_TYPE1_TARGET_MODE_BEFORE_SCREAM = 0,
+    // After SCREAM: RND_FLOAT lasts float_time (low_hp_float_time once low_hp_flag is set) and picks TAILATK_MV or
+    // one of the random actions; chal_ud_threshold sends CHAL_UD.
+    BOSS6_TYPE1_TARGET_MODE_AFTER_SCREAM = 1,
+};
+
 struct TBoss6Type1 : public TObjEnemy {
     TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params);
     virtual ~TBoss6Type1();
@@ -146,9 +169,9 @@ struct TBoss6Type1 : public TObjEnemy {
     u32 frame_counter;   // run_task adds one every update
     s32 action_duration; // what action_timer runs to (interpolate_pos_to_target's total)
     s32 action_timer;
-    s32 target_mode;  // OlgaFlowActionMsg::target_mode
-    s32 active_parts; // the action row's param: 1 turns the first two bodies on, 2 the other five
-    s8 random_factor; // OlgaFlowActionMsg::random_factor
+    TBoss6Type1_target_mode target_mode; // OlgaFlowActionMsg::target_mode
+    s32 active_parts;                    // the action row's param: TBoss6Type1_active_parts bits
+    s8 random_factor;                    // OlgaFlowActionMsg::random_factor
     u8 pad_41D[0x3];
     Boss6Point target_position; // OlgaFlowActionMsg's decoded target
     Boss6Point pad_42C;         // set to boss6_type1_origin by the constructor
@@ -158,7 +181,7 @@ struct TBoss6Type1 : public TObjEnemy {
     s32 sweep_damage;      // base damage of the swept-arm hit test
     s32 laser_damage;      // base damage of check_laser_hits (FLLSR_MV)
     s32 center_damage;     // base damage of damage_players_in_range
-    s32 scream_threshold;  // is_scream_threshold_reached: damage since the latch that sends SCREAM (target_mode 0)
+    s32 scream_threshold;  // is_scream_threshold_reached: damage since the latch that sends SCREAM (BEFORE_SCREAM)
     s32 chal_ud_threshold; // is_chal_ud_threshold_reached: damage since the latch that sends CHAL_UD (send_chal_ud)
     s32 damage_step;       // check_damage_step_threshold's step (times damage_step_scale)
     s32 delta_threshold;   // is_delta_threshold_reached compares get_hp_drop_since_latch() with it
@@ -318,7 +341,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void randomize_attack(Boss6Type1AttackTarget *atk);
     // Sends RET_RND_UD, or RET_RND_DU below y -20.
     void send_ret_rnd();
-    // RND_FLOAT's next attack: SWORD/SWORD2/KAKUSAN (target_mode 0) or TAILATK_MV and the random actions.
+    // RND_FLOAT's next attack: SWORD/SWORD2/KAKUSAN (BEFORE_SCREAM) or TAILATK_MV and the random actions.
     void choose_attack();
     // Sends CHAL_UD, height weighted by the GOTO_CENTOP/GOTO_CENBTM counts.
     void send_chal_ud();
@@ -378,7 +401,7 @@ struct TBoss6Type1 : public TObjEnemy {
 struct TBoss6Type1Action {
     const char *name;
     s32 anim;  // the motion set (set_motion_set)
-    s32 param; // TBoss6Type1::active_parts
+    s32 param; // TBoss6Type1::active_parts: TBoss6Type1_active_parts bits
     void (TBoss6Type1::*act)();
     void (TBoss6Type1::*idle)();
     void (TBoss6Type1::*update)();

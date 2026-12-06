@@ -162,41 +162,41 @@ f32 TBoss6Tube::scale_by_const(f32 value) {
 void TBoss6Tube::render() {
     f32 lo = -1600.0f;
     f32 hi = 2400.0f;
-    s32 mode;
+    TBoss6Tube_render_mode mode;
     f32 start;
     f32 y;
     s32 i;
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
-    mode = 0;
+    mode = BOSS6_TUBE_RENDER_MODE_DEFAULT;
     switch (plot_falz->get_scene_state()) {
     case BOSS6_PLOT_STATE_VS_TYPE1: {
         f32 v = TBoss6PlotFalz::get_value();
         if (v < (-10.0f)) {
-            mode = 1;
+            mode = BOSS6_TUBE_RENDER_MODE_LOWER;
         } else if (v > 100.0f) {
-            mode = 2;
+            mode = BOSS6_TUBE_RENDER_MODE_UPPER;
         }
         break;
     }
     case BOSS6_PLOT_STATE_DEMO_START:
     case BOSS6_PLOT_STATE_DEMO_DED_T1:
-        mode = 3;
+        mode = BOSS6_TUBE_RENDER_MODE_FULL;
         break;
     }
     switch (mode) {
-    case 0:
+    case BOSS6_TUBE_RENDER_MODE_DEFAULT:
         break;
-    case 1:
+    case BOSS6_TUBE_RENDER_MODE_LOWER:
         lo = -4800.0f;
         hi = 1600.0f;
         break;
-    case 2:
+    case BOSS6_TUBE_RENDER_MODE_UPPER:
         lo = -800.0f;
         hi = 5600.0f;
         break;
-    case 3:
+    case BOSS6_TUBE_RENDER_MODE_FULL:
         lo = -4800.0f;
         hi = 5600.0f;
         break;

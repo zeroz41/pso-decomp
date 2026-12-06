@@ -59,7 +59,7 @@ TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, 
     if (xz_distance_squared(target, start) < 22500.0f) {
         speed *= 2.0f;
     }
-    state = 0;
+    state = GIGUE_HOMING_SHOT_STATE_WAIT;
 }
 
 TObjEneMe1GiGueHomingShot::~TObjEneMe1GiGueHomingShot() {
@@ -84,12 +84,12 @@ void TObjEneMe1GiGueHomingShot::run_task() {
     }
     tgt = (TObjChara *)find_active_entity_by_id(target_id);
     switch (state) {
-    case 0:
+    case GIGUE_HOMING_SHOT_STATE_WAIT:
         timer--;
         if (timer <= 0) {
             timer = 0;
             VecCopy(&pos, start);
-            state = 1;
+            state = GIGUE_HOMING_SHOT_STATE_FLY;
             if (get_current_floor_area() == AREA_TOWER) {
                 play_sound_effect(0x4003A313, &pos, 0, 0);
                 return;
@@ -104,7 +104,7 @@ void TObjEneMe1GiGueHomingShot::run_task() {
             ptcl1->enable();
         }
         return;
-    case 1:
+    case GIGUE_HOMING_SHOT_STATE_FLY:
         timer++;
         if (timer >= 90) {
             queue_destruction();
@@ -130,7 +130,7 @@ void TObjEneMe1GiGueHomingShot::run_task() {
             queue_destruction();
             return;
         }
-        if (tgt != NULL && !(tgt->actorFlags & 0x04000A00) &&
+        if (tgt != NULL && !(tgt->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) &&
             xyz_distance_squared(&pos, &tgt->body_center) <= gigue_shot_speed * gigue_shot_speed) {
             DirectAttackPayload hit = { ATTACK_KIND_FIRE, (f32)gigue_shot_power };
             tgt->receive_direct_attack(src, hit, 0, -1, -1);

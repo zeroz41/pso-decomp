@@ -58,14 +58,14 @@ void TObjVoloptShutter::render() {
 
 void TObjVoloptShutter::update_shutter_state() {
     switch (substate) {
-    case 0:
+    case VOLOPT_SHUTTER_OPENING_DROP:
         offset_y += -0.3f;
         if (offset_y <= -3.0f) {
             offset_y = -3.0f;
-            substate = 1;
+            substate = VOLOPT_SHUTTER_OPENING_SLIDE;
         }
         break;
-    case 1:
+    case VOLOPT_SHUTTER_OPENING_SLIDE:
         offset_z += -1.8f;
         if (offset_z <= -18.0f) {
             offset_z = -18.0f;
@@ -77,14 +77,14 @@ void TObjVoloptShutter::update_shutter_state() {
 
 void TObjVoloptShutter::update_shutter_slide() {
     switch (substate) {
-    case 0:
+    case VOLOPT_SHUTTER_CLOSING_SLIDE:
         offset_z -= -1.8f;
         if (offset_z >= 0.0f) {
             offset_z = 0.0f;
-            substate = 1;
+            substate = VOLOPT_SHUTTER_CLOSING_RISE;
         }
         break;
-    case 1:
+    case VOLOPT_SHUTTER_CLOSING_RISE:
         offset_y -= -0.3f;
         if (offset_y >= 0.0f) {
             offset_y = 0.0f;

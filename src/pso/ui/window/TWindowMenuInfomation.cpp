@@ -32,7 +32,7 @@ static const NJS_POINT2 choice_setting_popup_extent = { 425.0f, 188.0f };
 #pragma auto_inline off
 #pragma dont_inline off
 
-ChoiceSettingPopupLayout choice_setting_popup_layout_entries = { 1, 0, { 9 } };
+ChoiceSettingPopupLayout choice_setting_popup_layout_entries = { 1, 0, { LAYOUT_RECORD_LABEL_VALUE_ROW } };
 WindowDescriptor choice_setting_popup_window_descriptor = {
     { 0.0f, 0.0f },
     50050.0f,
@@ -271,7 +271,7 @@ void TWindowMenuInfomation::draw() {
         play_sound_effect(0x52D01, 0, 0, 0);
         this->state_flags = (u16)(this->state_flags | 2);
         if (this->heading != 0) {
-            this->heading->set_state(2);
+            this->heading->set_state(HEADING_STATE_DECIDED);
         }
     }
 }

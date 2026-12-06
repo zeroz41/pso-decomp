@@ -27,37 +27,42 @@
 #include "pso/object/base/AttackKind.h"
 
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
-    { 400, 2, 1.0f },
+    { 400, TECHNIQUE_EMITTER_FORWARD, 1.0f },
     { 401, 0, 1.0f },
     { 402, 0, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band1_emitters[3] = {
-    { 400, 2, 1.2f },
-    { 401, 2, 1.2f },
+    { 400, TECHNIQUE_EMITTER_FORWARD, 1.2f },
+    { 401, TECHNIQUE_EMITTER_FORWARD, 1.2f },
     { 402, 0, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band2_emitters[3] = {
-    { 400, 2, 1.4f },
-    { 401, 2, 1.4f },
+    { 400, TECHNIQUE_EMITTER_FORWARD, 1.4f },
+    { 401, TECHNIQUE_EMITTER_FORWARD, 1.4f },
     { 402, 0, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band3_emitters[4] = {
-    { 400, 2, 1.0f },
-    { 401, 2, 1.0f },
+    { 400, TECHNIQUE_EMITTER_FORWARD, 1.0f },
+    { 401, TECHNIQUE_EMITTER_FORWARD, 1.0f },
     { 402, 0, 1.0f },
-    { 408, 1, 1.0f },
+    { 408, TECHNIQUE_EMITTER_BACKWARD, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band4_emitters[4] = {
-    { 400, 2, 1.2f },
-    { 401, 2, 1.2f },
+    { 400, TECHNIQUE_EMITTER_FORWARD, 1.2f },
+    { 401, TECHNIQUE_EMITTER_FORWARD, 1.2f },
     { 402, 0, 1.0f },
-    { 408, 1, 1.0f },
+    { 408, TECHNIQUE_EMITTER_BACKWARD, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band5_emitters[7] = {
-    { 400, 2, 1.6f },    { 401, 2, 1.6f },    { 402, 0, 1.0f },    { 408, 1, 1.0f },
-    { 403, 0x20, 1.0f }, { 472, 0x20, 1.0f }, { 471, 0x20, 1.0f },
+    { 400, TECHNIQUE_EMITTER_FORWARD, 1.6f },
+    { 401, TECHNIQUE_EMITTER_FORWARD, 1.6f },
+    { 402, 0, 1.0f },
+    { 408, TECHNIQUE_EMITTER_BACKWARD, 1.0f },
+    { 403, TECHNIQUE_EMITTER_MODEL, 1.0f },
+    { 472, TECHNIQUE_EMITTER_MODEL, 1.0f },
+    { 471, TECHNIQUE_EMITTER_MODEL, 1.0f },
 };
-static const TechniqueEmitterSourceTable barta_emitter_bands[6] = {
+static const TechniqueEmitterSourceTable barta_emitter_bands[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { barta_band0_emitters, 3 }, { barta_band1_emitters, 3 }, { barta_band2_emitters, 3 },
     { barta_band3_emitters, 4 }, { barta_band4_emitters, 4 }, { barta_band5_emitters, 7 },
 };
@@ -101,7 +106,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
         hitIds[i] = NO_ENTITY_ID;
     }
     hitCursor = 0;
-    collisionBody.flags = 0x40003;
+    collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ATTACK;
     position.y += 5.0f;
     create_particle_emitters();
     update_technique_by_state();
@@ -114,7 +119,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecS
     s32 i;
     m_name = TTecBarta::class_name;
     init_parameters();
-    collisionBody.flags = 0x40003;
+    collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ATTACK;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         hitIds[i] = NO_ENTITY_ID;
     }
@@ -137,7 +142,7 @@ void TTecBarta::run_task() {
     }
     for (i = 0; i < barta_emitter_bands[this->band].count; i++) {
         Vec pos = this->position;
-        if (barta_emitter_bands[this->band].rows[i].flags & 0x20) {
+        if (barta_emitter_bands[this->band].rows[i].flags & TECHNIQUE_EMITTER_MODEL) {
             pos.y -= 10.0f;
         }
         if (this->emitters[i] != NULL) {
@@ -228,10 +233,10 @@ void TTecBarta::create_particle_emitters() {
     for (i = 0; i < barta_emitter_bands[this->band].count; i++) {
         row = &barta_emitter_bands[this->band].rows[i];
         flags = row->flags;
-        if (flags & 2) {
+        if (flags & TECHNIQUE_EMITTER_FORWARD) {
             this->emitters[i] =
                 (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &angles, row->entry);
-        } else if (flags & 1) {
+        } else if (flags & TECHNIQUE_EMITTER_BACKWARD) {
             reverse.x = this->angles[0] + ANGLE_DEGREES(180);
             reverse.y = 0;
             reverse.z = this->angles[2];
@@ -242,7 +247,7 @@ void TTecBarta::create_particle_emitters() {
         }
         if (this->emitters[i] != NULL) {
             row = &barta_emitter_bands[this->band].rows[i];
-            if (row->flags & 0x20) {
+            if (row->flags & TECHNIQUE_EMITTER_MODEL) {
                 attach_particle_model(reinterpret_cast<TParticleCtrl *>(this->emitters[i]),
                                       get_bml_model(technique_effect_bml, 0), technique_texture_list,
                                       get_bml_motion(technique_effect_bml, 0), 0, 1.0f);

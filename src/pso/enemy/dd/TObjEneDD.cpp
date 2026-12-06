@@ -277,7 +277,7 @@ void TObjEneDD::clear_attack_receipts() {
     actorFlags &= ~ACTOR_FLAG_HIT;
     hit_flags = 0;
     for (i = 0; i < body_count; i++) {
-        bodies[i].flags &= ~0x04000000;
+        bodies[i].flags &= ~COLLISION_BODY_HIT;
     }
 }
 
@@ -685,7 +685,8 @@ void TObjEneDD::check_collisions() {
 s32 TObjEneDD::vfunc_90() {
     s32 i;
     for (i = 0; i < this->body_count; i++) {
-        if (bodies[i].flags & 0x380000) {
+        if (bodies[i].flags &
+            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
             return 1;
         }
     }
@@ -693,13 +694,13 @@ s32 TObjEneDD::vfunc_90() {
 }
 
 void set_collider_contact_high(CollisionBody *body) {
-    body->flags |= 4;
-    body->flags &= ~2U;
+    body->flags |= COLLISION_BODY_HIGH;
+    body->flags &= ~(u32)COLLISION_BODY_LOW;
 }
 
 void set_collider_contact_low(CollisionBody *body) {
-    body->flags &= ~4U;
-    body->flags |= 2;
+    body->flags &= ~(u32)COLLISION_BODY_HIGH;
+    body->flags |= COLLISION_BODY_LOW;
 }
 
 void update_collider_contact_by_height(CollisionBody *body, f32 height) {
@@ -727,7 +728,9 @@ s32 TObjBase::is_valid_target() {
     int valid;
 
     valid = 0;
-    if ((this != NULL) && all_parents_unqueued_for_destruction() && !(this->actorFlags & 0x06040800)) {
+    if ((this != NULL) && all_parents_unqueued_for_destruction() &&
+        !(this->actorFlags &
+          (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE))) {
         valid = 1;
     }
     return (u8)valid;
@@ -748,7 +751,8 @@ s32 TObjBase::is_alive() {
     int alive;
 
     alive = 0;
-    if ((this != NULL) && all_parents_unqueued_for_destruction() && !(this->actorFlags & 0x02040800)) {
+    if ((this != NULL) && all_parents_unqueued_for_destruction() &&
+        !(this->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN))) {
         alive = 1;
     }
     return (u8)alive;
@@ -767,7 +771,10 @@ void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *pa
     obj_ene_dd_instance->set_owner(owner);
     obj_ene_dd_instance->set_position_from(pos);
     obj_ene_dd_instance->bodies->radius = params->radius;
-    obj_ene_dd_instance->bodies->flags = 0x9D03;
+    obj_ene_dd_instance->bodies->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                         COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                         COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+                                         COLLISION_BODY_ENEMY;
     if (params->radius > 100.0f) {
         obj_ene_dd_instance->area_attack_deliver_direct(&params->contact, &params->attack, attack_history,
                                                         params->radius);
@@ -829,61 +836,61 @@ void TObjEneDD::inflict_slow(TObjChara *attacker, TObjChara *target) {
 }
 
 void TObjEneDD::add_native_attribute() {
-    add_target_attributes(1);
+    add_target_attributes(TARGET_ATTRIBUTE_NATIVE);
 }
 
 void TObjEneDD::add_altered_beast_attribute() {
-    add_target_attributes(2);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
 }
 
 void TObjEneDD::add_machine_attribute() {
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
 }
 
 void TObjEneDD::add_dark_attribute() {
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
 }
 
 void TObjEneDD::set_invulnerable() {
     s32 i;
-    this->actorFlags |= 0x04000000;
+    this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
     for (i = 0; i < this->body_count; i++) {
-        bodies[i].flags |= 0x02000000;
+        bodies[i].flags |= COLLISION_BODY_INVULNERABLE;
     }
 }
 
 void TObjEneDD::clear_invulnerable() {
     s32 i;
-    this->actorFlags &= ~0x04000000;
+    this->actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
     for (i = 0; i < this->body_count; i++) {
-        bodies[i].flags &= ~0x02000000;
+        bodies[i].flags &= ~COLLISION_BODY_INVULNERABLE;
     }
 }
 
 void TObjEneDD::enable_body_collision() {
     s32 i;
     for (i = 0; i < this->body_count; i++) {
-        bodies[i].flags |= 1;
+        bodies[i].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
 void TObjEneDD::disable_body_collision() {
     s32 i;
     for (i = 0; i < this->body_count; i++) {
-        bodies[i].flags &= ~1;
+        bodies[i].flags &= ~COLLISION_BODY_ENABLED;
     }
 }
 
 void TObjEneDD::set_intangible() {
     this->set_invulnerable();
     this->disable_body_collision();
-    this->actorFlags = (s32)(this->actorFlags | 0x04040000);
+    this->actorFlags = (s32)(this->actorFlags | (ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
 }
 
 void TObjEneDD::clear_intangible() {
     this->clear_invulnerable();
     this->enable_body_collision();
-    this->actorFlags = (s32)(this->actorFlags & 0xFBFBFFFF);
+    this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
 }
 
 void TObjEneDD::set_colliders_contact_high() {
@@ -980,7 +987,7 @@ void TObjEneDD::enable_model_depth_write() {
 }
 
 void TObjEneDD::render_minimap_dot() {
-    if (!(this->actorFlags & 0x40800)) {
+    if (!(this->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE))) {
         minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
     }
 }

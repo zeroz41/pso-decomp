@@ -9,6 +9,7 @@
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/boss/darkfalz/TObjDFYutai.h"
 #include "pso/system/PadRumble.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjChara.h"
@@ -119,14 +120,19 @@ TBoss4Type3State boss4_type3_states[17] = {
     { boss4_type3_state_name_libera, 0x0, &TBoss4Type3::enter_libera, &TBoss4Type3::advance_libera, &TBoss4Type3::update_libera },
 };
 // clang-format on
+// clang-format off
 CollisionBody boss4_type3_collision_body_desc[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 45.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 45.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 s32 boss4_type3_model_ids[3] = { 0xc, 0xd, 0xd };
 s32 boss4_type3_index_table[3] = { 0xe, 0xf, 0xf };
 Type3MotionView TBoss4Type3::anim_state_table[10] = {
-    { 0, 0, 83, 84, 85 }, { 0, 0, 52, 53, 54 }, { 0, 0, 55, 56, 57 }, { 2, 0, 64, 65, 66 }, { 2, 0, 72, 73, 74 },
-    { 2, 0, 89, 84, 85 }, { 2, 0, 58, 59, 60 }, { 2, 0, 37, 84, 85 }, { 2, 0, 14, 15, 16 }, { 1, 0, 19, 84, 85 },
+    { DARK_FALZ_MOTION_LOOP, 0, 83, 84, 85 },  { DARK_FALZ_MOTION_LOOP, 0, 52, 53, 54 },
+    { DARK_FALZ_MOTION_LOOP, 0, 55, 56, 57 },  { DARK_FALZ_MOTION_CHAIN, 0, 64, 65, 66 },
+    { DARK_FALZ_MOTION_CHAIN, 0, 72, 73, 74 }, { DARK_FALZ_MOTION_CHAIN, 0, 89, 84, 85 },
+    { DARK_FALZ_MOTION_CHAIN, 0, 58, 59, 60 }, { DARK_FALZ_MOTION_CHAIN, 0, 37, 84, 85 },
+    { DARK_FALZ_MOTION_CHAIN, 0, 14, 15, 16 }, { DARK_FALZ_MOTION_HOLD, 0, 19, 84, 85 },
 };
 ModelNodePositionEntry boss4_type3_body_node_captures[7] = {
     { 56, { 0.0f, 0.0f, 0.0f } }, { 52, { 0.0f, 0.0f, 0.0f } }, { 53, { 0.0f, 0.0f, 0.0f } },
@@ -215,7 +221,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     NJS_OBJECT *body;
 
     m_name = TBoss4Type3_name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     archive = TBoss4DarkFalz::get_dat_resource();
@@ -251,14 +257,14 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     trails[1] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
     clear_motion_packed_rotation();
     create_particle_emitters();
-    node_tables.init(boss4_type3_model_node_specs, 2);
+    node_tables.init(boss4_type3_model_node_specs, ARRAY_COUNT(boss4_type3_model_node_specs));
     prev_hp = hp;
     radius_shown = 0;
     radius_hidden = dispatch_shared_handler_a(56)->values.integers[3];
     fade = 1.0f;
     fade_timer = 0;
-    prev_node = 16;
-    node = 16;
+    prev_node = BOSS4_TYPE3_NODE_CENTER;
+    node = BOSS4_TYPE3_NODE_CENTER;
     prev_heading = 0;
     heading = 0;
     capture_target = NO_ENTITY_ID;
@@ -271,7 +277,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     capture_hp = hp / 2;
     hit_flash = 0.0f;
     hp_ratio = 1.0f;
-    camera_mode = 0;
+    camera_mode = BOSS4_TYPE3_CAMERA_DEFAULT;
     set_action_from_table(BOSS4_TYPE3_STATE_APPEAR);
 }
 
@@ -342,12 +348,12 @@ void TBoss4Type3::run_task() {
     }
     update_phase_timer();
     advance_afterimage();
-    if (node != 17) {
-        collision->flags |= 1;
+    if (node != BOSS4_TYPE3_NODE_ABOVE) {
+        collision->flags |= COLLISION_BODY_ENABLED;
         update_collisions();
         submit_cursor_candidate(this, -1);
     } else {
-        collision->flags &= ~1;
+        collision->flags &= ~COLLISION_BODY_ENABLED;
     }
     update_radar_markers();
     update_scale_sound();
@@ -441,20 +447,20 @@ void TBoss4Type3::update_phase_timer() {
     anim_looped = 0;
     anim_frame = anim_frame + anim_speed;
     switch (anim_mode) {
-    case 0:
+    case DARK_FALZ_MOTION_LOOP:
         frame = anim_frame;
         if (frame >= 30.0f) {
             anim_frame = frame - 30.0f;
             anim_looped = 1;
         }
         break;
-    case 1:
+    case DARK_FALZ_MOTION_HOLD:
         if (anim_frame >= 29.0f) {
             anim_frame = 29.0f;
             anim_looped = 1;
         }
         break;
-    case 2:
+    case DARK_FALZ_MOTION_CHAIN:
         if (anim_frame >= 29.0f) {
             anim = TBoss4Type3::anim_state_table[anim].next;
             anim_mode = TBoss4Type3::anim_state_table[anim].kind;
@@ -564,7 +570,7 @@ void TBoss4Type3::create_particle_emitters() {
     for (i = 0; i < ARRAY_COUNT(boss4_type3_effect_ids); i++) {
         effect_parts[i] = create_particle_emitter(&position, boss4_type3_effect_ids[i]);
         if (effect_parts[i] != 0) {
-            effect_parts[i]->set_flags(0x40);
+            effect_parts[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     for (; i < ARRAY_COUNT(effect_parts); i++) {
@@ -587,7 +593,7 @@ void TBoss4Type3::copy_positions_to_parts() {
                     &node_positions[0][0], &node_positions[0][1], &node_positions[0][2], 0 };
     Vec **p = pos;
     s32 i;
-    for (i = 0; i < 8; i++, p++) {
+    for (i = 0; i < ARRAY_COUNT(pos); i++, p++) {
         if (effect_parts[i] != 0 && *p != 0) {
             effect_parts[i]->set_position(*p);
         }
@@ -702,7 +708,7 @@ void TBoss4Type3::apply_packed_state(u32 packed) {
         captured_player = NO_ENTITY_ID;
     }
     action = packed & 0x1F;
-    if (action < 0 || action >= 17) {
+    if (action < 0 || action >= ARRAY_COUNT(boss4_type3_states)) {
         return;
     }
     set_action_from_table(action);
@@ -721,13 +727,13 @@ void TBoss4Type3::interp_position_between_nodes() {
                                         ANGLE_DEGREES(12));
     ids[0] = prev_node;
     ids[1] = node;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(ids); i++) {
         id = ids[i];
         switch (id) {
-        case 16:
+        case BOSS4_TYPE3_NODE_CENTER:
             VecCopy(&pts[i], &boss4_type3_default_position);
             break;
-        case 17:
+        case BOSS4_TYPE3_NODE_ABOVE:
             VecCopy(&pts[i], &boss4_type3_interp_origin_vec);
             break;
         default:
@@ -867,7 +873,7 @@ void TBoss4Type3::handle_damage_taken() {
     }
     drain_player_hp(captured_player, drained_hp - hp);
     drained_hp = hp;
-    create_yutai(this, 2, captured_player);
+    create_yutai(this, DF_YUTAI_FADE_OUT_FAST, captured_player);
     Vec pos = p->body_center;
     Vec tgt = node_positions[0][5];
     Vec dir;
@@ -883,7 +889,7 @@ void TBoss4Type3::handle_damage_taken() {
     for (i = 0; i < 8; i++) {
         e = spawn_particle_effect(&pos, 56);
         if (e != 0) {
-            e->set_flags(0x40);
+            e->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         vec3_add_to(&pos, &dir);
         if (xyz_distance(&pos, &tgt) <= 12.75f) {
@@ -926,7 +932,7 @@ void TBoss4Type3::update_target_effect_timer() {
 #pragma pool_data off
 
 void TBoss4Type3::request_follow_camera_default_offsets() {
-    if (camera_mode == 1) {
+    if (camera_mode == BOSS4_TYPE3_CAMERA_CLOSE) {
         Vec target = { 0.0f, 3.0f, 32.0f };
         Vec position = { 0.0f, 28.8f, -5.0f };
         request_follow_camera_offsets(&position, &target, CAMERA_ALL_VIEWS);
@@ -982,7 +988,7 @@ void TBoss4Type3::enter_cut() {
     trails[0]->clear_segments();
     trails[1]->clear_segments();
     set_anim_state(((state - BOSS4_TYPE3_STATE_CUT) & 1) + 3);
-    camera_mode = 0;
+    camera_mode = BOSS4_TYPE3_CAMERA_DEFAULT;
     state_timer = 49;
 }
 
@@ -1034,10 +1040,10 @@ void TBoss4Type3::update_cut() {
 
 void TBoss4Type3::enter_go_up() {
     prev_node = node;
-    node = 17;
+    node = BOSS4_TYPE3_NODE_ABOVE;
     prev_heading = heading;
     play_sound_effect(0x4003B031, &position, 0, 1);
-    camera_mode = 1;
+    camera_mode = BOSS4_TYPE3_CAMERA_CLOSE;
     state_timer = 49;
 }
 
@@ -1067,14 +1073,14 @@ void TBoss4Type3::update_go_up() {
 }
 
 void TBoss4Type3::enter_go_down() {
-    prev_node = 17;
-    node = 16;
+    prev_node = BOSS4_TYPE3_NODE_ABOVE;
+    node = BOSS4_TYPE3_NODE_CENTER;
     prev_heading = heading;
     play_sound_effect(0x4003B032, &position, 0, 1);
     if (captured_player == NO_ENTITY_ID) {
         play_sound_effect(0x4003C62D, 0, 0, 0);
     }
-    camera_mode = 0;
+    camera_mode = BOSS4_TYPE3_CAMERA_DEFAULT;
     state_timer = 49;
 }
 
@@ -1104,10 +1110,10 @@ void TBoss4Type3::update_go_down() {
 }
 
 void TBoss4Type3::enter_homing() {
-    node = 17;
-    prev_node = 17;
+    node = BOSS4_TYPE3_NODE_ABOVE;
+    prev_node = BOSS4_TYPE3_NODE_ABOVE;
     prev_heading = heading;
-    camera_mode = 1;
+    camera_mode = BOSS4_TYPE3_CAMERA_CLOSE;
     state_timer = 196;
 }
 
@@ -1137,10 +1143,10 @@ void TBoss4Type3::update_homing() {
         turn_toward_player(id);
     } else if (state_timer == 147) {
         if ((effect_parts[8] = create_particle_emitter(a, 247)) != 0) {
-            effect_parts[8]->set_flags(0x40);
+            effect_parts[8]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         if ((effect_parts[9] = create_particle_emitter(b, 247)) != 0) {
-            effect_parts[9]->set_flags(0x40);
+            effect_parts[9]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         set_anim_state(6);
     } else if (state_timer == 117) {
@@ -1152,7 +1158,7 @@ void TBoss4Type3::update_homing() {
             TParticleCtrl::release(effect_parts[9]);
             effect_parts[9] = 0;
         }
-        camera_mode = 0;
+        camera_mode = BOSS4_TYPE3_CAMERA_DEFAULT;
     }
     n = dispatch_shared_handler_a(56)->values.integers[2];
     if (n < 1 || n > 8) {
@@ -1184,10 +1190,10 @@ void TBoss4Type3::update_homing() {
 }
 
 void TBoss4Type3::enter_light_magic() {
-    node = 17;
-    prev_node = 17;
+    node = BOSS4_TYPE3_NODE_ABOVE;
+    prev_node = BOSS4_TYPE3_NODE_ABOVE;
     prev_heading = heading;
-    camera_mode = 1;
+    camera_mode = BOSS4_TYPE3_CAMERA_CLOSE;
     state_timer = 147;
 }
 
@@ -1209,7 +1215,7 @@ void TBoss4Type3::update_light_magic() {
     if (state_timer == 73) {
         p = spawn_particle_effect(origin, 307);
         if (p != 0) {
-            p->set_flags(0x40);
+            p->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (state_timer == 69) {
@@ -1232,11 +1238,11 @@ void TBoss4Type3::update_light_magic() {
 }
 
 void TBoss4Type3::enter_dark_magic() {
-    node = 17;
-    prev_node = 17;
+    node = BOSS4_TYPE3_NODE_ABOVE;
+    prev_node = BOSS4_TYPE3_NODE_ABOVE;
     prev_heading = heading;
     play_sound_effect(0x4003B238, 0, 0, 0);
-    camera_mode = 1;
+    camera_mode = BOSS4_TYPE3_CAMERA_CLOSE;
     state_timer = 98;
 }
 
@@ -1289,7 +1295,7 @@ void TBoss4Type3::update_dark_magic() {
 
 void TBoss4Type3::enter_capture() {
     play_sound_effect(0x4003C12B, 0, 0, 0);
-    camera_mode = 0;
+    camera_mode = BOSS4_TYPE3_CAMERA_DEFAULT;
     state_timer = 98;
 }
 
@@ -1341,19 +1347,19 @@ void TBoss4Type3::update_capture() {
         h = create_particle_emitter(pos, 322);
         effect_parts[10] = h;
         if (h != 0) {
-            effect_parts[10]->set_flags(0x40);
+            effect_parts[10]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (effect_parts[10] != NULL) {
         effect_parts[10]->set_position(pos);
     }
     if (state_timer == 33) {
-        create_yutai(this, 0, capture_target);
+        create_yutai(this, DF_YUTAI_FADE_OUT_SLOW, capture_target);
     }
     if (state_timer == 28) {
         h = spawn_particle_effect(&v, 56);
         if (h != 0) {
-            h->set_flags(0x40);
+            h->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     pos = &v;
@@ -1371,14 +1377,14 @@ void TBoss4Type3::update_capture() {
             h = create_particle_emitter(pos, 234);
             effect_parts[11] = h;
             if (h != 0) {
-                effect_parts[11]->set_flags(0x40);
+                effect_parts[11]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
         if (effect_parts[12] == 0) {
             h = create_particle_emitter(pos, 313);
             effect_parts[12] = h;
             if (h != 0) {
-                effect_parts[12]->set_flags(0x40);
+                effect_parts[12]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
     }
@@ -1394,7 +1400,7 @@ void TBoss4Type3::update_capture() {
 }
 
 void TBoss4Type3::enter_bura() {
-    camera_mode = 0;
+    camera_mode = BOSS4_TYPE3_CAMERA_DEFAULT;
     state_timer = 147;
 }
 
@@ -1430,8 +1436,8 @@ void TBoss4Type3::update_bura() {
 }
 
 void TBoss4Type3::enter_libera() {
-    create_yutai(this, 1, captured_player);
-    camera_mode = 0;
+    create_yutai(this, DF_YUTAI_FADE_IN, captured_player);
+    camera_mode = BOSS4_TYPE3_CAMERA_DEFAULT;
     state_timer = 98;
 }
 

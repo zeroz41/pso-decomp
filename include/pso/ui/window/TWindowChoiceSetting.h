@@ -28,7 +28,7 @@ void set_choice_setting_popup_size(const NJS_POINT2 *extent, s32 rows);
 TWindowMenuInfomation *create_information_counter_window(s32 rows);
 
 // choice_setting_popup_layout_entries, the layout table choice_setting_popup_window_descriptor
-// points at (one type-9 record; set_choice_setting_popup_size fills in the row count).
+// points at (one LAYOUT_RECORD_LABEL_VALUE_ROW record; set_choice_setting_popup_size fills in the row count).
 struct ChoiceSettingPopupLayout {
     u32 cols;
     u32 rows;

@@ -7,6 +7,22 @@
 // Base of the TOHangceilingCave01 hanging-ceiling objects.
 class TObjPlayer;
 
+// set_params[2]: which TOHangceilingCave01 subclass create builds.
+enum TOHangceilingCave_kind {
+    HANGCEILING_KIND_NORMAL = 0,    // TOHangceilingCave01Normal: drops when its wait timer runs out
+    HANGCEILING_KIND_KEY = 1,       // TOHangceilingCave01Key: rises when its floor switch is set, then drops again
+    HANGCEILING_KIND_KEY_QUICK = 2, // TOHangceilingCave01KeyQuick: stays up only while its floor switch is set
+    HANGCEILING_KIND_COUNT = 3,
+};
+
+// The modes (set_mode) the subclasses' update_state step through.
+enum TOHangceilingCave_mode {
+    HANGCEILING_MODE_WAIT = 0,            // counting wait_timer down
+    HANGCEILING_MODE_DROP = 1,            // falling, hitting the players under it
+    HANGCEILING_MODE_RISE = 2,            // going back up
+    HANGCEILING_MODE_WAIT_FOR_SWITCH = 3, // the key kinds' wait for their floor switch
+};
+
 class TOHangceilingCaveBase : public TObjChara {
 public:
     TOHangceilingCaveBase(TObject *parent, ObjectSetData *set_data);
@@ -38,8 +54,8 @@ public:
     s32 hit_player_count;       // 0x34C: entries used in hit_players (inferred name)
     f32 wait_interval;          // frames of one wait step (the lights show one step each)
     f32 wait_timer;             // frames left before it drops; the indicator lights follow it
-    u32 display_mode;           // set_params[2]: 0 lights follow the timer, else the switch colours the model
-    s32 switch_id;              // 0x35C: set_params[0], the floor switch it waits on (inferred name)
+    u32 display_mode; // the HANGCEILING_KIND_*: NORMAL lights follow the timer, else the switch colours the model
+    s32 switch_id;    // 0x35C: set_params[0], the floor switch it waits on (inferred name)
 };
 
 LAYOUT_ASSERT(TOHangceilingCaveBase_size, sizeof(TOHangceilingCaveBase) == 0x360);

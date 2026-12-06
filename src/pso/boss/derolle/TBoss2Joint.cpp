@@ -18,8 +18,8 @@
 
 // The colour a flash fades back to (update_flash_color reads r, g and b).
 static const NJS_ARGB joint_base_color = { 1.0f, 1.0f, 1.0f, 1.0f };
-// The colours start_flash fades from: [0] a hit on the shell, [1] a photon pad spawning at the joint.
-static const NJS_ARGB joint_flash_colors[2] = {
+// The colours start_flash fades from, by TBoss2Joint_flash.
+static const NJS_ARGB joint_flash_colors[DE_ROL_LE_JOINT_FLASH_COUNT] = {
     { 1.0f, 0.0f, 1.0f, 1.0f },
     { 1.0f, 0.0f, 1.0f, 0.0f },
 };
@@ -34,30 +34,30 @@ CollisionBody TBoss2Joint::body = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003
 
 void TBoss2DeRolLeLaserTrail::run_task() {
     if (m_particle == NULL) {
-        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, 0x40);
+        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
         if (m_particle != NULL) {
             m_particle->enable();
         }
     } else {
         switch (m_state) {
-        case 0:
+        case DE_ROL_LE_LASER_TRAIL_STATE_FILLING:
             if (m_head >= m_limit) {
-                m_state = 1;
+                m_state = DE_ROL_LE_LASER_TRAIL_STATE_REPLAYING;
                 m_cur = 0;
             }
             m_particle->enable();
             break;
-        case 1:
+        case DE_ROL_LE_LASER_TRAIL_STATE_REPLAYING:
             m_particle->set_position(&m_points[m_cur]);
             m_cur++;
             if (m_cur >= NUM_POINTS) {
                 m_cur = 0;
             }
             if (m_cur == m_head) {
-                m_state = 2;
+                m_state = DE_ROL_LE_LASER_TRAIL_STATE_DONE;
             }
             break;
-        case 2:
+        case DE_ROL_LE_LASER_TRAIL_STATE_DONE:
             m_particle->enable();
             break;
         }
@@ -151,7 +151,7 @@ void TBoss2Joint::run_death_reaction() {
 void TBoss2Joint::run_hit_reaction() {
     s32 damage = hpmax - hp;
     if (!(joint_flags & SHELL_BROKEN)) {
-        start_flash(0);
+        start_flash(DE_ROL_LE_JOINT_FLASH_HIT);
         shell_hp -= damage;
         if (shell_hp <= 0) {
             shell_hp = 0;
@@ -175,7 +175,7 @@ void TBoss2Joint::update_position_history() {
 void TBoss2Joint::update_body_colliders() {
     if (position.y < boss2_water_level - 50.0f) {
         TObjEneDD::disable_body_collision();
-        bodies->flags &= ~6;
+        bodies->flags &= ~(COLLISION_BODY_LOW | COLLISION_BODY_HIGH);
     } else {
         TObjEneDD::enable_body_collision();
         if (position.y >= 30.0f) {
@@ -188,7 +188,7 @@ void TBoss2Joint::update_body_colliders() {
 }
 
 void TBoss2Joint::enable_body_collision() {
-    if (bodies->flags & 6) {
+    if (bodies->flags & (COLLISION_BODY_LOW | COLLISION_BODY_HIGH)) {
         TObjEneDD::enable_body_collision();
         return;
     }
@@ -240,7 +240,7 @@ void TBoss2Joint::update_flash_color() {
 #pragma pop
 
 void TBoss2Joint::start_pad_flash() {
-    start_flash(1);
+    start_flash(DE_ROL_LE_JOINT_FLASH_PAD);
 }
 
 // Writes color into the segment's materials; a broken shell draws with its alpha.

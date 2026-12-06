@@ -33,8 +33,16 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-CollisionBody gyaranzo_missile_collision_body = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x10D03,
-                                                  { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody gyaranzo_missile_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                                  0.0f,
+                                                  0.0f,
+                                                  COLLISION_SHAPE_SPHERE,
+                                                  COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                      COLLISION_BODY_NO_RESPONSE_PLAYER |
+                                                      COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                                      COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_OBJECT,
+                                                  { 0.0f, 0.0f, 0.0f },
+                                                  0.0f };
 
 TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin) : TObjCollidable(tl_04) {
     VecCopy(&position, pos);
@@ -48,7 +56,7 @@ TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s
     pad_B8 = 0;
     yaw = angle + ANGLE_DEGREES(180);
     pitch = -ANGLE_DEGREES(90);
-    state = 0;
+    state = GYARANZO_MINE_STATE_FALLING;
     timer = 0;
     push_matrix_from(identity_matrix);
     velocity.x = 0.0f;
@@ -72,7 +80,7 @@ TObjEneGyaranzoMine::~TObjEneGyaranzoMine() {
 void TObjEneGyaranzoMine::run_task() {
     timer++;
     switch (state) {
-    case 0:
+    case GYARANZO_MINE_STATE_FALLING:
         pitch += 0x200;
         if (pitch >= 0) {
             pitch = 0;
@@ -80,7 +88,7 @@ void TObjEneGyaranzoMine::run_task() {
         position.x += velocity.x;
         position.z += velocity.z;
         update_ground_fall(NULL, 0.0f);
-        if (actorFlags & 0x800000) {
+        if (actorFlags & ACTOR_FLAG_ON_GROUND) {
             push_matrix_from(identity_matrix);
             velocity.x = 0.0f;
             velocity.y = 0.0f;
@@ -91,10 +99,10 @@ void TObjEneGyaranzoMine::run_task() {
             pop_matrix();
             pitch = 0;
             spawn_particle_effect(&position, 243);
-            state = 1;
+            state = GYARANZO_MINE_STATE_ROLLING;
         }
         break;
-    case 1: {
+    case GYARANZO_MINE_STATE_ROLLING: {
         Vec next = probe_position;
         next.x += velocity.x;
         next.z += velocity.z;
@@ -102,25 +110,26 @@ void TObjEneGyaranzoMine::run_task() {
             position.x = next.x;
             position.z = next.z;
         } else {
-            state = 2;
+            state = GYARANZO_MINE_STATE_STOPPED;
         }
         update_ground_fall(NULL, 0.0f);
         if (arm_delay > 0) {
             arm_delay--;
         } else {
             update_collisions();
-            if (bodies->flags & 0x380000) {
+            if (bodies->flags &
+                (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 explode();
                 break;
             }
         }
         roll_distance += 0.8f;
         if (roll_distance >= 50.0f) {
-            state = 2;
+            state = GYARANZO_MINE_STATE_STOPPED;
         }
         break;
     }
-    case 2:
+    case GYARANZO_MINE_STATE_STOPPED:
         update_ground_fall(NULL, 0.0f);
         break;
     }
@@ -151,7 +160,7 @@ void TObjEneGyaranzoMine::explode() {
     clear_battle_param_slots();
     check_object_collisions();
     check_enemy_body_collisions(this);
-    if (bodies->flags & 0x180000) {
+    if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {
@@ -184,13 +193,13 @@ void TObjEneGyaranzoMine::update_ground_fall(Vec *ground, f32 height) {
         if (position.y <= ground_pos.y) {
             position.y = ground_pos.y;
             velocity.y = 0.0f;
-            actorFlags |= 0x800000;
+            actorFlags |= ACTOR_FLAG_ON_GROUND;
             return;
         }
-        actorFlags &= ~0x800000;
+        actorFlags &= ~ACTOR_FLAG_ON_GROUND;
         return;
     }
-    actorFlags &= ~0x800000;
+    actorFlags &= ~ACTOR_FLAG_ON_GROUND;
 }
 
 s32 get_gyaranzo_missile_int_parameter(s32 i) {

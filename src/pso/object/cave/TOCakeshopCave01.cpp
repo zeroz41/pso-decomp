@@ -19,9 +19,11 @@ const char *bm_fs_obj_cakeya_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_cakeya_resource_descriptor = {
     "bm_fs_obj_cakeya.bml", bm_fs_obj_cakeya_model_names, bm_fs_obj_cakeya_motion_names, 1, 0,
 };
+// clang-format off
 CollisionBody cakeshop_cave01_collision_body_part[] = {
-    { { 0.0f, 22.5f, 0.0f }, 15.0f, 35.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 22.5f, 0.0f }, 15.0f, 35.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *TOCakeshopCave01_class_name = "TOCakeshopCave01";
 BmlResource *cakeshop_cave01_model_resource;
 
@@ -39,7 +41,7 @@ TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TObjMapObject(tl_0
     register_object_by_id();
     for (i = 0; i < ARRAY_COUNT(blink_fade); i++) {
         blink_fade[i] = 0.0f;
-        blink_state[i] = 0;
+        blink_state[i] = CAKESHOP_BLINK_LIT;
     }
 }
 
@@ -94,7 +96,7 @@ void TOCakeshopCave01::render() {
 
 void TOCakeshopCave01::run_task() {
     int i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < ARRAY_COUNT(blink_state); i++) {
         update_blink_state(i);
     }
 }
@@ -106,21 +108,21 @@ void TOCakeshopCave01::update_blink_state(s32 index) {
     default:
         blink_fade[index] += 0.05f;
         if ((1.0f / 32768.0f) * (f32)rand() < blink_fade[index]) {
-            blink_state[index] = 1;
+            blink_state[index] = CAKESHOP_BLINK_FADE_OUT;
             blink_fade[index] = 0.0f;
         }
         break;
-    case 1:
+    case CAKESHOP_BLINK_FADE_OUT:
         blink_fade[index] -= 0.05f;
         if (blink_fade[index] <= -1.0f) {
-            blink_state[index] = 2;
+            blink_state[index] = CAKESHOP_BLINK_FADE_IN;
             blink_fade[index] = -1.0f;
         }
         break;
-    case 2:
+    case CAKESHOP_BLINK_FADE_IN:
         blink_fade[index] += 0.05f;
         if (0.0f < blink_fade[index]) {
-            blink_state[index] = 0;
+            blink_state[index] = CAKESHOP_BLINK_LIT;
         }
         break;
     }

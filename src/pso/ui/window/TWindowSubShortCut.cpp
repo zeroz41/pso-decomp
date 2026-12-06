@@ -42,7 +42,7 @@ TWindowSubShortCut::TWindowSubShortCut(TObject *parent, s32 client) : TObject(pa
     this->chat_window = 0;
     this->shortcut_window = 0;
     this->shortcut_slot = 0;
-    this->state = 0;
+    this->state = SUB_SHORTCUT_STATE_INIT;
 }
 
 TWindowSubShortCut::~TWindowSubShortCut() {
@@ -70,8 +70,8 @@ TWindowSubShortCut::~TWindowSubShortCut() {
 
 void TWindowSubShortCut::run_task() {
     switch (this->state) {
-    case 0:
-    case 1:
+    case SUB_SHORTCUT_STATE_INIT:
+    case SUB_SHORTCUT_STATE_OPEN_SHORTCUT_LIST:
         if (this->chat_window != NULL) {
             this->chat_window->queue_destruction();
             this->chat_window = 0U;
@@ -93,18 +93,18 @@ void TWindowSubShortCut::run_task() {
         }
         com_card_list->refresh_entries();
         com_card_list->clear_decided();
-        this->state = 2U;
-    case 2:
+        this->state = SUB_SHORTCUT_STATE_SHORTCUT_LIST;
+    case SUB_SHORTCUT_STATE_SHORTCUT_LIST:
         if (com_card_list->is_cancelled()) {
             parent_menu->on_submenu_closed();
-            this->state = 11U;
+            this->state = SUB_SHORTCUT_STATE_CLOSED;
             return;
         }
         if (com_card_list->is_decided()) {
-            this->state = 3U;
+            this->state = SUB_SHORTCUT_STATE_OPEN_MENU;
         }
         break;
-    case 3:
+    case SUB_SHORTCUT_STATE_OPEN_MENU:
         if (this->confirm_window != NULL) {
             this->confirm_window->close();
             this->confirm_window = 0U;
@@ -114,10 +114,10 @@ void TWindowSubShortCut::run_task() {
         }
         this->menu->clear_flag_and_release();
         this->menu->clear_transition_flag();
-        this->state = 4U;
-    case 4:
+        this->state = SUB_SHORTCUT_STATE_MENU;
+    case SUB_SHORTCUT_STATE_MENU:
         if (this->menu->is_cancelled()) {
-            this->state = 1U;
+            this->state = SUB_SHORTCUT_STATE_OPEN_SHORTCUT_LIST;
             return;
         }
         if (this->menu->is_decided()) {
@@ -125,7 +125,7 @@ void TWindowSubShortCut::run_task() {
             return;
         }
         break;
-    case 5:
+    case SUB_SHORTCUT_STATE_REGISTER:
         if (this->menu != NULL) {
             this->menu->close();
             this->menu = 0U;
@@ -141,18 +141,18 @@ void TWindowSubShortCut::run_task() {
             this->chat_window->close_and_clear_flag();
             this->chat_window->set_flag1e_bit80();
         }
-        this->state = 6U;
-    case 6:
+        this->state = SUB_SHORTCUT_STATE_CHAT_INPUT;
+    case SUB_SHORTCUT_STATE_CHAT_INPUT:
         if (this->chat_window->is_visible()) {
-            this->state = 1U;
+            this->state = SUB_SHORTCUT_STATE_OPEN_SHORTCUT_LIST;
             return;
         }
         if (this->chat_window->is_mode_bit4()) {
-            this->state = 7U;
+            this->state = SUB_SHORTCUT_STATE_OPEN_REGISTER_CONFIRM;
             return;
         }
         break;
-    case 7:
+    case SUB_SHORTCUT_STATE_OPEN_REGISTER_CONFIRM:
         if (this->chat_window != NULL) {
             this->chat_window->queue_destruction();
             this->chat_window = 0U;
@@ -164,43 +164,43 @@ void TWindowSubShortCut::run_task() {
         if (this->confirm_window == NULL) {
             this->confirm_window = open_confirm_prompt();
         }
-        this->state = 8U;
-    case 8:
+        this->state = SUB_SHORTCUT_STATE_REGISTER_CONFIRM;
+    case SUB_SHORTCUT_STATE_REGISTER_CONFIRM:
         if (this->confirm_window->is_cancelled()) {
-            this->state = 1U;
+            this->state = SUB_SHORTCUT_STATE_OPEN_SHORTCUT_LIST;
             return;
         }
         if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 store_chat_shortcut(this->shortcut_slot, &this->chat_submission);
-                this->state = 1U;
+                this->state = SUB_SHORTCUT_STATE_OPEN_SHORTCUT_LIST;
                 return;
             }
-            this->state = 1U;
+            this->state = SUB_SHORTCUT_STATE_OPEN_SHORTCUT_LIST;
             return;
         }
         break;
-    case 9:
+    case SUB_SHORTCUT_STATE_DELETE:
         this->menu->open();
         if (this->confirm_window == NULL) {
             this->confirm_window = open_confirm_message();
         }
-        this->state = 10U;
-    case 10:
+        this->state = SUB_SHORTCUT_STATE_DELETE_CONFIRM;
+    case SUB_SHORTCUT_STATE_DELETE_CONFIRM:
         if (this->confirm_window->is_cancelled()) {
-            this->state = 3U;
+            this->state = SUB_SHORTCUT_STATE_OPEN_MENU;
             return;
         }
         if (this->confirm_window->is_child_visible()) {
             if (this->confirm_window->get_selected_value() == 0) {
                 clear_chat_shortcut(com_card_list->get_cursor_value());
-                this->state = 1U;
+                this->state = SUB_SHORTCUT_STATE_OPEN_SHORTCUT_LIST;
                 return;
             }
-            this->state = 3U;
+            this->state = SUB_SHORTCUT_STATE_OPEN_MENU;
         }
         break;
-    case 11:
+    case SUB_SHORTCUT_STATE_CLOSED:
         break;
     }
 }
@@ -216,13 +216,14 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
     ChatShortcut *chat_shortcut;
 
     chat_shortcut = get_chat_shortcut(com_card_list->get_cursor_value());
-    list =
-        create_titled_window_menu_default(get_window_layout_position(116), 2, TWindowSubStatusDisp::get_message_10(44));
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(126)), 6, 5);
-    if (chat_shortcut->kind.value != 0) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(90)), 6, 9);
+    list = create_titled_window_menu_default(get_window_layout_position(116), 2,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTER_TITLE));
+    list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTER)), 6, SUB_SHORTCUT_STATE_REGISTER);
+    if (chat_shortcut->kind.value != CHAT_SHORTCUT_KIND_NONE) {
+        list->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE)), 6, SUB_SHORTCUT_STATE_DELETE);
     } else {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(90)), 6, 9);
+        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE)), 6,
+                            SUB_SHORTCUT_STATE_DELETE);
     }
     list->set_flag70_bit10();
     list->update_layout_height(205.0f);
@@ -233,7 +234,8 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
 TWindowMessageYesNo *TWindowSubShortCut::open_confirm_prompt() {
     TWindowMessageYesNo *dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
-                       (TWindowSubStatusDisp::get_message_10(61)), get_window_layout_position(117), 205.0f);
+                       (TWindowSubStatusDisp::get_message_10(TEXT_MENU_SHORTCUT_REGISTER_PROMPT)),
+                       get_window_layout_position(117), 205.0f);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
 }
@@ -243,7 +245,8 @@ TWindowMessageYesNo *TWindowSubShortCut::open_confirm_message() {
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
-                       (TWindowSubStatusDisp::get_message_10(62)), get_window_layout_position(118), 205.0f);
+                       (TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_PROMPT)), get_window_layout_position(118),
+                       205.0f);
     dialog->set_menu_selected_index(1);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;

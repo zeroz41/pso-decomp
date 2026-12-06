@@ -8,6 +8,20 @@
 class TObject;
 class TAttackTraceStrip;
 
+// The phases (phase) of beast_update_appear.
+enum TObjEneBeast_appear_phase {
+    BOOMA_APPEAR_PHASE_START = 0,  // plays the appear motion only when appearing is set
+    BOOMA_APPEAR_PHASE_MOTION = 1, // invulnerable until the appear motion ends
+    BOOMA_APPEAR_PHASE_DONE = 2,   // on to the idle mode
+};
+
+// The subtypes (subtype, from the set data), named after the rt index each one registers.
+enum TObjEneBeast_subtype {
+    BOOMA_SUBTYPE_BOOMA = 0,
+    BOOMA_SUBTYPE_GOBOOMA = 1,
+    BOOMA_SUBTYPE_GIGOBOOMA = 2,
+};
+
 struct TObjEneBeast : public TObjEneBeastBase {
     TObjEneBeast(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBeast();

@@ -8,6 +8,13 @@
 class TParticleCtrl;
 class AreaAttackHistory;
 
+// TObjEneRe7BeruraPunch::state.
+enum TObjEneRe7BeruraPunch_state {
+    BERURA_PUNCH_STATE_IDLE = 0,
+    BERURA_PUNCH_STATE_FLYING = 1,   // update_flight
+    BERURA_PUNCH_STATE_FADE_OUT = 2, // update_velocity_and_snap
+};
+
 struct TObjEneRe7BeruraPunch : public TAttackCollider {
     TObjEneRe7BeruraPunch(TObject *parent, TObjBase *owner);
     virtual ~TObjEneRe7BeruraPunch();
@@ -25,7 +32,7 @@ struct TObjEneRe7BeruraPunch : public TAttackCollider {
 
     u16 owner_id; // get_entity_id(owner) in the ctor; find_entity_by_id gives the Berura back
     u8 pad_b2[0x2];
-    s32 state;                    // 0 idle, 1 flying (update_flight), 2 fading out (update_velocity_and_snap)
+    TObjEneRe7BeruraPunch_state state;
     s32 arm;                      // the Berura arm drawn as the fist (TObjEneRe7Berura::draw_arm)
     Vec direction;                // sin/cos of rotation_y at launch
     f32 range;                    // distance at which the flight ends (300)

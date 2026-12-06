@@ -38,9 +38,11 @@ static NJS_OBJECT *volopt_pillar_base_model;
 static NJS_TEXLIST *volopt_pillar_textures;
 static NJS_TEXLIST *volopt_pillar_base_textures;
 
+// clang-format off
 static CollisionBody volopt_pillar_collision_body[1] = {
-    { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8005 },
+    { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY },
 };
+// clang-format on
 
 TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl_04) {
     f32 dist;
@@ -54,7 +56,7 @@ TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl
         position.y = __fnmsubs(0.33333334f, dist - 60.0f, 90.0f);
     }
     start_y = position.y;
-    state = 0;
+    state = VOLOPT_PILLAR_STATE_START;
 
     this->owner = owner;
 }
@@ -75,24 +77,24 @@ void TObjVoloptPillar::run_task() {
     TObjChara *target;
     s32 angle;
     switch (state) {
-    case 0:
+    case VOLOPT_PILLAR_STATE_START:
         timer = TBoss3VoloptP02::get_int_param(5);
-        state = 1;
-    case 1:
+        state = VOLOPT_PILLAR_STATE_WAIT;
+    case VOLOPT_PILLAR_STATE_WAIT:
         if (--timer <= 0) {
             spawn_debris_chips();
-            state = 2;
+            state = VOLOPT_PILLAR_STATE_FALL;
         }
         break;
-    case 2:
+    case VOLOPT_PILLAR_STATE_FALL:
         position.y += -16.0f;
         if (position.y <= 0.0f) {
             timer = 15;
-            state = 3;
-            bodies->flags |= 2;
+            state = VOLOPT_PILLAR_STATE_LANDED;
+            bodies->flags |= COLLISION_BODY_LOW;
             clear_battle_param_slots();
             this->check_object_collisions();
-            if (bodies->flags & 0x80000) {
+            if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                 for (i = 0; i < 16; i++) {
                     target = TObjPlayer::get_battle_param(i);
                     if (target == NULL) {
@@ -102,7 +104,7 @@ void TObjVoloptPillar::run_task() {
                         DirectAttackPayload attack = volopt_pillar_attack;
                         attack.power = TBoss3VoloptP02::get_int_param(1);
                         target->receive_direct_attack((TObjBase *)owner, attack, NULL, -1, -1);
-                        if (!(target->actorFlags & 0x04000000)) {
+                        if (!(target->actorFlags & ACTOR_FLAG_INVULNERABLE)) {
                             push_matrix_from(identity_matrix);
                             {
                                 Vec away = *&target->position;
@@ -120,7 +122,7 @@ void TObjVoloptPillar::run_task() {
                     }
                 }
             }
-            bodies->flags &= ~1;
+            bodies->flags &= ~COLLISION_BODY_ENABLED;
             {
                 Vec pos = *&position;
                 pos.y = 5.0f;
@@ -130,12 +132,12 @@ void TObjVoloptPillar::run_task() {
             play_sound_effect(0x4003AD09, &position, 0, 0);
         }
         break;
-    case 3:
+    case VOLOPT_PILLAR_STATE_LANDED:
         if (--timer <= 0) {
-            state = 4;
+            state = VOLOPT_PILLAR_STATE_RISE;
         }
         break;
-    case 4:
+    case VOLOPT_PILLAR_STATE_RISE:
         position.y += 16.0f;
         if (position.y >= 90.0f) {
             queue_destruction();

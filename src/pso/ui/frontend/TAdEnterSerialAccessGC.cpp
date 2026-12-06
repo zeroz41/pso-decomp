@@ -38,7 +38,7 @@ char access_key_dashed_buffer[24];
 char stored_serial_dashed_buffer[20];
 char enter_serial_formatted_buffer[24];
 TKeyBoardControl *TAdEnterSerialAccessGC::keyboard_control;
-s32 TAdEnterSerialAccessGC::input_state;
+TAdEnterSerialAccessGC_input_state TAdEnterSerialAccessGC::input_state;
 
 const NJS_POINT2 serial_message_window_position = { 46.0f, 110.0f };
 const NJS_POINT2 serial_message_window_size = { 548.0f, 120.0f };
@@ -53,10 +53,10 @@ __declspec(section ".data") char TAdEnterSerialAccessGC::raw_serial_buffer[12] =
 __declspec(section ".data") char TAdEnterSerialAccessGC::access_key_input_buffer[16] = { 0 };
 
 void TAdSelectCurGC::request_navigation_unlock() {
-    pending_command = 3;
+    pending_command = SELECT_CUR_COMMAND_UNLOCK_NAVIGATION;
 }
 
-void TAdEnterSerialAccessGC::set_entered_value(u32 value, s32 field) {
+void TAdEnterSerialAccessGC::set_entered_value(u32 value, serial_entry_field field) {
     serial_access_entered_value_table[field] = value;
 }
 
@@ -72,8 +72,8 @@ TAdEnterSerialAccessGC::TAdEnterSerialAccessGC(TObject *parent) : TAdEnterBaseGC
     char access_key[16];
     m_name = TAdEnterSerialAccessGC::name;
     state_timer = 0;
-    input_state = 0;
-    next_state = 0;
+    input_state = SERIAL_ACCESS_INPUT_STATE_INIT;
+    next_state = SERIAL_ACCESS_INPUT_STATE_INIT;
     serial_length = 0;
     serial_valid = 0;
     prev_serial_valid = 0;
@@ -93,8 +93,8 @@ TAdEnterSerialAccessGC::TAdEnterSerialAccessGC(TObject *parent) : TAdEnterBaseGC
     if (load_and_verify_character_save(serial, access_key) != 0 && serial[0] != 0) {
         initialize_serial_input(serial);
         set_access_key(access_key);
-        set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 1);
-        set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 0);
+        set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), SERIAL_ENTRY_FIELD_ACCESS_KEY);
+        set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
     }
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
@@ -117,31 +117,32 @@ TAdEnterSerialAccessGC::~TAdEnterSerialAccessGC() {
 }
 
 void TAdEnterSerialAccessGC::run_task() {
-    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4)) >> 1);
+    f32 x = 320.0f -
+            (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER)) >> 1);
     serial_entry_status_line_position.y = 250.0f;
     serial_entry_status_line_position.x = x;
     prev_state = input_state;
     switch (input_state) {
-    case 0:
-        input_state = 1;
+    case SERIAL_ACCESS_INPUT_STATE_INIT:
+        input_state = SERIAL_ACCESS_INPUT_STATE_OPEN_SERIAL_NUMBER;
         break;
-    case 1:
+    case SERIAL_ACCESS_INPUT_STATE_OPEN_SERIAL_NUMBER:
         serial_valid = 0;
         title = new TAdTitleGC(this, 10);
-        message_window = open_message_window(0);
+        message_window = open_message_window(TEXT_SERIAL_ENTRY_ENTER_SERIAL_NUMBER);
         draw_window = create_draw_callback();
         if (cursor != NULL) {
             cursor->reset_entries();
             cursor->append_entry(&selection_positions[0]);
             cursor->lock_navigation();
         }
-        keyboard_control = create_keyboard_control(this, 0);
-        input_state = 2;
+        keyboard_control = create_keyboard_control(this, SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
+        input_state = SERIAL_ACCESS_INPUT_STATE_ENTER_SERIAL_NUMBER;
         break;
-    case 2:
+    case SERIAL_ACCESS_INPUT_STATE_ENTER_SERIAL_NUMBER:
         update_serial_input();
         break;
-    case 3:
+    case SERIAL_ACCESS_INPUT_STATE_OPEN_ACCESS_KEY:
         serial_valid = 0;
         if (cursor != NULL) {
             cursor->reset_entries();
@@ -149,27 +150,27 @@ void TAdEnterSerialAccessGC::run_task() {
             cursor->lock_navigation();
         }
         title = new TAdTitleGC(this, 11);
-        message_window = open_message_window(1);
+        message_window = open_message_window(TEXT_SERIAL_ENTRY_ENTER_ACCESS_KEY);
         draw_window = create_draw_callback();
-        keyboard_control = create_keyboard_control(this, 1);
-        input_state = 4;
+        keyboard_control = create_keyboard_control(this, SERIAL_ENTRY_FIELD_ACCESS_KEY);
+        input_state = SERIAL_ACCESS_INPUT_STATE_ENTER_ACCESS_KEY;
         break;
-    case 4:
+    case SERIAL_ACCESS_INPUT_STATE_ENTER_ACCESS_KEY:
         update_access_key_input();
         break;
-    case 5:
+    case SERIAL_ACCESS_INPUT_STATE_CLOSE_DELAY:
         if ((f32)++state_timer > 4.5f) {
             input_state = next_state;
         }
         break;
-    case 6:
+    case SERIAL_ACCESS_INPUT_STATE_TO_LIC_AGREEMENT:
         if (cursor != NULL) {
             cursor->queue_destruction();
             cursor = NULL;
         }
         TAdMultiChgGameModeGC::open_lic_agreement_scene();
         break;
-    case 7:
+    case SERIAL_ACCESS_INPUT_STATE_TO_ENTER_PASSWORD:
         if (cursor != NULL) {
             cursor->queue_destruction();
             cursor = NULL;
@@ -183,21 +184,21 @@ void TAdEnterSerialAccessGC::run_task() {
 }
 
 void TAdEnterSerialAccessGC::update_serial_input() {
-    update_text_input(0);
+    update_text_input(SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
 }
 
 void TAdEnterSerialAccessGC::update_access_key_input() {
-    update_text_input(1);
+    update_text_input(SERIAL_ENTRY_FIELD_ACCESS_KEY);
 }
 
-void TAdEnterSerialAccessGC::update_text_input(s32 field) {
+void TAdEnterSerialAccessGC::update_text_input(serial_entry_field field) {
     char *text = keyboard_control->realloc_buffer();
     if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
         (serial_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         switch (input_state) {
-        case 3:
+        case SERIAL_ACCESS_INPUT_STATE_OPEN_ACCESS_KEY:
             break;
-        case 2:
+        case SERIAL_ACCESS_INPUT_STATE_ENTER_SERIAL_NUMBER:
             if (message_window != NULL) {
                 message_window->close();
                 message_window = NULL;
@@ -211,10 +212,10 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control = NULL;
             }
             memset(raw_serial_buffer, 0, sizeof(raw_serial_buffer) - 1);
-            next_state = 6;
-            input_state = 5;
+            next_state = SERIAL_ACCESS_INPUT_STATE_TO_LIC_AGREEMENT;
+            input_state = SERIAL_ACCESS_INPUT_STATE_CLOSE_DELAY;
             break;
-        case 4:
+        case SERIAL_ACCESS_INPUT_STATE_ENTER_ACCESS_KEY:
             if (title != NULL) {
                 title->queue_destruction();
                 title = NULL;
@@ -233,8 +234,8 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
             }
             cursor->reset_entries();
             memset(access_key_input_buffer, 0, 13);
-            next_state = 1;
-            input_state = 5;
+            next_state = SERIAL_ACCESS_INPUT_STATE_OPEN_SERIAL_NUMBER;
+            input_state = SERIAL_ACCESS_INPUT_STATE_CLOSE_DELAY;
             break;
         }
         delete[] text;
@@ -281,7 +282,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
             draw_window = NULL;
         }
         switch (field) {
-        case 0:
+        case SERIAL_ENTRY_FIELD_SERIAL_NUMBER:
             if (title != NULL) {
                 title->queue_destruction();
                 title = NULL;
@@ -291,19 +292,19 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control = NULL;
             }
             strncpy(raw_serial_buffer, text, sizeof(raw_serial_buffer) - 1);
-            set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 0);
-            next_state = 3;
-            input_state = 5;
+            set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
+            next_state = SERIAL_ACCESS_INPUT_STATE_OPEN_ACCESS_KEY;
+            input_state = SERIAL_ACCESS_INPUT_STATE_CLOSE_DELAY;
             break;
-        case 1:
+        case SERIAL_ENTRY_FIELD_ACCESS_KEY:
             if (keyboard_control != NULL) {
                 keyboard_control->queue_destruction();
                 keyboard_control = NULL;
             }
             strncpy(access_key_input_buffer, text, 13);
-            set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 1);
-            next_state = 7;
-            input_state = 5;
+            set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), SERIAL_ENTRY_FIELD_ACCESS_KEY);
+            next_state = SERIAL_ACCESS_INPUT_STATE_TO_ENTER_PASSWORD;
+            input_state = SERIAL_ACCESS_INPUT_STATE_CLOSE_DELAY;
             break;
         }
     }
@@ -431,9 +432,9 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
         NJS_POINT2 pos = serial_narrow_plate_position;
         NJS_COLOR color = serial_plate_color;
         switch (input_state) {
-        case 3:
+        case SERIAL_ACCESS_INPUT_STATE_OPEN_ACCESS_KEY:
             break;
-        case 2:
+        case SERIAL_ACCESS_INPUT_STATE_ENTER_SERIAL_NUMBER:
             draw_selection_plate(&narrow_plate, const_cast<NJS_POINT2 *>(&serial_plate_position_table[0]), color, 0);
             for (i = 0; i < 2; i++) {
                 draw_selection_plate(&wide_plate, const_cast<NJS_POINT2 *>(&serial_plate_position_table[i + 1]), color,
@@ -441,7 +442,7 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
             }
             draw_serial_separators();
             break;
-        case 4:
+        case SERIAL_ACCESS_INPUT_STATE_ENTER_ACCESS_KEY:
             for (i = 0; i < 3; i++) {
                 pos.x = FUSED_MUL_ADD(59.0f, (f32)i, 234.0f);
                 draw_selection_plate(&wide_plate, &pos, color, 0);
@@ -480,7 +481,8 @@ void TAdEnterSerialAccessGC::draw_serial_chars(WindowDrawContext *context) {
         strncpy(text, input, sizeof(text));
         delete[] input;
         p = text;
-        field = input_state == 2 ? 0 : 1;
+        field = input_state == SERIAL_ACCESS_INPUT_STATE_ENTER_SERIAL_NUMBER ? SERIAL_ENTRY_FIELD_SERIAL_NUMBER
+                                                                             : SERIAL_ENTRY_FIELD_ACCESS_KEY;
         row = serial_char_row_x_table[field];
         count = field * 2 + 10;
         for (i = 0; i < count; i++, p++) {
@@ -498,7 +500,7 @@ void TAdEnterSerialAccessGC::draw_screen(void *window, void *context) {
     WindowDrawContext *draw_context = static_cast<WindowDrawContext *>(context);
     static_cast<TWindowBase *>(window)->draw_window_frame(draw_context);
     draw_menu_text_scaled(serial_entry_status_line_position.x, serial_entry_status_line_position.y, 0.8f,
-                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4), -1);
+                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER), -1);
     draw_serial_plates();
     draw_serial_chars(draw_context);
 }

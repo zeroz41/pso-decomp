@@ -26,7 +26,7 @@ void TCameraFollow::set_target_yaw(s32 yaw) {
 TCameraVolOptFollow::TCameraVolOptFollow() {
     flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
     eye_rate = 0.65f;
-    follow_state = 0;
+    follow_state = VOL_OPT_CAMERA_TRACK_FOCUS;
     pad_110 = 0;
 }
 
@@ -55,9 +55,9 @@ void TCameraVolOptFollow::update_follow_settings() {
     to_target.z = camera_ctrl_instance->tgt.z - target.z;
     at_rate = (0.7f * vector_length(&to_target)) / 100.0f;
     if (predict_obstruction() != 0) {
-        follow_flags = follow_flags | 1;
+        follow_flags = follow_flags | FOLLOW_FLAG_OBSTRUCTED;
     } else {
-        follow_flags = follow_flags & ~1;
+        follow_flags = follow_flags & ~FOLLOW_FLAG_OBSTRUCTED;
     }
     target_offset.x = 0.0f;
     target_offset.y = 19.8f;
@@ -80,7 +80,7 @@ void TCameraVolOptFollow::update_target_follow() {
             return;
         }
         switch (follow_state) {
-        case 0:
+        case VOL_OPT_CAMERA_TRACK_FOCUS:
             target.x = focus->x;
             target.z = focus->z;
             target.y = focus->y;
@@ -91,7 +91,7 @@ void TCameraVolOptFollow::update_target_follow() {
             position.z = __fmadds(45.42f, dir.z, actor->position.z);
             position.y = 15.0f + actor->position.y;
             if (distance < 100.0f) {
-                follow_state = 1;
+                follow_state = VOL_OPT_CAMERA_LOCK_OFFSETS;
                 locked_target_offset.x = target.x - actor->position.x;
                 locked_target_offset.y = target.y - actor->position.y;
                 locked_target_offset.z = target.z - actor->position.z;
@@ -101,9 +101,9 @@ void TCameraVolOptFollow::update_target_follow() {
                 return;
             }
             break;
-        case 1:
+        case VOL_OPT_CAMERA_LOCK_OFFSETS:
             if (distance > 100.0f) {
-                follow_state = 0;
+                follow_state = VOL_OPT_CAMERA_TRACK_FOCUS;
             }
             target.x = locked_target_offset.x + actor->position.x;
             target.y = locked_target_offset.y + actor->position.y;

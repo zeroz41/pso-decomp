@@ -11,7 +11,7 @@ struct BmlResource;
 struct TObjStendGlassLobby : public TObjMapObject {
     TObjStendGlassLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjStendGlassLobby();
-    s32 fade_state;  // 0 hidden, 2 fading in, 3 shown, 1 fading out
+    s32 fade_state;  // lobby_theme_fade_state
     f32 fade_scale;  // 0..1, the xz scale it fades in and out with
     s32 event_theme; // the event theme it shows for
     // run_task's demo-mode step, empty in this build.

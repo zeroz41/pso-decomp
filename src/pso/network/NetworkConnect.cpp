@@ -40,7 +40,7 @@ s32 lobby_dhcp_rebind_time;
 s32 connect_pending_flags;
 s32 lobby_default_gateway;
 u8 *avetcp_work_area;
-s32 net_session_mode;
+net_session_mode_id net_session_mode;
 int phone_number_index;
 s32 dns_initialized;
 s32 lobby_connect_active_flag;
@@ -82,10 +82,10 @@ void init_account_entries() {
     lobby_account_entries[1].valid = 0;
     lobby_account_entries[2].valid = 0;
     lbl_805D5714 = 0;
-    net_session_mode = 0;
+    net_session_mode = NET_SESSION_MODEM;
     connect_pending_flags = 0;
     if (has_broadband_adapter() != 0) {
-        net_session_mode = 1;
+        net_session_mode = NET_SESSION_BROADBAND;
     }
     load_network_configs();
     memset(modem_login_password, 0, sizeof(modem_login_password));
@@ -97,11 +97,11 @@ void init_account_entries() {
 
 void network_shutdown_stub(void) {}
 
-s32 connect_with_any_phone_number(s32 id) {
+connect_result connect_with_any_phone_number(s32 id) {
     s32 count;
-    s32 result;
+    connect_result result;
     char name[129];
-    result = 4;
+    result = CONNECT_RESULT_PPP_FAILED;
     count = get_phone_number_count();
     for (phone_number_index = 0; phone_number_index < count; phone_number_index++) {
         memset(name, 0, sizeof(name));
@@ -118,7 +118,7 @@ s32 connect_with_any_phone_number(s32 id) {
 
 /* Modem dial-up connection to phone number idx of the modem account (AT+MS=V34 init command,
    or the one stored by get_network_config_modem_command). */
-s32 connect_modem(s32 idx, s16 id) {
+connect_result connect_modem(s32 idx, s16 id) {
     NetConnectCfg cfg;
     ModemConfig modem;
     NetLinkStatus status;
@@ -130,26 +130,26 @@ s32 connect_modem(s32 idx, s16 id) {
     s16 reason;
     NetWaitParam stop;
     s32 cancel;
-    s32 result;
+    connect_result result;
     s32 countdown;
     s32 len;
     s32 n;
 
-    if (has_network_adapter(1) == 0) {
-        return 6;
+    if (has_network_adapter(NETWORK_ADAPTER_MODE_MODEM) == 0) {
+        return CONNECT_RESULT_NO_MODEM_ADAPTER;
     }
     if (lobby_account_entries[2].valid == 0) {
-        return 1;
+        return CONNECT_RESULT_NO_MODEM_SETTINGS;
     }
     if (lobby_network_info_loaded[1] == 0) {
-        return 1;
+        return CONNECT_RESULT_NO_MODEM_SETTINGS;
     }
     if (lobby_account_entries[2].phone[idx].number[0] == 0) {
-        return 3;
+        return CONNECT_RESULT_NO_PHONE_NUMBER;
     }
     lobby_net_session_id = id;
     if (id == -1) {
-        return 2;
+        return CONNECT_RESULT_PPP_INIT_FAILED;
     }
     modem.send_init = 1;
     modem.dial = 1;
@@ -206,7 +206,7 @@ s32 connect_modem(s32 idx, s16 id) {
     case -2:
     case -3:
     case -5:
-        return 9;
+        return CONNECT_RESULT_DEVICE_ERROR;
     case -4:
     default:
         break;
@@ -259,21 +259,21 @@ s32 connect_modem(s32 idx, s16 id) {
     cfg.dns_peer_primary = 0;
     cfg.dns_peer_secondary = 0;
     ppp_start(&cfg);
-    connect_pending_flags |= 4;
+    connect_pending_flags |= CONNECT_PENDING_PPP;
     state = -1;
     cancel = 0;
-    result = 16;
+    result = CONNECT_RESULT_CANCELLED;
     countdown = 0;
     do {
         if (countdown == 0) {
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
                 keyboard_read_key_checked(0x4C) != 0) {
                 cancel = 1;
-                result = 16;
+                result = CONNECT_RESULT_CANCELLED;
             }
             if (static_cast<s8>(poll_reset_request()) != 0) {
                 cancel = 1;
-                result = 17;
+                result = CONNECT_RESULT_RESET;
             }
         } else {
             countdown--;
@@ -311,16 +311,16 @@ s32 connect_modem(s32 idx, s16 id) {
     }
     switch (reason) {
     case 3:
-        return 5;
+        return CONNECT_RESULT_NO_LINE;
     case 2:
-        return 7;
+        return CONNECT_RESULT_LINE_BUSY;
     case 6:
-        return 8;
+        return CONNECT_RESULT_LOGIN_REJECTED;
     case 0:
     case 1:
     case 7:
     default:
-        return 4;
+        return CONNECT_RESULT_PPP_FAILED;
     }
 }
 
@@ -342,16 +342,16 @@ s32 disconnect_network(void) {
         ppp_stop(&stop);
     }
     remove_default_route();
-    if (connect_pending_flags & 4) {
+    if (connect_pending_flags & CONNECT_PENDING_PPP) {
         ppp_term();
-        connect_pending_flags &= 0xFFFFFFFB;
+        connect_pending_flags &= ~CONNECT_PENDING_PPP;
     }
     teardown_dns();
     lobby_net_session_id = -1;
     return 0;
 }
 
-s32 set_dns_servers() {
+connect_result set_dns_servers() {
     NetworkAddress req;
     s16 r1;
     s16 r2;
@@ -371,11 +371,11 @@ s32 set_dns_servers() {
         OSReport(" pri_dns on ==> %d\n", r1);
         OSReport(" sec_dns on ==> %d\n", r2);
         if (r1 == 0 || r2 == 0) {
-            return 0;
+            return CONNECT_RESULT_OK;
         }
-        return 11;
+        return CONNECT_RESULT_DNS_FAILED;
     }
-    return 11;
+    return CONNECT_RESULT_DNS_FAILED;
 }
 
 void teardown_dns() {
@@ -460,7 +460,7 @@ void load_network_configs() {
         lobby_account_entries[2].valid = 0;
     }
     network_config.valid = 0;
-    if (net_session_mode == 1 && init_struct(&info) == 0) {
+    if (net_session_mode == NET_SESSION_BROADBAND && init_struct(&info) == 0) {
         network_config.connection_type = info.connection_type;
         network_config.local_ip = info.ip_addr;
         network_config.netmask = info.netmask;
@@ -512,32 +512,32 @@ char *get_dialing_phone_number() {
     return get_modem_phone_number(phone_number_index);
 }
 
-s32 run_connect_sequence() {
+connect_result run_connect_sequence() {
     s32 netmask;
     s32 id;
     s32 r;
     s16 ok;
-    connect_pending_flags &= ~1;
+    connect_pending_flags &= ~CONNECT_PENDING_LINK_UP;
     clear_network_lease_time();
     if (network_config.valid != 0) {
         arp_start();
-        connect_pending_flags |= 0x80;
+        connect_pending_flags |= CONNECT_PENDING_ARP;
         id = dix_init();
-        connect_pending_flags |= 0x40;
+        connect_pending_flags |= CONNECT_PENDING_DIX;
         r = poll_connect();
         if (r == 0) {
-            return 15;
+            return CONNECT_RESULT_LINK_TIMEOUT;
         }
         if (r == 1) {
-            return 17;
+            return CONNECT_RESULT_RESET;
         }
-        connect_pending_flags |= 1;
+        connect_pending_flags |= CONNECT_PENDING_LINK_UP;
         AT_SetEtherNegoMode(4);
         ok = init_loopback();
-        connect_pending_flags |= 0x20;
+        connect_pending_flags |= CONNECT_PENDING_LOOPBACK;
         lobby_connect_active_flag = 0;
         if (ok != 0) {
-            return 14;
+            return CONNECT_RESULT_NO_BROADBAND_SETTINGS;
         }
         if (is_dhcp_selected()) {
             lobby_net_session_id = id;
@@ -548,7 +548,7 @@ s32 run_connect_sequence() {
             lobby_net_session_id = id;
             r = apply_static_network_config(&netmask);
         }
-        if (r == 0) {
+        if (r == CONNECT_RESULT_OK) {
             lobby_if_config[0] = 4;
             lobby_if_config[1] = lobby_local_ip_addr;
             lobby_if_config[2] = netmask;
@@ -556,25 +556,25 @@ s32 run_connect_sequence() {
             if (if_config((s16)lobby_net_session_id, lobby_if_config) == 0) {
                 set_default_gateway(lobby_gateway_addr);
             } else {
-                return 13;
+                return CONNECT_RESULT_BAD_IP_ADDRESS;
             }
             return set_dns_servers();
         }
-        return r;
+        return (connect_result)r;
     }
-    return 14;
+    return CONNECT_RESULT_NO_BROADBAND_SETTINGS;
 }
 
 void flush_pending_flags() {
     NetLinkStatus status;
     NetWaitParam stop;
 
-    connect_pending_flags &= 0xFFFFFFFE;
+    connect_pending_flags &= ~CONNECT_PENDING_LINK_UP;
     teardown_dns();
     if (is_dhcp_selected()) {
-        if (connect_pending_flags & 0x10) {
+        if (connect_pending_flags & CONNECT_PENDING_DHCP) {
             DHCP_release((s16)lobby_net_session_id, lobby_local_ip_addr, 3);
-            connect_pending_flags &= 0xFFFFFFEF;
+            connect_pending_flags &= ~CONNECT_PENDING_DHCP;
             dhcp_stop();
         }
     } else if (is_pppoe_selected()) {
@@ -587,23 +587,23 @@ void flush_pending_flags() {
                 send_and_handle();
             } while (status.state != 0);
         }
-        if (connect_pending_flags & 4) {
+        if (connect_pending_flags & CONNECT_PENDING_PPP) {
             ppp_term();
-            connect_pending_flags &= 0xFFFFFFFB;
+            connect_pending_flags &= ~CONNECT_PENDING_PPP;
         }
     }
     lobby_net_session_id = -1;
-    if (connect_pending_flags & 0x20) {
+    if (connect_pending_flags & CONNECT_PENDING_LOOPBACK) {
         loopback_shutdown();
-        connect_pending_flags &= 0xFFFFFFDF;
+        connect_pending_flags &= ~CONNECT_PENDING_LOOPBACK;
     }
-    if (connect_pending_flags & 0x40) {
+    if (connect_pending_flags & CONNECT_PENDING_DIX) {
         dix_term();
-        connect_pending_flags &= 0xFFFFFFBF;
+        connect_pending_flags &= ~CONNECT_PENDING_DIX;
     }
-    if (connect_pending_flags & 0x80) {
+    if (connect_pending_flags & CONNECT_PENDING_ARP) {
         arp_term();
-        connect_pending_flags &= 0xFFFFFF7F;
+        connect_pending_flags &= ~CONNECT_PENDING_ARP;
     }
 }
 
@@ -611,7 +611,7 @@ void disconnect_lan(void) {
     flush_pending_flags();
 }
 
-s32 init_network_and_connect() {
+connect_result init_network_and_connect() {
     NetTransportParams params;
     s32 size;
     NetSetDefaultThreadPriority(16);
@@ -625,24 +625,24 @@ s32 init_network_and_connect() {
         AT_SetWorkArea(avetcp_work_area, size);
     }
     avetcp_init();
-    connect_pending_flags |= 8;
+    connect_pending_flags |= CONNECT_PENDING_AVETCP;
     lobby_connect_active_flag = 0;
     dns_initialized = 0;
-    if (net_session_mode != 0) {
+    if (net_session_mode != NET_SESSION_MODEM) {
         return run_connect_sequence();
     }
     return connect_with_any_phone_number(ppp_init());
 }
 
 void cleanup() {
-    if (net_session_mode != 0) {
+    if (net_session_mode != NET_SESSION_MODEM) {
         disconnect_lan();
     } else {
         disconnect_network();
     }
-    if (connect_pending_flags & 8) {
+    if (connect_pending_flags & CONNECT_PENDING_AVETCP) {
         avetcp_term();
-        connect_pending_flags &= 0xFFFFFFF7;
+        connect_pending_flags &= ~CONNECT_PENDING_AVETCP;
     }
     if (avetcp_work_area != NULL) {
         xfree(avetcp_work_area);
@@ -652,7 +652,7 @@ void cleanup() {
 
 int get_link_status() {
     NetLinkStatus link;
-    if (net_session_mode == 0) {
+    if (net_session_mode == NET_SESSION_MODEM) {
         if (ppp_stat(&link) < 0) {
             return 0;
         }
@@ -670,7 +670,7 @@ int get_link_status() {
         if (actor_frame_tick % 900 == 0 && (s16)get_link_status_value() == 0) {
             return 0;
         }
-        if ((connect_pending_flags & 1) && query_link_status() == 0) {
+        if ((connect_pending_flags & CONNECT_PENDING_LINK_UP) && query_link_status() == 0) {
             return 0;
         }
     }
@@ -678,11 +678,11 @@ int get_link_status() {
 }
 
 int get_link_status_value() {
-    return has_network_adapter(4);
+    return has_network_adapter(NETWORK_ADAPTER_MODE_BROADBAND);
 }
 
 int has_modem_adapter(void) {
-    return has_network_adapter(1);
+    return has_network_adapter(NETWORK_ADAPTER_MODE_MODEM);
 }
 
 s32 query_task_active() {
@@ -706,15 +706,15 @@ int get_phone_number_count(void) {
 
 s32 should_try_next_phone_number(u32 result) {
     switch (result) {
-    case 0:
-    case 1:
-    case 2:
-    case 5:
-    case 6:
-    case 8:
-    case 11:
-    case 16:
-    case 17:
+    case CONNECT_RESULT_OK:
+    case CONNECT_RESULT_NO_MODEM_SETTINGS:
+    case CONNECT_RESULT_PPP_INIT_FAILED:
+    case CONNECT_RESULT_NO_LINE:
+    case CONNECT_RESULT_NO_MODEM_ADAPTER:
+    case CONNECT_RESULT_LOGIN_REJECTED:
+    case CONNECT_RESULT_DNS_FAILED:
+    case CONNECT_RESULT_CANCELLED:
+    case CONNECT_RESULT_RESET:
         return 0;
     default:
         return 1;
@@ -725,41 +725,42 @@ s32 apply_dhcp_network_config(s32 *netmask) {
     s32 broadcast;
 
     if (DHCP_init((s16)lobby_net_session_id) != 0) {
-        return 12;
+        return CONNECT_RESULT_DHCP_FAILED;
     }
-    connect_pending_flags |= 0x10;
+    connect_pending_flags |= CONNECT_PENDING_DHCP;
     lobby_connect_active_flag = 1;
     char *name = network_config.dhcp_hostname;
     if (*name != 0 && DHCP_hostname(name) < 0) {
-        return 12;
+        return CONNECT_RESULT_DHCP_FAILED;
     }
     lobby_local_ip_addr = 0;
     lbl_805D56E8 = 0;
     if (dhcp_discover_and_request((s16)lobby_net_session_id, 0, 0, dhcp_work_buffer, &lobby_local_ip_addr, netmask,
                                   &broadcast, 3) != 0) {
-        return 12;
+        return CONNECT_RESULT_DHCP_FAILED;
     }
     if (DHCP_get_gateway(dhcp_work_buffer, &lobby_gateway_addr) != 0) {
-        return 12;
+        return CONNECT_RESULT_DHCP_FAILED;
     }
     if (dhcp_get_lease_times(&lobby_dhcp_lease_time, &lobby_dhcp_renew_time, &lobby_dhcp_rebind_time) != 0) {
-        return 12;
+        return CONNECT_RESULT_DHCP_FAILED;
     }
     set_network_lease_time(lobby_dhcp_lease_time);
-    return DHCP_get_dns(dhcp_work_buffer, lobby_dns_domain, &lobby_dns_server_addr, &lobby_dns_server_addr2) != 0 ? 0xC
-                                                                                                                  : 0;
+    return DHCP_get_dns(dhcp_work_buffer, lobby_dns_domain, &lobby_dns_server_addr, &lobby_dns_server_addr2) != 0
+               ? (s32)CONNECT_RESULT_DHCP_FAILED
+               : (s32)CONNECT_RESULT_OK;
 }
 
-s32 apply_static_network_config(s32 *netmask) {
+connect_result apply_static_network_config(s32 *netmask) {
     lobby_local_ip_addr = network_config.local_ip;
     *netmask = network_config.netmask;
     lobby_gateway_addr = network_config.gateway;
     lobby_dns_server_addr = network_config.dns_server1;
     lobby_dns_server_addr2 = network_config.dns_server2;
-    return 0;
+    return CONNECT_RESULT_OK;
 }
 
-s32 connect_pppoe(s32 *out_value) {
+connect_result connect_pppoe(s32 *out_value) {
     NetConnectCfg cfg;
     NetLinkStatus status;
     s16 state;
@@ -768,13 +769,13 @@ s32 connect_pppoe(s32 *out_value) {
     NetWaitParam stop2;
     s16 id;
     s32 cancel;
-    s32 result;
+    connect_result result;
 
     id = ppp_init();
-    connect_pending_flags |= 4;
+    connect_pending_flags |= CONNECT_PENDING_PPP;
     lobby_net_session_id = id;
     if (id == -1) {
-        return 9;
+        return CONNECT_RESULT_DEVICE_ERROR;
     }
     cfg.flags = 5;
     cfg.wait = 0;
@@ -814,11 +815,11 @@ s32 connect_pppoe(s32 *out_value) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
             keyboard_read_key_checked(0x4C) != 0) {
             cancel = 1;
-            result = 16;
+            result = CONNECT_RESULT_CANCELLED;
         }
         if (static_cast<s8>(poll_reset_request()) != 0) {
             cancel = 1;
-            result = 17;
+            result = CONNECT_RESULT_RESET;
         }
         if (cancel != 0) {
             stop.wait = 1;
@@ -839,35 +840,35 @@ s32 connect_pppoe(s32 *out_value) {
         lobby_dns_server_addr = status.dns_local_primary;
         lobby_dns_server_addr2 = status.dns_local_secondary;
         lobby_gateway_addr = status.addr_local;
-        return 0;
+        return CONNECT_RESULT_OK;
     }
     stop2.wait = 1;
     ppp_stop(&stop2);
     switch (reason) {
     case 3:
-        return 5;
+        return CONNECT_RESULT_NO_LINE;
     case 2:
-        return 7;
+        return CONNECT_RESULT_LINE_BUSY;
     case 6:
-        return 8;
+        return CONNECT_RESULT_LOGIN_REJECTED;
     case 0:
     case 1:
     case 7:
     default:
-        return 4;
+        return CONNECT_RESULT_PPP_FAILED;
     }
 }
 
 void set_default_gateway(s32 gateway) {
     lobby_default_gateway = gateway;
-    connect_pending_flags |= 2;
+    connect_pending_flags |= CONNECT_PENDING_DEFAULT_ROUTE;
     route4_add(0, 0, gateway);
 }
 
 void remove_default_route() {
-    if (connect_pending_flags & 2) {
+    if (connect_pending_flags & CONNECT_PENDING_DEFAULT_ROUTE) {
         route4_del(0, 0, lobby_default_gateway);
-        connect_pending_flags &= 0xFFFFFFFD;
+        connect_pending_flags &= ~CONNECT_PENDING_DEFAULT_ROUTE;
     }
 }
 

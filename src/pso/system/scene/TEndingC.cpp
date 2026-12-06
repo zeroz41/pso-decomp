@@ -44,9 +44,9 @@ s32 TObjEneBalClaw::update_movement_status() {
 }
 
 void TObjEneBalClaw::clear_flag_in_state7() {
-    if (next_action == 7) {
+    if (next_action == BALCLAW_MODE_APPEAR) {
         behavior_flags &= ~1;
-        update_if_active(0);
+        update_if_active(BALCLAW_MODE_WAIT);
     }
 }
 
@@ -55,11 +55,11 @@ u32 get_ending_frame_counter(void) {
 }
 
 void start_ending_pic_sequence(void) {
-    TEndingPic::animation_state = 1;
+    TEndingPic::animation_state = ENDING_PICTURE_STATE_WAIT_FIRST;
 }
 
 void start_ending_ab_fade(void) {
-    TEndingAB::fade_sequence_state = 1;
+    TEndingAB::fade_sequence_state = ENDING_PICTURE_STATE_WAIT_FIRST;
 }
 
 void register_texture_ed_512kabe_c(void) {
@@ -77,7 +77,7 @@ void TEndingC::release_lobby() {
 TEndingC::TEndingC(TObject *parent) : TObject(parent) {
     m_name = ending_c_class_name;
     elapsed_ticks = 0;
-    phase = 0;
+    phase = TENDINGC_PHASE_WAIT_START;
     primary_opacity = 0.0f;
     secondary_opacity = 0.0f;
     cycle_index = 0;
@@ -121,14 +121,14 @@ TEndingC::~TEndingC() {}
 
 void TEndingC::run_task() {
     switch (phase) {
-    case 0:
+    case TENDINGC_PHASE_WAIT_START:
         if (get_ending_frame_counter() > (timing_rate * get_ending_c_start_seconds())) {
-            phase = 1;
+            phase = TENDINGC_PHASE_FIRST_FADE_IN;
             break;
         }
     default:
         break;
-    case 1:
+    case TENDINGC_PHASE_FIRST_FADE_IN:
         if (primary_opacity < 1.0f - 1.0f / fade_in_ticks) {
             primary_opacity += 1.0f / fade_in_ticks;
             secondary_opacity = 4.0f * primary_opacity;
@@ -140,50 +140,50 @@ void TEndingC::run_task() {
             secondary_opacity = 1.0f;
             start_ending_pic_sequence();
             start_ending_ab_fade();
-            phase = 2;
+            phase = TENDINGC_PHASE_SHOWN;
         }
         break;
-    case 2:
+    case TENDINGC_PHASE_SHOWN:
         if (++elapsed_ticks > timing_rate * 3) {
-            phase = 3;
+            phase = TENDINGC_PHASE_FADE_OUT;
         }
         break;
-    case 3:
+    case TENDINGC_PHASE_FADE_OUT:
         if (primary_opacity > 1.0f / fade_out_ticks) {
             primary_opacity -= 1.0f / fade_out_ticks;
         } else {
             primary_opacity = 0.0f;
         }
         if (++elapsed_ticks > timing_rate * 11) {
-            phase = 4;
+            phase = TENDINGC_PHASE_FADE_IN;
         }
         break;
-    case 4:
+    case TENDINGC_PHASE_FADE_IN:
         if (primary_opacity < 1.0f - 1.0f / fade_in_ticks) {
             primary_opacity += 1.0f / fade_in_ticks;
         } else {
             primary_opacity = 1.0f;
         }
         if (++elapsed_ticks > timing_rate * 14) {
-            phase = 5;
+            phase = TENDINGC_PHASE_SECOND_FADE_OUT;
         }
         break;
-    case 5:
+    case TENDINGC_PHASE_SECOND_FADE_OUT:
         if (primary_opacity > 1.0f / fade_out_ticks) {
             primary_opacity -= 1.0f / fade_out_ticks;
         } else {
             primary_opacity = 0.0f;
         }
         if (++elapsed_ticks > timing_rate * 22) {
-            phase = 6;
+            phase = TENDINGC_PHASE_SECOND_FADE_IN;
             if (++cycle_index > 5) {
                 primary_opacity = 0.0f;
                 cycle_index = 5;
-                phase = 7;
+                phase = TENDINGC_PHASE_DONE;
             }
         }
         break;
-    case 6:
+    case TENDINGC_PHASE_SECOND_FADE_IN:
         if (primary_opacity < 1.0f - 1.0f / fade_in_ticks) {
             primary_opacity += 1.0f / fade_in_ticks;
         } else {
@@ -192,10 +192,10 @@ void TEndingC::run_task() {
         if (++elapsed_ticks > timing_rate * 24) {
             elapsed_ticks = 0;
             primary_opacity = 1.0f;
-            phase = 2;
+            phase = TENDINGC_PHASE_SHOWN;
         }
         break;
-    case 8:
+    case TENDINGC_PHASE_FADE_OUT_UNUSED:
         if (primary_opacity > 1.0f / fade_out_ticks) {
             primary_opacity -= 1.0f / fade_out_ticks;
         } else {

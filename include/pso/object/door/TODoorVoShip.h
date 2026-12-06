@@ -12,9 +12,9 @@ struct BmlResource;
 // door stops blocking players.
 struct TODoorVoShip : public TObjMapObject {
     enum {
-        SEAL_LIGHT_1 = 0x2, // out once story flag 0x2C is set
-        SEAL_LIGHT_2 = 0x4, // out once story flag 0x2D is set
-        SEAL_LIGHT_3 = 0x8, // out once story flag 0x2E is set
+        SEAL_LIGHT_1 = 0x2, // out once STORY_FLAG_FOREST_MONUMENT is set
+        SEAL_LIGHT_2 = 0x4, // out once STORY_FLAG_CAVE_MONUMENT is set
+        SEAL_LIGHT_3 = 0x8, // out once STORY_FLAG_MINE_MONUMENT is set
         SEAL_LIGHTS = SEAL_LIGHT_1 | SEAL_LIGHT_2 | SEAL_LIGHT_3,
         FADE_RISING = 0x10 // light_color.a is rising
     };

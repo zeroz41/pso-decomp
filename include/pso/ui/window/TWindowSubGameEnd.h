@@ -7,6 +7,13 @@
 struct TWindowMainMenu;
 struct TWindowMessageYesNo;
 
+// The states of run_task.
+enum TWindowSubGameEnd_state {
+    SUB_GAME_END_STATE_INIT = 0,
+    SUB_GAME_END_STATE_PROMPT = 1,
+    SUB_GAME_END_STATE_LOGGING_OUT = 2,
+};
+
 // Main-menu "end the game" prompt: a yes/no window; yes logs out and returns to
 // character select.
 struct TWindowSubGameEnd : public TObject {

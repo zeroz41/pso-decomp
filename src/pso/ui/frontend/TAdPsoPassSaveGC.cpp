@@ -32,7 +32,7 @@ void TAdPsoPassSaveGC::on_cancel() {
 }
 
 const char *TAdPsoPassSaveGC::get_message_text() {
-    return get_localized_text_entry(TEXT_GROUP_PASSWORD_SAVE, 0);
+    return get_localized_text_entry(TEXT_GROUP_PASSWORD_SAVE, TEXT_PASSWORD_SAVE_SAVE_PASSWORD_PROMPT);
 }
 
 void TAdPsoPassSaveGC::render() {

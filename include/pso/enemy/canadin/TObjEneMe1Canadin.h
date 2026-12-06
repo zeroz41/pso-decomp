@@ -25,6 +25,86 @@ struct TObjEneMe1CanadinParams {
     s32 group_size;       // members per attack group (spawn_members, remove_member)
 };
 
+// The mode numbers, named after their handlers in dispatch_action.
+enum TObjEneMe1Canadin_state {
+    CANADIN_STATE_SPAWN = 0,
+    CANADIN_STATE_APPEAR = 1,
+    CANADIN_STATE_HOVER = 2,
+    CANADIN_STATE_ACTIVATE = 3,
+    CANADIN_STATE_RISE = 4,
+    CANADIN_STATE_FORMATION = 5,
+    CANADIN_STATE_RANGED_ATTACK = 6,
+    CANADIN_STATE_MELEE_ATTACK = 7,
+    CANADIN_STATE_ORBIT = 8,
+    CANADIN_STATE_REGROUP = 9,
+    CANADIN_STATE_SELF_DESTRUCT = 10,
+    CANADIN_STATE_VANISH = 11,
+    CANADIN_STATE_HURT = 12,
+    CANADIN_STATE_DEAD = 13,
+    CANADIN_STATE_RETURN_HOME = 14,
+    CANADIN_STATE_MOTION_TEST = 16,
+    CANADIN_STATE_MOVE_FORWARD = 17,
+};
+
+// TObjEneMe1Canadin::fade_mode: what update_fade_sequence does to core_color.
+enum TObjEneMe1Canadin_fade_mode {
+    CANADIN_FADE_NONE = 0,
+    CANADIN_FADE_OUT = 1,      // alpha down to 0
+    CANADIN_FADE_IN = 2,       // alpha up to 1
+    CANADIN_FADE_SEQUENCE = 3, // steps through fade_sequence's row (start_fade_sequence)
+};
+
+// The stages (stage) of the handlers that run in several stages.
+enum TObjEneMe1Canadin_activate_stage {
+    CANADIN_ACTIVATE_STAGE_DELAY = 0,   // counts attack_delay down
+    CANADIN_ACTIVATE_STAGE_FADE_IN = 1, // until the core has faded in
+    CANADIN_ACTIVATE_STAGE_UNUSED = 2,  // empty case, never set
+    CANADIN_ACTIVATE_STAGE_DONE = 3,    // waits for the formation order
+};
+
+enum TObjEneMe1Canadin_formation_stage {
+    CANADIN_FORMATION_STAGE_WAIT = 0,  // for the leader's attack order
+    CANADIN_FORMATION_STAGE_FADE = 1,  // first wave: plays its fade sequence
+    CANADIN_FORMATION_STAGE_HOVER = 2, // second wave: hovers until ordered
+    CANADIN_FORMATION_STAGE_DONE = 3,  // picks the next attack state
+};
+
+enum TObjEneMe1Canadin_ranged_attack_stage {
+    CANADIN_RANGED_ATTACK_STAGE_APPROACH = 1,  // until check_target passes
+    CANADIN_RANGED_ATTACK_STAGE_START_AIM = 2, // creates the aim line
+    CANADIN_RANGED_ATTACK_STAGE_AIM = 3,       // aim_time frames
+    CANADIN_RANGED_ATTACK_STAGE_SHOOT = 4,     // fire_delay frames, then the discharge
+    CANADIN_RANGED_ATTACK_STAGE_WAIT = 5,      // shot_interval frames between shots
+    CANADIN_RANGED_ATTACK_STAGE_DONE = 6,      // on to orbit or regroup
+};
+
+enum TObjEneMe1Canadin_melee_attack_stage {
+    CANADIN_MELEE_ATTACK_STAGE_WAIT = 0,     // 40 frames, then picks the next stage by distance
+    CANADIN_MELEE_ATTACK_STAGE_DASH = 1,     // 4-frame sidestep toward the target
+    CANADIN_MELEE_ATTACK_STAGE_APPROACH = 2, // closes in and comes down
+    CANADIN_MELEE_ATTACK_STAGE_STRIKE = 3,   // hits at frame 25
+    CANADIN_MELEE_ATTACK_STAGE_DONE = 4,     // on to orbit
+};
+
+enum TObjEneMe1Canadin_orbit_stage {
+    CANADIN_ORBIT_STAGE_WAIT = 0,   // 30 frames between arcs
+    CANADIN_ORBIT_STAGE_CIRCLE = 1, // 8-frame arc around the target
+};
+
+enum TObjEneMe1Canadin_return_home_stage {
+    CANADIN_RETURN_HOME_STAGE_WAIT = 0,   // 60 frames
+    CANADIN_RETURN_HOME_STAGE_RETURN = 1, // flies to home_position
+    CANADIN_RETURN_HOME_STAGE_DONE = 2,   // linked up again: picks the next attack state
+};
+
+// The hurt state keeps its stage in stage_timer (stage counts the frames of the last one).
+enum TObjEneMe1Canadin_hurt_stage {
+    CANADIN_HURT_STAGE_DROP = 0,  // hit while more than 5 above its hover height: falls
+    CANADIN_HURT_STAGE_BRAKE = 1, // slows down and settles at the hover height
+    CANADIN_HURT_STAGE_WAIT = 2,  // stage counts hurt_wait_time frames
+    CANADIN_HURT_STAGE_DONE = 3,  // on to next_mode
+};
+
 struct TObjEneMe1Canadin : public TObjEneDD_ST {
     TObjEneMe1Canadin(TObject *parent, EnemyPlacement *set_data, s32 kind);
     TObjEneMe1Canadin(TObject *parent, TObjEneMe1Canadin *leader, Vec *pos, s32 id, s32 sub_id);
@@ -84,7 +164,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     TParticleCtrl *particle_emitter; // queued for destruction in the dtor
     NJS_ARGB core_color;
     s32 core_color_packed;
-    s32 fade_mode;
+    TObjEneMe1Canadin_fade_mode fade_mode;
     s32 fade_sequence;
     s32 fade_step_timer;
     s32 fade_cursor;

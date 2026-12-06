@@ -19,6 +19,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/FloorArea.h"
 #include "pso/ui/hud/TLockOnCursor.h"
+#include "pso/object/base/AttackKind.h"
 #include "pso/technique/TTecAnti.h"
 #include "pso/technique/TTecBarta.h"
 #include "pso/technique/TTecFoie.h"
@@ -89,25 +90,35 @@ BmlResourceDescriptor technique_resource_descriptor = { "bm_technic.bml", bm_tec
                                                         bm_technic_motion_names, 12, 5 };
 // Per technique id (0-18): the base parameters calc_technique_parameters scales by level.
 TechniqueParams technique_param_table[TECHNIQUE_COUNT] = {
-    { 110.0f, 3.0f, 100.0f, 0.0f, 5, 5, 40, 1, ANGLE_DEGREES(30), ANGLE_DEGREES(40), 15, 1, 130, 50, 10, 20, 30 },
-    { 260.0f, 8.0f, 50.0f, 0.0f, 20, 7, 100, 1, ANGLE_DEGREES(360), 0, 20, 10, 70, 26, 5, 25, 0 },
-    { 350.0f, 0.0f, 100.0f, 10.0f, 30, 13, 133, 1, ANGLE_DEGREES(40), 0, 25, 10, 25, 22, 10, 28, 40 },
-    { 50.0f, 3.0f, 90.0f, 0.0f, 4, 5, 35, 2, ANGLE_DEGREES(50), 0, 15, 1, 120, 50, 30, 25, 50 },
-    { 230.0f, 0.0f, 100.0f, 0.0f, 25, 7, 100, 2, ANGLE_DEGREES(110), 0, 40, 10, 50, 24, 10, 24, 120 },
-    { 400.0f, 0.0f, 40.0f, 0.0f, 35, 13, 106, 2, ANGLE_DEGREES(360), 0, 25, 10, 20, 19, 2, 30, 0 },
-    { 80.0f, 0.0f, 110.0f, 10.0f, 6, 5, 44, 3, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 1, 110, 50, 10, 24, 0 },
-    { 200.0f, 0.0f, 80.0f, 0.0f, 25, 7, 100, 3, ANGLE_DEGREES(90), ANGLE_DEGREES(90), 20, 10, 60, 22, 20, 25, 0 },
-    { 450.0f, 0.0f, 50.0f, 0.0f, 35, 13, 134, 3, ANGLE_DEGREES(360), ANGLE_DEGREES(90), 25, 10, 30, 16, 20, 30, 0 },
-    { 1180.0f, 0.0f, 150.0f, 10.0f, 45, 15, 160, 3, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 35, 1, 110, 75, 30, 30, 0 },
-    { 0.0f, 0.0f, 60.0f, 0.0f, 10, 5, 60, 10, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 30, 10, 100, 1, 25, 17, 0 },
-    { 0.0f, 0.0f, 50.0f, 0.0f, 10, 5, 60, 11, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 10, 50, 1, 4, 28, 0 },
-    { 0.0f, 0.0f, 50.0f, 0.0f, 10, 5, 60, 12, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 10, 50, 1, 4, 28, 0 },
-    { 0.0f, 0.0f, 60.0f, 0.0f, 10, 5, 60, 9, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 30, 10, 100, 1, 25, 28, 0 },
-    { 0.0f, 0.0f, 10.0f, 0.0f, 10, 20, 150, 14, 0, 0, 20, 0, 50, 0, 0, 0, 0 },
-    { 50.0f, 0.0f, 60.0f, 0.0f, 15, 7, 50, 6, 0, 0, 20, 10, 120, 5, 25, 30, 0 },
-    { 0.0f, 0.0f, 60.0f, 0.0f, 10, 7, 85, 7, 0, 0, 20, 10, 50, 0, 25, 26, 0 },
-    { 0.0f, 0.0f, 100.0f, 0.0f, 20, 10, 150, 8, 0, 0, 30, 1, 0, 0, 0, 0, 0 },
-    { 27.0f, 2.0f, 100.0f, 0.0f, 30, 15, 160, 5, ANGLE_DEGREES(40), ANGLE_DEGREES(40), 35, 1, 105, 3, 20, 28, 10 },
+    { 110.0f, 3.0f, 100.0f, 0.0f, 5, 5, 40, ATTACK_KIND_FIRE, ANGLE_DEGREES(30), ANGLE_DEGREES(40), 15, 1, 130, 50, 10,
+      20, 30 },
+    { 260.0f, 8.0f, 50.0f, 0.0f, 20, 7, 100, ATTACK_KIND_FIRE, ANGLE_DEGREES(360), 0, 20, 10, 70, 26, 5, 25, 0 },
+    { 350.0f, 0.0f, 100.0f, 10.0f, 30, 13, 133, ATTACK_KIND_FIRE, ANGLE_DEGREES(40), 0, 25, 10, 25, 22, 10, 28, 40 },
+    { 50.0f, 3.0f, 90.0f, 0.0f, 4, 5, 35, ATTACK_KIND_ICE, ANGLE_DEGREES(50), 0, 15, 1, 120, 50, 30, 25, 50 },
+    { 230.0f, 0.0f, 100.0f, 0.0f, 25, 7, 100, ATTACK_KIND_ICE, ANGLE_DEGREES(110), 0, 40, 10, 50, 24, 10, 24, 120 },
+    { 400.0f, 0.0f, 40.0f, 0.0f, 35, 13, 106, ATTACK_KIND_ICE, ANGLE_DEGREES(360), 0, 25, 10, 20, 19, 2, 30, 0 },
+    { 80.0f, 0.0f, 110.0f, 10.0f, 6, 5, 44, ATTACK_KIND_THUNDER, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 1, 110, 50,
+      10, 24, 0 },
+    { 200.0f, 0.0f, 80.0f, 0.0f, 25, 7, 100, ATTACK_KIND_THUNDER, ANGLE_DEGREES(90), ANGLE_DEGREES(90), 20, 10, 60, 22,
+      20, 25, 0 },
+    { 450.0f, 0.0f, 50.0f, 0.0f, 35, 13, 134, ATTACK_KIND_THUNDER, ANGLE_DEGREES(360), ANGLE_DEGREES(90), 25, 10, 30,
+      16, 20, 30, 0 },
+    { 1180.0f, 0.0f, 150.0f, 10.0f, 45, 15, 160, ATTACK_KIND_THUNDER, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 35, 1, 110,
+      75, 30, 30, 0 },
+    { 0.0f, 0.0f, 60.0f, 0.0f, 10, 5, 60, ATTACK_KIND_DEBAND, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 30, 10, 100, 1, 25,
+      17, 0 },
+    { 0.0f, 0.0f, 50.0f, 0.0f, 10, 5, 60, ATTACK_KIND_JELLEN, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 10, 50, 1, 4,
+      28, 0 },
+    { 0.0f, 0.0f, 50.0f, 0.0f, 10, 5, 60, ATTACK_KIND_ZALURE, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 15, 10, 50, 1, 4,
+      28, 0 },
+    { 0.0f, 0.0f, 60.0f, 0.0f, 10, 5, 60, ATTACK_KIND_SHIFTA, ANGLE_DEGREES(180), ANGLE_DEGREES(90), 30, 10, 100, 1, 25,
+      28, 0 },
+    { 0.0f, 0.0f, 10.0f, 0.0f, 10, 20, 150, ATTACK_KIND_RYUKER, 0, 0, 20, 0, 50, 0, 0, 0, 0 },
+    { 50.0f, 0.0f, 60.0f, 0.0f, 15, 7, 50, ATTACK_KIND_HEAL, 0, 0, 20, 10, 120, 5, 25, 30, 0 },
+    { 0.0f, 0.0f, 60.0f, 0.0f, 10, 7, 85, ATTACK_KIND_ANTI, 0, 0, 20, 10, 50, 0, 25, 26, 0 },
+    { 0.0f, 0.0f, 100.0f, 0.0f, 20, 10, 150, ATTACK_KIND_REVIVE, 0, 0, 30, 1, 0, 0, 0, 0, 0 },
+    { 27.0f, 2.0f, 100.0f, 0.0f, 30, 15, 160, ATTACK_KIND_DARK, ANGLE_DEGREES(40), ANGLE_DEGREES(40), 35, 1, 105, 3, 20,
+      28, 10 },
 };
 const char *TTecCtrl::class_name = "TTecCtrl";
 
@@ -341,7 +352,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         break;
     case TECHNIQUE_DEBAND:
         calculated_technique_params.range =
-            calculated_technique_params.range * (1.0f + calc_technique_boost(10, client));
+            calculated_technique_params.range * (1.0f + calc_technique_boost(TECHNIQUE_DEBAND, client));
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -375,7 +386,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         break;
     case TECHNIQUE_SHIFTA:
         calculated_technique_params.range =
-            calculated_technique_params.range * (1.0f + calc_technique_boost(13, client));
+            calculated_technique_params.range * (1.0f + calc_technique_boost(TECHNIQUE_SHIFTA, client));
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -389,7 +400,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         break;
     case TECHNIQUE_RESTA:
         calculated_technique_params.range =
-            calculated_technique_params.range * (1.0f + calc_technique_boost(15, client));
+            calculated_technique_params.range * (1.0f + calc_technique_boost(TECHNIQUE_RESTA, client));
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -403,7 +414,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
         break;
     case TECHNIQUE_ANTI:
         calculated_technique_params.range =
-            calculated_technique_params.range * (1.0f + calc_technique_boost(16, client));
+            calculated_technique_params.range * (1.0f + calc_technique_boost(TECHNIQUE_ANTI, client));
         if (is_technique_ready()) {
             calculated_technique_params.tp_cost =
                 calculated_technique_params.tp_cost * technique_scale_table[technique].tp_cost;
@@ -613,7 +624,7 @@ void capture_technique_targets(int kind, TObjPlayer *owner) {
         return;
     }
     owner->technique_state.reset_slots();
-    c = owner->lock_on_cursor->find_by_pos(3, kind);
+    c = owner->lock_on_cursor->find_by_pos(ACTION_PALETTE_MODE_TECHNIQUE, kind);
     if (c == NULL) {
         return;
     }
@@ -750,7 +761,7 @@ s32 get_technique_level_tier(s32 level) {
 }
 
 void set_technique_boost(TechniqueBoost *boost, u16 client, s32 index) {
-    if (client < 4U) {
+    if (client < (u32)ARRAY_COUNT(technique_boost_tables)) {
         technique_boost_tables[client].set(index, boost);
     }
 }
@@ -764,7 +775,7 @@ f32 calc_technique_boost(s32 technique, u16 actor) {
     if (actor >= ARRAY_COUNT(technique_boost_tables)) {
         return sum;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(technique_boost_tables[actor].boosts); i++) {
         if (technique == technique_boost_tables[actor].boosts[i].technique) {
             sum += technique_boost_tables[actor].boosts[i].amount;
         }
@@ -782,10 +793,10 @@ u32 get_technique_caster_flags(s32 technique, u16 actor) {
     s32 i;
 
     flags = 0;
-    if (actor >= 4) {
+    if (actor >= ARRAY_COUNT(technique_boost_tables)) {
         return 0;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(technique_boost_tables[actor].boosts); i++) {
         player = get_player_by_client_id(actor);
         if (player != NULL) {
             flags += player->get_battle_value(actor, technique);

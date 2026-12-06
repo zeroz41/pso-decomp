@@ -41,7 +41,7 @@ void free_title_menu_resources() {}
 TTitleMenu::TTitleMenu(TObject *parent) : TObject(parent) {
     owner = parent;
     cursor = 0;
-    state = 0;
+    state = TITLE_MENU_PROMPT;
     color.a = 0.0f;
     color.r = 1.0f;
     color.g = 1.0f;
@@ -53,13 +53,13 @@ TTitleMenu::~TTitleMenu() {}
 
 void TTitleMenu::run_task() {
     switch (state) {
-    case 0:
+    case TITLE_MENU_PROMPT:
         update_title_prompt();
         break;
-    case 1:
+    case TITLE_MENU_CURSOR:
         handle_cursor_input();
         break;
-    case 2:
+    case TITLE_MENU_CONFIRMED:
         break;
     }
     frame++;
@@ -74,14 +74,14 @@ void TTitleMenu::render() {
         TCameraCtrl::restore_full_screen_view();
         saved_model_render_flags = model_render_flags;
         copy_argb(&saved_model_draw_color, &model_material_color);
-        if (state == 0) {
+        if (state == TITLE_MENU_PROMPT) {
             model_render_flags |= 0x10;
             set_constant_material(&color);
             bind_title_texture_list();
             draw_with_camera(get_record(10), 10, 0x22, -10.0f);
         }
         current_state = state;
-        if ((current_state == 1) || (current_state == 2)) {
+        if ((current_state == TITLE_MENU_CURSOR) || (current_state == TITLE_MENU_CONFIRMED)) {
             i = 11;
             do {
                 draw_record_with_camera(i, i);
@@ -90,12 +90,12 @@ void TTitleMenu::render() {
             bind_title_texture_list();
             set_additive_blend();
             cursor = get_cursor();
-            if (state == 1) {
+            if (state == TITLE_MENU_CURSOR) {
                 draw_record_with_camera(cursor + 15, 15);
                 draw_record_with_camera(cursor + 19, 19);
                 draw_record_with_camera(cursor + 23, 23);
             }
-            if (state == 2) {
+            if (state == TITLE_MENU_CONFIRMED) {
                 draw_record_with_camera(cursor + 27, 27);
                 draw_record_with_camera(cursor + 31, 31);
                 draw_record_with_camera(cursor + 35, 35);
@@ -131,7 +131,7 @@ void TTitleMenu::handle_cursor_input() {
     }
     if (test_pressed_buttons_packed(input, BUTTON_A) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
-        state = 2;
+        state = TITLE_MENU_CONFIRMED;
         play_sound_effect(0x40042309, 0, 0, 0);
     }
 }
@@ -141,7 +141,7 @@ void TTitleMenu::update_title_prompt() {
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_START) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
         play_sound_effect(0x52D01, 0, 0, 0);
-        state = 1;
+        state = TITLE_MENU_CURSOR;
     }
     wave = 1.0f + sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)((frame % 120) * 3))));
     color.a = (f32)(wave / 2.0f);
@@ -152,7 +152,7 @@ s32 TTitleMenu::get_cursor() {
 }
 
 s32 TTitleMenu::is_title_choice_confirmed() {
-    return state == 2;
+    return state == TITLE_MENU_CONFIRMED;
 }
 
 void TTitleMenu::draw_record_with_camera(s32 record, s32 camera) {

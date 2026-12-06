@@ -130,7 +130,7 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
     hit.kind = ATTACK_KIND_HEAL;
     hit.power = params.power;
     if (!is_split_screen()) {
-        TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 6);
+        TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), ATTACK_KIND_HEAL);
     }
     player->receive_direct_attack(source, hit, 0, TECHNIQUE_RESTA, -1);
     if (source->get_entity_id() == player->get_entity_id()) {

@@ -13,6 +13,58 @@ struct NanoDragoBehaviorParams {
     s32 int_params[2];   // get_int_parameter: 0 nano_drago_single_beam_power, 1 nano_drago_beam_power
 };
 
+// The mode numbers, named after their handlers in dispatch_action_state.
+enum TObjEneNanoDrago_mode {
+    NANO_DRAGO_MODE_IDLE = 0,
+    NANO_DRAGO_MODE_CIRCLING = 1,
+    NANO_DRAGO_MODE_ATTACK_UNUSED = 2,
+    NANO_DRAGO_MODE_MISS = 3, // TObjEnemyCustom::update_state_machine (never requested)
+    NANO_DRAGO_MODE_KNOCKBACK = 4,
+    NANO_DRAGO_MODE_DYING = 5,
+    NANO_DRAGO_MODE_FADE_IN = 7,
+    NANO_DRAGO_MODE_MULTI_BEAM = 9,
+    NANO_DRAGO_MODE_SINGLE_BEAM = 10,
+    NANO_DRAGO_MODE_FLIGHT = 11,
+    NANO_DRAGO_MODE_GROWTH = 12,
+};
+
+// The steps (state) of the handlers that run in several steps.
+enum TObjEneNanoDrago_idle_step {
+    NANO_DRAGO_IDLE_STEP_WANDER = 1, // 150 frames around home_position
+    NANO_DRAGO_IDLE_STEP_REST = 2,   // 90 frames standing, then from the start
+};
+
+enum TObjEneNanoDrago_circling_step {
+    NANO_DRAGO_CIRCLING_STEP_CIRCLE = 1, // walks a full circle, attacks when the target comes in front
+    NANO_DRAGO_CIRCLING_STEP_WANDER = 2, // 100 units toward home, then circles again or idles
+};
+
+enum TObjEneNanoDrago_single_beam_step {
+    NANO_DRAGO_SINGLE_BEAM_STEP_WIND_UP = 1, // to frame 5: the charge particle
+    NANO_DRAGO_SINGLE_BEAM_STEP_CHARGE = 2,  // to frame 20: the beam
+    NANO_DRAGO_SINGLE_BEAM_STEP_HOLD = 3,    // until state_timer runs out
+    NANO_DRAGO_SINGLE_BEAM_STEP_DONE = 4,    // picks the next mode
+};
+
+enum TObjEneNanoDrago_multi_beam_step {
+    NANO_DRAGO_MULTI_BEAM_STEP_WIND_UP = 1, // to frame 5: the charge particles
+    NANO_DRAGO_MULTI_BEAM_STEP_CHARGE = 2,  // to frame 20: one beam per target
+    NANO_DRAGO_MULTI_BEAM_STEP_HOLD = 3,    // until state_timer runs out
+    NANO_DRAGO_MULTI_BEAM_STEP_WANDER = 4,  // 45 frames toward home; takes off if a player comes near
+};
+
+enum TObjEneNanoDrago_flight_step {
+    NANO_DRAGO_FLIGHT_STEP_FLY = 1,  // takes off and flies to the destination
+    NANO_DRAGO_FLIGHT_STEP_LAND = 2, // comes down
+};
+
+enum TObjEneNanoDrago_dying_step {
+    NANO_DRAGO_DYING_STEP_FALL_DOWN = 1,        // on the ground: death motion to frame 30
+    NANO_DRAGO_DYING_STEP_FALL_FROM_FLIGHT = 2, // in the air: comes down during the motion
+    NANO_DRAGO_DYING_STEP_DELAY = 3,            // 30 frames, then the dead spot
+    NANO_DRAGO_DYING_STEP_SINK = 4,             // sinks into the ground and is destroyed
+};
+
 struct TObjEneNanoDrago : public TObjEnemyCustom {
     TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneNanoDrago();
@@ -49,7 +101,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     void load_entry_params_nanodrago(s32);
     s32 get_int_parameter(s32 index);
     f32 get_float_parameter(s32 index);
-    void update_attack(); // mode 2: empty
+    void update_attack(); // empty
     void clear_state7_flag();
     void update_growth_state();
     void update_circling_state();

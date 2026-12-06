@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/object/lobby/TObjRainbowLobby.h"
+#include "pso/object/lobby/LobbyThemeFade.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/TLobby.h"
@@ -27,9 +28,9 @@ TObjRainbowLobby::TObjRainbowLobby(TObject *parent, ObjectSetData *set_data) : T
     m_name = obj_rainbow_lobby_class_name;
     apply_object_set_data(set_data);
     if (is_lobby_event_active()) {
-        state = 0;
+        state = LOBBY_FADE_HIDDEN;
     } else {
-        state = 3;
+        state = LOBBY_FADE_SHOWN;
     }
     scale = 1.0f;
     model = shared_model_resource->models->model;
@@ -55,42 +56,42 @@ void *TObjRainbowLobby::create(ObjectSetData *set_data) {
 
 void TObjRainbowLobby::run_task() {
     switch (state) {
-    case 0:
+    case LOBBY_FADE_HIDDEN:
         if (TLobbyEventTheme::ended() != 0) {
-            state = 2;
+            state = LOBBY_FADE_IN;
         }
         break;
-    case 2:
+    case LOBBY_FADE_IN:
         scale += 0.1f;
         if (scale >= 1.0f) {
             scale = 1.0f;
-            state = 3;
+            state = LOBBY_FADE_SHOWN;
         }
         break;
-    case 1:
+    case LOBBY_FADE_OUT:
         scale -= 0.1f;
         if (scale <= 0.0f) {
             scale = 0.0f;
-            state = 0;
+            state = LOBBY_FADE_HIDDEN;
         }
         break;
-    case 3:
+    case LOBBY_FADE_SHOWN:
     default:
         if (TLobbyEventTheme::started() != 0) {
-            state = 1;
+            state = LOBBY_FADE_OUT;
         }
         break;
     }
 }
 
 void TObjRainbowLobby::render() {
-    if (state != 0) {
+    if (state != LOBBY_FADE_HIDDEN) {
         begin_effect_render();
         set_texture_list(texlist);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if (state != 3) {
+        if (state != LOBBY_FADE_SHOWN) {
             scale_matrix(NULL, scale, 1.0f, scale);
         }
         draw_ginja_object(model);

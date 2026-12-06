@@ -3,6 +3,14 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
+// recoil_phase: a shot swings the launcher back (recoil_angle to -70 degrees), then it returns.
+enum TItemWeaponDrillLauncher_recoil_phase {
+    DRILL_RECOIL_AT_REST = 0,
+    DRILL_RECOIL_RETURNING = 1,
+    DRILL_RECOIL_SWINGING_BACK = 2,
+    DRILL_RECOIL_BACK = 3,
+};
+
 // Made by TItemWeaponDrillLauncher::create.
 class TItemWeaponDrillLauncher : public TItemWeapon {
 public:
@@ -15,7 +23,7 @@ public:
     s32 projectile_visible; // drill_launcher_return_timer sets it back
     s32 projectile_spin;
     s32 recoil_angle; // rotate_matrix_z in transform_model_node
-    s32 recoil_phase;
+    TItemWeaponDrillLauncher_recoil_phase recoil_phase;
 };
 
 #endif

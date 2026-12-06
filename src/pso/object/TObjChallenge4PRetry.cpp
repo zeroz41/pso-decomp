@@ -3,6 +3,7 @@
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/object/TObjChallenge4PRetry.h"
 #include "pso/quest/challenge/TChallenge4P.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowSubComCard.h"
@@ -64,7 +65,7 @@ s32 init_jungle_area(void) {
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         switch (((s32)get_current_floor_area())) {
         case AREA_CENTRAL_CONTROL_AREA:
-            set_story_flag_or_send_quest_flag(0x51);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_CENTRAL_CONTROL_AREA_REACHED);
             break;
         }
     }
@@ -109,10 +110,10 @@ s32 initialize_boss_scene(void) {
         area = get_current_floor_area();
         switch (area) {
         case AREA_SEABED_UPPER:
-            set_story_flag_or_send_quest_flag(0x54);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_SEABED_UPPER_REACHED);
             break;
         case AREA_SEABED_LOWER:
-            set_story_flag_or_send_quest_flag(0x55);
+            set_story_flag_or_send_quest_flag(STORY_FLAG_SEABED_LOWER_REACHED);
             break;
         }
     }
@@ -148,7 +149,7 @@ void TObjChallenge4PRetry::open_message_window() {
     }
     this->message = TWindowMessage::create(get_window_layout_position(57), message_window_position, 1);
     if (this->message != NULL) {
-        this->message->append_line(get_message_text(94), 1);
+        this->message->append_line(get_message_text(TEXT_GAME_MESSAGES_LEADER_SELECTING_RETRY), 1);
     }
 }
 
@@ -168,8 +169,8 @@ void TObjChallenge4PRetry::open_giveup_window() {
     this->menu =
         reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
     if (this->menu != NULL) {
-        this->menu->add_text_entry(get_message_text(91), 5, 0);
-        this->menu->add_text_entry(get_message_text(92), 5, 1);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_TRY_AGAIN), 5, 0);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_QUIT), 5, 1);
         this->menu->calc_window_size();
         this->menu->set_loss_flag();
         this->menu->set_selected_index(0);
@@ -245,7 +246,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
         queue_destruction();
         if (is_quest_active() == 1) {
             TLobby::clear_counter();
-            evt2_random_enemies_mode = 0;
+            quest_source = QUEST_SOURCE_NONE;
             set_keyboard_input_flag();
         }
         return;
@@ -256,7 +257,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
         close_message_window();
         close_window();
         countdown = 30;
-        state = 4;
+        state = CHALLENGE_4P_RETRY_STATE_DESTROY_COUNTDOWN;
         return;
     default:
         if ((is_designated != 0) && (selection_sent == 0)) {
@@ -264,7 +265,7 @@ void TObjChallenge4PRetry::giveup_window_handle_select() {
             close_giveup_window();
             close_message_window();
             open_giveup_window();
-            state = 2;
+            state = CHALLENGE_4P_RETRY_STATE_RETRY_MENU;
         }
         break;
     }
@@ -284,7 +285,7 @@ void TObjChallenge4PRetry::handle_retry_menu_select() {
             send_giveup_to_all_players();
             play_effect_all_players();
             this->selection_sent = 1;
-            this->state = 3;
+            this->state = CHALLENGE_4P_RETRY_STATE_LOSS_SEQUENCE;
         }
     }
 }
@@ -297,7 +298,7 @@ void TObjChallenge4PRetry::update_challenge_4p_retry() {
         test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         send_giveup_to_all_players();
         close_giveup_window();
-        this->state = 2;
+        this->state = CHALLENGE_4P_RETRY_STATE_RETRY_MENU;
     }
 }
 
@@ -318,7 +319,7 @@ void TObjChallenge4PRetry::update_giveup() {
     flag = 1;
     for (i = 0; i < 4; i++) {
         TObjPlayer *player = get_player_by_client_id(i);
-        if (player != NULL && player->test_actor_flags(0x02000000)) {
+        if (player != NULL && player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             flag = 0;
             break;
         }
@@ -327,12 +328,12 @@ void TObjChallenge4PRetry::update_giveup() {
         if (this->is_designated != 0) {
             send_giveup_to_all_players();
             close_giveup_window();
-            this->state = 2;
+            this->state = CHALLENGE_4P_RETRY_STATE_RETRY_MENU;
         } else {
             send_giveup_to_all_players();
             play_effect_all_players();
             open_message_window();
-            this->state = 3;
+            this->state = CHALLENGE_4P_RETRY_STATE_LOSS_SEQUENCE;
         }
     }
 }
@@ -340,19 +341,19 @@ void TObjChallenge4PRetry::update_giveup() {
 void TObjChallenge4PRetry::run_task() {
     this->is_designated = is_designated_client();
     switch (this->state) {
-    case 0:
+    case CHALLENGE_4P_RETRY_STATE_WAIT_IN_PIONEER2:
         this->update_giveup();
         break;
-    case 1:
+    case CHALLENGE_4P_RETRY_STATE_CONFIRM_UNUSED:
         this->update_challenge_4p_retry();
         break;
-    case 2:
+    case CHALLENGE_4P_RETRY_STATE_RETRY_MENU:
         this->handle_retry_menu_select();
         break;
-    case 3:
+    case CHALLENGE_4P_RETRY_STATE_LOSS_SEQUENCE:
         giveup_window_handle_select();
         break;
-    case 4:
+    case CHALLENGE_4P_RETRY_STATE_DESTROY_COUNTDOWN:
         this->countdown_and_destroy();
         break;
     }
@@ -376,7 +377,7 @@ TObjChallenge4PRetry::TObjChallenge4PRetry(TObject *parent) : TObject(parent) {
     this->selection_sent = 0;
     this->menu = NULL;
     this->message = NULL;
-    this->state = 0;
+    this->state = CHALLENGE_4P_RETRY_STATE_WAIT_IN_PIONEER2;
 }
 
 void *TObjChallenge4PRetry::create(TObject *parent) {

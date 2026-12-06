@@ -11,7 +11,7 @@ struct BmlResource;
 struct TObjCurtainLobby : public TObjMapObject {
     TObjCurtainLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCurtainLobby();
-    s32 state; // 0 hidden, 2 growing, 3 shown, 1 shrinking
+    s32 state; // lobby_theme_fade_state
     // The filtered event theme with 13 folded into 12.
     s32 get_lobby_theme_clamped();
     // run_task's demo-mode step, empty in this build.

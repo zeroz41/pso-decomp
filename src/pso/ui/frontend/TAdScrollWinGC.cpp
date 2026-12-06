@@ -31,19 +31,19 @@ TAdScrollWinGC::TAdScrollWinGC(TObject *parent, s32 mode, const char *text) : TO
     m_window = NULL;
     m_mode = mode;
     pad_48 = 0;
-    m_state = 0;
+    m_state = SCROLL_WIN_STATE_OPEN;
     m_close_timer = 0;
     base = get_scroll_delay_for_mode();
     m_window = create_message_log_window((const NJS_POINT2 *)pos, size, 0);
     switch (m_mode) {
-    case 0:
-    case 1:
+    case SCROLL_WIN_MODE_HUNTERS_LICENSE:
+    case SCROLL_WIN_MODE_LICENSE_TERMS:
         for (i = 0; i < 10; i++) {
             m_window->TWindowMessage::append_line(get_localized_text_entry(TEXT_GROUP_SCROLL_WINDOW, base + i), 1);
         }
         break;
-    case 2:
-    case 3:
+    case SCROLL_WIN_MODE_LOBBY_TEXT:
+    case SCROLL_WIN_MODE_TEXT:
         m_window->TWindowMessage::append_line(text, 1);
         break;
     }
@@ -69,9 +69,9 @@ TAdScrollWinGC::~TAdScrollWinGC() {
 void TAdScrollWinGC::run_task() {
     s32 d;
     switch (m_state) {
-    case 0:
+    case SCROLL_WIN_STATE_OPEN:
         break;
-    case 1:
+    case SCROLL_WIN_STATE_CLOSING:
         if (++m_close_timer > 4.5f) {
             queue_destruction();
             return;
@@ -105,23 +105,23 @@ void TAdScrollWinGC::close_window() {
 
 void TAdScrollWinGC::close() {
     close_window();
-    m_state = 1;
+    m_state = SCROLL_WIN_STATE_CLOSING;
 }
 
 s32 TAdScrollWinGC::get_scroll_delay_for_mode() {
     s32 r = 0;
     switch (m_mode) {
-    case 0:
-        if (has_network_adapter(4) != 0) {
+    case SCROLL_WIN_MODE_HUNTERS_LICENSE:
+        if (has_network_adapter(NETWORK_ADAPTER_MODE_BROADBAND) != 0) {
             r = 20;
         } else {
             r = 0;
         }
         break;
-    case 1:
+    case SCROLL_WIN_MODE_LICENSE_TERMS:
         r = 10;
         break;
-    case 2:
+    case SCROLL_WIN_MODE_LOBBY_TEXT:
         r = -1;
         break;
     }

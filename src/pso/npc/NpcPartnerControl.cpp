@@ -32,7 +32,7 @@
 // TNpcPartnerSpawner, TObjBase::is_active, the 4-player notifiers and the
 // partner dialogue code share one .data block (dialogue state, vtable, jumptable).
 
-PartnerRemark npc_partner_dialogue_state[25] = { 0 };
+PartnerRemark npc_partner_dialogue_state[PARTNER_REMARK_COUNT] = { 0 };
 
 #pragma opt_pointer_analysis on
 
@@ -106,7 +106,7 @@ void init_partner_dialogue() {
     for (i = 0; i < ARRAY_COUNT(partner_dialogue_table); i++) {
         for (j = 0; j < ARRAY_COUNT(partner_dialogue_table[0].kind); j++) {
             partner_dialogue_table[i].text[j] = 0;
-            partner_dialogue_table[i].kind[j] = 25;
+            partner_dialogue_table[i].kind[j] = PARTNER_REMARK_NONE;
         }
     }
 }
@@ -120,7 +120,7 @@ void send_npc_create(s32 controller_id, s32 npc_type) {
     cmd.init();
     cmd.npc_client_id = NO_ENTITY_ID;
     cmd.controller_id = controller_id;
-    cmd.command = 0;
+    cmd.command = NPC_CONTROL_CREATE;
     cmd.npc_type = npc_type;
     cmd.npc_client_id = 1;
     cmd.send();
@@ -134,7 +134,7 @@ void send_npc_control_notify_players(s32 controller_id, s32 npc_client_id, s32 n
     cmd.controller_id = controller_id;
     i = 0;
     cmd.npc_client_id = NO_ENTITY_ID;
-    cmd.command = 3;
+    cmd.command = NPC_CONTROL_CREATE_PK;
     cmd.npc_type = npc_type;
     cmd.npc_client_id = npc_client_id;
     for (; i < 4; i++) {
@@ -151,7 +151,7 @@ void create_default_companion(u16 leader, s32 appearance, Vec *pos, s32 heading)
     cmd.init();
     cmd.npc_client_id = NO_ENTITY_ID;
     cmd.controller_id = leader;
-    cmd.command = 0;
+    cmd.command = NPC_CONTROL_CREATE;
     cmd.npc_type = appearance;
     cmd.npc_client_id = 1;
     set_arrival_override_coords(1, heading, pos->x, pos->y, pos->z);
@@ -164,7 +164,7 @@ void create_companion(u16 leader, u16 slot, s32 appearance, Vec *pos, s32 headin
     cmd.init();
     cmd.controller_id = leader;
     cmd.npc_client_id = NO_ENTITY_ID;
-    cmd.command = 0;
+    cmd.command = NPC_CONTROL_CREATE;
     cmd.npc_type = appearance;
     cmd.npc_client_id = slot;
     set_arrival_override_coords(cmd.npc_client_id, heading, pos->x, pos->y, pos->z);
@@ -180,7 +180,7 @@ void send_npc_control_create(u16 controller_id, u16 npc_client_id, s32 npc_type,
     cmd.controller_id = controller_id;
     i = 0;
     cmd.npc_client_id = NO_ENTITY_ID;
-    cmd.command = 3;
+    cmd.command = NPC_CONTROL_CREATE_PK;
     cmd.npc_type = npc_type;
     for (; i < 4; i++) {
         if ((player = get_player_by_client_id(i)) != NULL) {
@@ -197,7 +197,7 @@ void send_npc_stop_6x69(s32 npc_client_id) {
     G_NPCControl_6x69 cmd;
     cmd.init();
     cmd.controller_id = npc_client_id;
-    cmd.command = 1;
+    cmd.command = NPC_CONTROL_STOP;
     cmd.send();
 }
 
@@ -205,7 +205,7 @@ void send_npc_control_6x69(s32 controller_id) {
     G_NPCControl_6x69 cmd;
     cmd.init();
     cmd.controller_id = controller_id;
-    cmd.command = 2;
+    cmd.command = NPC_CONTROL_PLAY;
     cmd.send();
 }
 
@@ -219,7 +219,7 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
         return;
     }
     switch (cmd->command) {
-    case 0:
+    case NPC_CONTROL_CREATE:
         if (cmd->npc_client_id == local_client_id) {
             return;
         }
@@ -227,7 +227,8 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
             return;
         }
         if (controller_id == local_client_id) {
-            p = create_player_object(cmd->npc_client_id, 5, load_npc_player_template(cmd->npc_type));
+            p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_LOCAL_NPC,
+                                     load_npc_player_template(cmd->npc_type));
             if (p == NULL) {
                 return;
             }
@@ -236,19 +237,20 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
             p->set_npc_control_state(cmd->npc_type);
             new TNpcPlayer((u16)local_client_id, cmd->npc_client_id, cmd->npc_type, tl_00);
         } else {
-            p = create_player_object(cmd->npc_client_id, 4, load_npc_player_template(cmd->npc_type));
+            p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_REMOTE,
+                                     load_npc_player_template(cmd->npc_type));
             if (p != NULL) {
                 p->reset_motion_fields();
             }
         }
         break;
-    case 1:
+    case NPC_CONTROL_STOP:
         p = get_player_by_client_id(controller_id);
         if (p != NULL && p->obj_isState3_324()) {
             p->set_npc_controller(NO_ENTITY_ID);
         }
         break;
-    case 2:
+    case NPC_CONTROL_PLAY:
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
             if (p != NULL && p->obj_isState3_324()) {
@@ -256,12 +258,13 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
             }
         }
         break;
-    case 3:
+    case NPC_CONTROL_CREATE_PK:
         if (cmd->npc_client_id == NO_ENTITY_ID) {
             return;
         }
         if (controller_id == local_client_id) {
-            p = create_player_object(cmd->npc_client_id, 5, load_npc_player_template(cmd->npc_type));
+            p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_LOCAL_NPC,
+                                     load_npc_player_template(cmd->npc_type));
             if (p == NULL) {
                 return;
             }
@@ -271,7 +274,8 @@ void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
             p->set_npc_control_state(cmd->npc_type);
             new TNpcPlayer((u16)local_client_id, cmd->npc_client_id, cmd->npc_type, 1, tl_00);
         } else {
-            p = create_player_object(cmd->npc_client_id, 4, load_npc_player_template(cmd->npc_type));
+            p = create_player_object(cmd->npc_client_id, PLAYER_CONTROL_ROLE_REMOTE,
+                                     load_npc_player_template(cmd->npc_type));
             if (p != NULL) {
                 p->reset_motion_fields();
                 TObjPlayer::send_enable_pk_mode(p);
@@ -316,7 +320,7 @@ void send_6x3e_to_all_players(const Vec *pos, s32 angle) {
         player = get_player_by_client_id(i);
         if (player != NULL && player->obj_isState3_324() && player->get_npc_controller() != NO_ENTITY_ID) {
             near_enemy = 0;
-            if (player->test_actor_flags(0x100000)) {
+            if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
                 near_enemy = 1;
             }
             cmd.init();
@@ -334,22 +338,22 @@ void show_partner_chatter_for_key(s16 key) {
     TObjPlayer *player;
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player && player->obj_isState3_324() && key == player->get_room() && !(partner_chatter_flags & 2) &&
-            npc_partner_dialogue_state[21].text[0]) {
+        if (player && player->obj_isState3_324() && key == player->get_room() &&
+            !(partner_chatter_flags & PARTNER_CHATTER_DISABLED) && npc_partner_dialogue_state[21].text[0]) {
             TWindowCtrl::open(player->get_entity_id(), npc_partner_dialogue_state[21].text, 0x1B);
         }
     }
 }
 
 void notify_partner_room_cleared(s32 room) {
-    char *remark = npc_partner_dialogue_state[18].text;
+    char *remark = npc_partner_dialogue_state[PARTNER_REMARK_ROOM_CLEARED].text;
     s32 i;
     TObjPlayer *player;
     i = 0;
     do {
         player = get_player_by_client_id(i);
         if (player != NULL && player->obj_isState3_324() && room == player->get_room() &&
-            !(partner_chatter_flags & 2) && *remark != 0) {
+            !(partner_chatter_flags & PARTNER_CHATTER_DISABLED) && *remark != 0) {
             TWindowCtrl::open(player->get_entity_id(), remark, 0x1B);
         }
         i += 1;
@@ -379,11 +383,11 @@ void delete_npc_players() {
 }
 
 void disable_partner_chatter() {
-    partner_chatter_flags |= 2;
+    partner_chatter_flags |= PARTNER_CHATTER_DISABLED;
 }
 
 void enable_partner_chatter() {
-    partner_chatter_flags &= ~2;
+    partner_chatter_flags &= ~PARTNER_CHATTER_DISABLED;
 }
 
 void send_stop_at_position(u16 id, const Vec *pos, s32 angle) {
@@ -394,7 +398,7 @@ void send_stop_at_position(u16 id, const Vec *pos, s32 angle) {
     player = get_player_by_client_id(id);
     near_enemy = 0;
     if (player != NULL) {
-        if (player->test_actor_flags(0x100000)) {
+        if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
             near_enemy = 1;
         }
         cmd.header.client_id = id;
@@ -440,7 +444,7 @@ void quest_player_look_at_partner(u16 src) {
     }
     cmd.init();
     near_enemy = 0;
-    if (player->test_actor_flags(0x100000)) {
+    if (player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR)) {
         near_enemy = 1;
     }
     angle = (s32)(RADIANS_TO_ANGLE *
@@ -470,7 +474,7 @@ void quest_player_face_actor(u16 src, u16 dst) {
         return;
     }
     cmd.init();
-    player->test_actor_flags(0x100000);
+    player->test_actor_flags(ACTOR_FLAG_TARGET_NEAR);
     angle = (s32)(RADIANS_TO_ANGLE *
                   atan2_float(target->position.x - player->position.x, target->position.z - player->position.z));
     cmd.header.client_id = src;
@@ -554,7 +558,8 @@ s32 TObjBase::is_active() {
     int active;
 
     active = 0;
-    if ((this != NULL) && all_parents_unqueued_for_destruction() && !(actorFlags & 0x02040800)) {
+    if ((this != NULL) && all_parents_unqueued_for_destruction() &&
+        !(actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN))) {
         active = 1;
     }
     return (u8)active;
@@ -629,48 +634,48 @@ void apply_player_slot_status(s32 client, u32 status) {
         return;
     }
     switch (status) {
-    case 0:
+    case PLAYER_SLOT_STATUS_POISON:
         player->set_actor_flags(ACTOR_STATUS_POISON);
         break;
-    case 1:
+    case PLAYER_SLOT_STATUS_PARALYZE:
         player->set_actor_flags(ACTOR_STATUS_PARALYSIS);
         break;
-    case 2:
+    case PLAYER_SLOT_STATUS_SHOCK:
         player->set_actor_flags(ACTOR_STATUS_SHOCK);
         break;
-    case 3:
+    case PLAYER_SLOT_STATUS_FREEZE:
         player->set_actor_flags(ACTOR_STATUS_FREEZE);
         break;
-    case 4:
+    case PLAYER_SLOT_STATUS_SLOW:
         player->set_actor_flags(ACTOR_STATUS_SLOW);
         break;
-    case 5:
+    case PLAYER_SLOT_STATUS_CONFUSE:
         player->set_actor_flags(ACTOR_STATUS_CONFUSE);
         break;
-    case 6: {
+    case PLAYER_SLOT_STATUS_SHIFTA: {
         StatStatusReceipt shifta = { ATTACK_KIND_SHIFTA, 20.0f };
         player->apply_attack_stat_status(&shifta);
         break;
     }
-    case 7: {
+    case PLAYER_SLOT_STATUS_DEBAND: {
         StatStatusReceipt deband = { ATTACK_KIND_DEBAND, 20.0f };
         player->apply_defense_stat_status(&deband);
         break;
     }
-    case 8: {
+    case PLAYER_SLOT_STATUS_JELLEN: {
         StatStatusReceipt jellen = { ATTACK_KIND_JELLEN, 20.0f };
         player->apply_attack_stat_status(&jellen);
         break;
     }
-    case 9: {
+    case PLAYER_SLOT_STATUS_ZALURE: {
         StatStatusReceipt zalure = { ATTACK_KIND_ZALURE, 20.0f };
         player->apply_defense_stat_status(&zalure);
         break;
     }
-    case 10:
+    case PLAYER_SLOT_STATUS_RESTORE_HP:
         player->set_hp_clamped(player->get_hpmax());
         break;
-    case 11:
+    case PLAYER_SLOT_STATUS_RESTORE_TP:
         player->set_tp(player->get_tpmax());
         break;
     }
@@ -682,7 +687,8 @@ void set_partner_dialogue_override(const char *text, s32 kind, u16 player) {
         return;
     }
     for (i = 0; i < ARRAY_COUNT(partner_dialogue_table[0].kind); i++) {
-        if (partner_dialogue_table[player].kind[i] == 25 || kind == partner_dialogue_table[player].kind[i]) {
+        if (partner_dialogue_table[player].kind[i] == PARTNER_REMARK_NONE ||
+            kind == partner_dialogue_table[player].kind[i]) {
             partner_dialogue_table[player].kind[i] = kind;
             partner_dialogue_table[player].text[i] = text;
             return;

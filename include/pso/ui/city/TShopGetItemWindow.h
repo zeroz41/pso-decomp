@@ -11,6 +11,17 @@ class TWindowShop;
 struct TWindowInputNumber;
 struct TWindowHelpItem;
 
+// TShopGetItemWindow::state (the check room's withdraw list), named after update_state's handlers.
+enum shop_get_item_state_id {
+    SHOP_GET_ITEM_BUILD_LIST = 0,
+    SHOP_GET_ITEM_SELECT = 1,
+    SHOP_GET_ITEM_NUMBER_INPUT = 2,
+    SHOP_GET_ITEM_CONFIRM = 3,
+    SHOP_GET_ITEM_RETURN_TO_LIST = 4,
+    SHOP_GET_ITEM_CLOSE_EMPTY = 6, // runs on_empty
+    SHOP_GET_ITEM_CLOSE = 7,       // runs on_close
+};
+
 struct TShopGetItemWindow : public TShopWindowBase {
     TShopGetItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player);
     virtual ~TShopGetItemWindow();

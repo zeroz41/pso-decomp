@@ -25,7 +25,7 @@ s32 TShopEquipmentSequence::slot_active_flags[4];
 extern const char *shop_equipment_sequence_class_name;
 TShopEquipmentSequence *shop_equipment_sequence_instance;
 s32 shop_equipment_pending_message;
-s32 shop_equipment_pending_state;
+arms_shop_state_id shop_equipment_pending_state;
 
 const char *shop_equipment_sequence_class_name = "TShopEquipmentSequence";
 
@@ -45,14 +45,14 @@ void TShopEquipmentSequence::release_slot_active_flags() {
 
 TShopEquipmentSequence::TShopEquipmentSequence(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
     m_name = shop_equipment_sequence_class_name;
-    state = 0;
+    state = ARMS_SHOP_RESTORE_PLAYER_STATE;
     this->player = player;
     choice_menu = NULL;
     meseta_window = NULL;
     counter_camera = NULL;
     shop_equipment_sequence_instance = this;
     shop_equipment_pending_message = 0;
-    shop_equipment_pending_state = 0;
+    shop_equipment_pending_state = ARMS_SHOP_RESTORE_PLAYER_STATE;
     TShopEquipmentSequence::slot_active_flags[get_split_screen_slot()] = 1;
 }
 
@@ -75,35 +75,35 @@ TShopEquipmentSequence::~TShopEquipmentSequence() {
 
 void TShopEquipmentSequence::update_state() {
     switch (state) {
-    case 0:
+    case ARMS_SHOP_RESTORE_PLAYER_STATE:
         TShopSequence::restore_player_state();
-        set_state(1);
+        set_state(ARMS_SHOP_OPEN_GREETING);
         return;
-    case 1:
+    case ARMS_SHOP_OPEN_GREETING:
         open_greeting();
         return;
-    case 2:
+    case ARMS_SHOP_BUY_SELL_CHOICE:
         update_buy_sell_choice();
         return;
-    case 3:
+    case ARMS_SHOP_OPEN_BUY_WINDOW:
         open_buy_window();
         return;
-    case 4:
+    case ARMS_SHOP_OPEN_SELL_WINDOW:
         open_sell_window();
         return;
-    case 5:
-        set_state(9);
+    case ARMS_SHOP_CLOSE_5_UNUSED:
+        set_state(ARMS_SHOP_CLOSE);
         return;
-    case 6:
-        set_state(9);
+    case ARMS_SHOP_CLOSE_6_UNUSED:
+        set_state(ARMS_SHOP_CLOSE);
         return;
-    case 7:
+    case ARMS_SHOP_WINDOW_OPEN:
         equipment_shop_state_stub();
         return;
-    case 9:
+    case ARMS_SHOP_CLOSE:
         close_if_done();
         return;
-    case 8:
+    case ARMS_SHOP_MESSAGE_ACK:
         handle_confirm();
     default:
         return;
@@ -115,9 +115,9 @@ void TShopEquipmentSequence::open_greeting() {
     pos.x = 332.0f;
     pos.y = 80.0f;
     create_message_window(get_window_layout_position(44), &pos);
-    display_shop_message(39, 1);
+    display_shop_message(SHOP_TEXT_ARMS_SHOP_WELCOME, 1);
     meseta_window = (TWindowBase *)create_meseta_window((s32)(unsigned short)get_player_entity_id());
-    set_state(2);
+    set_state(ARMS_SHOP_BUY_SELL_CHOICE);
     counter_camera = set_service_counter_camera(this, 3);
 }
 
@@ -136,21 +136,21 @@ void TShopEquipmentSequence::update_buy_sell_choice() {
     if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();
         if (r == 0) {
-            set_state(3);
+            set_state(ARMS_SHOP_OPEN_BUY_WINDOW);
             choice_menu->close();
             choice_menu = NULL;
             return;
         }
         if (r == 1) {
-            set_state(4);
+            set_state(ARMS_SHOP_OPEN_SELL_WINDOW);
             choice_menu->close();
             choice_menu = NULL;
             return;
         }
     }
     if (choice_menu != NULL && choice_menu->is_cancelled()) {
-        this->display_shop_message(44, 1);
-        set_state(9);
+        this->display_shop_message(SHOP_TEXT_THANK_YOU, 1);
+        set_state(ARMS_SHOP_CLOSE);
         choice_menu->close();
         choice_menu = NULL;
     }
@@ -160,7 +160,7 @@ void TShopEquipmentSequence::open_buy_window() {
     TShopEquipmentListWindow *o = new TShopEquipmentListWindow(tl_05, this, player);
     o->on_close = exit;
     reset_controller_input_state();
-    set_state(7);
+    set_state(ARMS_SHOP_WINDOW_OPEN);
 }
 
 void TShopEquipmentSequence::open_sell_window() {
@@ -168,7 +168,7 @@ void TShopEquipmentSequence::open_sell_window() {
     o->on_close = exit;
     o->on_empty = init_window;
     reset_controller_input_state();
-    set_state(7);
+    set_state(ARMS_SHOP_WINDOW_OPEN);
 }
 
 void TShopEquipmentSequence::close_if_done() {
@@ -190,16 +190,16 @@ void TShopEquipmentSequence::handle_confirm() {
 
 void TShopEquipmentSequence::exit(TShopWindowBase *window) {
     if (window != NULL) {
-        window->display_shop_message(26, 1);
-        window->set_state(2);
+        window->display_shop_message(SHOP_TEXT_ANY_OTHER_HELP, 1);
+        window->set_state(ARMS_SHOP_BUY_SELL_CHOICE);
     }
 }
 
 void TShopEquipmentSequence::init_window(TShopWindowBase *window) {
     if (window != NULL) {
-        window->display_shop_message(27, 1);
-        window->set_state(8);
-        shop_equipment_pending_message = 26;
-        shop_equipment_pending_state = 2;
+        window->display_shop_message(SHOP_TEXT_NO_ITEMS_TO_SELL, 1);
+        window->set_state(ARMS_SHOP_MESSAGE_ACK);
+        shop_equipment_pending_message = SHOP_TEXT_ANY_OTHER_HELP;
+        shop_equipment_pending_state = ARMS_SHOP_BUY_SELL_CHOICE;
     }
 }

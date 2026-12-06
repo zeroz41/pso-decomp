@@ -103,7 +103,7 @@ void TTecSifta::apply_to_player(TObjPlayer *player) {
         hit.kind = ATTACK_KIND_SHIFTA;
         hit.power = params.power;
         if (!is_split_screen()) {
-            TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 9);
+            TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), ATTACK_KIND_SHIFTA);
         }
         player->receive_direct_attack(source, hit, 0, TECHNIQUE_SHIFTA, -1);
     }

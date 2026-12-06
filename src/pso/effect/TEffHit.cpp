@@ -11,7 +11,7 @@ void TEffHit::create(const Vec *position) {
 TEffHit::TEffHit(const Vec *initial_position) : TEffect() {
     m_name = class_name;
     VecCopy(&position, initial_position);
-    state = 0;
+    state = EFF_HIT_SPAWN_PARTICLES;
 }
 
 TEffHit::~TEffHit() {}
@@ -20,9 +20,9 @@ void TEffHit::run_task() {
     Vec shifted_position;
     s32 particle;
     switch (state) {
-    case 0:
+    case EFF_HIT_SPAWN_PARTICLES:
         particle = 0;
-        state = 1;
+        state = EFF_HIT_EXPIRE;
         do {
             if (particle == 2) {
                 shifted_position.x = position.x;
@@ -37,7 +37,7 @@ void TEffHit::run_task() {
             particle++;
         } while (particle < 4);
         return;
-    case 1:
+    case EFF_HIT_EXPIRE:
         age++;
         if (age > 60) {
             queue_destruction();

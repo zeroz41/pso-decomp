@@ -94,7 +94,7 @@ TCameraFollow::TCameraFollow() {
     camera_override_client_id = NO_ENTITY_ID;
     follow_flags = 0;
     idle_frames = 0;
-    motion_state = 0;
+    motion_state = FOLLOW_CAMERA_STILL;
     eye_offset.x = 0.0f;
     eye_offset.y = 0.0f;
     eye_offset.z = 0.0f;
@@ -197,7 +197,7 @@ void TCameraFollow::run_task() {
             update_manual_camera();
         } else {
             actor_flags = this->actor->actorFlags;
-            if ((actor_flags & 0x100000) || (actor_flags & ACTOR_STATUS_FREEZE)) {
+            if ((actor_flags & ACTOR_FLAG_TARGET_NEAR) || (actor_flags & ACTOR_STATUS_FREEZE)) {
                 idle_frames = 0;
             } else if (actor_flags & ACTOR_FLAG_DEAD) {
                 idle_frames = 0;
@@ -371,9 +371,9 @@ void TCameraFollow::update_follow_settings() {
         src = &camera_ctrl_instance->pos;
     }
     if (horizontal_distance_squared(&camera_ctrl_instance->tgt, src) >= 529.0f) {
-        this->follow_flags |= 4;
+        this->follow_flags |= FOLLOW_FLAG_EYE_FAR;
     } else {
-        this->follow_flags &= ~4;
+        this->follow_flags &= ~FOLLOW_FLAG_EYE_FAR;
     }
     if (this->predict_obstruction() != 0) {
         if (is_split_screen()) {
@@ -382,14 +382,14 @@ void TCameraFollow::update_follow_settings() {
             src = &camera_ctrl_instance->pos;
         }
         if (horizontal_distance_squared(src, &this->actor->position) > 400.0f) {
-            this->follow_flags |= 1;
+            this->follow_flags |= FOLLOW_FLAG_OBSTRUCTED;
         } else {
-            this->follow_flags |= 1;
-            this->follow_flags |= 0x10;
+            this->follow_flags |= FOLLOW_FLAG_OBSTRUCTED;
+            this->follow_flags |= FOLLOW_FLAG_OBSTRUCTED_CLOSE;
         }
     } else {
-        this->follow_flags &= ~1;
-        this->follow_flags &= ~0x10;
+        this->follow_flags &= ~FOLLOW_FLAG_OBSTRUCTED;
+        this->follow_flags &= ~FOLLOW_FLAG_OBSTRUCTED_CLOSE;
     }
     this->select_follow_camera_offsets();
 }
@@ -420,7 +420,7 @@ void TCameraFollow::select_follow_camera_offsets() {
         TBoss8Dragon::get_camera_offsets(&target_offset, &eye_offset);
         request_follow_camera_offsets(&target_offset, &eye_offset, CAMERA_ALL_VIEWS);
     } else {
-        if (!(this->follow_flags & 8)) {
+        if (!(this->follow_flags & FOLLOW_FLAG_OFFSETS_REQUESTED)) {
             this->set_target_yaw(this->actor->rotation.y + ANGLE_DEGREES(180));
             this->target_offset.x = 0.0f;
             this->target_offset.y = 19.8f;
@@ -433,7 +433,7 @@ void TCameraFollow::select_follow_camera_offsets() {
                 this->eye_offset.y *= 0.9f;
             }
         }
-        this->follow_flags &= ~8;
+        this->follow_flags &= ~FOLLOW_FLAG_OFFSETS_REQUESTED;
     }
 }
 
@@ -474,26 +474,26 @@ void TCameraFollow::update_follow_motion_state() {
             moving = 1;
         }
         switch (motion_state) {
-        case 0:
+        case FOLLOW_CAMERA_STILL:
             if (moving != 0) {
-                motion_state = 1;
+                motion_state = FOLLOW_CAMERA_MOVING;
             }
             player = this->actor;
             actor_flags = player->actorFlags;
-            if ((actor_flags & 0x100000) || (actor_flags & ACTOR_STATUS_FREEZE) ||
+            if ((actor_flags & ACTOR_FLAG_TARGET_NEAR) || (actor_flags & ACTOR_STATUS_FREEZE) ||
                 (player->mode == PLAYER_ACTION_TECHNIQUE)) {
                 idle_frames = 0;
             }
             if (idle_frames > 250) {
-                motion_state = 2;
+                motion_state = FOLLOW_CAMERA_RECENTERING;
                 return;
             }
             break;
-        case 1:
+        case FOLLOW_CAMERA_MOVING:
             idle_frames = 0;
             follow = follow_flags;
-            if (follow & 1) {
-                if (follow & 0x10) {
+            if (follow & FOLLOW_FLAG_OBSTRUCTED) {
+                if (follow & FOLLOW_FLAG_OBSTRUCTED_CLOSE) {
                     eye_rate = 0.05f;
                     yaw = approach_camera_angle(yaw, get_target_yaw(), ANGLE_DEGREES(2));
                 } else {
@@ -502,7 +502,7 @@ void TCameraFollow::update_follow_motion_state() {
                     yaw = this->actor->rotation.y + ANGLE_DEGREES(180);
                 }
             } else {
-                rate = (follow & 4) ? 2 : 5;
+                rate = (follow & FOLLOW_FLAG_EYE_FAR) ? 2 : 5;
                 locked_on = 0;
                 cursor = this->actor->lock_on_cursor;
                 if ((cursor != NULL) && (cursor->nearest_target.published_target_id != NO_ENTITY_ID) &&
@@ -514,15 +514,15 @@ void TCameraFollow::update_follow_motion_state() {
                 }
             }
             if (moving == 0) {
-                motion_state = 0;
+                motion_state = FOLLOW_CAMERA_STILL;
                 return;
             }
             break;
-        case 2:
+        case FOLLOW_CAMERA_RECENTERING:
             set_target_yaw(this->actor->rotation.y + ANGLE_DEGREES(180));
             yaw = approach_camera_angle(yaw, get_target_yaw(), 3);
             if (moving != 0) {
-                motion_state = 1;
+                motion_state = FOLLOW_CAMERA_MOVING;
                 idle_frames = 0;
             }
             break;
@@ -752,7 +752,7 @@ s32 TCameraFollow::is_manual_camera_held() {
 }
 
 void TCameraFollow::set_pos_target(Vec *target_offset, Vec *eye_offset, s32 yaw) {
-    follow_flags |= 8;
+    follow_flags |= FOLLOW_FLAG_OFFSETS_REQUESTED;
     set_target_yaw(yaw);
     this->target_offset.x = target_offset->x;
     this->target_offset.y = target_offset->y;
@@ -767,7 +767,7 @@ s32 TCameraFollow::apply_override_pose() {
     if (camera_override_flags != 0) {
         this->flags = 0;
         VecCopy(&this->position, &camera_override_position);
-        if (camera_override_flags & 2) {
+        if (camera_override_flags & CAMERA_OVERRIDE_LOCKED) {
             player = get_player_by_client_id(camera_override_client_id);
             if (player != NULL) {
                 this->target.x = player->position.x;
@@ -783,13 +783,13 @@ s32 TCameraFollow::apply_override_pose() {
 }
 
 void set_fixed_camera_override(const Vec *position, const Vec *target) {
-    camera_override_flags |= 1;
+    camera_override_flags |= CAMERA_OVERRIDE_FIXED;
     VecCopy(&camera_override_position, position);
     VecCopy(&camera_fixed_target_position, target);
 }
 
 void set_locked_camera_override(const Vec *position, u16 client_id) {
-    camera_override_flags |= 2;
+    camera_override_flags |= CAMERA_OVERRIDE_LOCKED;
     VecCopy(&camera_override_position, position);
     camera_override_client_id = client_id;
 }

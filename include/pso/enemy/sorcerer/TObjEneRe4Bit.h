@@ -8,6 +8,22 @@
 
 struct TObjEneRe4Sorcerer;
 
+// The mode numbers, named after their handlers in dispatch_action (INIT: handle_state_message).
+enum TObjEneRe4Bit_mode {
+    RE4_BIT_MODE_INIT = 0,
+    RE4_BIT_MODE_WAIT = 1, // handle_event: until the Sorcerer asks it to raise or lower
+    RE4_BIT_MODE_RAISE = 2,
+    RE4_BIT_MODE_LOWER = 3,
+    RE4_BIT_MODE_DAMAGE = 5,
+    RE4_BIT_MODE_DEATH = 6,
+};
+
+// The steps (state_step) of update_raise_state; the other handlers count frames in it.
+enum TObjEneRe4Bit_raise_step {
+    RE4_BIT_RAISE_STEP_RISE = 0,
+    RE4_BIT_RAISE_STEP_HOLD = 1,
+};
+
 struct TObjEneRe4Bit : public TObjEneDD_ST {
     TObjEneRe4Bit(TObject *parent, TObjEneRe4Sorcerer *owner, Vec *anchor, s32 enabled, u16 id, s32 set_index);
     virtual ~TObjEneRe4Bit();

@@ -99,7 +99,7 @@ TEnding::TEnding() : TObject(tl_window) {
     new TEndingAB(this);
     new TEndingC(this);
     ending_frame_counter = 0;
-    phase = 0;
+    phase = TENDING_PHASE_WAIT_PIC_STAGE;
     elapsed_ticks = 0;
     TAdRicoRingCtrl *ring = new TAdRicoRingCtrl(this);
     ring_controller = ring;
@@ -115,14 +115,14 @@ TEnding::~TEnding() {
 
 void TEnding::run_task() {
     switch (phase) {
-    case 0: {
+    case TENDING_PHASE_WAIT_PIC_STAGE: {
         TAdMultiChgGameModeGC::set_default_camera();
         u32 ticks = ending_frame_counter + 1;
         ending_frame_counter = ticks;
         s32 rate = timing_rate;
         if (ticks > (u32)(rate * 140)) {
             new TEndingPicStage(this);
-            phase = 1;
+            phase = TENDING_PHASE_WAIT_END_TEXT;
             return;
         }
         f32 duration = 2.0f * (f32)rate;
@@ -130,15 +130,15 @@ void TEnding::run_task() {
             ring_controller->start_rings_anim(duration);
         return;
     }
-    case 2:
+    case TENDING_PHASE_FADE_OUT:
         break;
-    case 1:
+    case TENDING_PHASE_WAIT_END_TEXT:
         if (get_end_text_font_loaded_flag() != 0) {
             s32 ticks = elapsed_ticks + 1;
             elapsed_ticks = ticks;
             if (ticks > timing_rate * 10) {
                 new TScreenFadeOut(tl_fade, destroy_keyboard_objects);
-                phase = 2;
+                phase = TENDING_PHASE_FADE_OUT;
             }
         }
         break;

@@ -458,7 +458,7 @@ void reset_map(void) {
     TObjPlayer *p;
     for (i = 0; i != TLobby::get_lobby_flag(); i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && ((TObjEneBeastBase *)p)->test_elt_flag(0, 0x20000) && p->m_up == tl_05) {
+        if (p != NULL && ((TObjEneBeastBase *)p)->test_elt_flag(0, COLLISION_BODY_INTERACT) && p->m_up == tl_05) {
             p->TObject::queue_destruction();
         }
     }

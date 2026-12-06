@@ -5,6 +5,12 @@
 
 struct TWindowMessage;
 
+// TObjSoloPlayWin::m_state, named after the handler run_task calls in each.
+enum TObjSoloPlayWin_state {
+    SOLO_PLAY_WIN_STATE_START_WIN_TIMER = 0,
+    SOLO_PLAY_WIN_STATE_UPDATE_CLOSE_TIMER = 1,
+};
+
 class TObjSoloPlayWin : public TObject {
 public:
     static const char *class_name;

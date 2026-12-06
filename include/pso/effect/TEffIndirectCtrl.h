@@ -23,8 +23,16 @@ LAYOUT_ASSERT(TEffIndirect_size, sizeof(TEffIndirect) == 0x20);
 // indinfo.dat holds this many recipes.
 enum indirect_recipe_count { INDIRECT_RECIPE_COUNT = 64 };
 
+// TEffIndirectRecipe::mode: which TEffIndirectCtrl update warps the texture.
+enum indirect_recipe_mode {
+    INDIRECT_MODE_SCROLL,       // update_scroll_mode
+    INDIRECT_MODE_WAVE,         // eff_indirect_update_and_flush
+    INDIRECT_MODE_WAVE_KEEP_FF, // update_eff_indirect: a wave that keeps the 0xFF texels
+    INDIRECT_MODE_COUNT,
+};
+
 struct TEffIndirectRecipe {
-    u8 mode; // 0 scroll, 1 wave, 2 wave that keeps the 0xFF texels
+    u8 mode; // indirect_recipe_mode
     s8 horizontal_amplitude;
     s8 vertical_amplitude;
     s8 variation;

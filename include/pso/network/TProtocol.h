@@ -369,6 +369,13 @@ struct command_handler_entry {
     command_handler handler;
 };
 
+// What TProtocol::set_server_info returns: the host name did not resolve, or the socket did not open.
+enum server_connect_result {
+    SERVER_CONNECT_OK = 0,
+    SERVER_CONNECT_OPEN_FAILED = 1,
+    SERVER_CONNECT_RESOLVE_FAILED = 2,
+};
+
 class TProtocol : public TTcpSocket {
 public:
     TPlySmth m_hardware_id;
@@ -516,8 +523,8 @@ public:
     void send_text_packet_c7(char *str);
     void send_text_packet_D9(char *str);
     s32 send_login_9e_extended(const char *player_name, int udp_disabled);
-    s32 set_server_info(const char *serial_v1, const char *access_key_v1, const char *serial, const char *access_key,
-                        const char *host, u16 port);
+    server_connect_result set_server_info(const char *serial_v1, const char *access_key_v1, const char *serial,
+                                          const char *access_key, const char *host, u16 port);
     void send_keepalive();
     void send_register_9c();
 
@@ -543,6 +550,13 @@ public:
     void send_room_change(int idx);
     void send_find_user(TPlyGuildCardTag tag, u32 gc_num);
     void send_create_game(char *name, char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode, s32 episode);
+};
+
+// The bits of lobby_state_flags the game reads: update_periodic_tick sends a keepalive every 900 frames, and
+// tick_sound_voice leaves interrupts enabled around the MusyX start call.
+enum lobby_state_flag {
+    LOBBY_STATE_FLAG_KEEPALIVE = 0x1,
+    LOBBY_STATE_FLAG_SOUND_START_UNMASKED = 0x2,
 };
 
 extern s32 lobby_state_flags;

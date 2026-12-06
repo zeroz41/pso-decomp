@@ -169,7 +169,7 @@ void TObjPlayer::clear_photon_blast_slots() {
             photon_blast_sequence_table[i].kinds[j] = -1;
             photon_blast_sequence_table[i].participants[j] = NO_ENTITY_ID;
         }
-        photon_blast_sequence_table[i].state = 0;
+        photon_blast_sequence_table[i].state = PHOTON_BLAST_CHAIN_NONE;
     }
 }
 
@@ -225,26 +225,26 @@ void TObjPlayer::start_photon_blast(s32 kind, s32 client_id) {
     }
 }
 
-s32 get_photon_blast_chain(PhotonBlastChainCopy *output, s32 player) {
+photon_blast_chain_state get_photon_blast_chain(PhotonBlastChainCopy *output, s32 player) {
     s32 i;
-    if (photon_blast_sequence_table[player].state == 0) {
-        return 0;
+    if (photon_blast_sequence_table[player].state == PHOTON_BLAST_CHAIN_NONE) {
+        return PHOTON_BLAST_CHAIN_NONE;
     }
-    if (photon_blast_sequence_table[player].state == 2) {
+    if (photon_blast_sequence_table[player].state == PHOTON_BLAST_CHAIN_RUNNING) {
         for (i = 0; i < ARRAY_COUNT(output->participants); i++) {
             output->kinds[i] = photon_blast_sequence_table[player].kinds[i];
             output->participants[i] = photon_blast_sequence_table[player].participants[i];
         }
-        return 2;
+        return PHOTON_BLAST_CHAIN_RUNNING;
     }
-    if (photon_blast_sequence_table[player].state == 1) {
+    if (photon_blast_sequence_table[player].state == PHOTON_BLAST_CHAIN_PENDING) {
         for (i = 0; i < ARRAY_COUNT(output->participants); i++) {
             output->kinds[i] = photon_blast_sequence_table[player].kinds[i];
             output->participants[i] = photon_blast_sequence_table[player].participants[i];
         }
-        return 1;
+        return PHOTON_BLAST_CHAIN_PENDING;
     }
-    return 0;
+    return PHOTON_BLAST_CHAIN_NONE;
 }
 
 TPhotonBlastSequence::TPhotonBlastSequence(s32 owner_client_id, PhotonBlastRequest *requests, s32 *counts, s32 animated,
@@ -298,16 +298,16 @@ TPhotonBlastSequence::TPhotonBlastSequence(s32 owner_client_id, PhotonBlastReque
     }
     for (i = 0; i < ARRAY_COUNT(participants); i++) {
         if (participants[i] < 4) {
-            if (photon_blast_sequence_table[participants[i]].state != 2) {
+            if (photon_blast_sequence_table[participants[i]].state != PHOTON_BLAST_CHAIN_RUNNING) {
                 for (j = 0; j < ARRAY_COUNT(participants); j++) {
                     photon_blast_sequence_table[participants[i]].kinds[j] = kinds[j];
                     photon_blast_sequence_table[participants[i]].participants[j] = participants[j];
                 }
             }
-            photon_blast_sequence_table[participants[i]].state = 2;
+            photon_blast_sequence_table[participants[i]].state = PHOTON_BLAST_CHAIN_RUNNING;
         }
     }
-    state = 0;
+    state = PHOTON_BLAST_SEQUENCE_NEXT_SUMMON;
     summon = NULL;
     summon_index = 0;
     for (s32 k = 0; k < ARRAY_COUNT(recipients); k++) {
@@ -354,7 +354,7 @@ TPhotonBlastSequence::~TPhotonBlastSequence() {
                     photon_blast_sequence_table[participants[i]].kinds[j] = -1;
                     photon_blast_sequence_table[participants[i]].participants[j] = NO_ENTITY_ID;
                 }
-                photon_blast_sequence_table[participants[i]].state = 0;
+                photon_blast_sequence_table[participants[i]].state = PHOTON_BLAST_CHAIN_NONE;
             }
         }
     }
@@ -405,12 +405,12 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
         params.owner_id = NO_ENTITY_ID;
     }
     switch (this->state) {
-    case 0:
+    case PHOTON_BLAST_SEQUENCE_NEXT_SUMMON:
         if (this->summon_index != 0 && this->summon->all_parents_unqueued_for_destruction()) {
             break;
         }
         if (this->summon_index == this->summon_count) {
-            this->state = 2;
+            this->state = PHOTON_BLAST_SEQUENCE_DELIVER_RESULTS;
             break;
         }
         if (this->summon_index != 0) {
@@ -463,14 +463,14 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
         this->summon->suspend_update();
         this->summon->disallow_rendering();
         this->summon_index++;
-        this->state = 1;
+        this->state = PHOTON_BLAST_SEQUENCE_START_SUMMON;
         break;
-    case 1:
+    case PHOTON_BLAST_SEQUENCE_START_SUMMON:
         this->summon->clear_update_suspension();
         this->summon->allow_rendering();
-        this->state = 0;
+        this->state = PHOTON_BLAST_SEQUENCE_NEXT_SUMMON;
         break;
-    case 2:
+    case PHOTON_BLAST_SEQUENCE_DELIVER_RESULTS:
         play_sound_effect(0x40021927, &this->position, 0, 0);
         deliver_photon_blast_results_animated();
         this->queue_destruction();
@@ -738,7 +738,7 @@ void admit_photon_blast_sequence(PhotonBlastRequest *requests, TObjPlayer *owner
         if (i != owner->get_entity_id()) {
             q = get_player_by_client_id(i);
             if (q != NULL && q->get_room() == owner->get_room() &&
-                photon_blast_sequence_table[q->get_entity_id()].state != 0) {
+                photon_blast_sequence_table[q->get_entity_id()].state != PHOTON_BLAST_CHAIN_NONE) {
                 flag = 1;
             }
         }
@@ -824,7 +824,8 @@ s32 is_any_teammate_in_state() {
     floor = get_current_floor();
     for (client = 0; client < 4; client++) {
         TObjPlayer *player = get_player_by_client_id(client);
-        if (player != NULL && floor == player->get_floor() && get_photon_blast_chain(&chain, client) == 2) {
+        if (player != NULL && floor == player->get_floor() &&
+            get_photon_blast_chain(&chain, client) == PHOTON_BLAST_CHAIN_RUNNING) {
             return 1;
         }
     }

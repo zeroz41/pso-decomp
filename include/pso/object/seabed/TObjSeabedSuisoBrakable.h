@@ -10,6 +10,13 @@ struct BmlResource;
 struct NJS_TEXLIST;
 struct NJS_MOTION;
 
+// TObjSeabedSuisoBrakable::kind, named after the whole model of each break set.
+enum TObjSeabedSuisoBrakable_kind {
+    SEABED_SUISO_BRAKABLE_TANK_L2 = 0, // suisou_l2_obj1.gj
+    SEABED_SUISO_BRAKABLE_TANK_C2 = 1, // suisou_c2koware_obj1.gj
+    SEABED_SUISO_BRAKABLE_MONITOR = 2, // kowaremoni_obj.gj
+};
+
 // The seabed's breakable tank (object 0x224): one of three models, broken
 // into TObjSuisoChip debris. Its statics hold the seabed tank resources
 // that TObjSeabedSuiso_CH draws from too.
@@ -22,7 +29,7 @@ struct TObjSeabedSuisoBrakable : public TORockCaveBrakable {
     virtual void spawn_break_effect();
     virtual void run_demo_task();
     void init_model();
-    s32 kind; // abs(set_params[1]) clamped to 2: the model and chip set
+    s32 kind; // TObjSeabedSuisoBrakable_kind: abs(set_params[1]) clamped, the model and chip set
 
     static void *create_instance(ObjectSetData *set_data);
     static void free_static_resources();

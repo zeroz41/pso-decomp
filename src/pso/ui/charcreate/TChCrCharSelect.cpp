@@ -24,7 +24,7 @@
 const char *TChCrCharSelect::name = "TChCrCharSelect";
 s32 TChCrCharSelect::selected_char_index = -1;
 s32 TChCrCharSelect::selected_slot_index = -1;
-s32 TChCrCharSelect::input_mode;
+char_select_input_mode_id TChCrCharSelect::input_mode;
 
 const ClassGroupRange char_select_class_group_range_table[3] = { { 0, 3 }, { 4, 7 }, { 8, 11 } };
 const vec2f char_select_icon_position = { 606.0f, 52.0f };
@@ -48,14 +48,14 @@ TChCrCharSelect *TChCrCharSelect::create(TObject *parent) {
 
 TChCrCharSelect::TChCrCharSelect(TObject *parent) : TObject(parent) {
     m_name = TChCrCharSelect::name;
-    TChCrEffTag::set_eff_tag(0);
+    TChCrEffTag::set_eff_tag(CHCR_HEADING_CHARACTER_SELECT);
     reset_creation_input_state();
     if (TChCrCharSelect::selected_char_index == -1 || TChCrCharSelect::selected_slot_index == -1) {
         TChCrCharSelect::selected_char_index = 0;
         TChCrCharSelect::selected_slot_index = 0;
-        TChCrCharSelect::input_mode = 0;
+        TChCrCharSelect::input_mode = CHAR_SELECT_INPUT_CURSOR;
     } else {
-        TChCrCharSelect::input_mode = 1;
+        TChCrCharSelect::input_mode = CHAR_SELECT_INPUT_MENU;
     }
     TObjCMIcon::set_screen_position(&char_select_icon_position);
     init_widgets();
@@ -81,13 +81,13 @@ void TChCrCharSelect::run_task() {
     };
     (this->*tbl[TChCrCharSelect::input_mode])();
     switch (TChCrCharSelect::input_mode) {
-    case 0:
+    case CHAR_SELECT_INPUT_CURSOR:
         TObjCMIcon::show_only_creation_icons(1, char_select_icon_ids_mode0);
         return;
-    case 1:
+    case CHAR_SELECT_INPUT_MENU:
         TObjCMIcon::show_only_creation_icons(2, char_select_icon_ids_mode1);
         return;
-    case 2:
+    case CHAR_SELECT_INPUT_APPLY_SELECTION:
     default:
         TObjCMIcon::reset_icon_flags();
         return;
@@ -116,7 +116,7 @@ void TChCrCharSelect::handle_cursor_input() {
     if (creation_buttons_pressed(BUTTON_A) || creation_direction_repeated(BUTTON_RIGHT)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         clamp_slot_index_to_range();
-        TChCrCharSelect::input_mode = 1;
+        TChCrCharSelect::input_mode = CHAR_SELECT_INPUT_MENU;
     }
 }
 
@@ -131,13 +131,13 @@ void TChCrCharSelect::handle_menu_input() {
     wrap_slot_index_to_range();
     if (creation_buttons_pressed(BUTTON_B) || creation_direction_repeated(BUTTON_LEFT)) {
         play_sound_effect(0x53704, 0, 0, 0);
-        TChCrCharSelect::input_mode = 0;
+        TChCrCharSelect::input_mode = CHAR_SELECT_INPUT_CURSOR;
         return;
     }
     if (creation_buttons_pressed(BUTTON_A)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         apply_delay = 10;
-        TChCrCharSelect::input_mode = 2;
+        TChCrCharSelect::input_mode = CHAR_SELECT_INPUT_APPLY_SELECTION;
     }
 }
 

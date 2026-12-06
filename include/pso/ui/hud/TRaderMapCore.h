@@ -40,6 +40,21 @@ struct ControllerInputContext;
 struct RadarMapViewState;
 struct RadarScissorRect;
 
+// TRaderMapCore::view_mode.
+enum radar_view_mode_id {
+    RADAR_VIEW_FOLLOW = 0,       // the radar: follows the target player
+    RADAR_VIEW_FREE_MAP = 1,     // open_free_map_view: the area map
+    RADAR_VIEW_SPLIT_SCREEN = 2, // set by the constructor in split screen; update_pan_zoom_input
+};
+
+// TRaderMapCore::zoom_state: which radar camera height update_follow_projection moves to. Only the
+// constructor sets it.
+enum radar_zoom_state_id {
+    RADAR_ZOOM_DEFAULT_HEIGHT = 0, // rises to radar_camera_height_default
+    RADAR_ZOOM_MAX_HEIGHT = 1,     // rises to radar_camera_height_max
+    RADAR_ZOOM_MIN_HEIGHT = 2,     // descends to radar_camera_height_min
+};
+
 struct TRaderMapCore : public TObjBase {
     static void create_heap();
     static THeap *map_heap;
@@ -47,10 +62,10 @@ struct TRaderMapCore : public TObjBase {
     static void *instance;
     static u8 *floor_map_resource;
     static s16 *floor_discovery_table[FLOOR_COUNT];
-    static s32 view_mode;
+    static radar_view_mode_id view_mode;
     TRaderMapCore(TObject *parent);
     virtual ~TRaderMapCore();
-    void update_follow_projection(s32);
+    void update_follow_projection(radar_view_mode_id mode);
     virtual void run_task();
     s32 countdown;
     RadarPlayerMarker player_marker_records[4];
@@ -58,7 +73,7 @@ struct TRaderMapCore : public TObjBase {
     // The radar's own viewport; the constructor and set_default_view_size give its defaults.
     RadarViewportParameters viewport;
     s32 view_flags;
-    s32 zoom_state;
+    radar_zoom_state_id zoom_state;
     f32 zoom_step;
     s32 map_angle;
     NJS_OBJECT *player_marker_model;
@@ -95,12 +110,12 @@ struct TRaderMapCore : public TObjBase {
     void set_target_flag();
     void draw_player_markers();
     void setup_overhead_projection(RadarMapViewState *view);
-    void begin_map_view(int mode);
-    void setup_view(s32 mode);
-    void render_region_records(s32 mode);
+    void begin_map_view(radar_view_mode_id mode);
+    void setup_view(radar_view_mode_id mode);
+    void render_region_records(radar_view_mode_id mode);
     void set_default_view_size();
     virtual void render();
-    s32 is_render_admitted(s32 mode);
+    s32 is_render_admitted(radar_view_mode_id mode);
     void update_pan_zoom_input();
     void update_target();
     static void set_mode(int mode);
@@ -109,14 +124,14 @@ struct TRaderMapCore : public TObjBase {
     static void unload_floor_map();
     static void load_map_resources();
     static s32 apply_compass_param(const s32 *counter);
-    void draw_compass(s32 mode);
+    void draw_compass(radar_view_mode_id mode);
     static void free_statics();
     static void load_frame_texture();
     static NJS_OBJECT *init_map_ptr(const s32 *counter, s32 index);
     static void clear();
     void gather_player_markers();
     void draw_enemy_gate_markers();
-    static void draw_backdrop(TRaderMapCore *unused, s32 mode);
+    static void draw_backdrop(TRaderMapCore *unused, radar_view_mode_id mode);
     static void pick_target_position(void *, void *);
     s32 should_show_map();
 };

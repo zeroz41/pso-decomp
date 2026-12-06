@@ -9,6 +9,13 @@ struct QuestObjectEntry;
 
 struct BmlResource;
 
+// TContainerAncient01::mode, named after run_task's handlers.
+enum TContainerAncient01_mode {
+    CONTAINER_ANCIENT01_WAIT_FOR_PLAYER = 0,
+    CONTAINER_ANCIENT01_SPAWNING = 1,
+    CONTAINER_ANCIENT01_BLAST = 2,
+};
+
 struct TContainerAncient01 : public TObjChara {
     TContainerAncient01(TObject *parent, ObjectSetData *set_data);
     virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);

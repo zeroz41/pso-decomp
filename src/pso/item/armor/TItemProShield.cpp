@@ -75,7 +75,7 @@ TItem *TItemProShield::create(u8 *item) {
 
 TItemProShield::TItemProShield(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     m_name = TItemProShield::name;
-    set_attach_slot(3);
+    set_attach_slot(EQUIP_SLOT_SHIELD);
     pmt = (ShieldPmtEntry *)lookup_item_pmt_record(item);
     effect_entry = &shield_table[pmt->block_effect];
     technique_boosts = get_shield_pmt_entry(pmt->technique_boost);
@@ -218,11 +218,11 @@ void TItemProShield::apply_shield_effect_flags() {
         shield_flags |= SHIELD_FLAG_BLOCK_RECOVERY;
         break;
     case 22:
-        effect_flags.set(0x80);
+        effect_flags.set(EQUIP_EFFECT_POISON_IMMUNITY);
         break;
     case 49:
         set_attach_joint(58);
-        effect_flags.set(0x2);
+        effect_flags.set(EQUIP_EFFECT_TIMER_EVENT);
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
         break;
     case 48:

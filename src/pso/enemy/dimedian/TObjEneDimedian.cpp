@@ -166,16 +166,16 @@ void TObjEneDimedian::beast_retire_corpse() {
 void TObjEneDimedian::apply_subtype() {
     s32 kind = subtype;
     if (kind < 0) {
-        subtype = 0;
-    } else if (kind > 2) {
-        subtype = 2;
+        subtype = DIMEDIAN_SUBTYPE_DIMENIAN;
+    } else if (kind > DIMEDIAN_SUBTYPE_SO_DIMENIAN) {
+        subtype = DIMEDIAN_SUBTYPE_SO_DIMENIAN;
     }
     switch (subtype) {
-    case 2:
+    case DIMEDIAN_SUBTYPE_SO_DIMENIAN:
         variant = 0;
         set_param(RT_INDEX_SO_DIMENIAN);
         return;
-    case 1:
+    case DIMEDIAN_SUBTYPE_LA_DIMENIAN:
         variant = 1;
         set_param(RT_INDEX_LA_DIMENIAN);
         return;
@@ -189,24 +189,24 @@ void TObjEneDimedian::apply_subtype() {
 void TObjEneDimedian::beast_update_appear() {
     advance_animation();
     switch (this->phase) {
-    case 0:
+    case DIMEDIAN_APPEAR_PHASE_START:
     default:
         if (this->appearing == 1) {
-            this->phase = 1;
+            this->phase = DIMEDIAN_APPEAR_PHASE_FADE_IN;
             play_area_se_with_particle(&position);
             body_fade.start_fade_in();
         } else {
-            this->phase = 2;
+            this->phase = DIMEDIAN_APPEAR_PHASE_DONE;
         }
         break;
-    case 1:
+    case DIMEDIAN_APPEAR_PHASE_FADE_IN:
         if (body_fade.advance_toward_max() == 1) {
-            this->phase = 2;
+            this->phase = DIMEDIAN_APPEAR_PHASE_DONE;
             this->appearing = 0;
         }
         break;
-    case 2:
-        this->mode = 1;
+    case DIMEDIAN_APPEAR_PHASE_DONE:
+        this->mode = BEAST_MODE_IDLE;
         break;
     }
 }
@@ -245,9 +245,9 @@ void TObjEneDimedian::render() {
         draw_chunk_object(model);
     } else {
         switch (mode) {
-        case 0:
-        case 1:
-        case 8: {
+        case BEAST_MODE_APPEAR:
+        case BEAST_MODE_IDLE:
+        case BEAST_MODE_DEAD: {
             s16 *strip = model->child->sibling->chunk_model->polygon_list;
             saved = strip[3];
             strip[3] = (u8)strip[3];
@@ -294,9 +294,9 @@ void TObjEneDimedian::render() {
         }
         end_effect_render();
         switch (mode) {
-        case 0:
-        case 1:
-        case 8:
+        case BEAST_MODE_APPEAR:
+        case BEAST_MODE_IDLE:
+        case BEAST_MODE_DEAD:
             model->child->sibling->chunk_model->polygon_list[3] = saved;
             break;
         }
@@ -304,10 +304,10 @@ void TObjEneDimedian::render() {
     pop_matrix();
     restore_scene_lighting();
     switch (mode) {
-    case 0:
-    case 1:
-    case 8:
-    case 9:
+    case BEAST_MODE_APPEAR:
+    case BEAST_MODE_IDLE:
+    case BEAST_MODE_DEAD:
+    case BEAST_MODE_RETIRE_CORPSE:
         break;
     default:
         pos.x = 1.5f;
@@ -375,11 +375,13 @@ EnemyMoveParams dimedian_movement_params[3] = {
     { 250.0f, 0.9f, 0x400, { 0, 0x1E0000, 1, 0 } },
     { 300.0f, 1.0f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
+// clang-format off
 CollisionBody dimedian_collision_body_table[3] = {
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 void *TObjEneDimedian::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
@@ -518,24 +520,24 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     resetTimer = 15;
     timer = resetTimer;
-    phase = 0;
+    phase = DIMEDIAN_APPEAR_PHASE_START;
     retreat_timer = 0;
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_target_attributes(8);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     corpse_sink_limit = -4.0f;
     if (TObjEneDD::check_v2_mode()) {
         switch (subtype) {
-        case 0:
+        case DIMEDIAN_SUBTYPE_DIMENIAN:
         default:
             color = 0xFF20FF20;
             break;
-        case 1:
+        case DIMEDIAN_SUBTYPE_LA_DIMENIAN:
             color = 0xFFFF0040;
             break;
-        case 2:
+        case DIMEDIAN_SUBTYPE_SO_DIMENIAN:
             color = 0xFFFFFF00;
             break;
         }
@@ -544,10 +546,10 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
         default:
             color = 0xFF0000FF;
             break;
-        case 1:
+        case DIMEDIAN_SUBTYPE_LA_DIMENIAN:
             color = 0xFFFF0000;
             break;
-        case 2:
+        case DIMEDIAN_SUBTYPE_SO_DIMENIAN:
             color = 0xFFFFFF00;
             break;
         }

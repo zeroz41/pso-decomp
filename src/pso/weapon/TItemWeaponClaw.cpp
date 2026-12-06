@@ -15,7 +15,7 @@ TItem *TItemWeaponClaw::create(u8 *item) {
 }
 
 TItemWeaponClaw::TItemWeaponClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 void TItemWeaponClaw::draw_held_model() {

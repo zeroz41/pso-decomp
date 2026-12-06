@@ -54,7 +54,7 @@ s32 any_player_has_listed_item(void) {
             for (j = 0; j < ARRAY_COUNT(boss4_thanks_listed_item_table); j++) {
                 const u8 *e = boss4_thanks_listed_item_table[j];
                 s32 k;
-                for (k = 0; k < 13; k++) {
+                for (k = 0; k < EQUIP_SLOT_COUNT; k++) {
                     TItem *it = pl->get_equipped_item(k);
                     if (it != NULL && e[0] == it->get_item_type() && e[1] == it->get_item_group() &&
                         e[2] == it->get_item_index()) {
@@ -101,7 +101,7 @@ TBoss4Thanks::TBoss4Thanks(TObject *parent) : TObject(parent) {
     motions[0] = get_bml_motion(archive, 70);
     motions[1] = get_bml_motion(archive, 71);
     clear_particle_emitters();
-    this->state = 0;
+    this->state = BOSS4_THANKS_STATE_WAIT_PLAYER;
     this->next_motion = 0;
     this->current_motion = 0;
     this->motion_frame = 0.0f;
@@ -118,13 +118,13 @@ void TBoss4Thanks::run_task() {
     f32 len;
     s32 *next_motion_ref;
     switch (state) {
-    case 0:
+    case BOSS4_THANKS_STATE_WAIT_PLAYER:
         mark_done();
         break;
-    case 1:
+    case BOSS4_THANKS_STATE_WAIT_MOTION:
         advance_thanks_state();
         break;
-    case 2:
+    case BOSS4_THANKS_STATE_FADE_OUT:
         update_fade_out();
         break;
     }
@@ -141,14 +141,14 @@ void TBoss4Thanks::run_task() {
 void TBoss4Thanks::mark_done() {
     if (is_player_nearby() != 0) {
         this->next_motion = 1;
-        this->state = 1;
+        this->state = BOSS4_THANKS_STATE_WAIT_MOTION;
     }
 }
 
 void TBoss4Thanks::advance_thanks_state() {
     if ((s32)this->current_motion == 1) {
         this->next_motion = 0;
-        this->state = 2;
+        this->state = BOSS4_THANKS_STATE_FADE_OUT;
     }
 }
 
@@ -236,7 +236,7 @@ void TBoss4Thanks::update_particle_emitters() {
             if (particle_emitters[i] == NULL) {
                 particle_emitters[i] = create_particle_emitter(&boss4_thanks_position, e->id);
                 if (particle_emitters[i] != NULL) {
-                    particle_emitters[i]->set_flags(0x40);
+                    particle_emitters[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         } else {
@@ -249,18 +249,18 @@ void TBoss4Thanks::update_particle_emitters() {
 }
 
 void TBoss4Thanks::dispatch_main_phase() {
-    set_story_flag_or_send_quest_flag(0x97);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THANKS_READY);
 }
 
 void TBoss4Thanks::mark_thanks_shown() {
-    set_story_flag_or_send_quest_flag(0x99);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THANKS_SHOWN);
 }
 
 s32 TBoss4Thanks::is_door_open() {
-    return get_story_flag(0x97) != 0;
+    return get_story_flag(STORY_FLAG_DARK_FALZ_THANKS_READY) != 0;
 }
 
 s32 TBoss4Thanks::was_thanks_shown() {
-    return get_story_flag(0x99) != 0;
+    return get_story_flag(STORY_FLAG_DARK_FALZ_THANKS_SHOWN) != 0;
 }
 }

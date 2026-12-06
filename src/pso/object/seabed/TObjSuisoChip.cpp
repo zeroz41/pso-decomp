@@ -167,12 +167,14 @@ SeabedSuisoKind seabed_suiso_kind_params[4] = {
     { 13, -1, 0.1f, -1, 300.0f, 60.0f },
 };
 
+// clang-format off
 CollisionBody seabed_suiso_chip_collision_bodies[4] = {
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 20.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 1.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 18.0f, 18.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 10.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 10.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 1.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 18.0f, 18.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 SeabedSuisoBreakSet seabed_suiso_break_sets[3] = {
     {
@@ -309,7 +311,7 @@ void TObjSeabedSuiso_CH::init_kind_params() {
     }
     view_range = seabed_suiso_kind_params[kind].view_range;
     model_radius = seabed_suiso_kind_params[kind].model_radius;
-    if (kind == 3) {
+    if (kind == SEABED_SUISO_CH_ORGA) {
         params = set_params[1];
         switch_count = params >> 16;
         switch_count = (s32)switch_count < 0 ? 0 : (0xFF < (s32)switch_count ? 0xFF : (s32)switch_count);
@@ -351,12 +353,12 @@ void TObjSeabedSuiso_CH::render() {
 
 void TObjSeabedSuiso_CH::update_state() {
     switch (kind) {
-    case 2:
+    case SEABED_SUISO_CH_MONITOR:
         scroll_kind2_uvs();
         return;
-    case 3:
+    case SEABED_SUISO_CH_ORGA:
         update_switch_lock();
-    case 0:
+    case SEABED_SUISO_CH_TANK_H:
         return;
     }
 }
@@ -514,7 +516,7 @@ void TObjSeabedSuisoBrakable::pre_draw() {
     NJS_OBJECT *node;
     s32 entry;
 
-    if (kind == 2) {
+    if (kind == SEABED_SUISO_BRAKABLE_MONITOR) {
         node = find_object_node(model, 2);
         if (last_uv_scroll_tick != actor_frame_tick) {
             if (node != NULL && node->model != NULL) {
@@ -526,7 +528,7 @@ void TObjSeabedSuisoBrakable::pre_draw() {
             last_uv_scroll_tick = actor_frame_tick;
         }
     }
-    if (kind == 0) {
+    if (kind == SEABED_SUISO_BRAKABLE_TANK_L2) {
         node = find_object_node(model, 8);
         if (last_uv_scroll_tick != actor_frame_tick) {
             if (node != NULL && node->model != NULL) {

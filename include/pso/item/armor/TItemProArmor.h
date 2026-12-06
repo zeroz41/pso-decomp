@@ -34,7 +34,7 @@ struct TItemProArmor : public TItemEquipBase {
     // item code (replace_item_with_new_code) into the new item's data.
     static void carry_over_stats(TItemData *data, TItem *item);
     // The armor entry of construct_item's table: a TItemProArmor or, for the
-    // PMT model type 2, a TItemProArmorParticle; NULL without data.
+    // ARMOR_MODEL_PARTICLE, a TItemProArmorParticle; NULL without data.
     static TItem *create(u8 *item);
     // The armor entries of the item class load/unload table: nothing to do.
     static void free();

@@ -10,6 +10,12 @@ struct DeadPlayerName {
     char terminator;
 };
 
+// TObjDeadListWin::m_phase, named after the handler run_task calls in each.
+enum TObjDeadListWin_phase {
+    DEAD_LIST_WIN_PHASE_REFRESH_NAMES = 0,
+    DEAD_LIST_WIN_PHASE_UPDATE_COUNTDOWN = 1,
+};
+
 class TObjDeadListWin : public TObject {
 public:
     static const char *class_name;

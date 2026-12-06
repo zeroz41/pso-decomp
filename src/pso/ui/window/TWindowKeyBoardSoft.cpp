@@ -448,16 +448,16 @@ void TWindowKeyBoardSoft::spawn_key_effect(s32 col, s32 row) {
     pos.y = 26.0f + (10.0f + __fmadds(19.0f, (f32)row, this->frame_position[1]));
     switch (type) {
     case 1:
-        kind = 3;
+        kind = EFFECT_LIGHT_KIND_KEY_1_COLUMN;
         break;
     case 2:
-        kind = 4;
+        kind = EFFECT_LIGHT_KIND_KEY_2_COLUMNS;
         break;
     case 4:
-        kind = 5;
+        kind = EFFECT_LIGHT_KIND_KEY_4_COLUMNS;
         break;
     case 10:
-        kind = 6;
+        kind = EFFECT_LIGHT_KIND_KEY_10_COLUMNS;
         break;
     }
     TWindowEffectLight::create(&pos, kind, local_client_id);
@@ -704,7 +704,7 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
     if (code >= 3 && code <= 14) {
         if (m_control->get_flag62_bit8() != 0) {
             play_sound_effect(0x53F06, 0, 0, 0);
-        } else if (*(u32 *)get_chat_shortcut(code + 5) != 3) {
+        } else if (*(u32 *)get_chat_shortcut(code + (CHAT_SHORTCUT_F1 - 3)) != CHAT_SHORTCUT_KIND_SYMBOL_CHAT) {
             play_sound_effect(0x52D01, 0, 0, 0);
         }
     } else if (code == 2 && (state_flags & 8)) {

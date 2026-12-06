@@ -79,13 +79,13 @@ TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
     animation_step = 1.0f;
     view_range = 500.0f;
     model_radius = model->chunk_model->r;
-    object_state = 0;
+    object_state = DRAGONFLY_STATE_IDLE;
     bob_rate = __fmadds(0.1f, (f32)set_params[0], 1.0f);
     bob_angle_step = DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate));
     bob_angle = DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand()));
     bob_height = __fmadds(0.1f, (f32)set_params[1], 1.0f);
     bob_offset = bob_height * sin_table_lookup(bob_angle);
-    yaw_animation_state = 0;
+    yaw_animation_state = DRAGONFLY_MACHINE_HEAD_CHOOSE;
     yaw_animation_cycles = 0;
     animation_yaw = 0;
 }
@@ -124,18 +124,18 @@ void TODragonflyMachine01::run_task() {
     }
     update_anim_phase();
     switch (object_state) {
-    case 0:
+    case DRAGONFLY_STATE_IDLE:
         update_yaw_animation();
         update_idle();
         return;
-    case 1:
+    case DRAGONFLY_STATE_WANDER:
         update_wander_flight();
         return;
-    case 2:
+    case DRAGONFLY_STATE_REST:
         update_yaw_animation();
         update_rest();
         return;
-    case 3:
+    case DRAGONFLY_STATE_FLEE:
         update_flee_flight();
         return;
     }
@@ -147,8 +147,8 @@ void TODragonflyMachine01::render() {
         translate_matrix(0, 0.0f, bob_offset, 0.0f);
         post_translate_matrix(&position.x);
         switch (yaw_animation_state) {
-        case 3:
-        case 4:
+        case DRAGONFLY_MACHINE_HEAD_SPIN_POSITIVE:
+        case DRAGONFLY_MACHINE_HEAD_SPIN_NEGATIVE:
             rotate_matrix_y(NULL, rotation.y - animation_yaw);
             break;
         default:
@@ -176,62 +176,62 @@ void TODragonflyMachine01::update_yaw_animation() {
     s32 full_turn;
     f32 choice;
     switch (yaw_animation_state) {
-    case 0:
+    case DRAGONFLY_MACHINE_HEAD_CHOOSE:
         choice = (1.0f / 32768.0f) * (f32)rand();
         if (choice <= 0.125f)
-            yaw_animation_state = 1;
+            yaw_animation_state = DRAGONFLY_MACHINE_HEAD_SWING_POSITIVE;
         else if (choice <= 0.25f)
-            yaw_animation_state = 2;
+            yaw_animation_state = DRAGONFLY_MACHINE_HEAD_SWING_NEGATIVE;
         else if (choice <= 0.375f)
-            yaw_animation_state = 3;
+            yaw_animation_state = DRAGONFLY_MACHINE_HEAD_SPIN_POSITIVE;
         else if (choice <= 0.5f)
-            yaw_animation_state = 4;
+            yaw_animation_state = DRAGONFLY_MACHINE_HEAD_SPIN_NEGATIVE;
         else
-            yaw_animation_state = 5;
+            yaw_animation_state = DRAGONFLY_MACHINE_HEAD_RESET;
         break;
-    case 1:
+    case DRAGONFLY_MACHINE_HEAD_SWING_POSITIVE:
         animation_yaw += 0x97B;
         if (animation_yaw >= ANGLE_DEGREES(50)) {
             animation_yaw = ANGLE_DEGREES(50);
             if (++yaw_animation_cycles < 4)
-                yaw_animation_state = 2;
+                yaw_animation_state = DRAGONFLY_MACHINE_HEAD_SWING_NEGATIVE;
             else
-                yaw_animation_state = 5;
+                yaw_animation_state = DRAGONFLY_MACHINE_HEAD_RESET;
         }
         break;
-    case 2:
+    case DRAGONFLY_MACHINE_HEAD_SWING_NEGATIVE:
         animation_yaw -= 0x97B;
         if (animation_yaw <= -ANGLE_DEGREES(50)) {
             animation_yaw = -ANGLE_DEGREES(50);
             if (++yaw_animation_cycles < 4)
-                yaw_animation_state = 1;
+                yaw_animation_state = DRAGONFLY_MACHINE_HEAD_SWING_POSITIVE;
             else
-                yaw_animation_state = 5;
+                yaw_animation_state = DRAGONFLY_MACHINE_HEAD_RESET;
         }
         break;
-    case 3:
+    case DRAGONFLY_MACHINE_HEAD_SPIN_POSITIVE:
         animation_yaw += 0x97B;
         full_turn = 0xFFFF;
         if (full_turn <= animation_yaw) {
             animation_yaw = full_turn;
             if (++yaw_animation_cycles < 1)
-                yaw_animation_state = 4;
+                yaw_animation_state = DRAGONFLY_MACHINE_HEAD_SPIN_NEGATIVE;
             else
-                yaw_animation_state = 5;
+                yaw_animation_state = DRAGONFLY_MACHINE_HEAD_RESET;
         }
         break;
-    case 4:
+    case DRAGONFLY_MACHINE_HEAD_SPIN_NEGATIVE:
         animation_yaw -= 0x97B;
         if (animation_yaw <= -0xFFFF) {
             animation_yaw = -0xFFFF;
             if (++yaw_animation_cycles < 1)
-                yaw_animation_state = 3;
+                yaw_animation_state = DRAGONFLY_MACHINE_HEAD_SPIN_POSITIVE;
             else
-                yaw_animation_state = 5;
+                yaw_animation_state = DRAGONFLY_MACHINE_HEAD_RESET;
         }
         break;
-    case 5:
-        yaw_animation_state = 0;
+    case DRAGONFLY_MACHINE_HEAD_RESET:
+        yaw_animation_state = DRAGONFLY_MACHINE_HEAD_CHOOSE;
         animation_yaw = 0;
         yaw_animation_cycles = 0;
         break;

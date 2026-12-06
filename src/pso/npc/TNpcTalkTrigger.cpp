@@ -17,8 +17,14 @@
 #include "pso/system/AsyncFileRead.h"
 #include "pso/object/base/EntityId.h"
 
-CollisionBody npc_player_collision_body_part = { { 0.0f, 5.0f, 0.0f }, 7.0f, 50.0f, 0, 0x30003,
-                                                 { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody npc_player_collision_body_part = { { 0.0f, 5.0f, 0.0f },
+                                                 7.0f,
+                                                 50.0f,
+                                                 COLLISION_SHAPE_SPHERE,
+                                                 COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT |
+                                                     COLLISION_BODY_INTERACT,
+                                                 { 0.0f, 0.0f, 0.0f },
+                                                 0.0f };
 
 int npc_proximity_target_id = -1;
 int hashi_versus2_flag;
@@ -79,7 +85,7 @@ void TNpcTalkTrigger::run_task() {
         return;
     }
     if (horizontal_distance_squared(&position, &player->position) <= scale.x * scale.x) {
-        set_indexed_flags(0, 1);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
         if (spawned == 0) {
             spawned = 1;
             new TNpcPlayerSpawner(&position, rotation.y, npc_slot, record, set_params[1], tl_07);
@@ -87,7 +93,7 @@ void TNpcTalkTrigger::run_task() {
     } else {
         player = get_player_by_client_id(npc_slot);
         if (player != NULL && spawned == 1 && player->is_inactive() == 1) {
-            clear_player_status_flag(0, 1);
+            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
             spawned = 0;
             player = get_player_by_client_id(npc_slot);
             if (player != NULL) {
@@ -116,9 +122,10 @@ TNpcPlayerSpawner::TNpcPlayerSpawner(const Vec *position, s32 heading, s32 slot,
 }
 
 TNpcPlayerSpawner::~TNpcPlayerSpawner() {
-    TObjPlayer *player = create_player_object(slot, 6, TNpcPlayer::build_npc_player_record(record));
+    TObjPlayer *player =
+        create_player_object(slot, PLAYER_CONTROL_ROLE_SCRIPT, TNpcPlayer::build_npc_player_record(record));
     if (player != NULL) {
-        player->control_state = 6;
+        player->control_state = CONTROL_STATE_SCRIPT;
         if (mode == 1) {
             queue_player_injured_pose(player);
             set_player_quest_control_flag(player);

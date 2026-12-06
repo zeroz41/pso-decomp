@@ -9,6 +9,17 @@ class TObjCollidable;
 class TObjChara;
 class TItem;
 
+// The enemy type the lock-on window shows beside the enemy's name: the index of update_for_enemy's name and
+// colour tables.
+enum lock_on_enemy_type_id {
+    LOCK_ON_ENEMY_TYPE_NATIVE,  // TARGET_ATTRIBUTE_NATIVE
+    LOCK_ON_ENEMY_TYPE_A_BEAST, // TARGET_ATTRIBUTE_A_BEAST
+    LOCK_ON_ENEMY_TYPE_MACHINE, // TARGET_ATTRIBUTE_MACHINE
+    LOCK_ON_ENEMY_TYPE_DARK,    // TARGET_ATTRIBUTE_DARK
+    LOCK_ON_ENEMY_TYPE_UNKNOWN, // "???": none of the four, or target attribute 0x40
+    LOCK_ON_ENEMY_TYPE_COUNT,
+};
+
 struct TWindowLockOn : public TWindowBase {
     static const char *class_name;
     TWindowLockOn(s32 player, u16 id);

@@ -39,9 +39,71 @@ class TObjBoss2RaftSplash;
 class TParticleCtrl;
 struct Vec;
 
+// TObjBoss2Tunnel::state, the scroll.
+enum TObjBoss2Tunnel_state {
+    DE_ROL_LE_TUNNEL_STATE_WAIT_START = 0,  // until DE_ROL_LE_TUNNEL_FLAG_REQUEST_SCROLL_START
+    DE_ROL_LE_TUNNEL_STATE_LEAVE_START = 1, // speeds up through the boss2_tunnel_queue_table segments
+    DE_ROL_LE_TUNNEL_STATE_LOOP = 2,        // cycles the ring queue until DE_ROL_LE_TUNNEL_FLAG_REQUEST_BRAKE
+    DE_ROL_LE_TUNNEL_STATE_BRAKE = 3,       // slows through the boss2_tunnel_shift_queue_table segments
+    DE_ROL_LE_TUNNEL_STATE_STOPPED = 4,
+};
+
+// TObjBoss2Tunnel::fog_state, the fog flicker.
+enum TObjBoss2Tunnel_fog_state {
+    DE_ROL_LE_TUNNEL_FOG_OFF = 0, // the saved fog, until DE_ROL_LE_TUNNEL_FLAG_REQUEST_FOG_ON
+    DE_ROL_LE_TUNNEL_FOG_FLICKER_ON = 1,
+    DE_ROL_LE_TUNNEL_FOG_ON = 2, // the tunnel fog, until DE_ROL_LE_TUNNEL_FLAG_REQUEST_FOG_RESTORE
+    DE_ROL_LE_TUNNEL_FOG_FLICKER_OFF = 3,
+};
+
+// TObjBoss2Tunnel::global_flags.
+enum TObjBoss2Tunnel_flag {
+    DE_ROL_LE_TUNNEL_FLAG_FOG_ON = 0x1,         // the tunnel fog is on (is_active)
+    DE_ROL_LE_TUNNEL_FLAG_FOG_TURNED_ON = 0x2,  // enable_fog ran: run_task sets FOG_ON
+    DE_ROL_LE_TUNNEL_FLAG_FOG_TURNED_OFF = 0x4, // restore_fog ran: run_task clears FOG_ON
+    DE_ROL_LE_TUNNEL_FLAG_REQUEST_SCROLL_START = 0x100,
+    DE_ROL_LE_TUNNEL_FLAG_REQUEST_BRAKE = 0x200,
+    DE_ROL_LE_TUNNEL_FLAG_REQUEST_FOG_ON = 0x400,
+    DE_ROL_LE_TUNNEL_FLAG_REQUEST_FOG_RESTORE = 0x800,
+    DE_ROL_LE_TUNNEL_FLAG_SWAY_NEGATIVE_X = 0x1000,
+    DE_ROL_LE_TUNNEL_FLAG_SWAY_POSITIVE_X = 0x2000,
+};
+
+// TObjBoss2Tunnel::snapshot_state, the memory card access the snapshot code started.
+enum TObjBoss2Tunnel_snapshot_state {
+    SNAPSHOT_CARD_IDLE = 0,
+    SNAPSHOT_CARD_WRITING = 1, // save_snapshot_to_card's write_card_file
+    SNAPSHOT_CARD_READING = 2, // save_screen_snapshot's read_card_file
+};
+
+// What memcard_check_snapshot and TObjBoss2Tunnel::save_snapshot find for the PSO_SCREEN file in slot B. The
+// quoted texts are the TEXT_GROUP_SNAPSHOT messages TSnapshotFileSetup shows for each.
+enum snapshot_file_check {
+    SNAPSHOT_FILE_CHECK_FOUND = 1,
+    SNAPSHOT_FILE_CHECK_NO_FILE = 0,             // room for one: "Creating new Snapshot file."
+    SNAPSHOT_FILE_CHECK_NO_SPACE = -1,           // fewer than 15 free blocks: "There is insufficient space ..."
+    SNAPSHOT_FILE_CHECK_DAMAGED = -2,            // "... is damaged and cannot be used."
+    SNAPSHOT_FILE_CHECK_CORRUPT = -3,            // "... is corrupt or formatted for another market ..."
+    SNAPSHOT_FILE_CHECK_NO_CARD = -4,            // "No Memory Card detected in Slot B."
+    SNAPSHOT_FILE_CHECK_CARD_REMOVED = -5,       // the card went away while save_snapshot read the file
+    SNAPSHOT_FILE_CHECK_UNSUPPORTED_DEVICE = -6, // "The device in Slot B is not supported."
+    SNAPSHOT_FILE_CHECK_NO_FREE_FILE = -7,       // no free file entry: "There is insufficient space ..."
+    SNAPSHOT_FILE_CHECK_INCOMPATIBLE = -8,       // MEMCARD_RESULT_INCOMPATIBLE
+    SNAPSHOT_FILE_CHECK_FILE_CORRUPT = -9,       // "The Snapshot file in Slot B is corrupt and must be deleted."
+};
+
+// sway_state of both boss tunnels (TObjBoss2Tunnel::run_task, TObjBoss7Tunnel::update_phase_motion): the sideways
+// swing of the tunnel while the boss asks for it.
+enum boss_tunnel_sway_state {
+    BOSS_TUNNEL_SWAY_REST = 0,   // centered; starts OUT when a sway is requested
+    BOSS_TUNNEL_SWAY_OUT = 1,    // the curve carries it out to the full offset
+    BOSS_TUNNEL_SWAY_HOLD = 2,   // at the full offset until the request ends
+    BOSS_TUNNEL_SWAY_RETURN = 3, // the curve brings it back to the center
+};
+
 // The De Rol Le tunnel the raft travels through: it scrolls the tunnel segments past the
 // camera (segment_queue, models of the bm_obj_boss2_common resource), sways and rolls them,
-// flickers the fog and drives the brake to the boss arena (state 3).
+// flickers the fog and drives the brake to the boss arena (DE_ROL_LE_TUNNEL_STATE_BRAKE).
 struct TObjBoss2Tunnel : public TObject {
     static void free_resources();
     TObjBoss2Tunnel(TObject *parent);
@@ -56,14 +118,14 @@ struct TObjBoss2Tunnel : public TObject {
     // 0, or texture_frame + 31: the texture render swaps into boss2_common_texture_list's first entry.
     s32 current_texture_index();
     s32 is_swaying();
-    // Global flags 0x1000 (sway to -x) and 0x2000 (sway to +x); is_swaying is either.
+    // DE_ROL_LE_TUNNEL_FLAG_SWAY_NEGATIVE_X and DE_ROL_LE_TUNNEL_FLAG_SWAY_POSITIVE_X; is_swaying is either.
     s32 is_swaying_negative_x();
     s32 is_swaying_positive_x();
     void update_particles();
 
     f32 segment_pos;
     f32 scroll_speed;
-    s32 state;
+    TObjBoss2Tunnel_state state;
     s32 queue_pos;
     s32 segment_queue[6];
     s32 shift_index;
@@ -74,7 +136,7 @@ struct TObjBoss2Tunnel : public TObject {
     s32 pad_58;
     s32 texture_frame;
     f32 start_offset;
-    s32 sway_state;
+    boss_tunnel_sway_state sway_state;
     PiecewiseCurve sway_curve;
     f32 sway_dir;
     f32 sway_offset;
@@ -84,15 +146,16 @@ struct TObjBoss2Tunnel : public TObject {
     s32 inner_roll_angle;
     f32 bob_height;
     s32 saved_fog;
-    s32 fog_state;
+    TObjBoss2Tunnel_fog_state fog_state;
     s32 fog_timer;
     s32 fog_step;
     TObjBoss2RaftSplash *raft_splashes[2];
     TParticleCtrl *particles[4];
     s32 dust_timer;
 
-    // Requests run_task takes up: 0x200 brakes the scroll to a stop (spawning the slide), 0x400 flickers
-    // the tunnel fog on and 0x800 back to the saved fog; stop_sway clears 0x1000 and 0x2000.
+    // Requests run_task takes up (DE_ROL_LE_TUNNEL_FLAG_REQUEST_*): BRAKE brakes the scroll to a stop (spawning
+    // the slide), FOG_ON flickers the tunnel fog on and FOG_RESTORE back to the saved fog; stop_sway clears both
+    // sway flags.
     static void request_brake();
     static void stop_sway();
     static void request_fog_restore();
@@ -126,10 +189,10 @@ struct TObjBoss2Tunnel : public TObject {
     static TObject *particle_parent;
     // Empty; called by free_boss2_tunnel.
     static void free_state();
-    // Set global flag 0x1000 and clear 0x2000, and the reverse.
+    // Set DE_ROL_LE_TUNNEL_FLAG_SWAY_NEGATIVE_X and clear DE_ROL_LE_TUNNEL_FLAG_SWAY_POSITIVE_X, and the reverse.
     static void start_sway_negative_x();
     static void start_sway_positive_x();
-    // Bit 0x100: state 0 starts the scroll.
+    // DE_ROL_LE_TUNNEL_FLAG_REQUEST_SCROLL_START: DE_ROL_LE_TUNNEL_STATE_WAIT_START starts the scroll.
     static void request_scroll_start();
     static const Vec raft_splash_offset_table[2];
     static const char *name;

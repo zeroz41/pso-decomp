@@ -112,9 +112,11 @@ Vec re4_sorcerer_zero_vector; // zeroed by the resource loader, never read
 
 EnemyMoveParams re4_sorcerer_init_params = { 225.0f, 0.0f, 0x600 };
 
+// clang-format off
 CollisionBody re4_sorcerer_collision_body_part_table[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 const char *bm_ene_re4_sorcerer_model_names[3] = { "re4_b_sorcer_body.nj", "re4_b_bit.nj", NULL };
 
@@ -248,7 +250,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
     set_active();
-    mode = 0;
+    mode = SORCERER_MODE_INIT;
     dispatch_action(mode, ENEMY_STATE_ENTER);
     strip_scroll = 0;
     texture_scroll = 0.0f;
@@ -326,15 +328,15 @@ void TObjEneRe4Sorcerer::run_task() {
 void TObjEneRe4Sorcerer::refresh_target() {}
 
 void TObjEneRe4Sorcerer::run_death_reaction() {
-    if (mode != 9) {
-        transition_enemy_state(9);
+    if (mode != SORCERER_MODE_DEATH) {
+        transition_enemy_state(SORCERER_MODE_DEATH);
     }
 }
 
 void TObjEneRe4Sorcerer::run_hit_reaction() {
-    if (mode != 8) {
+    if (mode != SORCERER_MODE_DAMAGE) {
         if (!(behavior_flags & 8)) {
-            transition_enemy_state(8);
+            transition_enemy_state(SORCERER_MODE_DAMAGE);
             return;
         }
         clear_attack_receipts();
@@ -503,18 +505,18 @@ void TObjEneRe4Sorcerer::warp_around_target(f32 speed) {
 
 void TObjEneRe4Sorcerer::set_motion_by_state() {
     if (this->attack_cycle != 2) {
-        this->transition_enemy_state(5);
+        this->transition_enemy_state(SORCERER_MODE_ATTACK);
         return;
     }
-    this->transition_enemy_state(7);
+    this->transition_enemy_state(SORCERER_MODE_CURE);
 }
 
 void TObjEneRe4Sorcerer::request_death_effect() {
     if (attack_cycle != 2) {
-        transition_enemy_state(4);
+        transition_enemy_state(SORCERER_MODE_WAIT);
         return;
     }
-    transition_enemy_state(6);
+    transition_enemy_state(SORCERER_MODE_WARP);
 }
 
 void TObjEneRe4Sorcerer::advance_anim_frame() {
@@ -680,34 +682,34 @@ void TObjEneRe4Sorcerer::play_idle_sound() {
 
 void TObjEneRe4Sorcerer::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case SORCERER_MODE_INIT:
         handle_state(reason);
         return;
-    case 1:
+    case SORCERER_MODE_HIDDEN:
         update_hidden_state(reason);
         return;
-    case 2:
+    case SORCERER_MODE_ENTER:
         update_enter_state(reason);
         return;
-    case 3:
+    case SORCERER_MODE_FADE_OUT:
         update_fade_out_state(reason);
         return;
-    case 4:
+    case SORCERER_MODE_WAIT:
         state_wait(reason);
         return;
-    case 5:
+    case SORCERER_MODE_ATTACK:
         update_attack_state(reason);
         return;
-    case 6:
+    case SORCERER_MODE_WARP:
         update_state_machine(reason);
         return;
-    case 7:
+    case SORCERER_MODE_CURE:
         update_cure_state(reason);
         return;
-    case 8:
+    case SORCERER_MODE_DAMAGE:
         update_damage_state(reason);
         return;
-    case 9:
+    case SORCERER_MODE_DEATH:
         handle_death_state(reason);
     default:
         return;
@@ -721,7 +723,7 @@ void TObjEneRe4Sorcerer::handle_state(s32 mode) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_timer >= 2) {
-            transition_enemy_state(1);
+            transition_enemy_state(SORCERER_MODE_HIDDEN);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -735,7 +737,7 @@ void TObjEneRe4Sorcerer::handle_state(s32 mode) {
 void TObjEneRe4Sorcerer::update_hidden_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(1);
+        set_next_mode(SORCERER_MODE_HIDDEN);
         VecCopy(&this->position, &this->home_position);
         VecCopy(&this->prev_position, &this->home_position);
         VecCopy(&this->body_center, &this->home_position);
@@ -748,7 +750,7 @@ void TObjEneRe4Sorcerer::update_hidden_state(s32 reason) {
             this->warp_angle =
                 (s32)(RADIANS_TO_ANGLE * atan2_float(-this->destination_direction.x, -this->destination_direction.z));
             warp_around_target(50.0f);
-            this->transition_enemy_state(2);
+            this->transition_enemy_state(SORCERER_MODE_ENTER);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -770,7 +772,7 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 7;
-        set_next_mode(3);
+        set_next_mode(SORCERER_MODE_FADE_OUT);
         this->behavior_flags |= 0xE;
         this->clear_intangible();
         disable_hits();
@@ -783,7 +785,7 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
         }
         this->effect_scale = 0.0f;
         this->state_timer = 0;
-        this->state_step = 0;
+        this->state_step = SORCERER_ENTER_STEP_FADE_IN;
         play_area_variant_sound(&this->position);
         break;
     case ENEMY_STATE_DECIDE:
@@ -797,15 +799,15 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
             this->turn_to_target();
         }
         switch (this->state_step) {
-        case 0:
+        case SORCERER_ENTER_STEP_FADE_IN:
             if (this->fade.advance_toward_max() != 0) {
                 this->state_timer = 0;
-                this->state_step = 1;
+                this->state_step = SORCERER_ENTER_STEP_WAIT;
                 this->behavior_flags &= ~4;
                 enable_hits();
             }
             break;
-        case 1:
+        case SORCERER_ENTER_STEP_WAIT:
             this->state_timer += 1;
             if (this->effect_scale < 1.0f) {
                 this->effect_scale += 0.2f;
@@ -832,7 +834,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
     s32 i;
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(3);
+        set_next_mode(SORCERER_MODE_FADE_OUT);
         this->clear_intangible();
         disable_hits();
         this->behavior_flags |= 2;
@@ -844,7 +846,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
             }
         }
         this->state_timer = 0;
-        this->state_step = 0;
+        this->state_step = SORCERER_FADE_OUT_STEP_FADE_OUT;
         this->fade.reset_color();
         play_area_variant_sound(&this->position);
         break;
@@ -856,7 +858,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->state_step) {
-        case 0:
+        case SORCERER_FADE_OUT_STEP_FADE_OUT:
             scale = this->effect_scale;
             if (scale > 0.0f) {
                 this->effect_scale = scale - 0.2f;
@@ -867,12 +869,12 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
                 }
             } else if (this->fade.decay_value_toward_floor() != 0) {
                 this->state_timer = 0;
-                this->state_step = 1;
+                this->state_step = SORCERER_FADE_OUT_STEP_WAIT;
                 this->behavior_flags &= 0xFFFFFFF9;
             }
             play_idle_sound();
             break;
-        case 1:
+        case SORCERER_FADE_OUT_STEP_WAIT:
             this->state_timer = this->state_timer + 1;
             break;
         }
@@ -889,7 +891,7 @@ void TObjEneRe4Sorcerer::state_wait(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         state_timer = 0;
-        set_next_mode(4);
+        set_next_mode(SORCERER_MODE_WAIT);
         behavior_flags &= 0xFFFFFFFD;
         set_intangible();
         ((TObjEneDD_ST *)(this))->enemy_clear_target();
@@ -901,11 +903,11 @@ void TObjEneRe4Sorcerer::state_wait(s32 mode) {
             } else {
                 warp_around_target(30.0f);
             }
-            transition_enemy_state(2);
+            transition_enemy_state(SORCERER_MODE_ENTER);
             return;
         }
         if (state_timer > 90) {
-            transition_enemy_state(1);
+            transition_enemy_state(SORCERER_MODE_HIDDEN);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -923,16 +925,16 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(3);
+        set_next_mode(SORCERER_MODE_FADE_OUT);
         this->behavior_flags |= 0xA;
         this->state_timer = 0;
-        this->state_step = 0;
+        this->state_step = SORCERER_ATTACK_STEP_WAIT_FOR_BIT;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 5) {
+        if (this->state_step == SORCERER_ATTACK_STEP_DONE) {
             this->advance_anim_frame();
             this->warp_count = this->warp_count + 1;
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(SORCERER_MODE_FADE_OUT);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -940,18 +942,18 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
         this->state_timer = this->state_timer + 1;
         step = this->state_step;
         switch (step) {
-        case 0:
+        case SORCERER_ATTACK_STEP_WAIT_FOR_BIT:
             if ((bit != NULL) && bit->can_cast()) {
                 this->state_timer = 0;
                 if (this->try_attack(10000.0f, 10000.0f) == 0) {
-                    this->state_step = 4;
+                    this->state_step = SORCERER_ATTACK_STEP_NO_TARGET;
                 } else {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
                     if (this->destination_distance >= 100.0f) {
-                        this->state_step = 4;
+                        this->state_step = SORCERER_ATTACK_STEP_NO_TARGET;
                     } else {
-                        this->state_step = 1;
+                        this->state_step = SORCERER_ATTACK_STEP_CHARGE;
                         this->requested_action = 1;
                         this->behavior_flags |= 8;
                         this->set_photon_state();
@@ -960,24 +962,24 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
                                              atan2_float(this->destination_direction.x, this->destination_direction.z));
                 }
             } else if (this->state_timer >= 240) {
-                this->state_step = 5;
+                this->state_step = SORCERER_ATTACK_STEP_DONE;
             }
             this->turn_to_target();
             this->create_effect();
             break;
-        case 1:
+        case SORCERER_ATTACK_STEP_CHARGE:
             if ((bit != NULL) && !bit->can_cast()) {
-                this->state_step = 5;
+                this->state_step = SORCERER_ATTACK_STEP_DONE;
             } else if (this->state_timer >= 90) {
                 this->requested_action = 3;
-                this->state_step = 3;
+                this->state_step = SORCERER_ATTACK_STEP_CAST;
             }
             this->turn_to_target();
             this->create_effect();
             break;
-        case 2:
-        case 3:
-            if ((this->frame >= 11.0f) && (step == 3)) {
+        case SORCERER_ATTACK_STEP_FINISH:
+        case SORCERER_ATTACK_STEP_CAST:
+            if ((this->frame >= 11.0f) && (step == SORCERER_ATTACK_STEP_CAST)) {
                 if (bit != NULL) {
                     state = bit->get_state();
                 } else {
@@ -985,27 +987,27 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
                 }
                 switch (state) {
                 case 2:
-                    this->state_step = 2;
+                    this->state_step = SORCERER_ATTACK_STEP_FINISH;
                     this->cast_technique();
                     break;
                 case 3:
-                    this->state_step = 2;
+                    this->state_step = SORCERER_ATTACK_STEP_FINISH;
                     break;
                 }
             }
             if (this->test_motion_held()) {
-                this->state_step = 5;
+                this->state_step = SORCERER_ATTACK_STEP_DONE;
                 if (bit != NULL) {
                     bit->set_attack_flag();
                 }
             }
             break;
-        case 4:
+        case SORCERER_ATTACK_STEP_NO_TARGET:
             if (this->state_timer >= 60) {
-                this->state_step = 5;
+                this->state_step = SORCERER_ATTACK_STEP_DONE;
             }
             break;
-        case 5:
+        case SORCERER_ATTACK_STEP_DONE:
             break;
         }
         this->check_collisions();
@@ -1030,29 +1032,29 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
     s32 j;
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(6);
+        set_next_mode(SORCERER_MODE_WARP);
         set_intangible();
         behavior_flags &= ~2;
         ((TObjEneDD_ST *)(this))->enemy_clear_target();
         init_float_params();
         if (is_confused()) {
-            state_timer = 3;
+            state_timer = SORCERER_STATE_MACHINE_STEP_SEARCH_PLAYERS;
         } else {
-            state_timer = 0;
+            state_timer = SORCERER_STATE_MACHINE_STEP_CHECK_SELF;
         }
         state_step = 0;
         *t = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
-        if (state_timer == 4) {
-            transition_enemy_state(2);
+        if (state_timer == SORCERER_STATE_MACHINE_STEP_DONE) {
+            transition_enemy_state(SORCERER_MODE_ENTER);
         }
         break;
     case ENEMY_STATE_LEAVE:
         break;
     case ENEMY_STATE_UPDATE:
         switch (state_timer) {
-        case 3:
+        case SORCERER_STATE_MACHINE_STEP_SEARCH_PLAYERS:
             mask = 0;
             n = TLobby::get_game_mode();
             *t = 0.0f;
@@ -1061,20 +1063,20 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
                 mask |= update_farthest_target(p, t);
             }
             if (mask != 0) {
-                state_timer = 2;
+                state_timer = SORCERER_STATE_MACHINE_STEP_WARP;
             } else {
-                state_timer = 0;
+                state_timer = SORCERER_STATE_MACHINE_STEP_CHECK_SELF;
             }
             break;
-        case 0:
+        case SORCERER_STATE_MACHINE_STEP_CHECK_SELF:
             if (check_shield(this)) {
                 current_target = this;
-                state_timer = 2;
+                state_timer = SORCERER_STATE_MACHINE_STEP_WARP;
             } else {
-                state_timer = 1;
+                state_timer = SORCERER_STATE_MACHINE_STEP_SEARCH_ENEMIES;
             }
             break;
-        case 1:
+        case SORCERER_STATE_MACHINE_STEP_SEARCH_ENEMIES:
             j = TLobby::get_game_mode();
             n = j + TObjEneDD::get_enemy_count();
             *t = 0.0f;
@@ -1091,16 +1093,16 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
                 }
                 update_farthest_target(p, t);
             }
-            state_timer = 2;
+            state_timer = SORCERER_STATE_MACHINE_STEP_WARP;
             break;
-        case 2:
+        case SORCERER_STATE_MACHINE_STEP_WARP:
             if (current_target != 0) {
                 warp_around_target(20.0f);
             } else {
                 VecCopy(&destination, &position);
                 warp_around_target(160.0f);
             }
-            state_timer = 4;
+            state_timer = SORCERER_STATE_MACHINE_STEP_DONE;
             break;
         }
         break;
@@ -1116,15 +1118,15 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(3);
+        set_next_mode(SORCERER_MODE_FADE_OUT);
         this->behavior_flags |= 0xA;
         this->state_timer = 0;
-        this->state_step = 0;
+        this->state_step = SORCERER_CURE_STEP_WAIT_FOR_BIT;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 5) {
+        if (this->state_step == SORCERER_CURE_STEP_DONE) {
             this->advance_anim_frame();
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(SORCERER_MODE_FADE_OUT);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1132,7 +1134,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
         this->state_timer = this->state_timer + 1;
         step = this->state_step;
         switch (step) {
-        case 0:
+        case SORCERER_CURE_STEP_WAIT_FOR_BIT:
             if ((bit != NULL) && bit->can_cast()) {
                 this->state_timer = 0;
                 if (this->current_target->is_alive()) {
@@ -1140,9 +1142,9 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
                         this->enemy_copy_target_destination();
                         this->update_velocity();
                         if (this->destination_distance >= 100.0f) {
-                            this->state_step = 4;
+                            this->state_step = SORCERER_CURE_STEP_NO_TARGET;
                         } else {
-                            this->state_step = 1;
+                            this->state_step = SORCERER_CURE_STEP_CHARGE;
                             this->requested_action = 1;
                             this->behavior_flags |= 8;
                             this->apply_mylla_effect();
@@ -1150,30 +1152,30 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
                         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x,
                                                                                 this->destination_direction.z));
                     } else {
-                        this->state_step = 1;
+                        this->state_step = SORCERER_CURE_STEP_CHARGE;
                         this->requested_action = 1;
                         this->behavior_flags |= 8;
                         this->apply_mylla_effect();
                     }
                 } else {
-                    this->state_step = 4;
+                    this->state_step = SORCERER_CURE_STEP_NO_TARGET;
                 }
             } else if ((f32)this->state_timer >= 240.0f) {
-                this->state_step = 5;
+                this->state_step = SORCERER_CURE_STEP_DONE;
             }
             break;
-        case 1:
+        case SORCERER_CURE_STEP_CHARGE:
             if ((bit != NULL) && !bit->can_cast()) {
-                this->state_step = 5;
+                this->state_step = SORCERER_CURE_STEP_DONE;
             } else if ((f32)this->state_timer >= 90.0f) {
                 this->requested_action = 4;
-                this->state_step = 3;
+                this->state_step = SORCERER_CURE_STEP_CAST;
             }
             play_persistent_sound(this->remap_sound_for_area(0x4003A814), this, &this->position, 0, 0);
             break;
-        case 2:
-        case 3:
-            if ((this->frame >= 11.0f) && (step == 3)) {
+        case SORCERER_CURE_STEP_FINISH:
+        case SORCERER_CURE_STEP_CAST:
+            if ((this->frame >= 11.0f) && (step == SORCERER_CURE_STEP_CAST)) {
                 if (bit != NULL) {
                     state = bit->get_state();
                 } else {
@@ -1181,27 +1183,27 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
                 }
                 switch (state) {
                 case 2:
-                    this->state_step = 2;
+                    this->state_step = SORCERER_CURE_STEP_FINISH;
                     this->cast_resta();
                     break;
                 case 3:
-                    this->state_step = 2;
+                    this->state_step = SORCERER_CURE_STEP_FINISH;
                     break;
                 }
             }
             if (this->test_motion_held()) {
-                this->state_step = 5;
+                this->state_step = SORCERER_CURE_STEP_DONE;
                 if (bit != NULL) {
                     bit->set_attack_flag();
                 }
             }
             break;
-        case 4:
+        case SORCERER_CURE_STEP_NO_TARGET:
             if ((f32)this->state_timer >= 60.0f) {
-                this->state_step = 5;
+                this->state_step = SORCERER_CURE_STEP_DONE;
             }
             break;
-        case 5:
+        case SORCERER_CURE_STEP_DONE:
             break;
         }
         this->check_collisions();

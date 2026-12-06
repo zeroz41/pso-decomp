@@ -215,7 +215,7 @@ const char *multi_chg_game_mode_text_table_b[11] = {
 // Size of the confirm window; the window is centred on the 640-wide screen in __sinit below.
 const f32 multi_chg_game_mode_window_size[2] = { 540.0f, 280.0f };
 
-TAdSystemFileCheckGCState multi_chg_game_mode_entry_table[11] = {
+TAdSystemFileCheckGCState multi_chg_game_mode_entry_table[SYSTEM_FILE_CHECK_STATE_COUNT] = {
     { &TAdSystemFileCheckGC::enter_state_0, &TAdSystemFileCheckGC::confirm_mode_selection },
     { &TAdSystemFileCheckGC::load_system_on_mode_default, &TAdSystemFileCheckGC::update_mode_selection },
     { &TAdSystemFileCheckGC::enter_state_2, &TAdSystemFileCheckGC::check_player_load_result },
@@ -238,18 +238,18 @@ __declspec(section ".data") NJS_POINT2 system_file_check_menu_pos = {
 f32 system_file_check_menu_height = multi_chg_game_mode_window_size[0] - 40.0f;
 
 TAdSystemFileCheckGC::TAdSystemFileCheckGC(TObject *object) : TObject(object) {
-    state = -1;
-    this->status = 1;
+    state = SYSTEM_FILE_CHECK_STATE_NONE;
+    this->status = SYSTEM_FILE_STATUS_NO_CARD;
     language = current_language;
     message_window = 0;
     menu_window = 0;
     back = 0;
     back_text = 0;
     this->status = check_system_file_status();
-    if (this->status & 1) {
-        set_state(0);
+    if (this->status & SYSTEM_FILE_STATUS_NO_CARD) {
+        set_state(SYSTEM_FILE_CHECK_STATE_NO_CARD);
     } else {
-        set_state(1);
+        set_state(SYSTEM_FILE_CHECK_STATE_LOAD_SYSTEM_FILE);
     }
     stop_audio_streams();
     set_fallback_main_phase(MAIN_PHASE_TIME_SET);
@@ -268,8 +268,8 @@ TAdSystemFileCheckGC::~TAdSystemFileCheckGC() {
 
 void TAdSystemFileCheckGC::run_task() {
     this->status = check_system_file_status();
-    if (this->status & 1) {
-        set_state(9);
+    if (this->status & SYSTEM_FILE_STATUS_NO_CARD) {
+        set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TIME_SET);
     }
     TAdSystemFileCheckGCState *entry = &multi_chg_game_mode_entry_table[this->state];
     TAdSystemFileCheckGCAction task = entry->task;
@@ -285,32 +285,32 @@ void TAdSystemFileCheckGC::enter_state_0() {
 
 void TAdSystemFileCheckGC::confirm_mode_selection() {
     if (((int)handle_mode_selection()) == 0) {
-        set_state(1);
+        set_state(SYSTEM_FILE_CHECK_STATE_LOAD_SYSTEM_FILE);
     }
 }
 
 s32 TAdSystemFileCheckGC::check_system_file_status() {
     if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
-        return 1;
+        return SYSTEM_FILE_STATUS_NO_CARD;
     }
     if (poll_memcard_result(0) != 0) {
-        return 2;
+        return SYSTEM_FILE_STATUS_CARD_BUSY;
     }
     if (TAdPlayerLoadGC::probe_and_check_card(0) == 0) {
-        return 4;
+        return SYSTEM_FILE_STATUS_CARD_UNUSABLE;
     }
-    if (TAdPlayerLoadGC::check_memcard_status(0) != 0) {
-        return 4;
+    if (TAdPlayerLoadGC::check_memcard_status(0) != MEMCARD_RESULT_OK) {
+        return SYSTEM_FILE_STATUS_CARD_UNUSABLE;
     }
-    if ((TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != 0) ||
-        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != 0) ||
-        (TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != 0)) {
-        return 8;
+    if ((TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != MEMCARD_RESULT_OK) ||
+        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != MEMCARD_RESULT_OK) ||
+        (TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != MEMCARD_RESULT_OK)) {
+        return SYSTEM_FILE_STATUS_FILES_MISSING;
     }
     return 0;
 }
 
-void TAdSystemFileCheckGC::set_state(s32 new_state) {
+void TAdSystemFileCheckGC::set_state(TAdSystemFileCheckGC_state new_state) {
     if (state != new_state) {
         state = new_state;
         TAdSystemFileCheckGCAction enter = multi_chg_game_mode_entry_table[state].enter;
@@ -336,7 +336,7 @@ void TAdSystemFileCheckGC::enter_state_2() {
     if (handle_mode_selection() != 0) {
         return;
     }
-    if (TAdSinglePlyChrSelectGC::load_system_file_flag() == 0xFFFFFF05) {
+    if (TAdSinglePlyChrSelectGC::load_system_file_flag() == (u32)MEMCARD_RESULT_NO_FILE) {
         return;
     }
 }
@@ -345,19 +345,19 @@ void TAdSystemFileCheckGC::check_player_load_result() {
     if (handle_mode_selection() != 0) {
         return;
     }
-    if (get_card_load_sequence_state() != 0) {
+    if (get_card_load_sequence_state() != CARD_LOAD_SEQUENCE_IDLE) {
         return;
     }
     switch (check_slot_a_card_save()) {
-    case 5:
+    case CARD_SAVE_CHECK_BAD_MAGIC:
         if (TAdSinglePlyChrSelectGC::all_players_loaded()) {
-            set_state(3);
+            set_state(SYSTEM_FILE_CHECK_STATE_NOTICE_PAGE_1);
         } else {
-            set_state(8);
+            set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TITLE);
         }
         break;
     default:
-        set_state(8);
+        set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TITLE);
         break;
     }
 }
@@ -368,37 +368,37 @@ void TAdSystemFileCheckGC::update_mode_selection_and_save() {
     if (((int)handle_mode_selection()) == 0) {
         TAdSinglePlyChrSelectGC::refresh_char_slots();
         if (TAdSinglePlyChrSelectGC::encrypt_save_and_write() != 0) {
-            set_state(7);
+            set_state(SYSTEM_FILE_CHECK_STATE_WAIT_SAVE);
             return;
         }
-        set_state(8);
+        set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TITLE);
     }
 }
 
 void TAdSystemFileCheckGC::enter_state_7() {}
 
 void TAdSystemFileCheckGC::run_state_7() {
-    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == 0)) {
-        set_state(8);
+    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
+        set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TITLE);
     }
 }
 
 s32 TAdSystemFileCheckGC::handle_mode_selection() {
     s32 selection;
     selection = this->status;
-    if (selection & 1) {
-        set_state(9);
+    if (selection & SYSTEM_FILE_STATUS_NO_CARD) {
+        set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TIME_SET);
         return 1;
     }
-    if (selection & 2) {
+    if (selection & SYSTEM_FILE_STATUS_CARD_BUSY) {
         return 0;
     }
-    if (selection & 4) {
-        set_state(9);
+    if (selection & SYSTEM_FILE_STATUS_CARD_UNUSABLE) {
+        set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TIME_SET);
         return 1;
     }
-    if (selection & 8) {
-        set_state(9);
+    if (selection & SYSTEM_FILE_STATUS_FILES_MISSING) {
+        set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TIME_SET);
         return 1;
     }
     return 0;
@@ -411,8 +411,8 @@ void TAdSystemFileCheckGC::load_system_on_mode_default() {
 }
 
 void TAdSystemFileCheckGC::update_mode_selection() {
-    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == 0)) {
-        set_state(2);
+    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
+        set_state(SYSTEM_FILE_CHECK_STATE_CHECK_CHARACTER_FILE);
     }
 }
 
@@ -454,7 +454,7 @@ void TAdSystemFileCheckGC::handle_menu_input() {
                 case 0:
                     close_window_30();
                     close_menu_window();
-                    set_state(4);
+                    set_state(SYSTEM_FILE_CHECK_STATE_NOTICE_PAGE_2);
                     return;
                 case 1:
                     if ((s32)this->language == LANGUAGE_JAPANESE) {
@@ -462,12 +462,12 @@ void TAdSystemFileCheckGC::handle_menu_input() {
                     } else {
                         this->language = LANGUAGE_JAPANESE;
                     }
-                    set_state(10);
+                    set_state(SYSTEM_FILE_CHECK_STATE_SWITCH_LANGUAGE);
                     return;
                 }
             }
         } else {
-            set_state(8);
+            set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TITLE);
         }
     }
 }
@@ -552,16 +552,16 @@ void TAdSystemFileCheckGC::update_card_confirm_selection() {
                 case 0:
                     close_window_30();
                     close_menu_window();
-                    set_state(5);
+                    set_state(SYSTEM_FILE_CHECK_STATE_CONFIRM);
                     return;
                 case 1:
                     close_menu_window();
-                    set_state(3);
+                    set_state(SYSTEM_FILE_CHECK_STATE_NOTICE_PAGE_1);
                     return;
                 }
             }
         } else {
-            set_state(8);
+            set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TITLE);
         }
     }
 }
@@ -593,18 +593,18 @@ void TAdSystemFileCheckGC::update_confirm_selection() {
                 selected_menu_value = menu_window->get_selected_value();
                 switch (selected_menu_value) {
                 case 0:
-                    set_state(6);
+                    set_state(SYSTEM_FILE_CHECK_STATE_START_SAVE);
                     close_window_30();
                     open_message_window(8);
                     return;
                 case 1:
                     close_menu_window();
-                    set_state(3);
+                    set_state(SYSTEM_FILE_CHECK_STATE_NOTICE_PAGE_1);
                     return;
                 }
             }
         } else {
-            set_state(8);
+            set_state(SYSTEM_FILE_CHECK_STATE_OPEN_TITLE);
         }
     }
 }
@@ -628,7 +628,7 @@ void TAdSystemFileCheckGC::close_windows_on_selection() {
             window->queue_destruction();
             menu_window = NULL;
         }
-        set_state(3);
+        set_state(SYSTEM_FILE_CHECK_STATE_NOTICE_PAGE_1);
     }
 }
 

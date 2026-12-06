@@ -7,8 +7,15 @@
 
 struct TObjEneSlimeOne;
 
+// A child slot of the spawner (SlimeChildSlot::state).
+enum SlimeChildSlot_state {
+    SLIME_CHILD_SLOT_EMPTY = 0,    // no slime was split off into it yet
+    SLIME_CHILD_SLOT_ACTIVE = 1,   // holds a split slime
+    SLIME_CHILD_SLOT_RELEASED = 2, // its slime is gone; the slot is not used again
+};
+
 struct SlimeChildSlot {
-    s32 state;
+    SlimeChildSlot_state state;
     TObjEneSlimeOne *slime;
 };
 
@@ -29,7 +36,7 @@ struct TObjEneSlime : public TObjEnemy {
     s32 try_spawn_child(Vec *position);
     void release_child_slot(s32 id);
     void release_split_slimes();
-    // 1 when no child slot holds a live slime (state 1).
+    // 1 when no child slot holds a live slime (SLIME_CHILD_SLOT_ACTIVE).
     s32 has_no_active_slot();
     virtual void render();
     virtual void run_task();

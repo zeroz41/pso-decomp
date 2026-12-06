@@ -52,7 +52,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_step == 2) {
-            transition_enemy_state(11);
+            transition_enemy_state(FLOWER_STATE_DESTROY);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -113,12 +113,12 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
-            if (next_mode == 8) {
+            if (next_mode == FLOWER_STATE_SELF_DESTRUCT) {
                 transition_enemy_state(next_mode);
             } else if (hp < hpmax / 4) {
-                transition_enemy_state(8);
+                transition_enemy_state(FLOWER_STATE_SELF_DESTRUCT);
             } else if (random_ratio() < 0.3f) {
-                transition_enemy_state(6);
+                transition_enemy_state(FLOWER_STATE_CURSE);
             } else {
                 transition_enemy_state(next_mode);
             }
@@ -152,7 +152,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_step >= 30) {
-            transition_enemy_state(3);
+            transition_enemy_state(FLOWER_STATE_CHASE_TARGET);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -182,7 +182,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         noop();
         break;
     case ENEMY_STATE_LEAVE:
-        actorFlags &= ~0x04000000;
+        actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         flags &= ~2;
         break;
     }

@@ -8,6 +8,17 @@ struct TWindowMainMenu;
 struct TWindowMenu;
 struct TWindowMessage;
 
+// The states of run_task.
+enum TWindowSubTechnique_state {
+    SUB_TECHNIQUE_STATE_INIT = 0,
+    SUB_TECHNIQUE_STATE_OPEN_CATEGORY_MENU = 1,
+    SUB_TECHNIQUE_STATE_CATEGORY_MENU = 2,
+    SUB_TECHNIQUE_STATE_OPEN_TECHNIQUE_MENU = 3,
+    SUB_TECHNIQUE_STATE_TECHNIQUE_MENU = 4,
+    SUB_TECHNIQUE_STATE_TECHNIQUE_DECIDED = 5,
+    SUB_TECHNIQUE_STATE_CLOSED = 6,
+};
+
 // Main-menu technique list: a category menu, the technique menu of the chosen
 // category and a help window describing the technique under the cursor.
 struct TWindowSubTechnique : public TObject {

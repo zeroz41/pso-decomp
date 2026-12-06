@@ -306,68 +306,68 @@ s32 TItemEquipBase::start_effect(u32 wanted, u32 started) {
 }
 
 void TItemEquipBase::remove_equip_effects() {
-    if (stop_effect(0x1)) {
+    if (stop_effect(EQUIP_EFFECT_MODEL_REQUESTED)) {
         release_model();
     }
-    if (stop_effect(0x4)) {
+    if (stop_effect(EQUIP_EFFECT_TIMER_EVENT_STARTED)) {
         TItemTimerEvent::clear_timer_slot(get_owner_client());
     }
-    if (stop_effect(0x10)) {
-        unlock_effect(get_owner_client(), 0);
+    if (stop_effect(EQUIP_EFFECT_STATUS_CLEANSE_STARTED)) {
+        unlock_effect(get_owner_client(), ITEM_LOCK_STATUS_CLEANSE);
     }
-    if (stop_effect(0x40)) {
+    if (stop_effect(EQUIP_EFFECT_ATTACK_ITEM_EFFECT_STARTED)) {
         TObjPlayer *player = owner;
         if (player != NULL) {
             player->attack_state.clear_item_effect();
         }
     }
-    if (stop_effect(0x100)) {
-        unlock_effect(get_owner_client(), 1);
+    if (stop_effect(EQUIP_EFFECT_POISON_IMMUNITY_STARTED)) {
+        unlock_effect(get_owner_client(), ITEM_LOCK_POISON_IMMUNITY);
     }
-    if (stop_effect(0x400)) {
-        unlock_effect(get_owner_client(), 2);
+    if (stop_effect(EQUIP_EFFECT_PARALYSIS_IMMUNITY_STARTED)) {
+        unlock_effect(get_owner_client(), ITEM_LOCK_PARALYSIS_IMMUNITY);
     }
-    if (stop_effect(0x1000)) {
-        unlock_effect(get_owner_client(), 3);
+    if (stop_effect(EQUIP_EFFECT_SHOCK_IMMUNITY_STARTED)) {
+        unlock_effect(get_owner_client(), ITEM_LOCK_SHOCK_IMMUNITY);
     }
-    if (stop_effect(0x4000)) {
-        unlock_effect(get_owner_client(), 4);
+    if (stop_effect(EQUIP_EFFECT_SLOW_IMMUNITY_STARTED)) {
+        unlock_effect(get_owner_client(), ITEM_LOCK_SLOW_IMMUNITY);
     }
-    if (stop_effect(0x10000)) {
-        unlock_effect(get_owner_client(), 5);
+    if (stop_effect(EQUIP_EFFECT_CONFUSION_IMMUNITY_STARTED)) {
+        unlock_effect(get_owner_client(), ITEM_LOCK_CONFUSION_IMMUNITY);
     }
-    if (stop_effect(0x40000)) {
-        unlock_effect(get_owner_client(), 6);
+    if (stop_effect(EQUIP_EFFECT_FREEZE_IMMUNITY_STARTED)) {
+        unlock_effect(get_owner_client(), ITEM_LOCK_FREEZE_IMMUNITY);
     }
 }
 
 void TItemEquipBase::apply_equip_effects() {
-    if (start_effect(0x2, 0x4)) {
+    if (start_effect(EQUIP_EFFECT_TIMER_EVENT, EQUIP_EFFECT_TIMER_EVENT_STARTED)) {
         TItemTimerEvent::start_event_by_index(get_owner_client());
     }
-    if (start_effect(0x8, 0x10)) {
-        lock_effect(get_owner_client(), 0);
+    if (start_effect(EQUIP_EFFECT_STATUS_CLEANSE, EQUIP_EFFECT_STATUS_CLEANSE_STARTED)) {
+        lock_effect(get_owner_client(), ITEM_LOCK_STATUS_CLEANSE);
     }
-    if (start_effect(0x20, 0x40)) {
+    if (start_effect(EQUIP_EFFECT_ATTACK_ITEM_EFFECT, EQUIP_EFFECT_ATTACK_ITEM_EFFECT_STARTED)) {
         owner->attack_state.set_item_effect();
     }
-    if (start_effect(0x80, 0x100)) {
-        lock_effect(get_owner_client(), 1);
+    if (start_effect(EQUIP_EFFECT_POISON_IMMUNITY, EQUIP_EFFECT_POISON_IMMUNITY_STARTED)) {
+        lock_effect(get_owner_client(), ITEM_LOCK_POISON_IMMUNITY);
     }
-    if (start_effect(0x200, 0x400)) {
-        lock_effect(get_owner_client(), 2);
+    if (start_effect(EQUIP_EFFECT_PARALYSIS_IMMUNITY, EQUIP_EFFECT_PARALYSIS_IMMUNITY_STARTED)) {
+        lock_effect(get_owner_client(), ITEM_LOCK_PARALYSIS_IMMUNITY);
     }
-    if (start_effect(0x800, 0x1000)) {
-        lock_effect(get_owner_client(), 3);
+    if (start_effect(EQUIP_EFFECT_SHOCK_IMMUNITY, EQUIP_EFFECT_SHOCK_IMMUNITY_STARTED)) {
+        lock_effect(get_owner_client(), ITEM_LOCK_SHOCK_IMMUNITY);
     }
-    if (start_effect(0x2000, 0x4000)) {
-        lock_effect(get_owner_client(), 4);
+    if (start_effect(EQUIP_EFFECT_SLOW_IMMUNITY, EQUIP_EFFECT_SLOW_IMMUNITY_STARTED)) {
+        lock_effect(get_owner_client(), ITEM_LOCK_SLOW_IMMUNITY);
     }
-    if (start_effect(0x8000, 0x10000)) {
-        lock_effect(get_owner_client(), 5);
+    if (start_effect(EQUIP_EFFECT_CONFUSION_IMMUNITY, EQUIP_EFFECT_CONFUSION_IMMUNITY_STARTED)) {
+        lock_effect(get_owner_client(), ITEM_LOCK_CONFUSION_IMMUNITY);
     }
-    if (start_effect(0x20000, 0x40000)) {
-        lock_effect(get_owner_client(), 6);
+    if (start_effect(EQUIP_EFFECT_FREEZE_IMMUNITY, EQUIP_EFFECT_FREEZE_IMMUNITY_STARTED)) {
+        lock_effect(get_owner_client(), ITEM_LOCK_FREEZE_IMMUNITY);
     }
 }
 

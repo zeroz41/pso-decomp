@@ -13,7 +13,7 @@ void TEffGuard::create(Vec *position) {
 TEffGuard::TEffGuard(const Vec *initial_position) : TEffect() {
     m_name = class_name;
     VecCopy(&position, initial_position);
-    state = 0;
+    state = EFF_GUARD_SPAWN_PARTICLES;
 }
 
 TEffGuard::~TEffGuard() {}
@@ -21,15 +21,15 @@ TEffGuard::~TEffGuard() {}
 void TEffGuard::run_task() {
     s32 particle;
     switch (state) {
-    case 0:
+    case EFF_GUARD_SPAWN_PARTICLES:
         particle = 0;
-        state = 1;
+        state = EFF_GUARD_EXPIRE;
         do {
             spawn_particle_effect(&position, particle);
             particle++;
         } while (particle < 4);
         return;
-    case 1:
+    case EFF_GUARD_EXPIRE:
         age++;
         if (age > 60) {
             queue_destruction();

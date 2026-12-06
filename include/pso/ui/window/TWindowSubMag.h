@@ -15,6 +15,34 @@ struct TWindowHelpItem;
 struct TWindowSubMagPhoton;
 struct TItemData;
 
+// The entries of the mag action menu.
+enum mag_menu_action {
+    MAG_MENU_ACTION_PHOTON_BLAST = 0,
+    MAG_MENU_ACTION_GIVE_ITEMS = 1,
+};
+
+// The states of run_task.
+enum TWindowSubMag_state {
+    SUB_MAG_STATE_INIT = 0,
+    SUB_MAG_STATE_OPEN_MAG_LIST = 1,
+    SUB_MAG_STATE_MAG_LIST = 2,
+    SUB_MAG_STATE_OPEN_ACTION_MENU = 3,
+    SUB_MAG_STATE_ACTION_MENU = 4,
+    SUB_MAG_STATE_OPEN_FEED_LIST = 5,
+    SUB_MAG_STATE_FEED_LIST = 6,
+    SUB_MAG_STATE_FEED_MAG = 7,
+    SUB_MAG_STATE_UPDATE_STATUS_GAUGES = 8,
+    SUB_MAG_STATE_WAIT_STATUS_ENTRIES = 9,
+    SUB_MAG_STATE_ADVANCE_MAG_LEVELS = 10,
+    SUB_MAG_STATE_MAG_LEVEL_UP = 11,
+    SUB_MAG_STATE_CHECK_LEARNED_BLAST = 12,
+    SUB_MAG_STATE_LEARNED_BLAST_TOAST = 13,
+    SUB_MAG_STATE_OPEN_PHOTON_BLAST = 14,
+    SUB_MAG_STATE_PHOTON_BLAST = 15,
+    SUB_MAG_STATE_WAIT_FOR_ACTION_UNUSED = 16,
+    SUB_MAG_STATE_CLOSED = 17,
+};
+
 struct TWindowSubMag : public TObject {
     TWindowSubMag(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubMag();
@@ -42,7 +70,7 @@ struct TWindowSubMag : public TObject {
     void update_mag_help();
     void update_displayed_item();
     s32 count_slots();
-    void set_mag_mode(s32 mag_mode);
+    void set_mag_mode(mag_menu_action mag_mode);
     TWindowMessage *create_learned_blast_toast();
     TWindowMessage *create();
     void *create_action_menu(s32 id);

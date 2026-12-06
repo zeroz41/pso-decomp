@@ -58,12 +58,12 @@ TBoss7LaserPtcl::TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target) : TO
     m_name = TBoss7LaserPtcl::class_name;
     travel_distance = 80.0f;
     yaw = 0;
-    state = 0;
+    state = BARBA_RAY_LASER_PTCL_STATE_INITIAL;
     VecCopy(&position, origin);
     VecCopy(&direction, target);
     update_position();
-    particles[0] = spawn_continuous_particle_effect_with_flags(origin, 516, 0x40);
-    particles[1] = spawn_continuous_particle_effect_with_flags(origin, 517, 0x40);
+    particles[0] = spawn_continuous_particle_effect_with_flags(origin, 516, PARTICLE_FLAG_ANY_DISTANCE);
+    particles[1] = spawn_continuous_particle_effect_with_flags(origin, 517, PARTICLE_FLAG_ANY_DISTANCE);
 }
 
 TBoss7LaserPtcl::~TBoss7LaserPtcl() {
@@ -88,7 +88,7 @@ void TBoss7LaserPtcl::run_task() {
             (*particle++)->set_position(&position);
         }
     }
-    if (state == 1) {
+    if (state == BARBA_RAY_LASER_PTCL_STATE_EXTENDING) {
         travel_distance += 30.0f;
         update_position();
         VecCopy(&step, &displacement);
@@ -105,7 +105,7 @@ void TBoss7LaserPtcl::run_task() {
             vec3_add_to(&point, &step);
         }
         if (500.0f <= travel_distance) {
-            state = 2;
+            state = BARBA_RAY_LASER_PTCL_STATE_FINISHED;
             destroy_particles();
         }
     }
@@ -144,13 +144,13 @@ void TBoss7LaserPtcl::init_laser() {
     normalize_vector_xz(&direction);
     direction.y = 0.0f;
     yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(direction.x, direction.z));
-    spawn_particle_effect_with_flags(&position, 522, 0x40);
-    particles[0] = spawn_continuous_particle_effect_with_flags(&position, 375, 0x40);
-    state = 1;
+    spawn_particle_effect_with_flags(&position, 522, PARTICLE_FLAG_ANY_DISTANCE);
+    particles[0] = spawn_continuous_particle_effect_with_flags(&position, 375, PARTICLE_FLAG_ANY_DISTANCE);
+    state = BARBA_RAY_LASER_PTCL_STATE_EXTENDING;
 }
 
 s32 TBoss7LaserPtcl::is_state_2() {
-    return (u8)((u8)(this->state == 2));
+    return (u8)((u8)(this->state == BARBA_RAY_LASER_PTCL_STATE_FINISHED));
 }
 
 void TBoss7LaserPtcl::update_position() {

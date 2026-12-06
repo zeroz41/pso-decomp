@@ -7,6 +7,12 @@
 
 struct NJS_MOTION;
 
+// TPhotonMagicSquare::state: it fades out once age passes duration.
+enum TPhotonMagicSquare_state {
+    PHOTON_MAGIC_SQUARE_GROW_IN,
+    PHOTON_MAGIC_SQUARE_FADE_OUT,
+};
+
 // The magic circle drawn under a photon blast: model 2 of the shared photon
 // blast resource, played through its motion while it grows in and fades out.
 struct TPhotonMagicSquare : public TObjBase {
@@ -23,7 +29,7 @@ struct TPhotonMagicSquare : public TObjBase {
     f32 frame;
     NJS_ARGB color;
     u32 age;          // frames since it appeared
-    u32 state;        // 0 growing in, 1 fading out
+    u32 state;        // TPhotonMagicSquare_state
     Vec pos;          // where it is drawn
     u32 duration;     // frames before it starts to fade
     f32 fade_rate;    // scale and alpha change per frame

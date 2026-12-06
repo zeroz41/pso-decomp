@@ -20,7 +20,7 @@ struct NpcPlayerViewTarget {
 // NpcPlayerView::condition bits, rebuilt every frame by update_conditions,
 // update_hp_change and can_recover.
 enum NpcPlayerCondition {
-    NPC_CONDITION_STATUS_AILMENT = 0x2,       // actorFlags 1, 2 or 0x10 set
+    NPC_CONDITION_STATUS_AILMENT = 0x2,       // poisoned, paralysed or confused (actor_status_flag)
     NPC_CONDITION_HP_LOW = 0x8,               // HP <= 25% with enemies in range, <= 75% without
     NPC_CONDITION_TP_LOW = 0x10,              // TP <= 20%
     NPC_CONDITION_HAS_RECOVERY_ITEM = 0x20,   // can_recover found the item in the inventory
@@ -46,9 +46,9 @@ enum NpcAiFlag {
     NPC_AI_DETOUR_WAYPOINT = 0x1,  // a waypoint around a wall is chosen
     NPC_AI_DETOUR_OVERSHOOT = 0x2, // steering 40 units past that waypoint
     NPC_AI_CHATTER_PENDING = 0x4,  // request_chatter queued a new line
-    NPC_AI_RUNNING = 0x8,          // runs until it leaves ai state 1
-    NPC_AI_ATTACK_STATE = 0x10,    // set on entering ai state 2
-    NPC_AI_MOVE_STATE = 0x20,      // set on entering ai state 1 or 16
+    NPC_AI_RUNNING = 0x8,          // runs until it leaves NPC_AI_STATE_MOVE
+    NPC_AI_ATTACK_STATE = 0x10,    // set on entering NPC_AI_STATE_ATTACK
+    NPC_AI_MOVE_STATE = 0x20,      // set on entering NPC_AI_STATE_MOVE or NPC_AI_STATE_MOVE_UNUSED
     NPC_AI_NO_CLEAR_TARGET = 0x40, // no target in range has a clear line
     NPC_AI_ATTACK_BLOCKER = 0x80,  // an enemy within block_range blocks the way
     NPC_AI_RETURNING_TO_LEADER = 0x100,
@@ -60,6 +60,33 @@ enum NpcAiFlag {
     NPC_AI_CAST_RESTA = 0x10000,       // skips the healed chatter once
 };
 
+// TNpcPlayer::ai_state, set by change_ai_state and run by deliver_partner_action: stay at the goal, walk or
+// run to it (send_walk_request/send_run_request), fight (update_combat_action), or carry out recovery_action
+// (dispatch_action). States 4 (an empty case) and 16 have cases but nothing enters them.
+enum TNpcPlayer_ai_state {
+    NPC_AI_STATE_IDLE = 0,
+    NPC_AI_STATE_MOVE = 1,
+    NPC_AI_STATE_ATTACK = 2,
+    NPC_AI_STATE_RECOVER = 8,
+    NPC_AI_STATE_MOVE_UNUSED = 16, // change_ai_state sets the move flags for it
+};
+
+// What a partner recovers: the kind NpcPlayerView::can_recover checks for and TNpcPlayer::recovery_action
+// (dispatch_action, handle_action): HP (a mate or resta), TP (a fluid) or an ailment (anti or a status cure
+// item).
+enum npc_recovery_kind {
+    NPC_RECOVERY_HP = 0,
+    NPC_RECOVERY_TP = 1,
+    NPC_RECOVERY_AILMENT = 2,
+    NPC_RECOVERY_STATUS_CURE_UNUSED = 3, // a status cure item or Reverser; select_recovery_action never picks it
+};
+
+// TNpcPlayer::init_step, run by init_state: set up the follow target once, then nothing.
+enum TNpcPlayer_init_step {
+    NPC_INIT_STEP_FOLLOW_TARGET = 0,
+    NPC_INIT_STEP_DONE = 1,
+};
+
 // What a partner NPC tracks about one player: its own (self_view) or the one it follows
 // (leader_view): the enemies in range, its condition flags and an obstacle probe.
 struct NpcPlayerView {
@@ -68,7 +95,7 @@ struct NpcPlayerView {
     s32 is_player_lost();
     s32 update_hp_change();
     s32 update_conditions();
-    s32 can_recover(s32 kind, s32 allow_item);
+    s32 can_recover(npc_recovery_kind kind, s32 allow_item);
     s32 scan_targets(f32 range);
     // Marks the enemies-in-range status when the player the id names has a body within range.
     s32 try_update_target_flag(u16 id, f32 range);
@@ -135,7 +162,7 @@ struct disp_data_part2;
 enum npc_player_template_count { NPC_PLAYER_TEMPLATE_COUNT = 64 };
 
 extern disp_data_part2 *npc_player_char_data_buffer;
-extern int partner_chatter_flags;
+extern int partner_chatter_flags; // partner_chatter_flag bits
 
 struct TNpcPlayer : public TObject {
     struct AiParams {
@@ -168,8 +195,8 @@ struct TNpcPlayer : public TObject {
     void partner_request_technique_cast(s32 kind);
     s32 in_combat;
     s32 zeroed_word; // written 0 by both constructors, read nowhere
-    s32 chatter_id;
-    s32 init_step;
+    s32 chatter_id;  // partner_remark_kind the next remark shows
+    TNpcPlayer_init_step init_step;
     s16 template_index; // row of npc_player_ai_templates
     u8 _pad2E[0x2];
     AiParams ai_params;
@@ -178,15 +205,15 @@ struct TNpcPlayer : public TObject {
     u8 _pad72[0x2];
     NpcPlayerView *leader_view; // the player the partner follows
     NpcPlayerView *self_view;   // the partner's own player
-    u32 ai_state;
-    u32 ai_flags; // NpcAiFlag bits
+    u32 ai_state;               // TNpcPlayer_ai_state
+    u32 ai_flags;               // NpcAiFlag bits
     s32 escort_leader;
     f32 escort_distance_sq;
     s8 stuck_frames;
     s8 still_frames;
     s16 attack_delay;
     s16 detour_frames;
-    s16 recovery_action;
+    s16 recovery_action; // npc_recovery_kind
     Vec waypoint_dir;
     Vec waypoint;
     Vec move_target;
@@ -195,7 +222,7 @@ struct TNpcPlayer : public TObject {
     Vec steer_point;
     Vec goal;
     void dispatch_action(s32 action);
-    void change_ai_state(u32 state);
+    void change_ai_state(TNpcPlayer_ai_state state);
     void handle_action(s32 action);
     void request_chatter(u32 id);
     static const char *name;

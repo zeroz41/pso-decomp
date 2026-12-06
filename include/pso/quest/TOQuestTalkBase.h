@@ -7,6 +7,15 @@ struct QuestObjectEntry;
 
 class TQuestThread;
 
+// TOQuestTalkBase's object_state: waits for an active state and a player nearby, then is offered as a cursor
+// target until interact() holds the player, then runs the quest label's conversation.
+enum TOQuestTalkBase_state {
+    QUEST_TALK_STATE_WAIT = 0,
+    QUEST_TALK_STATE_READY = 1,
+    QUEST_TALK_STATE_INTERACT = 2,
+    QUEST_TALK_STATE_CONVERSATION = 3,
+};
+
 // The base of the map objects a player talks to to run a quest label
 // (TOCapsuleAncient01, TOCapsuleLabo, TOComputerMachine01,
 // TOMonumentAncient01). No class name string survives for it; it is named

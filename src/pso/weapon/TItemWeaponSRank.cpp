@@ -11,6 +11,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/weapon/WeaponSpecialId.h"
 
 extern "C" {
 
@@ -25,56 +26,56 @@ TItem *TItemWeaponSRank::create(u8 *item) {
 }
 
 TItemWeaponSRank::TItemWeaponSRank(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
-    kind = get_item_index();
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
+    kind = (TItemWeaponSRank_kind)get_item_index();
     switch (kind) {
-    case 0:
-    case 3:
-    case 4:
+    case SRANK_SPECIAL_NONE:
+    case SRANK_SPECIAL_HP_REGENERATION:
+    case SRANK_SPECIAL_TP_REGENERATION:
         break;
-    case 1:
-    case 2:
-        set_weapon_flags(0x400000);
-        set_special_selector(26);
+    case SRANK_SPECIAL_JELLEN:
+    case SRANK_SPECIAL_ZALURE:
+        set_weapon_flags(WEAPON_FLAG_STATUS_SPECIAL_ATTACK);
+        set_special_selector(WEAPON_SPECIAL_ID_BURNING);
         break;
-    case 5:
-        set_special_selector(26);
+    case SRANK_SPECIAL_BURNING:
+        set_special_selector(WEAPON_SPECIAL_ID_BURNING);
         break;
-    case 6:
-        set_special_selector(30);
+    case SRANK_SPECIAL_TEMPEST:
+        set_special_selector(WEAPON_SPECIAL_ID_TEMPEST);
         break;
-    case 7:
-        set_special_selector(18);
+    case SRANK_SPECIAL_BLIZZARD:
+        set_special_selector(WEAPON_SPECIAL_ID_BLIZZARD);
         break;
-    case 8:
-        set_special_selector(22);
+    case SRANK_SPECIAL_ARREST:
+        set_special_selector(WEAPON_SPECIAL_ID_ARREST);
         break;
-    case 9:
-        set_special_selector(38);
+    case SRANK_SPECIAL_CHAOS:
+        set_special_selector(WEAPON_SPECIAL_ID_CHAOS);
         break;
-    case 10:
-        set_special_selector(34);
+    case SRANK_SPECIAL_HELL:
+        set_special_selector(WEAPON_SPECIAL_ID_HELL);
         break;
-    case 11:
-        set_special_selector(13);
+    case SRANK_SPECIAL_SPIRIT:
+        set_special_selector(WEAPON_SPECIAL_ID_SPIRIT);
         break;
-    case 12:
-        set_special_selector(14);
+    case SRANK_SPECIAL_BERSERK:
+        set_special_selector(WEAPON_SPECIAL_ID_BERSERK);
         break;
-    case 13:
-        set_special_selector(40);
+    case SRANK_SPECIAL_DEMONS:
+        set_special_selector(WEAPON_SPECIAL_ID_DEMONS);
         break;
-    case 14:
-        set_special_selector(4);
+    case SRANK_SPECIAL_GUSH:
+        set_special_selector(WEAPON_SPECIAL_ID_GUSH);
         break;
-    case 15:
-        set_special_selector(8);
+    case SRANK_SPECIAL_GEIST:
+        set_special_selector(WEAPON_SPECIAL_ID_GEIST);
         break;
-    case 16:
-        set_special_selector(11);
+    case SRANK_SPECIAL_KINGS:
+        set_special_selector(WEAPON_SPECIAL_ID_KINGS);
         break;
     default:
-        set_special_selector(0);
+        set_special_selector(WEAPON_SPECIAL_ID_NONE);
         break;
     }
 }
@@ -83,10 +84,10 @@ TItemWeaponSRank::~TItemWeaponSRank() {}
 
 void TItemWeaponSRank::on_equipped() {
     switch (kind) {
-    case 3:
+    case SRANK_SPECIAL_HP_REGENERATION:
         new TItemTimerEventHpRegen(effect_objects, get_owner_client(), 90);
         return;
-    case 4:
+    case SRANK_SPECIAL_TP_REGENERATION:
         new TItemTimerEventTpRegen(effect_objects, get_owner_client(), 90);
         break;
     }
@@ -97,10 +98,10 @@ void TItemWeaponSRank::emit_marker_effects() {
     s32 attack_flags;
     start_attack_effect();
     attack_flags = get_attack_flags();
-    if (attack_flags & 1) {
+    if (attack_flags & WEAPON_ATTACK_MELEE) {
         switch (kind) {
-        case 1:
-        case 2:
+        case SRANK_SPECIAL_JELLEN:
+        case SRANK_SPECIAL_ZALURE:
             if (is_mode_two_and_ready()) {
                 send_srank_stat_extra_to_locks();
                 return;
@@ -112,21 +113,22 @@ void TItemWeaponSRank::emit_marker_effects() {
             return;
         }
     }
-    if (attack_flags & 2) {
+    if (attack_flags & WEAPON_ATTACK_RANGED) {
         get_gun_point(&gun_point);
         launch_shot(&gun_point, 0, 0, 1);
     }
 }
 
-void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attack_kind, f32 scale, s32 body) {
+void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+                                   s32 body) {
     TObjPlayer *player;
     if (get_mode() == ITEM_MODE_EQUIPPED) {
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             switch (kind) {
-            case 1:
-            case 2:
-                if (attack_kind == 2) {
+            case SRANK_SPECIAL_JELLEN:
+            case SRANK_SPECIAL_ZALURE:
+                if (attack_kind == PLAYER_ATTACK_KIND_SPECIAL) {
                     send_srank_stat_extra(target, body);
                 } else {
                     TItemWeapon::deliver_hit(player, target, attack_kind, scale, body);
@@ -147,14 +149,14 @@ void TItemWeaponSRank::send_srank_stat_extra(TObjChara *target, s32 body) {
     DirectAttackPayload t2;
     if (obj != NULL && (sender = owner) != NULL) {
         switch (kind) {
-        case 1: {
+        case SRANK_SPECIAL_JELLEN: {
             t1.kind = ATTACK_KIND_JELLEN;
             t1.power = 16.0f;
             DirectAttackPayload p = t1;
             obj->receive_direct_attack(sender, p, &obj->bodies[body], -1, -1);
             break;
         }
-        case 2: {
+        case SRANK_SPECIAL_ZALURE: {
             t2.kind = ATTACK_KIND_ZALURE;
             t2.power = 32.0f;
             DirectAttackPayload p = t2;

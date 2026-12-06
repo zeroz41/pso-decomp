@@ -8,6 +8,19 @@ class PositionPlacementQueue;
 class TTelepipeSelectField;
 class TTelepipeEffect;
 
+// TTecLuker::phase: run_task's steps from placing the pipe to the warp.
+enum TTecLuker_phase {
+    TELEPIPE_PHASE_PLACING = 0, // setup_telepipe_field once a spot is found
+    TELEPIPE_PHASE_OPEN = 1,    // waits for the traveller to select the field
+    TELEPIPE_PHASE_WARPING = 2, // counts warp_frames
+    TELEPIPE_PHASE_WARP = 3,    // sends the inter-level warp
+    TELEPIPE_PHASE_DONE = 4,    // queue_destruction
+};
+
+// The level a TTecLuker is created with for a pipe that already has its place: it stands at
+// `target` at once. A cast passes 0 and searches a spot near the caster.
+enum TTecLuker_level { TELEPIPE_LEVEL_PLACED = 10 };
+
 // The telepipe technique: places a pipe (field + visual) near its caster and, once a player
 // selects it, warps everyone back to the city. Field names below follow their use.
 struct TTecLuker : public TTecCircle {
@@ -23,8 +36,8 @@ struct TTecLuker : public TTecCircle {
     u16 traveller;                     // the client the pipe belongs to (local_client_id or the caster)
     TTelepipeEffect *visual;
     Vec pipe_pos;
-    s32 phase;       // 0 placing, 1 open, 2 warping, 3 warp, 4 done
-    s32 warp_frames; // frames spent in phase 2
+    TTecLuker_phase phase;
+    s32 warp_frames; // frames spent in TELEPIPE_PHASE_WARPING
     static void apply_all_players();
     static void create_for_player(int client, Vec *pos);
     static void create(TObjBase *source, Vec *pos, Vec *target, s32 level);

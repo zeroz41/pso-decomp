@@ -27,7 +27,7 @@ struct TBoss2MotionProfile {
     void plan_profile(); // caps max_speed so it fits distance, sets brake_point
     s32 advance();       // one frame's step; returns the state
 
-    s32 state; // 0 speeding up, 1 cruising, 2 slowing down, 3 arrived
+    TBoss2MotionProfile_state state;
     f32 accel;
     f32 decel;
     f32 max_speed;

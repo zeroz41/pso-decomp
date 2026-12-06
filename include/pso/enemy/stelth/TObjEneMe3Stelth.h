@@ -20,6 +20,103 @@ struct StelthBehaviorParams {
     s32 attack_tech_level;   // Rafoie and Gifoie
 };
 
+// The mode numbers, named after their handlers in dispatch_action.
+enum TObjEneMe3Stelth_mode {
+    STELTH_MODE_RESET = 0,
+    STELTH_MODE_FADE_IN = 1,
+    STELTH_MODE_CHASE = 2,
+    STELTH_MODE_AMBUSH = 3,
+    STELTH_MODE_REVEAL = 4,
+    STELTH_MODE_APPEAR = 5,
+    STELTH_MODE_CHASE_TARGET = 6,
+    STELTH_MODE_F_ATTACK = 7,
+    STELTH_MODE_SWORD = 8,
+    STELTH_MODE_BACKSTEP = 9,
+    STELTH_MODE_VANISH = 10,
+    STELTH_MODE_CAST_TECHNIQUE = 11,
+    STELTH_MODE_WARP = 12,
+    STELTH_MODE_WAIT = 13,
+    STELTH_MODE_KNOCKBACK = 14,
+    STELTH_MODE_DEATH = 15,
+    STELTH_MODE_CAST_BARTA = 16,
+    STELTH_MODE_STEALTH_ON = 17,
+    STELTH_MODE_STEALTH_OFF = 18,
+};
+
+// The steps (state_step) of the handlers that run in several steps.
+enum TObjEneMe3Stelth_appear_step {
+    STELTH_APPEAR_STEP_START = 0,
+    STELTH_APPEAR_STEP_FALL = 1,
+    STELTH_APPEAR_STEP_LAND = 2,
+    STELTH_APPEAR_STEP_DONE = 3,
+};
+
+enum TObjEneMe3Stelth_f_attack_step {
+    STELTH_F_ATTACK_STEP_BLEND_IN = 0,
+    STELTH_F_ATTACK_STEP_TURN = 1,
+    STELTH_F_ATTACK_STEP_CHECK_PATH = 2,
+    STELTH_F_ATTACK_STEP_LEAP = 3,
+    STELTH_F_ATTACK_STEP_LAND = 4,
+    STELTH_F_ATTACK_STEP_CANCEL = 5, // the leap is called off (blocked path, no ground there)
+};
+
+enum TObjEneMe3Stelth_sword_step {
+    STELTH_SWORD_STEP_SWING = 0,
+    STELTH_SWORD_STEP_HOLD = 1,
+};
+
+enum TObjEneMe3Stelth_backstep_step {
+    STELTH_BACKSTEP_STEP_TURN = 0,
+    STELTH_BACKSTEP_STEP_JUMP = 1,
+    STELTH_BACKSTEP_STEP_LAND = 2,
+    STELTH_BACKSTEP_STEP_DONE = 3,
+};
+
+enum TObjEneMe3Stelth_cast_technique_step {
+    STELTH_CAST_TECHNIQUE_STEP_CAST = 0,
+    STELTH_CAST_TECHNIQUE_STEP_WAIT = 1,
+    STELTH_CAST_TECHNIQUE_STEP_SUPPORT = 2, // Shifta, then Deband
+};
+
+enum TObjEneMe3Stelth_vanish_step {
+    STELTH_VANISH_STEP_MOTION_UNUSED = 0,
+    STELTH_VANISH_STEP_FADE_OUT = 1,
+    STELTH_VANISH_STEP_DONE = 2,
+};
+
+enum TObjEneMe3Stelth_death_step {
+    STELTH_DEATH_STEP_FALL_DOWN = 0,
+    STELTH_DEATH_STEP_DELAY = 1,
+    STELTH_DEATH_STEP_DESTROY = 2,
+};
+
+enum TObjEneMe3Stelth_warp_step {
+    STELTH_WARP_STEP_MOTION = 0,
+    STELTH_WARP_STEP_FADE_OUT = 1,
+    STELTH_WARP_STEP_DONE = 2,
+};
+
+enum TObjEneMe3Stelth_stealth_on_step {
+    STELTH_STEALTH_ON_STEP_START = 0,
+    STELTH_STEALTH_ON_STEP_FADE = 1,
+    STELTH_STEALTH_ON_STEP_FADED = 2,
+    STELTH_STEALTH_ON_STEP_DONE = 3,
+};
+
+enum TObjEneMe3Stelth_stealth_off_step {
+    STELTH_STEALTH_OFF_STEP_START = 0,
+    STELTH_STEALTH_OFF_STEP_FADE = 1,
+    STELTH_STEALTH_OFF_STEP_FADED = 2,
+    STELTH_STEALTH_OFF_STEP_DONE = 3,
+};
+
+enum TObjEneMe3Stelth_cast_barta_step {
+    STELTH_CAST_BARTA_STEP_AIM = 0,
+    STELTH_CAST_BARTA_STEP_CAST = 1,
+    STELTH_CAST_BARTA_STEP_WAIT = 2,
+    STELTH_CAST_BARTA_STEP_DONE = 3,
+};
+
 struct TObjEneMe3Stelth : public TObjEneDD_ST {
     TObjEneMe3Stelth(TObject *parent);
     virtual ~TObjEneMe3Stelth();
@@ -39,7 +136,7 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     virtual s32 clear_fade_if_flag_4();
     virtual void on_target_lost();
     virtual void apply_effect_pair();
-    // State 0 (the ctor enters it, state_vanish ends in it): back at home_position, intangible,
+    // STELTH_MODE_RESET (the ctor enters it, state_vanish ends in it): back at home_position, intangible,
     // then fade_in or ambush after 5 steps (fade_in_start).
     virtual void state_reset(s32);
     virtual void setup_move();
@@ -63,7 +160,7 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     void run_task();
     // TObjEneDD fields its header does not declare yet (TObjEneBm5Wolf declares the same ones).
     s32 stealthed;
-    s32 fade_in_start; // parameters[0] 0 or 2: state 0 leads to fade_in (wait motion), else to ambush (t_wait)
+    s32 fade_in_start; // parameters[0] 0 or 2: RESET leads to FADE_IN (wait motion), else to ambush (t_wait)
     s32 variant_index;
     s32 behavior_flags;
     f32 body_y;

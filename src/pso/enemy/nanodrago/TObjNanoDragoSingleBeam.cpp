@@ -126,7 +126,7 @@ void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollid
     if (target == shooter) {
         return;
     }
-    if (target->actorFlags & 0x4000A00) {
+    if (target->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
         return;
     }
     if (xyz_distance_squared(&pos, &target->body_center) >

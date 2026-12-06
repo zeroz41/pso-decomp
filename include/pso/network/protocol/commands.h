@@ -218,4 +218,46 @@ enum lobby_command_id {
     CMD_DB_VERIFY_LICENSE = 0xDB,
 };
 
+// The flags of the 04 login answer (TLobby::handle_login_result). The error codes are named after the message each
+// one shows: "(No.103) Line is busy", "(No.104) You have already logged in", "(No.106) Wrong password", "(No.107) This
+// serial number is suspended", "(No.108) The server is currently down for maintenance" and "(No.127) Wrong password".
+// Any other code shows "(No.101) Attempt to connect to the server has failed".
+enum login_result {
+    LOGIN_RESULT_OK = 0,
+    LOGIN_RESULT_LINE_BUSY = 1,
+    LOGIN_RESULT_ALREADY_LOGGED_IN = 2,
+    LOGIN_RESULT_WRONG_PASSWORD = 3,
+    LOGIN_RESULT_SUSPENDED = 4,
+    LOGIN_RESULT_MAINTENANCE = 5,
+    LOGIN_RESULT_WRONG_PASSWORD_127 = 6,
+};
+
+// The flags of the 18 / 90 / 9A license check answers (TLobby::handle_verify_result). 0 and 2 log in, 1 registers
+// first (send_register_9c); the rest are named after the message each one shows: "(No.125) Your PSO Access Key is
+// invalid", "(No.126) Your PSO Serial Number is invalid", "(No.117) A valid HUNTERS LICENSE is required", "(No.116) The
+// expiration date of the HUNTERS LICENSE cuts", "(No. 112)" to "(No. 114) Hunter's license is not registered under
+// this Serial Number/Access Key", "(No.115) Connection Error", "(No.111) Your connection to the server has been
+// suspended", "(No.118) All facility are under maintenance", "(No.119) The line was disconnected due to network
+// error(s)" (also shown for any other code) and "(No.120) Line is busy".
+enum regist_check_result {
+    REGIST_CHECK_OK = 0,
+    REGIST_CHECK_NOT_REGISTERED = 1,
+    REGIST_CHECK_OK_2 = 2,
+    REGIST_CHECK_BAD_ACCESS_KEY = 3,
+    REGIST_CHECK_BAD_SERIAL_NUMBER = 4,
+    REGIST_CHECK_LICENSE_REQUIRED = 7,
+    REGIST_CHECK_LICENSE_EXPIRED = 8,
+    REGIST_CHECK_NO_LICENSE_112 = 11,
+    REGIST_CHECK_NO_LICENSE_113 = 12,
+    REGIST_CHECK_NO_LICENSE_114 = 13,
+    REGIST_CHECK_CONNECTION_ERROR = 14,
+    REGIST_CHECK_SUSPENDED = 15,
+    REGIST_CHECK_SUSPENDED_2 = 16,
+    REGIST_CHECK_LICENSE_EXPIRED_2 = 17,
+    REGIST_CHECK_LICENSE_REQUIRED_2 = 18,
+    REGIST_CHECK_MAINTENANCE = 19,
+    REGIST_CHECK_NETWORK_ERROR = 26,
+    REGIST_CHECK_LINE_BUSY = 27,
+};
+
 #endif

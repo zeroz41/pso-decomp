@@ -36,6 +36,61 @@ struct TObjEneBm5WolfList {
     void remove(TObjEneBm5WolfNode *node);
 };
 
+// The mode numbers, named after their handlers in dispatch_action (PACK_REACTION runs action, entered when
+// reaction_delay runs out: the pack reaction schedule_pack_reaction sets up).
+enum TObjEneBm5Wolf_mode {
+    WOLF_MODE_ANCHOR = 0,
+    WOLF_MODE_APPEARING = 1,
+    WOLF_MODE_SLEEPING = 2,
+    WOLF_MODE_EMPTY_UNUSED = 3,
+    WOLF_MODE_ALERTED = 4,
+    WOLF_MODE_STANDING = 5,
+    WOLF_MODE_HOWLING = 6,
+    WOLF_MODE_ROAMING = 7,
+    WOLF_MODE_CHASING = 8,
+    WOLF_MODE_FLANKING = 9,
+    WOLF_MODE_CIRCLING = 10,
+    WOLF_MODE_LUNGE = 11,
+    WOLF_MODE_RETURNING = 12,
+    WOLF_MODE_REPOSITIONING = 13,
+    WOLF_MODE_PACK_REACTION = 14,
+    WOLF_MODE_HURT = 15,
+    WOLF_MODE_DYING = 16,
+    WOLF_MODE_DESPAWN = 17,
+};
+
+// The steps (substate) of the handlers that run in several steps; other handlers count frames in it.
+enum TObjEneBm5Wolf_roaming_substate {
+    WOLF_ROAMING_SUBSTATE_WALK = 0,
+    WOLF_ROAMING_SUBSTATE_SLOW_DOWN = 1,
+    WOLF_ROAMING_SUBSTATE_REST = 2,
+};
+
+enum TObjEneBm5Wolf_lunge_substate {
+    WOLF_LUNGE_SUBSTATE_LEAP = 0,
+    WOLF_LUNGE_SUBSTATE_RECOVER = 1,
+    WOLF_LUNGE_SUBSTATE_DONE = 2,
+};
+
+enum TObjEneBm5Wolf_repositioning_substate {
+    WOLF_REPOSITIONING_SUBSTATE_PICK_DIRECTION = 0,
+    WOLF_REPOSITIONING_SUBSTATE_HOP = 1,
+    WOLF_REPOSITIONING_SUBSTATE_DONE = 2,
+};
+
+enum TObjEneBm5Wolf_dying_substate {
+    WOLF_DYING_SUBSTATE_FALL_DOWN = 0,
+    WOLF_DYING_SUBSTATE_SINK = 1,
+    WOLF_DYING_SUBSTATE_DONE = 2,
+};
+
+// random_phase in circling_state (roaming_state keeps a random number in it).
+enum TObjEneBm5Wolf_circling_random_phase {
+    WOLF_CIRCLING_RANDOM_PHASE_START = 0, // picks the circle around the target
+    WOLF_CIRCLING_RANDOM_PHASE_CIRCLE = 1,
+    WOLF_CIRCLING_RANDOM_PHASE_BLOCKED = 2, // ten failed moves: 80 frames on another heading
+};
+
 struct TObjEneBm5Wolf : public TObjEneDD_ST {
     TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm5Wolf();

@@ -61,9 +61,11 @@ BmlResourceDescriptor bm_o_trap_ancient01_resource_descriptor = {
     "bm_o_trap_ancient01.bml", bm_o_trap_ancient01_model_names, bm_o_trap_ancient01_motion_names, 4, 0,
 };
 // name inferred: the one body the ctor hands to init_collision_body_parts
+// clang-format off
 static CollisionBody trap_ancient01_collision_body[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 14.0f, 0.0f, 0, 0x08011F04, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 14.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_OBJECT | COLLISION_BODY_NO_LOCK_ON, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *trap_ancient01_class_name = "TOTrapAncient01";
 
 f32 TObjCollidable::get_body_radius(s32 body) {
@@ -80,7 +82,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     calc_attach_pos();
     model = get_bml_model(trap_ancient01_bml_resource, 3);
     texlist = get_bml_texlist(trap_ancient01_bml_resource, 3);
-    mode = 0;
+    mode = TRAP_MODE_FIND_TARGET;
     range = FUSED_MUL_ADD(0.5f, scale.x, 30.0f);
     if (scale.y < 0.0f) {
         scale.y = 0.0f;
@@ -111,7 +113,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
     player = NO_ENTITY_ID;
     init_collision_body_parts(this, trap_ancient01_collision_body, 1);
     refresh_collision_body_centers();
-    actorFlags |= 0x60040000;
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT;
     get_or_assign_entity_id(0);
     this->register_object_by_id();
     for (i = 0; i < ARRAY_COUNT(fades); i++) {
@@ -229,12 +231,15 @@ void TOTrapAncient01::update_springing() {
             break;
         }
     } else {
-        mode = 3;
+        mode = TRAP_MODE_HOLDING;
         scale.y = 0.0f;
         calc_attach_pos();
-        clear_player_status_flag(0, 0x08001F04);
-        set_indexed_flags(0, 0x8003);
-        clear_actor_flags(0x40000);
+        clear_player_status_flag(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
+                                        COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                        COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+                                        COLLISION_BODY_NO_LOCK_ON);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY);
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
         spawn_particle_effect(&position, 143);
         spawn_particle_effect(&position, 143);
         this->player = find_nearest_visible_player(this, NULL, range);
@@ -267,7 +272,7 @@ void TOTrapAncient01::update_holding() {
     damage_timer -= 1.0f;
     if (damage_timer < 0.0f) {
         bodies->radius = 15.0f;
-        set_indexed_flags(0, 0x100);
+        set_indexed_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
         clear_battle_param_slots();
         check_object_collisions();
         for (i = 0; i < 16; i++) {
@@ -447,7 +452,7 @@ void TOTrapAncient01::release_trapped_player() {
 }
 
 void TOTrapAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    if (state->flags == 4) {
+    if (state->flags == TRAP_MODE_DESTROYED) {
         if (live == 1) {
             this->play_sounds();
         }

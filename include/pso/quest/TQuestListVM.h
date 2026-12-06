@@ -55,6 +55,30 @@ extern u8 *quest_data_output_cursor;
 extern u32 quest_decrypt_result_size;
 extern TQuestListVM *quest_list_vm_instance;
 
+// TQuestListVM::state, named after update_state's handlers.
+enum quest_list_vm_state_id {
+    QUEST_LIST_VM_INIT = 0,
+    QUEST_LIST_VM_LOAD_QUEST_VM = 1,
+    QUEST_LIST_VM_SCAN_MEMCARD_QUEST_FILES = 2,
+    QUEST_LIST_VM_LOAD_SELECTED_PLAYER_SLOT = 3,
+    QUEST_LIST_VM_PROCESS_DOWNLOAD_ENTRY = 4,
+    QUEST_LIST_VM_BUILD_DOWNLOAD_LIST = 5,
+    QUEST_LIST_VM_UPDATE_LOBBY_SELECTION = 6,
+    QUEST_LIST_VM_QUEST_VM_LOAD_UNUSED = 7,
+    QUEST_LIST_VM_LOAD_SELECTED_BIN = 8,
+    QUEST_LIST_VM_POLL_QUEST_DOWNLOAD = 9,
+    QUEST_LIST_VM_HANDLE_CONFIRM_WINDOW = 10,
+    QUEST_LIST_VM_LOAD_SELECTED_SLOT = 11,
+    QUEST_LIST_VM_LOAD_DOWNLOADED_QUEST = 12,
+    QUEST_LIST_VM_UPDATE_CLOSE = 13,
+    QUEST_LIST_VM_IDLE_UNUSED = 14,
+    QUEST_LIST_VM_OPEN_CONFIRM_WINDOW = 15,
+    QUEST_LIST_VM_CLOSE = 16,
+    QUEST_LIST_VM_INVOKE_CALLBACK_AND_QUEUE_DESTRUCTION = 17,
+    QUEST_LIST_VM_CLOSE_AND_DESTROY = 18,
+    QUEST_LIST_VM_WAIT_FOR_MESSAGE = 20,
+};
+
 // Lists the downloaded quests on the memory cards and loads the chosen one.
 class TQuestListVM : public TShopWindowBase {
 public:

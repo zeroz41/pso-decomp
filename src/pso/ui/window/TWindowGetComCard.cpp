@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -43,11 +44,12 @@ TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
         GuildCardEntry *card = get_received_guild_card_tags();
         text_builder_reset();
         text_builder_append(card->get_name());
-        text_builder_append(static_cast<const char *>(TWindowSubStatusDisp::get_message_10(54)));
+        text_builder_append(
+            static_cast<const char *>(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVE_GUILD_CARD_PROMPT)));
         message->append_line((get_shared_text_buffer()), 2);
         timer = 0;
     } else {
-        message->append_line((TWindowSubStatusDisp::get_message_10(55)), 0);
+        message->append_line((TWindowSubStatusDisp::get_message_10(TEXT_MENU_GUILD_CARD_INVENTORY_FULL)), 0);
         timer = 900;
     }
     if ((player = get_player_by_client_id(local_client_id)) != NULL) {
@@ -55,7 +57,7 @@ TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
     }
     TWindowCtrl::disable_client_main_menu(local_client_id);
     TWindowCtrl::hide_client_lock_on_window((local_client_id));
-    state = 0;
+    state = GET_COM_CARD_STATE_START;
 }
 
 TWindowGetComCard::~TWindowGetComCard() {
@@ -78,19 +80,19 @@ TWindowGetComCard::~TWindowGetComCard() {
 void TWindowGetComCard::run_task() {
     s32 port = is_player_input_active(local_client_id);
     switch (state) {
-    case 0:
-    case 1:
+    case GET_COM_CARD_STATE_START:
+    case GET_COM_CARD_STATE_REVEAL_MESSAGE:
         if (((TWindowMessagePage *)(message))->is_message_window_ready()) {
-            state = 2;
+            state = GET_COM_CARD_STATE_OPEN_CONFIRMATION;
         }
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
             message->complete_reveal();
-            state = 2;
+            state = GET_COM_CARD_STATE_OPEN_CONFIRMATION;
         }
         break;
-    case 2:
+    case GET_COM_CARD_STATE_OPEN_CONFIRMATION:
         if (timer != 0) {
-            state = 5;
+            state = GET_COM_CARD_STATE_INVENTORY_FULL;
             break;
         }
         if (confirmation == 0) {
@@ -98,44 +100,44 @@ void TWindowGetComCard::run_task() {
             confirmation->set_flag70_bit10();
         }
         confirmation->clear_flag_and_release();
-        state = 3;
-    case 3:
+        state = GET_COM_CARD_STATE_CONFIRMATION;
+    case GET_COM_CARD_STATE_CONFIRMATION:
         if (confirmation->is_cancelled()) {
             remove_first_received_card();
             queue_destruction();
-            state = 6;
+            state = GET_COM_CARD_STATE_DONE;
         } else if (confirmation->is_decided()) {
             s32 r = confirmation->get_selected_value();
             if (r == 0) {
-                state = 4;
+                state = GET_COM_CARD_STATE_LOAD_CARD;
             }
             if (r == 1) {
                 remove_first_received_card();
                 queue_destruction();
-                state = 6;
+                state = GET_COM_CARD_STATE_DONE;
             }
         }
         break;
-    case 4:
-        if (get_card_load_sequence_state() == 0) {
+    case GET_COM_CARD_STATE_LOAD_CARD:
+        if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
             TWindowSubComCard::start_player_data_load(get_received_guild_card_tags());
             remove_first_received_card();
             queue_destruction();
-            state = 6;
+            state = GET_COM_CARD_STATE_DONE;
         } else if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
                    test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            state = 2;
+            state = GET_COM_CARD_STATE_OPEN_CONFIRMATION;
         }
         break;
-    case 5:
+    case GET_COM_CARD_STATE_INVENTORY_FULL:
         if (timer-- <= 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
             remove_first_received_card();
             queue_destruction();
-            state = 6;
+            state = GET_COM_CARD_STATE_DONE;
         }
         break;
-    case 6:
+    case GET_COM_CARD_STATE_DONE:
         break;
     }
 }

@@ -103,7 +103,13 @@ ActorParamBlock *recobox_shared_object_handle;
 EnemyMoveParams TObjEneRecobox::movement = { 225.0f, 0.0f, 0x600 };
 
 CollisionBody recobox_collision_body = {
-    { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 0.0f, 0.0f },
+    10.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 const char *recobox_model_names[7] = {
@@ -296,7 +302,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     pad_4E0[2] = 0;
     pad_4E0[3] = 0;
     pad_4f0 = 0.0f;
-    mode = 0;
+    mode = RECOBOX_MODE_IDLE;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -311,8 +317,8 @@ void TObjEneRecobox::run_task() {
     }
     if (this->update_status_effects() != 4) {
         this->update_action_state();
-    } else if ((s16)this->mode == 1) {
-        transition_enemy_state(0);
+    } else if ((s16)this->mode == RECOBOX_MODE_FADE_IN) {
+        transition_enemy_state(RECOBOX_MODE_IDLE);
     }
     this->update_body_colliders();
     this->restore_position();
@@ -323,25 +329,25 @@ void TObjEneRecobox::run_task() {
 
 void TObjEneRecobox::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case RECOBOX_MODE_IDLE:
         state_idle(reason);
         return;
-    case 1:
+    case RECOBOX_MODE_FADE_IN:
         handle_state(reason);
         return;
-    case 2:
+    case RECOBOX_MODE_CLOSED:
         state_closed(reason);
         return;
-    case 3:
+    case RECOBOX_MODE_OPEN:
         update_state(reason);
         return;
-    case 4:
+    case RECOBOX_MODE_SPAWN_RECONS:
         handle_action_state(reason);
         return;
-    case 5:
+    case RECOBOX_MODE_CLOSE:
         state_close(reason);
         return;
-    case 6:
+    case RECOBOX_MODE_DEATH:
         handle_death_state(reason);
     default:
         return;
@@ -351,8 +357,8 @@ void TObjEneRecobox::dispatch_action(u32 state, s32 reason) {
 void TObjEneRecobox::refresh_target() {}
 
 void TObjEneRecobox::run_death_reaction() {
-    if (this->mode != 6) {
-        transition_enemy_state(6);
+    if (this->mode != RECOBOX_MODE_DEATH) {
+        transition_enemy_state(RECOBOX_MODE_DEATH);
     }
 }
 
@@ -370,7 +376,7 @@ void TObjEneRecobox::update_body_colliders() {
     Vec probe;
     CsnHit *hit;
     VecCopy(&probe, &body_center);
-    if (mount_type == 1) {
+    if (mount_type == RECOBOX_MOUNT_TYPE_BOTTOM) {
         probe.y -= 5.0f;
     } else {
         probe.y += 5.0f;
@@ -424,13 +430,13 @@ void TObjEneRecobox::update_child_spawn() {
         return;
     }
     switch (mount_type) {
-    case 0:
+    case RECOBOX_MOUNT_TYPE_NORMAL:
         dir.y = 5.0f;
         break;
-    case 1:
+    case RECOBOX_MOUNT_TYPE_BOTTOM:
         dir.y = -5.0f;
         break;
-    case 2:
+    case RECOBOX_MOUNT_TYPE_SIDE:
         dir.x = 2.0f * sin_table_lookup(rotation.y);
         dir.z = 2.0f * cos_table_lookup(rotation.y);
         break;
@@ -455,11 +461,11 @@ void TObjEneRecobox::update_child_spawn() {
 
 void TObjEneRecobox::apply_set_parameters() {
     s32 n;
-    mount_type = variant;
-    if (mount_type <= 0) {
-        mount_type = 0;
-    } else if (variant >= 2) {
-        mount_type = 2;
+    mount_type = (TObjEneRecobox_mount_type)variant;
+    if (mount_type <= RECOBOX_MOUNT_TYPE_NORMAL) {
+        mount_type = RECOBOX_MOUNT_TYPE_NORMAL;
+    } else if (variant >= RECOBOX_MOUNT_TYPE_SIDE) {
+        mount_type = RECOBOX_MOUNT_TYPE_SIDE;
     }
     recon_offset_max = parameters[0];
     recon_rotate_rad = parameters[1];
@@ -488,12 +494,12 @@ void TObjEneRecobox::handle_state(s32 reason) {
         status_flags &= ~1;
         requested_action = 0;
         set_intangible();
-        set_next_mode(0);
+        set_next_mode(RECOBOX_MODE_IDLE);
         fade.start_fade_in();
         return;
     case ENEMY_STATE_DECIDE:
         if (fade.advance_toward_max() != 0) {
-            transition_enemy_state(2);
+            transition_enemy_state(RECOBOX_MODE_CLOSED);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -509,10 +515,10 @@ void TObjEneRecobox::state_idle(s32 reason) {
         status_flags |= 1;
         requested_action = 0;
         set_intangible();
-        set_next_mode(0);
+        set_next_mode(RECOBOX_MODE_IDLE);
         return;
     case ENEMY_STATE_DECIDE:
-        transition_enemy_state(1);
+        transition_enemy_state(RECOBOX_MODE_FADE_IN);
     case ENEMY_STATE_LEAVE:
     case ENEMY_STATE_UPDATE:
         return;
@@ -525,11 +531,11 @@ void TObjEneRecobox::state_closed(s32 reason) {
         status_flags &= ~1;
         requested_action = 0;
         clear_intangible();
-        set_next_mode(2);
+        set_next_mode(RECOBOX_MODE_CLOSED);
         return;
     case ENEMY_STATE_DECIDE:
         if (acquire_target(500.0f) != 0 && can_spawn_recons()) {
-            transition_enemy_state(3);
+            transition_enemy_state(RECOBOX_MODE_OPEN);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -546,13 +552,13 @@ void TObjEneRecobox::update_state(s32 reason) {
         status_flags &= ~1;
         requested_action = 1;
         clear_intangible();
-        set_next_mode(3);
+        set_next_mode(RECOBOX_MODE_OPEN);
         return;
     case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
             spawn_timer = 0;
             spawn_interval = 30;
-            transition_enemy_state(4);
+            transition_enemy_state(RECOBOX_MODE_SPAWN_RECONS);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -568,11 +574,11 @@ void TObjEneRecobox::handle_action_state(s32 reason) {
         status_flags &= ~1;
         requested_action = 2;
         clear_intangible();
-        set_next_mode(2);
+        set_next_mode(RECOBOX_MODE_CLOSED);
         return;
     case ENEMY_STATE_DECIDE:
         if (is_out_of_range()) {
-            transition_enemy_state(5);
+            transition_enemy_state(RECOBOX_MODE_CLOSE);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -589,11 +595,11 @@ void TObjEneRecobox::state_close(s32 reason) {
         status_flags &= ~1;
         requested_action = 3;
         clear_intangible();
-        set_next_mode(5);
+        set_next_mode(RECOBOX_MODE_CLOSE);
         break;
     case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
-            transition_enemy_state(2);
+            transition_enemy_state(RECOBOX_MODE_CLOSED);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -674,8 +680,8 @@ void TObjEneRecobox::spawn_debris_chips() {
         recobox_static_instance->models[3].texlist,
         0x14,
     };
-    spawn_particle_effect_with_flags(&this->position, 69, 0x40);
-    spawn_particle_effect_with_flags(&this->position, 70, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 69, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&this->position, 70, PARTICLE_FLAG_ANY_DISTANCE);
     new TObjChip(tl_05, (TObjChipParams *)&chip0);
     new TObjChip(tl_05, (TObjChipParams *)&chip1);
     new TObjChip(tl_05, (TObjChipParams *)&chip2);
@@ -742,7 +748,7 @@ void TObjEneRecobox::remove_child_entity(TObjCollidable *child) {
 }
 
 s32 TObjEneRecobox::is_anim_6() {
-    return (u8)((u8)(this->mode == 6));
+    return (u8)((u8)(this->mode == RECOBOX_MODE_DEATH));
 }
 
 void TObjEneRecobox::update_floor_probe() {
@@ -831,7 +837,7 @@ void TObjEneRecobox::render() {
             saved_model_render_flags = model_render_flags;
             saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
             saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            if ((s16)mode == 1) {
+            if ((s16)mode == RECOBOX_MODE_FADE_IN) {
                 if (this->fade.has_visible_opacity()) {
                     if (defer_render() != 0) {
                         model_render_flags = saved_model_render_flags;
@@ -866,10 +872,10 @@ void TObjEneRecobox::render() {
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
             switch (mount_type) {
-            case 1:
+            case RECOBOX_MOUNT_TYPE_BOTTOM:
                 rotate_matrix_x(0, ANGLE_DEGREES(180));
                 break;
-            case 2:
+            case RECOBOX_MOUNT_TYPE_SIDE:
                 rotate_matrix_x(0, ANGLE_DEGREES(90));
                 break;
             }
@@ -903,13 +909,13 @@ void TObjEneRecobox::render() {
 void TObjEneRecobox::draw_with_debug_info() {
     if (get_target_info() != 0) {
         switch (this->mount_type) {
-        case 0:
+        case RECOBOX_MOUNT_TYPE_NORMAL:
             debug_printf_at(pack_debug_text_position(0, 9), "TYPE : NORMAL");
             break;
-        case 1:
+        case RECOBOX_MOUNT_TYPE_BOTTOM:
             debug_printf_at(pack_debug_text_position(0, 9), "TYPE : BOTTOM");
             break;
-        case 2:
+        case RECOBOX_MOUNT_TYPE_SIDE:
             debug_printf_at(pack_debug_text_position(0, 9), "TYPE : SIDE");
             break;
         }
@@ -924,10 +930,10 @@ void TObjEneRecobox::draw_with_debug_info() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, this->rotation.y);
         switch (this->mount_type) {
-        case 1:
+        case RECOBOX_MOUNT_TYPE_BOTTOM:
             rotate_matrix_x(0, ANGLE_DEGREES(180));
             break;
-        case 2:
+        case RECOBOX_MOUNT_TYPE_SIDE:
             rotate_matrix_x(0, ANGLE_DEGREES(90));
             break;
         }

@@ -11,6 +11,16 @@ class TPlyCharData;
 // reads it.
 extern s32 lobby_player_count;
 
+// The control role create_player_object and the TObjPlayer constructors hand to TObjPlayer::setup_control_role,
+// which turns it into the player's chara_control_state.
+enum player_control_role {
+    PLAYER_CONTROL_ROLE_LOCAL = 0,      // 0-3: this machine's players (player_control_role_base + split-screen slot)
+    PLAYER_CONTROL_ROLE_REMOTE = 4,     // another machine's player or NPC partner
+    PLAYER_CONTROL_ROLE_LOCAL_NPC = 5,  // an NPC partner this machine controls
+    PLAYER_CONTROL_ROLE_SCRIPT = 6,     // a script-driven NPC
+    PLAYER_CONTROL_ROLE_FIXED_POSE = 7, // the ending's posed player
+};
+
 TObjPlayer *get_player_by_client_id(s32 client);
 // The player of this machine's client, or NULL.
 TObjPlayer *get_local_player();

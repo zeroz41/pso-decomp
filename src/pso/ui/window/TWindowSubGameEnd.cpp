@@ -1,5 +1,6 @@
 #include "pso/system/TScreenFadeOut.h"
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowSubGameEnd.h"
 #include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -38,20 +39,20 @@ TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObj
     parent_menu = parent;
     this->client = client;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        text = TWindowSubStatusDisp::get_message_10(59);
+        text = TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUIT_GAME_DISCONNECT_PROMPT);
         width = 469.0f;
     } else if (is_split_screen()) {
-        text = TWindowSubStatusDisp::get_message_10(60);
+        text = TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUIT_GAME_PROMPT);
         width = 312.0f;
     } else {
-        text = TWindowSubStatusDisp::get_message_10(58);
+        text = TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUIT_GAME_OVERWRITE_PROMPT);
         width = 469.0f;
     }
     yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
     yes_no_window->open_yes_no_prompt_with_text(text, get_window_layout_position(23), width);
     yes_no_window->set_menu_selected_index(1);
     yes_no_window->set_choice_menu_flag70_bit10();
-    state = 0;
+    state = SUB_GAME_END_STATE_INIT;
 }
 
 TWindowSubGameEnd::~TWindowSubGameEnd() {
@@ -64,8 +65,8 @@ TWindowSubGameEnd::~TWindowSubGameEnd() {
 void TWindowSubGameEnd::run_task() {
     s32 slot;
     switch (state) {
-    case 0:
-    case 1:
+    case SUB_GAME_END_STATE_INIT:
+    case SUB_GAME_END_STATE_PROMPT:
         if (yes_no_window->is_cancelled()) {
             parent_menu->on_submenu_closed();
             return;
@@ -79,14 +80,14 @@ void TWindowSubGameEnd::run_task() {
                     TLobby::send_logout();
                     window_sub_game_end_active_flag = 1;
                 }
-                state = 2;
+                state = SUB_GAME_END_STATE_LOGGING_OUT;
             }
             if (slot == 1) {
                 parent_menu->on_submenu_closed();
             }
         }
         break;
-    case 2:
+    case SUB_GAME_END_STATE_LOGGING_OUT:
         break;
     }
 }

@@ -14,6 +14,14 @@ enum TBoss6Tube_state {
     BOSS6_TUBE_STATE_WOBBLE = 2,
 };
 
+// The stretch of tube sections TBoss6Tube::render draws, by where the first form is.
+enum TBoss6Tube_render_mode {
+    BOSS6_TUBE_RENDER_MODE_DEFAULT = 0, // -1600 to 2400
+    BOSS6_TUBE_RENDER_MODE_LOWER = 1,   // -4800 to 1600: the first form is below -10
+    BOSS6_TUBE_RENDER_MODE_UPPER = 2,   // -800 to 5600: the first form is above 100
+    BOSS6_TUBE_RENDER_MODE_FULL = 3,    // -4800 to 5600: the DEMO_START and DEMO_DED_T1 scenes
+};
+
 struct TBoss6Tube : public TObject {
     TBoss6Tube(TObject *parent);
     virtual ~TBoss6Tube();

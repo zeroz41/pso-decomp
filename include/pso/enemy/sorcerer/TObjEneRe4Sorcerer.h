@@ -10,6 +10,59 @@ struct NJS_OBJECT;
 #include "pso/render/MaterialShadeFade.h"
 #include <stddef.h>
 
+// The mode numbers, named after their handlers in dispatch_action (INIT: handle_state; WARP: update_state_machine,
+// which picks a target and warps to it).
+enum TObjEneRe4Sorcerer_mode {
+    SORCERER_MODE_INIT = 0,
+    SORCERER_MODE_HIDDEN = 1,
+    SORCERER_MODE_ENTER = 2,
+    SORCERER_MODE_FADE_OUT = 3,
+    SORCERER_MODE_WAIT = 4,
+    SORCERER_MODE_ATTACK = 5,
+    SORCERER_MODE_WARP = 6,
+    SORCERER_MODE_CURE = 7,
+    SORCERER_MODE_DAMAGE = 8,
+    SORCERER_MODE_DEATH = 9,
+};
+
+// The steps (state_step) of the handlers that run in several steps.
+enum TObjEneRe4Sorcerer_enter_step {
+    SORCERER_ENTER_STEP_FADE_IN = 0,
+    SORCERER_ENTER_STEP_WAIT = 1,
+};
+
+enum TObjEneRe4Sorcerer_fade_out_step {
+    SORCERER_FADE_OUT_STEP_FADE_OUT = 0,
+    SORCERER_FADE_OUT_STEP_WAIT = 1,
+};
+
+enum TObjEneRe4Sorcerer_attack_step {
+    SORCERER_ATTACK_STEP_WAIT_FOR_BIT = 0,
+    SORCERER_ATTACK_STEP_CHARGE = 1,
+    SORCERER_ATTACK_STEP_FINISH = 2, // the technique is out; the motion plays to its end
+    SORCERER_ATTACK_STEP_CAST = 3,
+    SORCERER_ATTACK_STEP_NO_TARGET = 4,
+    SORCERER_ATTACK_STEP_DONE = 5,
+};
+
+enum TObjEneRe4Sorcerer_cure_step {
+    SORCERER_CURE_STEP_WAIT_FOR_BIT = 0,
+    SORCERER_CURE_STEP_CHARGE = 1,
+    SORCERER_CURE_STEP_FINISH = 2,
+    SORCERER_CURE_STEP_CAST = 3,
+    SORCERER_CURE_STEP_NO_TARGET = 4,
+    SORCERER_CURE_STEP_DONE = 5,
+};
+
+// The steps of update_state_machine (the warp to a new target), which it keeps in state_timer.
+enum TObjEneRe4Sorcerer_state_machine_step {
+    SORCERER_STATE_MACHINE_STEP_CHECK_SELF = 0,     // check_shield: targets itself
+    SORCERER_STATE_MACHINE_STEP_SEARCH_ENEMIES = 1, // the farthest enemy in its room
+    SORCERER_STATE_MACHINE_STEP_WARP = 2,
+    SORCERER_STATE_MACHINE_STEP_SEARCH_PLAYERS = 3, // while confused: the farthest player
+    SORCERER_STATE_MACHINE_STEP_DONE = 4,
+};
+
 struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     TObjEneRe4Sorcerer(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneRe4Sorcerer();

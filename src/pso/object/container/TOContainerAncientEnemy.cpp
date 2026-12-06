@@ -93,8 +93,15 @@ AncientContainerBml ancient_container_bmls[3] = {
     { { ep2_box_model, ep2_box_fragment1_model, ep2_box_fragment2_model, NULL }, { "fe_obj_ex_box1.bml", ancient_container_bmls[2].model_filenames, fe_obj_ex_box1_motion_names, 3, 0 } },
 };
 // clang-format on
-CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f }, 7.5f, 7.5f, 0, 0x38003,
-                                                                { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f },
+                                                                7.5f,
+                                                                7.5f,
+                                                                COLLISION_SHAPE_SPHERE,
+                                                                COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                                    COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT |
+                                                                    COLLISION_BODY_INTERACT,
+                                                                { 0.0f, 0.0f, 0.0f },
+                                                                0.0f };
 
 const char *container_ancient_item_common_name = "TOContainerAncientItemCommon";
 const char *container_ancient_item_rare_name = "TOContainerAncientItemRare";
@@ -241,7 +248,7 @@ void free_ancient_container_resources(void) {
 }
 
 TOContainerAncientItem::TOContainerAncientItem(ObjectSetData *set_data) : TObjContainerBase(tl_05, set_data) {
-    mode = 0;
+    mode = CONTAINER_INTACT;
     actorFlags |= (u32)(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_ancient_enemy_collision_body_params, 1);
     register_object_by_id();
@@ -259,7 +266,7 @@ TOContainerAncientItem::~TOContainerAncientItem() {
 
 void TOContainerAncientItem::update_state() {
     switch (this->mode) {
-    case 0:
+    case CONTAINER_INTACT:
         if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
@@ -273,7 +280,7 @@ void TOContainerAncientItem::draw_model() {
     NJS_OBJECT *sibling;
     if (ancient_container_resource_bundle != NULL) {
         switch (this->mode) {
-        case 0:
+        case CONTAINER_INTACT:
             push_matrix();
             post_translate_matrix(&this->position.x);
             rotate_matrix_y(0, this->rotation.y);
@@ -302,7 +309,7 @@ void TOContainerAncientItem::draw_model() {
 }
 
 void TOContainerAncientItem::spawn_break_effects() const {
-    if (this->mode == 1) {
+    if (this->mode == CONTAINER_BROKEN) {
         return;
     }
     TObjChipParams a = fish_break_debris_desc;
@@ -345,12 +352,12 @@ void *TOContainerAncientItemCommon::create(ObjectSetData *set_data) {
 }
 
 void TOContainerAncientItemCommon::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    if (state->flags == 1) {
+    if (state->flags == CONTAINER_BROKEN) {
         if (live != 0) {
             this->spawn_break_effects();
             request_configured_item_drop(this);
         }
-        this->mode = 1;
+        this->mode = CONTAINER_BROKEN;
         set_flag8();
         queue_destruction();
     }
@@ -364,12 +371,12 @@ TOContainerAncientItemRare::TOContainerAncientItemRare(ObjectSetData *set_data) 
 TOContainerAncientItemRare::~TOContainerAncientItemRare() {}
 
 void TOContainerAncientItemRare::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    if (state->flags == 1) {
+    if (state->flags == CONTAINER_BROKEN) {
         if (live != 0) {
             this->spawn_break_effects();
             request_box_item_drop(&position, 1);
         }
-        this->mode = 1;
+        this->mode = CONTAINER_BROKEN;
         set_flag8();
         queue_destruction();
     }
@@ -386,11 +393,11 @@ void *TOContainerAncientItemNone::create(ObjectSetData *set_data) {
 }
 
 void TOContainerAncientItemNone::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    if (state->flags == 1) {
+    if (state->flags == CONTAINER_BROKEN) {
         if (live != 0) {
             this->spawn_break_effects();
         }
-        this->mode = 1;
+        this->mode = CONTAINER_BROKEN;
         set_flag8();
         queue_destruction();
     }
@@ -398,7 +405,7 @@ void TOContainerAncientItemNone::apply_saved_state(QuestObjectEntry *state, s32 
 
 TOContainerAncientEnemy::TOContainerAncientEnemy(ObjectSetData *set_data) : TObjContainerBase(tl_05, set_data) {
     m_name = container_ancient_enemy_name;
-    mode = 0;
+    mode = CONTAINER_INTACT;
     actorFlags |= (u32)(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_ancient_enemy_collision_body_params, 1);
     register_object_by_id();
@@ -416,7 +423,7 @@ TOContainerAncientEnemy::~TOContainerAncientEnemy() {
 
 void TOContainerAncientEnemy::update_state() {
     switch (this->mode) {
-    case 0:
+    case CONTAINER_INTACT:
         if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
@@ -430,7 +437,7 @@ void TOContainerAncientEnemy::draw_model() {
     NJS_OBJECT *sibling;
     if (ancient_container_resource_bundle != NULL) {
         switch (this->mode) {
-        case 0:
+        case CONTAINER_INTACT:
             push_matrix();
             post_translate_matrix(&this->position.x);
             rotate_matrix_y(0, this->rotation.y);
@@ -469,7 +476,7 @@ f32 TOContainerAncientEnemy::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
     G_FloorEvent_6x67 pk;
     if (this->entity_id >= 0x1000U && this->set_entry != NULL && access_object_saved_state(&saved_state, 1) != 0) {
-        saved_state.flags = 1;
+        saved_state.flags = CONTAINER_BROKEN;
         access_object_saved_state(&saved_state, 0);
         send_object_state_update(&saved_state);
         pk.init();
@@ -483,7 +490,7 @@ f32 TOContainerAncientEnemy::receive_physical_attack(TObjChara *, f32) {
 }
 
 void TOContainerAncientEnemy::spawn_break_effects() const {
-    if (this->mode != 1) {
+    if (this->mode != CONTAINER_BROKEN) {
         TObjChipParams a = ancient_enemy_break_debris_desc;
         a.pos.x = this->position.x;
         a.pos.y = this->position.y;
@@ -511,11 +518,11 @@ void TOContainerAncientEnemy::spawn_break_effects() const {
 }
 
 void TOContainerAncientEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    if (state->flags == 1) {
+    if (state->flags == CONTAINER_BROKEN) {
         if (live != 0) {
             this->spawn_break_effects();
         }
-        this->mode = 1;
+        this->mode = CONTAINER_BROKEN;
         set_flag8();
         queue_destruction();
     }

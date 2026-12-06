@@ -6,6 +6,14 @@ struct Vec;
 
 class SoundControlState;
 
+// SoundRequestVoice::state, as tick_sound_voice steps it (get_sound_voice_state).
+enum sound_voice_state {
+    SOUND_VOICE_FREE = 0,
+    SOUND_VOICE_PLAYING = 1,
+    // Set up by init_sound_voice: started by the next tick_sound_voice once its delay runs out.
+    SOUND_VOICE_STARTING = -1,
+};
+
 struct SoundRequestVoice {
     SoundRequestVoice();
     ~SoundRequestVoice();
@@ -18,7 +26,7 @@ struct SoundRequestVoice {
     s32 init_sound_voice(s32 kind, s32 bank, s32 index, s32 flags);
 
     SoundControlState *owner;
-    s32 state;
+    sound_voice_state state;
     u32 flags;
     s32 kind, bank, index, effect;
     const void *actor;

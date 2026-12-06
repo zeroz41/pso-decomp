@@ -13,6 +13,21 @@ struct TDLGraphSample {
 
 void copy_graph_sample(TDLGraphSample *dst, TDLGraphSample *src);
 
+// TDLGraph::m_flags (set_graph_param): what the graph draws besides the bar.
+enum dl_graph_flag {
+    DL_GRAPH_SHOW_TIME_LEFT = 1, // draw_countdown_timer
+    DL_GRAPH_SHOW_PERCENT = 2,   // draw_percent_text
+};
+
+// TDLGraph::m_eta_state: whether the estimated time left is shown.
+enum TDLGraph_eta_state {
+    // Never shown (nothing sets this).
+    DL_GRAPH_ETA_NONE = 0,
+    DL_GRAPH_ETA_SHOWN = 1,
+    // Until the first estimate of 10 s or more.
+    DL_GRAPH_ETA_PENDING = -1,
+};
+
 // Download progress graph: a pulsing bar, a percentage and an estimated time left.
 struct TDLGraph : public TObject {
     TDLGraph(TObject *parent);
@@ -37,9 +52,9 @@ struct TDLGraph : public TObject {
     static TDLGraph *graph_object;
 
     f32 m_progress;    // 0.0 to 1.0
-    u32 m_flags;       // bit 0 draws the time left, bit 1 the percentage
+    u32 m_flags;       // dl_graph_flag
     s32 m_frame;       // frames rendered
-    s32 m_eta_state;   // -1 until the first estimate of 10 s or more, 1 while shown, 0 never
+    s32 m_eta_state;   // TDLGraph_eta_state
     s32 m_eta;         // frames left, counted down while drawn
     s32 m_eta_frame;   // m_frame when m_eta was last set
     u32 m_fill_color;  // bar fill, pulsing

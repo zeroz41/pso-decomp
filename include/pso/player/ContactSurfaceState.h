@@ -13,8 +13,25 @@ struct ContactSurfaceFlags {
     void reset();
 };
 
-// TObjPlayer + 0x360: get_contact_surface_type reads it for the footstep effects. update_actor_ground_y_at sets one flag per surface bit of the ground polygon under the player:
-// flag 2 grass (type 1), flag 4 water (type 2), flag 8 sand (type 3), flag 16 foot stamp (type 4).
+// The flags of a ContactSurfaceState (set_grass, set_water, set_sand, set_foot_stamp).
+enum contact_surface_flag {
+    CONTACT_SURFACE_GRASS = 0x2,
+    CONTACT_SURFACE_WATER = 0x4,
+    CONTACT_SURFACE_SAND = 0x8,
+    CONTACT_SURFACE_FOOT_STAMP = 0x10,
+};
+
+// What get_contact_surface_type returns: the first flag set, in this order.
+enum contact_surface_type {
+    CONTACT_SURFACE_TYPE_NONE = 0,
+    CONTACT_SURFACE_TYPE_GRASS = 1,
+    CONTACT_SURFACE_TYPE_WATER = 2,
+    CONTACT_SURFACE_TYPE_SAND = 3,
+    CONTACT_SURFACE_TYPE_FOOT_STAMP = 4,
+};
+
+// TObjPlayer + 0x360: get_contact_surface_type reads it for the footstep effects. update_actor_ground_y_at sets one
+// flag per surface bit of the ground polygon under the player.
 // check_surface_exit starts the timer (150 frames) when the player leaves water or sand, and emit_footstep_effect
 // keeps leaving foot stamps while it runs.
 struct ContactSurfaceState : ContactSurfaceFlags {
@@ -40,7 +57,7 @@ struct ContactSurfaceState : ContactSurfaceFlags {
     void set_grass();
     void clear_surface();
     void reset_flags();
-    s32 get_contact_surface_type();
+    s32 get_contact_surface_type(); // contact_surface_type
     int has_foot_stamp_flag();
     int has_sand_ground_flag();
     int has_grass_ground_flag();

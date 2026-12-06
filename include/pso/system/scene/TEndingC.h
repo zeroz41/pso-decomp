@@ -3,6 +3,21 @@
 #include "pso/system/task/TObject.h"
 #include "types.h"
 
+// TEndingC::phase, the fades of the ending backdrop: it waits for get_ending_c_start_seconds, fades in and starts
+// the picture sequence, then every cycle stays shown, fades out and in twice and starts over; DONE after the sixth
+// cycle.
+enum TEndingC_phase {
+    TENDINGC_PHASE_WAIT_START = 0,
+    TENDINGC_PHASE_FIRST_FADE_IN = 1,
+    TENDINGC_PHASE_SHOWN = 2,
+    TENDINGC_PHASE_FADE_OUT = 3,
+    TENDINGC_PHASE_FADE_IN = 4,
+    TENDINGC_PHASE_SECOND_FADE_OUT = 5,
+    TENDINGC_PHASE_SECOND_FADE_IN = 6,
+    TENDINGC_PHASE_DONE = 7,
+    TENDINGC_PHASE_FADE_OUT_UNUSED = 8,
+};
+
 class TEndingC : public TObject {
 public:
     TEndingC(TObject *parent);

@@ -10,6 +10,26 @@ struct Vec;
 #include <musyx/SoundReverb.h>
 #include <stddef.h>
 
+// The output modes of sndOutputMode, which apply_sound_output_mode also gives the
+// ADX streams (mono only for SOUND_OUTPUT_MONO); set_sound_output_mode picks
+// SOUND_OUTPUT_SURROUND when the surround option is on.
+enum sound_output_mode {
+    SOUND_OUTPUT_MONO,
+    SOUND_OUTPUT_STEREO,
+    SOUND_OUTPUT_SURROUND,
+};
+
+// SoundControlState::load_state.
+enum sound_load_state {
+    SOUND_LOAD_NONE = 0,
+    // init_sound_aux_effects or the last bank load finished (is_ready).
+    SOUND_LOAD_READY = 1,
+    // update_sound_bank_load is loading a route's banks.
+    SOUND_LOAD_BANKS = 2,
+    // reset_sound_state popped every group.
+    SOUND_LOAD_RESET = 4,
+};
+
 // One sound group's bank files, as sndPushGroup takes them.
 struct SoundBankGroup {
     void *file_data[4];
@@ -24,7 +44,7 @@ public:
     SoundControlState();
     ~SoundControlState();
     void set_output_mode(s32 mode);
-    // Clamps the mix to 0..0x7F and sets the stream mix; surround only in output mode 2.
+    // Clamps the mix to 0..0x7F and sets the stream mix; surround only in SOUND_OUTPUT_SURROUND.
     void set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32 span, s32 fxvol);
     s32 is_ready();
     s32 get_ms();
@@ -59,9 +79,9 @@ public:
     u8 pad_28C[0x290 - 0x28C];
     s32 f290;
     s32 f294;
-    s32 load_state;
+    sound_load_state load_state;
     s32 next_group_state;
-    s32 output_mode;    // 0, 1 or 2: what set_output_mode gave sndOutputMode
+    s32 output_mode;    // sound_output_mode: what set_output_mode gave sndOutputMode
     f32 surround_scale; // weight of the surround term of a voice's spatial mix
     s32 f2A8;
     s32 rng_seed;

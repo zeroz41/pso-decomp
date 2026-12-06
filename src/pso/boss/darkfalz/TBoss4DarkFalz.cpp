@@ -292,7 +292,7 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
         bind_enemy_combat_stats(register_boss(56), dispatch_shared_handler_b(56), register_object(56));
     }
     register_entity_by_id(this);
-    actorFlags |= 0x02000000;
+    actorFlags |= ACTOR_FLAG_HIDDEN;
     update_visible_flag();
     active_player_count = count_active_players();
     TBoss4DarkFalz::type1_instance = 0;
@@ -639,10 +639,10 @@ s32 TBoss4DarkFalz::calc_rate_from_field() {
 
 void TBoss4DarkFalz::update_visible_flag() {
     if (is_local_client_floor_leader()) {
-        this->not_floor_leader = 0;
+        this->not_floor_leader = FALSE;
         return;
     }
-    this->not_floor_leader = 1;
+    this->not_floor_leader = TRUE;
 }
 
 void TBoss4DarkFalz::change_state(s32 state) {
@@ -824,7 +824,7 @@ void TBoss4DarkFalz::push_players_out_of_zone(s32 zone) {
         if (player == NULL)
             continue;
         body = player->bodies;
-        if (body == NULL || !(body->flags & 0x20000))
+        if (body == NULL || !(body->flags & COLLISION_BODY_INTERACT))
             continue;
         if (xyz_distance(&entered->center, &player->position) <= radius)
             continue;

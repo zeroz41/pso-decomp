@@ -35,9 +35,11 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 
+// clang-format off
 CollisionBody TBoss4Zako_collision_body_parts[1] = {
-    { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, 0, 0x807A, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 static const char boss4_zako_class_name_string[] = "TBoss4Zako";
 static const char boss4_uro_class_name_string[] = "TBoss4Uro";
@@ -75,7 +77,7 @@ TBoss4Zako *TBoss4Zako::create(TBoss4ZakoSetData *set_data) {
 
 TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy(parent) {
     m_name = TBoss4Zako::name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     owner->count_minion_spawned();
     apply_set_data(&set_data->entry);
@@ -96,7 +98,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     set_param(RT_INDEX_UNKNOWN);
     target_id = 0;
     if ((emitter = create_particle_emitter(&position, 259)) != 0) {
-        emitter->set_flags(0x40);
+        emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
     speed = 0.0f;
     velocity.z = 0.0f;
@@ -194,12 +196,12 @@ void TBoss4Zako::run_task() {
         queue_entry(&position, rotation.x, rotation.y);
         if (is_not_sinking()) {
             if (surfaced != 0) {
-                collision->flags |= 1;
+                collision->flags |= COLLISION_BODY_ENABLED;
                 update_collisions();
                 submit_cursor_candidate(this, -1);
                 minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
             } else {
-                collision->flags &= ~1;
+                collision->flags &= ~COLLISION_BODY_ENABLED;
                 add_radar_scaled_marker(&body_center, 0xFF7F5126, 1, 1, 1.0f);
             }
         }
@@ -386,8 +388,8 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     orbit_center.x = 0.0f;
     orbit_center.y = 0.0f;
     orbit_center.z = 0.0f;
-    state = 4;
-    collision->flags |= 1;
+    state = BOSS4_URO_STATE_FALL;
+    collision->flags |= COLLISION_BODY_ENABLED;
 }
 
 #pragma fp_contract reset
@@ -444,7 +446,7 @@ void TBoss4Uro::run_task() {
     void (TBoss4Uro::*fn)() = state_handlers[state];
     if (fn) {
         (this->*fn)();
-        if (state == 2) {
+        if (state == BOSS4_URO_STATE_ORBIT) {
             position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
@@ -567,7 +569,7 @@ void TBoss4Uro::vt6() {
     if (position.y < 6.0f) {
         velocity.y = 0.0f;
         position.y = 6.0f;
-        state = 2;
+        state = BOSS4_URO_STATE_ORBIT;
     }
 }
 
@@ -605,7 +607,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     position.y = -13.0f;
     charge_timer = 150;
     state = BOSS4_ZAKO_STATE_RISE;
-    collision->flags |= 1;
+    collision->flags |= COLLISION_BODY_ENABLED;
 }
 
 #pragma pop
@@ -637,7 +639,7 @@ void TBoss4Bishi::run_task() {
     void (TBoss4Bishi::*fn)() = state_handlers[state];
     if (fn) {
         (this->*fn)();
-        if (state == 2) {
+        if (state == BOSS4_BISHI_STATE_CHARGE) {
             position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
@@ -668,7 +670,7 @@ void TBoss4Bishi::update_rise_state() {
     if (position.y < 6.0f) {
         if ((position.y += 1.1111112f) > 6.0f) {
             position.y = 6.0f;
-            state = 2;
+            state = BOSS4_BISHI_STATE_CHARGE;
         }
     }
 }

@@ -6,11 +6,19 @@
 
 struct ChallengeRecord;
 
+// TChallenge::state, named after the step functions run_task calls.
+enum TChallenge_state {
+    TCHALLENGE_STATE_INITIALIZE_WINDOWS = 0,
+    TCHALLENGE_STATE_WAIT_FOR_QUEST = 1,
+    TCHALLENGE_STATE_UPDATE_ACTIVE = 2,
+    TCHALLENGE_STATE_COUNT = 3,
+};
+
 struct TChallenge : public TObject {
     TChallenge(TObject *parent);
     virtual ~TChallenge();
     virtual void render();
-    s32 state;
+    TChallenge_state state;
     s32 frame_count;
     s32 missing_records_timer;
     s32 records_save_pending;

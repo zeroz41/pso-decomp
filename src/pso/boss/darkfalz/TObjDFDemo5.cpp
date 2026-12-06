@@ -169,20 +169,20 @@ void TObjDFDemo5::update_particle_emitters() {
     } else if (timer >= 160 && particle_emitters[0] == NULL) {
         particle_emitters[0] = create_particle_emitter(&pos, 376);
         if (particle_emitters[0] != NULL) {
-            particle_emitters[0]->set_flags(0x40);
+            particle_emitters[0]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (timer >= 260 && particle_emitters[1] == NULL) {
         particle_emitters[1] = create_particle_emitter(&pos, 377);
         if (particle_emitters[1] != NULL) {
-            particle_emitters[1]->set_flags(0x40);
+            particle_emitters[1]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (timer >= 180) {
         if (particle_emitters[2] == NULL) {
             particle_emitters[2] = create_particle_emitter(&tail_position, 326);
             if (particle_emitters[2] != NULL) {
-                particle_emitters[2]->set_flags(0x40);
+                particle_emitters[2]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         } else {
             particle_emitters[2]->set_position(&tail_position);
@@ -200,7 +200,7 @@ void TObjDFDemo5::update_particle_emitters() {
             if (*emitter == NULL) {
                 *emitter = create_particle_emitter(at, 327);
                 if (*emitter != NULL) {
-                    (*emitter)->set_flags(0x40);
+                    (*emitter)->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             } else {
                 (*emitter)->set_position(at);

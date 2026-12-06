@@ -331,7 +331,7 @@ void TObjCityAirCar_Car::run_task() {
             light_blink = 0;
         }
         if (light == 0) {
-            light = spawn_continuous_particle_effect_with_flags(&position, 138, 0x40);
+            light = spawn_continuous_particle_effect_with_flags(&position, 138, PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (light != 0) {
             if (model_type == 0) {

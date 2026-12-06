@@ -84,18 +84,30 @@ TBoss4Type1State boss4_type1_states[11] = {
     { "TENCHU", 13, &TBoss4Type1::init_timer, &TBoss4Type1::advance_tenchu, &TBoss4Type1::update_tenchu },
 };
 // clang-format on
+// clang-format off
 CollisionBody boss4_type1_collision_body_desc[3] = {
-    { { 135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 25.0f, 135.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { -135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 25.0f, 135.0f }, 30.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { -135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 s32 boss4_type1_model_ids[6] = { 9, 7, 5, 4, 6, 3 };
 TBoss4Type1Motion boss4_type1_motion_states[15] = {
-    { 0, 0, { 80, 78, 77, 77, 77, 76 } },  { 1, 0, { 80, 78, 21, 21, 21, 20 } },  { 2, 3, { 80, 78, 42, 77, 77, 20 } },
-    { 0, 4, { 80, 78, 40, 77, 77, 20 } },  { 2, 0, { 80, 78, 44, 77, 77, 20 } },  { 2, 6, { 80, 78, 77, 42, 77, 20 } },
-    { 0, 7, { 80, 78, 77, 40, 77, 20 } },  { 2, 0, { 80, 78, 77, 44, 77, 20 } },  { 2, 9, { 80, 78, 77, 77, 42, 20 } },
-    { 0, 10, { 80, 78, 77, 77, 40, 20 } }, { 2, 0, { 80, 78, 77, 77, 44, 20 } },  { 2, 0, { 80, 78, 77, 77, 77, 0 } },
-    { 2, 0, { 80, 78, 77, 77, 77, 4 } },   { 2, 14, { 80, 78, 77, 77, 77, 67 } }, { 2, 0, { 80, 78, 77, 77, 77, 61 } },
+    { DARK_FALZ_MOTION_LOOP, 0, { 80, 78, 77, 77, 77, 76 } },
+    { DARK_FALZ_MOTION_HOLD, 0, { 80, 78, 21, 21, 21, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 3, { 80, 78, 42, 77, 77, 20 } },
+    { DARK_FALZ_MOTION_LOOP, 4, { 80, 78, 40, 77, 77, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 44, 77, 77, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 6, { 80, 78, 77, 42, 77, 20 } },
+    { DARK_FALZ_MOTION_LOOP, 7, { 80, 78, 77, 40, 77, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 44, 77, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 9, { 80, 78, 77, 77, 42, 20 } },
+    { DARK_FALZ_MOTION_LOOP, 10, { 80, 78, 77, 77, 40, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 44, 20 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 77, 0 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 77, 4 } },
+    { DARK_FALZ_MOTION_CHAIN, 14, { 80, 78, 77, 77, 77, 67 } },
+    { DARK_FALZ_MOTION_CHAIN, 0, { 80, 78, 77, 77, 77, 61 } },
 };
 f32 player_collider_radius_table[6] = { 75.0f, 60.0f, 60.0f, 60.0f, 40.0f, 30.0f };
 TBoss4Type1XZ boss4_type1_xz_offset_table[6] = {
@@ -265,7 +277,7 @@ void apply_tenchu_hits(TObject *source) {
     for (i = 0; i < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); i++) {
         TParticleCtrl *effect = spawn_particle_effect(spot, boss4_type1_tenchu_hit_effect_ids[i & 1]);
         if (effect != NULL) {
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         spot++;
     }
@@ -309,7 +321,7 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     s32 j;
 
     m_name = TBoss4Type1::name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     clear_lobby_object_state();
@@ -338,7 +350,7 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     for (; j < ARRAY_COUNT(parts); j++) {
         parts[j] = 0;
     }
-    model_nodes.init(boss4_type1_model_node_table, 7);
+    model_nodes.init(boss4_type1_model_node_table, ARRAY_COUNT(boss4_type1_model_node_table));
     prev_slot = 0;
     slot = 0;
     prev_turn = 1;
@@ -456,20 +468,20 @@ void TBoss4Type1::update_boss4_phase_timer() {
     anim_looped = 0;
     anim_frame = anim_frame + anim_speed;
     switch (anim_mode) {
-    case 0:
+    case DARK_FALZ_MOTION_LOOP:
         frame = anim_frame;
         if (frame >= 30.0f) {
             anim_frame = frame - 30.0f;
             anim_looped = 1;
         }
         break;
-    case 1:
+    case DARK_FALZ_MOTION_HOLD:
         if (anim_frame >= 29.0f) {
             anim_frame = 29.0f;
             anim_looped = 1;
         }
         break;
-    case 2:
+    case DARK_FALZ_MOTION_CHAIN:
         if (anim_frame >= 29.0f) {
             anim = boss4_type1_motion_states[anim].next;
             anim_mode = boss4_type1_motion_states[anim].kind;
@@ -651,7 +663,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
             if (xyz_distance(pl->get_position_ptr(), &pos) > 0.0f) {
                 pl->set_position_from(&pos);
                 pl->save_previous_position();
-                pl->set_indexed_flags(0, 0x900000);
+                pl->set_indexed_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
                 pl->actorFlags &= ~ACTOR_STATUS_FREEZE;
             }
         }
@@ -714,7 +726,7 @@ void TBoss4Type1::apply_packed_state(u32 code) {
     grid_z = (code >> 16U) & 0xF;
     calc_target_position();
     n = code & 0xF;
-    if (n < 0 || n >= 11) {
+    if (n < 0 || n >= ARRAY_COUNT(boss4_type1_states)) {
         return;
     }
     set_state(n);
@@ -1147,7 +1159,7 @@ void TBoss4Type1::update_tech_charge() {
         }
     } else if (anim_frame >= 8.0f && parts[8] == 0) {
         if ((parts[8] = create_particle_emitter(ent, 247)) != 0) {
-            parts[8]->set_flags(0x40);
+            parts[8]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (anim_frame >= 8.0f && anim_frame <= 17.0f) {
@@ -1155,7 +1167,7 @@ void TBoss4Type1::update_tech_charge() {
     }
     if (state_timer == 38) {
         if ((particle = spawn_particle_effect(ent, 253)) != 0) {
-            particle->set_flags(0x40);
+            particle->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         play_sound_effect(0x4003A813, &position, 0, 1);
         if (idx == 0) {
@@ -1211,12 +1223,12 @@ void TBoss4Type1::update_tenchu() {
         } else if (frame >= 15.0f) {
             if (parts[9] == 0) {
                 if ((parts[9] = create_particle_emitter(pos0, 322)) != 0) {
-                    parts[9]->set_flags(0x40);
+                    parts[9]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[11] == 0) {
                 if ((parts[11] = create_particle_emitter(pos1, 322)) != 0) {
-                    parts[11]->set_flags(0x40);
+                    parts[11]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }
@@ -1249,23 +1261,23 @@ void TBoss4Type1::update_tenchu() {
         } else if (frame >= 2.0f) {
             if (parts[9] == 0) {
                 if ((parts[9] = create_particle_emitter(pos0, 314)) != 0) {
-                    parts[9]->set_flags(0x40);
+                    parts[9]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
                 play_sound_effect(0x40039717, &position, 0, 1);
             }
             if (parts[10] == 0) {
                 if ((parts[10] = create_particle_emitter(pos0, 315)) != 0) {
-                    parts[10]->set_flags(0x40);
+                    parts[10]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[11] == 0) {
                 if ((parts[11] = create_particle_emitter(pos1, 314)) != 0) {
-                    parts[11]->set_flags(0x40);
+                    parts[11]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[12] == 0) {
                 if ((parts[12] = create_particle_emitter(pos1, 315)) != 0) {
-                    parts[12]->set_flags(0x40);
+                    parts[12]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }

@@ -8,6 +8,22 @@ struct TWindowMenu;
 struct TWindowHelpItem;
 #include "pso/system/task/TObject.h"
 
+// The states of run_task, named after the list each page opens (refresh_*_list, create_window).
+enum TWindowShortListCtrl_state {
+    SHORT_LIST_STATE_OPEN_WEAPON_SHORTCUT_LIST = 0,
+    SHORT_LIST_STATE_WEAPON_SHORTCUT_LIST = 1,
+    SHORT_LIST_STATE_WEAPON_SHORTCUT_DECIDED = 2,
+    SHORT_LIST_STATE_OPEN_ITEM_SHORTCUT_LIST = 3,
+    SHORT_LIST_STATE_ITEM_SHORTCUT_LIST = 4,
+    SHORT_LIST_STATE_ITEM_SHORTCUT_DECIDED = 5,
+    SHORT_LIST_STATE_OPEN_BATTLE_STAT_LIST = 6,
+    SHORT_LIST_STATE_BATTLE_STAT_LIST = 7,
+    SHORT_LIST_STATE_BATTLE_STAT_DECIDED = 8,
+    SHORT_LIST_STATE_OPEN_TECHNIQUE_LIST = 9,
+    SHORT_LIST_STATE_TECHNIQUE_LIST = 10,
+    SHORT_LIST_STATE_TECHNIQUE_DECIDED = 11,
+};
+
 struct TWindowShortListCtrl : public TObject {
     TWindowShortListCtrl(TObject *parent, s32 client_id);
     virtual ~TWindowShortListCtrl();
@@ -18,7 +34,7 @@ struct TWindowShortListCtrl : public TObject {
     virtual void run_task();
     // Short list shown (0..3; saved in the card window flags bits 16-17); cycle_list_page steps it.
     s8 page;
-    // run_task state; enter_page_first_state sets the first state of the page (0, 3, 6, 9).
+    // run_task state; enter_page_first_state sets the first state of the page (the OPEN_* states).
     u8 state;
     // Frames since open (run_task counts it, wraps to 2; the close button is ignored below 3).
     s16 timer;

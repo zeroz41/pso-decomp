@@ -50,6 +50,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
+#include "ArrayCount.h"
 
 CollisionBody TBoss6Mine::collision_body_template[1] = {
     { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -77,7 +78,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     VecCopy(&target_pos, &set_data->offset);
     heading = set_data->heading;
     seed = set_data->seed;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     apply_set_data(&set_data->placement);
     if (exchange_object_state(&record, 1) != 0) {
         record.flags = 0;
@@ -88,7 +89,8 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Mine::collision_body_template, 1);
+    init_collision_body_parts(this, TBoss6Mine::collision_body_template,
+                              ARRAY_COUNT(TBoss6Mine::collision_body_template));
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -114,10 +116,10 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     pitch = 0;
     spin = 0;
     state_frames = 0;
-    state = 0;
+    state = BOSS6_MINE_STATE_TRAVEL;
     emitter = create_particle_emitter(&position, 326);
     if (emitter != NULL) {
-        emitter->set_flags(0x40);
+        emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -148,7 +150,7 @@ void TBoss6Mine::run_task() {
         return;
     }
     VecCopy(&this->prev_position, &this->position);
-    static void (TBoss6Mine::*const handlers[8])() = {
+    static void (TBoss6Mine::*const handlers[BOSS6_MINE_STATE_COUNT])() = {
         &TBoss6Mine::state_0, &TBoss6Mine::state_1, &TBoss6Mine::state_2, &TBoss6Mine::state_3,
         &TBoss6Mine::state_4, &TBoss6Mine::state_5, &TBoss6Mine::state_6, &TBoss6Mine::state_7,
     };
@@ -157,12 +159,12 @@ void TBoss6Mine::run_task() {
         (this->*handler)();
     }
     copy_pos();
-    if (this->state == 2) {
+    if (this->state == BOSS6_MINE_STATE_RISE) {
         update_collisions();
         submit_cursor_candidate(this, -1);
     }
     color = 0xFF7F5126;
-    if (this->state == 2) {
+    if (this->state == BOSS6_MINE_STATE_RISE) {
         color = RADAR_ENEMY_COLOR;
     }
     add_radar_scaled_marker(&this->position, color, 1, 1, 1.0f);
@@ -201,7 +203,7 @@ void TBoss6Mine::state_0() {
     this->state_frames = frames;
     if (frames > 30) {
         this->state_frames = 0;
-        this->state = 1;
+        this->state = BOSS6_MINE_STATE_RISE_DELAY;
     }
 }
 
@@ -210,7 +212,7 @@ void TBoss6Mine::state_1() {
     this->state_frames = frames;
     if (frames > (s32)this->rise_delay) {
         this->state_frames = 0;
-        this->state = 2;
+        this->state = BOSS6_MINE_STATE_RISE;
     }
 }
 
@@ -223,7 +225,7 @@ void TBoss6Mine::state_2() {
     if (this->position.y >= 75.0f) {
         this->position.y = 75.0f;
         this->state_frames = 0;
-        this->state = 3;
+        this->state = BOSS6_MINE_STATE_SPREAD;
     }
     play_persistent_sound(0x4003B21C, this, &this->position, 0, 0);
 }
@@ -249,7 +251,7 @@ void TBoss6Mine::state_3() {
     }
     if (++this->state_frames > (s32)this->spread_frames) {
         this->state_frames = 0;
-        this->state = 4;
+        this->state = BOSS6_MINE_STATE_ARM_DELAY;
     }
 }
 
@@ -258,7 +260,7 @@ void TBoss6Mine::state_4() {
     this->state_frames = frames;
     if (frames > (s32)this->arm_delay) {
         this->state_frames = 0;
-        this->state = 5;
+        this->state = BOSS6_MINE_STATE_FLY_TO_TARGET;
         play_sound_effect(0x4003B51D, &this->position, 0, 0);
     }
 }
@@ -274,7 +276,7 @@ void TBoss6Mine::state_5() {
     subtract_vector(&step, &this->position);
     if (vector_length(&step) <= 8.333333f) {
         this->state_frames = 0;
-        this->state = 6;
+        this->state = BOSS6_MINE_STATE_EXPLODE;
         return;
     }
     normalize_vector(&step);
@@ -289,7 +291,7 @@ void TBoss6Mine::state_5() {
         ground.y += 10.0f;
         VecCopy(&this->position, &ground);
         this->state_frames = 0;
-        this->state = 6;
+        this->state = BOSS6_MINE_STATE_EXPLODE;
     }
 }
 
@@ -297,14 +299,14 @@ void TBoss6Mine::state_5() {
 
 void TBoss6Mine::state_6() {
     explode_damage_players();
-    spawn_particle_effect_with_flags(&this->position, 251, 0x40);
-    spawn_particle_effect_with_flags(&this->position, 252, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 251, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&this->position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     TBoss6PlotFalz::apply_radial_effect_to_players(&this->position, (s16)0xC0, (s16)0xF, 100.0f);
     queue_destruction();
 }
 
 void TBoss6Mine::state_7() {
-    spawn_particle_effect_with_flags(&this->position, 252, 0x40);
+    spawn_particle_effect_with_flags(&this->position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     queue_destruction();
 }
 
@@ -337,8 +339,8 @@ void TBoss6Mine::update_facing_angles() {
     s32 a;
     s32 b;
     switch (this->state) {
-    case 5:
-    case 6:
+    case BOSS6_MINE_STATE_FLY_TO_TARGET:
+    case BOSS6_MINE_STATE_EXPLODE:
         VecCopy(&v, &position);
         subtract_vector(&v, &prev_position);
         if (vector_length(&v) <= 0.00001f) {
@@ -397,8 +399,8 @@ void TBoss6Mine::run_hit_reaction() {
 }
 
 void TBoss6Mine::run_death_reaction() {
-    if (this->state != 7) {
-        this->state = 7;
+    if (this->state != BOSS6_MINE_STATE_DEAD) {
+        this->state = BOSS6_MINE_STATE_DEAD;
     }
 }
 

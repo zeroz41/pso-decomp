@@ -6,6 +6,13 @@
 
 struct TWindowMessageYesNo;
 
+// The states of run_task.
+enum TWindowReturnCity_state {
+    RETURN_CITY_STATE_INIT = 0,
+    RETURN_CITY_STATE_PROMPT = 1,
+    RETURN_CITY_STATE_DONE = 2,
+};
+
 // Yes/no prompt shown to the player of client after a defeat; yes sends the party
 // back to floor 0, the city.
 struct TWindowReturnCity : public TObject {

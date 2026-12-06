@@ -3,6 +3,27 @@
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
 
+// The mode numbers, named after the handlers run_task calls for them.
+enum TObjEneBeastBase_mode {
+    BEAST_MODE_APPEAR = 0,
+    BEAST_MODE_IDLE = 1,
+    BEAST_MODE_TURN_TOWARD_TARGET = 2,
+    BEAST_MODE_APPROACH = 3,
+    BEAST_MODE_GROUP_CHASE = 4,
+    BEAST_MODE_ATTACK = 5,
+    BEAST_MODE_EMPTY_UNUSED = 6, // vfunc_89, empty in every beast class
+    BEAST_MODE_HURT = 7,
+    BEAST_MODE_DEAD = 8,
+    BEAST_MODE_RETIRE_CORPSE = 9,
+};
+
+// The phases (phase) of beast_update_attack.
+enum TObjEneBeastBase_attack_phase {
+    BEAST_ATTACK_PHASE_START = 0,  // falls through to STRIKE on the first frame
+    BEAST_ATTACK_PHASE_STRIKE = 1, // hits at BEAST_ATTACK_HIT_FRAME, until the motion ends
+    BEAST_ATTACK_PHASE_REST = 2,   // 15 frames, then select_post_attack_mode
+};
+
 class TObjEneBeastBase : public TObjEnemy {
 public:
     virtual void run_task();
@@ -44,7 +65,7 @@ public:
     virtual s32 update_movement_status();
     virtual void run_attack_action();
     virtual int test_flag_256();
-    s16 retreat_timer;   // frames left of mode 4's backing away (beast_update_group_chase)
+    s16 retreat_timer;   // frames left of BEAST_MODE_GROUP_CHASE's backing away (beast_update_group_chase)
     u16 pad_376;         // cleared by every beast ctor, read nowhere
     s32 in_group;        // has_group() when it starts idling; it then takes its group root's target
     s32 child_count;     // countChildren(); idling evens it out against the next beast's

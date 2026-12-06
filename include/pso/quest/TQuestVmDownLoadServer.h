@@ -11,6 +11,34 @@ class TRecvDownloadHead;
 
 class TWindowBase;
 
+// TQuestVmDownLoadServer::state, named after the function run_task calls in each state.
+enum TQuestVmDownLoadServer_state {
+    QUEST_DOWNLOAD_STATE_TALLY_FILE_BLOCKS = 0,
+    QUEST_DOWNLOAD_STATE_CLOSE_WINDOW = 1,
+    QUEST_DOWNLOAD_STATE_OPEN = 2,
+    QUEST_DOWNLOAD_STATE_UPDATE_MC_SELECT_UNUSED = 3,
+    QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_INPUT = 4,
+    QUEST_DOWNLOAD_STATE_CHECK_MEMCARD_SLOT = 5,
+    QUEST_DOWNLOAD_STATE_HANDLE_CONFIRM_WINDOW = 6,
+    QUEST_DOWNLOAD_STATE_FIND_FREE_FILE_NAMES = 7,
+    QUEST_DOWNLOAD_STATE_BUILD_FILE_SLOT_IMAGE = 8,
+    QUEST_DOWNLOAD_STATE_LOAD_QUEST_DATA = 9,
+    QUEST_DOWNLOAD_STATE_ABORT_DOWNLOAD = 10,
+    QUEST_DOWNLOAD_STATE_WRITE_MEMCARD_FILE = 11,
+    QUEST_DOWNLOAD_STATE_WRITE_QUEST_DATA_NAMED = 12,
+    QUEST_DOWNLOAD_STATE_FINISH_DOWNLOAD = 13,
+    QUEST_DOWNLOAD_STATE_BUILD_FILE_INFO_IMAGE = 14,
+    QUEST_DOWNLOAD_STATE_WRITE_QUEST_DATA = 15,
+    QUEST_DOWNLOAD_STATE_CLOSE_DOWNLOAD = 16,
+    QUEST_DOWNLOAD_STATE_CLOSE = 17,
+    QUEST_DOWNLOAD_STATE_HANDLE_STATUS_MESSAGE_INPUT = 18,
+    QUEST_DOWNLOAD_STATE_HANDLE_DOWNLOAD_DONE_INPUT = 19,
+    QUEST_DOWNLOAD_STATE_CHECK_CANCEL_INPUT = 20,
+    QUEST_DOWNLOAD_STATE_DESTROY = 21,
+    QUEST_DOWNLOAD_STATE_CLOSE_MESSAGE = 22,
+    QUEST_DOWNLOAD_STATE_CHECK_DISMISS_TO_CLOSE_INPUT = 23,
+};
+
 class TQuestVmDownLoadServer : public TObject, public TMessageWindowController {
 public:
     // Field names are inferred from their uses in TQuestVmDownLoadServer.cpp.
@@ -31,7 +59,7 @@ public:
     TWindowMessagePage *message_window; // create_window's window, closed by close_message
     s32 file_count;                     // files to save, checked against get_memcard_free_files
     TObject *mc_select;                 // TAdMcSelectGC::create
-    s32 state;
+    TQuestVmDownLoadServer_state state;
     s32 status_message_index; // picks the status message update_mc_select shows (0-5)
 
     TQuestVmDownLoadServer(TObject *parent);

@@ -10,6 +10,14 @@ extern u32 ending_frame_counter;
 // Set by start_secret_ending_scene for the episode 1 secret ending; cleared when TEnding is destroyed.
 extern s32 secret_ending_active;
 
+// TEnding::phase: run_task creates the TEndingPicStage after 140 seconds, then starts the screen fade out 10 seconds
+// after the end text font has loaded.
+enum TEnding_phase {
+    TENDING_PHASE_WAIT_PIC_STAGE = 0,
+    TENDING_PHASE_WAIT_END_TEXT = 1,
+    TENDING_PHASE_FADE_OUT = 2,
+};
+
 class TEnding : public TObject {
 public:
     static const char *class_name;
@@ -19,7 +27,7 @@ public:
     virtual void run_task();
     virtual void render();
 
-    s32 phase;
+    TEnding_phase phase;
     u8 unresolved_20[4];
     s32 timing_rate;
     s32 elapsed_ticks;

@@ -10,13 +10,25 @@ struct TWindowMenu;
 struct TWindowMessage;
 struct TWindowMessageYesNo;
 
+// The states of run_task.
+enum TWindowSubTrade_state {
+    SUB_TRADE_STATE_INIT = 0,
+    SUB_TRADE_STATE_OPEN_PLAYER_LIST = 1,
+    SUB_TRADE_STATE_PLAYER_LIST = 2,
+    SUB_TRADE_STATE_OPEN_CONFIRM_PROMPT = 3,
+    SUB_TRADE_STATE_CONFIRM_PROMPT = 4,
+    SUB_TRADE_STATE_SEND_TRADE_PROPOSAL = 5,
+    SUB_TRADE_STATE_PROPOSAL_SENT = 6,
+    SUB_TRADE_STATE_CLOSED = 7,
+};
+
 struct TWindowSubTrade : public TObject {
     TWindowSubTrade(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubTrade();
     static const char *class_name;
     TWindowMessage *open_player_message_window(s32 player, const char *text);
     TWindowMessageYesNo *open_trade_confirm_prompt(s32 player);
-    // Hands control back to the main menu and closes (state 7).
+    // Hands control back to the main menu and closes (SUB_TRADE_STATE_CLOSED).
     void finish();
     u8 state;
     u8 _pad1D[0x3];

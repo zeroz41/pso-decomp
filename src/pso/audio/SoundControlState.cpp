@@ -457,7 +457,7 @@ SoundControlState::SoundControlState() {
     f290 = 0;
     age = 0;
     group_state = -1;
-    load_state = 0;
+    load_state = SOUND_LOAD_NONE;
     route_pos = -1;
     route = NULL;
     f2A8 = 0;
@@ -482,7 +482,7 @@ s32 SoundControlState::validate_and_set_selection(s32 route_id) {
         pop_sound_groups(0);
     }
     sndVolume(0x7F, 0, 0xFF);
-    if (load_state != 1) {
+    if (load_state != SOUND_LOAD_READY) {
         return 9;
     }
     route_pos = -1;
@@ -568,7 +568,7 @@ s32 SoundControlState::init_sound_aux_effects() {
     group_state = -1;
     stack[0] = 0;
     depth = 0;
-    set_output_mode(1);
+    set_output_mode(SOUND_OUTPUT_STEREO);
     memset(sound_bin_data, 0, sizeof(sound_bin_data));
     result = open_afs_file_wait_render(0, "SOUND.BIN", sound_bin_data, 160);
     if (result != 0) {
@@ -611,13 +611,13 @@ s32 SoundControlState::init_sound_aux_effects() {
             return 2;
         }
     }
-    load_state = 1;
+    load_state = SOUND_LOAD_READY;
     return result;
 }
 
 s32 SoundControlState::reset_sound_state() {
     pop_sound_groups(1);
-    load_state = 4;
+    load_state = SOUND_LOAD_RESET;
     return 0;
 }
 
@@ -743,7 +743,7 @@ void SoundControlState::update_sound_bank_load() {
     if (route == NULL) {
         return;
     }
-    load_state = 2;
+    load_state = SOUND_LOAD_BANKS;
     pos = route_pos;
     if (pos >= 0 && route[pos] == -1) {
         return;
@@ -808,12 +808,12 @@ void SoundControlState::update_sound_bank_load() {
         group_state = next_group_state;
         route = NULL;
         route_pos = -1;
-        load_state = 1;
+        load_state = SOUND_LOAD_READY;
     }
 }
 
 s32 SoundControlState::is_ready() {
-    return (u8)(load_state == 1);
+    return (u8)(load_state == SOUND_LOAD_READY);
 }
 
 #pragma push
@@ -881,7 +881,8 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
 s32 alloc_one_shot_sound_slot(u32 id, const Vec *position, s32 base, s32 flags) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        if ((sound_request_voices[i].state == -1 || sound_request_voices[i].state == 1) &&
+        if ((sound_request_voices[i].state == SOUND_VOICE_STARTING ||
+             sound_request_voices[i].state == SOUND_VOICE_PLAYING) &&
             sound_request_voices[i].kind == 0 && (s32)(id >> 16) == sound_request_voices[i].bank &&
             (s32)(id & 0xFFFF) == sound_request_voices[i].index && sound_request_voices[i].age <= 2) {
             if (sound_request_voices[i].base < base) {
@@ -891,7 +892,7 @@ s32 alloc_one_shot_sound_slot(u32 id, const Vec *position, s32 base, s32 flags) 
         }
     }
     for (i = 0; i < 32; i++) {
-        if (sound_request_voices[i].state == 0) {
+        if (sound_request_voices[i].state == SOUND_VOICE_FREE) {
             goto found;
         }
     }
@@ -909,7 +910,8 @@ found:
 s32 alloc_looping_sound_slot(u32 id, const void *actor, const Vec *position, s32 base, s32 flags) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        if ((sound_request_voices[i].state == -1 || sound_request_voices[i].state == 1) &&
+        if ((sound_request_voices[i].state == SOUND_VOICE_STARTING ||
+             sound_request_voices[i].state == SOUND_VOICE_PLAYING) &&
             sound_request_voices[i].kind == 0 && (s32)(id >> 16) == sound_request_voices[i].bank &&
             (s32)(id & 0xFFFF) == sound_request_voices[i].index &&
             reinterpret_cast<saddr>(actor) == reinterpret_cast<saddr>(sound_request_voices[i].actor) &&
@@ -921,7 +923,7 @@ s32 alloc_looping_sound_slot(u32 id, const void *actor, const Vec *position, s32
         }
     }
     for (i = 0; i < 32; i++) {
-        if (sound_request_voices[i].state == 0) {
+        if (sound_request_voices[i].state == SOUND_VOICE_FREE) {
             goto found;
         }
     }
@@ -981,16 +983,16 @@ void SoundControlState::set_reverb_level(f32 level) {
 
 void SoundControlState::set_output_mode(s32 mode) {
     switch (mode) {
-    case 0:
-        sndOutputMode(0);
+    case SOUND_OUTPUT_MONO:
+        sndOutputMode(SOUND_OUTPUT_MONO);
         this->output_mode = mode;
         return;
-    case 1:
-        sndOutputMode(1);
+    case SOUND_OUTPUT_STEREO:
+        sndOutputMode(SOUND_OUTPUT_STEREO);
         this->output_mode = mode;
         return;
-    case 2:
-        sndOutputMode(2);
+    case SOUND_OUTPUT_SURROUND:
+        sndOutputMode(SOUND_OUTPUT_SURROUND);
         this->output_mode = mode;
         return;
     }
@@ -1051,7 +1053,7 @@ void SoundControlState::set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32
     if (fxvol > 127) {
         fxvol = 127;
     }
-    if (output_mode != 2) {
+    if (output_mode != SOUND_OUTPUT_SURROUND) {
         span = 0;
     }
     if (adxt_get_stat(tracks) == 3) {

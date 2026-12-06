@@ -5,11 +5,20 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 
-// The modes, named after their handlers in dispatch_state (0 and 1 both hover).
+// The modes, named after their handlers in dispatch_state. WAIT and HOVER both run update_hover.
 enum TBoss3VoloptHiraisin_mode {
+    VOLOPT_HIRAISIN_MODE_WAIT = 0,  // from construction until start_attack
+    VOLOPT_HIRAISIN_MODE_HOVER = 1, // run_move_action: after the descent and after a hit
     VOLOPT_HIRAISIN_MODE_HIT = 4,
     VOLOPT_HIRAISIN_MODE_DROP = 5,
     VOLOPT_HIRAISIN_MODE_DESCEND = 7,
+};
+
+// The steps of update_drop in TObjEnemyCustom::state, after ENEMY_CUSTOM_STATE_ENTER.
+enum TBoss3VoloptHiraisin_drop_step {
+    VOLOPT_HIRAISIN_DROP_STEP_FALL = 1,
+    VOLOPT_HIRAISIN_DROP_STEP_LAND = 2, // on the floor: the drop motion plays to its end
+    VOLOPT_HIRAISIN_DROP_STEP_DONE = 3,
 };
 
 struct TBoss3VoloptHiraisin : public TObjEnemyCustom {
@@ -30,7 +39,7 @@ struct TBoss3VoloptHiraisin : public TObjEnemyCustom {
     static void *create(EnemyPlacement *set_data);
     void init_params();
     void load_params_from_table(s32 index);
-    // Body 0's flag 0x08000000: the lock-on cursor skips the body while it is set.
+    // Body 0's COLLISION_BODY_NO_LOCK_ON: the lock-on cursor skips the body while it is set.
     void include_in_lock_on();
     void exclude_from_lock_on();
     s32 is_grounded();

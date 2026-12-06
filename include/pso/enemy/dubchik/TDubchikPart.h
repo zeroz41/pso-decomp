@@ -6,6 +6,14 @@
 class TObjEneDubchik;
 class TeneFakeTecThunderEff;
 
+// TDubchikPart::state.
+enum TDubchikPart_state {
+    DUBCHIK_PART_STATE_SLIDE = 0,   // sliding apart
+    DUBCHIK_PART_STATE_FALL = 1,    // falling
+    DUBCHIK_PART_STATE_HOMING = 2,  // homing on target (cancel_action)
+    DUBCHIK_PART_STATE_SETTLED = 3, // at target
+};
+
 // One of the parts a TObjEneDubchik falls apart into (TObjEneDubchik::update_fall_apart news one per part).
 class TDubchikPart : public TObjCollidable {
 public:
@@ -15,9 +23,9 @@ public:
     virtual void render();
     // TObjEneDubchik::update_fall_apart calls these on its parts.
     void cancel_action();
-    s32 get_action_priority(); // 1 once it has settled (state 3)
+    s32 get_action_priority(); // 1 once it has settled
     s16 part_index;            // the ctor's index: picks the model node and the part's direction
-    s16 state;                 // 0 sliding apart, 1 falling, 2 homing on target (cancel_action), 3 settled
+    s16 state;                 // DUBCHIK_PART_STATE_*
     Vec velocity;              // the push it falls apart with; y is its fall speed (gravity 0.109 a frame)
     u8 pad_BC[0x4];
     s32 rot_y; // render's rotate_matrix_y angle (inferred)

@@ -97,16 +97,21 @@ static TBoss4Type2Action boss4_type2_action_table[14] = {
     { "MD_STOP4", 0, &TBoss4Type2::md_stop4_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update },
     { "MD_RECOVER", 3, &TBoss4Type2::md_recover_enter, &TBoss4Type2::md_recover_idle, &TBoss4Type2::md_recover_update },
 };
+// clang-format off
 static CollisionBody boss4_type2_collision_body_parts[1] = {
-    { { 0.0f, 60.0f, 0.0f }, 40.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 60.0f, 0.0f }, 40.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 __declspec(section ".data") s32 boss4_zanzo_bml_index_table[2] = {
     0xb,
     0xa,
 };
 TBoss4Type2Motion TBoss4Type2::attack_pattern_table[10] = {
-    { 0, 0, 0x52, 0x51 }, { 2, 0, 0xd, 0xc }, { 1, 0, 0x12, 0x11 }, { 2, 5, 0x31, 0x30 }, { 2, 0, 0x33, 0x32 },
-    { 2, 0, 0x3f, 0x3e }, { 2, 0, 0x3, 0x2 }, { 2, 0, 0x7, 0x6 },   { 2, 9, 0x52, 0x44 }, { 2, 0, 0x52, 0x3e },
+    { DARK_FALZ_MOTION_LOOP, 0, 0x52, 0x51 },  { DARK_FALZ_MOTION_CHAIN, 0, 0xd, 0xc },
+    { DARK_FALZ_MOTION_HOLD, 0, 0x12, 0x11 },  { DARK_FALZ_MOTION_CHAIN, 5, 0x31, 0x30 },
+    { DARK_FALZ_MOTION_CHAIN, 0, 0x33, 0x32 }, { DARK_FALZ_MOTION_CHAIN, 0, 0x3f, 0x3e },
+    { DARK_FALZ_MOTION_CHAIN, 0, 0x3, 0x2 },   { DARK_FALZ_MOTION_CHAIN, 0, 0x7, 0x6 },
+    { DARK_FALZ_MOTION_CHAIN, 9, 0x52, 0x44 }, { DARK_FALZ_MOTION_CHAIN, 0, 0x52, 0x3e },
 };
 ModelNodePositionEntry boss4_type2_node_capture_entries[4] = {
     { 15, { 0.0f, 0.0f, 0.0f } },
@@ -141,7 +146,7 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     s32 v;
 
     m_name = boss4_type2_class_name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     clear_lobby_object_state();
@@ -165,13 +170,13 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     anim_speed = 0.4f;
     anim_frame = 0.0f;
     node_capture = ModelNodePositionCapture::create(boss4_type2_node_capture_entries, node_positions);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_type2_emitter_ids); i++) {
         parts[i] = create_particle_emitter(&position, boss4_type2_emitter_ids[i]);
     }
     for (; i < ARRAY_COUNT(parts); i++) {
         parts[i] = 0;
     }
-    node_tables.init(boss4_type2_model_node_table, 6);
+    node_tables.init(boss4_type2_model_node_table, ARRAY_COUNT(boss4_type2_model_node_table));
     angle = 0;
     move_count = 0;
     target_player = NO_ENTITY_ID;
@@ -243,11 +248,11 @@ void TBoss4Type2::run_task() {
     update_phase_timer();
     advance_afterimage();
     if (0.0f == beam_ratio) {
-        collision_body_parts->flags |= 1;
+        collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         update_collisions();
         submit_cursor_candidate(this, -1);
     } else {
-        collision_body_parts->flags &= ~1;
+        collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     }
     add_radar_scaled_marker(&body_center, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
     if (action != BOSS4_TYPE2_ACTION_WAITKILL) {
@@ -309,20 +314,20 @@ void TBoss4Type2::update_phase_timer() {
     anim_looped = 0;
     anim_frame = anim_frame + anim_speed;
     switch (anim_mode) {
-    case 0:
+    case DARK_FALZ_MOTION_LOOP:
         frame = anim_frame;
         if (frame >= 30.0f) {
             anim_frame = frame - 30.0f;
             anim_looped = 1;
         }
         break;
-    case 1:
+    case DARK_FALZ_MOTION_HOLD:
         if (anim_frame >= 29.0f) {
             anim_frame = 29.0f;
             anim_looped = 1;
         }
         break;
-    case 2:
+    case DARK_FALZ_MOTION_CHAIN:
         if (anim_frame >= 29.0f) {
             anim = TBoss4Type2::attack_pattern_table[anim].next;
             anim_mode = TBoss4Type2::attack_pattern_table[anim].kind;
@@ -350,7 +355,7 @@ void TBoss4Type2::set_attack_pattern_by_index(s32 index) {
 void TBoss4Type2::draw_hanger() {
     s32 i;
     set_motion_packed_rotation();
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_zanzo_bml_index_table); i++) {
         set_texture_list(get_bml_texlist(archive, boss4_zanzo_bml_index_table[i]));
         switch (i) {
         case 1:
@@ -454,7 +459,7 @@ void TBoss4Type2::apply_packed_state(u32 code) {
     }
     calc_grid_target_position();
     next_action = code & 0xF;
-    if (next_action < 0 || next_action >= 14) {
+    if (next_action < 0 || next_action >= ARRAY_COUNT(boss4_type2_action_table)) {
         return;
     }
     change_action(next_action);
@@ -645,7 +650,7 @@ void TBoss4Type2::spawn_afterimages() {
     z.fade_start = 0.75f;
     z.fade_end = 0.0f;
     z.lifetime = 10;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_zanzo_bml_index_table); i++) {
         z.texlist = get_bml_texlist(archive, boss4_zanzo_bml_index_table[i]);
         z.model = get_bml_model(archive, boss4_zanzo_bml_index_table[i]);
         z.motion = get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]);
@@ -803,7 +808,7 @@ void TBoss4Type2::beam_update() {
             }
         } else if (t >= 8.0f && parts[2] == 0) {
             if ((parts[2] = create_particle_emitter(&v, 247)) != 0) {
-                parts[2]->set_flags(0x40);
+                parts[2]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
         if (anim_frame >= 8.0f && anim_frame <= 17.0f) {
@@ -813,7 +818,7 @@ void TBoss4Type2::beam_update() {
     if (action_timer == 38) {
         effect = spawn_particle_effect(&v, 253);
         if (effect != 0) {
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         play_sound_effect(0x4003A813, &position, 0, 1);
         start_pad_rumble_all(0xC0, 15);
@@ -895,12 +900,12 @@ void TBoss4Type2::tenchu_update() {
         } else if (frame >= 15.0f) {
             if (parts[3] == 0) {
                 if ((parts[3] = create_particle_emitter(&left, 322)) != 0) {
-                    parts[3]->set_flags(0x40);
+                    parts[3]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[5] == 0) {
                 if ((parts[5] = create_particle_emitter(&right, 322)) != 0) {
-                    parts[5]->set_flags(0x40);
+                    parts[5]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }
@@ -933,23 +938,23 @@ void TBoss4Type2::tenchu_update() {
         } else if (frame >= 2.0f) {
             if (parts[3] == 0) {
                 if ((parts[3] = create_particle_emitter(&left, 314)) != 0) {
-                    parts[3]->set_flags(0x40);
+                    parts[3]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
                 play_sound_effect(0x40039717, &position, 0, 1);
             }
             if (parts[4] == 0) {
                 if ((parts[4] = create_particle_emitter(&left, 315)) != 0) {
-                    parts[4]->set_flags(0x40);
+                    parts[4]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[5] == 0) {
                 if ((parts[5] = create_particle_emitter(&right, 314)) != 0) {
-                    parts[5]->set_flags(0x40);
+                    parts[5]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             if (parts[6] == 0) {
                 if ((parts[6] = create_particle_emitter(&right, 315)) != 0) {
-                    parts[6]->set_flags(0x40);
+                    parts[6]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }
@@ -1030,13 +1035,13 @@ void TBoss4Type2::md_recover_update() {
         }
     } else if (parts[7] == 0) {
         if ((parts[7] = create_particle_emitter(&node_positions[2], 323)) != 0) {
-            parts[7]->set_flags(0x40);
+            parts[7]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (action_timer == 70) {
         effect = spawn_particle_effect(&node_positions[2], 318);
         if (effect != 0) {
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (target_player != NO_ENTITY_ID) {
             player = get_player_by_client_id(target_player);
@@ -1045,7 +1050,7 @@ void TBoss4Type2::md_recover_update() {
                 pos.y += 10.0f;
                 effect = spawn_particle_effect(&pos, 56);
                 if (effect != 0) {
-                    effect->set_flags(0x40);
+                    effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }

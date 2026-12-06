@@ -181,13 +181,13 @@ void TBoss4DarkFalz::update_intro_demo() {
     }
     if (state_timer == 45) {
         if (intro_tower != NULL) {
-            intro_tower->set_fade_state(1);
+            intro_tower->set_fade_state(DF_USO_TOWER_FADE_IN);
         }
         TObjDFDemo0::create(this);
     }
     if (state_timer == 185) {
         if (intro_tower != NULL) {
-            intro_tower->set_fade_state(2);
+            intro_tower->set_fade_state(DF_USO_TOWER_FADE_OUT);
         }
         play_area_music("dark1.adx");
     }
@@ -197,7 +197,7 @@ void TBoss4DarkFalz::update_intro_demo() {
             intro_tower->queue_destruction();
             intro_tower = NULL;
         }
-        set_story_flag_or_send_quest_flag(0x32);
+        set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_FIRST_FORM_APPEARED);
         change_state(DARK_FALZ_STATE_TYPE1);
         return;
     }
@@ -239,7 +239,7 @@ void TBoss4DarkFalz::start_demo1() {
     } else {
         TObjDFDemo1::create(this, &dark_falz_demo1_position, 0);
     }
-    set_story_flag_or_send_quest_flag(0x33U);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_FIRST_FORM_DEFEATED);
     if (TBoss4DarkFalz::type1_instance != NULL) {
         TBoss4DarkFalz::type1_instance->queue_destruction();
         TBoss4DarkFalz::type1_instance = NULL;
@@ -259,7 +259,7 @@ void TBoss4DarkFalz::update_spawn_type2_countdown() {
         set_data.entry.enemy_index = set_index + 0x1FF;
         set_data.entry.id = entity_id + 0x1FF;
         TBoss4DarkFalz::type2_instance = TBoss4Type2::create(&set_data);
-        set_story_flag_or_send_quest_flag(0x34);
+        set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_SECOND_FORM_APPEARED);
         change_state(DARK_FALZ_STATE_TYPE2);
     }
 }
@@ -303,7 +303,7 @@ void TBoss4DarkFalz::enter_demo2_phase() {
         flag = 1;
     }
     TObjDFDemo2::create(this, &cinematic_position, cinematic_angle, flag);
-    set_story_flag_or_send_quest_flag(0x35);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_SECOND_FORM_DEFEATED);
     if (TBoss4DarkFalz::type2_instance != NULL) {
         TBoss4DarkFalz::type2_instance->get_demo2_params(&local_attacker_id, &attacker_id, arr);
         TBoss4DarkFalz::type2_instance->queue_destruction();
@@ -397,7 +397,7 @@ void TBoss4DarkFalz::update_demo_warp3() {
     timer = state_timer - 1;
     state_timer = timer;
     if (timer <= 0) {
-        set_story_flag_or_send_quest_flag(0x36);
+        set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THIRD_FORM_APPEARED);
         set_data.owner = this;
         copy_set_entry(&set_data.entry, &dark_falz_set_entry);
         set_data.entry.room = 2;
@@ -429,7 +429,7 @@ void TBoss4DarkFalz::begin_defeat_sequence() {
     s32 i;
     freeze_all_players();
     stop_audio_streams();
-    set_story_flag_or_send_quest_flag(0x37);
+    set_story_flag_or_send_quest_flag(STORY_FLAG_DARK_FALZ_THIRD_FORM_DEFEATED);
     TBoss4Thanks::check_ready();
     if (TBoss4DarkFalz::type3_instance != NULL) {
         TObjChara *form = TBoss4DarkFalz::type3_instance;

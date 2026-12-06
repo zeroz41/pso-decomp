@@ -4,6 +4,12 @@
 #include "types.h"
 #include "pso/boss/darkfalz/TBoss4Zako.h"
 
+// TBoss4Bishi's own state (its run_task table; it rises and sinks in the TBoss4Zako states): the
+// straight charge (vt1).
+enum TBoss4Bishi_state_id {
+    BOSS4_BISHI_STATE_CHARGE = 2,
+};
+
 // The minion TBoss4Type2::spawn_bishi_around_players spawns; it rises next to a
 // player and charges in a straight line (TBoss4Zako.cpp).
 struct TBoss4Bishi : public TBoss4Zako {

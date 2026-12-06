@@ -19,6 +19,14 @@ struct EndingHexLineParams {
     f32 count;
 };
 
+// The EndingHexLineParams field a 6x92 command sets: the sender's client id modulo 4.
+enum ending_hex_line_param_id {
+    ENDING_HEX_PARAM_SPEED = 0,
+    ENDING_HEX_PARAM_SCALE = 1,
+    ENDING_HEX_PARAM_ANGLE = 2,
+    ENDING_HEX_PARAM_POINTS = 3,
+};
+
 class TObjOnlineEndingHexLine : public TObject {
 public:
     TObjOnlineEndingHexLine(TObject *parent, EndingHexPoint *start);

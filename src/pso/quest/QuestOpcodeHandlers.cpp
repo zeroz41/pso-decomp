@@ -1,5 +1,6 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/TItemIdCounters.h"
+#include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/math/CurvePathPoint.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/quest/QuestOpcodeHandlers.h"
@@ -1052,7 +1053,7 @@ s8 *quest_script_read_ptr;
 char *quest_string_append_cursor;
 
 int quest_active_flag;
-int evt2_random_enemies_mode;
+quest_source_id quest_source;
 
 enum qst_npc_technique {
     QST_NPC_TECHNIQUE_NONE = 0x00,
@@ -1089,19 +1090,19 @@ void enable_door_masterkey(void) {
 }
 
 void set_quest_failure_callback(s32 quest_failure_callback) {
-    quest_result_callbacks[0] = quest_failure_callback;
+    quest_result_callbacks[QUEST_RESULT_CALLBACK_FAILURE] = quest_failure_callback;
 }
 
 void set_quest_success_callback(s32 quest_success_callback) {
-    quest_result_callbacks[1] = quest_success_callback;
+    quest_result_callbacks[QUEST_RESULT_CALLBACK_SUCCESS] = quest_success_callback;
 }
 
 void set_quest_cancel_callback(s32 quest_cancel_callback) {
-    quest_result_callbacks[2] = quest_cancel_callback;
+    quest_result_callbacks[QUEST_RESULT_CALLBACK_CANCEL] = quest_cancel_callback;
 }
 
 void set_quest_exit_callback(s32 quest_exit_callback) {
-    quest_result_callbacks[3] = quest_exit_callback;
+    quest_result_callbacks[QUEST_RESULT_CALLBACK_EXIT] = quest_exit_callback;
 }
 
 void TRaderMapCore::set_mode(int mode) {
@@ -1204,7 +1205,7 @@ Vec *set_quest_col_warp_position(TObjQuestColApcINW *trigger, const Vec *positio
     return VecCopy(&trigger->warp_pos, position);
 }
 
-int get_gba_download_state(void) {
+gba_download_state_id get_gba_download_state(void) {
     return gba_download_state;
 }
 
@@ -2256,7 +2257,7 @@ void qst_op_npc_crptalk(u8 first) {
     TLobby::free_luker_object();
     player = new TObjPlayer(tl_03, 3, 6, load_npc_player_template(appearance));
     if (player != NULL) {
-        player->control_state = 6;
+        player->control_state = CONTROL_STATE_SCRIPT;
         send_6x24_teleport_player(3, &pos, heading);
         set_arrival_override_coords(3, heading, pos.x, pos.y, pos.z);
         player->reset_motion_fields();
@@ -2287,7 +2288,7 @@ void qst_op_npc_crptalk_id(u8 first) {
     TLobby::free_luker_object();
     player = new TObjPlayer(tl_03, slot, 6, load_npc_player_template(appearance));
     if (player != NULL) {
-        player->control_state = 6;
+        player->control_state = CONTROL_STATE_SCRIPT;
         send_6x24_teleport_player(slot, &pos, heading);
         set_arrival_override_coords(slot, heading, pos.x, pos.y, pos.z);
         player->reset_motion_fields();
@@ -2430,7 +2431,7 @@ void qst_op_pl_walk(u8 regs) {
         cmd.pos.x = x;
         cmd.pos.z = z;
         cmd.flags = 0;
-        if (obj->actorFlags & 0x100000) {
+        if (obj->actorFlags & ACTOR_FLAG_TARGET_NEAR) {
             cmd.flags |= 8;
         }
         cmd.send();
@@ -2445,7 +2446,7 @@ void qst_op_particle2() {
     v.z = p[2].f;
     TParticleCtrl *r = create_timed_particle_emitter(&v, qst_args[1].i, 0, (s32)qst_args[2].f);
     if (r != NULL) {
-        r->set_flags(0x40);
+        r->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -2491,7 +2492,7 @@ void qst_op_particle_effect_nc(u8 regs) {
     v.z = z;
     r = create_timed_particle_emitter(&v, kind, 0, extra);
     if (r != 0) {
-        r->set_flags(0x40);
+        r->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -2513,12 +2514,14 @@ void qst_op_particle_id(u8 first) {
 void qst_op_has_ep3_save_file() {
     u8 reg = qst_args[0].i;
     s32 ok = 0;
-    if (TAdPlayerLoadGC::probe_card_slot(0) != 0 && TAdPlayerLoadGC::find_card_file(0, "PSO3_CHARACTER") == 0 &&
-        TAdPlayerLoadGC::get_load_result(0) == 0) {
+    if (TAdPlayerLoadGC::probe_card_slot(0) != 0 &&
+        TAdPlayerLoadGC::find_card_file(0, "PSO3_CHARACTER") == MEMCARD_RESULT_OK &&
+        TAdPlayerLoadGC::get_load_result(0) == MEMCARD_RESULT_OK) {
         ok = 1;
     }
     if (ok == 0 && TAdPlayerLoadGC::probe_card_slot(1) != 0 &&
-        TAdPlayerLoadGC::find_card_file(1, "PSO3_CHARACTER") == 0 && TAdPlayerLoadGC::get_load_result(1) == 0) {
+        TAdPlayerLoadGC::find_card_file(1, "PSO3_CHARACTER") == MEMCARD_RESULT_OK &&
+        TAdPlayerLoadGC::get_load_result(1) == MEMCARD_RESULT_OK) {
         ok = 1;
     }
     qst_registers[reg].i = ok;
@@ -2545,7 +2548,7 @@ void qst_op_player_effect_nc(u8 regs) {
         v.y += dy;
         r = create_timed_particle_emitter(&v, kind, 0, extra);
         if (r != 0) {
-            r->set_flags(0x40);
+            r->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }
@@ -3605,7 +3608,7 @@ void qst_op_cmode_stage() {
     u32 layout_id;
 
     stage = (u32)qst_args[0].i;
-    layout_id = challenge_set_stage_count(-1);
+    layout_id = challenge_set_stage_count(RECORD_SET_CURRENT);
     if (is_split_screen() == 1) {
         if (stage < layout_id) {
             clamp_and_store_layout_index(stage);
@@ -4182,25 +4185,25 @@ void qst_op_check_rank_time(u8 src, u8 dst) {
         r = check_challenge_rank_time(qst_registers[src].i);
     }
     switch (r) {
-    case 2:
+    case CHALLENGE_RANK_CHECK_RANK_S:
         qst_registers[dst].i = 2;
         break;
-    case 1:
+    case CHALLENGE_RANK_CHECK_RANK_A:
         qst_registers[dst].i = 1;
         break;
-    case 0:
+    case CHALLENGE_RANK_CHECK_RANK_B:
         qst_registers[dst].i = 0;
         break;
-    case -1:
+    case CHALLENGE_RANK_CHECK_NO_PRIZE:
         qst_registers[dst].i = 3;
         break;
-    case -2:
+    case CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED:
         qst_registers[dst].i = 4;
         break;
-    case -3:
+    case CHALLENGE_RANK_CHECK_INVENTORY_FULL:
         qst_registers[dst].i = 5;
         break;
-    case -4:
+    case CHALLENGE_RANK_CHECK_ERROR:
     default:
         qst_registers[dst].i = 6;
         break;
@@ -5154,7 +5157,7 @@ void qst_op_qexit() {
 
 void TLobby::reset_random_enemies_mode(TObject *) {
     TLobby::clear_counter();
-    evt2_random_enemies_mode = 0;
+    quest_source = QUEST_SOURCE_NONE;
     set_keyboard_input_flag();
 }
 

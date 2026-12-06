@@ -12,7 +12,7 @@ TAdLicAgreementGC::TAdLicAgreementGC(TObject *parent) : TAdAgreementBaseGC(paren
     m_name = TAdLicAgreementGC::name;
     m_34 = 0;
     scroll_window = NULL;
-    scroll_window = new TAdScrollWinGC(this, 0, 0);
+    scroll_window = new TAdScrollWinGC(this, SCROLL_WIN_MODE_HUNTERS_LICENSE, 0);
 }
 
 TAdLicAgreementGC::~TAdLicAgreementGC() {}

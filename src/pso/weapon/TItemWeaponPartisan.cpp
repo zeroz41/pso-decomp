@@ -31,9 +31,9 @@ TItemWeaponPartisan::TItemWeaponPartisan(TObject *parent, u8 *item) : TItemWeapo
     second_translation.x = 0.0f;
     second_translation.y = 0.0f;
     second_translation.z = 0.0f;
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     if (get_item_index() == 6) {
-        set_weapon_flags(0x20);
+        set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY);
     }
 }
 

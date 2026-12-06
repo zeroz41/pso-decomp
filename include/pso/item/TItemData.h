@@ -30,6 +30,21 @@ struct EquipHpTpBonus {
     s16 tp;
 };
 
+// What a ring shield (shield indices 0x53-0x82: the blue, green, yellow, purple, white and black rings, eight of
+// each) adds per nearby player with the same shield (TItemData::apply_custom_shield_bonus); the shield's place in
+// its colour's eight picks it.
+enum ring_shield_bonus {
+    RING_SHIELD_BONUS_NONE = 0,
+    RING_SHIELD_BONUS_DFP = 1,
+    RING_SHIELD_BONUS_EVP = 2,
+    RING_SHIELD_BONUS_LCK = 3,
+    RING_SHIELD_BONUS_ATA = 4,
+    RING_SHIELD_BONUS_ATP = 5,
+    RING_SHIELD_BONUS_MST = 6,
+    RING_SHIELD_BONUS_RESISTANCES = 7,
+    RING_SHIELD_BONUS_COUNT = 8,
+};
+
 struct TItemData {
     int isValidGroundDrop();
     void init();

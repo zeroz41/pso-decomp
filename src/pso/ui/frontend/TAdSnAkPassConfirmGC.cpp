@@ -65,7 +65,7 @@ void TAdSnAkPassConfirmGC::on_no_chosen() {
 }
 
 const char *TAdSnAkPassConfirmGC::get_message_text() {
-    return get_localized_text_entry(TEXT_GROUP_SERIAL_CONFIRM, 0);
+    return get_localized_text_entry(TEXT_GROUP_SERIAL_CONFIRM, TEXT_SERIAL_CONFIRM_CHECK_ENTRIES_PROMPT);
 }
 
 void TAdSnAkPassConfirmGC::render() {

@@ -8,6 +8,20 @@ struct TObjPlayer;
 class TWindowBase;
 struct TWindowMenu;
 
+// TMedicalCenterSequence::state, named after update_state's handlers.
+enum medical_center_state_id {
+    MEDICAL_CENTER_RESTORE_PLAYER_STATE = 0,
+    MEDICAL_CENTER_OPEN_GREETING = 1,
+    MEDICAL_CENTER_GREETING = 2, // waits on the greeting, then the fee or "completely fine"
+    MEDICAL_CENTER_FEE_CONFIRM = 3,
+    MEDICAL_CENTER_HEAL = 4,
+    MEDICAL_CENTER_DECLINED = 5,
+    MEDICAL_CENTER_ALREADY_FINE = 6,
+    MEDICAL_CENTER_FEE_PROMPT = 7,
+    MEDICAL_CENTER_GOODBYE = 8,
+    MEDICAL_CENTER_CLOSE = 10,
+};
+
 struct TMedicalCenterSequence : public TShopSequence {
     TMedicalCenterSequence(TObject *parent, TObjPlayer *player);
     virtual ~TMedicalCenterSequence();

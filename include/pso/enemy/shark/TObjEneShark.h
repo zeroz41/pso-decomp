@@ -8,6 +8,20 @@
 
 class TAttackTraceStrip;
 
+// The phases (phase) of beast_update_appear.
+enum TObjEneShark_appear_phase {
+    SHARK_APPEAR_PHASE_START = 0,
+    SHARK_APPEAR_PHASE_FADE_IN = 1,
+    SHARK_APPEAR_PHASE_DONE = 2,
+};
+
+// The subtypes (subtype, from the set data), named after the rt index each one registers.
+enum TObjEneShark_subtype {
+    SHARK_SUBTYPE_EVIL_SHARK = 0,
+    SHARK_SUBTYPE_PAL_SHARK = 1,
+    SHARK_SUBTYPE_GUIL_SHARK = 2,
+};
+
 class TObjEneShark : public TObjEneBeastBase {
 public:
     TObjEneShark(TObject *parent, EnemyPlacement *setData);

@@ -23,12 +23,12 @@ TItem *TItemWeaponSRankCard::create(u8 *item) {
 }
 
 TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(3);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     fan_flags = 0;
 }
 
 void TItemWeaponSRankCard::draw_held_model() {
-    if (test_weapon_flags(0x01000000U) == 0U) {
+    if (test_weapon_flags(WEAPON_FLAG_ACTION_DONE) == 0U) {
         draw_weapon_model();
     }
 }
@@ -82,7 +82,7 @@ void TItemWeaponSRankCard::init_weapon_effect_descriptor(WeaponEffectDescriptor 
     NJS_ARGB color;
     desc->scale = 5.0f;
     desc->spin[2] = ANGLE_DEGREES(270);
-    desc->flags |= 0x282;
+    desc->flags |= ATTACK_COL_FLAG_WEAPON_HIT | ATTACK_COL_FLAG_NO_DIRECT_HIT | ATTACK_COL_FLAG_STAR_LIGHT;
     // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
 #ifdef __MWERKS__
     get_weapon_color__11TItemWeaponFv(&color, this);

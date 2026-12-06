@@ -3,6 +3,20 @@
 #include "types.h"
 #include "pso/boss/derolle/TBoss2Mine.h"
 
+// state_launch's steps (TBoss2Mine::step).
+enum TBoss2TargetMine_launch_step {
+    DE_ROL_LE_TARGET_MINE_LAUNCH_STEP_FLY_UNUSED = 0,  // straight on for 15 frames
+    DE_ROL_LE_TARGET_MINE_LAUNCH_STEP_OPEN_SPIKES = 1, // straight on until the spikes are fully open
+    DE_ROL_LE_TARGET_MINE_LAUNCH_STEP_HOME_IN = 2,     // slows down and turns towards its place by the target
+    DE_ROL_LE_TARGET_MINE_LAUNCH_STEP_DONE = 3,        // it got there: the mine is armed
+};
+
+// state_armed's steps (TBoss2Mine::step).
+enum TBoss2TargetMine_armed_step {
+    DE_ROL_LE_TARGET_MINE_ARMED_STEP_COUNTDOWN = 0, // runs `timer` down while it follows the target
+    DE_ROL_LE_TARGET_MINE_ARMED_STEP_DONE = 1,      // the mine explodes
+};
+
 class TBoss2TargetMine : public TBoss2Mine {
 public:
     TBoss2TargetMine(TObject *parent, u16 entity_id, s32 set_index);

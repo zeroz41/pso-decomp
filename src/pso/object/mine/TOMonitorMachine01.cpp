@@ -35,7 +35,7 @@ TOMonitorMachine01::TOMonitorMachine01(ObjectSetData *set_data) : TObjMapObject(
     view_range = 500.0f;
     model_radius = 15.0f;
     actorFlags |= ACTOR_FLAG_OBJECT;
-    object_state = 0;
+    object_state = MONITOR_MACHINE_CLOSED;
     slide = 0.0f;
     screen_scale = 0.0f;
     hold_timer = 0.0f;
@@ -137,7 +137,7 @@ void TOMonitorMachine01::run_task() {
     default:
         hold_timer += 1.0f;
         if (60.0f <= hold_timer) {
-            object_state = 1;
+            object_state = MONITOR_MACHINE_OPENING;
             hold_timer = 0.0f;
             set_params[0]++;
             if (set_params[0] >= 4) {
@@ -145,27 +145,27 @@ void TOMonitorMachine01::run_task() {
             }
         }
         break;
-    case 1:
+    case MONITOR_MACHINE_OPENING:
         slide += 0.6666667f;
         screen_scale += 0.06666667f;
         if (10.0f <= slide) {
-            object_state = 2;
+            object_state = MONITOR_MACHINE_SHOWING;
             slide = 10.0f;
             screen_scale = 1.0f;
         }
         break;
-    case 2:
+    case MONITOR_MACHINE_SHOWING:
         hold_timer += 1.0f;
         if (300.0f <= hold_timer) {
-            object_state = 3;
+            object_state = MONITOR_MACHINE_CLOSING;
             hold_timer = 0.0f;
         }
         break;
-    case 3:
+    case MONITOR_MACHINE_CLOSING:
         slide -= 0.6666667f;
         screen_scale -= 0.06666667f;
         if (slide <= 0.0f) {
-            object_state = 0;
+            object_state = MONITOR_MACHINE_CLOSED;
             screen_scale = 0.0f;
             slide = 0.0f;
         }

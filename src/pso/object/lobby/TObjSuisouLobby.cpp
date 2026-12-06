@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/object/lobby/TObjSuisouLobby.h"
+#include "pso/object/lobby/LobbyThemeFade.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
@@ -57,9 +58,9 @@ TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TOb
         }
     }
     if (is_lobby_event_active()) {
-        fade_state = 0;
+        fade_state = LOBBY_FADE_HIDDEN;
     } else {
-        fade_state = 3;
+        fade_state = LOBBY_FADE_SHOWN;
     }
     init_stub();
     fade_scale = 1.0f;
@@ -97,7 +98,7 @@ void *TObjSuisouLobby::create(ObjectSetData *set_data) {
 void TObjSuisouLobby::init_stub() {}
 
 void TObjSuisouLobby::update_particle() {
-    if (fade_state == 3) {
+    if (fade_state == LOBBY_FADE_SHOWN) {
         if (emitter0 != NULL) {
             emitter0->clear_active_flag();
         }
@@ -119,29 +120,29 @@ void TObjSuisouLobby::run_task() {
         demo_step();
     }
     switch (fade_state) {
-    case 0:
+    case LOBBY_FADE_HIDDEN:
         if (TLobbyEventTheme::ended() != 0) {
-            fade_state = 2;
+            fade_state = LOBBY_FADE_IN;
         }
         break;
-    case 2:
+    case LOBBY_FADE_IN:
         fade_scale += 0.1f;
         if (fade_scale >= 1.0f) {
             fade_scale = 1.0f;
-            fade_state = 3;
+            fade_state = LOBBY_FADE_SHOWN;
         }
         break;
-    case 1:
+    case LOBBY_FADE_OUT:
         fade_scale -= 0.1f;
         if (fade_scale <= 0.0f) {
             fade_scale = 0.0f;
-            fade_state = 0;
+            fade_state = LOBBY_FADE_HIDDEN;
         }
         break;
-    case 3:
+    case LOBBY_FADE_SHOWN:
     default:
         if (TLobbyEventTheme::started() != 0) {
-            fade_state = 1;
+            fade_state = LOBBY_FADE_OUT;
         }
         break;
     }
@@ -149,13 +150,13 @@ void TObjSuisouLobby::run_task() {
 }
 
 void TObjSuisouLobby::render() {
-    if (fade_state != 0 && texlist != NULL) {
+    if (fade_state != LOBBY_FADE_HIDDEN && texlist != NULL) {
         begin_effect_render();
         set_texture_list(texlist);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if (fade_state != 3) {
+        if (fade_state != LOBBY_FADE_SHOWN) {
             scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
         }
         draw_ginja_object(model);

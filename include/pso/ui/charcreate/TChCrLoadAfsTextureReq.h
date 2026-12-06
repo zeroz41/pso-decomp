@@ -8,6 +8,13 @@ struct AdxfHandle;
 #include <ginja/GinjaMaterialState.h>
 #include <ginja/GinjaTextureInput.h>
 
+// run_task's handlers, once per texture of the list.
+enum TChCrLoadAfsTextureReq_state {
+    CHCR_LOAD_AFS_TEXTURE_STATE_WAIT_LOAD_SLOT = 0, // try_begin_load
+    CHCR_LOAD_AFS_TEXTURE_STATE_START_READ = 1,     // start_read: opens texture `index` and starts the read
+    CHCR_LOAD_AFS_TEXTURE_STATE_READING = 2,        // update_loading: next texture, a retry, or the list is loaded
+};
+
 struct TChCrLoadAfsTextureReqArgs {
     NJS_TEXLIST *textures;
     s32 completion_mask;
@@ -36,7 +43,7 @@ struct TChCrLoadAfsTextureReq : public TObject {
     s32 stop_count;
     s32 read_frames;
     s32 suspended;
-    s32 state;
+    TChCrLoadAfsTextureReq_state state;
     NJS_TEXLIST *textures;
     s32 *completion_flags;
     void *buffers[8];

@@ -7,6 +7,20 @@
 
 struct TWindowMessageLog;
 
+// The m_mode values: the text the window shows.
+enum TAdScrollWinGC_mode {
+    SCROLL_WIN_MODE_HUNTERS_LICENSE = 0, // TEXT_GROUP_SCROLL_WINDOW 0 (20 with a network adapter): buying a license
+    SCROLL_WIN_MODE_LICENSE_TERMS = 1,   // TEXT_GROUP_SCROLL_WINDOW 10: the software license terms
+    SCROLL_WIN_MODE_LOBBY_TEXT = 2,      // the text passed in, from TLobby
+    SCROLL_WIN_MODE_TEXT = 3,            // the text passed in
+};
+
+// The m_state values.
+enum TAdScrollWinGC_state {
+    SCROLL_WIN_STATE_OPEN = 0,
+    SCROLL_WIN_STATE_CLOSING = 1, // after close: destroyed once m_close_timer passes 4.5
+};
+
 // A scrolling text window (licence and trial agreements, lobby text): a
 // message log window filled with the mode's text lines, scrolled with the
 // C stick, with its scroll marker drawn at the bottom right.

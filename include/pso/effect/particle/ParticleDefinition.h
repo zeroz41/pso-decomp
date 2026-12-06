@@ -7,6 +7,15 @@
 struct NJS_TEXLIST;
 class TQuadSprite;
 
+// The TQuadSprite* class create_quad_sprites builds for a ParticleDefinition.
+enum particle_sprite_type {
+    PARTICLE_SPRITE_NORMAL,      // TQuadSpriteNormal
+    PARTICLE_SPRITE_SCL,         // TQuadSpriteScl
+    PARTICLE_SPRITE_COL,         // TQuadSpriteCol
+    PARTICLE_SPRITE_SCL_COL,     // TQuadSpriteSclCol
+    PARTICLE_SPRITE_SCL_COL_ROT, // TQuadSpriteSclColRot
+};
+
 // One quad-sprite particle kind; create_quad_sprites builds sprite_type's
 // TQuadSprite* class for each.
 struct ParticleDefinition {
@@ -19,7 +28,7 @@ struct ParticleDefinition {
     f32 height;
     u32 color;
     s32 texlist_index;
-    s32 sprite_type;
+    s32 sprite_type; // particle_sprite_type
 };
 
 LAYOUT_ASSERT(ParticleDefinition_size, sizeof(ParticleDefinition) == 0x28);

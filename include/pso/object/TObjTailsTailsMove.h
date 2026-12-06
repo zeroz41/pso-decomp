@@ -5,6 +5,12 @@
 
 class TObjPlayer;
 
+// TObjTailsTailsMove::m_state, named after the handler run_task calls in each.
+enum TObjTailsTailsMove_state {
+    TAILS_TAILS_MOVE_STATE_FIND_VERTEX_LIST = 0,
+    TAILS_TAILS_MOVE_STATE_ADVANCE_PHASE = 1,
+};
+
 class TObjTailsTailsMove : public TObject {
 public:
     TObjTailsTailsMove(TObjPlayer *player);

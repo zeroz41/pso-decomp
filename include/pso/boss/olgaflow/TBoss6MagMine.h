@@ -18,6 +18,16 @@ struct Boss6MagMineSetData {
     Vec destination;
 };
 
+// TBoss6MagMine::state: the index of run_task's handler (state_0 .. state_4).
+enum TBoss6MagMine_state {
+    BOSS6_MAG_MINE_STATE_DROP = 0,    // falls along flight_velocity until it is below the floor
+    BOSS6_MAG_MINE_STATE_RISE = 1,    // rises at destination to y 10
+    BOSS6_MAG_MINE_STATE_ARMED = 2,   // collides; explodes after 150 frames or when a player comes near
+    BOSS6_MAG_MINE_STATE_EXPLODE = 3, // explode, then destroyed
+    BOSS6_MAG_MINE_STATE_DEAD = 4,    // killed, or the boss is no longer active: destroyed without the blast
+    BOSS6_MAG_MINE_STATE_COUNT = 5,
+};
+
 // A mine thrown by a TBoss6Mag (spawn_mag_mine_at): it drops away below the floor, rises again at
 // its destination and explodes after 150 frames or when a player comes near. The class name is the
 // one its constructor gives the object.
@@ -44,7 +54,7 @@ public:
     BmlResource *archive; // TBoss6PlotFalz::get_scene_archive(): texlist, model and motion
     Vec flight_velocity;  // level, towards destination at 4.166667 a frame; falls by 0.25
     Vec destination;      // the set data's destination
-    s32 state;            // 4 once killed
+    TBoss6MagMine_state state;
     s32 state_timer;
     f32 motion_frame;                // draw_model_motion's frame
     s32 attack_power;                // the param table's +4 (20 when not positive), varied 10% per hit

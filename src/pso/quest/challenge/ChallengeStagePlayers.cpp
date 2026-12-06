@@ -1,4 +1,5 @@
 #include "pso/npc/TNpcPlayer.h"
+#include "pso/player/PlayerClassFlags.h"
 #include "pso/quest/challenge/ChallengeStageLoadouts.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/system/vector.h"
@@ -37,14 +38,14 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
             copy_player_visual_record(&chr, (disp_data_part2 *)&p->appearance);
             hdr.copy_from(&p->guild_card_tag);
             delete p;
-            switch (chr.v1_flags & 0xe0) {
-            case 0x20:
+            switch (chr.v1_flags & CLASS_FLAG_TYPE_MASK) {
+            case CLASS_FLAG_HUNTER:
                 t = &hunter_stage_start_parameters[stage];
                 break;
-            case 0x40:
+            case CLASS_FLAG_RANGER:
                 t = &ranger_stage_start_parameters[stage];
                 break;
-            case 0x80:
+            case CLASS_FLAG_FORCE:
                 t = &force_stage_start_parameters[stage];
                 break;
             default:
@@ -58,9 +59,9 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
                 TNpcPlayer::send_command(chr.char_class, t->item_count, (const TPlyInventoryItem *)t->items, t->level,
                                          &cd);
                 if (i == local_client_id) {
-                    p = create_player_object(i, 0, &cd);
+                    p = create_player_object(i, PLAYER_CONTROL_ROLE_LOCAL, &cd);
                 } else {
-                    p = create_player_object(i, 4, &cd);
+                    p = create_player_object(i, PLAYER_CONTROL_ROLE_REMOTE, &cd);
                 }
                 if (p == NULL) {
                     return;

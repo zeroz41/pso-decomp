@@ -18,6 +18,47 @@ enum {
     LAPPY_GIANT = 0x400,        // drawn at 2 x 1.5 x 2 scale (v2 mode, 1 in 30)
 };
 
+// TObjEneLappy::idle_mode: what update_idle_state does.
+enum TObjEneLappy_idle_mode {
+    LAPPY_IDLE_WANDER = 0,
+    LAPPY_IDLE_STAND = 1,
+    LAPPY_IDLE_RETURN_HOME = 2,
+};
+
+// lappy_variant_id: the model set load_resources picks for the online lobby event theme.
+enum lappy_variant_id_value {
+    LAPPY_VARIANT_NORMAL = 0,
+    LAPPY_VARIANT_CHRISTMAS = 1,
+    LAPPY_VARIANT_EASTER = 2,
+    LAPPY_VARIANT_HALLOWEEN = 3,
+};
+
+// The mode numbers run_task dispatches on (MISS: set by run_miss_reaction, run by update_invuln_timer).
+enum TObjEneLappy_mode {
+    LAPPY_MODE_IDLE = 0,
+    LAPPY_MODE_MOVING = 1,
+    LAPPY_MODE_ATTACKING = 2,
+    LAPPY_MODE_MISS = 3,
+    LAPPY_MODE_HURT = 4,
+    LAPPY_MODE_DYING = 5,
+};
+
+// TObjEneLappy::move_phase (update_moving).
+enum TObjEneLappy_move_phase {
+    LAPPY_MOVE_PHASE_CHASE = 0,
+    LAPPY_MOVE_PHASE_CLOSE_CHASE = 1,
+    LAPPY_MOVE_PHASE_TURN_TO_FLEE = 3, // turns to flee_heading
+    LAPPY_MOVE_PHASE_FLEE = 4,
+};
+
+// The phases (phase) of update_attacking.
+enum TObjEneLappy_attacking_phase {
+    LAPPY_ATTACKING_PHASE_TURN = 0,
+    LAPPY_ATTACKING_PHASE_STRIKE = 1,
+    LAPPY_ATTACKING_PHASE_REST = 2,
+    LAPPY_ATTACKING_PHASE_FINISH = 3,
+};
+
 struct TObjEneLappy : public TObjEnemy {
     // A Rappy of a later wave drops in; a non-zero variant makes it the rare one.
     TObjEneLappy(TObject *parent, EnemyPlacement *set);
@@ -46,9 +87,9 @@ struct TObjEneLappy : public TObjEnemy {
     void set_flag_and_notify();
     s16 lappy_flags; // LAPPY_* bits
     u8 pad_376[0x2];
-    u8 idle_mode;      // update_idle_state: 0 wander, 1 stand, 2 walk back home
+    u8 idle_mode;      // update_idle_state's behaviour (TObjEneLappy_idle_mode)
     u8 home_idle_mode; // idle_mode from the set data (parameters[0]); restored near home
-    s16 move_phase;    // update_moving: 0 chase, 1 close chase, 3 turn to flee_heading, 4 flee
+    s16 move_phase;    // TObjEneLappy_move_phase
     u8 pad_37c[0x2];
     s16 idle_timer;         // frames until the next idle cry (sound 0x3B20B) or wander
     s16 down_timer;         // frames spent with ACTOR_FLAG_DEAD set; at 900 the rappy gets up and flees (inferred)
@@ -57,7 +98,7 @@ struct TObjEneLappy : public TObjEnemy {
     u8 pad_386[0x2];
     s32 pad_388;
     f32 wander_distance; // set to 30 when a wander starts, reduced by the walk speed each frame (inferred)
-    s32 flee_heading;    // random angle start_fleeing picks; move_phase 3 turns toward it
+    s32 flee_heading;    // random angle start_fleeing picks; LAPPY_MOVE_PHASE_TURN_TO_FLEE turns toward it
     s16 flee_turn_timer; // frames since the fleeing rappy last turned away from a player (inferred)
     s16 dust_timer;      // frames until the next dust particle (0xF3) while fleeing
     void play_walk_sound();

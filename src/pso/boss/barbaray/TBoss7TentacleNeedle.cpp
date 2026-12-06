@@ -399,7 +399,7 @@ void TBoss7Tentacle::run_task() {
 #pragma pop
 
 void TBoss7Tentacle::switch_state() {
-    s32 state = next_state;
+    TBoss7Tentacle_state state = next_state;
     if (state != this->state) {
         switch (state) {
         case BARBA_RAY_TENTACLE_STATE_SWAY:

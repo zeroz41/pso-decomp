@@ -8,12 +8,20 @@
 
 class TParticleCtrl;
 
+// run_task's phases: a short delay, a particle emitter that follows the target player, then the
+// TObjDFRecBalls it sends from the player to cached_position.
+enum TObjDFRecover_phase {
+    DF_RECOVER_PHASE_DELAY = 0,
+    DF_RECOVER_PHASE_EMITTER = 1,
+    DF_RECOVER_PHASE_SPAWN_BALLS = 2,
+};
+
 class TObjDFRecover : public TObject {
 public:
     u8 _pad1C[0xC];
     s32 countdown;
     TParticleCtrl *effect;
-    s32 phase;
+    TObjDFRecover_phase phase;
     u16 target_id;
     u8 _pad36[2];
     Vec cached_position;

@@ -111,7 +111,7 @@ TBoss2DeRolLeLaserTrail::TBoss2DeRolLeLaserTrail(TObject *parent, s32 limit, s32
     m_limit = limit;
     m_effect_id = effect_id;
     m_particle = NULL;
-    m_state = 0;
+    m_state = DE_ROL_LE_LASER_TRAIL_STATE_FILLING;
 }
 
 TBoss2DeRolLeLaserTrail::~TBoss2DeRolLeLaserTrail() {

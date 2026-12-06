@@ -1,6 +1,7 @@
 #include "types.h"
 #include <ginja/GinjaMaterialState.h>
 #include "pso/system/NinjaTypes.h"
+#include "pso/system/TextGroup.h"
 #include "pso/system/memory.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/network/GuildCardRecord.h"
@@ -70,7 +71,7 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
     if (strcmp((const char *)(record->get_sub_obj()), (const char *)(record->get_sub_disp_ptr())) != 0) {
         text_builder_reset();
         text_builder_append(record->get_sub_obj());
-        text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(69)));
+        text_builder_append((const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PLAYER_CHANGED_NAME)));
         set_text_entry_string(entry_8, (get_shared_text_buffer()), 0x60);
         entry_8->show();
         return;
@@ -81,7 +82,7 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
 #pragma pop
 
 WindowHeading::WindowHeading(const char *title, s32 client_id)
-    : HeadingEntry((f32 *)heading_title_offset, title, 1, client_id) {}
+    : HeadingEntry((f32 *)heading_title_offset, title, HEADING_STATE_ACTIVE, client_id) {}
 
 WindowHeading::~WindowHeading() {}
 

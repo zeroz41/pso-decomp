@@ -35,9 +35,11 @@ BmlResourceDescriptor door_cave03_a_resource_descriptor = {
 
 const char *door_cave03_class_name = "TODoorCave03";
 
+// clang-format off
 static CollisionBody door_cave03_collision_body[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT },
 };
+// clang-format on
 
 BmlResource *TODoorCave03::bml_resource;
 
@@ -118,7 +120,7 @@ void TODoorCave03::update_closed() {
     if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
             object_state = DOOR_OPENING;
-            set_indexed_flags(0, 8);
+            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         }
     } else if (door_flags & PULSE_RISING) {
         light_color.r += 0.1f;
@@ -147,11 +149,11 @@ void TODoorCave03::update_open() {
     if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(10000.0f) != 1) {
             object_state = DOOR_CLOSING;
-            clear_player_status_flag(0, 8);
+            clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
         }
     } else {
         object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, 8);
+        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
 
