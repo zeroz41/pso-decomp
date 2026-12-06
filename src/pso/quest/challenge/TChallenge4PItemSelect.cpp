@@ -53,7 +53,7 @@ TChallenge4PResult::TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode
     m_name = challenge_4p_result_class_name;
     slot_index = slot;
     result_code = resultCode;
-    state_1c = STATE_UPDATE_INPUT;
+    state = STATE_UPDATE_INPUT;
     message_window = 0;
     wait_frames = 90;
     pad_30 = 0;
@@ -71,7 +71,7 @@ TChallenge4PResult::~TChallenge4PResult() {
 
 void TChallenge4PResult::run_task() {
     if ((get_current_floor_area() != AREA_DARK_FALZ) || (TBoss4DarkFalz::has_instance() != 1)) {
-        switch (state_1c) {
+        switch (state) {
         case STATE_UPDATE_INPUT:
             update_input();
             return;
@@ -84,8 +84,8 @@ void TChallenge4PResult::run_task() {
         case STATE_QUEUE_DESTRUCTION:
             queue_destruction();
             return;
-        case STATE_WAIT_FOR_REWARD_MESSAGE:
-            wait_for_reward_message();
+        case STATE_WAIT_FOR_MESSAGE:
+            wait_for_message();
             break;
         }
     }
@@ -110,10 +110,10 @@ void TChallenge4PResult::update_input() {
         if (player != NULL) {
             if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
                                             BUTTON_A)) {
-                this->state_1c = STATE_HANDLE_RESULT_CODE;
+                this->state = STATE_HANDLE_RESULT_CODE;
             }
         } else {
-            this->state_1c = STATE_QUEUE_DESTRUCTION;
+            this->state = STATE_QUEUE_DESTRUCTION;
         }
     }
 }
@@ -121,29 +121,29 @@ void TChallenge4PResult::update_input() {
 void TChallenge4PResult::handle_result_code() {
     switch (challenge_check_rank_time(this->result_code, this->slot_index)) {
     case CHALLENGE_RANK_CHECK_RANK_S:
-        handle_third_reward();
+        handle_rank_s_reward();
         return;
     case CHALLENGE_RANK_CHECK_RANK_A:
-        handle_second_reward();
+        handle_rank_a_reward();
         return;
     case CHALLENGE_RANK_CHECK_RANK_B:
-        handle_first_reward();
+        handle_rank_b_reward();
         return;
     case CHALLENGE_RANK_CHECK_NO_PRIZE:
         finish_result();
         return;
     case CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED:
-        init();
+        show_prize_already_received();
         return;
     case CHALLENGE_RANK_CHECK_INVENTORY_FULL:
-        init_result_state();
+        show_inventory_full();
         return;
     case CHALLENGE_RANK_CHECK_ERROR:
-        init_timer();
+        show_prize_error();
         return;
     case -10:
     default:
-        this->state_1c = STATE_UPDATE_WAIT_INPUT;
+        this->state = STATE_UPDATE_WAIT_INPUT;
         return;
     }
 }
@@ -153,10 +153,10 @@ void TChallenge4PResult::update_wait_input() {
     player = get_player_by_client_id(this->slot_index);
     if (player != NULL) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], BUTTON_A)) {
-            this->state_1c = STATE_QUEUE_DESTRUCTION;
+            this->state = STATE_QUEUE_DESTRUCTION;
         }
     } else {
-        this->state_1c = STATE_QUEUE_DESTRUCTION;
+        this->state = STATE_QUEUE_DESTRUCTION;
     }
 }
 
@@ -164,64 +164,64 @@ void TChallenge4PResult::queue_destruction() {
     TObject::queue_destruction();
 }
 
-void TChallenge4PResult::wait_for_reward_message() {
+void TChallenge4PResult::wait_for_message() {
     s32 wait_frames;
     wait_frames = this->wait_frames - 1;
     this->wait_frames = wait_frames;
     if (wait_frames < 0) {
-        this->state_1c = STATE_UPDATE_WAIT_INPUT;
+        this->state = STATE_UPDATE_WAIT_INPUT;
     }
 }
 
-void TChallenge4PResult::handle_third_reward() {
+void TChallenge4PResult::handle_rank_s_reward() {
     TChallenge4PItemSelect *selector;
     if (reward_available[2] != 0) {
         show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_S_CLEARED));
         challenge_create_reward_item(&reward_items[2], slot_index);
         wait_frames = 90;
-        state_1c = STATE_WAIT_FOR_REWARD_MESSAGE;
+        state = STATE_WAIT_FOR_MESSAGE;
         return;
     }
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_SELECT_ITEM));
     selector = new TChallenge4PItemSelect(this, this);
     selector->onClosed = resume_challenge_result_processing;
-    state_1c = STATE_ITEM_SELECT;
+    state = STATE_ITEM_SELECT;
 }
 
-void TChallenge4PResult::handle_second_reward() {
+void TChallenge4PResult::handle_rank_a_reward() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_A_CLEARED));
     challenge_create_reward_item(&reward_items[1], slot_index);
     this->wait_frames = 90;
-    this->state_1c = STATE_WAIT_FOR_REWARD_MESSAGE;
+    this->state = STATE_WAIT_FOR_MESSAGE;
 }
 
-void TChallenge4PResult::handle_first_reward() {
+void TChallenge4PResult::handle_rank_b_reward() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_RANK_B_CLEARED));
     challenge_create_reward_item(&reward_items[0], slot_index);
     this->wait_frames = 90;
-    this->state_1c = STATE_WAIT_FOR_REWARD_MESSAGE;
+    this->state = STATE_WAIT_FOR_MESSAGE;
 }
 
 void TChallenge4PResult::finish_result() {
-    this->state_1c = STATE_QUEUE_DESTRUCTION;
+    this->state = STATE_QUEUE_DESTRUCTION;
 }
 
-void TChallenge4PResult::init() {
+void TChallenge4PResult::show_prize_already_received() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_PRIZE_ALREADY_RECEIVED));
     this->wait_frames = 90;
-    this->state_1c = STATE_WAIT_FOR_REWARD_MESSAGE;
+    this->state = STATE_WAIT_FOR_MESSAGE;
 }
 
-void TChallenge4PResult::init_result_state() {
+void TChallenge4PResult::show_inventory_full() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_INVENTORY_FULL));
     this->wait_frames = 90;
-    this->state_1c = STATE_WAIT_FOR_REWARD_MESSAGE;
+    this->state = STATE_WAIT_FOR_MESSAGE;
 }
 
-void TChallenge4PResult::init_timer() {
+void TChallenge4PResult::show_prize_error() {
     show_message(get_localized_text_entry(TEXT_GROUP_CHALLENGE_PRIZE, TEXT_CHALLENGE_PRIZE_ERROR));
     this->wait_frames = 90;
-    this->state_1c = STATE_WAIT_FOR_REWARD_MESSAGE;
+    this->state = STATE_WAIT_FOR_MESSAGE;
 }
 
 void TChallenge4PResult::show_message(const char *text_handle) {
@@ -320,7 +320,7 @@ void TChallenge4PResult::update_entries(TItemData *item, s32 slot) {
 
 void resume_challenge_result_processing(TChallenge4PResult *result) {
     if (result != NULL) {
-        result->state_1c = TChallenge4PResult::STATE_HANDLE_RESULT_CODE;
+        result->state = TChallenge4PResult::STATE_HANDLE_RESULT_CODE;
     }
 }
 

@@ -38,8 +38,8 @@ public:
     void check_memcard_load_result();
     void process_format_result();
     void update_open_prompt();
-    void wait_confirm_and_finish();
-    void update_wait_confirm();
+    void update_error_ack();
+    void update_done_ack();
 };
 
 #endif

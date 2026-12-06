@@ -1207,10 +1207,10 @@ void TMCFormatSequence::run_task() {
         check_memcard_load_result();
         return;
     case STATE_ERROR_ACK:
-        wait_confirm_and_finish();
+        update_error_ack();
         return;
     case STATE_DONE_ACK:
-        update_wait_confirm();
+        update_done_ack();
         return;
     }
 }
@@ -1285,7 +1285,7 @@ void TMCFormatSequence::check_memcard_load_result() {
     }
 }
 
-void TMCFormatSequence::update_wait_confirm() {
+void TMCFormatSequence::update_done_ack() {
     TWindowMessagePage *window = this->message_window;
     if (window == NULL || (window->is_message_window_ready() &&
                            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A))) {
@@ -1296,7 +1296,7 @@ void TMCFormatSequence::update_wait_confirm() {
     }
 }
 
-void TMCFormatSequence::wait_confirm_and_finish() {
+void TMCFormatSequence::update_error_ack() {
     TWindowMessagePage *window = this->message_window;
     if (window == NULL || (window->is_message_window_ready() &&
                            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A))) {

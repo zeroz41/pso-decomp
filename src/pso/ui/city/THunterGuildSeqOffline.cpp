@@ -183,7 +183,7 @@ void THunterGuildSeqOffline::close_window() {
         set_shop_slot_active(player->get_entity_id());
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_MEMCARD_DOWNLOAD:
-        new TScreenFadeOut(tl_00, TQuestListVM::set_enemy_mode_3);
+        new TScreenFadeOut(tl_00, TQuestListVM::start_memcard_download_quest);
         set_shop_slot_active(player->get_entity_id());
         break;
     case HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE_REFRESH:

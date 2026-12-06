@@ -599,7 +599,7 @@ s32 is_challenge_time_limit_invalid(s32 limit) {
     return 0;
 }
 
-int get_camera_view_count(void) {
+int get_split_screen_view_count(void) {
     return TCameraCtrl::get_view_count();
 }
 

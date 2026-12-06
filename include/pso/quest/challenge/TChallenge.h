@@ -30,7 +30,7 @@ struct TChallenge : public TObject {
     void initialize_windows();
     static TChallenge *create();
     static const char *class_name;
-    void set_challenge_record_page(s32 mode);
+    void set_record_window_mode(s32 mode);
     void show_challenge_record_window(s32 mode);
     void clear_challenge_record_window();
     // slot: a ChallengeRecordSet

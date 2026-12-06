@@ -44,7 +44,7 @@ s32 challenge_check_all_players_dead(void);
 s32 get_challenge_award_rank(s32 total, u16 card, s32 slot);
 s32 record_challenge_stage_time(s32 seed, u16 card, s32 id);
 s32 is_challenge_time_limit_invalid(s32 limit);
-int get_camera_view_count(void);
+int get_split_screen_view_count(void);
 void clear_challenge_and_split_screen_flags(void);
 void load_tombstone_resources();
 void save_challenge_tombstone_spot(s32 client);

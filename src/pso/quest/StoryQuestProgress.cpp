@@ -105,7 +105,7 @@ s32 are_all_story_quests_complete(void) {
     return 1;
 }
 
-s32 should_record_episode1_quest_completion(void) {
+s32 should_show_episode1_secret_ending(void) {
     s32 all_complete;
     s32 i;
     if (get_story_flag(STORY_FLAG_EPISODE1_SECRET_ENDING_SEEN) == 1) {

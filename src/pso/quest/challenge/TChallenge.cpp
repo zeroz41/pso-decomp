@@ -869,7 +869,7 @@ void TChallenge::update_quest_challenge_state() {
     }
 }
 
-void TChallenge::set_challenge_record_page(s32 mode) {
+void TChallenge::set_record_window_mode(s32 mode) {
     if (mode < 0 || mode >= CHALLENGE_RECORD_WINDOW_MODE_COUNT) {
         return;
     }

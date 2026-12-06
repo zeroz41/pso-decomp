@@ -6557,7 +6557,7 @@ force_active:
   - state_wait__18TObjEneMe3SinowZoaFl
   - handle_takeoff_state__13TBoss5GryphonFl
   - handle_team_select__6TLobbyFv
-  - handle_third_reward__18TChallenge4PResultFv
+  - handle_rank_s_reward__18TChallenge4PResultFv
   - handle_toggle_input__24TWindowSubSymbolChatHelpFv
   - handle_trade_final_confirmation__FP26G_ModifyTradeProposal_6xA6
   - handle_trade_item_amount__FP26G_ModifyTradeProposal_6xA6
@@ -6643,7 +6643,7 @@ force_active:
   - __ct__15TObjEneSlimeOneFP7TObjectP12TObjEneSlimeP14EnemyPlacement
   - init__16TAdChrSelASlotGCF21TAdChrSelASlotGC_mode
   - __ct__17GuildCardSlotBaseFv
-  - init__18TChallenge4PResultFv
+  - show_prize_already_received__18TChallenge4PResultFv
   - init__18VoloptPartsMessageFv
   - init__19VoloptPhase2MessageFv
   - init__21TObjEneRe7BeruraPunchFv
@@ -6795,7 +6795,7 @@ force_active:
   - init_render_flags__12TObjEneSaverFv
   - init_render_globals__10TObjPlayerFv
   - init_reset_fields__19PhotonBlastDonationFv
-  - init_result_state__18TChallenge4PResultFv
+  - show_inventory_full__18TChallenge4PResultFv
   - load_params__17TObjEneDarkGunnerFv
   - init_segment_angle_range__9TBoss6MagFv
   - init_segment_range__11TBoss6Type2Fv
@@ -6835,7 +6835,7 @@ force_active:
   - init_layout__17WindowDrawContextFPfPfPfUlf
   - init_texture_table__22TChCrLoadAfsTextureReqFv
   - init_timer__13TObjCHTimeWinFv
-  - init_timer__18TChallenge4PResultFv
+  - show_prize_error__18TChallenge4PResultFv
   - __ct__22TItemWeaponRocketPunchFP7TObjectP9TItemData
   - __ct__23TItemWeaponFlightCutterFP7TObjectP9TItemData
   - __ct__21TItemWeaponSRedsBladeFP7TObjectP9TItemData
@@ -15453,9 +15453,9 @@ force_active:
   - draw_parts__25TBoss6Demo10_TYPE1_APPEARFv
   - draw_entries__18TAdChrMoveEffectGCFv
   - finish_result__18TChallenge4PResultFv
-  - handle_first_reward__18TChallenge4PResultFv
-  - handle_second_reward__18TChallenge4PResultFv
-  - wait_for_reward_message__18TChallenge4PResultFv
+  - handle_rank_b_reward__18TChallenge4PResultFv
+  - handle_rank_a_reward__18TChallenge4PResultFv
+  - wait_for_message__18TChallenge4PResultFv
   - update_theme__16TLobbyEventThemeFl
   - create_map_csn__10TBoss6RockFv
   - reset__12TMotionModelFv
