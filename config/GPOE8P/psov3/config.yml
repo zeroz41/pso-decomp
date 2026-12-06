@@ -15142,7 +15142,7 @@ force_active:
   - state_7__10TBoss6MineFv
   - state_appear__13TObjEneMorfosFl
   - state_formation__13TObjEneMe1GeeFl
-  - state_attack__16TObjEneRe7BeruraFl
+  - update_fade_in_state__16TObjEneRe7BeruraFl
   - state_spawn__13TObjEneMe1GeeFl
   - state_cast_technique__16TObjEneBm5GibonUFl
   - state_chase__16TObjEneMe3StelthFl

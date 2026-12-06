@@ -617,7 +617,7 @@ void TObjEneRe7Berura::play_band_sound() {
     }
 }
 
-s32 TObjEneRe7Berura::check_death_trigger() {
+s32 TObjEneRe7Berura::check_confused() {
     if (is_confused()) {
         transition_enemy_state(STATE_CONFUSED);
         return 1;
@@ -631,7 +631,7 @@ void TObjEneRe7Berura::dispatch_action(u32 state, s32 reason) {
         handle_message_transition(reason);
         return;
     case STATE_FADE_IN:
-        state_attack(reason);
+        update_fade_in_state(reason);
         return;
     case STATE_EMERGE:
         update_emerge_state(reason);
@@ -640,7 +640,7 @@ void TObjEneRe7Berura::dispatch_action(u32 state, s32 reason) {
         update_hidden_state(reason);
         return;
     case STATE_NO_TARGET:
-        handle_state(reason);
+        update_no_target_state(reason);
         return;
     case STATE_WALK:
         update_walk_state(reason);
@@ -652,10 +652,10 @@ void TObjEneRe7Berura::dispatch_action(u32 state, s32 reason) {
         update_melee_state(reason);
         return;
     case STATE_DIZZY:
-        run_flash_warning_state(reason);
+        update_dizzy_state(reason);
         return;
     case STATE_CONFUSED:
-        state_patrol(reason);
+        update_confused_state(reason);
         return;
     case STATE_DAMAGE:
         update_damage_state(reason);
@@ -677,7 +677,7 @@ void TObjEneRe7Berura::handle_message_transition(s32 msg) {
     }
 }
 
-void TObjEneRe7Berura::state_attack(s32 reason) {
+void TObjEneRe7Berura::update_fade_in_state(s32 reason) {
     s32 flags;
 
     switch (reason) {
@@ -726,7 +726,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
         counter = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if (((counter & 7) == 7) && (check_death_trigger() == 0)) {
+        if (((counter & 7) == 7) && (check_confused() == 0)) {
             transition_enemy_state(STATE_WALK);
         }
         break;
@@ -811,7 +811,7 @@ void TObjEneRe7Berura::update_hidden_state(s32 reason) {
     }
 }
 
-void TObjEneRe7Berura::handle_state(s32 reason) {
+void TObjEneRe7Berura::update_no_target_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
@@ -822,7 +822,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
         counter = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        if (check_death_trigger() == 0) {
+        if (check_confused() == 0) {
             if (step == NO_TARGET_STEP_TARGET_FOUND) {
                 transition_enemy_state(STATE_WALK);
             } else if (step == NO_TARGET_STEP_FADED_OUT) {
@@ -878,7 +878,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
         walk_dir.z = 0.0f;
         return;
     case ENEMY_STATE_DECIDE:
-        if (check_death_trigger() == 0) {
+        if (check_confused() == 0) {
             if (current_target == NULL) {
                 transition_enemy_state(STATE_NO_TARGET);
             } else if (destination_distance <= 30.0f) {
@@ -985,7 +985,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
         play_effect_if_v2(-0x100);
         break;
     case ENEMY_STATE_DECIDE:
-        if (step == PUNCH_STEP_DONE && check_death_trigger() == 0) {
+        if (step == PUNCH_STEP_DONE && check_confused() == 0) {
             transition_enemy_state(STATE_WALK);
         }
         break;
@@ -1083,7 +1083,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
         case ENEMY_STATE_LEAVE:
             return;
         }
-        if (check_death_trigger() == 0) {
+        if (check_confused() == 0) {
             if (current_target == NULL) {
                 transition_enemy_state(STATE_NO_TARGET);
             } else if (destination_distance >= 30.0f) {
@@ -1162,7 +1162,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
     }
 }
 
-void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
+void TObjEneRe7Berura::update_dizzy_state(s32 reason) {
     int v; // an int step, not s32 like target_angle
     switch (reason) {
     case ENEMY_STATE_ENTER:
@@ -1213,7 +1213,7 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
     }
 }
 
-void TObjEneRe7Berura::state_patrol(s32 reason) {
+void TObjEneRe7Berura::update_confused_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
