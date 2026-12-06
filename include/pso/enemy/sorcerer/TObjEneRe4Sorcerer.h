@@ -11,6 +11,59 @@ struct NJS_OBJECT;
 #include <stddef.h>
 
 struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action (INIT: handle_state; WARP: update_state_machine,
+    // which picks a target and warps to it).
+    enum mode_id {
+        MODE_INIT = 0,
+        MODE_HIDDEN = 1,
+        MODE_ENTER = 2,
+        MODE_FADE_OUT = 3,
+        MODE_WAIT = 4,
+        MODE_ATTACK = 5,
+        MODE_WARP = 6,
+        MODE_CURE = 7,
+        MODE_DAMAGE = 8,
+        MODE_DEATH = 9,
+    };
+
+    // The steps (state_step) of the handlers that run in several steps.
+    enum enter_step_id {
+        ENTER_STEP_FADE_IN = 0,
+        ENTER_STEP_WAIT = 1,
+    };
+
+    enum fade_out_step_id {
+        FADE_OUT_STEP_FADE_OUT = 0,
+        FADE_OUT_STEP_WAIT = 1,
+    };
+
+    enum attack_step_id {
+        ATTACK_STEP_WAIT_FOR_BIT = 0,
+        ATTACK_STEP_CHARGE = 1,
+        ATTACK_STEP_FINISH = 2, // the technique is out; the motion plays to its end
+        ATTACK_STEP_CAST = 3,
+        ATTACK_STEP_NO_TARGET = 4,
+        ATTACK_STEP_DONE = 5,
+    };
+
+    enum cure_step_id {
+        CURE_STEP_WAIT_FOR_BIT = 0,
+        CURE_STEP_CHARGE = 1,
+        CURE_STEP_FINISH = 2,
+        CURE_STEP_CAST = 3,
+        CURE_STEP_NO_TARGET = 4,
+        CURE_STEP_DONE = 5,
+    };
+
+    // The steps of update_state_machine (the warp to a new target), which it keeps in state_timer.
+    enum state_machine_step_id {
+        STATE_MACHINE_STEP_CHECK_SELF = 0,     // check_shield: targets itself
+        STATE_MACHINE_STEP_SEARCH_ENEMIES = 1, // the farthest enemy in its room
+        STATE_MACHINE_STEP_WARP = 2,
+        STATE_MACHINE_STEP_SEARCH_PLAYERS = 3, // while confused: the farthest player
+        STATE_MACHINE_STEP_DONE = 4,
+    };
+
     TObjEneRe4Sorcerer(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneRe4Sorcerer();
     virtual void dispatch_action(u32 state, s32 reason);
