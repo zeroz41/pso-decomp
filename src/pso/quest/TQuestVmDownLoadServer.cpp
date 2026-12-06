@@ -1201,10 +1201,10 @@ void TMCFormatSequence::run_task() {
         update_open_prompt();
         return;
     case STATE_CONFIRM:
-        process_format_result();
+        update_format_confirm();
         return;
     case STATE_FORMATTING:
-        check_memcard_load_result();
+        update_formatting();
         return;
     case STATE_ERROR_ACK:
         update_error_ack();
@@ -1229,7 +1229,7 @@ void TMCFormatSequence::update_open_prompt() {
     this->state = STATE_CONFIRM;
 }
 
-void TMCFormatSequence::process_format_result() {
+void TMCFormatSequence::update_format_confirm() {
     s32 selected_menu_value;
 
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
@@ -1273,7 +1273,7 @@ void TMCFormatSequence::process_format_result() {
     }
 }
 
-void TMCFormatSequence::check_memcard_load_result() {
+void TMCFormatSequence::update_formatting() {
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
         show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
         this->state = STATE_ERROR_ACK;

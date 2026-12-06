@@ -217,16 +217,16 @@ const f32 system_file_check_window_size[2] = { 540.0f, 280.0f };
 
 TAdSystemFileCheckGCState system_file_check_state_table[TAdSystemFileCheckGC::STATE_COUNT] = {
     { &TAdSystemFileCheckGC::enter_no_card, &TAdSystemFileCheckGC::update_no_card },
-    { &TAdSystemFileCheckGC::load_system_on_mode_default, &TAdSystemFileCheckGC::update_mode_selection },
-    { &TAdSystemFileCheckGC::enter_state_2, &TAdSystemFileCheckGC::check_player_load_result },
+    { &TAdSystemFileCheckGC::enter_load_system_file, &TAdSystemFileCheckGC::update_load_system_file },
+    { &TAdSystemFileCheckGC::enter_check_character_file, &TAdSystemFileCheckGC::update_check_character_file },
     { &TAdSystemFileCheckGC::enter_notice_page_1, &TAdSystemFileCheckGC::update_notice_page_1 },
     { &TAdSystemFileCheckGC::enter_notice_page_2, &TAdSystemFileCheckGC::update_notice_page_2 },
     { &TAdSystemFileCheckGC::enter_confirm, &TAdSystemFileCheckGC::update_confirm },
     { &TAdSystemFileCheckGC::enter_start_save, &TAdSystemFileCheckGC::update_start_save },
-    { &TAdSystemFileCheckGC::enter_state_7, &TAdSystemFileCheckGC::run_state_7 },
-    { &TAdSystemFileCheckGC::enter_state_8, &TAdSystemFileCheckGC::run_state_8 },
+    { &TAdSystemFileCheckGC::enter_wait_save, &TAdSystemFileCheckGC::update_wait_save },
+    { &TAdSystemFileCheckGC::enter_open_title, &TAdSystemFileCheckGC::update_open_title },
     { &TAdSystemFileCheckGC::enter_open_time_set, &TAdSystemFileCheckGC::update_open_time_set },
-    { &TAdSystemFileCheckGC::enter_state_10, &TAdSystemFileCheckGC::close_windows_on_selection },
+    { &TAdSystemFileCheckGC::enter_switch_language, &TAdSystemFileCheckGC::update_switch_language },
 };
 __declspec(section
            ".data") f32 system_file_check_window_extent[2] = { 0.5f * (640.0f - system_file_check_window_size[0]),
@@ -320,9 +320,9 @@ void TAdSystemFileCheckGC::set_state(state_id new_state) {
     }
 }
 
-void TAdSystemFileCheckGC::enter_state_8() {}
+void TAdSystemFileCheckGC::enter_open_title() {}
 
-void TAdSystemFileCheckGC::run_state_8() {
+void TAdSystemFileCheckGC::update_open_title() {
     TAdMultiChgGameModeGC::open_title_scene();
 }
 
@@ -332,7 +332,7 @@ void TAdSystemFileCheckGC::update_open_time_set() {
     TAdMultiChgGameModeGC::open_time_set_scene();
 }
 
-void TAdSystemFileCheckGC::enter_state_2() {
+void TAdSystemFileCheckGC::enter_check_character_file() {
     if (leave_if_card_unusable() != 0) {
         return;
     }
@@ -341,7 +341,7 @@ void TAdSystemFileCheckGC::enter_state_2() {
     }
 }
 
-void TAdSystemFileCheckGC::check_player_load_result() {
+void TAdSystemFileCheckGC::update_check_character_file() {
     if (leave_if_card_unusable() != 0) {
         return;
     }
@@ -375,9 +375,9 @@ void TAdSystemFileCheckGC::update_start_save() {
     }
 }
 
-void TAdSystemFileCheckGC::enter_state_7() {}
+void TAdSystemFileCheckGC::enter_wait_save() {}
 
-void TAdSystemFileCheckGC::run_state_7() {
+void TAdSystemFileCheckGC::update_wait_save() {
     if ((leave_if_card_unusable() == 0) && (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
         set_state(STATE_OPEN_TITLE);
     }
@@ -403,13 +403,13 @@ s32 TAdSystemFileCheckGC::leave_if_card_unusable() {
     return 0;
 }
 
-void TAdSystemFileCheckGC::load_system_on_mode_default() {
+void TAdSystemFileCheckGC::enter_load_system_file() {
     if (leave_if_card_unusable() == 0) {
         load_system_file(0);
     }
 }
 
-void TAdSystemFileCheckGC::update_mode_selection() {
+void TAdSystemFileCheckGC::update_load_system_file() {
     if ((leave_if_card_unusable() == 0) && (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE)) {
         set_state(STATE_CHECK_CHARACTER_FILE);
     }
@@ -608,13 +608,13 @@ void TAdSystemFileCheckGC::update_confirm() {
     }
 }
 
-void TAdSystemFileCheckGC::enter_state_10() {
+void TAdSystemFileCheckGC::enter_switch_language() {
     if (leave_if_card_unusable() != 0) {
         return;
     }
 }
 
-void TAdSystemFileCheckGC::close_windows_on_selection() {
+void TAdSystemFileCheckGC::update_switch_language() {
     TObject *window;
     if (leave_if_card_unusable() == 0) {
         window = message_window;

@@ -35,8 +35,8 @@ public:
 
     void close_window();
     void show_message(const char *text, s32 flags);
-    void check_memcard_load_result();
-    void process_format_result();
+    void update_formatting();
+    void update_format_confirm();
     void update_open_prompt();
     void update_error_ack();
     void update_done_ack();

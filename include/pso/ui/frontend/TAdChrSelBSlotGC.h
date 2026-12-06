@@ -22,7 +22,7 @@ struct PlayerSlotLabel;
 struct TAdChrSelBSlotGC : public TObject {
     // state: the index into run_task's handler table.
     enum state_id {
-        STATE_CLOSED = 0, // reset_windows: everything closed
+        STATE_CLOSED = 0, // close_windows: everything closed
         // The slot B card checks: each shows its slot message while the card check state stays there.
         STATE_NO_CARD = 1,
         STATE_UNSUPPORTED_DEVICE = 2,
@@ -75,38 +75,38 @@ struct TAdChrSelBSlotGC : public TObject {
     s32 is_character_transferred(u32 i);
     PlayerSlotLabel *build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos);
     void run_state_29();
-    void set_load_state();
-    void init();
+    void update_wait_save();
+    void start_save();
     void reset_load_state();
-    void reset_slot_state();
-    void run_state_24();
-    void update_load_state();
+    void update_save_done();
+    void update_save_failed();
+    void update_wait_checked_save();
     void set_state_confirm();
     void set_state(state_id value);
     state_id get_state();
     s32 is_in_format_dialog();
-    void enter_state17();
-    void run_state_20();
+    void start_checked_save();
+    void update_ready();
     void populate_slot_entries();
     void reset_plate_positions();
-    void show_pso12_character_message();
-    void show_character_data_corrupt_message();
-    void show_no_system_file_message();
-    void show_system_file_corrupt_message();
-    void show_no_character_data_message();
-    void show_character_file_corrupt_message();
-    void wait_format_failed_dismiss();
-    void check_cancel_and_close();
-    void update_slot_state();
-    void update_card_select();
-    void show_not_formatted_message();
-    void update_card_confirm();
-    void show_format_prompt();
-    void show_card_damaged_message();
-    void show_card_incompatible_message();
-    void show_unsupported_device_message();
+    void update_pso12_character_file();
+    void update_character_data_corrupt();
+    void update_no_system_file();
+    void update_system_file_corrupt();
+    void update_no_character_file();
+    void update_character_file_corrupt();
+    void update_format_failed();
+    void update_formatted();
+    void update_formatting();
+    void update_format_confirm();
+    void update_not_formatted();
+    void update_format_prompt();
+    void update_corrupt();
+    void update_damaged();
+    void update_incompatible();
+    void update_unsupported_device();
+    void show_no_card_message();
     void close_windows();
-    void reset_windows();
     static TAdChrSelBSlotGC *create(TObject *parent);
     card_check_state get_published_card_check_state();
     static TAdChrSelASlotGC *get_global_slot_data();
@@ -116,7 +116,7 @@ struct TAdChrSelBSlotGC : public TObject {
     TAdChrSelMovePlateGC *move_plate;    // 0x34
     TAdDrawLineCtrl *draw_line[2];       // 0x38
     TWindowBase *wait_message[11];       // 0x40  message i shows text 2 * i + 1 while the card load waits on step i
-    TWindowMessageYesNo *format_prompt;  // 0x6C  show_format_prompt
+    TWindowMessageYesNo *format_prompt;  // 0x6C  update_corrupt
     TWindowMessageYesNo *format_confirm; // 0x70  opened when format_prompt is accepted
     TWindowBase *formatted_message;      // 0x74
     TWindowBase *not_formatted_message;  // 0x78

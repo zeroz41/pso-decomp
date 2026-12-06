@@ -60,23 +60,23 @@ struct TAdMultiPlyChrSelectGC : public TObject {
         STATE_WAIT_CONTROLLERS_UNUSED = 2,
         // the players pick their slots
         STATE_SELECT_SLOT = 3,
-        // update_card_confirm: a_slot's prompt for an empty slot; yes leaves for the opening movie
+        // a_slot's prompt for an empty slot; yes leaves for the opening movie
         STATE_CREATE_CHARACTER_PROMPT = 4,
         // choice_id
         STATE_CHOICE_MENU = 5,
-        // update_card_select: TEMPORARY_DELETE_PROMPT, "Is it OK to temporary delete character?"
+        // TEMPORARY_DELETE_PROMPT, "Is it OK to temporary delete character?"
         STATE_DELETE_PROMPT = 6,
         // a_slot's prompt for a transferred character; yes clears the entry and saves
         STATE_TRANSFERRED_PROMPT = 7,
         // until the slot A window is back at NO_CARD
         STATE_WAIT_SLOT_A_SAVE = 8,
-        // open_char_select: an empty play slot was picked; open_windows
+        // an empty play slot was picked; open_windows
         STATE_OPEN_SLOT_B_WINDOW = 9,
         // "Return to Slot B" was chosen; sets move_requested, open_windows
         STATE_OPEN_SLOT_B_WINDOW_FOR_RETURN = 10,
         // drops the slot B window, back to the select layout
         STATE_CLOSE_SLOT_B_WINDOW = 11,
-        // run_state_12: until the slot B window is READY
+        // until the slot B window is READY
         STATE_WAIT_SLOT_B_WINDOW = 12,
         STATE_ADD_SLOT_B_POSITIONS = 13,
         // pick a character of slot B, or go on to RETURN_FIND_SLOT when move_requested
@@ -91,13 +91,13 @@ struct TAdMultiPlyChrSelectGC : public TObject {
         STATE_MOVE_SLOT_B_SAVE_FAILED = 18,
         // until the slot A window is back at NO_CARD
         STATE_MOVE_WAIT_SLOT_A_SAVE = 19,
-        // run_state_20: after a cleared entry, until the slot B window is back at NO_CARD
+        // after a cleared entry, until the slot B window is back at NO_CARD
         STATE_WAIT_SLOT_B_SAVE = 20,
         // swap_characters into one of the four slots, or ORIGINAL_NOT_IN_SLOT_B
         STATE_RETURN_FIND_SLOT = 21,
         // until the slot A window's save is done or failed
         STATE_RETURN_WAIT_SLOT_A_SAVE = 22,
-        // run_state_23: until B is pressed or the slot B window restarts
+        // until B is pressed or the slot B window restarts
         STATE_RETURN_SLOT_A_SAVE_FAILED = 23,
         // until the slot B window's save is finished
         STATE_RETURN_WAIT_SLOT_B_SAVE = 24,
@@ -222,12 +222,12 @@ struct TAdMultiPlyChrSelectGC : public TObject {
     void update_add_slot_positions();
     void update_select_slot();
     void update_transferred_prompt();
-    void run_state_12();
+    void update_wait_slot_b_window();
     void update_add_slot_b_positions();
     void update_move_slot_b_save_failed();
-    void run_state_20();
+    void update_wait_slot_b_save();
     void update_return_wait_slot_a_save();
-    void run_state_23();
+    void update_return_slot_a_save_failed();
     void update_back();
     void update_exit();
     void update_save_add_slot_positions();
@@ -262,11 +262,11 @@ struct TAdMultiPlyChrSelectGC : public TObject {
     s32 resumed;                                  // 0x9C  set by handle_event when returning to the scene
     void open_windows();
     void update_open_slot_b_window_for_return();
-    void open_char_select();
+    void update_open_slot_b_window();
     void update_wait_slot_a_save();
-    void update_card_select();
+    void update_delete_prompt();
     void update_choice_menu();
-    void update_card_confirm();
+    void update_create_character_prompt();
 };
 
 LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_size, sizeof(TAdMultiPlyChrSelectGC) == 0xA0);

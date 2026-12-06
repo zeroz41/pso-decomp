@@ -35,7 +35,7 @@ public:
     // TEXT_GROUP_SYSTEM_CARD_CHECK.
     enum state_id {
         STATE_NONE = -1, // makes the next change_state run the enter handler
-        // report_card_status: asks for a Memory Card while there is none, else goes where the load status says.
+        // Asks for a Memory Card while there is none, else goes where the load status says.
         STATE_CHECK_CARD = 0,
         // Starts the system file load.
         STATE_LOAD_SYSTEM_FILE = 1,
@@ -116,76 +116,77 @@ public:
     void reset_check_state();
 
     // State handlers, last state first.
-    void update_state();
-    void enter_state_24();
-    void run_state_23();
-    void show_confirm_dialog();
-    void result_bg_exit_stub();
-    void create_result_bg();
-    void build_selection_summary();
-    void run_states_19_21();
-    void init_menu_window();
-    void enter_state_19();
-    void enter_state_18();
-    void run_states_17_18();
-    void enter_state_17();
-    void run_state_16();
-    void enter_state_16();
-    void update_close_on_load();
-    void try_setup();
-    void enter_state_14();
-    void update_close_timer();
-    void enter_state_13();
-    void run_state_12();
-    void init_screen();
-    void update_char_timer();
-    void arm_guildcard_delete_timer();
-    void advance_when_load_done();
-    void enter_state_10();
-    void update_timer();
-    void arm_char_delete_timer();
-    void run_state_8();
-    void close_scene();
-    void update_load_countdown();
-    void arm_load_countdown();
-    void update_load_state();
-    void close_and_next_cancel();
-    void handle_confirm_menu();
-    void open_char_select();
-    void reset_on_load_complete();
-    void enter_state_4();
-    void ensure_player_loaded();
-    void enter_state_3();
-    void run_state_2();
-    void enter_state_2();
-    void ensure_system_file_loaded();
-    void enter_state_1();
-    void report_card_status();
-    void rebuild_and_maybe_close();
+    void update_leave();
+    void enter_leave();
+    void update_no_space_prompt();
+    void enter_no_space_prompt();
+    void update_format_failed();
+    void enter_format_failed();
+    void enter_corrupt_files_prompt();
+    // Also the update of CARD_INCOMPATIBLE and CARD_UNUSABLE, whose only entry (Retry, -2) matches no case here.
+    void update_corrupt_files_prompt();
+    void enter_card_unusable();
+    void enter_card_incompatible();
+    void enter_card_damaged();
+    void update_retry_prompt();
+    void enter_unsupported_device();
+    void update_calendar_prompt();
+    void enter_calendar_prompt();
+    void update_wait_guild_card_file_write();
+    void update_create_guild_card_file();
+    void enter_create_guild_card_file();
+    void update_create_character_file();
+    void enter_create_character_file();
+    void update_create_system_file();
+    void enter_create_system_file();
+    void update_guild_card_file_deleted();
+    void enter_guild_card_file_deleted();
+    void update_delete_guild_card_file();
+    void enter_delete_guild_card_file();
+    void update_character_file_deleted();
+    void enter_character_file_deleted();
+    void update_delete_character_file();
+    void enter_delete_character_file();
+    void update_format_finished();
+    void enter_format_finished();
+    void update_formatting();
+    void enter_formatting();
+    void update_format_prompt();
+    void enter_format_prompt();
+    void update_wait_guild_card_file_load();
+    void enter_wait_guild_card_file_load();
+    void update_load_guild_card_file();
+    void enter_load_guild_card_file();
+    void update_wait_system_file_load();
+    void enter_wait_system_file_load();
+    void update_load_system_file();
+    void enter_load_system_file();
+    void update_check_card();
+    void enter_check_card();
 
     static void free_scene_resources();
     static void load_scene_resources();
 
-    state_id state_index;           // 0x1C: index into the state table
-    s32 system_file_loaded;         // 0x20: set once the system file was loaded (WAIT_SYSTEM_FILE_LOAD)
-    s32 system_file_check;          // 0x24: system file check: -1 not done, 0 passed, 1 failed
-    s32 character_file_check;       // 0x28: character file check, same values
-    s32 guild_card_file_check;      // 0x2C: Guild Card file check, same values
-    s32 state7_message_closed;      // 0x30: set when the FORMAT_FINISHED message was closed
-    s32 state12_message_closed;     // 0x34: set when the CREATE_SYSTEM_FILE message was closed
-    s32 state13_message_closed;     // 0x38: set when the CREATE_CHARACTER_FILE message was closed
-    s32 state15_load_ended;         // 0x3C: set when WAIT_GUILD_CARD_FILE_WRITE saw the load end
-    s32 busy_count;                 // 0x40: consecutive poll_load_status() calls that found the card busy
-    s32 load_status;                // 0x44: time_set_load_status bits
-    TAdBackGC *back;                // 0x48
-    TAdBackTxtGC *back_text;        // 0x4C
-    TWindowMessage *message_window; // 0x50
-    TWindowMenu *menu_window;       // 0x54
-    T_ATS_DrawCalendar *calendar;   // 0x58
-    s32 skip_apply_options;         // 0x5C: 1 when a menu asked to leave without applying the saved options
-    s32 timer;                      // 0x60: set to 7 when a window closes, counted down by run_task
-    s32 message_frames;             // 0x64: frames a message stays up; the state handlers set it to 30
-    char text[1024];                // 0x68: message text built by the state handlers
+    state_id state_index;                     // 0x1C: index into the state table
+    s32 system_file_loaded;                   // 0x20: set once the system file was loaded (WAIT_SYSTEM_FILE_LOAD)
+    s32 system_file_check;                    // 0x24: system file check: -1 not done, 0 passed, 1 failed
+    s32 character_file_check;                 // 0x28: character file check, same values
+    s32 guild_card_file_check;                // 0x2C: Guild Card file check, same values
+    s32 format_finished_message_closed;       // 0x30: set when the FORMAT_FINISHED message was closed
+    s32 state12_message_closed;               // 0x34: set when the CREATE_SYSTEM_FILE message was closed
+    s32 create_character_file_message_closed; // 0x38: set when the CREATE_CHARACTER_FILE message was closed
+    s32 guild_card_file_write_ended;          // 0x3C: set when WAIT_GUILD_CARD_FILE_WRITE saw the write end
+    s32 busy_count;                           // 0x40: consecutive poll_load_status() calls that found the card busy
+    s32 load_status;                          // 0x44: time_set_load_status bits
+    TAdBackGC *back;                          // 0x48
+    TAdBackTxtGC *back_text;                  // 0x4C
+    TWindowMessage *message_window;           // 0x50
+    TWindowMenu *menu_window;                 // 0x54
+    T_ATS_DrawCalendar *calendar;             // 0x58
+    s32 skip_apply_options;                   // 0x5C: 1 when a menu asked to leave without applying the saved options
+    s32 timer;                                // 0x60: set to 7 when a window closes, counted down by run_task
+    s32 message_frames;                       // 0x64: frames a message stays up; the state handlers set it to 30
+    char text[1024];                          // 0x68: message text built by the state handlers
 };
 
 LAYOUT_ASSERT(TAdTimeSetGC_size, sizeof(TAdTimeSetGC) == 0x468);
