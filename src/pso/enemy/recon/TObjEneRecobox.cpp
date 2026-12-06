@@ -332,22 +332,22 @@ void TObjEneRecobox::dispatch_action(u32 state, s32 reason) {
         state_idle(reason);
         return;
     case MODE_FADE_IN:
-        handle_state(reason);
+        state_fade_in(reason);
         return;
     case MODE_CLOSED:
         state_closed(reason);
         return;
     case MODE_OPEN:
-        update_state(reason);
+        state_open(reason);
         return;
     case MODE_SPAWN_RECONS:
-        handle_action_state(reason);
+        state_spawn_recons(reason);
         return;
     case MODE_CLOSE:
         state_close(reason);
         return;
     case MODE_DEATH:
-        handle_death_state(reason);
+        state_death(reason);
     default:
         return;
     }
@@ -389,7 +389,7 @@ void TObjEneRecobox::update_body_colliders() {
 
 s32 TObjEneRecobox::can_spawn_recons() {
     s32 t;
-    if (has_child_in_anim_5() == 1) {
+    if (has_child_fading_out() == 1) {
         return 0;
     }
     t = (s32)trunc_float(recon_max / 2.0f);
@@ -399,7 +399,7 @@ s32 TObjEneRecobox::can_spawn_recons() {
 s32 TObjEneRecobox::is_out_of_range() {
     int full;
 
-    if (has_child_in_anim_5() == 1) {
+    if (has_child_fading_out() == 1) {
         return 1;
     }
     full = 0;
@@ -477,7 +477,7 @@ void TObjEneRecobox::apply_set_parameters() {
     recon_total = 30;
 }
 
-void TObjEneRecobox::handle_state(s32 reason) {
+void TObjEneRecobox::state_fade_in(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         status_flags &= ~1;
@@ -535,7 +535,7 @@ void TObjEneRecobox::state_closed(s32 reason) {
     }
 }
 
-void TObjEneRecobox::update_state(s32 reason) {
+void TObjEneRecobox::state_open(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         status_flags &= ~1;
@@ -557,7 +557,7 @@ void TObjEneRecobox::update_state(s32 reason) {
     }
 }
 
-void TObjEneRecobox::handle_action_state(s32 reason) {
+void TObjEneRecobox::state_spawn_recons(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         status_flags &= ~1;
@@ -599,7 +599,7 @@ void TObjEneRecobox::state_close(s32 reason) {
     }
 }
 
-void TObjEneRecobox::handle_death_state(s32 reason) {
+void TObjEneRecobox::state_death(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         refresh_lobby_state();
@@ -621,7 +621,7 @@ void TObjEneRecobox::handle_death_state(s32 reason) {
 #pragma push
 #pragma pool_data off
 
-// Called from handle_death_state: breaks the box into three
+// Called from state_death: breaks the box into three
 // debris chips (models 3-5 of the Recobox archive, textures of model 3).
 void TObjEneRecobox::spawn_debris_chips() {
     const TObjChipParams chip0 = {
@@ -693,14 +693,14 @@ s32 TObjEneRecobox::is_below_child_limit(u16 id) {
     return n < 2;
 }
 
-s32 TObjEneRecobox::has_child_in_anim_5() {
+s32 TObjEneRecobox::has_child_fading_out() {
     s32 i;
     if (live_recons <= 0) {
         return 0;
     }
     for (i = 0; i < ARRAY_COUNT(live_recon_ids); i++) {
         TObjEneRecon *child = (TObjEneRecon *)find_entity_by_id(live_recon_ids[i]);
-        if (child != NULL && child->is_anim_5() == 1) {
+        if (child != NULL && child->is_fading_out() == 1) {
             return 1;
         }
     }
@@ -736,7 +736,7 @@ void TObjEneRecobox::remove_child_entity(TObjCollidable *child) {
     }
 }
 
-s32 TObjEneRecobox::is_anim_6() {
+s32 TObjEneRecobox::is_dying() {
     return (u8)((u8)(this->mode == MODE_DEATH));
 }
 

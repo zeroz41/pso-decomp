@@ -101,7 +101,7 @@ struct TObjEneRecon : public TObjEneDD_ST {
     void render_shadows();
     static void advance_intro_stage(NJS_OBJECT *);
     void update_ground_probe();
-    s32 is_anim_5();
+    s32 is_fading_out();
     u16 get_attack_target_id();
     void spawn_trap_a();
     void spawn_trap_b();

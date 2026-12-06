@@ -241,7 +241,7 @@ void TObjEneRecon::run_task() {
         return;
     }
     m = mode;
-    if (m != MODE_DESTROY && m != MODE_DEATH && owner->is_anim_6() == 1) {
+    if (m != MODE_DESTROY && m != MODE_DEATH && owner->is_dying() == 1) {
         hit_flags |= 4;
         set_hp_clamped(0);
         set_actor_flags((u32)(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD));
@@ -931,7 +931,7 @@ void TObjEneRecon::state_fade_out(s32 reason) {
             queue_destruction();
             return;
         }
-        if (box->is_anim_6() == 1) {
+        if (box->is_dying() == 1) {
             transition_enemy_state(MODE_DEATH);
             return;
         }
@@ -1106,7 +1106,7 @@ s32 TObjEneRecon::is_dead() {
     return mode == MODE_DESTROY || mode == MODE_DEATH;
 }
 
-s32 TObjEneRecon::is_anim_5() {
+s32 TObjEneRecon::is_fading_out() {
     return (u8)(mode == MODE_FADE_OUT);
 }
 
