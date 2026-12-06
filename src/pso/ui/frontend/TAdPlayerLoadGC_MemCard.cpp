@@ -55,7 +55,7 @@ void TAdPlayerLoadGC::poll_card_load(s32 chan) {
     } while (probe_result == CARD_RESULT_BUSY);
     if (sectorSize == 0x2000) {
         if ((probe_result == CARD_RESULT_NOCARD) || (probe_result == CARD_RESULT_WRONGDEVICE)) {
-            card_result_code = -0x7D;
+            card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
             return;
         }
         mount_memcard(chan);
@@ -71,14 +71,14 @@ s32 TAdPlayerLoadGC::check_card_result_code(s32 channel) {
     case CARD_RESULT_CANCELED:
     case CARD_RESULT_NOFILE:
     case CARD_RESULT_BUSY:
-    case 0:
-        card_result_code = 0;
+    case CARD_RESULT_READY:
+        card_result_code = MEMCARD_RESULT_OK;
         return 1;
     case CARD_RESULT_IOERROR:
     case CARD_RESULT_NOCARD:
     case CARD_RESULT_LIMIT:
     case CARD_RESULT_NOPERM:
-        card_result_code = -0x7D;
+        card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
         return 0;
     default:
         return 1;
@@ -96,9 +96,9 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     if ((card_slot_state_flags & (0x400 << channel)) &&
         ((result_code = CARDGetResultCode(channel), ((result_code == CARD_RESULT_IOERROR) != 0)) ||
          (result_code == CARD_RESULT_WRONGDEVICE))) {
-        error = -0x7F;
+        error = MEMCARD_RESULT_DAMAGED;
         if (result_code == CARD_RESULT_WRONGDEVICE) {
-            error = -0x7D;
+            error = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
         }
         card_result_code = error;
         return 0;
@@ -107,14 +107,14 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
         probe_result = CARDProbeEx(channel, &memSize, &sectorSize);
     } while (probe_result == CARD_RESULT_BUSY);
     if (probe_result == CARD_RESULT_WRONGDEVICE) {
-        card_result_code = -0x7D;
+        card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
         return 0;
     }
     if (sectorSize == 0x2000) {
         if (!(card_slot_state_flags & (4 << channel))) {
             mount_memcard(channel);
-            if ((u32)TAdPlayerLoadGC::get_load_result(channel) == -0x7FU) {
-                card_result_code = -0x7F;
+            if ((u32)TAdPlayerLoadGC::get_load_result(channel) == (u32)MEMCARD_RESULT_DAMAGED) {
+                card_result_code = MEMCARD_RESULT_DAMAGED;
                 return 0;
             }
         }
@@ -127,17 +127,17 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
                 }
                 switch (check_status) {
                 case CARD_RESULT_NOCARD:
-                    card_result_code = -0xFF;
+                    card_result_code = MEMCARD_RESULT_NO_CARD;
                     return 0;
                 case CARD_RESULT_IOERROR:
                 case CARD_RESULT_FATAL_ERROR:
-                    card_result_code = -0x7F;
+                    card_result_code = MEMCARD_RESULT_DAMAGED;
                     return 0;
-                case 0:
+                case CARD_RESULT_READY:
                     return 1;
                 case CARD_RESULT_ENCODING:
                 case CARD_RESULT_BROKEN:
-                    card_result_code = -0xFD;
+                    card_result_code = MEMCARD_RESULT_CORRUPT;
                     return 1;
                 }
             }
@@ -145,21 +145,21 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
             switch (check_result) {
             case CARD_RESULT_IOERROR:
             case CARD_RESULT_FATAL_ERROR:
-                card_result_code = -0x7D;
+                card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
                 return 0;
             case CARD_RESULT_NOCARD:
-                card_result_code = -0xFF;
+                card_result_code = MEMCARD_RESULT_NO_CARD;
                 return 0;
-            case 0:
+            case CARD_RESULT_READY:
                 return 1;
             case CARD_RESULT_ENCODING:
             case CARD_RESULT_BROKEN:
-                card_result_code = -0xFD;
+                card_result_code = MEMCARD_RESULT_CORRUPT;
                 return 1;
             }
         }
     }
-    card_result_code = -0xDF;
+    card_result_code = MEMCARD_RESULT_INCOMPATIBLE;
     return 0;
 }
 
@@ -167,7 +167,7 @@ s32 get_memcard_free_files(s32 chan) {
     s32 freeBytes;
     s32 freeFiles;
     if (chan >= CARD_NUM_CHANS) {
-        return -0xFB;
+        return MEMCARD_RESULT_NO_FILE;
     }
     switch (CARDFreeBlocks(chan, &freeBytes, &freeFiles)) {
     case CARD_RESULT_NOCARD:
@@ -193,19 +193,19 @@ s32 mount_memcard(s32 chan) {
         result = CARDProbeEx(chan, &memSize, &sectorSize);
     } while (result == CARD_RESULT_BUSY);
     if (result != CARD_RESULT_READY) {
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     }
     if (sectorSize != 0x2000) {
-        card_result_code = -0xDF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_INCOMPATIBLE;
+        return MEMCARD_RESULT_NO_CARD;
     }
     mounting = 0x100 << chan;
     workArea = memcard_work_areas[chan];
     if (card_slot_state_flags & mounting) {
         card_slot_state_flags &= ~mounting;
-        card_result_code = -0x7F;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_DAMAGED;
+        return MEMCARD_RESULT_NO_CARD;
     }
     CARDMountAsync(chan, workArea, TAdPlayerLoadGC::unmount_card_and_clear_flags, NULL);
     do {
@@ -217,13 +217,13 @@ s32 mount_memcard(s32 chan) {
     case CARD_RESULT_WRONGDEVICE:
     case CARD_RESULT_BUSY:
         card_slot_state_flags &= ~(4 << chan);
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     case CARD_RESULT_IOERROR:
         card_slot_state_flags |= mounting;
         card_slot_state_flags &= ~(4 << chan);
-        card_result_code = -0x7F;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_DAMAGED;
+        return MEMCARD_RESULT_NO_CARD;
     case CARD_RESULT_BROKEN:
         card_slot_state_flags |= 4 << chan;
         card_slot_state_flags |= 1 << chan;
@@ -238,29 +238,29 @@ s32 mount_memcard(s32 chan) {
                 case CARD_RESULT_FATAL_ERROR:
                 case CARD_RESULT_IOERROR:
                 case CARD_RESULT_NOCARD:
-                    card_result_code = -0x7D;
+                    card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
                     card_slot_state_flags |= 0x400 << chan;
-                    return -0x7D;
+                    return MEMCARD_RESULT_UNSUPPORTED_DEVICE;
                 case CARD_RESULT_BROKEN:
                 case CARD_RESULT_READY:
-                    card_result_code = -0xFD;
-                    return -0xFD;
+                    card_result_code = MEMCARD_RESULT_CORRUPT;
+                    return MEMCARD_RESULT_CORRUPT;
                 }
             }
         }
     case CARD_RESULT_ENCODING:
         card_slot_state_flags |= 4 << chan;
         card_slot_state_flags |= 1 << chan;
-        card_result_code = -0xFD;
-        return -0xFD;
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     case CARD_RESULT_READY:
         card_slot_state_flags |= 4 << chan;
         card_slot_state_flags |= 1 << chan;
         card_slot_state_flags |= 4 << chan;
     case CARD_RESULT_NOFILE:
     default:
-        card_result_code = 0;
-        return 0;
+        card_result_code = MEMCARD_RESULT_OK;
+        return MEMCARD_RESULT_OK;
     }
 }
 
@@ -347,11 +347,11 @@ s32 verify_card_save_header(CardSaveDescriptor *file, void *image) {
     calc = calc_crc32_bitwise((u8 *)h, sizeof(*h));
     h->crc = crc;
     if (calc != crc) {
-        return -0xE0;
+        return MEMCARD_RESULT_BAD_HEADER_CRC;
     }
     file->size = h->size;
     file->data = (u8 *)image + sizeof(*h);
-    return 0;
+    return MEMCARD_RESULT_OK;
 }
 
 s32 start_memcard_write(s32 chan, const char *name, void *buf, s32 blocks, CardWriteDate *date, u32 flags) {
@@ -363,17 +363,17 @@ s32 start_memcard_write(s32 chan, const char *name, void *buf, s32 blocks, CardW
     size *= blocks;
     switch (open_or_create_memcard_file(chan, name, buf, size)) {
     case CARD_RESULT_NOCARD:
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     case CARD_RESULT_BUSY:
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     case CARD_RESULT_BROKEN:
     case CARD_RESULT_NOPERM:
     case CARD_RESULT_FATAL_ERROR:
     default:
-        card_result_code = -0xFD;
-        return -0xFD;
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     case CARD_RESULT_READY:
     case CARD_RESULT_EXIST:
         break;
@@ -398,18 +398,18 @@ s32 start_memcard_write(s32 chan, const char *name, void *buf, s32 blocks, CardW
     case CARD_RESULT_IOERROR:
     case CARD_RESULT_NOFILE:
     case CARD_RESULT_NOCARD:
-        card_result_code = -0xFD;
-        return -0xFD;
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     case CARD_RESULT_BUSY:
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     case CARD_RESULT_READY:
-        card_result_code = 0;
+        card_result_code = MEMCARD_RESULT_OK;
         card_slot_state_flags |= 0x10 << chan;
         return 0;
     }
-    card_result_code = -0xFD;
-    return -0xFD;
+    card_result_code = MEMCARD_RESULT_CORRUPT;
+    return MEMCARD_RESULT_CORRUPT;
 }
 
 s32 TAdPlayerLoadGC::build_save_file_image(void *image, CardSaveDescriptor *file) {
@@ -453,27 +453,27 @@ s32 start_memcard_read(s32 chan, const char *name, void *buf, u32 blocks) {
     }
     switch (CARDOpen(chan, name, &memcard_file_info)) {
     case CARD_RESULT_NOCARD:
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     case CARD_RESULT_NOFILE:
-        card_result_code = -0xFF;
-        return -0xFB;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_FILE;
     case CARD_RESULT_BUSY:
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     case CARD_RESULT_BROKEN:
     case CARD_RESULT_NOPERM:
     case CARD_RESULT_FATAL_ERROR:
     default:
-        card_result_code = -0xFD;
-        return -0xFD;
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     case CARD_RESULT_READY:
         break;
     }
     CARDGetSectorSize(chan, &size);
     if (size != 0x2000) {
-        card_result_code = -0xFD;
-        return -0xFD;
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     }
     if (blocks != 0) {
         size = blocks * size;
@@ -483,18 +483,18 @@ s32 start_memcard_read(s32 chan, const char *name, void *buf, u32 blocks) {
     }
     switch (CARDReadAsync(&memcard_file_info, buf, (s32)size, 0, NULL)) {
     case CARD_RESULT_NOCARD:
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     case CARD_RESULT_BUSY:
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     case CARD_RESULT_NOFILE:
-        card_result_code = -0xFF;
-        return -0xFB;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_FILE;
     case CARD_RESULT_READY:
         card_slot_state_flags |= 0x40 << chan;
-        card_result_code = 0;
-        return 0;
+        card_result_code = MEMCARD_RESULT_OK;
+        return MEMCARD_RESULT_OK;
     case CARD_RESULT_IOERROR:
     case CARD_RESULT_LIMIT:
     case CARD_RESULT_NOPERM:
@@ -502,8 +502,8 @@ s32 start_memcard_read(s32 chan, const char *name, void *buf, u32 blocks) {
     case CARD_RESULT_FATAL_ERROR:
         break;
     }
-    card_result_code = -0xF9;
-    return -0xF9;
+    card_result_code = MEMCARD_RESULT_READ_ERROR;
+    return MEMCARD_RESULT_READ_ERROR;
 }
 
 s32 poll_memcard_result(s32 chan) {
@@ -516,80 +516,80 @@ s32 poll_memcard_result(s32 chan) {
         switch (result) {
         case CARD_RESULT_BUSY:
         case CARD_RESULT_CANCELED:
-            card_result_code = -1;
-            return -1;
+            card_result_code = MEMCARD_RESULT_BUSY;
+            return MEMCARD_RESULT_BUSY;
         case CARD_RESULT_IOERROR:
             card_slot_state_flags &= ~(4 << chan);
-            card_result_code = -0x7F;
+            card_result_code = MEMCARD_RESULT_DAMAGED;
             return 0;
         case CARD_RESULT_NOPERM:
         case CARD_RESULT_READY:
             card_slot_state_flags &= ~(0x10 << chan);
             CARDSetStatus(chan, memcard_file_info.fileNo, &memcard_file_status);
             CARDClose(&memcard_file_info);
-            card_result_code = 0;
+            card_result_code = MEMCARD_RESULT_OK;
             return 0;
         case CARD_RESULT_FATAL_ERROR:
         case CARD_RESULT_LIMIT:
         case CARD_RESULT_NOFILE:
         case CARD_RESULT_NOCARD:
-            card_result_code = 0;
+            card_result_code = MEMCARD_RESULT_OK;
             return 0;
         case CARD_RESULT_WRONGDEVICE:
-            card_result_code = -0x7D;
+            card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
             return 0;
         }
     } else if (card_slot_state_flags & (0x40 << chan)) {
         switch (result) {
         case CARD_RESULT_BUSY:
         case CARD_RESULT_CANCELED:
-            return -1;
+            return MEMCARD_RESULT_BUSY;
         case CARD_RESULT_IOERROR:
             card_slot_state_flags &= ~(4 << chan);
-            card_result_code = -0x7F;
-            return -1;
+            card_result_code = MEMCARD_RESULT_DAMAGED;
+            return MEMCARD_RESULT_BUSY;
         case CARD_RESULT_NOPERM:
         case CARD_RESULT_READY:
             card_slot_state_flags &= ~(0x40 << chan);
             CARDClose(&memcard_file_info);
-            card_result_code = 0;
+            card_result_code = MEMCARD_RESULT_OK;
             return 0;
         case CARD_RESULT_FATAL_ERROR:
         case CARD_RESULT_LIMIT:
         case CARD_RESULT_NOFILE:
         case CARD_RESULT_NOCARD:
-            card_result_code = 0;
+            card_result_code = MEMCARD_RESULT_OK;
             return 0;
         case CARD_RESULT_WRONGDEVICE:
-            card_result_code = -0x7D;
+            card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
             return 0;
         }
     } else {
         switch (result) {
         case CARD_RESULT_BUSY:
         case CARD_RESULT_CANCELED:
-            card_result_code = -1;
-            return -1;
+            card_result_code = MEMCARD_RESULT_BUSY;
+            return MEMCARD_RESULT_BUSY;
         case CARD_RESULT_NOPERM:
         case CARD_RESULT_READY:
-            card_result_code = 0;
+            card_result_code = MEMCARD_RESULT_OK;
             return 0;
         case CARD_RESULT_FATAL_ERROR:
         case CARD_RESULT_LIMIT:
         case CARD_RESULT_NOFILE:
         case CARD_RESULT_NOCARD:
-            card_result_code = 0;
+            card_result_code = MEMCARD_RESULT_OK;
             return 0;
         case CARD_RESULT_IOERROR:
             card_slot_state_flags &= ~(4 << chan);
-            card_result_code = -0x7F;
+            card_result_code = MEMCARD_RESULT_DAMAGED;
             return 0;
         case CARD_RESULT_WRONGDEVICE:
-            card_result_code = -0x7D;
+            card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
             return 0;
         }
     }
-    card_result_code = 0;
+    card_result_code = MEMCARD_RESULT_OK;
     return 0;
 }
 
@@ -601,60 +601,60 @@ s32 TAdPlayerLoadGC::probe_card_slot(s32 chan) {
         return 0;
     }
     if ((card_slot_state_flags & (0x400 << chan)) && (CARDGetResultCode(chan) == CARD_RESULT_IOERROR)) {
-        card_result_code = -0x7D;
+        card_result_code = MEMCARD_RESULT_UNSUPPORTED_DEVICE;
         return 1;
     }
     do {
         probe_result = CARDProbeEx(chan, &memSize, &sectorSize);
     } while (probe_result == CARD_RESULT_BUSY);
     if (probe_result == CARD_RESULT_NOCARD) {
-        card_result_code = -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
         return 0;
     }
     if (sectorSize == 0x2000) {
         switch (probe_result) {
-        case 0:
+        case CARD_RESULT_READY:
             if (!(card_slot_state_flags & (4 << chan))) {
                 if (((s32)mount_memcard(chan)) == 0) {
-                    card_result_code = 0;
+                    card_result_code = MEMCARD_RESULT_OK;
                     return 1;
                 }
                 return 1;
             }
-            card_result_code = 0;
+            card_result_code = MEMCARD_RESULT_OK;
             return 1;
         }
     } else {
-        card_result_code = -0xDF;
+        card_result_code = MEMCARD_RESULT_INCOMPATIBLE;
     }
     return 1;
 }
 
 s32 TAdPlayerLoadGC::check_memcard_status(s32 chan) {
     if (chan >= CARD_NUM_CHANS) {
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     }
     if ((TAdPlayerLoadGC::probe_card_slot(chan) == 0) || (poll_memcard_result(chan) != 0) ||
         (TAdPlayerLoadGC::probe_and_check_card(chan) == 0)) {
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     }
     if (!(card_slot_state_flags & (4 << chan)) && (((s32)mount_memcard(chan)) != 0)) {
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     }
     switch (CARDCheck(chan)) {
     case CARD_RESULT_BROKEN:
     case CARD_RESULT_ENCODING:
-        card_result_code = -0xFD;
-        return -0xFD;
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     case CARD_RESULT_READY:
-        card_result_code = 0;
-        return 0;
+        card_result_code = MEMCARD_RESULT_OK;
+        return MEMCARD_RESULT_OK;
     default:
-        card_result_code = 0;
-        return 0;
+        card_result_code = MEMCARD_RESULT_OK;
+        return MEMCARD_RESULT_OK;
     }
 }
 
@@ -662,24 +662,25 @@ s32 TAdPlayerLoadGC::find_card_file(s32 chan, const char *name) {
     CARDStat st;
     s32 i;
     if (chan >= CARD_NUM_CHANS) {
-        card_result_code = -0xFB;
-        return -0xFB;
+        card_result_code = MEMCARD_RESULT_NO_FILE;
+        return MEMCARD_RESULT_NO_FILE;
     }
     if (TAdPlayerLoadGC::probe_card_slot(chan) == 0 || poll_memcard_result(chan) != 0 ||
-        TAdPlayerLoadGC::probe_and_check_card(chan) == 0 || TAdPlayerLoadGC::check_memcard_status(chan) != 0) {
-        card_result_code = -0xFB;
-        return -0xFB;
+        TAdPlayerLoadGC::probe_and_check_card(chan) == 0 ||
+        TAdPlayerLoadGC::check_memcard_status(chan) != MEMCARD_RESULT_OK) {
+        card_result_code = MEMCARD_RESULT_NO_FILE;
+        return MEMCARD_RESULT_NO_FILE;
     }
     if (!(card_slot_state_flags & (4 << chan))) {
         if (mount_memcard(chan) != 0) {
-            card_result_code = -0xFB;
-            return -0xFB;
+            card_result_code = MEMCARD_RESULT_NO_FILE;
+            return MEMCARD_RESULT_NO_FILE;
         }
     }
     goto check;
 busy:
-    card_result_code = -1;
-    return -1;
+    card_result_code = MEMCARD_RESULT_BUSY;
+    return MEMCARD_RESULT_BUSY;
 check:
     if (CARDGetResultCode(chan) == CARD_RESULT_BUSY) {
         goto busy;
@@ -687,15 +688,15 @@ check:
     for (i = 0; i < CARD_MAX_FILE; i++) {
         if (CARDGetStatus(chan, i, &st) == CARD_RESULT_READY && strncmp(st.fileName, name, sizeof(st.fileName)) == 0) {
             if (st.iconAddr == 0xFFFFFFFF) {
-                card_result_code = -0xBF;
-                return -0xBF;
+                card_result_code = MEMCARD_RESULT_FILE_CORRUPT;
+                return MEMCARD_RESULT_FILE_CORRUPT;
             }
-            card_result_code = 0;
-            return 0;
+            card_result_code = MEMCARD_RESULT_OK;
+            return MEMCARD_RESULT_OK;
         }
     }
-    card_result_code = -0xFB;
-    return -0xFB;
+    card_result_code = MEMCARD_RESULT_NO_FILE;
+    return MEMCARD_RESULT_NO_FILE;
 }
 
 s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo *info) {
@@ -707,50 +708,50 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
     s32 found;
     s32 i;
     if (chan >= CARD_NUM_CHANS) {
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     }
     do {
         r = CARDProbeEx(chan, &memSize, &sectorSize);
     } while (r == CARD_RESULT_BUSY);
     if (sectorSize != 0x2000) {
-        card_result_code = -0xDF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_INCOMPATIBLE;
+        return MEMCARD_RESULT_NO_CARD;
     }
     switch (r) {
     case CARD_RESULT_NOCARD:
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     }
     switch (TAdPlayerLoadGC::check_memcard_status(chan)) {
-    case -1:
-        card_result_code = -1;
-        return -1;
+    case MEMCARD_RESULT_BUSY:
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     case -128:
     default:
-        card_result_code = -0xFD;
-        return -0xFD;
-    case 0:
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
+    case MEMCARD_RESULT_OK:
         break;
     }
     switch (TAdPlayerLoadGC::find_card_file(chan, name)) {
-    case -0xFB:
-        card_result_code = -0xFB;
-        return -0xFB;
-    case -1:
-        card_result_code = -1;
-        return -1;
+    case MEMCARD_RESULT_NO_FILE:
+        card_result_code = MEMCARD_RESULT_NO_FILE;
+        return MEMCARD_RESULT_NO_FILE;
+    case MEMCARD_RESULT_BUSY:
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     }
     if (!(card_slot_state_flags & (4 << chan))) {
         if (mount_memcard(chan) != 0) {
-            card_result_code = -0xFB;
-            return -0xFB;
+            card_result_code = MEMCARD_RESULT_NO_FILE;
+            return MEMCARD_RESULT_NO_FILE;
         }
     }
     goto check;
 busy:
-    card_result_code = -1;
-    return -1;
+    card_result_code = MEMCARD_RESULT_BUSY;
+    return MEMCARD_RESULT_BUSY;
 check:
     if (CARDGetResultCode(chan) == CARD_RESULT_BUSY) {
         goto busy;
@@ -778,52 +779,52 @@ check:
             info->date.second = date.second;
             info->date.weekday = date.weekday;
         }
-        card_result_code = 0;
-        return 0;
+        card_result_code = MEMCARD_RESULT_OK;
+        return MEMCARD_RESULT_OK;
     }
-    card_result_code = -0xFB;
-    return -0xFB;
+    card_result_code = MEMCARD_RESULT_NO_FILE;
+    return MEMCARD_RESULT_NO_FILE;
 }
 
 s32 TAdPlayerLoadGC::query_memcard_capacity(s32 channel, s32) {
     s32 free_bytes;
     s32 free_files;
     if (channel >= CARD_NUM_CHANS) {
-        return -0xFF;
+        return MEMCARD_RESULT_NO_CARD;
     }
-    if (check_memcard_status(channel) != 0) {
-        card_result_code = -0xFD;
-        return -0xFD;
+    if (check_memcard_status(channel) != MEMCARD_RESULT_OK) {
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     }
     switch (CARDFreeBlocks(channel, &free_bytes, &free_files)) {
     case CARD_RESULT_NOCARD:
-        card_result_code = -0xFF;
-        return -0xFF;
+        card_result_code = MEMCARD_RESULT_NO_CARD;
+        return MEMCARD_RESULT_NO_CARD;
     case CARD_RESULT_BUSY:
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     case CARD_RESULT_READY:
-        card_result_code = 0;
+        card_result_code = MEMCARD_RESULT_OK;
         return free_bytes / 8192;
     case CARD_RESULT_BROKEN:
     case CARD_RESULT_FATAL_ERROR:
-        card_result_code = -0xFD;
-        return -0xFD;
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     default:
-        card_result_code = -0xFD;
-        return -0xFD;
+        card_result_code = MEMCARD_RESULT_CORRUPT;
+        return MEMCARD_RESULT_CORRUPT;
     }
 }
 
 s32 start_memcard_format(s32 chan, s32, s32, s32, s32) {
     if (chan >= CARD_NUM_CHANS) {
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     }
     switch (CARDFormatAsync(chan, NULL)) {
     case CARD_RESULT_READY:
-        card_result_code = 0;
-        return 0;
+        card_result_code = MEMCARD_RESULT_OK;
+        return MEMCARD_RESULT_OK;
     case CARD_RESULT_BUSY:
     case CARD_RESULT_NOCARD:
     case CARD_RESULT_IOERROR:
@@ -831,28 +832,28 @@ s32 start_memcard_format(s32 chan, s32, s32, s32, s32) {
         break;
     }
     card_slot_state_flags |= 0x400 << chan;
-    card_result_code = -1;
-    return -1;
+    card_result_code = MEMCARD_RESULT_BUSY;
+    return MEMCARD_RESULT_BUSY;
 }
 
 s32 TAdPlayerLoadGC::delete_memcard_file(s32 chan, const char *name) {
     if (chan >= CARD_NUM_CHANS) {
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     }
     switch (CARDDelete(chan, name)) {
     case CARD_RESULT_BUSY:
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     case CARD_RESULT_READY:
-        card_result_code = 0;
-        return 0;
+        card_result_code = MEMCARD_RESULT_OK;
+        return MEMCARD_RESULT_OK;
     case CARD_RESULT_NOFILE:
-        card_result_code = 0;
-        return 0;
+        card_result_code = MEMCARD_RESULT_OK;
+        return MEMCARD_RESULT_OK;
     default:
-        card_result_code = -1;
-        return -1;
+        card_result_code = MEMCARD_RESULT_BUSY;
+        return MEMCARD_RESULT_BUSY;
     }
 }
 
@@ -861,17 +862,17 @@ s32 init_memcard(s32, s32 chan, u8 *workArea, s32) {
     card_slot_state_flags = 0;
     lbl_805D5E34 = 0;
     CARDInit();
-    card_result_code = 0;
+    card_result_code = MEMCARD_RESULT_OK;
     if (chan >= CARD_NUM_CHANS) {
-        card_result_code = -0x100;
-        return -0x100;
+        card_result_code = MEMCARD_RESULT_BAD_CHANNEL;
+        return MEMCARD_RESULT_BAD_CHANNEL;
     }
     for (i = 0; i < CARD_NUM_CHANS; i++) {
         memcard_work_areas[i] = workArea + i * 0xA000;
         mount_memcard(i);
     }
-    card_result_code = 0;
-    return 0;
+    card_result_code = MEMCARD_RESULT_OK;
+    return MEMCARD_RESULT_OK;
 }
 
 // Opens the card file, creating it with `size` bytes when CARDOpen reports CARD_RESULT_NOFILE.
@@ -884,7 +885,7 @@ s32 open_or_create_memcard_file(s32 chan, const char *name, void *buf, u32 size)
     result = CARDOpen(chan, name, &memcard_file_info);
     switch (result) {
     case CARD_RESULT_NOCARD:
-        return -0xFF;
+        return MEMCARD_RESULT_NO_CARD;
     case CARD_RESULT_BUSY:
         return result;
     case CARD_RESULT_READY:

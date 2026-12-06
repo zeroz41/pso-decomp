@@ -1,5 +1,6 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/TItemIdCounters.h"
+#include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/math/CurvePathPoint.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/quest/QuestOpcodeHandlers.h"
@@ -1204,7 +1205,7 @@ Vec *set_quest_col_warp_position(TObjQuestColApcINW *trigger, const Vec *positio
     return VecCopy(&trigger->warp_pos, position);
 }
 
-int get_gba_download_state(void) {
+gba_download_state_id get_gba_download_state(void) {
     return gba_download_state;
 }
 
@@ -2513,12 +2514,14 @@ void qst_op_particle_id(u8 first) {
 void qst_op_has_ep3_save_file() {
     u8 reg = qst_args[0].i;
     s32 ok = 0;
-    if (TAdPlayerLoadGC::probe_card_slot(0) != 0 && TAdPlayerLoadGC::find_card_file(0, "PSO3_CHARACTER") == 0 &&
-        TAdPlayerLoadGC::get_load_result(0) == 0) {
+    if (TAdPlayerLoadGC::probe_card_slot(0) != 0 &&
+        TAdPlayerLoadGC::find_card_file(0, "PSO3_CHARACTER") == MEMCARD_RESULT_OK &&
+        TAdPlayerLoadGC::get_load_result(0) == MEMCARD_RESULT_OK) {
         ok = 1;
     }
     if (ok == 0 && TAdPlayerLoadGC::probe_card_slot(1) != 0 &&
-        TAdPlayerLoadGC::find_card_file(1, "PSO3_CHARACTER") == 0 && TAdPlayerLoadGC::get_load_result(1) == 0) {
+        TAdPlayerLoadGC::find_card_file(1, "PSO3_CHARACTER") == MEMCARD_RESULT_OK &&
+        TAdPlayerLoadGC::get_load_result(1) == MEMCARD_RESULT_OK) {
         ok = 1;
     }
     qst_registers[reg].i = ok;

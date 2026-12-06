@@ -6,6 +6,13 @@
 
 class TScreenFadeController : public TObject {
 public:
+    enum mode_id {
+        MODE_IDLE = 0,
+        MODE_FADE_IN = 1,          // step_fade_opacity_decrease
+        MODE_FADE_OUT = 2,         // step_fade_opacity_increase
+        MODE_HALF_FADE_UNUSED = 3, // tick_fade_counter: fades to alpha 128; nothing sets it
+    };
+
     TScreenFadeController(TObject *parent);
     virtual ~TScreenFadeController();
     virtual void run_task();
@@ -20,11 +27,11 @@ public:
         RgbaBytes color;
     };
 
-    s32 mode;           // 0 idle, 1 fade in, 2 fade out, 3 tick
+    mode_id mode;
     void (*callback)(); // called once the fade ends
 };
 
 LAYOUT_ASSERT(TScreenFadeController_size, sizeof(TScreenFadeController) == 0x2C);
-s32 get_quest_thread_state();
+TScreenFadeController::mode_id get_quest_thread_state();
 
 #endif

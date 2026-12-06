@@ -4957,7 +4957,7 @@ force_active:
   - close__24TShopEquipmentSellWindowFv
   - close_all_windows__6TLobbyFPv
   - close_all_windows__6TLobbyFv
-  - close_and_advance__9TSaveChCrFl
+  - close_and_advance__9TSaveChCrFQ29TSaveChCr10message_id
   - close_and_advance_step2__9TSaveChCrFv
   - close_and_advance_to_3__9TSaveChCrFv
   - close_and_destroy__12TQuestListVMFv
@@ -14621,7 +14621,7 @@ force_active:
   - set_menu_mode_0__6TLobbyFv
   - set_menu_mode_1__6TLobbyFv
   - set_menu_mode_2__6TLobbyFv
-  - set_message_by_index__9TSaveChCrFl
+  - set_message_by_index__9TSaveChCrFQ29TSaveChCr10message_id
   - set_min_clamped_entry_value__16TObjEneDellBiterFlf
   - __ct__26TItemWeaponDemolitionCometFP7TObjectPUc
   - set_mode_index_from_state__13TObjLobbyMainFv
@@ -14685,7 +14685,7 @@ force_active:
   - set_state__15TObjEneSlimeOneFl
   - set_state__16TAdChrSelASlotGCFv
   - set_state__20TAdSystemFileCheckGCFl
-  - set_state__9TSaveChCrFl
+  - set_state__9TSaveChCrFQ29TSaveChCr8state_id
   - set_state_after_message__12TQuestListVMFl
   - set_state_by_distance__10TBoss2MineFl
   - order_activation__13TObjEneMe1GeeFP9TObjCharal

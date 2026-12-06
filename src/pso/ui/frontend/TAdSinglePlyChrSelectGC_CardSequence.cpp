@@ -112,7 +112,7 @@ void delete_character_save_file(void) {
     s32 r;
     if (TAdPlayerLoadGC::probe_and_check_card(0) != 0) {
         r = TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename);
-        if (r == 0 || (u32)r == 0xFFFFFF41U) {
+        if (r == MEMCARD_RESULT_OK || (u32)r == (u32)MEMCARD_RESULT_FILE_CORRUPT) {
             TAdPlayerLoadGC::delete_memcard_file(0, pso_character_card_filename.filename);
         }
     }
@@ -122,7 +122,7 @@ void delete_guild_card_save_file(void) {
     s32 r;
     if (TAdPlayerLoadGC::probe_and_check_card(0) != 0) {
         r = TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename);
-        if (r == 0 || (u32)r == 0xFFFFFF41U) {
+        if (r == MEMCARD_RESULT_OK || (u32)r == (u32)MEMCARD_RESULT_FILE_CORRUPT) {
             TAdPlayerLoadGC::delete_memcard_file(0, pso_guildcard_card_filename.filename);
         }
     }
@@ -132,7 +132,7 @@ void TAdSinglePlyChrSelectGC::try_load_system_file() {
     s32 r;
     if (TAdPlayerLoadGC::probe_and_check_card(0) != 0) {
         r = TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename);
-        if (r == 0 || (u32)r == 0xFFFFFF41U) {
+        if (r == MEMCARD_RESULT_OK || (u32)r == (u32)MEMCARD_RESULT_FILE_CORRUPT) {
             TAdPlayerLoadGC::delete_memcard_file(0, pso_system_card_filename);
         }
     }
@@ -302,7 +302,7 @@ s32 TAdSinglePlyChrSelectGC::load_system_file(s32 chan, s32 *out_value) {
     if (poll_memcard_result(chan) != 0) {
         return 0;
     }
-    if (TAdPlayerLoadGC::find_card_file(chan, memory_card_system_dir_name) != 0) {
+    if (TAdPlayerLoadGC::find_card_file(chan, memory_card_system_dir_name) != MEMCARD_RESULT_OK) {
         return 0;
     }
     memcard_access_active = 1;
@@ -529,7 +529,7 @@ s32 TAdSinglePlyChrSelectGC::verify_system_file() {
     if (buffer == NULL) {
         return 0;
     }
-    if (TAdPlayerLoadGC::find_card_file(system_save_card_channel, pso_system_card_filename) == 0) {
+    if (TAdPlayerLoadGC::find_card_file(system_save_card_channel, pso_system_card_filename) == MEMCARD_RESULT_OK) {
         memcard_access_active = 1;
         read_card_file(system_save_card_channel, pso_system_card_filename, system_save_file_buffer);
         stop_pad_rumble();
@@ -553,7 +553,8 @@ s32 TAdSinglePlyChrSelectGC::load_save_from_card() {
     s32 size;
     CharacterFile *p;
     s32 g;
-    if (TAdPlayerLoadGC::find_card_file(character_save_card_slot, pso_character_card_filename.filename) == 0) {
+    if (TAdPlayerLoadGC::find_card_file(character_save_card_slot, pso_character_card_filename.filename) ==
+        MEMCARD_RESULT_OK) {
         size = character_save_file_block_count << 13;
         buf = (u8 *)alloc(size);
         if (buf == NULL) {
@@ -621,7 +622,7 @@ s32 TAdSinglePlyChrSelectGC::verify_card_player_data() {
     if (buf == NULL) {
         return -3;
     }
-    if (TAdPlayerLoadGC::find_card_file(system_save_card_channel, pso_system_card_filename) == 0) {
+    if (TAdPlayerLoadGC::find_card_file(system_save_card_channel, pso_system_card_filename) == MEMCARD_RESULT_OK) {
         memcard_access_active = 1;
         read_card_file(system_save_card_channel, pso_system_card_filename, system_save_file_buffer);
         stop_pad_rumble();
@@ -1770,8 +1771,8 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
         }
         if (get_card_load_sequence_state() == 0) {
             result = 1;
-            if (TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF81 ||
-                TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF83) {
+            if (TAdPlayerLoadGC::get_load_result(0) == (u32)MEMCARD_RESULT_DAMAGED ||
+                TAdPlayerLoadGC::get_load_result(0) == (u32)MEMCARD_RESULT_UNSUPPORTED_DEVICE) {
                 result = 0;
             }
             break;
@@ -1782,8 +1783,10 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     w = TWindowMessage::create(&chr_select_save_message_window_pos, &chr_select_save_message_window_size.x, 1, 4);
     set_message_window_default_flags();
     if (w != NULL) {
-        if (TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF81 || TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF83) {
-            w->append_line(get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 1), 3);
+        if (TAdPlayerLoadGC::get_load_result(0) == (u32)MEMCARD_RESULT_DAMAGED ||
+            TAdPlayerLoadGC::get_load_result(0) == (u32)MEMCARD_RESULT_UNSUPPORTED_DEVICE) {
+            w->append_line(get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, TEXT_SYSTEM_CARD_CHECK_CARD_DAMAGED),
+                           3);
         } else {
             w->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, TEXT_MULTI_SAVE_CARD_REMOVED_DURING_SAVE),
                            3);
@@ -2130,8 +2133,8 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card(int card_file) {
                 TAdSinglePlyChrSelectGC::render_frame();
                 render_tick();
             }
-            if (TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF81 ||
-                TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF83) {
+            if (TAdPlayerLoadGC::get_load_result(0) == (u32)MEMCARD_RESULT_DAMAGED ||
+                TAdPlayerLoadGC::get_load_result(0) == (u32)MEMCARD_RESULT_UNSUPPORTED_DEVICE) {
                 ret = 1;
             } else {
                 ret = 7;
@@ -2532,7 +2535,8 @@ s32 TAdSinglePlyChrSelectGC::save_online_character(void) {
             TAdSinglePlyChrSelectGC::render_frame();
             render_tick();
         }
-        if (TAdPlayerLoadGC::find_card_file(character_save_card_slot, pso_character_card_filename.filename) != 0) {
+        if (TAdPlayerLoadGC::find_card_file(character_save_card_slot, pso_character_card_filename.filename) !=
+            MEMCARD_RESULT_OK) {
             if (TAdSinglePlyChrSelectGC::get_game_mode() == 1) {
                 TLobby::disconnect_protocol();
             }

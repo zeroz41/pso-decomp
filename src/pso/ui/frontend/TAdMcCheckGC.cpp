@@ -89,7 +89,8 @@ void TAdMcCheckGC::run_task() {
         break;
     case 1:
         if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) &&
-            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF83U)) {
+            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) ==
+             (u32)(MEMCARD_RESULT_UNSUPPORTED_DEVICE + 0x10000))) {
             if (((s32)this->step_frames > 10) && (this->warning_windows[0] == NULL)) {
                 this->warning_windows[0] = create(this->card_slot + 2);
             }
@@ -103,7 +104,8 @@ void TAdMcCheckGC::run_task() {
         break;
     case 2:
         if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) &&
-            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF21U)) {
+            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) ==
+             (u32)(MEMCARD_RESULT_INCOMPATIBLE + 0x10000))) {
             if (((s32)this->step_frames > 10) && (this->warning_windows[1] == NULL)) {
                 this->warning_windows[1] = create(this->card_slot + 4);
             }

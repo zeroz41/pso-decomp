@@ -889,11 +889,13 @@ s32 memcard_check_snapshot(s32 for_save, s32 *error) {
     }
     if (TAdPlayerLoadGC::probe_and_check_card(1) == 0) {
         if (error != NULL) {
-            if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) == 0xff83U) {
+            if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) ==
+                (u32)(MEMCARD_RESULT_UNSUPPORTED_DEVICE + 0x10000)) {
                 if (error != NULL) {
                     *error = -6;
                 }
-            } else if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) == 0xff21U) {
+            } else if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) ==
+                       (u32)(MEMCARD_RESULT_INCOMPATIBLE + 0x10000)) {
                 if (error != NULL) {
                     *error = -8;
                 }
@@ -903,7 +905,7 @@ s32 memcard_check_snapshot(s32 for_save, s32 *error) {
         }
         return 0;
     }
-    if (TAdPlayerLoadGC::check_memcard_status(1) != 0) {
+    if (TAdPlayerLoadGC::check_memcard_status(1) != MEMCARD_RESULT_OK) {
         if (error != NULL) {
             *error = -3;
         }
@@ -916,13 +918,13 @@ s32 memcard_check_snapshot(s32 for_save, s32 *error) {
         return 0;
     }
     card_file = TAdPlayerLoadGC::find_card_file(1, snapshot_card_filename);
-    if (card_file == 0) {
+    if (card_file == MEMCARD_RESULT_OK) {
         if (error != NULL) {
             *error = 1;
         }
         return 1;
     }
-    if ((card_file + 0x10000) == 0xff41U) {
+    if ((card_file + 0x10000) == (u32)(MEMCARD_RESULT_FILE_CORRUPT + 0x10000)) {
         if (error != NULL) {
             *error = -9;
         }
@@ -1068,7 +1070,7 @@ s32 TObjBoss2Tunnel::load_snapshot() {
         if (((s32)TObjBoss2Tunnel::snapshot_state != 0) && ((s32)TObjBoss2Tunnel::snapshot_state >= 0) &&
             ((s32)TObjBoss2Tunnel::snapshot_state < 3)) {
             buf = get_capture_texture_pixels();
-            if (verify_card_save_header(&file, TObjBoss2Tunnel::snapshot_buffer) == 0) {
+            if (verify_card_save_header(&file, TObjBoss2Tunnel::snapshot_buffer) == MEMCARD_RESULT_OK) {
                 memcpy(buf, file.data + 8, 0x1818C);
                 DCFlushRange(buf, 0x1818C);
             }
@@ -1084,7 +1086,7 @@ BOOL TObjBoss2Tunnel::verify_snapshot_checksum() {
     ScreenSnapshot *snapshot;
     u32 saved;
     u32 sum;
-    if ((u32)verify_card_save_header(&ld, TObjBoss2Tunnel::snapshot_buffer) == 0xFFFFFF20) {
+    if ((u32)verify_card_save_header(&ld, TObjBoss2Tunnel::snapshot_buffer) == (u32)MEMCARD_RESULT_BAD_HEADER_CRC) {
         return FALSE;
     }
     snapshot = reinterpret_cast<ScreenSnapshot *>(ld.data);

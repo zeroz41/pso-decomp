@@ -9,6 +9,25 @@ struct TWindowMessage;
 
 // Task that keeps checking the memory card in slot A and shows a message window while a check fails.
 struct TCheckMemoryCard : public TObject {
+    // state: index into the state table (enter / run handlers).
+    enum state_id {
+        STATE_DISPLAY = 0, // close_and_update_display / update_display_state
+        STATE_MESSAGE = 1, // enter_message_state / run_message_state
+        STATE_POLL = 2,    // enter_poll_state / poll_card_status
+        STATE_PROMPT = 3,  // enter_prompt_state / handle_menu_selection
+    };
+
+    // check_card() result bits.
+    enum status_id {
+        STATUS_NO_CARD = 0x01,       // TAdPlayerLoadGC::probe_card_slot failed
+        STATUS_BUSY = 0x02,          // poll_memcard_result: still busy
+        STATUS_CHECK_FAILED = 0x04,  // TAdPlayerLoadGC::probe_and_check_card failed
+        STATUS_MEMCARD_ERROR = 0x08, // TAdPlayerLoadGC::check_memcard_status failed
+        // The save files are missing or the player data doesn't verify (TEXT_GAME_MESSAGES_SAVE_FILE_MISSING).
+        STATUS_SAVE_FILE_MISSING = 0x10,
+        STATUS_SAVE_FILES_CORRUPT = 0x20, // TEXT_GAME_MESSAGES_SAVE_FILES_CORRUPT
+    };
+
     static const char *class_name;
     TCheckMemoryCard(TObject *parent, void *context, s32 main_ctrl, s32 system_only);
     virtual ~TCheckMemoryCard();
@@ -32,7 +51,7 @@ struct TCheckMemoryCard : public TObject {
     void create_card_message(s32 kind, s32 sel, s32 sub_entry, s32 alt_sub_entry);
     void create_message_and_menu(const char *text, s32 sel, const char *first_entry, const char *second_entry);
     void close_windows();
-    void set_state(s32 new_state);
+    void set_state(state_id new_state);
     void reset();
     void poll_card_status();
     void enter_poll_state();
@@ -44,7 +63,7 @@ struct TCheckMemoryCard : public TObject {
     void close_and_update_display();
 
     s32 system_file_only;           // 0x1C: check_card() looks for the system file only, not for all three save files
-    s32 state;                      // 0x20: index into the state table
+    state_id state;                 // 0x20: index into the state table
     s32 busy_count;                 // 0x24: consecutive check_card() calls that found the card busy
     s32 status;                     // 0x28: check_card() result bits; 0 when every check passed
     s32 status_checked;             // 0x2C: the save files of the inserted card were already checked

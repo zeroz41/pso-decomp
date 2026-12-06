@@ -937,7 +937,7 @@ void TLobby::run_task() {
             TLobby::update_state();
             return;
         }
-        while (poll_memcard_result((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) == -1) {
+        while (poll_memcard_result((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) == MEMCARD_RESULT_BUSY) {
         }
         update_state_with_location();
     }

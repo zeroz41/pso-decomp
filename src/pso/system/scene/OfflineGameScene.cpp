@@ -424,7 +424,7 @@ void run_offline_area_transfer(void) {
     TKeyBoardControl::update();
     create_map_csn_ctrl();
     create_quad_sprites();
-    TLoadCtrl::start_loading(2);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_FLOOR);
     leader_selection.find_leader_section_id(designated_client_id);
     load_area_scene_and_init(&floor_transition_state);
     unlock_main_warp_destination(get_current_floor());
@@ -484,7 +484,7 @@ void rebuild_area_keep_players() {
             break;
         }
     }
-    TLoadCtrl::start_loading(1);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_QUEST);
     TQuestThread::create_by_mode();
     clear_quest_floor_designations();
     {
@@ -555,7 +555,7 @@ void reload_offline_area() {
     create_map_csn_ctrl();
     create_quad_sprites();
     apply_phase_keyboard_mode();
-    TLoadCtrl::start_loading(1);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_QUEST);
     reset_enemy_and_object_ids();
     load_set_gsl_files();
     load_area_event_sets();

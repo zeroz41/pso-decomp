@@ -347,7 +347,7 @@ void run_main_frame() {
     take_snapshot();
     run_challenge_frame();
     if ((TLobby::connection_lost == 0) &&
-        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
+        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != MEMCARD_RESULT_BUSY)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -400,7 +400,7 @@ void run_lobby_frame() {
     noop();
     take_snapshot();
     if ((TLobby::connection_lost == 0) &&
-        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
+        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != MEMCARD_RESULT_BUSY)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -491,7 +491,7 @@ void change_floor_reload_area(void) {
     TKeyBoardControl::update();
     create_map_csn_ctrl();
     create_quad_sprites();
-    TLoadCtrl::start_loading(2);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_FLOOR);
     if (new_game_setup_flags & 1) {
         new_game_setup_flags &= ~1;
         reset_enemy_and_object_ids();
@@ -566,7 +566,7 @@ void start_quest_mission(void) {
     TQuestThread::clear_all_floor_handlers();
     create_map_csn_ctrl();
     create_quad_sprites();
-    TLoadCtrl::start_loading(1);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_QUEST);
     TQuestThread::create_by_mode();
     clear_quest_floor_designations();
     if (quest_mission_manager != NULL) {
@@ -713,7 +713,7 @@ void reload_lobby_floor_scene(void) {
     TKeyBoardControl::update();
     create_map_csn_ctrl();
     create_quad_sprites();
-    TLoadCtrl::start_loading(2);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_FLOOR);
     load_floor_object_set(15);
     initialize_floor_transition(&floor_transition_state, 15, TLobby::lobby_number);
     floor_transition_state.set_next_floor_index(0);

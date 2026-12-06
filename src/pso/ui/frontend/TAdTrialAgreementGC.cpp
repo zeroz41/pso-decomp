@@ -58,7 +58,7 @@ s32 TAdTrialAgreementGC::check_card_file() {
         return 0;
     }
     wait_for_load();
-    if (TAdPlayerLoadGC::check_memcard_status(0) != 0) {
+    if (TAdPlayerLoadGC::check_memcard_status(0) != MEMCARD_RESULT_OK) {
         return 0;
     }
     wait_for_load();
