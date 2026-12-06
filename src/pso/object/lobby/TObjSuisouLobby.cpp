@@ -41,7 +41,7 @@ TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TOb
         emitter0 = create_particle_emitter(&pos, 546);
         pop_matrix();
         if (emitter0 != NULL) {
-            emitter0->enable();
+            emitter0->skip_next_run();
         }
     }
     {
@@ -54,7 +54,7 @@ TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TOb
         emitter1 = create_particle_emitter(&pos, 546);
         pop_matrix();
         if (emitter1 != NULL) {
-            emitter1->enable();
+            emitter1->skip_next_run();
         }
     }
     if (is_lobby_event_active()) {
@@ -100,17 +100,17 @@ void TObjSuisouLobby::init_stub() {}
 void TObjSuisouLobby::update_particle() {
     if (fade_state == LOBBY_FADE_SHOWN) {
         if (emitter0 != NULL) {
-            emitter0->clear_active_flag();
+            emitter0->cancel_skip_next_run();
         }
         if (emitter1 != NULL) {
-            emitter1->clear_active_flag();
+            emitter1->cancel_skip_next_run();
         }
     } else {
         if (emitter0 != NULL) {
-            emitter0->enable();
+            emitter0->skip_next_run();
         }
         if (emitter1 != NULL) {
-            emitter1->enable();
+            emitter1->skip_next_run();
         }
     }
 }

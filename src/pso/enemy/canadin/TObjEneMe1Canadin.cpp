@@ -1107,7 +1107,7 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
             if (this->particle_emitter == 0) {
                 this->particle_emitter = create_particle_emitter(this->node_points, 247);
                 if (this->particle_emitter != 0) {
-                    this->particle_emitter->enable();
+                    this->particle_emitter->skip_next_run();
                 }
             } else {
                 this->particle_emitter->set_position(this->node_points);

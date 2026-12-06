@@ -26,16 +26,16 @@ public:
     Vec ground_normal; // ground surface orientation used by the shadow
     AreaAttackContact contact;
     s32 yaw; // the effects spawn turned a quarter past it
-    // kind: ATTACK_KIND_DARK in v2 mode, else by phase; ATTACK_KIND_CONFUSE for the final blast
+    // kind: ATTACK_KIND_DARK in v2 mode, else by the owner's species; ATTACK_KIND_CONFUSE for the final blast
     DirectAttackPayload attack;
     f32 fall_speed;
     s32 age; // frames alive; destroyed at 150
     s32 state;
-    s32 phase_effect_id; // 0x208..0x20A by the owner's phase
-    s32 final_blast; // TObjEneBm9Mericarol::PHASE_MERICAROL: upgrades attack.kind to ATTACK_KIND_CONFUSE when the bomb lands
+    s32 species_effect_id; // 0x208..0x20A by the owner's species
+    s32 final_blast; // TObjEneBm9Mericarol::SPECIES_MERICAROL: upgrades attack.kind to ATTACK_KIND_CONFUSE when the bomb lands
     s32 shadow_visible;
     TParticleCtrl *effect; // particle 0x207, follows pos
-    TParticleCtrl *phase_effect;
+    TParticleCtrl *species_effect;
 };
 
 LAYOUT_ASSERT(MericarolBombContactOffset, offsetof(TObjEneBm9Mericarol_Bomb, contact) == 0xE4);

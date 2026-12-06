@@ -1290,7 +1290,7 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
             if (this->particle_emitters[0] == NULL) {
                 this->particle_emitters[0] = create_particle_emitter(&this->position, 277);
                 if (this->particle_emitters[0] != NULL) {
-                    this->particle_emitters[0]->enable();
+                    this->particle_emitters[0]->skip_next_run();
                     this->particle_emitters[0]->set_flags(2);
                 }
             } else {
@@ -1300,7 +1300,7 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
             if (this->particle_emitters[1] == NULL) {
                 this->particle_emitters[1] = create_particle_emitter(&this->position, 278);
                 if (this->particle_emitters[1] != NULL) {
-                    this->particle_emitters[1]->enable();
+                    this->particle_emitters[1]->skip_next_run();
                     this->particle_emitters[1]->set_flags(2);
                 }
             } else {
@@ -1818,7 +1818,7 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
             if (particle_emitters[0] == NULL) {
                 particle_emitters[0] = create_particle_emitter(&position, 276);
                 if (particle_emitters[0] != NULL) {
-                    particle_emitters[0]->enable();
+                    particle_emitters[0]->skip_next_run();
                 }
             } else {
                 VecCopy(&pos, &position);
@@ -1880,7 +1880,7 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
                     particle_emitters[0] = create_particle_emitter(&position, 276);
                     emitter = particle_emitters[0];
                     if (emitter != NULL) {
-                        emitter->enable();
+                        emitter->skip_next_run();
                     }
                 } else {
                     VecCopy(&pos, &position);

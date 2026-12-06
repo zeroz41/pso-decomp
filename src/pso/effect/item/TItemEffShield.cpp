@@ -128,9 +128,9 @@ void TItemEffShieldAura::run_task() {
                 show_aura = 1;
             }
             if (show_aura != 0) {
-                particle->clear_active_flag();
+                particle->cancel_skip_next_run();
             } else {
-                particle->enable();
+                particle->skip_next_run();
             }
             particle->set_position(&position);
         }

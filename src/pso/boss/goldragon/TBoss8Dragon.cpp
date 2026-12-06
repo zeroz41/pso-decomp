@@ -2028,7 +2028,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                     this->breath_particles[0] =
                         spawn_particle_effect_with_rotation(&breath_origin, &rot, this->particle_ids[5], 0x40);
                     if (this->breath_particles[0] != 0) {
-                        this->breath_particles[0]->enable();
+                        this->breath_particles[0]->skip_next_run();
                     }
                 } else {
                     this->breath_particles[0]->set_position(&breath_effect_position);
@@ -2040,7 +2040,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                             spawn_particle_effect_with_rotation(&breath_origin, &rot, this->particle_ids[6], 0x40);
                     }
                     if (this->breath_particles[1] != 0) {
-                        this->breath_particles[1]->enable();
+                        this->breath_particles[1]->skip_next_run();
                     }
                 } else {
                     this->breath_particles[1]->set_position(&breath_effect_position);
@@ -2050,7 +2050,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                     this->breath_particles[2] =
                         spawn_particle_effect_with_rotation(&breath_origin, &rot, this->particle_ids[7], 0x40);
                     if (this->breath_particles[2] != 0) {
-                        this->breath_particles[2]->enable();
+                        this->breath_particles[2]->skip_next_run();
                     }
                 } else {
                     this->breath_particles[2]->set_position(&breath_effect_position);

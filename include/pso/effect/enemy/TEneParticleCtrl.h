@@ -18,7 +18,7 @@ struct TEneParticleCtrl : public TObjCollidable {
     Vec effect_pos;          // the owner's body centre at spawn, the effect's anchor
     TParticleCtrl *particle; // spawn_continuous_particle_effect_with_flags(&effect_pos, effect, 0x10)
     void set_param(s32 index);
-    void free_particle_ctrl();
+    void skip_next_run();
     Vec *get_position_ptr();
 
     static const char *class_name;

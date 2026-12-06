@@ -253,12 +253,12 @@ void TObjEneRecon::run_task() {
         if (e == NULL) {
             emitter = create_particle_emitter(&body_center, 535);
             if (emitter != NULL) {
-                emitter->enable();
+                emitter->skip_next_run();
             }
         } else {
             m = mode;
             if (m == MODE_DESTROY || m == MODE_DEATH) {
-                e->enable();
+                e->skip_next_run();
             } else {
                 if (emitter_side == 0) {
                     side = 3.0f;
@@ -280,7 +280,7 @@ void TObjEneRecon::run_task() {
     } else {
         e = emitter;
         if (e != NULL) {
-            e->enable();
+            e->skip_next_run();
         }
     }
     update_position_from_offsets();

@@ -141,7 +141,7 @@ void TObjParticleLobby::run_task() {
             fade_state = LOBBY_FADE_IN;
         }
         if (emitter != NULL) {
-            emitter->enable();
+            emitter->skip_next_run();
         }
         break;
     case LOBBY_FADE_IN:

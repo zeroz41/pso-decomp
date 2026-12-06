@@ -11,7 +11,7 @@
 extern "C" {
 extern const DragonBulletParticles dragon_bullet_particles_mode1 = { 0x224, 0x226, 0x229 };
 extern const DragonBulletParticles dragon_bullet_particles_mode2 = { 0x21A, 0x218, 0x229 };
-extern const DragonBulletParticles dragon_bullet_particles_mode3 = { 0x20A, 0x206, 0x209 };
+extern const DragonBulletParticles dragon_bullet_particles_thunder = { 0x20A, 0x206, 0x209 };
 }
 const char TBoss8DragonEffBullet::class_name_string[] = "TBoss8DragonEffBullet";
 const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_string;
@@ -43,7 +43,7 @@ TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source,
         particles = &dragon_bullet_particles_mode2;
         break;
     case ATTACK_KIND_THUNDER:
-        particles = &dragon_bullet_particles_mode3;
+        particles = &dragon_bullet_particles_thunder;
         break;
     }
 }

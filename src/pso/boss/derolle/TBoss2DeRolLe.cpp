@@ -1507,10 +1507,10 @@ void TBoss2DeRolLe::update_particle_ctrls() {
             if (p != NULL) {
                 splash_ctrls[i] = p;
                 splash_ctrls[i]->set_flags(2);
-                splash_ctrls[i]->enable();
+                splash_ctrls[i]->skip_next_run();
             } else {
                 for (j = 0; j < i; j++) {
-                    splash_ctrls[j]->enable();
+                    splash_ctrls[j]->skip_next_run();
                 }
                 ok = 0;
                 break;
@@ -1532,8 +1532,8 @@ void TBoss2DeRolLe::update_particle_ctrls() {
                     t.x = __fnmsubs(2.0f, lim, t.x);
                     splash_ctrls[k * 2 + 1]->set_position(&t);
                 } else {
-                    splash_ctrls[k * 2]->enable();
-                    splash_ctrls[k * 2 + 1]->enable();
+                    splash_ctrls[k * 2]->skip_next_run();
+                    splash_ctrls[k * 2 + 1]->skip_next_run();
                 }
             }
         } else {
@@ -1544,7 +1544,7 @@ void TBoss2DeRolLe::update_particle_ctrls() {
             t.x -= 40.0f;
             splash_ctrls[1]->set_position(&t);
             for (m = 2; m < ARRAY_COUNT(splash_ctrls); m++) {
-                splash_ctrls[m]->enable();
+                splash_ctrls[m]->skip_next_run();
             }
             splash_joint = 0;
         }
@@ -2666,7 +2666,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
             if (state_emitter == 0) {
                 state_emitter = create_particle_emitter(&position, 353);
                 if (state_emitter != 0) {
-                    state_emitter->enable();
+                    state_emitter->skip_next_run();
                 }
             } else if (frame >= 24.0f && frame <= 30.0f) {
                 state_ints[2]++;
@@ -2675,10 +2675,10 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
                 } else if (state_ints[2] % 4 == 2) {
                     state_emitter->set_position(&node_positions[8]);
                 } else {
-                    state_emitter->enable();
+                    state_emitter->skip_next_run();
                 }
             } else {
-                state_emitter->enable();
+                state_emitter->skip_next_run();
             }
         }
         switch (state_step) {
@@ -3258,7 +3258,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                     state_emitter =
                         spawn_continuous_particle_effect_with_flags(&part_points[0], 290, PARTICLE_FLAG_ANY_DISTANCE);
                     if (state_emitter != NULL) {
-                        state_emitter->enable();
+                        state_emitter->skip_next_run();
                     }
                 } else {
                     Vec a;
@@ -3295,7 +3295,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                 state_emitter =
                     spawn_continuous_particle_effect_with_flags(&part_points[0], 375, PARTICLE_FLAG_ANY_DISTANCE);
                 if (state_emitter != NULL) {
-                    state_emitter->enable();
+                    state_emitter->skip_next_run();
                 }
             } else {
                 Vec b;

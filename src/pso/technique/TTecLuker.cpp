@@ -470,7 +470,7 @@ void TTelepipeEffect::run_task() {
         if (nearest_sq >= 102400.0f) {
             for (i = 0; i < ARRAY_COUNT(particles); i++) {
                 if (is_parents_unqueued(particles[i])) {
-                    particles[i]->enable();
+                    particles[i]->skip_next_run();
                     if (marker != 0) {
                         marker->hide();
                     }
@@ -480,7 +480,7 @@ void TTelepipeEffect::run_task() {
         }
         for (i = 0; i < ARRAY_COUNT(particles); i++) {
             if (is_parents_unqueued(particles[i])) {
-                particles[i]->clear_active_flag();
+                particles[i]->cancel_skip_next_run();
                 if (marker != 0) {
                     marker->show();
                 }
@@ -491,7 +491,7 @@ void TTelepipeEffect::run_task() {
     if (horizontal_distance_squared(&pos, &camera_ctrl_instance->pos) >= 102400.0f) {
         for (i = 0; i < ARRAY_COUNT(particles); i++) {
             if (is_parents_unqueued(particles[i])) {
-                particles[i]->enable();
+                particles[i]->skip_next_run();
                 if (marker != 0) {
                     marker->hide();
                 }
@@ -501,7 +501,7 @@ void TTelepipeEffect::run_task() {
     }
     for (i = 0; i < ARRAY_COUNT(particles); i++) {
         if (is_parents_unqueued(particles[i])) {
-            particles[i]->clear_active_flag();
+            particles[i]->cancel_skip_next_run();
             if (marker != 0) {
                 marker->show();
             }

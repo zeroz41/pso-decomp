@@ -1014,7 +1014,7 @@ void TObjEneDf2Bringer::update_stagger_state(s32 reason) {
         if (emitter == NULL) {
             emitter = create_particle_emitter(&node_points[0], 256);
             if (emitter != NULL) {
-                emitter->enable();
+                emitter->skip_next_run();
             }
         } else if (stagger_timer & 1) {
             emitter->set_position(&node_points[0]);
@@ -1084,10 +1084,10 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 if ((e = emitter) == NULL) {
                     emitter = create_particle_emitter(&node_points[3], 235);
                     if (emitter != NULL) {
-                        emitter->enable();
+                        emitter->skip_next_run();
                     }
                 } else if (frame < 11.0f || frame > 28.0f) {
-                    e->enable();
+                    e->skip_next_run();
                 } else {
                     e->set_position(&node_points[3]);
                 }
@@ -1153,10 +1153,10 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                     ang.z = -ANGLE_DEGREES(90);
                     emitter->set_flags(2);
                     emitter->set_direction(&ang);
-                    emitter->enable();
+                    emitter->skip_next_run();
                 }
             } else if (frame < 7.0f || frame > 14.0f) {
-                e->enable();
+                e->skip_next_run();
             } else {
                 e->set_position(&node_points[2]);
             }

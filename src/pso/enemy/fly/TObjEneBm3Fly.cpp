@@ -208,10 +208,10 @@ void TObjEneBm3Fly::run_task() {
             this->particle_effect = create_particle_emitter(&this->body_center, 199);
             effect = this->particle_effect;
             if (effect != NULL) {
-                effect->enable();
+                effect->skip_next_run();
             }
         } else if (this->mode == STATE_DESTROY || this->mode == STATE_DEATH_FALL || this->mode == STATE_BREAKUP) {
-            effect->enable();
+            effect->skip_next_run();
         } else {
             if (this->alternate_phase == 0) {
                 side = 3.0f;
@@ -232,7 +232,7 @@ void TObjEneBm3Fly::run_task() {
     } else {
         effect = this->particle_effect;
         if (effect != NULL) {
-            effect->enable();
+            effect->skip_next_run();
         }
     }
     this->store_position();

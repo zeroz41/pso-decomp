@@ -100,7 +100,7 @@ void TObjEneRe7BeruraPunch::run_task() {
             this->trail_emitter = create_particle_emitter(&this->position, 221);
             if (this->trail_emitter != NULL) {
                 this->trail_emitter->set_flags(2);
-                this->trail_emitter->enable();
+                this->trail_emitter->skip_next_run();
             }
         } else {
             v.x = 40.0f * s;
@@ -114,7 +114,7 @@ void TObjEneRe7BeruraPunch::run_task() {
             this->front_emitter = create_particle_emitter(&this->position, 336);
             if (this->front_emitter != NULL) {
                 this->front_emitter->set_flags(2);
-                this->front_emitter->enable();
+                this->front_emitter->skip_next_run();
             }
         } else {
             v.x = -20.0f * s;
@@ -126,10 +126,10 @@ void TObjEneRe7BeruraPunch::run_task() {
         }
     } else {
         if (this->trail_emitter != NULL) {
-            this->trail_emitter->enable();
+            this->trail_emitter->skip_next_run();
         }
         if (this->front_emitter != NULL) {
-            this->front_emitter->enable();
+            this->front_emitter->skip_next_run();
         }
     }
 }

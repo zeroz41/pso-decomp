@@ -39,7 +39,7 @@ public:
     // Who owns the effect; a client id of NO_ENTITY_ID leaves it unchanged.
     void set_owner_id(u16 id);
     void set_tint_color(s32 tint);
-    void clear_active_flag();
+    void cancel_skip_next_run();
     // The fallback pool particles are allocated from when the alt heap is full.
     static THeap *heap;
     static void free_heap();
@@ -47,7 +47,8 @@ public:
     static NJS_OBJECT *get_particle_model(s32 model);
     // The particle texture list.
     static NJS_TEXLIST *get_instance();
-    void enable();
+    // The next run_task returns early (emit_flags bit 0, cleared there); cancel_skip_next_run takes it back.
+    void skip_next_run();
     static void free_all();
     static ParticleParam *get_particle_by_index(s32 particle_index);
 

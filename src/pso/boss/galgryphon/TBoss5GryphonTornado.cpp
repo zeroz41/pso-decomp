@@ -158,13 +158,13 @@ void TBoss5GryphonTornado::run_task() {
         break;
     case STATE_ENDING:
         if (this->particles[0] != NULL) {
-            this->particles[0]->enable();
+            this->particles[0]->skip_next_run();
         }
         if (this->particles[1] != NULL) {
-            this->particles[1]->enable();
+            this->particles[1]->skip_next_run();
         }
         if (this->particles[2] != NULL) {
-            this->particles[2]->enable();
+            this->particles[2]->skip_next_run();
         }
         if (this->timer > 60) {
             queue_destruction();

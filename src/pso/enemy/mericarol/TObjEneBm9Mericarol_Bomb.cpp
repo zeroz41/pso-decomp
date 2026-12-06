@@ -31,14 +31,14 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     if (TObjEneDD::check_v2_mode()) {
         attack.kind = ATTACK_KIND_DARK;
     } else {
-        switch (owner->get_phase()) {
-        case TObjEneBm9Mericarol::PHASE_MERIKLE:
+        switch (owner->get_species()) {
+        case TObjEneBm9Mericarol::SPECIES_MERIKLE:
             attack.kind = ATTACK_KIND_ICE;
             break;
-        case TObjEneBm9Mericarol::PHASE_MERICUS:
+        case TObjEneBm9Mericarol::SPECIES_MERICUS:
             attack.kind = ATTACK_KIND_THUNDER;
             break;
-        case TObjEneBm9Mericarol::PHASE_MERICAROL:
+        case TObjEneBm9Mericarol::SPECIES_MERICAROL:
         default:
             this->final_blast = final_blast;
             attack.kind = ATTACK_KIND_PHYSICAL;
@@ -46,16 +46,16 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
         }
     }
     this->attack.power = power;
-    switch (owner->get_phase()) {
-    case TObjEneBm9Mericarol::PHASE_MERIKLE:
-        phase_effect_id = 522;
+    switch (owner->get_species()) {
+    case TObjEneBm9Mericarol::SPECIES_MERIKLE:
+        species_effect_id = 522;
         break;
-    case TObjEneBm9Mericarol::PHASE_MERICUS:
-        phase_effect_id = 521;
+    case TObjEneBm9Mericarol::SPECIES_MERICUS:
+        species_effect_id = 521;
         break;
-    case TObjEneBm9Mericarol::PHASE_MERICAROL:
+    case TObjEneBm9Mericarol::SPECIES_MERICAROL:
     default:
-        phase_effect_id = 520;
+        species_effect_id = 520;
         break;
     }
     bodies->radius = 2.0f;
@@ -84,7 +84,7 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     age = 0;
     state = 0;
     effect = NULL;
-    phase_effect = NULL;
+    species_effect = NULL;
     shadow_visible = 1;
 }
 
@@ -93,9 +93,9 @@ TObjEneBm9Mericarol_Bomb::~TObjEneBm9Mericarol_Bomb() {
         effect->queue_destruction();
         effect = NULL;
     }
-    if (phase_effect != NULL) {
-        phase_effect->queue_destruction();
-        phase_effect = NULL;
+    if (species_effect != NULL) {
+        species_effect->queue_destruction();
+        species_effect = NULL;
     }
 }
 
@@ -159,21 +159,22 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
             r1.z = 0;
             effect = spawn_particle_effect_with_rotation(&pos, &r1, 519, PARTICLE_FLAG_ANY_DISTANCE);
             if (effect != NULL) {
-                effect->enable();
+                effect->skip_next_run();
             }
         } else {
             effect->set_position(&pos);
         }
-        if (phase_effect == NULL) {
+        if (species_effect == NULL) {
             r2.x = 0;
             r2.y = this->yaw + ANGLE_DEGREES(90);
             r2.z = 0;
-            phase_effect = spawn_particle_effect_with_rotation(&pos, &r2, phase_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
-            if (phase_effect != NULL) {
-                phase_effect->enable();
+            species_effect =
+                spawn_particle_effect_with_rotation(&pos, &r2, species_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
+            if (species_effect != NULL) {
+                species_effect->skip_next_run();
             }
         } else {
-            phase_effect->set_position(&pos);
+            species_effect->set_position(&pos);
         }
         break;
     }

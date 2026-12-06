@@ -198,11 +198,11 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, 
 
 TParticleCtrl::~TParticleCtrl() {}
 
-void TParticleCtrl::enable() {
+void TParticleCtrl::skip_next_run() {
     emit_flags |= 1;
 }
 
-void TParticleCtrl::clear_active_flag() {
+void TParticleCtrl::cancel_skip_next_run() {
     emit_flags &= ~1;
 }
 

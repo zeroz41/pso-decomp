@@ -128,7 +128,7 @@ void TObjEneRe2Flower_Bomb::run_task() {
         rot.z = 0;
         effect = spawn_particle_effect_with_rotation(&start_position, &rot, 208, 0x40);
         if (effect != NULL) {
-            effect->enable();
+            effect->skip_next_run();
         }
     } else {
         effect->set_position(&start_position);

@@ -82,7 +82,7 @@ TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, 
     bodies->shape = COLLISION_SHAPE_BOX;
     Angle3 angles = { 0, angle - ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
     effect = create_particle_controller_with_angles(&position, &angles, 528, 0x32, 2);
-    effect->clear_active_flag();
+    effect->cancel_skip_next_run();
 }
 
 TObjEneDellBiter_Eff_TpAbsorb1::~TObjEneDellBiter_Eff_TpAbsorb1() {

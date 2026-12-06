@@ -274,7 +274,7 @@ void TObjBoss2Tunnel::update_particles() {
         if (particle == 0) {
             TParticleCtrl *created = create_particle_controller(&boss2_tunnel_particle_pos_table[i], 369, 1);
             if (created != 0) {
-                created->enable();
+                created->skip_next_run();
                 particles[i] = created;
             }
         } else {

@@ -236,11 +236,11 @@ void TObjDoorKey::draw_active_beam() {
 void TObjDoorKey::render() {
     if (this->update_object_view_visibility(400.0f, 20.0f) == 0) {
         if (particle != NULL) {
-            particle->enable();
+            particle->skip_next_run();
         }
     } else {
         if (particle != NULL) {
-            particle->clear_active_flag();
+            particle->cancel_skip_next_run();
         }
         switch (this->is_on) {
         case 0:

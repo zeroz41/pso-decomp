@@ -40,7 +40,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
             particles[i] = create_particle_controller(&particle_pos[i], 15, 1);
             if (particles[i] != NULL) {
                 particles[i]->set_flags(0xC0);
-                particles[i]->enable();
+                particles[i]->skip_next_run();
             }
         }
         break;
@@ -105,13 +105,13 @@ void TAdLoadQuestPrtTxtGC::run_task() {
         for (i = 0; i < particle_count; i++) {
             if (timer > i * 20 && timer < i * 20 + 40) {
                 if (particles[i] != NULL) {
-                    (particles[i])->clear_active_flag();
+                    (particles[i])->cancel_skip_next_run();
                     particle_pos[i].x += 15.6f;
                     (particles[i])->set_position(&particle_pos[i]);
                 }
             } else {
                 if (particles[i] != NULL) {
-                    (particles[i])->enable();
+                    (particles[i])->skip_next_run();
                     particle_pos[i].x = 0.0f;
                     (particles[i])->set_position(&particle_pos[i]);
                 }

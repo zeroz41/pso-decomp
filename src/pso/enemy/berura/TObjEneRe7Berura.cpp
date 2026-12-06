@@ -998,10 +998,10 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
                 if (hand_emitters[i] == 0) {
                     hand_emitters[i] = create_particle_emitter(&body_center, 220);
                     if (hand_emitters[i] != 0) {
-                        hand_emitters[i]->enable();
+                        hand_emitters[i]->skip_next_run();
                     } else {
                         for (s32 j = 0; j < i; j++) {
-                            hand_emitters[j]->enable();
+                            hand_emitters[j]->skip_next_run();
                         }
                         ok = 0;
                         break;
@@ -1011,7 +1011,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
             if (ok != 0) {
                 if (frame < emit_end_frame && frame >= accum) {
                     for (s32 i = 0; i < 2; i++) {
-                        hand_emitters[i]->enable();
+                        hand_emitters[i]->skip_next_run();
                     }
                 } else {
                     for (s32 i = 0; i < 2; i++) {

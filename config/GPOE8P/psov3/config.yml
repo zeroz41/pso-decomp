@@ -3992,7 +3992,7 @@ force_active:
   - bm3_flynest_collider_params
   - bm4_ps_ma_body_motion_names
   - bm5_wolf_decision_row
-  - bm9_mericarol_phase_hp_table
+  - bm9_mericarol_species_hp_table
   - bm_butterfly_lobby_model_names
   - bm_butterfly_lobby_motion_names
   - bm_butterfly_lobby_resource_descriptor
@@ -6801,7 +6801,7 @@ force_active:
   - init_segment_range__11TBoss6Type2Fv
   - init_segments__14TBoss7TentacleFv
   - init_selection__16TAdChrSelASlotGCFv
-  - init_size_tier_and_offsets__19TObjEneBm9MericarolFv
+  - init_species_and_params__19TObjEneBm9MericarolFv
   - enter_shrink__15TObjEneSlimeOneFv
   - init_slime_state__15TObjEneSlimeOneFv
   - init_slot_entries__14TAdSelectTxtGCFP18TAdSelectTxtLayoutl
@@ -7764,8 +7764,8 @@ force_active:
   - music_slot_sample_counts
   - music_afs_work_buffer
   - lbl_8051607C
-  - bm9_mericarol_phase_attack_table
-  - bm9_mericarol_phase_resist_table
+  - bm9_mericarol_species_attack_table
+  - bm9_mericarol_species_resist_table
   - mericarol_zero_vector
   - mericarol_render_target
   - mericarol_render_texture_name

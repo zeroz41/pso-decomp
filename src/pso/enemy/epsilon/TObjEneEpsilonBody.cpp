@@ -615,7 +615,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
         action_timer = 15;
         emitter = create_particle_emitter(&position, 549);
         if (emitter != 0) {
-            emitter->enable();
+            emitter->skip_next_run();
         }
         play_sound_effect(0x4003A64B, &position, 0, 0);
         break;
@@ -640,7 +640,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
                 action_step = PRE_WARP_STEP_CANCEL;
             }
             if (emitter != 0) {
-                emitter->enable();
+                emitter->skip_next_run();
             }
             break;
         case PRE_WARP_STEP_WAIT_GUARDS:
@@ -650,7 +650,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
                 action_timer = 8;
             }
             if (emitter != 0) {
-                emitter->enable();
+                emitter->skip_next_run();
             }
             break;
         case PRE_WARP_STEP_DELAY:

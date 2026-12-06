@@ -3537,7 +3537,7 @@ void TBoss5Gryphon::enable_particles() {
     for (i = 0; i < ARRAY_COUNT(this->parts); i++) {
         if (this->parts[i] != 0) {
             this->parts[i]->set_position(&gryphon_particle_enable_pos);
-            this->parts[i]->enable();
+            this->parts[i]->skip_next_run();
         }
     }
 }
@@ -3587,15 +3587,15 @@ void TBoss5Gryphon::update_low_flight_particles() {
 void TBoss5Gryphon::update_particle_positions() {
     if (particles[0] != NULL) {
         particles[0]->set_position(&gryphon_particle_position_vec);
-        particles[0]->enable();
+        particles[0]->skip_next_run();
     }
     if (particles[1] != NULL) {
         particles[1]->set_position(&gryphon_particle_position_vec);
-        particles[1]->enable();
+        particles[1]->skip_next_run();
     }
     if (particles[2] != NULL) {
         particles[2]->set_position(&gryphon_particle_position_vec);
-        particles[2]->enable();
+        particles[2]->skip_next_run();
     }
 }
 

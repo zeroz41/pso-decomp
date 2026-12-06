@@ -2521,7 +2521,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
                     this->breath_particles[0] = spawn_particle_effect_with_rotation(
                         &this->breath_origin, &rotation, this->effectResource->particle_ids[4], 0x40);
                     if (this->breath_particles[0] != 0) {
-                        this->breath_particles[0]->enable();
+                        this->breath_particles[0]->skip_next_run();
                     }
                 } else {
                     this->breath_particles[0]->set_position(&this->breath_effect_position);
@@ -2531,7 +2531,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
                     this->breath_particles[2] = spawn_particle_effect_with_rotation(
                         &this->breath_origin, &rotation, this->effectResource->particle_ids[5], 0x40);
                     if (this->breath_particles[2] != 0) {
-                        this->breath_particles[2]->enable();
+                        this->breath_particles[2]->skip_next_run();
                         return;
                     }
                 } else {

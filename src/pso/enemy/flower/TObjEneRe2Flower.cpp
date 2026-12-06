@@ -577,14 +577,14 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         if (charge_effect == NULL) {
             charge_effect = create_particle_emitter(&node_points[1], 209);
             if (charge_effect != NULL) {
-                charge_effect->enable();
+                charge_effect->skip_next_run();
             }
         }
         if (charge_effect != NULL) {
             if (frame < 15.0f) {
                 charge_effect->set_position(&node_points[1]);
             } else {
-                charge_effect->enable();
+                charge_effect->skip_next_run();
             }
         }
         if (is_passing_frame(12.0f)) {

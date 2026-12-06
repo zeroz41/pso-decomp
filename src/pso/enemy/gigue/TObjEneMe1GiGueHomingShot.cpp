@@ -98,10 +98,10 @@ void TObjEneMe1GiGueHomingShot::run_task() {
             return;
         }
         if (ptcl0 != NULL) {
-            ptcl0->enable();
+            ptcl0->skip_next_run();
         }
         if (ptcl1 != NULL) {
-            ptcl1->enable();
+            ptcl1->skip_next_run();
         }
         return;
     case STATE_FLY:

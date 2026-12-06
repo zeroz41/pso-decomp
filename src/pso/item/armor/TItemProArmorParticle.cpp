@@ -127,9 +127,9 @@ void TItemEffArmorParticle::run_task() {
             if (item != NULL) {
                 if (item->get_mode() == ITEM_MODE_EQUIPPED) {
                     if (!player->test_actor_flags(ACTOR_FLAG_DEAD) && !item->is_hidden()) {
-                        particle->clear_active_flag();
+                        particle->cancel_skip_next_run();
                     } else {
-                        particle->enable();
+                        particle->skip_next_run();
                     }
                     active = 1;
                     particle->set_position(&player->body_center);

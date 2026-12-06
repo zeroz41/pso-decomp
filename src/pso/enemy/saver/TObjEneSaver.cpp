@@ -1476,7 +1476,7 @@ void TObjEneSaver::update_particle_effect() {
     switch (particle_type) {
     case 0x0:
         if (particle_ctrl != NULL) {
-            particle_ctrl->free_particle_ctrl();
+            particle_ctrl->skip_next_run();
         }
         break;
     default:
@@ -1485,7 +1485,7 @@ void TObjEneSaver::update_particle_effect() {
     case 0x10E:
         if (!(state_flags & 4)) {
             if (particle_ctrl != NULL) {
-                particle_ctrl->free_particle_ctrl();
+                particle_ctrl->skip_next_run();
             }
         } else if ((s32)particle_type_b != (s32)particle_type) {
             if (particle_ctrl != NULL) {

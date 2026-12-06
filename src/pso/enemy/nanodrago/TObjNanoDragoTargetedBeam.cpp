@@ -88,7 +88,7 @@ void TObjNanoDragoTargetedBeam::run_task() {
             return;
         }
         if (effect != NULL) {
-            effect->enable();
+            effect->skip_next_run();
         }
         return;
     case STATE_FLIGHT:

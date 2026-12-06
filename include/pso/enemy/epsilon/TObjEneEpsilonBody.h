@@ -169,7 +169,7 @@ public:
     s32 is_being_destroyed();
     void clear_guard_state_flag(s32 slot);
     TParticleCtrl *warp_emitter; // particle emitter 0x220, created and moved by handle_warp_state
-    TParticleCtrl *emitter;      // particle emitter 0x225 (TParticleCtrl enable/set_position)
+    TParticleCtrl *emitter;      // particle emitter 0x225 (skip_next_run/set_position)
     s32 flags;             // state bits; set_guard_state picks the model from flags & 0x2, update_guard_flag sets 0x80
     s16 guarded;           // 1 while flags & 0x2 shows the guarded model (set_guard_state)
     s16 color_index;       // index of the body colour epsilon_body_colors and of get_table_value_by_index

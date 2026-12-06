@@ -190,7 +190,7 @@ void TOMonumentAncient02::run_task() {
     default:
         object_state = STATE_WAITING;
         if (effect != NULL) {
-            effect->enable();
+            effect->skip_next_run();
         }
         return;
     case STATE_WAITING:
@@ -198,7 +198,7 @@ void TOMonumentAncient02::run_task() {
             submit_cursor_candidate(this, -1);
         }
         if (effect != NULL) {
-            effect->enable();
+            effect->skip_next_run();
             return;
         }
         break;

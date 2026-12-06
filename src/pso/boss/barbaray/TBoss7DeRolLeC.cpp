@@ -1662,10 +1662,10 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
             if (r != 0) {
                 splash_ctrls[i] = (TParticleCtrl *)r;
                 splash_ctrls[i]->set_flags(2);
-                splash_ctrls[i]->enable();
+                splash_ctrls[i]->skip_next_run();
             } else {
                 for (ok = 0; ok < i; ok++) {
-                    splash_ctrls[ok]->enable();
+                    splash_ctrls[ok]->skip_next_run();
                 }
                 ok = 0;
                 break;
@@ -1687,8 +1687,8 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
                     v.x = __fnmsubs(2.0f, w, v.x);
                     splash_ctrls[k * 2 + 1]->set_position(&v);
                 } else {
-                    splash_ctrls[k * 2]->enable();
-                    splash_ctrls[k * 2 + 1]->enable();
+                    splash_ctrls[k * 2]->skip_next_run();
+                    splash_ctrls[k * 2 + 1]->skip_next_run();
                 }
             }
         } else {
@@ -1699,7 +1699,7 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
             v.x -= 40.0f;
             splash_ctrls[1]->set_position(&v);
             for (j = 2; j < ARRAY_COUNT(splash_ctrls); j++) {
-                splash_ctrls[j]->enable();
+                splash_ctrls[j]->skip_next_run();
             }
             splash_joint = 0;
         }
@@ -2878,7 +2878,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
             if (p_ == NULL) {
                 state_emitter = create_particle_emitter(&position, 353);
                 if (state_emitter != NULL) {
-                    state_emitter->enable();
+                    state_emitter->skip_next_run();
                 }
             } else if (frame >= 24.0f && frame <= 30.0f) {
                 s32 r;
@@ -2889,10 +2889,10 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
                 } else if (r == 2) {
                     state_emitter->set_position(&node_positions[8]);
                 } else {
-                    state_emitter->enable();
+                    state_emitter->skip_next_run();
                 }
             } else {
-                p_->enable();
+                p_->skip_next_run();
             }
         }
         switch (state_step) {
