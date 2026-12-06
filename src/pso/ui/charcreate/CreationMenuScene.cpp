@@ -45,14 +45,14 @@ void enable_dressing_room_mode(void) {
 }
 
 s32 TObjCMMainMenu::is_state_3() {
-    return TObjCMMainMenu::state == 3;
+    return TObjCMMainMenu::state == CM_MAIN_MENU_CONFIRMED;
 }
 
 s32 TObjCMMainMenu::is_state_4() {
-    return TObjCMMainMenu::state == 4;
+    return TObjCMMainMenu::state == CM_MAIN_MENU_CANCELLED;
 }
 
-s32 TObjCMMainMenu::get_selected_menu_entry_kind() {
+cm_appearance_kind_id TObjCMMainMenu::get_selected_menu_entry_kind() {
     return menu_entries[entries[selected_entry]].kind;
 }
 

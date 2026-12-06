@@ -56,7 +56,7 @@ CreationModelPart creation_cap_model_parts[10];
 CreationModelPart creation_head_model_parts[5];
 __declspec(section ".data") u32 creation_models_ready;
 #pragma common reset
-s32 creation_resource_ready_state;
+creation_resource_ready_state_id creation_resource_ready_state;
 
 // empty motion name lists of the character-making BmlResourceDescriptors (inferred)
 const char *pla_motion_files[1] = { NULL };
@@ -251,7 +251,7 @@ TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     rotation.x = 0;
     load_creation_shape_rel(this);
     reset_character_creation_figure_rotation();
-    creation_resource_ready_state = 0;
+    creation_resource_ready_state = CREATION_RESOURCES_LOADING;
 }
 
 TCMCharacter::~TCMCharacter() {
@@ -271,7 +271,7 @@ TCMCharacter::~TCMCharacter() {
     chara_select_hair_node_a = 0;
     model = 0;
     delete[] joint_matrices;
-    creation_resource_ready_state = 0;
+    creation_resource_ready_state = CREATION_RESOURCES_LOADING;
     creation_figure_object = 0;
     memcard_access_active = 0;
     char_creation_figure_draw_flag = 0;
@@ -520,14 +520,14 @@ void TCMCharacter::update_chara_preview() {
     state = TCharaMaking::query_state();
     prefetch_creation_textures(state);
     switch (state) {
-    case 3:
+    case CM_APPEARANCE_KIND_HEAD:
         if (chara_select_head_node != 0) {
             bind_head_shape_nodes(creation_player_character,
                                   chara_select_head_node =
                                       creation_head_model_parts[creation_player_character->head].model);
         }
         break;
-    case 4: {
+    case CM_APPEARANCE_KIND_HAIR: {
         s32 hair = creation_player_character->hair;
         NJS_OBJECT *a = creation_hair_model_parts[hair].model;
         NJS_OBJECT *b = creation_cap_model_parts[hair].model;
@@ -540,7 +540,7 @@ void TCMCharacter::update_chara_preview() {
     this->advance_animation();
 }
 
-void request_creation_motion(s32 motion) {
+void request_creation_motion(creation_motion_id motion) {
     if (creation_figure_object == 0 || creation_player_character == 0) {
         return;
     }
@@ -622,14 +622,14 @@ s32 scan_creation_resources(void *context) {
     }
     if (p == end) {
         if (char_select_current_entry == NULL) {
-            creation_resource_ready_state = 0;
+            creation_resource_ready_state = CREATION_RESOURCES_LOADING;
             return 0;
         }
-        creation_resource_ready_state = 1;
+        creation_resource_ready_state = CREATION_RESOURCES_LOADING_PREVIOUS;
         return 1;
     }
     char_select_current_entry = p;
-    creation_resource_ready_state = 2;
+    creation_resource_ready_state = CREATION_RESOURCES_READY;
     return 1;
 }
 

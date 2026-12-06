@@ -7,7 +7,7 @@
 class TObjCMAssignMenu : public TObject {
 public:
     static const char *name;
-    TObjCMAssignMenu(TObject *parent, s32 kind);
+    TObjCMAssignMenu(TObject *parent, cm_appearance_kind_id kind);
     virtual ~TObjCMAssignMenu();
     void draw_assign_sprites();
     virtual void render();
@@ -19,11 +19,11 @@ public:
     void calc_grid_layout();
 
 public:
-    static TObjCMAssignMenu *create(TObject *parent, s32 kind);
+    static TObjCMAssignMenu *create(TObject *parent, cm_appearance_kind_id kind);
 
     CharacterAppearanceFields *appearance;
     s32 enabled;
-    s32 kind;
+    cm_appearance_kind_id kind;
     s32 value;
     s32 limit;
     s32 item_count;

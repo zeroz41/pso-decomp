@@ -6,6 +6,13 @@
 
 extern s32 char_creation_tag_info_selected_index;
 
+// TChCrTagInformationStr::state.
+enum tag_information_str_state_id {
+    TAG_INFORMATION_STR_DELAY = 0, // counts delay down
+    TAG_INFORMATION_STR_FADE_IN = 1,
+    TAG_INFORMATION_STR_FADE_OUT = 2, // another tag was selected; destroys itself at alpha 0
+};
+
 class TChCrTagInformationStr : public TObject {
 public:
     static const char *class_name;
@@ -15,7 +22,7 @@ public:
     virtual void run_task();
     static TChCrTagInformationStr *create(TObject *parent, s32 index);
 
-    s32 state;
+    tag_information_str_state_id state;
     // Compared with char_creation_tag_info_selected_index; picks the text block.
     s32 tag_index;
     s32 text_group;
