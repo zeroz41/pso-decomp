@@ -58,7 +58,7 @@ TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id,
     if (xz_distance_squared(target_pos, origin) < 22500.0f) {
         homing *= 2.0f;
     }
-    state = 0;
+    state = STATE_WAIT;
 }
 
 TObjNanoDragoTargetedBeam::~TObjNanoDragoTargetedBeam() {
@@ -79,12 +79,12 @@ void TObjNanoDragoTargetedBeam::run_task() {
     }
     target = static_cast<TObjChara *>(find_active_entity_by_id(target_id));
     switch (state) {
-    case 0:
+    case STATE_WAIT:
         timer--;
         if (timer <= 0) {
             timer = 0;
             VecCopy(&beam_pos, origin);
-            state = 1;
+            state = STATE_FLIGHT;
             play_sound_effect(0x4003A328, &beam_pos, 0, 0);
             return;
         }
@@ -92,7 +92,7 @@ void TObjNanoDragoTargetedBeam::run_task() {
             effect->enable();
         }
         return;
-    case 1:
+    case STATE_FLIGHT:
         timer++;
         if (timer >= 90) {
             queue_destruction();
