@@ -19,7 +19,7 @@ struct TWindowKeyBoardHard : public TWindowBase {
     u8 apply_accent(u8);
     s32 get_accent_layout();
     u16 lookup_key_char(u8);
-    int is_caps_lock_on();
+    int is_uppercase_only();
     int is_ascii_only();
     u32 input_flags;
     u32 m_64;

@@ -66,15 +66,15 @@ int TWindowKeyBoardBase::get_flag62_bit8() {
     return this->request_flags & 0x8;
 }
 
-int TWindowKeyBoardSoft::get_flag_bit5() {
+int TWindowKeyBoardSoft::is_uppercase_only() {
     return (this->state_flags & 0x20) != 0;
 }
 
-int TWindowKeyBoardSoft::get_flag_bit6() {
+int TWindowKeyBoardSoft::is_alnum_only() {
     return (this->state_flags & 0x40) != 0;
 }
 
-int TWindowKeyBoardSoft::is_cursor_locked() {
+int TWindowKeyBoardSoft::is_digits_only() {
     return (this->state_flags & 0x80) != 0;
 }
 
@@ -335,13 +335,13 @@ void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
             if (code < 0x20) {
                 continue;
             }
-            if (this->get_flag_bit5() != 0 && (code < 'A' || code > 'Z')) {
+            if (this->is_uppercase_only() != 0 && (code < 'A' || code > 'Z')) {
                 code = 22;
             }
-            if (this->get_flag_bit6() != 0 && !TWindowKeyBoardBase::is_alnum(code)) {
+            if (this->is_alnum_only() != 0 && !TWindowKeyBoardBase::is_alnum(code)) {
                 code = 22;
             }
-            if (this->is_cursor_locked() && (code < '0' || code > '9')) {
+            if (this->is_digits_only() && (code < '0' || code > '9')) {
                 code = 22;
             }
             if (code != 22) {
@@ -715,13 +715,13 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
         }
         return;
     }
-    if (get_flag_bit5() != 0 && (code < 'A' || code > 'Z')) {
+    if (is_uppercase_only() != 0 && (code < 'A' || code > 'Z')) {
         return;
     }
-    if (get_flag_bit6() != 0 && !TWindowKeyBoardBase::is_alnum(code)) {
+    if (is_alnum_only() != 0 && !TWindowKeyBoardBase::is_alnum(code)) {
         return;
     }
-    if (is_cursor_locked() && (code < '0' || code > '9')) {
+    if (is_digits_only() && (code < '0' || code > '9')) {
         return;
     }
     m_control->set_input_mode(2);
@@ -827,7 +827,7 @@ s32 TWindowKeyBoardSoft::get_cursor_key() {
 void TWindowKeyBoardSoft::calc_cursor_step(s32 *first_page, s32 *last_page) {
     switch (current_language) {
     case LANGUAGE_JAPANESE:
-        if ((get_flag_bit5() != 0) || (get_flag_bit6() != 0) || is_cursor_locked()) {
+        if ((is_uppercase_only() != 0) || (is_alnum_only() != 0) || is_digits_only()) {
             *first_page = 4;
             *last_page = 4;
             return;
@@ -841,7 +841,7 @@ void TWindowKeyBoardSoft::calc_cursor_step(s32 *first_page, s32 *last_page) {
         *last_page = 5;
         return;
     case LANGUAGE_ENGLISH:
-        if ((get_flag_bit5() != 0) || (get_flag_bit6() != 0) || is_cursor_locked()) {
+        if ((is_uppercase_only() != 0) || (is_alnum_only() != 0) || is_digits_only()) {
             *first_page = 0;
             *last_page = 0;
             return;
@@ -852,7 +852,7 @@ void TWindowKeyBoardSoft::calc_cursor_step(s32 *first_page, s32 *last_page) {
     case LANGUAGE_GERMAN:
     case LANGUAGE_FRENCH:
     case LANGUAGE_SPANISH:
-        if ((get_flag_bit5() != 0) || (get_flag_bit6() != 0) || is_cursor_locked()) {
+        if ((is_uppercase_only() != 0) || (is_alnum_only() != 0) || is_digits_only()) {
             *first_page = 0;
             *last_page = 0;
             return;

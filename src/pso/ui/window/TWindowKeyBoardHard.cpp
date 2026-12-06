@@ -45,7 +45,7 @@ int TWindowKeyBoardHard::is_key_active() {
     return this->input_flags & 0x200;
 }
 
-int TWindowKeyBoardHard::is_caps_lock_on() {
+int TWindowKeyBoardHard::is_uppercase_only() {
     return (this->input_flags & 0x400) != 0;
 }
 
@@ -276,7 +276,7 @@ void TWindowKeyBoardHard::process_key_input(u8 key) {
         }
         ch = (u16)apply_accent((u8)ch);
     }
-    if (is_caps_lock_on() && ((s32)ch >= 'a') && ((s32)ch <= 'z')) {
+    if (is_uppercase_only() && ((s32)ch >= 'a') && ((s32)ch <= 'z')) {
         ch -= 'a' - 'A';
     }
     m_control->set_input_mode(mode);

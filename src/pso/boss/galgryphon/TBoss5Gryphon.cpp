@@ -707,7 +707,7 @@ void TBoss5Gryphon::run_task() {
     update_attack_stat_status();
     update_defense_stat_status();
     if (teammate_state == 0) {
-        if (get_flag_bit6() != 0) {
+        if (has_dead_flag() != 0) {
             this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_DEAD);
         } else {
             this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_DEAD);
@@ -3763,7 +3763,7 @@ s32 TBoss5Gryphon::blocks_camera_view() {
     if (mode == GAL_GRYPHON_MODE_DEMO) {
         return 0;
     }
-    if (get_flag_bit6() != 0) {
+    if (has_dead_flag() != 0) {
         return 0;
     }
     if (flight_mode != FLIGHT_MODE_GROUND) {

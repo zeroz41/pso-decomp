@@ -68,7 +68,7 @@ TBoss5GryphonShockWave::~TBoss5GryphonShockWave() {
 
 void TBoss5GryphonShockWave::run_task() {
     TParticleCtrl *particle;
-    if (this->owner->get_flag_bit6() != 0) {
+    if (this->owner->has_dead_flag() != 0) {
         this->queue_destruction();
         return;
     }

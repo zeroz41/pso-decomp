@@ -20,9 +20,9 @@ struct TWindowKeyBoardSoft : public TWindowBase {
     void update_keyboard_child_input_from_controller(s32);
     void handle_backspace_button(s32);
     s32 get_cursor_key();
-    int get_flag_bit5();
-    int get_flag_bit6();
-    int is_cursor_locked();
+    int is_uppercase_only();
+    int is_alnum_only();
+    int is_digits_only();
     virtual void render();
     void set_flag60_bit1();
     u32 state_flags;

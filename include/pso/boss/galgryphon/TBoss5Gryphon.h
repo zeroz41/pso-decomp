@@ -195,7 +195,7 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
         FLAG_DEATH_STARTED = 0x8,  // set_animation_by_state has started the death script
         FLAG_GROUND_MOVE = 0x10,   // walking or running: apply_velocity moves it over the ground collision
         FLAG_KEEP_VELOCITY = 0x20, // running: apply_velocity leaves out the flight mode's scale_size
-        FLAG_DEAD = 0x40,          // get_flag_bit6; set by the death state: run_task keeps ACTOR_FLAG_DEAD on
+        FLAG_DEAD = 0x40,          // has_dead_flag; set by the death state: run_task keeps ACTOR_FLAG_DEAD on
         FLAG_NO_BODIES = 0x80,     // demo, death and destroy: update_body_colliders disables every body
         // Set by update_spiral_in: the low flight plays the kiri motion and hits with the body, not the wings.
         FLAG_KIRI_FLIGHT = 0x100,
@@ -206,7 +206,7 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
 
     TBoss5Gryphon(TObject *parent, EnemyPlacement *data);
     virtual ~TBoss5Gryphon();
-    int get_flag_bit6();
+    int has_dead_flag();
     static TBoss5Gryphon *get_instance(); // the gryphon of the running fight, NULL without one
     // Hit descriptors of the gryphon's attacks, set up at pos on owner's behalf.
     static void apply_lightning_hit(TBoss5Gryphon *owner, Vec *pos, f32 inner);

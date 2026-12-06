@@ -94,7 +94,7 @@ void TBoss5GryphonTornado::run_task() {
     Vec v;
     CsnHit *r;
     f32 h;
-    if (this->gryphon->get_flag_bit6() != 0) {
+    if (this->gryphon->has_dead_flag() != 0) {
         queue_destruction();
         return;
     }
