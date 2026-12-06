@@ -58,7 +58,7 @@ extern const u8 item_wrapped_flag = 0x40;
 }
 
 const char *TWindowSubStatusDisp::get_meseta_unit() {
-    return get_message_text(0);
+    return get_message_text(TEXT_GAME_MESSAGES_MESETA);
 }
 
 const char *get_text_collection(s32 index) {

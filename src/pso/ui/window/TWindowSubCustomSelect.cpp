@@ -1,5 +1,6 @@
 #pragma defer_codegen off
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowScrollBar.h"
 #include "pso/ui/window/TWindowSubCustomEquip.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -24,6 +25,7 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "fused.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/technique/TechniqueId.h"
 
 SubCustomSelectWindowLayout window_sub_custom_select_layout_entries = {
     3,
@@ -277,7 +279,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
         e += 3;
         (this->row_count)++;
     }
-    o = new WindowHeading(TWindowSubStatusDisp::get_message_10(34), client_index);
+    o = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ACTION_LIST_TITLE), client_index);
     status_display = o;
     pos.x = 196.0f;
     pos.y = __fmadds(51.0f, (f32)(s8)row_count, 18.0f);

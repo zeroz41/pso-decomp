@@ -1,5 +1,6 @@
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -14,8 +15,10 @@
 #include "pso/system/task/TObject.h"
 #include "pso/network/client_id.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/ui/chat/ChatShortcut.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/ui/window/ItemListRow.h"
 
 const char *TWindowSubShortCutList::class_name = "TWindowSubShortCutList";
 // Size argument of the shortcut list window.
@@ -29,7 +32,7 @@ TWindowSubShortCutList::TWindowSubShortCutList(u8 *parent, s32 index)
     m_name = TWindowSubShortCutList::class_name;
     row = index / 4;
     col = index % 4;
-    ensure_status_display(TWindowSubStatusDisp::get_message_10(45));
+    ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_LIST_TITLE));
     storage = new PageIndicator((s8)row, 5, local_client_id);
     set_flag70_bit10();
     refresh_entries();

@@ -1,4 +1,5 @@
 #include "pso/system/SoundEffect.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/memory.h"
 #include "pso/network/NetworkConnect.h"
@@ -92,7 +93,7 @@ void TAdEnterPPPPassGC::run_task() {
 }
 
 void TAdEnterPPPPassGC::open_keyboard_window() {
-    prompt_window = show_message_window(this, 3);
+    prompt_window = show_message_window(this, TEXT_SERIAL_ENTRY_ENTER_PROVIDER_PASSWORD);
     callback_window = create_default_callback();
     if (select_cursor != NULL) {
         select_cursor->reset_entries();

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowSubQuestBoard.h"
 #include "pso/ui/window/WindowDrawContext.h"
@@ -59,7 +60,8 @@ TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
     WindowTextEntry *entry_0;
     WindowHeading *heading;
     m_name = TWindowSubQuestBoardSelect::class_name;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(43), (s32)((s32)this->client_index));
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUEST_BOARD_TITLE),
+                                (s32)((s32)this->client_index));
     this->status_disp = heading;
     state_flags = 0;
     entry_0 = static_cast<WindowTextEntry *>(this->get_array_entry(0));

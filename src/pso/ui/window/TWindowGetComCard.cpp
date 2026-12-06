@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/window/TWindowSubComCard_CardSlots.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -43,11 +44,12 @@ TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
         GuildCardEntry *card = get_received_guild_card_tags();
         text_builder_reset();
         text_builder_append(card->get_name());
-        text_builder_append(static_cast<const char *>(TWindowSubStatusDisp::get_message_10(54)));
+        text_builder_append(
+            static_cast<const char *>(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RECEIVE_GUILD_CARD_PROMPT)));
         message->append_line((get_shared_text_buffer()), 2);
         timer = 0;
     } else {
-        message->append_line((TWindowSubStatusDisp::get_message_10(55)), 0);
+        message->append_line((TWindowSubStatusDisp::get_message_10(TEXT_MENU_GUILD_CARD_INVENTORY_FULL)), 0);
         timer = 900;
     }
     if ((player = get_player_by_client_id(local_client_id)) != NULL) {

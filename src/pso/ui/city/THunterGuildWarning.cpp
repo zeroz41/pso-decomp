@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/ui/city/THunterGuildSeqOnline.h"
 #include "pso/network/client_id.h"
@@ -252,7 +253,7 @@ void THunterGuildWarning::open_warning_windows(s32) {
             windows[id] = TWindowMessage::create(get_window_layout_position(49), size, 1, id);
         }
         if (windows[id] != NULL) {
-            windows[id]->append_line(get_message_text(99), 0x81);
+            windows[id]->append_line(get_message_text(TEXT_GAME_MESSAGES_MEMBERS_NOT_READY), 0x81);
             windows[id]->set_position_xy(scale[0], scale[1]);
         }
         break;
@@ -262,14 +263,14 @@ void THunterGuildWarning::open_warning_windows(s32) {
             windows[id] = TWindowMessage::create(get_window_layout_position(49), size, 1, id);
         }
         if (windows[id] != NULL) {
-            windows[id]->append_line(get_message_text(104), 0x81);
+            windows[id]->append_line(get_message_text(TEXT_GAME_MESSAGES_SYSTEM_MENU_OPEN), 0x81);
             windows[id]->set_position_xy(scale[0], scale[1]);
         }
         break;
     case 2:
         text = 100;
         if (get_game_play_mode() == GAME_PLAY_MODE_BATTLE) {
-            text = 106;
+            text = TEXT_GAME_MESSAGES_LEADER_SELECTING_BATTLE_RULE;
         }
         id = TCameraCtrl::get_nth_view_player_id(0);
         for (i = 0; i < ARRAY_COUNT(windows); i++) {

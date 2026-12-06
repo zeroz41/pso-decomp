@@ -117,7 +117,8 @@ TAdEnterSerialAccessGC::~TAdEnterSerialAccessGC() {
 }
 
 void TAdEnterSerialAccessGC::run_task() {
-    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4)) >> 1);
+    f32 x = 320.0f -
+            (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER)) >> 1);
     serial_entry_status_line_position.y = 250.0f;
     serial_entry_status_line_position.x = x;
     prev_state = input_state;
@@ -128,7 +129,7 @@ void TAdEnterSerialAccessGC::run_task() {
     case 1:
         serial_valid = 0;
         title = new TAdTitleGC(this, 10);
-        message_window = open_message_window(0);
+        message_window = open_message_window(TEXT_SERIAL_ENTRY_ENTER_SERIAL_NUMBER);
         draw_window = create_draw_callback();
         if (cursor != NULL) {
             cursor->reset_entries();
@@ -149,7 +150,7 @@ void TAdEnterSerialAccessGC::run_task() {
             cursor->lock_navigation();
         }
         title = new TAdTitleGC(this, 11);
-        message_window = open_message_window(1);
+        message_window = open_message_window(TEXT_SERIAL_ENTRY_ENTER_ACCESS_KEY);
         draw_window = create_draw_callback();
         keyboard_control = create_keyboard_control(this, 1);
         input_state = 4;
@@ -498,7 +499,7 @@ void TAdEnterSerialAccessGC::draw_screen(void *window, void *context) {
     WindowDrawContext *draw_context = static_cast<WindowDrawContext *>(context);
     static_cast<TWindowBase *>(window)->draw_window_frame(draw_context);
     draw_menu_text_scaled(serial_entry_status_line_position.x, serial_entry_status_line_position.y, 0.8f,
-                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4), -1);
+                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER), -1);
     draw_serial_plates();
     draw_serial_chars(draw_context);
 }

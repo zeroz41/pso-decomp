@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -40,7 +41,7 @@ TWindowDeposit::TWindowDeposit(s16 client)
     const char *text;
 
     m_name = class_name;
-    text = get_message_text(2);
+    text = get_message_text(TEXT_GAME_MESSAGES_DEPOSIT);
     text_width = (f32)calc_text_width(text);
     width = calc_title_overflow_width(96.0f + (12.0f + text_width));
     label = (WindowTextEntry *)get_array_entry(0);

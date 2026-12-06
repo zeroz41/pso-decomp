@@ -66,7 +66,15 @@ static const f32 com_card_choice_list_size[2] = { 405.0f, 144.0f };
 static const f32 com_card_entry_list_size[2] = { 405.0f, 144.0f };
 static const f32 com_card_mode4_message_size[2] = { 206.0f, 122.0f };
 static const f32 com_card_message_size[2] = { 206.0f, 82.0f };
-static const s32 com_card_help_message_ids[] = { 0x47, 0x48, 0x49, 0x4A, 0x4B, 0xF9, 0 };
+static const s32 com_card_help_message_ids[] = {
+    TEXT_MENU_GUILD_CARD_HELP_MY_CARD,
+    TEXT_MENU_GUILD_CARD_HELP_CARD_LIST,
+    TEXT_MENU_GUILD_CARD_HELP_SEARCH_RESULT,
+    TEXT_MENU_GUILD_CARD_HELP_CHOICE_SEARCH,
+    TEXT_MENU_GUILD_CARD_HELP_CHOICE_SETTING,
+    TEXT_MENU_GUILD_CARD_HELP_BLOCK_SENDER,
+    0,
+};
 
 void TWindowMenu::mark_selected_value() {
     set_marked_row((s16)get_selected_value());
@@ -1160,7 +1168,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
     TWindowMenu *w;
     char *name;
     w = create_titled_window_menu_default(get_window_layout_position(131), 12,
-                                          TWindowSubStatusDisp::get_message_10(31));
+                                          TWindowSubStatusDisp::get_message_10(TEXT_MENU_TO_TITLE));
     i = 0;
     do {
         if (i != local_client_id && (player = get_player_by_client_id(i)) != NULL && !player->is_script_controlled() &&
@@ -1170,7 +1178,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
         i++;
     } while (i < 12);
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(210)), 7, 0);
+        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER)), 7, 0);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(213.0f, 124.0f);
@@ -1180,7 +1188,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
 TWindowMenu *TWindowSubComCard::create_single_entry_window() {
     TWindowMenu *menu;
     menu = create_window_menu_default(get_window_layout_position(132), 1);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(56)), 3, 0);
+    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_GUILD_CARD_SENT)), 3, 0);
     menu->disable_input();
     menu->set_scroll_target(213.0f, 64.0f);
     return menu;
@@ -1211,7 +1219,8 @@ TWindowMessageYesNo *TWindowSubComCard::confirm_and_free() {
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       TWindowSubStatusDisp::get_message_10(57), get_window_layout_position(136), 205.0f);
+                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_GUILD_CARD_PROMPT),
+                       get_window_layout_position(136), 205.0f);
     dialog->set_menu_selected_index(1);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
@@ -1220,8 +1229,8 @@ TWindowMessageYesNo *TWindowSubComCard::confirm_and_free() {
 TWindowMessageYesNo *TWindowSubComCard::create_delete_entry_prompt() {
     TWindowMessageYesNo *window;
     window = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(252), get_window_layout_position(150),
-                                         213.0f);
+    window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DELETE_ENTRY),
+                                         get_window_layout_position(150), 213.0f);
     window->set_menu_selected_index(1);
     window->set_choice_menu_flag70_bit10();
     return window;
@@ -1232,15 +1241,16 @@ TWindowMessageYesNo *TWindowSubComCard::open_yesno_dialog() {
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
-                       TWindowSubStatusDisp::get_message_10(256), get_window_layout_position(151), 213.0f);
+                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_ADD_TO_LIST_PROMPT),
+                       get_window_layout_position(151), 213.0f);
     dialog->set_menu_selected_index(1);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
 }
 
 TWindowMenu *TWindowSubComCard::create_result_list_menu() {
-    TWindowMenu *r =
-        create_titled_window_menu_default(get_window_layout_position(137), 8, TWindowSubStatusDisp::get_message_10(33));
+    TWindowMenu *r = create_titled_window_menu_default(
+        get_window_layout_position(137), 8, TWindowSubStatusDisp::get_message_10(TEXT_MENU_RESULT_LIST_TITLE));
     r->set_flag70_bit10();
     return r;
 }
@@ -1269,7 +1279,8 @@ void TWindowSubComCard::rebuild_com_card_list(TWindowMenu *list_window) {
         }
     }
     if (n <= 0) {
-        add_gray_text_entry(list_window, (const char *)(TWindowSubStatusDisp::get_message_10(211)), 6, -1);
+        add_gray_text_entry(list_window, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_DATA)), 6,
+                            -1);
     }
     list_window->update_layout_height(243.0f);
     if (sel == -1) {
@@ -1298,7 +1309,7 @@ TWindowChoiceSetting *TWindowSubComCard::create_choice_search_window() {
     TRecvChoiceSearchOptions *l;
     w = TWindowChoiceSetting::create_choice_setting_window((const NJS_POINT2 *)get_window_layout_position(140),
                                                            (const NJS_POINT2 *)com_card_choice_list_size, 6);
-    w->create_sub_window(get_message_text(73));
+    w->create_sub_window(get_message_text(TEXT_GAME_MESSAGES_CHOICE_SEARCH));
     l = this->search_options;
     idx = 0;
     count = l->header.flags;
@@ -1309,7 +1320,7 @@ TWindowChoiceSetting *TWindowSubComCard::create_choice_search_window() {
             idx++;
         }
     }
-    w->add_text_entry(get_message_text(74), 0);
+    w->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_SEARCH), 0);
     w->set_flag_10();
     return w;
 }
@@ -1330,8 +1341,8 @@ TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
     hard = TLobby::open_hard_keyboard(client_id);
     w = TWindowChoiceSetting::create_choice_setting_window((const NJS_POINT2 *)get_window_layout_position(140),
                                                            (const NJS_POINT2 *)com_card_entry_list_size, 6);
-    w->create_sub_window(TWindowSubStatusDisp::get_message_10(109));
-    w->update_next_entry(TWindowSubStatusDisp::get_message_10(109), this->get_message_10(hard), 0);
+    w->create_sub_window(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING));
+    w->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CHOICE_SETTING), this->get_message_10(hard), 0);
     l = this->search_options;
     idx = -1;
     n = l->header.flags;
@@ -1405,7 +1416,7 @@ TWindowMenu *TWindowSubComCard::create_choice_search_result_menu() {
     ChoiceSearchResult *e;
     ChoiceSearchResultList *l;
     w = create_titled_window_menu_default(get_window_layout_position(142), 32,
-                                          TWindowSubStatusDisp::get_message_10(84));
+                                          TWindowSubStatusDisp::get_message_10(TEXT_MENU_SEARCH_RESULT));
     l = TWindowSubComCard::get_choice_search_results();
     count = l->header.flags;
     e = l->entries;
@@ -1413,7 +1424,7 @@ TWindowMenu *TWindowSubComCard::create_choice_search_result_menu() {
         w->add_text_entry(e->name, 6, i);
     }
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(210)), 7, 0);
+        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER)), 7, 0);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 124.0f);
@@ -1476,7 +1487,7 @@ TWindowMenu *TWindowSubComCard::create_player_select_window() {
     TObjPlayer *p;
     TWindowMenu *w;
     w = create_titled_window_menu_default(get_window_layout_position(148), 12,
-                                          TWindowSubStatusDisp::get_message_10(45));
+                                          TWindowSubStatusDisp::get_message_10(TEXT_MENU_LIST_TITLE));
     i = 0;
     do {
         if (i != local_client_id && (p = get_player_by_client_id(i)) != NULL && !p->is_script_controlled() &&
@@ -1486,7 +1497,7 @@ TWindowMenu *TWindowSubComCard::create_player_select_window() {
         i++;
     } while (i < 12);
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(210)), 7, 0);
+        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER)), 7, 0);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 184.0f);
@@ -1500,14 +1511,15 @@ TWindowMenu *TWindowSubComCard::create_short_mail_list_menu() {
     s32 i;
     ShortMailEntry *e;
     TWindowMenu *w;
-    w = create_titled_window_menu_default(get_window_layout_position(149), 8, TWindowSubStatusDisp::get_message_10(46));
+    w = create_titled_window_menu_default(get_window_layout_position(149), 8,
+                                          TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_LIST_TITLE));
     n = TLobby::get_short_mail_ctrl();
     for (i = n - 1; i >= 0; i--) {
         e = get_short_mail_entry(i);
         w->add_text_entry(e->get_sender_name(), 7, e->get_id());
     }
     if (n <= 0) {
-        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(209)), 7, 0);
+        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_MAIL)), 7, 0);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 184.0f);
@@ -1662,7 +1674,7 @@ TWindowComCard *TWindowSubComCard::apply_selection(s32 index) {
 }
 
 const char *TWindowSubComCard::get_message_10(s32 index) {
-    return TWindowSubStatusDisp::get_message_10(index + 166);
+    return TWindowSubStatusDisp::get_message_10(index + TEXT_MENU_ON);
 }
 
 char *TWindowSubComCard::find_option_text(ChoiceSearchSelection *selections, s32 index) {

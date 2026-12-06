@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/ItemListRow.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TGameListRow.h"
@@ -79,18 +80,18 @@ const char *TGameListRow::get_episode_name(s8 episode) {
     if (episode == 0) {
         return NULL;
     }
-    return TWindowSubStatusDisp::get_message_10(episode + 269);
+    return TWindowSubStatusDisp::get_message_10(episode + (TEXT_MENU_EPISODE_1 - 1));
 }
 
 const char *TGameListRow::get_game_mode_name(s8 mode) {
     if (mode == GAME_PLAY_MODE_NORMAL) {
         return NULL;
     }
-    return TWindowSubStatusDisp::get_message_10(mode + 272);
+    return TWindowSubStatusDisp::get_message_10(mode + TEXT_MENU_PLAY_MODE_NORMAL);
 }
 
 const char *TGameListRow::get_difficulty_name(s8 difficulty) {
-    return TWindowSubStatusDisp::get_message_10(difficulty + 275);
+    return TWindowSubStatusDisp::get_message_10(difficulty + TEXT_MENU_DIFFICULTY_NORMAL);
 }
 
 void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode,

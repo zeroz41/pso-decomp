@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/system/SoundEffect.h"
@@ -35,7 +36,8 @@ TWindowSubSymbolChatPartsSet::TWindowSubSymbolChatPartsSet(const NJS_POINT2 *pos
     selection_out = NULL;
     first_flag_out = first;
     second_flag_out = second;
-    WindowHeading *heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(52), client_index);
+    WindowHeading *heading =
+        new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_SET_TITLE), client_index);
     heading_display = heading;
     offset_x = 21.0f;
     offset_y = 49.0f;

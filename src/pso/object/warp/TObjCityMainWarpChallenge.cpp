@@ -1,6 +1,7 @@
 #include "pso/object/city/CityTraffic.h"
 #include "types.h"
 #include <string.h>
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/object/warp/TObjWarpBossMulti.h"
@@ -218,8 +219,9 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                this->yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(65),
-                                                                  get_window_layout_position(54), 368.0f);
+                this->yes_no_window->open_yes_no_prompt_with_text(
+                    TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_CONFIRM_PLAYERS),
+                    get_window_layout_position(54), 368.0f);
                 this->yes_no_window->set_menu_selected_index(1);
                 this->yes_no_window->set_choice_menu_flag70_bit10();
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
@@ -232,7 +234,8 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                initialize_option_dialog(this->yes_no_window, TWindowSubStatusDisp::get_message_10(66),
+                initialize_option_dialog(this->yes_no_window,
+                                         TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_ACTIVATED),
                                          get_window_layout_position(54), 368.0f);
             }
         }
@@ -477,7 +480,8 @@ void TObjCityMainWarpChallenge::update_warp_window() {
             if (menu_window == NULL) {
                 menu_window = create_window_menu_default(get_window_layout_position(53), 7);
                 if (menu_window != NULL) {
-                    menu_window->add_text_entry(TWindowSubStatusDisp::get_message_10(64), 0, 0, -1);
+                    menu_window->add_text_entry(
+                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_BATTLE_IN_NEXT_AREA), 0, 0, -1);
                     menu_window->disable_input();
                     menu_window->calc_window_size();
                     menu_window->align_menu_entry_positions();

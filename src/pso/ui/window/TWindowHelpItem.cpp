@@ -376,11 +376,12 @@ void TWindowHelpItem::dispatch_item_help() {
         if ((s32)primary_id == -0xFF) {
             help_flags &= ~2;
             lock_page_flip();
-            init_text(TWindowSubStatusDisp::get_message_10(269));
+            init_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESETA_DESCRIPTION));
         } else {
             help_flags &= ~2;
             lock_page_flip();
-            init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, ((s32)primary_id & 0xF) + 24));
+            init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE,
+                                               ((s32)primary_id & 0xF) + TEXT_BATTLE_MODE_FIRE_TRAP_DESCRIPTION));
         }
     } else if (active_item->is_wrapped()) {
         help_flags &= ~2;
@@ -580,12 +581,12 @@ void TWindowHelpItem::init_help_texts() {
     ata_row = (HelpItemStatCompareRow *)(this->get_array_entry(3));
     evp_row = (HelpItemStatCompareRow *)(this->get_array_entry(4));
     lck_row = (HelpItemStatCompareRow *)(this->get_array_entry(5));
-    atp_row->set_help_text(TWindowSubStatusDisp::get_message_10(131));
-    dfp_row->set_help_text(TWindowSubStatusDisp::get_message_10(132));
-    mst_row->set_help_text(TWindowSubStatusDisp::get_message_10(133));
-    ata_row->set_help_text(TWindowSubStatusDisp::get_message_10(134));
-    evp_row->set_help_text(TWindowSubStatusDisp::get_message_10(135));
-    lck_row->set_help_text(TWindowSubStatusDisp::get_message_10(136));
+    atp_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATP));
+    dfp_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DFP));
+    mst_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MST));
+    ata_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATA));
+    evp_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EVP));
+    lck_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_LCK));
 }
 
 void TWindowHelpItem::update_requirements() {
@@ -821,7 +822,7 @@ void TWindowHelpItem::show_armor_resistances() {
     update_resistance_rows();
     label = (WindowTextEntry *)get_array_entry(5);
     value_entry = (TWindowLayoutNumber *)get_array_entry(6);
-    TWindowDuelResult::set_default_status(label, TWindowSubStatusDisp::get_message_10(161));
+    TWindowDuelResult::set_default_status(label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SLOT));
     label->reveal_all();
     value_entry->value = active_item->data1.data_u8[5];
 }
@@ -854,11 +855,11 @@ void TWindowHelpItem::update_resistance_rows() {
         c = (HelpItemStatCompareRow *)(get_array_entry(2));
         d = (HelpItemStatCompareRow *)(get_array_entry(3));
         e = (HelpItemStatCompareRow *)(get_array_entry(4));
-        a->set_help_text(TWindowSubStatusDisp::get_message_10(137));
-        b->set_help_text(TWindowSubStatusDisp::get_message_10(138));
-        c->set_help_text(TWindowSubStatusDisp::get_message_10(139));
-        d->set_help_text(TWindowSubStatusDisp::get_message_10(140));
-        e->set_help_text(TWindowSubStatusDisp::get_message_10(141));
+        a->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EFR));
+        b->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EIC));
+        c->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ETH));
+        d->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EDK));
+        e->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ELT));
         a->set_value(pl->get_efr());
         b->set_value(pl->get_eic());
         c->set_value(pl->get_eth());
@@ -932,9 +933,9 @@ void TWindowHelpItem::show_mag_growth() {
     sy = (HelpItemStatCompareRow *)get_array_entry(1);
     iq = (HelpItemStatCompareRow *)get_array_entry(2);
     up = (WindowTextEntry *)get_array_entry(15);
-    lv->set_help_text(TWindowSubStatusDisp::get_message_10(162));
-    sy->set_help_text(TWindowSubStatusDisp::get_message_10(163));
-    iq->set_help_text(TWindowSubStatusDisp::get_message_10(164));
+    lv->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_LEVEL));
+    sy->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_SYNCHRO));
+    iq->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_IQ));
     sy->set_flag0_bit20();
     lv->set_value(mag.get_level());
     sy->set_value(mag.get_synchro());

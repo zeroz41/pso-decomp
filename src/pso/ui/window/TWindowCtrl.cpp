@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 #include "pso/system/task/TObject.h"
@@ -394,7 +395,7 @@ void TWindowCtrl::update_party_status_rows() {
             pl = get_player_by_client_id(w->get_width());
             if (pl == NULL || TWindowCtrl::has_player_active_menu(local_client_id) ||
                 TWindowCtrl::is_slot_suppressed(local_client_id) || is_flag_bit2_set() || pl->is_script_controlled() ||
-                (pl->obj_isState3_324() && (pl->is_pk_enabled() || pl->get_npc_controller() == 0xFFFF))) {
+                (pl->obj_isState3_324() && (pl->is_pk_enabled() || pl->get_npc_controller() == NO_ENTITY_ID))) {
                 w->request_close();
             } else {
                 w->request_show();
@@ -1122,13 +1123,13 @@ void TWindowCtrl::close_active_window() {
 
 void TWindowCtrl::open_battle_area_window() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
-        instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(274));
+        instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PLAY_MODE_BATTLE));
     }
 }
 
 void TWindowCtrl::open_challenge_area_window() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
-        instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(273));
+        instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PLAY_MODE_CHALLENGE));
     }
 }
 

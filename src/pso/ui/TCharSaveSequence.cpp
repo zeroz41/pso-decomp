@@ -38,6 +38,7 @@
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowSubComCardList.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
+#include "pso/system/TextGroup.h"
 #include "pso/system/save/CharacterFile.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
@@ -109,7 +110,7 @@ void TCharSaveSequence::alloc_download_buffer() {
 void TCharSaveSequence::report_missing_file() {
     state = 11;
     char_save_message_flags &= 0xFFFFFFFE;
-    set_char_slots(10, chr_select_state + 15);
+    set_char_slots(TEXT_GAME_MESSAGES_SAVE_FILE_MISSING_ONLINE, chr_select_state + TEXT_GAME_MESSAGES_SLOT_A);
     init_warps();
 }
 
@@ -154,7 +155,7 @@ void TCharSaveSequence::handle_player_load() {
             default:
                 state = 13;
                 char_save_message_flags &= ~1;
-                set_char_slots(11, -1);
+                set_char_slots(TEXT_GAME_MESSAGES_SAVE_FAILED, -1);
                 init_warps();
                 break;
             }
@@ -187,7 +188,7 @@ void TCharSaveSequence::check_memcard_space() {
         } else {
             state = 10;
             char_save_message_flags &= ~1;
-            set_char_slots(8, -1);
+            set_char_slots(TEXT_GAME_MESSAGES_SAVE_NO_SPACE, -1);
             init_warps();
         }
         break;
@@ -214,7 +215,7 @@ void TCharSaveSequence::wait_character_file_write() {
             default:
                 state = 13;
                 char_save_message_flags &= ~1;
-                set_char_slots(11, -1);
+                set_char_slots(TEXT_GAME_MESSAGES_SAVE_FAILED, -1);
                 init_warps();
                 break;
             }
@@ -430,15 +431,15 @@ void TCharSaveSequence::close_window() {
 void TCharSaveSequence::init_warp() {
     close_window();
     menu = create_window_menu_default(&char_save_menu_position, 2);
-    menu->add_text_entry(get_message_text(14), 6, 1);
+    menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_EXIT_WITHOUT_SAVING), 6, 1);
     menu->update_layout_height(289.0f);
 }
 
 void TCharSaveSequence::init_warps() {
     close_window();
     menu = create_window_menu_default(&char_save_menu_position, 2);
-    menu->add_text_entry(get_message_text(13), 6, 0);
-    menu->add_text_entry(get_message_text(14), 6, 1);
+    menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_SAVE), 6, 0);
+    menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_EXIT_WITHOUT_SAVING), 6, 1);
     menu->update_layout_height(289.0f);
 }
 

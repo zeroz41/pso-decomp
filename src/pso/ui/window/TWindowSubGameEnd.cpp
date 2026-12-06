@@ -1,5 +1,6 @@
 #include "pso/system/TScreenFadeOut.h"
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowSubGameEnd.h"
 #include "pso/ui/window/TWindowMainMenu.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -38,13 +39,13 @@ TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObj
     parent_menu = parent;
     this->client = client;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        text = TWindowSubStatusDisp::get_message_10(59);
+        text = TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUIT_GAME_DISCONNECT_PROMPT);
         width = 469.0f;
     } else if (is_split_screen()) {
-        text = TWindowSubStatusDisp::get_message_10(60);
+        text = TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUIT_GAME_PROMPT);
         width = 312.0f;
     } else {
-        text = TWindowSubStatusDisp::get_message_10(58);
+        text = TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUIT_GAME_OVERWRITE_PROMPT);
         width = 469.0f;
     }
     yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);

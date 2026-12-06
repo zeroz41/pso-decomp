@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowSpritePart.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -103,7 +104,7 @@ TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot)
     this->back_bank = 1;
     this->cursor_frame = 0;
     this->angle = 0xB200;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(35), this->client_index);
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ACTION_MENU_TITLE), this->client_index);
     status_disp = heading;
     this->refresh_palette_slots();
 }

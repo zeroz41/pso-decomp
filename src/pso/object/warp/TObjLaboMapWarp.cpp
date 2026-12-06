@@ -566,7 +566,8 @@ TObjBase *TObjCityAreaWarp::create(ObjectSetData *set_data) {
 void TObjCityAreaWarp::open_confirm_window(s32 client_id) {
     if (menu_window == NULL) {
         menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
-        menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, 36), 0xA, 0, -1);
+        menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, TEXT_FLOOR_NAMES_LOBBY), 0xA, 0,
+                                    -1);
         menu_window->set_flag70_bit10();
         menu_window->disable_input();
         menu_window->calc_window_size();

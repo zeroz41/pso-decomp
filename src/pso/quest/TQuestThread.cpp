@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/system/memory.h"
 #include "pso/system/ResourceFile.h"
 #include "pso/system/Difficulty.h"
@@ -990,7 +991,7 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     }
     prompt_menu = create_window_menu_default(get_window_layout_position(86), 1);
     if (prompt_menu != NULL) {
-        prompt_menu->add_text_entry(get_message_text(71), 0x81, 0);
+        prompt_menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_REWARD_NAME_NOTICE), 0x81, 0);
     }
     prompt_menu->set_scroll_target(442.0f, 64.0f);
     prompt_menu->align_menu_entry_positions();
@@ -1056,7 +1057,7 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
     pos.y = 80.0f;
     message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
     if (message_window != NULL) {
-        ((TWindowMessage *)message_window)->append_line(get_message_text(70), 0x81);
+        ((TWindowMessage *)message_window)->append_line(get_message_text(TEXT_GAME_MESSAGES_CHOOSE_REWARD_TYPE), 0x81);
     }
 }
 
@@ -1126,7 +1127,8 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     pos.y = 80.0f;
     message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
     if (message_window != NULL) {
-        ((TWindowMessage *)message_window)->append_line(get_message_text(72), 0x81);
+        ((TWindowMessage *)message_window)
+            ->append_line(get_message_text(TEXT_GAME_MESSAGES_REWARD_CONFIRM_PROMPT), 0x81);
     }
 }
 

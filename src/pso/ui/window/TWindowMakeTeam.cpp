@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/system/task/TObject.h"
@@ -267,9 +268,9 @@ s32 TWindowMakeTeam::is_enabled() {
 }
 
 const char *TWindowMakeTeam::get_mode_label(s8 index) {
-    return TWindowSubStatusDisp::get_message_10(index + 272);
+    return TWindowSubStatusDisp::get_message_10(index + TEXT_MENU_PLAY_MODE_NORMAL);
 }
 
 const char *TWindowMakeTeam::get_value_label(s8 index) {
-    return TWindowSubStatusDisp::get_message_10(index + 275);
+    return TWindowSubStatusDisp::get_message_10(index + TEXT_MENU_DIFFICULTY_NORMAL);
 }

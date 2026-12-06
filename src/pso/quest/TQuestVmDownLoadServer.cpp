@@ -172,7 +172,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
         static const NJS_POINT2 window_size = { 444.0f, 84.0f };
         NJS_POINT2 pos = window_size;
         quest_download_window = (TWindowMessage *)TWindowMessagePage::set_text(get_window_layout_position(47), &pos, 1);
-        quest_download_window->append_line(get_message_text(62), 0x81);
+        quest_download_window->append_line(get_message_text(TEXT_GAME_MESSAGES_PLEASE_WAIT), 0x81);
         quest_download_window->complete_reveal();
         quest_total_download_bytes = 0;
         quest_received_file_bytes = 0;
@@ -616,22 +616,30 @@ void TQuestVmDownLoadServer::update_mc_select() {
         if (this->message_window == 0) {
             switch (this->status_message_index) {
             case 0:
-                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 0)), 1);
+                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD,
+                                                              TEXT_QUEST_DOWNLOAD_CARD_CARD_NOT_INSERTED)),
+                                    1);
                 return;
             case 1:
-                show_status_message((get_message_text(69)), 1);
+                show_status_message((get_message_text(TEXT_GAME_MESSAGES_DOWNLOAD_NO_FREE_SPACE)), 1);
                 return;
             case 2:
-                show_status_message((get_message_text(96)), 1);
+                show_status_message((get_message_text(TEXT_GAME_MESSAGES_DOWNLOAD_NO_FREE_SPACE_2)), 1);
                 return;
             case 3:
-                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 2)), 1);
+                show_status_message(
+                    (get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_CARD_DAMAGED)),
+                    1);
                 return;
             case 4:
-                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 3)), 1);
+                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD,
+                                                              TEXT_QUEST_DOWNLOAD_CARD_CARD_NOT_COMPATIBLE)),
+                                    1);
                 return;
             case 5:
-                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 4)), 1);
+                show_status_message(
+                    (get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, TEXT_QUEST_DOWNLOAD_CARD_FORMAT_PROMPT)),
+                    1);
                 break;
             }
         }
@@ -705,7 +713,7 @@ void TQuestVmDownLoadServer::check_memcard_slot() {
                 this->status_window = NULL;
             }
             this->status_window = (TWindowBase *)init_shop_judgment_window(get_window_layout_position(43));
-            show_status_message(get_message_text(64), 1);
+            show_status_message(get_message_text(TEXT_GAME_MESSAGES_MEMORY_CARD_OK_PROMPT), 1);
             this->memcard_slot = slot;
             this->state = 6;
             return;
@@ -1178,7 +1186,7 @@ TMCFormatSequence::TMCFormatSequence(TObject *parent, s32 card_slot) : TObject(p
     this->message_window = NULL;
     this->confirm_menu = NULL;
     this->message_group = TEXT_GROUP_GAME_MESSAGES;
-    this->message_id = 101;
+    this->message_id = TEXT_GAME_MESSAGES_CARD_NEEDS_FORMAT;
 }
 
 TMCFormatSequence::~TMCFormatSequence() {

@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TObjSoloPlayWin.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -67,7 +68,7 @@ void TObjSoloPlayWin::open_result_window() {
                                              (const f32 *)solo_play_result_window_extent, 1);
     if (m_result_window != 0) {
         m_result_window->set_depth(70200.0f);
-        m_result_window->append_line((get_message_text(95)), (int)2);
+        m_result_window->append_line((get_message_text(TEXT_GAME_MESSAGES_CHALLENGE_NEEDS_OTHER_USERS)), (int)2);
     }
 }
 

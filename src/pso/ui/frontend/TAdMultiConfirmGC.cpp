@@ -64,7 +64,8 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     ok = new TAdMultiOkGC(this, &arg);
     p = new TAdGuideTxtGC(this);
     guide = p;
-    guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(TEXT_GROUP_MULTI_CONFIRM, 0))));
+    guide->set_line(0, reinterpret_cast<const char *>(
+                           (get_localized_text_entry(TEXT_GROUP_MULTI_CONFIRM, TEXT_MULTI_CONFIRM_ARE_YOU_READY))));
     guide->set_line(1, multi_confirm_empty_line);
     set_preview_camera();
 }

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/player/LocalClientId.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/WindowScrollBar.h"
 #include "pso/ui/window/TWindowKeyBoardBase.h"
@@ -232,12 +233,12 @@ TWindowMenu *init_shop_judgment_window(const NJS_POINT2 *p) {
 TWindowMenu *create_yes_no_window(const NJS_POINT2 *position, s32 id, const char *yes_text, const char *no_text) {
     TWindowMenu *window_menu = create_window_menu(position, 2, id);
     if (yes_text == NULL) {
-        window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(91)), 6, 0);
+        window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_YES)), 6, 0);
     } else {
         window_menu->add_text_entry(yes_text, 6, 0);
     }
     if (no_text == NULL) {
-        window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(92)), 6, 1);
+        window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO)), 6, 1);
     } else {
         window_menu->add_text_entry(no_text, 6, 1);
     }

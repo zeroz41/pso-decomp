@@ -141,16 +141,17 @@ void TAdDialingGC::draw_dialing_status() {
         a[0] = 0;
     }
     sprintf(b, dialing_message_format, a, get_dialing_phone_number());
-    sprintf(c, get_connection_message_text(1), b);
+    sprintf(c, get_connection_message_text(TEXT_CONNECTION_MESSAGES_DIALLING), b);
     draw_menu_font_string_white(c, 23.0f, 351.0f);
 }
 
 void TAdDialingGC::init_dialog() {
-    draw_menu_font_string_white(get_connection_message_text(0), 23.0f, 331.0f);
+    draw_menu_font_string_white(get_connection_message_text(TEXT_CONNECTION_MESSAGES_CONNECTING_TO_PROVIDER), 23.0f,
+                                331.0f);
 }
 
 void TAdDialingGC::refresh_display() {
-    update_dialing_display(8);
+    update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_WEB_MODE_SETTING);
 }
 
 void TAdDialingGC::update_status_display() {
@@ -217,7 +218,7 @@ void TAdDialingGC::handle_state() {
         TAdDialingGC::update_dialing_display(22);
         return;
     default:
-        TAdDialingGC::update_dialing_display(16);
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
         return;
     }
 }
@@ -243,7 +244,7 @@ void TAdDialingGC::update_status_message() {
         TAdDialingGC::update_dialing_display(22);
         return;
     default:
-        TAdDialingGC::update_dialing_display(16);
+        TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_CHECK_CONNECTIONS);
         return;
     }
 }
@@ -301,7 +302,7 @@ void TAdDialingGC::show_guide_button() {
     if (!(this->dial_flags & 2)) {
         GuideButtonSpec spec;
         spec.kind = 1;
-        spec.label = get_localized_text_entry(TEXT_GROUP_OPTIONS, 19);
+        spec.label = get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_CANCEL);
         spec.from.x = 485.0f;
         spec.to.x = 485.0f;
         spec.from.y = 421.0f;
@@ -318,10 +319,10 @@ void TAdDialingGC::update_state_display() {
             this->update_status_display();
             break;
         case 4:
-            TAdDialingGC::update_dialing_display(20);
+            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_WELCOME);
             break;
         case 6:
-            TAdDialingGC::update_dialing_display(3);
+            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_ATTEMPT_FAILED);
             break;
         case 8:
             this->update_status_display();
@@ -337,21 +338,21 @@ void TAdDialingGC::update_state_display() {
     if (this->dial_step == 1) {
         switch (this->selection) {
         case 0:
-            TAdDialingGC::update_dialing_display(23);
+            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECTING_PHONE);
             break;
         case 2:
             init_dialog();
             draw_dialing_status();
             break;
         case 3:
-            TAdDialingGC::update_dialing_display(2);
+            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_SENDING_USER_NAME);
             break;
         case 4:
-            TAdDialingGC::update_dialing_display(20);
+            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_WELCOME);
             break;
         case 6:
         case 8:
-            TAdDialingGC::update_dialing_display(23);
+            TAdDialingGC::update_dialing_display(TEXT_CONNECTION_MESSAGES_DISCONNECTING_PHONE);
             break;
         case 1:
         case 5:

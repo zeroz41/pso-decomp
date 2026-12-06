@@ -333,7 +333,7 @@ TWindowSubEquipKind *TWindowSubMag::setup_list() {
 
     window_layout_position = get_window_layout_position(7);
     equip_kind_window = create_equip_kind_window(window_layout_position, &mag_equip_kind_window_size, this->client_id);
-    equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(41));
+    equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)parent, 0));
     equip_kind_window->set_flag70_bit10();
     equip_kind_window->refresh_mag_item_list(2);
@@ -346,7 +346,7 @@ TWindowSubEquipKind *TWindowSubMag::create_list() {
     const NJS_POINT2 *window_layout_position = get_window_layout_position(13);
     equip_kind_window =
         create_equip_kind_window(window_layout_position, &mag_feed_equip_kind_window_size, this->client_id);
-    equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
+    equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)parent, 2));
     equip_kind_window->set_flag70_bit10();
     equip_kind_window->refresh_usable_item_list();
@@ -418,7 +418,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
         return 0;
     }
     text_builder_reset();
-    text_builder_append(TWindowSubStatusDisp::get_message_10(100));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST));
     append_text_space();
     text_builder_append(get_photon_blast_name(n));
     text_builder_append(TWindowSubStatusDisp::get_message_10(76));
@@ -487,6 +487,6 @@ void TWindowSubMag::update_mag_help() {
             this->message->append_line(mag_empty_line, 0x80);
             return;
         }
-        this->message->append_line(get_help_text_string(selected_blast + 39), 0x80);
+        this->message->append_line(get_help_text_string(selected_blast + TEXT_HELP_FARLLA), 0x80);
     }
 }

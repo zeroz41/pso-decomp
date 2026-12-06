@@ -1732,7 +1732,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     if (TAdSinglePlyChrSelectGC::load_save_from_card() == 0) {
         w = TWindowMessage::create(&chr_select_save_message_window_pos, &chr_select_save_message_window_size.x, 1, 4);
         if (w != NULL) {
-            w->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 4), 3);
+            w->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, TEXT_MULTI_SAVE_SAVE_FILE_MISSING_2), 3);
             w->reparent_to_main_ctrl();
         }
         w->complete_reveal();
@@ -1785,7 +1785,8 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
         if (TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF81 || TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF83) {
             w->append_line(get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 1), 3);
         } else {
-            w->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 5), 3);
+            w->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, TEXT_MULTI_SAVE_CARD_REMOVED_DURING_SAVE),
+                           3);
         }
         w->reparent_to_main_ctrl();
     }

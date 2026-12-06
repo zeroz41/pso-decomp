@@ -98,7 +98,9 @@ void TSnapshotFileSetup::run_task() {
         case -8:
             if ((this->state == 4) && ((s32)this->shown_message != 15)) {
                 this->shown_message = 15;
-                open_confirm_dialog(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 5), 0);
+                open_confirm_dialog(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS,
+                                                             TEXT_CHARACTER_CARD_ERRORS_CARD_NOT_COMPATIBLE_SLOT_B),
+                                    0);
             }
             break;
         }
@@ -218,7 +220,7 @@ void TSnapshotFileSetup::run_task() {
             break;
         case 13:
             if (start_memcard_format(1, 0, 0, 0, 0) == 0) {
-                set_option_and_confirm(8, 0);
+                set_option_and_confirm(TEXT_SNAPSHOT_FORMATTING, 0);
                 this->flags = (s32)(this->flags | 1);
                 this->state = 14;
                 return;

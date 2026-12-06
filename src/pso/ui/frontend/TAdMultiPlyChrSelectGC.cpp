@@ -369,12 +369,14 @@ void TAdMultiPlyChrSelectGC::run_task() {
     if (this->mode != 1 && !TAdMultiPlyChrSelectGC::is_controller_connected(0)) {
         this->controllers_ready = 0;
         this->guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 11)));
+            0, reinterpret_cast<const char *>(get_localized_text_entry(
+                   TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NO_CONTROLLER_IN_SOCKET_1)));
         this->guide->set_line(1, "");
     } else if (this->mode != 1 && TAdMultiPlyChrSelectGC::count_ready() < 2) {
         this->controllers_ready = 0;
         this->guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 12)));
+            0, reinterpret_cast<const char *>(get_localized_text_entry(
+                   TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_REQUIRES_2_CONTROLLERS)));
         this->guide->set_line(1, "");
     } else {
         switch (this->mode) {
@@ -393,43 +395,52 @@ void TAdMultiPlyChrSelectGC::run_task() {
                             this->guide->set_line(1, "");
                         }
                     } else {
-                        this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                     get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                        this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                     get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                        this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(
+                                                     TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                                     TEXT_MULTI_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
+                        this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(
+                                                     TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                                     TEXT_MULTI_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
                     }
                 } else if (this->show_flag_notice == 0) {
                     this->guide->set_line(0, "");
                     this->guide->set_line(1, "");
                 } else {
-                    this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                    this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                    this->guide->set_line(
+                        0, reinterpret_cast<const char *>(get_localized_text_entry(
+                               TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
+                    this->guide->set_line(
+                        1, reinterpret_cast<const char *>(get_localized_text_entry(
+                               TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
                 }
             } else if (this->state >= 3 &&
                        TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor())) {
                 if (this->show_flag_notice == 0) {
                     this->update_guide_text(TAdMultiPlyChrSelectGC::get_clamped_cursor());
                 } else {
-                    this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                    this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                    this->guide->set_line(
+                        0, reinterpret_cast<const char *>(get_localized_text_entry(
+                               TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
+                    this->guide->set_line(
+                        1, reinterpret_cast<const char *>(get_localized_text_entry(
+                               TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
                 }
             } else if (this->show_flag_notice == 0) {
                 this->guide->set_line(0, "");
                 this->guide->set_line(1, "");
             } else {
                 this->guide->set_line(
-                    0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
+                    0, reinterpret_cast<const char *>(get_localized_text_entry(
+                           TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
                 this->guide->set_line(
-                    1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                    1, reinterpret_cast<const char *>(get_localized_text_entry(
+                           TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
             }
             break;
         case 1:
             this->guide->set_line(
-                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 1)));
+                0, reinterpret_cast<const char *>(get_localized_text_entry(
+                       TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_RETURNING_CHARACTER_TO_SLOT_A)));
             this->guide->set_line(1, "");
             break;
         }
@@ -590,14 +601,16 @@ void TAdMultiPlyChrSelectGC::update_button_input() {
         if (this->guide_state != 0) {
             this->guide_state = 0;
             guide->set_line(
-                0, reinterpret_cast<const char *>((get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 11))));
+                0, reinterpret_cast<const char *>((get_localized_text_entry(
+                       TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NO_CONTROLLER_IN_SOCKET_1))));
             guide->set_line(1, "");
         }
     } else if (TAdMultiPlyChrSelectGC::count_ready() < 2) {
         if (this->guide_state != 1) {
             this->guide_state = 1;
             guide->set_line(
-                0, reinterpret_cast<const char *>((get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 12))));
+                0, reinterpret_cast<const char *>((get_localized_text_entry(
+                       TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_REQUIRES_2_CONTROLLERS))));
             guide->set_line(1, "");
         }
     } else {
@@ -1868,7 +1881,9 @@ s32 TAdMultiPlyChrSelectGC::cursor_to_card_index(s32 cursor) {
 
 u8 *TAdMultiPlyChrSelectGC::format_player_number_text(s32 player_number) {
     memset(player_number_text_buffer, 0, sizeof(player_number_text_buffer));
-    sprintf((char *)player_number_text_buffer, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 0),
+    sprintf((char *)player_number_text_buffer,
+            get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                     TEXT_MULTI_CHARACTER_SELECT_SELECT_PLAYER_CHARACTER),
             player_number + 1);
     return player_number_text_buffer;
 }
@@ -1948,7 +1963,9 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_choice_menu() {
 
 TWindowMenu *TAdMultiPlyChrSelectGC::create_moving_notice(const NJS_POINT2 *desc) {
     TWindowMenu *menu = create_window_menu_default(desc, 1);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 6), 0x21, 0);
+    menu->add_text_entry(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_TRANSFERRING_DATA),
+        0x21, 0);
     menu->disable_input();
     menu->set_status_flag_80();
     menu->calc_layout_height(190.0f);
@@ -1957,7 +1974,9 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_moving_notice(const NJS_POINT2 *desc
 
 TWindowMenu *TAdMultiPlyChrSelectGC::create_full_notice(const NJS_POINT2 *desc) {
     TWindowMenu *menu = create_window_menu_default(desc, 1);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 7), 0x21, 0);
+    menu->add_text_entry(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ORIGINAL_NOT_IN_SLOT_B),
+        0x21, 0);
     menu->disable_input();
     menu->set_status_flag_80();
     menu->calc_layout_height(190.0f);
@@ -1967,8 +1986,9 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_full_notice(const NJS_POINT2 *desc) 
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_confirm_window(s32 slot) {
     static const NJS_POINT2 confirm_window_position = { 225.0f, 132.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, slot, 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 8),
-                                         &confirm_window_position, 196.0f);
+    window->open_yes_no_prompt_with_text(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_MOVE_CHARACTER_PROMPT),
+        &confirm_window_position, 196.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -1976,8 +1996,10 @@ TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_confirm_window(s32 slot) {
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_yes_no_dialog() {
     static const NJS_POINT2 yes_no_dialog_position = { 225.0f, 132.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 9),
-                                         &yes_no_dialog_position, 196.0f);
+    window->open_yes_no_prompt_with_text(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                 TEXT_MULTI_CHARACTER_SELECT_MOVE_TO_ORIGINAL_CARD_PROMPT),
+        &yes_no_dialog_position, 196.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -1985,7 +2007,8 @@ TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_yes_no_dialog() {
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_delete_prompt() {
     static const NJS_POINT2 delete_prompt_position = { 407.0f, 172.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 10),
+    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                                                  TEXT_MULTI_CHARACTER_SELECT_TEMPORARY_DELETE_PROMPT),
                                          &delete_prompt_position, 209.0f);
     window->set_menu_selected_index(1);
     return window;
