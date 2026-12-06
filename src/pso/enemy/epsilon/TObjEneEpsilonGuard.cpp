@@ -63,22 +63,12 @@ EnemyMoveParams epsilon_guard_params = {
 TObjMotionAction epsilon_guard_action_table[1] = {
     { MOTION_MODE_LOOP, 0, 2, 1.0f, 0 },
 };
+// clang-format off
 CollisionBody epsilon_guard_model_desc[2] = {
-    { { 0.0f, 12.0f, 0.0f },
-      2.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
-    { { 0.0f, 12.0f, 0.0f },
-      36.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 12.0f, 0.0f }, 2.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.0f, 0.0f }, 36.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 s32 TObjEneEpsilon::update_movement_status() {
     return 0;
@@ -139,7 +129,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     break_timer = 0;
     orbit_angle = 0;
     orbit_angle_step = 0;
-    mode = 0;
+    mode = EPSILON_GUARD_STATE_FOLLOW_BODY;
     dispatch_action(mode, ENEMY_STATE_ENTER);
     collider = new TObjCollidable(NULL);
     init_collision_body_parts(collider, &epsilon_guard_model_desc[1], 1);
@@ -184,29 +174,29 @@ void TObjEneEpsilonGuard::run_task() {
             VecCopy(&position, &body->position);
             update_center_position();
         }
-    } else if (mode == 0) {
-        transition_enemy_state(0);
+    } else if (mode == EPSILON_GUARD_STATE_FOLLOW_BODY) {
+        transition_enemy_state(EPSILON_GUARD_STATE_FOLLOW_BODY);
     }
 }
 
 void TObjEneEpsilonGuard::dispatch_action(u32 state, s32 msg) {
     switch (state) {
-    case 0:
+    case EPSILON_GUARD_STATE_FOLLOW_BODY:
         handle_event(msg);
         return;
-    case 1:
+    case EPSILON_GUARD_STATE_MOVE_OUT:
         state_move_out(msg);
         return;
-    case 2:
+    case EPSILON_GUARD_STATE_ORBIT:
         state_orbit(msg);
         return;
-    case 3:
+    case EPSILON_GUARD_STATE_FADE_OUT:
         state_fade_out(msg);
         return;
-    case 4:
+    case EPSILON_GUARD_STATE_BREAK:
         handle_break_state(msg);
         return;
-    case 5:
+    case EPSILON_GUARD_STATE_DESTROY:
         handle_message(msg);
         return;
     }
@@ -263,9 +253,9 @@ void TObjEneEpsilonGuard::update_guard_state() {
         body = find_entity_by_id(body_id);
         if ((body == NULL) || (((TObjEneEpsilonBody *)body)->is_being_destroyed() == 1)) {
             if (flags & 0x10) {
-                transition_enemy_state(5);
+                transition_enemy_state(EPSILON_GUARD_STATE_DESTROY);
             } else {
-                transition_enemy_state(4);
+                transition_enemy_state(EPSILON_GUARD_STATE_BREAK);
             }
         } else {
             current_target = (TObjChara *)body;
@@ -278,7 +268,7 @@ void TObjEneEpsilonGuard::update_guard_state() {
             return;
         }
         state = mode;
-        if ((state != 4) && (state != 5)) {
+        if ((state != EPSILON_GUARD_STATE_BREAK) && (state != EPSILON_GUARD_STATE_DESTROY)) {
             play_persistent_sound(0x4003AD43, this, &position, 0, 0);
         }
     }
@@ -291,34 +281,34 @@ void TObjEneEpsilonGuard::update_effect_attack() {
     TObjEneEpsilonBody *body;
     if (flags & 0x20) {
         switch (effect_step) {
-        case 0:
+        case EPSILON_GUARD_EFFECT_STEP_START:
             effect_scale = 0.0f;
             effect_timer = 0;
             effect_frame = 0.0f;
-            effect_step = 1;
+            effect_step = EPSILON_GUARD_EFFECT_STEP_GROW;
             emitter = create_particle_emitter(&body_center, 545);
             break;
-        case 1:
+        case EPSILON_GUARD_EFFECT_STEP_GROW:
             effect_scale += 0.1f;
             if (emitter != NULL) {
                 emitter->set_position(&body_center);
             }
             if (effect_scale >= 1.0f) {
                 effect_scale = 1.0f;
-                effect_step = 2;
+                effect_step = EPSILON_GUARD_EFFECT_STEP_HOLD;
             }
             break;
-        case 2:
+        case EPSILON_GUARD_EFFECT_STEP_HOLD:
             effect_timer++;
             if (emitter != NULL) {
                 emitter->set_position(&body_center);
             }
             if (effect_timer >= epsilon_guard_movement_params->attack_hold_frames) {
                 effect_scale = 1.0f;
-                effect_step = 3;
+                effect_step = EPSILON_GUARD_EFFECT_STEP_SHRINK;
             }
             break;
-        case 3:
+        case EPSILON_GUARD_EFFECT_STEP_SHRINK:
             effect_scale -= 0.1f;
             if (emitter != NULL) {
                 emitter->set_position(&body_center);
@@ -378,14 +368,14 @@ void TObjEneEpsilonGuard::handle_event(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        set_next_mode(0);
+        set_next_mode(EPSILON_GUARD_STATE_FOLLOW_BODY);
         set_intangible();
         flags |= 0x10;
         flags &= ~5;
         return;
     case ENEMY_STATE_DECIDE:
         if (flags & 1) {
-            transition_enemy_state(1);
+            transition_enemy_state(EPSILON_GUARD_STATE_MOVE_OUT);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -399,13 +389,13 @@ void TObjEneEpsilonGuard::state_move_out(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        set_next_mode(1);
+        set_next_mode(EPSILON_GUARD_STATE_MOVE_OUT);
         flags &= ~0x216;
         clear_intangible();
         return;
     case ENEMY_STATE_DECIDE:
         if (flags & 2) {
-            transition_enemy_state(2);
+            transition_enemy_state(EPSILON_GUARD_STATE_ORBIT);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -433,24 +423,24 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        set_next_mode(2);
+        set_next_mode(EPSILON_GUARD_STATE_ORBIT);
         flags |= 4;
         flags &= ~0x18;
         clear_intangible();
-        state_step = 0;
+        state_step = EPSILON_GUARD_ORBIT_STEP_START;
         orbit_angle = rotation.y;
         orbit_angle_step = 0;
         return;
     case ENEMY_STATE_DECIDE:
         if (flags & 8) {
-            transition_enemy_state(3);
+            transition_enemy_state(EPSILON_GUARD_STATE_FADE_OUT);
         }
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
-        case 0:
+        case EPSILON_GUARD_ORBIT_STEP_START:
             if (flags & 0x100) {
                 orbit_angle_step = (s32)((-65536.0f * epsilon_guard_movement_params->orbit_speed) /
                                          (6.283184f * epsilon_guard_movement_params->orbit_radius));
@@ -458,14 +448,14 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
                 orbit_angle_step = (s32)((65536.0f * epsilon_guard_movement_params->orbit_speed) /
                                          (6.283184f * epsilon_guard_movement_params->orbit_radius));
             }
-            state_step = 1;
+            state_step = EPSILON_GUARD_ORBIT_STEP_ORBIT;
             break;
-        case 1:
+        case EPSILON_GUARD_ORBIT_STEP_ORBIT:
             body = (TObjEneEpsilonBody *)find_entity_by_id(body_id);
             if (body != NULL) {
                 if (TObjEneEpsilonBody::is_orbit_paused() == 1) {
                     flags &= ~4;
-                    state_step = 2;
+                    state_step = EPSILON_GUARD_ORBIT_STEP_PAUSED;
                 } else if (body->test_flag_20() != 1) {
                     goto orbit;
                 }
@@ -478,10 +468,10 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
                                                   epsilon_guard_movement_params->orbit_speed);
             }
             break;
-        case 2:
+        case EPSILON_GUARD_ORBIT_STEP_PAUSED:
             if ((find_entity_by_id(body_id) != 0U) && !TObjEneEpsilonBody::is_orbit_paused()) {
                 flags |= 4;
-                state_step = 1;
+                state_step = EPSILON_GUARD_ORBIT_STEP_ORBIT;
             }
             break;
         }
@@ -495,7 +485,7 @@ void TObjEneEpsilonGuard::state_fade_out(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        set_next_mode(3);
+        set_next_mode(EPSILON_GUARD_STATE_FADE_OUT);
         fade.set_rate_from_divisor(20);
         fade.reset_color();
         flags &= ~0x14;
@@ -503,7 +493,7 @@ void TObjEneEpsilonGuard::state_fade_out(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (fade.decay_value_toward_floor() != 0) {
-            transition_enemy_state(0);
+            transition_enemy_state(EPSILON_GUARD_STATE_FOLLOW_BODY);
             flags |= 0x10;
             set_intangible();
             break;
@@ -521,7 +511,7 @@ void TObjEneEpsilonGuard::handle_break_state(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        set_next_mode(4);
+        set_next_mode(EPSILON_GUARD_STATE_BREAK);
         flags |= 0x40;
         flags &= ~0x14;
         clear_intangible();
@@ -531,7 +521,7 @@ void TObjEneEpsilonGuard::handle_break_state(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_step == 1) {
-            transition_enemy_state(5);
+            transition_enemy_state(EPSILON_GUARD_STATE_DESTROY);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -621,7 +611,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
             chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
             return;
         }
-    } else if (this->mode == 3) {
+    } else if (this->mode == EPSILON_GUARD_STATE_FADE_OUT) {
         this->fade.set_flags_and_apply_damage_color();
         if (!((s32)main_task.get_task_flags() & 0x200)) {
             model_render_flags = saved_model_render_flags;
@@ -660,7 +650,7 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
     this->update_primary_light();
     if (fade->updateFromCamera(&this->body_center) != 0) {
         fade->clear_flag_and_notify();
-    } else if (this->mode == 3) {
+    } else if (this->mode == EPSILON_GUARD_STATE_FADE_OUT) {
         this->fade.clear_flag_and_notify();
     }
     model_render_flags = saved_model_render_flags;
@@ -708,7 +698,7 @@ void TObjEneEpsilonGuard::set_flag_8_and_notify() {
 }
 
 void TObjEneEpsilonGuard::clear_and_flag_state() {
-    effect_step = 0;
+    effect_step = EPSILON_GUARD_EFFECT_STEP_START;
     flags |= 0x20;
     clear_all_status_effects();
 }
@@ -743,7 +733,7 @@ s32 TObjEneEpsilonGuard::is_guard_active() {
     if (actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
-    if (mode != 1) {
+    if (mode != EPSILON_GUARD_STATE_MOVE_OUT) {
         return 0;
     }
     return ((u32)flags >> 9) & 1;
