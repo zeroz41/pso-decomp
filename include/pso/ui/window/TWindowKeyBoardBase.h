@@ -41,11 +41,12 @@ struct TWindowKeyBoardBase : public TWindowBase {
     virtual void render();
     virtual void run_task();
     void insert_character(u16 code);
-    // The four input modes TKeyBoardControl's constructor selects (numbered by its mode argument).
-    void set_mode0();
-    void set_mode1();
-    void set_mode2();
-    void set_mode3();
+    // The character filters TKeyBoardControl's constructor selects by its mode argument (0..3): ASCII only,
+    // A-Z only, letters and digits only, 0-9 only.
+    void set_ascii_only();
+    void set_uppercase_only();
+    void set_alnum_only();
+    void set_digits_only();
     int is_confirmed();
     void set_flag62_bit2();
     int is_cancelled();

@@ -1021,21 +1021,21 @@ void TWindowKeyBoardBase::load_input_mode_options() {
     }
 }
 
-void TWindowKeyBoardBase::set_mode0() {
+void TWindowKeyBoardBase::set_ascii_only() {
     composition_flags = 18;
 }
 
-void TWindowKeyBoardBase::set_mode1() {
-    set_mode0();
+void TWindowKeyBoardBase::set_uppercase_only() {
+    set_ascii_only();
     composition_flags |= 0x80;
 }
 
-void TWindowKeyBoardBase::set_mode2() {
-    set_mode0();
+void TWindowKeyBoardBase::set_alnum_only() {
+    set_ascii_only();
     composition_flags |= 0x100;
 }
 
-void TWindowKeyBoardBase::set_mode3() {
+void TWindowKeyBoardBase::set_digits_only() {
     composition_flags = 530;
 }
 

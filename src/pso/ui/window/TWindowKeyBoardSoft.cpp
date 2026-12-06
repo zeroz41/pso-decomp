@@ -496,39 +496,39 @@ void TWindowKeyBoardSoft::update_close_mode() {
     }
 }
 
-void TWindowKeyBoardSoft::set_mode0() {
+void TWindowKeyBoardSoft::set_ascii_only() {
     if (m_control != NULL) {
         state_flags |= 1;
-        m_control->set_mode0();
+        m_control->set_ascii_only();
         reset_layout_page();
     }
 }
 
-void TWindowKeyBoardSoft::set_mode1() {
+void TWindowKeyBoardSoft::set_uppercase_only() {
     state_flags |= 0x20;
     if (m_control != NULL) {
-        m_control->set_mode1();
-        set_mode0();
+        m_control->set_uppercase_only();
+        set_ascii_only();
     }
 }
 
-void TWindowKeyBoardSoft::set_mode2() {
+void TWindowKeyBoardSoft::set_alnum_only() {
     TWindowKeyBoardBase *control;
     state_flags |= 0x40;
     control = m_control;
     if (control != NULL) {
-        control->set_mode2();
-        set_mode0();
+        control->set_alnum_only();
+        set_ascii_only();
     }
 }
 
-void TWindowKeyBoardSoft::set_mode3() {
+void TWindowKeyBoardSoft::set_digits_only() {
     TWindowKeyBoardBase *control;
     state_flags |= 0x80;
     control = m_control;
     if (control != NULL) {
-        control->set_mode3();
-        set_mode0();
+        control->set_digits_only();
+        set_ascii_only();
     }
 }
 

@@ -15,12 +15,12 @@ struct TWindowKeyBoardHard : public TWindowBase {
     void process_all_key_states();
     void process_key_input(u8);
     s32 handle_control_key(u8);
-    s32 lookup_key_repeat_state(u8, u8);
+    s32 handle_dead_key(u8, u8);
     u8 apply_accent(u8);
-    s32 poll_input();
+    s32 get_accent_layout();
     u16 lookup_key_char(u8);
     int is_caps_lock_on();
-    int is_input_mode_3();
+    int is_ascii_only();
     u32 input_flags;
     u32 m_64;
     s32 mode_label_timer; // frames the input-mode label stays drawn after a key press (60 in Japanese)
@@ -44,11 +44,11 @@ struct TWindowKeyBoardHard : public TWindowBase {
     s32 is_printable_key(u8 key);
     s32 has_non_modifier_key();
     s32 translate_key_char(u8 key, u16 *out_char);
-    s32 get_input_mode();
-    void set_mode0();
-    void set_mode1();
-    void set_mode2();
-    void set_mode3();
+    s32 get_accent_language();
+    void set_ascii_only();
+    void set_uppercase_only();
+    void set_alnum_only();
+    void set_digits_only();
     void set_flag60_bit200();
     void clear_flag60_bit200();
     int is_key_held();

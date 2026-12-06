@@ -33,10 +33,10 @@ struct TWindowKeyBoardSoft : public TWindowBase {
     TWindowKeyBoardBase *m_control;
     f32 calc_key_coord(s32 count);
     void update_focus_flags();
-    void set_mode0();
-    void set_mode1();
-    void set_mode2();
-    void set_mode3();
+    void set_ascii_only();
+    void set_uppercase_only();
+    void set_alnum_only();
+    void set_digits_only();
     void reset_layout_page();
     void update_close_mode();
     s32 hit_test_relative(WindowDrawContext *ctx, TexturedQuad *quad);

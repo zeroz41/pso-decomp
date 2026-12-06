@@ -31,29 +31,29 @@ TKeyBoardControl::TKeyBoardControl(TObject *parent, u32 width, u32 lines, u8 mod
     switch (mode) {
     case 0:
         flags |= 2;
-        m_base->set_mode0();
-        m_hard->set_mode0();
-        m_soft->set_mode0();
+        m_base->set_ascii_only();
+        m_hard->set_ascii_only();
+        m_soft->set_ascii_only();
         break;
     case 1:
         flags |= 2;
         flags |= 8;
-        m_hard->set_mode1();
-        m_soft->set_mode1();
-        m_base->set_mode1();
+        m_hard->set_uppercase_only();
+        m_soft->set_uppercase_only();
+        m_base->set_uppercase_only();
         break;
     case 2:
         flags |= 2;
         flags |= 0x10;
-        m_hard->set_mode2();
-        m_soft->set_mode2();
-        m_base->set_mode2();
+        m_hard->set_alnum_only();
+        m_soft->set_alnum_only();
+        m_base->set_alnum_only();
         break;
     case 3:
         flags |= 0x20;
-        m_hard->set_mode3();
-        m_soft->set_mode3();
-        m_base->set_mode3();
+        m_hard->set_digits_only();
+        m_soft->set_digits_only();
+        m_base->set_digits_only();
         break;
     }
 }
