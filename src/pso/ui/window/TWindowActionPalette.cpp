@@ -174,7 +174,7 @@ void TWindowActionPalette::run_task() {
     } else {
         help->color = 0xFF666666;
     }
-    v = player->select_action_palette_and_apply(0, 0, ACTION_PALETTE_SLOT_TARGET);
+    v = player->get_selected_palette_tag_slot(0, 0, ACTION_PALETTE_SLOT_TARGET);
     if (v == 0) {
         v = palette->get_current_tag_slot(ACTION_PALETTE_SLOT_A);
         update_slot_sprites(0, palette->get_current_tag_mode(ACTION_PALETTE_SLOT_A), v);

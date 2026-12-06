@@ -368,7 +368,7 @@ void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s) {
     d->power = s->power;
 }
 
-s32 TObjChara::obj_isState3_324() {
+s32 TObjChara::is_local_npc() {
     return this->control_state == CONTROL_STATE_LOCAL_NPC;
 }
 
@@ -404,7 +404,7 @@ s16 TObjChara::get_actor_tp() {
     return this->tp;
 }
 
-s32 TObjChara::obj_isState2_324() {
+s32 TObjChara::is_remotely_controlled() {
     return this->control_state == CONTROL_STATE_REMOTE;
 }
 
@@ -1093,7 +1093,7 @@ s32 TObjChara::update_evp_status() {
         this->clear_harmful_statuses();
         return 1;
     }
-    if (this->obj_isState2_324()) {
+    if (this->is_remotely_controlled()) {
         if (!this->test_actor_flags(ACTOR_STATUS_SLOT0_MASK)) {
             switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_A)) {
             case ATTACK_KIND_PARALYSIS:
@@ -1302,7 +1302,7 @@ s32 TObjChara::update_attack_stat_status() {
         this->adjust_atp_range(
             (s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
         this->status_effects[STATUS_SLOT_ATTACK].clear();
-    } else if (this->obj_isState2_324()) {
+    } else if (this->is_remotely_controlled()) {
         this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
         this->adjust_atp_range(
             (s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
@@ -1341,7 +1341,7 @@ s32 TObjChara::update_defense_stat_status() {
         }
         this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
         this->status_effects[STATUS_SLOT_DEFENSE].clear();
-    } else if (this->obj_isState2_324()) {
+    } else if (this->is_remotely_controlled()) {
         this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
         this->status_effects[STATUS_SLOT_DEFENSE].clear();
     }
@@ -1898,9 +1898,9 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
         return 0.0f;
     }
     attach_mine_trap(attacker);
-    if (this->obj_isState2_324()) {
+    if (this->is_remotely_controlled()) {
         immune = 1;
-    } else if (attacker->obj_isState2_324()) {
+    } else if (attacker->is_remotely_controlled()) {
         if (this->is_locally_controlled() && ((TObjPlayer *)attacker)->pk_state.is_enabled()) {
             immune = 0;
         } else {
@@ -2010,7 +2010,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
 void TObjChara::apply_knockback_from_attacker(TObjBase *attacker, f32) {
     Vec diff;
     f32 scale;
-    if (this->obj_isState2_324() != 1 && !this->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
+    if (this->is_remotely_controlled() != 1 && !this->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
         VecCopy(&diff, &attacker->position);
         subtract_vector(&diff, &position);
         if ((diff.x * diff.x) + (diff.z * diff.z) < (1e-05f)) {
@@ -2056,22 +2056,22 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         info.kind != ATTACK_KIND_SHIFTA && info.kind != ATTACK_KIND_DEBAND && info.kind != ATTACK_KIND_ACTION_HOLD &&
         (test_actor_flags(ACTOR_FLAG_INVULNERABLE) ||
          (coll != NULL && (coll->flags & (COLLISION_BODY_IGNORE_ATTACK | COLLISION_BODY_INVULNERABLE))))) {
-        if (!obj_isState2_324()) {
+        if (!is_remotely_controlled()) {
             try_apply_damage(&pos, 0);
         }
         return 0.0f;
     }
     attacker = (TObjChara *)att;
     attach_mine_trap(att);
-    if (obj_isState2_324()) {
+    if (is_remotely_controlled()) {
         if ((u32)(info.kind - ATTACK_KIND_HEAL) <= 3 || info.kind == ATTACK_KIND_DEBAND) {
             immune = 0;
         } else {
             immune = 1;
         }
     } else if (this->attacker_id < FIRST_ENEMY_ID && get_main_phase() == MAIN_PHASE_ONLINE) {
-        if (attacker->obj_isState2_324()) {
-            if (this->is_locally_controlled() || obj_isState3_324()) {
+        if (attacker->is_remotely_controlled()) {
+            if (this->is_locally_controlled() || is_local_npc()) {
                 if ((u32)(info.kind - ATTACK_KIND_HEAL) <= 4 || ((TObjPlayer *)att)->pk_state.is_enabled()) {
                     immune = 0;
                 } else {
@@ -2105,7 +2105,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     }
     switch (info.kind) {
     case ATTACK_KIND_PHYSICAL:
-        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.2f;
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2124,7 +2124,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case ATTACK_KIND_FIRE:
-        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_FIRE]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2143,7 +2143,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case ATTACK_KIND_ICE:
-        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_ICE]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2170,7 +2170,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case ATTACK_KIND_THUNDER:
-        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_THUNDER]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2192,7 +2192,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case ATTACK_KIND_LIGHT:
-        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_LIGHT]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2211,7 +2211,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case ATTACK_KIND_DARK:
-        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             if (!is_boss_area() ||
                 (game_difficulty_selection == DIFFICULTY_ULTIMATE && this->attacker_id >= FIRST_ENEMY_ID)) {
                 if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
@@ -2239,7 +2239,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         break;
     case ATTACK_KIND_ANTI:
         dmg = 0.0f;
-        if (obj_isState3_324()) {
+        if (is_local_npc()) {
             this->clear_harmful_statuses();
         } else {
             this->apply_anti_technique(anti_level);
@@ -2326,7 +2326,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         break;
     case ATTACK_KIND_ICE_NO_FREEZE:
-        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_ICE]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2353,7 +2353,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         this->resurrect();
         break;
     case ATTACK_KIND_FIXED_DAMAGE:
-        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !is_remotely_controlled()) {
             dmg = info.power;
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
@@ -2449,9 +2449,9 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         return 0.0f;
     }
     attach_mine_trap(att);
-    if (obj_isState2_324()) {
+    if (is_remotely_controlled()) {
         immune = 1;
-    } else if (att->obj_isState2_324()) {
+    } else if (att->is_remotely_controlled()) {
         if (this->is_locally_controlled() && ((TObjPlayer *)att)->pk_state.is_enabled()) {
             immune = 0;
         } else {
@@ -2504,16 +2504,16 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             dmg = 1.0f;
         }
         if (TObjPlayer::get_player_count() != 0) {
-            if (this->is_locally_controlled() && att->obj_isState2_324()) {
+            if (this->is_locally_controlled() && att->is_remotely_controlled()) {
                 att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_HP, (s32)dmg);
                 this->send_update_entity_stat(attacker_id, ENTITY_STAT_SUBTRACT_HP, (s32)dmg);
                 receive_physical_attack(att, 0.6f);
-            } else if (!obj_isState2_324() || att->get_entity_id() >= FIRST_ENEMY_ID) {
+            } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
                 if (att->is_locally_controlled()) {
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_HP, (s32)dmg);
                     draw_hp_label(this, &pos, 10, dmg);
                     subtract_actor_hp(this, dmg);
-                } else if (!att->obj_isState2_324()) {
+                } else if (!att->is_remotely_controlled()) {
                     add_actor_hp(att, dmg);
                     dispatch_weapon_special_effect(att, this, &pos, 1);
                     subtract_actor_hp(this, dmg);
@@ -2525,7 +2525,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_HP, (s32)dmg);
                 draw_hp_label(this, &pos, 10, dmg);
                 subtract_actor_hp(this, dmg);
-            } else if (!att->obj_isState2_324()) {
+            } else if (!att->is_remotely_controlled()) {
                 add_actor_hp(att, dmg);
                 dispatch_weapon_special_effect(att, this, &pos, 1);
                 subtract_actor_hp(this, dmg);
@@ -2559,16 +2559,16 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 dmg = 1.0f;
             }
             if (TObjPlayer::get_player_count() != 0) {
-                if (this->is_locally_controlled() && att->obj_isState2_324()) {
+                if (this->is_locally_controlled() && att->is_remotely_controlled()) {
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_TP, (s32)dmg);
                     this->send_update_entity_stat(attacker_id, ENTITY_STAT_SUBTRACT_TP, (s32)dmg);
                     receive_physical_attack(att, 0.6f);
-                } else if (!obj_isState2_324() || att->get_entity_id() >= FIRST_ENEMY_ID) {
+                } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
                     if (att->is_locally_controlled()) {
                         att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_TP, (s32)dmg);
                         show_tp_font(this, &pos, 10, dmg);
                         subtract_actor_tp((s32)dmg);
-                    } else if (!att->obj_isState2_324()) {
+                    } else if (!att->is_remotely_controlled()) {
                         add_actor_tp(att, dmg);
                         dispatch_weapon_special_effect(att, this, &pos, 1);
                         subtract_actor_tp((s32)dmg);
@@ -2580,7 +2580,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_ADD_TP, (s32)dmg);
                     show_tp_font(this, &pos, 10, dmg);
                     subtract_actor_tp((s32)dmg);
-                } else if (!att->obj_isState2_324()) {
+                } else if (!att->is_remotely_controlled()) {
                     add_actor_tp(att, dmg);
                     dispatch_weapon_special_effect(att, this, &pos, 1);
                     subtract_actor_tp((s32)dmg);
@@ -2636,10 +2636,10 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         }
         if (cost <= (f32)att->get_actor_meseta()) {
             if (TObjPlayer::get_player_count() != 0) {
-                if (this->is_locally_controlled() && att->obj_isState2_324()) {
+                if (this->is_locally_controlled() && att->is_remotely_controlled()) {
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_SPEND_MESETA, (s32)cost);
                     receive_physical_attack(att, 3.0f);
-                } else if (!obj_isState2_324() || att->get_entity_id() >= FIRST_ENEMY_ID) {
+                } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
                     att->try_spend_actor_meseta((s32)cost);
                     show_meseta_label(att, &att->body_center, 0, -cost);
                     receive_physical_attack(att, 3.0f);
@@ -2668,10 +2668,10 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         amt = 0.2f * (f32)att->get_actor_tp();
         if (10.0f <= (f32)att->get_actor_tp()) {
             if (TObjPlayer::get_player_count() != 0) {
-                if (this->is_locally_controlled() && att->obj_isState2_324()) {
+                if (this->is_locally_controlled() && att->is_remotely_controlled()) {
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_SUBTRACT_TP, (s32)amt);
                     receive_physical_attack(att, 3.0f);
-                } else if (!obj_isState2_324() || att->get_entity_id() >= FIRST_ENEMY_ID) {
+                } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
                     att->subtract_actor_tp((s32)amt);
                     receive_physical_attack(att, 3.0f);
                 }
@@ -2695,10 +2695,10 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         amt = 0.25f * (f32)att->get_actor_hp();
         if (1.0f < (f32)att->get_actor_hp()) {
             if (TObjPlayer::get_player_count() != 0) {
-                if (this->is_locally_controlled() && att->obj_isState2_324()) {
+                if (this->is_locally_controlled() && att->is_remotely_controlled()) {
                     att->send_update_entity_stat(attacker_id, ENTITY_STAT_SUBTRACT_HP, (s32)amt);
                     receive_physical_attack(att, 3.0f);
-                } else if (!obj_isState2_324() || att->get_entity_id() >= FIRST_ENEMY_ID) {
+                } else if (!is_remotely_controlled() || att->get_entity_id() >= FIRST_ENEMY_ID) {
                     subtract_actor_hp(att, amt);
                     receive_physical_attack(att, 3.0f);
                 }
@@ -2987,7 +2987,7 @@ u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range) {
 }
 
 s32 TObjChara::damage_hp(s32 amount) {
-    if (obj_isState2_324()) {
+    if (is_remotely_controlled()) {
         return 0;
     }
     return subtract_actor_hp(this, amount);
@@ -3060,7 +3060,7 @@ int TObjPlayer::get_hp_material_points() {
 }
 
 s32 TObjChara::check_can_act(s32 dmg) {
-    if (obj_isState2_324()) {
+    if (is_remotely_controlled()) {
         return 0;
     }
     return subtract_actor_tp(dmg);

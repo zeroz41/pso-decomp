@@ -360,7 +360,7 @@ TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
     n = TLobby::get_registered_player_count();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p->is_valid_target() && !p->obj_isState2_324()) {
+        if (p->is_valid_target() && !p->is_remotely_controlled()) {
             result = p;
             break;
         }

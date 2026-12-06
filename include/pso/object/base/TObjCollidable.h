@@ -82,7 +82,7 @@ public:
     virtual ~TObjCollidable();
     f32 get_collision_body_radius(s32);
     // Whether collision body `body` has any of `flags` set (0 without bodies).
-    s32 test_elt_flag(s32 body, s32 flags);
+    s32 test_collision_body_flags(s32 body, s32 flags);
     virtual void reset_motion_fields();
     CollisionBody *find_actor_body_contact(TObjCollidable *target, f32 limit);
     void set_indexed_flags(s32, s32);

@@ -381,12 +381,12 @@ void ProtectionTimer::set_frames(s32 frames) {
     this->frames = frames;
 }
 
-void ProtectionTimer::reset_type() {
+void ProtectionTimer::clear() {
     frames = 0;
 }
 
-void ProtectionTimer::reset_lobby_model() {
-    reset_type();
+void ProtectionTimer::reset() {
+    clear();
 }
 
 void TObjMotion::set_action_table(TObjMotionAction *actions) {
@@ -484,7 +484,7 @@ TBoss1DragonAttackCollider::TBoss1DragonAttackCollider(TObject *parent, TObjBase
 TBoss1DragonAttackCollider::~TBoss1DragonAttackCollider() {}
 
 void apply_dragon_hit_ailment(TObjChara *target) {
-    if (!target->obj_isState2_324()) {
+    if (!target->is_remotely_controlled()) {
         target->apply_movement_ailment(0);
     }
 }
@@ -2028,7 +2028,7 @@ void TBoss1Dragon::release_held_player() {
     if (player != NULL) {
         player->end_camera_pan();
         player->actorFlags &= ~ACTOR_FLAG_HIDDEN;
-        player->protection.reset_lobby_model();
+        player->protection.reset();
         player->position.y = 0.0f;
         client_id = this->target_client_id;
         if (((s32)client_id == (s32)local_client_id) && ((s16)this->mode == MODE_DEATH)) {

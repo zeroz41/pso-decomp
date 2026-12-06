@@ -44,26 +44,26 @@ extern const Vec *guild_return_position_table_by_episode[];
 
 s32 TObjPlayer::get_getup_protection_ticks() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        if (obj_isState3_324()) {
-            return getup_protection_ticks_online_flagged[game_difficulty_selection];
+        if (is_local_npc()) {
+            return getup_protection_ticks_online_local_npc[game_difficulty_selection];
         }
         return getup_protection_ticks_online[game_difficulty_selection];
     }
-    if (obj_isState3_324()) {
-        return getup_protection_ticks_offline_flagged[game_difficulty_selection];
+    if (is_local_npc()) {
+        return getup_protection_ticks_offline_local_npc[game_difficulty_selection];
     }
     return getup_protection_ticks_offline[game_difficulty_selection];
 }
 
 s32 TObjPlayer::get_hurt_protection_ticks() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        if (obj_isState3_324()) {
-            return hurt_protection_ticks_online_flagged[game_difficulty_selection];
+        if (is_local_npc()) {
+            return hurt_protection_ticks_online_local_npc[game_difficulty_selection];
         }
         return hurt_protection_ticks_online[game_difficulty_selection];
     }
-    if (obj_isState3_324()) {
-        return hurt_protection_ticks_offline_flagged[game_difficulty_selection];
+    if (is_local_npc()) {
+        return hurt_protection_ticks_offline_local_npc[game_difficulty_selection];
     }
     return hurt_protection_ticks_offline[game_difficulty_selection];
 }

@@ -42,7 +42,7 @@ enum actor_flag_id {
     ACTOR_FLAG_ON_GROUND = 0x800000,
     // The actor is not drawn (TObjPlayer::render, TObjGrass::render), shows no
     // damage numbers or status effects and is skipped by the nearest-target
-    // searches. TObjPlayer::deactivate_body_collision sets it.
+    // searches. TObjPlayer::set_hidden sets it.
     ACTOR_FLAG_HIDDEN = 0x02000000,
     // Attacks pass it by: TAttackCollider::is_target_eligible and the accuracy
     // rolls refuse it. Players have it while their protection frames last.

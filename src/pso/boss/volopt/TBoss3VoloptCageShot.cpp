@@ -118,11 +118,11 @@ s32 TBoss3VoloptCageShot::try_capture_target() {
     s32 i;
     TObjChara *target;
     TObject *owner;
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->check_object_collisions();
     if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
+            target = TObjPlayer::get_hit_actor(i);
             if (target == NULL) {
                 break;
             }

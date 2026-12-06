@@ -460,7 +460,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
     set_cursor_slot(cur, id);
     switch (kind) {
     case ACTION_PALETTE_MODE_INTERACT:
-        if (!((TObjChara *)player)->obj_isState3_324()) {
+        if (!((TObjChara *)player)->is_local_npc()) {
             activate_action_channel(cur);
             cur->set_body_include_mask(COLLISION_BODY_INTERACT);
             cur->set_body_exclude_mask(COLLISION_BODY_ENEMY);
@@ -1388,7 +1388,7 @@ void TLOC_Start::run_task() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
             TObjPlayer *p = player_slot_table[i];
-            if (p != NULL && !p->is_body_collision_inactive()) {
+            if (p != NULL && !p->is_hidden()) {
                 submit_cursor_candidate(p, -1);
             }
         }

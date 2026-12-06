@@ -86,14 +86,6 @@ public:
         TRANSPORT_NOTICE_WAIT_FOR_START = 1,
     };
 
-    // The steps of update_battle_exit_sequence.
-    enum exit_step_id {
-        EXIT_HOLD_PLAYER = 0,
-        EXIT_WAIT_BEFORE_FADE = 1,
-        EXIT_WAIT_FOR_FADE = 2,
-        EXIT_DONE = 3,
-    };
-
     // The states update_state runs (state_1c), named after their handlers. run_task
     // enters state_24 when it differs; send_battle_mode_params sends one to the
     // other players.
@@ -104,7 +96,15 @@ public:
         STATE_DUEL_RESULT = 3,
         STATE_END_CLEANUP = 4,
         STATE_LOBBY_TRANSPORT_NOTICE = 5,
-        STATE_EXIT_SEQUENCE = 6,
+        STATE_REMATCH_SEQUENCE = 6,
+    };
+
+    // The steps of update_battle_rematch_sequence.
+    enum rematch_step_id {
+        REMATCH_STEP_HOLD_PLAYER = 0,
+        REMATCH_STEP_WAIT_BEFORE_FADE = 1,
+        REMATCH_STEP_WAIT_FOR_FADE = 2,
+        REMATCH_STEP_DONE = 3,
     };
 
     TPlayerBattleCtrl(TObject *parent);
@@ -118,7 +118,7 @@ public:
     void end_battle_mode_cleanup();
     void start_duel_battle();
     void update_battle_sync(s32 t);
-    s32 check_timeout(s32 timer);
+    s32 check_score_reports(s32 timer);
     void send_battle_mode_state();
     void request_timed_event();
     void reset_score_counters();
@@ -128,7 +128,7 @@ public:
     void show_lobby_transport_notice();
     void show_score_results();
     void init();
-    s32 check_all_battle_flags();
+    s32 are_all_players_shown();
     s32 check_battle_end();
     s32 check_all_players_ready();
     s32 check_team_balance(s32 check_rule);
@@ -175,7 +175,7 @@ s32 get_ranked_battle_ctrl_value(void);
 s32 is_duel_ranking_empty(void);
 // Fade-in callback: sends the controller back to its first state for the next round.
 void restart_battle_after_fade(void);
-void update_battle_exit_sequence(TPlayerBattleCtrl *ctrl);
+void update_battle_rematch_sequence(TPlayerBattleCtrl *ctrl);
 void free_char_slots(void);
 s32 get_battle_time_limit_frames(void);
 void clear_battle_player_ready_flags(void);
@@ -183,7 +183,7 @@ void handle_6x7E(game_subcommand *subcommand);
 void handle_6x7D_set_battle_mode_data(game_subcommand *subcommand);
 void handle_6x7F_battle_scores(game_subcommand *subcommand);
 void record_local_battle_placement(void *battle_ctrl);
-void send_6x7D_set_battle_mode_data(void *battle_ctrl);
+void send_6x7D_battle_rematch(void *battle_ctrl);
 // Battle-mode setup run outside any battle controller.
 void init_char_slots(void);
 void init_battle_ctrl(BattleRules *config, const char *src);

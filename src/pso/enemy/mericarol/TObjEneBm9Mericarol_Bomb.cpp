@@ -195,7 +195,7 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
     if (this->owner == 0) {
         return 0;
     }
-    clear_battle_param_slots();
+    clear_hit_actors();
     if (contact->contact_flags & 1) {
         update_body_contact_flag(range);
         mask |= COLLISION_BODY_TOUCHES_PLAYER;
@@ -206,7 +206,7 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
     }
     if (this->bodies->flags & mask) {
         for (i = 0; i < 16; i++) {
-            obj = TObjPlayer::get_battle_param(i);
+            obj = TObjPlayer::get_hit_actor(i);
             if (obj == 0) {
                 break;
             }

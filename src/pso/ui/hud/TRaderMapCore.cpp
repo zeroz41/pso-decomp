@@ -478,7 +478,7 @@ s32 TRaderMapCore::is_render_admitted(radar_view_mode_id mode) {
         return 0;
     }
     if (target_player != NULL) {
-        if (target_player->is_body_collision_inactive()) {
+        if (target_player->is_hidden()) {
             return 0;
         }
         if (target_player->is_controls_locked() && TRaderMapCore::view_mode != RADAR_VIEW_FREE_MAP) {
@@ -837,7 +837,7 @@ void TRaderMapCore::gather_player_markers() {
     me = &player_marker_records[0];
     if (p != NULL) {
         team = p->pk_state.get_team();
-        if (!p->is_body_collision_inactive()) {
+        if (!p->is_hidden()) {
             VecCopy(&me->position, &p->position);
             me->position.y = 10.0f;
             me->rot_y = p->rotation.y;
@@ -867,7 +867,7 @@ void TRaderMapCore::gather_player_markers() {
         }
         if (!should_show_map()) {
             p = get_player_by_client_id(i);
-            if (p != NULL && floor == p->get_floor() && !p->is_body_collision_inactive()) {
+            if (p != NULL && floor == p->get_floor() && !p->is_hidden()) {
                 VecCopy(&e->position, &p->position);
                 e->position.y = 10.0f;
                 e->rot_y = p->rotation.y;
@@ -878,8 +878,7 @@ void TRaderMapCore::gather_player_markers() {
             }
         } else if (team != 0) {
             p = get_player_by_client_id(i);
-            if (p != NULL && floor == p->get_floor() && team == p->pk_state.get_team() &&
-                !p->is_body_collision_inactive()) {
+            if (p != NULL && floor == p->get_floor() && team == p->pk_state.get_team() && !p->is_hidden()) {
                 VecCopy(&e->position, &p->position);
                 e->position.y = 10.0f;
                 e->rot_y = p->rotation.y;

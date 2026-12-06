@@ -153,7 +153,7 @@ s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *c
     if (this->owner == 0) {
         return 0;
     }
-    clear_battle_param_slots();
+    clear_hit_actors();
     if (contact->contact_flags & 1) {
         this->update_body_contact_flag(range);
         flags |= COLLISION_BODY_TOUCHES_PLAYER;
@@ -164,7 +164,7 @@ s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *c
     }
     if (this->bodies->flags & flags) {
         for (i = 0; i < 16; i++) {
-            p = TObjPlayer::get_battle_param(i);
+            p = TObjPlayer::get_hit_actor(i);
             if (p == 0) {
                 break;
             }

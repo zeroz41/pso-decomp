@@ -78,8 +78,8 @@ void TObjEnemyCustom::update_if_active(s32 action) {
     }
 }
 
-TObjChara *TObjPlayer::get_battle_param(int index) {
-    return (TObjChara *)player_battle_param_table[index];
+TObjChara *TObjPlayer::get_hit_actor(int index) {
+    return (TObjChara *)hit_actor_table[index];
 }
 
 void TBoss3VoloptCore::load_entry_params_volopt(s32 index) {
@@ -397,11 +397,11 @@ s32 TBoss3VoloptCore::check_target_collision() {
         return 0;
     }
     found = 0;
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->check_object_collisions();
     if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
-            object = TObjPlayer::get_battle_param(i);
+            object = TObjPlayer::get_hit_actor(i);
             if (object == NULL) {
                 break;
             }

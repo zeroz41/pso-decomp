@@ -189,7 +189,7 @@ void TObjLuker::transfer_to_town() {
             flag = 0;
             if (is_split_screen()) {
                 flag = 1;
-            } else if (p->obj_isState3_324()) {
+            } else if (p->is_local_npc()) {
                 flag = 1;
             }
             if (flag != 0) {

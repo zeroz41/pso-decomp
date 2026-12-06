@@ -156,12 +156,12 @@ void TObjEneGyaranzoMine::explode() {
     s32 i;
     TObjChara *target;
     bodies->radius = 5.0f;
-    clear_battle_param_slots();
+    clear_hit_actors();
     check_object_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
+            target = TObjPlayer::get_hit_actor(i);
             if (target == NULL) {
                 break;
             }

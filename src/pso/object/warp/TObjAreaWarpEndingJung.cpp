@@ -272,7 +272,7 @@ s32 TObjWarpBase::is_warp_enabled() {
     if (player != NULL) {
         return player->is_action_input_disabled() == 0;
     }
-    if ((player != NULL) && player->is_body_collision_inactive()) {
+    if ((player != NULL) && player->is_hidden()) {
         return 0;
     }
     return 1;
@@ -819,7 +819,7 @@ void TObjAreaWarpQuest::confirm_area_transfer(TObjPlayer *player) {
     if (player_set_id > 1) {
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
-            if (p != 0 && p->obj_isState3_324() && p->get_npc_controller() != NO_ENTITY_ID) {
+            if (p != 0 && p->is_local_npc() && p->get_npc_controller() != NO_ENTITY_ID) {
                 p->set_entrance_id(player_set_id);
             }
         }

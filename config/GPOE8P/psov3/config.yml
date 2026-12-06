@@ -658,7 +658,7 @@ force_active:
   - is_duel_ranking_empty__Fv
   - send_player_ready__17TPlayerBattleCtrlFv
   - restart_battle_after_fade__Fv
-  - update_battle_exit_sequence__FP17TPlayerBattleCtrl
+  - update_battle_rematch_sequence__FP17TPlayerBattleCtrl
   - show_lobby_transport_notice__17TPlayerBattleCtrlFv
   - get_battle_time_limit_frames__Fv
   - bswap_u32_in_place__FPUl
@@ -1435,7 +1435,7 @@ force_active:
   - __ct__23TItemWeaponSealedJSwordFP7TObjectP9TItemData
   - __as__18TPlyDispConfigSmthFRC18TPlyDispConfigSmth
   - collect_body_contacts__FP16CollisionBodySetll
-  - set_battle_param_slot__FiP14TObjCollidable
+  - set_hit_actor_slot__FiP14TObjCollidable
   - copy_collision_box__FP12CollisionBoxPC12CollisionBox
   - copy_collision_sphere__FP15CollisionSphereP15CollisionSphere
   - __dt__16TObjCityDoorBaseFv
@@ -4731,7 +4731,7 @@ force_active:
   - chcr_load_afs_busy_flag
   - check__10TObjBgmColFv
   - check_action_7__14TBoss6PlotFalzFv
-  - check_all_battle_flags__17TPlayerBattleCtrlFv
+  - are_all_players_shown__17TPlayerBattleCtrlFv
   - check_all_players_active__13TObjTombstoneFv
   - check_all_players_ready__17TPlayerBattleCtrlFv
   - check_and_advance_state__14TBoss6PlotFalzFv
@@ -5901,7 +5901,7 @@ force_active:
   - refresh_target__12TObjEneSaverFv
   - find_open_direction__15TObjEneMe1GiGueFP3Vec
   - find_open_direction__16TObjEneNanoDragoFP3Vec
-  - find_or_alloc_battle_param_slot__FP14TObjCollidable
+  - add_hit_actor__FP14TObjCollidable
   - find_parts_in_range__13NpcPlayerViewFP3VecUsf
   - find_obstruction__16TPlacementSearchFP16CollisionBodySet
   - find_player_on_floor__12TBoss1DragonFv
@@ -14451,7 +14451,7 @@ force_active:
   - send_6x6E_sync_game_state__6TLobbyFi
   - send_6x6F_quest_flags__Fl
   - send_6x70_player_data__6TLobbyFi
-  - send_6x7D_set_battle_mode_data__FPv
+  - send_6x7D_battle_rematch__FPv
   - send_6x9C_enemy_low_game_flags__9TObjEnemyFl
   - send__18G_BuyShopItem_6x5EFv
   - send__18VoloptPartsMessageFv
@@ -14466,7 +14466,7 @@ force_active:
   - send_action_packet_if_idle__11TBoss6Type2FlP14Boss6GridBytes
   - send_and_handle_6x75__FP28G_UpdateQuestFlag_V3_BB_6x75
   - send_attack_code__11TBoss4Type2FlUs
-  - send_battle_mode_data__6TLobbyFPv
+  - send_battle_timed_event__6TLobbyFPv
   - send_buy_shop_item__FP9TItemDataUs
   - send_cmd_6A__12TObjWarpBossFUs
   - send_drop_stacked_item__FP9TItemDataUsPf
@@ -15122,7 +15122,7 @@ force_active:
   - start_line__15TAdDrawLineCtrlFl
   - start_lines_for_key__15TAdDrawLineCtrlFl
   - act_shoot__9TBoss6MagFv
-  - start_match__19TPlayerBattleCtrl4PFv
+  - show_score_results__19TPlayerBattleCtrl4PFv
   - start_move_toward_player__15TObjEneDelDepthFv
   - start_phase1__12TBoss3VoloptFv
   - start_phase2__12TBoss3VoloptFv

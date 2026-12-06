@@ -2081,22 +2081,22 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
                   COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     VecCopy(&sp, &this->position);
     VecCopy(&this->position, pos);
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->check_collisions();
     if ((body->flags & COLLISION_BODY_TOUCHES_PLAYER) &&
         get_valid_target_player(this->current_target->get_entity_id()) == 0) {
         VecCopy(&this->position, &sp);
-        clear_battle_param_slots();
+        clear_hit_actors();
         return 1;
     }
     if ((body->flags & COLLISION_BODY_TOUCHES_ENEMY) && get_valid_target_player(this->entity_id) == 0) {
         VecCopy(&this->position, &sp);
-        clear_battle_param_slots();
+        clear_hit_actors();
         return 1;
     }
     result = (body->flags & COLLISION_BODY_TOUCHES_OBJECT) != 0;
     VecCopy(&this->position, &sp);
-    clear_battle_param_slots();
+    clear_hit_actors();
     copy_collision_body(body, &me3_stelth_collision_body_template);
     body->flags = saved;
     return result;

@@ -427,7 +427,7 @@ void TObjEneMerillLia::beast_update_approach() {
     default:
         spawn_ground_effect();
         if (target != NULL) {
-            if (test_elt_flag(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
+            if (test_collision_body_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 if (home_chase_frames++ < 60.0f) {
                     VecCopy(&dest, &home_position);
                 } else {

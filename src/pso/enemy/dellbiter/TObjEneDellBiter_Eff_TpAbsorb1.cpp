@@ -51,7 +51,7 @@ void TObjEneDellBiter_Eff_Rush::run_task() {
         queue_destruction();
         return;
     }
-    if (target->obj_isState2_324()) {
+    if (target->is_remotely_controlled()) {
         queue_destruction();
         return;
     }

@@ -175,7 +175,7 @@ struct TLobby : public TObject {
     static void handle_info_board(TRecvInfoBoard *info_board);
     static void handle_choice_search_results(ChoiceSearchResultList *results);
     static void handle_choice_search_options(TRecvChoiceSearchOptions *options);
-    static void send_battle_mode_data(void *_w0);
+    static void send_battle_timed_event(void *_w0);
     static void clear_quest_vm_flag();
     static void free_luker_object();
     static int is_warning_aram_load_done();

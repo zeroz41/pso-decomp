@@ -456,7 +456,7 @@ void TObjEneBeastBase::beast_update_approach() {
         break;
     default:
         if (target != NULL) {
-            if (test_elt_flag(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
+            if (test_collision_body_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 if (home_chase_frames++ < BEAST_HOME_CHASE_FRAME_COUNT) {
                     VecCopy(&dest, &home_position);
                 } else {

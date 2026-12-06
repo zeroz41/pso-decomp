@@ -334,7 +334,7 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
         return 0;
     }
     if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
-        if (((TObjChara *)actor)->obj_isState3_324() || ((TObjPlayer *)actor)->is_script_controlled()) {
+        if (((TObjChara *)actor)->is_local_npc() || ((TObjPlayer *)actor)->is_script_controlled()) {
             return 0;
         }
         return 1;

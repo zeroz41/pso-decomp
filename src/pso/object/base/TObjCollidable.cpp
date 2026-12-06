@@ -95,12 +95,12 @@ void init_entity_tables() {
     registered_enemy_count = 0;
     registered_object_count = 0;
     clear_entity_table();
-    clear_battle_param_slots();
+    clear_hit_actors();
 }
 
 void clear_entity_tables(void) {
     clear_entity_table();
-    clear_battle_param_slots();
+    clear_hit_actors();
 }
 
 void TObjCollidable::reset_motion_fields() {
@@ -276,7 +276,7 @@ CollisionBody *TObjCollidable::check_actor_body_contact(TObjCollidable *target, 
             b.facing = target->rotation.y;
             hit = refresh_actor_body_spheres(a, b);
             if (hit != NULL) {
-                find_or_alloc_battle_param_slot(target);
+                add_hit_actor(target);
                 hit->flags |= COLLISION_BODY_HIT;
                 return hit;
             }
@@ -338,7 +338,7 @@ CollisionBody *TObjCollidable::find_actor_body_contact(TObjCollidable *target, f
             destination.facing = target->rotation.y;
             result = refresh_actor_body_spheres(source, destination);
             if (result != NULL) {
-                find_or_alloc_battle_param_slot(target);
+                add_hit_actor(target);
                 return result;
             }
         }
@@ -796,22 +796,22 @@ void TObjCollidable::refresh_collision_body_centers() {
     }
 }
 
-int set_battle_param_slot(int slot, TObjCollidable *actor) {
-    player_battle_param_table[slot] = actor;
+int set_hit_actor_slot(int slot, TObjCollidable *actor) {
+    hit_actor_table[slot] = actor;
     return slot;
 }
 
-s32 find_or_alloc_battle_param_slot(TObjCollidable *actor) {
+s32 add_hit_actor(TObjCollidable *actor) {
     s32 slot;
-    TObjCollidable *battle_param;
+    TObjCollidable *hit_actor;
 
     for (slot = 0;;) {
-        battle_param = TObjPlayer::get_battle_param(slot);
-        if (battle_param == actor) {
+        hit_actor = TObjPlayer::get_hit_actor(slot);
+        if (hit_actor == actor) {
             return slot;
         }
-        if (battle_param == NULL) {
-            return set_battle_param_slot(slot, actor);
+        if (hit_actor == NULL) {
+            return set_hit_actor_slot(slot, actor);
         }
         slot += 1;
         if (slot >= 16) {
@@ -820,10 +820,10 @@ s32 find_or_alloc_battle_param_slot(TObjCollidable *actor) {
     }
 }
 
-void clear_battle_param_slots() {
+void clear_hit_actors() {
     int i;
     for (i = 0; i < 16; i++) {
-        set_battle_param_slot(i, NULL);
+        set_hit_actor_slot(i, NULL);
     }
 }
 
@@ -991,7 +991,7 @@ TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
         target->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE)) {
         return NULL;
     }
-    if (!target->test_elt_flag(collider, COLLISION_BODY_ENABLED)) {
+    if (!target->test_collision_body_flags(collider, COLLISION_BODY_ENABLED)) {
         return NULL;
     }
     if (obj_is_hit_receivable(target) == 0) {
@@ -1007,7 +1007,7 @@ f32 TObjCollidable::get_collision_body_radius(s32 body) {
     return 0.0f;
 }
 
-s32 TObjCollidable::test_elt_flag(s32 body, s32 flags) {
+s32 TObjCollidable::test_collision_body_flags(s32 body, s32 flags) {
     CollisionBody *list = bodies;
     if (list != NULL) {
         return (u8)((flags & list[body].flags) != 0);
@@ -1162,5 +1162,5 @@ void collect_player_body_contacts(CollisionBodySet *set) {
 }
 
 TObjCollidable *entity_table[396];
-TObjCollidable *player_battle_param_table[16];
+TObjCollidable *hit_actor_table[16];
 ActorBodyHit player_unique_pair_entries[16];

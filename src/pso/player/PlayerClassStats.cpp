@@ -402,7 +402,7 @@ extern const s32 hurt_protection_ticks_offline[DIFFICULTY_COUNT] = {
     60,
     60,
 };
-extern const s32 hurt_protection_ticks_offline_flagged[DIFFICULTY_COUNT] = {
+extern const s32 hurt_protection_ticks_offline_local_npc[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
@@ -414,7 +414,7 @@ extern const s32 hurt_protection_ticks_online[DIFFICULTY_COUNT] = {
     30,
     1,
 };
-extern const s32 hurt_protection_ticks_online_flagged[DIFFICULTY_COUNT] = {
+extern const s32 hurt_protection_ticks_online_local_npc[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
@@ -426,7 +426,7 @@ extern const s32 getup_protection_ticks_offline[DIFFICULTY_COUNT] = {
     60,
     60,
 };
-extern const s32 getup_protection_ticks_offline_flagged[DIFFICULTY_COUNT] = {
+extern const s32 getup_protection_ticks_offline_local_npc[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
@@ -438,7 +438,7 @@ extern const s32 getup_protection_ticks_online[DIFFICULTY_COUNT] = {
     60,
     30,
 };
-extern const s32 getup_protection_ticks_online_flagged[DIFFICULTY_COUNT] = {
+extern const s32 getup_protection_ticks_online_local_npc[DIFFICULTY_COUNT] = {
     120,
     150,
     180,

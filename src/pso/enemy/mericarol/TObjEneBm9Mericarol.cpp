@@ -431,7 +431,7 @@ TObjPlayer *TObjEneBm9Mericarol::find_nearby_target() {
     s32 i;
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (pl->is_valid_target() && !pl->obj_isState2_324()) {
+        if (pl->is_valid_target() && !pl->is_remotely_controlled()) {
             best = pl;
             break;
         }
@@ -700,11 +700,11 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
             } else {
                 if (is_passing_frame(8.0f)) {
                     VecCopy(&attack_body->position, &position);
-                    clear_battle_param_slots();
+                    clear_hit_actors();
                     attack_body->check_object_collisions();
                     if (attack_body->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                         for (i = 0; i < 16; i++) {
-                            p = TObjPlayer::get_battle_param(i);
+                            p = TObjPlayer::get_hit_actor(i);
                             if (p == NULL) {
                                 break;
                             }
@@ -865,12 +865,12 @@ s32 TObjEneBm9Mericarol::check_attack_hits() {
     s32 i;
     TObjChara *p;
     ret = 0;
-    clear_battle_param_slots();
+    clear_hit_actors();
     check_object_collisions();
     if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         ret = 1;
         for (i = 0; i < 16; i++) {
-            p = TObjPlayer::get_battle_param(i);
+            p = TObjPlayer::get_hit_actor(i);
             if (p == NULL) {
                 break;
             }

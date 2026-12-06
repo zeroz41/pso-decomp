@@ -51,7 +51,7 @@ void TObjRaderCol::run_task() {
 void TObjRaderCol::check_local_player_in_range() {
     TObjPlayer *p = get_player_by_client_id(local_client_id);
     if (p != 0) {
-        if (p->is_body_collision_inactive()) {
+        if (p->is_hidden()) {
             return;
         }
     } else {
@@ -77,7 +77,7 @@ void TObjRaderCol::check_any_player_in_range() {
     TObjPlayer *p;
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
-        if (p != 0 && p->is_body_collision_inactive()) {
+        if (p != 0 && p->is_hidden()) {
             found = 1;
         }
     }

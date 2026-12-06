@@ -91,7 +91,7 @@ public:
     s32 update_inventory_item(TObjPlayer *player, s32 item_id, f32 *position, s32 amount, s32 floor);
     void remove_equipped_item(TObjPlayer *player, TItemList *slot);
     void reduce_item_amount(TObjPlayer *player, TItemList *slot, s32 amount);
-    s32 use_item(TObjPlayer *player, s32 item_id, s32 amount);
+    s32 remove_item_amount(TObjPlayer *player, s32 item_id, s32 amount);
     void set_globals_and_update(TObjPlayer *player, int kind);
     int set_globals_and_notify(TObjPlayer *player, PendingItemDrop *out);
     int count_matching_items(TItem **out);

@@ -222,11 +222,11 @@ void TPhotonFarlla::render() {
 void TPhotonFarlla::collect_hit_targets() {
     s32 i;
     TObjChara *candidate;
-    clear_battle_param_slots();
+    clear_hit_actors();
     mark_enemy_body_contacts();
     if (bodies->flags & COLLISION_BODY_TOUCHES_ENEMY) {
         for (i = 0; i < 16; i++) {
-            candidate = TObjPlayer::get_battle_param(i);
+            candidate = TObjPlayer::get_hit_actor(i);
             if (candidate != NULL) {
                 queue_photon_blast_hit(candidate->get_entity_id(), 0, 0, power);
             }

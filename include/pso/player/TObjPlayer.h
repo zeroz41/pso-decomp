@@ -91,8 +91,8 @@ struct ProtectionTimer {
     virtual ~ProtectionTimer();
     s32 get_frames();
     void set_frames(s32 frames);
-    void reset_type();
-    void reset_lobby_model();
+    void clear();
+    void reset();
 };
 
 LAYOUT_ASSERT(ProtectionTimer_size, sizeof(ProtectionTimer) == 0x8);
@@ -168,7 +168,7 @@ struct TObjPlayer : public TObjChara {
     s16 get_mode_animation(u32 mode);
     s16 get_current_mode_animation();
     void restore_state_on_area_entry();
-    void handle_state2_transitions();
+    void run_control_state_phases();
     void clear_state_flags(s32);
     virtual void get_anim_node_position(s32 node, Vec *out);
     virtual CsnHit *update_actor_ground_y();
@@ -377,7 +377,7 @@ struct TObjPlayer : public TObjChara {
     s32 is_on_current_floor();
     s32 get_area();
     static s32 get_player_count();
-    static TObjChara *get_battle_param(int index);
+    static TObjChara *get_hit_actor(int index);
     s32 check_player_flag1();
     s32 check_flag(s32 flag);
     // Set while a menu window holds the player's input, with the action buttons masked.
@@ -406,7 +406,7 @@ struct TObjPlayer : public TObjChara {
     s32 get_hp_bonus();
     TItem *get_equipped_item(s32 slot);
     s32 is_flag_20000_set();
-    s32 is_body_collision_inactive();
+    s32 is_hidden();
     static TItem *get_slot_value(TItem **slots, int slot);
     void play_sound_if_on_floor(s32 sound_id);
     TItemList *pickup_item(TItem *item);
@@ -519,7 +519,6 @@ struct TObjPlayer : public TObjChara {
     void do_action();
     void update_if_flagged();
     int try_lobby_animation_change_action();
-    void init_effects();
     void start_action_21();
     void send_position_update();
     void init_flags_vec4();
@@ -563,7 +562,7 @@ struct TObjPlayer : public TObjChara {
     void begin_fall_reaction();
     void complete_fall_reaction();
     void check_and_trigger_19_5();
-    void set_flag_100000();
+    void exit_hurt_reaction();
     void update_move_state();
     void send_6x4B_hurt_reaction();
     void complete_hurt_reaction();
@@ -602,7 +601,7 @@ struct TObjPlayer : public TObjChara {
     void start_action_c();
     void send_6x50_switch_interaction();
     void send_switch_interaction_position();
-    void stop_and_set_lock_on_flag();
+    void exit_guard_reaction();
     void apply_damped_velocity_if_free();
     void apply_velocity_if_free();
     void complete_guard_reaction();
@@ -765,22 +764,23 @@ struct TObjPlayer : public TObjChara {
     s32 check_technique_castable();
     void sync_current_floor();
     void sync_current_area();
-    static int get_key_machine_global_state(void *p);
+    static int read_current_floor_area(void *p);
     void set_flag_drop_weapon_on_death();
     void disable_drop_weapon_on_death();
     static void update_photon_chair(TObjPlayer *player);
     void refresh_equipment_slot();
     void clear_stealth_suit_flags();
     void set_stealth_suit_flags();
-    void activate_body_collision();
-    void deactivate_body_collision();
+    // Clear / set ACTOR_FLAG_HIDDEN; hiding also disables collision body 0 and showing enables it again.
+    void clear_hidden();
+    void set_hidden();
     void play_heal_effect();
     void play_photon_blast_feedback();
     void start_fall_rumble();
     void draw();
-    void set_state_flag_604B();
+    void disable_pk_mode();
     static void send_disable_pk_mode(TObjPlayer *player);
-    void set_state_flag_6043();
+    void enable_pk_mode();
     static void send_enable_pk_mode(TObjPlayer *player);
     void send_use_medical_center();
     void send_medical_center_revive_all_players();
@@ -848,11 +848,11 @@ struct TObjPlayer : public TObjChara {
     // The lock-on cursor slot that matches the action palette mode and slot, NULL without one.
     LockOnActionSlot *find_palette_lockon_slot();
     s32 is_quest_interaction_blocked();
-    s32 has_action_palette_entry();
+    s32 has_cursor_action();
     static s32 is_effect_channel_active(TObjPlayer *player, s32 index);
     void refresh_party_cursors();
     void set_action_palette_entry(s32 secondary, s32 valid, s32 idx, action_palette_mode mode, u16 slot);
-    u16 select_action_palette_and_apply(s32 secondary, s32 row, s32 index);
+    u16 get_selected_palette_tag_slot(s32 secondary, s32 row, s32 index);
     TPlyDispConfigSmth *refresh_effect();
     void update_ground_contact();
     s32 check_actor_blocking_move();
@@ -886,7 +886,7 @@ struct TObjPlayer : public TObjChara {
     void request_meseta_drop(s32 amount);
     void request_item_drop(s32 key, s32 count);
     s32 count_items_of_type(u8 kind, u8 group, u8 subgroup);
-    void dispatch_action(s32 key, s32 amount);
+    void remove_item_amount(s32 item_id, s32 amount);
     s32 can_inventory_accept_item(TItemData *item);
     s32 update_target_lock();
     // Runs the equipped shield's guard action, or the plain TEffGuard effect without a shield.
@@ -957,7 +957,7 @@ struct TObjPlayer : public TObjChara {
     void set_action_flag_2();
     int check_flag_48();
     int is_status_locked();
-    int is_status_flag_200();
+    int has_hit_flag(); // the non-virtual twin of TObjChara::was_hit (ACTOR_FLAG_HIT)
     void set_floor_index(s32 v);
     GC_Mtx *item_node_matrices;
     void revive_or_spawn_marker();
@@ -1056,7 +1056,8 @@ struct TObjPlayer : public TObjChara {
     void enter_off_floor_state();
     void update_off_floor_state();
     void fade_out_off_floor();
-    void deactivate_off_floor_body();
+    void keep_off_floor_hidden();
+    void exit_off_floor_state();
     void off_floor_phase2_nop();
     void off_floor_phase7_nop();
     void warp_phase8_nop();
@@ -1093,7 +1094,7 @@ struct TObjPlayer : public TObjChara {
     void enter_attack_stage2();
     void enter_attack_stage3();
     void start_action_0e();
-    void end_freeze_action();
+    void start_hurt_reaction();
     void start_guard_reaction();
     s32 try_equip_item(s16 tech);
     s32 can_start_technique(s32 tech);
@@ -1127,7 +1128,7 @@ struct TObjPlayer : public TObjChara {
     int get_flag();
     s32 is_action_channel_available(s32 channel);
     void notify_lobby();
-    short query_child_state2();
+    short get_stand_up_action();
     s32 update_aim_target();
     s32 update_combat_stats();
     void update_timer_state();
@@ -1230,7 +1231,7 @@ void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s
 void draw_player_status(TObjPlayer *player, TObjBase *subject, const char *color);
 
 // Whether any of mask is set in the flags of collision body `body` (name inferred).
-s32 has_body_flags(TObjCollidable *obj, s32 body, u32 mask);
+s32 has_collision_body_flags(TObjCollidable *obj, s32 body, u32 mask);
 void emit_sand_footstep_effect(PlayerFollowParticles *particles);
 
 void emit_water_footstep_effect(PlayerFollowParticles *particles);

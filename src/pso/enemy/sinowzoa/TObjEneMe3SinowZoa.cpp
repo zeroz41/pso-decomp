@@ -2100,24 +2100,24 @@ s32 TObjEneMe3SinowZoa::check_move_collision(const Vec *pos) {
                   COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     VecCopy(&saved_position, &this->position);
     VecCopy(&this->position, pos);
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->check_collisions();
     this->update_enemy_collision_flags();
     if (body->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         if (get_valid_target_player(this->current_target->get_entity_id()) == 0) {
             VecCopy(&this->position, &saved_position);
-            clear_battle_param_slots();
+            clear_hit_actors();
             return 1;
         }
     }
     if ((body->flags & COLLISION_BODY_TOUCHES_ENEMY) && get_valid_target_player(this->entity_id) == 0) {
         VecCopy(&this->position, &saved_position);
-        clear_battle_param_slots();
+        clear_hit_actors();
         return 1;
     }
     r = (body->flags & COLLISION_BODY_TOUCHES_OBJECT) != 0;
     VecCopy(&this->position, &saved_position);
-    clear_battle_param_slots();
+    clear_hit_actors();
     copy_collision_body(body, &sinow_zoa_collision_parts);
     body->flags = saved;
     return r;

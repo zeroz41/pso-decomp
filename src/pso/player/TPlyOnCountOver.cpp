@@ -282,7 +282,7 @@ void TPlayerLobbyMarker::render() {
     TObjPlayer *player;
     player = get_player_by_client_id(player_id);
     if ((player != NULL) && player->all_parents_unqueued_for_destruction() && (get_material_index() != 0) &&
-        !player->is_body_collision_inactive()) {
+        !player->is_hidden()) {
         push_matrix();
         begin_effect_render();
         saved_model_render_flags = model_render_flags;
@@ -309,7 +309,7 @@ u8 TPlayerLobbyMarker::get_material_index() {
 
 void PlayerScaleState::request_shrink() {
     TObjPlayer *player = get_player_by_client_id(get_actor_id());
-    if (!player || !player->obj_isState2_324()) {
+    if (!player || !player->is_remotely_controlled()) {
         if (local_client_id == get_actor_id())
             update_camera();
         PlayerShrinkPacket packet;
@@ -340,7 +340,7 @@ void handle_6x87_shrink_player(game_subcommand *subcommand) {
 
 void PlayerScaleState::request_size_restore() {
     TObjPlayer *player = get_player_by_client_id(get_actor_id());
-    if (!player || !player->obj_isState2_324()) {
+    if (!player || !player->is_remotely_controlled()) {
         PlayerRestoreSizePacket packet;
         packet.initialize();
         packet.header.client_id = get_actor_id();
@@ -432,7 +432,7 @@ TObjPlayer *TPlayerSoul::get_player() {
 }
 
 void TObjPlayer::revive_or_spawn_marker() {
-    if (check_quest_control_flag() || obj_isState3_324() || is_script_controlled()) {
+    if (check_quest_control_flag() || is_local_npc() || is_script_controlled()) {
         clear_quest_control_flag();
         return;
     }
@@ -710,7 +710,7 @@ void PlayerAppearFade::begin() {
     player = get_player_by_client_id(client_id);
     if ((player != NULL) && !is_fading()) {
         state = WAITING;
-        player->deactivate_body_collision();
+        player->set_hidden();
         delay = 4;
     }
 }
@@ -734,7 +734,7 @@ void PlayerAppearFade::update() {
                         return;
                     }
                     state = FADING_IN;
-                    player->activate_body_collision();
+                    player->clear_hidden();
                     if (!player->test_actor_flags(ACTOR_FLAG_DEAD)) {
                         TObjPlayer::spawn_appearance_effect((int)client_id);
                     }
@@ -751,7 +751,7 @@ void PlayerAppearFade::update() {
                 alpha = 1.0f;
                 state = SHOWN;
                 player->set_visible_flag();
-                player->activate_body_collision();
+                player->clear_hidden();
             }
             player->render_material_state.fade_color.a = alpha;
             break;
@@ -786,7 +786,7 @@ void TForceOperate::run_task() {
 
     if (player_ref.resolve() != 0) {
         player = player_ref.get_player();
-        if (player->is_target_valid() && player->has_action_palette_entry()) {
+        if (player->is_target_valid() && player->has_cursor_action()) {
             entity = find_entity_by_id(player->lock_on_cursor->selection.target.get_entity_id());
             if (entity != NULL) {
                 entity->interact(player->get_entity_id());

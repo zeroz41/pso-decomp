@@ -332,7 +332,7 @@ void TOTrapSeabed01::update_holding() {
     if (--strike_timer < 0) {
         bodies->radius = 15.0f;
         set_indexed_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
-        clear_battle_param_slots();
+        clear_hit_actors();
         this->check_object_collisions();
         deliver_attack_hits(1.0f);
         receive_physical_attack(target, 1.0f);
@@ -370,7 +370,7 @@ int TOTrapSeabed01::deliver_attack_hits(f32) {
     s32 i;
     TObjChara *chara;
     for (i = 0; i < 16; i++) {
-        chara = TObjPlayer::get_battle_param(i);
+        chara = TObjPlayer::get_hit_actor(i);
         if (is_valid_and_active(chara) && chara->has_name(TObjPlayer_name)) {
             chara->receive_direct_attack(this, payload, NULL, -1, -1);
             if (payload.kind < ATTACK_KIND_DARK) {
@@ -423,7 +423,7 @@ void TOTrapSeabed01::release_trapped_player() {
                 if (held->check_player_flag1()) {
                     send_release_hold(held);
                 }
-                obj_clear_flag30_20000(held);
+                enable_actions(held);
             }
         }
     } else if (target != NULL && local_client_id == target->get_entity_id()) {

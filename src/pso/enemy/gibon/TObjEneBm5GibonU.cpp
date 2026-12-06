@@ -1900,12 +1900,12 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
             }
             if (this->is_passing_frame(33.0f)) {
                 this->clear_invulnerable();
-                clear_battle_param_slots();
+                clear_hit_actors();
                 this->check_object_collisions();
                 if (this->attack_collider->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                     s32 i;
                     for (i = 0; i < 16; i++) {
-                        TObjPlayer *p = (TObjPlayer *)TObjPlayer::get_battle_param(i);
+                        TObjPlayer *p = (TObjPlayer *)TObjPlayer::get_hit_actor(i);
                         if (p == 0) {
                             break;
                         }

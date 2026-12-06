@@ -336,7 +336,7 @@ void TTecLuker::run_task() {
                         } else {
                             send_6x21_inter_level_warp(p, 0);
                         }
-                    } else if (p->obj_isState3_324()) {
+                    } else if (p->is_local_npc()) {
                         p->telepipe.travel_owner.set_bits(owner_id);
                         if (get_episode() == EPISODE_2) {
                             send_6x21_inter_level_warp(p, 0);

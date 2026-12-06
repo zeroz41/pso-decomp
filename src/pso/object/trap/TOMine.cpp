@@ -307,11 +307,11 @@ void TOMine::detonate() {
     TObjChara *obj;
     set_indexed_flags(0, COLLISION_BODY_LOW);
     bodies->radius = this->trigger_radius;
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->check_object_collisions();
     check_enemy_body_collisions(this);
     for (i = 0; i < 16; i++) {
-        obj = TObjPlayer::get_battle_param(i);
+        obj = TObjPlayer::get_hit_actor(i);
         if (is_valid_and_active(obj)) {
             DirectAttackPayload pair = attack;
             f32 r = obj->receive_direct_attack(this, pair, NULL, -1, -1);
@@ -816,7 +816,7 @@ void TOMineTrap::run_task() {
                 TObjChara *chara = p;
                 if (TObjPlayer::get_player_count() == 1 && p->get_floor() == get_current_floor() &&
                     horizontal_distance_squared(&position, &chara->position) < trigger_radius * trigger_radius) {
-                    if (!chara->obj_isState2_324()) {
+                    if (!chara->is_remotely_controlled()) {
                         target = chara;
                         switch (attack.kind) {
                         case ATTACK_KIND_ICE:

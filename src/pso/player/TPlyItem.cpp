@@ -413,14 +413,14 @@ void TPlyItem::reduce_items_of_kind(TObjPlayer *player, int item_type, int item_
     item_list->reduce_owner_matched_items();
 }
 
-s32 TPlyItem::use_item(TObjPlayer *player, s32 key, s32 amount) {
+s32 TPlyItem::remove_item_amount(TObjPlayer *player, s32 item_id, s32 amount) {
     TItemList *node;
 
-    if (key == -1) {
+    if (item_id == -1) {
         player->try_spend_actor_meseta(amount);
         return 1;
     }
-    node = start_inventory_update(key);
+    node = start_inventory_update(item_id);
     if (node == NULL) {
         return 0;
     }

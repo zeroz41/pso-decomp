@@ -440,12 +440,12 @@ s32 TObjEneDellBiter::check_rush_collisions() {
     DirectAttackPayload attack;
     hit = 0;
     VecCopy(&rush_body->position, &position);
-    clear_battle_param_slots();
+    clear_hit_actors();
     rush_body->check_object_collisions();
     if (rush_body->bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
         for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
+            target = TObjPlayer::get_hit_actor(i);
             if (target == NULL) {
                 break;
             }

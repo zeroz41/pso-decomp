@@ -366,7 +366,7 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
             if (target->select_melee_contact_body(this, 1.0f) != 0) {
                 target->receive_physical_attack(this, 1.0f);
             }
-        } else if (!target->obj_isState2_324()) {
+        } else if (!target->is_remotely_controlled()) {
             if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 if (((1.0f / 32768.0f) * (f32)rand()) <= 0.5f) {
                     attack.kind = ATTACK_KIND_PARALYSIS;

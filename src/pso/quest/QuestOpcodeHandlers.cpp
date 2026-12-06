@@ -2602,7 +2602,7 @@ void qst_op_p_dead(void) {
     dest_reg = qst_args[0].i;
     player = get_player_by_client_id(qst_args[1].i);
     if ((player != NULL) && !player->is_script_controlled()) {
-        if (player->obj_isState3_324()) {
+        if (player->is_local_npc()) {
             if (player->actorFlags & ACTOR_FLAG_DEAD) {
                 qst_registers[dest_reg].i = 1;
                 return;
@@ -3766,7 +3766,7 @@ void qst_op_read_switch_flag_on_floor(u8 reg) {
 void qst_op_shrink(u8 slot_reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[slot_reg].i);
-    if ((player != NULL) && !player->obj_isState2_324()) {
+    if ((player != NULL) && !player->is_remotely_controlled()) {
         player->scale_state.request_shrink();
     }
 }
@@ -3774,7 +3774,7 @@ void qst_op_shrink(u8 slot_reg) {
 void qst_op_unshrink(u8 slot_reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[slot_reg].i);
-    if ((player != NULL) && !player->obj_isState2_324()) {
+    if ((player != NULL) && !player->is_remotely_controlled()) {
         player->scale_state.request_size_restore();
     }
 }
@@ -4898,7 +4898,7 @@ void qst_op_set_symbol_chat_collision(u8 i) {
 
 void qst_op_set_shrink_size(u8 player_variable, u8 size_variable) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[player_variable].i);
-    if (player && !player->obj_isState2_324()) {
+    if (player && !player->is_remotely_controlled()) {
         s32 whole = qst_registers[size_variable++].i;
         s32 numerator = qst_registers[size_variable++].i;
         s32 denominator = qst_registers[size_variable].i;

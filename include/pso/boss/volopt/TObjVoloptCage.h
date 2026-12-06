@@ -52,8 +52,8 @@ struct VoloptCageParams {
 
 extern VoloptCageParams *volopt_cage_params;
 
-void obj_set_flag_20000(TObjBase *actor);
-void obj_clear_flag30_20000(TObjBase *actor);
+void disable_actions(TObjBase *actor);
+void enable_actions(TObjBase *actor);
 
 void set_volopt_cage_flag();
 

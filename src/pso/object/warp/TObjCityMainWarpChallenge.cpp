@@ -538,7 +538,7 @@ void TObjCityMainWarpChallenge::trigger_warp_effect(s32 client) {
     player = get_player_by_client_id(client);
     if (player != NULL) {
         send_impose_hold(player, -1);
-        obj_set_flag_20000(player);
+        disable_actions(player);
         this->warp_effect_timer = 300;
     }
 }
@@ -549,7 +549,7 @@ void TObjCityMainWarpChallenge::release_warp_effect(s32 client) {
     player = get_player_by_client_id(client);
     if (player != NULL) {
         send_release_hold(player);
-        obj_clear_flag30_20000(player);
+        enable_actions(player);
     }
 }
 

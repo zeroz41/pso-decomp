@@ -249,7 +249,7 @@ void TOTrapAncient01::update_springing() {
                 if (dist < this->dist * this->dist) {
                     if (target->is_locally_controlled()) {
                         send_6x2C_impose_hold(this->dist, player, &position, -1, 0);
-                        obj_set_flag_20000(player);
+                        disable_actions(player);
                     }
                 } else {
                     this->player = NO_ENTITY_ID;
@@ -270,10 +270,10 @@ void TOTrapAncient01::update_holding() {
     if (damage_timer < 0.0f) {
         bodies->radius = 15.0f;
         set_indexed_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
-        clear_battle_param_slots();
+        clear_hit_actors();
         check_object_collisions();
         for (i = 0; i < 16; i++) {
-            p = TObjPlayer::get_battle_param(i);
+            p = TObjPlayer::get_hit_actor(i);
             if (p == NULL) {
                 break;
             }
@@ -434,7 +434,7 @@ void TOTrapAncient01::release_trapped_player() {
                 if (player->check_player_flag1()) {
                     send_release_hold(player);
                 }
-                obj_clear_flag30_20000(player);
+                enable_actions(player);
             }
         }
     } else if (target != NULL && local_client_id == target->get_entity_id()) {
@@ -443,7 +443,7 @@ void TOTrapAncient01::release_trapped_player() {
             if (player->check_player_flag1()) {
                 send_release_hold(player);
             }
-            obj_clear_flag30_20000(player);
+            enable_actions(player);
         }
     }
 }

@@ -55,11 +55,11 @@ s32 TObjPlayer::check_player_flag1() {
     return check_flag(1);
 }
 
-void obj_clear_flag30_20000(TObjBase *actor) {
+void enable_actions(TObjBase *actor) {
     actor->clear_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED);
 }
 
-void obj_set_flag_20000(TObjBase *actor) {
+void disable_actions(TObjBase *actor) {
     actor->set_actor_flags(ACTOR_FLAG_ACTIONS_DISABLED);
 }
 
@@ -102,7 +102,7 @@ TObjVoloptCage::~TObjVoloptCage() {
         if (player->check_player_flag1()) {
             send_release_hold(player);
         }
-        obj_clear_flag30_20000(player);
+        enable_actions(player);
     }
     clear_volopt_cage_flag();
     free_collision_body_parts(this);
@@ -207,7 +207,7 @@ void TObjVoloptCage::update_capture() {
         if (player != NULL) {
             if (player->is_locally_controlled()) {
                 send_6x2C_impose_hold(10.0f, player, &position, -1, 0);
-                obj_set_flag_20000(player);
+                disable_actions(player);
             }
             set_volopt_cage_flag();
         }

@@ -198,7 +198,7 @@ s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
     if ((u32)hp < v) {
         v = hp;
     }
-    if (p->obj_isState2_324()) {
+    if (p->is_remotely_controlled()) {
         return v;
     }
     hp -= v;

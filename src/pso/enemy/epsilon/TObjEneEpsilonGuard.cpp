@@ -337,11 +337,11 @@ void TObjEneEpsilonGuard::update_effect_attack() {
         }
         epsilon_guard_model_desc[1].radius = 36.0f * effect_scale;
         VecCopy(&collider->position, &position);
-        clear_battle_param_slots();
+        clear_hit_actors();
         collider->check_object_collisions();
         if (collider->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
             for (i = 0; i < 16; i++) {
-                p = TObjPlayer::get_battle_param(i);
+                p = TObjPlayer::get_hit_actor(i);
                 if (p == NULL) {
                     break;
                 }

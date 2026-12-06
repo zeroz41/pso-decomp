@@ -394,7 +394,7 @@ void TWindowCtrl::update_party_status_rows() {
             pl = get_player_by_client_id(w->get_width());
             if (pl == NULL || has_player_active_menu(local_client_id) || is_slot_suppressed(local_client_id) ||
                 is_flag_bit2_set() || pl->is_script_controlled() ||
-                (pl->obj_isState3_324() && (pl->is_pk_enabled() || pl->get_npc_controller() == NO_ENTITY_ID))) {
+                (pl->is_local_npc() && (pl->is_pk_enabled() || pl->get_npc_controller() == NO_ENTITY_ID))) {
                 w->request_close();
             } else {
                 w->request_show();
@@ -1051,7 +1051,7 @@ void TWindowCtrl::get_speaker_balloon_anchor(u16 id, f32 *height, char **name) {
     } else {
         *height = 0.92f * q->proportions;
     }
-    if (obj->obj_isState2_324() || obj->is_locally_controlled()) {
+    if (obj->is_remotely_controlled() || obj->is_locally_controlled()) {
         char *p = obj->appearance.name;
         if (p == NULL) {
             *name = 0;

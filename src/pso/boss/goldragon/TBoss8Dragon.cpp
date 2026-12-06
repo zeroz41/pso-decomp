@@ -1624,7 +1624,7 @@ void TBoss8Dragon::release_grabbed_player() {
     if (player != NULL) {
         player->end_camera_pan();
         player->actorFlags = player->actorFlags & ~ACTOR_FLAG_HIDDEN;
-        player->protection.reset_lobby_model();
+        player->protection.reset();
         player->position.y = 0.0f;
         client_id = this->target_client_id;
         if ((client_id == local_client_id) && ((s16)this->mode == MODE_DEATH)) {

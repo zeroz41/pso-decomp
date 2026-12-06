@@ -140,11 +140,11 @@ void TBoss3VoloptMissile::explode_and_destroy() {
     play_sound_effect(0x4003AD15, &position, 0, 0);
     play_sound_effect(0x4001C112, &position, 0, 0);
     bodies->radius = 15.0f;
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->check_object_collisions();
     if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
+            target = TObjPlayer::get_hit_actor(i);
             if (target == NULL) {
                 break;
             }

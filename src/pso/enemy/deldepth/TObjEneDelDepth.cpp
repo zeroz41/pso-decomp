@@ -562,10 +562,10 @@ void TObjEneDelDepth::update_movement() {
     s32 ang;
     s32 rot;
     if ((actor_frame_tick % 5) == 0) {
-        clear_battle_param_slots();
+        clear_hit_actors();
         this->check_object_collisions();
         for (i = 0; i < 16; i++) {
-            pl = TObjPlayer::get_battle_param(i);
+            pl = TObjPlayer::get_hit_actor(i);
             if (pl == 0) {
                 break;
             }

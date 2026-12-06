@@ -274,7 +274,7 @@ s32 update_challenge_result_player_locks() {
             TObjPlayer *player = get_player_by_client_id(i);
             if (player && !(player)->check_player_flag1()) {
                 send_impose_hold(player, -1);
-                obj_set_flag_20000(player);
+                disable_actions(player);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_TARGET);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_A);
                 player->disable_palette_slot(ACTION_PALETTE_SLOT_X);
@@ -291,7 +291,7 @@ s32 update_challenge_result_player_locks() {
             TObjPlayer *player = get_player_by_client_id(i);
             if (player && (player)->check_player_flag1()) {
                 send_release_hold(player);
-                obj_clear_flag30_20000(player);
+                enable_actions(player);
                 player->enable_all_palette_slots();
                 if ((player)->is_hold_flag_set())
                     clear_player_hold_flag(player);

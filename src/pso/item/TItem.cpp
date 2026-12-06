@@ -820,7 +820,7 @@ void handle_6x61_activate_item_effect(game_subcommand *subcommand) {
 }
 
 void TItem::send_activate_effect(s32 effect) {
-    if (owner != NULL && get_current_floor_area() != AREA_LOBBY && !owner->obj_isState2_324()) {
+    if (owner != NULL && get_current_floor_area() != AREA_LOBBY && !owner->is_remotely_controlled()) {
         G_ActivateMagEffect_6x61 cmd;
         cmd.mag_item_id = get_item_id();
         cmd.effect_number = effect;
@@ -946,8 +946,7 @@ void TItem::load_projection_tex(s32 rotation_y) {
 // Hides the item while its owner is hidden or out of the local view.
 void TItem::update_owner_visibility() {
     if (owner != NULL) {
-        if (!owner->is_body_collision_inactive() && is_current_area_item_enabled() == 1 &&
-            !owner->is_flag_20000_set()) {
+        if (!owner->is_hidden() && is_current_area_item_enabled() == 1 && !owner->is_flag_20000_set()) {
             show();
             return;
         }
@@ -1122,7 +1121,7 @@ s32 consume_item_by_id(s32 id) {
     }
     s32 count = item->get_amount();
     s32 item_id = item->get_item_id();
-    owner->dispatch_action(id, 1);
+    owner->remove_item_amount(id, 1);
     if (owner->is_locally_controlled()) {
         owner->send_unequip_held_item();
     }
@@ -1239,7 +1238,7 @@ void TItem::update_equipped() {}
 void TItem::snap_to_owner() {}
 
 void TItem::apply_switch_attack(s32 effect) {
-    if (owner != NULL && !owner->is_body_collision_inactive()) {
+    if (owner != NULL && !owner->is_hidden()) {
         TParticleCtrl *particle = spawn_particle_effect_with_flags(&owner->body_center, effect, 0x10);
         if (particle != NULL) {
             particle->set_owner_id(get_owner_client());
@@ -1248,7 +1247,7 @@ void TItem::apply_switch_attack(s32 effect) {
 }
 
 void TItem::notify_owner(s32 sound) {
-    if (owner != NULL && !owner->is_body_collision_inactive()) {
+    if (owner != NULL && !owner->is_hidden()) {
         play_sound_effect(sound, &owner->position, 0, 0);
     }
 }

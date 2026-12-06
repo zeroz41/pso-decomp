@@ -535,7 +535,7 @@ void TObjEneDolmOlm::update_retreat() {
     default:
     case RETREAT_PHASE_RETREAT:
         if (target != NULL) {
-            if (test_elt_flag(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
+            if (test_collision_body_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 if ((f32)home_chase_frames++ < 60.0f) {
                     VecCopy(&v, &home_position);
                 } else {

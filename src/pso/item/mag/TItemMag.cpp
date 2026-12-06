@@ -551,7 +551,7 @@ void TItemMag::release_model() {
 
 void TItemMag::on_equip() {
     state = 0;
-    if (!owner->obj_isState2_324()) {
+    if (!owner->is_remotely_controlled()) {
         state = MAG_LOCAL;
         register_photon_blasts();
     }
@@ -576,7 +576,7 @@ void TItemMag::on_unequip() {
     s32 slot;
     s32 blast;
 
-    if (!owner->obj_isState2_324()) {
+    if (!owner->is_remotely_controlled()) {
         assign_default_photon_blast_palette_slots(&owner->action_palettes);
         slot = 0;
         do {
@@ -880,7 +880,7 @@ s32 TItemMag::apply_feed(MagStats *change) {
         set_item_index(stats.get_level());
         if (get_mode() == ITEM_MODE_EQUIPPED) {
             refresh_owner_stats();
-            if (!owner->obj_isState2_324()) {
+            if (!owner->is_remotely_controlled()) {
                 weapon = owner->get_equipped_weapon();
                 if (weapon != NULL && weapon->check_equip_requirements(owner, NULL) == 0) {
                     owner->send_6x26_unequip_item(weapon->get_item_id());

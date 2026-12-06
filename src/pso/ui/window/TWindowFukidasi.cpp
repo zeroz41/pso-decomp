@@ -597,7 +597,7 @@ s32 TWindowFukidasi::clamp_position(f32 *pos, f32 scale_factor) {
 void TWindowFukidasi::set_color(u16 color) {
     this->balloon_color = 0xFFF8F8F8;
     TObjChara *chara;
-    if (((u32)color < 12U) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->obj_isState3_324()) {
+    if (((u32)color < 12U) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->is_local_npc()) {
         this->balloon_color = (s32)balloon_color_table[(u16)color];
     }
 }

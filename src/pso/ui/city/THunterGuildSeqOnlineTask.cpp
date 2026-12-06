@@ -305,7 +305,7 @@ void handle_quest_ready() {
         p = get_player_by_client_id(i);
         if (p != NULL) {
             p->clear_lobby_flag();
-            p->activate_body_collision();
+            p->clear_hidden();
         }
     }
     TWindowCtrl::unsuppress_slot(local_client_id);

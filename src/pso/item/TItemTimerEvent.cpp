@@ -141,7 +141,7 @@ void TItemTimerEventHpDrain::advance_timer() {
 }
 
 void TItemTimerEventHpDrain::apply_effect() {
-    if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() &&
+    if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->is_local_npc() &&
         !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         subtract_actor_hp(this->player, 1);
     }
@@ -154,7 +154,7 @@ void TItemTimerEventTpDrain::advance_timer() {
 }
 
 void TItemTimerEventTpDrain::apply_effect() {
-    if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() &&
+    if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->is_local_npc() &&
         !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         this->player->subtract_actor_tp(1);
     }
@@ -179,7 +179,7 @@ void TItemTimerEventPbCharge::apply_effect() {
 }
 
 void TItemTimerEventFreezeCurse::apply_effect() {
-    if (!this->player->obj_isState2_324()) {
+    if (!this->player->is_remotely_controlled()) {
         if (!this->player->is_actor_dead()) {
             if ((is_item_area_enabled(this->player->get_area()) == 1) &&
                 (((1.0f / 32768.0f) * (f32)rand()) < this->chance)) {
@@ -193,7 +193,7 @@ void TItemTimerEventFreezeCurse::apply_effect() {
 void TItemTimerEventArmorParticle::apply_effect() {
     TParticleCtrl *particle;
 
-    if (!this->player->is_body_collision_inactive() && !this->player->is_flag_20000_set()) {
+    if (!this->player->is_hidden() && !this->player->is_flag_20000_set()) {
         if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
             particle = spawn_particle_effect_with_flags(&this->player->body_center, this->particle_id, 0x10);
             if (particle != 0) {

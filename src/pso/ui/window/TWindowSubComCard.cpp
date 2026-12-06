@@ -1178,7 +1178,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
     i = 0;
     do {
         if (i != local_client_id && (player = get_player_by_client_id(i)) != NULL && !player->is_script_controlled() &&
-            !player->obj_isState3_324() && (name = player->appearance.name) != NULL) {
+            !player->is_local_npc() && (name = player->appearance.name) != NULL) {
             w->add_text_entry(name, 7, i);
         }
         i++;
@@ -1475,7 +1475,7 @@ TWindowMenu *TWindowSubComCard::create_player_select_window() {
     i = 0;
     do {
         if (i != local_client_id && (p = get_player_by_client_id(i)) != NULL && !p->is_script_controlled() &&
-            !p->obj_isState3_324()) {
+            !p->is_local_npc()) {
             w->add_text_entry(p->get_name(), 7, i);
         }
         i++;

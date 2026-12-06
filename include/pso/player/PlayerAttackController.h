@@ -43,7 +43,7 @@ struct PlayerAttackController {
     s16 get_validated_attack_stage();
     f32 get_attack_damage_scale();
     f32 get_attack_accuracy_scale();
-    f32 calc_attack_stage_multiplier(s32 kind);
+    f32 calc_attack_accuracy_scale(s32 kind);
 
     // The burst shots counted so far (a swing starts a burst of 2 when the count is 0).
     s32 get_burst_count();

@@ -1058,11 +1058,11 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
         return false;
     }
     render_and_get_joint_pos(&attack_colliders[0]->position, 53);
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->attack_colliders[0]->check_object_collisions();
     if (this->attack_colliders[0]->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
-            candidate = TObjPlayer::get_battle_param(i);
+            candidate = TObjPlayer::get_hit_actor(i);
             if (candidate == NULL) {
                 break;
             }
@@ -1101,11 +1101,11 @@ bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
         return false;
     }
     render_and_get_joint_pos(&attack_colliders[0]->position, 31);
-    clear_battle_param_slots();
+    clear_hit_actors();
     this->attack_colliders[0]->check_object_collisions();
     if (this->attack_colliders[0]->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
-            candidate = TObjPlayer::get_battle_param(i);
+            candidate = TObjPlayer::get_hit_actor(i);
             if (candidate == NULL) {
                 break;
             }
