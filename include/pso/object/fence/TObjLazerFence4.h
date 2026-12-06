@@ -2,6 +2,7 @@
 #define PSO_OBJECT_FENCE_TOBJLAZERFENCE4_H
 
 #include "types.h"
+#include "pso/object/fence/LazerFenceState.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjMotion.h"
 
@@ -13,7 +14,7 @@ struct TObjLazerFence4 : public TObjCollidable {
     virtual ~TObjLazerFence4();
     void wait_for_switch();
     virtual s32 update_object_view_visibility(f32, f32);
-    u32 state;           // 0 closed (beam drawn, blocking), 1 open (switch set)
+    u32 state;           // lazer_fence_state
     f32 animation_frame; // the beam motion's frame
     u8 _padB4[0x4];
     u16 color_slot; // beam colour, from scale.x (0-3)

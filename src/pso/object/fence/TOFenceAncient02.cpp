@@ -29,13 +29,13 @@ NJS_TEXLIST **TOFenceAncient02::texlists;
 void TOFenceAncient02::update_demo() {}
 
 void TOFenceAncient02::close() {
-    object_state = 0;
+    object_state = STATE_CLOSED;
     is_open = 0;
     clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 void TOFenceAncient02::open() {
-    object_state = 1;
+    object_state = STATE_OPEN;
     is_open = 1;
     set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
 }
