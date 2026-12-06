@@ -41,7 +41,7 @@ struct TBoss7TentacleNeedle : public TObject {
     Vec position;
     s32 rotation[3];
     f32 pad_34;
-    s32 state;
+    state_id state;
     s32 timer;
     TParticleCtrl *particle_emitter;   // create_particle_emitter(pos, 530) in the ctor
     s32 player_hit[CLIENT_SLOT_COUNT]; // set once a player has been stung

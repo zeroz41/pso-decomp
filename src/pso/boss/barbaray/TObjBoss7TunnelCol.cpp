@@ -132,7 +132,7 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
         scroll_speed = 0.0f;
         segment_x = -50.0f;
         tunnel_col = NULL;
-        boss2_tunnel_state_flags |= 0x8000;
+        boss2_tunnel_state_flags |= FLAG_STOPPED;
     }
 }
 
@@ -278,7 +278,7 @@ void TObjBoss7Tunnel::update_arrival() {
     f32 distance;
     TObject *object;
     update_spawn_timer(boss2_tunnel_spawn_timer_table_b, 10, 1);
-    if (boss2_tunnel_state_flags & 8) {
+    if (boss2_tunnel_state_flags & FLAG_END_SEGMENT_SPAWNED) {
         distance = kind4_position.z;
         if (distance < 1.0f) {
             phase = 2;
@@ -289,7 +289,7 @@ void TObjBoss7Tunnel::update_arrival() {
                 object->queue_destruction();
                 tunnel_col = NULL;
             }
-            boss2_tunnel_state_flags |= 0x8000;
+            boss2_tunnel_state_flags |= FLAG_STOPPED;
             return;
         }
         if (distance < 100.0f) {
@@ -344,26 +344,26 @@ s32 TObjBoss7Tunnel::is_swaying_positive_x() {
 }
 
 void TObjBoss7Tunnel::start_sway_negative_x() {
-    boss2_tunnel_state_flags |= 0x1000;
-    boss2_tunnel_state_flags &= ~0x2000;
+    boss2_tunnel_state_flags |= FLAG_SWAY_NEGATIVE_X;
+    boss2_tunnel_state_flags &= ~FLAG_SWAY_POSITIVE_X;
 }
 
 void TObjBoss7Tunnel::start_sway_positive_x() {
-    boss2_tunnel_state_flags |= 0x2000;
-    boss2_tunnel_state_flags &= ~0x1000;
+    boss2_tunnel_state_flags |= FLAG_SWAY_POSITIVE_X;
+    boss2_tunnel_state_flags &= ~FLAG_SWAY_NEGATIVE_X;
 }
 
 void TObjBoss7Tunnel::stop_sway() {
-    boss2_tunnel_state_flags &= ~0x3000;
+    boss2_tunnel_state_flags &= ~(FLAG_SWAY_NEGATIVE_X | FLAG_SWAY_POSITIVE_X);
 }
 
 void TObjBoss7Tunnel::request_phase_1() {
-    boss2_tunnel_state_flags |= 0x200;
+    boss2_tunnel_state_flags |= FLAG_REQUEST_ARRIVAL;
     stop_sway();
 }
 
 void TObjBoss7Tunnel::notify_end_segment_spawned() {
-    boss2_tunnel_state_flags |= 0x8;
+    boss2_tunnel_state_flags |= FLAG_END_SEGMENT_SPAWNED;
 }
 
 void TObjBoss7Tunnel::spawn(s32 kind, Vec *position) {

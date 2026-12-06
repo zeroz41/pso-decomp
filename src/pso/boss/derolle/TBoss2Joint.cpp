@@ -40,24 +40,24 @@ void TBoss2DeRolLeLaserTrail::run_task() {
         }
     } else {
         switch (m_state) {
-        case 0:
+        case STATE_FILLING:
             if (m_head >= m_limit) {
-                m_state = 1;
+                m_state = STATE_REPLAYING;
                 m_cur = 0;
             }
             m_particle->enable();
             break;
-        case 1:
+        case STATE_REPLAYING:
             m_particle->set_position(&m_points[m_cur]);
             m_cur++;
             if (m_cur >= NUM_POINTS) {
                 m_cur = 0;
             }
             if (m_cur == m_head) {
-                m_state = 2;
+                m_state = STATE_DONE;
             }
             break;
-        case 2:
+        case STATE_DONE:
             m_particle->enable();
             break;
         }

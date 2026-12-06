@@ -69,9 +69,9 @@ public:
     NJS_OBJECT *model;
     NJS_MOTION *motion; // get_boss7_motion(17)
     Vec scale;
-    s32 state;
-    s32 next_state;
-    s32 attack_phase; // STATE_STRIKE: shrink, reach out, hold, pull back
+    state_id state;
+    state_id next_state;
+    attack_phase_id attack_phase; // STATE_STRIKE: shrink, reach out, hold, pull back
     u32 flags;
     Vec position; // the joint's origin, set while striking
     s32 index;    // which of the four tentacles; picks its angle-table entries
