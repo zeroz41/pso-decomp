@@ -269,7 +269,7 @@ s32 is_any_player_near(TObjBase *door) {
 
 void TODoorJungleMain::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if ((state != NULL) && (state->flags == 1)) {
-        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
         if (live == 0) {
             this->animation_end_frame = (f32)(this->motion->nbFrame - 1);
             set_indexed_flags(0, 8);

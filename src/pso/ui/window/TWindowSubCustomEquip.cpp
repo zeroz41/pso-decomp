@@ -208,14 +208,14 @@ void TWindowSubCustomEquip::handle_cursor_input() {
 
 void TWindowSubCustomEquip::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->state_flags = (u8)(this->state_flags | 1);
+    this->state_flags |= 1;
     status_disp->set_state(2);
 }
 
 void TWindowSubCustomEquip::handle_cancel() {
     if (!is_selected()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u8)(this->state_flags | 2);
+        this->state_flags |= 2;
     }
 }
 

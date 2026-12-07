@@ -228,7 +228,7 @@ void TWindowMainMenu::show_child_window() {
 }
 
 void TWindowMainMenu::create_submenu(u32 id) {
-    menu_flags = (s32)(menu_flags | 4);
+    menu_flags |= 4;
     destroy_submenu();
     reset_depth_base();
     switch (id) {
@@ -451,7 +451,7 @@ void TWindowMainMenu::open(TWindowMainMenuEntry *entries) {
 void TWindowMainMenu::close_and_clear_flags() {
     TObjPlayer *player;
 
-    menu_flags = (s32)(menu_flags & ~5);
+    menu_flags &= ~5;
     close_child_window();
     destroy_submenu();
     close();
@@ -461,7 +461,7 @@ void TWindowMainMenu::close_and_clear_flags() {
 }
 
 s32 TWindowMainMenu::close_active_submenu() {
-    menu_flags = (s32)(menu_flags & 0xFFFFFFFB);
+    menu_flags &= 0xFFFFFFFB;
     destroy_submenu();
     if (active_entries == NULL) {
         this->close_main_menu();
@@ -482,7 +482,7 @@ void TWindowMainMenu::try_open_battle_menu(s16 key) {
     id = key;
     player = get_player_by_client_id(this->client_index);
     if ((player != 0) && !(menu_flags & 1) && (filter_menu_entry(&id, &enabled) != 0) && (enabled != 0)) {
-        menu_flags = (s32)(menu_flags | 1);
+        menu_flags |= 1;
         active_entries = 0;
         open_menu_with_entry(id);
         this->create_submenu(id);

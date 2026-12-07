@@ -313,11 +313,11 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
         play_sound_effect(0x54100, 0, 0, 0);
         if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
-            cursor_col = (u8)(cursor_col + 1);
+            cursor_col += 1;
         }
         if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
-            cursor_col = (u8)(cursor_col - 1);
+            cursor_col -= 1;
         }
         col = cursor_col;
         if ((s8)col < 0) {
@@ -329,11 +329,11 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
         }
         if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
-            cursor_row = (u8)(cursor_row - 1);
+            cursor_row -= 1;
         }
         if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
-            cursor_row = (u8)(cursor_row + 1);
+            cursor_row += 1;
         }
         row = cursor_row;
         if ((s8)row < 0) {
@@ -363,7 +363,7 @@ void TWindowSubSymbolChatParts::handle_add() {
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
     this->heading->set_state(2);
 }
 
@@ -378,14 +378,14 @@ void TWindowSubSymbolChatParts::add_part() {
     }
     play_sound_effect(0x52D01, 0, 0, 0);
     *help = 1;
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
     this->heading->set_state(2);
 }
 
 void TWindowSubSymbolChatParts::handle_cancel() {
     if (!this->is_confirmed()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }
 

@@ -862,13 +862,13 @@ void TObjEneDD::disable_body_collision() {
 void TObjEneDD::set_intangible() {
     this->set_invulnerable();
     this->disable_body_collision();
-    this->actorFlags = (s32)(this->actorFlags | 0x04040000);
+    this->actorFlags |= 0x04040000;
 }
 
 void TObjEneDD::clear_intangible() {
     this->clear_invulnerable();
     this->enable_body_collision();
-    this->actorFlags = (s32)(this->actorFlags & 0xFBFBFFFF);
+    this->actorFlags &= 0xFBFBFFFF;
 }
 
 void TObjEneDD::set_colliders_contact_high() {

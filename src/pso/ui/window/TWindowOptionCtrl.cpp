@@ -563,7 +563,7 @@ void TWindowOptionCtrl::apply_and_close(s32 bgm_index) {
     stop_audio_streams();
     close_option_window();
     play_area_music(get_bgm_filename(bgm_index));
-    this->flags = (u8)(this->flags | 2);
+    this->flags |= 2;
 }
 
 void TWindowOptionCtrl::init_selection_indices() {

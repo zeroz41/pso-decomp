@@ -444,7 +444,7 @@ void TWindowMenuIconLine::handle_open() {
     if (!(this->state_flags & 0x100)) {
         play_sound_effect(0x52D01, 0, 0, 0);
     }
-    this->state_flags = (u16)(this->state_flags | 2);
+    this->state_flags |= 2;
     if (this->status_display != NULL) {
         this->status_display->set_state(2);
     }
@@ -453,7 +453,7 @@ void TWindowMenuIconLine::handle_open() {
 void TWindowMenuIconLine::set_flag4() {
     if (!(this->state_flags & 8) && !is_decided()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u16)(this->state_flags | 4);
+        this->state_flags |= 4;
     }
 }
 

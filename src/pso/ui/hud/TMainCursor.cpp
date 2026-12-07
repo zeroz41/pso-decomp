@@ -1073,7 +1073,7 @@ void TMainCursor::run_task() {
     }
     switch (this->phase) {
     case 0:
-        height = (f32)(height - 1.0f);
+        height -= 1.0f;
         if (!(height > min_height)) {
             height = (f32)rest_height;
             this->phase = 1;

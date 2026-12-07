@@ -66,10 +66,10 @@ void WindowSpritePart::set_help_mode(s32 help_mode) {
     const ComCardHelpRect *rect;
 
     if (help_mode == 14) {
-        flags = (u16)(flags | 2);
+        flags |= 2;
         return;
     }
-    flags = (u16)(flags & 0xFFFFFFFD);
+    flags &= 0xFFFFFFFD;
     if (help_mode < 10) {
         kind = 1;
     } else {

@@ -155,7 +155,7 @@ void TWindowMenuMainMenu::handle_confirm() {
 
 void TWindowMenuMainMenu::handle_cancel() {
     play_sound_effect(0x52F16, 0, 0, 0);
-    this->state_flags = (u8)(this->state_flags | 2);
+    this->state_flags |= 2;
 }
 
 void TWindowMenuMainMenu::update_slide_position() {

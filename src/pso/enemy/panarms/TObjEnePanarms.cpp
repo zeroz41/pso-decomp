@@ -850,7 +850,7 @@ void TObjEnePanarms::update_dead() {
         if (this->state_timer == 90) {
             this->shadow_visible = 0;
         }
-        this->position.y = (f32)(this->position.y - 0.104166664f);
+        this->position.y -= 0.104166664f;
         if (this->state_timer <= 0) {
             queue_destruction();
         }

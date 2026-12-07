@@ -629,8 +629,8 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
         }
         dir_z = this->destination_direction.z;
         dir_x = this->destination_direction.x;
-        this->destination.x = (f32)(this->destination.x + __fmadds(2.0f, dir_x, dir_z * side_offset));
-        this->destination.z = (f32)(this->destination.z + __fmsubs(2.0f, dir_z, dir_x * side_offset));
+        this->destination.x += __fmadds(2.0f, dir_x, dir_z * side_offset);
+        this->destination.z += __fmsubs(2.0f, dir_z, dir_x * side_offset);
         this->update_velocity();
         return (s32)(RADIANS_TO_ANGLE *
                      atan2_float((f64)this->destination_direction.x, (f64)this->destination_direction.z));
@@ -737,7 +737,7 @@ void TObjEneBm5Wolf::anchor_state(s32 event) {
         this->state_timer = 0;
         this->set_next_mode(0);
         this->set_intangible();
-        this->status_flags = (s32)(this->status_flags | 2);
+        this->status_flags |= 2;
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_timer > 0) {
@@ -1373,7 +1373,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
         this->requested_action = 12;
         this->set_next_mode(13);
         this->clear_intangible();
-        this->status_flags = (s32)(this->status_flags & 0xFFFFFFFD);
+        this->status_flags &= 0xFFFFFFFD;
         this->status_flags = (this->status_flags | 4);
         this->substate = 0;
         this->state_timer = 0;

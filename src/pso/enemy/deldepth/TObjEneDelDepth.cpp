@@ -456,7 +456,7 @@ void TObjEneDelDepth::try_relocate_on_timer() {
 
 void TObjEneDelDepth::init_draw_params() {
     this->set_draw_mode(0);
-    this->actorFlags = (s32)(this->actorFlags & 0xFBFBFFFF);
+    this->actorFlags &= 0xFBFBFFFF;
     this->progress = 0.0f;
     this->drawOffsetY = -2.5f;
 }
@@ -659,7 +659,7 @@ void TObjEneDelDepth::update_movement() {
 #pragma fp_contract reset
 
 void TObjEneDelDepth::enter_state8() {
-    this->actorFlags = (s32)(this->actorFlags | 0x04000000);
+    this->actorFlags |= 0x04000000;
     this->attackTimer = 8;
     this->motionController->set_motion(10);
     play_sound_effect(0x4003A820, &this->position, 0, 0);
@@ -668,7 +668,7 @@ void TObjEneDelDepth::enter_state8() {
 
 void TObjEneDelDepth::update_state() {
     if (this->motionController->is_state_complete() == 1) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFBFFFFFF);
+        this->actorFlags &= 0xFBFFFFFF;
         if (get_flag_bit4() != 0) {
             set_action_state(7);
             return;
@@ -678,7 +678,7 @@ void TObjEneDelDepth::update_state() {
 }
 
 void TObjEneDelDepth::enter_appear_state() {
-    this->actorFlags = (s32)(this->actorFlags | 0x04000000);
+    this->actorFlags |= 0x04000000;
     this->attackTimer = 20;
     play_sound_effect(0x4003A820, &this->position, 0, 0);
     this->motionController->set_motion(11);
@@ -687,7 +687,7 @@ void TObjEneDelDepth::enter_appear_state() {
 
 void TObjEneDelDepth::try_enter_appear() {
     if (this->motionController->is_state_complete() == 1) {
-        this->actorFlags = (s32)(this->actorFlags | 0x04000000);
+        this->actorFlags |= 0x04000000;
         this->set_action_state(3);
         play_sound_effect(0x4003A822, &this->position, 0, 0);
     }
@@ -885,7 +885,7 @@ void TObjEneDelDepth::update_attack_cast() {
 }
 
 void TObjEneDelDepth::init_state() {
-    this->actorFlags = (s32)(this->actorFlags & 0xFBFBFFFF);
+    this->actorFlags &= 0xFBFBFFFF;
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
     this->drawScale.x = 1.0f;
@@ -905,7 +905,7 @@ void TObjEneDelDepth::update_state_flag() {
 }
 
 void TObjEneDelDepth::start_attack_motion() {
-    this->actorFlags = (s32)(this->actorFlags & 0xFBFBFFFF);
+    this->actorFlags &= 0xFBFBFFFF;
     this->drawScale.z = 1.0f;
     this->drawScale.y = 1.0f;
     this->drawScale.x = 1.0f;

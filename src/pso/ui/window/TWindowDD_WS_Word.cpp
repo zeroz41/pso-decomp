@@ -202,10 +202,10 @@ void TWindowDD_WS_Word::run_task() {
             if (index < (s32)(token_count - 1)) {
                 switch (can_scroll(1)) {
                 case 0:
-                    selected_row = (s32)(selected_row + 1);
+                    selected_row += 1;
                     break;
                 case 1:
-                    scroll_offset = (f32)(scroll_offset + window_dd_row_height);
+                    scroll_offset += window_dd_row_height;
                     break;
                 }
                 add_scroll_offset(1);
@@ -218,10 +218,10 @@ void TWindowDD_WS_Word::run_task() {
             if ((s32)selected_token_index > 0) {
                 switch (can_scroll(-1)) {
                 case 0:
-                    selected_row = (s32)(selected_row - 1);
+                    selected_row -= 1;
                     break;
                 case 1:
-                    scroll_offset = (f32)(scroll_offset - window_dd_row_height);
+                    scroll_offset -= window_dd_row_height;
                     break;
                 }
                 add_scroll_offset(-1);

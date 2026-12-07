@@ -241,7 +241,7 @@ void TWindowMakeTeam::set_state(s32 state) {
         this->state = 9;
         return;
     case 4:
-        this->flags = (u8)(this->flags | 1);
+        this->flags |= 1;
         this->state = 11;
         return;
     }

@@ -746,7 +746,7 @@ void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) 
 
 void TWindowKeyBoardSoft::handle_backspace_button(s32 port) {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) && (m_control != NULL)) {
-        this->state_flags = (s32)(this->state_flags & 0xFFFFFFEF);
+        this->state_flags &= 0xFFFFFFEF;
         play_sound_effect(0x52F16, 0, 0, 0);
         m_control->handle_backspace();
     }

@@ -1221,8 +1221,8 @@ void TObjEnePanarms::spawn_npc_pair() {
 
 int TObjEnePanarms::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32)(this->actorFlags | 0x02000000);
+    this->actorFlags |= 0x02000000;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32)(this->actorFlags & 0xFDFFFFFF);
+    this->actorFlags &= 0xFDFFFFFF;
     return static_cast<u16>(target_id);
 }

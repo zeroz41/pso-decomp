@@ -163,13 +163,13 @@ void TWindowSoundBalance::handle_gain_input() {
 
 void TWindowSoundBalance::play_open_sound() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
 }
 
 void TWindowSoundBalance::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }
 

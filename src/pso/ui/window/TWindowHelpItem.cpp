@@ -250,7 +250,7 @@ void TWindowHelpItem::render() {
 }
 
 void TWindowHelpItem::update_cursor_selection() {
-    this->help_flags = (u8)(this->help_flags | 1);
+    this->help_flags |= 1;
     if ((s32)this->primary_id != -1) {
         active_item = primary_item;
         this->active_id = (s32)this->primary_id;
@@ -261,7 +261,7 @@ void TWindowHelpItem::update_cursor_selection() {
         this->active_id = (s32)this->secondary_id;
         return;
     }
-    this->help_flags = (u8)(this->help_flags & 0xFE);
+    this->help_flags &= 0xFE;
     active_item = NULL;
     this->active_id = -1;
 }

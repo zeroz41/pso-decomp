@@ -256,7 +256,7 @@ void TWindowInputNumber::create(const char *title) {
     if (this->heading == NULL) {
         created = new WindowHeading(title, this->client_index);
         this->heading = created;
-        this->window_flags = (s32)(this->window_flags | 0x40);
+        this->window_flags |= 0x40;
         this->target_size[1] += 6.0f;
     }
 }
@@ -271,7 +271,7 @@ void TWindowInputNumber::move_cursor_next() {
     s8 digits;
 
     play_sound_effect(0x54100, 0, 0, 0);
-    this->selectedDigit = (u8)(this->selectedDigit + 1);
+    this->selectedDigit += 1;
     if (this->selectedDigit >= (digits = this->digitCount)) {
         if (this->inputFlags & 1) {
             this->selectedDigit = (digits - 1);
@@ -295,7 +295,7 @@ void TWindowInputNumber::handle_decrement() {
 
 void TWindowInputNumber::update_value() {
     play_sound_effect(0x54100, 0, 0, 0);
-    this->value = (s32)(this->value + number_input_decimal_place_values[(s8)this->selectedDigit]);
+    this->value += number_input_decimal_place_values[(s8)this->selectedDigit];
     if ((s32)this->value > (s32)this->maximum) {
         this->value = (s32)this->minimum;
     }
@@ -305,7 +305,7 @@ void TWindowInputNumber::update_value() {
 
 void TWindowInputNumber::update() {
     play_sound_effect(0x54100, 0, 0, 0);
-    this->value = (s32)(this->value - number_input_decimal_place_values[(s8)this->selectedDigit]);
+    this->value -= number_input_decimal_place_values[(s8)this->selectedDigit];
     if ((s32)this->value < (s32)this->minimum) {
         this->value = (s32)this->maximum;
     }
@@ -323,7 +323,7 @@ void TWindowInputNumber::confirm_input() {
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->inputFlags = (u16)(this->inputFlags | 2);
+    this->inputFlags |= 2;
     heading_window = this->heading;
     if (heading_window != NULL) {
         heading_window->set_state(2);
@@ -332,6 +332,6 @@ void TWindowInputNumber::confirm_input() {
 
 void TWindowInputNumber::mark_confirmed() {
     if (!(this->inputFlags & 8) && !TWindowInputNumber::is_confirmed()) {
-        this->inputFlags = (u16)(this->inputFlags | 4);
+        this->inputFlags |= 4;
     }
 }

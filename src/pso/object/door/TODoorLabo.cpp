@@ -267,7 +267,7 @@ void TODoorFourLightBase::update_door_switch_state() {
 
 void TODoorFourLightBase::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
     }
 }
 

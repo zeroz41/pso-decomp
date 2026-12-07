@@ -595,7 +595,7 @@ void TWindowMenu::confirm_selection() {
             if (!(row_flags & 0x20)) {
                 play_sound_effect(0x52D01, 0, 0, 0);
             }
-            this->menu_flags = (u16)(this->menu_flags | 2);
+            this->menu_flags |= 2;
             window_sub_status_disp = (u8 *)this->heading;
             if (window_sub_status_disp != NULL) {
                 ((WindowHeading *)window_sub_status_disp)->set_state(2);
@@ -609,7 +609,7 @@ void TWindowMenu::set_active_flag() {
         if (!(this->menu_flags & 0x400)) {
             play_sound_effect(0x52F16, 0, 0, 0);
         }
-        this->menu_flags = (u16)(this->menu_flags | 4);
+        this->menu_flags |= 4;
     }
 }
 
@@ -671,7 +671,7 @@ void TWindowMenu::ensure_scroll_bar() {
         extent.y = 0.0f;
         extent.x = extent_x;
         scroll_bar = new WindowScrollBar(&extent);
-        this->window_flags = (s32)(this->window_flags | 0x80);
+        this->window_flags |= 0x80;
     }
 }
 

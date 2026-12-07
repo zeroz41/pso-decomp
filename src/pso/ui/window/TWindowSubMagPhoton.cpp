@@ -145,13 +145,13 @@ void TWindowSubMagPhoton::update_selection_input() {
 
 void TWindowSubMagPhoton::play_open_sound() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
 }
 
 void TWindowSubMagPhoton::handle_cancel() {
     if (get_active_flag() == 0) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }
 

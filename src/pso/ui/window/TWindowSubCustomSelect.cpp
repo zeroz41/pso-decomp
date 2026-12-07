@@ -44,13 +44,13 @@ const char *TWindowSubCustomSelect::class_name = "TWindowSubCustomSelect";
 void TWindowSubCustomSelect::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u8)(this->state_flags | 2);
+        this->state_flags |= 2;
     }
 }
 
 void TWindowSubCustomSelect::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->state_flags = (u8)(this->state_flags | 1);
+    this->state_flags |= 1;
     this->status_display->set_state(2);
 }
 
@@ -217,7 +217,7 @@ void TWindowSubCustomSelect::run_task() {
     }
     update_window();
     this->update_window_entry_list(&this->entry_list);
-    this->cursor_frame = (s32)(this->cursor_frame + 1);
+    this->cursor_frame += 1;
 }
 
 TWindowSubCustomSelect::~TWindowSubCustomSelect() {

@@ -760,7 +760,7 @@ void TObjEneIllGill::update_weapon_attack() {
     case 0:
         chase_target = this->target;
         if (chase_target == NULL) {
-            this->actorFlags = (s32)(this->actorFlags & 0xFFDFFFFF);
+            this->actorFlags &= 0xFFDFFFFF;
             this->actionTimer = 0;
         } else {
             Vec v = chase_target->body_center;
@@ -888,7 +888,7 @@ void TObjEneIllGill::update_weapon_attack() {
         apply_actor_gravity(this, (s32 *)(0), 0.0f);
         this->actionTimer = (this->actionTimer - 1);
         if ((s32)this->actionTimer < 0) {
-            this->actorFlags = (s32)(this->actorFlags & 0xFFDFFFFF);
+            this->actorFlags &= 0xFFDFFFFF;
             this->actionTimer = 0;
         }
         break;
@@ -924,7 +924,7 @@ void TObjEneIllGill::update_state_6() {
     }
     update_collisions();
     if (actionTimer-- < 0) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFEFF);
+        this->actorFlags &= 0xFFFFFEFF;
         this->actionTimer = (s32)this->resetTimer;
         this->referenceHp = (s16)this->hp;
     }
@@ -934,9 +934,9 @@ void TObjEneIllGill::update_state_6() {
 void TObjEneIllGill::run_hit_reaction() {
     if (requested_action == 2 || requested_action == 3) {
         this->referenceHp = (s16)this->hp;
-        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
+        this->actorFlags &= ~ACTOR_FLAG_HIT;
         this->hit_flags = 0;
-        bodies->flags = (s32)(bodies->flags & 0xFBFFFFFF);
+        bodies->flags &= 0xFBFFFFFF;
         return;
     }
     if ((s16)this->mode != 7) {
@@ -944,8 +944,8 @@ void TObjEneIllGill::run_hit_reaction() {
         this->requested_action = 5;
         this->free_resources();
     }
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
-    this->actorFlags = (s32)(this->actorFlags & 0xFFDFFFFF);
+    this->actorFlags &= 0xFFFBFFFF;
+    this->actorFlags &= 0xFFDFFFFF;
 }
 
 void TObjEneIllGill::update_damage_recovery() {
@@ -979,7 +979,7 @@ void TObjEneIllGill::run_death_reaction() {
         this->mode = 8;
         this->phase = 0;
         this->requested_action = 6;
-        bodies->flags = (s32)(bodies->flags & 0xFFFF7FFE);
+        bodies->flags &= 0xFFFF7FFE;
         this->free_resources();
         spawn_particle_effect(&body_center, 242);
         refresh_lobby_state();

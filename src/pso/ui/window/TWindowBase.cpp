@@ -122,7 +122,7 @@ s32 TWindowBase::is_open_and_unblocked() {
 }
 
 void hide_window(TWindowBase *window) {
-    window->window_flags = (s32)(window->window_flags & 0xFFFFFFF8);
+    window->window_flags &= 0xFFFFFFF8;
     window->closing_tick = 0;
     window->disallow_rendering();
 }
@@ -178,7 +178,7 @@ void TWindowBase::request_show() {
     if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
         open_tick = 0;
     }
-    window_flags = (s32)(window_flags | 3);
+    window_flags |= 3;
     if (!(window_flags & 0x20)) {
         play_sound_effect(0x53703, 0, 0, 0);
     }
@@ -734,7 +734,7 @@ void TWindowBase::update_fade() {
     this->frame_position[1] += (this->target_position[1] - this->frame_position[1]) / (f32)this->tween_ticks;
     this->frame_size[0] += (this->target_size[0] - this->frame_size[0]) / (f32)this->tween_ticks;
     this->frame_size[1] += (this->target_size[1] - this->frame_size[1]) / (f32)this->tween_ticks;
-    this->tween_ticks = (u32)(this->tween_ticks - 1);
+    this->tween_ticks -= 1;
 }
 
 void update_window_scanline(void) {
@@ -777,13 +777,13 @@ void TWindowBase::update_open_close() {
                 if (!(state_flags & 0x20)) {
                     play_sound_effect(0x53704, 0, 0, 0);
                 }
-                window_flags = (s32)(window_flags & ~5);
+                window_flags &= ~5;
                 return;
             }
             window_flags = (s32)(state_flags & 0xFFFFFFFD);
         }
     } else {
-        closing_tick = (s16)(closing_tick + 1);
+        closing_tick += 1;
         if ((f32)closing_tick >= 4.5f) {
             if (window_flags & 0x10) {
                 this->disallow_rendering();
@@ -795,8 +795,8 @@ void TWindowBase::update_open_close() {
                 if (!(card_window_flags & 0x20)) {
                     play_sound_effect(0x53703, 0, 0, 0);
                 }
-                window_flags = (s32)(window_flags & 0xFFFFFFFB);
-                window_flags = (s32)(window_flags | 1);
+                window_flags &= 0xFFFFFFFB;
+                window_flags |= 1;
                 open_tick = 0;
                 return;
             }

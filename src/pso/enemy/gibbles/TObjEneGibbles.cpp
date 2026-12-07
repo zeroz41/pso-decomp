@@ -1082,7 +1082,7 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
             target->apply_knockback_from_attacker(this, power);
             if (trigger_hit_reaction == 1 && power > 0.0f) {
                 target->set_actor_flags(0x600);
-                armor = (s16)(armor + power);
+                armor += power;
                 armor_state = 0x10E;
             }
             hit = true;
@@ -1125,7 +1125,7 @@ bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
             target->apply_knockback_from_attacker(this, power);
             if (trigger_hit_reaction == 1 && power > 0.0f) {
                 target->set_actor_flags(0x600);
-                armor = (s16)(armor + power);
+                armor += power;
                 armor_state = 0x10E;
             }
             hit = true;

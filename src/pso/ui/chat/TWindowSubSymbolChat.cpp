@@ -30,11 +30,11 @@ s32 TWindowSubSymbolChatParts::is_confirmed() {
 }
 
 void TWindowSubSymbolChatHelp::set_flag60_bit2() {
-    feature_flags = (u8)(feature_flags | 2);
+    feature_flags |= 2;
 }
 
 void TWindowSubSymbolChatHelp::set_flag60_bit1() {
-    feature_flags = (u8)(feature_flags | 1);
+    feature_flags |= 1;
 }
 
 void TWindowSubSymbolChatHelp::clear_help_feature_flag1() {
@@ -44,15 +44,15 @@ void TWindowSubSymbolChatHelp::clear_help_feature_flag1() {
 void TWindowSubSymbolChatHelp::set_pos_and_flag(s32 *first, s32 *second) {
     flip_u = first;
     flip_v = second;
-    feature_flags = (u8)(feature_flags | 4);
+    feature_flags |= 4;
 }
 
 void TWindowSubSymbolChatHelp::clear_flag60_bit4() {
-    feature_flags = (u8)(feature_flags & ~4);
+    feature_flags &= ~4;
 }
 
 void TWindowSubSymbolChatHelp::clear_flag60_bit2() {
-    feature_flags = (u8)(feature_flags & ~2);
+    feature_flags &= ~2;
 }
 
 s32 TWindowSubSymbolChatPartsSet::is_cancelled() {

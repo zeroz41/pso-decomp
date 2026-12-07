@@ -91,7 +91,7 @@ void TWindowKeyBoardHard::run_task() {
                 if (current_language == LANGUAGE_JAPANESE) {
                     this->mode_label_timer = 60;
                 }
-                this->input_flags = (s32)(this->input_flags & 0xFFFFFEFF);
+                this->input_flags &= 0xFFFFFEFF;
                 m_control->composition_flags &= ~0x40;
                 if (!(this->input_flags & 0x40)) {
                     m_control->load_input_mode_options();

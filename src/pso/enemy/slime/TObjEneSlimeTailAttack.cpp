@@ -669,14 +669,14 @@ void TObjEneSlimeOne::run_hit_reaction() {
             (parent_slime != NULL) && parent_slime->all_parents_unqueued_for_destruction()) {
             parent_slime->try_spawn_child(&this->position);
         }
-        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
+        this->actorFlags &= ~ACTOR_FLAG_HIT;
         set_state(12);
     }
 }
 
 void TObjEneSlimeOne::run_miss_reaction() {
     if ((s32)this->state != 11) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFEFF);
+        this->actorFlags &= 0xFFFFFEFF;
         set_state(11);
     }
 }
@@ -738,8 +738,8 @@ void TObjEneSlimeOne::update_grow() {
         wobble_scale = (1.0f - progress) / 0.19999999f;
     }
     wobble = wobble_scale * (0.1f * sin_table_lookup(this->state_timer << 12));
-    this->draw_scale.x = (f32)(this->draw_scale.x * (1.0f + wobble));
-    this->draw_scale.z = (f32)(this->draw_scale.z * (1.0f - wobble));
+    this->draw_scale.x *= 1.0f + wobble;
+    this->draw_scale.z *= 1.0f - wobble;
     this->state_timer = (this->state_timer + 1);
     progress = this->state_value;
     if (progress >= 0.5f) {
@@ -780,8 +780,8 @@ void TObjEneSlimeOne::update_shrink() {
         wobble_scale = (1.0f - progress) / 0.19999999f;
     }
     wobble = wobble_scale * (0.15f * sin_table_lookup(this->state_timer << 10));
-    this->draw_scale.x = (f32)(this->draw_scale.x * (1.0f + wobble));
-    this->draw_scale.z = (f32)(this->draw_scale.z * (1.0f - wobble));
+    this->draw_scale.x *= 1.0f + wobble;
+    this->draw_scale.z *= 1.0f - wobble;
     this->state_timer = (this->state_timer + 1);
     progress = this->state_value;
     if (progress >= 0.5f) {
@@ -1041,7 +1041,7 @@ void TObjEneSlimeOne::begin_appear() {
 void TObjEneSlimeOne::update_water_bomb_timer() {
     s32 timer;
 
-    effect_timer = (s32)(effect_timer - 1);
+    effect_timer -= 1;
     timer = effect_timer;
     if (timer > 0) {
         spawn_particle_effect(&body_center, 255);

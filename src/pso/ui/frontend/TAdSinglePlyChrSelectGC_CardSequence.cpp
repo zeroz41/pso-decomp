@@ -2618,7 +2618,7 @@ s32 TAdSinglePlyChrSelectGC::save_online_character(void) {
 
 s32 TAdSinglePlyChrSelectGC::increment_frame() {
     if (active_character_save_record != NULL) {
-        active_character_save_record->save_count = (s32)(active_character_save_record->save_count + 1);
+        active_character_save_record->save_count += 1;
         return active_character_save_record->save_count;
     }
     return 0;
