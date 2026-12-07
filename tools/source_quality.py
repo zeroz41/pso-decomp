@@ -407,6 +407,12 @@ CATALOG: tuple[Pattern, ...] = (
        fix="write each fused multiply-add as __fmadds/__fmsubs/__fnmadds/__fnmsubs (__fmadd etc. in double) and drop "
            "the pragma; where only contraction matches (literal order), keep the pragma and spell each fused "
            "operation with a FUSED_ macro from fused.h; configure.py refuses -fp_contract on"),
+    # enum states and events
+    _p("mixed_case_labels", "Bare numbers among a switch's enumerators", "case ENEMY_STATE_UPDATE: ... case 2:",
+       _NEVER, "names",
+       fix="write the enumerator that holds the number, `case ENEMY_STATE_PAD_DECIDE:`; a value the enum lacks gets "
+           "an enumerator named for what sends or sets it; a value nothing sends stays a number only when its "
+           "empty case shapes the switch (LITERAL_LABELS_KEPT, with the reason)"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
@@ -4666,6 +4672,79 @@ def sdk_types_includes(scans: dict[str, FileScan], includes: Includes) -> dict[s
             if found:
                 out[rel] = found
     return out
+
+
+# --- switch labels ------------------------------------------------------------------------------------------------
+
+_SWITCH = re.compile(r"\bswitch\s*\(")
+_SWITCH_LABEL = re.compile(r"\bcase\s+((?:::|[^:;{}])+?)\s*:(?!:)|\bswitch\s*\(")
+_INT_LABEL = re.compile(r"\(?\s*-?\s*(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*\)?")
+_NAME_LABEL = re.compile(r"[A-Za-z_]\w*(?:::\w+)*")
+# Bare numbers kept beside an enum's labels, by the enumerators' prefix and the number: each is a value nothing in
+# the game sends or sets, so no enumerator names it, and the empty case still shapes the switch's compare tree.
+LITERAL_LABELS_KEPT = {
+    ("ENEMY_STATE_", 1): "no enemy or boss sends event 1; every handler's case is empty",
+    ("ENEMY_STATE_", 10): "no enemy or boss sends event 10; every handler's case is empty",
+    ("QUEST_LIST_ONLINE_", 10): "state 10 has a handler but nothing sets it",
+}
+
+
+def _switch_body(code: str, at: int) -> tuple[int, int] | None:
+    """(open, close) of the braces of the switch whose `(` is at `at`, or None."""
+    close = _parenthesis(code, at)
+    if close is None:
+        return None
+    start = close + 1
+    while start < len(code) and code[start].isspace():
+        start += 1
+    if start >= len(code) or code[start] != "{":
+        return None
+    return start, _matching(code, start)
+
+
+def switch_labels(code: str) -> list[tuple[int, list[tuple[int, str]]]]:
+    """(offset of `switch`, [(offset, label)]) of each switch in blanked code; a nested switch's labels are its own."""
+    out = []
+    for match in _SWITCH.finditer(code):
+        body = _switch_body(code, match.end() - 1)
+        if not body:
+            continue
+        labels, at = [], body[0] + 1
+        while (found := _SWITCH_LABEL.search(code, at, body[1])) is not None:
+            if found[1] is None:   # a nested switch: skip its body
+                inner = _switch_body(code, found.end() - 1)
+                at = inner[1] + 1 if inner else found.end()
+                continue
+            labels.append((found.start(1), " ".join(found[1].split())))
+            at = found.end()
+        out.append((match.start(), labels))
+    return out
+
+
+def mixed_case_labels(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, text) of each bare-number label in a game switch whose other labels name enumerators: the number is a
+    value of the same enum written without its name. Numbers listed in LITERAL_LABELS_KEPT are left."""
+    if not rel.startswith(_GAME_ROOTS):
+        return []
+    code, out = blanked(), []
+    for _, labels in switch_labels(code):
+        names = [label for _, label in labels if _NAME_LABEL.fullmatch(label)]
+        if not names:
+            continue
+        for offset, label in labels:
+            if not _INT_LABEL.fullmatch(label):
+                continue
+            value = int(label.strip("()uUlL ").replace(" ", ""), 0)
+            if any((prefix, value) in LITERAL_LABELS_KEPT for prefix in
+                   {prefix for name in names for prefix, _ in LITERAL_LABELS_KEPT if name.startswith(prefix)}):
+                continue
+            out.append((blanked.line(offset), f"case {label} beside case {names[0]}"))
+    return out
+
+
+PARSED.update({
+    "mixed_case_labels": lambda rel, text, blanked: mixed_case_labels(rel, blanked) if "case" in text else [],
+})
 
 
 # --- reading revisions -------------------------------------------------------------------------------------------
