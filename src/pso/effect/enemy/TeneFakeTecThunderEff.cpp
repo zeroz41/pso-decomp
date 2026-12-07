@@ -62,7 +62,7 @@ void TeneFakeTecThunderEff::run_task() {
 #pragma pop
 
 void TeneFakeTecThunderEff::render() {
-    TeneFakeTecThunderVertex verts[34];
+    NJS_TEXTURE_VTX verts[34];
     Vec out[17];
     f32 sa[17];
     f32 sb[17];
@@ -89,7 +89,7 @@ void TeneFakeTecThunderEff::render() {
     f32 ny;
     u32 vertex_color;
     Vec *q;
-    TeneFakeTecThunderVertex *p;
+    NJS_TEXTURE_VTX *p;
     s32 i;
     s32 j;
     if (active == 0) {
@@ -137,13 +137,13 @@ void TeneFakeTecThunderEff::render() {
         ny = one * (-dx * sb[j]);
         p[0].x = prevX + nx;
         p[0].y = prevY + ny;
-        p[0].z = prevZ;
+        p[0].w = prevZ;
         p[0].u = u0;
         p[0].v = vv;
         p[0].color = vertex_color;
         p[1].x = prevX - nx;
         p[1].y = prevY - ny;
-        p[1].z = prevZ;
+        p[1].w = prevZ;
         prevZ = q->z;
         q++;
         p[1].u = one;
@@ -158,18 +158,18 @@ void TeneFakeTecThunderEff::render() {
     ny = one * (-dx * sb[point_count - 1]);
     p[0].x = prevX + nx;
     p[0].y = prevY + ny;
-    p[0].z = prevZ;
+    p[0].w = prevZ;
     p[0].u = 0.0f;
     p[0].v = vv;
     p[0].color = vertex_color;
     p[1].x = prevX - nx;
     p[1].y = prevY - ny;
-    p[1].z = prevZ;
+    p[1].w = prevZ;
     p[1].u = one;
     p[1].v = vv;
     p[1].color = vertex_color;
     set_additive_blend();
-    draw_window_vertices((NJS_TEXTURE_VTX *)verts, point_count * 2, fake_tec_texture, 1);
+    draw_window_vertices(verts, point_count * 2, fake_tec_texture, 1);
     set_constant_material(&chunk_material_color_half_alpha_f32);
     model_render_flags = saved_model_render_flags;
 }
