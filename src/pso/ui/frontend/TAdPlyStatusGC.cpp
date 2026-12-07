@@ -68,7 +68,7 @@ TAdPlyStatusGC *TAdPlyStatusGC::get_instance(TObject *parent, s32 window_offset_
 
 TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(parent) {
     m_name = class_name;
-    state = 0;
+    state = PLY_STATUS_STATE_CLOSED;
     prev_state = state;
     window = NULL;
     ply_status_preview = NULL;
@@ -149,7 +149,7 @@ void TAdPlyStatusGC::update_shown() {
         }
         port = get_status();
         if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
-            state = 2;
+            state = PLY_STATUS_STATE_HIDDEN;
         }
     }
 }
@@ -170,24 +170,24 @@ void TAdPlyStatusGC::update_hidden() {
         }
         port = get_status();
         if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
-            state = 1;
+            state = PLY_STATUS_STATE_SHOWN;
         }
     }
 }
 
 void TAdPlyStatusGC::set_load_state(s32 load_result) {
-    s32 new_state;
+    TAdPlyStatusGC_state new_state;
     if (load_result > 0) {
-        if (state == 0) {
-            new_state = 2;
+        if (state == PLY_STATUS_STATE_CLOSED) {
+            new_state = PLY_STATUS_STATE_HIDDEN;
             if ((s32)is_shown != 0) {
-                new_state = 1;
+                new_state = PLY_STATUS_STATE_SHOWN;
             }
             state = new_state;
         }
         return;
     }
-    state = 0;
+    state = PLY_STATUS_STATE_CLOSED;
 }
 
 TWindowBase *TAdPlyStatusGC::create_status_window(const NJS_POINT2 *position) {

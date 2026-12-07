@@ -122,7 +122,7 @@ void TAdWarningBaseGC::create() {
 }
 
 TGbaAramUploadTask::TGbaAramUploadTask(TObject *parent) : TObject(parent) {
-    state = 0;
+    state = GBA_ARAM_UPLOAD_STATE_START;
 }
 
 TGbaAramUploadTask::~TGbaAramUploadTask() {}
@@ -179,7 +179,7 @@ void TGbaAramUploadTask::run_task() {
 }
 
 void TGbaAramUploadTask::enter_request_state() {
-    state = 1;
+    state = GBA_ARAM_UPLOAD_STATE_REQUEST;
 }
 
 void TGbaAramUploadTask::request_aram_load_state() {
@@ -189,17 +189,17 @@ void TGbaAramUploadTask::request_aram_load_state() {
         if (size > 0) {
             u8 *data = file->data;
             if (data != NULL && TAdWarningBaseGC::post_aram_request(data, size) != 0) {
-                state = 2;
+                state = GBA_ARAM_UPLOAD_STATE_WAIT;
                 return;
             }
         }
     }
-    state = 3;
+    state = GBA_ARAM_UPLOAD_STATE_DESTROY;
 }
 
 void TGbaAramUploadTask::wait_aram_request() {
     if (aram_request_busy_flag == 0) {
-        state = 3;
+        state = GBA_ARAM_UPLOAD_STATE_DESTROY;
         warning_aram_load_done_flag = 1;
     }
 }

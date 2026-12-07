@@ -10,6 +10,16 @@ class TWindowBase;
 struct TWindowCallBack;
 struct WindowDrawContext;
 
+// The password screens' steps (password_entry_dispatch_state); TAdEnterPasswordGC and TAdEnterPPPPassGC run the
+// handler of each.
+enum PasswordEntryState {
+    PASSWORD_ENTRY_STATE_OPEN = 0,      // open_keyboard_window
+    PASSWORD_ENTRY_STATE_INPUT = 1,     // update_password_input: B on an empty entry backs out, A confirms
+    PASSWORD_ENTRY_STATE_BACK = 2,      // request_transition: opens the license agreement scene
+    PASSWORD_ENTRY_STATE_CONFIRMED = 3, // opens the scene after the password
+    PASSWORD_ENTRY_STATE_CLOSE = 4,     // closes the windows, then enters pending_dispatch_state
+};
+
 struct TAdEnterBaseGC : public TObject {
     static const char *class_name;
     static s32 entry_mode;
@@ -27,7 +37,7 @@ struct TAdEnterBaseGC : public TObject {
     virtual void render();
     virtual void run_task();
     s32 prev_state;
-    int pending_dispatch_state; // copied to password_entry_dispatch_state once the close delay ends
+    PasswordEntryState pending_dispatch_state; // copied to password_entry_dispatch_state once the close delay ends
     u32 close_delay_ticks;
     int m_28;
     TAdSelectCurGC *select_cursor;
@@ -42,7 +52,7 @@ LAYOUT_ASSERT(TAdEnterBaseGC_size, sizeof(TAdEnterBaseGC) == 0x40);
 void entry_window_render_stub(void);
 
 extern u32 serial_access_entered_value_table[4];
-extern s32 password_entry_dispatch_state;
+extern PasswordEntryState password_entry_dispatch_state;
 extern TAdEnterBaseGC::Position password_screen_status_line_position[];
 extern TKeyBoardControl *password_entry_keyboard_control;
 

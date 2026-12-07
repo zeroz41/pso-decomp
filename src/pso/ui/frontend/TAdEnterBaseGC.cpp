@@ -99,7 +99,7 @@ u32 serial_access_entered_value_table[4] = { 0 };
 // The TU's .sbss, in this order; TAdEnterPasswordGC and TAdEnterPPPPassGC share the first two.
 TKeyBoardControl *password_entry_keyboard_control;
 
-s32 password_entry_dispatch_state;
+PasswordEntryState password_entry_dispatch_state;
 
 s32 TAdEnterBaseGC::entry_mode;
 
@@ -131,7 +131,7 @@ TAdEnterBaseGC::~TAdEnterBaseGC() {
 
 void TAdEnterBaseGC::reset(int a1) {
     this->close_delay_ticks = 0;
-    this->pending_dispatch_state = 0;
+    this->pending_dispatch_state = PASSWORD_ENTRY_STATE_OPEN;
     entry_mode = a1;
     input_valid = 0;
     prev_input_valid = 0;

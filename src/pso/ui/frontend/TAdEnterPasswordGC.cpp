@@ -34,7 +34,7 @@ char TAdEnterPasswordGC::input_buffer[9] = { 0 };
 TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent) {
     m_name = class_name;
     reset(2);
-    password_entry_dispatch_state = 0;
+    password_entry_dispatch_state = PASSWORD_ENTRY_STATE_OPEN;
     len = 0;
     if (TAdSinglePlyChrSelectGC::get_instance()->password[0] != 0) {
         set_password(TAdSinglePlyChrSelectGC::get_instance()->password);
@@ -76,7 +76,7 @@ void TAdEnterPasswordGC::open_keyboard_window() {
         select_cursor->lock_navigation();
     }
     password_entry_keyboard_control = TAdEnterSerialAccessGC::create_keyboard_control(this, 2);
-    password_entry_dispatch_state = 1;
+    password_entry_dispatch_state = PASSWORD_ENTRY_STATE_INPUT;
 }
 
 void TAdEnterPasswordGC::update_password_input() {
@@ -87,8 +87,8 @@ void TAdEnterPasswordGC::update_password_input() {
         ((len == 0) && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         delete[] buf;
         memset(input_buffer, 0, sizeof(input_buffer));
-        pending_dispatch_state = 2;
-        password_entry_dispatch_state = 4;
+        pending_dispatch_state = PASSWORD_ENTRY_STATE_BACK;
+        password_entry_dispatch_state = PASSWORD_ENTRY_STATE_CLOSE;
         return;
     }
     prev_input_valid = input_valid;
@@ -133,8 +133,8 @@ void TAdEnterPasswordGC::update_password_input() {
     if ((select_cursor->confirmation_result() == 1) && password_entry_keyboard_control->is_confirmed()) {
         strncpy(input_buffer, buf, sizeof(input_buffer));
         TAdEnterSerialAccessGC::set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 2);
-        pending_dispatch_state = 3;
-        password_entry_dispatch_state = 4;
+        pending_dispatch_state = PASSWORD_ENTRY_STATE_CONFIRMED;
+        password_entry_dispatch_state = PASSWORD_ENTRY_STATE_CLOSE;
     }
     len = strlen(buf);
     delete[] buf;
