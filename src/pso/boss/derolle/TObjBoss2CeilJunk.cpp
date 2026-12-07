@@ -44,20 +44,10 @@ TObjBoss2CeilJunk *TObjBoss2CeilJunk::create(const Vec *position) {
     return new TObjBoss2CeilJunk(tl_05, position);
 }
 
-#pragma push
-#pragma opt_dead_assignments off
-
 TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TObjBase(parent) {
-    static const f32 ceil_junk_kind_count = 6.0f;
-    const volatile f32 *scale;
-    f32 fraction;
-    f32 random;
     m_name = TObjBoss2CeilJunk::name;
     VecCopy(&this->position, position);
-    random = (f32)rand();
-    fraction = (1.0f / 32768.0f) * random;
-    scale = &ceil_junk_kind_count;
-    kind = (s32)(*scale * fraction);
+    kind = (s32)(6.0f * ((1.0f / 32768.0f) * (f32)rand()));
     if (TObjBoss2Tunnel::spawn_effect(&this->position, &prev_position, &ground_normal) == 0) {
         state = DE_ROL_LE_CEIL_JUNK_FALLING_INTO_WATER;
     } else {
@@ -72,8 +62,6 @@ TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TOb
     fade_timer = 0;
     alpha = 1.0f;
 }
-
-#pragma pop
 
 TObjBoss2CeilJunk::~TObjBoss2CeilJunk() {}
 
