@@ -38,10 +38,7 @@ void TWindowMessagePage::run_task() {
 }
 
 void TWindowMessagePage::render() {
-    {
-        (void)(this->TWindowMessage::render());
-        return;
-    }
+    TWindowMessage::render();
 }
 
 u8 *TWindowMessagePage::set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows) {

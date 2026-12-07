@@ -265,33 +265,31 @@ int TObjPlayer::try_lobby_chair_change_action() {
 }
 
 void TObjPlayer::run_lobby_chair_state_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            try_lobby_chair_change_action();
-            return;
-        case 2:
-            update_lobby_chair_controls();
-            return;
-        case 3:
-            finish_chair_sit_down();
-            return;
-        case 8:
-            lobby_chair_phase8_nop();
-            return;
-        case 5:
-            this->send_state_sync();
-            return;
-        case 0:
-            this->start_action_18();
-            return;
-        case 1:
-            this->turn_toward_chair_seat();
-            return;
-        case 6:
-            this->update_state_group();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        try_lobby_chair_change_action();
+        return;
+    case 2:
+        update_lobby_chair_controls();
+        return;
+    case 3:
+        finish_chair_sit_down();
+        return;
+    case 8:
+        lobby_chair_phase8_nop();
+        return;
+    case 5:
+        this->send_state_sync();
+        return;
+    case 0:
+        this->start_action_18();
+        return;
+    case 1:
+        this->turn_toward_chair_seat();
+        return;
+    case 6:
+        this->update_state_group();
+        break;
     }
 }
 
@@ -528,33 +526,31 @@ int TObjPlayer::try_lobby_animation_change_action() {
 }
 
 void TObjPlayer::run_lobby_animation_state_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            try_lobby_animation_change_action();
-            return;
-        case 2:
-            lobby_animation_phase2_nop();
-            return;
-        case 3:
-            update_if_flagged();
-            return;
-        case 8:
-            lobby_animation_phase8_nop();
-            return;
-        case 5:
-            send_6x58_lobby_animation();
-            return;
-        case 0:
-            this->do_action();
-            return;
-        case 1:
-            lobby_animation_phase1_nop();
-            return;
-        case 6:
-            this->update_dispatch_v76();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        try_lobby_animation_change_action();
+        return;
+    case 2:
+        lobby_animation_phase2_nop();
+        return;
+    case 3:
+        update_if_flagged();
+        return;
+    case 8:
+        lobby_animation_phase8_nop();
+        return;
+    case 5:
+        send_6x58_lobby_animation();
+        return;
+    case 0:
+        this->do_action();
+        return;
+    case 1:
+        lobby_animation_phase1_nop();
+        return;
+    case 6:
+        this->update_dispatch_v76();
+        break;
     }
 }
 
@@ -659,33 +655,31 @@ void TObjPlayer::off_floor_phase2_nop() {}
 void TObjPlayer::off_floor_phase7_nop() {}
 
 void TObjPlayer::run_off_floor_state_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            off_floor_phase7_nop();
-            return;
-        case 2:
-            off_floor_phase2_nop();
-            return;
-        case 3:
-            fade_out_off_floor();
-            return;
-        case 8:
-            update_off_floor_state();
-            return;
-        case 5:
-            send_6x57();
-            return;
-        case 0:
-            enter_off_floor_state();
-            return;
-        case 1:
-            this->deactivate_off_floor_body();
-            return;
-        case 6:
-            this->init_effects();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        off_floor_phase7_nop();
+        return;
+    case 2:
+        off_floor_phase2_nop();
+        return;
+    case 3:
+        fade_out_off_floor();
+        return;
+    case 8:
+        update_off_floor_state();
+        return;
+    case 5:
+        send_6x57();
+        return;
+    case 0:
+        enter_off_floor_state();
+        return;
+    case 1:
+        this->deactivate_off_floor_body();
+        return;
+    case 6:
+        this->init_effects();
+        break;
     }
 }
 
@@ -740,33 +734,31 @@ void TObjPlayer::send_position_update() {
 }
 
 void TObjPlayer::handle_warp_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            warp_phase7_nop();
-            return;
-        case 2:
-            warp_phase2_nop();
-            return;
-        case 3:
-            this->check_state_dead();
-            return;
-        case 8:
-            warp_phase8_nop();
-            return;
-        case 5:
-            this->send_position_update();
-            return;
-        case 0:
-            this->start_action_21();
-            return;
-        case 1:
-            this->update_warp_relocation();
-            return;
-        case 6:
-            this->init_flags_vec4();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        warp_phase7_nop();
+        return;
+    case 2:
+        warp_phase2_nop();
+        return;
+    case 3:
+        this->check_state_dead();
+        return;
+    case 8:
+        warp_phase8_nop();
+        return;
+    case 5:
+        this->send_position_update();
+        return;
+    case 0:
+        this->start_action_21();
+        return;
+    case 1:
+        this->update_warp_relocation();
+        return;
+    case 6:
+        this->init_flags_vec4();
+        break;
     }
 }
 
@@ -901,33 +893,31 @@ void TObjPlayer::warp_phase2_nop() {}
 void TObjPlayer::warp_phase7_nop() {}
 
 void TObjPlayer::run_warp_action_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            warp_phase7_nop();
-            return;
-        case 2:
-            warp_phase2_nop();
-            return;
-        case 3:
-            check_state_dead();
-            return;
-        case 8:
-            warp_phase8_nop();
-            return;
-        case 5:
-            send_warp_position();
-            return;
-        case 0:
-            this->set_dead_state();
-            return;
-        case 1:
-            update_warp_relocation();
-            return;
-        case 6:
-            this->init_flags_vec4();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        warp_phase7_nop();
+        return;
+    case 2:
+        warp_phase2_nop();
+        return;
+    case 3:
+        check_state_dead();
+        return;
+    case 8:
+        warp_phase8_nop();
+        return;
+    case 5:
+        send_warp_position();
+        return;
+    case 0:
+        this->set_dead_state();
+        return;
+    case 1:
+        update_warp_relocation();
+        return;
+    case 6:
+        this->init_flags_vec4();
+        break;
     }
 }
 
@@ -1052,33 +1042,31 @@ void TObjPlayer::update_frozen_release() {
 }
 
 void TObjPlayer::run_freeze_state_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            this->update_frozen_release();
-            return;
-        case 2:
-            freeze_phase2_nop();
-            return;
-        case 3:
-            this->update_gated_action();
-            return;
-        case 8:
-            return_to_idle_when_unfrozen();
-            return;
-        case 5:
-            this->send_name_and_state();
-            return;
-        case 0:
-            this->enter_freeze_action();
-            return;
-        case 1:
-            this->try_use_mag();
-            return;
-        case 6:
-            this->reset_lobby_state();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        this->update_frozen_release();
+        return;
+    case 2:
+        freeze_phase2_nop();
+        return;
+    case 3:
+        this->update_gated_action();
+        return;
+    case 8:
+        return_to_idle_when_unfrozen();
+        return;
+    case 5:
+        this->send_name_and_state();
+        return;
+    case 0:
+        this->enter_freeze_action();
+        return;
+    case 1:
+        this->try_use_mag();
+        return;
+    case 6:
+        this->reset_lobby_state();
+        break;
     }
 }
 
@@ -1337,33 +1325,31 @@ void TObjPlayer::revival_phase2_nop() {}
 void TObjPlayer::revival_phase7_nop() {}
 
 void TObjPlayer::run_revival_state_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            revival_phase7_nop();
-            return;
-        case 2:
-            revival_phase2_nop();
-            return;
-        case 3:
-            update_timer_action();
-            return;
-        case 8:
-            update_timer_state();
-            return;
-        case 5:
-            this->send_6x4F_revived();
-            return;
-        case 0:
-            this->init_action();
-            return;
-        case 1:
-            ensure_default();
-            return;
-        case 6:
-            notify_lobby();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        revival_phase7_nop();
+        return;
+    case 2:
+        revival_phase2_nop();
+        return;
+    case 3:
+        update_timer_action();
+        return;
+    case 8:
+        update_timer_state();
+        return;
+    case 5:
+        this->send_6x4F_revived();
+        return;
+    case 0:
+        this->init_action();
+        return;
+    case 1:
+        ensure_default();
+        return;
+    case 6:
+        notify_lobby();
+        break;
     }
 }
 
@@ -1633,33 +1619,31 @@ void TObjPlayer::check_reopen_return_city_window() {
 void TObjPlayer::death_phase7_nop() {}
 
 void TObjPlayer::run_death_state_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            death_phase7_nop();
-            return;
-        case 2:
-            this->check_reopen_return_city_window();
-            return;
-        case 3:
-            this->request_revival_if_not_dead();
-            return;
-        case 8:
-            this->set_death_marker_pos();
-            return;
-        case 5:
-            this->prepare_death();
-            return;
-        case 0:
-            this->enter_death_state();
-            return;
-        case 1:
-            this->update_death_pose();
-            return;
-        case 6:
-            this->exit_death_state();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        death_phase7_nop();
+        return;
+    case 2:
+        this->check_reopen_return_city_window();
+        return;
+    case 3:
+        this->request_revival_if_not_dead();
+        return;
+    case 8:
+        this->set_death_marker_pos();
+        return;
+    case 5:
+        this->prepare_death();
+        return;
+    case 0:
+        this->enter_death_state();
+        return;
+    case 1:
+        this->update_death_pose();
+        return;
+    case 6:
+        this->exit_death_state();
+        break;
     }
 }
 
@@ -1915,33 +1899,31 @@ void TObjPlayer::do_action_19_5_if_flag30() {
 }
 
 void TObjPlayer::run_hurt_state_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            this->do_action_19_5_if_flag30();
-            return;
-        case 2:
-            hurt_phase2_nop();
-            return;
-        case 3:
-            this->complete_hurt_reaction();
-            return;
-        case 8:
-            hurt_phase8_nop();
-            return;
-        case 5:
-            this->send_6x4B_hurt_reaction();
-            return;
-        case 0:
-            this->end_freeze_action();
-            return;
-        case 1:
-            this->update_move_state();
-            return;
-        case 6:
-            this->set_flag_100000();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        this->do_action_19_5_if_flag30();
+        return;
+    case 2:
+        hurt_phase2_nop();
+        return;
+    case 3:
+        this->complete_hurt_reaction();
+        return;
+    case 8:
+        hurt_phase8_nop();
+        return;
+    case 5:
+        this->send_6x4B_hurt_reaction();
+        return;
+    case 0:
+        this->end_freeze_action();
+        return;
+    case 1:
+        this->update_move_state();
+        return;
+    case 6:
+        this->set_flag_100000();
+        break;
     }
 }
 
@@ -1987,33 +1969,31 @@ int TObjPlayer::try_apply_status_action() {
 }
 
 void TObjPlayer::run_action11_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            this->try_apply_status_action();
-            return;
-        case 2:
-            action11_phase2_nop();
-            return;
-        case 3:
-            this->send_action11_position();
-            return;
-        case 8:
-            action11_phase8_nop();
-            return;
-        case 5:
-            this->send_6x51_set_player_angle();
-            return;
-        case 0:
-            this->begin_action11();
-            return;
-        case 1:
-            update_action11_movement();
-            return;
-        case 6:
-            action11_phase6_nop();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        this->try_apply_status_action();
+        return;
+    case 2:
+        action11_phase2_nop();
+        return;
+    case 3:
+        this->send_action11_position();
+        return;
+    case 8:
+        action11_phase8_nop();
+        return;
+    case 5:
+        this->send_6x51_set_player_angle();
+        return;
+    case 0:
+        this->begin_action11();
+        return;
+    case 1:
+        update_action11_movement();
+        return;
+    case 6:
+        action11_phase6_nop();
+        break;
     }
 }
 
@@ -2075,33 +2055,31 @@ int TObjPlayer::try_switch_interaction_status_action() {
 }
 
 void TObjPlayer::run_switch_interaction_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            try_switch_interaction_status_action();
-            return;
-        case 2:
-            switch_interaction_phase2_nop();
-            return;
-        case 3:
-            this->send_switch_interaction_position();
-            return;
-        case 8:
-            switch_interaction_phase8_nop();
-            return;
-        case 5:
-            this->send_6x50_switch_interaction();
-            return;
-        case 0:
-            this->start_action_c();
-            return;
-        case 1:
-            apply_velocity_if_ready();
-            return;
-        case 6:
-            switch_interaction_phase6_nop();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        try_switch_interaction_status_action();
+        return;
+    case 2:
+        switch_interaction_phase2_nop();
+        return;
+    case 3:
+        this->send_switch_interaction_position();
+        return;
+    case 8:
+        switch_interaction_phase8_nop();
+        return;
+    case 5:
+        this->send_6x50_switch_interaction();
+        return;
+    case 0:
+        this->start_action_c();
+        return;
+    case 1:
+        apply_velocity_if_ready();
+        return;
+    case 6:
+        switch_interaction_phase6_nop();
+        break;
     }
 }
 
@@ -2201,33 +2179,31 @@ void TObjPlayer::select_hit_action() {
 }
 
 void TObjPlayer::run_guard_reaction_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            select_hit_action();
-            return;
-        case 2:
-            guard_reaction_phase2_nop();
-            return;
-        case 3:
-            this->complete_guard_reaction();
-            return;
-        case 8:
-            guard_reaction_phase8_nop();
-            return;
-        case 5:
-            this->send_6x4A_shield_attack();
-            return;
-        case 0:
-            this->start_guard_reaction();
-            return;
-        case 1:
-            apply_damped_velocity_if_free();
-            return;
-        case 6:
-            stop_and_set_lock_on_flag();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        select_hit_action();
+        return;
+    case 2:
+        guard_reaction_phase2_nop();
+        return;
+    case 3:
+        this->complete_guard_reaction();
+        return;
+    case 8:
+        guard_reaction_phase8_nop();
+        return;
+    case 5:
+        this->send_6x4A_shield_attack();
+        return;
+    case 0:
+        this->start_guard_reaction();
+        return;
+    case 1:
+        apply_damped_velocity_if_free();
+        return;
+    case 6:
+        stop_and_set_lock_on_flag();
+        break;
     }
 }
 
@@ -2581,33 +2557,31 @@ int TObjPlayer::try_apply_status_action_default() {
 }
 
 void TObjPlayer::dispatch_photon_blast_action(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            this->try_apply_status_action_default();
-            return;
-        case 2:
-            photon_blast_phase2_nop();
-            return;
-        case 3:
-            this->update_target_approach();
-            return;
-        case 8:
-            this->update_band_state();
-            return;
-        case 5:
-            this->prepare_photon_blast_action();
-            return;
-        case 0:
-            this->enter_photon_blast_action();
-            return;
-        case 1:
-            this->update_photon_blast_action();
-            return;
-        case 6:
-            this->exit_photon_blast_action();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        this->try_apply_status_action_default();
+        return;
+    case 2:
+        photon_blast_phase2_nop();
+        return;
+    case 3:
+        this->update_target_approach();
+        return;
+    case 8:
+        this->update_band_state();
+        return;
+    case 5:
+        this->prepare_photon_blast_action();
+        return;
+    case 0:
+        this->enter_photon_blast_action();
+        return;
+    case 1:
+        this->update_photon_blast_action();
+        return;
+    case 6:
+        this->exit_photon_blast_action();
+        break;
     }
 }
 
@@ -3010,33 +2984,31 @@ int TObjPlayer::apply_status_action_a() {
 }
 
 void TObjPlayer::dispatch_technique_cast_state(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            this->apply_status_action_a();
-            return;
-        case 2:
-            technique_cast_phase2_nop();
-            return;
-        case 3:
-            this->update_state5_action();
-            return;
-        case 8:
-            this->check_anim_done();
-            return;
-        case 5:
-            this->request_technique_cast();
-            return;
-        case 0:
-            this->enter_technique_cast();
-            return;
-        case 1:
-            this->update_technique_cast();
-            return;
-        case 6:
-            this->exit_technique_cast();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        this->apply_status_action_a();
+        return;
+    case 2:
+        technique_cast_phase2_nop();
+        return;
+    case 3:
+        this->update_state5_action();
+        return;
+    case 8:
+        this->check_anim_done();
+        return;
+    case 5:
+        this->request_technique_cast();
+        return;
+    case 0:
+        this->enter_technique_cast();
+        return;
+    case 1:
+        this->update_technique_cast();
+        return;
+    case 6:
+        this->exit_technique_cast();
+        break;
     }
 }
 
@@ -3737,33 +3709,31 @@ int TObjPlayer::try_attack_stage1_status_action() {
 }
 
 void TObjPlayer::run_attack_stage1_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            try_attack_stage1_status_action();
-            return;
-        case 2:
-            this->update_active_item();
-            return;
-        case 3:
-            this->finish_attack_stage1();
-            return;
-        case 8:
-            attack_stage1_phase8_nop();
-            return;
-        case 5:
-            this->request_normal_attack_stage1();
-            return;
-        case 0:
-            this->enter_attack_stage1();
-            return;
-        case 1:
-            this->update_action_state();
-            return;
-        case 6:
-            this->reset_lockon();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        try_attack_stage1_status_action();
+        return;
+    case 2:
+        this->update_active_item();
+        return;
+    case 3:
+        this->finish_attack_stage1();
+        return;
+    case 8:
+        attack_stage1_phase8_nop();
+        return;
+    case 5:
+        this->request_normal_attack_stage1();
+        return;
+    case 0:
+        this->enter_attack_stage1();
+        return;
+    case 1:
+        this->update_action_state();
+        return;
+    case 6:
+        this->reset_lockon();
+        break;
     }
 }
 
@@ -3920,33 +3890,31 @@ int TObjPlayer::try_run_status_action() {
 }
 
 void TObjPlayer::dispatch_run_state(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            try_run_status_action();
-            return;
-        case 2:
-            this->select_run_request();
-            return;
-        case 3:
-            this->try_trigger_effect();
-            return;
-        case 8:
-            this->handle_ring_release();
-            return;
-        case 5:
-            this->send_6x42_run_to_position();
-            return;
-        case 0:
-            start_action();
-            return;
-        case 1:
-            this->update_run_movement();
-            return;
-        case 6:
-            this->clear_override_speed_and_velocity();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        try_run_status_action();
+        return;
+    case 2:
+        this->select_run_request();
+        return;
+    case 3:
+        this->try_trigger_effect();
+        return;
+    case 8:
+        this->handle_ring_release();
+        return;
+    case 5:
+        this->send_6x42_run_to_position();
+        return;
+    case 0:
+        start_action();
+        return;
+    case 1:
+        this->update_run_movement();
+        return;
+    case 6:
+        this->clear_override_speed_and_velocity();
+        break;
     }
 }
 
@@ -3971,33 +3939,31 @@ int TObjPlayer::apply_status_action_b() {
 }
 
 void TObjPlayer::run_action3_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            this->apply_status_action_b();
-            return;
-        case 2:
-            action3_phase2_nop();
-            return;
-        case 3:
-            action3_phase3_nop();
-            return;
-        case 8:
-            action3_phase8_nop();
-            return;
-        case 5:
-            action3_phase5_nop();
-            return;
-        case 0:
-            action3_phase0_nop();
-            return;
-        case 1:
-            action3_phase1_nop();
-            return;
-        case 6:
-            action3_phase6_nop();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        this->apply_status_action_b();
+        return;
+    case 2:
+        action3_phase2_nop();
+        return;
+    case 3:
+        action3_phase3_nop();
+        return;
+    case 8:
+        action3_phase8_nop();
+        return;
+    case 5:
+        action3_phase5_nop();
+        return;
+    case 0:
+        action3_phase0_nop();
+        return;
+    case 1:
+        action3_phase1_nop();
+        return;
+    case 6:
+        action3_phase6_nop();
+        break;
     }
 }
 
@@ -4181,33 +4147,31 @@ int TObjPlayer::try_walk_status_action() {
 }
 
 void TObjPlayer::run_walk_state_phase(s16 phase) {
-    {
-        switch (phase) {
-        case 7:
-            try_walk_status_action();
-            return;
-        case 2:
-            this->select_walk_request();
-            return;
-        case 3:
-            this->check_ring_action();
-            return;
-        case 8:
-            this->handle_ring_hit();
-            return;
-        case 5:
-            this->send_6x40_walk_to_position();
-            return;
-        case 0:
-            set_attack_state();
-            return;
-        case 1:
-            this->update_walk_movement();
-            return;
-        case 6:
-            this->clear_velocity_and_override_speed();
-            break;
-        }
+    switch (phase) {
+    case 7:
+        try_walk_status_action();
+        return;
+    case 2:
+        this->select_walk_request();
+        return;
+    case 3:
+        this->check_ring_action();
+        return;
+    case 8:
+        this->handle_ring_hit();
+        return;
+    case 5:
+        this->send_6x40_walk_to_position();
+        return;
+    case 0:
+        set_attack_state();
+        return;
+    case 1:
+        this->update_walk_movement();
+        return;
+    case 6:
+        this->clear_velocity_and_override_speed();
+        break;
     }
 }
 

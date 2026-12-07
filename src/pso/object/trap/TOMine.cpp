@@ -494,11 +494,9 @@ void TOMine::play_trigger_effects() {
 
 // Slot 82: the detonation particle (inferred; was named detonate_if_triggered on TOMineTrap).
 void TOMine::spawn_blast_particle() {
-    {
-        TParticleCtrl *particle = spawn_particle_effect(&body_center, 69);
-        if (particle != NULL) {
-            particle->set_scale(1.25f, 1.25f);
-        }
+    TParticleCtrl *particle = spawn_particle_effect(&body_center, 69);
+    if (particle != NULL) {
+        particle->set_scale(1.25f, 1.25f);
     }
 }
 

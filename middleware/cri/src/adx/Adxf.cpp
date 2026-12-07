@@ -416,21 +416,19 @@ void ADXF_CloseAll(void) {
 }
 
 void ADXF_Close(AdxfHandle *adxf) {
-    {
-        AdxfLogEntry *e;
-        s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
-        u16 seq;
-        e = &adxf_log_entries[i];
-        adxf_log_write_index = i;
-        seq = ++adxf_log_header.close_sequence;
-        e->type = 3;
-        e->phase = 0;
-        e->seq = seq;
-        e->handle = adxf;
-        e->b = -1;
-        e->c = -1;
-        adxf_log_write_index = i + 1;
-    }
+    AdxfLogEntry *e;
+    s32 i = adxf_log_write_index % ARRAY_COUNT(adxf_log_entries);
+    u16 seq;
+    e = &adxf_log_entries[i];
+    adxf_log_write_index = i;
+    seq = ++adxf_log_header.close_sequence;
+    e->type = 3;
+    e->phase = 0;
+    e->seq = seq;
+    e->handle = adxf;
+    e->b = -1;
+    e->c = -1;
+    adxf_log_write_index = i + 1;
     if (adxf != NULL) {
         adx_lock();
         if ((s32)(u8)adxf->state == 2) {
