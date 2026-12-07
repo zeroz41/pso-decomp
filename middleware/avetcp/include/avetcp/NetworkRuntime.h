@@ -44,6 +44,8 @@ typedef struct Ipv6cpConfig {
     Ipv6cpOptions peer;
 } Ipv6cpConfig;
 LAYOUT_ASSERT(Ipv6cpConfig_peer_offset, offsetof(Ipv6cpConfig, peer) == 0x34);
+struct OSAlarm;
+struct OSContext;
 struct PppFsm;
 struct PppHeader;
 /* The network stack's thread (net_thread_state, PppVjCompress.c): the mutex the stack's callers hold, the thread running
@@ -69,7 +71,7 @@ void clear_slot_for_handle(NetQueueHandle handle);
 void send_message_queue(NetQueueHandle handle, void *source, s32 size);
 void unlock_mutex(NetMutexHandle mutex);
 void lock_mutex(NetMutexHandle mutex);
-void signal_alarm_queue(void* alarm);
+void signal_alarm_queue(struct OSAlarm *alarm, struct OSContext *context);
 void resume_thread(NetThreadHandle thread);
 void AT_TerminateTask(NetThreadHandle thread);
 void AT_DeleteTask(NetThreadHandle thread);

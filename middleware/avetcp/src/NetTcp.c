@@ -109,8 +109,8 @@ s16 NetTCPInit(void) {
     tcp_protocol_state.backoff[10] = 64;
     tcp_protocol_state.backoff[11] = 64;
     tcp_protocol_state.backoff[12] = 64;
-    NetRegisterTimer(500, (s16)(1), (NetTimerCallback)(tcp_slowtimo));
-    NetRegisterTimer(100, (s16)(1), (NetTimerCallback)(tcp_fasttimo));
+    NetRegisterTimer(500, (s16)(1), tcp_slowtimo);
+    NetRegisterTimer(100, (s16)(1), tcp_fasttimo);
     return 0;
 }
 #pragma pop
