@@ -175,20 +175,6 @@ Vec dark_gunner_child_local_offsets[4] = {
 };
 
 TObjEneDarkGunnerBehaviorParams *dark_gunner_behavior_params;
-
-extern NJS_TEXLIST *dark_gunner_effect_resource;
-
-extern NJS_TEXLIST *dark_gunner_cly_line_texlist;
-
-extern NJS_TEXLIST *dark_gunner_rcly_line_texlist;
-
-extern NJS_OBJECT *dark_gunner_shadow_chunk_object;
-
-extern s32 dark_gunner_polygon_update_tick;
-
-extern s16 *dark_gunner_body_child_polygons;
-
-extern s16 *dark_gunner_cly_line_polygons;
 }
 
 extern "C" {

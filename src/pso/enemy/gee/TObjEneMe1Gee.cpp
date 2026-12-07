@@ -1748,7 +1748,7 @@ void TObjEneMe1Gee::state_move_forward(s32 msg) {
 
 void TObjEneMe1Gee::advance_camera_ctrl_step(NJS_OBJECT *) {
     Vec *pos;
-    switch ((s32)me1_gee_render_node_index) {
+    switch (me1_gee_render_node_index) {
     case 4:
         pos = gee_camera_ctrl_step_ptr;
         gee_camera_ctrl_step_ptr = pos + 1;

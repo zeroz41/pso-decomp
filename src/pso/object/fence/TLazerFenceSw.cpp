@@ -210,7 +210,7 @@ TObjBase *TLazerFenceSw::create(ObjectSetData *set_data) {
 
 void free_lazer_fence_switch_resources() {
     if (lazer_fence_switch_bml_resource != NULL) {
-        delete (BmlResource *)lazer_fence_switch_bml_resource;
+        delete lazer_fence_switch_bml_resource;
         lazer_fence_switch_bml_resource = NULL;
     }
     free_if_valid(lazer_fence_sw_texture_list);
