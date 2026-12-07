@@ -2711,8 +2711,7 @@ void collect_matching_entries(u8 *data, s32 key, s32 sub_key, s32 *cnt, s32 *tot
     AskTextRecord *out;
     s32 sub;
     s32 value;
-    u8 unused[8];
-    end = data + (u16)(data[0] + (data[1] << 8));
+    end = data + record_size(data);
     p = data + 3 + data[2];
     while (p < end) {
         rec = p;
@@ -2782,12 +2781,11 @@ void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst
     u8 *found;
     u8 *text;
     AskTextRecord *out;
-    u8 unused[8];
     s32 start_best;
     s32 sub;
     s32 value;
     start_best = *best;
-    end = data + (u16)(data[0] + (data[1] << 8));
+    end = data + record_size(data);
     p = data + 3 + data[2];
     while (p < end) {
         rec = p;
