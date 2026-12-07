@@ -582,8 +582,9 @@ void TBoss1Dragon::calc_follow_camera_offsets(Vec *target_offset, Vec *eye_offse
 void TBoss1Dragon::load_resources() {
     NJS_OBJECT *source;
     NJS_MKEY_F *nodes;
+    AttackParams **part_stats;
     s32 *table;
-    void *out;
+    player_stats **base_params;
     Vec *capture;
     Vec *delta;
     s32 i;
@@ -671,14 +672,14 @@ void TBoss1Dragon::load_resources() {
     nodes[54].key[1] -= 1.65f;
     nodes[55].key[1] -= 0.5f;
 
-    out = boss1_dragon_base_params;
+    base_params = boss1_dragon_base_params;
     for (s32 i = 0; i < 1; i++) {
-        static_cast<player_stats **>(out)[i] = register_boss(boss1_dragon_base_param_ids[i]);
+        base_params[i] = register_boss(boss1_dragon_base_param_ids[i]);
     }
     table = boss1_dragon_attack_param_ids;
-    out = boss1_dragon_part_hp_stats;
+    part_stats = boss1_dragon_part_hp_stats;
     for (s32 i = 0; i < ARRAY_COUNT(boss1_dragon_part_hp_stats); i++) {
-        static_cast<AttackParams **>(out)[i] = dispatch_shared_handler_b(table[i]);
+        part_stats[i] = dispatch_shared_handler_b(table[i]);
     }
     for (s32 i = 0; i < 1; i++) {
         boss1_dragon_resistance_params[i] = register_object(boss1_dragon_register_object_ids[i]);
