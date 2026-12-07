@@ -647,24 +647,23 @@ void TWindowKeyBoardSoft::handle_cursor_move(s32 port) {
     }
     if (dx > 0) {
         cursor_column +=
-            soft_keyboard_key_columns_to_last[soft_keyboard_key_class[(s8)cursor_column + (s8)cursor_row * 16]] + 1;
+            soft_keyboard_key_columns_to_last[soft_keyboard_key_class[cursor_column + cursor_row * 16]] + 1;
     }
     if (dx < 0) {
         cursor_column +=
-            soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[(s8)cursor_column + (s8)cursor_row * 16]] -
-            1;
+            soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[cursor_column + cursor_row * 16]] - 1;
     }
     cursor_row += dy;
-    if ((s8)cursor_column < 0) {
+    if (cursor_column < 0) {
         cursor_column += 16;
     }
-    if ((s8)cursor_column >= 16) {
+    if (cursor_column >= 16) {
         cursor_column -= 16;
     }
-    if ((s8)cursor_row < 0) {
+    if (cursor_row < 0) {
         cursor_row += 7;
     }
-    if ((s8)cursor_row >= 7) {
+    if (cursor_row >= 7) {
         cursor_row -= 7;
     }
 }
@@ -818,7 +817,7 @@ f32 TWindowKeyBoardSoft::calc_key_x(s32 col, s32 row) {
     s32 key;
     key = calc_key_index(col, row);
     first_col = col + soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[key]];
-    get_key_style((int)key, &count, NULL);
+    get_key_style(key, &count, NULL);
     key_width = calc_key_coord(count);
     return 1.0f + __fmadds(19.0f, (f32)first_col, 0.5f * key_width);
 }

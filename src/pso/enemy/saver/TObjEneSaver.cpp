@@ -1506,7 +1506,7 @@ void TObjEneSaver::apply_lookup_entry_effect() {
     Vec edge[2];
     Vec *entry;
 
-    entry = saver_attack_trail_points->lookup((f32)this->frame);
+    entry = saver_attack_trail_points->lookup(this->frame);
     if (entry != 0) {
         push_matrix();
         set_matrix_identity(0);

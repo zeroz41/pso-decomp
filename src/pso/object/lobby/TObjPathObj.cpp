@@ -936,7 +936,7 @@ void TObjLobbyPigeon::draw() {
 void TObjLobbyPigeon::select_lobby_pigeon_model() {
     s32 theme_param;
 
-    if ((s32)this->set_params[2] < 1) {
+    if (this->set_params[2] < 1) {
         this->model_index = 0;
     } else {
         this->model_index = 1;

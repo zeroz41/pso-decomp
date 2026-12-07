@@ -36,11 +36,11 @@ WindowDescriptor window_break_in_layout = {
 };
 
 s32 is_guild_card_receive_active(void) {
-    return ((u16)short_mail_flags >> 1U) & 1;
+    return (short_mail_flags >> 1U) & 1;
 }
 
 s32 is_com_card_active(void) {
-    return ((u16)short_mail_flags >> 2U) & 1;
+    return (short_mail_flags >> 2U) & 1;
 }
 
 s32 TWindowSubShortMail::is_active() {
@@ -48,7 +48,7 @@ s32 TWindowSubShortMail::is_active() {
 }
 
 s32 is_trade_active(void) {
-    return ((u16)short_mail_flags >> 3U) & 1;
+    return (short_mail_flags >> 3U) & 1;
 }
 
 TWindowBreakIn::TWindowBreakIn() : TWindowBase(&window_break_in_layout, (s16)(4), get_window_layout_position(170)) {

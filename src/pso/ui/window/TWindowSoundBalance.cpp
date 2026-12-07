@@ -117,10 +117,10 @@ void TWindowSoundBalance::handle_lr_input() {
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->selection = (this->selection + 1);
         }
-        if ((s8)this->selection < 0) {
+        if (this->selection < 0) {
             this->selection = 0;
         }
-        if ((s8)this->selection > 1) {
+        if (this->selection > 1) {
             this->selection = 1U;
         }
     }

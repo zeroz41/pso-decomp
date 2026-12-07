@@ -401,7 +401,7 @@ void TWindowMenuIconLine::move_cursor() {
             }
             candidate = this->entry_capacity - 1;
         }
-        if (candidate == (s16)this->cursor) {
+        if (candidate == this->cursor) {
             return;
         }
         if (is_entry_selectable(candidate)) {
@@ -418,13 +418,13 @@ void TWindowMenuIconLine::move_cursor_next() {
     candidate = this->cursor;
     while (1) {
         candidate += 1;
-        if (candidate >= (s16)this->entry_capacity) {
+        if (candidate >= this->entry_capacity) {
             if (this->state_flags & 1) {
                 return;
             }
             candidate = 0;
         }
-        if (candidate == (s16)this->cursor) {
+        if (candidate == this->cursor) {
             return;
         }
         if (is_entry_selectable(candidate)) {
@@ -650,7 +650,7 @@ void TWindowSubShortCutList::draw_entry(s32 index, s32 status_style, const char 
     u8 status_icon;
     u8 category_icon;
 
-    if ((s16)this->entry_count < (s16)this->entry_capacity) {
+    if (this->entry_count < this->entry_capacity) {
         get_shortcut_entry_codes(index, &status_icon, &category_icon, this->client_index);
         ((ItemListRow *)get_array_entry(this->entry_count))
             ->init_entry(status_icon, category_icon, status_style, src, item);

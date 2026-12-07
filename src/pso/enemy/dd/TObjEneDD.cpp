@@ -1009,7 +1009,7 @@ void TObjEneDD::release_cutscene_players() {
 }
 
 s32 TObjEneDD::check_v2_mode() {
-    if (((s32)enable_v2_features != 0) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
+    if ((enable_v2_features != 0) && (game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
         return 1;
     }
     return 0;

@@ -105,7 +105,7 @@ void TODoorFourLightBase::render() {
         set_texture_list(get_lit_textures());
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_model_with_motion(model, motion, (f32)animation_frame);
+        draw_ginja_model_with_motion(model, motion, animation_frame);
         pop_matrix();
         break;
     case DOOR_OPEN:
@@ -113,7 +113,7 @@ void TODoorFourLightBase::render() {
         set_texture_list(get_lit_textures());
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_model_with_motion(model, motion, (f32)animation_end_frame);
+        draw_ginja_model_with_motion(model, motion, animation_end_frame);
         pop_matrix();
         break;
     case DOOR_CLOSED:
@@ -274,13 +274,13 @@ void TODoorFourLightBase::apply_saved_state(QuestObjectEntry *state, s32) {
 s32 TODoorFourLightBase::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32)this->set_params[0];
+    this->switch_id = this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
         this->lock_mode = LOCK_UNLOCKED;
-    } else if ((s32)this->set_params[2] < 0) {
+    } else if (this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = LOCK_SWITCH_LATCH;
         } else {
@@ -293,10 +293,10 @@ s32 TODoorFourLightBase::init_door_switch_binding() {
 }
 
 void TODoorFourLightBase::clamp_light_index() {
-    if ((s32)this->set_params[1] < 0) {
+    if (this->set_params[1] < 0) {
         this->set_params[1] = 0;
     }
-    if ((s32)this->set_params[1] > 4) {
+    if (this->set_params[1] > 4) {
         this->set_params[1] = 4;
     }
     light_count = this->set_params[1];

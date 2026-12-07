@@ -761,7 +761,7 @@ void TWindowBase::update_open_close() {
     s32 card_window_flags;
     s32 state_flags;
 
-    if ((s32)open_tick < 0x01000000) {
+    if (open_tick < 0x01000000) {
         card_window_flags = TWindowSubStatusDisp::get_card_window_flags(client_index);
         card_window_flags += open_tick;
         open_tick = card_window_flags + 1;

@@ -284,7 +284,7 @@ void TWindowInputNumber::move_cursor_next() {
 void TWindowInputNumber::handle_decrement() {
     play_sound_effect(0x54100, 0, 0, 0);
     this->selectedDigit = (this->selectedDigit - 1);
-    if ((s8)this->selectedDigit < 0) {
+    if (this->selectedDigit < 0) {
         if (this->inputFlags & 1) {
             this->selectedDigit = 0;
             return;
@@ -295,9 +295,9 @@ void TWindowInputNumber::handle_decrement() {
 
 void TWindowInputNumber::update_value() {
     play_sound_effect(0x54100, 0, 0, 0);
-    this->value += number_input_decimal_place_values[(s8)this->selectedDigit];
-    if ((s32)this->value > (s32)this->maximum) {
-        this->value = (s32)this->minimum;
+    this->value += number_input_decimal_place_values[this->selectedDigit];
+    if (this->value > this->maximum) {
+        this->value = this->minimum;
     }
     refresh_digit_entries();
     align_digits();
@@ -305,9 +305,9 @@ void TWindowInputNumber::update_value() {
 
 void TWindowInputNumber::update() {
     play_sound_effect(0x54100, 0, 0, 0);
-    this->value -= number_input_decimal_place_values[(s8)this->selectedDigit];
-    if ((s32)this->value < (s32)this->minimum) {
-        this->value = (s32)this->maximum;
+    this->value -= number_input_decimal_place_values[this->selectedDigit];
+    if (this->value < this->minimum) {
+        this->value = this->maximum;
     }
     refresh_digit_entries();
     align_digits();
@@ -318,7 +318,7 @@ void TWindowInputNumber::confirm_input() {
     WindowHeading *heading_window;
 
     current = this->value;
-    if ((current < (s32)this->minimum) || (current > (s32)this->maximum)) {
+    if ((current < this->minimum) || (current > this->maximum)) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }

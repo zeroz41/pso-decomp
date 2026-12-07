@@ -138,7 +138,7 @@ TWindowSubComCard::TWindowSubComCard(TObject *parent, s32 client) : TObject(pare
 TWindowSubComCard::~TWindowSubComCard() {
     handle_close_flag();
     send_state_if_dirty();
-    if ((u8)state == 38) {
+    if (state == 38) {
         TWindowCtrl::unlock_client_main_menu(client_id);
     }
     if (entry_list_window != NULL) {
@@ -663,7 +663,7 @@ void TWindowSubComCard::run_task() {
         if (TWindowSubComCard::get_choice_search_options() == NULL) {
             TLobby::protocol_instance->send_choice_search_options_request();
         }
-        if ((u8)this->state == 39) {
+        if (this->state == 39) {
             this->state = 40U;
         } else {
             this->state = 52U;
@@ -682,7 +682,7 @@ void TWindowSubComCard::run_task() {
                 rebuild_choice_search_selections(&choice_selections, this->search_options);
                 rebuild_choice_search_selections(&character_save_record->choice_search, this->search_options);
             }
-            if ((u8)this->state == 40) {
+            if (this->state == 40) {
                 this->state = 41U;
                 return;
             }
@@ -1587,7 +1587,7 @@ void TWindowSubComCard::set_selected_card(s32 card_index) {
 }
 
 void TWindowSubComCard::set_card_index(s32 card_index) {
-    if ((s32)this->shown_message != card_index) {
+    if (this->shown_message != card_index) {
         this->shown_message = card_index;
         this->message_window->append_line(get_card_note_text(card_index), 0x82);
     }

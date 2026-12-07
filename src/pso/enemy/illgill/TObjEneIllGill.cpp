@@ -415,7 +415,7 @@ void TObjEneIllGill::run_idle_action() {
             break;
         default:
             phase = 2;
-            if ((s32)fadingIn != 0) {
+            if (fadingIn != 0) {
                 phase = 0;
             }
             break;
@@ -423,7 +423,7 @@ void TObjEneIllGill::run_idle_action() {
         break;
     default:
         mode = 0;
-        if ((s32)fadingIn != 0) {
+        if (fadingIn != 0) {
             phase = 0;
         } else {
             phase = 2;
@@ -877,7 +877,7 @@ void TObjEneIllGill::update_weapon_attack() {
         if ((tertiary != NULL) && ((TObject *)tertiary)->all_parents_unqueued_for_destruction()) {
             ((TParticleCtrl *)this->tertiaryEffect)->set_position(&weaponEffectPosition);
         }
-        if ((u32)this->action_flags != 4U) {
+        if (this->action_flags != 4U) {
             this->phase = 3;
             this->requested_action = 0;
             this->actionTimer = 30;
@@ -887,7 +887,7 @@ void TObjEneIllGill::update_weapon_attack() {
     case 3:
         apply_actor_gravity(this, (s32 *)(0), 0.0f);
         this->actionTimer = (this->actionTimer - 1);
-        if ((s32)this->actionTimer < 0) {
+        if (this->actionTimer < 0) {
             this->actorFlags &= 0xFFDFFFFF;
             this->actionTimer = 0;
         }
@@ -926,20 +926,20 @@ void TObjEneIllGill::update_state_6() {
     if (actionTimer-- < 0) {
         this->actorFlags &= 0xFFFFFEFF;
         this->actionTimer = (s32)this->resetTimer;
-        this->referenceHp = (s16)this->hp;
+        this->referenceHp = this->hp;
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjEneIllGill::run_hit_reaction() {
     if (requested_action == 2 || requested_action == 3) {
-        this->referenceHp = (s16)this->hp;
+        this->referenceHp = this->hp;
         this->actorFlags &= ~ACTOR_FLAG_HIT;
         this->hit_flags = 0;
         bodies->flags &= 0xFBFFFFFF;
         return;
     }
-    if ((s16)this->mode != 7) {
+    if (this->mode != 7) {
         this->mode = 7;
         this->requested_action = 5;
         this->free_resources();
@@ -975,7 +975,7 @@ void TObjEneIllGill::update_damage_recovery() {
 }
 
 void TObjEneIllGill::run_death_reaction() {
-    if ((s16)this->mode != 8) {
+    if (this->mode != 8) {
         this->mode = 8;
         this->phase = 0;
         this->requested_action = 6;

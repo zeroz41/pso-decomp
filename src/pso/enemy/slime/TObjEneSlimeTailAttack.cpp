@@ -540,8 +540,7 @@ TObjEneSlimeOne::~TObjEneSlimeOne() {
 
 void TObjEneSlimeOne::run_task() {
     if (!check_demo_mode()) {
-        if ((s32)this->state != 13 &&
-            (this->parent_slime == 0 || !parent_slime->all_parents_unqueued_for_destruction())) {
+        if (this->state != 13 && (this->parent_slime == 0 || !parent_slime->all_parents_unqueued_for_destruction())) {
             set_state(13);
         }
         set_target_flag_bit0();
@@ -561,7 +560,7 @@ void TObjEneSlimeOne::run_task() {
         play_persistent_sound(0x4003B21C, this, &position, 0, 0);
         update_trail_position();
         clear_child_flag();
-        if ((s32)this->state != 13) {
+        if (this->state != 13) {
             minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
         }
     }
@@ -656,13 +655,13 @@ f32 TObjEneSlimeOne::receive_direct_attack(TObjBase *attacker, DirectAttackPaylo
 }
 
 void TObjEneSlimeOne::run_death_reaction() {
-    if ((s32)this->state != 13) {
+    if (this->state != 13) {
         set_state(13);
     }
 }
 
 void TObjEneSlimeOne::run_hit_reaction() {
-    if ((s32)this->state != 12) {
+    if (this->state != 12) {
         TObjPlayer *player;
         if (((s32)this->attacker_id < (s32)registered_player_count) &&
             ((player = get_player_by_client_id(attacker_id)) != NULL) && (player->get_attack_stage() == 2) &&
@@ -675,7 +674,7 @@ void TObjEneSlimeOne::run_hit_reaction() {
 }
 
 void TObjEneSlimeOne::run_miss_reaction() {
-    if ((s32)this->state != 11) {
+    if (this->state != 11) {
         this->actorFlags &= 0xFFFFFEFF;
         set_state(11);
     }
@@ -1572,7 +1571,7 @@ void TObjEneSlimeTailAttack::draw_body() {
         get_slime_tail_pose(&pose);
         VecCopy(&body_center, &pose.attachment);
     } else {
-        push_material_fade((f32)fade);
+        push_material_fade(fade);
         scale_matrix_vec3(0, &stretch_scale);
         reset_slime_tail_node_index();
         set_chunk_model_node_callback(capture_slime_tail_node);

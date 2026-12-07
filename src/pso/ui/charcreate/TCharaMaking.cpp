@@ -552,7 +552,7 @@ void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearance
                 }
             }
             if (name[4] == 'c') {
-                if (appearance->flags & 1 || (s8)appearance->section == -1)
+                if (appearance->flags & 1 || appearance->section == -1)
                     name[8] = 'z';
                 else
                     name[8] = appearance->section + 'a';
@@ -608,7 +608,7 @@ s32 TCharaMaking::update_main_menu() {
     if (creation_main_menu_obj->is_state_3()) {
         destroy_character_creation_effects();
         dressing_room = 0;
-        if ((s32)creation_dressing_room_mode_flag == 1) {
+        if (creation_dressing_room_mode_flag == 1) {
             dressing_room = 1;
         }
         TSaveChCr::create(dressing_room);

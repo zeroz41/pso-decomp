@@ -889,7 +889,7 @@ void TObjEnePanBARA::update_dead() {
             spawn_dead_spot_kind1_scale15(&shadow_position, 6);
         }
         this->position.y += -0.15625f;
-        if ((s32)this->action_timer < 0) {
+        if (this->action_timer < 0) {
             set_state(8);
         }
     }

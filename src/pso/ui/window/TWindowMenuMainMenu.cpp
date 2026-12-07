@@ -142,7 +142,7 @@ void TWindowMenuMainMenu::play_cursor_sound(int delta) {
 }
 
 void TWindowMenuMainMenu::handle_confirm() {
-    TMainMenuEntry *item = slots[(s8)selected_slot];
+    TMainMenuEntry *item = slots[selected_slot];
     if (item != NULL) {
         if (item->flags & 2) {
             play_sound_effect(0x53F06, 0, 0, 0);
@@ -383,7 +383,7 @@ TMainMenuEntry *TWindowMenuMainMenu::find_active_item_by_id(int id) {
     }
     entry = entries;
     for (i = 0; i < 8; i++, entry++) {
-        if (entry->is_item_active() && ((s8)entry->icon == icon)) {
+        if (entry->is_item_active() && (entry->icon == icon)) {
             return entry;
         }
     }

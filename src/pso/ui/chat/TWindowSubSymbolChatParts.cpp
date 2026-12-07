@@ -358,7 +358,7 @@ void TWindowSubSymbolChatParts::scroll_to_cursor_row() {
 }
 
 void TWindowSubSymbolChatParts::handle_add() {
-    if (this->calc_symbol_index() >= (s16)this->item_count) {
+    if (this->calc_symbol_index() >= this->item_count) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }

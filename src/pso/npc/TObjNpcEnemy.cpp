@@ -56,7 +56,7 @@ void TObjNpcEnemy::render() {
     TObjNpcEnemyEntry *entry;
 
     if ((this->entry != NULL) && (this->update_object_view_visibility(this->view_distance, this->view_radius) != 0) &&
-        ((s32)this->visible == 1)) {
+        (this->visible == 1)) {
         select_actor_lighting(this);
         if (is_not_jungle_grass()) {
             model_render_flags |= 1;
@@ -171,7 +171,7 @@ void TObjNpcEnemy::set_npc_data(TObjNpcEnemyEntry *data) {
 
 void TObjNpcEnemy::request_action(s32) {
     TObjNpcEnemyEntry *entry = this->entry;
-    if ((s16)this->mode != 2) {
+    if (this->mode != 2) {
         this->requested_action = entry->animation.default_action;
         return;
     }

@@ -236,7 +236,7 @@ void TObjEneDelDepth::init() {
     velocity.x = 0.0f;
     this->target = 0;
     this->bind_enemy_combat_stats(register_boss(48), dispatch_shared_handler_b(48), register_object(48));
-    this->referenceHp = (s16)this->hp;
+    this->referenceHp = this->hp;
     register_by_id();
     this->movementParameters = 0;
     this->set_param(RT_INDEX_DELDEPTH);
@@ -442,8 +442,8 @@ void TObjEneDelDepth::try_relocate_on_timer() {
     if (--this->timer <= 0) {
         if (find_nearest_visible_player(this, NULL, 200.0f) == NO_ENTITY_ID) {
             if (++this->relocationAttempts >= 5) {
-                this->position.x = (f32)this->home_position.x;
-                this->position.z = (f32)this->home_position.z;
+                this->position.x = this->home_position.x;
+                this->position.z = this->home_position.z;
                 this->relocationAttempts = 5;
             }
             set_default_depth_offset();
@@ -869,7 +869,7 @@ void TObjEneDelDepth::enter_attack_cast() {
 void TObjEneDelDepth::update_attack_cast() {
     this->attackTimer--;
     if (this->attackTimer <= 0 && this->attackTimer == 0) {
-        if ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             TTecMegid::create_ex(this, &this->position, this->rotation.y, tune_params->techniqueLevel);
         } else {
             TTecBarta::create_ex(this, &this->position, this->rotation.y, tune_params->techniqueLevel);

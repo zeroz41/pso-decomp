@@ -56,7 +56,7 @@ void *TObjNpcMoja::create(EnemyPlacement *set_data) {
 }
 
 void TObjNpcMoja::render() {
-    if (update_object_view_visibility(view_distance, view_radius) != 0 && (s32)visible == 1) {
+    if (update_object_view_visibility(view_distance, view_radius) != 0 && visible == 1) {
         model_render_flags |= 1;
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texlist));
         push_matrix_from(0);
@@ -70,7 +70,7 @@ void TObjNpcMoja::render() {
 }
 
 void TObjNpcMoja::request_action(s32) {
-    if ((s16)this->mode != 2) {
+    if (this->mode != 2) {
         this->requested_action = 0;
         return;
     }

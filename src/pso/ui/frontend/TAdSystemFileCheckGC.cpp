@@ -457,7 +457,7 @@ void TAdSystemFileCheckGC::handle_menu_input() {
                     set_state(4);
                     return;
                 case 1:
-                    if ((s32)this->language == LANGUAGE_JAPANESE) {
+                    if (this->language == LANGUAGE_JAPANESE) {
                         this->language = LANGUAGE_ENGLISH;
                     } else {
                         this->language = LANGUAGE_JAPANESE;

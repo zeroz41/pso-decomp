@@ -437,7 +437,7 @@ void TWindowMainMenu::load_submenu_entries() {
 void TWindowMainMenu::open(TWindowMainMenuEntry *entries) {
     TObjPlayer *player;
 
-    player = get_player_by_client_id((s32)this->client_index);
+    player = get_player_by_client_id(this->client_index);
     if (player != 0) {
         menu_flags = menu_flags | 1;
         active_entries = entries;
@@ -455,7 +455,7 @@ void TWindowMainMenu::close_and_clear_flags() {
     close_child_window();
     destroy_submenu();
     close();
-    if ((player = get_player_by_client_id((s32)this->client_index)) != NULL) {
+    if ((player = get_player_by_client_id(this->client_index)) != NULL) {
         player->init_parts();
     }
 }

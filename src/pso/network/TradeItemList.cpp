@@ -663,7 +663,7 @@ void cancel_trade() {
 }
 
 const char *format_trade_out_of_range_message(s32 client_id) {
-    if ((s32)local_client_id == client_id) {
+    if (local_client_id == client_id) {
         return TWindowSubStatusDisp::get_message_10(240);
     }
     text_builder_reset();
@@ -679,7 +679,7 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
     case 0:
         return 0;
     case 1:
-        if (client_id == (s32)local_client_id) {
+        if (client_id == local_client_id) {
             return TWindowSubStatusDisp::get_message_10(244);
         }
         text_builder_reset();
@@ -692,7 +692,7 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
             return 0;
         }
         text_builder_reset();
-        if (client_id == (s32)local_client_id) {
+        if (client_id == local_client_id) {
             text_builder_append(TWindowSubStatusDisp::get_message_10(243));
         } else {
             refresh_player_status(client_id);
@@ -702,7 +702,7 @@ const char *show_event_message(s32 client_id, s32 result, s32 item_id) {
         text_builder_append(TWindowSubStatusDisp::get_message_10(233));
         return get_shared_text_buffer();
     case 3:
-        if (client_id == (s32)local_client_id) {
+        if (client_id == local_client_id) {
             return TWindowSubStatusDisp::get_message_10(242);
         }
         text_builder_reset();

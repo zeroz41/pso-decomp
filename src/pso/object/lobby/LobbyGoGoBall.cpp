@@ -262,7 +262,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
         actorFlags = 1;
         ang = RADIANS_TO_ANGLE * atan2_float(position.x - p->position.x, position.z - p->position.z);
         if (0.0f == len) {
-            throw_gogo_ball(&position, ang, (s32)time);
+            throw_gogo_ball(&position, ang, time);
             send_local_player_walk();
         }
     }
@@ -925,18 +925,18 @@ void TGoGoBallGoal::render() {
     NJS_OBJECT *bml_model;
     if (this->active != 0) {
         this->flap_angle = (this->flap_angle + ANGLE_DEGREES(5));
-        if ((s32)this->flap_angle >= ANGLE_DEGREES(90)) {
+        if (this->flap_angle >= ANGLE_DEGREES(90)) {
             this->flap_angle = ANGLE_DEGREES(90);
         }
     } else {
         this->flap_angle = (this->flap_angle - ANGLE_DEGREES(5));
-        if ((s32)this->flap_angle <= 0) {
+        if (this->flap_angle <= 0) {
             this->flap_angle = 0;
         }
     }
     bml_model = get_bml_model(gogo_ball_bml_resource, 1);
     if (bml_model != NULL) {
-        if ((s32)this->team0 != 0) {
+        if (this->team0 != 0) {
             set_texture_list(reinterpret_cast<NJS_TEXLIST *>(lobby_gvm_texture_handles[7]));
         } else {
             set_texture_list(reinterpret_cast<NJS_TEXLIST *>(lobby_gvm_texture_handles[8]));

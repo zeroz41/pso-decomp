@@ -142,7 +142,7 @@ TColorOverlayFade::TColorOverlayFade(TObject *parent, s32 pad_1C, s32 duration, 
 }
 
 TColorOverlayFade::~TColorOverlayFade() {
-    TWindowCtrlMain::set_fill_color((s32)local_client_id, this->lerp_color(1.0f));
+    TWindowCtrlMain::set_fill_color(local_client_id, this->lerp_color(1.0f));
 }
 
 void TColorOverlayFade::run_task() {

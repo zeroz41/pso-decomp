@@ -1581,7 +1581,7 @@ void TObjEneGibbles::update_action_state() {
         this->velocity.z = 0.0f;
         this->velocity.x = 0.0f;
         apply_actor_gravity(this, NULL, 0.0f);
-        if ((u32)this->action_flags != 8U) {
+        if (this->action_flags != 8U) {
             this->phase = 3;
         }
         break;
@@ -1591,7 +1591,7 @@ void TObjEneGibbles::update_action_state() {
         }
         this->actorFlags &= 0xFFFFF9FF;
         this->bodies->flags &= 0xFBFFFFFF;
-        this->referenceHp = (s16)this->hp;
+        this->referenceHp = this->hp;
         if (random_ratio() < this->hit_jump_chance) {
             this->mode = 6;
             this->phase = 0;
