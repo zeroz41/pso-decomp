@@ -288,7 +288,6 @@ struct TLobby : public TObject {
     static void remove_player(unsigned int, int, int);
     static void request_game_list();
     static void reset(int);
-    static void reset_random_enemies_mode(TObject *fade);
     static void reset_state(int msg);
     static void reset_state_flags();
     static void retire_lobby_player(int, int);

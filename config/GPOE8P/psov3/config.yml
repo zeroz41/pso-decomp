@@ -13776,7 +13776,7 @@ force_active:
   - reset_placement_search_ring__16TPlacementSearchFv
   - on_quest_download_failed__28THunterGuildSeqOnline_ServerFv
   - reset_random_enemies_mode__19TPlayerBattleCtrl4PFP7TObject
-  - reset_random_enemies_mode__6TLobbyFP7TObject
+  - reset_random_enemies_mode__FP7TObject
   - reset_request__12TChCrLoadReqFv
   - reset_segment_points__14TBoss2TentacleFv
   - reset_selection__21TWindowSubCustomEquipFv

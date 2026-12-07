@@ -5144,13 +5144,15 @@ void qst_op_results_window_visible_multi_cm(u8 reg) {
     qst_registers[reg].i = 0;
 }
 
+static void reset_random_enemies_mode(TObject *fade);
+
 void qst_op_qexit() {
     if (is_quest_active() == 1) {
-        new TScreenFadeOut(tl_00, TLobby::reset_random_enemies_mode);
+        new TScreenFadeOut(tl_00, reset_random_enemies_mode);
     }
 }
 
-void TLobby::reset_random_enemies_mode(TObject *) {
+static void reset_random_enemies_mode(TObject *) {
     TLobby::clear_counter();
     evt2_random_enemies_mode = 0;
     set_keyboard_input_flag();
