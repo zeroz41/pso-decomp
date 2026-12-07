@@ -458,7 +458,7 @@ void TObjEneNanoDrago::run_hit_reaction() {
     this->set_state(4);
     previous_action = (s32)resume_action;
     resume_action = 4;
-    behavior_flags = (s32)(behavior_flags | 0x10000 | 1);
+    behavior_flags |= 0x10000 | 1;
 }
 
 void TObjEneNanoDrago::run_death_reaction() {
@@ -1001,7 +1001,7 @@ void TObjEneNanoDrago::spawn_targeted_beam(s32 targetIndex) {
 void TObjEneNanoDrago::request_growth() {
     if (!(behavior_flags & 0x20000)) {
         this->update_if_active(12);
-        behavior_flags = (s32)(behavior_flags | 0x20000 | 1);
+        behavior_flags |= 0x20000 | 1;
     }
 }
 

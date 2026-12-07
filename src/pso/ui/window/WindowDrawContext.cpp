@@ -118,8 +118,8 @@ void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
     p = get_viewport_offset(view);
     pos->x += p->x + TCameraCtrl::get_split_offset_x(view);
     pos->y += p->y + TCameraCtrl::get_split_offset(view);
-    pos->x = pos->x / TCameraCtrl::get_view_scale();
-    pos->y = pos->y / TCameraCtrl::get_fov();
+    pos->x /= TCameraCtrl::get_view_scale();
+    pos->y /= TCameraCtrl::get_fov();
 }
 
 WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scale, u32 flags, f32 depth) {
@@ -154,8 +154,8 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
         cam = TCameraCtrl::get_camera_no();
         if (cam != CAMERA_VIEW_FULL_SCREEN) {
             adjust_pos_for_split_screen((NJS_POINT2 *)pivot, cam);
-            this->scale[0] = this->scale[0] / TCameraCtrl::get_view_scale();
-            this->scale[1] = this->scale[1] / TCameraCtrl::get_fov();
+            this->scale[0] /= TCameraCtrl::get_view_scale();
+            this->scale[1] /= TCameraCtrl::get_fov();
         }
     }
     this->x = __fnmsubs(0.5f, this->w, this->pivot[0]);

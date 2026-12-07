@@ -3141,13 +3141,13 @@ void TBoss1Dragon::handleFallState(u32 reason) {
         switch (this->stateStep) {
         case 0:
             if (this->frame > 18.0f) {
-                this->fallVelocity = this->fallVelocity + TBoss1Dragon::gravity_accel;
+                this->fallVelocity += TBoss1Dragon::gravity_accel;
                 this->height += this->fallVelocity;
             }
             this->heightOffset = (this->defaultHeightOffset + ((this->height - this->rootHeight) - this->position.y));
             return;
         case 1:
-            this->fallVelocity = this->fallVelocity + TBoss1Dragon::gravity_accel;
+            this->fallVelocity += TBoss1Dragon::gravity_accel;
             this->height += this->fallVelocity;
             ground_y = this->position.y;
             root_height = this->rootHeight;
