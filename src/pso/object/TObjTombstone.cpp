@@ -574,7 +574,7 @@ s32 TObjTombstone::is_other_tombstone_closer() {
     }
     ppos = &player->position;
     for (i = 0; i < ARRAY_COUNT(tombstone_position_table); i++) {
-        if (i != this->client_id && -10000.0f != tombstone_position_table[i].y) {
+        if (i != this->client_id && tombstone_position_table[i].y != -10000.0f) {
             Vec v = tombstone_position_table[i];
             subtract_vector(&v, ppos);
             v.y = 0.0f;

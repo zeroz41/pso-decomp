@@ -407,7 +407,7 @@ void TContainerAncient01::update_blast() {
             break;
         }
     }
-    if (this->frame_timer == 10.0f || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f || this->frame_timer == 12.0f || this->frame_timer == 14.0f) {
         spawn_effect(&this->upper_effect_position, 125);
     }
     if (this->frame_timer == 40.0f) {
@@ -700,7 +700,7 @@ void TContainerAncient01R::update_blast() {
             break;
         }
     }
-    if (this->frame_timer == 10.0f || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f || this->frame_timer == 12.0f || this->frame_timer == 14.0f) {
         trigger_spawn(&this->upper_effect_position, 125);
     }
     if (this->frame_timer == 40.0f) {

@@ -529,7 +529,7 @@ void update_pad_recalibration(void) {
         if ((controller_input_state.controllers[i].buttons & (BUTTON_B | BUTTON_START | BUTTON_X)) ==
             (BUTTON_B | BUTTON_START | BUTTON_X)) {
             pad_recalibration_hold_frames[i]++;
-            if (15.0 == (f64)pad_recalibration_hold_frames[i]) {
+            if ((f64)pad_recalibration_hold_frames[i] == 15.0) {
                 controller_reset_requested = 1;
                 for (j = 0; j < ARRAY_COUNT(channels); j++) {
                     PADRecalibrate(channels[j]);

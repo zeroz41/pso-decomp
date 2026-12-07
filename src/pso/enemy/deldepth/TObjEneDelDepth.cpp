@@ -644,7 +644,7 @@ void TObjEneDelDepth::update_movement() {
         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->direction.x, this->direction.z));
         VecCopy(&this->position, &this->prev_position);
     }
-    if (this->progress <= 0.0f && 0.0f == this->movementSpeed) {
+    if (this->progress <= 0.0f && this->movementSpeed == 0.0f) {
         Vec q;
         if (find_nearest_visible_player(this, &q, 50.0f) != NO_ENTITY_ID && vector_length(&q) > 15.0f) {
             this->set_action_state(4);

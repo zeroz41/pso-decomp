@@ -175,7 +175,7 @@ void TBoss4Thanks::render() {
     f32 fade;
     int hidden;
     fade = fade_amount;
-    hidden = 0.0f == fade;
+    hidden = fade == 0.0f;
     if (hidden) {
         return;
     }

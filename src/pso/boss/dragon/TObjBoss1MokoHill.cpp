@@ -479,7 +479,7 @@ void TObjBoss1MokoHill_SoloM::run_task() {
         }
         d = calc_nearest_crater_distance(dragon_trail_position_source);
         height = base_height;
-        if (0.0f != d && d < 95.0f) {
+        if (d != 0.0f && d < 95.0f) {
             height = FUSED_SUB_MUL(-30.0f, -0.31578946f, d);
             if (height > base_height) {
                 height = base_height;

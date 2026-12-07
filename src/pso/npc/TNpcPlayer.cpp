@@ -1542,7 +1542,7 @@ void TNpcPlayer::update_combat_action() {
         tec = calc_technique_parameters(id, *(s8 *)&ai_params.attack_technique_level, NO_ENTITY_ID);
         diff = (f32)(self_view->player->get_actor_tp() - tec->tp_cost);
         mx = (f32)self_view->player->get_tpmax();
-        if (diff / mx <= 0.2f && 0.0f != mx) {
+        if (diff / mx <= 0.2f && mx != 0.0f) {
             request_chatter(3);
         }
         ai_flags &= ~NPC_AI_SURROUNDED;

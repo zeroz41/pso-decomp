@@ -131,7 +131,7 @@ void TCameraController::post_update_view() {
         camera_ctrl_instance->tgt.x = camera_ctrl_instance->pos.x;
         camera_ctrl_instance->tgt.y = camera_ctrl_instance->pos.y;
         camera_ctrl_instance->tgt.z = 1.0f + camera_ctrl_instance->pos.z;
-    } else if (d.x == 0.0f && 0.0f == d.z) {
+    } else if (d.x == 0.0f && d.z == 0.0f) {
         camera_ctrl_instance->tgt.z += 0.01f;
         d.z = 1.0f;
     }

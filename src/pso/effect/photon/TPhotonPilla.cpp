@@ -165,7 +165,7 @@ void TPhotonPilla::run_task() {
     uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
     frame = timer;
-    if (frame == 80.0f || 82.0f == frame || 84.0f == frame || 86.0f == frame || 88.0f == frame || 90.0f == frame) {
+    if (frame == 80.0f || frame == 82.0f || frame == 84.0f || frame == 86.0f || frame == 88.0f || frame == 90.0f) {
         spawn_laser();
     }
     if (timer == 110.0f) {

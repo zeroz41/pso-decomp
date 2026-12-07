@@ -627,7 +627,7 @@ void TBoss4Type3::update_scale_sound() {
         if ((prev == 0.0f && fade > 0.0f) || (prev == 1.0f && fade < 1.0f)) {
             play_sound_effect(0x4003B02F, &position, 0, 1);
         }
-        if (prev > 0.0f && 0.0f == fade) {
+        if (prev > 0.0f && fade == 0.0f) {
             play_sound_effect(0x4003AD30, &position, 0, 1);
         }
     }

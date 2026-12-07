@@ -844,7 +844,7 @@ void TObjEneSlimeOne::update_slide() {
         movement_direction.z = __fmadds(s, movement_direction.x, c * movement_direction.z);
         VecCopy(&position, &prev_position);
     }
-    if (state_value <= 0.0f && 0.0f == move_speed) {
+    if (state_value <= 0.0f && move_speed == 0.0f) {
         if (find_nearest_visible_player(this, &to_player, 50.0f) != NO_ENTITY_ID && vector_length(&to_player) > 15.0f) {
             set_state(4);
         } else {

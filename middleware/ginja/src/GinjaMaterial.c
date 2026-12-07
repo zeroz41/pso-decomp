@@ -338,11 +338,11 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
                     return;
                 }
                 if ((model_render_flags & 0x10) != 0 &&
-                    1.0f != model_material_color.a) {
+                    model_material_color.a != 1.0f) {
                     opaque = 0;
                 }
                 if ((model_render_flags & 0x20) != 0 &&
-                    0.0f != model_material_color.a) {
+                    model_material_color.a != 0.0f) {
                     opaque = 0;
                 }
                 format = &current_render_context->textures->textures[texture].texture->surface->header.format;

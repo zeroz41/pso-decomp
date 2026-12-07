@@ -384,7 +384,7 @@ f32 approach_vector_fixed_distance(const Vec *from, const Vec *to, Vec *out, f32
     d.y = to->y - from->y;
     d.z = to->z - from->z;
     len = vector_length(&d);
-    if (len <= step || 0.0f == len) {
+    if (len <= step || len == 0.0f) {
         out->x = to->x;
         out->y = to->y;
         out->z = to->z;

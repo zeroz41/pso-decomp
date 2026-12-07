@@ -122,7 +122,7 @@ void TODoorAncient05::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         set_texture_list(texlist);
-        if (motion != NULL && 0.0f != animation_frame) {
+        if (motion != NULL && animation_frame != 0.0f) {
             draw_ginja_model_with_motion(model, motion, animation_frame);
         } else {
             draw_ginja_object(&model_nodes[0]);

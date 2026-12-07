@@ -344,7 +344,7 @@ void TBoss7Crawfish::render() {
 }
 
 s32 TBoss7Crawfish::is_small_variant() {
-    return 0.0f == parameters[0];
+    return parameters[0] == 0.0f;
 }
 
 void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {

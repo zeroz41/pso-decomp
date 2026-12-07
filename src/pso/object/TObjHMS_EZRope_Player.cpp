@@ -145,7 +145,7 @@ void TObjEZRopeBase::resolve_collisions(Vec *p, f32 len) {
                 VecCopy(&hit, &c->center);
             }
         }
-        if (iter <= 0 || 0.0f == best) {
+        if (iter <= 0 || best == 0.0f) {
             VecCopy(p, &v);
             return;
         }

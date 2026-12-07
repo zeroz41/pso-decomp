@@ -204,7 +204,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
         return;
     }
     if (xyz_distance(&gogo_ball_configuration.team1_goal, &position) <= gogo_ball_configuration.goal_radius &&
-        0.0f == vector_length(&velocity)) {
+        vector_length(&velocity) == 0.0f) {
         gogo_ball_sync_state.goal_flags |= 2;
         if (scored == 0) {
             add_gogo_ball_one_point_score(1);
@@ -212,7 +212,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
         }
     }
     if (xyz_distance(&gogo_ball_configuration.team0_goal, &position) <= gogo_ball_configuration.goal_radius &&
-        0.0f == vector_length(&velocity)) {
+        vector_length(&velocity) == 0.0f) {
         gogo_ball_sync_state.goal_flags |= 1;
         if (scored == 0) {
             add_gogo_ball_one_point_score(0);
@@ -220,7 +220,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
         }
     }
     if (xyz_distance(&three_point_goal_team0, &position) <= gogo_ball_configuration.goal_radius &&
-        0.0f == vector_length(&velocity)) {
+        vector_length(&velocity) == 0.0f) {
         gogo_ball_sync_state.goal_flags |= 0x10;
         if (scored == 0) {
             add_gogo_ball_three_point_score(0);
@@ -228,7 +228,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
         }
     }
     if (xyz_distance(&three_point_goal_team1, &position) <= gogo_ball_configuration.goal_radius &&
-        0.0f == vector_length(&velocity)) {
+        vector_length(&velocity) == 0.0f) {
         gogo_ball_sync_state.goal_flags |= 0x20;
         if (scored == 0) {
             add_gogo_ball_three_point_score(1);

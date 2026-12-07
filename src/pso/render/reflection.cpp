@@ -250,7 +250,7 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
         reflect_matrix_in_plane(NULL, &plane);
         return 1;
     }
-    if (sora_reflection_ray_direction.x == 0.0f && 0.0f == sora_reflection_ray_direction.z) {
+    if (sora_reflection_ray_direction.x == 0.0f && sora_reflection_ray_direction.z == 0.0f) {
         r = csnVecterUnder(&a, mask);
     } else {
         r = csnVector(&a, &b, mask);
