@@ -487,8 +487,7 @@ u32 TWindowSubStatusDisp::calc_text_width(const char *s) {
             }
             code = (hi << 8) & 0xFF00;
             code = code | lo;
-            ((u16(*)(u32))map_char_to_font_code)(code);
-            w += (u8)((u32(*)(void))get_font_char_advance)();
+            w += get_font_char_advance(((u16(*)(u32))map_char_to_font_code)(code));
         }
     }
     if (0.0f < (f32)w) {
