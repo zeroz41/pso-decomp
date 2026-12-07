@@ -311,12 +311,6 @@ void handle_6xA9_barba_ray_boss_actions(game_subcommand *subcommand);
 void handle_6xAA_barba_ray_boss_actions(game_subcommand *subcommand);
 NJS_MOTION *get_boss7_motion(s32 kind);
 
-// Load and release hooks run by run_load_callback_table / call_funcs_reverse.
-struct Boss7LoadCallback {
-    void (*load)(void);
-    void (*release)(void);
-};
-
 // Step of a De Rol Le C action sequence: the action id and its parameter, a
 // duration in seconds (the timer compares against param * 30) or the
 // boss7_derolle_c_crawfish_patterns row of a crawfish spawn.

@@ -27,18 +27,6 @@ public:
     u16 view;
 };
 
-// One .ctors reverse-walk entry: a labelled function the lobby area tear-down calls.
-struct LobbyFrameEntry {
-    u32 id;
-    void (*fn)(void);
-};
-
-// One forward-walk load callback entry: a function and its threshold id.
-struct LoadFrameEntry {
-    void (*fn)(void);
-    u32 id;
-};
-
 void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s32 value);
 TFontSmallTask *create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view);
 TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str,

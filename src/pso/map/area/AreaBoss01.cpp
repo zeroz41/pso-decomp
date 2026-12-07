@@ -13,7 +13,9 @@
 #include "pso/boss/dragon/TObjBoss1Floor.h"
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
-void (*dragon_area_scene_callbacks[2])(void) = { init_bosses, update_boss1_objects };
+FloorResourceCallbacks dragon_area_scene_callbacks[1] = {
+    { init_bosses, update_boss1_objects },
+};
 
 s32 init_dragon_area_scene(void) {
     LightEntry l;

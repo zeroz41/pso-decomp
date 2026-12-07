@@ -63,6 +63,7 @@ struct NJS_OBJECT;
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
+#include "pso/map/FloorResourceCallbacks.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
 #include "pso/boss/barbaray/TObjBoss7RaftSplash.h"
 
@@ -92,7 +93,7 @@ struct NJS_OBJECT;
 
 // The BML resource descriptor, followed by the action table that
 // TBoss7DeRolLeC's constructor hands to set_action_table.
-extern Boss7LoadCallback boss7_derolle_c_load_callbacks[6];
+extern FloorResourceCallbacks boss7_derolle_c_load_callbacks[6];
 extern BmlResourceDescriptor bm_boss7_de_rol_le_c_resource_descriptor;
 extern TObjMotionAction de_rol_le_c_action_table[17];
 
@@ -654,7 +655,7 @@ const s32 *boss7_derolle_c_crawfish_angle_sets[4] = { boss7_derolle_c_crawfish_a
                                                       boss7_derolle_c_crawfish_angles_pos_z,
                                                       boss7_derolle_c_crawfish_angles_neg_z };
 
-Boss7LoadCallback boss7_derolle_c_load_callbacks[6] = {
+FloorResourceCallbacks boss7_derolle_c_load_callbacks[6] = {
     { TBoss7Tentacle::load_static_resource, TBoss7Tentacle::destroy_instance },
     { TBoss7JointBreakUp::load_static_resource, TBoss7JointBreakUp::destroy_instance },
     { TBoss7BodyBreakUp::load_static_resource, TBoss7BodyBreakUp::destroy_instance },

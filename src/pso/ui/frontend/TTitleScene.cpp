@@ -34,6 +34,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
+#include "pso/map/FloorResourceCallbacks.h"
 
 extern int lobby_game_mode_state;
 
@@ -51,7 +52,7 @@ NJS_TEXNAME title_texture_entries[21] = {
 
 __declspec(section ".data") NJS_TEXLIST title_texture_list = { title_texture_entries, 21 };
 
-LobbyLoadCallback lobby_load_callback_table[4] = {
+FloorResourceCallbacks lobby_load_callback_table[4] = {
     { load_title_menu_resources, free_title_menu_resources },
     { clear_lobby_global_flags, free_lobby_global_flags },
     { load_title_texture_resources, free_title_texture_resources },

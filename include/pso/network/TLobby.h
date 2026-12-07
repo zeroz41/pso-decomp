@@ -354,7 +354,6 @@ struct TLobby : public TObject {
     static s32 lobby_block_high; // high byte of the 0x67 lobby join packet's block number; never read
 };
 
-void call_funcs_reverse(void *table, unsigned int size);
 void send_6x75_quest_flag(u16 flag, s16 action, s32 difficulty);
 void send_6x75_quest_flag_cur_difficulty(u16 flag, s16 action);
 

@@ -41,38 +41,26 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/item/item_create.h"
 #include "pso/ui/TCharSaveSequence.h"
+#include "pso/map/FloorResourceCallbacks.h"
 
 const char TEnding::class_name_string[] = "TEnding";
 
 // Load and release hooks of the ending scene, in pairs: run_load_callback_table
 // calls the first of each pair, call_funcs_reverse the second, last pair first.
-void (*ending_scene_callbacks[26])(void) = {
-    TCameraCtrl::reset_view_state,
-    TCameraCtrl::reset,
-    TCameraCtrl::init_default_view,
-    TCameraCtrl::reset_default_view,
-    update_keyboard_menu,
-    free_keyboard_soft_resources,
-    set_ending_callback,
-    free_ending_callback,
-    ending_scene_nop_load,
-    ending_scene_nop_release,
-    register_texture_ed_512kabe_c,
-    TEndingC::release_lobby,
-    TEndingAB::bind_ending_wall_textures,
-    TEndingAB::destroy_instance,
-    alloc_quest_download_buffer,
-    free_chr_select_singleton,
-    init_item_system,
-    free_item_system,
-    create_player_ending_motion,
-    free_player_ending_motion,
-    init_game_player_actions,
-    release_game_player_actions,
-    TAdEndText::load_ending_font,
-    TAdEndText::free_resources,
-    TAdRicoRingCtrl::load_static_resource,
-    TAdRicoRingCtrl::release_static_resource,
+FloorResourceCallbacks ending_scene_callbacks[13] = {
+    { TCameraCtrl::reset_view_state, TCameraCtrl::reset },
+    { TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view },
+    { update_keyboard_menu, free_keyboard_soft_resources },
+    { set_ending_callback, free_ending_callback },
+    { ending_scene_nop_load, ending_scene_nop_release },
+    { register_texture_ed_512kabe_c, TEndingC::release_lobby },
+    { TEndingAB::bind_ending_wall_textures, TEndingAB::destroy_instance },
+    { alloc_quest_download_buffer, free_chr_select_singleton },
+    { init_item_system, free_item_system },
+    { create_player_ending_motion, free_player_ending_motion },
+    { init_game_player_actions, release_game_player_actions },
+    { TAdEndText::load_ending_font, TAdEndText::free_resources },
+    { TAdRicoRingCtrl::load_static_resource, TAdRicoRingCtrl::release_static_resource },
 };
 
 u32 ending_frame_counter;

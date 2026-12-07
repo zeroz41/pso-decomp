@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+struct FloorResourceCallbacks;
+
 // Scene hooks of area_initializer_dispatch_table (FloorTransition.cpp), one source file per area
 // under src/pso/map/area/, linked in the table's alphabetical area order. An init loads its area
 // (0 while a disconnect is pending) and starts the area's bgm; a cleanup releases it.
@@ -47,7 +49,10 @@ void cleanup_temple_area(void);
 
 // Empty; defined with BOSS02, and the CAVE, FOREST02, LOBBY, MACHINE and VERSUS02 inits call it with 0.
 void debug_area_hook(s32 _w0);
-// Defined in TFontSmallTask.cpp on its {load, release} pair type: runs each pair's load hook.
-s32 run_load_callback_table(void *table, u32 size);
+
+// Runs each pair's load hook, front to back; 0 when an area transfer cuts it short.
+s32 run_load_callback_table(FloorResourceCallbacks *table, u32 size);
+// Runs each pair's unload hook, back to front.
+void call_funcs_reverse(FloorResourceCallbacks *table, unsigned int size);
 
 #endif

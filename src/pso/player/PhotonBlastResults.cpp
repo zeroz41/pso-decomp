@@ -43,6 +43,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/map/FloorResourceCallbacks.h"
 
 PhotonBlastEntry photon_blast_entry_table[PHOTON_BLAST_COUNT] = {
     { 500.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
@@ -84,7 +85,9 @@ s32 photon_blast_donation_flags[4];
 PhotonBlastChain photon_blast_sequence_table[4];
 
 BmlResource *photon_blast_shared_resource;
-PhotonBlastLoadCallback photon_blast_load_callback_table[10] = {
+// One create/release pair per photon blast model: load_photon_blast_resources runs the
+// table forwards, release_photon_blast_resources runs it backwards.
+FloorResourceCallbacks photon_blast_load_callback_table[10] = {
     { create_golla_photon_blast_model, destroy_golla_photon_blast_model },
     { create_pilla_photon_blast_model, destroy_pilla_photon_blast_model },
     { create_leilla_photon_blast_model, destroy_leilla_photon_blast_model },
