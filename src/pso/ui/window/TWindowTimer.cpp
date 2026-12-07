@@ -122,7 +122,7 @@ void TWindowTimer::update_chat_parts() {
     } else {
         window_layout_position = get_window_layout_position(34);
     }
-    copy_vec2(target_position, (void *)window_layout_position);
+    copy_vec2(target_position, const_cast<NJS_POINT2 *>(window_layout_position));
 }
 
 #pragma push
