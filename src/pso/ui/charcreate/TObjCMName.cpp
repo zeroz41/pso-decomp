@@ -985,9 +985,6 @@ const vec2f char_creation_assign_slot_number_scale = { 0.75f, 0.75f };
 const s32 char_creation_assign_sprite_id_table[7] = { 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x29 };
 const s32 char_creation_assign_icon_sprite_id_table[4] = { 0x29, 0x28, 0x27, 0x26 };
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjCMAssignMenu::render() {
     vec2f pos;
     vec2f scl;
@@ -1047,9 +1044,9 @@ void TObjCMAssignMenu::render() {
             if (i == cursor) {
                 sprite = 32;
                 if (creation_resource_ready_state != 2) {
-                    s = alpha * __fmadds(0.2f, fabs_float(sin_table_lookup(ticks << 12)), 0.2f);
+                    s *= __fmadds(0.2f, fabs_float(sin_table_lookup(ticks << 12)), 0.2f);
                 } else {
-                    s = alpha * pulse;
+                    s *= pulse;
                 }
             }
             draw_ui_sprite(sprite, &pos2, -2.4375f, s);
@@ -1086,7 +1083,6 @@ void TObjCMAssignMenu::render() {
     }
 }
 
-#pragma pop
 #pragma fp_contract on
 
 void TObjCMAssignMenu::render_assign_slots() {
