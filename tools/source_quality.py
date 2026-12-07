@@ -162,7 +162,9 @@ CATALOG: tuple[Pattern, ...] = (
     _p("byte_view", "Values read a byte at a time", "((u8 *)&value)[3]", _NEVER, "layout",
        fix="read the field the bytes belong to, or shift and mask the value; " + _FIX_TYPE),
     _p("byte_count", "Byte counts written as numbers", "memcpy(dst, src, 0x30), sys_alloc(0x1C)", _NEVER, "layout",
-       fix="sizeof the object, type or field the bytes belong to (or count * sizeof one element)"),
+       fix="sizeof the object, type or field the bytes belong to (or count * sizeof one element); a count of 4 "
+           "that clears or copies one pointer-sized slot is that slot's size, `memset(messages[i], 0, "
+           "sizeof(*messages[i]))`"),
     _p("size_assert", "Hand-written size asserts", "typedef char check[sizeof(T) == 8 ? 1 : -1];", _NEVER,
        "layout"),
     _p("blob_type", "Size-named blob types", "ByteBlock_28", r"\bByteBlock_?(?:0x)?[0-9A-Fa-f]{1,4}\b", "layout",
@@ -207,7 +209,9 @@ CATALOG: tuple[Pattern, ...] = (
     # casts judged by the declared type of what they cast (typed_casts()): a local, parameter or file-scope variable
     _p("redundant_cast", "Casts to the type a value already has", "TWidget w; f((TWidget *)&w);", _NEVER, "types",
        fix="drop the cast: the value has that type already (u16 id; return id;)"),
-    _p("void_value", "void * values cast back to a type", "void *w = ...; ((TWidget *)w)->x", _NEVER, "types"),
+    _p("void_value", "void * values cast back to a type", "void *w = ...; ((TWidget *)w)->x", _NEVER, "types",
+       fix="type the parameter or field the value comes from, `TWidget *w`, and convert its callers; a byte view "
+           "of a `void *` parameter, `((u8 *)w)[i]`, only trades byte_count for void_value"),
     _p("pointer_as_int", "Pointers and addresses cast to integers", "f((saddr)&pos), (u32)widget", _NEVER,
        "types"),
     _p("address_int", "Address-sized integers", "uaddr handler; (saddr)value", _NEVER, "types",
