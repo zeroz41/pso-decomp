@@ -241,8 +241,7 @@ void TQuestListOnline::handle_list_selection() {
     if (list_window != NULL && list_window->is_decided()) {
         if (selection_stage == 0) {
             s32 idx = list_window->get_cursor_value();
-            __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&selected_entry.tag,
-                                                          &quest_list_online_quest_list_buffer->entries[idx].tag);
+            selected_entry.tag = quest_list_online_quest_list_buffer->entries[idx].tag;
             switch (quest_list_online_quest_list_buffer->entries[idx].tag.m_tag0) {
             case 1:
                 online_quest_list_state = 0;
@@ -266,8 +265,7 @@ void TQuestListOnline::handle_list_selection() {
             return;
         } else if (selection_stage == 1) {
             s32 idx = list_window->get_cursor_value();
-            __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&selected_entry.tag,
-                                                          &quest_list_online_quest_list_buffer->entries[idx].tag);
+            selected_entry.tag = quest_list_online_quest_list_buffer->entries[idx].tag;
             TLobby::protocol_instance->send_info(selected_entry.tag);
             set_state(QUEST_LIST_ONLINE_WAIT);
             selection_stage++;

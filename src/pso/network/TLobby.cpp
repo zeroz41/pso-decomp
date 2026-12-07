@@ -1255,7 +1255,7 @@ void TLobby::update_card_list_window() {
         list_window->close();
         list_window = 0;
         GameListEntry e;
-        __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&e, &protocol_instance->m_quest_entries[sel]);
+        e.tag = protocol_instance->m_quest_entries[sel].tag;
         protocol_instance->send_action(e, "", "");
         if (card_list_window != 0) {
             card_list_window->close();
@@ -1281,7 +1281,7 @@ void TLobby::update_card_list_window() {
     if (btn & BUTTON_X) {
         sel = list_window->get_cursor_value();
         GameListEntry e2;
-        __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&e2, &protocol_instance->m_quest_entries[sel]);
+        e2.tag = protocol_instance->m_quest_entries[sel].tag;
         protocol_instance->send_info(e2.tag);
     } else if (btn & BUTTON_B) {
         if (card_list_window != 0) {
