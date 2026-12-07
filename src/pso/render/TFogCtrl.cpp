@@ -40,10 +40,8 @@ const char *TFogCtrl_EOR_name = "TFogCtrl_EOR";
 
 extern "C" {
 extern const f32 fog_ctrl_zero = 0.0f;
-// The fog range-adjust width limit on a full screen (a split-screen view clamps to 320).
-extern const f32 fog_range_adjust_max_width = 640.0f;
+extern const f32 fog_range_adjust_max_width;
 #define FOG_ZERO (*(const f32 *)&fog_ctrl_zero)
-#define FOG_MAX  (*(const f32 *)&fog_range_adjust_max_width)
 }
 
 s32 area_fog_row_table[AREA_COUNT] = {
@@ -70,7 +68,7 @@ void init_scene_fog_system(void) {
         fog_default_entry.waves[i] = FOG_ZERO;
         fog_default_entry.wave_phases[i] = 0;
     }
-    fog_default_entry.waves[6] = FOG_MAX;
+    fog_default_entry.waves[6] = fog_range_adjust_max_width;
     fog_entry_array = new FogEntry[128];
     for (i = 0; i < 128; i++) {
         copy_fog_entry(&fog_entry_array[i], &fog_default_entry);
@@ -333,7 +331,7 @@ void TFogCtrl::apply_slot_params(s32 idx) {
     color = row->color;
     end = row->end;
     start = row->start;
-    width = FOG_MAX;
+    width = fog_range_adjust_max_width;
     if (FOG_ZERO != row->waves[2]) {
         t = row->waves[2] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0],
                                                                                (f32)row->wave_phases[2])));
@@ -455,8 +453,8 @@ void TFogCtrl::apply_fog_entry() {
     set_scene_fog_color((color << 8) | (color >> 24));
     set_scene_fog_distances(start, end);
     if (!is_split_screen()) {
-        if (width >= FOG_MAX) {
-            width = FOG_MAX;
+        if (width >= fog_range_adjust_max_width) {
+            width = fog_range_adjust_max_width;
         } else if (width <= FOG_ZERO) {
             width = FOG_ZERO;
         }
@@ -670,4 +668,9 @@ s32 TQuestVmDownLoadServer::poll_serial_access() {
 
 s32 TQuestVmDownLoadServer::get_serial_access() {
     return TAdEnterSerialAccessGC::parse_serial_value();
+}
+
+extern "C" {
+// The fog range-adjust width limit on a full screen (a split-screen view clamps to 320).
+const f32 fog_range_adjust_max_width = 640.0f;
 }
