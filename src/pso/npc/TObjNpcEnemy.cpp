@@ -171,7 +171,7 @@ void TObjNpcEnemy::set_npc_data(TObjNpcEnemyEntry *data) {
 
 void TObjNpcEnemy::request_action(s32) {
     TObjNpcEnemyEntry *entry = this->entry;
-    if (this->mode != 2) {
+    if (this->mode != NPC_STATE_WANDERING) {
         this->requested_action = entry->animation.default_action;
         return;
     }
