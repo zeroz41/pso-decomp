@@ -1518,7 +1518,7 @@ void TObjPlayer::enter_death_state() {
     }
     this->photon_blast_gauge.clear_photon_blast_state();
     if (is_technique_ready()) {
-        entity = reinterpret_cast<TObjCollidable *>(find_entity_by_id(this->get_attacker_id()));
+        entity = find_entity_by_id(this->get_attacker_id());
         if (entity != NULL) {
             if (entity->check_value_equals(TObjPlayer_name)) {
                 entity_id = (u16)this->get_entity_id();
@@ -3368,7 +3368,7 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
     for (i = 0; i < count; i++) {
         u16 uid = entry->get_uid();
         s16 collider = entry->get_captured_target_collider_index();
-        TObjChara *target = (TObjChara *)resolve_hittable_target(uid, collider);
+        TObjChara *target = resolve_hittable_target(uid, collider);
         if (target == NULL) {
             continue;
         }

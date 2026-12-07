@@ -60,8 +60,8 @@ TAdSelectGameModeGC::TAdSelectGameModeGC(TObject *parent) : TObject(parent) {
         cursor->append_entry(&b.x[1]);
     }
     guide = new TAdGuideTxtGC(this);
-    guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, 0)));
-    guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, 1)));
+    guide->set_line(0, get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, 0));
+    guide->set_line(1, get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, 1));
     create_draw_line_ctrl(this, 10, 0.0f);
 }
 
@@ -71,8 +71,7 @@ void TAdSelectGameModeGC::run_task() {
     s32 mode_data;
     TAdMultiChgGameModeGC::set_default_camera();
     if ((s32)cached_mode_value != cursor->selection_index()) {
-        guide->set_line(1, reinterpret_cast<const char *>(
-                               get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, cursor->selection_index() + 1)));
+        guide->set_line(1, get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, cursor->selection_index() + 1));
     }
     cached_mode_value = cursor->selection_index();
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||

@@ -52,7 +52,7 @@ void TWindowPartyStatus::run_task() {
     update_lockon_window(this);
     draw();
     update_status_help_item(this);
-    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(172)));
+    update_status_icons(get_window_layout_position(172));
     update_window();
     update_fade();
     update_window_entry_list(&entry_list);

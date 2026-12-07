@@ -560,7 +560,7 @@ void TWindowSubStatusDisp::vt4() {
     title = (WindowTextEntry *)get_array_entry(1);
     WindowTextEntry *spacer = (WindowTextEntry *)get_array_entry(2);
     WindowTextEntry *value = (WindowTextEntry *)get_array_entry(3);
-    const char *player_name = (const char *)get_challenge_rank_title(client_index);
+    const char *player_name = get_challenge_rank_title(client_index);
     if (slot != RECORD_SET_EP1 || player_name == NULL || *player_name == 0) {
         title->flags |= RecordEntryHidden;
         spacer->flags |= RecordEntryHidden;

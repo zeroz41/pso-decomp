@@ -1048,7 +1048,7 @@ s32 TBoss8Dragon::select_target_in_front() {
     ref.y = 0.0f;
     ref.z = cos_table_lookup(this->rotation.y);
     for (i = 0; i < count; i++) {
-        player = (TObjPlayer *)TObjPlayer::get_player_data(i);
+        player = TObjPlayer::get_player_data(i);
         if (player->is_alive()) {
             VecCopy(&d, &player->position);
             subtract_vector(&d, &this->position);
@@ -2020,8 +2020,8 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                     this->impactAge = 0;
                 }
                 if (this->breath_particles[0] == 0) {
-                    this->breath_particles[0] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                        &breath_origin, &rot, this->particle_ids[5], 0x40);
+                    this->breath_particles[0] =
+                        spawn_particle_effect_with_rotation(&breath_origin, &rot, this->particle_ids[5], 0x40);
                     if (this->breath_particles[0] != 0) {
                         this->breath_particles[0]->enable();
                     }
@@ -2031,8 +2031,8 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                 }
                 if (this->breath_particles[1] == 0) {
                     if (this->particle_ids[6] != -1) {
-                        this->breath_particles[1] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                            &breath_origin, &rot, this->particle_ids[6], 0x40);
+                        this->breath_particles[1] =
+                            spawn_particle_effect_with_rotation(&breath_origin, &rot, this->particle_ids[6], 0x40);
                     }
                     if (this->breath_particles[1] != 0) {
                         this->breath_particles[1]->enable();
@@ -2042,8 +2042,8 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                     this->breath_particles[1]->set_direction(&rot);
                 }
                 if (this->breath_particles[2] == 0) {
-                    this->breath_particles[2] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                        &breath_origin, &rot, this->particle_ids[7], 0x40);
+                    this->breath_particles[2] =
+                        spawn_particle_effect_with_rotation(&breath_origin, &rot, this->particle_ids[7], 0x40);
                     if (this->breath_particles[2] != 0) {
                         this->breath_particles[2]->enable();
                     }
@@ -3489,8 +3489,8 @@ void TBoss8Dragon::update_death_state(s32 event) {
             if (this->frame >= 25.0f && this->frame < 40.0f) {
                 direction_to_rotation_xz(&breath_direction, &r.x, &r.z);
                 if (this->breath_particles[0] == 0) {
-                    this->breath_particles[0] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                        &breath_origin, &r, this->particle_ids[7], 0x40);
+                    this->breath_particles[0] =
+                        spawn_particle_effect_with_rotation(&breath_origin, &r, this->particle_ids[7], 0x40);
                 }
                 if (this->breath_particles[0] != 0) {
                     this->breath_particles[0]->set_position(&breath_effect_position);

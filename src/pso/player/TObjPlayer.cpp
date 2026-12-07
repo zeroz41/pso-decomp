@@ -2359,7 +2359,7 @@ void handle_6x2A_drop_item(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6x2A_drop_item(&m)) {
-        p = (TObjPlayer *)get_player_by_client_id((u16)m.header.client_id);
+        p = get_player_by_client_id((u16)m.header.client_id);
         if ((p != NULL) && !p->is_in_lobby()) {
             p->inventory_objects->update_inventory_item(p, m.item_id, &m.pos.x, m.amount, m.floor);
         }
@@ -3099,7 +3099,7 @@ void handle_6x30_change_player_level(game_subcommand *subcommand) {
     if (!validate_6x30_change_player_level(&pkt)) {
         return;
     }
-    pl = (TObjPlayer *)get_player_by_client_id((u16)pkt.header.client_id);
+    pl = get_player_by_client_id((u16)pkt.header.client_id);
     if (pl == NULL) {
         return;
     }
@@ -3333,7 +3333,7 @@ void handle_6x2E_set_or_clear_player_flags(game_subcommand *subcommand) {
     m = *command;
     m.bswap();
     if (validate_6x2E_set_or_clear_player_flags(&m.header)) {
-        p = (TObjPlayer *)get_player_by_client_id(m.header.client_id);
+        p = get_player_by_client_id(m.header.client_id);
         if (p != NULL) {
             p->actorFlags = p->actorFlags & m.and_mask;
             p->actorFlags = p->actorFlags | m.or_mask;
@@ -3933,7 +3933,7 @@ void submit_target_to_player_cursor(TObjCollidable *target, s32 id) {
     if (target == NULL || (u16)id == NO_ENTITY_ID || (u16)id >= FIRST_ENEMY_ID) {
         return;
     }
-    player = (TObjPlayer *)get_player_by_client_id((u16)id);
+    player = get_player_by_client_id((u16)id);
     if (player != NULL && player->lock_on_cursor != NULL) {
         for (i = 0; i < ARRAY_COUNT(player->lock_on_cursor->action_slots); i++) {
             entry = &player->lock_on_cursor->action_slots[i];
@@ -3969,7 +3969,7 @@ u16 TObjPlayer::get_battle_ctrl_id(u16 client) {
     TLockOnCursor *cursor;
     TObjPlayer *player;
 
-    player = (TObjPlayer *)get_player_by_client_id(client);
+    player = get_player_by_client_id(client);
     if (player == NULL) {
         return NO_ENTITY_ID;
     }
@@ -5570,7 +5570,7 @@ void apply_battle_rules_to_players() {
     s8 lv;
     q = &lobby_rule_settings;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
-        p = (TObjPlayer *)get_player_by_client_id(i);
+        p = get_player_by_client_id(i);
         if (p == NULL) {
             continue;
         }
