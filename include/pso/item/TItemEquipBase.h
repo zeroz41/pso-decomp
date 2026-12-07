@@ -62,7 +62,9 @@ struct TItemEquipBase : public TItem {
     void reset();
     void request_item_model();
 
-    EquipStatBonus stat_bonus;
+    // What the item adds to its owner's stats: apply_equip_effects fills it and
+    // add_equip_stats hands each stat to TObjPlayer::add_<stat>.
+    player_stats stat_bonus;
     AttackParams attack_bonus;
     ActorParamBlock param_bonus;
     EquipHpTpBonus hp_tp_bonus;

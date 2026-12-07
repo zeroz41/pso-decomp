@@ -166,14 +166,14 @@ void TItemEquipBase::add_equip_stats(s32 apply) {
             params->values[5] += param_bonus.values[5];
         }
         if (owner->get_stats() != NULL) {
-            s16 excess = owner->add_stat(stat_bonus.atp);
-            deduct_cap_excess(item, &stat_bonus.atp, excess);
-            deduct_cap_excess(item, &stat_bonus.mst, owner->add_mst(stat_bonus.mst));
-            deduct_cap_excess(item, &stat_bonus.evp, owner->add_evp(stat_bonus.evp));
-            deduct_cap_excess(item, &stat_bonus.hp, owner->add_hp(stat_bonus.hp));
-            deduct_cap_excess(item, &stat_bonus.dfp, owner->add_dfp(stat_bonus.dfp));
-            deduct_cap_excess(item, &stat_bonus.ata, owner->add_ata(stat_bonus.ata));
-            deduct_cap_excess(item, &stat_bonus.lck, owner->add_lck(stat_bonus.lck));
+            s16 excess = owner->add_stat(stat_bonus.stats.atp);
+            deduct_cap_excess(item, &stat_bonus.stats.atp, excess);
+            deduct_cap_excess(item, &stat_bonus.stats.mst, owner->add_mst(stat_bonus.stats.mst));
+            deduct_cap_excess(item, &stat_bonus.stats.evp, owner->add_evp(stat_bonus.stats.evp));
+            deduct_cap_excess(item, &stat_bonus.stats.hp, owner->add_hp(stat_bonus.stats.hp));
+            deduct_cap_excess(item, &stat_bonus.stats.dfp, owner->add_dfp(stat_bonus.stats.dfp));
+            deduct_cap_excess(item, &stat_bonus.stats.ata, owner->add_ata(stat_bonus.stats.ata));
+            deduct_cap_excess(item, &stat_bonus.stats.lck, owner->add_lck(stat_bonus.stats.lck));
         }
         if (apply) {
             add_actor_hp_bonus(owner, hp_tp_bonus.hp);
@@ -232,19 +232,19 @@ void TItemEquipBase::reset() {
 void TItemEquipBase::subtract_item_stat_bonus(AttackParams *attack, ActorParamBlock *params, s16 *stats) {
     EquipHpTpBonus hp_tp;
     TItemData data;
-    EquipStatBonus bonus;
+    player_stats bonus;
     copy_to_item_data(&data);
     memset(&bonus, 0, sizeof(bonus));
     memset(&hp_tp, 0, sizeof(hp_tp));
     data.apply_equip_effects(owner, attack, params, &bonus, &hp_tp);
     if (stats != NULL) {
-        stats[0] -= bonus.atp;
-        stats[1] -= bonus.mst;
-        stats[2] -= bonus.evp;
-        stats[3] -= bonus.hp;
-        stats[4] -= bonus.dfp;
-        stats[5] -= bonus.ata;
-        stats[6] -= bonus.lck;
+        stats[0] -= bonus.stats.atp;
+        stats[1] -= bonus.stats.mst;
+        stats[2] -= bonus.stats.evp;
+        stats[3] -= bonus.stats.hp;
+        stats[4] -= bonus.stats.dfp;
+        stats[5] -= bonus.stats.ata;
+        stats[6] -= bonus.stats.lck;
     }
 }
 
@@ -264,13 +264,13 @@ void TItemEquipBase::subtract_equip_stats(AttackParams *attack, ActorParamBlock 
         params->values[5] -= param_bonus.values[5];
     }
     if (stats != NULL) {
-        stats->stats.atp -= stat_bonus.atp;
-        stats->stats.mst -= stat_bonus.mst;
-        stats->stats.evp -= stat_bonus.evp;
-        stats->stats.hp -= stat_bonus.hp;
-        stats->stats.dfp -= stat_bonus.dfp;
-        stats->stats.ata -= stat_bonus.ata;
-        stats->stats.lck -= stat_bonus.lck;
+        stats->stats.atp -= stat_bonus.stats.atp;
+        stats->stats.mst -= stat_bonus.stats.mst;
+        stats->stats.evp -= stat_bonus.stats.evp;
+        stats->stats.hp -= stat_bonus.stats.hp;
+        stats->stats.dfp -= stat_bonus.stats.dfp;
+        stats->stats.ata -= stat_bonus.stats.ata;
+        stats->stats.lck -= stat_bonus.stats.lck;
     }
 }
 
