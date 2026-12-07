@@ -1210,20 +1210,13 @@ s32 TAdSinglePlyChrSelectGC::swap_characters(s32 src_slot, s32 i) {
     if ((src_slot >= 7) || (i >= 7)) {
         return 0;
     }
-    if (card_character_save_buffer == NULL) {
-        goto return_zero;
+    if ((card_character_save_buffer != NULL) && (secondary_card_character_save_buffer != NULL) &&
+        TAdSinglePlyChrSelectGC::check_page_cross(secondary_card_character_save_buffer, src_slot,
+                                                  card_character_save_buffer, i)) {
+        TAdSinglePlyChrSelectGC::increment_counters();
+        copy_character_between_files(secondary_card_character_save_buffer, src_slot, card_character_save_buffer, i);
+        return 1;
     }
-    if (secondary_card_character_save_buffer == NULL) {
-        goto return_zero;
-    }
-    if (!TAdSinglePlyChrSelectGC::check_page_cross(secondary_card_character_save_buffer, src_slot,
-                                                   card_character_save_buffer, i)) {
-        goto return_zero;
-    }
-    TAdSinglePlyChrSelectGC::increment_counters();
-    copy_character_between_files(secondary_card_character_save_buffer, src_slot, card_character_save_buffer, i);
-    return 1;
-return_zero:
     return 0;
 }
 

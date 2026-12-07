@@ -1070,19 +1070,17 @@ void prefetch_creation_textures(s32 part) {
             if (has_matching_entry(&buf)) {
                 return;
             }
-            goto load;
+        } else if (has_matching_entry(&buf) && (select_unused_appearance_part(&buf, part) == 0)) {
+            return;
         }
-        if (!has_matching_entry(&buf) || (select_unused_appearance_part(&buf, part) != 0)) {
-        load:
-            entry = find_free_slot();
-            if (entry == 0) {
-                if (evict_char_entries(1) == 0) {
-                    return;
-                }
-                entry = find_free_slot();
+        entry = find_free_slot();
+        if (entry == 0) {
+            if (evict_char_entries(1) == 0) {
+                return;
             }
-            entry->request_textures(&buf);
+            entry = find_free_slot();
         }
+        entry->request_textures(&buf);
     }
 }
 

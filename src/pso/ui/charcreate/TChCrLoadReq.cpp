@@ -121,17 +121,15 @@ void TChCrLoadReq::run_task() {
 
 void TChCrLoadReq::update_load_progress() {
     if (timer > 0x1512) {
-        if (!is_load_slot_free()) {
-            timer = 0x1512;
-            goto claim;
+        if (is_load_slot_free()) {
+            return;
         }
-    } else {
-    claim:
-        if (try_claim_load_slot() != 0) {
-            request_model_loads();
-            request_texture_loads();
-            state = 1;
-        }
+        timer = 0x1512;
+    }
+    if (try_claim_load_slot() != 0) {
+        request_model_loads();
+        request_texture_loads();
+        state = 1;
     }
 }
 
