@@ -192,11 +192,8 @@ void TObjChallengeRetry::handle_loss_sequence() {
 }
 
 void TObjChallengeRetry::update_destroy_countdown() {
-    s32 countdown;
     play_default_effect();
-    countdown = this->countdown - 1;
-    this->countdown = countdown;
-    if (countdown <= 0) {
+    if (--countdown <= 0) {
         confirm_challenge_retry();
         send_45_and_close_windows();
         close_window_2c();

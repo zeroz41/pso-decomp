@@ -314,9 +314,7 @@ void TBoss4DarkFalz::enter_demo2_phase() {
 void TBoss4DarkFalz::update_leader_die_type2() {}
 
 void TBoss4DarkFalz::update_timer() {
-    s32 timer = state_timer - 1;
-    state_timer = timer;
-    if (timer < 0) {
+    if (--state_timer < 0) {
         if (game_difficulty_selection == DIFFICULTY_NORMAL) {
             change_state(DARK_FALZ_STATE_GET_RING);
             return;

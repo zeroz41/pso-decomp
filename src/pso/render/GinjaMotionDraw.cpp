@@ -39,10 +39,8 @@ void render_matrix_chain(NJS_OBJECT *model) {
 }
 
 void draw_ginja_motion(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame) {
-    ModelDrawContext *g;
     bind_motion_context(motion, frame);
-    g = model_draw_context;
-    g->draw = draw_ginja_model_lists;
+    model_draw_context->draw = draw_ginja_model_lists;
     prepare_ginja_model();
     render_matrix_chain(model);
     end_ginja_model_draw();

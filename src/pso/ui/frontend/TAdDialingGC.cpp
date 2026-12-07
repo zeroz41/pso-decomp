@@ -436,15 +436,12 @@ void TAdDialingGC::update_idle_dial_state() {
 }
 
 void TAdDialingGC::update_state() {
-    s32 status;
-
     switch (this->dial_step) {
     case 0:
         this->dial_step = 1;
         return;
     case 2:
-        status = this->status_code;
-        switch (status) {
+        switch (this->status_code) {
         case 0:
         case 16:
         case 17:
@@ -462,15 +459,12 @@ void TAdDialingGC::update_state() {
 }
 
 void TAdDialingGC::update_dial_state() {
-    s32 status;
-
     switch (this->dial_step) {
     case 0:
         this->dial_step = 1;
         return;
     case 2:
-        status = this->status_code;
-        switch (status) {
+        switch (this->status_code) {
         case 0:
         case 16:
         case 17:
