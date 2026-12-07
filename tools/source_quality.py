@@ -2370,6 +2370,7 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
             facts["functions"].append((d.name, is_def, bool(re.search(r"\bstatic\b", head)), _return_type(code, d),
                                        _params(code, d.params), line, conditions[line - 1], empty, c_file))
     if "(" in text:
+        arrays = _array_initializers(code) if "=" in code else []
         for match in _NAME_CAST.finditer(code):
             name = match[1] or match[2]
             if name in _BUILTIN or name in _CALL_WORDS:
@@ -2387,7 +2388,8 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
             if what in _NULL_OPERAND:
                 continue
             facts["casts"].append((name, f"({name}){what}", blanked.line(match.start()),
-                                   operand[2] if operand and not operand[2][:1].isdigit() else ""))
+                                   operand[2] if operand and not operand[2][:1].isdigit() else "",
+                                   _element_of(arrays, match.start())))
         for match in _SPELLED_FN_CAST.finditer(code):
             operand = _CAST_OPERAND.match(code, match.end())
             what = (operand[1] or "").replace(" ", "") + operand[2].replace(" ", "") if operand else "(...)"
@@ -2398,6 +2400,36 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
                 facts["spelled"].append((f"{_type_text(match[0])}{what}", blanked.line(match.start()), signature,
                                          operand[2] if operand and not operand[2][:1].isdigit() else ""))
     return facts
+
+
+# name[...] = {: the brace initializer of an array
+_ARRAY_INIT = re.compile(r"\b([A-Za-z_]\w*)\s*(?:\[[^\[\]{};]*\]\s*)+=\s*\{")
+_NESTING = re.compile(r"[(){}\[\],]")
+
+
+def _array_initializers(code: str) -> list[tuple[int, int, str, list[int]]]:
+    """(open, close, array name, offsets where each top-level element starts) of each array's brace initializer."""
+    out = []
+    for match in _ARRAY_INIT.finditer(code):
+        open_ = match.end() - 1
+        close, depth, starts = _matching(code, open_), 0, [open_ + 1]
+        for mark in _NESTING.finditer(code, open_ + 1, close):
+            c = mark[0]
+            if c == "," and depth == 0:
+                starts.append(mark.end())
+            elif c != ",":
+                depth += 1 if c in "({[" else -1
+        out.append((open_, close, match[1], starts))
+    return out
+
+
+def _element_of(arrays: list[tuple[int, int, str, list[int]]], at: int) -> tuple[str, int, int] | None:
+    """(array name, offset of its initializer, start of the element) of the array initializer element holding
+    offset `at`, else None."""
+    for open_, close, name, starts in arrays:
+        if open_ < at < close:
+            return name, open_, starts[bisect.bisect_right(starts, at) - 1]
+    return None
 
 
 def _builtin(words: list[str]) -> str:
@@ -2537,19 +2569,50 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
         for owner, name, ret, params in f["members"]:
             members[(owner, name)].add(signature(ret, params))
 
-    def same(targets: set, operand: str) -> bool:
+    def real(operand: str) -> tuple | None:
+        """The one signature of the function `operand` names, else None."""
         parts = operand.split("::")
         found = members.get((parts[-2], parts[-1])) if len(parts) > 1 else free.get(operand)
-        return bool(found) and len(found) == 1 and next(iter(found)) in targets
+        return next(iter(found)) if found and len(found) == 1 else None
+
+    def same(targets: set, operand: str) -> bool:
+        return real(operand) in targets
+
+    def target_types(rel: str, name: str) -> set:
+        return {local_types[(rel, name)]} if (rel, name) in local_types else fn_types[name]
+
+    # A type-erased table: an array whose initializer stores in each element one function cast to one slot
+    # typedef, the functions having two or more signatures. Such a cast is how the table is written when the tree
+    # casts back from that array to the function's own signature. A function of a signature nothing casts back to,
+    # a second cast in an element, or a cast of anything but a function name, still counts.
+    backs = collections.defaultdict(set)   # array name -> the function signatures cast to from it
+    for rel, f in facts.items():
+        for name, _, _, operand, element in f["casts"]:
+            if name in fn_types and not element and operand:
+                backs[operand.split("::")[-1]] |= target_types(rel, name)
+    erased = set()   # (file, element) of the casts that store a function in a type-erased table
+    for rel, f in facts.items():
+        if rel not in counted:
+            continue
+        elements = collections.defaultdict(list)
+        for name, _, _, operand, element in f["casts"]:
+            if name in fn_types and element:
+                elements[element].append((name, real(operand)))
+        tables = collections.defaultdict(list)
+        for element, stored in elements.items():
+            if len(stored) == 1 and stored[0][1] and stored[0][1] not in target_types(rel, stored[0][0]):
+                tables[element[:2]].append((element, *stored[0]))
+        for (array, _), stored in tables.items():
+            kinds = {kind for _, _, kind in stored}
+            if len({name for _, name, _ in stored}) == 1 and len(kinds) >= 2:
+                erased |= {(rel, element) for element, _, kind in stored if kind in backs[array]}
 
     for rel, f in facts.items():
         if rel not in counted:
             continue
-        for name, text, line, operand in f["casts"]:
-            if name in fn_types:
-                targets = {local_types[(rel, name)]} if (rel, name) in local_types else fn_types[name]
-                if not same(targets, operand):
-                    out[rel].append(Finding("fn_cast", text, line))
+        for name, text, line, operand, element in f["casts"]:
+            if name in fn_types and not same(target_types(rel, name), operand) and (rel, element) not in erased:
+                out[rel].append(Finding("fn_cast", text, line))
         for text, line, kind, operand in f["spelled"]:
             if not kind or not same({signature(*kind)}, operand):
                 out[rel].append(Finding("fn_cast", text, line))
