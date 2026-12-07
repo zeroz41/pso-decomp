@@ -289,8 +289,8 @@ LAYOUT_ASSERT(TRecvDownloadSize, sizeof(TRecvDownload) == 0x418);
 class TRecvDownloadHead {
 public:
     packet_header header;
-    char path[32];
-    u16 unused;
+    // 34 bytes: begin_file_download copies the whole field into the record's title.
+    char path[34];
     char download_kind;
     u8 pad_27;
     char filename[16];
