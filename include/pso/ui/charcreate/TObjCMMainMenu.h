@@ -64,7 +64,7 @@ public:
     f32 preview;
 
 public:
-    static s32 validate_character_name(s8 *name);
+    static s32 validate_character_name(char *name);
     s32 is_state_4();
     // Kind of the menu_entries row the cursor is on.
     s32 get_selected_menu_entry_kind();

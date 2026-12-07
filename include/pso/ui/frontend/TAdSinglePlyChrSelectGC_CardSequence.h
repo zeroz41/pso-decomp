@@ -43,7 +43,7 @@ s32 begin_character_card_save(void);
 s32 start_character_file_write(void);
 void decrypt_guild_card_payload(GuildCardSaveData *data);
 void encrypt_guild_card_payload(GuildCardSaveData *data, void *);
-u32 calc_crc32_bitwise(u8 *data, u32 size);
+u32 calc_crc32_bitwise(const void *data, u32 size);
 s32 alloc_global_buffer(void);
 s32 buffer_init(void);
 void game_state_load(void);

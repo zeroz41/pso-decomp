@@ -39,7 +39,7 @@ void TAdGuideTxtGC::run_task() {
         if (alpha[i] > 255) {
             alpha[i] = 255;
         }
-        t = 640.0f - (f32)calc_text_width(const_cast<char *>(text[i]));
+        t = 640.0f - (f32)calc_text_width(text[i]);
         position[i].x = t / 2.0f;
         position[i].y = FUSED_MUL_ADD(20.0f, (f32)i, 370.0f);
     }

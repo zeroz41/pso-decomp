@@ -16,7 +16,7 @@ struct SubtractiveRng {
     // Subtracts the next samples from `len` bytes of words.
     void apply_rng_cipher(void *data, s32 len);
     // Moves each 256-byte block's bytes to the positions of make_shuffle's permutation.
-    void permute_save_blocks(const u8 *source, u8 *destination, u32 size);
+    void permute_save_blocks(const void *source, void *destination, u32 size);
     // XORs the next samples into `len` bytes of little-endian words: each word is byte-swapped,
     // XORed and swapped back.
     void crypt_data_be(u32 *data, s32 len);
@@ -31,7 +31,7 @@ struct SubtractiveRng {
     // Builds the save-block byte permutation and its inverse from the next samples.
     void make_shuffle();
     // Moves each 256-byte block's bytes back through make_shuffle's inverse permutation.
-    void unshuffle(const u8 *source, u8 *destination, u32 size);
+    void unshuffle(const void *source, void *destination, u32 size);
     // XORs the next samples into `len` bytes of words.
     void xor_buffer(void *data, s32 len);
 };

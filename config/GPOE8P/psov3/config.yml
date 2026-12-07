@@ -3707,7 +3707,7 @@ force_active:
   - append_string__FPCc
   - append_string_to_buffer__FPc
   - append_text__24TMessageWindowControllerFPCc
-  - append_text_entry__19TWindowKeyBoardBaseFPUc
+  - append_text_entry__19TWindowKeyBoardBaseFPCc
   - append_title_string__24TMessageWindowControllerFv
   - apply__16CameraViewParamsFv
   - apply_armor_effect_flags__13TItemProArmorFv
@@ -5600,7 +5600,7 @@ force_active:
   - draw_name_labels__13TObjTombstoneFv
   - draw_node_tree__16TObjEneRe7BeruraFP10NJS_OBJECT
   - draw_node_tree__18TObjLaboDesignBaseFP10NJS_OBJECT
-  - draw_node_tree__19TODoorFourLightBaseFPUc
+  - draw_node_tree__19TODoorFourLightBaseFP10NJS_OBJECT
   - draw_number_value__22HelpItemStatCompareRowFPflll
   - draw_object_tree__11TObjDoaEx01FP10NJS_OBJECT
   - draw_object_tree_recursive

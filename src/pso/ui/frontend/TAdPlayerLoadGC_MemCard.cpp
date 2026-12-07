@@ -341,7 +341,7 @@ s32 verify_card_save_header(CardSaveDescriptor *file, void *image) {
     u32 crc = h->crc;
     u32 calc;
     h->crc = 0;
-    calc = calc_crc32_bitwise((u8 *)h, sizeof(*h));
+    calc = calc_crc32_bitwise(h, sizeof(*h));
     h->crc = crc;
     if (calc != crc) {
         return -0xE0;
@@ -434,7 +434,7 @@ s32 TAdPlayerLoadGC::build_save_file_image(void *image, CardSaveDescriptor *file
         h->size = t;
         size = file->size;
         h->crc = 0;
-        h->crc = calc_crc32_bitwise((u8 *)h, sizeof(*h));
+        h->crc = calc_crc32_bitwise(h, sizeof(*h));
     }
     memcpy(image, h, sizeof(*h));
     memcpy((u8 *)image + sizeof(*h), file->data, file->size);

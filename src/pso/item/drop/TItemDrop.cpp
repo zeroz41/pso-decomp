@@ -64,7 +64,7 @@ void init_item_drop_globals() {
 }
 
 void TItemDrop::clear_item_if_player_picked_up(TItemData *item) {
-    if (is_unsealable_item((u8 *)item) == 1) {
+    if (is_unsealable_item(item) == 1) {
         item->set_packed_value((u16)0);
     }
 }

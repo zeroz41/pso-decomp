@@ -163,7 +163,7 @@ TWindowSubItem::TWindowSubItem(TWindowMainMenu *parent, s32 client) : TObject(pa
     parent_menu = parent;
     client_id = client;
     item_list = create_sub_item_list_window(get_window_layout_position(3), &sub_item_list_window_position, client_id);
-    item_list->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 0));
+    item_list->set_depth(get_main_menu_layer_depth(parent_menu, 0));
     item_list->set_flag70_bit10();
     help_window = 0;
     purpose_menu = 0;
@@ -220,7 +220,7 @@ void TWindowSubItem::run_task() {
             }
             if (this->help_window == 0) {
                 this->help_window = new TWindowHelpItem(get_window_layout_position(2), this->client_id);
-                this->help_window->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 4));
+                this->help_window->set_depth(get_main_menu_layer_depth(this->parent_menu, 4));
                 this->displayed_item = -1;
             }
             item_list->refresh();
@@ -466,7 +466,7 @@ TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
     } else {
         add_item_purpose_actions(this, titled_window_menu, item_id);
     }
-    titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 1));
+    titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 1));
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(224.0f);
     titled_window_menu->align_menu_entry_positions();
@@ -479,7 +479,7 @@ TWindowMenu *TWindowSubItem::create_menu_window() {
                                                    TWindowSubStatusDisp::get_message_10(39), this->client_id);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(93), 6, 0);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(94), 6, 1);
-    titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 2));
+    titled_window_menu->set_depth(get_main_menu_layer_depth(this->parent_menu, 2));
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(224.0f);
     titled_window_menu->align_menu_entry_positions();
@@ -491,7 +491,7 @@ TWindowInputNumber *TWindowSubItem::create_count_input(s32 maximum) {
 
     window = new TWindowInputNumber(get_window_layout_position(5), 1, maximum, 1, (s16)this->client_id);
     window->create(TWindowSubStatusDisp::get_message_10(40));
-    window->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 3));
+    window->set_depth(get_main_menu_layer_depth(this->parent_menu, 3));
     window->set_value(224.0f);
     window->set_flag_10();
     return window;

@@ -812,7 +812,7 @@ s32 take_snapshot(void) {
         card.omit_title_space = 0;
         card.data = (u8 *)snap;
         card.size = sizeof(ScreenSnapshot);
-        *sum = calc_crc32_bitwise((u8 *)snap, sizeof(ScreenSnapshot));
+        *sum = calc_crc32_bitwise(snap, sizeof(ScreenSnapshot));
         TAdPlayerLoadGC::build_save_file_image(frame->save_image, &card);
         release_card_banner_and_icon(&card);
         init_6xB2_play_sound(&cmd);
@@ -1035,7 +1035,7 @@ s32 TObjBoss2Tunnel::save_snapshot_to_card() {
     c.pad_50 = 0;
     c.omit_title_space = 0;
     *checksum = 0;
-    *checksum = calc_crc32_bitwise(reinterpret_cast<u8 *>(boss2_tunnel_snapshot_buffer), sizeof(ScreenSnapshot));
+    *checksum = calc_crc32_bitwise(boss2_tunnel_snapshot_buffer, sizeof(ScreenSnapshot));
     c.data = (u8 *)boss2_tunnel_snapshot_buffer;
     c.size = sizeof(ScreenSnapshot);
     TAdPlayerLoadGC::build_save_file_image(TObjBoss2Tunnel::snapshot_buffer, &c);

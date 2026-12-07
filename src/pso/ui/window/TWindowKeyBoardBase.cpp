@@ -595,7 +595,7 @@ void TWindowKeyBoardBase::extend_segment() {
         if (i > n) {
             ime_request_shrink_segment(name, text);
             skip_ime_candidates(candidate_index);
-            append_text_entry((u8 *)text);
+            append_text_entry(text);
             return;
         }
     }
@@ -624,7 +624,7 @@ void TWindowKeyBoardBase::shrink_segment() {
         if (i > n) {
             ime_request_extend_segment(name, text);
             skip_ime_candidates(candidate_index);
-            append_text_entry((u8 *)text);
+            append_text_entry(text);
             return;
         }
     }
@@ -752,7 +752,7 @@ void TWindowKeyBoardBase::write_name_and_text(char *name, char *text) {
     last_candidate = current_candidate;
 }
 
-void TWindowKeyBoardBase::append_text_entry(u8 *text) {
+void TWindowKeyBoardBase::append_text_entry(const char *text) {
     CandidateRecord *rec;
     s32 idx;
     s32 n;
@@ -760,12 +760,12 @@ void TWindowKeyBoardBase::append_text_entry(u8 *text) {
     rec = reinterpret_cast<CandidateRecord *>(current_candidate);
     idx = rec->len;
     p = (u8 *)(idx + (saddr)rec);
-    n = bounded_strlen((const char *)text, 256);
+    n = bounded_strlen(text, 256);
     p[3] = idx;
     p[4] = n;
     p[5] = 1;
     p += 6;
-    strncpy((char *)p, (const char *)text, n);
+    strncpy((char *)p, text, n);
     p += n;
     *p++ = 0;
     candidate_bytes_remaining = 148 - (p - candidate_buffer);

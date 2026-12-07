@@ -500,8 +500,8 @@ void TWindowMainMenu::reset_depth_base() {
     depth_base = 50300.0f;
 }
 
-f32 get_main_menu_layer_depth(u8 *parent, u32 layer) {
-    return ((TWindowMainMenu *)parent)->depth_base - (f32)layer;
+f32 get_main_menu_layer_depth(TWindowMainMenu *parent, u32 layer) {
+    return parent->depth_base - (f32)layer;
 }
 
 void equip_window_stub(void *, s32) {}

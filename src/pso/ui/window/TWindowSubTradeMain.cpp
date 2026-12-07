@@ -604,7 +604,7 @@ TWindowSubEquipKind *TWindowSubTradeMain::create_trade_window() {
     w->set_trade_state(0);
     w->refresh_trade_item_list(get_trade_offer_items()->entries);
     w->deactivate();
-    w->set_depth(get_main_menu_layer_depth(reinterpret_cast<u8 *>(parent_menu), 0));
+    w->set_depth(get_main_menu_layer_depth(parent_menu, 0));
     return w;
 }
 
@@ -620,7 +620,7 @@ TWindowSubEquipKind *TWindowSubTradeMain::open_trade_equip_window() {
     w->set_trade_state(0);
     w->refresh_trade_item_list(get_trade_window_state()->entries);
     w->deactivate();
-    w->set_depth(get_main_menu_layer_depth(reinterpret_cast<u8 *>(parent_menu), 1));
+    w->set_depth(get_main_menu_layer_depth(parent_menu, 1));
     return w;
 }
 
@@ -631,7 +631,7 @@ TWindowSubEquipKind *TWindowSubTradeMain::create_list() {
         create_equip_kind_window(get_window_layout_position(100), &trade_list_window_pos, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
     equip_kind_window->refresh_trade_item_list(get_trade_list_items()->entries);
-    equip_kind_window->set_depth(get_main_menu_layer_depth(reinterpret_cast<u8 *>(parent_menu), 2));
+    equip_kind_window->set_depth(get_main_menu_layer_depth(parent_menu, 2));
     return equip_kind_window;
 }
 

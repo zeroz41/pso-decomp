@@ -53,7 +53,7 @@ struct TWindowKeyBoardBase : public TWindowBase {
     static int is_alnum(u16 code);
     void insert_string(char *src);
     void update_input(char *text);
-    void append_text_entry(u8 *text);
+    void append_text_entry(const char *text);
     void write_name_and_text(char *name, char *text);
     void set_kanji_mode();
     void set_kana_mode();

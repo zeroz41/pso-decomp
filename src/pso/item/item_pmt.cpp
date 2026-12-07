@@ -495,13 +495,14 @@ TechniqueBoostParam *get_shield_pmt_entry(u8 index) {
     return item_pmt_tbl->technique_boosts[index];
 }
 
-s32 is_unsealable_item(u8 *id) {
+s32 is_unsealable_item(TItemData *item) {
     ItemPmtCodeList *l = item_pmt_tbl->unsealable_items;
     s32 n = l->count;
     ItemPmtCode *e = l->codes;
     s32 i;
     for (i = 0; i != n; i++) {
-        if (id[0] == e->code[0] && id[1] == e->code[1] && id[2] == e->code[2]) {
+        if (item->data1.data_u8[0] == e->code[0] && item->data1.data_u8[1] == e->code[1] &&
+            item->data1.data_u8[2] == e->code[2]) {
             return 1;
         }
         e++;

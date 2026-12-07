@@ -539,7 +539,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
     f32 s;
     f32 step;
     f32 y;
-    if (entries[selected_entry] == 9 && TObjCMMainMenu::validate_character_name((s8 *)character->name) == 0) {
+    if (entries[selected_entry] == 9 && TObjCMMainMenu::validate_character_name(character->name) == 0) {
         color =
             ((u32)(255.0f * __fnmsubs(0.35f, fabs_float(sin_table_lookup(reveal_ticks << 10)), 1.0f)) << 24) | 0xFFFFFF;
         s = TObjCMMainMenu::get_scale();
@@ -547,7 +547,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
         y = __fmsubs(396.0f, s, step);
         for (i = 0; i < 2; i++) {
             const char *str = get_message_text(i + 59);
-            f32 x = 604.0f - (f32)calc_text_width((char *)str);
+            f32 x = 604.0f - (f32)calc_text_width(str);
             TCameraCtrl::restore_full_screen_view();
             draw_menu_text(x, y, str, color);
             TCameraCtrl::restore_saved_view();
@@ -557,7 +557,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
     switch (state) {
     case 0:
         if (is_char_select_active()) {
-            if (entries[selected_entry] == 9 && TObjCMMainMenu::validate_character_name((s8 *)character->name) == 0) {
+            if (entries[selected_entry] == 9 && TObjCMMainMenu::validate_character_name(character->name) == 0) {
                 s32 icon_ids[] = { 1 };
                 TObjCMIcon::show_only_creation_icons(1, icon_ids);
             } else if (character->section == -1) {
@@ -600,7 +600,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
 
 void TObjCMMainMenu::draw_character_name() {
     char *name = character->name;
-    if ((state == 0 || (state == 1 && entries[selected_entry] != 7)) && validate_character_name((s8 *)name)) {
+    if ((state == 0 || (state == 1 && entries[selected_entry] != 7)) && validate_character_name(name)) {
         if ((name_fade += 0.16666667f) > 1.0f) {
             name_fade = 1.0f;
         }
@@ -709,7 +709,7 @@ void TObjCMMainMenu::draw_root_menu() {
         base = 0.6f * sq;
         for (q = 0; q < entry_count; q++) {
             flag = 0;
-            if (entries[q] == 9 && TObjCMMainMenu::validate_character_name((s8 *)character->name) == 0) {
+            if (entries[q] == 9 && TObjCMMainMenu::validate_character_name(character->name) == 0) {
                 flag = 1;
             }
             r = flag;
@@ -767,7 +767,7 @@ void TObjCMMainMenu::open_name_menu() {
 }
 
 void TObjCMMainMenu::confirm_selection() {
-    if (validate_character_name((s8 *)character->name) == 0) {
+    if (validate_character_name(character->name) == 0) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
@@ -1817,7 +1817,7 @@ void TObjCMName::run_task() {
             sound = 0x53704;
             strncpy(name, buf, CHARACTER_NAME_LENGTH);
             name[CHARACTER_NAME_LENGTH] = 0;
-            if (TObjCMMainMenu::validate_character_name((s8 *)name) == 0) {
+            if (TObjCMMainMenu::validate_character_name(name) == 0) {
                 sound = 0x5280D;
             }
             if (is_name_rejected(name)) {

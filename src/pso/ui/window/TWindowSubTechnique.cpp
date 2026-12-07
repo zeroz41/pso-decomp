@@ -143,7 +143,7 @@ TWindowMenu *TWindowSubTechnique::create_title_window(s32 category) {
     TWindowMenu *titled_window_menu;
     titled_window_menu = create_titled_window_menu(get_window_layout_position(19), 5,
                                                    TWindowSubStatusDisp::get_message_10(48), playerIndex);
-    titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 1));
+    titled_window_menu->set_depth(get_main_menu_layer_depth(parent_menu, 1));
     titled_window_menu->set_flag70_bit100();
     titled_window_menu->set_flag70_bit10();
     return titled_window_menu;
@@ -154,7 +154,7 @@ TWindowMenu *TWindowSubTechnique::open_menu() {
 
     titled_window_menu = create_titled_window_menu(get_window_layout_position(18), 5,
                                                    TWindowSubStatusDisp::get_message_10(47), this->playerIndex);
-    titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 0));
+    titled_window_menu->set_depth(get_main_menu_layer_depth(parent_menu, 0));
     titled_window_menu->set_flag70_bit100();
     titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(156)), 6, 0);
     titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(157)), 6, 1);
@@ -239,7 +239,7 @@ void TWindowSubTechnique::run_task() {
     case 3:
         help_window =
             TWindowMessage::create(get_window_layout_position(20), technique_help_window_size, 1, (s32)playerIndex);
-        help_window->set_depth(get_main_menu_layer_depth((u8 *)parent_menu, 2));
+        help_window->set_depth(get_main_menu_layer_depth(parent_menu, 2));
         call_if_split_screen(help_window, playerIndex);
         technique_menu->enable_input();
         technique_menu->show_selection_highlight();

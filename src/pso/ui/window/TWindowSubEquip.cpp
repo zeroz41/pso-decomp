@@ -38,10 +38,10 @@ TWindowSubEquip::TWindowSubEquip(TWindowMainMenu *parent, s32 client) : TObject(
     this->client_id = client;
     this->equip_list =
         create_equip_list_window(get_window_layout_position(0), &equip_list_window_size, this->client_id);
-    this->equip_list->set_depth(get_main_menu_layer_depth((u8 *)this->parent, 0));
+    this->equip_list->set_depth(get_main_menu_layer_depth(this->parent, 0));
     this->equip_list->set_flag70_bit10();
     this->window_help_item = new TWindowHelpItem(get_window_layout_position(2), this->client_id);
-    this->window_help_item->set_depth(get_main_menu_layer_depth((u8 *)this->parent, 2));
+    this->window_help_item->set_depth(get_main_menu_layer_depth(this->parent, 2));
     this->equip_kind_list = 0;
     this->shown_item_id = -1;
     this->shown_kind_item_id = -1;
@@ -135,7 +135,7 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
     TWindowSubEquipKind *equip_kind_window;
     equip_kind_window =
         create_equip_kind_window(get_window_layout_position(1), &equip_kind_window_size, this->client_id);
-    equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)this->parent, 1));
+    equip_kind_window->set_depth(get_main_menu_layer_depth(this->parent, 1));
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
     equip_kind_window->set_flag70_bit10();
     switch (slot) {

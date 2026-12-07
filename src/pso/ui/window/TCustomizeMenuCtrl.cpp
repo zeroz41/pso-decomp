@@ -44,9 +44,9 @@ TCustomizeMenuCtrl::TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client) : TO
     main_menu = parent;
     client_id = client;
     custom_equip = new TWindowSubCustomEquip(client_id);
-    custom_equip->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 0));
+    custom_equip->set_depth(get_main_menu_layer_depth(main_menu, 0));
     help_window = TWindowMessage::create(get_window_layout_position(17), customize_help_window_size, 1, client_id);
-    help_window->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 2));
+    help_window->set_depth(get_main_menu_layer_depth(main_menu, 2));
     call_if_split_screen(help_window, client_id);
     custom_select = NULL;
     help_kind = 0;
@@ -92,7 +92,7 @@ void TCustomizeMenuCtrl::run_task() {
         break;
     case 3:
         custom_select = new TWindowSubCustomSelect(client_id);
-        custom_select->set_depth(get_main_menu_layer_depth((u8 *)main_menu, 1));
+        custom_select->set_depth(get_main_menu_layer_depth(main_menu, 1));
         state = 4;
     case 4:
         update_customize_help_text(custom_select->get_selected_action());

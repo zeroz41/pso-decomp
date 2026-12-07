@@ -192,7 +192,7 @@ TWindowMenu *TWindowSubOption::create_option_menu_window() {
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(195.0f);
     titled_window_menu->align_menu_entry_positions();
-    titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)parent, 0));
+    titled_window_menu->set_depth(get_main_menu_layer_depth(parent, 0));
     return titled_window_menu;
 }
 
@@ -247,7 +247,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
     }
     window->set_selected_index(value);
     window->set_flag70_bit10();
-    window->set_depth(get_main_menu_layer_depth((u8 *)parent, 1));
+    window->set_depth(get_main_menu_layer_depth(parent, 1));
     return window;
 }
 

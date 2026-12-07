@@ -165,16 +165,16 @@ void TODoorFourLightBase::render_lights() {
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
-    draw_node_tree((u8 *)model);
+    draw_node_tree(model);
     pop_matrix();
     end_effect_render();
 }
 
-void TODoorFourLightBase::draw_node_tree(u8 *node_data) {
+void TODoorFourLightBase::draw_node_tree(NJS_OBJECT *node) {
     u32 eval_flags;
     NJS_OBJECT *child;
     NJS_OBJECT *cur;
-    cur = (NJS_OBJECT *)node_data;
+    cur = node;
     do {
         eval_flags = cur->evalflags;
         if (eval_flags & 0x100000) {
@@ -203,7 +203,7 @@ void TODoorFourLightBase::draw_node_tree(u8 *node_data) {
         if (!(eval_flags & 0x10)) {
             child = cur->child;
             if (child != NULL) {
-                draw_node_tree((u8 *)child);
+                draw_node_tree(child);
             }
         }
         pop_matrix();

@@ -146,7 +146,7 @@ void decrypt_character_save(Pso3CharacterFile *save_data) {
     *plain = *save_data;
     chr_select_rng_state.set_seed(chr_select_serial_seeds[1]);
     chr_select_rng_state.make_shuffle();
-    chr_select_rng_state.unshuffle((const u8 *)plain, (u8 *)unshuffled, (u32)(0x194B0));
+    chr_select_rng_state.unshuffle(plain, unshuffled, (u32)(0x194B0));
     *save_data = *unshuffled;
     delete unshuffled;
     delete plain;
@@ -188,7 +188,7 @@ s32 load_and_verify_character_save(char *serial_number, char *access_key) {
     decrypt_character_save(data);
     saved = data->checksum;
     data->checksum = 0;
-    res = calc_crc32_bitwise((u8 *)data, sizeof(Pso3CharacterFile));
+    res = calc_crc32_bitwise(data, sizeof(Pso3CharacterFile));
     strncpy(serial_number, data->tail.serial_number, sizeof(data->tail.serial_number));
     strncpy(access_key, data->tail.access_key, sizeof(data->tail.access_key));
     safe_free(data);
@@ -318,7 +318,7 @@ s32 TAdSinglePlyChrSelectGC::load_system_file(s32 chan, s32 *out_value) {
         *out_value = v;
         sum = h->checksum;
         h->checksum = 0;
-        r = calc_crc32_bitwise((u8 *)h, 300U);
+        r = calc_crc32_bitwise(h, 300U);
         if (r != sum) {
             ok = 0;
         }
@@ -639,7 +639,7 @@ s32 TAdSinglePlyChrSelectGC::verify_card_player_data() {
             ret = -1;
         }
         buf->checksum = 0;
-        r = calc_crc32_bitwise((u8 *)buf, sizeof(SystemSaveData));
+        r = calc_crc32_bitwise(buf, sizeof(SystemSaveData));
         if (r != sum) {
             ret = -2;
         }
@@ -2145,7 +2145,7 @@ s32 load_and_verify_data(s32 verify_only) {
     *copy = *guild_card_save_payload;
     sum = copy->checksum;
     copy->checksum = 0U;
-    if (sum != calc_crc32_bitwise((u8 *)copy, (u32)(0xE28C))) {
+    if (sum != calc_crc32_bitwise(copy, (u32)(0xE28C))) {
         if (verify_only != 0) {
             ::operator delete(copy);
             return 0;
@@ -2174,7 +2174,7 @@ s32 TAdSinglePlyChrSelectGC::verify_save_checksum(int keep_on_mismatch) {
     memcpy(system_save_payload, system_save_file_buffer + sizeof(CardSaveHeader), sizeof(*system_save_payload));
     stored_sum = system_save_payload->checksum;
     system_save_payload->checksum = 0U;
-    actual_sum = ((u32)calc_crc32_bitwise((u8 *)system_save_payload, 284));
+    actual_sum = ((u32)calc_crc32_bitwise(system_save_payload, 284));
     if (actual_sum != stored_sum) {
         if (keep_on_mismatch == 0) {
             TAdSinglePlyChrSelectGC::reset_save_header();
@@ -2191,7 +2191,7 @@ void TAdSinglePlyChrSelectGC::verify_save_checksum(void) {
            sizeof(*secondary_card_system_save_payload));
     sum = secondary_card_system_save_payload->checksum;
     secondary_card_system_save_payload->checksum = 0;
-    r = (u32)calc_crc32_bitwise((u8 *)secondary_card_system_save_payload, 284);
+    r = (u32)calc_crc32_bitwise(secondary_card_system_save_payload, 284);
     if (r != sum) {
         return;
     }
@@ -2209,7 +2209,7 @@ void rebuild_guild_card_save_file(void) {
 
 void TAdSinglePlyChrSelectGC::create_instance(void) {
     system_save_payload->checksum = 0;
-    system_save_payload->checksum = calc_crc32_bitwise((u8 *)system_save_payload, 284);
+    system_save_payload->checksum = calc_crc32_bitwise(system_save_payload, 284);
     TAdSinglePlyChrSelectGC::build_default_save_file();
 }
 
@@ -2222,7 +2222,7 @@ void decrypt_guild_card_payload(GuildCardSaveData *data) {
     *b = *data;
     chr_select_rng_state.set_seed(chr_select_serial_seeds[1]);
     chr_select_rng_state.make_shuffle();
-    chr_select_rng_state.unshuffle((const u8 *)a, (u8 *)b, 0xE28C);
+    chr_select_rng_state.unshuffle(a, b, 0xE28C);
     *data = *b;
     ::operator delete(b);
     ::operator delete(a);
@@ -2237,7 +2237,7 @@ void encrypt_guild_card_payload(GuildCardSaveData *data, void *) {
     GuildCardSaveData *b;
     data->cipher_seed = chr_select_rng_state.next();
     data->checksum = 0;
-    data->checksum = calc_crc32_bitwise((u8 *)data, 0xE28C);
+    data->checksum = calc_crc32_bitwise(data, 0xE28C);
     chr_select_rng_state.set_seed(data->cipher_seed);
     chr_select_rng_state.xor_buffer(data, 0xE288);
     chr_select_rng_state.set_seed(chr_select_serial_seeds[0]);
@@ -2248,7 +2248,7 @@ void encrypt_guild_card_payload(GuildCardSaveData *data, void *) {
     *b = *data;
     chr_select_rng_state.set_seed(chr_select_serial_seeds[1]);
     chr_select_rng_state.make_shuffle();
-    chr_select_rng_state.permute_save_blocks((const u8 *)a, (u8 *)b, (u32)0xE28C);
+    chr_select_rng_state.permute_save_blocks(a, b, (u32)0xE28C);
     *data = *b;
     ::operator delete(b);
     ::operator delete(a);
@@ -2355,7 +2355,7 @@ void TAdSinglePlyChrSelectGC::decrypt_char_data(CharacterFile *file) {
     *a = *file;
     chr_select_rng_state.set_seed(chr_select_serial_seeds[1]);
     chr_select_rng_state.make_shuffle();
-    chr_select_rng_state.unshuffle((const u8 *)a, (u8 *)b, 0x1156C);
+    chr_select_rng_state.unshuffle(a, b, 0x1156C);
     *file = *b;
     delete b;
     delete a;
@@ -2370,7 +2370,7 @@ void TAdSinglePlyChrSelectGC::encrypt_save_data(CharacterFile *file) {
     CharacterFile *b;
     file->set_cipher_seed((s32)(chr_select_rng_state.next()));
     file->set_checksum(0);
-    file->set_checksum((s32)(calc_crc32_bitwise((u8 *)file, 0x1156C)));
+    file->set_checksum((s32)(calc_crc32_bitwise(file, 0x1156C)));
     chr_select_rng_state.set_seed(file->get_cipher_seed());
     chr_select_rng_state.xor_buffer(file, 0x11568);
     chr_select_rng_state.set_seed(chr_select_serial_seeds[0]);
@@ -2380,7 +2380,7 @@ void TAdSinglePlyChrSelectGC::encrypt_save_data(CharacterFile *file) {
     *a = *file;
     chr_select_rng_state.set_seed(chr_select_serial_seeds[1]);
     chr_select_rng_state.make_shuffle();
-    chr_select_rng_state.permute_save_blocks((const u8 *)a, (u8 *)b, (u32)0x1156C);
+    chr_select_rng_state.permute_save_blocks(a, b, (u32)0x1156C);
     *file = *b;
     delete b;
     delete a;
@@ -2668,7 +2668,7 @@ s32 TAdSinglePlyChrSelectGC::init_and_register(CharacterFile *source) {
     *allocation = *source;
     type = allocation->get_checksum();
     allocation->set_checksum(0);
-    actual_sum = calc_crc32_bitwise((u8 *)allocation, 0x1156C);
+    actual_sum = calc_crc32_bitwise(allocation, 0x1156C);
     delete allocation;
     if (type == actual_sum) {
         return 1;
@@ -2676,12 +2676,13 @@ s32 TAdSinglePlyChrSelectGC::init_and_register(CharacterFile *source) {
     return 0;
 }
 
-u32 calc_crc32_bitwise(u8 *data, u32 size) {
+u32 calc_crc32_bitwise(const void *data, u32 size) {
+    const u8 *bytes = (const u8 *)data;
     u32 crc = -1;
     u32 i;
     for (i = 0; i < size; i++) {
         s32 j;
-        crc ^= data[i];
+        crc ^= bytes[i];
         for (j = 0; j < 8; j++) {
             u32 bit0 = crc & 1;
             crc >>= 1;
