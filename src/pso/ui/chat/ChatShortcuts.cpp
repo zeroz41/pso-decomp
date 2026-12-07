@@ -16,6 +16,8 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 
+#pragma inline_depth(1)
+
 char *get_chat_shortcut_text(s32 *text) {
     return (char *)text;
 }
@@ -62,8 +64,6 @@ s32 chat_accept_submission(ChatShortcut *submission) {
 void send_chat_shortcut(s32 index) {
     chat_accept_submission(get_chat_shortcut(index));
 }
-
-#pragma inline_depth(1)
 
 void clear_chat_shortcut(s32 i) {
     void **p = ((void **)get_chat_shortcut(i));

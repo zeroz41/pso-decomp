@@ -106,6 +106,8 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+
+#pragma opt_propagation off
 extern "C" {
 
 Vec re4_sorcerer_zero_vector; // zeroed by the resource loader, never read
@@ -1262,8 +1264,6 @@ void TObjEneRe4Sorcerer::handle_death_state(s32 mode) {
 }
 }
 
-#pragma push
-#pragma opt_propagation off
 extern "C" {
 
 void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
@@ -1292,7 +1292,6 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
 }
 }
 
-#pragma pop
 extern "C" {
 
 void TObjEneRe4Sorcerer::render() {

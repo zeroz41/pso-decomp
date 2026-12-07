@@ -24,6 +24,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
+#pragma opt_propagation off
+
 const char *TBoss6Demo15_TYPE2_WAIT::class_name = "TBoss6Demo15_TYPE2_WAIT";
 
 static const Vec wait_demo_parts_origin = { -10000.0f, 0.0f, 0.0f };
@@ -46,9 +48,6 @@ __declspec(section ".data") s32 wait_demo_part_motion_ids[2] = { 31, 33 };
 TBoss6Demo15_TYPE2_WAIT *TBoss6Demo15_TYPE2_WAIT::alloc(TBoss6PlotFalz *plot) {
     return new TBoss6Demo15_TYPE2_WAIT(plot);
 }
-
-#pragma push
-#pragma opt_propagation off
 
 TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject(plot) {
     s32 id;
@@ -76,8 +75,6 @@ TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject
     }
     player_near = 0;
 }
-
-#pragma pop
 
 TBoss6Demo15_TYPE2_WAIT::~TBoss6Demo15_TYPE2_WAIT() {
     if (emitter != NULL) {

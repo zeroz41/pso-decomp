@@ -27,6 +27,8 @@
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
 #include "AngleUnits.h"
 
+#pragma opt_propagation off
+
 const char *TObjDFDemo2::name = "TObjDFDemo2";
 __declspec(section ".rodata") Angle3 df_demo2_zero_camera_angles = { 0, 0, 0 };
 __declspec(section ".data") s32 TObjDFDemo2::motion_index_table[2] = { 18, 17 };
@@ -38,7 +40,6 @@ TObjDFDemo2 *TObjDFDemo2::create(TObject *parent, const Vec *position, s32 angle
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 variant) : TObjBase(parent) {
     s32 k;

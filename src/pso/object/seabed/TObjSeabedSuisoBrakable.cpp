@@ -30,6 +30,8 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
+#pragma opt_propagation off
+
 s32 TObjSeabedSuisoBrakable::texture_entries[5];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model12_nodes[3];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model13_nodes[3];
@@ -47,9 +49,6 @@ NJS_OBJECT *TObjSeabedSuisoBrakable::get_model12_node(int index) {
 s32 TObjSeabedSuisoBrakable::get_texture_entry(int index) {
     return texture_entries[index];
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TObjSeabedSuisoBrakable::load_resources() {
     s32 i;
@@ -97,8 +96,6 @@ void TObjSeabedSuisoBrakable::load_resources() {
         }
     }
 }
-
-#pragma pop
 
 void TObjSeabedSuisoBrakable::free_static_resources() {
     if (texture_list != NULL) {

@@ -25,6 +25,8 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/AttackKind.h"
 
+#pragma opt_lifetimes off
+
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";
 #pragma inline_depth(1)
@@ -46,9 +48,6 @@ void TOSwitchAttack::free_resources() {}
 TObjBase *TOSwitchAttack::create(ObjectSetData *set_data) {
     return new TOSwitchAttack(tl_05, set_data);
 }
-
-#pragma push
-#pragma opt_lifetimes off
 
 void TOSwitchAttack::run_task() {
     u8 busy;
@@ -161,8 +160,6 @@ void TOSwitchAttack::run_task() {
     }
     trigger_state = r;
 }
-
-#pragma pop
 
 void TOSwitchAttack::render() {}
 

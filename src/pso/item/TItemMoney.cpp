@@ -4,6 +4,8 @@
 #include "pso/item/TItemData.h"
 #include "pso/system/task/TMainTask.h"
 
+#pragma opt_propagation off
+
 const char *TItemMoney::name = "TItemMoney";
 
 TItem *TItemMoney::create(u8 *item) {
@@ -13,10 +15,6 @@ TItem *TItemMoney::create(u8 *item) {
     return NULL;
 }
 
-// Built without copy propagation: the clamp keeps its limit in a register.
-#pragma push
-#pragma opt_propagation off
-
 TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, (u8 *)data) {
     s32 max = MESETA_MAX;
     m_name = TItemMoney::name;
@@ -25,8 +23,6 @@ TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, (u8 *)d
         amount = max;
     }
 }
-
-#pragma pop
 
 TItemMoney::~TItemMoney() {}
 

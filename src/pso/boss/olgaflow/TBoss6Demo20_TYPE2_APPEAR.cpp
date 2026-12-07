@@ -23,6 +23,9 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+
 extern const Vec boss6_type2_appear_origin;
 extern Vec boss6_type2_appear_offset_particle_origin;
 
@@ -49,10 +52,8 @@ TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plo
 }
 
 #pragma push
-#pragma opt_lifetimes off
 #pragma pool_data off
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
     s32 v;

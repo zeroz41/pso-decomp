@@ -24,6 +24,8 @@
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
 
+#pragma opt_common_subs off
+
 const char *TTecResta::class_name = "TTecResta";
 
 extern "C" {
@@ -152,9 +154,6 @@ void TTecResta::create(TObjBase *source, Vec *origin, TargetCursorList *targets,
     new TTecResta(source, origin, targets, level);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecRestaEff::TTecRestaEff(Vec *pos, TObjBase *owner, TObject *parent) : TObject(parent) {
     Vec v;
     s32 i;
@@ -180,8 +179,6 @@ TTecRestaEff::TTecRestaEff(Vec *pos, TObjBase *owner, TObject *parent) : TObject
         }
     }
 }
-
-#pragma pop
 
 TTecRestaEff::~TTecRestaEff() {}
 

@@ -105,6 +105,8 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
+#pragma opt_loop_invariants off
+
 extern "C" {
 player_stats *dark_gunner_base_params_by_variant[1];
 
@@ -918,8 +920,6 @@ void TObjEneDarkGunner::render_shadow() {
 }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
 extern "C" {
 
 void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
@@ -935,7 +935,6 @@ void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
 }
 }
 
-#pragma pop
 extern "C" {
 int TObjEneDarkGunner::is_on_ground() {
     return (actorFlags >> 23) & 0x1;

@@ -89,6 +89,8 @@ Mtx34 df_captured_matrix_pair[2];
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
+#pragma inline_depth(1)
+
 TObjDFUsoTower *TObjDFUsoTower::create(TObject *parent) {
     return new TObjDFUsoTower(parent);
 }
@@ -845,7 +847,6 @@ void TObjDFYutai::run_task() {
     }
 }
 
-#pragma inline_depth(1)
 #pragma fp_contract on
 
 void TObjDFYutai::render() {

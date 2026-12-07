@@ -34,6 +34,8 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/system/BmlResource.h"
 
+#pragma optimization_level 2
+
 // Owner token for tmp_buf_use_req/tmp_buf_release_if_owner, like TQuestListVM's tmp_buf_owner_name
 static const char online_tmp_buf_owner_name[] = "quest_online";
 const char *quest_list_online_class_name = "TQuestListOnline";
@@ -298,9 +300,6 @@ void TQuestListOnline::request_download_buffer() {
     }
 }
 
-#pragma push
-#pragma optimization_level 2
-
 void TQuestListOnline::decompress_quest_list_buffers() {
     quest_bin_decompressed_size =
         prs_decompress_buffer(quest_list_online_bin_download_state.buffer, quest_list_online_decompression_cursor);
@@ -311,8 +310,6 @@ void TQuestListOnline::decompress_quest_list_buffers() {
     online_quest_dat_buffer = quest_list_online_decompression_cursor;
     set_state(QUEST_LIST_ONLINE_DOWNLOADED);
 }
-
-#pragma pop
 
 void TQuestListOnline::handle_quest_confirm() {
     s32 v;

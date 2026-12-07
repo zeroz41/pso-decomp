@@ -421,6 +421,8 @@ u16 sound_bank_group_ids[SOUND_BANK_COUNT] = {
 #include "pso/system/MallocLoadFilePrc.h"
 #include "ArrayCount.h"
 
+#pragma opt_propagation off
+
 SoundRequestVoice sound_request_voices[40];
 u8 sound_bin_data[600];       // contents of SOUND.BIN (read by init_sound_aux_effects)
 void *musyx_sdir_buffers[39]; // MusyX sdir buffers per sound bank (inferred)
@@ -816,7 +818,6 @@ s32 SoundControlState::is_ready() {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index) {
     u8 *t = (u8 *)&sound_bank_file_sizes;

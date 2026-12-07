@@ -28,6 +28,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
+#pragma opt_propagation off
+
 const char *TWindowSubSymbolChatParts::class_name = "TWindowSubSymbolChatParts";
 
 SymbolChatPartsWindowLayout symbol_chat_parts_layout_entries = {
@@ -149,9 +151,6 @@ void TWindowSubSymbolChatParts::update_height() {
     view_mode = 2;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
     s32 i;
     s32 j;
@@ -187,11 +186,6 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
         }
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_propagation off
 
 void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
     f32 sc;
@@ -235,8 +229,6 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
         }
     }
 }
-
-#pragma pop
 
 void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
     s32 n;

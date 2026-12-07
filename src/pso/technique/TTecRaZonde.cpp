@@ -36,6 +36,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
+#pragma opt_loop_invariants off
+
 // Per band: the particle emitters spawn_effects places along the bolt points.
 extern const TechniqueEmitter razonde_emitters_low[1] = { { 147 } };
 extern const TechniqueEmitter razonde_emitters_mid[2] = { { 170 }, { 173 } };
@@ -71,7 +73,6 @@ void TTecResta::play_launch_sound() {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
 #pragma opt_common_subs off
 
 TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {

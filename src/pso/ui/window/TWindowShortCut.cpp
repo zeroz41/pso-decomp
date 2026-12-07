@@ -25,6 +25,8 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/ItemListRow.h"
 
+#pragma opt_propagation off
+
 const char *TWindowShortCut::class_name = "TWindowShortCut";
 
 ShortCutWindowLayout window_short_cut_layout_entries = {
@@ -91,9 +93,6 @@ void TWindowShortCut::render() {
     draw_visible_window_entries(this, &this->entry_list, ctx);
     this->heading->render(ctx);
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     u8 icon;
@@ -186,5 +185,3 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     }
     }
 }
-
-#pragma pop

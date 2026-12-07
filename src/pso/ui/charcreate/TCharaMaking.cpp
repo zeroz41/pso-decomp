@@ -44,6 +44,8 @@
 #include "pso/player/SectionId.h"
 #include "pso/player/PlayerClassFlags.h"
 
+#pragma opt_dead_assignments off
+
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 
 CharacterAppearanceFields *get_creation_visual_record(void) {
@@ -269,7 +271,6 @@ f32 calc_character_height(CharacterAppearanceFields *appearance) {
 static const s32 hair_render_flags[1] = { 0x81C };
 
 #pragma push
-#pragma opt_dead_assignments off
 #pragma opt_propagation off
 
 void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *character_appearance_fields,

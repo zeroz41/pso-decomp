@@ -22,6 +22,8 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
+#pragma opt_common_subs off
+
 // The unit's .sdata2 float pool is still referenced
 // from the DOL: CW pools these in the order the functions need them, and no
 // source arrangement found yet gives the original order 120, 400, 40, 0, 640,
@@ -166,12 +168,6 @@ void TObjHashiBase::render() {
     }
 }
 
-// Kept from the old unit: with the pool constants read through their DOL
-// symbols (above), common-subexpression elimination keeps 0.0f in a different
-// register; with literals the function matches without it.
-#pragma push
-#pragma opt_common_subs off
-
 s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
     f32 screen[2];
     Vec view;
@@ -213,8 +209,6 @@ s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
     visibility = 1;
     return 1;
 }
-
-#pragma pop
 
 TObjHashi::TObjHashi(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {
     m_name = class_name;

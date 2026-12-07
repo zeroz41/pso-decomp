@@ -14,6 +14,8 @@
 #include "pso/network/TUdpSocket.h"
 #include "pso/network/TLobby.h"
 
+#pragma inline_depth(1)
+
 // The socket class names: TTcpSocket's and TUdpSocket's constructors store them in m_name. Both strings open this
 // file's .rodata and both pointers sit in its .sdata; the TCP socket table and the status names are in its .data
 // too, ahead of the UDP vtable.
@@ -136,8 +138,6 @@ s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
     return 0;
 }
 
-#pragma push
-#pragma inline_depth(1)
 extern "C" {
 
 UdpSocketEventRecord *copy_udp_socket_event_record(UdpSocketEventRecord *dst, UdpSocketEventRecord *src) {
@@ -148,4 +148,3 @@ UdpSocketEventRecord *copy_udp_socket_event_record(UdpSocketEventRecord *dst, Ud
     return dst;
 }
 }
-#pragma pop

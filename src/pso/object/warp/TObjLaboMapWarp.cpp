@@ -82,6 +82,8 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 
+#pragma opt_lifetimes off
+
 s32 city_main_warp_enabled_destinations;
 
 s32 city_main_warp_visible_destination_mask;
@@ -391,9 +393,6 @@ TObjBase *TObjCityMainWarp::create(ObjectSetData *set_data) {
     return new TObjCityMainWarp(tl_05, set_data);
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 void TObjCityMainWarp::open_confirm_window(s32 client_id) {
     s32 i;
     s32 n;
@@ -473,8 +472,6 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
     request_active_window_close();
     user_client_id = client_id;
 }
-
-#pragma pop
 
 void TObjCityMainWarp::close_menu() {
     if (menu_window != NULL) {

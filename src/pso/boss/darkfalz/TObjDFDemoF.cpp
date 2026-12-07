@@ -21,6 +21,8 @@
 #include <ginja/MatrixStack.h>
 #include "ArrayCount.h"
 
+#pragma opt_propagation off
+
 const char *TObjDFDemoF::name = "TObjDFDemoF";
 
 s32 TObjDFDemoF::bml_model_id_table[3] = { 0x0, 0x10, 0x11 };
@@ -35,7 +37,6 @@ TObjDFDemoF *TObjDFDemoF::create(TObject *parent) {
 }
 
 #pragma push
-#pragma opt_propagation off
 #pragma opt_common_subs off
 
 TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {

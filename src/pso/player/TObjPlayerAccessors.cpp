@@ -70,6 +70,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
+#pragma inline_depth(1)
+
 void TObjPlayer::get_pos(Vec *out) {
     this->get_anim_node_position(58, out);
 }
@@ -1479,8 +1481,6 @@ G_TeleportPlayer_6x24 &G_TeleportPlayer_6x24::operator=(G_TeleportPlayer_6x24 &s
     __memcpy(&pos, &src.pos, sizeof(pos));
     return *this;
 }
-
-#pragma inline_depth(1)
 
 void G_TeleportPlayer_6x24::init() {
     angle_y = 0;

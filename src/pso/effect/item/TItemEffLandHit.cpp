@@ -8,6 +8,8 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "types.h"
 
+#pragma opt_propagation off
+
 const char *TItemEffLandHit::class_name = "TItemEffLandHit";
 
 TItemEffLandHit::TItemEffLandHit(TObject *parent, TItem *item, Vec *start, Vec *end) : TObject(parent) {
@@ -57,9 +59,6 @@ void spawn_wall_hit_particles(s32 item_id, const Vec *pos, Vec *velocity) {
     spawn_hit_particle_trio(const_cast<Vec *>(pos));
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void spawn_hit_particle_trio(Vec *pos) {
     HitPositionWords *src = (HitPositionWords *)pos;
     HitPosition v;
@@ -77,5 +76,3 @@ void spawn_hit_particle_trio(Vec *pos) {
     v.f.y = v.f.y - 15.0f;
     spawn_particle_effect(&v.f, 466);
 }
-
-#pragma pop

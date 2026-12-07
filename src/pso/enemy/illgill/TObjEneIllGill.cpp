@@ -64,6 +64,8 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
+
+#pragma opt_loop_invariants off
 extern "C" {
 BmlResource *illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -305,9 +307,6 @@ void TObjEneIllGill::render() {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjEneIllGill::refresh_target() {
     u16 best;
     s32 i;
@@ -373,8 +372,6 @@ void TObjEneIllGill::refresh_target() {
         }
     }
 }
-
-#pragma pop
 
 s32 TObjEneIllGill::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {

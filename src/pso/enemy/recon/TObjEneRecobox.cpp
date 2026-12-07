@@ -92,6 +92,8 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
+#pragma opt_propagation off
+
 // TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
 
 // TObjEneDD.cpp's view-detail distances.
@@ -758,9 +760,6 @@ void TObjEneRecobox::update_floor_probe() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 s32 TObjEneRecobox::alloc_child_id() {
     s32 slot;
     s32 i;
@@ -775,8 +774,6 @@ s32 TObjEneRecobox::alloc_child_id() {
     }
     return (u16)0xFFFF;
 }
-
-#pragma pop
 
 void TObjEneRecobox::remove_tracked_id(s32 id) {
     s32 i;

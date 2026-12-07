@@ -44,6 +44,8 @@ struct NJS_TEXLIST;
 #include <ginja/DebugFont.h>
 #include "ArrayCount.h"
 
+#pragma opt_propagation off
+
 extern const char *fe_obj_switch_laz_model_names[4];
 extern const char *fe_obj_switch_laz_motion_names[3];
 extern BmlResourceDescriptor laser_fence_switch_resource_descriptor;
@@ -222,9 +224,6 @@ void free_lazer_fence_switch_resources() {
     lazer_fence_sw_texture_list = NULL;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TLazerFenceSw::load_resources() {
     s32 area;
     BmlResource *obj;
@@ -268,8 +267,6 @@ void TLazerFenceSw::load_resources() {
     }
     lazer_fence_switch_scroll_node = (u8 *)find_object_node(lazer_fence_sw_ginja_model_table[1], 3);
 }
-
-#pragma pop
 
 __declspec(section ".rodata") const char fe_obj_switch_laz_j_gvm[] = "fe_obj_switch_laz_j.gvm";
 __declspec(section ".rodata") const char fe_obj_switch_laz_a_gvm[] = "fe_obj_switch_laz_a.gvm";

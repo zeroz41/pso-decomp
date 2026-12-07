@@ -3,6 +3,8 @@
 #include "pso/system/memory.h"
 #include "pso/system/prs.h"
 
+#pragma opt_lifetimes off
+
 PrsDecoder::PrsDecoder() {
     window = NULL;
     src_begin = NULL;
@@ -39,9 +41,6 @@ u8 PrsDecoder::prs_read_byte_at(u32 offset) {
     }
     return window[window_offset];
 }
-
-#pragma push
-#pragma opt_lifetimes off
 
 s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
     s32 n;
@@ -102,8 +101,6 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
     prs_release_window();
     return size;
 }
-
-#pragma pop
 
 void PrsDecoder::prs_release_window() {
     window = NULL;

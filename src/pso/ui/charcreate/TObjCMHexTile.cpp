@@ -9,6 +9,8 @@
 #include "pso/system/vector.h"
 #include "fused.h"
 
+#pragma opt_lifetimes off
+
 const char *cm_hex_tile_name = "TObjCMHexTile";
 
 void *create_TObjCMHexTile(void *pos) {
@@ -48,8 +50,6 @@ void create_hex_tile_grid(void) {
 
 #pragma push
 #pragma fp_contract on
-#pragma push
-#pragma opt_lifetimes off
 
 TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     s32 v;
@@ -67,8 +67,6 @@ TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     this->frame = 0;
     this->state = 0;
 }
-
-#pragma pop
 
 #pragma pop
 

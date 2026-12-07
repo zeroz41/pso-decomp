@@ -43,6 +43,8 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
 
+#pragma opt_propagation off
+
 static __declspec(section ".rodata") const char fe_obj_hako01_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01.gj";
 static __declspec(section ".rodata") const char fe_obj_hako01_hahen1_gj[] ATTRIBUTE_ALIGN(4) =
     "fe_obj_hako01_hahen1.gj";
@@ -207,9 +209,6 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerJung::spawn_break_effects() const {
     if (mode != 1) {
         TObjChipParams a = container_jung_debris_desc;
@@ -245,8 +244,6 @@ void TObjContainerJung::spawn_break_effects() const {
         play_container_break_sound(this);
     }
 }
-
-#pragma pop
 
 void TObjContainerJung::load_resources() {
     BmlResource *archive = new BmlResource(5, &container_jung_resource_descriptor, 0, 0, NULL);
@@ -337,9 +334,6 @@ void TObjContainerJungEx::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerJungEx::spawn_break_effects() const {
     TObjChipParams a = container_jung_ex_spawn_params_a;
     f32 pz;
@@ -373,8 +367,6 @@ void TObjContainerJungEx::spawn_break_effects() const {
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
 }
-
-#pragma pop
 
 TObjBase *TObjContainerJungEx::create(ObjectSetData *set_data) {
     return new TObjContainerJungEx(tl_05, set_data);
@@ -486,9 +478,6 @@ f32 TObjContainerJungEnemy::receive_physical_attack(TObjChara *, f32) {
     return 0.0f;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerJungEnemy::spawn_break_effects() const {
     if (mode != 1) {
         TObjChipParams a = container_jung_enemy_spawn_params_a;
@@ -524,8 +513,6 @@ void TObjContainerJungEnemy::spawn_break_effects() const {
         play_container_break_sound(this);
     }
 }
-
-#pragma pop
 
 void TObjContainerJungEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
