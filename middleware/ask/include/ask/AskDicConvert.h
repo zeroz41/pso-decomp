@@ -73,4 +73,7 @@ struct FormatNumberTextAllModesTable {
     const u8 *sets[3];
 };
 
+// The number in front of each conversion candidate ("  1."; the page writer sets the digit).
+extern u8 candidate_number_label[];
+
 #endif

@@ -21,7 +21,6 @@ s32 lbl_805D783C;
 s32 lbl_805D7840;
 s32 lbl_805D7844;
 s32 text_input_mode;
-extern u8 candidate_number_label[];
 
 // Handlers by request id (1..63); unassigned ids return -1.
 typedef s32 (*KeyBoardSoftHandler)(ImeRequestWord *args);
