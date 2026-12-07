@@ -151,7 +151,7 @@ void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f3
     s32 c;
     unsigned char hi;
     u8 lo;
-    int code;
+    u16 code;
     u8 w;
     if ((*s) == 0) {
         return;
@@ -189,9 +189,9 @@ void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f3
                 lo = hi;
                 hi = 0;
             }
-            code = (hi << 8) & 0xFF00;
-            code = code | lo;
-            w = bind_menu_font_glyph(((u16(*)(u32))map_char_to_font_code)(code), &quad, color);
+            code = hi << 8;
+            code |= lo;
+            w = bind_menu_font_glyph(map_char_to_font_code(code), &quad, color);
             set_glyph_quad_extents(w, &quad);
             draw_textured_quad_at_depth(&quad.x0, scale);
             quad.x0 += (f32)w;
@@ -391,7 +391,7 @@ u32 calc_fullwidth_text_width(const char *s) {
     u32 w = 0;
     u8 c;
     s32 hi;
-    int code;
+    u16 code;
     u8 lo;
     if (s == NULL) {
         return 0;
@@ -413,9 +413,9 @@ u32 calc_fullwidth_text_width(const char *s) {
                 lo = c;
                 hi = 0;
             }
-            code = (hi << 8) & 0xFF00;
-            code = code | lo;
-            w += (u8)((u32(*)(u32))get_font_char_advance)(code);
+            code = hi << 8;
+            code |= lo;
+            w += get_font_char_advance(code);
         }
     }
     if (max < (f32)w) {
@@ -429,7 +429,7 @@ u32 calc_text_width(const char *s) {
     u32 w = 0;
     u8 c;
     s32 hi;
-    int code;
+    u16 code;
     u8 lo;
     if (s == 0) {
         return 0;
@@ -451,9 +451,9 @@ u32 calc_text_width(const char *s) {
                 lo = c;
                 hi = 0;
             }
-            code = (hi << 8) & 0xFF00;
-            code = code | lo;
-            w += (u8)get_font_char_advance(((u16(*)(u32))map_char_to_font_code)(code));
+            code = hi << 8;
+            code |= lo;
+            w += get_font_char_advance(map_char_to_font_code(code));
         }
     }
     if (max < ((f32)w)) {
@@ -467,7 +467,7 @@ u32 TWindowSubStatusDisp::calc_text_width(const char *s) {
     u32 w = 0;
     u8 c;
     s32 hi;
-    int code;
+    u16 code;
     u8 lo;
     if (s == NULL) {
         return 0;
@@ -485,9 +485,9 @@ u32 TWindowSubStatusDisp::calc_text_width(const char *s) {
                 lo = c;
                 hi = 0;
             }
-            code = (hi << 8) & 0xFF00;
-            code = code | lo;
-            w += get_font_char_advance(((u16(*)(u32))map_char_to_font_code)(code));
+            code = hi << 8;
+            code |= lo;
+            w += get_font_char_advance(map_char_to_font_code(code));
         }
     }
     if (0.0f < (f32)w) {
