@@ -1400,8 +1400,8 @@ void init_scene_objects() {
     clear_floor_event_flags();
     init_switch_table();
     TRaderMapCore::set_piece_flags(1);
-    attach_objects_by_id((s32)get_current_floor());
-    create_objects((s32)get_current_floor());
+    attach_objects_by_id(get_current_floor());
+    create_objects(get_current_floor());
     TQuestThread::create_for_floor();
 }
 

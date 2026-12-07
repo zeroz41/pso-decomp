@@ -239,7 +239,7 @@ void TObjCMMainMenu::run_task() {
             this->idle_ticks = 1350;
         }
     }
-    ((TObject *)(this->nodes))->run_tasks();
+    this->nodes->run_tasks();
     after_run_task();
 }
 
@@ -296,7 +296,7 @@ void TObjCMMainMenu::update_confirmation() {
     if (((s32)creation_resource_ready_state == 2) || ((s32)this->delay == 0)) {
         progress = this->progress;
         if (progress < 0.8f) {
-            this->progress = (f32)__fmadds(0.25f, 0.8f - progress, progress);
+            this->progress = __fmadds(0.25f, 0.8f - progress, progress);
         }
         fv = this->progress;
         if (fv > 1.0f) {
@@ -416,7 +416,7 @@ void TObjCMMainMenu::render() {
     draw_footer_divider();
     draw_name_warning_and_icons();
     draw_character_name();
-    ((TObject *)nodes)->render_nodes();
+    nodes->render_nodes();
     draw_root_menu();
     static void (TObjCMMainMenu::*table[7])() = {
         &TObjCMMainMenu::draw_nothing, 0, &TObjCMMainMenu::draw_confirmation, 0, 0, 0, 0,

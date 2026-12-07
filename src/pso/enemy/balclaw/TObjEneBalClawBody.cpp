@@ -96,7 +96,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
     s32 i;
     m_name = balclaw_body_class_name;
     apply_set_data(set_data);
-    VecCopy(&move_origin, (const Vec *)(VecCopy(&move_destination, (const Vec *)(&position))));
+    VecCopy(&move_origin, VecCopy(&move_destination, (const Vec *)(&position)));
     motion_list = balclaw_bml_resource->motions;
     action_table = balclaw_body_actions;
     set_action_table(action_table);
@@ -576,8 +576,7 @@ void TObjEneBalClawBody::update_attack() {
             if (((TObjChara *)this->target)->select_melee_contact_body(this, 1.0f) != 0) {
                 ((TObjChara *)this->target)->receive_physical_attack(this, 1.0f);
                 ((TObjChara *)this->target)->apply_knockback_from_attacker(this, 3.0f);
-                if (!(((TObjChara *)this->target)->actorFlags & ACTOR_FLAG_DEAD) &&
-                    ((TObjChara *)(this->target))->get_actor_hp() > 0) {
+                if (!(((TObjChara *)this->target)->actorFlags & ACTOR_FLAG_DEAD) && this->target->get_actor_hp() > 0) {
                     send_6x2F_change_player_hp(this->entity_id, this->targetId, 1);
                 }
             }

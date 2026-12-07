@@ -66,7 +66,7 @@ void TWindowMainMenu1P::on_menu_opened() {
 
     flags = menu_flags;
     if (!(flags & 2)) {
-        menu_flags = (s32)(flags | 2);
+        menu_flags = flags | 2;
         backdrop.begin_override();
     }
 }

@@ -1217,8 +1217,7 @@ void TObjEneDD_ST::turn_and_calc_clamped_destination(Vec *out, s32 max_step, f32
 
     dist = distance;
     turn_toward_target_direction(max_step);
-    calc_wall_clamped_destination(out, sin_table_lookup(this->rotation.y), (f32)cos_table_lookup(this->rotation.y),
-                                  (dist));
+    calc_wall_clamped_destination(out, sin_table_lookup(this->rotation.y), cos_table_lookup(this->rotation.y), (dist));
 }
 
 CsnHit *TObjEneDD_ST::enemy_turn_and_move_shot_step(s32 iscale, f32 scale) {

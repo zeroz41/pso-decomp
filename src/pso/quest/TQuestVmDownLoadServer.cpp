@@ -318,7 +318,7 @@ void TQuestVmDownLoadServer::encrypt_download_data(u32 *data, s32 size) {
     *body = 0;
     *body = calc_download_crc32(data, size);
     quest_download_cipher_state.set_seed(data[0]);
-    quest_download_cipher_state.xor_buffer(body, (s32)((size - 4) & ~3));
+    quest_download_cipher_state.xor_buffer(body, (size - 4) & ~3);
     quest_download_cipher_state.set_seed(download_rng_seed_pair[0]);
     quest_download_cipher_state.apply_rng_cipher(data, size & ~3);
     src = alloc(size);
@@ -349,7 +349,7 @@ void TQuestVmDownLoadServer::unshuffle_and_decrypt(u8 *data, s32 size) {
     quest_download_cipher_state.set_seed(download_rng_seed_pair[0]);
     quest_download_cipher_state.apply_rng_cipher(words, size & ~3);
     quest_download_cipher_state.set_seed(words[0]);
-    quest_download_cipher_state.xor_buffer(words + 1, (s32)((size - 4) & ~3));
+    quest_download_cipher_state.xor_buffer(words + 1, (size - 4) & ~3);
 }
 
 s32 calc_download_crc32(void *data, s32 size) {
@@ -823,7 +823,7 @@ void TQuestVmDownLoadServer::load_quest_data() {
     TAdSinglePlyChrSelectGC::set_quest_download_server(this->memcard_slot);
     memcard_access_active = 1;
     if (write_card_file_protected(this->memcard_slot, this->slot_file_name, this->save_image,
-                                  (s32)(this->slot_file_blocks)) == 0) {
+                                  (this->slot_file_blocks)) == 0) {
         this->state = 10;
         show_status_message(get_message_text(12), 1);
         quest_download_in_progress = 1;
@@ -979,8 +979,8 @@ void TQuestVmDownLoadServer::build_file_info_image() {
 void TQuestVmDownLoadServer::write_quest_data() {
     TAdSinglePlyChrSelectGC::set_quest_download_server(this->memcard_slot);
     memcard_access_active = 1;
-    if (write_card_file_protected(this->memcard_slot, quest_file_99_name, this->save_image,
-                                  (s32)(this->info_file_blocks)) == 0) {
+    if (write_card_file_protected(this->memcard_slot, quest_file_99_name, this->save_image, (this->info_file_blocks)) ==
+        0) {
         this->state = 16;
         show_status_message(get_message_text(12), 1);
         return;
@@ -1041,17 +1041,17 @@ void TQuestVmDownLoadServer::check_client_connections() {
     {
         if (TLobby::connection_lost != 0) {
             if (this->mc_select != NULL) {
-                ((TObject *)(this->mc_select))->suspend_update();
+                this->mc_select->suspend_update();
             }
         } else {
             if (this->mc_select != NULL) {
-                ((TObject *)(this->mc_select))->clear_update_suspension();
+                this->mc_select->clear_update_suspension();
             }
             chan = 0;
             this->card_mask = 0;
             do {
                 if (TAdPlayerLoadGC::probe_card_slot(chan) != 0) {
-                    this->card_mask = (s32)(this->card_mask | (1 << chan));
+                    this->card_mask = this->card_mask | (1 << chan);
                 }
                 chan += 1;
             } while (chan < 8);
@@ -1076,7 +1076,7 @@ void TQuestVmDownLoadServer::show_status_message(const char *text, s32 flags) {
         NJS_POINT2 sp = window_size;
         this->message_window = TMessageWindowController::create_window(get_window_layout_position(47), &sp);
     }
-    TMessageWindowController::display_message(text, (s32)(flags | 0x80));
+    TMessageWindowController::display_message(text, flags | 0x80);
 }
 
 void TQuestVmDownLoadServer::close_message() {

@@ -223,8 +223,7 @@ TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *setData) : TOb
 void TObjEneDelDepth::init() {
     this->texlist = get_bml_texlist(shared_resource = TObjEneDelDepth::get_data(), 0);
     this->model = get_bml_model(shared_resource, 0);
-    VecCopy(&this->prev_position,
-            (VecCopy(&this->home_position, (const Vec *)(VecCopy(&this->center, &this->position)))));
+    VecCopy(&this->prev_position, (VecCopy(&this->home_position, VecCopy(&this->center, &this->position))));
     this->collisionBody = init_collision_body_parts(this, TObjEneDelDepth_collision_body_parts, 1);
     this->set_action_table(deldepth_motion_actions);
     this->set_motion_list(shared_resource->motions);

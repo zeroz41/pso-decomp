@@ -453,7 +453,7 @@ u8 *init_idle_timeout_timer(u8 *timer, TObject *parent) {
 }
 
 void TLobby::open_udp_socket_for_player(s32 client) {
-    TPacket *o = new TPacket((TObject *)game_protocol_instance);
+    TPacket *o = new TPacket(game_protocol_instance);
     if (o != NULL) {
         o->m_id = client;
         o->set_ip_address(game_join_player_records[client].ip_addr);

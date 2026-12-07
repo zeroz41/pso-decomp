@@ -192,8 +192,8 @@ void TWindowFukidasi::render() {
     v->scale[1] /= TCameraCtrl::get_fov();
     off[0] = 3.0f * tail_scale;
     off[1] = 2.5f * tail_scale;
-    draw_body(v, (u32)(0xFF000000), off, 0.0299f + draw_depth);
-    draw_tail(v, (u32)(0xFF000000), off, 0.01495f + draw_depth);
+    draw_body(v, 0xFF000000, off, 0.0299f + draw_depth);
+    draw_tail(v, 0xFF000000, off, 0.01495f + draw_depth);
     off[0] = 0.0f;
     off[1] = 0.0f;
     draw_body(v, static_cast<u32>(balloon_color), off, 0.01495f + draw_depth);
@@ -427,7 +427,7 @@ void TWindowFukidasi::init_flags(s32 flags) {
     this->display_age = 0.0f;
     this->set_depth(60000.0f);
     if (this->is_closed()) {
-        this->window_flags = (s32)(this->window_flags | 1);
+        this->window_flags = this->window_flags | 1;
     }
     this->balloon_flags = (u8)(this->balloon_flags & ~0x50);
     if (flags & 2) {
@@ -1008,7 +1008,7 @@ s32 TWindowFukidasi::approach(f32 target) {
         this->tail_scale = target;
         return 1;
     }
-    this->tail_scale = (f32)(this->tail_scale + x);
+    this->tail_scale = this->tail_scale + x;
     return 0;
 }
 

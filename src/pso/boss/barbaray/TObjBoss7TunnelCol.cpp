@@ -468,7 +468,7 @@ void TObjBoss7TunnelSegment::draw_tunnel_segment() {
 }
 
 s32 TObjBoss7TunnelSegment::is_in_camera_range() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
+    if (main_task.get_task_flags() & 0x20) {
         if (position.z < -300.0f && 300.0f < position.z) {
             return 0;
         }
