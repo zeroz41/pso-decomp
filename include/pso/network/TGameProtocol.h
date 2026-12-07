@@ -21,10 +21,9 @@ LAYOUT_ASSERT(TGameProtocol_size, sizeof(TGameProtocol) == 0x20);
 extern TObject *game_protocol_instance;
 
 struct game_subcommand;
-struct G_ParameterHeader;
 
 // Runs a 6x subcommand through pso_command_dispatch_table here.
-void dispatch_6x_subcommand(G_ParameterHeader *command);
+void dispatch_6x_subcommand(game_subcommand *subcommand);
 
 // Runs the `size` bytes of subcommands of a received 60, 62, 6C or 6D command through
 // pso_command_dispatch_table, the handlers allowed on the current floor area only.

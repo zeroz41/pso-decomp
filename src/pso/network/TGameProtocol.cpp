@@ -262,9 +262,10 @@ void G_LegacyActivateSwitchByToken_6x04::bswap() {
 
 void broadcast_subcommand(void *cmd) {
     TObject *client;
+    game_subcommand *subcommand = static_cast<game_subcommand *>(cmd);
 
     if ((s32)TLobby::join_state_flag == 1) {
-        send_subcommand(static_cast<game_subcommand *>(cmd));
+        send_subcommand(subcommand);
         return;
     }
     if (game_protocol_instance != NULL) {
@@ -275,7 +276,7 @@ void broadcast_subcommand(void *cmd) {
         }
     }
     dispatching_own_subcommand = 1;
-    dispatch_6x_subcommand((G_ParameterHeader *)cmd);
+    dispatch_6x_subcommand(subcommand);
     dispatching_own_subcommand = 0;
 }
 
@@ -286,7 +287,7 @@ void send_subcommand(game_subcommand *cmd) {
         TLobby::protocol_instance->send_pso_data(*packet, size);
     }
     dispatching_own_subcommand = 1;
-    dispatch_6x_subcommand((G_ParameterHeader *)packet);
+    dispatch_6x_subcommand(packet);
     dispatching_own_subcommand = 0;
 }
 
@@ -302,7 +303,7 @@ void game_subcommand::send_to_client(u32 client_id) {
     size = static_cast<game_command_header *>(this)->size * 4;
     if ((u32)local_client_id == client_id) {
         dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)this);
+        dispatch_6x_subcommand(this);
         dispatching_own_subcommand = 0;
         return;
     }
@@ -318,7 +319,7 @@ void send_subcommand_to_leader(game_subcommand *cmd) {
     size = packet->size * 4;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)packet);
+        dispatch_6x_subcommand(packet);
         dispatching_own_subcommand = 0;
         return;
     }
@@ -334,7 +335,7 @@ void long_game_command_union::send_to_client(u32 client_id) {
     bswap_32(&size);
     if ((u32)local_client_id == client_id) {
         dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)this);
+        dispatch_6x_subcommand(&game_cmd.header);
         dispatching_own_subcommand = 0;
         return;
     }
@@ -432,7 +433,8 @@ void recv_pso_data_buf(u8 *cursor, size_t size) {
     }
 }
 
-void dispatch_6x_subcommand(G_ParameterHeader *command) {
+void dispatch_6x_subcommand(game_subcommand *subcommand) {
+    G_ParameterHeader *command = static_cast<G_ParameterHeader *>(subcommand);
     s32 i;
     char buf[128];
     s32 key = command->subcommand;
@@ -441,7 +443,7 @@ void dispatch_6x_subcommand(G_ParameterHeader *command) {
             (pso_command_dispatch_table[i].area_mask & subcommand_area_masks[get_current_floor_area()])) {
             sprintf(buf, "RcvPsoData2 %d %d", command->subcommand, command->size);
             debug_print(buf);
-            pso_command_dispatch_table[i].handle((game_command_header *)command);
+            pso_command_dispatch_table[i].handle(subcommand);
             return;
         }
     }

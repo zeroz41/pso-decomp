@@ -83,8 +83,9 @@ struct G_EntityIDHeader {
     u16 entity_id;
 };
 
-// A subcommand header whose third field is a parameter. Used by our code (dispatch_6x_subcommand).
-struct G_ParameterHeader {
+// A subcommand header whose third field is a parameter. Used by our code: dispatch_6x_subcommand
+// reads the number and size of every subcommand it runs through it.
+struct G_ParameterHeader : game_subcommand {
     u8 subcommand;
     u8 size;
     u16 param;
