@@ -139,7 +139,7 @@ s16 TLobby::pending_member_count;
 s32 TLobby::deferred_player_setup_state;
 s32 TLobby::lobby_state;
 s32 TLobby::join_state_flag;
-s32 TLobby::date_seconds;
+int TLobby::date_seconds;
 s32 TLobby::event_theme_id;
 s32 TLobby::card_list_selected_index;
 s32 TLobby::idle_timeout_active;
@@ -2593,7 +2593,7 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
     if (TLobby::connection_lost == 0) {
         reset_controller_input_state();
         getDateStamp(&date);
-        DateToSeconds(&date, (int *)&date_seconds);
+        DateToSeconds(&date, &date_seconds);
         p = TObject::operator new(sizeof(TLobbyIdleTimer));
         if (p != NULL) {
             init_idle_timeout_timer((u8 *)p, parent);

@@ -314,7 +314,7 @@ struct TLobby : public TObject {
     static s32 join_lobby_idle_timer;
     static s32 player_setup_pending;
     static s16 pending_local_client_id; // add_lobby_members' client id, for construct_lobby_players
-    static s32 date_seconds;
+    static int date_seconds;
     static s32 card_list_selected_index;
     static s32 room_change_pending; // set by send_room_change, cleared when the lobby is entered
     static s32 login_pending_flag;
