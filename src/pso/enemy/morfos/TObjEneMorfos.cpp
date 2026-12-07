@@ -710,7 +710,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
             this->update_ground_contact();
             break;
         case 2:
-            if (TObjEneDD::check_v2_mode()) {
+            if (check_v2_mode()) {
                 if (this->select_target_in_view() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
@@ -1190,7 +1190,7 @@ void TObjEneMorfos::render_part(s32 idx, s32 mode) {
     rotate_matrix_y(0, this->rotation.y);
     morfos_phase = 0;
     morfos_camera_path_cursor = node_points;
-    set_chunk_model_node_callback(TObjEneMorfos::record_camera_path_point);
+    set_chunk_model_node_callback(record_camera_path_point);
     if (morfos_flags & 2) {
         if (body_fade.has_visible_opacity()) {
             body_fade.set_flags_and_apply_damage_color();
@@ -1250,7 +1250,7 @@ void TObjEneMorfos::render() {
         }
         this->update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         model_render_flags &= ~0x810;
         if (morfos_flags & 0x10) {
             this->draw_body();

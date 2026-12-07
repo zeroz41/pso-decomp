@@ -160,7 +160,7 @@ void TObjEneDelDepth::setup_draw_material(f32 opacity, f32 red, f32 green, f32 b
 }
 
 void TObjEneDelDepth::setup_draw_material_default(f32 opacity) {
-    TObjEneDelDepth::setup_draw_material(opacity, 0.0f, 0.0f, 0.0f);
+    setup_draw_material(opacity, 0.0f, 0.0f, 0.0f);
 }
 
 void TObjEneDelDepth::reset_globals() {
@@ -221,7 +221,7 @@ TObjEneDelDepth::TObjEneDelDepth(TObject *parent, EnemyPlacement *setData) : TOb
 }
 
 void TObjEneDelDepth::init() {
-    this->texlist = get_bml_texlist(shared_resource = TObjEneDelDepth::get_data(), 0);
+    this->texlist = get_bml_texlist(shared_resource = get_data(), 0);
     this->model = get_bml_model(shared_resource, 0);
     VecCopy(&this->prev_position, VecCopy(&this->home_position, VecCopy(&this->center, &this->position)));
     this->collisionBody = init_collision_body_parts(this, TObjEneDelDepth_collision_body_parts, 1);
@@ -261,7 +261,7 @@ TObjEneDelDepth::~TObjEneDelDepth() {
 }
 
 void TObjEneDelDepth::run_task() {
-    TObjEneDelDepth::Action fn;
+    Action fn;
     if (check_demo_mode()) {
         update_target_depth();
         return;
@@ -311,7 +311,7 @@ void TObjEneDelDepth::render() {
     pop_matrix();
     end_effect_render();
     if (this->opacity < 1.0f) {
-        TObjEneDelDepth::reset_globals();
+        reset_globals();
     }
     if (!(this->groundFlags & 0x4000)) {
         Vec s = { 2.0f, 2.0f, 2.0f };
@@ -340,7 +340,7 @@ s32 TObjEneDelDepth::draw_if_visible() {
 void TObjEneDelDepth::render_in_demo() {}
 
 void TObjEneDelDepth::set_action_state(s32 i) {
-    TObjEneDelDepth::Action fn;
+    Action fn;
     action = i;
     fn = deldepth_actions[action].enter;
     (void)(fn != NULL);

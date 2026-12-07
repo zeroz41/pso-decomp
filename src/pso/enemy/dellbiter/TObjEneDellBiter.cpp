@@ -173,8 +173,8 @@ void TObjEneDellBiter::load_resources() {
     dell_biter_demo_script_step = 0;
     dell_biter_demo_rotate_x_angle = 0;
     dell_biter_demo_script_cursor = 0;
-    TObjEneDellBiter::set_min_clamped_entry_value(4, dell_biter_movement_params->animation_speed_4);
-    TObjEneDellBiter::set_min_clamped_entry_value(5, dell_biter_movement_params->animation_speed_5);
+    set_min_clamped_entry_value(4, dell_biter_movement_params->animation_speed_4);
+    set_min_clamped_entry_value(5, dell_biter_movement_params->animation_speed_5);
     {
         BmlResource *resource = dell_biter_shared_model_resource;
         NJS_OBJECT *object = resource->models->model;
@@ -1293,7 +1293,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
             break;
         case 2:
             if (this->test_motion_held()) {
-                if (TObjEneDD::check_v2_mode()) {
+                if (check_v2_mode()) {
                     step = (step + 1);
                     if (step < 3) {
                         if (select_farthest_visible_player() != 0) {
@@ -1492,14 +1492,14 @@ void TObjEneDellBiter::render() {
         }
         if (!(ground_flags & 0x4000)) {
             Vec v = { 2.0f, 1.0f, 5.0f };
-            TObjEneDD::draw_ground_shadow(&v, 0);
+            draw_ground_shadow(&v, 0);
         }
         update_secondary_light();
         dell_biter_demo_script_step = 0;
         dell_biter_demo_rotate_x_angle = part_rotation_x;
         dell_biter_demo_script_cursor = part_positions;
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         draw = 1;
         camera_fade = &camera_fades[cam];
@@ -1522,7 +1522,7 @@ void TObjEneDellBiter::render() {
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
             scale_matrix(0, 0.6f, 0.6f, 0.6f);
-            set_chunk_model_node_callback(TObjEneDellBiter::step_demo_script);
+            set_chunk_model_node_callback(step_demo_script);
             if (vis == 1) {
                 this->draw();
             } else {
@@ -1569,7 +1569,7 @@ void TObjEneDellBiter::render_demo() {
     }
     if (update_object_view_visibility(400.0f, 15.0f) != 0) {
         Vec v = { 1.0f, 1.0f, 3.0f };
-        TObjEneDD::draw_ground_shadow(&v, 0);
+        draw_ground_shadow(&v, 0);
         toggle_particle_effect();
         set_texture_list(texlist);
         push_matrix();

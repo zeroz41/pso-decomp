@@ -136,7 +136,7 @@ void TObjEneMe1Canadin::load_resources() {
     canadin_node_origin.x = 0.0f;
     canadin_node_origin.y = 0.0f;
     canadin_node_origin.z = 0.0f;
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         bm_ene_me1_mb_resource =
             load_enemy_bml_resource_named(&bm_ene_me1_mb_resource_descriptor, "bm_ene_me1_mb_a.bml");
     } else {
@@ -367,7 +367,7 @@ void TObjEneMe1Canadin::calc_move_vector(Vec *out) {
     f32 x;
     f32 dist;
 
-    angle = TObjEneDD::get_random_scaled();
+    angle = get_random_scaled();
     f32 ratio = random_ratio();
     dist = __fmadds(30.0f, ratio, 10.0f);
     x = dist * sin_table_lookup(angle);
@@ -1789,7 +1789,7 @@ void TObjEneMe1Canadin::render() {
         update_secondary_light();
         set_texture_list(texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         apply_model_color();
         push_matrix();
@@ -1870,7 +1870,7 @@ void TObjEneMe1Canadin::render_demo() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         draw_chunk_object(model);
         pop_matrix();
         end_effect_render();
@@ -2019,7 +2019,7 @@ int TObjEneMe1CanadinLeader::can_member_attack_target(TObjChara *) {
             n++;
         }
     }
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         return n < 4;
     }
     return n < 2;

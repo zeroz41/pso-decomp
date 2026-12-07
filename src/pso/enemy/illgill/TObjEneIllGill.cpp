@@ -279,7 +279,7 @@ void TObjEneIllGill::render() {
         rotate_matrix_y(0, this->rotation.y);
         scale_matrix(0, this->scale.x, this->scale.y, this->scale.z);
         illGillModelNodeIndex = 0;
-        set_chunk_model_node_callback(TObjEneIllGill::capture_effect_positions);
+        set_chunk_model_node_callback(capture_effect_positions);
         if (this->fadingIn != 0 && !check_demo_mode()) {
             if (fade.has_visible_opacity()) {
                 saved_model_render_flags = model_render_flags;

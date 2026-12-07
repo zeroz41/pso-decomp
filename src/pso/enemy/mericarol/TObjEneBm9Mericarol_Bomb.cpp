@@ -27,7 +27,7 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     : TAttackCollider(owner, owner) {
     Vec d;
     f32 k;
-    m_name = TObjEneBm9Mericarol_Bomb::class_name;
+    m_name = class_name;
     if (TObjEneDD::check_v2_mode()) {
         attack.kind = ATTACK_KIND_DARK;
     } else {

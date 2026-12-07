@@ -152,7 +152,7 @@ void TObjEneRe7Berura::load_static_resources() {
     u8 *buf;
     s32 i;
     void *p;
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         r = load_enemy_bml_resource_named(&ene_berura_bml_descriptor, "bm_ene_re7_berura_a.bml");
     } else {
         r = load_enemy_bml_resource(&ene_berura_bml_descriptor);
@@ -188,7 +188,7 @@ void TObjEneRe7Berura::load_static_resources() {
             re7_berura_shared_resource->motions[re7_berura_animation_definitions[e->action].motion].motion;
         set_motion_packed_rotation();
         bind_motion_context(ent, e->launch_frame);
-        TObjEneRe7Berura::capture_arm_matrices(m, e);
+        capture_arm_matrices(m, e);
         clear_motion_packed_rotation();
         e->first_object = find_model_node(m, e->first_node);
         e->last_object = find_model_node(m, e->last_node);
@@ -307,7 +307,7 @@ void TObjEneRe7Berura::init_enemy() {
     current_arm = 1;
     punch = spawn_punch();
     arm_fade.reset_color();
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         arm_fade.set_rate_from_divisor(10);
     }
     for (i = 0; i < 2; i++) {
@@ -470,7 +470,7 @@ s32 TObjEneRe7Berura::collect_node_matrices(NJS_OBJECT *obj, s32 idx) {
         }
         idx++;
         if (!(flags & NJD_EVAL_BREAK)) {
-            idx = TObjEneRe7Berura::collect_node_matrices(obj->child, idx);
+            idx = collect_node_matrices(obj->child, idx);
         }
         pop_matrix();
         obj = obj->sibling;
@@ -913,7 +913,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
             update_ground_contact();
             break;
         case 2:
-            if (TObjEneDD::check_v2_mode()) {
+            if (check_v2_mode()) {
                 if (acquire_target_in_view() != 0) {
                     enemy_copy_target_destination();
                     update_velocity();
@@ -969,7 +969,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
         for (s32 i = 0; i < 2; i++) {
             hand_emitters[i] = 0;
         }
-        if (TObjEneDD::check_v2_mode()) {
+        if (check_v2_mode()) {
             re7_berura_animation_definitions[4].speed = 2.0f;
             re7_berura_animation_definitions[3].speed = 2.0f;
         } else {
@@ -1115,7 +1115,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
             if (is_passing_frame(16.0f) && (enemy_check_target_valid() != 0)) {
                 if (current_target->select_melee_contact_body(this, 1.0f) != 0) {
                     if (current_target->receive_physical_attack(this, 1.0f) > 0.0f) {
-                        if (TObjEneDD::check_v2_mode()) {
+                        if (check_v2_mode()) {
                             if (random_ratio() <= 0.1f) {
                                 TObjEneDD::inflict_paralysis(this, current_target);
                             }
@@ -1392,7 +1392,7 @@ void TObjEneRe7Berura::render() {
         }
         update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         model_render_flags &= ~0x810;
         toggle_particle_effect();
         for (i = 0; i < 2; i++) {
@@ -1433,13 +1433,13 @@ void TObjEneRe7Berura::render() {
                     draw_arms = 0;
                 }
                 if (draw_arms != 0) {
-                    set_chunk_model_node_callback(TObjEneRe7Berura::demo_frame_callback);
+                    set_chunk_model_node_callback(demo_frame_callback);
                     draw();
                     set_chunk_model_node_callback(0);
                 }
                 fade->clear_flag_and_notify();
             } else {
-                set_chunk_model_node_callback(TObjEneRe7Berura::demo_frame_callback);
+                set_chunk_model_node_callback(demo_frame_callback);
                 if (visible == 1) {
                     draw();
                 } else {
@@ -1458,7 +1458,7 @@ void TObjEneRe7Berura::render() {
                         draw_body = 0;
                     }
                     if (draw_body != 0) {
-                        set_chunk_model_node_callback(TObjEneRe7Berura::advance_state);
+                        set_chunk_model_node_callback(advance_state);
                         draw();
                         set_chunk_model_node_callback(0);
                     }
@@ -1466,7 +1466,7 @@ void TObjEneRe7Berura::render() {
                 }
             } else if (cam != 0) {
                 fade->set_flags_and_apply_damage_color();
-                set_chunk_model_node_callback(TObjEneRe7Berura::advance_state);
+                set_chunk_model_node_callback(advance_state);
                 draw();
                 set_chunk_model_node_callback(0);
                 fade->clear_flag_and_notify();

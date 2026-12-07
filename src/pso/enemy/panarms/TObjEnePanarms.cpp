@@ -186,7 +186,7 @@ void TObjEnePanarms::load_and_spawn_npc() {
         binding.motions = resource->motions;
         TObjNpcEnemy::register_animated_chunk(0x23, resource->models[0].model, resource->models[0].texlist, &binding,
                                               12.5f, 0.0f);
-        TObjEnePanarms::spawn_npc_pair();
+        spawn_npc_pair();
     }
 }
 

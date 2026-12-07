@@ -263,7 +263,7 @@ void TObjEneRecon::run_task() {
                     side = -3.0f;
                     emitter_side = 0;
                 }
-                if (TObjEneDD::check_v2_mode()) {
+                if (check_v2_mode()) {
                     side *= 3.0f;
                 }
                 dx = side * cos_table_lookup(rotation.y);
@@ -726,7 +726,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             if (hit_window == 1) {
                 for (i = 0; i < entity_table_count; i++) {
                     p = TObjPlayer::get_player_data(i);
-                    if (TObjCollidable::is_valid_and_active(p) && p != NULL && p->get_entity_id() < FIRST_ENEMY_ID &&
+                    if (is_valid_and_active(p) && p != NULL && p->get_entity_id() < FIRST_ENEMY_ID &&
                         !p->is_actor_dead()) {
                         d = horizontal_distance_squared(&p->body_center, &root_node_position);
                         if (d <= attack_params->get_damage_radius() * attack_params->get_damage_radius()) {
@@ -1179,13 +1179,13 @@ void TObjEneRecon::render() {
                     push_matrix();
                     translate_matrix(0, position.x, hover_height, position.z);
                     rotate_matrix_y(0, rotation.y);
-                    TObjEneDD::enable_model_depth_write();
+                    enable_model_depth_write();
                     recon_intro_stage = 0;
                     recon_model_matrix_ptr = &root_node_position;
                     root_node_position.x = 0.0f;
                     root_node_position.y = 0.0f;
                     root_node_position.z = 0.0f;
-                    set_chunk_model_node_callback(TObjEneRecon::advance_intro_stage);
+                    set_chunk_model_node_callback(advance_intro_stage);
                     toggle_particle_effect();
                     model_render_flags |= 0x01000000;
                     if (view_detail == 1) {
@@ -1233,7 +1233,7 @@ void TObjEneRecon::render_demo() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         draw_chunk_object(this->model);
         end_effect_render();

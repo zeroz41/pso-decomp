@@ -25,7 +25,7 @@ const char *TObjEneMe1Canadin_EffDischarge::name = "TObjEneMe1Canadin_EffDischar
 const char *TObjEneMe1Canadin_EffLight::name = "TObjEneMe1Canadin_EffLight";
 
 TObjEneMe1Canadin_EffLineFade::TObjEneMe1Canadin_EffLineFade(TObject *parent, Vec *from, Vec *to) : TObject(parent) {
-    m_name = TObjEneMe1Canadin_EffLineFade::class_name;
+    m_name = class_name;
     VecCopy(&points[0], from);
     VecCopy(&points[1], to);
     colors[0].rgba = 0xFFFF0033;
@@ -58,7 +58,7 @@ void TObjEneMe1Canadin_EffLineFade::render() {
 }
 
 TObjEneMe1Canadin_EffLine::TObjEneMe1Canadin_EffLine(TObject *parent, Vec *from, Vec *to) : TObject(parent) {
-    m_name = TObjEneMe1Canadin_EffLine::name;
+    m_name = name;
     tracked_from = from;
     tracked_to = to;
     VecCopy(&start, tracked_from);
@@ -92,7 +92,7 @@ void TObjEneMe1Canadin_EffLine::render() {
 
 TObjEneMe1Canadin_EffDischarge::TObjEneMe1Canadin_EffDischarge(TObjEneMe1Canadin *parent, Vec *from, Vec *to)
     : TObject(parent) {
-    m_name = TObjEneMe1Canadin_EffDischarge::name;
+    m_name = name;
     owner = parent;
     VecCopy(&seg_start, from);
     VecCopy(&target, to);
@@ -152,7 +152,7 @@ void TObjEneMe1Canadin_EffDischarge::render() {}
 
 TObjEneMe1Canadin_EffLight::TObjEneMe1Canadin_EffLight(TObject *parent, s32 count) : TObject(parent) {
     s32 i;
-    m_name = TObjEneMe1Canadin_EffLight::name;
+    m_name = name;
     capacity = count;
     head = 0;
     tail = 0;

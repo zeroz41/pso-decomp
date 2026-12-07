@@ -615,22 +615,19 @@ void TObjEneMe3SinowZoa::init_variant() {
 
 void TObjEneMe3SinowZoa::cast_technique() {
     s32 lv;
-    lv = TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level);
+    lv = clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level);
     if (is_alternate_variant()) {
         if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
-            TTecSifta::create(
-                this, &position,
-                TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
-            TTecDeband::create(
-                this, &position,
-                TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+            TTecSifta::create(this, &position,
+                              clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+            TTecDeband::create(this, &position,
+                               clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
         } else {
             TTecZarua::create_instance(
                 this, &position, &position,
-                TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
-            TTecJelin::create(
-                this, &position, &position,
-                TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+                clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+            TTecJelin::create(this, &position, &position,
+                              clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
         }
     } else {
         TTecResta::create(this, &position, lv);
@@ -713,7 +710,7 @@ void TObjEneMe3SinowZoa::state_reset(s32 mode) {
         set_intangible();
         this->behavior_flags |= 2;
         this->behavior_flags &= 0xFFEFFFFA;
-        if (TObjEneDD::check_v2_mode()) {
+        if (check_v2_mode()) {
             this->behavior_flags &= 0xFFFEFFFF;
         }
         this->state_step = 0;
@@ -1393,7 +1390,7 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
         case 1:
             if (this->test_motion_held()) {
                 cast_technique();
-                if (TObjEneDD::check_v2_mode()) {
+                if (check_v2_mode()) {
                     (this->state_step) = 3;
                 } else if ((this->behavior_flags) & 0x100000) {
                     (this->state_step) = 4;
@@ -1409,13 +1406,13 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
         case 3:
             (this->state_timer)++;
             if ((this->state_timer) == 5) {
-                TTecSifta::create(this, &this->position,
-                                  TObjEneDD::clamp_frame_index(
-                                      me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
+                TTecSifta::create(
+                    this, &this->position,
+                    clamp_frame_index(me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
             } else if ((this->state_timer) == 10) {
-                TTecDeband::create(this, &this->position,
-                                   TObjEneDD::clamp_frame_index(
-                                       me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
+                TTecDeband::create(
+                    this, &this->position,
+                    clamp_frame_index(me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
                 if ((this->behavior_flags) & 0x100000) {
                     (this->state_step) = 4;
                 } else {
@@ -1720,7 +1717,7 @@ void TObjEneMe3SinowZoa::render() {
         copy_argb(&saved_model_draw_color, &model_material_color);
         if (!(this->floor_flags & 0x4000)) {
             this->update_player_state_default();
-            TObjEneDD::enable_model_depth_write();
+            enable_model_depth_write();
         }
         toggle_particle_effect();
         set_texture_list(this->texlist);
@@ -2047,13 +2044,13 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
                 }
                 if (angle < this->attack_params->attack_angle / 2 && this->current_target != NULL) {
                     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
-                        TTecRaBarta::create(this, &out, &this->position,
-                                            TObjEneDD::clamp_frame_index(
-                                                me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
+                        TTecRaBarta::create(
+                            this, &out, &this->position,
+                            clamp_frame_index(me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
                     } else {
-                        TTecGiBarta::create_ex(this, &out, this->rotation.y,
-                                               TObjEneDD::clamp_frame_index(
-                                                   me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
+                        TTecGiBarta::create_ex(
+                            this, &out, this->rotation.y,
+                            clamp_frame_index(me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
                     }
                 } else if (this->behavior_flags & 0x100000) {
                     this->state_step = 4;

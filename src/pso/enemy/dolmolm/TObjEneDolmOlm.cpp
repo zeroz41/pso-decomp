@@ -397,7 +397,7 @@ void TObjEneDolmOlm::render() {
             }
             toggle_particle_effect();
             dolm_olm_effect_render_state = 0;
-            set_chunk_model_node_callback(TObjEneDolmOlm::toggle_effect_render);
+            set_chunk_model_node_callback(toggle_effect_render);
             if (appearing == 1) {
                 if (fade.has_visible_opacity()) {
                     saved_model_render_flags = model_render_flags;

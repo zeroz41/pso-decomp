@@ -485,7 +485,7 @@ void TObjEneGibbles::refresh_target() {
         best = movementParameters->search_range * movementParameters->search_range;
         for (; i < registered_player_count + registered_enemy_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(p) && p != (TObjChara *)this) {
+            if (is_valid_and_active(p) && p != (TObjChara *)this) {
                 id = p->get_entity_id();
                 if (id < FIRST_OBJECT_ID && id != entity_id && !(p->actorFlags & 0x02000800)) {
                     VecCopy(&v, &p->body_center);
@@ -1011,7 +1011,7 @@ void TObjEneGibbles::slam_damage_players(s32 node) {
         }
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(p) && p->get_entity_id() < FIRST_ENEMY_ID) {
+            if (is_valid_and_active(p) && p->get_entity_id() < FIRST_ENEMY_ID) {
                 d = horizontal_distance_squared(&p->body_center, &v);
                 if (d <= gibbles_combat_stat_entries[0]->get_damage_radius() *
                              gibbles_combat_stat_entries[0]->get_damage_radius()) {
@@ -1030,7 +1030,7 @@ s32 TObjEneGibbles::landing_damage_players() {
 
     for (i = 0; i < entity_table_count; i++) {
         pl = TObjPlayer::get_player_data(i);
-        if (TObjCollidable::is_valid_and_active(pl) && pl->get_entity_id() < 0x1000U) {
+        if (is_valid_and_active(pl) && pl->get_entity_id() < 0x1000U) {
             f32 dist = horizontal_distance_squared(&pl->body_center, &position);
             if (dist <= gibbles_combat_stat_entries[1]->get_damage_radius() *
                             gibbles_combat_stat_entries[1]->get_damage_radius()) {

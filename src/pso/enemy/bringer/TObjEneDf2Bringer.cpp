@@ -156,11 +156,11 @@ void TObjEneDf2Bringer::load_resources() {
     bringer_camera_ctrl_target_vec.x = 0.0f;
     bringer_camera_ctrl_target_vec.y = 0.0f;
     bringer_camera_ctrl_target_vec.z = 0.0f;
-    if (TObjEneDD::check_v2_mode()) {
-        TObjEneDf2Bringer::resource_bundle =
+    if (check_v2_mode()) {
+        resource_bundle =
             load_enemy_bml_resource_named(&bm_ene_df2_bringer_resource_descriptor, "bm_ene_df2_bringer_a.bml");
     } else {
-        TObjEneDf2Bringer::resource_bundle = load_enemy_bml_resource(&bm_ene_df2_bringer_resource_descriptor);
+        resource_bundle = load_enemy_bml_resource(&bm_ene_df2_bringer_resource_descriptor);
     }
     bringer_boss_stats_handle = register_boss(13);
     bringer_boss_stats_ptr_b = dispatch_shared_handler_b(13);
@@ -169,8 +169,8 @@ void TObjEneDf2Bringer::load_resources() {
     df2_bringer_render_node_index = 0;
     df2_bringer_render_rotation_x = 0;
     df2_bringer_render_point_cursor = 0;
-    TObjEneDf2Bringer::set_entry_value_clamped(4, df2_bringer_params->action4_speed);
-    TObjEneDf2Bringer::set_entry_value_clamped(5, df2_bringer_params->action5_speed);
+    set_entry_value_clamped(4, df2_bringer_params->action4_speed);
+    set_entry_value_clamped(5, df2_bringer_params->action5_speed);
     SampledMotionPoints *sampled = new SampledMotionPoints(4, 7.0f, 14.0f, bringer_motion_actions[4].speed);
     df2_bringer_trail_buffer = sampled;
     {
@@ -184,10 +184,8 @@ void TObjEneDf2Bringer::load_resources() {
             offs[i].z = 0.0f;
         }
 
-        sampled->sample(
-            TObjEneDf2Bringer::resource_bundle->models[0].model,
-            (NJS_MOTION *)TObjEneDf2Bringer::resource_bundle->motions[bringer_motion_actions[4].motion].motion, ids,
-            offs);
+        sampled->sample(resource_bundle->models[0].model,
+                        (NJS_MOTION *)resource_bundle->motions[bringer_motion_actions[4].motion].motion, ids, offs);
     }
     n = df2_bringer_trail_buffer->sample_count;
     seg = df2_bringer_trail_buffer->points;
@@ -209,12 +207,12 @@ void TObjEneDf2Bringer::load_resources() {
         p3->y = __fmadds(d.y, s2, p3->y);
         p3->z = __fmadds(d.z, s2, p3->z);
     }
-    df2_bringer_uv_scroll_buffer = new StripBufferPair(TObjEneDf2Bringer::resource_bundle->models[0].model, 1);
+    df2_bringer_uv_scroll_buffer = new StripBufferPair(resource_bundle->models[0].model, 1);
     init_bringer_effect_tables();
     {
-        NpcAnimationBinding sp = { TObjEneDf2Bringer::resource_bundle->motions, bringer_motion_actions, 0, 1, 11 };
-        TObjNpcEnemy::register_animated_chunk(0x16, TObjEneDf2Bringer::resource_bundle->models[0].model,
-                                              TObjEneDf2Bringer::resource_bundle->models[0].texlist, &sp, 7.0f, 0.0f);
+        NpcAnimationBinding sp = { resource_bundle->motions, bringer_motion_actions, 0, 1, 11 };
+        TObjNpcEnemy::register_animated_chunk(0x16, resource_bundle->models[0].model,
+                                              resource_bundle->models[0].texlist, &sp, 7.0f, 0.0f);
     }
 }
 
@@ -233,9 +231,9 @@ void TObjEneDf2Bringer::free_resources() {
         delete df2_bringer_trail_buffer;
         df2_bringer_trail_buffer = NULL;
     }
-    if (TObjEneDf2Bringer::resource_bundle != NULL) {
-        delete TObjEneDf2Bringer::resource_bundle;
-        TObjEneDf2Bringer::resource_bundle = NULL;
+    if (resource_bundle != NULL) {
+        delete resource_bundle;
+        resource_bundle = NULL;
     }
 }
 
@@ -257,11 +255,11 @@ void TObjEneDf2Bringer::init_enemy() {
     s32 i;
 
     init_position_vectors();
-    this->model = TObjEneDf2Bringer::resource_bundle->models[0].model;
-    this->texlist = TObjEneDf2Bringer::resource_bundle->models[0].texlist;
+    this->model = resource_bundle->models[0].model;
+    this->texlist = resource_bundle->models[0].texlist;
     init_model(bringer_collision_bodies, 1);
     set_action_table(bringer_motion_actions);
-    set_motion_list(TObjEneDf2Bringer::resource_bundle->motions);
+    set_motion_list(resource_bundle->motions);
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
@@ -347,7 +345,7 @@ void TObjEneDf2Bringer::refresh_target() {}
 
 void TObjEneDf2Bringer::run_death_reaction() {
     if (mode != 10) {
-        TObjEneDD::transition_enemy_state(10);
+        transition_enemy_state(10);
     }
 }
 
@@ -381,7 +379,7 @@ void TObjEneDf2Bringer::apply_parameters() {}
 void TObjEneDf2Bringer::update_attack_child() {
     Vec *points;
     f32 start;
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         start = 7.8f;
     } else {
         start = 10.8f;
@@ -423,7 +421,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
                 h.power = df2_bringer_params->rush_power;
                 player->receive_direct_attack(this, h, 0, -1, -1);
                 if (is_player_entity_id(player->get_entity_id())) {
-                    if (TObjEneDD::check_v2_mode()) {
+                    if (check_v2_mode()) {
                         if (player->is_locally_controlled()) {
                             TItem *item = player->get_equipped_weapon();
                             if (item != NULL) {
@@ -1106,7 +1104,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
             break;
         case 2:
             if (test_motion_held()) {
-                if (TObjEneDD::check_v2_mode()) {
+                if (check_v2_mode()) {
                     counter++;
                     if (counter < 3) {
                         if (target_farthest_visible_player() != 0) {
@@ -1290,7 +1288,7 @@ void TObjEneDf2Bringer::render() {
         df2_bringer_render_rotation_x = twist_angle;
         df2_bringer_render_point_cursor = node_points;
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         fade = &renderFadeStates[view];
         show = 1;

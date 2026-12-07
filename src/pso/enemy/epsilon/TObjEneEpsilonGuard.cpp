@@ -629,13 +629,13 @@ void TObjEneEpsilonGuard::render_with_fade(s32 detail) {
     post_translate_matrix(&this->position.x);
     translate_matrix(0, 0.0f, 24.0f, 0.0f);
     rotate_matrix_y(0, this->rotation.y);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     epsilon_guard_camera_step = 0;
     epsilon_guard_camera_ctrl_ptr = &this->effect_anchor;
     this->effect_anchor.x = 0.0f;
     this->effect_anchor.y = 0.0f;
     this->effect_anchor.z = 0.0f;
-    set_chunk_model_node_callback(TObjEneEpsilonGuard::advance_camera_ctrl_step);
+    set_chunk_model_node_callback(advance_camera_ctrl_step);
     toggle_particle_effect();
     if (detail == 1) {
         this->TObjMotion::draw();

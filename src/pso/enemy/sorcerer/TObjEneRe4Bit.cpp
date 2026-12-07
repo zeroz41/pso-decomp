@@ -542,7 +542,7 @@ void TObjEneRe4Bit::render() {
     textures[3].texture = textures[texture_index].texture;
     set_texture_list(texlist);
     saved_model_render_flags = model_render_flags;
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     toggle_particle_effect();
     draw = 1;
     if (behavior_flags & 0x200) {

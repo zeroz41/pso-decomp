@@ -486,7 +486,7 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
 }
 
 void TObjEneSlimeOne::initialize_slime_instance_state() {
-    this->model_archive = TObjEneSlimeOne::get_instance();
+    this->model_archive = get_instance();
     if (this->random_ratio() < 0.002f || (this->state36C & 1)) {
         this->variant = 1;
     } else {

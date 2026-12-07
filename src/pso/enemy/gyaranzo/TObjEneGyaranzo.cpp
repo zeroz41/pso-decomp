@@ -417,7 +417,7 @@ void TObjEneGyaranzo::render() {
             end_effect_render();
             if (!(actorFlags & ACTOR_FLAG_DEAD) && (draw_shadow != 0)) {
                 Vec shadow_scale = { 3.0f, 3.0f, 3.0f };
-                TObjEnemy::draw_ground_shadow(&shadow_scale, 0);
+                draw_ground_shadow(&shadow_scale, 0);
             }
             fade->clear_flag_and_notify();
         }
@@ -858,7 +858,7 @@ void TObjEneGyaranzo::select_targets() {
     }
     for (i = 0; i < count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (!TObjCollidable::is_valid_and_active(p))
+        if (!is_valid_and_active(p))
             continue;
         if (p == this)
             continue;

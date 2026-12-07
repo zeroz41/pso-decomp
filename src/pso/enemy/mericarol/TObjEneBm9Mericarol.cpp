@@ -1230,7 +1230,7 @@ void TObjEneBm9Mericarol::render() {
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
     set_alpha_ref_override(0);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     translate_matrix(0, 0.0f, draw_offset_y, 0.0f);
     mericarol_node_counter = 0;
     toggle_particle_effect();
@@ -1238,7 +1238,7 @@ void TObjEneBm9Mericarol::render() {
         plist = model->child->sibling->sibling->sibling->chunk_model->polygon_list;
         saved = plist[5];
         plist[5] = (u8)plist[5];
-        set_chunk_model_node_callback(TObjEneBm9Mericarol::update_particle_effect);
+        set_chunk_model_node_callback(update_particle_effect);
     }
     if (flags & 8) {
         if (appear_fade.has_visible_opacity()) {
@@ -1308,7 +1308,7 @@ void TObjEneBm9Mericarol::draw_color_variant() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         set_alpha_ref_override(0);
         draw_chunk_object(model);

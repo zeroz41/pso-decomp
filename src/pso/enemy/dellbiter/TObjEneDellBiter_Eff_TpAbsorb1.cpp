@@ -23,7 +23,7 @@ extern const DirectAttackPayload dell_biter_tp_absorb_attack = { ATTACK_KIND_PHY
 TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(TObject *parent, TObjBase *source, TObjChara *recipient, f32 speed)
     : TObject(parent) {
     Vec displacement;
-    m_name = TObjEneDellBiter_Eff_Rush::class_name;
+    m_name = class_name;
     target = recipient;
     strength = speed;
     pad_30 = 0;
@@ -70,7 +70,7 @@ void TObjEneDellBiter_Eff_Rush::render() {}
 TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, TObjBase *owner, const Vec *origin,
                                                                s32 angle, AreaAttackHistory *history, f32 attack_power)
     : TAttackCollider(parent, owner) {
-    m_name = TObjEneDellBiter_Eff_TpAbsorb1::class_name;
+    m_name = class_name;
     power = attack_power;
     distance = 0.0f;
     sample_distance = 0.0f;

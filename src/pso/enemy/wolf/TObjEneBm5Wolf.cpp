@@ -180,7 +180,7 @@ void TObjEneBm5WolfList::remove(TObjEneBm5WolfNode *node) {
 void TObjEneBm5Wolf::load_resources() {
     s32 i;
 
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         bm5_wolf_bml_resource =
             load_enemy_bml_resource_named(&bm_ene_bm5_wolf_resource_descriptor, "bm_ene_bm5_wolf_a.bml");
     } else {
@@ -746,7 +746,7 @@ void TObjEneBm5Wolf::anchor_state(s32 event) {
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
-        leader = TObjEneBm5Wolf::find_pack_leader(this->group_id);
+        leader = find_pack_leader(this->group_id);
         if (leader != 0) {
             this->leader_id = leader->get_entity_id();
         }
@@ -1425,7 +1425,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
                         this->current_target->receive_physical_attack(this, 1.0f);
                         this->current_target->apply_knockback_from_attacker(this, 7.0f);
                         this->near_target = 1;
-                        if (TObjEneDD::check_v2_mode() && (this->random_ratio() <= 0.1f)) {
+                        if (check_v2_mode() && (this->random_ratio() <= 0.1f)) {
                             if (this->is_leader != 0) {
                                 TObjEneDD::inflict_paralysis(this, this->current_target);
                             } else {
@@ -1625,7 +1625,7 @@ void TObjEneBm5Wolf::action(s32 event) {
         this->set_next_mode(7);
         this->requested_action = 11;
         this->substate = 0;
-        TObjEneBm5Wolf::find_pack_leader(this->group_id);
+        find_pack_leader(this->group_id);
         return;
     case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
@@ -1861,8 +1861,8 @@ void TObjEneBm5Wolf::render() {
             }
             bm5_wolf_render_node_index = 0;
             bm5_wolf_render_joint_y_rotation = -(this->turn_offset / 2);
-            set_chunk_model_node_callback(TObjEneBm5Wolf::advance_spawn_timer);
-            TObjEneDD::enable_model_depth_write();
+            set_chunk_model_node_callback(advance_spawn_timer);
+            enable_model_depth_write();
             toggle_particle_effect();
             if (detail == 1) {
                 this->draw();
@@ -1942,7 +1942,7 @@ void TObjEneBm5Wolf::render_debug() {
         end_effect_render();
         pop_matrix();
     }
-    leader = TObjEneBm5Wolf::find_pack_leader(this->group_id);
+    leader = find_pack_leader(this->group_id);
     if (leader != 0) {
         debug_draw_line(&this->body_center, &leader->body_center, 0xFFC0C0C0, 0xFF6060FF);
         return;

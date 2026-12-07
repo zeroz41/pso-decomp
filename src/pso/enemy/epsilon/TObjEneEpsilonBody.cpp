@@ -399,7 +399,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             }
             if (target_player != NO_ENTITY_ID) {
                 TObjPlayer *player = TObjPlayer::get_player_data(target_player);
-                if (TObjCollidable::is_valid_and_active(player)) {
+                if (is_valid_and_active(player)) {
                     if (check_path_obstructed(this, &player->body_center) == 1) {
                         action_timer = 0;
                         target_player = NO_ENTITY_ID;
@@ -425,7 +425,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                 target_slot++;
                 target_player = select_slot_target(target_slot);
                 if (target_player != NO_ENTITY_ID) {
-                    if (TObjCollidable::is_valid_and_active(TObjPlayer::get_player_data(target_player))) {
+                    if (is_valid_and_active(TObjPlayer::get_player_data(target_player))) {
                         VecCopy(d, &position);
                         d->y += 10.0f;
                         if (project_actor_to_ground(this, d, 0) != 0) {
@@ -909,7 +909,7 @@ void TObjEneEpsilonBody::render() {
             detail = 0;
         }
         if (detail != 0) {
-            TObjEneDD::draw_ground_shadow(0, 0);
+            draw_ground_shadow(0, 0);
             this->defer_render();
             draw_with_fade(detail);
             if (this->mode == 6) {
@@ -1018,9 +1018,9 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     post_translate_matrix(&position.x);
     translate_matrix(0, 0.0f, 24.0f, 0.0f);
     rotate_matrix_y(0, rotation.y);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     if (flags & 2) {
-        set_chunk_model_node_callback(TObjEneEpsilonBody::record_camera_angle_samples);
+        set_chunk_model_node_callback(record_camera_angle_samples);
     }
     toggle_particle_effect();
     epsilon_guard_camera_sample_read_ptr = guard_position;
@@ -1173,7 +1173,7 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
     }
     for (id = 0; id < count; id++) {
         player = TObjPlayer::get_player_data(id);
-        if (!TObjCollidable::is_valid_and_active(player))
+        if (!is_valid_and_active(player))
             continue;
         if (player->actorFlags & 0x2000800)
             continue;

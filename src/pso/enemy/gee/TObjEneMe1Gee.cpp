@@ -1787,7 +1787,7 @@ void TObjEneMe1Gee::render() {
         this->update_secondary_light();
         set_texture_list(this->texlist);
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         this->apply_model_color();
         push_matrix();
@@ -1805,7 +1805,7 @@ void TObjEneMe1Gee::render() {
             if (this->mode != 11) {
                 me1_gee_render_node_index = 0;
                 gee_camera_ctrl_step_ptr = this->node_points;
-                set_chunk_model_node_callback(TObjEneMe1Gee::advance_camera_ctrl_step);
+                set_chunk_model_node_callback(advance_camera_ctrl_step);
                 if (detail == 1) {
                     set_motion_packed_rotation();
                     this->draw();
@@ -1820,7 +1820,7 @@ void TObjEneMe1Gee::render() {
                 rotate_matrix_z(NULL, this->rotation.z);
                 me1_gee_render_node_index = -1;
                 gee_camera_ctrl_step_ptr = this->node_points;
-                set_chunk_model_node_callback(TObjEneMe1Gee::advance_camera_ctrl_step);
+                set_chunk_model_node_callback(advance_camera_ctrl_step);
                 this->draw_with_alt_model(this->alt_model_color);
                 set_chunk_model_node_callback(NULL);
             }
@@ -1876,7 +1876,7 @@ void TObjEneMe1Gee::render_demo() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         draw_chunk_object(this->model);
         pop_matrix();
         end_effect_render();
@@ -2013,7 +2013,7 @@ int TObjEneMe1GeeLeader::can_member_attack_target(TObjChara *) {
             n++;
         }
     }
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         return n < 4;
     }
     return n < 2;

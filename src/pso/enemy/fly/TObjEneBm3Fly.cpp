@@ -218,7 +218,7 @@ void TObjEneBm3Fly::run_task() {
                 side = -3.0f;
                 this->alternate_phase = 0;
             }
-            if (TObjEneDD::check_v2_mode()) {
+            if (check_v2_mode()) {
                 side *= 3.0f;
             }
             dx = side * cos_table_lookup(this->rotation.y);
@@ -769,7 +769,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
                 if ((target != NULL) && (target->select_melee_contact_body(this, 1.0f) != 0)) {
                     this->current_target->receive_physical_attack(this, 1.0f);
                     this->current_target->apply_knockback_from_attacker(this, 3.0f);
-                    if (TObjEneDD::check_v2_mode() && (this->random_ratio() < 0.05f)) {
+                    if (check_v2_mode() && (this->random_ratio() < 0.05f)) {
                         TObjEneDD::inflict_poison(this, this->current_target);
                     }
                 }
@@ -1107,7 +1107,7 @@ void TObjEneBm3Fly::render() {
         push_matrix();
         translate_matrix(0, this->position.x, this->flightY, this->position.z);
         rotate_matrix_y(0, this->rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         set_alpha_ref_override(0x8F);
         if (kind == 1) {
@@ -1129,7 +1129,7 @@ void TObjEneBm3Fly::render_demo() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         draw_chunk_object(model);
         end_effect_render();

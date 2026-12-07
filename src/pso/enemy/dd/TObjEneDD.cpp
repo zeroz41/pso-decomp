@@ -387,7 +387,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy_sq(f32 range) {
 
     best = NO_ENTITY_ID;
     base = TLobby::get_game_mode();
-    count = TObjEneDD::get_enemy_count();
+    count = get_enemy_count();
     for (i = 0; i < count; i++) {
         p = (TObjChara *)TObjPlayer::get_player_data(base + i);
         if (p != this && !(p->actorFlags & 0x01000000) && p->is_alive()) {
@@ -765,7 +765,7 @@ void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *pa
 }
 
 void TObjEneDD::setup(TObjBase *owner, Vec *pos, DragonAttackParams *params) {
-    TObjEneDD::setup_instance(owner, pos, params, NULL);
+    setup_instance(owner, pos, params, NULL);
 }
 
 void setup_attack_at_owner(TObjBase *owner, DragonAttackParams *params) {
@@ -1021,7 +1021,7 @@ s32 TObjEneDD::clamp_frame_index(s32 frame) {
 
     idx = frame;
     limit = 14;
-    if (TObjEneDD::check_v2_mode()) {
+    if (check_v2_mode()) {
         limit = 29;
     }
     if (idx < 0) {
@@ -1040,7 +1040,7 @@ void TObjEneDD::init_lights() {
 }
 
 TObjEneDD_ST::TObjEneDD_ST(TObject *parent) : TObjEneDD(parent) {
-    m_name = TObjEneDD_ST::name;
+    m_name = name;
     this->enemy_clear_target();
     init_float_params();
     enemy_init_acquire_period(30);

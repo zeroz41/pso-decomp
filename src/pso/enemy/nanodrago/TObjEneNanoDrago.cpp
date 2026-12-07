@@ -405,7 +405,7 @@ void TObjEneNanoDrago::render() {
             shadowScale.z = shadowRadius;
             shadowScale.y = shadowRadius;
             shadowScale.x = shadowRadius;
-            TObjEnemy::draw_ground_shadow(&shadowScale, 0);
+            draw_ground_shadow(&shadowScale, 0);
         }
         fade->clear_flag_and_notify();
         model_render_flags = saved_model_render_flags;
@@ -1110,7 +1110,7 @@ s32 TObjEneNanoDrago::collect_beam_targets() {
     beamTargetCount = 0;
     for (i = 0; i < registered_player_count + registered_enemy_count; i++) {
         candidate = TObjPlayer::get_player_data(i);
-        if (TObjCollidable::is_valid_and_active(candidate)) {
+        if (is_valid_and_active(candidate)) {
             add_target_in_front_arc(candidate);
         }
     }

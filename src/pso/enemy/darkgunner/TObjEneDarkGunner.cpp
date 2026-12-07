@@ -225,8 +225,8 @@ void TeneFakeTecThunderEff::clear_counter() {
 }
 
 void TObjEneDarkGunner::load_model_and_texlist(s32 index) {
-    this->model = get_bml_model(TObjEneDarkGunner::bml_resource, index);
-    this->texlist = get_bml_texlist(TObjEneDarkGunner::bml_resource, index);
+    this->model = get_bml_model(bml_resource, index);
+    this->texlist = get_bml_texlist(bml_resource, index);
 }
 
 int TObjEneDarkGunner::is_death_gunner() {
@@ -264,7 +264,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     VecCopy(&move_origin, &position);
     VecCopy(&move_destination, &position);
     load_model_and_texlist(1);
-    motion_list = TObjEneDarkGunner::bml_resource->motions;
+    motion_list = bml_resource->motions;
     action_table = dark_gunner_action_table;
     set_action_table(action_table);
     requested_action = 0;
@@ -295,9 +295,9 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     }
     {
         NpcAnimationBinding atk = dark_gunner_attack_binding_desc;
-        atk.motions = TObjEneDarkGunner::bml_resource->motions;
-        TObjNpcEnemy::register_animated_chunk(0x19, TObjEneDarkGunner::bml_resource->models[1].model,
-                                              TObjEneDarkGunner::bml_resource->models[1].texlist, &atk, 10.0f, 0.0f);
+        atk.motions = bml_resource->motions;
+        TObjNpcEnemy::register_animated_chunk(0x19, bml_resource->models[1].model, bml_resource->models[1].texlist,
+                                              &atk, 10.0f, 0.0f);
     }
 }
 
@@ -339,9 +339,9 @@ void load_darkgunner_effect_resources() {
 }
 
 void TObjEneDarkGunner::cleanup_effects() {
-    if (TObjEneDarkGunner::bml_resource != NULL) {
-        delete TObjEneDarkGunner::bml_resource;
-        TObjEneDarkGunner::bml_resource = NULL;
+    if (bml_resource != NULL) {
+        delete bml_resource;
+        bml_resource = NULL;
     }
     if (dark_gunner_effect_resource != NULL) {
         free_if_valid(dark_gunner_effect_resource);
