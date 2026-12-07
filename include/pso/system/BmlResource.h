@@ -83,10 +83,9 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind, const char 
 
 void check_bin_model_loaded(BmlResource *resource);
 void increment_ref_and_set_flag(void *context);
-struct BmlModelLoadRequest;
-struct BmlMotionLoadRequest;
-void LoadBinModelCallBack(BmlModelLoadRequest *request);
-void LoadBinMotionCallBack(BmlMotionLoadRequest *request);
+// File-load callbacks: the context is the BmlModelLoadRequest / BmlMotionLoadRequest the loader was given.
+void LoadBinModelCallBack(void *context);
+void LoadBinMotionCallBack(void *context);
 
 s32 tmp_buf_is_free();
 s32 tmp_buf_release(const char *name);

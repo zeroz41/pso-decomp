@@ -8033,9 +8033,9 @@ force_active:
   - load_and_verify_data__Fl
   - load_battle_params__11TBoss6Type2Fv
   - LoadBinModel__11BmlResourceFPCcl
-  - LoadBinModelCallBack__FP19BmlModelLoadRequest
+  - LoadBinModelCallBack__FPv
   - LoadBinMotion__11BmlResourceFPCcl
-  - LoadBinMotionCallBack__FP20BmlMotionLoadRequest
+  - LoadBinMotionCallBack__FPv
   - load_chr_select_slot__23TAdSinglePlyChrSelectGCFv
   - load_downloaded_quest__12TQuestListVMFv
   - load_enemy_set_file__FlPCc
