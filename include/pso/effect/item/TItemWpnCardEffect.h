@@ -6,6 +6,8 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/system/NinjaTypes.h"
 
+class TParticleCtrl;
+
 // A card weapon's shot that stuck in an actor (anchored to the hit body) or a
 // wall: a particle flash, then a trail, gone after 12 frames.
 class TItemWpnCardEffect : public TObject {
@@ -23,7 +25,7 @@ public:
 
     static const char *class_name;
 
-    void *particles[3]; // queued for destruction by destroy_effect_objects
+    TParticleCtrl *particles[3]; // queued for destruction by destroy_effect_objects
     ActorBodyHit hit_target;
     s32 age;           // frames run: the flash starts at 0, the trail at 6, the effect ends at 12
     u16 target_id;     // get_entity_id of hit_target's actor, NO_ENTITY_ID when placed at a position
