@@ -18,7 +18,9 @@ Per file:
    inside), each `K <value>` ... `K reset` pair and each single pragma, keeping
    every removal that compiles the same on top of the ones already kept; inside
    a block that must stay, try its parts the same way, and drop its
-   `push`/`pop` once nothing is left between them;
+   `push`/`pop` once nothing it scopes is left between them (only whole
+   `push ... pop` blocks and `K <value>` ... `K reset` pairs, which restore
+   their own settings);
 4. re-verify the file with all kept removals together.
 
 A comment directly above a removed pragma that explains it (it names a pragma
@@ -325,13 +327,18 @@ def prune_file(src: str, work: str, apply: bool) -> dict:
         if same(set(pragma_lines)):
             drop = set(pragma_lines)
         else:
+            def scopes_nothing(c: Node) -> bool:
+                """Whether a block's push/pop scopes nothing in `c`: it is gone,
+                or it restores its own setting (a whole push/pop, a K/K reset pair)."""
+                return c.all_lines() <= drop or c.kind == "pair" or (c.kind == "block" and len(c.lines) == 2)
+
             def walk(nodes: list[Node]):
                 for n in nodes:
                     if same(drop | n.all_lines()):
                         drop.update(n.all_lines())
                     elif n.kind == "block":
                         walk(n.children)
-                        if all(c.all_lines() <= drop for c in n.children) and same(drop | set(n.lines)):
+                        if all(scopes_nothing(c) for c in n.children) and same(drop | set(n.lines)):
                             drop.update(n.lines)
             walk(tree)
         if drop and not same(drop):
