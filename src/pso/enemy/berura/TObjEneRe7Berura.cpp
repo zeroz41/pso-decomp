@@ -1157,12 +1157,8 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
-    s32 t;
-    s32 v;
+    int v; // an int step, not s32 like target_angle
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 5;
@@ -1183,9 +1179,8 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         step = step + 1;
-        t = target_angle;
-        if (t > 0) {
-            target_angle = t - 0xB;
+        if (target_angle > 0) {
+            target_angle -= 0xB;
             v = (target_angle > 0x100) ? 0x100 : target_angle;
             if (turn_total > 0) {
                 rotation.y += v;
@@ -1212,8 +1207,6 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneRe7Berura::state_patrol(s32 reason) {
     switch (reason) {
