@@ -286,7 +286,7 @@ void TWindowSubShortMail::run_task() {
         if (keyboard == NULL) {
             keyboard = create_keyboard();
         }
-        keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+        keyboard->set_position(get_window_layout_position(187));
         keyboard->clear_keyboard_flag60_bit1();
         keyboard->show();
         state = 12;
@@ -298,7 +298,7 @@ void TWindowSubShortMail::run_task() {
         }
         break;
     case 13:
-        keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(188)));
+        keyboard->set_position(get_window_layout_position(188));
         keyboard->hide();
         confirm_window = open_confirm_prompt(this, client_id);
         state = 14;
@@ -404,7 +404,7 @@ void TWindowSubShortMail::run_task() {
             keyboard = create_keyboard();
             keyboard->set_text(get_card_window_area());
         }
-        keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+        keyboard->set_position(get_window_layout_position(187));
         keyboard->clear_keyboard_flag60_bit1();
         keyboard->show();
         state = 25;
@@ -416,7 +416,7 @@ void TWindowSubShortMail::run_task() {
         }
         break;
     case 26:
-        keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(188)));
+        keyboard->set_position(get_window_layout_position(188));
         keyboard->hide();
         if (confirm_window == NULL) {
             confirm_window = open_delete_confirm_dialog();
@@ -541,7 +541,7 @@ TWindowMenu *TWindowSubShortMail::build_menu(void) {
 TKeyBoardControl *TWindowSubShortMail::create_keyboard() {
     TKeyBoardControl *keyboard = new TKeyBoardControl(tl_00, 198, 5, 4, local_client_id);
     keyboard->set_composer_flag62_bit4();
-    keyboard->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+    keyboard->set_sub_position(get_window_layout_position(187));
     keyboard->set_flag62_bit2();
     keyboard->set_soft_flag60_bit1();
     return keyboard;

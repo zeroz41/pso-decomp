@@ -950,8 +950,8 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     m_name = obj_item_name_entry_class_name;
     keyboard = new TKeyBoardControl(this, ITEM_NAME_ENTRY_LENGTH, 0, 1, local_client_id);
     if (keyboard != NULL) {
-        keyboard->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(191)));
-        keyboard->set_soft_position(const_cast<NJS_POINT2 *>(get_window_layout_position(192)));
+        keyboard->set_sub_position(get_window_layout_position(191));
+        keyboard->set_soft_position(get_window_layout_position(192));
         keyboard->set_hard_position(const_cast<NJS_POINT2 *>(get_large_vec2()));
     }
     prompt_menu = create_window_menu_default(get_window_layout_position(86), 1);
@@ -1020,7 +1020,7 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
     selection_menu->set_depth(39000.0f);
     pos.x = 332.0f;
     pos.y = 80.0f;
-    message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
+    message_window = (void *)create_message_window_for_size(get_window_layout_position(85), &pos);
     if (message_window != NULL) {
         ((TWindowMessage *)message_window)->append_line(get_message_text(70), 0x81);
     }
@@ -1090,7 +1090,7 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
     name_menu->set_status_flag_80();
     pos.x = 332.0f;
     pos.y = 80.0f;
-    message_window = (void *)create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(85), &pos);
+    message_window = (void *)create_message_window_for_size(get_window_layout_position(85), &pos);
     if (message_window != NULL) {
         ((TWindowMessage *)message_window)->append_line(get_message_text(72), 0x81);
     }

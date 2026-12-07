@@ -609,7 +609,7 @@ void TWindowSubComCard::run_task() {
         if (this->keyboard == NULL) {
             this->keyboard = TWindowSubShortMail::create_keyboard();
         }
-        this->keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+        this->keyboard->set_position(get_window_layout_position(187));
         reinterpret_cast<TKeyBoardControl *>(keyboard)->clear_keyboard_flag60_bit1();
         this->keyboard->show();
         this->state = 34U;
@@ -624,7 +624,7 @@ void TWindowSubComCard::run_task() {
         }
         break;
     case 35:
-        this->keyboard->set_position(const_cast<NJS_POINT2 *>(get_window_layout_position(188)));
+        this->keyboard->set_position(get_window_layout_position(188));
         this->keyboard->hide();
         this->confirm_window = TWindowSubShortMail::open_confirm_prompt(this, client_id);
         this->state = 36U;
@@ -1508,7 +1508,7 @@ TKeyBoardControl *TWindowSubComCard::create_keyboard() {
     own_card = TWindowSubComCard::get_own_guild_card();
     control = new TKeyBoardControl(this, 198, 3, 4, local_client_id);
     control->set_text(own_card->get_text());
-    control->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+    control->set_sub_position(get_window_layout_position(187));
     control->set_flag62_bit2();
     control->set_soft_flag60_bit1();
     return control;
@@ -1520,7 +1520,7 @@ TKeyBoardControl *TWindowSubComCard::create_keyboard(s32 card_index) {
 
     control = new TKeyBoardControl(this, 198, 3, 4, local_client_id);
     control->set_text(get_card_note_text(card_index));
-    control->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+    control->set_sub_position(get_window_layout_position(187));
     control->set_flag62_bit2();
     control->set_soft_flag60_bit1();
     return control;

@@ -411,8 +411,8 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
             t->state = 1;
             if (lobby_idle_timeout_window == 0 && has_window_task_root()) {
                 sprintf(lobby_idle_timeout_text_buffer, TLobby::get_seq_phase(31), t->limit - elapsed);
-                lobby_idle_timeout_window = TWindowMessage::create(
-                    (const NJS_POINT2 *)(get_window_layout_position(202)), (const f32 *)(&tmp), 1);
+                lobby_idle_timeout_window =
+                    TWindowMessage::create(get_window_layout_position(202), (const f32 *)(&tmp), 1);
                 lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, 0x80);
                 lobby_idle_timeout_window->set_depth(30000.0f);
                 lobby_idle_timeout_window->complete_reveal();
@@ -807,8 +807,7 @@ void show_card_list_message(TPlyText<288> &info) {
     }
     if (TLobby::lobby_state == LOBBY_STATE_CARD_LIST) {
         NJS_POINT2 p = card_list_message_window_size[0];
-        TLobby::card_list_window =
-            TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(201)), (const f32 *)(&p), 1);
+        TLobby::card_list_window = TWindowMessage::create(get_window_layout_position(201), (const f32 *)(&p), 1);
         TLobby::card_list_window->append_line(info.text, 3);
         TLobby::card_list_window->set_depth(37000.0f);
     }
@@ -819,7 +818,7 @@ void show_card_list_message(TPlyText<288> &info) {
 void TLobby::show_seq_phase_message(int id) {
     if (current_dialog_window == 0) {
         NJS_POINT2 tmp = { 342.0f, 144.0f };
-        current_dialog_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(193), &tmp);
+        current_dialog_window = create_message_window_for_size(get_window_layout_position(193), &tmp);
         current_dialog_window->set_depth(30001.0f);
     }
     current_dialog_window->append_line(TLobby::get_seq_phase(id), 1);
@@ -828,8 +827,7 @@ void TLobby::show_seq_phase_message(int id) {
 void show_dialog_value_line(const char *text) {
     if (TLobby::current_dialog_window == 0) {
         NJS_POINT2 tmp = { 342.0f, 144.0f };
-        TLobby::current_dialog_window =
-            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(193), &tmp);
+        TLobby::current_dialog_window = create_message_window_for_size(get_window_layout_position(193), &tmp);
         TLobby::current_dialog_window->set_depth(30001.0f);
     }
     TLobby::current_dialog_window->append_line(text, 1);
@@ -845,8 +843,7 @@ void TLobby::close_com_card_window() {
 void show_join_entry_message(s32 id) {
     if (TLobby::join_entry_window_obj == 0) {
         NJS_POINT2 tmp = { 558.0f, 224.0f };
-        TLobby::join_entry_window_obj =
-            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(194), &tmp);
+        TLobby::join_entry_window_obj = create_message_window_for_size(get_window_layout_position(194), &tmp);
     }
     TLobby::join_entry_window_obj->append_line(TLobby::get_seq_phase(id), 1);
 }
@@ -1673,8 +1670,8 @@ void TLobby::open_keyboard_window() {
         lobby_keyboard_prompt_window->disable_input();
     }
     lobby_keyboard_controller = new TKeyBoardControl(join_lobby_controller, 16, 0, 0, local_client_id);
-    lobby_keyboard_controller->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(196)));
-    lobby_keyboard_controller->set_hard_position(const_cast<NJS_POINT2 *>(get_window_layout_position(197)));
+    lobby_keyboard_controller->set_sub_position(get_window_layout_position(196));
+    lobby_keyboard_controller->set_hard_position(get_window_layout_position(197));
     lobby_state = LOBBY_STATE_KEYBOARD;
 }
 
@@ -1744,8 +1741,7 @@ void TLobby::update_player_window() {
 void handle_error(const char *text) {
     if (TLobby::download_list_window == 0) {
         NJS_POINT2 tmp = { 224.0f, 188.0f };
-        TLobby::download_list_window =
-            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(198), &tmp);
+        TLobby::download_list_window = create_message_window_for_size(get_window_layout_position(198), &tmp);
     }
     TLobby::download_list_window->append_line(text, 3);
     TLobby::lobby_state = LOBBY_STATE_ERROR_MESSAGE;
@@ -2092,8 +2088,7 @@ void TLobby::handle_state(int checksum_ok) {
 void handle_server_message(const char *text, u8) {
     if (TLobby::download_list_window == 0) {
         NJS_POINT2 tmp = { 224.0f, 188.0f };
-        TLobby::download_list_window =
-            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(199), &tmp);
+        TLobby::download_list_window = create_message_window_for_size(get_window_layout_position(199), &tmp);
     }
     TLobby::download_list_window->append_line(text, 3);
 }
@@ -2101,8 +2096,7 @@ void handle_server_message(const char *text, u8) {
 void handle_lobby_text(const char *text) {
     if (TLobby::join_entry_window_obj == 0) {
         NJS_POINT2 tmp = { 558.0f, 224.0f };
-        TLobby::join_entry_window_obj =
-            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(200), &tmp);
+        TLobby::join_entry_window_obj = create_message_window_for_size(get_window_layout_position(200), &tmp);
     }
     TLobby::join_entry_window_obj->append_line(text, 3);
     TLobby::lobby_state = LOBBY_STATE_LOBBY_TEXT;

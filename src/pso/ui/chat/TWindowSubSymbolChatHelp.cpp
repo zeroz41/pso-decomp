@@ -31,7 +31,7 @@ WindowDescriptor symbol_chat_help_window_layout = {
 };
 
 TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
-    : TWindowBase(&symbol_chat_help_window_layout, 4, const_cast<NJS_POINT2 *>(get_window_layout_position(126))) {
+    : TWindowBase(&symbol_chat_help_window_layout, 4, get_window_layout_position(126)) {
     m_name = class_name;
     feature_flags = 0;
     color_selection = selection;

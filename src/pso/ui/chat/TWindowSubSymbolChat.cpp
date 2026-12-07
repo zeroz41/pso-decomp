@@ -332,7 +332,7 @@ void TWindowSubSymbolChat::run_task() {
             this->symbol_window->set_selection(selected_preset);
         }
         window = (u8 *)this->symbol_window;
-        copy_vec2(this->symbol_window->target_position, ((void *)(get_window_layout_position(123))));
+        copy_vec2(this->symbol_window->target_position, get_window_layout_position(123));
         this->symbol_window->tween_ticks = 6;
         if (this->main_menu == NULL) {
             this->main_menu = open_main_menu();
@@ -926,7 +926,7 @@ TKeyBoardControl *TWindowSubSymbolChat::create_keyboard_control() {
     keyboard = new TKeyBoardControl(this, 144, 1, 4, local_client_id);
     keyboard->set_composer_flag62_bit4();
     keyboard->set_text(this->selected_preset->get_name());
-    keyboard->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
+    keyboard->set_sub_position(get_window_layout_position(187));
     keyboard->set_flag62_bit2();
     keyboard->set_soft_flag60_bit1();
     return keyboard;
@@ -1018,7 +1018,7 @@ void TWindowSubSymbolChat::update_sub_window() {
         if (window_base != NULL) {
             window_base->close();
             this->second_symbol_window = NULL;
-            copy_vec2(this->symbol_window->target_position, ((void *)(get_window_layout_position(123))));
+            copy_vec2(this->symbol_window->target_position, get_window_layout_position(123));
             this->symbol_window->tween_ticks = 6;
         }
     } else {
@@ -1026,7 +1026,7 @@ void TWindowSubSymbolChat::update_sub_window() {
             this->second_symbol_window = this->create_chat_symbol_window(0);
             this->second_symbol_window->set_selection(get_symbol_chat_receive_buffer());
             this->second_symbol_window->always_visible = 1;
-            copy_vec2(this->symbol_window->target_position, ((void *)(get_window_layout_position(124))));
+            copy_vec2(this->symbol_window->target_position, get_window_layout_position(124));
             this->symbol_window->tween_ticks = 6;
         }
         this->second_symbol_window->update_visibility();

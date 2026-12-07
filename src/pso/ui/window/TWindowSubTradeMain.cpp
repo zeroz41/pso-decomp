@@ -657,36 +657,36 @@ void TWindowSubTradeMain::set_displayed_item(s32 id) {
 
 void TWindowSubTradeMain::set_labels(s32 labels) {
     if (this->menu != NULL) {
-        update_position_if_changed(this->menu, (NJS_POINT2 *)get_window_layout_position(labels + 92));
+        update_position_if_changed(this->menu, get_window_layout_position(labels + 92));
     }
     if (this->confirm != NULL) {
-        update_position_if_changed(this->confirm, (NJS_POINT2 *)get_window_layout_position(labels + 94));
+        update_position_if_changed(this->confirm, get_window_layout_position(labels + 94));
     }
     if (dialog != NULL) {
-        dialog->move_to(reinterpret_cast<const NJS_POINT2 *>(get_window_layout_position(labels + 95)));
+        dialog->move_to(get_window_layout_position(labels + 95));
     }
     if (this->offer != NULL) {
         if (this->list != NULL) {
-            update_position_if_changed(this->offer, (NJS_POINT2 *)get_window_layout_position(labels + 98));
+            update_position_if_changed(this->offer, get_window_layout_position(labels + 98));
         } else {
-            update_position_if_changed(this->offer, (NJS_POINT2 *)get_window_layout_position(labels + 96));
+            update_position_if_changed(this->offer, get_window_layout_position(labels + 96));
         }
     }
     if (this->request != NULL) {
         if (this->list != NULL) {
-            update_position_if_changed(this->request, (NJS_POINT2 *)get_window_layout_position(labels + 99));
+            update_position_if_changed(this->request, get_window_layout_position(labels + 99));
         } else {
-            update_position_if_changed(this->request, (NJS_POINT2 *)get_window_layout_position(labels + 97));
+            update_position_if_changed(this->request, get_window_layout_position(labels + 97));
         }
     }
     if (this->list != NULL) {
-        update_position_if_changed(this->list, (NJS_POINT2 *)get_window_layout_position(labels + 100));
+        update_position_if_changed(this->list, get_window_layout_position(labels + 100));
     }
     if (this->input_number != NULL) {
-        update_position_if_changed(this->input_number, (NJS_POINT2 *)get_window_layout_position(labels + 93));
+        update_position_if_changed(this->input_number, get_window_layout_position(labels + 93));
     }
     if (this->help_item != NULL) {
-        update_position_if_changed(this->help_item, (NJS_POINT2 *)get_window_layout_position(labels + 101));
+        update_position_if_changed(this->help_item, get_window_layout_position(labels + 101));
     }
 }
 
