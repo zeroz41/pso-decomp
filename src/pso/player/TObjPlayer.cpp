@@ -2132,7 +2132,7 @@ s32 TObjPlayer::can_pickup_item(TItemData *item_data) {
 }
 
 TItemList *TObjPlayer::pickup_item(TItem *item) {
-    u32 item_data[5];
+    TItemData item_data;
     TItemList *id;
     TItemList *list;
     s32 n;
@@ -2161,7 +2161,7 @@ TItemList *TObjPlayer::pickup_item(TItem *item) {
         break;
     case ITEM_TYPE_TOOL:
         if (item->is_stackable()) {
-            item->copy_to_item_data((TItemData *)&item_data);
+            item->copy_to_item_data(&item_data);
             id = this->inventory_objects->set_mode_and_refresh_object(&item_data);
             if (id == 0) {
                 list = new TItemList(this->inventory_objects->item_list);
