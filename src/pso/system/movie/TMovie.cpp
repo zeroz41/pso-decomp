@@ -1,6 +1,7 @@
 #include "pso/system/RelModuleBuffer.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "types.h"
+#include <dolphin/dvd.h>
 #include <ginja/gjSystem.h>
 #include <ginja/GinjaView.h>
 #include <stddef.h>
@@ -23,10 +24,6 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/charcreate/CharCreateScene.h"
 #include "pso/system/ControllerInputState.h"
-
-extern "C" {
-s32 DVDCheckDisk();
-}
 
 const char *TMovie::class_name = "TMovie";
 // The eye, target and up of the view a movie plays in.
