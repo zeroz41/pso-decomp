@@ -159,8 +159,8 @@ void generate_shop_weapon_stock(s32 tbl) {
             roll_shop_weapon_special(&item);
             roll_shop_weapon_first_bonus(&item);
             roll_shop_weapon_second_bonus(&item);
-            item.data1.data_u8[10] = 0;
-            item.data1.data_u8[11] = 0;
+            item.data1.weapon.attributes[2].area = 0;
+            item.data1.weapon.attributes[2].percent = 0;
             if (is_duplicate_shop_weapon(&item, tbl) == 1) {
                 stock[shop_weapon_stock_counts[tbl]++].copy_from(&item);
             }
@@ -268,23 +268,23 @@ void roll_shop_weapon_first_bonus(TItemData *item) {
     pool.shuffle_n_times(3);
     v = pool.pop();
     if (v != -1) {
-        item->data1.data_u8[6] = v;
-        item->data1.data_u8[7] = 0;
+        item->data1.weapon.attributes[0].area = v;
+        item->data1.weapon.attributes[0].percent = 0;
     } else {
-        item->data1.data_u8[6] = 0;
-        item->data1.data_u8[7] = 0;
+        item->data1.weapon.attributes[0].area = 0;
+        item->data1.weapon.attributes[0].percent = 0;
         v = 0;
     }
     switch (v) {
     case 0:
-        item->data1.data_u8[7] = 0;
+        item->data1.weapon.attributes[0].percent = 0;
         break;
     default:
         x = (s32)((hi + 1) * ((1.0f / 32768.0f) * (f32)rand()));
         if (x < lo) {
             x = lo;
         }
-        item->data1.data_u8[7] = shop_weapon_bonus_table[x];
+        item->data1.weapon.attributes[0].percent = shop_weapon_bonus_table[x];
         break;
     }
 }
@@ -323,19 +323,19 @@ void roll_shop_weapon_second_bonus(TItemData *item) {
             v = 0;
             break;
         }
-    } while (v == item->data1.data_u8[6]);
-    item->data1.data_u8[8] = v;
-    item->data1.data_u8[9] = 0;
+    } while (v == item->data1.weapon.attributes[0].area);
+    item->data1.weapon.attributes[1].area = v;
+    item->data1.weapon.attributes[1].percent = 0;
     switch (v) {
     case 0:
-        item->data1.data_u8[9] = 0;
+        item->data1.weapon.attributes[1].percent = 0;
         break;
     default:
         x = (s32)((hi + 1) * ((1.0f / 32768.0f) * (f32)rand()));
         if (x < lo) {
             x = lo;
         }
-        item->data1.data_u8[9] = shop_weapon_bonus_table[x];
+        item->data1.weapon.attributes[1].percent = shop_weapon_bonus_table[x];
         break;
     }
 }

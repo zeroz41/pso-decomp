@@ -3036,12 +3036,12 @@ void qst_op_item_create2(u8 regs, u8 dst) {
         item.data1.data_u8[4] = qst_registers[regs++].i;
         item.data1.data_u8[5] = qst_registers[regs++].i;
         item.id = advance_item_id_counter(local_client_id);
-        item.data1.data_u8[6] = qst_registers[regs++].i;
-        item.data1.data_u8[7] = qst_registers[regs++].i;
-        item.data1.data_u8[8] = qst_registers[regs++].i;
-        item.data1.data_u8[9] = qst_registers[regs++].i;
-        item.data1.data_u8[10] = qst_registers[regs++].i;
-        item.data1.data_u8[11] = qst_registers[regs].i;
+        item.data1.weapon.attributes[0].area = qst_registers[regs++].i;
+        item.data1.weapon.attributes[0].percent = qst_registers[regs++].i;
+        item.data1.weapon.attributes[1].area = qst_registers[regs++].i;
+        item.data1.weapon.attributes[1].percent = qst_registers[regs++].i;
+        item.data1.weapon.attributes[2].area = qst_registers[regs++].i;
+        item.data1.weapon.attributes[2].percent = qst_registers[regs].i;
         if (player->can_inventory_accept_item(&item) > 0) {
             player->request_inventory_item(&item);
             qst_registers[dst].i = item.id;
@@ -3074,12 +3074,12 @@ void qst_op_item_delete(u8 src, u8 dst) {
                 qst_registers[dst++].i = item.data1.data_u8[3];
                 qst_registers[dst++].i = item.data1.data_u8[4];
                 qst_registers[dst++].i = item.data1.data_u8[5];
-                qst_registers[dst++].i = item.data1.data_u8[6];
-                qst_registers[dst++].i = item.data1.data_s8[7];
-                qst_registers[dst++].i = item.data1.data_u8[8];
-                qst_registers[dst++].i = item.data1.data_s8[9];
-                qst_registers[dst++].i = item.data1.data_u8[10];
-                qst_registers[dst].i = item.data1.data_s8[11];
+                qst_registers[dst++].i = item.data1.weapon.attributes[0].area;
+                qst_registers[dst++].i = item.data1.weapon.attributes[0].percent;
+                qst_registers[dst++].i = item.data1.weapon.attributes[1].area;
+                qst_registers[dst++].i = item.data1.weapon.attributes[1].percent;
+                qst_registers[dst++].i = item.data1.weapon.attributes[2].area;
+                qst_registers[dst].i = item.data1.weapon.attributes[2].percent;
                 delete_item(player, qst_registers[src].i, 1);
                 return;
             }
@@ -3117,12 +3117,12 @@ void qst_op_item_delete2(u8 src, u8 dst) {
                 qst_registers[dst++].i = item.data1.data_u8[3];
                 qst_registers[dst++].i = item.data1.data_u8[4];
                 qst_registers[dst++].i = item.data1.data_u8[5];
-                qst_registers[dst++].i = item.data1.data_u8[6];
-                qst_registers[dst++].i = item.data1.data_s8[7];
-                qst_registers[dst++].i = item.data1.data_u8[8];
-                qst_registers[dst++].i = item.data1.data_s8[9];
-                qst_registers[dst++].i = item.data1.data_u8[10];
-                qst_registers[dst].i = item.data1.data_s8[11];
+                qst_registers[dst++].i = item.data1.weapon.attributes[0].area;
+                qst_registers[dst++].i = item.data1.weapon.attributes[0].percent;
+                qst_registers[dst++].i = item.data1.weapon.attributes[1].area;
+                qst_registers[dst++].i = item.data1.weapon.attributes[1].percent;
+                qst_registers[dst++].i = item.data1.weapon.attributes[2].area;
+                qst_registers[dst].i = item.data1.weapon.attributes[2].percent;
                 delete_item(player, item.id, 1);
                 return;
             }
@@ -5715,12 +5715,12 @@ void qst_op_get_item_info() {
         qst_registers[r++].i = d.data1.data_u8[3];
         qst_registers[r++].i = d.data1.data_u8[4];
         qst_registers[r++].i = d.data1.data_u8[5];
-        qst_registers[r++].i = d.data1.data_u8[6];
-        qst_registers[r++].i = d.data1.data_s8[7];
-        qst_registers[r++].i = d.data1.data_u8[8];
-        qst_registers[r++].i = d.data1.data_s8[9];
-        qst_registers[r++].i = d.data1.data_u8[10];
-        qst_registers[r++].i = d.data1.data_s8[11];
+        qst_registers[r++].i = d.data1.weapon.attributes[0].area;
+        qst_registers[r++].i = d.data1.weapon.attributes[0].percent;
+        qst_registers[r++].i = d.data1.weapon.attributes[1].area;
+        qst_registers[r++].i = d.data1.weapon.attributes[1].percent;
+        qst_registers[r++].i = d.data1.weapon.attributes[2].area;
+        qst_registers[r++].i = d.data1.weapon.attributes[2].percent;
     } else {
         qst_registers[r].i = -1;
     }
