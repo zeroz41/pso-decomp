@@ -115,44 +115,25 @@ TORockCave::~TORockCave() {}
 
 void TORockCave::load_resources() {
     BmlResource *resource;
-    // The loader addresses each descriptor from the same archive table base.
-    u8 *archives = reinterpret_cast<u8 *>(&rock_cave_resource_table);
+    CaveRockArchives *archives = &rock_cave_resource_table;
 
     switch (get_current_floor_area()) {
     case AREA_CAVE1:
-        resource = new BmlResource(1,
-                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_one) +
-                                                             offsetof(CaveRockArchive<4>, descriptor)),
-                                   0, 0, NULL);
+        resource = new BmlResource(1, &archives->cave_one.descriptor, 0, 0, NULL);
         cave_rock_resource_bundle = resource;
-        resource = new BmlResource(1,
-                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_one) +
-                                                             offsetof(CaveRockArchive<7>, descriptor)),
-                                   0, 0, NULL);
+        resource = new BmlResource(1, &archives->debris_one.descriptor, 0, 0, NULL);
         rock_cave_model_resource = resource;
         break;
     case AREA_CAVE2:
-        resource = new BmlResource(1,
-                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_two) +
-                                                             offsetof(CaveRockArchive<7>, descriptor)),
-                                   0, 0, NULL);
+        resource = new BmlResource(1, &archives->cave_two.descriptor, 0, 0, NULL);
         cave_rock_resource_bundle = resource;
-        resource = new BmlResource(1,
-                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_two) +
-                                                             offsetof(CaveRockArchive<7>, descriptor)),
-                                   0, 0, NULL);
+        resource = new BmlResource(1, &archives->debris_two.descriptor, 0, 0, NULL);
         rock_cave_model_resource = resource;
         break;
     case AREA_CAVE3:
-        resource = new BmlResource(1,
-                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_three) +
-                                                             offsetof(CaveRockArchive<4>, descriptor)),
-                                   0, 0, NULL);
+        resource = new BmlResource(1, &archives->cave_three.descriptor, 0, 0, NULL);
         cave_rock_resource_bundle = resource;
-        resource = new BmlResource(1,
-                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_three) +
-                                                             offsetof(CaveRockArchive<7>, descriptor)),
-                                   0, 0, NULL);
+        resource = new BmlResource(1, &archives->debris_three.descriptor, 0, 0, NULL);
         rock_cave_model_resource = resource;
         break;
     default:
