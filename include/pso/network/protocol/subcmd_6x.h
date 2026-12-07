@@ -66,8 +66,9 @@ struct StatusEffectChange : StatStatusReceipt {
     void bswap();
 };
 
-// 6x0C: Adds a status effect to a player. Sent by TObjPlayer::send_status_effect_add. Size
-// checked: G_AddStatusEffect_6x0C::init sets the header size to 3 words.
+// 6x0C: Adds a status effect to a player. Sent by TObjPlayer::send_status_effect_add; received by
+// handle_6x0C_add_or_remove_status_effect. Size checked: G_AddStatusEffect_6x0C::init sets the
+// header size to 3 words.
 struct G_AddStatusEffect_6x0C : game_subcommand {
     struct G_ClientIDHeader header;
     struct StatusEffectChange effect;
@@ -79,8 +80,9 @@ struct G_AddStatusEffect_6x0C : game_subcommand {
 
 LAYOUT_ASSERT(G_AddStatusEffect_6x0CSize, sizeof(G_AddStatusEffect_6x0C) == 0xC);
 
-// 6x0D: Removes a status effect from a player. Sent by TObjPlayer::send_status_effect_remove. Size
-// checked: G_RemoveStatusEffect_6x0D::init sets the header size to 3 words.
+// 6x0D: Removes a status effect from a player. Sent by TObjPlayer::send_status_effect_remove;
+// received by handle_6x0D_remove_status_effect. Size checked: G_RemoveStatusEffect_6x0D::init sets
+// the header size to 3 words.
 struct G_RemoveStatusEffect_6x0D : game_subcommand {
     struct G_ClientIDHeader header;
     struct StatusEffectChange effect;
@@ -91,18 +93,6 @@ struct G_RemoveStatusEffect_6x0D : game_subcommand {
 };
 
 LAYOUT_ASSERT(G_RemoveStatusEffect_6x0DSize, sizeof(G_RemoveStatusEffect_6x0D) == 0xC);
-
-// 6x0C/6x0D: The layout the receive handlers read. Received by
-// handle_6x0C_add_or_remove_status_effect and handle_6x0D_remove_status_effect. Size
-// checked: G_AddStatusEffect_6x0C::init and G_RemoveStatusEffect_6x0D::init set the header size to
-// 3 words.
-struct G_AddOrRemoveStatusEffect_6x0C_6x0D : game_subcommand {
-    struct G_ClientIDHeader header;
-    u32 kind; // 6x0C: the effect kind; 6x0D: the status slot (0-3) to clear
-    f32 amount;
-};
-
-LAYOUT_ASSERT(G_AddOrRemoveStatusEffect_6x0C_6x0DSize, sizeof(G_AddOrRemoveStatusEffect_6x0C_6x0D) == 0xC);
 
 // 6x46: a player's attack ends; the lock-on targets it hit follow the header.
 // Sent by TObjPlayer::send_attack_target_packet; received by handle_6x46_attack_finished. Size

@@ -4780,10 +4780,10 @@ void TObjPlayer::send_status_effect_add(StatStatusReceipt effect) {
 }
 
 void handle_6x0C_add_or_remove_status_effect(game_subcommand *subcommand) {
-    G_AddOrRemoveStatusEffect_6x0C_6x0D *command = static_cast<G_AddOrRemoveStatusEffect_6x0C_6x0D *>(subcommand);
+    G_AddStatusEffect_6x0C *command = static_cast<G_AddStatusEffect_6x0C *>(subcommand);
     G_AddStatusEffect_6x0C pkt;
     pkt.init();
-    pkt = *(G_AddStatusEffect_6x0C *)command;
+    pkt = *command;
     pkt.bswap();
     if (validate_6x0C_add_status_effect(&pkt.header)) {
         TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
@@ -4825,10 +4825,10 @@ void TObjPlayer::send_status_effect_remove(StatStatusReceipt effect) {
 }
 
 void handle_6x0D_remove_status_effect(game_subcommand *subcommand) {
-    G_AddOrRemoveStatusEffect_6x0C_6x0D *command = static_cast<G_AddOrRemoveStatusEffect_6x0C_6x0D *>(subcommand);
+    G_RemoveStatusEffect_6x0D *command = static_cast<G_RemoveStatusEffect_6x0D *>(subcommand);
     G_RemoveStatusEffect_6x0D pkt;
     pkt.init();
-    pkt = *(G_RemoveStatusEffect_6x0D *)command;
+    pkt = *command;
     pkt.bswap();
     if (validate_6x0D_remove_status_effect(&pkt.header)) {
         TObjPlayer *p = get_player_by_client_id(pkt.header.client_id);
