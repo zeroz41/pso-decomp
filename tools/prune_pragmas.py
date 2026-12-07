@@ -91,17 +91,21 @@ def _explains(comment: list[str], kinds: set[str]) -> bool:
 
 # --- object comparison -------------------------------------------------------
 
-def _sections(path: Path) -> dict[str, tuple]:
+def _sections(path: Path) -> dict[tuple[str, int], tuple]:
+    """{(name, n): (header, bytes)}: a name repeats (one `.text` per weak
+    function), so each section is keyed by its name and its place among them."""
     with path.open("rb") as fh:
         elf = ELFFile(fh)
         out = {}
+        seen: dict[str, int] = {}
         for s in elf.iter_sections():
+            n = seen[s.name] = seen.get(s.name, -1) + 1
             if s.name in LINE_SECTIONS or s.name.startswith((".debug", ".rela.debug")):
                 continue
             hdr = (s["sh_type"], s["sh_flags"], s["sh_addralign"], s["sh_entsize"],
                    s["sh_size"], s["sh_link"], s["sh_info"])
             data = b"" if s["sh_type"] == "SHT_NOBITS" else s.data()
-            out[s.name] = (hdr, data)
+            out[(s.name, n)] = (hdr, data)
         return out
 
 
@@ -109,9 +113,9 @@ def same_object(a: Path, b: Path) -> str:
     """'' when `a` and `b` agree outside the line/debug sections, else the
     first section that differs."""
     sa, sb = _sections(a), _sections(b)
-    for name in sorted(set(sa) | set(sb)):
-        if sa.get(name) != sb.get(name):
-            return name
+    for key in sorted(set(sa) | set(sb)):
+        if sa.get(key) != sb.get(key):
+            return f"{key[0]} #{key[1]}"
     return ""
 
 
