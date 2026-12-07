@@ -138,7 +138,7 @@ void TAdPlyStatusGC::update_shown() {
     TAdGuideButtonGC *guide_button;
     s32 port;
     is_shown = 1;
-    if ((s32)TAdPlyStatusGC::window_offset_index < ARRAY_COUNT(ply_status_window_offset_table)) {
+    if ((s32)window_offset_index < ARRAY_COUNT(ply_status_window_offset_table)) {
         if (window == NULL) {
             window = create_status_window(&ply_status_window_offset_table[window_offset_index]);
         }
@@ -162,7 +162,7 @@ void TAdPlyStatusGC::update_hidden() {
         window->close();
         window = NULL;
     }
-    if ((s32)TAdPlyStatusGC::window_offset_index < 3) {
+    if ((s32)window_offset_index < 3) {
         guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->allow_rendering();

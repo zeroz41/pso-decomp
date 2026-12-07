@@ -161,7 +161,7 @@ void TChCrCharSelect::tick_and_apply_selection() {
 void TChCrCharSelect::clamp_slot_index_to_range() {
     s32 min = char_select_class_group_range_table[selected_char_index].min;
     s32 max = char_select_class_group_range_table[selected_char_index].max;
-    if (TChCrCharSelect::selected_slot_index < min || selected_slot_index > max) {
+    if (selected_slot_index < min || selected_slot_index > max) {
         selected_slot_index = min;
     }
 }
@@ -169,7 +169,7 @@ void TChCrCharSelect::clamp_slot_index_to_range() {
 void TChCrCharSelect::wrap_slot_index_to_range() {
     s32 min = char_select_class_group_range_table[selected_char_index].min;
     s32 max = char_select_class_group_range_table[selected_char_index].max;
-    if (TChCrCharSelect::selected_slot_index < min) {
+    if (selected_slot_index < min) {
         selected_slot_index = max;
     } else if (selected_slot_index > max) {
         selected_slot_index = min;

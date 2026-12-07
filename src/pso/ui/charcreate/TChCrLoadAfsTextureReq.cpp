@@ -101,7 +101,7 @@ TChCrLoadAfsTextureReq::~TChCrLoadAfsTextureReq() {
 }
 
 s32 TChCrLoadAfsTextureReq::try_acquire_load_slot() {
-    if (TChCrLoadAfsTextureReq::active_load_count < 0 || active_load_count > 3) {
+    if (active_load_count < 0 || active_load_count > 3) {
         return 0;
     }
     if (holds_load_slot == 1) {

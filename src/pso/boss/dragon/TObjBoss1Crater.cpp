@@ -116,7 +116,7 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
     for (i = 0; i < ARRAY_COUNT(hit_timers); i++) {
         hit_timers[i] = 0;
     }
-    if (TObjBoss1Crater::instance_count < ARRAY_COUNT(instance_list)) {
+    if (instance_count < ARRAY_COUNT(instance_list)) {
         instance_list[instance_count++] = this;
     }
     switch (TBoss1Dragon::isV2Mode()) {
