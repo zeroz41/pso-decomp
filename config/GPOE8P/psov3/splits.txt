@@ -5230,11 +5230,11 @@ pso/technique/TTecCtrl.cpp:
 	.sdata2     start:0x805DC7D0 end:0x805DC7EC
 
 pso/technique/TTecMegidCharge.cpp:
-	.text       start:0x8022F1C0 end:0x8022F4EC
+	.text       start:0x8022F1C0 end:0x8022F42C
 	.data       start:0x804CC740 end:0x804CC764
 
 pso/technique/TTecDeband.cpp:
-	.text       start:0x8022F4EC end:0x8022F9E8
+	.text       start:0x8022F42C end:0x8022F9E8
 	.rodata     start:0x8044D0A0 end:0x8044D0B8
 	.data       start:0x804CC768 end:0x804CC788
 	.sdata      start:0x805D37A8 end:0x805D37B0

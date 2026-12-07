@@ -15,6 +15,8 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/audio/SoundRequests.h"
+#include "pso/system/SoundEffect.h"
 
 const char *TTecDeband::class_name = "TTecDeband";
 
@@ -122,4 +124,28 @@ void TTecDeband::update_effect_params() {
 
 void TTecDeband::init_params() {
     spawn_support_tec_range_effect();
+}
+
+void TTecDeband::play_state_sound() {
+    s32 r;
+    switch (band) {
+    case 0:
+    case 1:
+        r = play_sound_effect(0x4002AA16, &position, 0, 0);
+        if (r >= 0) {
+            set_sound_pitch_request(r, 0x100, 0);
+        }
+        break;
+    case 2:
+    case 3:
+        play_sound_effect(0x4002AA16, &position, 0, 0);
+        break;
+    case 4:
+    case 5:
+        r = play_sound_effect(0x4002AA16, &position, 0, 0);
+        if (r >= 0) {
+            set_sound_pitch_request(r, -0x100, 0);
+        }
+        break;
+    }
 }
