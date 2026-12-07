@@ -221,7 +221,7 @@ typedef struct ConnectRecord {
 LAYOUT_ASSERT(ConnectRecord_size_check, sizeof(ConnectRecord) == 0x14);
 ConnectRecord ppp_connect_records[8];
 
-s16 ppp_begin_connect(s32 ignored, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, char *modem_name, s32 no_modem) {
+s16 ppp_begin_connect(s32 ignored, s32 setting0, s32 setting1, s32 setting2, s32 setting4, s32 setting5, char *modem_name, s32 no_modem) {
     s16 transport_rc;
     ppp_connect_records[0].active = 0;
     ppp_connect_records[1].active = 0;
@@ -231,7 +231,7 @@ s16 ppp_begin_connect(s32 ignored, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     ppp_connect_records[5].active = 0;
     ppp_connect_records[6].active = 0;
     ppp_connect_records[7].active = 0;
-    transport_rc = configure_and_open_network_transport(arg1, arg2, arg3, arg4, arg5, modem_name, no_modem);
+    transport_rc = configure_and_open_network_transport(setting0, setting1, setting2, setting4, setting5, modem_name, no_modem);
     ppp_link_event(0x82);
     return transport_rc;
 }

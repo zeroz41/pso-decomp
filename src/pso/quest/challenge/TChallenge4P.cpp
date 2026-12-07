@@ -32,6 +32,7 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/ui/window/TObjNewFloorWin.h"
 #include "IntLimits.h"
 #include "ArrayCount.h"
 
@@ -86,9 +87,7 @@ void challenge_set_boss_warp_disabled(s32 disabled) {
 }
 
 char split_screen_player_name[32];
-// challenge_check_rank_time passes card unextended: it saw an int card, the definition takes u16.
 s32 record_challenge_stage_clear(s32 seed, u16 card);
-#define record_challenge_stage_clear ((s32(*)(s32, s32))record_challenge_stage_clear)
 
 void draw_if_ready2() {
     if (is_challenge_mode_active() && is_multi_ready() && (challenge_retry_object != NULL)) {
@@ -201,10 +200,9 @@ s32 challenge_set_rank_override(const char *match, const char *title, s32 color)
     return 1;
 }
 
-s32 challenge_check_rank_time(s32 seed, s32 card) {
+s32 challenge_check_rank_time(s32 seed, u16 card) {
     s32 r;
-    if (!is_challenge_mode_active() || challenge4p_mode_state.stage == -1 ||
-        get_character_save_record((u16)card) == NULL) {
+    if (!is_challenge_mode_active() || challenge4p_mode_state.stage == -1 || get_character_save_record(card) == NULL) {
         challenge4p_mode_state.result_rank = -4;
         return -4;
     }
@@ -221,7 +219,7 @@ s32 challenge_check_rank_time(s32 seed, s32 card) {
         challenge4p_mode_state.result_rank = -2;
         return -2;
     }
-    CharacterSaveRecord *record = get_character_save_record((u16)card);
+    CharacterSaveRecord *record = get_character_save_record(card);
     if (record != 0 && record->is_bank_full()) {
         challenge4p_mode_state.result_rank = -3;
         return -3;
@@ -229,8 +227,6 @@ s32 challenge_check_rank_time(s32 seed, s32 card) {
     challenge4p_mode_state.result_rank = r;
     return r;
 }
-
-#undef record_challenge_stage_clear
 
 s32 challenge_set_rank_threshold(s32 idx, s32 value, s32 arg) {
     s32 prev;
@@ -763,7 +759,7 @@ void spawn_player_tombstones2() {
 void TChallenge4P::create_time_window() {
     spawn_player_tombstones2();
     create_ch_time_win(tl_07);
-    ((TLobby *)tl_07)->create_new_floor_windows();
+    create_new_floor_windows(tl_07);
     if (challenge4p_mode_state.solo_play_notice_shown == 0) {
         TObjSoloPlayWin::create(tl_07);
     }

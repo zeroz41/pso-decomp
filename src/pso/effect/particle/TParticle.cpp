@@ -1,6 +1,4 @@
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/object/base/EntityId.h"
 #include "pso/effect/particle/ParticleDefinition.h"
 #include <ginja/MatrixStack.h>

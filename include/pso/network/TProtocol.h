@@ -537,8 +537,8 @@ public:
     void send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
                                    TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
                                    TPlyText<512> &auto_reply, char *info_board);
-    void send_pso_data(game_command &packet, u32 size);
-    void send_pso_data2(u32 flags, game_command &packet, u32 size);
+    void send_pso_data(game_command_header &packet, u32 size);
+    void send_pso_data2(u32 flags, game_command_header &packet, u32 size);
     void send_pso_data_long2(u32 flags, long_game_command &packet, size_t size);
     void send_room_change(int idx);
     void send_find_user(TPlyGuildCardTag tag, u32 gc_num);

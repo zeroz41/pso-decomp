@@ -23,7 +23,7 @@ struct TObjWarpLobby : public TObjAreaWarp {
     s32 pad_D4;
     NJS_MOTION *beam_motion;
     s32 pad_DC;
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjWarpLobby_size, sizeof(TObjWarpLobby) == 0xE0);

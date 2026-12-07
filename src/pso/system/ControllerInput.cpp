@@ -1,5 +1,6 @@
 #include "types.h"
 #include <dolphin/os/OSResetSW.h>
+#include <dolphin/dvd.h>
 #include <dolphin/pad.h>
 #include "pso/system/ControllerInput.h"
 #include "pso/system/ControllerInputState.h"
@@ -30,10 +31,6 @@ s8 lbl_805D5D08;
 u8 controller_reset_requested;
 s8 keyboard_reset_button_pressed;
 s8 pad_recalibration_hold_frames[4];
-// <dolphin/dvd.h> would pull in libc/math.h and its sqrtf statics.
-extern "C" {
-BOOL DVDCheckDisk();
-}
 
 // Stands in for a port with no controller: nothing held.
 PadSlot controller_default_pad_state = { 0, 0, 0, 0xFFFFFFFF, 0, 0, 0, 0, 0, 0, 0, 0, { 0 }, 0 };

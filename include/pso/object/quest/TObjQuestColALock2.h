@@ -13,7 +13,7 @@ struct TObjQuestColALock2 : public TObjQuestColBase {
     virtual void draw_debug_bounds();
     TQuestManager *thread_root; // quest_mission_manager or quest_area_manager, per manager_kind
     s32 manager_kind;
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjQuestColALock2_size, sizeof(TObjQuestColALock2) == 0xC4);

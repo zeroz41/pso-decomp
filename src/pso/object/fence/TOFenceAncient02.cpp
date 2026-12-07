@@ -38,7 +38,7 @@ void TOFenceAncient02::open() {
     set_indexed_flags(0, 8);
 }
 
-void *TOFenceAncient02::create(ObjectSetData *set_data) {
+TObjBase *TOFenceAncient02::create(ObjectSetData *set_data) {
     return new TOFenceAncient02(tl_05, set_data);
 }
 

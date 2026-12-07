@@ -1,9 +1,7 @@
 #include "types.h"
 #include <ginja/ScreenPrimitiveDraw.h>
 #include <ginja/ProjectedStripDraw.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
-#undef PSO_SDK_COMPACT_MATH
 
 void end_screen_textured_draw(void) {
     end_primitive_draw();

@@ -10,11 +10,11 @@ struct TAdEnterPPPPassGC : public TAdEnterBaseGC {
     virtual ~TAdEnterPPPPassGC();
     virtual void render();
     virtual void run_task();
-    void open_keyboard_window(void *);
-    void update_password_input(void *);
-    void request_transition(void *);
-    void forward_chg_game_mode(void *);
-    void close_windows_and_advance(void *);
+    void open_keyboard_window();
+    void update_password_input();
+    void request_transition();
+    void forward_chg_game_mode();
+    void close_windows_and_advance();
     static void set_password(const char *password);
     s32 text_length;
 };

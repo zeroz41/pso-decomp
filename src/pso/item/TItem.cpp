@@ -322,7 +322,8 @@ void TItem::interact(u16 client) {
     }
 }
 
-void handle_6x59_pick_up_item(G_PickUpItem_6x59 *cmd) {
+void handle_6x59_pick_up_item(game_subcommand *subcommand) {
+    G_PickUpItem_6x59 *cmd = static_cast<G_PickUpItem_6x59 *>(subcommand);
     cmd->bswap();
     const s16 floor = cmd->floor;
     TObjPlayer *player = get_player_by_client_id(cmd->client_id2);
@@ -398,7 +399,8 @@ void send_drop_stacked_item(TItemData *data, u16 client, f32 *pos) {
     cmd.send();
 }
 
-void handle_6x5D_drop_stacked_item(G_DropStackedItem_PC_V3_BB_6x5D *cmd) {
+void handle_6x5D_drop_stacked_item(game_subcommand *subcommand) {
+    G_DropStackedItem_PC_V3_BB_6x5D *cmd = static_cast<G_DropStackedItem_PC_V3_BB_6x5D *>(subcommand);
     cmd->bswap();
     if (get_floor_area(cmd->floor) != AREA_LOBBY) {
         FloorItem drop;
@@ -434,7 +436,8 @@ void send_buy_shop_item(TItemData *data, u16 client) {
     cmd.send();
 }
 
-void handle_6x5E_buy_shop_item(G_BuyShopItem_6x5E *cmd) {
+void handle_6x5E_buy_shop_item(game_subcommand *subcommand) {
+    G_BuyShopItem_6x5E *cmd = static_cast<G_BuyShopItem_6x5E *>(subcommand);
     cmd->bswap();
     if (cmd->header.is_remote()) {
         cmd->item_data.decode_from_network();
@@ -806,7 +809,8 @@ s32 TItem::is_custom_name_srank() {
     return data.is_custom_name_srank();
 }
 
-void handle_6x61_activate_item_effect(G_ActivateMagEffect_6x61 *cmd) {
+void handle_6x61_activate_item_effect(game_subcommand *subcommand) {
+    G_ActivateMagEffect_6x61 *cmd = static_cast<G_ActivateMagEffect_6x61 *>(subcommand);
     if (get_current_floor_area() != AREA_LOBBY) {
         cmd->bswap();
         TItem *mag = find_item_by_id(cmd->mag_item_id);

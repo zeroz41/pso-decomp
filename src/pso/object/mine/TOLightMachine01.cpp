@@ -76,7 +76,7 @@ void TOLightMachine01::destroy_instance() {
     }
 }
 
-void *TOLightMachine01::create(ObjectSetData *set_data) {
+TObjBase *TOLightMachine01::create(ObjectSetData *set_data) {
     return new TOLightMachine01(set_data);
 }
 

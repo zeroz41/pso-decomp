@@ -61,7 +61,7 @@ NJS_TEXLIST *TObjDoor::resource_param;
 BmlResource *door_resource_handle;
 s32 door_masterkey_on;
 
-void *TObjDoorJung::create(ObjectSetData *set_data) {
+TObjBase *TObjDoorJung::create(ObjectSetData *set_data) {
     return new TObjDoorJung(tl_05, set_data);
 }
 
@@ -87,7 +87,7 @@ void TObjDoor::free_resources() {
     }
 }
 
-void *TObjDoor::create(ObjectSetData *set_data) {
+TObjBase *TObjDoor::create(ObjectSetData *set_data) {
     return new TObjDoor(tl_05, set_data);
 }
 

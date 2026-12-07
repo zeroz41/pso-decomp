@@ -39,7 +39,7 @@ struct TObjFish : public TObjBase {
     TObjFishEntry *fish; // the fish
     static void free_resource();
     static void load_area_resource();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjFishEntry_size, sizeof(TObjFishEntry) == 0x44);

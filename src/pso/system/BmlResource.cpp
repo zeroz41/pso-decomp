@@ -32,7 +32,7 @@ extern "C" {
 char tmp_buf_name[32];
 u8 bml_load_state;
 u8 *lobby_download_buffer;
-s32 lbl_805D4AD0;
+s32 bml_archive_load_started;
 s32 tmp_buf_free_flag;
 u8 *bml_load_buffer;
 AdxfHandle *lobby_bml_file_handle;
@@ -70,8 +70,7 @@ static inline void request_motions(BmlResource *resource, const char **list) {
     for (i = 0; *list != 0; list++, i++) {
         req.motion = &resource->motions[i].motion;
         req.resource = resource;
-        create_named_entry(*list, lobby_download_buffer, reinterpret_cast<BmlLoadCallback>(LoadBinMotionCallBack), &req,
-                           &handle);
+        create_named_entry(*list, lobby_download_buffer, LoadBinMotionCallBack, &req, &handle);
         resource->add_resource_handle(handle);
     }
 }
@@ -130,8 +129,7 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind, const char 
             req.resource = resource;
             req.entry = &resource->models[i];
             req.size = TGStream::get_resource_file_size(*p);
-            create_named_entry(*p, lobby_download_buffer, reinterpret_cast<BmlLoadCallback>(LoadBinModelCallBack), &req,
-                               &handle);
+            create_named_entry(*p, lobby_download_buffer, LoadBinModelCallBack, &req, &handle);
             resource->add_resource_handle(handle);
         }
         request_motions(resource, motions);
@@ -176,7 +174,7 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
     flags = this->flags;
     if (flags & 1) {
         pump_frames();
-        lbl_805D4AD0 = 1;
+        bml_archive_load_started = 1;
         {
             TGStream st(descriptor->archive_filename, 0);
             if (st.get_file_size() <= 0) {
@@ -311,7 +309,7 @@ void BmlResource::reset() {
     loaded_models = 0;
     handle_count = 0;
     arena_offset = 0;
-    lbl_805D4AD0 = 0;
+    bml_archive_load_started = 0;
 }
 
 BmlResource::~BmlResource() {
@@ -426,7 +424,8 @@ s32 LoadBinMotionSub(BmlResource *resource, s32 index, u8 *bytes) {
     return 1;
 }
 
-void LoadBinModelCallBack(BmlModelLoadRequest *request) {
+void LoadBinModelCallBack(void *context) {
+    BmlModelLoadRequest *request = static_cast<BmlModelLoadRequest *>(context);
     char name[32];
     BmlTextureLoadRequest params;
     u32 i;
@@ -465,7 +464,8 @@ void LoadBinModelCallBack(BmlModelLoadRequest *request) {
     check_bin_model_loaded(request->resource);
 }
 
-void LoadBinMotionCallBack(BmlMotionLoadRequest *request) {
+void LoadBinMotionCallBack(void *context) {
+    BmlMotionLoadRequest *request = static_cast<BmlMotionLoadRequest *>(context);
     u32 position;
     u32 kind;
     *request->motion = NULL;

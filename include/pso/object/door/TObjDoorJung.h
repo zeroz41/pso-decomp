@@ -13,7 +13,7 @@ struct TObjDoorJung : public TODoorBase {
     virtual void render();
     s32 active_light_count;
     static void free_buffers();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjDoorJung_size, sizeof(TObjDoorJung) == 0xD8);

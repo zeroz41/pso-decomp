@@ -61,7 +61,7 @@ void TOKurage::destroy_static_instance() {
     }
 }
 
-void *TOKurage::create(ObjectSetData *set_data) {
+TObjBase *TOKurage::create(ObjectSetData *set_data) {
     return new TOKurage(tl_05, set_data);
 }
 

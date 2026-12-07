@@ -7,7 +7,7 @@
 struct TOVS2Wreck03 : public TOVS2 {
     TOVS2Wreck03(ObjectSetData *set_data);
     virtual ~TOVS2Wreck03();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOVS2Wreck03_size, sizeof(TOVS2Wreck03) == 0xD0);

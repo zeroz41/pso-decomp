@@ -40,7 +40,7 @@ TObjCollision::~TObjCollision() {
     this->unregister_object_by_id();
 }
 
-void *TObjCollision::create(ObjectSetData *set_data) {
+TObjBase *TObjCollision::create(ObjectSetData *set_data) {
     return new TObjCollision(tl_06, set_data);
 }
 

@@ -45,6 +45,15 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.h"
+#include "pso/enemy/shinowa/TObjEneMe3ShinowaReal.h"
+#include <ginja/AngleLookup.h>
+#include <ginja/MatrixOps.h>
+#include "pso/boss/volopt/EnemyEffectHelpers.h"
+#include "pso/object/TDeadSpot.h"
+#include "pso/object/base/TObjBase.h"
+#include "pso/player/PlayerCommands.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *re2_flower_class_name = re2_flower_class_name_string;
 // The variant's movement block (dispatch_shared_handler_a of re2_flower_param_ids), set by the constructor.
@@ -133,7 +142,7 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : T
     flags = 0;
     if (get_current_floor_area() == AREA_TOWER) {
         flags |= 0x800;
-    } else if (random_ratio() <= re2_flower_rare_chance) {
+    } else if (random_ratio() <= 0.002f) {
         flags |= 0x400;
     }
     init_position_vectors();
@@ -185,7 +194,7 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : T
     blink_level = 0;
     for (s32 i = 0; i < 2; i++) {
         VecCopy(&node_points[i], &position);
-        node_points[i].y += re2_flower_fifteen;
+        node_points[i].y += 15.0f;
     }
     appear_fade.reset_obstruction_fade();
     state_step = 0;
@@ -301,7 +310,7 @@ void TObjEneRe2Flower::run_miss_reaction() {}
 
 void TObjEneRe2Flower::sync_center_offset() {
     VecCopy(&this->body_center, &this->position);
-    this->body_center.y = this->body_center.y + re2_flower_body_center_height;
+    this->body_center.y += 8.0f;
     VecCopy(&this->center, &this->body_center);
 }
 
@@ -355,8 +364,7 @@ TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
             break;
         }
     }
-    if (result->is_valid_target() &&
-        horizontal_distance_squared(&position, &result->position) < re2_flower_player_range_sq) {
+    if (result->is_valid_target() && horizontal_distance_squared(&position, &result->position) < 10000.0f) {
         return result;
     }
     return NULL;
@@ -461,7 +469,7 @@ void TObjEneRe2Flower::state_wait(s32 reason) {
         enemy_clear_target();
         return;
     case ENEMY_STATE_DECIDE:
-        if (check_hit_flag() == 0 && update_linked_position(re2_flower_acquire_range) != 0) {
+        if (check_hit_flag() == 0 && update_linked_position(250.0f) != 0) {
             transition_enemy_state(3);
         }
     case ENEMY_STATE_LEAVE:
@@ -502,14 +510,14 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (check_hit_flag() == 0) {
             d = destination_distance;
-            if (d > re2_flower_lose_target_distance || current_target == NULL) {
+            if (d > 300.0f || current_target == NULL) {
                 transition_enemy_state(2);
-            } else if (d < re2_flower_attack_distance) {
+            } else if (d < 50.0f) {
                 t = angle_difference_abs(rotation.y, target_angle);
                 if (t < attack_params->get_attack_angle()) {
                     transition_enemy_state(5);
                 }
-            } else if ((f32)state_timer > re2_flower_track_timeout) {
+            } else if ((f32)state_timer > 100.0f) {
                 transition_enemy_state(4);
             }
         }
@@ -518,12 +526,12 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
         advance_animation();
         idx = NO_ENTITY_ID;
         if (tick_period_counter(this, &retarget_counter, 20) != 0) {
-            if (destination_distance > re2_flower_retarget_margin) {
+            if (destination_distance > 30.0f) {
                 if (is_confused()) {
-                    idx = enemy_nearest_visible_enemy(destination_distance - re2_flower_retarget_margin);
+                    idx = enemy_nearest_visible_enemy(destination_distance - 30.0f);
                 }
                 if (idx == NO_ENTITY_ID) {
-                    idx = enemy_find_nearest_player_in_range(destination_distance - re2_flower_retarget_margin);
+                    idx = enemy_find_nearest_player_in_range(destination_distance - 30.0f);
                 }
                 if (idx != NO_ENTITY_ID) {
                     enemy_set_target_id(idx);
@@ -572,15 +580,15 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
             }
         }
         if (charge_effect != NULL) {
-            if (frame < re2_flower_fifteen) {
+            if (frame < 15.0f) {
                 charge_effect->set_position(&node_points[1]);
             } else {
                 charge_effect->enable();
             }
         }
-        if (is_passing_frame(re2_flower_twelve)) {
+        if (is_passing_frame(12.0f)) {
             VecCopy(&pos, &node_points[0]);
-            pos.y = re2_flower_twelve + position.y;
+            pos.y = 12.0f + position.y;
             if (is_tower_variant() || TObjEneDD::check_v2_mode()) {
                 TTecMegid::create_ex(this, &pos, rotation.y,
                                      TObjEneDD::clamp_frame_index(re2_flower_movement_params->values.integers[0]));
@@ -627,7 +635,7 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
         case 0:
             if (is_passing_frame((frame_count - re2_flower_one) - play_speed)) {
                 swing_count++;
-                if ((f32)swing_count >= re2_flower_three) {
+                if ((f32)swing_count >= 3.0f) {
                     state_timer = 1;
                     play_speed = re2_flower_zero;
                 }
@@ -635,7 +643,7 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
                 if (enemy_check_target_valid() != 0) {
                     if (current_target->select_melee_contact_body(this, re2_flower_one) != 0) {
                         current_target->receive_physical_attack(this, re2_flower_one);
-                        current_target->apply_knockback_from_attacker(this, re2_flower_three);
+                        current_target->apply_knockback_from_attacker(this, 3.0f);
                     }
                 }
                 play_sound_effect(remap_sound_for_variant(0x4003A814), &position, 0, 0);
@@ -653,5 +661,166 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
     case ENEMY_STATE_LEAVE:
         flags &= ~2;
         break;
+    }
+}
+
+void TObjEneRe2Flower::state_curse(s32 reason) {
+    TObjPlayer *t;
+    switch (reason) {
+    case ENEMY_STATE_ENTER:
+        requested_action = 1;
+        clear_intangible();
+        set_invulnerable();
+        clear_child_flags();
+        flags &= ~8;
+        state_step = 0;
+        state_timer = 0;
+        break;
+    case ENEMY_STATE_DECIDE:
+        if (state_step >= 30) {
+            transition_enemy_state(3);
+        }
+        break;
+    case ENEMY_STATE_UPDATE:
+        advance_animation();
+        if (state_step == 6) {
+            t = find_target_in_range();
+            if (t != NULL) {
+                new TObjEneRe2Flower_EffCurse3(this, (TObjBase *)t);
+                current_target = (TObjChara *)t;
+                state_timer = 1;
+                play_sound_effect(remap_sound_for_variant(0x4003A50F), &position, 0, 0);
+                play_effect_if_v2(-0x200);
+            }
+        } else if (state_step == 25 && state_timer != 0 && current_target->is_alive()) {
+            if (is_tower_variant()) {
+                if (is_player_entity_id(current_target->get_entity_id())) {
+                    send_6x2F_change_player_hp(entity_id, current_target->get_entity_id(), 1);
+                }
+            } else {
+                DirectAttackPayload p = flower_curse_attack[0];
+                current_target->receive_direct_attack(this, p, current_target->bodies, -1, -1);
+            }
+        }
+        state_step++;
+        update_ground_contact();
+        update_body_colliders();
+        noop();
+        break;
+    case ENEMY_STATE_LEAVE:
+        actorFlags &= ~0x04000000;
+        flags &= ~2;
+        break;
+    }
+}
+
+void TObjEneRe2Flower::state_damaged(s32 reason) {
+    switch (reason) {
+    case ENEMY_STATE_ENTER:
+        requested_action = 4;
+        clear_intangible();
+        clear_child_flags();
+        flags &= ~8;
+        debug_effect_hook(242);
+        play_sound_effect(remap_sound_for_variant(0x4003AB13), &position, 0, 0);
+        play_effect_if_v2(-0x200);
+        break;
+    case ENEMY_STATE_DECIDE:
+        if (test_motion_held()) {
+            if (next_mode == 8) {
+                transition_enemy_state(next_mode);
+            } else if (hp < hpmax / 4) {
+                transition_enemy_state(8);
+            } else if (random_ratio() < 0.3f) {
+                transition_enemy_state(6);
+            } else {
+                transition_enemy_state(next_mode);
+            }
+        }
+        break;
+    case ENEMY_STATE_UPDATE:
+        advance_animation();
+        update_ground_contact();
+        update_body_colliders();
+        noop();
+        break;
+    case ENEMY_STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_HIT;
+        flags &= ~2;
+        clear_attack_receipts();
+        break;
+    }
+}
+
+void TObjEneRe2Flower::state_die(s32 reason) {
+    Vec effect_pos;
+    f32 x;
+    switch (reason) {
+    case ENEMY_STATE_ENTER:
+        requested_action = 5;
+        clear_intangible();
+        clear_child_flags();
+        flags &= ~8;
+        refresh_and_send_entity_flags();
+        debug_effect_hook(242);
+        state_step = 0;
+        sink_depth = re2_flower_zero;
+        play_sound_effect(remap_sound_for_variant(0x4003A812), &position, 0, 0);
+        play_effect_if_v2(-0x200);
+        return;
+    case ENEMY_STATE_DECIDE:
+        if (state_step == 2) {
+            transition_enemy_state(11);
+        }
+    case ENEMY_STATE_LEAVE:
+        return;
+    case ENEMY_STATE_UPDATE:
+        switch (state_step) {
+        case 0:
+            advance_animation();
+            if (test_motion_held()) {
+                state_step = 1;
+                x = re2_flower_ten * sin_table_lookup(rotation.y);
+                effect_pos.y = re2_flower_zero;
+                effect_pos.x = x;
+                effect_pos.z = re2_flower_ten * cos_table_lookup(rotation.y);
+                vec3_add_to(&effect_pos, &position);
+                if (is_tower_variant()) {
+                    spawn_dead_spot_kind0_scale7_5(&effect_pos, 50);
+                    create_particle_emitter_pair(&effect_pos);
+                    appear_fade.init_death_params();
+                } else {
+                    spawn_dead_spot_kind1_scale2_5(&effect_pos, 50);
+                    spawn_ground_effect(&effect_pos, 70);
+                }
+            }
+            update_ground_contact();
+            return;
+        case 1:
+            if (is_tower_variant()) {
+                if (appear_fade.decay_value_toward_floor() != 0) {
+                    state_step = 2;
+                    return;
+                }
+            } else {
+                position.y -= 0.1f;
+                sink_depth += 0.1f;
+                if (sink_depth > 20.0f) {
+                    state_step = 2;
+                }
+            }
+            break;
+        }
+        break;
+    }
+}
+
+void TObjEneRe2Flower::state_destroy(s32 reason) {
+    switch (reason) {
+    case ENEMY_STATE_UPDATE:
+        return;
+    case ENEMY_STATE_DECIDE:
+        queue_destruction();
+        return;
     }
 }

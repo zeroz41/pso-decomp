@@ -25,12 +25,10 @@
 #include <dolphin/os.h>
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/gx/GXGeometry.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXLighting.h>
 #include <dolphin/gx/GXPixel.h>
 #include <dolphin/gx/GXVert.h>
 #include <dolphin/gx/GXTev.h>
-#undef PSO_SDK_COMPACT_MATH
 
 
 

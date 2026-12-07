@@ -81,11 +81,9 @@ void TAdEnterPPPPassGC::run_task() {
     this->get_title_position(password_screen_status_line_position);
     this->prev_state = password_entry_dispatch_state;
     static StateHandler tbl[5] = {
-        (StateHandler)&TAdEnterPPPPassGC::open_keyboard_window,
-        (StateHandler)&TAdEnterPPPPassGC::update_password_input,
-        (StateHandler)&TAdEnterPPPPassGC::request_transition,
-        (StateHandler)&TAdEnterPPPPassGC::forward_chg_game_mode,
-        (StateHandler)&TAdEnterPPPPassGC::close_windows_and_advance,
+        &TAdEnterPPPPassGC::open_keyboard_window,      &TAdEnterPPPPassGC::update_password_input,
+        &TAdEnterPPPPassGC::request_transition,        &TAdEnterPPPPassGC::forward_chg_game_mode,
+        &TAdEnterPPPPassGC::close_windows_and_advance,
     };
     (this->*tbl[password_entry_dispatch_state])();
     if (this->prev_state != password_entry_dispatch_state) {
@@ -93,7 +91,7 @@ void TAdEnterPPPPassGC::run_task() {
     }
 }
 
-void TAdEnterPPPPassGC::open_keyboard_window(void *arg) {
+void TAdEnterPPPPassGC::open_keyboard_window() {
     prompt_window = show_message_window(this, 3);
     callback_window = create_default_callback();
     if (select_cursor != NULL) {
@@ -105,7 +103,7 @@ void TAdEnterPPPPassGC::open_keyboard_window(void *arg) {
     password_entry_dispatch_state = 1;
 }
 
-void TAdEnterPPPPassGC::update_password_input(void *arg) {
+void TAdEnterPPPPassGC::update_password_input() {
     char *buf;
     s32 cur;
     buf = password_entry_keyboard_control->realloc_buffer();
@@ -163,15 +161,15 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
     delete[] buf;
 }
 
-void TAdEnterPPPPassGC::request_transition(void *arg) {
+void TAdEnterPPPPassGC::request_transition() {
     TAdMultiChgGameModeGC::open_lic_agreement_scene();
 }
 
-void TAdEnterPPPPassGC::forward_chg_game_mode(void *arg) {
+void TAdEnterPPPPassGC::forward_chg_game_mode() {
     TAdMultiChgGameModeGC::open_enter_serial_access_scene();
 }
 
-void TAdEnterPPPPassGC::close_windows_and_advance(void *arg) {
+void TAdEnterPPPPassGC::close_windows_and_advance() {
     s32 tick;
     if (prompt_window != NULL) {
         prompt_window->close();

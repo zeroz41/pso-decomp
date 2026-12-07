@@ -18,7 +18,7 @@ public:
     virtual void update_closing();
     virtual void update_demo();
     void play_ambient_loop_sound();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
 };

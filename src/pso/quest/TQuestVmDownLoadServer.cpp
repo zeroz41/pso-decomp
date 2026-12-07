@@ -185,8 +185,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
         quest_download_kind = head->download_kind;
         if (strncmp(ext, "dat", 4) == 0) {
             strncpy(quest_download_file_state.name, head->filename, sizeof(quest_download_file_state.name));
-            // 34 bytes: the copy also takes the 2 bytes after the 32-byte path.
-            strncpy(quest_download_file_state.title, head->path, 34);
+            strncpy(quest_download_file_state.title, head->path, sizeof(head->path));
             s = &quest_download_file_state;
             s->size = (s32)head->file_size + 8;
             s->data = (u8 *)alloc(s->size);
@@ -195,8 +194,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
             quest_total_download_bytes += (s32)head->file_size;
         } else if (strncmp(ext, "bin", 4) == 0) {
             strncpy(quest_download_file_slot.name, head->filename, sizeof(quest_download_file_slot.name));
-            // 34 bytes: the copy also takes the 2 bytes after the 32-byte path.
-            strncpy(quest_download_file_slot.title, head->path, 34);
+            strncpy(quest_download_file_slot.title, head->path, sizeof(head->path));
             s = &quest_download_file_slot;
             s->size = (s32)head->file_size + 8;
             s->data = (u8 *)alloc(s->size);
@@ -208,8 +206,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
             }
         } else if (strncmp(ext, "pvr", 4) == 0) {
             strncpy(quest_download_file_info.name, head->filename, sizeof(quest_download_file_info.name));
-            // 34 bytes: the copy also takes the 2 bytes after the 32-byte path.
-            strncpy(quest_download_file_info.title, head->path, 34);
+            strncpy(quest_download_file_info.title, head->path, sizeof(head->path));
             quest_download_file_info.size = (s32)head->file_size;
             quest_download_file_info.data = (u8 *)alloc(quest_download_file_info.size);
             memset(quest_download_file_info.data, 0, (s32)head->file_size);
@@ -220,8 +217,7 @@ void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_hea
             }
         } else if (strncmp(ext, "gba", 4) == 0) {
             strncpy(quest_download_file_header.name, head->filename, sizeof(quest_download_file_header.name));
-            // 34 bytes: the copy also takes the 2 bytes after the 32-byte path.
-            strncpy(quest_download_file_header.title, head->path, 34);
+            strncpy(quest_download_file_header.title, head->path, sizeof(head->path));
             quest_download_file_header.size = (s32)head->file_size;
             quest_download_file_header.data = (u8 *)alloc(quest_download_file_header.size);
             quest_gba_download_complete = 0;

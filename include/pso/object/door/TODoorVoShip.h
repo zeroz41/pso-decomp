@@ -23,7 +23,7 @@ struct TODoorVoShip : public TObjMapObject {
     virtual ~TODoorVoShip();
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_static_data();
     static void load_shared_resource();
 

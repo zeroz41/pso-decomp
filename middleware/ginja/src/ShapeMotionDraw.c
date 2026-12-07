@@ -1,6 +1,4 @@
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "types.h"
 #include <stddef.h>
 #include <ginja/ModelDrawCallback.h>

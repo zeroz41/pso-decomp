@@ -428,7 +428,7 @@ TObjContainerItem::~TObjContainerItem() {
     free_collision_body_parts(this);
 }
 
-void *TObjContainerItem::create(ObjectSetData *set_data) {
+TObjBase *TObjContainerItem::create(ObjectSetData *set_data) {
     return new TObjContainerItem(tl_05, set_data);
 }
 
@@ -516,7 +516,7 @@ TObjContainerEnemy::~TObjContainerEnemy() {
     free_collision_body_parts(this);
 }
 
-void *TObjContainerEnemy::create(ObjectSetData *set_data) {
+TObjBase *TObjContainerEnemy::create(ObjectSetData *set_data) {
     return new TObjContainerEnemy(tl_05, set_data);
 }
 
@@ -629,7 +629,7 @@ TObjContainerNoItem::~TObjContainerNoItem() {
     free_collision_body_parts(this);
 }
 
-void *TObjContainerNoItem::create(ObjectSetData *set_data) {
+TObjBase *TObjContainerNoItem::create(ObjectSetData *set_data) {
     return new TObjContainerNoItem(tl_05, set_data);
 }
 
@@ -810,7 +810,7 @@ void TObjContainerAbeItem::apply_saved_state(QuestObjectEntry *state, s32 live) 
     }
 }
 
-void *TObjContainerAbeItem::create(ObjectSetData *set_data) {
+TObjBase *TObjContainerAbeItem::create(ObjectSetData *set_data) {
     return new TObjContainerAbeItem(tl_05, set_data);
 }
 

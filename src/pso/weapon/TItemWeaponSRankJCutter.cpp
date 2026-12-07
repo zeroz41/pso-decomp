@@ -28,9 +28,9 @@ void init_slicer_launch_state(SlicerLaunchState *s) {
     s->spin_velocity = -ANGLE_DEGREES(60);
 }
 
-void enlarge_s_rank_j_cutter_blade(TObjBase *object) {
+void enlarge_s_rank_j_cutter_blade(TObject *object) {
     if (object != NULL) {
-        TObjBase *slicer = object;
+        TObjBase *slicer = static_cast<TObjBase *>(object);
         slicer->scale.x = 1.6f;
         slicer->scale.y = 1.6f;
         slicer->scale.z = 1.6f;
@@ -68,5 +68,5 @@ void TItemWeaponSRankJCutter::emit_marker_effects() {
     tec.facing = owner->rotation.y;
     get_joint_position(3, &tec.first_joint);
     get_joint_position(2, &tec.second_joint);
-    TItemAttacker::spawn_item_timer(TTecSlicer::create(&tec), (ItemTimerCallback)enlarge_s_rank_j_cutter_blade, 3);
+    TItemAttacker::spawn_item_timer(TTecSlicer::create(&tec), enlarge_s_rank_j_cutter_blade, 3);
 }

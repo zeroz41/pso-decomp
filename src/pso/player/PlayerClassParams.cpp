@@ -29,9 +29,6 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/player/PlayerClassFlags.h"
 
-extern "C" {
-s8 clamp_class_index(s8 cls);
-}
 // The PlyLevelTbl.cpt archive: its first word points to the per-class level rows.
 PlayerLevelTableRow ***ply_level_table;
 f32 lookup_attack_marker(s32 handle, s16 falz_phase, s16 strike_count, s32 class_flags);

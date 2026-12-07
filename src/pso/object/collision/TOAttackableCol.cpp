@@ -111,8 +111,8 @@ TOAttackableCol::~TOAttackableCol() {
 
 extern "C" {
 
-void *TOAttackableCol::create(ObjectSetData *set_data) {
-    void *o;
+TObjBase *TOAttackableCol::create(ObjectSetData *set_data) {
+    TObjBase *o;
     o = new TOAttackableCol(set_data);
     return o;
 }
@@ -252,7 +252,8 @@ void TOAttackableCol::send_state_change(u16 state) {
 }
 }
 
-void handle_6x91_update_attackable_col_state(G_UpdateAttackableColState_6x91 *command) {
+void handle_6x91_update_attackable_col_state(game_subcommand *subcommand) {
+    G_UpdateAttackableColState_6x91 *command = static_cast<G_UpdateAttackableColState_6x91 *>(subcommand);
     TOAttackableCol *col;
     s32 mode;
 

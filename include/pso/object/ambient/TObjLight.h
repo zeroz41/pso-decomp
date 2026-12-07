@@ -11,7 +11,7 @@ struct PointLight;
 struct TObjLight : public TObjBase {
     TObjLight(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjLight();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     void *init_from_source(void *, int, int);
     u32 light_room;  // the set entry's room
     s32 oscillation; // 0x94: the swing of a pulsing light, in degrees

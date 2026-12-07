@@ -124,7 +124,7 @@ void TBoss6Demo15_TYPE2_WAIT::create_csn_objects() {
         set.rotation[1] = e->rotation_y;
         set.rotation[2] = 0;
         VecCopy(&set.scale, &e->scale);
-        csn_objects[i] = TObjMapCsn::create(&set);
+        csn_objects[i] = static_cast<TObjMapCsn *>(TObjMapCsn::create(&set));
     }
 }
 

@@ -140,7 +140,7 @@ void TOTrapAncient01::release_static_resource() {
     }
 }
 
-void *TOTrapAncient01::create(ObjectSetData *set_data) {
+TObjBase *TOTrapAncient01::create(ObjectSetData *set_data) {
     return new TOTrapAncient01(tl_05, set_data);
 }
 
@@ -246,7 +246,7 @@ void TOTrapAncient01::update_springing() {
                 this->dist -= player->get_body_radius(0);
                 if (dist < this->dist * this->dist) {
                     if (target->is_locally_controlled()) {
-                        send_6x2C_impose_hold(player, &position, -1, 0, this->dist);
+                        send_6x2C_impose_hold(this->dist, player, &position, -1, 0);
                         obj_set_flag_20000(player);
                     }
                 } else {

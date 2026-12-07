@@ -28,7 +28,7 @@ struct TODoorMachine01 : public TODoorBase {
     virtual void update_door_switch_state();
     void draw_switch_light(NJS_OBJECT *node, s32 lit);
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void destroy();
     static void load_resources();
 

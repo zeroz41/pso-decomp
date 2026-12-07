@@ -160,14 +160,14 @@ void TLightGlare::render() {
     end_effect_render();
 }
 
-void *TLightGlare::create(ObjectSetData *set_data) {
+TObjBase *TLightGlare::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
         return NULL;
     }
     return new TLightGlare(set_data, tl_particle);
 }
 
-void *TLightGlareSwitch::create(ObjectSetData *set_data) {
+TObjBase *TLightGlareSwitch::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
         return NULL;
     }

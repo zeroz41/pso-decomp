@@ -509,8 +509,8 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
 
 #pragma pop
 
-void handle_6xA5_olga_flow_boss_actions(game_command_header *command) {
-    OlgaFlowType2ActionMsg *packet = reinterpret_cast<OlgaFlowType2ActionMsg *>(command);
+void handle_6xA5_olga_flow_boss_actions(game_subcommand *subcommand) {
+    OlgaFlowType2ActionMsg *packet = static_cast<OlgaFlowType2ActionMsg *>(subcommand);
     TBoss6Type2 *boss;
     s32 state;
     packet->swap_entity_id();

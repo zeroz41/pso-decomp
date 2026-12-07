@@ -8,9 +8,7 @@
 #include <musyx/musyx.h>
 #include <dolphin/ar.h>
 #include <dolphin/ai.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/vi.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/system/vector.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/TLoadCtrl.h"

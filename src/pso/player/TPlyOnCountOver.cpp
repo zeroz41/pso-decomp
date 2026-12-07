@@ -103,7 +103,7 @@ s32 TObjPlayer::interpolate_angle(s32 from_angle, s32 to_angle, s32 *step) {
 
 void PlayerShrinkPacket::send() {
     byte_swap();
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void PlayerShrinkPacket::initialize() {
@@ -125,7 +125,7 @@ void PlayerShrinkPacket::byte_swap() {
 
 void PlayerRestoreSizePacket::send() {
     bswap_g_client_id_header(&header);
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void PlayerRestoreSizePacket::initialize() {
@@ -325,7 +325,8 @@ void PlayerScaleState::shrink(f32 scalar) {
     this->scalar = scalar;
 }
 
-void handle_6x87_shrink_player(const PlayerShrinkPacket *input) {
+void handle_6x87_shrink_player(game_subcommand *subcommand) {
+    const PlayerShrinkPacket *input = static_cast<const PlayerShrinkPacket *>(subcommand);
     PlayerShrinkPacket packet;
     packet.initialize();
     packet.copy_from(*input);
@@ -351,7 +352,8 @@ void PlayerScaleState::clear_shrink_flag() {
     flags.clear(1);
 }
 
-void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket *input) {
+void handle_6x88_restore_shrunken_player(game_subcommand *subcommand) {
+    const PlayerRestoreSizePacket *input = static_cast<const PlayerRestoreSizePacket *>(subcommand);
     PlayerRestoreSizePacket packet;
     packet.initialize();
     packet.copy_from(*input);

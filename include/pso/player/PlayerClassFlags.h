@@ -1,6 +1,8 @@
 #ifndef PSO_PLAYER_PLAYER_CLASS_FLAGS_H
 #define PSO_PLAYER_PLAYER_CLASS_FLAGS_H
 
+#include "types.h"
+
 enum player_class_flags {
     CLASS_FLAG_MALE = 0x01,
     CLASS_FLAG_FEMALE = 0x02,
@@ -38,5 +40,8 @@ enum player_class_id {
     // card made from a short mail.
     CHAR_CLASS_UNKNOWN = 12,
 };
+
+// cls, or 0 when it is not a character class.
+s8 clamp_class_index(s8 cls);
 
 #endif

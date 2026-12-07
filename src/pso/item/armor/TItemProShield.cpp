@@ -81,8 +81,9 @@ TItemProShield::TItemProShield(TObject *parent, u8 *item) : TItemEquipBase(paren
     technique_boosts = get_shield_pmt_entry(pmt->technique_boost);
     dfp_range = pmt->dfp_range;
     evp_range = pmt->evp_range;
-    dfp_bonus = TItemData::get_dfp_bonus(item);
-    evp_bonus = TItemData::get_evp_bonus(item);
+    TItemData *record = reinterpret_cast<TItemData *>(item);
+    dfp_bonus = TItemData::get_dfp_bonus(record);
+    evp_bonus = TItemData::get_evp_bonus(record);
     shield_flags = 0;
     set_attach_joint(36);
     apply_shield_effect_flags();

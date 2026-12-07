@@ -35,6 +35,6 @@ void set_player_quest_control_flag(TObjPlayer *player);
 // The quest opcodes p_noncol and p_col.
 void clear_hashi_versus2_flag(void);
 void set_hashi_versus2_flag(void);
-void *create_npc(ObjectSetData *set_data);
+TObjBase *create_npc(ObjectSetData *set_data);
 
 #endif

@@ -46,7 +46,7 @@ void TOSignCave01::release_static_resource() {
     }
 }
 
-void *TOSignCave01::create(ObjectSetData *set_data) {
+TObjBase *TOSignCave01::create(ObjectSetData *set_data) {
     return new TOSignCave01(tl_05, set_data);
 }
 

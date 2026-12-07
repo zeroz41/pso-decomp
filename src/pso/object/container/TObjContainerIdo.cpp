@@ -113,7 +113,7 @@ void TObjContainerIdo::free_resources() {
     }
 }
 
-void *TObjContainerIdo::create(ObjectSetData *set) {
+TObjBase *TObjContainerIdo::create(ObjectSetData *set) {
     return new TObjContainerIdo(tl_05, set);
 }
 

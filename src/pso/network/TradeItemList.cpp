@@ -606,11 +606,12 @@ void handle_trade_received_items(TTradeList *trade_list) {
     }
 }
 
-void handle_6xA7(void) {}
+void handle_6xA7(game_subcommand *) {}
 
 LAYOUT_ASSERT(TradeProposalStateHandlersSize, sizeof(trade_proposal_state_handlers) == 0x140);
 
-void handle_6xA6_modify_trade_proposal(G_ModifyTradeProposal_6xA6 *packet) {
+void handle_6xA6_modify_trade_proposal(game_subcommand *subcommand) {
+    G_ModifyTradeProposal_6xA6 *packet = static_cast<G_ModifyTradeProposal_6xA6 *>(subcommand);
     TradeProposalHandler handler;
     u16 client_id;
     u8 what;

@@ -23,7 +23,7 @@ struct TOTrapAncient02 : public TOTrap {
 
     void render_particle_chain();
     void draw_effect_chain();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void destroy_instance();
     static void load_resources();
 };

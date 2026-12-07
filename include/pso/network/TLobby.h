@@ -215,7 +215,6 @@ struct TLobby : public TObject {
     void destroy_matching_children();
     static void send_compressed_packet_6c(s32 client_id);
     static void send_cmd_6B(s32 client_id);
-    u8 *create_new_floor_windows();
     static void append_float_value(s32 reg);
     static void append_int_param(s32 reg);
     static void send_simple_mail(s32 target_card_id, void *message);
@@ -289,7 +288,6 @@ struct TLobby : public TObject {
     static void remove_player(unsigned int, int, int);
     static void request_game_list();
     static void reset(int);
-    static void reset_random_enemies_mode(TObject *fade);
     static void reset_state(int msg);
     static void reset_state_flags();
     static void retire_lobby_player(int, int);
@@ -356,7 +354,6 @@ struct TLobby : public TObject {
     static s32 lobby_block_high; // high byte of the 0x67 lobby join packet's block number; never read
 };
 
-void call_funcs_reverse(void *table, unsigned int size);
 void send_6x75_quest_flag(u16 flag, s16 action, s32 difficulty);
 void send_6x75_quest_flag_cur_difficulty(u16 flag, s16 action);
 
@@ -391,15 +388,14 @@ TQuestThread *create_quest_stats_thread(s32 label);
 
 char *get_lobby_name();
 
-struct CompressedSyncPacket;
-struct PlayerSyncPacket;
+struct game_subcommand;
 
 // 6x6B-6x6E: the compressed game-state blocks a joining client receives; 6x70: a player's state and inventory.
-void handle_6x6B_sync_game_state(CompressedSyncPacket *pkt);
-void handle_6x6C_sync_game_state(CompressedSyncPacket *pkt);
-void handle_6x6D_sync_game_state(CompressedSyncPacket *pkt);
-void handle_6x6E_sync_game_state(CompressedSyncPacket *pkt);
-void handle_6x70_sync_player_disp_and_inventory(PlayerSyncPacket *pkt);
+void handle_6x6B_sync_game_state(game_subcommand *subcommand);
+void handle_6x6C_sync_game_state(game_subcommand *subcommand);
+void handle_6x6D_sync_game_state(game_subcommand *subcommand);
+void handle_6x6E_sync_game_state(game_subcommand *subcommand);
+void handle_6x70_sync_player_disp_and_inventory(game_subcommand *subcommand);
 
 // The battle rule settings (0x24 bytes) the TLobby rule accessors read and write.
 

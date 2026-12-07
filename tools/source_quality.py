@@ -30,6 +30,7 @@ import dataclasses
 import itertools
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -112,10 +113,18 @@ CATALOG: tuple[Pattern, ...] = (
        "s32 draw_sprite(s32 id); defined as void draw_sprite(u8 id)", _NEVER, "linkage",
        fix="include the owner's header in place of the local declaration; if the two disagree, " + _FIX_TYPE),
     _p("self_param", "self receivers in C++", "void widget_draw(TWidget *self)", _NEVER, "linkage"),
-    # a definition under extern "C" whose symbol is mangled: CodeWarrior keeps the C++ linkage of an earlier
-    # prototype, so the build matches while the source says C
+    # a definition under extern "C" whose symbol is mangled, or any extern "C" declaration after a declaration the
+    # unit gives C++ linkage: CodeWarrior keeps the first linkage, so the build matches while the source says C
     _p("extern_c_cxx", 'C++ functions defined under extern "C"', 'extern "C" { void widget_reset(TWidget *w) {',
-       _NEVER, "linkage", sources_only=True),
+       _NEVER, "linkage", sources_only=True,
+       fix='drop the extern "C" around the function (its other declarations and the header\'s prototype give it '
+           "C++ linkage); if its symbol is C, give the header's prototype extern \"C\" instead"),
+    # a library header the game's code includes that brings in the SDK's types.h and with it the SDK's libc headers
+    _p("sdk_types", "Game includes that reach the SDK's types.h", "#include <dolphin.h>",
+       _NEVER, "linkage",
+       fix="in the library header named, write #include <types.h> for <dolphin/types.h> (as dolphin/card.h does: the "
+           "game's flags find include/types.h, the SDK's its own; \"types.h\" would make g++ read the SDK's copy next "
+           "to the header); check the includers' objects with check_pr"),
     _p("static_init", "Hand-written static initializers",
        '__declspec(section ".ctors") static void *const init = (void *)__sinit_TWidget_cpp;', _NEVER, "linkage",
        sources_only=True, needle=r"ctors"),
@@ -196,7 +205,8 @@ CATALOG: tuple[Pattern, ...] = (
     _p("repeat_cast", "Values cast to one type again and again", "((TWidget *)p)->x = ((TWidget *)p)->y;", _NEVER,
        "types"),
     # casts judged by the declared type of what they cast (typed_casts()): a local, parameter or file-scope variable
-    _p("redundant_cast", "Casts to the type a value already has", "TWidget w; f((TWidget *)&w);", _NEVER, "types"),
+    _p("redundant_cast", "Casts to the type a value already has", "TWidget w; f((TWidget *)&w);", _NEVER, "types",
+       fix="drop the cast: the value has that type already (u16 id; return id;)"),
     _p("void_value", "void * values cast back to a type", "void *w = ...; ((TWidget *)w)->x", _NEVER, "types"),
     _p("pointer_as_int", "Pointers and addresses cast to integers", "f((saddr)&pos), (u32)widget", _NEVER,
        "types"),
@@ -206,7 +216,9 @@ CATALOG: tuple[Pattern, ...] = (
        fix="give the function, or the table or parameter holding it, the signature it is called with; "
            + _FIX_TYPE),
     _p("cross_cast", "Pointers cast to an unrelated class", "TPlayer *p; ((TWidget *)p)->f()", _NEVER, "types"),
-    _p("void_arg", "void * casts on arguments", "f((void *)widget)", _NEVER, "types", needle=r"void"),
+    _p("void_arg", "void * casts on arguments", "f((void *)widget)", _NEVER, "types", needle=r"void",
+       fix="pass the pointer itself, it converts to void * by itself; for const data, a const parameter where the "
+           "function only reads it, else const_cast to the data's own pointer type"),
     _p("void_function", "Functions kept as void *", "params->on_hit = (void *)spawn_hit_effect;", _NEVER,
        "types"),
     _p("void_table", "Tables of void pointers", "void *handlers[] = {",
@@ -603,6 +615,7 @@ def definitions(code: str, prototypes: list[Definition] | None = None) -> list[D
 # --- extern "C" debt (as zkit's quality judges it) --------------------------------------------------------------
 
 _EXTERN_C = re.compile(_EXTERN_PATTERN + r"\s*")
+_EXTERN_CXX = re.compile(r'extern\s+"C\+\+"')   # C++ linkage again inside an extern "C" block
 _ATTRIBUTE = re.compile(r"\b(?:__declspec|__attribute__|alignas)\s*\(")
 _NOT_DECLARED = re.compile(r"\s*(?:typedef|using|template|static_assert|namespace|extern\s*$)\b|"
                            r"\s*(?:struct|class|union|enum)\s+\w+\s*$")
@@ -1174,6 +1187,7 @@ class TypedCast:
     array: bool = False   # the variable is an array of declared_depth pointers
     arithmetic: bool = False   # the cast is an operand of + - * / % & | ^ << >> (or their compound assignment)
     indexed: bool = False      # ((T *)x)[i]
+    returned: bool = False     # return (T)x;
 
 
 _FOR_OPEN = re.compile(r"\bfor\s*\($")
@@ -1227,11 +1241,12 @@ def _global_decls(code: str) -> dict[str, tuple[str, int, int, bool]]:
     return {name: found for name, found in out.items() if found}
 
 
-def typed_casts(blanked: "_Blanked") -> list[TypedCast]:
+def typed_casts(blanked: "_Blanked", returned: bool = False) -> list[TypedCast]:
     """Each cast in a function body whose operand is a variable (or its address, or a member's address), with the
-    variable's declared type: its parameter or local declaration, else the file's. Found once per file."""
+    variable's declared type: its parameter or local declaration, else the file's. Found once per file. A cast that
+    is a whole return value, `return (T)x;`, only with `returned`."""
     if blanked._typed is not None:
-        return blanked._typed
+        return blanked._typed[returned]
     code, out = blanked(), []
     defs = [d for d in blanked.defs() if d.end > d.open]
     if defs and "(" in code:
@@ -1241,8 +1256,9 @@ def typed_casts(blanked: "_Blanked") -> list[TypedCast]:
             local = _declarations(code, start, stop, lists)
             for match in _VAR_CAST.finditer(code, start, stop):
                 before = code[max(start, match.start() - 8):match.start()]
-                if re.search(r"\b(?:if|while|for|switch|return|sizeof)\s*$", before):
+                if re.search(r"\b(?:if|while|for|switch|sizeof)\s*$", before):
                     continue
+                returned = bool(re.search(r"\breturn\s*$", before))
                 cast = re.sub(r"^(?:struct|class|union)\s+", "", " ".join(match[1].split()))
                 if cast in _NOT_TYPE:
                     continue
@@ -1252,23 +1268,25 @@ def typed_casts(blanked: "_Blanked") -> list[TypedCast]:
                 indexed = bool(_INDEXED.match(code, match.end())) and code[:match.start()].rstrip().endswith("(")
                 out.append(TypedCast(match.start(), cast, match[2].count("*"), bool(match[4]), name,
                                      bool(match[6].strip()), kind, depth, at, _normal(match[0]), array, arithmetic,
-                                     indexed))
-    blanked._typed = out
-    return out
+                                     indexed, returned))
+    blanked._typed = {False: [c for c in out if not c.returned], True: out}
+    return blanked._typed[returned]
 
 
 def redundant_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast of a variable, or of its address, to the type it already has: `(T *)&t` for `T t`,
-    `(T)t` for `T t`. A cast that changes nothing is left from a decompiler or from a retyping."""
+    `(T)t` for `T t`, also as a return value. A cast that changes nothing is left from a decompiler or from a
+    retyping."""
     return [(blanked.line(c.offset), c.text) for c in _redundant(blanked)]
 
 
 def _redundant(blanked: "_Blanked") -> list[TypedCast]:
     """The casts redundant_casts() counts."""
     code = blanked()
-    return [c for c in typed_casts(blanked)
+    return [c for c in typed_casts(blanked, returned=True)
             if c.declared and not c.member and c.name != "this" and c.cast == c.declared
-            and (c.depth == c.declared_depth + c.address or (c.array and c.depth == c.declared_depth + 1))
+            and (c.depth == c.declared_depth + c.address if not c.array else
+                 not c.address and c.depth == c.declared_depth + 1)
             and not (c.depth and _pointee_qualifiers(code[_declaration_start(code, c.declared_at):c.declared_at])
                      - _pointee_qualifiers(c.text[:c.text.index(")")]))]
 
@@ -1614,7 +1632,7 @@ def void_args(blanked: "_Blanked") -> list[tuple[int, str]]:
         if at < 0 or code[at] != "(":
             continue
         callee = re.search(r"([A-Za-z_]\w*)\s*$", code[max(0, at - 80):at])
-        if not callee or callee[1] in _NOT_CALL:
+        if not callee or callee[1] in _NOT_CALL or _drops_const(blanked, match.start()):
             continue
         end, depth = match.end(), 0
         while end < len(code):
@@ -1630,6 +1648,18 @@ def void_args(blanked: "_Blanked") -> list[tuple[int, str]]:
             end += 1
         out.append((blanked.line(match.start()), _normal(code[match.start():end])))
     return out
+
+
+def _drops_const(blanked: "_Blanked", at: int) -> bool:
+    """The `(void *)` cast at `at` only takes the const off a `const void *`: it is spelled const_cast (which changes
+    nothing else), or it casts a variable declared `const void *`."""
+    if blanked.text.startswith("const_cast", at) or blanked.text.startswith("const_cast", at - 1):
+        return True
+    code = blanked()
+    return any(c.offset == at and c.declared == "void" and c.declared_depth == 1 and c.depth == 1
+               and not c.address and not c.member and "const" not in _pointee_qualifiers(c.text[:c.text.index(")")])
+               and "const" in _pointee_qualifiers(code[_declaration_start(code, c.declared_at):c.declared_at])
+               for c in typed_casts(blanked))
 
 
 _MACRO = re.compile(r"(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\(([^)\n]*)\)((?:[^\n]*\\\n)*[^\n]*)")
@@ -2154,7 +2184,7 @@ PARSED = {
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
-               "decl_mismatch", "fn_cast"}
+               "decl_mismatch", "fn_cast", "sdk_types"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -2282,9 +2312,9 @@ def _return_type(code: str, d: Definition) -> str:
 def typing_facts(rel: str, blanked: "_Blanked") -> dict:
     """The facts typing_relations() reads from one file (see the section comment)."""
     text, code = blanked.text, blanked()
-    facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "variables": [], "casts": [],
-                   "spelled": [], "members": []}
-    conditions = None
+    facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "block_functions": [], "variables": [],
+                   "casts": [], "spelled": [], "members": [], "c_functions": []}
+    conditions = c_heads = None
     c_file = Path(rel).suffix.lower() == ".c"
     if "typedef" in text:
         for match in _FN_TYPEDEF.finditer(code):
@@ -2353,9 +2383,22 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
             if ("0", True) in conditions[line - 1]:
                 continue
             empty = not code[d.params[0] + 1:d.params[1]].strip()
+            if c_heads is None:
+                c_heads = [(lead, lead + len(head.strip())) for lead, head, _, _ in _extern_c_heads(text, code)
+                           if not _EXTERN_CXX.match(text, lead)] if _EXTERN_C.search(text) else []
+            if any(a <= d.params[0] < b for a, b in c_heads):
+                facts["c_functions"].append((d.name, line))
             facts["functions"].append((d.name, is_def, bool(re.search(r"\bstatic\b", head)), _return_type(code, d),
                                        _params(code, d.params), line, conditions[line - 1], empty, c_file))
+    for name, ret, params, at, empty in _block_prototypes(text, blanked):
+        if conditions is None:
+            conditions = _conditions(blanked.kept())
+        line = blanked.line(at)
+        if ("0", True) not in conditions[line - 1]:
+            facts["block_functions"].append((name, False, False, ret, params, line, conditions[line - 1], empty,
+                                             c_file))
     if "(" in text:
+        arrays = _array_initializers(code) if "=" in code else []
         for match in _NAME_CAST.finditer(code):
             name = match[1] or match[2]
             if name in _BUILTIN or name in _CALL_WORDS:
@@ -2373,7 +2416,8 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
             if what in _NULL_OPERAND:
                 continue
             facts["casts"].append((name, f"({name}){what}", blanked.line(match.start()),
-                                   operand[2] if operand and not operand[2][:1].isdigit() else ""))
+                                   operand[2] if operand and not operand[2][:1].isdigit() else "",
+                                   _element_of(arrays, match.start())))
         for match in _SPELLED_FN_CAST.finditer(code):
             operand = _CAST_OPERAND.match(code, match.end())
             what = (operand[1] or "").replace(" ", "") + operand[2].replace(" ", "") if operand else "(...)"
@@ -2384,6 +2428,59 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
                 facts["spelled"].append((f"{_type_text(match[0])}{what}", blanked.line(match.start()), signature,
                                          operand[2] if operand and not operand[2][:1].isdigit() else ""))
     return facts
+
+
+def _block_prototypes(text: str, blanked: "_Blanked") -> list[tuple[str, str, tuple[str, ...], int, bool]]:
+    """(name, return type, parameter types, offset, empty parameter list) of each function prototype declared inside
+    a function body, `extern` and `extern "C"` ones included (the declarations block_decls() reads)."""
+    code = blanked()
+    found = list(_BLOCK_EXTERN.finditer(code)) if "extern" in text else []
+    for open_, end in _outermost((d.open, d.end) for d in blanked.defs()):
+        found += [m for m in _BLOCK_PROTOTYPE.finditer(code, open_, end) if not _MACRO_CALL.search(m[0])]
+    if not found:
+        return []
+    inside, out = _in_bodies(blanked), []
+    for m in found:
+        lead = m.start() + len(m[0]) - len(m[0].lstrip())
+        fn = re.match(r"([^;(){}=]*?)\b([A-Za-z_]\w*)\s*\(", code[lead:m.end()])
+        if not inside(lead) or not fn or fn[2] in _CALL_WORDS:
+            continue
+        ret = _type_text(fn[1])
+        open_ = lead + fn.end() - 1
+        close = _parenthesis(code, open_)
+        if ret and close is not None and code[close + 1:m.end()].strip() == ";":   # one declarator, a function
+            out.append((fn[2], ret, _params(code, (open_, close)), lead, not code[open_ + 1:close].strip()))
+    return out
+
+
+# name[...] = {: the brace initializer of an array
+_ARRAY_INIT = re.compile(r"\b([A-Za-z_]\w*)\s*(?:\[[^\[\]{};]*\]\s*)+=\s*\{")
+_NESTING = re.compile(r"[(){}\[\],]")
+
+
+def _array_initializers(code: str) -> list[tuple[int, int, str, list[int]]]:
+    """(open, close, array name, offsets where each top-level element starts) of each array's brace initializer."""
+    out = []
+    for match in _ARRAY_INIT.finditer(code):
+        open_ = match.end() - 1
+        close, depth, starts = _matching(code, open_), 0, [open_ + 1]
+        for mark in _NESTING.finditer(code, open_ + 1, close):
+            c = mark[0]
+            if c == "," and depth == 0:
+                starts.append(mark.end())
+            elif c != ",":
+                depth += 1 if c in "({[" else -1
+        out.append((open_, close, match[1], starts))
+    return out
+
+
+def _element_of(arrays: list[tuple[int, int, str, list[int]]], at: int) -> tuple[str, int, int] | None:
+    """(array name, offset of its initializer, start of the element) of the array initializer element holding
+    offset `at`, else None."""
+    for open_, close, name, starts in arrays:
+        if open_ < at < close:
+            return name, open_, starts[bisect.bisect_right(starts, at) - 1]
+    return None
 
 
 def _builtin(words: list[str]) -> str:
@@ -2523,19 +2620,50 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
         for owner, name, ret, params in f["members"]:
             members[(owner, name)].add(signature(ret, params))
 
-    def same(targets: set, operand: str) -> bool:
+    def real(operand: str) -> tuple | None:
+        """The one signature of the function `operand` names, else None."""
         parts = operand.split("::")
         found = members.get((parts[-2], parts[-1])) if len(parts) > 1 else free.get(operand)
-        return bool(found) and len(found) == 1 and next(iter(found)) in targets
+        return next(iter(found)) if found and len(found) == 1 else None
+
+    def same(targets: set, operand: str) -> bool:
+        return real(operand) in targets
+
+    def target_types(rel: str, name: str) -> set:
+        return {local_types[(rel, name)]} if (rel, name) in local_types else fn_types[name]
+
+    # A type-erased table: an array whose initializer stores in each element one function cast to one slot
+    # typedef, the functions having two or more signatures. Such a cast is how the table is written when the tree
+    # casts back from that array to the function's own signature. A function of a signature nothing casts back to,
+    # a second cast in an element, or a cast of anything but a function name, still counts.
+    backs = collections.defaultdict(set)   # array name -> the function signatures cast to from it
+    for rel, f in facts.items():
+        for name, _, _, operand, element in f["casts"]:
+            if name in fn_types and not element and operand:
+                backs[operand.split("::")[-1]] |= target_types(rel, name)
+    erased = set()   # (file, element) of the casts that store a function in a type-erased table
+    for rel, f in facts.items():
+        if rel not in counted:
+            continue
+        elements = collections.defaultdict(list)
+        for name, _, _, operand, element in f["casts"]:
+            if name in fn_types and element:
+                elements[element].append((name, real(operand)))
+        tables = collections.defaultdict(list)
+        for element, stored in elements.items():
+            if len(stored) == 1 and stored[0][1] and stored[0][1] not in target_types(rel, stored[0][0]):
+                tables[element[:2]].append((element, *stored[0]))
+        for (array, _), stored in tables.items():
+            kinds = {kind for _, _, kind in stored}
+            if len({name for _, name, _ in stored}) == 1 and len(kinds) >= 2:
+                erased |= {(rel, element) for element, _, kind in stored if kind in backs[array]}
 
     for rel, f in facts.items():
         if rel not in counted:
             continue
-        for name, text, line, operand in f["casts"]:
-            if name in fn_types:
-                targets = {local_types[(rel, name)]} if (rel, name) in local_types else fn_types[name]
-                if not same(targets, operand):
-                    out[rel].append(Finding("fn_cast", text, line))
+        for name, text, line, operand, element in f["casts"]:
+            if name in fn_types and not same(target_types(rel, name), operand) and (rel, element) not in erased:
+                out[rel].append(Finding("fn_cast", text, line))
         for text, line, kind, operand in f["spelled"]:
             if not kind or not same({signature(*kind)}, operand):
                 out[rel].append(Finding("fn_cast", text, line))
@@ -2543,7 +2671,7 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
     # decl_mismatch
     functions = collections.defaultdict(list)
     for rel, f in facts.items():
-        for name, is_def, static, ret, params, line, cond, empty, c_file in f["functions"]:
+        for name, is_def, static, ret, params, line, cond, empty, c_file in f["functions"] + f["block_functions"]:
             functions[name].append((rel, is_def, static, ret, params, line, cond, empty, c_file))
     standard = {name for rel, f in facts.items() if Path(rel).name in _STANDARD_HEADERS
                 for name, *_ in f["functions"]}
@@ -2657,7 +2785,7 @@ class _Blanked:
         self.text, self.code, self._defs, self._bodies, self._line = text, None, None, None, None
         self._prototypes: list[Definition] = []
         self._kept, self._matches = None, None
-        self._typed: list | None = None
+        self._typed: dict | None = None
 
     def __call__(self) -> str:
         if self.code is None:
@@ -2702,6 +2830,33 @@ class _Blanked:
 
 _HAS_CLASS = re.compile(r"\b(?:class|struct|union)\b")
 
+# The C standard <math.h> functions (C99 7.12, with their f and l forms) and MSL's float classification helpers.
+# A copy of one of their library bodies reads a float's bits through an integer pointer, as the library does.
+_MATH_LIBRARY = re.compile(
+    r"__fpclassify[fdl]?|__signbit[fdl]?"
+    r"|(?:a?(?:cos|sin|tan)h?|atan2|exp2?|expm1|frexp|ilogb|ldexp|log(?:10|1p|2|b)?|modf|scalbl?n|cbrt|fabs"
+    r"|hypot|pow|sqrt|erfc?|[lt]gamma|ceil|floor|nearbyint|l{0,2}rint|l{0,2}round|trunc|fmod|remainder|remquo"
+    r"|copysign|nan|nextafter|nexttoward|fdim|fmax|fmin|fma)[fl]?")
+
+
+def _math_library_lines(blanked: _Blanked) -> list[tuple[int, int]]:
+    """The first and last line of each free function defined here under a <math.h> or MSL helper name."""
+    return [(blanked.line(d.open), blanked.line(d.end)) for d in blanked.defs()
+            if not d.scope and not d.in_class and _MATH_LIBRARY.fullmatch(d.name)]
+
+
+# A libc text parser's first argument: `atoi((char *)line + 8)` reads the number after the matched "CONNECT " prefix.
+# The cast is the sign conversion from a u8 text buffer and the offset counts characters, not a field's bytes.
+_TEXT_PARSER_CALL = re.compile(r"\b(?:ato(?:i|ll?|f)|strto(?:u?ll?|[df]|ld)|sscanf)\s*\(\s*$")
+_CHAR_TEXT_OFFSET = re.compile(r"\(\s*(?:const\s+)?char\s*\*\s*\)\s*[\w.\->]+\s*\+\s*\d+")
+
+
+def _text_parser_arg(kept: str, match: re.Match) -> bool:
+    """A raw_offset match that is `(char *)text + n`, n decimal, passed whole as a libc parser's first argument."""
+    if not _CHAR_TEXT_OFFSET.fullmatch(match[0]) or kept[match.end():].lstrip()[:1] not in (",", ")"):
+        return False
+    return bool(_TEXT_PARSER_CALL.search(kept, max(0, match.start() - 40), match.start()))
+
 
 def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> list[Finding]:
     """Every catalog finding of a file, with its 1-based line."""
@@ -2718,9 +2873,15 @@ def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> li
             continue
         if pattern.key in TREE_CHECKS:
             continue
-        for match in blanked.matches(pattern):
+        matches = blanked.matches(pattern)
+        library = _math_library_lines(blanked) if pattern.key == "punned_deref" and matches else []
+        for match in matches:
+            if pattern.key == "raw_offset" and _text_parser_arg(kept, match):
+                continue
             line = line or _line_index(kept)
-            out.append(Finding(pattern.key, match[0][:80], line(match.start())))
+            at = line(match.start())
+            if not any(first <= at <= last for first, last in library):
+                out.append(Finding(pattern.key, match[0][:80], at))
     return out
 
 
@@ -3009,8 +3170,9 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
             found += [Finding("header_extern_c", f'extern "C" {name}', line)   # a C standard header's are C's own
                       for line, name in scan.c_functions
                       if config.cxx_linkage(name) and Path(rel).name not in _STANDARD_HEADERS]
-            found += [Finding("extern_c_cxx", f'extern "C" {name}', line)
-                      for line, name in scan.c_definitions if config.mangled_only(name)]
+            read = {f.text for f in (members or {}).get(rel, ()) if f.key == "extern_c_cxx"}   # from the source
+            found += [Finding("extern_c_cxx", f'extern "C" {name}', line) for line, name in scan.c_definitions
+                      if config.mangled_only(name) and f'extern "C" {name}' not in read]
         if Path(rel).suffix.lower() in HEADER_SUFFIXES and Path(rel).stem not in units:
             found += [Finding("address_unit", name, line) for line, name in address_unit(rel)]
         if found:
@@ -3020,10 +3182,12 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
 
 def text_relations(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
                    scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
-    """Cross-file findings read again from the revision's texts, for the files in scans: misowned_members() and
-    overlay_types()."""
+    """Cross-file findings read again from the revision's texts, for the files in scans: misowned_members(),
+    overlay_types(), extern_c_after_cxx() and sdk_types_includes()."""
     out = collections.defaultdict(list)
-    for found in (misowned_members(texts, pairs, scans), overlay_types(texts, scans)):
+    includes = Includes(texts)
+    for found in (misowned_members(texts, pairs, scans), overlay_types(texts, scans),
+                  extern_c_after_cxx(texts, scans, includes), sdk_types_includes(scans, includes)):
         for rel, items in found.items():
             out[rel] += items
     return dict(out)
@@ -3035,6 +3199,142 @@ def misowned_members(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
     of the revision (src/, include/, middleware/ and libs/), pairs its (symbols.txt, splits.txt) texts."""
     return {rel: [Finding(key, text, line) for line, key, text in found]
             for rel, found in misowned.misowned_members(texts, pairs, counted).items()}
+
+
+# --- includes: what a game or middleware file sees ------------------------------------------------------------------
+# configure.py's cflags_pso include folders, in its order (build/<version>/include holds generated headers only). With
+# -nosyspath the compiler searches them for "..." and <...> alike, before the including file's folder: an SDK header's
+# "types.h" is the game's include/types.h there, and the SDK's own types.h under the SDK's flags.
+
+GAME_INCLUDE_DIRS = ("include", "include/clib", "src",
+                     *(f"middleware/{folder}/include" for folder in MIDDLEWARE_FOLDERS),
+                     "libs/dolphin/include", "libs/dolphin/include/dolphin")
+SDK_TYPES = "libs/dolphin/include/dolphin/types.h"   # includes the SDK's libc headers (math.h's inline sqrtf)
+GAME_ROOTS = ("src/pso/", "include/pso/")
+_INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^">\n]+)[">]', re.M)
+
+
+class Includes:
+    """The headers files include, resolved against the revision's texts as the game's compiler finds them. An
+    #include under #ifdef __cplusplus (or its #else) counts only for C++ (C) units; one under #if 0 or #ifndef
+    __MWERKS__ never does."""
+
+    def __init__(self, texts: dict[str, str]):
+        self.texts = texts
+        self._direct: dict[str, list[tuple[int, str, str | None, bool | None]]] = {}
+        self._types: dict[tuple[str, bool], str | None] = {}
+
+    def direct(self, rel: str, cxx: bool) -> list[tuple[int, str, str | None]]:
+        """(line, spelled name, file or None) of each #include of rel a C++ (cxx) or C unit takes."""
+        if rel not in self._direct:
+            text, out = self.texts.get(rel, ""), []
+            if "include" in text:
+                blanked = _Blanked(text)
+                kept = blanked.kept()
+                lines, conditions = kept.split("\n"), _conditions(kept)
+                for match in _INCLUDE.finditer(text):
+                    line = blanked.line(match.start(1))
+                    arms = conditions[line - 1]
+                    if not lines[line - 1].lstrip().startswith("#") or ("0", True) in arms \
+                            or ("__MWERKS__", False) in arms:
+                        continue   # in a comment, or in an arm the compiler does not take
+                    name = match[1].strip()
+                    found = next((os.path.normpath(f"{d}/{name}") for d in GAME_INCLUDE_DIRS
+                                  if os.path.normpath(f"{d}/{name}") in self.texts), None)
+                    local = os.path.normpath(Path(rel).parent / name)
+                    language = True if ("__cplusplus", True) in arms else False if ("__cplusplus", False) in arms \
+                        else None
+                    out.append((line, name, found or (local if local in self.texts else None), language))
+            self._direct[rel] = out
+        return [(line, name, found) for line, name, found, language in self._direct[rel]
+                if language is None or language == cxx]
+
+    def reached(self, rel: str, before: int, cxx: bool = True) -> dict[str, int]:
+        """Every header rel's includes on lines before `before` bring in, with the line of the first that does."""
+        out: dict[str, int] = {}
+        for line, _, found in self.direct(rel, cxx):
+            if line >= before or found is None or found in out:
+                continue
+            todo = [found]
+            out[found] = line
+            while todo:
+                for _, _, inner in self.direct(todo.pop(), cxx):
+                    if inner is not None and inner not in out:
+                        out[inner] = line
+                        todo.append(inner)
+        return out
+
+    def sdk_types(self, rel: str, cxx: bool = True) -> str | None:
+        """The library header that includes SDK_TYPES on the way from library header rel, or None."""
+        if (rel, cxx) not in self._types:
+            self._types[rel, cxx] = None   # include guards make cycles harmless; this ends them
+            for _, _, found in self.direct(rel, cxx):
+                via = rel if found == SDK_TYPES else self.sdk_types(found, cxx) \
+                    if found and found.startswith("libs/") else None
+                if via:
+                    self._types[rel, cxx] = via
+                    break
+        return self._types[rel, cxx]
+
+
+def extern_c_after_cxx(texts: dict[str, str], scans: dict[str, FileScan],
+                       includes: Includes) -> dict[str, list[Finding]]:
+    """extern_c_cxx read from the source: a function a C++ source file declares or defines under extern "C" after its
+    first declaration in the unit (in the file, or in a header an earlier #include brings in) gave it C++ linkage.
+    CodeWarrior keeps the first linkage; the language rejects the second. Only free functions with the same
+    parameter types count (others are overloads), and a name some declaration before it already gives C linkage is
+    left alone."""
+    facts: dict[str, dict] = {}
+
+    def functions(rel: str) -> list[tuple[tuple, int, bool]]:
+        """((name, parameter types), line, C linkage) of each free function rel declares or defines."""
+        if rel not in facts:
+            facts[rel] = scans[rel].typing if rel in scans else typing_facts(rel, _Blanked(texts[rel]))
+        c_lines = set(map(tuple, facts[rel].get("c_functions", ())))
+        return [((name, params), line, (name, line) in c_lines)
+                for name, _, static, _, params, line, *_ in facts[rel]["functions"] if not static]
+
+    out: dict[str, list[Finding]] = collections.defaultdict(list)
+    for rel, scan in scans.items():
+        if Path(rel).suffix.lower() not in CPP_SUFFIXES or not _EXTERN_C.search(texts.get(rel, "")):
+            continue
+        own = functions(rel)
+        c_side = [(key, line) for key, line, c in own if c]
+        if not c_side:
+            continue
+        names = {key[0] for key, _ in c_side}
+        first: dict[tuple, tuple[int, bool]] = {}   # (name, parameter types) -> (line, C linkage) of the first
+        for header, at in includes.reached(rel, max(line for _, line in c_side)).items():
+            for key, _, c in functions(header):
+                old = first.get(key)
+                if key[0] not in names:
+                    continue
+                if old is None or at < old[0]:
+                    first[key] = (at, c)
+                elif at == old[0] and c:   # declarations behind one #include are not ordered: C wins, none judged
+                    first[key] = (at, True)
+        for key, line, c in own:
+            if key not in first or line < first[key][0]:
+                first[key] = (line, c)
+        out[rel] += [Finding("extern_c_cxx", f'extern "C" {key[0]}', line) for key, line in c_side
+                     if first[key][0] < line and not first[key][1]]
+    return dict(out)
+
+
+def sdk_types_includes(scans: dict[str, FileScan], includes: Includes) -> dict[str, list[Finding]]:
+    """sdk_types findings: each #include in game code of a library header that includes the SDK's types.h, itself or
+    through other library headers. That types.h brings in the SDK's libc headers, which game code takes from
+    include/clib; their inline functions' statics then land in the game unit's object."""
+    out: dict[str, list[Finding]] = {}
+    for rel in scans:
+        if rel.startswith(GAME_ROOTS):
+            cxx = Path(rel).suffix.lower() not in (".c",)   # game headers are C++'s
+            found = [Finding("sdk_types", f"<{name}> reaches <dolphin/types.h> through {via}", line)
+                     for line, name, target in includes.direct(rel, cxx) if target and target.startswith("libs/")
+                     for via in (target if target == SDK_TYPES else includes.sdk_types(target, cxx),) if via]
+            if found:
+                out[rel] = found
+    return out
 
 
 # --- reading revisions -------------------------------------------------------------------------------------------

@@ -9,7 +9,7 @@ struct TOMineIcon03 : public TOMine {
     virtual ~TOMineIcon03();
     virtual void vfunc_84();
     virtual void spawn_blast_particle();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOMineIcon03_size, sizeof(TOMineIcon03) == 0x37C);

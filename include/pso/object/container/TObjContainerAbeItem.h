@@ -17,7 +17,7 @@ struct TObjContainerAbeItem : public TObjContainerBase {
     virtual void draw_model();
     virtual void update_state();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjContainerAbeItem_size, sizeof(TObjContainerAbeItem) == 0x368);

@@ -66,7 +66,9 @@ struct TObjTombstone : public TObjCollidable {
 
 LAYOUT_ASSERT(TObjTombstone_size, sizeof(TObjTombstone) == 0x238);
 
-void handle_6x96(void);
+struct game_subcommand;
+
+void handle_6x96(game_subcommand *subcommand);
 
 void reset_tombstone_values();
 

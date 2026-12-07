@@ -10,7 +10,7 @@
 struct TObjRoomId : public TObjBase {
     TObjRoomId(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjRoomId();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     virtual void render();
     virtual void run_task();
     s32 is_player_in_range(u16 id, f32 range_squared);

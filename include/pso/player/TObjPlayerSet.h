@@ -9,7 +9,7 @@ struct TObjPlayerSet : public TObjBase {
     virtual ~TObjPlayerSet();
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 
     static const char *class_name;
 };

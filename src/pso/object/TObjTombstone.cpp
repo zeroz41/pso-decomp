@@ -615,7 +615,7 @@ s32 TObjTombstone::check_owner() {
     return 0;
 }
 
-void handle_6x96(void) {}
+void handle_6x96(game_subcommand *) {}
 
 void TObjTombstone::reset_matrix() {
     TObjTombstoneDropRates rates = { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f } };

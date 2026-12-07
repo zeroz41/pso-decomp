@@ -132,7 +132,7 @@ void TObjComputer::free_resources() {
     }
 }
 
-void *create_stage_computer(ObjectSetData *placement) {
+TObjBase *create_stage_computer(ObjectSetData *placement) {
     return new TObjComputer(static_cast<TObject *>(tl_05), placement);
 }
 
@@ -244,6 +244,6 @@ void TObjGbAdvance::free_shared_data() {
     }
 }
 
-void *TObjGbAdvance::create(ObjectSetData *placement) {
+TObjBase *TObjGbAdvance::create(ObjectSetData *placement) {
     return new TObjGbAdvance(static_cast<TObject *>(tl_05), placement);
 }

@@ -82,7 +82,7 @@ TObjLazerFence4::~TObjLazerFence4() {
     free_collision_body_parts(this);
 }
 
-void *TObjLazerFence4::create(ObjectSetData *set_data) {
+TObjBase *TObjLazerFence4::create(ObjectSetData *set_data) {
     return new TObjLazerFence4((TObject *)tl_05, set_data);
 }
 

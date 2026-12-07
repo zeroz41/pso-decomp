@@ -15,7 +15,7 @@ struct TObjRaderCol : public TObjBase {
     void check_local_player_in_range();
     void check_any_player_in_range();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjRaderCol_size, sizeof(TObjRaderCol) == 0xA0);

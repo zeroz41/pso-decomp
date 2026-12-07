@@ -1,7 +1,5 @@
 #include <ginja/DebugFont.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXStruct.h>
-#undef PSO_SDK_COMPACT_MATH
 
 #include "types.h"
 

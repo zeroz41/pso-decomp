@@ -15,7 +15,7 @@ public:
     virtual void update_closed();
     virtual void update_open();
     virtual void update_demo();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
 };

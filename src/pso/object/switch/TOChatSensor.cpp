@@ -85,7 +85,7 @@ void TOChatSensor::destroy_global() {
     }
 }
 
-void *TOChatSensor::create(ObjectSetData *set) {
+TObjBase *TOChatSensor::create(ObjectSetData *set) {
     if (chat_sensor_folder_instance == NULL) {
         new TOChatSensorFolder(tl_05);
     }

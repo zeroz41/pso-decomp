@@ -33,7 +33,7 @@ void TOSwitchItem::load_assets() {}
 
 void TOSwitchItem::free_assets() {}
 
-void *TOSwitchItem::create(ObjectSetData *set_data) {
+TObjBase *TOSwitchItem::create(ObjectSetData *set_data) {
     return new TOSwitchItem(tl_05, set_data);
 }
 

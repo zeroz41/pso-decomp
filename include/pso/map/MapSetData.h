@@ -32,7 +32,7 @@ QuestChunkHeader *find_type5_header(QuestChunkHeader *chunks, s32 id);
 // entity id and set index, and reserves the extra ids its object type spawns.
 void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area);
 
-// --- C functions defined in MapSetData.cpp ---
+// --- C functions defined in TSetManager.cpp ---
 EventShuffleTable *construct_event_shuffle_table(EventShuffleTable *table, s32 capacity);
 void select_event_shuffle_table(s16 id);
 void init_item_drop_rng(void);

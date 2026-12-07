@@ -23,7 +23,7 @@ TOKeyCol::TOKeyCol(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
 
 TOKeyCol::~TOKeyCol() {}
 
-void *TOKeyCol::create(ObjectSetData *set_data) {
+TObjBase *TOKeyCol::create(ObjectSetData *set_data) {
     return new TOKeyCol(tl_05, set_data);
 }
 

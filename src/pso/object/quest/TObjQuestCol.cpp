@@ -146,7 +146,7 @@ TQuestThread *TObjQuestCol::start_quest_thread() {
     return TQuestThread::create(label);
 }
 
-void *TObjQuestCol::create(ObjectSetData *set_data) {
+TObjBase *TObjQuestCol::create(ObjectSetData *set_data) {
     return new TObjQuestCol(quest_collision_task_root, set_data);
 }
 
@@ -204,7 +204,7 @@ TQuestThread *TObjQuestColA::start_quest_thread() {
     return TQuestThread::create(label);
 }
 
-void *TObjQuestColA::create(ObjectSetData *set_data) {
+TObjBase *TObjQuestColA::create(ObjectSetData *set_data) {
     return new TObjQuestColA(quest_collision_task_root, set_data);
 }
 
@@ -594,7 +594,7 @@ void TObjQuestColALock2::draw_debug_bounds() {
     }
 }
 
-void *TObjQuestColALock2::create(ObjectSetData *set_data) {
+TObjBase *TObjQuestColALock2::create(ObjectSetData *set_data) {
     return new TObjQuestColALock2(quest_collision_task_root, set_data);
 }
 
@@ -644,6 +644,6 @@ TQuestThread *TObjQuestCol2::start_quest_thread() {
     return thread;
 }
 
-void *TObjQuestCol2::create(ObjectSetData *set_data) {
+TObjBase *TObjQuestCol2::create(ObjectSetData *set_data) {
     return new TObjQuestCol2(quest_collision_task_root, set_data);
 }

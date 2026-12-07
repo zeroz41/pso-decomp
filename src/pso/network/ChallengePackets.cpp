@@ -46,12 +46,13 @@ void TChallenge::send_6x7c_request_all_records() {
     packet.send();
 }
 
-void handle_6x7C_set_challenge_records(G_SetChallengeRecords_V3_6x7C *command) {
+void handle_6x7C_set_challenge_records(game_subcommand *subcommand) {
     s32 id;
     ChallengeClientRecords *rec;
     if (!is_challenge_mode()) {
         return;
     }
+    G_SetChallengeRecords_V3_6x7C *command = static_cast<G_SetChallengeRecords_V3_6x7C *>(subcommand);
     command->bswap();
     id = command->__base_G_SetChallengeRecordsBase_6x7C.client_id;
     if (id == local_client_id) {
@@ -79,7 +80,8 @@ void send_challenge_with_value(TChallenge *challenge, s32 window_mode) {
     packet.send();
 }
 
-void handle_6x8A_show_challenge_time_records_window(G_ShowChallengeTimeRecordsWindow_6x8A *command) {
+void handle_6x8A_show_challenge_time_records_window(game_subcommand *subcommand) {
+    G_ShowChallengeTimeRecordsWindow_6x8A *command = static_cast<G_ShowChallengeTimeRecordsWindow_6x8A *>(subcommand);
     if (!is_challenge_mode()) {
         return;
     }
@@ -98,7 +100,8 @@ void send_challenge_time(s32 clear_time) {
     packet.send();
 }
 
-void handle_6x95_set_challenge_time(G_SetChallengeTime_6x95 *command) {
+void handle_6x95_set_challenge_time(game_subcommand *subcommand) {
+    G_SetChallengeTime_6x95 *command = static_cast<G_SetChallengeTime_6x95 *>(subcommand);
     s32 idx;
     s32 t;
     s32 r;
@@ -118,7 +121,9 @@ void handle_6x95_set_challenge_time(G_SetChallengeTime_6x95 *command) {
     challenge_mode_state.client_time_records[idx] = t;
 }
 
-void handle_6x97_select_challenge_mode_failure_option(G_SelectChallengeModeFailureOption_6x97 *packet) {
+void handle_6x97_select_challenge_mode_failure_option(game_subcommand *subcommand) {
+    G_SelectChallengeModeFailureOption_6x97 *packet =
+        static_cast<G_SelectChallengeModeFailureOption_6x97 *>(subcommand);
     s32 choice;
 
     if (is_challenge_mode()) {
@@ -154,7 +159,8 @@ void send_challenge_dead_flag(s32 index) {
     send_challenge_dead_flag_packet((G_SetChallengeDeadFlag_6x9D *)&stack);
 }
 
-void handle_6x9D_set_challenge_dead_flag(G_SetChallengeDeadFlag_6x9D *command) {
+void handle_6x9D_set_challenge_dead_flag(game_subcommand *subcommand) {
+    G_SetChallengeDeadFlag_6x9D *command = static_cast<G_SetChallengeDeadFlag_6x9D *>(subcommand);
     s32 idx;
     if (!is_challenge_mode()) {
         return;

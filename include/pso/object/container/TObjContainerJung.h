@@ -17,7 +17,7 @@ struct TObjContainerJung : public TObjContainerBase {
     virtual void draw_model();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
     static NJS_OBJECT *get_model_by_index(s32 index);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static NJS_TEXLIST *get_textures(s32);
     static void release();
     static void load_resources();

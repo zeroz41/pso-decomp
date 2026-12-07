@@ -22,9 +22,9 @@
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
 
-void charge_ready_timer(TItemWeaponWindmill *weapon) {
+void charge_ready_timer(TObject *weapon) {
     if (weapon != NULL) {
-        weapon->charge_ready = 1;
+        static_cast<TItemWeaponWindmill *>(weapon)->charge_ready = 1;
     }
 }
 
@@ -100,7 +100,7 @@ void TItemWeaponWindmill::emit_marker_effects() {
         get_gun_point(&gun_point);
         if (spin_speed > ANGLE_DEGREES(36)) {
             send_activate_effect(0);
-            TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)charge_ready_timer, 30);
+            TItemAttacker::spawn_item_timer(this, charge_ready_timer, 30);
             charge_ready = 0;
             return;
         }

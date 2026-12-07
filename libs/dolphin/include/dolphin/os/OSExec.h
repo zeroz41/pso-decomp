@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_OSEXEC_H_
 #define _DOLPHIN_OSEXEC_H_
 
-#include <dolphin/types.h>
+#include <types.h>
 
 #ifdef __cplusplus
 extern "C" {

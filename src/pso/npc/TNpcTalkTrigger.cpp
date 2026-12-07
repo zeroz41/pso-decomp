@@ -44,7 +44,7 @@ void reset_npc_proximity_target_on_floor_free(void) {
     npc_proximity_target_id = -1;
 }
 
-void *create_npc(ObjectSetData *set_data) {
+TObjBase *create_npc(ObjectSetData *set_data) {
     return new TNpcTalkTrigger(tl_05, set_data);
 }
 

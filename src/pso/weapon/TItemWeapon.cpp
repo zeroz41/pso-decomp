@@ -145,7 +145,8 @@ void TItemWeapon::update_attack() {}
 void TItemWeapon::emit_marker_effects() {}
 
 void TItemWeapon::carry_over_stats(TItemData *data, TItem *item) {
-    memcpy(data->data1.data_u8 + 6, ((TItemWeapon *)item)->attributes, sizeof(((TItemWeapon *)item)->attributes));
+    TItemWeapon *weapon = static_cast<TItemWeapon *>(item);
+    memcpy(data->data1.data_u8 + 6, weapon->attributes, sizeof(weapon->attributes));
 }
 
 void TItemWeapon::activate_effect(s32 effect) {

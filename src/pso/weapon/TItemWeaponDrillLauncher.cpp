@@ -41,9 +41,9 @@ void PlayerAttackController::increment_burst_count() {
     burst_count++;
 }
 
-void drill_launcher_return_timer(void *weapon) {
+void drill_launcher_return_timer(TObject *weapon) {
     if (weapon != NULL) {
-        ((TItemWeaponDrillLauncher *)weapon)->projectile_visible = 1;
+        static_cast<TItemWeaponDrillLauncher *>(weapon)->projectile_visible = 1;
     }
 }
 
@@ -120,7 +120,7 @@ void TItemWeaponDrillLauncher::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 burst_added;
     if (projectile_visible == 1) {
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)drill_launcher_return_timer, 30);
+        TItemAttacker::spawn_item_timer(this, drill_launcher_return_timer, 30);
         projectile_visible = 0;
     }
     recoil_phase = 2;

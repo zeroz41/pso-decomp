@@ -11,7 +11,7 @@ public:
     virtual void run_task();
     virtual void render();
     void update_demo();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void release_static_instance();
     static void load_shared_resource();
     s32 spin_angle; // y angle of the turning child node

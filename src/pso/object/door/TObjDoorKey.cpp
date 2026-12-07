@@ -64,7 +64,7 @@ NJS_TEXLIST *door_key_texture_handle;
 u16 door_key_id_counter;
 s32 beam_uv_scroll_last_tick;
 
-void *TObjEnvSoundGlobal::create(ObjectSetData *rader_map_core) {
+TObjBase *TObjEnvSoundGlobal::create(ObjectSetData *rader_map_core) {
     if (is_split_screen_active() == 1) {
         return NULL;
     }
@@ -92,8 +92,8 @@ void TObjDoorKey::free_key() {
     beam_uv_scroll_last_tick = 0;
 }
 
-void *TObjDoorKey::create(ObjectSetData *set_entry) {
-    void *o = new TObjDoorKey(tl_05, set_entry);
+TObjBase *TObjDoorKey::create(ObjectSetData *set_entry) {
+    TObjBase *o = new TObjDoorKey(tl_05, set_entry);
     return o;
 }
 

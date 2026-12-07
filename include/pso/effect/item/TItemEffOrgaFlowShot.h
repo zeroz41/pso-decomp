@@ -5,6 +5,8 @@
 #include "pso/item/TItemAttackColBase.h"
 #include <ginja/TrailStrip.h>
 
+struct G_OlgaFlowSubordinateBossActions_6xAD;
+
 // The spawn parameters TItemWeaponDarkMeteor::emit_marker_effects fills after
 // reset_defaults and hands to create.
 struct OrgaFlowShotParams : AttackColParams {
@@ -20,7 +22,6 @@ public:
     virtual ~TItemEffOrgaFlowShot();
     virtual void run_task();
     virtual void render();
-    void bswap_6xAD_subordinate_action();
     void update_segments();
     void update_position_from_velocity();
     static void create(TObject *parent, OrgaFlowShotParams *params);
@@ -46,7 +47,7 @@ LAYOUT_ASSERT(TItemEffOrgaFlowShot_size, sizeof(TItemEffOrgaFlowShot) == 0x1A0);
 void clear_6xAD_action_buffer(s8 *buf);
 void disable_olga_flow_subordinate_actions(void);
 void enable_olga_flow_subordinate_actions(void);
-void build_6xAD_olga_flow_subordinate_boss_actions(void *p);
+void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *packet);
 void read_be16_field2_forward(void *p);
 void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions);
 #endif

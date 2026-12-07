@@ -426,7 +426,7 @@ void TObjSeabedSuiso_CH::run_task() {
     }
 }
 
-void *TObjSeabedSuiso_CH::create(ObjectSetData *set_data) {
+TObjBase *TObjSeabedSuiso_CH::create(ObjectSetData *set_data) {
     return new TObjSeabedSuiso_CH(tl_05, set_data);
 }
 
@@ -459,7 +459,7 @@ TObjSeabedSuisoBrakable::~TObjSeabedSuisoBrakable() {
     free_collision_body_parts(this);
 }
 
-void *TObjSeabedSuisoBrakable::create_instance(ObjectSetData *set_data) {
+TObjBase *TObjSeabedSuisoBrakable::create_instance(ObjectSetData *set_data) {
     return new TObjSeabedSuisoBrakable(set_data);
 }
 

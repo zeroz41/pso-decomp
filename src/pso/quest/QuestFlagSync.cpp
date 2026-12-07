@@ -55,7 +55,8 @@ void prepare_offline_quest_filenames(const char *identity) {
     replace_file_extension(offline_quest_filename_buffer_b, (char *)identity, (char *)"_j.dat");
 }
 
-void handle_6x75_update_quest_flag_dc(G_UpdateQuestFlag_V3_BB_6x75 *packet) {
+void handle_6x75_update_quest_flag_dc(game_subcommand *subcommand) {
+    G_UpdateQuestFlag_V3_BB_6x75 *packet = static_cast<G_UpdateQuestFlag_V3_BB_6x75 *>(subcommand);
     u16 action;
     packet->bswap();
     action = packet->__base_G_UpdateQuestFlag_DC_PC_6x75.action;

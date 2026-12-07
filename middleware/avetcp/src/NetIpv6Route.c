@@ -47,8 +47,8 @@ s16 NetIPv6InitRouting(void) {
     NetMemset(ipv6_address_routing_state.ifaces, 0, ipv6_address_routing_state.count * sizeof(Ipv6Route));
     NetMemset(ipv6_address_routing_state.addr_pool, 0, ipv6_address_routing_state.max_addrs * sizeof(Ipv6AddrNode));
     NetMemset(ipv6_address_routing_state.pmtu, 0, ipv6_address_routing_state.pmtu_count * sizeof(Ipv6PmtuEntry));
-    NetRegisterTimer(1000, (s16)(1), (NetTimerCallback)(NetIPv6TickAddresses));
-    NetRegisterTimer(1000, (s16)(1), (NetTimerCallback)(tick_entry_timers));
+    NetRegisterTimer(1000, (s16)(1), NetIPv6TickAddresses);
+    NetRegisterTimer(1000, (s16)(1), tick_entry_timers);
     return 0;
 }
 

@@ -9,7 +9,7 @@ struct TObjCity_Season_XmasWreath : public TObjBase {
     TObjCity_Season_XmasWreath(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCity_Season_XmasWreath();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjCity_Season_XmasWreath_size, sizeof(TObjCity_Season_XmasWreath) == 0x90);

@@ -134,17 +134,16 @@ void TItemWeaponCard::update_weapon() {
 }
 
 void TItemWeaponCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    NJS_ARGB color;
     desc->scale = effect_scale;
     desc->spin[2] = ANGLE_DEGREES(270);
     desc->flags |= 2;
-    // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
+    // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
-    get_weapon_color__11TItemWeaponFv(&color, this);
+    copy_argb(&desc->color, &get_weapon_color());
 #else
-    color = get_weapon_color();
-#endif
+    NJS_ARGB color = get_weapon_color();
     copy_argb(&desc->color, &color);
+#endif
     desc->hit_effect = hit_effect;
     desc->wall_effect = wall_effect;
 }

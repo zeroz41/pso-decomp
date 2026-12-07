@@ -11,9 +11,9 @@ It runs, in order:
   2. report_delta.py --check against build/GPOE8P/baseline.json: no match, linked
      function or data range may be lost, compared by original address.
   3. link_units.py check: every unit in linked_units.txt still links from source.
-  4. sym_sync.py: symbols.txt names and sizes each data object the way the source
-     does, and every force_active entry names a symbol. Fix it with
-     `sym_sync.py --write`.
+  4. sym_sync.py: symbols.txt names and sizes each data object and names each
+     function the way the source does, and every force_active entry names a
+     symbol. Fix it with `sym_sync.py --write`.
   5. fused_marks.py: every fused multiply-add in the built objects is written in its
      source, as an intrinsic or a FUSED_ macro (include/fused.h).
   6. shared_inlines.py: an inline whose weak copy another unit calls is written
@@ -122,8 +122,8 @@ def main() -> int:
 
     ok, out = run("sym_sync.py", [python, "tools/sym_sync.py"])
     print(out.rstrip())
-    reason = ("symbols.txt names or sizes a data object differently from the source, or a force_active entry "
-              "names nothing; run `tools/sym_sync.py --write`")
+    reason = ("symbols.txt names or sizes a data object, or names a function, differently from the source, or a "
+              "force_active entry names nothing; run `tools/sym_sync.py --write`")
     if not ok:
         failed.append(f"sym_sync.py: {reason}")
     checks.append(check("sym_sync", ok, out, "" if ok else reason))

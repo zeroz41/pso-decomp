@@ -22,7 +22,7 @@ TObjCityVerticalModel::TObjCityVerticalModel(TObject *parent, ObjectSetData *set
 
 TObjCityVerticalModel::~TObjCityVerticalModel() {}
 
-void *create_city_vertical_model(ObjectSetData *set_data) {
+TObjBase *create_city_vertical_model(ObjectSetData *set_data) {
     return new TObjCityVerticalModel(tl_05, set_data);
 }
 

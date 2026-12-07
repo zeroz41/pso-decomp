@@ -19,7 +19,7 @@ public:
     virtual void trigger_deactivate_sound();
     virtual void debug_draw_key_extra();
     void send_switch_changed(s32 flags);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOKeyCol_size, sizeof(TOKeyCol) == 0xE8);

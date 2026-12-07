@@ -60,7 +60,7 @@ void TObjCamera::free_resources() {
     }
 }
 
-void *TObjCamera::create(ObjectSetData *set_data) {
+TObjBase *TObjCamera::create(ObjectSetData *set_data) {
     return new TObjCamera(tl_05, set_data);
 }
 

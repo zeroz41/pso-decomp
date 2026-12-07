@@ -5,7 +5,7 @@
 #include <dolphin/mtx.h>
 #include "pso/system/task/TObject.h"
 
-struct G_NPCControl_6x69;
+struct game_subcommand;
 
 // Spawns a TNpcPlayer partner for every client slot an NPC holds when the party
 // area loads, and deletes the NPC players again when it is destroyed.
@@ -60,7 +60,7 @@ void notify_partner_room_cleared(s32 room);
 void quest_player_look_at_partner(u16 src);
 void quest_player_face_actor(u16 src, u16 dst);
 
-void handle_6x69_npc_control(G_NPCControl_6x69 *cmd);
+void handle_6x69_npc_control(game_subcommand *subcommand);
 void send_npc_create(s32 controller_id, s32 npc_type);
 void send_npc_control_notify_players(s32 controller_id, s32 npc_client_id, s32 npc_type);
 void create_default_companion(u16 leader, s32 appearance, Vec *pos, s32 heading);

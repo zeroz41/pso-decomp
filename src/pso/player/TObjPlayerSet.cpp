@@ -25,7 +25,7 @@ TObjPlayerSet::TObjPlayerSet(TObject *parent, ObjectSetData *set_data) : TObjBas
 
 TObjPlayerSet::~TObjPlayerSet() {}
 
-void *TObjPlayerSet::create(ObjectSetData *set_data) {
+TObjBase *TObjPlayerSet::create(ObjectSetData *set_data) {
     return new TObjPlayerSet(tl_06, set_data);
 }
 

@@ -149,7 +149,7 @@ void TOKeyJungleMain::release_static_resource() {
     }
 }
 
-void *TOKeyJungleMain::create(ObjectSetData *set_data) {
+TObjBase *TOKeyJungleMain::create(ObjectSetData *set_data) {
     return new TOKeyJungleMain(tl_05, set_data);
 }
 

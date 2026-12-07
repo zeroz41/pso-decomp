@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include <cri/adx/AdxCallbacks.h>
+#include <dolphin/vi.h>
 
 struct AdxmPendingCallback {
     void (*fn)(s32);
@@ -20,7 +21,6 @@ struct AdxmThreadConfig {
 // --- C functions and globals defined in AdxManager.cpp / AdxtInit.cpp ---
 extern "C" {
 extern s32 adxt_vblank_count;
-void VIWaitForRetrace(void);
 void setup_adx_file_systems(s32 *read_mode);
 void fs_error_notify(s32 context, const char *message, void *detail);
 void exec_adx_server(void);

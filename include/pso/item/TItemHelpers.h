@@ -70,7 +70,7 @@ G_PickUpItem_6x59::G_PickUpItem_6x59() {
 
 void G_PickUpItem_6x59::send() {
     bswap();
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void G_PickUpItem_6x59::bswap() {
@@ -99,7 +99,7 @@ G_DropStackedItem_PC_V3_BB_6x5D::G_DropStackedItem_PC_V3_BB_6x5D() {
 
 void G_DropStackedItem_PC_V3_BB_6x5D::send() {
     bswap();
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void G_DropStackedItem_PC_V3_BB_6x5D::bswap() {
@@ -129,7 +129,7 @@ void TItemData::copy_from(TItemData *src) {
 
 void G_BuyShopItem_6x5E::send() {
     bswap();
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void G_BuyShopItem_6x5E::bswap() {
@@ -160,7 +160,7 @@ void G_ActivateMagEffect_6x61::bswap() {
 
 void G_ActivateMagEffect_6x61::send() {
     bswap();
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void VectorXZF::bswap() {

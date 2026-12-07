@@ -151,7 +151,7 @@ void TObjFish::free_resource() {
     }
 }
 
-void *TObjFish::create(ObjectSetData *set_data) {
+TObjBase *TObjFish::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
         return NULL;
     }

@@ -1,10 +1,8 @@
 #include "types.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXFrameBuffer.h>
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/vi.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/system/movie/TMovie.h"
 #include "pso/render/CameraCapture.h"
 #include "pso/system/RelModule.h"

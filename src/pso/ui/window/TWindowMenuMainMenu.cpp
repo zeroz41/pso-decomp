@@ -268,14 +268,13 @@ void TWindowMenuMainMenu::draw_frame(WindowDrawContext *frame) {
 
 void TWindowMenuMainMenu::draw_entries_reversed(WindowDrawContext *context) {
     s32 drawn;
-    u8 *row;
-    // Walk the enclosing window's storage so the final decrement stays inside it.
-    row = reinterpret_cast<u8 *>(this) + offsetof(TWindowMenuMainMenu, entries) + 7 * sizeof(TMainMenuEntry);
+    TMainMenuEntry *row;
+    row = &entries[7];
     drawn = 0;
     do {
-        reinterpret_cast<TMainMenuEntry *>(row)->draw_item_labels(context);
+        row->draw_item_labels(context);
         ++drawn;
-        row -= sizeof(TMainMenuEntry);
+        --row;
     } while (drawn < 8);
 }
 

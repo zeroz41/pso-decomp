@@ -209,7 +209,8 @@ void send_npc_control_6x69(s32 controller_id) {
     cmd.send();
 }
 
-void handle_6x69_npc_control(G_NPCControl_6x69 *cmd) {
+void handle_6x69_npc_control(game_subcommand *subcommand) {
+    G_NPCControl_6x69 *cmd = static_cast<G_NPCControl_6x69 *>(subcommand);
     u16 controller_id;
     TObjPlayer *p;
     s32 i;

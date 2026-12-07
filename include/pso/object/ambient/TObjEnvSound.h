@@ -22,7 +22,7 @@ struct TObjEnvSound : public TObjBase {
     // Whether the camera is within the given squared distance of the object.
     s32 is_within_camera_distance_sq(f32 distance_sq);
     s32 is_sound_enabled(s32 cue);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjEnvSound_size, sizeof(TObjEnvSound) == 0xA0);

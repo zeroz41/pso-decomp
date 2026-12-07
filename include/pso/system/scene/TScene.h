@@ -127,7 +127,7 @@ public:
     void reset_root_flags();
     void advance_scene_object_animations();
     void init_material_nodes();
-    static void create_texture_wave_tasks(TObject *parent);
+    void create_texture_wave_tasks();
     s32 find_uv_animation(TextureUvAnimation *uv);
     SceneMaterialInfo *find_material_entry_by_id(u16 id);
     void initialize_fmt1_materials();

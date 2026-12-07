@@ -9,15 +9,15 @@
 
 s32 auto_reply_flags;
 
-void reset_auto_reply_flags_callback(void *p) {
-    reset_auto_reply_flags(p);
+void reset_auto_reply_flags_callback() {
+    reset_auto_reply_flags();
 }
 
-void clear_auto_reply_flags(void *p) {
-    reset_auto_reply_flags(p);
+void clear_auto_reply_flags() {
+    reset_auto_reply_flags();
 }
 
-void reset_auto_reply_flags(void *p) {
+void reset_auto_reply_flags() {
     auto_reply_flags = 0;
 }
 

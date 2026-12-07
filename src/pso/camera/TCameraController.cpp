@@ -1,7 +1,5 @@
-#define PSO_SDK_COMPACT_MATH
 #include "types.h"
 #include <dolphin/gx/GXTransform.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/object/base/EntityId.h"
 #include "pso/camera/TCameraController.h"
 #include "pso/camera/CameraHelpers.h"

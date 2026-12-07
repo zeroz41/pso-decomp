@@ -23,7 +23,7 @@ struct TObjAreaWarpEnding : public TObjAreaWarp {
     NJS_OBJECT *beam_model;  // model 1, fs_obj_warp_beam.gj
     NJS_MOTION *beam_motion; // motion 0, fs_obj_warp_beam.njm
     NJS_TEXLIST *textures;   // get_forest_warp_textures(), fs_obj_warp.gvm
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjAreaWarpEnding_size, sizeof(TObjAreaWarpEnding) == 0xDC);

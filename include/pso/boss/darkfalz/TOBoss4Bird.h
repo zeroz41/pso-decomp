@@ -11,7 +11,7 @@ struct TOBoss4Bird : public TOBoss4 {
     virtual ~TOBoss4Bird();
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static const char *class_name;
     NJS_MOTION *motion;
     f32 animation_end_frame;

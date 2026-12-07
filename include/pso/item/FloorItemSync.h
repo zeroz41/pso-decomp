@@ -10,7 +10,7 @@ void respawn_missing_floor_items(s32 floor);
 
 struct G_DestroyFloorItem_6x63;
 
-void handle_6x63_destroy_floor_item(G_DestroyFloorItem_6x63 *destroy);
+void handle_6x63_destroy_floor_item(game_subcommand *subcommand);
 void build_6x63_packet(G_DestroyFloorItem_6x63 *destroy);
 
 void reset_map(void);

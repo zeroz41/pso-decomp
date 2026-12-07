@@ -236,7 +236,7 @@ void populate_quest_floor_sets(void) {
 }
 
 void clear_quest_floor_designations(void) {
-    memset(quest_floor_designations, 0, 36);
+    memset(quest_floor_designations, 0, FLOOR_COUNT * sizeof(quest_floor_designations[0]));
 }
 
 void set_quest_floor_designation(s16 mode, s32 floor, s32 terrain, s32 unused) {

@@ -15,11 +15,11 @@ typedef void (*EthReceiveCallback)(u8 *frame, s32 length);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void bba_receive_dma_done(void);
+void bba_receive_dma_done(s32 chan, struct OSContext *ctx);
 void bba_set_receive_callbacks(EthReceiveAllocCallback alloc_callback, EthReceiveCallback receive_callback);
 void bba_set_receive_filter_types(u16 *types, s32 count);
 /* The EXI Ethernet adapter driver. */
-void wake_network_thread(void);
+void wake_network_thread(s32 chan, struct OSContext *ctx);
 void exi_write(s32 reg, void *data, s32 len);
 void start_exi_dma_read(u16 reg);
 void start_exi_dma_write(s32 chan, struct OSContext *ctx);

@@ -1,7 +1,7 @@
 #ifndef DOLPHIN_OSRTC_H
 #define DOLPHIN_OSRTC_H
 
-#include <dolphin/types.h>
+#include <types.h>
 #include <dolphin/exi.h>
 
 #ifdef __cplusplus

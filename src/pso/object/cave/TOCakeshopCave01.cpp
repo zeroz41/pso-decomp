@@ -60,7 +60,7 @@ void TOCakeshopCave01::release_static_resource() {
     }
 }
 
-void *TOCakeshopCave01::create(ObjectSetData *set_data) {
+TObjBase *TOCakeshopCave01::create(ObjectSetData *set_data) {
     return new TOCakeshopCave01(set_data);
 }
 

@@ -442,7 +442,8 @@ void evict_lowest_key_floor_item(s32 n) {
     }
 }
 
-void handle_6x63_destroy_floor_item(G_DestroyFloorItem_6x63 *destroy) {
+void handle_6x63_destroy_floor_item(game_subcommand *subcommand) {
+    G_DestroyFloorItem_6x63 *destroy = static_cast<G_DestroyFloorItem_6x63 *>(subcommand);
     TItem *o;
 
     destroy->bswap();

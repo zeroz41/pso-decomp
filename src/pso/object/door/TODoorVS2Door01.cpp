@@ -72,7 +72,7 @@ void TODoorVS2Door01::destroy() {
     }
 }
 
-void *TODoorVS2Door01::create(ObjectSetData *set_data) {
+TObjBase *TODoorVS2Door01::create(ObjectSetData *set_data) {
     return new TODoorVS2Door01(tl_05, set_data);
 }
 

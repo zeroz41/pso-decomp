@@ -19,10 +19,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/TextureState.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXTev.h>
 #include <dolphin/gx/GXGeometry.h>
-#undef PSO_SDK_COMPACT_MATH
 #include <dolphin/mtx.h>
 #include "AngleUnits.h"
 

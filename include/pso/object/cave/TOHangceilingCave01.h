@@ -4,10 +4,11 @@
 #include "types.h"
 
 struct ObjectSetData;
+class TObjBase;
 
 struct TOHangceilingCave01 {
     static void destroy_instance();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 void load_turiten_singo_resources(void);

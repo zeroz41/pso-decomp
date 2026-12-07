@@ -37,14 +37,12 @@
 #include <ginja/MemoryMove.h>
 #include "pso/system/vector.h"
 #include "FourCC.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
 #include <ginja/TextureLoad.h>
 #include <ginja/TextureState.h>
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/MallocLoadFilePrc.h"
-#undef PSO_SDK_COMPACT_MATH
 
 extern "C" {
 int current_line_width = 12;

@@ -13,7 +13,7 @@ struct TOMonumentAncient01 : public TOQuestTalkBase {
     virtual void update_demo();
     virtual void render();
 
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void unload_resources();
     static void load_resources();
 

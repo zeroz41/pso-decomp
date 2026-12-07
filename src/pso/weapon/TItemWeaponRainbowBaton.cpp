@@ -24,7 +24,6 @@ TItemWeaponRainbowBaton::TItemWeaponRainbowBaton(TObject *parent, u8 *item) : TI
 TItemWeaponRainbowBaton::~TItemWeaponRainbowBaton() {}
 
 void TItemWeaponRainbowBaton::emit_marker_effects() {
-    NJS_ARGB color;
     SlicerLaunchState launch;
     init_slicer_launch_state(&launch);
     launch.player_id = owner->get_entity_id();
@@ -34,13 +33,13 @@ void TItemWeaponRainbowBaton::emit_marker_effects() {
     launch.attack_kind = owner->attack_state.get_validated_attack_kind();
     launch.combo_stage = owner->attack_state.get_validated_attack_stage();
     launch.damage_multiplier = owner->query_extended_state();
-    // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
+    // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
-    get_weapon_color__11TItemWeaponFv(&color, this);
+    copy_argb(&launch.color, &get_weapon_color());
 #else
-    color = get_weapon_color();
-#endif
+    NJS_ARGB color = get_weapon_color();
     copy_argb(&launch.color, &color);
+#endif
     launch.facing = owner->rotation.y;
     get_joint_position(2, &launch.first_joint);
     get_joint_position(1, &launch.second_joint);

@@ -16,11 +16,11 @@ struct TAdEnterPasswordGC : public TAdEnterBaseGC {
     virtual ~TAdEnterPasswordGC();
     virtual void render();
     virtual void run_task();
-    void open_keyboard_window(void *);
-    void update_password_input(void *);
-    void request_transition(void *);
-    void open_sn_ak_pass_confirm(void *);
-    void close_window_and_destroy(void *);
+    void open_keyboard_window();
+    void update_password_input();
+    void request_transition();
+    void open_sn_ak_pass_confirm();
+    void close_window_and_destroy();
     static void set_password(const char *password);
     s32 len; // strlen of the keyboard buffer (update_password_input)
 };

@@ -10,7 +10,7 @@ struct BmlResource;
 struct TODragonflyCave01 : public TODragonfly {
     TODragonflyCave01(ObjectSetData *set_data);
     virtual ~TODragonflyCave01();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void release_static_instance();
     static void load_resources();
 

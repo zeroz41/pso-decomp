@@ -44,7 +44,7 @@ struct TRaderMapCore : public TObjBase {
     static void create_heap();
     static THeap *map_heap;
     static s32 render_mode;
-    static void *instance;
+    static TRaderMapCore *instance;
     static u8 *floor_map_resource;
     static s16 *floor_discovery_table[FLOOR_COUNT];
     static s32 view_mode;

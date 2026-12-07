@@ -12,7 +12,7 @@ public:
     virtual void render();
     s32 is_player_in_range(f32 range_sq);
     void init_light_params();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_static_data();
     static void load_resource_instance();
     f32 fade_step; // added to or taken from fade each frame

@@ -87,7 +87,7 @@ void TOKeyAncient02::free_static() {
     key_ancient02_glass_model = NULL;
 }
 
-void *TOKeyAncient02::create(ObjectSetData *set_data) {
+TObjBase *TOKeyAncient02::create(ObjectSetData *set_data) {
     return new TOKeyAncient02(tl_05, set_data);
 }
 

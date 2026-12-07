@@ -1,5 +1,4 @@
 #pragma defer_codegen off
-#define PSO_SDK_COMPACT_MATH
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/system/data/pso_date.h"
 #include "pso/system/save/CardFileInfo.h"
@@ -24,7 +23,6 @@
 #include "dolphin/os/OSReset.h"
 #include "dolphin/os/OSTime.h"
 #include <dolphin/vi.h>
-#undef PSO_SDK_COMPACT_MATH
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off

@@ -10,7 +10,7 @@ struct TOContainerAncientItemCommon : public TOContainerAncientItem {
     TOContainerAncientItemCommon(ObjectSetData *set_data);
     virtual ~TOContainerAncientItemCommon();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOContainerAncientItemCommon_size, sizeof(TOContainerAncientItemCommon) == 0x368);

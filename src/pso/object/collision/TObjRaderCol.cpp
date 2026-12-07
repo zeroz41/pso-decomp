@@ -195,6 +195,6 @@ void TObjRaderIcon::run_task() {
 
 void TObjRaderIcon::render() {}
 
-void *TObjRaderIcon::create(ObjectSetData *set_data) {
+TObjBase *TObjRaderIcon::create(ObjectSetData *set_data) {
     return new TObjRaderIcon(tl_05, set_data);
 }

@@ -21,6 +21,7 @@
 
 NetworkAlarmSlot lobby_alarm_slot_table[64];
 NetworkMutexSlot network_mutex_slot_table[8];
+NetworkMessageQueueSlot network_message_queue_slot_table[2];
 
 s32 AT_TerminateRTOS(void) {
     s32 i;
@@ -172,14 +173,11 @@ void NetReceiveMessage(NetQueueHandle handle, void* destination, s32 size) {
 #pragma opt_dead_assignments off
 void send_message_queue(NetQueueHandle handle, void *source, s32 size)
 {
-  u8 *base;
-  u8 *slot;
   s32 index;
   s32 i;
-  base = (u8 *) lobby_alarm_slot_table;
   for (index = 0; index < 2; index++)
   {
-    if (handle == ((NetworkMessageQueueSlot *) (base + 0x1700))[index].handle)
+    if (handle == network_message_queue_slot_table[index].handle)
     {
       break;
     }
@@ -189,7 +187,7 @@ void send_message_queue(NetQueueHandle handle, void *source, s32 size)
   {
     for (i = 0; i < 32; i++)
     {
-      if (((NetworkMessageQueueSlot *) (base + 0x1700))[index].messages[i].active == 0)
+      if (network_message_queue_slot_table[index].messages[i].active == 0)
       {
         break;
       }
@@ -197,10 +195,9 @@ void send_message_queue(NetQueueHandle handle, void *source, s32 size)
 
     if (i < 32)
     {
-      slot = base + (index * 936);
-      ((NetworkMessageQueueSlot *) (slot + 0x1700))->messages[i].active = 1;
-      NetMemcpy(((NetworkMessageQueueSlot *) (base + 0x1700))[index].messages[i].data, source, size);
-      OSSendMessage(&((NetworkMessageQueueSlot *) (base + 0x1700))[index].queue, &((NetworkMessageQueueSlot *) (base + 0x1700))[index].messages[i], 0);
+      network_message_queue_slot_table[index].messages[i].active = 1;
+      NetMemcpy(network_message_queue_slot_table[index].messages[i].data, source, size);
+      OSSendMessage(&network_message_queue_slot_table[index].queue, &network_message_queue_slot_table[index].messages[i], 0);
     }
   }
 }
@@ -208,19 +205,13 @@ void send_message_queue(NetQueueHandle handle, void *source, s32 size)
 
 void clear_slot_for_handle(NetQueueHandle handle) {
     s32 index;
-    index = 0;
-    if (handle != network_message_queue_slot_table[0].handle) {
-        index = 1;
-        if (handle != network_message_queue_slot_table[1].handle) {
-            index = 2;
-        }
+    for (index = 0; index < 2; index++) {
+        if (handle == network_message_queue_slot_table[index].handle) break;
     }
     if (index < 2) {
         network_message_queue_slot_table[index].active = 0;
     }
 }
-
-NetworkMessageQueueSlot network_message_queue_slot_table[2];
 
 #pragma push
 #pragma use_lmw_stmw off

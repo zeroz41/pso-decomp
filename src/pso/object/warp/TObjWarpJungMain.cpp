@@ -198,7 +198,7 @@ void TObjWarpJung::render() {
     }
 }
 
-void *TObjWarpJung::create(ObjectSetData *set_data) {
+TObjBase *TObjWarpJung::create(ObjectSetData *set_data) {
     return new TObjWarpJung(tl_05, set_data);
 }
 

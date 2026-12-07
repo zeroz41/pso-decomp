@@ -40,7 +40,7 @@ struct TContainerAncient01R : public TObjChara {
     s32 opened;
     Vec open_scale;
     u32 spawns_per_second; // set param 2 + 4: the open blast spawns every 30 / this frames
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     // Forgets the archive it shares with TContainerAncient01 (which frees it).
     static void free_resources();
     void attack_nearby_players(f32 range);

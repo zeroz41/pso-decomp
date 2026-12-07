@@ -86,7 +86,7 @@ void TOKeyAncient03::cleanup_refs() {
     }
 }
 
-void *TOKeyAncient03::create(ObjectSetData *set_data) {
+TObjBase *TOKeyAncient03::create(ObjectSetData *set_data) {
     return new TOKeyAncient03(tl_05, set_data);
 }
 

@@ -30,7 +30,7 @@ struct TObjGoalWarpAncient : public TObjAreaWarp {
     NJS_TEXLIST *naka_textures; // get_archive_textures(5)
     NJS_MOTION *beam_motion;    // motion 0, de_obj2_swarp_beam.njm
     NJS_MOTION *naka_motion;    // motion 2, fe_obj3_swarp_naka.njm
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjGoalWarpAncient_size, sizeof(TObjGoalWarpAncient) == 0xEC);

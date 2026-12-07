@@ -124,7 +124,7 @@ void TOKeyGenericSw::free_shared_resources() {
     }
 }
 
-void *TOKeyGenericSw::create(ObjectSetData *set_data) {
+TObjBase *TOKeyGenericSw::create(ObjectSetData *set_data) {
     return new TOKeyGenericSw(tl_05, set_data);
 }
 

@@ -25,7 +25,7 @@ struct TOBind : public TObjCollidable {
     NJS_MOTION *motion;
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_static_model();
     static void load_static_resource();
     f32 draw_distance;

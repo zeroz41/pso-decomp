@@ -25,7 +25,7 @@ struct TOTrapChainSawKey : public TOTrapChainSaw {
     NJS_MOTION *light_motion;
     f32 light_frame;
     f32 light_frame_step;
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     // The model draw callback: the light nodes draw with the effect blend.
     static void draw_node_callback(NJS_OBJECT *node);
 };

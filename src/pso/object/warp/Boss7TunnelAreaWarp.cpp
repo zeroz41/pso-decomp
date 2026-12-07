@@ -4,7 +4,7 @@
 #include "pso/object/warp/TObjAreaWarpForest.h"
 #include "pso/system/task/TMainTask.h"
 
-void *TObjAreaWarpBoss7Tunnel::create(ObjectSetData *set_data) {
+TObjBase *TObjAreaWarpBoss7Tunnel::create(ObjectSetData *set_data) {
     return new TObjAreaWarpBoss7Tunnel(tl_05, set_data);
 }
 

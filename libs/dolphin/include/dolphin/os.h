@@ -1,6 +1,7 @@
 #ifndef _DOLPHIN_OS
 #define _DOLPHIN_OS
 
+#include <stdarg.h>
 #include "types.h"
 #include "dolphin/os/OSAlloc.h"
 #include "dolphin/os/OSArena.h"
@@ -37,7 +38,6 @@ extern void __OSFPRInit();
 extern void __OSCacheInit();
 
 void OSVReport(const char* fmt, va_list list);
-void OSReport(const char* fmt, ...);
 
 extern void __OSPSInit();
 extern void __OSCacheInit();

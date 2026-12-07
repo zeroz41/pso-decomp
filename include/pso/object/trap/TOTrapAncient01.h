@@ -25,7 +25,7 @@ struct TOTrapAncient01 : public TOTrap {
     f32 damage_timer; // name inferred: counts down by 1 per update_holding frame; at < 0 the trap strikes
     RenderFadeState fades[4];
     void release_trapped_player();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void release_static_resource();
     static void load_resources();
 };

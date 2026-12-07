@@ -8,7 +8,7 @@ struct TOBoss4Tower : public TOBoss4 {
     TOBoss4Tower(ObjectSetData *set_data);
     virtual ~TOBoss4Tower();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static const char *class_name;
 };
 

@@ -23,7 +23,7 @@ struct TODoorVS2Door01 : public TODoorBase {
     // Also in view while it is not closed.
     s32 is_in_view_depth(f32 min_radius);
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void destroy();
     static void load_resources();
 

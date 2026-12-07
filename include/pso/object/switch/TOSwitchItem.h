@@ -27,7 +27,7 @@ public:
     virtual void send_switch_on();
     virtual void debug_draw_key_id();
     void init_params();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void load_assets();
     static void free_assets();
 

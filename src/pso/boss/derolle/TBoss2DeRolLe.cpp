@@ -1396,7 +1396,8 @@ void TBoss2DeRolLe::start_death_sequence() {
     }
 }
 
-void handle_6x13_de_rol_le_boss_actions(DeRolLeActionPacket *packet) {
+void handle_6x13_de_rol_le_boss_actions(game_subcommand *subcommand) {
+    DeRolLeActionPacket *packet = static_cast<DeRolLeActionPacket *>(subcommand);
     TBoss2DeRolLe *boss;
     TBoss2DeRolLe::swap_6x13_fields(packet);
     boss = (TBoss2DeRolLe *)get_enemy_entity(packet->header.client_id);
@@ -1405,7 +1406,8 @@ void handle_6x13_de_rol_le_boss_actions(DeRolLeActionPacket *packet) {
     }
 }
 
-void handle_6x14_de_rol_le_boss_actions_with_target(DeRolLeActionTargetPacket *packet) {
+void handle_6x14_de_rol_le_boss_actions_with_target(game_subcommand *subcommand) {
+    DeRolLeActionTargetPacket *packet = static_cast<DeRolLeActionTargetPacket *>(subcommand);
     TBoss2DeRolLe *boss;
     TBoss2DeRolLe::swap_endian(packet);
     boss = (TBoss2DeRolLe *)get_enemy_entity(packet->header.client_id);

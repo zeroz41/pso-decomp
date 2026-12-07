@@ -19,7 +19,7 @@ struct TObjFogCollision : public TObjBase {
     // volume when they are set, and the collision checks are skipped.
     int debug_text_enabled();
     int debug_draw_enabled();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjFogCollision_size, sizeof(TObjFogCollision) == 0x98);

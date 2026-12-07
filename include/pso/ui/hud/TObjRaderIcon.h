@@ -15,7 +15,7 @@ struct TObjRaderIcon : public TObjBase {
     virtual void render();
     virtual void run_task();
     void initialize_from_placement();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjRaderIcon_size, sizeof(TObjRaderIcon) == 0xA4);

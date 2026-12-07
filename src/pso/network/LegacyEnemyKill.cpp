@@ -29,7 +29,8 @@ void clear_legacy_enemy_kill_flags() {
 
 void release_legacy_enemy_kill_flags() {}
 
-void handle_6x09_legacy_kill_enemy(G_LegacyKillEnemy_6x09 *cmd) {
+void handle_6x09_legacy_kill_enemy(game_subcommand *subcommand) {
+    G_LegacyKillEnemy_6x09 *cmd = static_cast<G_LegacyKillEnemy_6x09 *>(subcommand);
     bswap_client_id_header((G_ClientIDHeader *)cmd);
     u16 id = cmd->header.entity_id;
     if (legacy_enemy_kill_received[id] == 0) {

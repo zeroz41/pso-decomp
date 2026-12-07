@@ -164,7 +164,7 @@ TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject((TObject *)tl_0
     texlist = get_bml_texlist(vs2_wall01_bml_resource, index);
     init_collision_body_parts(this, &ovs2wall01_collision_parts[index], 1);
     register_object_by_id();
-    map_collision = TObjMapCsn::create(set_data);
+    map_collision = static_cast<TObjMapCsn *>(TObjMapCsn::create(set_data));
     visible = 1;
 }
 
@@ -210,7 +210,7 @@ TOVS2Wreck01::TOVS2Wreck01(ObjectSetData *set_data) : TOVS2(set_data, 0) {
 
 TOVS2Wreck01::~TOVS2Wreck01() {}
 
-void *TOVS2Wreck01::create(ObjectSetData *set_data) {
+TObjBase *TOVS2Wreck01::create(ObjectSetData *set_data) {
     return new TOVS2Wreck01(set_data);
 }
 
@@ -220,7 +220,7 @@ TOVS2Wreck02::TOVS2Wreck02(ObjectSetData *set_data) : TOVS2(set_data, 1) {
 
 TOVS2Wreck02::~TOVS2Wreck02() {}
 
-void *TOVS2Wreck02::create(ObjectSetData *set_data) {
+TObjBase *TOVS2Wreck02::create(ObjectSetData *set_data) {
     return new TOVS2Wreck02(set_data);
 }
 
@@ -230,7 +230,7 @@ TOVS2Wreck03::TOVS2Wreck03(ObjectSetData *set_data) : TOVS2(set_data, 2) {
 
 TOVS2Wreck03::~TOVS2Wreck03() {}
 
-void *TOVS2Wreck03::create(ObjectSetData *set_data) {
+TObjBase *TOVS2Wreck03::create(ObjectSetData *set_data) {
     return new TOVS2Wreck03(set_data);
 }
 
@@ -240,7 +240,7 @@ TOVS2Wreck04::TOVS2Wreck04(ObjectSetData *set_data) : TOVS2(set_data, 3) {
 
 TOVS2Wreck04::~TOVS2Wreck04() {}
 
-void *TOVS2Wreck04::create(ObjectSetData *set_data) {
+TObjBase *TOVS2Wreck04::create(ObjectSetData *set_data) {
     return new TOVS2Wreck04(set_data);
 }
 
@@ -250,7 +250,7 @@ TOVS2Wreck05::TOVS2Wreck05(ObjectSetData *set_data) : TOVS2(set_data, 4) {
 
 TOVS2Wreck05::~TOVS2Wreck05() {}
 
-void *TOVS2Wreck05::create(ObjectSetData *set_data) {
+TObjBase *TOVS2Wreck05::create(ObjectSetData *set_data) {
     return new TOVS2Wreck05(set_data);
 }
 
@@ -260,7 +260,7 @@ TOVS2Wreck06::TOVS2Wreck06(ObjectSetData *set_data) : TOVS2(set_data, 5) {
 
 TOVS2Wreck06::~TOVS2Wreck06() {}
 
-void *TOVS2Wreck06::create(ObjectSetData *set_data) {
+TObjBase *TOVS2Wreck06::create(ObjectSetData *set_data) {
     return new TOVS2Wreck06(set_data);
 }
 
@@ -294,7 +294,7 @@ TOVS2Wall01::~TOVS2Wall01() {
     free_collision_body_parts(this);
 }
 
-void *TOVS2Wall01::create(ObjectSetData *set_data) {
+TObjBase *TOVS2Wall01::create(ObjectSetData *set_data) {
     return new TOVS2Wall01(set_data);
 }
 
@@ -451,8 +451,8 @@ void TOVS2Wall01::save_and_send_state(u16 update_reason) {
     }
 }
 
-void handle_6x86_hit_destructible_object(game_command_header *command) {
-    WallHitPacket *wall_hit_packet = reinterpret_cast<WallHitPacket *>(command);
+void handle_6x86_hit_destructible_object(game_subcommand *subcommand) {
+    WallHitPacket *wall_hit_packet = static_cast<WallHitPacket *>(subcommand);
     QuestObjectEntry saved_state;
     TOVS2Wall01 *o;
     u16 id;

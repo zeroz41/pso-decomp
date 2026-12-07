@@ -40,15 +40,15 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/EntityId.h"
 
-void handle_6x64(void) {}
+void handle_6x64(game_subcommand *) {}
 
-void handle_6x8B(void) {}
+void handle_6x8B(game_subcommand *) {}
 
-void handle_6x65(void) {}
+void handle_6x65(game_subcommand *) {}
 
-void handle_6x8C(void) {}
+void handle_6x8C(game_subcommand *) {}
 
-void handle_6x54(void) {}
+void handle_6x54(game_subcommand *) {}
 
 void TObjPlayer::clear_flag_128() {
     this->clear_state_flags(128);

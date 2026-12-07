@@ -56,7 +56,7 @@ void TOHangerMachine01::free_static_model() {
     }
 }
 
-void *TOHangerMachine01::create(ObjectSetData *set_data) {
+TObjBase *TOHangerMachine01::create(ObjectSetData *set_data) {
     return new TOHangerMachine01(set_data);
 }
 

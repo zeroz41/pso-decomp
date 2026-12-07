@@ -136,7 +136,7 @@ void bswap_6xB2_play_sound(G_PlaySound_6xB2 *cmd) {
 
 void send_6xB2_play_sound(G_PlaySound_6xB2 *cmd) {
     bswap_6xB2_play_sound(cmd);
-    send_subcommand((u8 *)cmd);
+    send_subcommand(cmd);
 }
 
 f32 normalize_vector_safe(Vec *vector) {

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "types.h"
 
+struct game_subcommand;
 class TRecvDownload;
 class TRecvDownloadHead;
 template <size_t size> struct TPlyText;
@@ -23,7 +24,7 @@ extern const char *hunter_guild_seq_online_task_name;
 extern const char *hunter_guild_seq_online_server_name;
 extern const char *hunter_guild_seq_online_client_name;
 
-void handle_6x73_exit_quest(void);
+void handle_6x73_exit_quest(game_subcommand *subcommand);
 
 // Clears the online quest download windows and download state.
 void reset_globals(void);

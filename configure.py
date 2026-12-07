@@ -478,8 +478,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-opt nopropagation", "-pool off")},
     "pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": {"mw_version": "GC/2.0"},
     "pso/object/door/TODoorLabo.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # load_area_enemy_set/load_area_object_set reach each .rodata object with their own lis/addi: -pool off.
-    "pso/map/MapSetData.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TLobby__sub_8034DAA0 addresses its four .rodata parameter records with a lis/addi each (no shared
     # .rodata base): built -pool off.
@@ -565,7 +563,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TBoss2DeRolLe__sub_8002FE60: its expanded instance-data struct copy hoists the next load above the
     # last store only under 2.0; every other function of the unit compiles the same.
     "pso/boss/derolle/TBoss2DeRolLe.cpp": {"mw_version": "GC/2.0"},
-    "pso/effect/TEffIndirectCtrl.cpp": {"mw_version": "GC/2.0", "cflags": [*cflags_pso, "-DPSO_SDK_COMPACT_MATH"]},
+    "pso/effect/TEffIndirectCtrl.cpp": {"mw_version": "GC/2.0"},
     "pso/boss/darkfalz/TObjDFDemo4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # Inlining on: the ctor's three .rodata tables are local statics of inline helpers, addressed by symbol, not
     # pooled.
@@ -659,7 +657,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/render/TFogCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # The render helpers (0x801412D0-0x80142770): GC/1.3.2, one .sdata2 pool. Only
     # 1.3.2 keeps approach_vector_fixed_distance's early-out copy unscheduled.
-    "pso/render/render_util.cpp": {"mw_version": "GC/1.3.2", "cflags": [*cflags_pso, "-DPSO_SDK_COMPACT_MATH"]},
+    "pso/render/render_util.cpp": {"mw_version": "GC/1.3.2"},
     "pso/quest/QuestOpcodeHandlers.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/quest/TQuestThread.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # The quest list's titles and window sizes are addressed one by one (no shared .rodata base): -pool off.

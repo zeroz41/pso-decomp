@@ -20,6 +20,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
+#include "pso/ui/window/TObjNewFloorWin.h"
 #include "pso/quest/TQuestListOnline.h"
 #include "pso/object/TObjTombstone.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -565,8 +566,8 @@ void TChallenge::update_card_save_info() {
             if (year <= (s32)sizeof(name) - 1) {
                 strncpy(name, line, sizeof(name) - 1);
             } else {
-                strncpy(name, ellipsis, 4);
-                copy_clipped_text(name + 4, line, 27);
+                strncpy(name, ellipsis, sizeof(ellipsis) - 1);
+                copy_clipped_text(name + sizeof(ellipsis) - 1, line, 27);
             }
             name[sizeof(name) - 1] = 0;
             strcpy(unit_name, name);
@@ -906,7 +907,7 @@ void TChallenge::update_battle_cleanup_flag() {
 void TChallenge::create_time_window() {
     spawn_challenge_tombstones();
     create_ch_time_win(tl_07);
-    ((TLobby *)tl_07)->create_new_floor_windows();
+    create_new_floor_windows(tl_07);
     if (challenge_mode_state.solo_play_notice_shown == 0) {
         TObjSoloPlayWin::create((TObject *)tl_07);
     }

@@ -4,6 +4,7 @@
 #include <avetcp/PppChap.h>
 #include <avetcp/Ppp.h>
 #include <avetcp/NetStack.h>
+#include <avetcp/netcfg.h>
 #include <avetcp/NetIpv6Route.h>
 #include <avetcp/NetworkRuntime.h>
 #include <avetcp/PppVj.h>
@@ -25,27 +26,27 @@ void ppp_link_term(void) {
 }
 
 s32 ppp_link_free_buffer(s16 ch, u8 *addr);
-s32 ppp_link_get_interface_id(s16 ch, u8 *dst);
+s16 ppp_link_get_interface_id(s16 ch, u8 *dst);
 
 s16 ppp_link_init(void) {
-    NetLinkDriverFn fns[11];
+    NetLinkDriver driver;
     s16 r;
     s16 i;
     s16 *p;
 
     init_buffer_desc_b(&lobby_net_buffer_desc_b);
-    fns[0] = (NetLinkDriverFn)ppp_link_get_interface_id;
-    fns[1] = (NetLinkDriverFn)ppp_link_attach_protocol;
-    fns[2] = (NetLinkDriverFn)clear_socket_slot;
-    fns[3] = (NetLinkDriverFn)get_checked_status_value;
-    fns[4] = (NetLinkDriverFn)ppp_link_get_address_length;
-    fns[5] = (NetLinkDriverFn)ppp_link_get_address;
-    fns[6] = (NetLinkDriverFn)ppp_link_update_address;
-    fns[7] = (NetLinkDriverFn)ppp_link_update_multicast;
-    fns[8] = (NetLinkDriverFn)ppp_link_free_buffer;
-    fns[9] = (NetLinkDriverFn)ppp_link_forward_packet;
-    fns[10] = (NetLinkDriverFn)ppp_link_send_packet;
-    r = register_link_handler(fns, 2);
+    driver.get_interface_id = ppp_link_get_interface_id;
+    driver.open = ppp_link_attach_protocol;
+    driver.close = clear_socket_slot;
+    driver.get_mtu = get_checked_status_value;
+    driver.get_lladdr_len = ppp_link_get_address_length;
+    driver.get_lladdr = ppp_link_get_address;
+    driver.alias_ctl = ppp_link_update_address;
+    driver.multicast_ctl = ppp_link_update_multicast;
+    driver.release_frame = ppp_link_free_buffer;
+    driver.forward = ppp_link_forward_packet;
+    driver.output = (NetLinkOutputFn)ppp_link_send_packet;
+    r = register_link_handler(&driver, 2);
     if (r < 0) {
         return r;
     }
@@ -66,7 +67,7 @@ s16 ppp_link_init(void) {
 
 #pragma push
 #pragma optimization_level 3
-s32 ppp_link_send_packet(s16 ch, s32 mode, s32 addr, NetPacket *packet) {
+s16 ppp_link_send_packet(s16 ch, s16 mode, u8 *addr, NetPacket *packet) {
     s16 len;
     PppFrame *pkt;
     if ((ch != 0) && (ch != 1)) {
@@ -91,7 +92,7 @@ s32 ppp_link_send_packet(s16 ch, s32 mode, s32 addr, NetPacket *packet) {
 
 #pragma push
 #pragma optimization_level 3
-s32 ppp_link_forward_packet(s16 ch, s32 addr, NetPacket *packet) {
+s16 ppp_link_forward_packet(s16 ch, u8 *addr, NetPacket *packet) {
     s16 len;
     PppFrame *pkt;
     if ((ch != 0) && (ch != 1)) {
@@ -142,28 +143,28 @@ s32 ppp_link_free_buffer(s16 ch, u8 *addr) {
     return -0x112;
 }
 
-s32 ppp_link_update_multicast(s16 ch) {
+s16 ppp_link_update_multicast(s16 ch, s16 op, u8 *addr) {
     if ((ch != 0) && (ch != 1)) {
         return -0x112;
     }
     return 0;
 }
 
-s32 ppp_link_update_address(s16 ch) {
+s16 ppp_link_update_address(s16 ch, s16 op, u8 *addr) {
     if ((ch != 0) && (ch != 1)) {
         return -0x112;
     }
     return 0;
 }
 
-s32 ppp_link_get_address(s16 ch) {
+s32 ppp_link_get_address(s16 ch, u8 *dst) {
     if ((ch != 0) && (ch != 1)) {
         return -0x112;
     }
     return 0;
 }
 
-s32 ppp_link_get_address_length(s16 ch) {
+s16 ppp_link_get_address_length(s16 ch) {
     if ((ch != 0) && (ch != 1)) {
         return -0x112;
     }
@@ -191,7 +192,7 @@ s32 clear_socket_slot(s16 i) {
     return 0;
 }
 
-s16 ppp_link_attach_protocol(s16 h, s16 v) {
+s16 ppp_link_attach_protocol(s16 h, u16 type, s16 addr_len, u8 *addr) {
     s16 r;
     PppLink *g = &lobby_net_buffer_desc_b;
     if (h != g->id) { return -0x112; }
@@ -203,11 +204,11 @@ s16 ppp_link_attach_protocol(s16 h, s16 v) {
         return -0x112;
     }
     g->protocols[r].used = 1;
-    g->protocols[r].type = v;
+    g->protocols[r].type = type;
     return r;
 }
 
-s32 ppp_link_get_interface_id(s16 ch, u8 *dst) {
+s16 ppp_link_get_interface_id(s16 ch, u8 *dst) {
     PppFsm *fsm;
     Ipv6cpConfig *e;
     u16 low;

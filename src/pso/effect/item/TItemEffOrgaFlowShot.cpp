@@ -151,18 +151,18 @@ void TItemEffOrgaFlowShot::update_segments() {
     }
 }
 
-void build_6xAD_olga_flow_subordinate_boss_actions(void *p) {
-    *(u8 *)((char *)p + 0x0) = 173;
-    *(u8 *)((char *)p + 0x1) = 17;
+void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *packet) {
+    packet->header.subcommand = SUBCMD_6xAD_OLGA_FLOW_SUBORDINATE_BOSS_ACTIONS;
+    packet->header.size = sizeof(*packet) / 4;
 }
 
 void read_be16_field2_forward(void *p) {
     ((G_ClientIDHeader *)p)->bswap();
 }
 
-void TItemEffOrgaFlowShot::bswap_6xAD_subordinate_action() {
+void G_OlgaFlowSubordinateBossActions_6xAD::send() {
     read_be16_field2_forward(this);
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void enable_olga_flow_subordinate_actions(void) {
@@ -173,7 +173,8 @@ void disable_olga_flow_subordinate_actions(void) {
     olga_flow_subordinate_actions_enabled = 0;
 }
 
-void handle_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *command) {
+void handle_6xAD_olga_flow_subordinate_boss_actions(game_subcommand *subcommand) {
+    G_OlgaFlowSubordinateBossActions_6xAD *command = static_cast<G_OlgaFlowSubordinateBossActions_6xAD *>(subcommand);
     Vec v[3];
     s8 boss;
     s32 n;
@@ -240,6 +241,6 @@ void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
         for (i = 0; i < ARRAY_COUNT(b.actions); i++) {
             b.actions[i] = actions[i];
         }
-        ((TItemEffOrgaFlowShot *)(&b))->bswap_6xAD_subordinate_action();
+        b.send();
     }
 }

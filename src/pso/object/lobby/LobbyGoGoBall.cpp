@@ -584,7 +584,8 @@ void TObjGoGoBall::draw_shadow_quads(Vec *pos, Vec *dir, s32 angle, Vec *scale, 
     pop_matrix();
 }
 
-void handle_6x79_gogo_ball(G_GoGoBall_6x79 *packet) {
+void handle_6x79_gogo_ball(game_subcommand *subcommand) {
+    G_GoGoBall_6x79 *packet = static_cast<G_GoGoBall_6x79 *>(subcommand);
     packet->bswap();
     gogo_ball_sync_state.applied = 0;
     gogo_ball_sync_state.position.x = packet->x;

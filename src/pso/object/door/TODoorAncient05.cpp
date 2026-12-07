@@ -84,7 +84,7 @@ void TODoorAncient05::free_resources() {
     }
 }
 
-void *TODoorAncient05::create(ObjectSetData *set_data) {
+TObjBase *TODoorAncient05::create(ObjectSetData *set_data) {
     return new TODoorAncient05(tl_05, set_data);
 }
 

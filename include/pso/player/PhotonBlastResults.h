@@ -102,13 +102,6 @@ struct PhotonBlastEntry {
 
 PhotonBlastEntry *get_photon_blast_entry(int kind);
 
-// One create/release pair per photon blast model: load_photon_blast_resources runs the
-// table forwards, release_photon_blast_resources runs it backwards.
-struct PhotonBlastLoadCallback {
-    void (*load)(void);
-    void (*release)(void);
-};
-
 // Chains the requests whose players are in owner's room into one photon blast
 // sequence (a TPhotonBlastSequence), unless another player's sequence is still running.
 void admit_photon_blast_sequence(PhotonBlastRequest *requests, TObjPlayer *owner);

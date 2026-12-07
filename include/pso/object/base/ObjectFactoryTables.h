@@ -4,6 +4,7 @@
 #include "pso/map/FloorArea.h"
 
 struct ObjectSetData;
+class TObjBase;
 
 // Set data object type ids: the class each one constructs in the floor factory tables. The ids are per floor
 // table: 0x0160 has two names because it is a poison fog collision on some floors and a boss warp on another.
@@ -260,7 +261,8 @@ enum object_type_id {
     OBJECT_TYPE_LABO_MAP_WARP = 0x02BD,
 };
 
-typedef void *(*ObjectFactoryFunction)(ObjectSetData *placement);
+// Builds the object a set-data row places; the set manager keeps what it returns as a TObjBase.
+typedef TObjBase *(*ObjectFactoryFunction)(ObjectSetData *placement);
 
 struct ObjectFactoryEntry {
     s16 type;

@@ -16,6 +16,9 @@ void varSet32(SynthVoice *svoice, u32 isExCtrl, u8 index, s32 val);
 void TimeQueueAdd(SynthVoice *self);
 void macMakeActive(SynthVoice *svoice);
 
+/* The DLS ADSR tables in the sound data hold their 32-bit fields little-endian. */
+#define READ_LE32(bytes) ((bytes)[0] | (bytes)[1] << 8 | (bytes)[2] << 16 | (bytes)[3] << 24)
+
 #pragma push
 s32 mcmdWait(SynthVoice *svoice, SynthMacroStep *op) {
     u32 v;
@@ -332,20 +335,16 @@ void mcmdSetADSR(SynthVoice *svoice, SynthMacroStep *step) {
         } else {
             sScale = dspDLSVolTab[(u16)(adsr_ptr->data.dls.slevel >> 8 | adsr_ptr->data.dls.slevel << 8) >> 5];
             adsr.data.dls.atime =
-                ((u8 *)&adsr_ptr->data.dls.atime)[0] << 0 | ((u8 *)&adsr_ptr->data.dls.atime)[1] << 8 |
-                ((u8 *)&adsr_ptr->data.dls.atime)[2] << 16 | ((u8 *)&adsr_ptr->data.dls.atime)[3] << 24;
+                READ_LE32((u8 *)&adsr_ptr->data.dls.atime);
             adsr.data.dls.dtime =
-                ((u8 *)&adsr_ptr->data.dls.dtime)[0] << 0 | ((u8 *)&adsr_ptr->data.dls.dtime)[1] << 8 |
-                ((u8 *)&adsr_ptr->data.dls.dtime)[2] << 16 | ((u8 *)&adsr_ptr->data.dls.dtime)[3] << 24;
+                READ_LE32((u8 *)&adsr_ptr->data.dls.dtime);
             adsr.data.dls.slevel = 4096.f * sScale;
             adsr.data.dls.rtime = adsr_ptr->data.dls.rtime >> 8 | adsr_ptr->data.dls.rtime << 8;
             ascale =
-                ((u8 *)&adsr_ptr->data.dls.ascale)[0] << 0 | ((u8 *)&adsr_ptr->data.dls.ascale)[1] << 8 |
-                ((u8 *)&adsr_ptr->data.dls.ascale)[2] << 16 | ((u8 *)&adsr_ptr->data.dls.ascale)[3] << 24;
+                READ_LE32((u8 *)&adsr_ptr->data.dls.ascale);
 
             dscale =
-                ((u8 *)&adsr_ptr->data.dls.dscale)[0] << 0 | ((u8 *)&adsr_ptr->data.dls.dscale)[1] << 8 |
-                ((u8 *)&adsr_ptr->data.dls.dscale)[2] << 16 | ((u8 *)&adsr_ptr->data.dls.dscale)[3] << 24;
+                READ_LE32((u8 *)&adsr_ptr->data.dls.dscale);
 
             if (ascale != 0x80000000) {
                 adsr.data.dls.atime += (s32)(1.1920929e-07f * svoice->orgVolume * ascale);
@@ -385,20 +384,16 @@ void mcmdSetPitchADSR(SynthVoice *svoice, SynthMacroStep *step) {
     }
 
     adsr.data.dls.atime =
-        (((u8 *)&adsr_ptr->data.dls.atime)[0] << 0) | (((u8 *)&adsr_ptr->data.dls.atime)[1] << 8) |
-        (((u8 *)&adsr_ptr->data.dls.atime)[2] << 16) | (((u8 *)&adsr_ptr->data.dls.atime)[3] << 24);
+        READ_LE32((u8 *)&adsr_ptr->data.dls.atime);
     adsr.data.dls.dtime =
-        (((u8 *)&adsr_ptr->data.dls.dtime)[0] << 0) | (((u8 *)&adsr_ptr->data.dls.dtime)[1] << 8) |
-        (((u8 *)&adsr_ptr->data.dls.dtime)[2] << 16) | (((u8 *)&adsr_ptr->data.dls.dtime)[3] << 24);
+        READ_LE32((u8 *)&adsr_ptr->data.dls.dtime);
 
     adsr.data.dls.slevel = (adsr_ptr->data.dls.slevel >> 8) | (adsr_ptr->data.dls.slevel << 8);
     adsr.data.dls.rtime = (adsr_ptr->data.dls.rtime >> 8) | (adsr_ptr->data.dls.rtime << 8);
     ascale =
-        (((u8 *)&adsr_ptr->data.dls.ascale)[0] << 0) | (((u8 *)&adsr_ptr->data.dls.ascale)[1] << 8) |
-        (((u8 *)&adsr_ptr->data.dls.ascale)[2] << 16) | (((u8 *)&adsr_ptr->data.dls.ascale)[3] << 24);
+        READ_LE32((u8 *)&adsr_ptr->data.dls.ascale);
     dscale =
-        (((u8 *)&adsr_ptr->data.dls.dscale)[0] << 0) | (((u8 *)&adsr_ptr->data.dls.dscale)[1] << 8) |
-        (((u8 *)&adsr_ptr->data.dls.dscale)[2] << 16) | (((u8 *)&adsr_ptr->data.dls.dscale)[3] << 24);
+        READ_LE32((u8 *)&adsr_ptr->data.dls.dscale);
 
     if (ascale != 0x80000000) {
         adsr.data.dls.atime += (s32)((1.1920929e-07f * svoice->orgVolume) * (f32)ascale);

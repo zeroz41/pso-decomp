@@ -9,8 +9,8 @@
 
 const char *trade_collision_name = "TObjTradeCollision";
 
-void *TObjTradeCollision::create(ObjectSetData *set_data) {
-    void *o = new TObjTradeCollision(tl_05, set_data);
+TObjBase *TObjTradeCollision::create(ObjectSetData *set_data) {
+    TObjBase *o = new TObjTradeCollision(tl_05, set_data);
     return o;
 }
 

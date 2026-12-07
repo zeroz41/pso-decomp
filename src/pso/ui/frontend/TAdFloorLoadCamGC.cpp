@@ -13,23 +13,14 @@
 #include "AngleUnits.h"
 
 const char *floor_load_cam_class_name = "TAdFloorLoadCamGC";
-extern const f32 floor_load_cam_zero;
-
-extern const f32 floor_load_cam_angle_units_per_degree = DEGREES_TO_ANGLE;
-extern const f32 floor_load_cam_stick_scale = -0.1f;
-extern const f32 floor_load_cam_x_scale = 1.2f;
-extern const f32 floor_load_cam_radius = 100.0f;
-extern const f32 floor_load_cam_zero = 0.0f;
-extern const f32 floor_load_cam_target_radius = 99.3f;
-extern const f32 floor_load_cam_tilt_scale = 0.4f;
 
 TAdFloorLoadCamGC::TAdFloorLoadCamGC(TObject *parent, s32 mode) : TObject(parent) {
     m_name = floor_load_cam_class_name;
     this->ticks = 0;
     this->angle = 0;
-    this->up.x = (*(const f32 *)&floor_load_cam_zero);
-    this->up.y = (*(const f32 *)&floor_load_cam_zero);
-    this->up.z = (*(const f32 *)&floor_load_cam_zero);
+    this->up.x = 0.0f;
+    this->up.y = 0.0f;
+    this->up.z = 0.0f;
     this->mode = mode;
     TAdMultiChgGameModeGC::set_default_camera();
 }
@@ -51,28 +42,26 @@ void TAdFloorLoadCamGC::run_task() {
     activate_camera_mode(CAMERA_MODE_FIXED);
     this->ticks++;
     tilt = controller_physical_port_bank.controllers[0].stick_x;
-    this->angle += (s32)((*(const f32 *)&floor_load_cam_angle_units_per_degree) *
-                         (f32)(s32)((*(const f32 *)&floor_load_cam_stick_scale) *
-                                    (f32)controller_physical_port_bank.controllers[0].cstick_y)) /
-                       10 +
-                   0x1B4;
+    this->angle +=
+        (s32)(DEGREES_TO_ANGLE * (f32)(s32)(-0.1f * (f32)controller_physical_port_bank.controllers[0].cstick_y)) / 10 +
+        0x1B4;
     a = this->angle;
     if (a >= 0x10000) {
         a -= 0x10000;
     }
     this->angle = a;
-    this->pos.x = (*(const f32 *)&floor_load_cam_x_scale) * sin_table_lookup(this->angle);
-    this->pos.y = (*(const f32 *)&floor_load_cam_radius) * cos_table_lookup(this->angle);
-    this->pos.z = (*(const f32 *)&floor_load_cam_radius) * sin_table_lookup(this->angle);
-    this->target.x = (*(const f32 *)&floor_load_cam_zero);
-    this->target.y = (*(const f32 *)&floor_load_cam_target_radius) * cos_table_lookup(this->angle + 0x1B4);
-    this->target.z = (*(const f32 *)&floor_load_cam_target_radius) * sin_table_lookup(this->angle + 0x1B4);
+    this->pos.x = 1.2f * sin_table_lookup(this->angle);
+    this->pos.y = 100.0f * cos_table_lookup(this->angle);
+    this->pos.z = 100.0f * sin_table_lookup(this->angle);
+    this->target.x = 0.0f;
+    this->target.y = 99.3f * cos_table_lookup(this->angle + 0x1B4);
+    this->target.z = 99.3f * sin_table_lookup(this->angle + 0x1B4);
     if (this->mode == 0) {
-        x = __fmadds(*(const f32 *)&floor_load_cam_tilt_scale, (f32)tilt, -this->pos.x);
+        x = __fmadds(0.4f, (f32)tilt, -this->pos.x);
         y = -this->pos.y;
         z = -this->pos.z;
     } else {
-        x = __fmadds(*(const f32 *)&floor_load_cam_tilt_scale, (f32)tilt, this->pos.x);
+        x = __fmadds(0.4f, (f32)tilt, this->pos.x);
         y = this->pos.y;
         z = this->pos.z;
     }
@@ -83,7 +72,7 @@ void TAdFloorLoadCamGC::run_task() {
     this->up.y += dy;
     this->up.z += dz;
     VecCopy(&up, (const Vec *)&this->up);
-    if (vec_squared_length(&this->up) == (*(const f32 *)&floor_load_cam_zero)) {
+    if (vec_squared_length(&this->up) == 0.0f) {
         up.y = 1.0f;
     } else {
         normalize_vector(&up);

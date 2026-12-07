@@ -14,7 +14,7 @@ struct TObjCity_Season_SonicAdv2 : public TObjCitySeasonBase {
     s32 get_model_variant();
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjCity_Season_SonicAdv2_size, sizeof(TObjCity_Season_SonicAdv2) == 0xB4);

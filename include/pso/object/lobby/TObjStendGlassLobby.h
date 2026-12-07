@@ -19,7 +19,7 @@ struct TObjStendGlassLobby : public TObjMapObject {
     virtual void render();
     virtual void run_task();
     void update_state();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
 

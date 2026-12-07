@@ -43,8 +43,8 @@ const char *fog_collision_name = "TObjFogCollision";
 const char *fog_collision_switch_name = "TObjFogCollisionSwitch";
 const char *fog_collision_poison_name = "TObjFogCollisionPoison";
 
-void *TObjFogCollision::create(ObjectSetData *set) {
-    void *o = new TObjFogCollision(tl_05, set);
+TObjBase *TObjFogCollision::create(ObjectSetData *set) {
+    TObjBase *o = new TObjFogCollision(tl_05, set);
     return o;
 }
 
@@ -168,7 +168,7 @@ void TObjFogCollision::draw_volume() {
     }
 }
 
-void *TObjFogCollisionSwitch::create(ObjectSetData *set) {
+TObjBase *TObjFogCollisionSwitch::create(ObjectSetData *set) {
     return new TObjFogCollisionSwitch(tl_05, set);
 }
 
@@ -222,7 +222,7 @@ void TObjFogCollisionSwitch::draw_debug_text() {
     debug_printf_at(0x130022, "SwitchID:%3d", this->set_params[2]);
 }
 
-void *TObjFogCollisionPoison::create(ObjectSetData *set) {
+TObjBase *TObjFogCollisionPoison::create(ObjectSetData *set) {
     return new TObjFogCollisionPoison(tl_05, set);
 }
 

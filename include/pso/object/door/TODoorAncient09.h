@@ -25,7 +25,7 @@ struct TODoorAncient09 : public TODoorBase {
     void play_open_sound();
     void draw_switch_lights();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void destroy();
     static void load_resources();
 

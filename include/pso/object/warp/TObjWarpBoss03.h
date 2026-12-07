@@ -10,7 +10,7 @@ struct TObjWarpBoss03 : public TObjAreaWarp {
     virtual void debug_print_area_num();
     void draw_debug_range();
     void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjWarpBoss03_size, sizeof(TObjWarpBoss03) == 0xC4);

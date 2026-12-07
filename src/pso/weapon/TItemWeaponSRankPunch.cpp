@@ -55,7 +55,7 @@ TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, u8 *item) : TItemW
     this->effect_flags.set(0x20);
     set_weapon_flags(0x203);
     impact_callback = notify_hit_target;
-    hit_callback = (WeaponHitCallback)s_rank_punch_hit_effect;
+    hit_callback = s_rank_punch_hit_effect;
     shot_callback = spawn_shot_effect;
     shot_speed = 10.0f;
     flags.reset();
@@ -167,9 +167,9 @@ void notify_hit_target(TObject *layer, TItemEquipBase *weapon, const Vec *start,
     }
 }
 
-void s_rank_punch_hit_effect(s32 layer, TObject *player, u16 target_id, s32 body) {
+void s_rank_punch_hit_effect(TObject *layer, TItemEquipBase *weapon, u16 target_id, s32 body) {
     TObjCollidable *o;
-    TItemWeaponSRankPunch::clear_rico_ring_flag(player);
+    TItemWeaponSRankPunch::clear_rico_ring_flag(weapon);
     o = find_entity_by_id(target_id);
     if (o != 0 && o->bodies != 0 && body < o->body_count) {
         spawn_particle_effect(&o->bodies[body].center, 69);

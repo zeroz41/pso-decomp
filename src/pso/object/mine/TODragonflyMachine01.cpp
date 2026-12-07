@@ -111,7 +111,7 @@ void TODragonflyMachine01::unload_static_data() {
     }
 }
 
-void *TODragonflyMachine01::create(ObjectSetData *set_data) {
+TObjBase *TODragonflyMachine01::create(ObjectSetData *set_data) {
     return new TODragonflyMachine01(set_data);
 }
 

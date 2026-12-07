@@ -8,7 +8,7 @@ struct TObjQuestColA : public TObjQuestColBase {
     TObjQuestColA(TObject *parent, ObjectSetData *set_data);
     virtual int is_triggered();
     virtual TQuestThread *start_quest_thread();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjQuestColA_size, sizeof(TObjQuestColA) == 0xBC);

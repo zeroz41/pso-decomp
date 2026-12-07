@@ -11,7 +11,7 @@ struct TObjAreaWarpEndingJung : public TObjAreaWarpEnding {
     virtual void debug_print_area_num();
     void render();
     void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjAreaWarpEndingJung_size, sizeof(TObjAreaWarpEndingJung) == 0xDC);

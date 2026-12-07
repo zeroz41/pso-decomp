@@ -318,7 +318,8 @@ void PhotonBlastGauge::donate_to_photon_blast(TObjChara *donor, u16 target_id) {
     }
 }
 
-void handle_6x38_donate_to_photon_blast(G_DonateToPhotonBlast_6x38 *src) {
+void handle_6x38_donate_to_photon_blast(game_subcommand *subcommand) {
+    G_DonateToPhotonBlast_6x38 *src = static_cast<G_DonateToPhotonBlast_6x38 *>(subcommand);
     G_DonateToPhotonBlast_6x38 cmd;
     TObjPlayer *player;
     cmd.init_subcommand_6x38();
@@ -354,7 +355,8 @@ void PhotonBlastGauge::send_6x39_photon_blast_ready() {
     pk.send();
 }
 
-void handle_6x39_set_photon_blast_ready_flag(G_SetPhotonBlastReadyFlag_6x39 *src) {
+void handle_6x39_set_photon_blast_ready_flag(game_subcommand *subcommand) {
+    G_SetPhotonBlastReadyFlag_6x39 *src = static_cast<G_SetPhotonBlastReadyFlag_6x39 *>(subcommand);
     G_SetPhotonBlastReadyFlag_6x39 pkt;
     s32 player_floor;
     TObjPlayer *player;
@@ -385,7 +387,8 @@ void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
     }
 }
 
-void handle_6x3A_clear_photon_blast_ready_flag(G_ClearPhotonBlastReadyFlag_6x3A *src) {
+void handle_6x3A_clear_photon_blast_ready_flag(game_subcommand *subcommand) {
+    G_ClearPhotonBlastReadyFlag_6x3A *src = static_cast<G_ClearPhotonBlastReadyFlag_6x3A *>(subcommand);
     G_ClearPhotonBlastReadyFlag_6x3A pkt;
     TObjPlayer *player;
     pkt.init();
@@ -408,7 +411,9 @@ void PhotonBlastGauge::reinit_photon_blast_gauge() {
     pkt.send();
 }
 
-void handle_6x3B_clear_temporary_photon_blast_state_flags(G_ClearTemporaryPhotonBlastStateFlags_6x3B *src) {
+void handle_6x3B_clear_temporary_photon_blast_state_flags(game_subcommand *subcommand) {
+    G_ClearTemporaryPhotonBlastStateFlags_6x3B *src =
+        static_cast<G_ClearTemporaryPhotonBlastStateFlags_6x3B *>(subcommand);
     G_ClearTemporaryPhotonBlastStateFlags_6x3B pkt;
     TObjPlayer *player;
     pkt.init();

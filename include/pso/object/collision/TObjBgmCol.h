@@ -14,7 +14,7 @@ struct TObjBgmCol : public TObjBase {
     s32 check();
     virtual void run_task();
     s32 is_within_distance(f32 distance_sq);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjBgmCol_size, sizeof(TObjBgmCol) == 0xA0);

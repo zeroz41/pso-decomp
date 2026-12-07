@@ -49,7 +49,7 @@ void TOFenceAncient03::open() {
     }
 }
 
-void *TOFenceAncient03::create(ObjectSetData *set_data) {
+TObjBase *TOFenceAncient03::create(ObjectSetData *set_data) {
     return new TOFenceAncient03(tl_05, set_data);
 }
 

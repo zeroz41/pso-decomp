@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that every inline another unit calls is written SHARED_INLINE (include/types.h).
 
-    tools/shared_inlines.py           # every object under build/GPOE8P/src (exit 1 on any finding)
+    tools/shared_inlines.py           # every unit's object in build/GPOE8P/src (exit 1 on any finding)
 
 The objects are those of the build objdiff.json describes (build/GPOE8P unless configure.py was given
 --build-dir, --version or --target). Exit 2 if there are none, or binutils are missing or fail on an object.
@@ -24,8 +24,8 @@ import functools
 import re
 from pathlib import Path
 
-from fused_marks import (BINUTILS, BUILD, EXE, READELF, ROOT, ToolError, find_unit, included_headers, map_objects,
-                         source_lines, tool_output)
+from fused_marks import (BINUTILS, BUILD, EXE, READELF, ROOT, ToolError, configured_objects, find_unit,
+                         included_headers, map_objects, source_lines, tool_output)
 
 NM = BINUTILS / f"powerpc-eabi-nm{EXE}"
 
@@ -113,7 +113,7 @@ def main() -> int:
     for tool in (NM, READELF):
         if not tool.exists():
             parser.exit(2, f"missing {tool}: run `python configure.py && ninja` first\n")
-    objects = sorted((BUILD / "src").rglob("*.o"))
+    objects = configured_objects()
     if not objects:
         parser.exit(2, f"no objects under {BUILD / 'src'}: run `ninja` first\n")
     try:

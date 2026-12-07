@@ -6,7 +6,7 @@
 struct TOExplosiveMachine02 : public TOExplosiveMachine {
     TOExplosiveMachine02(ObjectSetData *set_data);
     virtual ~TOExplosiveMachine02();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOExplosiveMachine02_size, sizeof(TOExplosiveMachine02) == 0xAC);

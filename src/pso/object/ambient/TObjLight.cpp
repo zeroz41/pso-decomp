@@ -37,7 +37,7 @@ extern "C" {
 const char *light_class_name = "TObjLight";
 }
 
-void *TObjLight::create(ObjectSetData *set_data) {
+TObjBase *TObjLight::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
         return NULL;
     }

@@ -15,7 +15,7 @@ struct TOComputerMachine01 : public TOQuestTalkBase {
     virtual s32 update_object_view_visibility(f32 range, f32 radius);
     virtual void render();
 
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void unload_resources();
     static void load_resources();
 

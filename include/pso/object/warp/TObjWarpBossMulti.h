@@ -4,7 +4,7 @@
 #include "types.h"
 #include "pso/object/warp/TObjAreaWarp.h"
 
-struct G_SetBossWarpState_6x6A;
+struct game_subcommand;
 struct NJS_MOTION;
 struct NJS_TEXLIST;
 struct NJS_OBJECT;
@@ -26,7 +26,7 @@ struct TObjWarpBossMulti : public TObjAreaWarp {
     virtual void debug_print_area_num();
     void render();
     void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     void init_warp_params();
     void update();
     static s32 is_lobby_active();
@@ -48,6 +48,6 @@ struct TObjWarpBossMulti : public TObjAreaWarp {
 
 LAYOUT_ASSERT(TObjWarpBossMulti_size, sizeof(TObjWarpBossMulti) == 0x100);
 
-void handle_6x6A_set_boss_warp_state(G_SetBossWarpState_6x6A *packet);
+void handle_6x6A_set_boss_warp_state(game_subcommand *subcommand);
 void release_boss_warp_resources();
 #endif

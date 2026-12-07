@@ -11,16 +11,16 @@
 s32 dix_clear_links(void);
 s16 init_net_sockets(void);
 s16 forward_socket_op_by_handle(s16 id, u8 *a, NetPacket *b);
-s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
+s16 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
 s32 dix_free_buffer(s16 id, u8 *pkt);
-s32 dix_update_multicast(s16 idx, s16 mode, u8 *data);
-s32 dix_update_address(s16 id, s16 op, u8 *addr);
+s16 dix_update_multicast(s16 idx, s16 mode, u8 *data);
+s16 dix_update_address(s16 id, s16 op, u8 *addr);
 s32 dix_get_address(s16 id, u8 *dst);
-s32 dix_get_address_length(s16 idx);
-s32 dix_get_mtu(s16 idx);
+s16 dix_get_address_length(s16 idx);
+s16 dix_get_mtu(s16 idx);
 s32 dix_detach_protocol(s16 idx);
 s16 dix_attach_protocol(s16 a, u16 b, s16 c, u8 *k);
-s32 dix_get_interface_id(s16 idx, u8 *dst);
+s16 dix_get_interface_id(s16 idx, u8 *dst);
 
 void dix_term(void) {
     dix_clear_links();
@@ -59,7 +59,7 @@ s32 dix_clear_links(void) {
 }
 
 s16 init_net_sockets(void) {
-    NetLinkDriverFn fns[11];
+    NetLinkDriver driver;
     s16 r;
     s16 first;
     s16 cnt;
@@ -73,17 +73,17 @@ s16 init_net_sockets(void) {
     NetMemset(*pe, 0, ethernet_state.nlinks * sizeof(EthLink));
     NetMemset(ethernet_state.sockets, 0, ethernet_state.nsockets * sizeof(EthSocket));
     NetMemset(ethernet_state.slots, 0, ethernet_state.nslots * sizeof(EthFrameSlot));
-    fns[0] = (NetLinkDriverFn)dix_get_interface_id;
-    fns[1] = (NetLinkDriverFn)dix_attach_protocol;
-    fns[2] = (NetLinkDriverFn)dix_detach_protocol;
-    fns[3] = (NetLinkDriverFn)dix_get_mtu;
-    fns[4] = (NetLinkDriverFn)dix_get_address_length;
-    fns[5] = (NetLinkDriverFn)dix_get_address;
-    fns[6] = (NetLinkDriverFn)dix_update_address;
-    fns[7] = (NetLinkDriverFn)dix_update_multicast;
-    fns[8] = (NetLinkDriverFn)dix_free_buffer;
-    fns[9] = (NetLinkDriverFn)forward_socket_op_by_handle;
-    fns[10] = (NetLinkDriverFn)send_ethernet_frame;
+    driver.get_interface_id = dix_get_interface_id;
+    driver.open = dix_attach_protocol;
+    driver.close = dix_detach_protocol;
+    driver.get_mtu = dix_get_mtu;
+    driver.get_lladdr_len = dix_get_address_length;
+    driver.get_lladdr = dix_get_address;
+    driver.alias_ctl = dix_update_address;
+    driver.multicast_ctl = dix_update_multicast;
+    driver.release_frame = dix_free_buffer;
+    driver.forward = forward_socket_op_by_handle;
+    driver.output = (NetLinkOutputFn)send_ethernet_frame;
     first = -1;
     cnt = ethernet_state.ndrivers;
     d = ethernet_state.drivers;
@@ -98,7 +98,7 @@ s16 init_net_sockets(void) {
         } else {
             return -0x111;
         }
-        r = register_link_handler(fns, 0x7C);
+        r = register_link_handler(&driver, 0x7C);
         if (r < 0) {
             return r;
         }
@@ -208,7 +208,7 @@ static inline EthLink *find_link(EthernetState *g, s16 id) {
     return NULL;
 }
 
-s32 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
+s16 send_ethernet_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     EthernetState *g;
     EthernetFrameHeader hdr;
     EthLink *c;
@@ -339,7 +339,7 @@ s32 dix_free_buffer(s16 id, u8 *pkt) {
     return -2;
 }
 
-s32 dix_update_multicast(s16 idx, s16 mode, u8 *data) {
+s16 dix_update_multicast(s16 idx, s16 mode, u8 *data) {
     EthernetState *tbl = &ethernet_state;
     EthSocket *e;
     EthDriver *fn;
@@ -387,7 +387,7 @@ s32 dix_update_multicast(s16 idx, s16 mode, u8 *data) {
     return -2;
 }
 
-s32 dix_update_address(s16 id, s16 op, u8 *addr) {
+s16 dix_update_address(s16 id, s16 op, u8 *addr) {
     s32 h;
     EthSocket *e;
 
@@ -446,7 +446,7 @@ s32 dix_get_address(s16 id, u8 *dst) {
     }
     return 0;
 }
-s32 dix_get_address_length(s16 idx) {
+s16 dix_get_address_length(s16 idx) {
     EthernetState *tbl = &ethernet_state;
     EthSocket *e;
     EthLink *p;
@@ -480,7 +480,7 @@ found:
     return 6;
 }
 
-s32 dix_get_mtu(s16 idx) {
+s16 dix_get_mtu(s16 idx) {
     EthSocket *e;
     if (idx < 0 || idx >= ethernet_state.nsockets) {
         return -0x111;
@@ -617,7 +617,7 @@ fail:
 }
 #pragma pop
 
-s32 dix_get_interface_id(s16 idx, u8 *dst) {
+s16 dix_get_interface_id(s16 idx, u8 *dst) {
     EthernetState *tbl;
     EthLink *p;
     u8 buf[6];

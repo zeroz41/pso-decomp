@@ -10,6 +10,7 @@
 
 #include "pso/math/CurvePathPoint.h"
 #include "pso/system/SubtractiveRng.h"
+struct game_subcommand;
 class AreaAttackHistory;
 struct DragonAttackParams;
 struct TBoss8DragonEffTail;
@@ -386,7 +387,7 @@ struct Boss8DragonParams {
 // Nonzero while a debug controller steers the dragon (TBoss8Dragon::select_freeze_target).
 extern s32 boss8_dragon_player_control;
 
-void handle_6xA8_gol_dragon_boss_actions(G_GolDragonBossActions_6xA8 *packet);
+void handle_6xA8_gol_dragon_boss_actions(game_subcommand *subcommand);
 
 // The parts are numbered from boss8_dragon_leader_part's set entry; part 0 is the leader.
 TBoss8Dragon *get_boss8_dragon_part(s32 index);

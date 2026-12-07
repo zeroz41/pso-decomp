@@ -442,7 +442,7 @@ s16 get_local_address(s16 dev, void *out) {
 
 #pragma push
 #pragma dont_inline on
-s32 consume_item_count_by_id(s16 dev, void *id) {
+s16 consume_item_count_by_id(s16 dev, void *id) {
     s32 i;
     EthernetMulticastEntry *e;
 
@@ -461,7 +461,7 @@ s32 consume_item_count_by_id(s16 dev, void *id) {
 #pragma pop
 
 /* Adds (or refcounts) a 6-byte multicast address in the 6-entry table and enables it. */
-s32 add_multicast_address(s16 dev, void *addr) {
+s16 add_multicast_address(s16 dev, void *addr) {
     s32 i;
     EthernetMulticastEntry *found;
     EthernetMulticastEntry *e;

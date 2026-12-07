@@ -1,10 +1,10 @@
 #include "types.h"
-#include <ginja/GinjaView.h>
 #include "pso/effect/particle/ParticleDefinition.h"
+#include "pso/effect/sprite/TQuadSprite.h"
+#include "pso/boss/darkfalz/TOBoss4Rock.h"
+#include <ginja/GinjaView.h>
 #include "pso/effect/sprite/TQuadSpriteCol.h"
 #include "pso/system/vector.h"
-#include "pso/effect/sprite/TQuadSprite.h"
-
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/TextureState.h>
@@ -108,3 +108,37 @@ void TQuadSpriteCol::render() {
 }
 
 void TQuadSprite::render() {}
+
+TQuadSprite::TQuadSprite(TObject *parent, ParticleDefinition *sprite_definition) : TObject(parent) {
+    s32 count;
+
+    definition = sprite_definition;
+    count = definition->uv_count;
+    lists = new QuadSpriteNode[count];
+    tails = new QuadSpriteNode *[count];
+    quad_sprite_reset_entries();
+}
+
+TQuadSprite::~TQuadSprite() {
+    delete[] tails;
+    tails = NULL;
+    delete[] lists;
+    lists = NULL;
+}
+
+void TQuadSprite::quad_sprite_reset_entries() {
+    s32 i;
+    for (i = 0; i < definition->uv_count; i++) {
+        lists[i].next = NULL;
+        tails[i] = &lists[i];
+    }
+    queued = 0;
+}
+
+void TQuadSprite::append_node_to_tail(QuadSpriteNode *node) {
+    s32 i = node->uv_index;
+    node->next = NULL;
+    tails[i]->next = node;
+    tails[i] = node;
+    queued = 1;
+}

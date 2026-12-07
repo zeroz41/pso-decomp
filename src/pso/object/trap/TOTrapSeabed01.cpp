@@ -146,7 +146,7 @@ void TOTrapSeabed01::free_static_resources() {
     }
 }
 
-void *TOTrapSeabed01::create(ObjectSetData *set_data) {
+TObjBase *TOTrapSeabed01::create(ObjectSetData *set_data) {
     return new TOTrapSeabed01(tl_05, set_data);
 }
 
@@ -342,9 +342,9 @@ void TOTrapSeabed01::check_hold_player() {
             dist -= held->get_body_radius(0);
             if (distance < dist * dist) {
                 if (is_split_screen_active() == 1) {
-                    send_6x2C_impose_hold(held, &position, -1, 0, dist);
+                    send_6x2C_impose_hold(dist, held, &position, -1, 0);
                 } else if (player == local_client_id) {
-                    send_6x2C_impose_hold(held, &position, -1, 0, dist);
+                    send_6x2C_impose_hold(dist, held, &position, -1, 0);
                 }
                 play_floor_sound(0);
                 return;

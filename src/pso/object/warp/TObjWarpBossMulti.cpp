@@ -182,7 +182,7 @@ void release_boss_warp_resources(void) {
     }
 }
 
-void *TObjWarpBoss::create(ObjectSetData *set_data) {
+TObjBase *TObjWarpBoss::create(ObjectSetData *set_data) {
     if (!is_split_screen_active() && (get_main_phase() == MAIN_PHASE_OFFLINE_GAME)) {
         return TObjWarpBossMulti::create(set_data);
     }
@@ -668,7 +668,8 @@ void TObjWarpBoss::send_cmd_6A(u16 value) {
     pkt.send();
 }
 
-void handle_6x6A_set_boss_warp_state(G_SetBossWarpState_6x6A *packet) {
+void handle_6x6A_set_boss_warp_state(game_subcommand *subcommand) {
+    G_SetBossWarpState_6x6A *packet = static_cast<G_SetBossWarpState_6x6A *>(subcommand);
     TObjCollidable *entity;
 
     packet->bswap();
@@ -925,6 +926,6 @@ void TObjWarpBossMulti::init_warp_params() {
     frame_step = 4.0f;
 }
 
-void *TObjWarpBossMulti::create(ObjectSetData *set_data) {
+TObjBase *TObjWarpBossMulti::create(ObjectSetData *set_data) {
     return new TObjWarpBossMulti(tl_05, set_data);
 }

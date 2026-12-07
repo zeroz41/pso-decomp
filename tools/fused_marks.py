@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that every fused multiply-add the game compiles to is written in its source.
 
-    tools/fused_marks.py              # every object under build/GPOE8P/src (exit 1 if any is short)
+    tools/fused_marks.py              # every unit's object in build/GPOE8P/src (exit 1 if any is short)
     tools/fused_marks.py OBJ...       # just these objects
 
 The objects are those of the build objdiff.json describes (build/GPOE8P unless configure.py was given
@@ -73,6 +73,17 @@ def configured_binutils() -> Path:
 
 
 BUILD = configured_build()
+
+
+def configured_objects() -> list[Path]:
+    """Every unit's object in objdiff.json that exists. Objects that renamed or folded units left in the build
+    directory are not the game's, so they are skipped; without objdiff.json, every object under BUILD/src."""
+    try:
+        units = json.loads((ROOT / "objdiff.json").read_text(encoding="utf-8"))["units"]
+        objects = {(ROOT / u["base_path"]).resolve() for u in units if "base_path" in u}
+    except (OSError, ValueError, KeyError, TypeError):
+        return sorted((BUILD / "src").rglob("*.o"))
+    return sorted(o for o in objects if o.exists())
 BINUTILS = configured_binutils()
 EXE = ".exe" if os.name == "nt" else ""
 OBJDUMP = BINUTILS / f"powerpc-eabi-objdump{EXE}"
@@ -424,7 +435,7 @@ def main() -> int:
     for tool in (OBJDUMP, READELF):
         if not tool.exists():
             parser.exit(2, f"missing {tool}: run `python configure.py && ninja` first\n")
-    objects = [o.resolve() for o in args.objects] or sorted((BUILD / "src").rglob("*.o"))
+    objects = [o.resolve() for o in args.objects] or configured_objects()
     if not objects:
         parser.exit(2, f"no objects under {BUILD / 'src'}: run `ninja` first\n")
     try:

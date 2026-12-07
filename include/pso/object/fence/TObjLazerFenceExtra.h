@@ -28,7 +28,7 @@ struct TObjLazerFenceExtra : public TObjCollidable {
     NJS_MOTION *beam_motion;
     GinjaModel *beam_part_models[4]; // models of the beam's child nodes, retextured for scale_level
     s32 size_valid;                  // 1 when set_params[2] is a valid fence size (0 or 1); 0 hides it
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjLazerFenceExtra_size, sizeof(TObjLazerFenceExtra) == 0xDC);

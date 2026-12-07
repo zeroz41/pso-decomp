@@ -34,7 +34,7 @@ struct TOAttackableCol : public TObjChara {
     s32 get_hits_left();
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     s32 script_kind; // set_params[1]: 100-999 picks the mission script manager, else the area's
     s32 label;
     s32 done_switch;     // floor switch set when it is destroyed, -1 for none (only used while label is 0)

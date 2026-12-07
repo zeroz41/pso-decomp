@@ -9,7 +9,7 @@ class TParticleCtrl;
 struct TObjParticle : public TObjBase {
     TObjParticle(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjParticle();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     virtual void render();
     virtual void run_task();
 

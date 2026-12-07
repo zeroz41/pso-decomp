@@ -348,7 +348,7 @@ u16 _GetInputValue(SynthVoice *svoice, CtrlDest *inp, u8 midi, u8 midiSet) {
     for (value = 0, i = 0; i < inp->numSource; ++i) {
         if (inp->source[i].combine & 0x10) {
             tmp = (svoice != NULL ? varGet(svoice, 0, inp->source[i].midiCtrl) : 0);
-            goto block_18;
+            goto scale_source;
         }
         ctrl = inp->source[i].midiCtrl;
         if (ctrl == 128 || ctrl == 1 || ctrl == 10 || ctrl == 160 || ctrl == 161 || ctrl == 131) {
@@ -366,7 +366,7 @@ u16 _GetInputValue(SynthVoice *svoice, CtrlDest *inp, u8 midi, u8 midiSet) {
                 tmp = inpGetMidiCtrl(ctrl, midi, midiSet) - 0x2000;
                 break;
             }
-        block_18:
+        scale_source:
             tmp = (tmp * (inp->source[i].scale >> 1)) >> 15;
             tmp = CLAMP_INV(tmp, -0x2000, 0x1FFF);
             switch (inp->source[i].combine & 15) {

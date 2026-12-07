@@ -82,7 +82,7 @@ void TMotorcycle::free_statics() {
     }
 }
 
-void *create_stage_motorcycle(ObjectSetData *placement) {
+TObjBase *create_stage_motorcycle(ObjectSetData *placement) {
     return new TMotorcycle(static_cast<TObject *>(tl_05), placement);
 }
 

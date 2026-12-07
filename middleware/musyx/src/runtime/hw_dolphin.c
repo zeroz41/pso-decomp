@@ -39,14 +39,12 @@ void salCallback(void) {
     }
 }
 
-void dspInitCallback(void) {
+void dspInitCallback(void *task) {
     salDspIsDone = 1;
     salDspInitIsDone = 1;
 }
 
-void dspResumeCallback(void) {
-    u8 _[8];
-
+void dspResumeCallback(void *task) {
     salDspIsDone = 1;
     if (salLogicIsWaiting) {
         salLogicIsWaiting = 0;
@@ -95,8 +93,8 @@ u32 salInitDsp(u32 flags) {
     dsp_task.dram_addr = 0;
     dsp_task.dsp_init_vector = 0x10;
     dsp_task.dsp_resume_vector = 0x30;
-    dsp_task.init_cb = (DSPCallback)dspInitCallback;
-    dsp_task.res_cb = (DSPCallback)dspResumeCallback;
+    dsp_task.init_cb = dspInitCallback;
+    dsp_task.res_cb = dspResumeCallback;
     dsp_task.done_cb = 0;
     dsp_task.req_cb = 0;
     dsp_task.priority = 0;

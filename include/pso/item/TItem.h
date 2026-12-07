@@ -13,7 +13,7 @@ struct ActorParamBlock;
 struct player_stats;
 class TPlyInventoryItem;
 struct TObjPlayer;
-struct G_PickUpItem_6x59;
+struct game_subcommand;
 
 // TItem::item_flags and TPlyInventoryItem::m_flags bits.
 enum {
@@ -240,7 +240,7 @@ void debug_print_item_param(void *item);
 TItem *find_item_by_id(s32 id);
 s32 consume_item_by_id(s32 id);
 s32 is_item_stackable(s32 type, s32 kind);
-void handle_6x59_pick_up_item(G_PickUpItem_6x59 *cmd);
+void handle_6x59_pick_up_item(game_subcommand *subcommand);
 TItem *find_equipped_item(s32 id);
 void scroll_item_model_uvs(NJS_OBJECT *object, s32 du, s32 dv, u16 mesh);
 s32 feed_item_to_mag(TItem *mag, TItem *item);
@@ -250,15 +250,15 @@ s32 is_point_on_screen(const Vec *pos, f32 range, f32 radius);
 s32 is_default_camera();
 s16 calc_base_tp_bonus(u16 client);
 s16 calc_base_hp_bonus(u16 client);
-void handle_6x61_activate_item_effect(struct G_ActivateMagEffect_6x61 *cmd);
+void handle_6x61_activate_item_effect(game_subcommand *subcommand);
 void draw_model_node_tree(NJS_OBJECT *object);
 void draw_node_tree_with_callback(NJS_OBJECT *object, void (*visit)(NJS_OBJECT *));
 TItem *get_sorted_item_registry_entry(int index);
 int get_item_registry_count();
-void handle_6x5E_buy_shop_item(struct G_BuyShopItem_6x5E *cmd);
+void handle_6x5E_buy_shop_item(game_subcommand *subcommand);
 void send_buy_shop_item(TItemData *data, u16 client);
 void buy_item_for_client(TItemData *data, u16 client);
-void handle_6x5D_drop_stacked_item(struct G_DropStackedItem_PC_V3_BB_6x5D *cmd);
+void handle_6x5D_drop_stacked_item(game_subcommand *subcommand);
 void send_drop_stacked_item(TItemData *data, u16 client, f32 *pos);
 void drop_stacked_item(TItemData *data, u16 client, f32 *pos);
 int get_item_system_generation();

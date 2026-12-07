@@ -28,31 +28,19 @@
 #include "pso/ui/CounterTextLookup.h"
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
-void (*TLobby_scene_load_callback_table[24])(void) = {
-    create_named_lobby_object,
-    free_singleton,
-    load_weapon_random_tables,
-    free_weapon_random_tables,
-    load_armor_random_table,
-    free_armor_random_table,
-    load_tool_random_rel,
-    free_tool_random_rel,
-    load_judge_item,
-    free_judge_item,
-    TQuestListOffline::reset_global_if_not_split_screen,
-    TQuestListOffline::free_global,
-    reset_globals2,
-    TQuestListChallenge::reset_globals,
-    load_city_season_resources,
-    free_city_season_resources,
-    TCheckRoomSequence::alloc_item_buffers,
-    TCheckRoomSequence::free_bank_item_records,
-    measure_traffic_path_lengths,
-    free_buffer_pair_table,
-    TQuestVmDownLoadServer::reset_download_state,
-    TQuestVmDownLoadServer::free_download_buffers,
-    gba_download_alloc_buffer,
-    gba_download_free_buffer,
+FloorResourceCallbacks TLobby_scene_load_callback_table[12] = {
+    { create_named_lobby_object, free_singleton },
+    { load_weapon_random_tables, free_weapon_random_tables },
+    { load_armor_random_table, free_armor_random_table },
+    { load_tool_random_rel, free_tool_random_rel },
+    { load_judge_item, free_judge_item },
+    { TQuestListOffline::reset_global_if_not_split_screen, TQuestListOffline::free_global },
+    { reset_globals2, TQuestListChallenge::reset_globals },
+    { load_city_season_resources, free_city_season_resources },
+    { TCheckRoomSequence::alloc_item_buffers, TCheckRoomSequence::free_bank_item_records },
+    { measure_traffic_path_lengths, free_buffer_pair_table },
+    { TQuestVmDownLoadServer::reset_download_state, TQuestVmDownLoadServer::free_download_buffers },
+    { gba_download_alloc_buffer, gba_download_free_buffer },
 };
 
 s32 init_city_area(void) {

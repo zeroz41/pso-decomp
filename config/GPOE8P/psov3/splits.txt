@@ -1424,24 +1424,20 @@ pso/enemy/lappy/TObjEneLappy.cpp:
 	.sbss       start:0x805D5160 end:0x805D5170
 	.sdata2     start:0x805D9F20 end:0x805D9FA0
 
+pso/enemy/flower/FlowerRe2Data.cpp:
+	.rodata     start:0x8043BA60 end:0x8043BBCC
+
 pso/enemy/flower/TObjEneRe2Flower_Render.cpp:
 	.text       start:0x800C20D0 end:0x800C2A88
 	.sdata2     start:0x805D9FA0 end:0x805D9FC8
 
-pso/enemy/flower/TObjEneRe2FlowerStates.cpp:
-	.text       start:0x800C2A88 end:0x800C3088
-	.rodata     start:0x8043BA60 end:0x8043BA68
-	.sdata2     start:0x805D9FC8 end:0x805DA000
-
-pso/enemy/flower/FlowerRe2Data.cpp:
-	.rodata     start:0x8043BA68 end:0x8043BBCC
-
 pso/enemy/flower/TObjEneRe2Flower.cpp:
-	.text       start:0x800C3088 end:0x800C45AC
+	.text       start:0x800C2A88 end:0x800C45AC
 	.rodata     start:0x8043BBD0 end:0x8043BC10
 	.data       start:0x80493078 end:0x804933D8
 	.sdata      start:0x805D2A48 end:0x805D2A50
 	.sbss       start:0x805D5170 end:0x805D5188
+	.sdata2     start:0x805D9FC8 end:0x805DA000
 
 pso/enemy/flower/TObjEneRe2Flower_Bomb.cpp:
 	.text       start:0x800C45AC end:0x800C4B78
@@ -3811,17 +3807,12 @@ pso/object/mine/TOSparkMachine01.cpp:
 	.sbss       start:0x805D5AC0 end:0x805D5AC8
 	.sdata2     start:0x805DB9E8 end:0x805DBA00
 
-pso/object/switch/TOSwitchAttackSub.cpp:
-	.text       start:0x801774BC end:0x801778A4
-	.rodata     start:0x80442BC0 end:0x80442C80
-	.data       start:0x804B4438 end:0x804B4450
-	.sdata      start:0x805D3178 end:0x805D3180
-	.sdata2     start:0x805DBA00 end:0x805DBA08
-
 pso/object/switch/TOSwitchAttack.cpp:
-	.text       start:0x801778A4 end:0x80177CF4
-	.data       start:0x804B4450 end:0x804B4484
-	.sdata2     start:0x805DBA08 end:0x805DBA0C
+	.text       start:0x801774BC end:0x80177CF4
+	.rodata     start:0x80442BC0 end:0x80442C80
+	.data       start:0x804B4438 end:0x804B4484
+	.sdata      start:0x805D3178 end:0x805D3180
+	.sdata2     start:0x805DBA00 end:0x805DBA0C
 
 pso/object/switch/TOSwitchItem.cpp:
 	.text       start:0x80177CF4 end:0x80178178
@@ -4675,14 +4666,10 @@ pso/render/psoLoadTexture.cpp:
 	.sbss       start:0x805D5E58 end:0x805D5E5C
 	.sdata2     start:0x805DC448 end:0x805DC44C
 
-pso/effect/sprite/TQuadSprite.cpp:
-	.text       start:0x801E4E7C end:0x801E4FEC
-	.data       start:0x804C57F0 end:0x804C5808
-
 pso/effect/sprite/TQuadSpriteCol.cpp:
-	.text       start:0x801E4FEC end:0x801E5330
+	.text       start:0x801E4E7C end:0x801E5330
 	.rodata     start:0x80449850 end:0x80449860
-	.data       start:0x804C5808 end:0x804C5820
+	.data       start:0x804C57F0 end:0x804C5820
 	.sdata      start:0x805D3598 end:0x805D35A0
 	.sdata2     start:0x805DC450 end:0x805DC458
 
@@ -4853,19 +4840,14 @@ pso/map/TSetEvtDestroy.cpp:
 	.data       start:0x804C9430 end:0x804C9448
 	.sdata      start:0x805D3630 end:0x805D3638
 
-pso/map/MapSetData.cpp:
-	.text       start:0x80209524 end:0x8020B5CC
-	.rodata     start:0x8044BAF8 end:0x8044BC18
-	.sbss       start:0x805D60A0 end:0x805D60F8
-	.sdata2     start:0x805DC618 end:0x805DC628
-
 pso/map/TSetManager.cpp:
-	.text       start:0x8020B5CC end:0x8020E400
-	.rodata     start:0x8044BC18 end:0x8044BC38
+	.text       start:0x80209524 end:0x8020E400
+	.rodata     start:0x8044BAF8 end:0x8044BC38
 	.data       start:0x804C9448 end:0x804C9490
 	.bss        start:0x80513A40 end:0x80513D58
 	.sdata      start:0x805D3638 end:0x805D3640
-	.sbss       start:0x805D60F8 end:0x805D6158
+	.sbss       start:0x805D60A0 end:0x805D6158
+	.sdata2     start:0x805DC618 end:0x805DC628
 
 pso/network/EntitySetFlagsCmd.cpp:
 	.text       start:0x8020E400 end:0x8020E4C0

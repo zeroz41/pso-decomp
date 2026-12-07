@@ -88,11 +88,11 @@ struct TItemData {
     s32 get_stack_count();
     void set_stack_count(u8 count);
     void set_unit_modifier(s16 modifier);
-    // The item data's byte-swapped s16 at +6 (a unit's modifier).
-    static s16 get_unit_modifier(void *data);
-    // The byte-swapped s16s at +6 and +8 (an armor's or shield's DFP and EVP bonus).
-    static s16 get_dfp_bonus(void *data);
-    static s16 get_evp_bonus(void *data);
+    // The item's byte-swapped data1 s16 3 (a unit's modifier).
+    static s16 get_unit_modifier(TItemData *item);
+    // The byte-swapped data1 s16s 3 and 4 (an armor's or shield's DFP and EVP bonus).
+    static s16 get_dfp_bonus(TItemData *item);
+    static s16 get_evp_bonus(TItemData *item);
     void set_evp_bonus(s16 evp_bonus);
     void set_dfp_bonus(s16 dfp_bonus);
     s16 get_technique_level();

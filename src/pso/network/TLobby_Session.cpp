@@ -78,7 +78,7 @@
 FloorResourceCallbacks session_resource_callbacks[29] = {
     { TCameraCtrl::reset_view_state, TCameraCtrl::reset },
     { TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view },
-    { (FloorResourceCallback)reset_npc_enemy_anims_on_floor_load, forward_npc_enemy },
+    { reset_npc_enemy_anims_on_floor_load, forward_npc_enemy },
     { create_reflection_target, destroy_reflection_target },
     { init_camera_render_target, free_camera_render_target },
     { TScene::load_current_floor, TScene::free_scene_resources },

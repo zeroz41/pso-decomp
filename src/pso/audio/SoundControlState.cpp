@@ -415,9 +415,7 @@ u16 sound_bank_group_ids[SOUND_BANK_COUNT] = {
 #include "pso/ui/LoadingInfoIcon.h"
 #include "pso/system/main_loop.h"
 #include <string.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSTime.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "types.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/system/MallocLoadFilePrc.h"

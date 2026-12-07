@@ -59,7 +59,7 @@ void TObjTuitate::free_resources() {
     }
 }
 
-void *TObjTuitate::create(ObjectSetData *set_data) {
+TObjBase *TObjTuitate::create(ObjectSetData *set_data) {
     return new TObjTuitate(tl_05, set_data);
 }
 
@@ -73,7 +73,7 @@ TObjTuitate::TObjTuitate(TObject *parent, ObjectSetData *set_data) : TObjCollida
     csn_data.scale.x = 32.0f;
     csn_data.scale.y = 20.0f;
     csn_data.scale.z = 12.0f;
-    map_csn = TObjMapCsn::create(&csn_data);
+    map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&csn_data));
     fade.activate_and_dispatch();
 }
 
@@ -135,7 +135,7 @@ void TObjBigTuitate::free_instance() {
     }
 }
 
-void *TObjBigTuitate::create(ObjectSetData *set_data) {
+TObjBase *TObjBigTuitate::create(ObjectSetData *set_data) {
     return new TObjBigTuitate(tl_05, set_data);
 }
 
@@ -149,7 +149,7 @@ TObjBigTuitate::TObjBigTuitate(TObject *parent, ObjectSetData *set_data) : TObjC
     csn_data.scale.x = 32.0f;
     csn_data.scale.y = 40.0f;
     csn_data.scale.z = 12.0f;
-    map_csn = TObjMapCsn::create(&csn_data);
+    map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&csn_data));
     fade.activate_and_dispatch();
 }
 

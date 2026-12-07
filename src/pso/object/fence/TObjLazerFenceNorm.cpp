@@ -116,7 +116,7 @@ void TObjLazerFenceNorm::free_resources() {
     }
 }
 
-void *TObjLazerFenceNorm::create(ObjectSetData *set_data) {
+TObjBase *TObjLazerFenceNorm::create(ObjectSetData *set_data) {
     return new TObjLazerFenceNorm(tl_05, set_data);
 }
 
@@ -240,7 +240,7 @@ void TObjLazerFenceNorm::select_models() {
     }
 }
 
-void *TObjLazerFenceExtra::create(ObjectSetData *set_data) {
+TObjBase *TObjLazerFenceExtra::create(ObjectSetData *set_data) {
     return new TObjLazerFenceExtra(tl_05, set_data);
 }
 

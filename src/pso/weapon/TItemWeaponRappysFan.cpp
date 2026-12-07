@@ -46,14 +46,13 @@ TItem *TItemWeaponRappysFan::create(u8 *item) {
 }
 
 TItemWeaponRappysFan::TItemWeaponRappysFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    hit_callback = (WeaponHitCallback)TObjPlayer::spawn_particle_at_entity_slot;
+    hit_callback = TObjPlayer::spawn_particle_at_entity_slot;
     set_weapon_flags(2);
 }
 
 TItemWeaponRappysFan::~TItemWeaponRappysFan() {}
 
 void TItemWeaponRappysFan::emit_marker_effects() {
-    NJS_ARGB color;
     SlicerLaunchState launch;
     TTecSlicer *slicer;
     init_slicer_launch_state(&launch);
@@ -64,13 +63,13 @@ void TItemWeaponRappysFan::emit_marker_effects() {
     launch.attack_kind = owner->attack_state.get_validated_attack_kind();
     launch.combo_stage = owner->attack_state.get_validated_attack_stage();
     launch.damage_multiplier = owner->query_extended_state();
-    // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
+    // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
-    get_weapon_color__11TItemWeaponFv(&color, this);
+    copy_argb(&launch.color, &get_weapon_color());
 #else
-    color = get_weapon_color();
-#endif
+    NJS_ARGB color = get_weapon_color();
     copy_argb(&launch.color, &color);
+#endif
     launch.facing = owner->rotation.y;
     launch.spin_velocity = 0;
     get_joint_position(3, &launch.first_joint);
@@ -85,7 +84,7 @@ void TItemWeaponRappysFan::emit_marker_effects() {
     }
 }
 
-void TObjPlayer::spawn_particle_at_entity_slot(s32 layer, s32 weapon, u16 id, s32 body) {
+void TObjPlayer::spawn_particle_at_entity_slot(TObject *layer, TItemEquipBase *weapon, u16 id, s32 body) {
     TObjCollidable *entity = find_entity_by_id(id);
     if (entity != NULL) {
         CollisionBody *bodies = entity->bodies;

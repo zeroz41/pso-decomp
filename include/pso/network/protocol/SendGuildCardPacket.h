@@ -7,7 +7,7 @@
 #include "pso/player/GuildCardEntry.h"
 
 // 6x06: one player's guild card, sent to another client (handle_6x06_send_guild_card stores it).
-struct G_SendGuildCard_6x06 {
+struct G_SendGuildCard_6x06 : game_subcommand {
     G_ClientIDHeader header;
     GuildCardEntry card;
 
@@ -19,6 +19,6 @@ struct G_SendGuildCard_6x06 {
 
 LAYOUT_ASSERT(SendGuildCardPacketSize, sizeof(G_SendGuildCard_6x06) == 0x94);
 
-void handle_6x06_send_guild_card(G_SendGuildCard_6x06 *cmd);
+void handle_6x06_send_guild_card(game_subcommand *subcommand);
 
 #endif

@@ -24,7 +24,7 @@ struct TObjLazerFence4 : public TObjCollidable {
     void draw_model();
     void reset_if_door_closed();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     NJS_OBJECT *beam_model; // drawn posed by motion
     NJS_OBJECT *post_model; // the posts, drawn alone when open
     NJS_MOTION *motion;

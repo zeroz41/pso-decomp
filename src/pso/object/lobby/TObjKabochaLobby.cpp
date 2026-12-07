@@ -49,7 +49,7 @@ void TObjKabochaLobby::free_resources() {
     }
 }
 
-void *TObjKabochaLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjKabochaLobby::create(ObjectSetData *set_data) {
     return new TObjKabochaLobby(tl_05, set_data);
 }
 

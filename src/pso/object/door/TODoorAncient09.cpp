@@ -93,7 +93,7 @@ void TODoorAncient09::destroy() {
     }
 }
 
-void *TODoorAncient09::create(ObjectSetData *set_data) {
+TObjBase *TODoorAncient09::create(ObjectSetData *set_data) {
     return new TODoorAncient09(tl_05, set_data);
 }
 

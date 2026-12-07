@@ -829,7 +829,8 @@ void restart_battle_after_fade(void) {
     }
 }
 
-void handle_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *pkt) {
+void handle_6x7D_set_battle_mode_data(game_subcommand *subcommand) {
+    G_SetBattleModeData_6x7D *pkt = static_cast<G_SetBattleModeData_6x7D *>(subcommand);
     TObjPlayer *p;
     s32 i;
     pkt->bswap();
@@ -873,9 +874,10 @@ void handle_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *pkt) {
     }
 }
 
-void handle_6x7E(void) {}
+void handle_6x7E(game_subcommand *) {}
 
-void handle_6x7F_battle_scores(G_BattleScores_6x7F *cmd) {
+void handle_6x7F_battle_scores(game_subcommand *subcommand) {
+    G_BattleScores_6x7F *cmd = static_cast<G_BattleScores_6x7F *>(subcommand);
     bswap_client_id_header(&cmd->header);
     memcpy(duel_result_table, cmd->rankings, sizeof(cmd->rankings));
     battle_scores_received = 1;

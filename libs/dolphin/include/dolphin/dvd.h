@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_DVD_H
 #define _DOLPHIN_DVD_H
 
-#include <dolphin/types.h>
+#include "types.h"
 
 #ifdef __cplusplus
 extern "C" {

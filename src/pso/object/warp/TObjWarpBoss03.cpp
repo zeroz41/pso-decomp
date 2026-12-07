@@ -9,7 +9,7 @@
 
 const char *warp_boss03_name = "TObjWarpBoss03";
 
-void *TObjWarpJungMain::create(ObjectSetData *set_data) {
+TObjBase *TObjWarpJungMain::create(ObjectSetData *set_data) {
     return new TObjWarpJungMain(tl_05, set_data);
 }
 

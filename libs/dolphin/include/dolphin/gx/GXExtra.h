@@ -3,7 +3,7 @@
 
 #ifdef TARGET_PC
 #include <dolphin/gx/GXStruct.h>
-#include <dolphin/types.h>
+#include <types.h>
 
 #ifdef __cplusplus
 extern "C" {

@@ -29,7 +29,7 @@ struct TOVS2Wall01 : public TObjChara {
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
     virtual s32 try_start_action(TObjChara *, s32, f32);
     virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void release_model();
     static void load_resources();
     void break_wall();

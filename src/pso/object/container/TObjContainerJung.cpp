@@ -260,7 +260,7 @@ void TObjContainerJung::release() {
     jungle_container_textures = NULL;
 }
 
-void *TObjContainerJung::create(ObjectSetData *set_data) {
+TObjBase *TObjContainerJung::create(ObjectSetData *set_data) {
     return new TObjContainerJung(tl_05, set_data);
 }
 
@@ -376,7 +376,7 @@ void TObjContainerJungEx::spawn_break_effects() const {
 
 #pragma pop
 
-void *TObjContainerJungEx::create(ObjectSetData *set_data) {
+TObjBase *TObjContainerJungEx::create(ObjectSetData *set_data) {
     return new TObjContainerJungEx(tl_05, set_data);
 }
 
@@ -398,7 +398,7 @@ TObjContainerJungEnemy::~TObjContainerJungEnemy() {
     free_collision_body_parts(this);
 }
 
-void *TObjContainerJungEnemy::create(ObjectSetData *set_data) {
+TObjBase *TObjContainerJungEnemy::create(ObjectSetData *set_data) {
     return new TObjContainerJungEnemy(tl_05, set_data);
 }
 

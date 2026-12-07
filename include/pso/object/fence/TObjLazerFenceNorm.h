@@ -30,7 +30,7 @@ struct TObjLazerFenceNorm : public TObjCollidable {
     NJS_MOTION *beam_motion;
     GinjaModel *beam_part_models[4]; // models of the beam's child nodes, retextured for scale_level
     void select_models();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjLazerFenceNorm_size, sizeof(TObjLazerFenceNorm) == 0xD8);

@@ -393,15 +393,15 @@ void request_wave_event_stop(void) {
     wave_event_stop_requested = 1;
 }
 
-s32 wave_event_spawn_objects(s16 room, s16 wave) {
-    return spawn_objects_at_pos(room, wave);
+void wave_event_spawn_objects(s16 room, s16 wave) {
+    spawn_objects_at_pos(room, wave);
 }
 
-s32 wave_event_link_objects(s16 room, s16 wave) {
-    return link_matching_objects(room, wave);
+void wave_event_link_objects(s16 room, s16 wave) {
+    link_matching_objects(room, wave);
 }
 
-void send_6x05_wave_set_switch(s16 switch_id) {
+void send_6x05_wave_set_switch(u16 switch_id) {
     Send6x05WaveSetSwitchPacket pkt;
     ((G_SwitchStateChanged_6x05 *)(&pkt))->init();
     pkt.a = 0xFFFF;
@@ -417,13 +417,13 @@ void send_6x05_wave_set_switch(s16 switch_id) {
     ((G_SwitchStateChanged_6x05 *)(&pkt))->send();
 }
 
-void send_6x05_wave_clear_switch(s32 switch_id) {
+void send_6x05_wave_clear_switch(u16 switch_id) {
     Send6x05WaveClearSwitchPacket pkt;
     ((G_SwitchStateChanged_6x05 *)(&pkt))->init();
-    pkt.b = 0;
     pkt.a = 0xFFFF;
+    pkt.b = 0;
     pkt.c = switch_id;
-    pkt.d = ((s32(*)(s32))get_current_floor)(0xFFFF);
+    pkt.d = get_current_floor();
     pkt.e = 0;
     ((G_SwitchStateChanged_6x05 *)(&pkt))->send();
 }

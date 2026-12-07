@@ -387,7 +387,7 @@ TObjCityMainWarp::TObjCityMainWarp(TObject *parent, ObjectSetData *set_data) : T
 
 TObjCityMainWarp::~TObjCityMainWarp() {}
 
-void *TObjCityMainWarp::create(ObjectSetData *set_data) {
+TObjBase *TObjCityMainWarp::create(ObjectSetData *set_data) {
     return new TObjCityMainWarp(tl_05, set_data);
 }
 
@@ -559,7 +559,7 @@ TObjCityAreaWarp::TObjCityAreaWarp(TObject *parent, ObjectSetData *set_data) : T
 
 TObjCityAreaWarp::~TObjCityAreaWarp() {}
 
-void *TObjCityAreaWarp::create(ObjectSetData *set_data) {
+TObjBase *TObjCityAreaWarp::create(ObjectSetData *set_data) {
     return new TObjCityAreaWarp(tl_05, set_data);
 }
 
@@ -625,7 +625,7 @@ TObjCityMapWarp::TObjCityMapWarp(TObject *parent, ObjectSetData *set_data) : TOb
 
 TObjCityMapWarp::~TObjCityMapWarp() {}
 
-void *TObjCityMapWarp::create(ObjectSetData *set_data) {
+TObjBase *TObjCityMapWarp::create(ObjectSetData *set_data) {
     return new TObjCityMapWarp(tl_05, set_data);
 }
 
@@ -716,7 +716,7 @@ TObjLaboMapWarp::TObjLaboMapWarp(TObject *parent, ObjectSetData *set_data) : TOb
 
 TObjLaboMapWarp::~TObjLaboMapWarp() {}
 
-void *TObjLaboMapWarp::create(ObjectSetData *set_data) {
+TObjBase *TObjLaboMapWarp::create(ObjectSetData *set_data) {
     return new TObjLaboMapWarp(tl_05, set_data);
 }
 

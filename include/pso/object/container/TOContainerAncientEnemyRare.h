@@ -8,7 +8,7 @@ struct TOContainerAncientEnemyRare : public TOContainerAncientEnemy {
     static const char *class_name;
     TOContainerAncientEnemyRare(ObjectSetData *set_data);
     virtual ~TOContainerAncientEnemyRare();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOContainerAncientEnemyRare_size, sizeof(TOContainerAncientEnemyRare) == 0x368);

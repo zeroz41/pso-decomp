@@ -14,6 +14,7 @@
 #include <avetcp/NetIpv6Route.h>
 
 #include <stddef.h>
+#include <dolphin/os/OSError.h>
 #include <dolphin/os/OSInterrupt.h>
 #include <avetcp/BufferRef.h>
 #include <avetcp/NetIpv4.h>
@@ -50,7 +51,6 @@ typedef struct NetIpOption {
 
 
 void deliver_to_receive_callback(NetworkReceiveCallback cb, NetworkReceivePrefix *hdr, NetPacket *pkt);
-void OSReport(const char *, ...);
 /* The avetcp.a version strings; avetcp_init checks the banner's leading '\n' through avetcp_version_banner_ptr. */
 const u8 avetcp_version_banner[] =
     "\nAVE-TCPv6.0 for GC Ver 1.16.1 Build:Oct 23 2002 17:47:54 SDKVER 12Dec2001Patch3\n";

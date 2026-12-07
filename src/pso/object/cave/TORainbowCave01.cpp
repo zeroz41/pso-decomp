@@ -53,7 +53,7 @@ void TORainbowCave01::free_static_data() {
     }
 }
 
-void *TORainbowCave01::create(ObjectSetData *set_data) {
+TObjBase *TORainbowCave01::create(ObjectSetData *set_data) {
     return new TORainbowCave01(tl_05, set_data);
 }
 

@@ -10,7 +10,7 @@ struct BmlResource;
 struct TOBiwaMushi : public TODragonfly {
     TOBiwaMushi(ObjectSetData *set_data);
     virtual ~TOBiwaMushi();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_shared_data();
     static void load_resource_instance();
 

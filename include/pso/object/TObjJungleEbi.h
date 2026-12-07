@@ -9,7 +9,7 @@ struct NJS_MOTION;
 class TObjJungleEbi : public TObjPathObj {
 public:
     TObjJungleEbi(TObject *parent, ObjectSetData *set_data);
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void load_static_resource();
     static void destroy_instance();
     virtual ~TObjJungleEbi();

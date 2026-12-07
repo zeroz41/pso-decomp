@@ -35,7 +35,7 @@ struct TObjLobbyMain : public TObjMapObject {
     TParticleCtrl *emitter1;
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
 

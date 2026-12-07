@@ -210,7 +210,7 @@ int TItemData::calc_display_grade() {
         break;
     case ITEM_TYPE_ARMOR:
         if ((u8)this->data1.data_u8[1] == ARMOR_GROUP_UNIT) {
-            rarity_modifier = get_unit_modifier(data1.data_u8);
+            rarity_modifier = get_unit_modifier(this);
             if (rarity_modifier < 0) {
                 base_rarity -= 1;
             } else if (rarity_modifier > 0) {
@@ -504,8 +504,8 @@ s32 TItemData::calc_price() {
             // A shield's record has the same DFP, EVP and level fields.
             armor = (ArmorPmtEntry *)lookup_item_pmt_record(data1.data_u8);
             if ((0.0f != coef) && (armor != 0)) {
-                s32 a = get_dfp_bonus(data1.data_u8);
-                atp = (f32)(((armor->dfp + armor->evp) + a) + get_evp_bonus(data1.data_u8));
+                s32 a = get_dfp_bonus(this);
+                atp = (f32)(((armor->dfp + armor->evp) + a) + get_evp_bonus(this));
                 {
                     s32 dv = (s32)((atp * atp) / coef);
                     f32 sl = 70.0f * ((f32)(data1.data_u8[5] + 1));
@@ -933,8 +933,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
                 if (!TObjPlayer::is_invalid_slot(cur) && (data1.data_u8[2] <= cur)) {
                     result |= 0x10001;
                 }
-                // player->char_class (s8) schedules the this[4] load after it; the original reads the byte first.
-                lim = get_technique_learn_limit(((u8 *)player)[0x88D], (short)data1.data_u8[4]);
+                lim = get_technique_learn_limit(player->appearance.classId, (short)data1.data_u8[4]);
                 if ((lim == 0xFF) || (lim < lvl)) {
                     result |= 0x10001;
                 }
@@ -1048,12 +1047,12 @@ s32 TItemData::has_bonus_stats() {
                 return 1;
             }
         case ARMOR_GROUP_SHIELD:
-            if (get_dfp_bonus(data1.data_u8) > 0 || get_evp_bonus(data1.data_u8) > 0) {
+            if (get_dfp_bonus(this) > 0 || get_evp_bonus(this) > 0) {
                 return 1;
             }
             break;
         case ARMOR_GROUP_UNIT:
-            if (get_unit_modifier(data1.data_u8) > 0) {
+            if (get_unit_modifier(this) > 0) {
                 return 1;
             }
             break;
@@ -1089,8 +1088,8 @@ void TItemData::set_dfp_bonus(s16 dfp_bonus) {
     bswap_16(&this->data1.data_u16[3]);
 }
 
-s16 TItemData::get_dfp_bonus(void *data) {
-    s16 value = *(s16 *)((u8 *)data + 6);
+s16 TItemData::get_dfp_bonus(TItemData *item) {
+    s16 value = item->data1.data_s16[3];
     bswap_16((u16 *)&value);
     return value;
 }
@@ -1100,8 +1099,8 @@ void TItemData::set_evp_bonus(s16 evp_bonus) {
     bswap_16(&this->data1.data_u16[4]);
 }
 
-s16 TItemData::get_evp_bonus(void *data) {
-    s16 value = *(s16 *)((u8 *)data + 8);
+s16 TItemData::get_evp_bonus(TItemData *item) {
+    s16 value = item->data1.data_s16[4];
     bswap_16((u16 *)&value);
     return value;
 }
@@ -1111,8 +1110,8 @@ void TItemData::set_unit_modifier(s16 modifier) {
     bswap_16(&this->data1.data_u16[3]);
 }
 
-s16 TItemData::get_unit_modifier(void *data) {
-    s16 value = *(s16 *)((u8 *)data + 6);
+s16 TItemData::get_unit_modifier(TItemData *item) {
+    s16 value = item->data1.data_s16[3];
     bswap_16((u16 *)&value);
     return value;
 }
@@ -1442,8 +1441,8 @@ void TItemData::add_armor_stat_contribution(TObjPlayer *player, AttackParams *at
     f32 add = calc_clock_bonus(player);
     parm = (ArmorPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     if (parm != 0) {
-        dfpBonus = ((s32(*)(void *))TItemData::get_dfp_bonus)(this);
-        s16 evpBonus = get_evp_bonus(data1.data_u8);
+        dfpBonus = ((s32(*)(TItemData *))TItemData::get_dfp_bonus)(this);
+        s16 evpBonus = get_evp_bonus(this);
         s32 dfp = (s32)__fmadds(parm->dfp, mult, add);
         if (params != 0) {
             params->add_evp((s16)(parm->evp + evpBonus));
@@ -1465,8 +1464,8 @@ void TItemData::add_shield_stat_contribution(TObjPlayer *player, AttackParams *a
     f32 add = calc_clock_bonus(player);
     parm = (ShieldPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     if (parm != 0) {
-        b06 = ((s32(*)(void *))TItemData::get_dfp_bonus)(this);
-        s32 b08 = ((s32(*)(void *))TItemData::get_evp_bonus)(this);
+        b06 = ((s32(*)(TItemData *))TItemData::get_dfp_bonus)(this);
+        s32 b08 = ((s32(*)(TItemData *))TItemData::get_evp_bonus)(this);
         s32 v = (s32)__fmadds(parm->evp, mult, add);
         if (params != 0) {
             params->add_evp((s16)(v + b08));
@@ -1488,7 +1487,7 @@ void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, 
     parm = (UnitPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     if (parm != NULL && stats != NULL && params != NULL) {
         kind = parm->stat;
-        amount = parm->stat_amount + get_unit_modifier(data1.data_u8);
+        amount = parm->stat_amount + get_unit_modifier(this);
         switch (kind) {
         case 0:
             stats->atp += amount;

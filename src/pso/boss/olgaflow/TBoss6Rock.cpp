@@ -343,7 +343,7 @@ void TBoss6Rock::create_map_csn() {
         set.scale.z = e->width;
         set.scale.x = e->width;
         set.scale.y = e->height;
-        map_csn = TObjMapCsn::create(&set);
+        map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&set));
     }
 }
 

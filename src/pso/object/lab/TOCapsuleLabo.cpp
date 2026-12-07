@@ -112,6 +112,6 @@ void TOCapsuleLabo::unload_resources() {
     }
 }
 
-void *TOCapsuleLabo::create(ObjectSetData *set_data) {
+TObjBase *TOCapsuleLabo::create(ObjectSetData *set_data) {
     return new TOCapsuleLabo(tl_05, set_data);
 }

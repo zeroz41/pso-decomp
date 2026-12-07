@@ -76,8 +76,7 @@ void TOTrap::update_springing() {
                 this->dist * this->dist) {
                 this->mode = 3;
                 if (pl->is_locally_controlled()) {
-                    ((void (*)(f32, TObjPlayer *, Vec *, s32, s32))send_6x2C_impose_hold)(this->dist, pl, &position,
-                                                                                          this->set_params[0], 0);
+                    send_6x2C_impose_hold(this->dist, pl, &position, this->set_params[0], 0);
                 }
             } else {
                 this->player = NO_ENTITY_ID;

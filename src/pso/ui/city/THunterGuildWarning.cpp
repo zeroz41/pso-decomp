@@ -16,10 +16,8 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/ControllerInputState.h"
-#define PSO_SDK_COMPACT_MATH
 #include "pso/render/NinjaUtil.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 
 const char *hunter_guild_warning_name = "THunterGuildWarning";

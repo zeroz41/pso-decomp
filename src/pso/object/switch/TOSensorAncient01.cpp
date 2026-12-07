@@ -91,7 +91,7 @@ void TOSensorAncient01::destroy() {
     }
 }
 
-void *TOSensorAncient01::create(ObjectSetData *set_data) {
+TObjBase *TOSensorAncient01::create(ObjectSetData *set_data) {
     return new TOSensorAncient01(tl_05, set_data);
 }
 

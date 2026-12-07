@@ -4,8 +4,8 @@
 #include <avetcp/NetStack.h>
 #include <avetcp/NetIpv6Route.h>
 
-s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
-s32 forward_loopback_packet(s16 id, s32 unused, NetPacket *arr);
+s16 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt);
+s16 forward_loopback_packet(s16 id, u8 *addr, NetPacket *arr);
 s32 release_loopback_slot(s16 id, u8 *addr);
 
 s32 loopback_shutdown(void) {
@@ -23,26 +23,26 @@ s16 init_loopback(void) {
 
 s16 register_loopback_handlers(void)
 {
-    NetLinkDriverFn tbl[11];
+    NetLinkDriver driver;
     LoopbackState* p;
     s16 r;
     s16 i;
     s16* e;
 
     p = &network_loopback_state;
-    tbl[0] = (NetLinkDriverFn)fill_reply_buffer;
-    tbl[1] = (NetLinkDriverFn)alloc_conn_slot;
-    tbl[2] = (NetLinkDriverFn)clear_conn_slot;
-    tbl[3] = (NetLinkDriverFn)get_slot_offset_or_default;
-    tbl[4] = (NetLinkDriverFn)loopback_get_address_length;
-    tbl[5] = (NetLinkDriverFn)loopback_get_address;
-    tbl[6] = (NetLinkDriverFn)loopback_update_address;
-    tbl[7] = (NetLinkDriverFn)loopback_update_multicast;
-    tbl[8] = (NetLinkDriverFn)release_loopback_slot;
-    tbl[9] = (NetLinkDriverFn)forward_loopback_packet;
-    tbl[10] = (NetLinkDriverFn)send_loopback_frame;
+    driver.get_interface_id = fill_reply_buffer;
+    driver.open = alloc_conn_slot;
+    driver.close = clear_conn_slot;
+    driver.get_mtu = get_slot_offset_or_default;
+    driver.get_lladdr_len = loopback_get_address_length;
+    driver.get_lladdr = loopback_get_address;
+    driver.alias_ctl = loopback_update_address;
+    driver.multicast_ctl = loopback_update_multicast;
+    driver.release_frame = release_loopback_slot;
+    driver.forward = forward_loopback_packet;
+    driver.output = (NetLinkOutputFn)send_loopback_frame;
 
-    r = register_link_handler(tbl, 1);
+    r = register_link_handler(&driver, 1);
     if (r < 0) {
         return r;
     }
@@ -62,7 +62,7 @@ s16 register_loopback_handlers(void)
     return r;
 }
 
-s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
+s16 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     LoopbackState *g = &network_loopback_state;
     u8 *slot;
     s16 len;
@@ -90,7 +90,7 @@ s32 send_loopback_frame(s16 idx, s16 mode, u8 *addr, NetPacket *pkt) {
     return -0x110;
 }
 
-s32 forward_loopback_packet(s16 id, s32 unused, NetPacket *arr) {
+s16 forward_loopback_packet(s16 id, u8 *addr, NetPacket *arr) {
     LoopbackState *p = &network_loopback_state;
     u8 *base;
     s16 len;
@@ -147,28 +147,28 @@ s32 release_loopback_slot(s16 id, u8 *addr) {
     return -0x110;
 }
 
-s32 loopback_update_multicast(s16 idx) {
+s16 loopback_update_multicast(s16 idx, s16 op, u8 *addr) {
     if ((idx != 0) && (idx != 1)) {
         return -0x110;
     }
     return 0;
 }
 
-s32 loopback_update_address(s16 idx) {
+s16 loopback_update_address(s16 idx, s16 op, u8 *addr) {
     if ((idx != 0) && (idx != 1)) {
         return -0x110;
     }
     return 0;
 }
 
-s32 loopback_get_address(s16 idx) {
+s32 loopback_get_address(s16 idx, u8 *dst) {
     if ((idx != 0) && (idx != 1)) {
         return -0x110;
     }
     return 0;
 }
 
-s32 loopback_get_address_length(s16 idx) {
+s16 loopback_get_address_length(s16 idx) {
     if ((idx != 0) && (idx != 1)) {
         return -0x110;
     }
@@ -190,7 +190,7 @@ s32 clear_conn_slot(s16 i) {
     return 0;
 }
 
-s16 alloc_conn_slot(s16 h, s16 v) {
+s16 alloc_conn_slot(s16 h, u16 type, s16 addr_len, u8 *addr) {
     s16 r;
     LoopbackState *g = &network_loopback_state;
     if (h != g->handler) { return -0x110; }
@@ -202,11 +202,11 @@ s16 alloc_conn_slot(s16 h, s16 v) {
         return -0x110;
     }
     g->protos[r].used = 1;
-    g->protos[r].type = v;
+    g->protos[r].type = type;
     return r;
 }
 
-s32 fill_reply_buffer(s16 h, u8 *p) {
+s16 fill_reply_buffer(s16 h, u8 *p) {
     if (h != network_loopback_state.handler) { return -0x110; }
     p[0] = 0;
     *++p = 0;

@@ -311,8 +311,7 @@ void TObjEneRe2Flower::state_laugh(s32 reason) {
     }
 }
 
-// Flower constants that TObjEneRe2FlowerStates.cpp and TObjEneRe2Flower.cpp read too; they follow this unit's
-// own literals in .sdata2.
+// Flower constants that TObjEneRe2Flower.cpp reads too; they follow this unit's own literals in .sdata2.
 __declspec(section ".sdata2") extern const f32 re2_flower_zero = 0.0f;
 __declspec(section ".sdata2") extern const f32 re2_flower_node_point0_y = 2.0f;
 __declspec(section ".sdata2") extern const f32 re2_flower_node_point1_y = 7.0f;

@@ -274,7 +274,7 @@ TObjCityDoor_Shop::TObjCityDoor_Shop(TObject *parent, ObjectSetData *set)
 
 TObjCityDoor_Shop::~TObjCityDoor_Shop() {}
 
-void *TObjCityDoor_Shop::create(ObjectSetData *set) {
+TObjBase *TObjCityDoor_Shop::create(ObjectSetData *set) {
     return new TObjCityDoor_Shop(tl_05, set);
 }
 
@@ -302,7 +302,7 @@ TObjCityDoor_Guild::TObjCityDoor_Guild(TObject *parent, ObjectSetData *set)
 
 TObjCityDoor_Guild::~TObjCityDoor_Guild() {}
 
-void *TObjCityDoor_Guild::create(ObjectSetData *set) {
+TObjBase *TObjCityDoor_Guild::create(ObjectSetData *set) {
     return new TObjCityDoor_Guild(tl_05, set);
 }
 
@@ -329,7 +329,7 @@ TObjCityDoor_Warp::TObjCityDoor_Warp(TObject *parent, ObjectSetData *set)
 
 TObjCityDoor_Warp::~TObjCityDoor_Warp() {}
 
-void *TObjCityDoor_Warp::create(ObjectSetData *set) {
+TObjBase *TObjCityDoor_Warp::create(ObjectSetData *set) {
     return new TObjCityDoor_Warp(tl_05, set);
 }
 
@@ -396,7 +396,7 @@ TObjCityDoor_Med::TObjCityDoor_Med(TObject *parent, ObjectSetData *set)
 
 TObjCityDoor_Med::~TObjCityDoor_Med() {}
 
-void *TObjCityDoor_Med::create(ObjectSetData *set) {
+TObjBase *TObjCityDoor_Med::create(ObjectSetData *set) {
     return new TObjCityDoor_Med(tl_05, set);
 }
 
@@ -443,7 +443,7 @@ TObjCityDoor_Lobby::~TObjCityDoor_Lobby() {
     }
 }
 
-void *TObjCityDoor_Lobby::create(ObjectSetData *set) {
+TObjBase *TObjCityDoor_Lobby::create(ObjectSetData *set) {
     if (is_split_screen()) {
         return NULL;
     }

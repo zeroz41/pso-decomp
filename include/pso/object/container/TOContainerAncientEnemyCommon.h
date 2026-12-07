@@ -7,7 +7,7 @@
 struct TOContainerAncientEnemyCommon : public TOContainerAncientEnemy {
     TOContainerAncientEnemyCommon(ObjectSetData *set_data);
     virtual ~TOContainerAncientEnemyCommon();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOContainerAncientEnemyCommon_size, sizeof(TOContainerAncientEnemyCommon) == 0x368);

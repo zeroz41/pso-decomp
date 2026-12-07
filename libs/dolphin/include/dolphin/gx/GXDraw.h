@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_GXDRAW
 #define _DOLPHIN_GXDRAW
 
-#include <dolphin/types.h>
+#include <types.h>
 
 #ifdef __cplusplus
 extern "C" {

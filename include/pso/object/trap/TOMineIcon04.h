@@ -10,7 +10,7 @@ struct TOMineIcon04 : public TOMine {
     virtual void vfunc_84();
     virtual void spawn_blast_particle();
     virtual void play_trigger_sound();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TOMineIcon04_size, sizeof(TOMineIcon04) == 0x37C);

@@ -47,6 +47,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/frontend/TTitleScene.h"
+#include "pso/map/FloorResourceCallbacks.h"
 
 // Window position and size setup passes to create_message_window_for_size
 static const f32 char_save_message_window_pos[2] = { 80.0f, 146.0f };
@@ -65,7 +66,7 @@ s32 lbl_805D6D84;
 s32 lbl_805D6D88;
 s32 single_ply_quest_download_server;
 s32 char_save_message_flags;
-extern LobbyLoadCallback character_select_scene_resource_callbacks[6];
+extern FloorResourceCallbacks character_select_scene_resource_callbacks[6];
 
 void TAdSinglePlyChrSelectGC::reset_quest_id() {
     single_ply_quest_download_server = 0xFFFF;
@@ -360,7 +361,7 @@ void release_single_ply_chr_select_scene(void) {
     main_task.delete_layer_children();
     stop_audio_streams();
     set_and_notify(0);
-    call_funcs_reverse(&character_select_scene_resource_callbacks, sizeof(character_select_scene_resource_callbacks));
+    call_funcs_reverse(character_select_scene_resource_callbacks, sizeof(character_select_scene_resource_callbacks));
     render_tick();
 }
 
@@ -396,7 +397,7 @@ void run_single_player_char_select_frame() {
 void init_single_player_char_select_scene(void) {
     set_copy_clear_color_argb(0, 0, 0);
     reset_controller_input_state();
-    run_load_callback_table(&character_select_scene_resource_callbacks,
+    run_load_callback_table(character_select_scene_resource_callbacks,
                             sizeof(character_select_scene_resource_callbacks));
     init_menu_scene_lights(&default_scene_light_config, 4);
     new TCameraCtrl(tl_camera);
@@ -445,7 +446,7 @@ void TCharSaveSequence::init_warps() {
 
 typedef void (TCharSaveSequence::*Handler)();
 
-LobbyLoadCallback character_select_scene_resource_callbacks[6] = {
+FloorResourceCallbacks character_select_scene_resource_callbacks[6] = {
     { TCameraCtrl::reset_view_state, TCameraCtrl::reset },
     { TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view },
     { register_texture_f256_ad_pic_2, free_global },

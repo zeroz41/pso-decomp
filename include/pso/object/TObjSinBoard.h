@@ -9,7 +9,7 @@ struct TObjSinBoard : public TObjBase {
     virtual ~TObjSinBoard();
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjSinBoard_size, sizeof(TObjSinBoard) == 0x90);

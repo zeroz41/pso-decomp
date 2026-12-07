@@ -34,7 +34,7 @@ void create_empty_floor_event(SetDestroyEventRecord *event);
 void spawn_destroy_event(SetDestroyEventRecord *event);
 void dispatch_wave_event_action(u8 opcode);
 // Wave event opcode 9: links the objects of a room's wave.
-s32 wave_event_link_objects(s16 room, s16 wave);
+void wave_event_link_objects(s16 room, s16 wave);
 s32 load_area_event_set(s32 floor, s32 area, s32 terrain, s32 entities);
 s32 read_be_u32(void);
 u16 read_stream_u16(void);
@@ -42,12 +42,12 @@ unsigned char read_stream_u8(void);
 void request_wave_event_stop(void);
 s32 run_floor_initialize_callbacks(s32 area);
 s32 run_wave_event_actions(void);
-void send_6x05_wave_clear_switch(s32 switch_id);
-void send_6x05_wave_set_switch(s16 switch_id);
+void send_6x05_wave_clear_switch(u16 switch_id);
+void send_6x05_wave_set_switch(u16 switch_id);
 void send_6x67_wave_trigger_event(s32 event_id);
 s32 set_floor_event_flags(s32 floor, s32 id, s32 flags);
 // Wave event opcode 8: spawns the objects of a room's wave.
-s32 wave_event_spawn_objects(s16 room, s16 wave);
+void wave_event_spawn_objects(s16 room, s16 wave);
 void swap_object_row_endian(FloorObjectSetRow *row);
 
 // One map variant of an area: the area's file name ("map_city00": TScene loads the floor's textures from its

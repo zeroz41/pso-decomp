@@ -12,9 +12,9 @@
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
-void enlarge_flight_cutter_slicer(TObjBase *object) {
+void enlarge_flight_cutter_slicer(TObject *object) {
     if (object != NULL) {
-        TObjBase *slicer = object;
+        TObjBase *slicer = static_cast<TObjBase *>(object);
         slicer->scale.x = 1.6f;
         slicer->scale.y = 1.6f;
         slicer->scale.z = 1.6f;
@@ -52,5 +52,5 @@ void TItemWeaponFlightCutter::emit_marker_effects() {
     tec.facing = owner->rotation.y;
     get_joint_position(3, &tec.first_joint);
     get_joint_position(2, &tec.second_joint);
-    TItemAttacker::spawn_item_timer(TTecSlicer::create(&tec), (ItemTimerCallback)enlarge_flight_cutter_slicer, 3);
+    TItemAttacker::spawn_item_timer(TTecSlicer::create(&tec), enlarge_flight_cutter_slicer, 3);
 }

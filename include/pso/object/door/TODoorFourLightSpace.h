@@ -18,7 +18,7 @@ struct TODoorFourLightSpace : public TODoorBase {
     virtual void render();
     // The model nodes of the four switch lights: the lamps, then their glows.
     NJS_OBJECT *light_nodes[8];
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TODoorFourLightSpace_size, sizeof(TODoorFourLightSpace) == 0xF8);

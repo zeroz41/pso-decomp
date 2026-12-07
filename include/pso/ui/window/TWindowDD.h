@@ -8,6 +8,7 @@
 
 s32 is_verb_word(s16 value);
 
+struct game_subcommand;
 class WindowTextEntry;
 class TWindowDD_WS_Word;
 class TWindowDD_WS_String;
@@ -273,7 +274,7 @@ void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices
 void set_frame_column_vertices_x(WindowDrawContext *context, WindowVertex *vertices);
 f32 word_select_inverse_depth(f32 depth, f32 offset);
 const char *get_word_select_token_text(s16 id);
-void handle_6x74_word_select(G_WordSelect_6x74 *cmd);
+void handle_6x74_word_select(game_subcommand *subcommand);
 
 // Recent word-select ids (push_recent_id) and the two ws data tables init_ws_data_tables checked.
 struct WsRecentState {
@@ -294,6 +295,11 @@ extern const s32 category3_id_count;
 extern const s32 category4_id_count;
 
 s32 get_word_select_type_state(s32 state, s32 item);
+// The confirm handler's lookups for the chosen word id: its next state and its message type.
+s32 get_word_next_state(TWindowDD *window, s32 id);
+s32 get_word_message_type(TWindowDD *window, s16 id);
+// Moves id to the front of the recent word-select ids.
+void push_recent_id(s16 id);
 // Upper bounds of the numeric word-select entries, indexed by TWindowDD::classify_id.
 extern const s32 word_select_numeric_limits[6];
 extern const f32 window_dd_row_height;

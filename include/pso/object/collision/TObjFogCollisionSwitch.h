@@ -11,7 +11,7 @@ struct TObjFogCollisionSwitch : public TObjFogCollision {
     virtual void draw_debug_text();
     virtual void init_params();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjFogCollisionSwitch_size, sizeof(TObjFogCollisionSwitch) == 0x98);

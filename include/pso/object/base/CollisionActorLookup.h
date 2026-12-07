@@ -6,7 +6,7 @@
 class TObjCollidable;
 
 // Registered collision actor with this entity ID, including players.
-extern "C" TObjCollidable *find_entity_by_id(u16 id);
+TObjCollidable *find_entity_by_id(u16 id);
 
 // The entity table find_entity_by_id searches, sorted by entity id:
 // entity_table_count entries in all, players (ids below FIRST_ENEMY_ID) first, then

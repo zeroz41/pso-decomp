@@ -23,11 +23,9 @@
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/ControllerInput.h"
-#define PSO_SDK_COMPACT_MATH
-#include <dolphin/os.h>
+#include <dolphin/os/OSError.h>
 #include "pso/player/LocalClientId.h"
 #include "pso/ui/frontend/TAdEnterPPPPassGC.h"
-#undef PSO_SDK_COMPACT_MATH
 
 s32 lobby_local_ip_addr;
 s32 lobby_dns_server_addr;

@@ -1343,7 +1343,8 @@ void TBoss3VoloptP02::broadcast_values() {
     message.send();
 }
 
-void handle_6x18_vol_opt2_boss_actions(VoloptPartsMessage *message) {
+void handle_6x18_vol_opt2_boss_actions(game_subcommand *subcommand) {
+    VoloptPartsMessage *message = static_cast<VoloptPartsMessage *>(subcommand);
     TBoss3VoloptP02 *boss;
     s32 i;
     u32 bit;

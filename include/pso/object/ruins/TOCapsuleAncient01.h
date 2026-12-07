@@ -12,7 +12,7 @@ struct TOCapsuleAncient01 : public TOQuestTalkBase {
     virtual void animate();
     virtual void render();
 
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void unload_resources();
     static void load_resources();
 

@@ -42,7 +42,7 @@ s32 gogo_ball_team_scores[2];
 GoGoBallConfig gogo_ball_configuration;
 GoGoBallSyncState gogo_ball_sync_state;
 
-void *TObjSinBoard::create(ObjectSetData *set_data) {
+TObjBase *TObjSinBoard::create(ObjectSetData *set_data) {
     return new TObjSinBoard(tl_05, set_data);
 }
 

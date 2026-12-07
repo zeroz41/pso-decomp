@@ -48,14 +48,14 @@ extern KeyboardChannelState keyboard_pad_state_table[4];
 extern "C" {
 #endif
 extern s32 key_board_control_polling_channel_mask;
-s32 __OSReschedule(void);
+void __OSReschedule(void);
 
 void init_pad_states(void);
 void parse_pad_event(s32 chan, u32 type);
 void detect_device_type(s32 chan);
 void noop_keyboard_callback(s32 chan, s32 err);
 s32 reset_keyboard_port(s32 chan, KeyboardCallback callback);
-s32 disable_all_channels(void);
+BOOL disable_all_channels(BOOL final);
 void handle_pad_transfer_done(s32 chan, u32 status, OSContext *ctx);
 void on_keyboard_type_event(s32 chan, u32 type);
 s32 start_get_type_async(s32 chan, s32 out_bytes, s32 in_bytes, KeyboardTypeCallback callback);

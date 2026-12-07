@@ -851,7 +851,6 @@ void TObjPlayer::place_on_area_entry() {
 
 extern "C" {
 bool is_trap_stock_empty(TObjPlayer *player, s32 kind);
-s8 clamp_class_index(s8 cls);
 void calc_move_velocity(const Vec *direction, Vec *out, f32 speed);
 void send_6x28_feed_mag(TObjChara *chara, s32 mag_id, s32 fed_item_id);
 }
@@ -1475,7 +1474,8 @@ void send_6x21_inter_level_warp(TObjPlayer *player, s32 floor) {
     }
 }
 
-void handle_6x21_inter_level_warp(G_InterLevelWarp_6x21 *command) {
+void handle_6x21_inter_level_warp(game_subcommand *subcommand) {
+    G_InterLevelWarp_6x21 *command = static_cast<G_InterLevelWarp_6x21 *>(subcommand);
     G_InterLevelWarp_6x21 m;
     TObjPlayer *p;
 
@@ -1506,7 +1506,8 @@ void TObjPlayer::apply_state_transform() {
     }
 }
 
-void handle_6x1F_set_player_floor(G_SetPlayerFloor_6x1F *command) {
+void handle_6x1F_set_player_floor(game_subcommand *subcommand) {
+    G_SetPlayerFloor_6x1F *command = static_cast<G_SetPlayerFloor_6x1F *>(subcommand);
     G_SetPlayerFloor_6x1F m;
     G_SetAnimationState_6xAE anim;
     G_SetPosition_6x20 position;
@@ -1541,7 +1542,8 @@ void handle_6x1F_set_player_floor(G_SetPlayerFloor_6x1F *command) {
     }
 }
 
-void handle_6x20_set_position(G_SetPosition_6x20 *command) {
+void handle_6x20_set_position(game_subcommand *subcommand) {
+    G_SetPosition_6x20 *command = static_cast<G_SetPosition_6x20 *>(subcommand);
     G_SetPosition_6x20 m;
     TObjPlayer *p;
     m.init();
@@ -1559,7 +1561,8 @@ void handle_6x20_set_position(G_SetPosition_6x20 *command) {
     }
 }
 
-void handle_6xAE_set_animation_state(G_SetAnimationState_6xAE *command) {
+void handle_6xAE_set_animation_state(game_subcommand *subcommand) {
+    G_SetAnimationState_6xAE *command = static_cast<G_SetAnimationState_6xAE *>(subcommand);
     G_SetAnimationState_6xAE m;
     TObjPlayer *p;
     m.init();
@@ -1751,7 +1754,8 @@ void send_6x25_equip_item(TObjPlayer *player, s32 item_id, s32 slot) {
     }
 }
 
-void handle_6x25_equip_item(G_EquipItem_6x25 *command) {
+void handle_6x25_equip_item(game_subcommand *subcommand) {
+    G_EquipItem_6x25 *command = static_cast<G_EquipItem_6x25 *>(subcommand);
     G_EquipItem_6x25 m;
     TObjPlayer *player;
     TItem *item;
@@ -1811,7 +1815,8 @@ G_UnequipItem_6x26 &G_UnequipItem_6x26::operator=(G_UnequipItem_6x26 &src) {
     return *this;
 }
 
-void handle_6x26_unequip_item(G_UnequipItem_6x26 *command) {
+void handle_6x26_unequip_item(game_subcommand *subcommand) {
+    G_UnequipItem_6x26 *command = static_cast<G_UnequipItem_6x26 *>(subcommand);
     G_UnequipItem_6x26 m;
     TObjPlayer *player;
     TItem *item;
@@ -2206,7 +2211,8 @@ void TObjPlayer::send_6x29_delete_item(TObjPlayer *player, s32 item_id, s32 coun
     player->send_unequip_held_item();
 }
 
-void handle_6x29_delete_inventory_item(G_DeleteInventoryItem_6x29 *command) {
+void handle_6x29_delete_inventory_item(game_subcommand *subcommand) {
+    G_DeleteInventoryItem_6x29 *command = static_cast<G_DeleteInventoryItem_6x29 *>(subcommand);
     G_DeleteInventoryItem_6x29 cmd;
     cmd.init();
     cmd = *command;
@@ -2223,7 +2229,8 @@ void TObjPlayer::dispatch_action(s32 key, s32 amount) {
     inventory_objects->use_item(this, key, amount);
 }
 
-void handle_6xAC(G_DeleteMultipleInventoryItems_6xAC *command) {
+void handle_6xAC(game_subcommand *subcommand) {
+    G_DeleteMultipleInventoryItems_6xAC *command = static_cast<G_DeleteMultipleInventoryItems_6xAC *>(subcommand);
     G_DeleteMultipleInventoryItems_6xAC cmd;
     cmd.init();
     cmd = *command;
@@ -2316,7 +2323,8 @@ s32 TObjPlayer::send_trap_packet(int kind) {
     return 1;
 }
 
-void handle_6x83_place_trap(G_PlaceTrap_6x83 *command) {
+void handle_6x83_place_trap(game_subcommand *subcommand) {
+    G_PlaceTrap_6x83 *command = static_cast<G_PlaceTrap_6x83 *>(subcommand);
     G_PlaceTrap_6x83 pkt;
     pkt.init();
     pkt = *command;
@@ -2346,7 +2354,8 @@ void TObjPlayer::send_6x2A_drop_item(TObjPlayer *player, s32 item_id, Vec *pos, 
     }
 }
 
-void handle_6x2A_drop_item(G_DropItem_6x2A *command) {
+void handle_6x2A_drop_item(game_subcommand *subcommand) {
+    G_DropItem_6x2A *command = static_cast<G_DropItem_6x2A *>(subcommand);
     G_DropItem_6x2A m;
     TObjPlayer *p;
     m.init();
@@ -2446,7 +2455,8 @@ void TObjPlayer::request_inventory_item(TItemData *item) {
     }
 }
 
-void handle_6x2B_create_inventory_item(G_CreateInventoryItem_PC_V3_BB_6x2B *command) {
+void handle_6x2B_create_inventory_item(game_subcommand *subcommand) {
+    G_CreateInventoryItem_PC_V3_BB_6x2B *command = static_cast<G_CreateInventoryItem_PC_V3_BB_6x2B *>(subcommand);
     G_CreateInventoryItem_PC_V3_BB_6x2B pkt;
     TObjPlayer *player;
     s32 kind;
@@ -2577,7 +2587,8 @@ s32 try_send_6x27_use_item(TObjPlayer *player, s32 key) {
     return 1;
 }
 
-void handle_6x27_use_item(G_UseItem_6x27 *command) {
+void handle_6x27_use_item(game_subcommand *subcommand) {
+    G_UseItem_6x27 *command = static_cast<G_UseItem_6x27 *>(subcommand);
     G_UseItem_6x27 pkt;
     TObjPlayer *player;
     TItem *owner_if_alive;
@@ -2612,7 +2623,8 @@ void send_6x28_feed_mag(TObjChara *chara, s32 mag_id, s32 fed_item_id) {
     }
 }
 
-void handle_6x28_feed_mag(G_FeedMag_6x28 *command) {
+void handle_6x28_feed_mag(game_subcommand *subcommand) {
+    G_FeedMag_6x28 *command = static_cast<G_FeedMag_6x28 *>(subcommand);
     G_FeedMag_6x28 cmd;
     TObjPlayer *p;
     TItem *a;
@@ -2695,7 +2707,7 @@ void TObjPlayer::swap_inventory_items(s32 first_id, s32 second_id) {
     }
 }
 
-void handle_6x98(void) {}
+void handle_6x98(game_subcommand *) {}
 
 void TObjPlayer::close_sub_window() {
     TPlyItem *p;
@@ -2707,7 +2719,7 @@ void TObjPlayer::close_sub_window() {
     }
 }
 
-void handle_6x99(void) {}
+void handle_6x99(game_subcommand *) {}
 
 CsnHit *TObjPlayer::update_actor_ground_y() {
     return update_actor_ground_y_at(get_position_ptr());
@@ -3094,7 +3106,8 @@ G_ChangePlayerLevel_6x30 &G_ChangePlayerLevel_6x30::operator=(G_ChangePlayerLeve
     return *this;
 }
 
-void handle_6x30_change_player_level(G_ChangePlayerLevel_6x30 *command) {
+void handle_6x30_change_player_level(game_subcommand *subcommand) {
+    G_ChangePlayerLevel_6x30 *command = static_cast<G_ChangePlayerLevel_6x30 *>(subcommand);
     G_ChangePlayerLevel_6x30 pkt;
     TObjPlayer *pl;
     f32 f;
@@ -3335,7 +3348,8 @@ s16 TObjPlayer::add_stat_clamped(s32 amount, s16 *stat, s16 max) {
     return excess;
 }
 
-void handle_6x2E_set_or_clear_player_flags(G_SetOrClearPlayerFlags_6x2E *command) {
+void handle_6x2E_set_or_clear_player_flags(game_subcommand *subcommand) {
+    G_SetOrClearPlayerFlags_6x2E *command = static_cast<G_SetOrClearPlayerFlags_6x2E *>(subcommand);
     G_SetOrClearPlayerFlags_6x2E m;
     TObjPlayer *p;
     m.init();
@@ -3733,14 +3747,14 @@ void TObjPlayer::init_trait_flags() {
 }
 
 void send_impose_hold(TObjPlayer *player, int frames) {
-    send_6x2C_impose_hold(player, player->get_position_ptr(), frames, 0, player_zero);
+    send_6x2C_impose_hold(player_zero, player, player->get_position_ptr(), frames, 0);
 }
 
 void TObjPlayer::play_effect(TObjPlayer *player, s32 effect_id, s32 mode) {
-    send_6x2C_impose_hold(player, player->get_position_ptr(), effect_id, mode, player_zero);
+    send_6x2C_impose_hold(player_zero, player, player->get_position_ptr(), effect_id, mode);
 }
 
-void send_6x2C_impose_hold(TObjPlayer *player, Vec *pos, s32 frames, s32 mode, f32 radius) {
+void send_6x2C_impose_hold(f32 radius, TObjPlayer *player, Vec *pos, s32 frames, s32 mode) {
     G_ImposeHold_6x2C pkt;
     if (player == NULL || !player->obj_isState2_324()) {
         pkt.init();
@@ -3754,7 +3768,8 @@ void send_6x2C_impose_hold(TObjPlayer *player, Vec *pos, s32 frames, s32 mode, f
     }
 }
 
-void handle_6x2C_impose_hold(G_ImposeHold_6x2C *command) {
+void handle_6x2C_impose_hold(game_subcommand *subcommand) {
+    G_ImposeHold_6x2C *command = static_cast<G_ImposeHold_6x2C *>(subcommand);
     G_ImposeHold_6x2C pkt;
     TObjPlayer *player;
     pkt.init();
@@ -3792,7 +3807,8 @@ G_ReleaseHold_6x2D &G_ReleaseHold_6x2D::operator=(G_ReleaseHold_6x2D &src) {
     return *this;
 }
 
-void handle_6x2D_release_hold(G_ReleaseHold_6x2D *command) {
+void handle_6x2D_release_hold(game_subcommand *subcommand) {
+    G_ReleaseHold_6x2D *command = static_cast<G_ReleaseHold_6x2D *>(subcommand);
     G_ReleaseHold_6x2D pkt;
     pkt.init();
     pkt = *command;
@@ -4099,7 +4115,8 @@ G_UseMedicalCenter_6x31 &G_UseMedicalCenter_6x31::operator=(G_UseMedicalCenter_6
     return *this;
 }
 
-void handle_6x31_use_medical_center(G_UseMedicalCenter_6x31 *command) {
+void handle_6x31_use_medical_center(game_subcommand *subcommand) {
+    G_UseMedicalCenter_6x31 *command = static_cast<G_UseMedicalCenter_6x31 *>(subcommand);
     G_UseMedicalCenter_6x31 pkt;
     pkt.init();
     pkt = *command;
@@ -4129,7 +4146,7 @@ void TObjPlayer::send_medical_center_revive_all_players() {
     }
 }
 
-void handle_6x32_medical_center_revive_all_players(void) {
+void handle_6x32_medical_center_revive_all_players(game_subcommand *) {
     s32 i;
     TObjPlayer *p;
     TObjPlayer **pp = player_slot_table;
@@ -4156,7 +4173,8 @@ G_RevivePlayer_V3_BB_6xA1 &G_RevivePlayer_V3_BB_6xA1::operator=(G_RevivePlayer_V
     return *this;
 }
 
-void handle_6xA1_revive_player_v3(G_RevivePlayer_V3_BB_6xA1 *command) {
+void handle_6xA1_revive_player_v3(game_subcommand *subcommand) {
+    G_RevivePlayer_V3_BB_6xA1 *command = static_cast<G_RevivePlayer_V3_BB_6xA1 *>(subcommand);
     G_RevivePlayer_V3_BB_6xA1 pkt;
     pkt.init();
     pkt = *command;
@@ -4653,7 +4671,7 @@ void TObjPlayer::prepare_hospital_return() {
                      get_npc_hospital_return_yaw());
 }
 
-void handle_6x34(void) {}
+void handle_6x34(game_subcommand *) {}
 
 int TObjPlayer::check_player_state_flag_2() {
     return death_flags.test_flags_any(2);
@@ -4761,7 +4779,8 @@ void TObjPlayer::send_status_effect_add(StatStatusReceipt effect) {
     }
 }
 
-void handle_6x0C_add_or_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command) {
+void handle_6x0C_add_or_remove_status_effect(game_subcommand *subcommand) {
+    G_AddOrRemoveStatusEffect_6x0C_6x0D *command = static_cast<G_AddOrRemoveStatusEffect_6x0C_6x0D *>(subcommand);
     G_AddStatusEffect_6x0C pkt;
     pkt.init();
     pkt = *(G_AddStatusEffect_6x0C *)command;
@@ -4780,7 +4799,8 @@ G_ClearNegativeStatusEffects_6x0E::operator=(G_ClearNegativeStatusEffects_6x0E &
     return *this;
 }
 
-void handle_6x0E_clear_negative_status_effects(G_ClearNegativeStatusEffects_6x0E *command) {
+void handle_6x0E_clear_negative_status_effects(game_subcommand *subcommand) {
+    G_ClearNegativeStatusEffects_6x0E *command = static_cast<G_ClearNegativeStatusEffects_6x0E *>(subcommand);
     G_ClearNegativeStatusEffects_6x0E pkt;
     pkt.init();
     pkt = *command;
@@ -4804,7 +4824,8 @@ void TObjPlayer::send_status_effect_remove(StatStatusReceipt effect) {
     }
 }
 
-void handle_6x0D_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *command) {
+void handle_6x0D_remove_status_effect(game_subcommand *subcommand) {
+    G_AddOrRemoveStatusEffect_6x0C_6x0D *command = static_cast<G_AddOrRemoveStatusEffect_6x0C_6x0D *>(subcommand);
     G_RemoveStatusEffect_6x0D pkt;
     pkt.init();
     pkt = *(G_RemoveStatusEffect_6x0D *)command;
@@ -5092,7 +5113,8 @@ void send_6x24_teleport_player(u16 slot, const Vec *pos, s32 heading) {
     }
 }
 
-void handle_6x24_teleport_player(G_TeleportPlayer_6x24 *command) {
+void handle_6x24_teleport_player(game_subcommand *subcommand) {
+    G_TeleportPlayer_6x24 *command = static_cast<G_TeleportPlayer_6x24 *>(subcommand);
     G_TeleportPlayer_6x24 pkt;
     TObjPlayer *player;
     pkt.init();
@@ -5132,7 +5154,8 @@ void send_6x2F_change_player_hp(u16 sender, u16 client, s16 hp) {
     }
 }
 
-void handle_6x2F_change_player_hp(G_ChangePlayerHP_6x2F *command) {
+void handle_6x2F_change_player_hp(game_subcommand *subcommand) {
+    G_ChangePlayerHP_6x2F *command = static_cast<G_ChangePlayerHP_6x2F *>(subcommand);
     G_ChangePlayerHP_6x2F pkt;
     TObjPlayer *player;
     pkt.init();
@@ -5188,7 +5211,8 @@ void TObjPlayer::send_local_player_invisible() {
     }
 }
 
-void handle_6x22_set_player_invisible(G_SetPlayerInvisible_6x22 *command) {
+void handle_6x22_set_player_invisible(game_subcommand *subcommand) {
+    G_SetPlayerInvisible_6x22 *command = static_cast<G_SetPlayerInvisible_6x22 *>(subcommand);
     G_SetPlayerInvisible_6x22 pkt;
     pkt.init();
     pkt = *command;
@@ -5219,7 +5243,8 @@ inline G_SetPlayerVisible_6x23 &G_SetPlayerVisible_6x23::operator=(const G_SetPl
     return *this;
 }
 
-void handle_6x23_set_player_visible(G_SetPlayerVisible_6x23 *command) {
+void handle_6x23_set_player_visible(game_subcommand *subcommand) {
+    G_SetPlayerVisible_6x23 *command = static_cast<G_SetPlayerVisible_6x23 *>(subcommand);
     G_SetPlayerVisible_6x23 pkt;
     pkt.init();
     pkt = *command;
@@ -5338,7 +5363,8 @@ G_EnablePKModeForPlayer_6x1B &G_EnablePKModeForPlayer_6x1B::operator=(G_EnablePK
     return *this;
 }
 
-void handle_6x1B_enable_pk_mode_for_player(G_EnablePKModeForPlayer_6x1B *command) {
+void handle_6x1B_enable_pk_mode_for_player(game_subcommand *subcommand) {
+    G_EnablePKModeForPlayer_6x1B *command = static_cast<G_EnablePKModeForPlayer_6x1B *>(subcommand);
     G_EnablePKModeForPlayer_6x1B pkt;
     pkt.init();
     pkt = *command;
@@ -5375,7 +5401,8 @@ G_DisablePKModeForPlayer_6x1C &G_DisablePKModeForPlayer_6x1C::operator=(G_Disabl
     return *this;
 }
 
-void handle_6x1C_disable_pk_mode_for_player(G_DisablePKModeForPlayer_6x1C *command) {
+void handle_6x1C_disable_pk_mode_for_player(game_subcommand *subcommand) {
+    G_DisablePKModeForPlayer_6x1C *command = static_cast<G_DisablePKModeForPlayer_6x1C *>(subcommand);
     G_DisablePKModeForPlayer_6x1C pkt;
     pkt.init();
     pkt = *command;
@@ -5495,7 +5522,8 @@ G_EnableStealthSuitEffect_6x7A &G_EnableStealthSuitEffect_6x7A::operator=(G_Enab
     return *this;
 }
 
-void handle_6x7A_enable_stealth_suit_effect(G_EnableStealthSuitEffect_6x7A *command) {
+void handle_6x7A_enable_stealth_suit_effect(game_subcommand *subcommand) {
+    G_EnableStealthSuitEffect_6x7A *command = static_cast<G_EnableStealthSuitEffect_6x7A *>(subcommand);
     G_EnableStealthSuitEffect_6x7A pkt;
     pkt.init();
     pkt = *command;
@@ -5528,7 +5556,8 @@ G_DisableStealthSuitEffect_6x7B &G_DisableStealthSuitEffect_6x7B::operator=(G_Di
     return *this;
 }
 
-void handle_6x7B_disable_stealth_suit_effect(G_DisableStealthSuitEffect_6x7B *command) {
+void handle_6x7B_disable_stealth_suit_effect(game_subcommand *subcommand) {
+    G_DisableStealthSuitEffect_6x7B *command = static_cast<G_DisableStealthSuitEffect_6x7B *>(subcommand);
     G_DisableStealthSuitEffect_6x7B pkt;
     pkt.init();
     pkt = *command;
@@ -5778,7 +5807,8 @@ G_DisableDropWeaponOnDeath_6x81 &G_DisableDropWeaponOnDeath_6x81::operator=(G_Di
     return *this;
 }
 
-void handle_6x81_disable_drop_weapon_on_death(G_DisableDropWeaponOnDeath_6x81 *command) {
+void handle_6x81_disable_drop_weapon_on_death(game_subcommand *subcommand) {
+    G_DisableDropWeaponOnDeath_6x81 *command = static_cast<G_DisableDropWeaponOnDeath_6x81 *>(subcommand);
     G_DisableDropWeaponOnDeath_6x81 pkt;
     pkt.init();
     pkt = *command;
@@ -5810,7 +5840,8 @@ G_EnableDropWeaponOnDeath_6x82 &G_EnableDropWeaponOnDeath_6x82::operator=(G_Enab
     return *this;
 }
 
-void handle_6x82_enable_drop_weapon_on_death(G_EnableDropWeaponOnDeath_6x82 *command) {
+void handle_6x82_enable_drop_weapon_on_death(game_subcommand *subcommand) {
+    G_EnableDropWeaponOnDeath_6x82 *command = static_cast<G_EnableDropWeaponOnDeath_6x82 *>(subcommand);
     G_EnableDropWeaponOnDeath_6x82 pkt;
     pkt.init();
     pkt = *command;
@@ -5831,7 +5862,8 @@ s32 TObjPlayer::is_drop_weapon_on_death_disabled() {
     return check_flag(0x01000000);
 }
 
-void handle_6x90_set_player_battle_team(G_SetPlayerBattleTeam_6x90 *command) {
+void handle_6x90_set_player_battle_team(game_subcommand *subcommand) {
+    G_SetPlayerBattleTeam_6x90 *command = static_cast<G_SetPlayerBattleTeam_6x90 *>(subcommand);
     G_SetPlayerBattleTeam_6x90 cmd;
     TObjPlayer *p;
     s32 team;
@@ -5939,7 +5971,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
     }
 }
 
-void handle_6x8E(void) {}
+void handle_6x8E(game_subcommand *) {}
 
 void TObjPlayer::apply_camera_shake(TObjCollidable *target, s32 damage) {
     if (is_technique_ready() && !target->test_actor_flags(ACTOR_FLAG_PLAYER) && is_locally_controlled()) {
@@ -5947,7 +5979,8 @@ void TObjPlayer::apply_camera_shake(TObjCollidable *target, s32 damage) {
     }
 }
 
-void handle_6x8F_add_battle_damage_scores(G_AddBattleDamageScores_6x8F *command) {
+void handle_6x8F_add_battle_damage_scores(game_subcommand *subcommand) {
+    G_AddBattleDamageScores_6x8F *command = static_cast<G_AddBattleDamageScores_6x8F *>(subcommand);
     G_AddBattleDamageScores_6x8F pkt;
     TObjPlayer *player;
     TObjCollidable *target;
@@ -5977,8 +6010,6 @@ void handle_6x8F_add_battle_damage_scores(G_AddBattleDamageScores_6x8F *command)
         accumulate_damage_stats(&other->battle_score.damage_taken, player, pkt.amount);
     }
 }
-
-extern "C" {
 
 void TObjPlayer::record_meseta_pickup(s32 amount) {
     if (!this->is_locally_controlled() || lobby_rule_settings.get_meseta_mode() != MESETA_MODE_CLEAR_AND_ALLOW ||
@@ -6226,7 +6257,6 @@ void TObjPlayer::clamp_stats(player_stats *out, player_stats *class_stats) {
     }
     out->meseta = meseta;
 }
-}
 
 void queue_player_kill(TObjPlayer *player) {
     new TPlayerReadyCallback(player, player->get_entity_id(), mark_player_killed);
@@ -6328,7 +6358,8 @@ void TObjPlayer::send_level_up_all_techniques(u8 num_levels) {
 }
 }
 
-void handle_6x9B_level_up_all_techniques(G_LevelUpAllTechniques_6x9B *command) {
+void handle_6x9B_level_up_all_techniques(game_subcommand *subcommand) {
+    G_LevelUpAllTechniques_6x9B *command = static_cast<G_LevelUpAllTechniques_6x9B *>(subcommand);
     G_LevelUpAllTechniques_6x9B pkt;
     TObjPlayer *p;
     pkt.init();

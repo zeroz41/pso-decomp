@@ -30,7 +30,8 @@ struct TObjEneDD : public TObjEnemy {
     virtual void dispatch_action(u32 state, s32 reason) = 0;
     virtual void update_body_colliders();
     virtual void check_collisions();
-    virtual s32 vfunc_90();
+    // Whether any body carries a contact flag that check_collisions sets (0x80000 player, 0x100000 enemy).
+    virtual s32 has_body_contact();
     virtual void set_invulnerable();
     virtual void clear_invulnerable();
     virtual void enable_body_collision();

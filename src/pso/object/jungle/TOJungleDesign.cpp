@@ -83,8 +83,8 @@ void TOJungleDesign::render() {
     }
 }
 
-void *TOJungleDesign::create(ObjectSetData *set_data) {
-    void *o = new TOJungleDesign(tl_05, set_data);
+TObjBase *TOJungleDesign::create(ObjectSetData *set_data) {
+    TObjBase *o = new TOJungleDesign(tl_05, set_data);
     return o;
 }
 

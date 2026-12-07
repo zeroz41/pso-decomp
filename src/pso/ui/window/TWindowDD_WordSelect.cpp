@@ -2298,12 +2298,11 @@ s32 TWindowDD::get_word_select_context() {
     return (enemies_active != 0 ? 1 : 0) + 2;
 }
 
-// C functions: handle_confirm_input calls these and push_recent_id.
-extern "C" s32 get_word_next_state(TWindowDD *window, s32 id) {
+s32 get_word_next_state(TWindowDD *window, s32 id) {
     return get_word_select_type_state(1, id);
 }
 
-extern "C" s32 get_word_message_type(TWindowDD *window, s16 id) {
+s32 get_word_message_type(TWindowDD *window, s16 id) {
     return get_word_select_type_state(0, id);
 }
 
@@ -2595,7 +2594,8 @@ TWindowDDValueList *TWindowDD::get_entry(s32 index) {
     return &TWindowDD::ws_data_table[index];
 }
 
-void handle_6x74_word_select(G_WordSelect_6x74 *cmd) {
+void handle_6x74_word_select(game_subcommand *subcommand) {
+    G_WordSelect_6x74 *cmd = static_cast<G_WordSelect_6x74 *>(subcommand);
     cmd->bswap_message();
     if (TWindowDD::word_select_lists != NULL) {
         if ((s32)cmd->client_id != (s32)local_client_id) {

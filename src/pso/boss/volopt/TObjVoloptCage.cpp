@@ -204,7 +204,7 @@ void TObjVoloptCage::update_capture() {
         player = get_player_by_client_id(targetId);
         if (player != NULL) {
             if (player->is_locally_controlled()) {
-                send_6x2C_impose_hold(player, &position, -1, 0, 10.0f);
+                send_6x2C_impose_hold(10.0f, player, &position, -1, 0);
                 obj_set_flag_20000(player);
             }
             set_volopt_cage_flag();

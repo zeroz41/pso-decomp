@@ -25,12 +25,12 @@ struct TObjLaboDesignBase : public TObjCollidable {
     TObjMapCsn *map_csn;
     // create with state 0, create_stateN with state N: the design the model
     // and collision come from.
-    static void *create(ObjectSetData *set_data);
-    static void *create_state1(ObjectSetData *set_data);
-    static void *create_state2(ObjectSetData *set_data);
-    static void *create_state3(ObjectSetData *set_data);
-    static void *create_state4(ObjectSetData *set_data);
-    static void *create_state5(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
+    static TObjBase *create_state1(ObjectSetData *set_data);
+    static TObjBase *create_state2(ObjectSetData *set_data);
+    static TObjBase *create_state3(ObjectSetData *set_data);
+    static TObjBase *create_state4(ObjectSetData *set_data);
+    static TObjBase *create_state5(ObjectSetData *set_data);
 };
 
 // The archives load_labo_design_object_table loads, by design (state).

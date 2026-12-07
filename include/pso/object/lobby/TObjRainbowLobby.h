@@ -14,7 +14,7 @@ struct TObjRainbowLobby : public TObjMapObject {
     s32 state; // 0 hidden, 2 fading in, 3 shown, 1 fading out
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
     f32 scale;

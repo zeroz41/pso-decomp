@@ -11,7 +11,7 @@ struct TObjTradeCollision : public TObjCollidable {
     virtual void run_task();
     virtual void render();
     f32 trade_radius; // the scale along x: how close a player has to be
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjTradeCollision_size, sizeof(TObjTradeCollision) == 0xB0);

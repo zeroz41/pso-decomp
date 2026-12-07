@@ -21,7 +21,7 @@ struct TODoorCave02 : public TODoorBase {
     virtual void update_closed();
     void draw_light(NJS_OBJECT *node);
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void destroy();
     static void load_resources();
 

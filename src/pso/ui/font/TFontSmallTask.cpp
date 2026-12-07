@@ -30,35 +30,35 @@
 #include "pso/map/area/AreaScene.h"
 #include "pso/ui/window/DeferredPackets.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/map/FloorResourceCallbacks.h"
 const char *font_small_task_class_name = "TFontSmallTask";
 
 static const Vec font_small_forward_vec = { 0.0f, 0.0f, -1.0f };
 
 LeaderSelection leader_selection;
 
-s32 run_load_callback_table(void *table, u32 size) {
-    s32 n = size / sizeof(LoadFrameEntry);
+s32 run_load_callback_table(FloorResourceCallbacks *table, u32 size) {
+    s32 n = size / sizeof(FloorResourceCallbacks);
     while (n > 0) {
         if (is_area_transfer_pending()) {
             return 0;
         }
-        LoadFrameEntry *entry = static_cast<LoadFrameEntry *>(table);
-        if (entry->fn != NULL) {
-            entry->fn();
+        if (table->load != NULL) {
+            table->load();
         }
-        table = entry + 1;
+        table++;
         n--;
     }
     return 1;
 }
 
-void call_funcs_reverse(void *table, unsigned int size) {
-    s32 n = size / sizeof(LobbyFrameEntry);
-    LobbyFrameEntry *p = (LobbyFrameEntry *)table + n;
+void call_funcs_reverse(FloorResourceCallbacks *table, unsigned int size) {
+    s32 n = size / sizeof(FloorResourceCallbacks);
+    FloorResourceCallbacks *p = table + n;
     while (n > 0) {
         p--;
-        if (p->fn != NULL) {
-            p->fn();
+        if (p->unload != NULL) {
+            p->unload();
         }
         n--;
     }
@@ -238,7 +238,7 @@ void TFontSmallTask::render() {
     begin_screen_draw(1);
     TWindowSubStatusDisp::render_forward();
     while (*cursor != 0) {
-        u8 c = *cursor++;
+        s32 c = (u8)*cursor++;
         u32 alpha;
         f32 adv;
         if (reveal <= 0.0f) {

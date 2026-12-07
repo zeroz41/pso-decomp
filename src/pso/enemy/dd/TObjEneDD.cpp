@@ -682,7 +682,7 @@ void TObjEneDD::check_collisions() {
     check_enemy_body_collisions(this);
 }
 
-s32 TObjEneDD::vfunc_90() {
+s32 TObjEneDD::has_body_contact() {
     s32 i;
     for (i = 0; i < this->body_count; i++) {
         if (bodies[i].flags & 0x380000) {

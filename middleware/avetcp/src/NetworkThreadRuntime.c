@@ -57,7 +57,7 @@ void net_sleep_ms(s32 ms) {
     slot->active = 1;
     OSCreateAlarm(alarm);
     ticks = OSMillisecondsToTicks(ms);
-    OSSetAlarm(alarm, ticks, (OSAlarmHandler)signal_alarm_queue);
+    OSSetAlarm(alarm, ticks, signal_alarm_queue);
     OSRestoreInterrupts(level);
     OSReceiveMessage(&slot->queue, NULL, 1);
     level = OSDisableInterrupts();
@@ -65,7 +65,7 @@ void net_sleep_ms(s32 ms) {
     OSRestoreInterrupts(level);
 }
 
-void signal_alarm_queue(void *alarm) {
+void signal_alarm_queue(OSAlarm *alarm, OSContext *context) {
     s32 i;
     NetworkAlarmSlot *s;
 

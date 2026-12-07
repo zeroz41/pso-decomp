@@ -10,7 +10,7 @@ struct BmlResource;
 struct TOMekaFish00 : public TODragonfly {
     TOMekaFish00(ObjectSetData *set_data);
     virtual ~TOMekaFish00();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void release_static_instance();
     static void load_shared_resource();
 

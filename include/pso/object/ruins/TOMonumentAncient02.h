@@ -23,7 +23,7 @@ struct TOMonumentAncient02 : public TObjMapObject {
     s32 in_view;           // 1 while update_object_view_visibility sees it
     virtual void run_task();
     virtual void render();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
     static void free_shared_data();
     static void load_resources();
 };

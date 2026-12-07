@@ -218,7 +218,7 @@ void TOTrapAncient02::destroy_instance() {
     }
 }
 
-void *TOTrapAncient02::create(ObjectSetData *set_data) {
+TObjBase *TOTrapAncient02::create(ObjectSetData *set_data) {
     return new TOTrapAncient02(tl_05, set_data);
 }
 
@@ -343,7 +343,7 @@ void TOTrapAncient02::update_springing() {
                 dist = range - p->get_body_radius(0);
                 if (d < dist * dist) {
                     if (player == local_client_id) {
-                        send_6x2C_impose_hold(p, &position, timer, 0, dist);
+                        send_6x2C_impose_hold(dist, p, &position, timer, 0);
                     }
                     mode = 3;
                     phase = 2;
@@ -532,7 +532,7 @@ TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : T
 
 TOTrapAncient02R::~TOTrapAncient02R() {}
 
-void *TOTrapAncient02R::create(ObjectSetData *set_data) {
+TObjBase *TOTrapAncient02R::create(ObjectSetData *set_data) {
     return new TOTrapAncient02R(tl_05, set_data);
 }
 

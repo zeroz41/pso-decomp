@@ -16,25 +16,41 @@ struct UdpRuntimeState;
 struct Ipv4ProtocolState;
 struct TcpState;
 
-/* A link-layer driver, registered by insert_link_handler from 11 functions: loopback (register_loopback_handlers,
-   always entry 0), PPP (ppp_link_init) and Ethernet (init_net_sockets).  Each function is called by one
-   dispatcher (named after the slot); get_lladdr_len..multicast_ctl only when flags & 4. */
+struct NetPacket;
+
+/* A driver's output function: sends pkt on channel handle (mode 0 to the link address addr).  call_handler_by_index
+   passes the handle as the s32 its callers hold (find_or_add_peer_entry), so this slot takes it as s32. */
+typedef s16 (*NetLinkOutputFn)(s32 handle, s16 mode, u8 *addr, struct NetPacket *pkt);
+
+/* A link-layer driver: the 11 functions a link registers with register_link_handler: loopback
+   (register_loopback_handlers, always entry 0), PPP (ppp_link_init) and Ethernet (init_net_sockets).  Each function
+   is called by one dispatcher in NetHandlerTable.c (named after the slot); get_lladdr_len..multicast_ctl only when
+   the link's flags & 4.  A channel handle is the s16 that open returns. */
+typedef struct NetLinkDriver {
+    s16 (*get_interface_id)(s16 link, u8 *dst);                      /* 0x00: link_get_interface_id */
+    s16 (*open)(s16 link, u16 type, s16 addr_len, u8 *addr);         /* 0x04: link_attach_protocol; opens a channel
+                                                                         for an EtherType */
+    s32 (*close)(s16 handle);                                        /* 0x08: call_entry_callback; frees the channel */
+    s16 (*get_mtu)(s16 handle);                                      /* 0x0C: invoke_socket_callback; Ethernet 1500 */
+    s16 (*get_lladdr_len)(s16 handle);                               /* 0x10: link_get_address_length; Ethernet 6 */
+    s32 (*get_lladdr)(s16 handle, u8 *dst);                          /* 0x14: link_get_address; copies the MAC */
+    s16 (*alias_ctl)(s16 handle, s16 op, u8 *addr);                  /* 0x18: link_update_address; 1 adds, 2 removes
+                                                                         an ARP alias */
+    s16 (*multicast_ctl)(s16 handle, s16 op, u8 *addr);              /* 0x1C: link_update_multicast; 1 joins, 2 leaves
+                                                                         a multicast group */
+    s32 (*release_frame)(s16 handle, u8 *frame);                     /* 0x20: dispatch_handler_by_id, link_input;
+                                                                         frees a received frame */
+    s16 (*forward)(s16 handle, u8 *addr, struct NetPacket *pkt);     /* 0x24: dispatch_handler_by_index; sends an IPv4
+                                                                         packet to a unicast next hop */
+    NetLinkOutputFn output;                                          /* 0x28: call_handler_by_index */
+} NetLinkDriver;
+LAYOUT_ASSERT(NetLinkDriver_size_check, sizeof(NetLinkDriver) == 0x2C);
+
+/* A registered link: its driver and the kind it was registered as. */
 typedef struct LobbyHandler {
     s16 active;
-    s16 flags;                                     /* 0x02: as registered: 1 loopback, 2 PPP, 0x7C Ethernet */
-    s16 (*get_interface_id)(s16 idx, void *dst);   /* 0x04: link_get_interface_id */
-    s16 (*open)(s16 idx, u32 a, s16 b, u32 *c);    /* 0x08: link_attach_protocol; opens a channel for an EtherType */
-    s32 (*close)(s16);                             /* 0x0C: call_entry_callback; frees the channel */
-    s16 (*get_mtu)(s32);                           /* 0x10: invoke_socket_callback; Ethernet 1500 */
-    s16 (*get_lladdr_len)(s32);                    /* 0x14: link_get_address_length; Ethernet 6 */
-    s32 (*get_lladdr)(s32, void *);                /* 0x18: link_get_address; copies the MAC */
-    s16 (*alias_ctl)(s32, s32, void *);            /* 0x1C: link_update_address; 1 adds, 2 removes an ARP alias */
-    s16 (*multicast_ctl)(s32, s32, void *);        /* 0x20: link_update_multicast; 1 joins, 2 leaves a multicast group */
-    s32 (*release_frame)(s32, u8 *);                /* 0x24: dispatch_handler_by_id; frees a received frame; link_input calls it
-                                                      as void (s16, u8 *) */
-    s16 (*forward)(s32, void *, void *);           /* 0x28: dispatch_handler_by_index; sends an IPv4 packet to a
-                                                      unicast next hop (ppp_link_forward_packet, forward_loopback_packet) */
-    s16 (*output)(s32, s32, void *, void *);       /* 0x2C: call_handler_by_index */
+    s16 flags;            /* 0x02: as registered: 1 loopback, 2 PPP, 0x7C Ethernet */
+    NetLinkDriver driver; /* 0x04 */
 } LobbyHandler;
 LAYOUT_ASSERT(LobbyHandler_size_check, sizeof(LobbyHandler) == 0x30);
 

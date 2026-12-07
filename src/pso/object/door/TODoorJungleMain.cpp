@@ -108,7 +108,7 @@ TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : T
     csn_data.scale.y = 100.0f;
     csn_data.scale.z = 40.0f;
     csn_data.set_params[0] = 2;
-    map_csn = TObjMapCsn::create(&csn_data);
+    map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&csn_data));
 }
 
 TODoorJungleMain::~TODoorJungleMain() {
@@ -232,7 +232,7 @@ void TODoorJungleMain::free_static_resources() {
     }
 }
 
-void *TODoorJungleMain::create(ObjectSetData *set_data) {
+TObjBase *TODoorJungleMain::create(ObjectSetData *set_data) {
     return new TODoorJungleMain(tl_05, set_data);
 }
 

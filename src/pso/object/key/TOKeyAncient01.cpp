@@ -87,7 +87,7 @@ void TOKeyAncient01::free_shared_resources() {
     }
 }
 
-void *TOKeyAncient01::create(ObjectSetData *set_data) {
+TObjBase *TOKeyAncient01::create(ObjectSetData *set_data) {
     return new TOKeyAncient01(tl_05, set_data);
 }
 

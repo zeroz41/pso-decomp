@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_GXSTRUCT
 #define _DOLPHIN_GXSTRUCT
 
-#include <dolphin/types.h>
+#include <types.h>
 #include <dolphin/gx/GXEnum.h>
 #include <dolphin/vi.h>
 

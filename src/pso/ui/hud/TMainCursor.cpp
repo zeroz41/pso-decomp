@@ -57,11 +57,9 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/technique/TechniqueId.h"
 #include "AngleUnits.h"
-#define PSO_SDK_COMPACT_MATH
 #include "pso/effect/TEffect.h"
 #include "pso/item/item_pmt.h"
 #include <ginja/DebugFont.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 
 #ifdef __MWERKS__
@@ -1426,7 +1424,7 @@ void set_action_channel_inactive(gc_tag *tag) {
 }
 
 s32 is_channel_active(const gc_tag *tag) {
-    return (u8)((u8)((*(const s16 *)((const s8 *)tag + 2) & 1) ^ 1));
+    return (u8)((u8)((tag->tag2 & 1) ^ 1));
 }
 
 s32 TMainCursor::check_visible(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 type, s32 enabled) {

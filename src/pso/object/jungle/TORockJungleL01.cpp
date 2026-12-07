@@ -128,7 +128,7 @@ TORockJungleS01::TORockJungleS01(ObjectSetData *set_data) {
     }
     ObjectSetData csn_data = *set_data;
     VecCopy(&csn_data.scale, &rock_jungle_vec3_table[0]);
-    map_csn = TObjMapCsn::create(&csn_data);
+    map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&csn_data));
 }
 
 TORockJungleS01::~TORockJungleS01() {
@@ -140,7 +140,7 @@ TORockJungleS01::~TORockJungleS01() {
     free_collision_body_parts(this);
 }
 
-void *TORockJungleS01::create(ObjectSetData *set_data) {
+TObjBase *TORockJungleS01::create(ObjectSetData *set_data) {
     return new TORockJungleS01(set_data);
 }
 
@@ -221,7 +221,7 @@ TORockJungleM01::TORockJungleM01(ObjectSetData *set_data) {
     }
     ObjectSetData csn_data = *set_data;
     VecCopy(&csn_data.scale, &rock_jungle_vec3_table[0]);
-    map_csn = TObjMapCsn::create(&csn_data);
+    map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&csn_data));
     fade.activate_and_dispatch();
 }
 
@@ -234,7 +234,7 @@ TORockJungleM01::~TORockJungleM01() {
     free_collision_body_parts(this);
 }
 
-void *TORockJungleM01::create(ObjectSetData *set_data) {
+TObjBase *TORockJungleM01::create(ObjectSetData *set_data) {
     return new TORockJungleM01(set_data);
 }
 
@@ -288,7 +288,7 @@ TORockJungleL01::TORockJungleL01(ObjectSetData *set_data) {
     register_object_by_id();
     ObjectSetData csn_data = *set_data;
     VecCopy(&csn_data.scale, &rock_jungle_vec3_table[0]);
-    map_csn = TObjMapCsn::create(&csn_data);
+    map_csn = static_cast<TObjMapCsn *>(TObjMapCsn::create(&csn_data));
     fade.activate_and_dispatch();
 }
 
@@ -301,7 +301,7 @@ TORockJungleL01::~TORockJungleL01() {
     free_collision_body_parts(this);
 }
 
-void *TORockJungleL01::create(ObjectSetData *set_data) {
+TObjBase *TORockJungleL01::create(ObjectSetData *set_data) {
     return new TORockJungleL01(set_data);
 }
 

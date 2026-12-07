@@ -15,6 +15,7 @@
 #include "pso/map/FloorArea.h"
 
 #include <stddef.h>
+#include <dolphin/gx/GXLighting.h>
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/ambient/PointLight.h"
 #include "pso/network/TLobby.h"
@@ -33,12 +34,6 @@
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-
-extern "C" {
-void GXInitLightDir(void *light, f32 nx, f32 ny, f32 nz);
-void GXInitLightSpot(void *light, f32 cutoff, s32 spot_func);
-void GXInitLightDistAttn(void *light, f32 ref_distance, f32 ref_brightness, s32 dist_func);
-}
 
 // The GX light id of each point light slot.
 int light_type_id_table[3] = { 2, 3, 4 };
@@ -461,8 +456,8 @@ void TSceneDirectionalLight::render() {
     submit_scene_light_direction();
     set_scene_light_diffuse();
     update_stub();
-    GXInitLightSpot(gx_light_objects, 180.0f, 1);
-    GXInitLightDistAttn(gx_light_objects, 100000000.0f, 0.9f, 0);
+    GXInitLightSpot(gx_light_objects, 180.0f, GX_SP_FLAT);
+    GXInitLightDistAttn(gx_light_objects, 100000000.0f, 0.9f, GX_DA_OFF);
     load_gx_light_slot(0);
 }
 

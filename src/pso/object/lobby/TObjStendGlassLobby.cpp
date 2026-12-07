@@ -46,7 +46,7 @@ void TObjStendGlassLobby::free_resources() {
     }
 }
 
-void *TObjStendGlassLobby::create(ObjectSetData *set_data) {
+TObjBase *TObjStendGlassLobby::create(ObjectSetData *set_data) {
     return new TObjStendGlassLobby(tl_05, set_data);
 }
 

@@ -16,7 +16,7 @@ struct TObjEnvSoundGlobal : public TObjBase {
     static void copy_env_sound_row(EnvSoundRow *dst, EnvSoundRow *src);
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjEnvSoundGlobal_size, sizeof(TObjEnvSoundGlobal) == 0x9C);

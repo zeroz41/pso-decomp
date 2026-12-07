@@ -722,7 +722,7 @@ pso/render/psoLoadTexture.cpp
 pso/quest/QuestFloorDesignation.cpp
 pso/map/FloorMapSelection.cpp
 pso/map/FloorWaveEvents.cpp
-pso/map/MapSetData.cpp
+pso/map/TSetManager.cpp
 pso/object/city/CitySeasonResources.cpp
 pso/network/EntitySetFlagsCmd.cpp
 pso/item/shop/ShopStockCount.cpp
@@ -959,7 +959,6 @@ pso/system/scene/TSceneSora.cpp
 pso/system/scene/SceneReadyFlag.cpp
 pso/system/scene/SceneResourceIndex.cpp
 pso/system/scene/UvScrollBuffer.cpp
-pso/map/TSetManager.cpp
 pso/ui/city/TShopArmorListWindow.cpp
 pso/ui/city/TShopDeleteItemWindow.cpp
 pso/ui/city/TShopEquipmentGearSequence.cpp
@@ -1416,7 +1415,6 @@ pso/system/TGStream.cpp
 pso/system/THeap.cpp
 pso/system/TMemberCheck.cpp
 pso/ui/font/TNECFontEORFunction.cpp
-pso/object/switch/TOSwitchAttackSub.cpp
 pso/map/TSetEvtDestroy.cpp
 pso/object/base/TObjCharaData.cpp
 pso/ui/frontend/TAdADXlogo.cpp
@@ -1538,7 +1536,6 @@ pso/ui/chat/ChatShortcuts.cpp
 pso/ui/chat/SymbolChatCommand.cpp
 pso/network/protocol/choice_search.cpp
 pso/effect/TDuelEffectCtrl.cpp
-pso/enemy/flower/TObjEneRe2FlowerStates.cpp
 pso/network/LegacyEnemyKill.cpp
 pso/enemy/nanodrago/TObjNanoDragoSingleBeam.cpp
 pso/system/TScreenFadeController.cpp
@@ -1557,7 +1554,6 @@ pso/render/GvplPaletteFile.cpp
 pso/player/ZeroedGlobalObject.cpp
 pso/player/CastTechniqueLevel.cpp
 pso/player/TechniqueLevelLearn.cpp
-pso/effect/sprite/TQuadSprite.cpp
 pso/quest/QuestFlagSync.cpp
 pso/quest/OfflineQuestFilename.cpp
 pso/quest/QuestStoryFlags.cpp

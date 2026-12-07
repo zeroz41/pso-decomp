@@ -17,7 +17,7 @@
 /* PppFraming.c: connection records, the DNS resolver tables and socket start-up. */
 typedef struct Ipv4RawSocket Ipv4RawSocket;
 typedef struct Ipv4ProtocolState Ipv4ProtocolState;
-typedef void (*NetLinkDriverFn)(void); /* one of the 11 entries of a link-layer driver (NetHandlerTable.c) */
+struct NetLinkDriver;
 /* A raw IPv4 socket: ipv4_input hands it every packet of its protocol. */
 struct Ipv4RawSocket {
     u8 tag[3];                  /* 0x00: "IP4" */
@@ -54,10 +54,10 @@ s32 dns_close(s16 i);
 NetPacket *alloc_free_entry(void);
 void release_entry(NetPacket *pkt);
 s32 call_entry_callback(s16 i, s16 arg);
-s16 call_handler_by_index(s16 idx, s32 handle, s32 mode, void *addr, void *pkt);
+s16 call_handler_by_index(s16 idx, s32 handle, s16 mode, void *addr, void *pkt);
 s32 clear_table_entry_locked(s16 idx);
 void term_net_thread_state(void);
-s16 invoke_socket_callback(s16 i, s32 arg);
+s16 invoke_socket_callback(s16 i, s16 arg);
 s16 link_does_dad(s16 i);
 s16 link_needs_resolution(s16 i);
 s16 link_solicits_routers(s16 i);
@@ -65,7 +65,7 @@ void process_expired_timers(void);
 s32 run_net_init_step(void);
 s32 shutdown_network_handle(void);
 s16 link_is_loopback(s16 i);
-s16 link_attach_protocol(s16 idx, u32 a, s16 b, u32 *c);
+s16 link_attach_protocol(s16 idx, u16 type, s16 addr_len, void *addr);
 void set_net_poll_interval(s16 poll_ms);
 s32 ppp_link_event(s16 command);
 s16 ppp_output_protocol(s32 a, s32 b, u16 code, PppFrame *frame);
@@ -92,7 +92,7 @@ s32 NetIPv6ShutdownRouting(void);
 s16 NetIPv6InitNeighborDiscovery(void);
 void NetIPv6ShutdownNeighborDiscovery(void);
 s16 handler_table_init(void);
-s16 register_link_handler(NetLinkDriverFn *fns, s16 kind);
+s16 register_link_handler(const struct NetLinkDriver *driver, s16 kind);
 void lobby_timer_stop(PppFsmTimer *timer);
 s16 AT_IP_GetMssFromDstSrc(NetworkAddress *remote, NetworkAddress *local);
 void netbuf_copy_by_ref(NetBufferRef *dst, NetBufferRef *src, s32 len);
@@ -105,7 +105,7 @@ s16 link_packet_length(NetPacket *pkt);
 s32 link_packet_copy(u8 *dst, NetPacket *pkt);
 u8 *netbuf_ref_data(NetBufferRef *self);
 s16 ppp_output_datagram(PppFrame *self, s16 type);
-s16 dispatch_handler_by_index(s16 idx, s32 handle, void *addr, void *pkt);
+s16 dispatch_handler_by_index(s16 idx, s16 handle, void *addr, void *pkt);
 s16 dispatch_by_addr_family(NetPacket *pkt, NetworkAddress *dst, NetworkAddress *src, u8 *ip4_opts, NetIPv6SendOptions *ip6_opts, u8 proto);
 s16 AT_IP_SetSrcFromDst(NetworkAddress *src, NetworkAddress *dst);
 s16 is_multicast_address(NetworkAddress *addr, s16 iface);
@@ -121,8 +121,8 @@ s16 ipv6_output(NetPacket *pkt, u8 *dst, u8 *src, NetIPv6SendOptions *opts, u8 p
 extern NetPacketPool lobby_udp_socket_table;
 /* Shared by the modules cut out of this unit; each is defined in the file named in its comment. */
 u16 packet_ones_complement_sum(const struct NetPacket *, s16); /* PppFraming.c */
-s32 dispatch_slot_a(s16, u8 *);                       /* NetArp.c */
-s32 dispatch_slot_b(s16, u8 *);                       /* NetArp.c */
+s16 dispatch_slot_a(s16, u8 *);                       /* NetArp.c */
+s16 dispatch_slot_b(s16, u8 *);                       /* NetArp.c */
 s16 forward_net_op(s16, u8 *, NetPacket *);                 /* NetArp.c */
 s16 *get_active_entry_by_index(s16);                 /* NetIpv4Route.c */
 Ipv4Route *AT_IP4_RouteSearch(u32 dst, u32 src);     /* NetIpv4Route.c */
@@ -135,11 +135,11 @@ s32 route4_redirect(u32 dst, u32 new_gateway, u32 mask, u32 flags, u32 old_gatew
 s32 unregister_arp_interface(s16 id);
 s16 forward_net_op_5args(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen, u8 *haddr, s16 plen, u8 *paddr);
 /* The handler table (NetHandlerTable.c). */
-s16 link_update_multicast(s16 idx, s32 handle, s32 op, void *addr);
-s16 link_update_address(s16 idx, s32 handle, s32 op, void *addr);
+s16 link_update_multicast(s16 idx, s16 handle, s16 op, void *addr);
+s16 link_update_address(s16 idx, s16 handle, s16 op, void *addr);
 s16 link_get_interface_id(s16 idx, void *dst);
-s32 link_get_address(s16 idx, s32 handle, void *dst);
-s16 link_get_address_length(s16, s32);
+s32 link_get_address(s16 idx, s16 handle, void *dst);
+s16 link_get_address_length(s16 idx, s16 handle);
 /* ICMP (NetIcmp.c). */
 typedef struct Icmp4Header {
     u8 type;

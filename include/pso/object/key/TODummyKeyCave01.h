@@ -28,7 +28,7 @@ struct TODummyKeyCave01 : public TObjBase {
     s32 spins;                 // 1: the head spins instead of rising (some floors)
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TODummyKeyCave01_size, sizeof(TODummyKeyCave01) == 0xD4);

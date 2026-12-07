@@ -27,7 +27,7 @@ struct TObjLuker : public TObjBase {
     s32 is_player_in_range(f32 range);
     virtual void render();
     virtual void run_task();
-    static void *create(ObjectSetData *set_data);
+    static TObjBase *create(ObjectSetData *set_data);
 };
 
 LAYOUT_ASSERT(TObjLuker_size, sizeof(TObjLuker) == 0xBC);

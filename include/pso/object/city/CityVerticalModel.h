@@ -3,6 +3,9 @@
 
 #include "types.h"
 
-void *create_city_vertical_model(ObjectSetData *set_data);
+struct ObjectSetData;
+class TObjBase;
+
+TObjBase *create_city_vertical_model(ObjectSetData *set_data);
 
 #endif

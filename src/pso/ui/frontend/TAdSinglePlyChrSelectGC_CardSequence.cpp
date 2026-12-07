@@ -2,7 +2,6 @@
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 #include "pso/item/item_create.h"
 #include "pso/system/ControllerInputState.h"
-#define PSO_SDK_COMPACT_MATH
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/save/CardFileInfo.h"
@@ -831,7 +830,8 @@ s32 save_active_character_to_card(void) {
             TLobby::disconnect_protocol();
             return ret;
         }
-        memcpy(card_character_save_buffer->get_selected_slot(), file->get_selected_slot(), 1052);
+        memcpy(&card_character_save_buffer->get_selected_slot()->chardata, &file->get_selected_slot()->chardata,
+               sizeof(TPlyCharData));
         if (buf != 0) {
             safe_free(buf);
         }
@@ -2669,13 +2669,12 @@ s32 TAdSinglePlyChrSelectGC::update_elapsed_time(CharacterSaveRecord *record) {
 s32 TAdSinglePlyChrSelectGC::update_play_time() {
     s32 start_seconds;
     s32 end_seconds;
-    if ((void *)(*(u8 **)&active_character_save_record) != NULL) {
+    if (active_character_save_record != NULL) {
         DateToSeconds(&char_select_date_stamp.stamp, (int *)(&start_seconds));
         getDateStamp(&char_select_date_stamp.stamp);
         DateToSeconds(&char_select_date_stamp.stamp, (int *)(&end_seconds));
-        *(s32 *)((s8 *)(*(u8 **)&active_character_save_record) + 0xC) =
-            (s32)(*(s32 *)((s8 *)(*(u8 **)&active_character_save_record) + 0xC) + (end_seconds - start_seconds));
-        return *(s32 *)((s8 *)(*(u8 **)&active_character_save_record) + 0xC);
+        active_character_save_record->play_time += end_seconds - start_seconds;
+        return active_character_save_record->play_time;
     }
     return 0;
 }
@@ -3002,11 +3001,11 @@ void TAdSinglePlyChrSelectGC::release_all() {
     if (selected_character_data != NULL) {
         delete selected_character_data;
     }
-    if ((void *)(*(u8 **)&active_character_save_record) != NULL) {
-        ::operator delete(((void *)((*(u8 **)&active_character_save_record))));
+    if (active_character_save_record != NULL) {
+        delete active_character_save_record;
     }
-    if ((void *)(*(u8 **)&guild_card_save_payload) != NULL) {
-        ::operator delete(((void *)((*(u8 **)&guild_card_save_payload))));
+    if (guild_card_save_payload != NULL) {
+        delete guild_card_save_payload;
     }
     if (card_character_save_buffer != NULL) {
         delete card_character_save_buffer;

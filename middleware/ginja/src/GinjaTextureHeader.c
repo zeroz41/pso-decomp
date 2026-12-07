@@ -1,7 +1,5 @@
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/os/OSAlloc.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "types.h"
 #include <ginja/GinjaMaterialState.h>
 #include <ginja/RenderSbssGlobals.h>

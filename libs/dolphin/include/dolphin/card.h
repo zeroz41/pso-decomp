@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_CARD
 #define _DOLPHIN_CARD
 
-#include <dolphin/types.h>
+#include <types.h>
 #include <dolphin/dsp.h>
 #include <dolphin/dvd.h>
 #include <dolphin/os/OSAlarm.h>

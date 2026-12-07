@@ -34,9 +34,9 @@ void lobby_init_hook(void);
 
 void show_dialog_value_line(const char *text);
 void bswap_extended_subcommand_header(extended_game_command_header *header);
-void handle_6x6F_set_quest_flags_v2(G_SetQuestFlags_V2_V3_6x6F *pkt);
-void handle_6x71_unblock_game_join(void);
-void handle_6x72_resume_game(void);
+void handle_6x6F_set_quest_flags_v2(game_subcommand *subcommand);
+void handle_6x71_unblock_game_join(game_subcommand *subcommand);
+void handle_6x72_resume_game(game_subcommand *subcommand);
 void send_6x6F_quest_flags(s32 client_id);
 
 extern char lobby_ship_name[40];
