@@ -58,7 +58,7 @@ s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
 }
 
 void TBoss5GryphonLightningEff::render() {
-    ParticleStripVertex strip[26];
+    WindowVertex strip[26];
     Vec points[13];
     f32 widths[13];
     f32 heights[13];
@@ -72,10 +72,10 @@ void TBoss5GryphonLightningEff::render() {
     set_additive_blend();
     project_lightning_points(points, widths, heights);
     build_lightning_strip(strip, points, widths, heights);
-    draw_window_vertices((WindowVertex *)strip, this->point_count * 2, calc_segment_uvs(strip), 1);
+    draw_window_vertices(strip, this->point_count * 2, calc_segment_uvs(strip), 1);
     if (this->two_sided == 1) {
         build_lightning_strip(strip, points, heights, widths);
-        draw_window_vertices((WindowVertex *)strip, this->point_count * 2, calc_segment_uvs(strip), 1);
+        draw_window_vertices(strip, this->point_count * 2, calc_segment_uvs(strip), 1);
     }
     set_default_alpha_blend();
     end_effect_render();

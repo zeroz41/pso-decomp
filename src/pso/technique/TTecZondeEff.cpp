@@ -2,7 +2,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/ChunkMaterialState.h>
 #include "pso/technique/TTecZondeEff.h"
-#include <ginja/ParticleStrip.h>
 #include "pso/render/MaterialColorFade.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
@@ -125,7 +124,7 @@ void TTecZondeEff::run_task() {
 }
 
 void TTecZondeEff::render() {
-    ParticleStripVertex verts[26];
+    WindowVertex verts[26];
     Vec screen_points[13];
     f32 strip_widths[13];
     f32 strip_heights[13];
@@ -144,7 +143,7 @@ void TTecZondeEff::render() {
     if (project_lightning_points(screen_points, strip_widths, strip_heights) != 0 &&
         build_lightning_strip(verts, screen_points, strip_widths, strip_heights) != 0) {
         set_additive_blend();
-        draw_window_vertices((WindowVertex *)verts, point_count * 2, (u32)TTecZondeEff::beam_texture_id, 1);
+        draw_window_vertices(verts, point_count * 2, (u32)TTecZondeEff::beam_texture_id, 1);
         set_default_alpha_blend();
     }
     end_effect_render();
@@ -287,7 +286,7 @@ s32 TTecZondeEff::project_lightning_points(Vec *out, f32 *strip_widths, f32 *str
     return 1;
 }
 
-s32 TTecZondeEff::build_lightning_strip(ParticleStripVertex *out, Vec *pts, f32 *widths, f32 *heights) {
+s32 TTecZondeEff::build_lightning_strip(WindowVertex *out, Vec *pts, f32 *widths, f32 *heights) {
     f32 px;
     f32 py;
     f32 pz;
@@ -301,7 +300,7 @@ s32 TTecZondeEff::build_lightning_strip(ParticleStripVertex *out, Vec *pts, f32 
     f32 oy;
     f32 scale;
     u32 color;
-    ParticleStripVertex *o;
+    WindowVertex *o;
     Vec *p;
     s32 i;
     v = 0.0f;
@@ -327,13 +326,13 @@ s32 TTecZondeEff::build_lightning_strip(ParticleStripVertex *out, Vec *pts, f32 
         oy = scale * ((-dx) * heights[i]);
         o[0].x = px + ox;
         o[0].y = py + oy;
-        o[0].z = pz;
+        o[0].depth = pz;
         o[0].u = 0.0f;
         o[0].v = v;
         o[0].color = color;
         o[1].x = px - ox;
         o[1].y = py - oy;
-        o[1].z = pz;
+        o[1].depth = pz;
         o[1].u = 1.0f;
         o[1].v = v;
         v += 1.0f;
@@ -348,13 +347,13 @@ s32 TTecZondeEff::build_lightning_strip(ParticleStripVertex *out, Vec *pts, f32 
     oy = scale * ((-dx) * heights[point_count - 1]);
     o[0].x = px + ox;
     o[0].y = py + oy;
-    o[0].z = pz;
+    o[0].depth = pz;
     o[0].u = 0.0f;
     o[0].v = v;
     o[0].color = color;
     o[1].x = px - ox;
     o[1].y = py - oy;
-    o[1].z = pz;
+    o[1].depth = pz;
     o[1].u = 1.0f;
     o[1].v = v;
     o[1].color = color;

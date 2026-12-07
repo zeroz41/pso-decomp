@@ -5,7 +5,7 @@
 #include "types.h"
 #include <dolphin/mtx/GeoTypes.h>
 
-struct ParticleStripVertex;
+struct WindowVertex;
 
 class TTecZondeEff : public TObject {
 public:
@@ -16,7 +16,7 @@ public:
     virtual ~TTecZondeEff();
     void randomize_bolt_jitter();
     void calc_lightning_scatter_direction(s32 axis, Vec *out);
-    s32 build_lightning_strip(ParticleStripVertex *out, Vec *points, f32 *widths, f32 *heights);
+    s32 build_lightning_strip(WindowVertex *out, Vec *points, f32 *widths, f32 *heights);
     s32 project_lightning_points(Vec *out, f32 *strip_widths, f32 *strip_heights);
     virtual void run_task();
     virtual void render();

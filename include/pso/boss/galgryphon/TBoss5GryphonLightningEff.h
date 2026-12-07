@@ -2,15 +2,15 @@
 #define PSO_BOSS_GALGRYPHON_TBOSS5GRYPHONLIGHTNINGEFF_H
 
 #include "pso/technique/TTecZondeEff.h"
-#include <ginja/ParticleStrip.h>
+#include "pso/ui/window/WindowVertexBufferAbi.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightning.h"
 #include "types.h"
 
 // The strip's two vertices at one bolt point (upper gets the texture row's top v).
 // TTecZondeEff::build_lightning_strip fills the positions, calc_segment_uvs the texture coordinates.
 struct LightningStripSegment {
-    ParticleStripVertex upper;
-    ParticleStripVertex lower;
+    WindowVertex upper;
+    WindowVertex lower;
 };
 
 class TBoss5GryphonLightningEff : public TTecZondeEff {
