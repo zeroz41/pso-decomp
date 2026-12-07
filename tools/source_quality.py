@@ -231,6 +231,9 @@ CATALOG: tuple[Pattern, ...] = (
        "types", needle=r"define"),
     _p("static_this", "Own members called with this", "TWidget::update(this, dt)", _NEVER, "types",
        needle=r"this"),
+    _p("int_double_cast", "Widening casts under another cast", "(f32)(s32)adv for u8 adv", _NEVER, "types",
+       fix="convert the value as it is declared, `(f32)adv`; if the bytes need the widening, the declaration is "
+           "the wrong type (a parameter declared s32 that is an s16)"),
     # decompiler output
     _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
        fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
@@ -1442,6 +1445,50 @@ def typed_casts(blanked: "_Blanked", returned: bool = False) -> list[TypedCast]:
     return blanked._typed[returned]
 
 
+# integer types by (signed, bits); plain char is left out (its signedness is a compiler option)
+_INT_RANGE = {"u8": (0, 8), "s8": (1, 8), "u16": (0, 16), "s16": (1, 16), "u32": (0, 32), "s32": (1, 32),
+              "unsigned char": (0, 8), "signed char": (1, 8), "uint8_t": (0, 8), "int8_t": (1, 8),
+              "short": (1, 16), "signed short": (1, 16), "unsigned short": (0, 16), "uint16_t": (0, 16),
+              "int16_t": (1, 16), "int": (1, 32), "signed": (1, 32), "signed int": (1, 32), "long": (1, 32),
+              "signed long": (1, 32), "unsigned": (0, 32), "unsigned int": (0, 32), "unsigned long": (0, 32),
+              "uint32_t": (0, 32), "int32_t": (1, 32)}
+_ARITH_TYPE = r"(?:(?:unsigned|signed)\s+)?(?:u8|s8|u16|s16|u32|s32|f32|f64|int|short|long|char|float|double|" \
+              r"u?int(?:8|16|32)_t)|unsigned|signed"
+_DOUBLE_CAST = re.compile(r"(?<![\w)\]])\(\s*(" + _ARITH_TYPE + r")\s*\)\s*\(\s*(" + _ARITH_TYPE + r")\s*\)\s*"
+                          r"([A-Za-z_]\w*)\b(?!\s*(?:\(|\[|->|\.(?!\.)|::|\+\+|--))")
+
+
+def _holds(inner: str, declared: str) -> bool:
+    """Whether integer type inner holds every value of integer type declared."""
+    if inner not in _INT_RANGE or declared not in _INT_RANGE:
+        return False
+    (inner_signed, inner_bits), (signed, bits) = _INT_RANGE[inner], _INT_RANGE[declared]
+    return inner_bits >= bits if inner_signed == signed else inner_signed and inner_bits > bits
+
+
+def int_double_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each `(T)(U)v` where U holds every value of v's declared integer type: `(f32)(s32)adv` for
+    `u8 adv`, `(u32)(s32)count` for `u16 count`. The inner cast changes nothing, so the outer one converts v as
+    it is; a decompiler writes the widening it saw as a cast. v is a parameter, a local or a file-scope variable."""
+    code = blanked()
+    defs = [d for d in blanked.defs() if d.end > d.open and d.params[1] > d.params[0]]
+    if not defs:
+        return []
+    globals_ = _global_decls(code)
+    lists = tuple(d.params for d in defs)
+    out = []
+    for start, stop in _outermost((d.params[0], d.end) for d in defs):
+        local = None
+        for match in _DOUBLE_CAST.finditer(code, start, stop):
+            if local is None:
+                local = _declarations(code, start, stop, lists)
+            kind, depth, _, array = local.get(match[3]) or globals_.get(match[3]) or ("", 0, -1, False)
+            inner = " ".join(match[2].split())
+            if kind and not depth and not array and _holds(inner, " ".join(kind.split())):
+                out.append((blanked.line(match.start()), _normal(match[0])))
+    return out
+
+
 _PRAGMA_STACK = re.compile(r"^[ \t]*#[ \t]*pragma[ \t]+(push|pop)\b", re.M)
 
 
@@ -2359,6 +2406,7 @@ PARSED = {
     "once_loop": lambda rel, text, blanked: once_loops(blanked) if "while" in text or "for" in text else [],
     "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
     "cntlzw_bool": lambda rel, text, blanked: cntlzw_bools(blanked) if "__cntlzw" in text else [],
+    "int_double_cast": lambda rel, text, blanked: int_double_casts(blanked),
     "pragma_balance": lambda rel, text, blanked: pragma_balance(blanked) if "pragma" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
