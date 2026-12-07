@@ -912,10 +912,10 @@ TItemDrop *TItemDrop::create_drop(TObject *parent) {
 }
 
 s8 get_max_tech_level(LobbyRuleSettings *rules) {
-    return (s8)rules->get_max_tech_level();
+    return rules->get_max_tech_level();
 }
 
-u8 default_rule_value_stub(void *) {
+u8 default_rule_value_stub(LobbyRuleSettings *) {
     return 0;
 }
 

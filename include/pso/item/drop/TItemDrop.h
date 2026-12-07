@@ -156,7 +156,7 @@ s32 item_drop_rng_below(SubtractiveRng *rng, u32 count);
 // The rules' highest technique disk level, read as a signed byte.
 s8 get_max_tech_level(LobbyRuleSettings *rules);
 
-u8 default_rule_value_stub(void *lobby);
+u8 default_rule_value_stub(LobbyRuleSettings *rules);
 
 struct DifficultyLetters {
     char *n[DIFFICULTY_COUNT];
