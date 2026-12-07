@@ -141,7 +141,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     motion_list = grass_resource_bundle->motions;
     scale.y = 1.3f;
     variant = 0;
-    ((TObjEnemy *)this)->set_param(RT_INDEX_GRASS_ASSASSIN);
+    set_param(RT_INDEX_GRASS_ASSASSIN);
     resetTimer = 30;
     timer = resetTimer;
     subtype = 0;

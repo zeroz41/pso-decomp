@@ -42,10 +42,10 @@ void TItemWeaponDarkFlow::emit_marker_effects() {
             play_sound_effect(0x4001A642, &owner->position, 0, 0);
             return;
         }
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }
 
 void TItemWeaponDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {

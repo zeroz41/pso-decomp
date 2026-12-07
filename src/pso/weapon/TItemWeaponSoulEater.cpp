@@ -35,10 +35,10 @@ void TItemWeaponSoulEater::emit_marker_effects() {
         if (is_mode_two_and_ready()) {
             if (get_joint_position(2, &pos) != 0) {
                 TTecMegid::create_ex(owner, &pos, owner->rotation.y, 0);
-                ((TItemWeapon *)this)->drain_owner_hp_fraction(0.07f);
+                drain_owner_hp_fraction(0.07f);
             }
         } else {
-            ((TItemWeapon *)this)->update_active_game_effect();
+            update_active_game_effect();
         }
     }
 }

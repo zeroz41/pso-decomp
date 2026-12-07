@@ -29,10 +29,10 @@ TItemWeaponPlantainHugeFan::~TItemWeaponPlantainHugeFan() {}
 
 void TItemWeaponPlantainHugeFan::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
-        ((TItemWeapon *)this)->launch_rare_weapon_special(NULL, 1, 1.0f);
+        launch_rare_weapon_special(NULL, 1, 1.0f);
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }
 
 TItemShoot *create_item_shoot_model(TItemWeapon *weapon, const Vec *origin, const Vec *end, f32 frames) {

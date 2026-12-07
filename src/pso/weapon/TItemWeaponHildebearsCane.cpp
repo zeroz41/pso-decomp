@@ -98,6 +98,6 @@ void TItemWeaponHildebearsCane::emit_marker_effects() {
             roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
 }

@@ -87,7 +87,7 @@ void TItemWeaponPsychoWand::emit_marker_effects() {
         psycho_wand_roll_extra();
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }
 
 void TItemWeaponPsychoWand::update_weapon() {

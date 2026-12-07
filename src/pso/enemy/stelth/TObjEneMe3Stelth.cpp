@@ -2000,7 +2000,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                 if (select_enemy_destination(this, this->destination, 1) != 0) {
                     copy_position_if_valid(this, this->body_center);
                     this->body_center.y += 5.0f;
-                    r = ((TObjEnemy *)this)->enemy_turn_toward_dest(this->movementParameters->turn_speed);
+                    r = enemy_turn_toward_dest(this->movementParameters->turn_speed);
                     enemy_set_heading_velocity(this->movementParameters->move_speed, this, this->rotation.y);
                     move_with_wall_slide(this);
                 } else {

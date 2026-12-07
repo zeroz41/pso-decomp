@@ -103,11 +103,11 @@ void TItemWeaponPartisan::emit_marker_effects() {
             spawn_particle_effect(&owner->body_center, 102);
             spawn_particle_effect(&owner->body_center, 102);
         } else {
-            ((TItemWeapon *)this)->update_active_game_effect();
+            update_active_game_effect();
         }
         break;
     default:
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
         break;
     }
 }

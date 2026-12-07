@@ -31,5 +31,5 @@ void TItemWeaponCaduceus::emit_marker_effects() {
         TTecFoie::create(owner, &origin, owner->rotation.y, 3);
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }

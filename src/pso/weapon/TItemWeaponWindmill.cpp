@@ -107,7 +107,7 @@ void TItemWeaponWindmill::emit_marker_effects() {
         for_each_target_in_range(324.0f);
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }
 
 void TItemWeaponWindmill::activate_effect(s32) {

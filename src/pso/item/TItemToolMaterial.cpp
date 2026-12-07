@@ -19,7 +19,7 @@ TItemToolMaterial::TItemToolMaterial(TObject *parent, u8 *item) : TItemObject(pa
 TItemToolMaterial::~TItemToolMaterial() {}
 
 void TItemToolMaterial::apply_use_effect() {
-    switch (((TItem *)this)->get_item_index()) {
+    switch (get_item_index()) {
     case 0:
         ((TObjPlayer *)(this->owner))->add_power_material(2);
         break;

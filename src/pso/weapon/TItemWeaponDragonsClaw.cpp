@@ -41,11 +41,11 @@ void TItemWeaponDragonsClaw::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         if (get_joint_position(0, &origin) != 0) {
             owner = this->owner;
-            TTecFoie::create(owner, &origin, owner->rotation.y, ((TItemWeapon *)this)->get_tp() + 2);
+            TTecFoie::create(owner, &origin, owner->rotation.y, get_tp() + 2);
             roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
 }
 }

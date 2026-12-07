@@ -45,7 +45,7 @@ void TItemWeaponMagicalPiece::emit_marker_effects() {
             }
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
 }
 }

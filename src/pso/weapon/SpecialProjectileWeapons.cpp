@@ -45,11 +45,11 @@ void TItemWeaponEvilCurst::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         if (get_joint_position(5, &joint_position) != 0) {
             owner = this->owner;
-            TTecMegid::create_ex(owner, &joint_position, owner->rotation.y, ((TItemWeapon *)this)->get_tp());
+            TTecMegid::create_ex(owner, &joint_position, owner->rotation.y, get_tp());
             this->roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
 }
 

@@ -568,7 +568,7 @@ void TPlayerBattleCtrl::update_duel_result() {
 }
 
 void TPlayerBattleCtrl::end_battle_mode_cleanup() {
-    switch (((TPlayerBattleCtrl *)this)->state_20) {
+    switch (state_20) {
     case 0:
         if (lobby_idle_timeout_window != NULL) {
             delete lobby_idle_timeout_window;

@@ -28,5 +28,5 @@ void TItemWeaponPlantainFan::emit_marker_effects() {
         launch_shot(&pos, 0, 0, 1);
         return;
     }
-    ((TItemWeapon *)this)->update_active_game_effect();
+    update_active_game_effect();
 }

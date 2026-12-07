@@ -962,7 +962,7 @@ void TObjPlayer::send_respawn_position() {
         area = pick->rotation.y;
         VecCopy(&pos, &pick->position);
     }
-    if (this == NULL || !((TObjChara *)this)->obj_isState2_324()) {
+    if (this == NULL || !obj_isState2_324()) {
         cmd.header.client_id = this->get_entity_id();
         cmd.angle_y = area;
         VecCopy((Vec *)&cmd.pos, &pos);
@@ -2306,7 +2306,7 @@ s32 TObjPlayer::send_trap_packet(int kind) {
     if ((u8 *)this != NULL && this->obj_isState2_324()) {
         return 0;
     }
-    if (!TWindowCtrl::is_client_countdown_done((u16)((TObjBase *)this)->get_entity_id())) {
+    if (!TWindowCtrl::is_client_countdown_done((u16)get_entity_id())) {
         return 0;
     }
     if (!is_action_available()) {
@@ -3037,7 +3037,7 @@ void TObjPlayer::check_level_up() {
                     i += 1;
                 } while (i < 13);
                 before.calc_delta(&after, &gain);
-                TWindowCtrl::create_level_up_window(&gain, ((TObjBase *)this)->get_entity_id());
+                TWindowCtrl::create_level_up_window(&gain, get_entity_id());
                 this->send_6x30_change_player_level();
             }
         }

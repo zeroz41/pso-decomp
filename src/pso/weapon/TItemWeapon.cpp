@@ -313,7 +313,7 @@ void TItemWeapon::fill_status_info(AttackColParams *params) {
     remap_extra_attack_type();
     params->client_id = static_cast<s16>(owner->get_entity_id());
     params->room = owner->get_room();
-    params->item_id = ((TItem *)this)->get_item_id();
+    params->item_id = get_item_id();
     params->accuracy = owner->attack_state.get_attack_accuracy_scale();
     params->attack_kind = (s32)owner->is_status_subsystem_ready();
     params->damage_scale = owner->query_extended_state();
@@ -380,7 +380,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
                 sp.kind = 1;
                 sp.source = owner->get_entity_id();
                 sp.target = t->get_entity_id();
-                sp.weapon = ((TItem *)this)->get_item_id();
+                sp.weapon = get_item_id();
                 sp.collider = e2->get_captured_target_collider_index();
                 sp.damage = scale * owner->query_extended_state();
                 spawn_item_attacker(tl_05, &owner->position, (s32)(xyz_distance(origin, &part->center) / shot_speed),
@@ -728,7 +728,7 @@ void TItemWeapon::update_equipped() {
     if (!this->test_weapon_flags(0x100)) {
         if (this->test_weapon_flags(0x4000))
             this->request_particle_indirect_effect();
-        ((TItemEquipBase *)this)->bind_loaded_resources();
+        bind_loaded_resources();
         stage = this->get_attack_stage();
         if (stage != this->stage) {
             this->clear_weapon_flags(0x1000000);

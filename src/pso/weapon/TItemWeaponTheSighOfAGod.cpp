@@ -57,12 +57,12 @@ void TItemWeaponTheSighOfAGod::emit_marker_effects() {
                 i += 1;
             } while (i != 10);
             if (targets.count != 0) {
-                TTecGiZonde::create(owner, (Vec *)&cast_point, &targets, ((TItemWeapon *)this)->get_tp());
+                TTecGiZonde::create(owner, (Vec *)&cast_point, &targets, get_tp());
             }
             roll_technique();
         }
     } else {
-        ((TItemWeapon *)this)->update_active_game_effect();
+        update_active_game_effect();
     }
 }
 }

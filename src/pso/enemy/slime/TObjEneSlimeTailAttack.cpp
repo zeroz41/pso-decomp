@@ -994,7 +994,7 @@ void TObjEneSlimeOne::update_aim_at_enemy() {
     s32 r = 0;
     s32 t;
     this->rotation.y = this->rotation.y + this->turn_speed;
-    if (((TObjEneSlimeOne *)this)->find_nearest_enemy_with_flag(&sp, 500.0f) != NO_ENTITY_ID) {
+    if (find_nearest_enemy_with_flag(&sp, 500.0f) != NO_ENTITY_ID) {
         t = (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
         if (angle_difference_abs(this->rotation.y, t) < ANGLE_DEGREES(6)) {
             this->rotation.y = t;
@@ -1003,7 +1003,7 @@ void TObjEneSlimeOne::update_aim_at_enemy() {
     }
     this->state_timer = this->state_timer - 1;
     if (r != 0 || this->state_timer < 0) {
-        ((TObjEneSlimeOne *)this)->set_state(9);
+        set_state(9);
     }
 }
 
