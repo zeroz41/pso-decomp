@@ -18,6 +18,8 @@
 #include <ginja/MatrixStack.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
+#include <ginja/ModelDrawContext.h>
+#include <ginja/ChunkModelDraw.h>
 #include "pso/boss/TObjBoss7TunnelNode.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/boss/barbaray/TObjBoss7Tunnel.h"
@@ -513,4 +515,18 @@ void TObjBoss7TunnelNode::run_task() {
     if (last_frame <= frame) {
         frame -= last_frame;
     }
+}
+
+void TObjBoss7TunnelNode::draw_particle_effect() {
+    set_draw_list_mask(3);
+
+    begin_effect_render();
+    set_texture_list(boss7_common_texture_list);
+    set_motion_packed_rotation();
+
+    draw_ginja_model_with_motion(model, motion, frame);
+
+    clear_motion_packed_rotation();
+    end_effect_render();
+    restore_draw_list_mask();
 }
