@@ -1000,7 +1000,7 @@ s32 TObjCollidable::test_elt_flag(s32 body, s32 flags) {
     if (list != NULL) {
         return (u8)((flags & list[body].flags) != 0);
     }
-    return (u8)0;
+    return 0;
 }
 
 void TObjCollidable::set_indexed_flags(s32 body, s32 flags) {

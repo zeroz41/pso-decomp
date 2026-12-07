@@ -614,7 +614,7 @@ void TObjEneRe7Berura::play_band_sound() {
 
 s32 TObjEneRe7Berura::check_death_trigger() {
     if (is_confused()) {
-        transition_enemy_state((s16)9);
+        transition_enemy_state(9);
         return 1;
     }
     return 0;
@@ -667,7 +667,7 @@ void TObjEneRe7Berura::handle_message_transition(s32 msg) {
     case ENEMY_STATE_UPDATE:
         return;
     case ENEMY_STATE_DECIDE:
-        transition_enemy_state((s16)1);
+        transition_enemy_state(1);
         break;
     }
 }
@@ -689,7 +689,7 @@ void TObjEneRe7Berura::state_attack(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (body_fade.advance_toward_max() != 0) {
-            transition_enemy_state((s16)3);
+            transition_enemy_state(3);
         }
         return;
     case ENEMY_STATE_UPDATE:

@@ -721,7 +721,7 @@ u16 TBoss4Type3::pick_random_target_player() {
         }
     }
     if (n == 0) {
-        return (u16)0xFFFF;
+        return 0xFFFF;
     }
     return buf[(s32)(((f32)n - 0.01f) * ((1.0f / 32768.0f) * (f32)rand()))];
 }

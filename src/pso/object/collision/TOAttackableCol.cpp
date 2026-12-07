@@ -174,7 +174,7 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
         this->hits_left = (s32)((this->hits_left) - 1);
         if (((s32)this->hits_left) <= 0) {
             this->hits_left = 0;
-            send_state_change((u16)1);
+            send_state_change(1);
             if ((this->label) > 0) {
                 kind = script_kind;
                 if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != NULL)) &&
@@ -192,7 +192,7 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
                 }
             }
         } else {
-            send_state_change((u16)0);
+            send_state_change(0);
         }
     }
     spawn_particle_effect(&this->position, 464);

@@ -19,7 +19,7 @@ void text_builder_reset(void) {
 
 void text_builder_append(const char *str) {
     s32 num;
-    num = bounded_strlen(str, (u32)255);
+    num = bounded_strlen(str, 255);
     strncpy(text_builder_write_cursor, str, num);
     text_builder_write_cursor[num] = 0;
     text_builder_write_cursor += num;

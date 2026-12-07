@@ -149,7 +149,7 @@ void TObjResultWin::create_window() {
         if (TCameraCtrl::get_camera_id() == 4) {
             m_window->set_position_xy(0.75f, 0.75f);
         }
-        m_window->append_line(m_text, (int)0);
+        m_window->append_line(m_text, 0);
         m_window->set_depth(36999.0f);
     }
 }

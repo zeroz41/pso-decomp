@@ -291,7 +291,7 @@ void TBoss6Mine::state_6() {
     explode_damage_players();
     spawn_particle_effect_with_flags(&this->position, 251, 0x40);
     spawn_particle_effect_with_flags(&this->position, 252, 0x40);
-    TBoss6PlotFalz::apply_radial_effect_to_players(&this->position, (s16)0xC0, (s16)0xF, 100.0f);
+    TBoss6PlotFalz::apply_radial_effect_to_players(&this->position, 0xC0, 0xF, 100.0f);
     queue_destruction();
 }
 

@@ -47,8 +47,8 @@ s16 NetIPv6InitRouting(void) {
     NetMemset(ipv6_address_routing_state.ifaces, 0, ipv6_address_routing_state.count * sizeof(Ipv6Route));
     NetMemset(ipv6_address_routing_state.addr_pool, 0, ipv6_address_routing_state.max_addrs * sizeof(Ipv6AddrNode));
     NetMemset(ipv6_address_routing_state.pmtu, 0, ipv6_address_routing_state.pmtu_count * sizeof(Ipv6PmtuEntry));
-    NetRegisterTimer(1000, (s16)1, NetIPv6TickAddresses);
-    NetRegisterTimer(1000, (s16)1, tick_entry_timers);
+    NetRegisterTimer(1000, 1, NetIPv6TickAddresses);
+    NetRegisterTimer(1000, 1, tick_entry_timers);
     return 0;
 }
 
@@ -648,9 +648,9 @@ s16 bring_down_ipv6_interface(s16 idx) {
     }
     NetIPv6MakeSolicitedNodeMulticastAddress(c, ifc->addr);
     link_update_multicast(idx, ifc->handle, 2, c);
-    init_ipv6_all_nodes_multicast_address(c, (s8)2);
+    init_ipv6_all_nodes_multicast_address(c, 2);
     link_update_multicast(idx, ifc->handle, 2, c);
-    init_ipv6_all_nodes_multicast_address(c, (s8)1);
+    init_ipv6_all_nodes_multicast_address(c, 1);
     link_update_multicast(idx, ifc->handle, 2, c);
     call_entry_callback(idx, ifc->handle);
     ifc->state = 0;

@@ -103,7 +103,7 @@ s16 NetIPv6InitNeighborDiscovery(void) {
         b->lladdr_len = 0;
         b++;
     }
-    NetRegisterTimer(1000, (s16)1, NetIPv6TickNeighborDiscovery);
+    NetRegisterTimer(1000, 1, NetIPv6TickNeighborDiscovery);
     return 0;
 }
 

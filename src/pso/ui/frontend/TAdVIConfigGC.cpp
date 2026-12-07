@@ -43,7 +43,7 @@ s32 WarpPartyCheck::find_active_player() {
             }
         }
     }
-    return (u16)0;
+    return 0;
 }
 
 // Ticks the names of the players on this floor within the radius init() set (in the

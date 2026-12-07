@@ -74,7 +74,7 @@ void TObjBagWarnWin::open_message_window() {
         }
         strncpy(message_text, get_message_text(89), sizeof(message_text) - 1);
         message_text[sizeof(message_text) - 1] = 0;
-        message_window->append_line(message_text, (int)0);
+        message_window->append_line(message_text, 0);
     }
 }
 
@@ -154,7 +154,7 @@ void TObjBagWarnWin4P::create_window() {
     if (message_window != NULL) {
         strncpy(message_text, get_message_text(105), sizeof(message_text) - 1);
         message_text[sizeof(message_text) - 1] = 0;
-        message_window->append_line(message_text, (int)0);
+        message_window->append_line(message_text, 0);
     }
 }
 

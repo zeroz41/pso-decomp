@@ -137,7 +137,7 @@ void free_menu_font() {
 }
 
 void draw_menu_font_string_white(const char *text, f32 x, f32 y) {
-    draw_menu_font_string(text, -1, (u32)0, x, y, 0.5f);
+    draw_menu_font_string(text, -1, 0, x, y, 0.5f);
 }
 
 void draw_menu_text(f32 x, f32 y, const char *text, u32 color) {

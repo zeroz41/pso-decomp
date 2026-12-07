@@ -66,7 +66,7 @@ void TObjSoloPlayWin::open_result_window() {
     m_result_window = TWindowMessage::create(get_window_layout_position(62), solo_play_result_window_extent, 1);
     if (m_result_window != 0) {
         m_result_window->set_depth(70200.0f);
-        m_result_window->append_line((get_message_text(95)), (int)2);
+        m_result_window->append_line((get_message_text(95)), 2);
     }
 }
 

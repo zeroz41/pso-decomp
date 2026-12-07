@@ -903,7 +903,7 @@ int TObjEneDarkGunner::is_on_ground() {
 }
 
 void TObjEneDarkGunner::run_miss_reaction() {
-    this->clear_actor_flags((s32)0x100U);
+    this->clear_actor_flags(0x100);
     spawn_particle_effect(&body_center, 215);
     play_sound_effect(0x4003B22D, &position, 0, 0);
 }

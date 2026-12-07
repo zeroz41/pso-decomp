@@ -219,7 +219,7 @@ void TQuestListOnline::show_info_window() {
         }
     }
     if (quest_list_online_selected_quest_info != NULL) {
-        info_window->append_line(quest_list_online_selected_quest_info->text, (int)0x80);
+        info_window->append_line(quest_list_online_selected_quest_info->text, 0x80);
     }
     this->set_state(QUEST_LIST_ONLINE_SELECT);
 }

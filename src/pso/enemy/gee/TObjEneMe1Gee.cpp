@@ -158,7 +158,7 @@ void TObjEneMe1Gee::load_resources() {
     {
         NpcAnimationBinding params = { NULL, me1_gee_motion_parameters, 0, 0, 4 };
         params.motions = me1_gee_resource_bundle->motions;
-        TObjNpcEnemy::register_animated_chunk((s16)0x10, me1_gee_resource_bundle->models->model,
+        TObjNpcEnemy::register_animated_chunk(0x10, me1_gee_resource_bundle->models->model,
                                               me1_gee_resource_bundle->models->texlist, &params, 8.0f, 15.0f);
     }
 }

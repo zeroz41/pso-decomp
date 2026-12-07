@@ -192,7 +192,7 @@ void TObjEneRe4Sorcerer::load_resources() {
     re4_sorcerer_uv_scroll_buffer = new StripBufferPair(sorcerer_bml_resource->models->model, 2);
     NpcAnimationBinding p = re4_sorcerer_spawn_descriptor;
     p.motions = sorcerer_bml_resource->motions;
-    TObjNpcEnemy::register_animated_chunk((s16)0x2A, sorcerer_bml_resource->models->model,
+    TObjNpcEnemy::register_animated_chunk(0x2A, sorcerer_bml_resource->models->model,
                                           sorcerer_bml_resource->models->texlist, &p,
                                           re4_sorcerer_collision_body_part_table[0].radius, 15.0f);
 }

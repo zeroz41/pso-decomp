@@ -456,7 +456,7 @@ s32 TObjGrass::update_action_hold_status() {
             this->fading_in = 0;
             this->phase = 2;
             this->requested_action = 1;
-            clear_actor_flags((u32)0x04040000);
+            clear_actor_flags(0x04040000);
         }
         return 1;
     }
@@ -470,7 +470,7 @@ s32 TObjGrass::update_movement_status() {
             this->fading_in = 0;
             this->phase = 2;
             this->requested_action = 1;
-            clear_actor_flags((u32)0x04040000);
+            clear_actor_flags(0x04040000);
         }
         return 1;
     }
@@ -630,7 +630,7 @@ void TObjGrass::run_move_action() {
             this->mode = 2;
         }
         this->phase = 0;
-        clear_actor_flags((u32)0x04040000);
+        clear_actor_flags(0x04040000);
     }
 }
 
@@ -1190,7 +1190,7 @@ void TObjGrass::run_miss_reaction() {
 void TObjGrass::update() {
     s16 timer;
 
-    this->clear_actor_flags((u32)0x04040000);
+    this->clear_actor_flags(0x04040000);
     this->advance_animation();
     if (!(this->actorFlags & 0x800000)) {
         apply_actor_gravity(this, (s32 *)0, 0.0f);
@@ -1219,7 +1219,7 @@ void TObjGrass::run_hit_reaction() {
 
 void TObjGrass::update_hit_reaction() {
     CollisionBody *bodies;
-    clear_actor_flags((u32)0x04040000);
+    clear_actor_flags(0x04040000);
     advance_animation();
     this->velocity.z = 0.0f;
     this->velocity.x = 0.0f;

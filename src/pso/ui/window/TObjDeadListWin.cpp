@@ -108,6 +108,6 @@ void TObjDeadListWin::build_dead_list_window() {
             }
             i += 1;
         } while (i < ARRAY_COUNT(m_names));
-        m_window_handle->append_line(text, (int)2);
+        m_window_handle->append_line(text, 2);
     }
 }

@@ -65,7 +65,7 @@ void init_item_drop_globals() {
 
 void TItemDrop::clear_item_if_player_picked_up(TItemData *item) {
     if (is_unsealable_item(item) == 1) {
-        item->set_packed_value((u16)0);
+        item->set_packed_value(0);
     }
 }
 
@@ -226,7 +226,7 @@ void TItemDrop::select_unit_drop(u8 stars, TItemData *item) {
     if (cnt == 0) {
         return;
     }
-    pick = roll_channel_below((s32)cnt, (u32)0xB);
+    pick = roll_channel_below((s32)cnt, 0xB);
     n = 0;
     for (i = 0; i < 136; i++) {
         if (unit_star_classes[i] == stars) {
@@ -821,7 +821,7 @@ u8 TItemDrop::select_weighted_column_u16(u16 *weights, s32 column, s32 count, s3
     if (total == 0) {
         return 0xFF;
     }
-    r = roll_channel_below((s32)total, (u32)3);
+    r = roll_channel_below((s32)total, 3);
     for (i = 0; i != count; i++) {
         u16 w = weights[column + i * stride];
         if (w != 0) {

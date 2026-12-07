@@ -956,7 +956,7 @@ s32 TPlayerBattleCtrl4P::is_battle_decided() {
         i++;
     } while (i < ARRAY_COUNT(player_active));
     if (lobby_rule_settings.get_is_teams() == 1 && (seen.team[0] == 0 || seen.team[1] == 0)) {
-        return (u8)1;
+        return 1;
     }
     return (u8)(count <= 1);
 }

@@ -2216,7 +2216,7 @@ void TBoss6Type2::update_footstep_effects() {
                 } else {
                     spawn_particle_effect_with_flags(foot, 553, 0x2000);
                 }
-                TBoss6PlotFalz::apply_radial_effect_to_players(foot, (s16)0xC0, (s16)0xF, 200.0f);
+                TBoss6PlotFalz::apply_radial_effect_to_players(foot, 0xC0, 0xF, 200.0f);
             }
         }
         i++;
