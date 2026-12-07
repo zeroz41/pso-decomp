@@ -897,7 +897,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (clamp_position(&o->x, 1.0f) != 0) {
         return 0;
     }
-    return (u32)__cntlzw((uaddr)draw_resolved_window(&o->x, target_size, 4)) >> 5;
+    return draw_resolved_window(&o->x, target_size, 4) == NULL ? 1 : 0;
 }
 
 #pragma fp_contract reset
@@ -942,7 +942,7 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
-    return (u32)__cntlzw((uaddr)draw_resolved_window(o, target_size, 4)) >> 5;
+    return draw_resolved_window(o, target_size, 4) == NULL ? 1 : 0;
 }
 
 s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
@@ -957,7 +957,7 @@ s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
     h = (TWindowCtrlMain::get_bottom(client_index) - TWindowCtrlMain::get_top(client_index)) - target_size[1];
     t = (1.0f / 32768.0f) * (f32)rand();
     out[1] = __fmadds(t, h, y);
-    return (u32)__cntlzw((uaddr)draw_resolved_window(out, target_size, 4)) >> 5;
+    return draw_resolved_window(out, target_size, 4) == NULL ? 1 : 0;
 }
 
 void TWindowFukidasi::place_rect_at_head_or_slot() {
@@ -1056,7 +1056,7 @@ s32 TWindowFukidasi::check_card_match_enabled(const char *text) {
     if (content_kind != 0) {
         return 0;
     }
-    return (u32)__cntlzw(strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text)) >> 5;
+    return strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text) == 0 ? 1 : 0;
 }
 
 #pragma fp_contract on
