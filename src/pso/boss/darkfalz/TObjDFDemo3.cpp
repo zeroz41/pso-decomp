@@ -30,7 +30,6 @@
 #include "AngleUnits.h"
 
 const char *TObjDFDemo3::name = "TObjDFDemo3";
-extern "C" {
 __declspec(section ".rodata") Angle3 df_demo3_zero_camera_angles = { 0, 0, 0 };
 ModelNodePositionEntry df_demo3_node_capture_entries[2] = { { 0 }, { -1 } };
 CameraPlayback df_demo3_camera_playback = { 0, 6, 0, 0.0f, 1.0f };
@@ -161,5 +160,4 @@ void TObjDFDemo3::render() {
     if (a < 1.0f) {
         end_alpha_blend();
     }
-}
 }

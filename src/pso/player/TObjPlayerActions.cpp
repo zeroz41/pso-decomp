@@ -979,8 +979,6 @@ void handle_6x53(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
 G_EnterFreezeState_6x53 &G_EnterFreezeState_6x53::operator=(const G_EnterFreezeState_6x53 &src) {
     copy_subcommand_header(&header, &src.header);
     return *this;
@@ -1116,7 +1114,6 @@ void TObjPlayer::enter_service_hold_action() {
     this->requested_action = anim_state.get_animation();
     this->rotation.y = anim_state.get_angle();
     this->set_action_state(PLAYER_ACTION_SERVICE_HOLD, (s16)get_no_action());
-}
 }
 
 void handle_6x52_set_animation_state(game_subcommand *subcommand) {
@@ -1261,8 +1258,6 @@ void handle_6x4F_player_revived(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
 G_PlayerRevived_6x4F &G_PlayerRevived_6x4F::operator=(const G_PlayerRevived_6x4F &src) {
     copy_subcommand_header(&header, &src.header);
     return *this;
@@ -1372,7 +1367,6 @@ void TObjPlayer::run_revival_state_phase(s16 phase) {
         }
     }
 }
-}
 
 void handle_6x89_set_killer_entity_id(game_subcommand *subcommand) {
     G_SetKillerEntityID_6x89 *command = static_cast<G_SetKillerEntityID_6x89 *>(subcommand);
@@ -1437,8 +1431,6 @@ void handle_6x4E_player_revivable(game_subcommand *subcommand) {
         }
     }
 }
-
-extern "C" {
 
 G_PlayerRevivable_6x4E &G_PlayerRevivable_6x4E::operator=(const G_PlayerRevivable_6x4E &src) {
     copy_subcommand_header(&header, &src.header);
@@ -1560,7 +1552,6 @@ void TObjPlayer::enter_death_state() {
         save_record = get_character_save_record((u16)(0xFFFFU));
         save_record->death_count += 1;
     }
-}
 }
 
 void handle_6x4D_player_died(game_subcommand *subcommand) {
@@ -2166,8 +2157,6 @@ void handle_6x4A_shield_attack(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
 G_ShieldAttack_6x4A &G_ShieldAttack_6x4A::operator=(const G_ShieldAttack_6x4A &src) {
     copy_subcommand_header(&header, &src.header);
     return *this;
@@ -2241,7 +2230,6 @@ void TObjPlayer::run_guard_reaction_phase(s16 phase) {
             break;
         }
     }
-}
 }
 
 void TObjPlayer::create_photon_blast_party_effects(u16 id) {
@@ -2532,9 +2520,7 @@ void handle_6x49_execute_photon_blast(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
-extern "C++" void copy_tech_params(PhotonBlastTarget *dst, PhotonBlastTarget *src) {
+void copy_tech_params(PhotonBlastTarget *dst, PhotonBlastTarget *src) {
     dst->entity_id = src->entity_id;
     dst->index = src->index;
 }
@@ -2626,7 +2612,6 @@ void TObjPlayer::dispatch_photon_blast_action(s16 phase) {
         }
     }
 }
-}
 
 void handle_6x33_revive_player(game_subcommand *subcommand) {
     G_RevivePlayer_6x33 *command = static_cast<G_RevivePlayer_6x33 *>(subcommand);
@@ -2662,8 +2647,6 @@ void send_6x33_revive_player(u16 client_id, u16 target_id) {
         pkt.send();
     }
 }
-
-extern "C" {
 
 void TObjPlayer::set_technique_level_clamped(TObjPlayer *player, u8 level, s16 tech) {
     if (player->obj_isState3_324() && !TObjPlayer::is_invalid_slot(level) &&
@@ -2714,7 +2697,6 @@ inline void start_technique_cast_from_packet(TObjPlayer *p, s32 t, s8 lvl) {
         p->phase = 4;
         launch_technique(t, lvl, p);
     }
-}
 }
 
 void handle_6x48_cast_technique_complete(game_subcommand *subcommand) {
@@ -4345,8 +4327,6 @@ void handle_6x3E_stop_at_position(game_subcommand *subcommand) {
     p->run_action_state_phase(PLAYER_ACTION_IDLE, 0);
 }
 
-extern "C" {
-
 void TObjPlayer::send_current_position() {
     send_6x3F_set_position(&position, rotation.y);
 }
@@ -4600,13 +4580,10 @@ G_IntraMapWarp_6x55 &G_IntraMapWarp_6x55::operator=(G_IntraMapWarp_6x55 &src) {
 short TObjPlayer::query_child_state2() {
     return action_provider->get_stand_up_action();
 }
-}
 
 void release_control_lock(TObjPlayer *player) {
     player->clear_flag_200();
 }
-
-extern "C" {
 
 void TObjPlayer::clear_flag_200() {
     this->state_flags &= 0xfffffdff;
@@ -4630,7 +4607,6 @@ void TObjPlayer::set_float_param(s16 value) {
 
 void update_player_action_palette(TObjPlayer *player, u8 slot) {
     player->action_palette_state.set_slot(slot);
-}
 }
 
 int is_android_player(TObjPlayer *p) {

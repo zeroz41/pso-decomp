@@ -80,7 +80,6 @@ CollisionBody lazer_fence_sw_collision_body_part[] = {
 const u16 lazer_fence_sw_color_slots[4] = { 0, 1, 2, 3 };
 }
 const char *TLazerFenceSw::class_name = "TLazerFenceSw";
-extern "C" {
 
 BmlResource *lazer_fence_switch_bml_resource;
 NJS_TEXLIST *lazer_fence_sw_texture_list;
@@ -207,7 +206,6 @@ void TLazerFenceSw::run_task() {
 
 TObjBase *TLazerFenceSw::create(ObjectSetData *set_data) {
     return new TLazerFenceSw(tl_05, set_data);
-}
 }
 
 void free_lazer_fence_switch_resources() {

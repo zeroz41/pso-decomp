@@ -727,8 +727,6 @@ void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-extern "C" {
-
 void TObjEneBm5GibonU::handle_state(s32 msg) {
     TObjEneBm5GibonU *other;
     switch (msg) {
@@ -2353,5 +2351,4 @@ s32 TObjEneBm5GibonU::get_clamped_level() {
         }
     }
     return v;
-}
 }

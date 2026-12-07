@@ -92,7 +92,6 @@
 const char *me3_stelth_class_name = stelth_class_name;
 const char *me3_stelth_real_class_name = stelth_real_class_name;
 
-extern "C" {
 extern StelthBehaviorParams *me3_stelth_behavior_params_by_variant[];
 extern CollisionBody me3_stelth_collision_body_template;
 BmlResource *me3_stelth_bml_resource;
@@ -1347,7 +1346,6 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         update_ground_contact();
         break;
     }
-}
 }
 
 void TObjEneMe3Stelth::state_wait(s32 mode) {

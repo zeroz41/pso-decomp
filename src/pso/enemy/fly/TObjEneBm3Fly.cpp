@@ -47,7 +47,6 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-extern "C" {
 player_stats *bm3_fly_boss_stat_handle;
 AttackParams *bm3_fly_attack_params;
 ActorParamBlock *bm3_fly_resist_stats;
@@ -183,7 +182,6 @@ TObjEneBm3Fly::~TObjEneBm3Fly() {
         particle_effect = NULL;
     }
     free_collision_body_parts(this);
-}
 }
 
 void TObjEneBm3Fly::run_task() {

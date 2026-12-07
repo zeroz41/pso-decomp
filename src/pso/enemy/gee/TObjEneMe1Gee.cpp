@@ -65,7 +65,6 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
-extern "C" {
 
 BmlResource *me1_gee_resource_bundle;
 NJS_OBJECT *gee_model_node7;
@@ -2197,5 +2196,4 @@ void TObjEneMe1GeeLeader::state_dead(s32 msg) {
         this->actorFlags &= ~ACTOR_FLAG_HIT;
         break;
     }
-}
 }

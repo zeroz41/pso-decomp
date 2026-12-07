@@ -23,7 +23,6 @@
 #include "pso/system/ControllerInputState.h"
 #pragma inline_depth(1)
 
-extern "C" {
 __declspec(section ".rodata") extern const char TObjResultWin_class_name[];
 __declspec(section ".rodata") extern const char challenge_result_time_format[];
 __declspec(section ".rodata") extern const char challenge_result_total_time_format[];
@@ -46,7 +45,7 @@ __declspec(section ".sdata2") extern const char challenge_result_newline[] = "\n
 void TWindowMenu::disable_input() {
     menu_flags |= 0x40;
 }
-}
+
 const char *TObjResultWin::class_name = TObjResultWin_class_name;
 
 int get_current_lobby_id(void) {

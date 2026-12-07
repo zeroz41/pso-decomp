@@ -306,7 +306,6 @@ void TWindowSubStatusDisp::dispatch_page_update() {
     }
 }
 
-extern "C" {
 void TWindowSubStatusDisp::vt0() {
     WindowTextEntry *e;
     WindowSpritePart *portrait;
@@ -710,7 +709,6 @@ s32 TWindowSubStatusDisp::get_display_mode() {
         return r;
     }
     return page_indicator->get_type() != 2 ? RECORD_SET_EP2 : RECORD_SET_EP1;
-}
 }
 
 void TWindowSubStatusDisp::set_requested_page(s16 value) {

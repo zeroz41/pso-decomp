@@ -21,7 +21,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/MatrixTransforms.h>
 
-extern "C" {
 const char *gryphon_lightning_eff_name = "TBoss5GryphonLightningEff";
 NJS_TEXLIST *inazuma_texture_list; // f512_inazuma.gvm: two bolt textures
 
@@ -94,7 +93,6 @@ void TBoss5GryphonLightningEff::run_task() {
 }
 
 TBoss5GryphonLightningEff::~TBoss5GryphonLightningEff() {}
-}
 
 extern const f32 gryphon_lightning_points_per_unit;
 

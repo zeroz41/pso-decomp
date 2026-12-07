@@ -218,8 +218,6 @@ f32 dark_gunner_shot_speed;
 
 BmlResource *TObjEneDarkGunner::bml_resource; // bm_ene_darkgunner.bml
 
-extern "C" {
-
 NJS_TEXLIST *dark_gunner_effect_resource;
 
 NJS_TEXLIST *dark_gunner_cly_line_texlist;
@@ -317,7 +315,6 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
         TObjNpcEnemy::register_animated_chunk(0x19, TObjEneDarkGunner::bml_resource->models[1].model,
                                               TObjEneDarkGunner::bml_resource->models[1].texlist, &atk, 10.0f, 0.0f);
     }
-}
 }
 
 TObjEneDarkGunner::~TObjEneDarkGunner() {

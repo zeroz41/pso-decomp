@@ -87,8 +87,6 @@ extern const char fish_class_name_string[] = "TObjFish";
 
 const char *fish_class_name = fish_class_name_string;
 
-extern "C" {
-
 // clang-format off
 TObjFishAreaResource fish_resource_name_table[5] = {
     { { fish_model_name_lobby_suisou_sakana01_yellow_gj, fish_model_name_lobby_suisou_sakana02_red_gj, fish_model_name_lobby_suisou_sakana03_bule_gj, NULL },
@@ -192,7 +190,6 @@ TObjFish::~TObjFish() {
         safe_free(fish);
         fish = NULL;
     }
-}
 }
 
 s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {

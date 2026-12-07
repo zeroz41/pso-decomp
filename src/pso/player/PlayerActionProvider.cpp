@@ -90,7 +90,6 @@ s32 PlayerMotionAramEntry::get_aram_addr() {
     return aram_addr;
 }
 
-extern "C" {
 int PlayerActionProvider::get_motion_count() {
     return 0;
 }
@@ -169,7 +168,6 @@ s32 PlayerActionProvider::load_motion(s32 set, s32 index, s32 size, s32 aram_add
     result = file->decrypt(size, dst, PLAYER_MOTION_CELL_SIZE);
     delete[] file;
     return result;
-}
 }
 
 s32 get_player_action_motion_count() {

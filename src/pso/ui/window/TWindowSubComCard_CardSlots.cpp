@@ -309,8 +309,6 @@ void copy_card_to_matching_slot(GuildCardSlotBase *card, GuildCardSlot *slots, s
 
 extern "C" s32 update_matching_card(GuildCardSlotBase *card, GuildCardSlot *cards, s32 count);
 
-extern "C" {
-
 s32 GuildCardEntry::update_in_card_file() {
     GuildCardSlot *temp;
     if (is_guild_card_invalid(this)) {
@@ -356,7 +354,6 @@ void TWindowSubComCard::remove_card_at(s32 i) {
 
 s32 TWindowSubComCard::init_com_card() {
     return has_inactive_card(TWindowSubComCard::get_card_entry(0), GUILD_CARD_SLOT_COUNT);
-}
 }
 
 s32 has_inactive_card(GuildCardSlot *cards, s32 count) {
