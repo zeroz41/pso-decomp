@@ -1672,15 +1672,8 @@ struct G_SyncQuestRegister_6x77 : game_subcommand {
 
 LAYOUT_ASSERT(G_SyncQuestRegister_6x77Size, sizeof(G_SyncQuestRegister_6x77) == 0xC);
 
-// 6x6E: The set flag state sent to a joining player, after decompression. Received by
-// handle_6x6E_sync_game_state, which reads it as the size block of GameStateSyncScratch
-// (pso/map/FloorPopulation.h).
-struct G_SyncSetFlagState_6x6E_Decompressed {
-    u16 total_size;
-    u16 entity_set_flags_size;
-    u16 event_set_flags_size;
-    u16 switch_flags_size;
-};
+// 6x6E after decompression: carried as GameStateSyncScratch (pso/map/FloorPopulation.h), written by
+// TLobby::send_6x6E_sync_game_state and read by handle_6x6E_sync_game_state.
 
 // 6x3D: A target id. Our dispatch table has no handler for it. Layout from newserv, not used by
 // our code yet.
