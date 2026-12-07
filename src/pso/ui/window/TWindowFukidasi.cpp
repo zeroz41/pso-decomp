@@ -332,7 +332,7 @@ void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
     char *name_text;
     name_text = name;
     if ((name_text != 0) && (context->open_tick >= 0)) {
-        textW = (f32)((u32)get_name_text_width(name_text));
+        textW = (f32)(u32)get_name_text_width(name_text);
         if (context->open_tick < 6) {
             alpha = (s32)(0.16666667f * ((f32)((s32)(context->open_tick * 0xFF))));
         } else {
@@ -408,7 +408,7 @@ void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32
     this->speaker_id = speaker;
     this->client_index = client;
     if (str != NULL) {
-        len = bounded_strlen(str, (u32)24);
+        len = bounded_strlen(str, 24);
         this->name = new char[len + 1];
         strncpy(this->name, str, len + 1);
     } else {
@@ -481,7 +481,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
         entry->flags &= 0xFFFFFDFF;
     }
     entry->color = 0xFF000000;
-    length = bounded_strlen(str, (u32)256);
+    length = bounded_strlen(str, 256);
     hide_ticks = (s16)__fmadds(3.3f, (f32)length, 55.5f);
     if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
         open_tick = 0;
@@ -1066,7 +1066,7 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
     init_flags(flags);
     switch (content_kind) {
     case 0:
-        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)256);
+        n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), 256);
         hide_ticks = (s16)FUSED_MUL_ADD(3.3f, (f32)n, 55.5f);
         break;
     case 1:

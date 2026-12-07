@@ -42,7 +42,7 @@ WindowDescriptor window_user_sort_settings = {
 void TWindowMainMenu1P::open_main_menu() {
     u8 *player;
     if (!(menu_flags & 1)) {
-        player = (u8 *)(get_player_by_client_id(client_index));
+        player = (u8 *)get_player_by_client_id(client_index);
         if (player != NULL) {
             if (((TObjPlayer *)player)->is_android()) {
                 this->open(main_menu_1p_android_entries);
@@ -78,7 +78,7 @@ void TWindowMainMenu1P::on_submenu_closed() {
 }
 
 TWindowUserSort::TWindowUserSort(const NJS_POINT2 *position, GuildCardRecord *record)
-    : TWindowBase(&window_user_sort_settings, (s16)4, position) {
+    : TWindowBase(&window_user_sort_settings, 4, position) {
     m_name = TWindowUserSort::class_name;
     this->record = record;
     entry_list.fill_card_text_entries(record);

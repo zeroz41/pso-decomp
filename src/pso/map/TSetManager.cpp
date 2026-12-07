@@ -925,7 +925,7 @@ s32 load_all_floor_enemy_sets() {
         }
         floor += 1;
     } while (floor < FLOOR_COUNT);
-    advance_enemy_id_counter(((u16)map_set_enemy_id_counter));
+    advance_enemy_id_counter((u16)map_set_enemy_id_counter);
     enemy_condition_count = next_enemy_set_actor_id;
     sum_floor_enemy_counts();
     return 1;
@@ -944,7 +944,7 @@ s32 load_all_floor_object_sets() {
         }
         floor += 1;
     } while (floor < FLOOR_COUNT);
-    advance_object_id_counter(((u16)map_object_id_counter));
+    advance_object_id_counter((u16)map_object_id_counter);
     object_condition_count = map_set_object_id_counter;
     get_total_object_set_count();
     return 1;

@@ -109,8 +109,8 @@ s16 NetTCPInit(void) {
     tcp_protocol_state.backoff[10] = 64;
     tcp_protocol_state.backoff[11] = 64;
     tcp_protocol_state.backoff[12] = 64;
-    NetRegisterTimer(500, (s16)(1), tcp_slowtimo);
-    NetRegisterTimer(100, (s16)(1), tcp_fasttimo);
+    NetRegisterTimer(500, 1, tcp_slowtimo);
+    NetRegisterTimer(100, 1, tcp_fasttimo);
     return 0;
 }
 #pragma pop
@@ -703,7 +703,7 @@ s16 tcp_respond(NetworkAddress *dst, NetworkAddress *src_addr, u16 sport, u16 dp
     NetMemcpy(ph, p7, 2);
     NetMemcpy(&hdr.urp, p8, 2);
     set_value_and_enable(&pkt->fragments[0].buffer, &hdr);
-    src.sum = ((s16)calc_transport_checksum(src_addr, dst, (s8)(6), pkt, (s16)(1)));
+    src.sum = ((s16)calc_transport_checksum(src_addr, dst, 6, pkt, 1));
     NetMemcpy(ph, &src.sum, 2);
     if (dispatch_by_addr_family(pkt, dst, src_addr, opts.ipv4, &opts.ipv6, 6) < 0) {
         release_entry(pkt);
@@ -1035,7 +1035,7 @@ retry:
                 complete_accept_request(listener_index,
                                      found->accept_cb,
                                      accepted_index, &ent_new->remote,
-                                     (s32)(ent_new)->hdr.sport, (s32)(ent_new)->hdr.dport);
+                                     (s32)ent_new->hdr.sport, (s32)ent_new->hdr.dport);
             }
         }
         found = ent_new;
@@ -2450,7 +2450,7 @@ void tcp_init_tcb(s16 idx) {
     }
     t->snd_ssthresh = 0xFFFF;
     t->listener = -1;
-    clear_position((t));
+    clear_position(t);
     NetMemset(t->ip4_opts, 0, sizeof(t->ip4_opts));
     NetMemset(&t->ip6_opts, 0, sizeof(t->ip6_opts));
     t->sack_flags = tcp_protocol_state.sack_flags;

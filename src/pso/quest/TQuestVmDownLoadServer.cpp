@@ -338,7 +338,7 @@ void TQuestVmDownLoadServer::unshuffle_and_decrypt(u8 *data, s32 size) {
     u32 *words;
     src = alloc(size);
     dst = alloc(size);
-    move_data((src), data, size);
+    move_data(src, data, size);
     quest_download_cipher_state.set_seed(download_rng_seed_pair[1]);
     quest_download_cipher_state.make_shuffle();
     quest_download_cipher_state.unshuffle(src, dst, (u32)size);
@@ -608,29 +608,29 @@ void TQuestVmDownLoadServer::update_mc_select() {
         }
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
             TAdMcSelectGC::select_if_mc_present();
-            show_status_message((get_message_text(66)), 1);
+            show_status_message(get_message_text(66), 1);
             this->state = 20;
             return;
         }
         if (this->message_window == 0) {
             switch (this->status_message_index) {
             case 0:
-                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 0)), 1);
+                show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 0), 1);
                 return;
             case 1:
-                show_status_message((get_message_text(69)), 1);
+                show_status_message(get_message_text(69), 1);
                 return;
             case 2:
-                show_status_message((get_message_text(96)), 1);
+                show_status_message(get_message_text(96), 1);
                 return;
             case 3:
-                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 2)), 1);
+                show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 2), 1);
                 return;
             case 4:
-                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 3)), 1);
+                show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 3), 1);
                 return;
             case 5:
-                show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 4)), 1);
+                show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 4), 1);
                 break;
             }
         }
@@ -979,7 +979,7 @@ void TQuestVmDownLoadServer::build_file_info_image() {
 void TQuestVmDownLoadServer::write_quest_data() {
     TAdSinglePlyChrSelectGC::set_quest_download_server(this->memcard_slot);
     memcard_access_active = 1;
-    if (write_card_file_protected(this->memcard_slot, quest_file_99_name, this->save_image, (this->info_file_blocks)) ==
+    if (write_card_file_protected(this->memcard_slot, quest_file_99_name, this->save_image, this->info_file_blocks) ==
         0) {
         this->state = 16;
         show_status_message(get_message_text(12), 1);
@@ -1000,7 +1000,7 @@ void TQuestVmDownLoadServer::close_download() {
         if (this->icon_menu != NULL) {
             ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
         }
-        show_status_message((get_message_text(65)), 1);
+        show_status_message(get_message_text(65), 1);
         this->state = 19;
         memcard_access_active = 0;
     }
@@ -1024,7 +1024,7 @@ void TQuestVmDownLoadServer::close() {
         ((TWindowMenuIconLine *)(this->icon_menu))->clear_decided();
     }
     TAdMcSelectGC::update_state();
-    show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1)), 1);
+    show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1), 1);
     this->state = 4;
     quest_download_in_progress = 0;
 }
@@ -1060,7 +1060,7 @@ void TQuestVmDownLoadServer::check_client_connections() {
                 this->prev_card_mask = card_mask_now;
                 if (quest_download_in_progress != 0) {
                     quest_download_in_progress = 0;
-                    show_status_message((get_message_text(11)), 1);
+                    show_status_message(get_message_text(11), 1);
                     this->state = 18;
                 } else {
                     this->state = 1;
@@ -1092,7 +1092,7 @@ void TQuestVmDownLoadServer::handle_status_message_input() {
         p = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(p, BUTTON_A) || test_pressed_buttons_packed(p, BUTTON_B)) {
             TAdMcSelectGC::update_state();
-            this->show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1)), 1);
+            this->show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1), 1);
             this->state = 4;
         }
     }
@@ -1104,12 +1104,12 @@ void TQuestVmDownLoadServer::handle_download_done_input() {
     quest_download_in_progress = 0;
     if (test_pressed_buttons_packed(context, BUTTON_A)) {
         TAdMcSelectGC::update_state();
-        this->show_status_message((get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1)), 1);
+        this->show_status_message(get_localized_text_entry(TEXT_GROUP_QUEST_DOWNLOAD_CARD, 1), 1);
         this->state = 4;
     }
     if (test_pressed_buttons_packed(context, BUTTON_B)) {
         TAdMcSelectGC::select_if_mc_present();
-        this->show_status_message((get_message_text(66)), 1);
+        this->show_status_message(get_message_text(66), 1);
         this->state = 20;
     }
 }
@@ -1217,17 +1217,17 @@ void TMCFormatSequence::process_format_result() {
     s32 selected_menu_value;
 
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
-        show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
+        show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
         this->state = 3;
         return;
     }
     if (TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) {
-        show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
+        show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
         this->state = 3;
         return;
     }
     if ((u32)(TAdPlayerLoadGC::check_memcard_status(this->card_slot) + 0x10000) != 0xFF03U) {
-        show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
+        show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
         this->state = 3;
         return;
     }
@@ -1237,7 +1237,7 @@ void TMCFormatSequence::process_format_result() {
             if (start_memcard_format(this->card_slot, 0, 0, 0, 0) == 0) {
                 this->state = 2;
             } else {
-                show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
+                show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
                 this->state = 3;
             }
         }
@@ -1258,12 +1258,12 @@ void TMCFormatSequence::process_format_result() {
 
 void TMCFormatSequence::check_memcard_load_result() {
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
-        show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED)), 0);
+        show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
         this->state = 3;
         return;
     }
     if (poll_memcard_result(this->card_slot) == 0) {
-        show_message((get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_CARD_FORMATTED)), 0);
+        show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_CARD_FORMATTED), 0);
         this->state = 4;
     }
 }
