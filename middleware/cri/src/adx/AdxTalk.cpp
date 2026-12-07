@@ -95,8 +95,6 @@ s32 adx_get_data_start_offset(u16 *hdr, s32 size, s32 *out_data_start) {
 }
 }
 
-typedef void (*RecoveredCallback_2be3cacebb2e)(void);
-
 
 
 extern "C" {
@@ -105,7 +103,7 @@ s32 adxt_server_stage;
 s32 adxt_resync_count;
 f32 adxt_sync_drift_ms;
 s32 adxt_time_rate;
-RecoveredCallback_2be3cacebb2e adxt_destroy_callback;
+void (*adxt_destroy_callback)(void);
 
 void set_sync_mode_flag(AdxtPlayer *player, s8 flag) {
     player->sync_mode_flag = flag;

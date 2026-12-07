@@ -508,11 +508,8 @@ s32 adxb_decode_header_wav(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     return n;
 }
 
-typedef void (*RecoveredCallback_1268626c296b)(void *);
-
 s32 (*ahx_exec_callback)();
-RecoveredCallback_1268626c296b ahx_notify_callback;
-extern s32 (*ahx_exec_callback)();
+void (*ahx_notify_callback)(void *);
 
 
 LAYOUT_ASSERT(WavFmtChunkSize, sizeof(WavFmtChunk) == 0x18);
