@@ -101,7 +101,7 @@ TObjBoss1Crater *TObjBoss1Crater::create(TObject *parent, Vec *pos) {
 }
 
 s32 TObjBoss1Crater::is_count_below_limit() {
-    return TObjBoss1Crater::instance_count < 20;
+    return instance_count < 20;
 }
 
 TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : TAttackCollider(parent, owner) {

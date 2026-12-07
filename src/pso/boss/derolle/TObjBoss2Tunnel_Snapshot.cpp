@@ -1063,7 +1063,7 @@ s32 TObjBoss2Tunnel::load_snapshot() {
     CardSaveDescriptor file;
     void *buf;
     if (poll_memcard_result(1) == 0) {
-        if (((s32)snapshot_state != 0) && ((s32)snapshot_state >= 0) && ((s32)TObjBoss2Tunnel::snapshot_state < 3)) {
+        if (((s32)snapshot_state != 0) && ((s32)snapshot_state >= 0) && ((s32)snapshot_state < 3)) {
             buf = get_capture_texture_pixels();
             if (verify_card_save_header(&file, snapshot_buffer) == 0) {
                 memcpy(buf, file.data + 8, sizeof(ScreenSnapshot));

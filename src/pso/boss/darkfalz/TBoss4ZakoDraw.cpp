@@ -154,7 +154,7 @@ void TBoss4ZakoDraw::draw_queued() {
             set_viewport_scissor(2, rect);
         }
         NJS_OBJECT *model = get_bml_model(TBoss4DarkFalz::get_dat_resource(), 8);
-        model->child->ang[1] = TBoss4ZakoDraw::rotation_phase << 12;
+        model->child->ang[1] = rotation_phase << 12;
         draw_area_chunk_objects();
         draw_boss4_zako_entries();
     }

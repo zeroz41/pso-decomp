@@ -1315,7 +1315,7 @@ void TObjPlayer::update_timer_action() {
         this->frame_timer = timer;
         if (timer < 0.0f) {
             this->phase = 1;
-            TObjMotion::init(this->get_idle_animation());
+            init(this->get_idle_animation());
             pause_motion();
             this->frame_timer = 24.0f;
         }
