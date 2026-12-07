@@ -719,15 +719,25 @@ s32 NetIPv4ReadHeader(ParsedIpHeader *out, PppFrame **src) {
     return hl;
 }
 
+/* Folds a 32-bit one's-complement sum into 16 bits and complements it. */
+static inline u16 ip_fold_checksum(u32 s) {
+    s = (s >> 16) + (s & 0xFFFF);
+    s = (s >> 16) + s;
+    return ~s;
+}
+
+/* The IPv4 header checksum of the first count bytes of a frame. */
+static inline u16 ip_frame_checksum(PppFrame *frame, u16 count) {
+    return ip_fold_checksum(ip_checksum_accumulate(0, frame, count));
+}
+
 PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_checksum) {
     u16 n;
     u8 wire[64];
     IPv4Header *hdr = (IPv4Header *)wire;
     u8 *data;
-    u32 sum;
     u16 f;
     u32 tmp;
-    u8 pad[0x8];
 
     tmp = ip->optlen + (s32)sizeof(*hdr);
     n = tmp;
@@ -766,10 +776,7 @@ PppFrame *NetIPv4WriteHeader(ParsedIpHeader *ip, PppFrame *frame, s32 preserve_c
         u32 m = n;
         NetMemcpy(data, hdr, m);
         if ((u16)preserve_checksum == 0) {
-            sum = ip_checksum_accumulate(0, frame, n);
-            sum = (sum >> 16) + (sum & 0xFFFF);
-            sum = (sum >> 16) + sum;
-            hdr->cksum = ~sum;
+            hdr->cksum = ip_frame_checksum(frame, n);
         }
         NetMemcpy(data, hdr, m);
     }
