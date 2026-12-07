@@ -385,8 +385,8 @@ void TObjEneMe3Stelth::run_task() {
 void TObjEneMe3Stelth::refresh_target() {}
 
 void TObjEneMe3Stelth::run_death_reaction() {
-    if (mode != 15) {
-        transition_enemy_state(15);
+    if (mode != SINOW_BERILL_STATE_DEATH) {
+        transition_enemy_state(SINOW_BERILL_STATE_DEATH);
     }
 }
 
@@ -394,10 +394,10 @@ void TObjEneMe3Stelth::run_hit_reaction() {
     if (behavior_flags & 1) {
         clear_attack_receipts();
         if (stealthed == 1 && random_ratio() <= stealth_off_chance) {
-            transition_enemy_state(18);
+            transition_enemy_state(SINOW_BERILL_STATE_STEALTH_OFF);
         }
-    } else if (mode != 14) {
-        transition_enemy_state(14);
+    } else if (mode != SINOW_BERILL_STATE_KNOCKBACK) {
+        transition_enemy_state(SINOW_BERILL_STATE_KNOCKBACK);
     }
 }
 
@@ -611,65 +611,65 @@ void TObjEneMe3Stelth::create_resta_effect() {
 
 void TObjEneMe3Stelth::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case SINOW_BERILL_STATE_RESET:
         state_reset(reason);
         break;
-    case 1:
+    case SINOW_BERILL_STATE_FADE_IN:
         state_fade_in(reason);
         break;
-    case 3:
+    case SINOW_BERILL_STATE_AMBUSH:
         state_ambush(reason);
         break;
-    case 2:
+    case SINOW_BERILL_STATE_CHASE:
         state_chase(reason);
         break;
-    case 4:
+    case SINOW_BERILL_STATE_REVEAL:
         state_reveal(reason);
         break;
-    case 5:
+    case SINOW_BERILL_STATE_APPEAR:
         state_appear(reason);
         break;
-    case 6:
+    case SINOW_BERILL_STATE_CHASE_TARGET:
         state_chase_target(reason);
         break;
-    case 7:
+    case SINOW_BERILL_STATE_F_ATTACK:
         state_f_attack(reason);
         break;
-    case 8:
+    case SINOW_BERILL_STATE_SWORD:
         state_sword(reason);
         break;
-    case 9:
+    case SINOW_BERILL_STATE_BACKSTEP:
         state_backstep(reason);
         break;
-    case 13:
+    case SINOW_BERILL_STATE_WAIT:
         state_wait(reason);
         break;
-    case 10:
+    case SINOW_BERILL_STATE_VANISH:
         state_vanish(reason);
         break;
-    case 11:
+    case SINOW_BERILL_STATE_CAST_TECHNIQUE:
         state_cast_technique(reason);
         break;
-    case 14:
+    case SINOW_BERILL_STATE_KNOCKBACK:
         state_knockback(reason);
         break;
-    case 15:
+    case SINOW_BERILL_STATE_DEATH:
         state_death(reason);
         break;
-    case 12:
+    case SINOW_BERILL_STATE_WARP:
         state_warp(reason);
         break;
-    case 16:
+    case SINOW_BERILL_STATE_CAST_BARTA:
         state_cast_barta(reason);
         break;
-    case 17:
+    case SINOW_BERILL_STATE_STEALTH_ON:
         state_stealth_on(reason);
         break;
-    case 18:
+    case SINOW_BERILL_STATE_STEALTH_OFF:
         state_stealth_off(reason);
         break;
     }
-    if (stealthed != 1 || ((s32)state != 1 && (s32)state != 2)) {
+    if (stealthed != 1 || ((s32)state != SINOW_BERILL_STATE_FADE_IN && (s32)state != SINOW_BERILL_STATE_CHASE)) {
         render_minimap_dot();
     }
 }
@@ -679,10 +679,10 @@ void TObjEneMe3Stelth::state_reset(s32 reason) {
     case ENEMY_STATE_ENTER:
         if (fade_in_start == 1) {
             requested_action = 2;
-            set_next_mode(1);
+            set_next_mode(SINOW_BERILL_STATE_FADE_IN);
         } else {
             requested_action = 0;
-            set_next_mode(3);
+            set_next_mode(SINOW_BERILL_STATE_AMBUSH);
         }
         set_intangible();
         behavior_flags |= 2;
@@ -701,9 +701,9 @@ void TObjEneMe3Stelth::state_reset(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (state_step > 5) {
             if (fade_in_start == 1) {
-                transition_enemy_state(1);
+                transition_enemy_state(SINOW_BERILL_STATE_FADE_IN);
             } else {
-                transition_enemy_state(3);
+                transition_enemy_state(SINOW_BERILL_STATE_AMBUSH);
             }
         }
     case ENEMY_STATE_LEAVE:
@@ -724,7 +724,7 @@ void TObjEneMe3Stelth::state_fade_in(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 2;
-        set_next_mode(0);
+        set_next_mode(SINOW_BERILL_STATE_RESET);
         set_intangible();
         behavior_flags &= ~2;
         behavior_flags |= 5;
@@ -740,9 +740,9 @@ void TObjEneMe3Stelth::state_fade_in(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (fade.advance_toward_max() != 0) {
             if (stealthed == 1) {
-                transition_enemy_state(2);
+                transition_enemy_state(SINOW_BERILL_STATE_CHASE);
             } else {
-                transition_enemy_state(13);
+                transition_enemy_state(SINOW_BERILL_STATE_WAIT);
             }
         }
         break;
@@ -763,7 +763,7 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 9;
-        set_next_mode(13);
+        set_next_mode(SINOW_BERILL_STATE_WAIT);
         clear_intangible();
         behavior_flags &= ~7;
         state_step = 0;
@@ -773,7 +773,7 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (update_linked_position(200.0f) != 0) {
             if (destination_distance <= 40.0f) {
-                transition_enemy_state(13);
+                transition_enemy_state(SINOW_BERILL_STATE_WAIT);
                 break;
             }
             timer = state_timer - 1;
@@ -781,13 +781,13 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
             if ((timer <= 0) && (check_target_in_range() != 0)) {
                 state_timer = 60;
                 if (random_ratio() <= 0.01f) {
-                    transition_enemy_state(7);
+                    transition_enemy_state(SINOW_BERILL_STATE_F_ATTACK);
                     break;
                 }
             }
         } else {
             if (state_step >= 3600) {
-                transition_enemy_state(13);
+                transition_enemy_state(SINOW_BERILL_STATE_WAIT);
                 break;
             }
         case ENEMY_STATE_LEAVE:
@@ -817,7 +817,7 @@ void TObjEneMe3Stelth::state_ambush(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(0);
+        this->set_next_mode(SINOW_BERILL_STATE_RESET);
         this->set_intangible();
         this->behavior_flags |= 7;
         this->fade.start_fade_in();
@@ -827,7 +827,7 @@ void TObjEneMe3Stelth::state_ambush(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->fade.advance_toward_max() != 0) {
-            this->transition_enemy_state(4);
+            this->transition_enemy_state(SINOW_BERILL_STATE_REVEAL);
             break;
         }
     case ENEMY_STATE_UPDATE:
@@ -843,7 +843,7 @@ void TObjEneMe3Stelth::state_reveal(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
-        set_next_mode(5);
+        set_next_mode(SINOW_BERILL_STATE_APPEAR);
         set_intangible();
         behavior_flags &= ~7;
         state_step = 0;
@@ -851,7 +851,7 @@ void TObjEneMe3Stelth::state_reveal(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_step > 30) {
-            transition_enemy_state(5);
+            transition_enemy_state(SINOW_BERILL_STATE_APPEAR);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -896,7 +896,7 @@ void TObjEneMe3Stelth::state_appear(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
-        set_next_mode(13);
+        set_next_mode(SINOW_BERILL_STATE_WAIT);
         clear_intangible();
         behavior_flags &= ~6;
         behavior_flags |= 1;
@@ -909,7 +909,7 @@ void TObjEneMe3Stelth::state_appear(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_step == 3) {
-            transition_enemy_state(13);
+            transition_enemy_state(SINOW_BERILL_STATE_WAIT);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -967,7 +967,7 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 10;
-        set_next_mode(6);
+        set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         clear_intangible();
         behavior_flags &= ~7;
         destination_distance = 300.0f;
@@ -977,15 +977,15 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
             on_target_lost();
-            transition_enemy_state(13);
+            transition_enemy_state(SINOW_BERILL_STATE_WAIT);
             return;
         }
         if (is_in_sword_range(state_values[0]) != 0) {
-            transition_enemy_state(8);
+            transition_enemy_state(SINOW_BERILL_STATE_SWORD);
             return;
         }
         if (check_target_in_range() != 0) {
-            transition_enemy_state(7);
+            transition_enemy_state(SINOW_BERILL_STATE_F_ATTACK);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1018,7 +1018,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 6;
-        this->set_next_mode(6);
+        this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= ~7;
         this->behavior_flags |= 0x10000;
@@ -1029,9 +1029,9 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 5 || this->test_motion_held()) {
             if (this->update_ground_contact() == 0) {
-                this->transition_enemy_state(10);
+                this->transition_enemy_state(SINOW_BERILL_STATE_VANISH);
             } else {
-                this->transition_enemy_state(6);
+                this->transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
             }
         }
         break;
@@ -1149,7 +1149,7 @@ void TObjEneMe3Stelth::state_sword(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 7;
-        this->set_next_mode(12);
+        this->set_next_mode(SINOW_BERILL_STATE_WARP);
         this->clear_intangible();
         this->behavior_flags &= ~7;
         this->behavior_flags |= 0x10000;
@@ -1211,7 +1211,7 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 3;
-        this->set_next_mode(6);
+        this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= ~7;
         this->attack_count = 0;
@@ -1233,27 +1233,27 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 3) {
             if ((this->stealthed == 0) && (this->random_ratio() <= this->stealth_on_chance)) {
-                this->transition_enemy_state(17);
+                this->transition_enemy_state(SINOW_BERILL_STATE_STEALTH_ON);
                 return;
             }
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
                     if (this->random_ratio() >
                         me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
-                        this->transition_enemy_state(16);
+                        this->transition_enemy_state(SINOW_BERILL_STATE_CAST_BARTA);
                         return;
                     }
-                    this->transition_enemy_state(11);
+                    this->transition_enemy_state(SINOW_BERILL_STATE_CAST_TECHNIQUE);
                     return;
                 }
-                this->transition_enemy_state(16);
+                this->transition_enemy_state(SINOW_BERILL_STATE_CAST_BARTA);
                 return;
             }
             if (this->random_ratio() <= this->warp_chance) {
-                this->transition_enemy_state(12);
+                this->transition_enemy_state(SINOW_BERILL_STATE_WARP);
                 return;
             }
-            this->transition_enemy_state(6);
+            this->transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1298,7 +1298,7 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 8;
-        set_next_mode(11);
+        set_next_mode(SINOW_BERILL_STATE_CAST_TECHNIQUE);
         clear_intangible();
         behavior_flags &= ~6;
         behavior_flags |= 1;
@@ -1307,7 +1307,7 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_timer > me3_stelth_behavior_params_by_variant[variant_index]->cast_duration) {
-            transition_enemy_state(6);
+            transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1352,7 +1352,7 @@ void TObjEneMe3Stelth::state_wait(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 9;
-        this->set_next_mode(13);
+        this->set_next_mode(SINOW_BERILL_STATE_WAIT);
         this->behavior_flags &= ~7;
         this->set_intangible();
         this->attack_count = 0;
@@ -1360,9 +1360,9 @@ void TObjEneMe3Stelth::state_wait(s32 mode) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
-            this->transition_enemy_state(6);
+            this->transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
         } else if (this->state_step >= 90) {
-            this->transition_enemy_state(10);
+            this->transition_enemy_state(SINOW_BERILL_STATE_VANISH);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -1380,7 +1380,7 @@ void TObjEneMe3Stelth::state_vanish(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 8;
-        this->set_next_mode(6);
+        this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->set_intangible();
         this->behavior_flags &= ~3;
         this->behavior_flags |= 4;
@@ -1389,7 +1389,7 @@ void TObjEneMe3Stelth::state_vanish(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 2) {
-            this->transition_enemy_state(0);
+            this->transition_enemy_state(SINOW_BERILL_STATE_RESET);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1427,7 +1427,7 @@ void TObjEneMe3Stelth::state_knockback(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
             if (this->stealthed == 1 && this->random_ratio() <= this->stealth_off_chance) {
-                this->transition_enemy_state(18);
+                this->transition_enemy_state(SINOW_BERILL_STATE_STEALTH_OFF);
             } else {
                 this->transition_enemy_state(this->next_mode);
             }
@@ -1520,7 +1520,7 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 12;
-        this->set_next_mode(12);
+        this->set_next_mode(SINOW_BERILL_STATE_WARP);
         this->set_intangible();
         this->behavior_flags &= ~6;
         this->behavior_flags |= 1;
@@ -1535,15 +1535,15 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
                 if (this->is_alternate_variant()) {
                     if (this->random_ratio() >
                         me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
-                        this->transition_enemy_state(16);
+                        this->transition_enemy_state(SINOW_BERILL_STATE_CAST_BARTA);
                     } else {
-                        this->transition_enemy_state(11);
+                        this->transition_enemy_state(SINOW_BERILL_STATE_CAST_TECHNIQUE);
                     }
                 } else {
-                    this->transition_enemy_state(16);
+                    this->transition_enemy_state(SINOW_BERILL_STATE_CAST_BARTA);
                 }
             } else {
-                this->transition_enemy_state(1);
+                this->transition_enemy_state(SINOW_BERILL_STATE_FADE_IN);
             }
         }
         break;
@@ -1811,7 +1811,7 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
                 }
             }
         }
-        if (mode == 0) {
+        if (mode == SINOW_BERILL_STATE_RESET) {
             s32 idx = requested_action;
             if (idx < 0) {
                 idx = 0;
@@ -1853,7 +1853,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 12;
-        this->set_next_mode(6);
+        this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= 0xFFFFFFF1;
         this->behavior_flags |= 1;
@@ -1862,7 +1862,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 3) {
-            this->transition_enemy_state(6);
+            this->transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
             this->behavior_flags &= ~1;
             this->behavior_flags |= 0x40000;
             this->set_indexed_flags(0, 0x08000000);
@@ -1908,7 +1908,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 11;
-        this->set_next_mode(6);
+        this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= 0xFFFFFFF1;
         this->behavior_flags |= 1;
@@ -1919,7 +1919,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 3) {
-            this->transition_enemy_state(6);
+            this->transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
             this->behavior_flags &= ~1;
         }
         break;
@@ -1968,7 +1968,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 10;
-        this->set_next_mode(6);
+        this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= 0xFFFFFFF8;
         this->behavior_flags |= 0x10000;
@@ -1977,7 +1977,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 3) {
-            this->transition_enemy_state(6);
+            this->transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -1986,7 +1986,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
         case 0:
         default:
             if (this->current_target == NULL) {
-                this->transition_enemy_state(6);
+                this->transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
                 break;
             }
             {
@@ -2098,9 +2098,9 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
 f32 TObjEneMe3Stelth::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32,
                                             s32) {
     if (stealthed == 1 && source->get_entity_id() < FIRST_ENEMY_ID && random_ratio() <= stealth_off_chance) {
-        transition_enemy_state(18);
-    } else if (mode == 2) {
-        transition_enemy_state(6);
+        transition_enemy_state(SINOW_BERILL_STATE_STEALTH_OFF);
+    } else if (mode == SINOW_BERILL_STATE_CHASE) {
+        transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
     }
     return TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
 }
@@ -2114,7 +2114,7 @@ TObjEneMe3StelthReal::TObjEneMe3StelthReal(TObject *parent, EnemyPlacement *set_
     invoke_initialization_hook(set_data);
     setup_move_bounds();
     init_common();
-    mode = 0;
+    mode = SINOW_BERILL_STATE_RESET;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 

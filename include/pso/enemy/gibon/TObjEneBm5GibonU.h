@@ -38,6 +38,32 @@ struct TObjEneBm5GibonUList {
     TObjEneBm5GibonUNode *tail;
 };
 
+// The states (TObjEneBm5GibonU::mode), named after their handlers in dispatch_action. ANCHOR and DESPAWN carry
+// the names of the wolf's handlers for the same states; schedule_pack_reaction starts PACK_REACTION.
+enum TObjEneBm5GibonU_state {
+    GIBBON_STATE_ANCHOR = 0,
+    GIBBON_STATE_APPEARING = 1,
+    GIBBON_STATE_SPOT_APPEARING = 2,
+    GIBBON_STATE_SLEEPING = 3,
+    GIBBON_STATE_EMPTY = 4,
+    GIBBON_STATE_ALERTED = 5,
+    GIBBON_STATE_STANDING = 6,
+    GIBBON_STATE_HOWLING = 7,
+    GIBBON_STATE_ROAMING = 8,
+    GIBBON_STATE_CHASING = 9,
+    GIBBON_STATE_FLANKING = 10,
+    GIBBON_STATE_IDLE = 11,
+    GIBBON_STATE_LUNGE = 12,
+    GIBBON_STATE_RETURNING = 13,
+    GIBBON_STATE_REPOSITIONING = 14,
+    GIBBON_STATE_PACK_REACTION = 15,
+    GIBBON_STATE_HURT = 16,
+    GIBBON_STATE_DYING = 17,
+    GIBBON_STATE_DESPAWN = 18,
+    GIBBON_STATE_BACKJUMP = 19,
+    GIBBON_STATE_CAST_TECHNIQUE = 20,
+};
+
 struct TObjEneBm5GibonU : public TObjEneDD_ST {
     TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm5GibonU();
@@ -69,7 +95,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     f32 desired_speed;
     f32 current_speed;
     f32 run_distance;     // distance run since the last RUN_FOIE roll (every 50 units)
-    f32 backjump_chance;  // 0.4 + parameters[2] ("BACKJUMP(+0.4f)"), picks state 19 over the lunge
+    f32 backjump_chance;  // 0.4 + parameters[2] ("BACKJUMP(+0.4f)"), picks GIBBON_STATE_BACKJUMP over the lunge
     f32 run_foie_chance;  // 0.3 + parameters[3] ("RUN_FOIE(+0.3f)"), foie while running
     f32 back_foie_chance; // 0.3 + parameters[4] ("BACK_FOIE(+0.3f)"), foie after a back jump
     s32 status_flags;

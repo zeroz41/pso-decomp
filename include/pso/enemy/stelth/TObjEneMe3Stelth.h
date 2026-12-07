@@ -20,6 +20,29 @@ struct StelthBehaviorParams {
     s32 attack_tech_level;   // Rafoie and Gifoie
 };
 
+// The states (TObjEneMe3Stelth::mode), named after their handlers in dispatch_action.
+enum TObjEneMe3Stelth_state {
+    SINOW_BERILL_STATE_RESET = 0,
+    SINOW_BERILL_STATE_FADE_IN = 1,
+    SINOW_BERILL_STATE_CHASE = 2,
+    SINOW_BERILL_STATE_AMBUSH = 3,
+    SINOW_BERILL_STATE_REVEAL = 4,
+    SINOW_BERILL_STATE_APPEAR = 5,
+    SINOW_BERILL_STATE_CHASE_TARGET = 6,
+    SINOW_BERILL_STATE_F_ATTACK = 7,
+    SINOW_BERILL_STATE_SWORD = 8,
+    SINOW_BERILL_STATE_BACKSTEP = 9,
+    SINOW_BERILL_STATE_VANISH = 10,
+    SINOW_BERILL_STATE_CAST_TECHNIQUE = 11,
+    SINOW_BERILL_STATE_WARP = 12,
+    SINOW_BERILL_STATE_WAIT = 13,
+    SINOW_BERILL_STATE_KNOCKBACK = 14,
+    SINOW_BERILL_STATE_DEATH = 15,
+    SINOW_BERILL_STATE_CAST_BARTA = 16,
+    SINOW_BERILL_STATE_STEALTH_ON = 17,
+    SINOW_BERILL_STATE_STEALTH_OFF = 18,
+};
+
 struct TObjEneMe3Stelth : public TObjEneDD_ST {
     TObjEneMe3Stelth(TObject *parent);
     virtual ~TObjEneMe3Stelth();

@@ -9,6 +9,22 @@
 class TParticleCtrl;
 class TObjPlayer;
 
+// The states (TObjEneRe2Flower::mode), named after their handlers in dispatch_action.
+enum TObjEneRe2Flower_state {
+    LILY_STATE_HIDDEN = 0,
+    LILY_STATE_FADE_IN = 1,
+    LILY_STATE_WAIT = 2,
+    LILY_STATE_CHASE_TARGET = 3,
+    LILY_STATE_SHOOT = 4,
+    LILY_STATE_ATTACK = 5,
+    LILY_STATE_CURSE = 6,
+    LILY_STATE_LAUGH = 7,
+    LILY_STATE_SELF_DESTRUCT = 8,
+    LILY_STATE_DAMAGED = 9,
+    LILY_STATE_DIE = 10,
+    LILY_STATE_DESTROY = 11,
+};
+
 struct TObjEneRe2Flower : public TObjEneDD_ST {
     TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneRe2Flower();
