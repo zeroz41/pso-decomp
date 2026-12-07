@@ -46,6 +46,7 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/map/FloorPopulation.h"
 
 const char *bm_o_vs2_motion_names[1] = { NULL };
 
@@ -421,18 +422,18 @@ void TOVS2Wall01::save_and_send_state(u16 update_reason) {
     QuestObjectEntry state;
     WallHitPacket pkt;
     s16 v = mode;
-    WallSetEntry *entry;
+    FloorObjectSetRow *entry;
     if (update_reason == 1) {
         v = 1;
     }
     if (set_entry != NULL && access_object_saved_state(&state, 1) != 0) {
         state.flags = v;
         access_object_saved_state(&state, 0);
-        entry = (WallSetEntry *)set_entry;
+        entry = (FloorObjectSetRow *)set_entry;
         pkt.init();
         pkt.header.entity_id = entity_id;
         pkt.flags = state.flags;
-        pkt.object_index = entry->set_index;
+        pkt.object_index = entry->placement.set_index;
         pkt.update_reason = update_reason;
         pkt.remaining_hits = hits_left;
         pkt.send();
