@@ -265,25 +265,14 @@ f32 calc_character_height(CharacterAppearanceFields *appearance) {
 // a const object, not a folded literal.
 static const s32 hair_render_flags[1] = { 0x81C };
 
-#pragma push
-#pragma opt_propagation off
-
 void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *character_appearance_fields,
                        s32 specialColor) {
     NJS_ARGB color;
-    s32 flags_masked;
-    s32 second;
-    s32 first;
-    s32 flags;
-    flags = model_render_flags;
-    first = chunk_polygon_flags_and_mask;
-    second = chunk_polygon_flags_or_mask;
-    flags_masked = flags & 0xFFFFFFDF;
-    model_render_flags = flags_masked;
-    saved_model_render_flags = flags;
-    saved_chunk_polygon_flags_and_mask = first;
-    saved_chunk_polygon_flags_or_mask = second;
-    model_render_flags = flags_masked | hair_render_flags[0];
+    saved_model_render_flags = model_render_flags;
+    saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+    saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+    model_render_flags &= ~0x20;
+    model_render_flags |= hair_render_flags[0];
     if (alpha < 1.0f) {
         set_chunk_material_override_pair(-1, NJD_FST_UA);
     }
@@ -301,8 +290,6 @@ void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     model_render_flags = saved_model_render_flags;
 }
-
-#pragma pop
 
 void TCharaMaking::setup_from_data(NJS_OBJECT *model, CharacterAppearanceFields *appearance) {
     draw_colored_hair(1.0f, model, appearance, 0);
