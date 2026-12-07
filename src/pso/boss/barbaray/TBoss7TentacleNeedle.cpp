@@ -37,7 +37,7 @@
 #include "pso/object/base/AttackKind.h"
 
 // TBoss7Tentacle's and TBoss7TentacleNeedle's class names and angle tables, first in the unit's .rodata.
-// The striking tentacle's draw scale (TBoss7Tentacle::render, BARBA_RAY_TENTACLE_STATE_STRIKE).
+// The striking tentacle's draw scale (TBoss7Tentacle::render, TBoss7Tentacle::STATE_STRIKE).
 const f32 boss7_tentacle_draw_scale[3] = { 2.0f, 2.0f, 2.0f };
 const s32 TBoss7Tentacle::target_angle_table[4] = { -0x800, 0x800, -0x1300, 0x1300 };
 const s32 boss7_tentacle_angle_table[4] = { 0x1000, -0x1000, 0x1800, -0x1800 };
@@ -87,9 +87,9 @@ TBoss7Tentacle::TBoss7Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
     motion = get_boss7_motion(17);
     this->joint = joint;
     this->index = index;
-    state = BARBA_RAY_TENTACLE_STATE_SWAY;
-    next_state = BARBA_RAY_TENTACLE_STATE_SWAY;
-    attack_phase = BARBA_RAY_TENTACLE_ATTACK_SHRINK;
+    state = STATE_SWAY;
+    next_state = STATE_SWAY;
+    attack_phase = ATTACK_SHRINK;
     init_segments();
     frame = (f32)(motion->nbFrame - 1) * ((1.0f / 32768.0f) * (f32)rand());
     frame_speed = 0.8f;
@@ -121,7 +121,7 @@ void TBoss7Tentacle::enable_retract() {
 }
 
 void TBoss7Tentacle::raise() {
-    next_state = BARBA_RAY_TENTACLE_STATE_RAISE;
+    next_state = STATE_RAISE;
     flags &= ~HIDDEN;
 }
 
@@ -135,7 +135,7 @@ void TBoss7Tentacle::start_attack_at_position(const Vec *target, s32 hold_time) 
 }
 
 void TBoss7Tentacle::drop_back() {
-    next_state = BARBA_RAY_TENTACLE_STATE_DROP_BACK;
+    next_state = STATE_DROP_BACK;
     flags &= ~HIDDEN;
 }
 
@@ -143,7 +143,7 @@ void TBoss7Tentacle::speed_up_sway() {
     frame_speed = 1.6f;
     sway_speed = 3038;
     pitch = 0;
-    next_state = BARBA_RAY_TENTACLE_STATE_SWAY;
+    next_state = STATE_SWAY;
 }
 
 void TBoss7Tentacle::init_segments() {
@@ -155,22 +155,22 @@ void TBoss7Tentacle::init_segments() {
 }
 
 void TBoss7Tentacle::request_sway() {
-    next_state = BARBA_RAY_TENTACLE_STATE_SWAY;
+    next_state = STATE_SWAY;
     flags &= ~HIDDEN;
 }
 
 void TBoss7Tentacle::request_turn_to_rest() {
-    next_state = BARBA_RAY_TENTACLE_STATE_TURN_TO_REST;
+    next_state = STATE_TURN_TO_REST;
     flags &= ~HIDDEN;
 }
 
 void TBoss7Tentacle::request_aim() {
-    next_state = BARBA_RAY_TENTACLE_STATE_AIM;
+    next_state = STATE_AIM;
     flags &= ~HIDDEN;
 }
 
 void TBoss7Tentacle::request_strike() {
-    next_state = BARBA_RAY_TENTACLE_STATE_STRIKE;
+    next_state = STATE_STRIKE;
     flags &= ~HIDDEN;
 }
 
@@ -192,13 +192,13 @@ void TBoss7Tentacle::enter_turn_to_rest() {
 void TBoss7Tentacle::setup_state() {
     yaw = TBoss7Tentacle::target_angle_table[index];
     pitch = ANGLE_DEGREES(90);
-    attack_phase = BARBA_RAY_TENTACLE_ATTACK_SHRINK;
+    attack_phase = ATTACK_SHRINK;
 }
 
 void TBoss7Tentacle::reset_state() {
     yaw = 0;
     pitch = 0;
-    attack_phase = BARBA_RAY_TENTACLE_ATTACK_SHRINK;
+    attack_phase = ATTACK_SHRINK;
     init_segments();
     reach = 20.0f;
     timer = 0;
@@ -212,7 +212,7 @@ void TBoss7Tentacle::enter_drop_back() {
 }
 
 s32 TBoss7Tentacle::is_attack_finished() {
-    return state == BARBA_RAY_TENTACLE_STATE_TURN_TO_REST;
+    return state == STATE_TURN_TO_REST;
 }
 
 void TBoss7Tentacle::advance_path_position() {
@@ -284,7 +284,7 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
 void TBoss7Tentacle::run_task() {
     switch_state();
     switch (state) {
-    case BARBA_RAY_TENTACLE_STATE_SWAY:
+    case STATE_SWAY:
         advance_path_position();
         sway_phase = sway_phase + sway_speed;
         yaw = (s32)(1365.0f * (1.0f + sin_table_lookup(sway_phase)));
@@ -292,17 +292,17 @@ void TBoss7Tentacle::run_task() {
             yaw = -yaw;
         }
         break;
-    case BARBA_RAY_TENTACLE_STATE_RAISE:
+    case STATE_RAISE:
         advance_path_position();
         pitch = approach_angle_limited(pitch, ANGLE_DEGREES(90), 0x280);
         break;
-    case BARBA_RAY_TENTACLE_STATE_AIM:
+    case STATE_AIM:
         yaw = approach_angle_limited(yaw, 0, 0x80);
         if (yaw == 0) {
             request_strike();
         }
         break;
-    case BARBA_RAY_TENTACLE_STATE_STRIKE: {
+    case STATE_STRIKE: {
         Vec p;
         Vec v;
         f32 len;
@@ -321,24 +321,24 @@ void TBoss7Tentacle::run_task() {
         yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) + ANGLE_DEGREES(180);
         VecCopy(&p, &target);
         switch (attack_phase) {
-        case BARBA_RAY_TENTACLE_ATTACK_SHRINK:
+        case ATTACK_SHRINK:
             segment_scale -= 0.1f;
             if (segment_scale <= 0.1f) {
                 segment_scale = 0.1f;
                 timer = 0;
-                attack_phase = BARBA_RAY_TENTACLE_ATTACK_REACH_OUT;
+                attack_phase = ATTACK_REACH_OUT;
             }
             for (i = 2; i < 12; i++) {
                 segment_pos[i].x = segment_scale * TBoss7Tentacle::segment_offsets[i].x;
             }
             segment_ang[2] = ANGLE_DEGREES(90);
             break;
-        case BARBA_RAY_TENTACLE_ATTACK_REACH_OUT:
+        case ATTACK_REACH_OUT:
             reach += 8.0f;
             if (reach > len) {
                 reach = len;
                 timer = 0;
-                attack_phase = BARBA_RAY_TENTACLE_ATTACK_HOLD;
+                attack_phase = ATTACK_HOLD;
                 {
                     TBoss7DeRolLeC *boss = TBoss7DeRolLeC::get_instance();
                     if (boss != NULL) {
@@ -355,19 +355,19 @@ void TBoss7Tentacle::run_task() {
             pitch = approach_angle_limited(pitch, boss7_tentacle_angle_table[index], 0x100);
             shape_strike_arc(len);
             break;
-        case BARBA_RAY_TENTACLE_ATTACK_HOLD:
+        case ATTACK_HOLD:
             timer = timer + 1;
             if (timer > hold_time) {
                 timer = 0;
                 segment_scale = 1.0f;
-                attack_phase = BARBA_RAY_TENTACLE_ATTACK_PULL_BACK;
+                attack_phase = ATTACK_PULL_BACK;
             }
             break;
-        case BARBA_RAY_TENTACLE_ATTACK_PULL_BACK:
+        case ATTACK_PULL_BACK:
             reach -= 8.0f;
             if (reach < 20.0f) {
                 reach = 20.0f;
-                attack_phase = BARBA_RAY_TENTACLE_ATTACK_HOLD;
+                attack_phase = ATTACK_HOLD;
                 request_turn_to_rest();
             }
             if (reach >= 0.4f * len) {
@@ -381,11 +381,11 @@ void TBoss7Tentacle::run_task() {
         }
         break;
     }
-    case BARBA_RAY_TENTACLE_STATE_TURN_TO_REST:
+    case STATE_TURN_TO_REST:
         advance_path_position();
         yaw = approach_angle_limited(yaw, TBoss7Tentacle::target_angle_table[index], 0x80);
         break;
-    case BARBA_RAY_TENTACLE_STATE_DROP_BACK:
+    case STATE_DROP_BACK:
         advance_path_position();
         pitch = approach_angle_limited(pitch, 0, 0x280);
         if (pitch == 0) {
@@ -402,22 +402,22 @@ void TBoss7Tentacle::switch_state() {
     s32 state = next_state;
     if (state != this->state) {
         switch (state) {
-        case BARBA_RAY_TENTACLE_STATE_SWAY:
+        case STATE_SWAY:
             enter_sway();
             break;
-        case BARBA_RAY_TENTACLE_STATE_RAISE:
+        case STATE_RAISE:
             enter_raise();
             break;
-        case BARBA_RAY_TENTACLE_STATE_TURN_TO_REST:
+        case STATE_TURN_TO_REST:
             enter_turn_to_rest();
             break;
-        case BARBA_RAY_TENTACLE_STATE_AIM:
+        case STATE_AIM:
             setup_state();
             break;
-        case BARBA_RAY_TENTACLE_STATE_STRIKE:
+        case STATE_STRIKE:
             reset_state();
             break;
-        case BARBA_RAY_TENTACLE_STATE_DROP_BACK:
+        case STATE_DROP_BACK:
             enter_drop_back();
             break;
         }
@@ -449,7 +449,7 @@ void TBoss7Tentacle::render() {
     TBoss7DeRolLeC::set_archive_textures();
     push_matrix();
     switch (state) {
-    case BARBA_RAY_TENTACLE_STATE_SWAY:
+    case STATE_SWAY:
         set_motion_packed_rotation();
         ::concat_matrix(NULL, joint);
         rotate_matrix_y(0, yaw);
@@ -457,9 +457,9 @@ void TBoss7Tentacle::render() {
         draw_model_motion(model, motion, frame);
         clear_motion_packed_rotation();
         break;
-    case BARBA_RAY_TENTACLE_STATE_RAISE:
-    case BARBA_RAY_TENTACLE_STATE_TURN_TO_REST:
-    case BARBA_RAY_TENTACLE_STATE_DROP_BACK:
+    case STATE_RAISE:
+    case STATE_TURN_TO_REST:
+    case STATE_DROP_BACK:
         set_motion_packed_rotation();
         ::concat_matrix(NULL, joint);
         rotate_matrix_zyx(0, pitch, yaw, 0);
@@ -467,13 +467,13 @@ void TBoss7Tentacle::render() {
         draw_model_motion(model, motion, frame);
         clear_motion_packed_rotation();
         break;
-    case BARBA_RAY_TENTACLE_STATE_AIM:
+    case STATE_AIM:
         ::concat_matrix(NULL, joint);
         rotate_matrix_zyx(0, pitch, yaw, 0);
         scale_current_matrix(&scale.x);
         draw_chunk_object(model);
         break;
-    case BARBA_RAY_TENTACLE_STATE_STRIKE:
+    case STATE_STRIKE:
         post_translate_matrix(&position.x);
         scale_current_matrix(boss7_tentacle_draw_scale);
         rotate_matrix_zyx(0, 0, yaw, pitch);
@@ -514,7 +514,7 @@ TBoss7TentacleNeedle::TBoss7TentacleNeedle(TObject *parent, Vec *pos) : TObject(
     position.x = __fmadds(5.0f, (1.0f / 32768.0f) * (f32)rand(), pos->x) - 2.5f;
     position.y = pos->y;
     position.z = __fmadds(5.0f, (1.0f / 32768.0f) * (f32)rand(), pos->z) - 2.5f;
-    state = BARBA_RAY_NEEDLE_STATE_WAIT;
+    state = STATE_WAIT;
     timer = 0;
     s32 w0;
     s32 w1;
@@ -544,16 +544,16 @@ TBoss7TentacleNeedle::~TBoss7TentacleNeedle() {
 
 void TBoss7TentacleNeedle::run_task() {
     switch (state) {
-    case BARBA_RAY_NEEDLE_STATE_WAIT:
+    case STATE_WAIT:
         advance_needle_timer();
         return;
-    case BARBA_RAY_NEEDLE_STATE_RISE:
+    case STATE_RISE:
         update_retract_state();
         return;
-    case BARBA_RAY_NEEDLE_STATE_STING:
+    case STATE_STING:
         damage_nearby_players();
         return;
-    case BARBA_RAY_NEEDLE_STATE_SINK:
+    case STATE_SINK:
         update_sink();
         return;
     }
@@ -572,7 +572,7 @@ void TBoss7TentacleNeedle::render() {
 
 void TBoss7TentacleNeedle::advance_needle_timer() {
     if (timer == 30) {
-        state = BARBA_RAY_NEEDLE_STATE_RISE;
+        state = STATE_RISE;
         frame = 14.0f;
         return;
     }
@@ -584,7 +584,7 @@ void TBoss7TentacleNeedle::update_retract_state() {
         restart_particle_effect();
     }
     if (advance_toward_limit(1.0f) != 0) {
-        state = BARBA_RAY_NEEDLE_STATE_STING;
+        state = STATE_STING;
         timer = 0;
         motion = boss7_tentacle_needle_motions[1];
         frame = 0.0f;
@@ -614,7 +614,7 @@ void TBoss7TentacleNeedle::damage_nearby_players() {
         }
     }
     if (timer == 60) {
-        state = BARBA_RAY_NEEDLE_STATE_SINK;
+        state = STATE_SINK;
         timer = 0;
         motion = boss7_tentacle_needle_motions[2];
         frame = 0.0f;

@@ -18,15 +18,15 @@ struct TBoss3VoloptP01Params {
     s32 values[1];
 };
 
-// The modes, named after their handlers in dispatch_state; run_hit_reaction requests VOLOPT_P01_MODE_HIT.
-enum TBoss3VoloptP01_mode {
-    VOLOPT_P01_MODE_IDLE = 0,
-    VOLOPT_P01_MODE_ATTACK = 2,
-    VOLOPT_P01_MODE_HIT = 4,
-    VOLOPT_P01_MODE_BREAKUP = 5,
-};
-
 struct TBoss3VoloptP01 : public TObjEnemyCustom {
+    // The modes, named after their handlers in dispatch_state; run_hit_reaction requests MODE_HIT.
+    enum mode_id {
+        MODE_IDLE = 0,
+        MODE_ATTACK = 2,
+        MODE_HIT = 4,
+        MODE_BREAKUP = 5,
+    };
+
     TBoss3VoloptP01(TBoss3Volopt *parent, s32 index, u16 id, s32 group);
     TBoss3VoloptP01(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss3VoloptP01();

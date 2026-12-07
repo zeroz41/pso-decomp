@@ -29,12 +29,12 @@ TObjVoloptShutter::~TObjVoloptShutter() {}
 
 void TObjVoloptShutter::run_task() {
     switch (state) {
-    case VOLOPT_SHUTTER_STATE_IDLE:
+    case STATE_IDLE:
         break;
-    case VOLOPT_SHUTTER_STATE_CLOSING:
+    case STATE_CLOSING:
         update_shutter_slide();
         break;
-    case VOLOPT_SHUTTER_STATE_OPENING:
+    case STATE_OPENING:
         update_shutter_state();
         break;
     }
@@ -69,7 +69,7 @@ void TObjVoloptShutter::update_shutter_state() {
         offset_z += -1.8f;
         if (offset_z <= -18.0f) {
             offset_z = -18.0f;
-            state = VOLOPT_SHUTTER_STATE_IDLE;
+            state = STATE_IDLE;
         }
         break;
     }
@@ -88,7 +88,7 @@ void TObjVoloptShutter::update_shutter_slide() {
         offset_y -= -0.3f;
         if (offset_y >= 0.0f) {
             offset_y = 0.0f;
-            state = VOLOPT_SHUTTER_STATE_IDLE;
+            state = STATE_IDLE;
         }
         break;
     }

@@ -8,28 +8,28 @@
 struct NJS_OBJECT;
 struct NJS_MOTION;
 
-// TBoss7Tentacle::state and next_state.
-enum TBoss7Tentacle_state {
-    BARBA_RAY_TENTACLE_STATE_SWAY = 0,
-    BARBA_RAY_TENTACLE_STATE_RAISE = 1,
-    BARBA_RAY_TENTACLE_STATE_AIM = 2,
-    BARBA_RAY_TENTACLE_STATE_STRIKE = 3,
-    BARBA_RAY_TENTACLE_STATE_TURN_TO_REST = 4,
-    BARBA_RAY_TENTACLE_STATE_DROP_BACK = 5,
-};
-
-// attack_phase, the steps of BARBA_RAY_TENTACLE_STATE_STRIKE.
-enum TBoss7Tentacle_attack_phase {
-    BARBA_RAY_TENTACLE_ATTACK_SHRINK = 0,
-    BARBA_RAY_TENTACLE_ATTACK_REACH_OUT = 1,
-    BARBA_RAY_TENTACLE_ATTACK_HOLD = 2,
-    BARBA_RAY_TENTACLE_ATTACK_PULL_BACK = 3,
-};
-
 // One of Barba Ray's four tentacles. state is the running behaviour; next_state is the one requested, entered by
 // switch_state().
 class TBoss7Tentacle : public TObject {
 public:
+    // state and next_state.
+    enum state_id {
+        STATE_SWAY = 0,
+        STATE_RAISE = 1,
+        STATE_AIM = 2,
+        STATE_STRIKE = 3,
+        STATE_TURN_TO_REST = 4,
+        STATE_DROP_BACK = 5,
+    };
+
+    // attack_phase, the steps of STATE_STRIKE.
+    enum attack_phase_id {
+        ATTACK_SHRINK = 0,
+        ATTACK_REACH_OUT = 1,
+        ATTACK_HOLD = 2,
+        ATTACK_PULL_BACK = 3,
+    };
+
     // flags bit: the tentacle shrinks out of sight (update_extend_amount) while set.
     enum { HIDDEN = 2 };
 
@@ -71,7 +71,7 @@ public:
     Vec scale;
     s32 state;
     s32 next_state;
-    s32 attack_phase; // BARBA_RAY_TENTACLE_STATE_STRIKE: shrink, reach out, hold, pull back
+    s32 attack_phase; // STATE_STRIKE: shrink, reach out, hold, pull back
     u32 flags;
     Vec position; // the joint's origin, set while striking
     s32 index;    // which of the four tentacles; picks its angle-table entries
@@ -101,7 +101,7 @@ LAYOUT_ASSERT(TBoss7TentacleJoint, offsetof(TBoss7Tentacle, joint) == 0x130);
 LAYOUT_ASSERT(TBoss7TentacleReach, offsetof(TBoss7Tentacle, reach) == 0x158);
 LAYOUT_ASSERT(TBoss7Tentacle_size, sizeof(TBoss7Tentacle) == 0x16C);
 
-// The striking tentacle's draw scale (TBoss7Tentacle::render, BARBA_RAY_TENTACLE_STATE_STRIKE).
+// The striking tentacle's draw scale (TBoss7Tentacle::render, TBoss7Tentacle::STATE_STRIKE).
 extern const f32 boss7_tentacle_draw_scale[3];
 extern const s32 boss7_tentacle_angle_table[4];
 extern const char *boss7_tentacle_needle_name_ptr;

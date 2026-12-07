@@ -13,7 +13,7 @@ int is_boss_phase_reached() {
     }
     phase = dark_falz_controller_instance->get_phase();
     if (game_difficulty_selection == DIFFICULTY_NORMAL) {
-        return (phase >= DARK_FALZ_STATE_DIE_TYPE2) ? 1 : 0;
+        return (phase >= TBoss4DarkFalz::STATE_DIE_TYPE2) ? 1 : 0;
     }
-    return (phase >= DARK_FALZ_STATE_DIE_TYPE3) ? 1 : 0;
+    return (phase >= TBoss4DarkFalz::STATE_DIE_TYPE3) ? 1 : 0;
 }

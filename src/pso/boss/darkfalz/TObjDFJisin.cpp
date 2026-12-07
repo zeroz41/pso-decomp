@@ -674,7 +674,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
             effects[i]->set_flags(0x40);
         }
     }
-    state = DF_HORMING_STATE_LEVEL_OUT;
+    state = STATE_LEVEL_OUT;
 }
 
 #pragma fp_contract reset
@@ -706,13 +706,13 @@ void TObjDFHorming::run_task() {
     target_distance = xyz_distance(&body_center, &target_position);
     VecCopy(&prev_position, &body_center);
     switch (state) {
-    case DF_HORMING_STATE_LEVEL_OUT:
+    case STATE_LEVEL_OUT:
         approach_target_height();
         break;
-    case DF_HORMING_STATE_STEER:
+    case STATE_STEER:
         steer_homing_direction();
         break;
-    case DF_HORMING_STATE_LOCKED:
+    case STATE_LOCKED:
         check_attack_trigger();
         break;
     }
@@ -767,7 +767,7 @@ void TObjDFHorming::approach_target_height() {
         velocity.y -= 0.05f;
     }
     if (fabs_float(dy) < 50.0f) {
-        state = DF_HORMING_STATE_STEER;
+        state = STATE_STEER;
     }
 }
 
@@ -792,7 +792,7 @@ void TObjDFHorming::steer_homing_direction() {
     velocity.y = __fmadds(k, velocity.y, inv * d.y);
     velocity.z = __fmadds(k, velocity.z, inv * d.z);
     if (target_distance <= lock_distance && xyz_distance(&velocity, &prev) <= 0.001f) {
-        state = DF_HORMING_STATE_LOCKED;
+        state = STATE_LOCKED;
     }
 }
 
@@ -801,7 +801,7 @@ void TObjDFHorming::steer_homing_direction() {
 // TObjDFYutai, TBoss4Type3::create_yutai and TObjDFHorming::check_attack_trigger open the TU's text.
 void TObjDFHorming::check_attack_trigger() {
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE && lifetime >= 120 && target_distance > 2.5f * lock_distance) {
-        state = DF_HORMING_STATE_STEER;
+        state = STATE_STEER;
     }
 }
 

@@ -5,30 +5,30 @@
 #include "types.h"
 #include <stddef.h>
 
-// TBoss2Tentacle::state and next_state.
-enum TBoss2Tentacle_state {
-    DE_ROL_LE_TENTACLE_STATE_SWAY = 0,
-    DE_ROL_LE_TENTACLE_STATE_RAISE = 1,
-    DE_ROL_LE_TENTACLE_STATE_AIM = 2,
-    DE_ROL_LE_TENTACLE_STATE_STRIKE = 3,
-    DE_ROL_LE_TENTACLE_STATE_TURN_TO_REST = 4,
-    DE_ROL_LE_TENTACLE_STATE_DROP_BACK = 5,
-};
-
-// attack_phase, the steps of DE_ROL_LE_TENTACLE_STATE_STRIKE.
-enum TBoss2Tentacle_attack_phase {
-    DE_ROL_LE_TENTACLE_ATTACK_SHRINK = 0,
-    DE_ROL_LE_TENTACLE_ATTACK_REACH_OUT = 1,
-    DE_ROL_LE_TENTACLE_ATTACK_HOLD = 2,
-    DE_ROL_LE_TENTACLE_ATTACK_PULL_BACK = 3,
-};
-
 // One of De Rol Le's four tentacles (twin of Barba Ray's TBoss7Tentacle). state is the running behaviour;
 // next_state is the one requested, entered at the top of run_task().
 struct NJS_MOTION;
 
 class TBoss2Tentacle : public TObject {
 public:
+    // state and next_state.
+    enum state_id {
+        STATE_SWAY = 0,
+        STATE_RAISE = 1,
+        STATE_AIM = 2,
+        STATE_STRIKE = 3,
+        STATE_TURN_TO_REST = 4,
+        STATE_DROP_BACK = 5,
+    };
+
+    // attack_phase, the steps of STATE_STRIKE.
+    enum attack_phase_id {
+        ATTACK_SHRINK = 0,
+        ATTACK_REACH_OUT = 1,
+        ATTACK_HOLD = 2,
+        ATTACK_PULL_BACK = 3,
+    };
+
     TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index);
     virtual ~TBoss2Tentacle();
     void request_strike();
@@ -65,7 +65,7 @@ public:
 
     s32 state;
     s32 next_state;
-    s32 attack_phase; // DE_ROL_LE_TENTACLE_STATE_STRIKE: shrink, reach out, hold, pull back
+    s32 attack_phase; // STATE_STRIKE: shrink, reach out, hold, pull back
     u8 pad_28[0x4];
     s32 index; // which of the four tentacles; picks its angle-table entries
     Vec segment_pos[14];

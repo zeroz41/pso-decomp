@@ -52,7 +52,7 @@ void TBoss8DragonPart::run_task() {
     this->update_defense_stat_status();
     if (teammate_state == 0) {
         mode = this->mode;
-        if ((mode == GOL_DRAGON_MODE_DEATH) || (mode == GOL_DRAGON_MODE_FADE_OUT)) {
+        if ((mode == MODE_DEATH) || (mode == MODE_FADE_OUT)) {
             this->actorFlags |= ACTOR_FLAG_DEAD;
         } else {
             this->actorFlags &= ~ACTOR_FLAG_DEAD;

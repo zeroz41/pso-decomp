@@ -51,16 +51,16 @@ struct Boss5GryphonLightningWork {
     s32 frame;
 };
 
-// TBoss5Gryphon::flight_mode, named after its setters (enter_ground_mode, enter_flight_mode, ...).
-enum TBoss5Gryphon_flight_mode {
-    GAL_GRYPHON_FLIGHT_MODE_GROUND = 0,
-    GAL_GRYPHON_FLIGHT_MODE_FLIGHT = 1,
-    GAL_GRYPHON_FLIGHT_MODE_LOW_FLIGHT = 2,
-    GAL_GRYPHON_FLIGHT_MODE_OFFSCREEN = 3,
-    GAL_GRYPHON_FLIGHT_MODE_COUNT = 4,
-};
-
 struct TBoss5Gryphon : public TObjEneDD_ST {
+    // flight_mode, named after its setters (enter_ground_mode, enter_flight_mode, ...).
+    enum flight_mode_id {
+        FLIGHT_MODE_GROUND = 0,
+        FLIGHT_MODE_FLIGHT = 1,
+        FLIGHT_MODE_LOW_FLIGHT = 2,
+        FLIGHT_MODE_OFFSCREEN = 3,
+        FLIGHT_MODE_COUNT = 4,
+    };
+
     TBoss5Gryphon(TObject *parent, EnemyPlacement *data);
     virtual ~TBoss5Gryphon();
     int get_flag_bit6();
@@ -135,7 +135,7 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     u32 flags;            // 1 destroy, 2 remote action pending, 0x40 get_flag_bit6
     TObject sub_tasks;    // the Colli and Snarl tasks hang under it; run_task runs its tasks
     s32 run_mode;         // 0 runs the actions, 1 holds them while the lobby is not ready
-    s32 flight_mode;      // a TBoss5Gryphon_flight_mode, set by the enter_*_mode setters
+    s32 flight_mode;      // a flight_mode_id, set by the enter_*_mode setters
     Vec body_points[10];  // update_local_colliders_from_world turns them into body offsets
     Vec sound_origin;     // projected from the camera each frame; sounds play from it
     Vec last_body_center; // body_center, copied at the end of each run_task

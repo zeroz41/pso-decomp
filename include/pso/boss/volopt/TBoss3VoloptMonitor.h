@@ -5,18 +5,18 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/system/vector.h"
 
-// The modes, named after their handlers in dispatch_state.
-enum TBoss3VoloptMonitor_mode {
-    VOLOPT_MONITOR_MODE_WAIT = 0,
-    VOLOPT_MONITOR_MODE_IDLE = 1,
-    VOLOPT_MONITOR_MODE_HIT = 4,
-    VOLOPT_MONITOR_MODE_DESTROYED = 5,
-};
-
 // Vol Opt's wall monitors: six walls of four, slot = wall * 4 + position.
 #define VOLOPT_MONITOR_SLOTS 24
 
 struct TBoss3VoloptMonitor : public TObjEnemyCustom {
+    // The modes, named after their handlers in dispatch_state.
+    enum mode_id {
+        MODE_WAIT = 0,
+        MODE_IDLE = 1,
+        MODE_HIT = 4,
+        MODE_DESTROYED = 5,
+    };
+
     TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s32 slot_index, s32 start_timer);
     TBoss3VoloptMonitor(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss3VoloptMonitor();

@@ -30,52 +30,52 @@ struct DragonEffectResource {
     s32 particle_ids[8];
 };
 
-// The mode numbers, named after their handlers in dispatch_action.
-enum TBoss1Dragon_mode {
-    DRAGON_MODE_IDLE = 0,
-    DRAGON_MODE_STAND = 1,
-    DRAGON_MODE_WALKING = 2,
-    DRAGON_MODE_BREATH_ATTACK = 3,
-    DRAGON_MODE_TAIL_ATTACK = 4,
-    DRAGON_MODE_LIFT = 5,
-    DRAGON_MODE_FLIGHT = 6,
-    DRAGON_MODE_AIR_FIRE = 7,
-    DRAGON_MODE_FALL = 8,
-    DRAGON_MODE_HEAD_DOWN_ATTACK = 9,
-    DRAGON_MODE_FALL_TO_HEAD_DOWN_ATTACK = 10,
-    DRAGON_MODE_FALL_TO_STRETCH = 11,
-    DRAGON_MODE_FALL_TO_DEATH = 12,
-    DRAGON_MODE_STRETCH = 13,
-    DRAGON_MODE_ROAR = 14,
-    DRAGON_MODE_DIVE = 15,
-    DRAGON_MODE_BURROW_FIRST_INWARD_RUN = 16,
-    DRAGON_MODE_BURROW_REPEAT_INWARD_RUN = 17,
-    DRAGON_MODE_BURROW_OUTWARD_RUN = 18,
-    DRAGON_MODE_EMERGENCE = 19,
-    DRAGON_MODE_DEATH = 21,
-    DRAGON_MODE_FADE = 22,
-    DRAGON_MODE_CONTROLLED_STAND = 23,
-    DRAGON_MODE_CONTROLLED_WALK = 24,
-    DRAGON_MODE_CONTROLLED_HOVER = 25,
-    DRAGON_MODE_CONTROLLED_FLIGHT = 26,
-    DRAGON_MODE_CONTROLLED_BURROW = 27,
-    DRAGON_MODE_CONTROLLED_BURROW_RUN = 28,
-    DRAGON_MODE_APPEARANCE = 29,
-    DRAGON_MODE_WAIT_FOR_PLAYERS = 30,
-    DRAGON_MODE_WANDER = 31,
-    DRAGON_MODE_SPINNING_PROJECTILE_ATTACK = 34,
-    DRAGON_MODE_SPIRAL = 35,
-    DRAGON_MODE_CIRCLE_FLIGHT = 36,
-    DRAGON_MODE_UNDERGROUND_RUN = 37,
-};
-
-// Entries of the action sequence tables that are not modes (next_sequence_action).
-enum TBoss1Dragon_sequence_marker {
-    DRAGON_SEQUENCE_RESTART_PRIMARY = 32,   // back to the start of the primary sequence (cursor 0)
-    DRAGON_SEQUENCE_RESTART_SECONDARY = 33, // back to the start of the secondary sequence (cursor 50)
-};
-
 struct TBoss1Dragon : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action.
+    enum mode_id {
+        MODE_IDLE = 0,
+        MODE_STAND = 1,
+        MODE_WALKING = 2,
+        MODE_BREATH_ATTACK = 3,
+        MODE_TAIL_ATTACK = 4,
+        MODE_LIFT = 5,
+        MODE_FLIGHT = 6,
+        MODE_AIR_FIRE = 7,
+        MODE_FALL = 8,
+        MODE_HEAD_DOWN_ATTACK = 9,
+        MODE_FALL_TO_HEAD_DOWN_ATTACK = 10,
+        MODE_FALL_TO_STRETCH = 11,
+        MODE_FALL_TO_DEATH = 12,
+        MODE_STRETCH = 13,
+        MODE_ROAR = 14,
+        MODE_DIVE = 15,
+        MODE_BURROW_FIRST_INWARD_RUN = 16,
+        MODE_BURROW_REPEAT_INWARD_RUN = 17,
+        MODE_BURROW_OUTWARD_RUN = 18,
+        MODE_EMERGENCE = 19,
+        MODE_DEATH = 21,
+        MODE_FADE = 22,
+        MODE_CONTROLLED_STAND = 23,
+        MODE_CONTROLLED_WALK = 24,
+        MODE_CONTROLLED_HOVER = 25,
+        MODE_CONTROLLED_FLIGHT = 26,
+        MODE_CONTROLLED_BURROW = 27,
+        MODE_CONTROLLED_BURROW_RUN = 28,
+        MODE_APPEARANCE = 29,
+        MODE_WAIT_FOR_PLAYERS = 30,
+        MODE_WANDER = 31,
+        MODE_SPINNING_PROJECTILE_ATTACK = 34,
+        MODE_SPIRAL = 35,
+        MODE_CIRCLE_FLIGHT = 36,
+        MODE_UNDERGROUND_RUN = 37,
+    };
+
+    // Entries of the action sequence tables that are not modes (next_sequence_action).
+    enum sequence_marker_id {
+        SEQUENCE_RESTART_PRIMARY = 32,   // back to the start of the primary sequence (cursor 0)
+        SEQUENCE_RESTART_SECONDARY = 33, // back to the start of the secondary sequence (cursor 50)
+    };
+
     TBoss1Dragon(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss1Dragon();
     static void load_resources();

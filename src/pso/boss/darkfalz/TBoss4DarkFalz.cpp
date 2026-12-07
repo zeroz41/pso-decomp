@@ -241,7 +241,8 @@ void handle_6x19_dark_falz_actions(game_subcommand *subcommand) {
     if (boss == NULL) {
         return;
     }
-    if (cmd->state != -1 && cmd->state >= 0 && cmd->state < DARK_FALZ_STATE_COUNT && cmd->state != boss->get_phase()) {
+    if (cmd->state != -1 && cmd->state >= 0 && cmd->state < TBoss4DarkFalz::STATE_COUNT &&
+        cmd->state != boss->get_phase()) {
         boss->change_state(cmd->state);
     }
     arg = cmd->form_action;
@@ -249,22 +250,22 @@ void handle_6x19_dark_falz_actions(game_subcommand *subcommand) {
         return;
     }
     switch (boss->get_phase()) {
-    case DARK_FALZ_STATE_APP_TYPE1:
-    case DARK_FALZ_STATE_TYPE1:
+    case TBoss4DarkFalz::STATE_APP_TYPE1:
+    case TBoss4DarkFalz::STATE_TYPE1:
         if (TBoss4DarkFalz::type1_instance != NULL) {
             TBoss4DarkFalz::type1_instance->apply_packed_state(arg);
         }
         break;
-    case DARK_FALZ_STATE_APP_TYPE2:
-    case DARK_FALZ_STATE_TYPE2:
-    case DARK_FALZ_STATE_DIE_TYPE2:
+    case TBoss4DarkFalz::STATE_APP_TYPE2:
+    case TBoss4DarkFalz::STATE_TYPE2:
+    case TBoss4DarkFalz::STATE_DIE_TYPE2:
         if (TBoss4DarkFalz::type2_instance != NULL) {
             TBoss4DarkFalz::type2_instance->apply_packed_state(arg);
         }
         break;
-    case DARK_FALZ_STATE_DEMO_WARP3:
-    case DARK_FALZ_STATE_TYPE3:
-    case DARK_FALZ_STATE_DIE_TYPE3:
+    case TBoss4DarkFalz::STATE_DEMO_WARP3:
+    case TBoss4DarkFalz::STATE_TYPE3:
+    case TBoss4DarkFalz::STATE_DIE_TYPE3:
         if (TBoss4DarkFalz::type3_instance != NULL) {
             TBoss4DarkFalz::type3_instance->apply_packed_state(arg);
         }
@@ -317,15 +318,15 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     push_players_out_of_zone(0);
     state_index = -1;
-    change_state(DARK_FALZ_STATE_WAIT_CASKET);
+    change_state(STATE_WAIT_CASKET);
 }
 
 TBoss4DarkFalz::~TBoss4DarkFalz() {
     TBoss4Fade *object;
     switch (state_index) {
-    case DARK_FALZ_STATE_GET_RING:
-    case DARK_FALZ_STATE_DIE_TYPE3:
-    case DARK_FALZ_STATE_OL_ENDING:
+    case STATE_GET_RING:
+    case STATE_DIE_TYPE3:
+    case STATE_OL_ENDING:
         this->send_entity_set_flags();
         break;
     }
@@ -357,8 +358,8 @@ TBoss4DarkFalz::~TBoss4DarkFalz() {
 void TBoss4DarkFalz::run_death_reaction() {}
 
 void TBoss4DarkFalz::run_task() {
-    if ((state_index != DARK_FALZ_STATE_EDITOR) && check_demo_mode()) {
-        change_state(DARK_FALZ_STATE_EDITOR);
+    if ((state_index != STATE_EDITOR) && check_demo_mode()) {
+        change_state(STATE_EDITOR);
     }
     if (TObjEneDD::query_teammate_state() == 0) {
         update_visible_flag();
@@ -379,7 +380,7 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
     s32 state;
     s32 timer;
     state = this->state_index;
-    if (state >= DARK_FALZ_STATE_DIE_TYPE2 || state < DARK_FALZ_STATE_ZAKO) {
+    if (state >= STATE_DIE_TYPE2 || state < STATE_ZAKO) {
         return;
     }
     {
@@ -767,8 +768,8 @@ s32 TBoss4DarkFalz::is_active() {
 
     active = 0;
     if (TBoss4DarkFalz::get_instance() != NULL) {
-        if (TBoss4DarkFalz::get_instance()->get_state() != BOSS4_TYPE1_STATE_DEAD) {
-            if (TBoss4DarkFalz::get_instance()->get_state() != BOSS4_TYPE1_STATE_WAITKILL) {
+        if (TBoss4DarkFalz::get_instance()->get_state() != TBoss4Type1::STATE_DEAD) {
+            if (TBoss4DarkFalz::get_instance()->get_state() != TBoss4Type1::STATE_WAITKILL) {
                 active = 1;
             }
         }
@@ -781,8 +782,8 @@ s32 TBoss4DarkFalz::is_state_ready() {
 
     ready = 0;
     if (get_type2_instance() != NULL) {
-        if (get_type2_instance()->get_phase() != BOSS4_TYPE2_ACTION_DEAD) {
-            if (get_type2_instance()->get_phase() != BOSS4_TYPE2_ACTION_WAITKILL) {
+        if (get_type2_instance()->get_phase() != TBoss4Type2::ACTION_DEAD) {
+            if (get_type2_instance()->get_phase() != TBoss4Type2::ACTION_WAITKILL) {
                 ready = 1;
             }
         }
@@ -795,8 +796,8 @@ s32 TObjDFHorming::is_boss_active() {
 
     active = 0;
     if (TBoss4DarkFalz::get_type3_instance() != NULL) {
-        if (TBoss4DarkFalz::get_type3_instance()->get_action_state() != BOSS4_TYPE3_STATE_DEAD) {
-            if (TBoss4DarkFalz::get_type3_instance()->get_action_state() != BOSS4_TYPE3_STATE_WAITKILL) {
+        if (TBoss4DarkFalz::get_type3_instance()->get_action_state() != TBoss4Type3::STATE_DEAD) {
+            if (TBoss4DarkFalz::get_type3_instance()->get_action_state() != TBoss4Type3::STATE_WAITKILL) {
                 active = 1;
             }
         }

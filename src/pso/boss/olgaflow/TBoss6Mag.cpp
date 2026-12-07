@@ -141,7 +141,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     fade = 0.0f;
     sync_hp();
     clear_particle_emitters();
-    set_action(BOSS6_MAG_ACTION_START);
+    set_action(ACTION_START);
 }
 
 TBoss6Mag::~TBoss6Mag() {
@@ -251,14 +251,14 @@ void TBoss6Mag::run_hit_reaction() {
 
 void TBoss6Mag::run_death_reaction() {
     switch (action) {
-    case BOSS6_MAG_ACTION_SHOOT:
-    case BOSS6_MAG_ACTION_DEAD:
-    case BOSS6_MAG_ACTION_REVIVAL:
+    case ACTION_SHOOT:
+    case ACTION_DEAD:
+    case ACTION_REVIVAL:
         return;
     default:
         owner->on_mag_dead();
         hit_flash = 1.0f;
-        set_action(BOSS6_MAG_ACTION_DEAD);
+        set_action(ACTION_DEAD);
         play_sound_effect(0x69E17, &position, 0, 0);
         break;
     }
@@ -624,7 +624,7 @@ void TBoss6Mag::turn_toward_target() {
     }
     subtract_vector(&v, &position);
     turn = 0x1B4;
-    if (owner->get_state() == BOSS6_TYPE2_ACTION_DPB) {
+    if (owner->get_state() == TBoss6Type2::ACTION_DPB) {
         turn = 0x6D0;
     }
     calc_dir_angles(&yaw, &pitch, &v);
@@ -639,7 +639,7 @@ void TBoss6Mag::apply_random_drift() {
     f32 k;
     compute_random_dir_vec(&v, rotation.y, rotation.x);
     k = 1.3333334f;
-    if (owner->get_state() == BOSS6_TYPE2_ACTION_DPB) {
+    if (owner->get_state() == TBoss6Type2::ACTION_DPB) {
         k *= chase_speed_scale;
     }
     v.x = v.x * k;
@@ -696,7 +696,7 @@ void TBoss6Mag::set_mine_targets(Vec *points, s32 count) {
         VecCopy(&mine_targets[i], &points[i]);
     }
     mine_count = n;
-    set_action(BOSS6_MAG_ACTION_SHOOT);
+    set_action(ACTION_SHOOT);
 }
 
 void TBoss6Mag::spawn_mag_mines() {
@@ -749,7 +749,7 @@ void TBoss6Mag::update_rotation_ramp() {
 }
 
 s32 TBoss6Mag::is_action_ready() {
-    if (action == BOSS6_MAG_ACTION_CHASE_PL && chase_target.client_id != NO_ENTITY_ID && position.y <= 75.0f) {
+    if (action == ACTION_CHASE_PL && chase_target.client_id != NO_ENTITY_ID && position.y <= 75.0f) {
         return 1;
     }
     return 0;
@@ -1029,8 +1029,8 @@ void TBoss6Mag::destroy_part_object(s32 index) {
 
 s32 TBoss6Mag::is_phase_active() {
     switch (action) {
-    case BOSS6_MAG_ACTION_DEAD:
-    case BOSS6_MAG_ACTION_REVIVAL:
+    case ACTION_DEAD:
+    case ACTION_REVIVAL:
         return 0;
     }
     return 1;

@@ -60,18 +60,18 @@ struct TBoss6MagEmitter {
     s32 node;
 };
 
-// The mag's actions: the rows of boss6_type2_action_table, named as the table names them ("SET_SHOLDER" spelled out).
-enum TBoss6Mag_action {
-    BOSS6_MAG_ACTION_START = 0,
-    BOSS6_MAG_ACTION_SET_SHOULDER = 1,
-    BOSS6_MAG_ACTION_CHASE_PL = 2,
-    BOSS6_MAG_ACTION_SHOOT = 3,
-    BOSS6_MAG_ACTION_DEAD = 4,
-    BOSS6_MAG_ACTION_REVIVAL = 5,
-    BOSS6_MAG_ACTION_COUNT = 6,
-};
-
 struct TBoss6Mag : public TObjEnemy {
+    // The mag's actions: the rows of boss6_type2_action_table, named as the table names them ("SET_SHOLDER" spelled out).
+    enum action_id {
+        ACTION_START = 0,
+        ACTION_SET_SHOULDER = 1,
+        ACTION_CHASE_PL = 2,
+        ACTION_SHOOT = 3,
+        ACTION_DEAD = 4,
+        ACTION_REVIVAL = 5,
+        ACTION_COUNT = 6,
+    };
+
     TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params);
     virtual ~TBoss6Mag();
     virtual void run_task();
@@ -191,7 +191,7 @@ struct TBoss6MagAction {
     void (TBoss6Mag::*update)();
 };
 
-extern TBoss6MagAction boss6_type2_action_table[BOSS6_MAG_ACTION_COUNT];
+extern TBoss6MagAction boss6_type2_action_table[TBoss6Mag::ACTION_COUNT];
 
 void copy_mag_ramp(TBoss6MagRamp *dst, TBoss6MagRamp *src);
 void copy_mag_target(TBoss6MagTarget *dst, TBoss6MagTarget *src);

@@ -75,17 +75,17 @@ struct TBoss3VoloptPositionPacket : game_subcommand {
     void send();
 };
 
-// The modes, named after their handlers in dispatch_mode.
-enum TBoss3Volopt_mode {
-    VOLOPT_MODE_SPAWN_PARTS = 0,
-    VOLOPT_MODE_INTRO_CUTSCENE = 1,
-    VOLOPT_MODE_PHASE1 = 2,
-    VOLOPT_MODE_PHASE2_INTRO = 3,
-    VOLOPT_MODE_PHASE2 = 4,
-    VOLOPT_MODE_DEAD = 5,
-};
-
 struct TBoss3Volopt : public TObjEnemyCustom {
+    // The modes, named after their handlers in dispatch_mode.
+    enum mode_id {
+        MODE_SPAWN_PARTS = 0,
+        MODE_INTRO_CUTSCENE = 1,
+        MODE_PHASE1 = 2,
+        MODE_PHASE2_INTRO = 3,
+        MODE_PHASE2 = 4,
+        MODE_DEAD = 5,
+    };
+
     TBoss3Volopt(EnemyPlacement *set_data);
     virtual ~TBoss3Volopt();
     virtual void render();

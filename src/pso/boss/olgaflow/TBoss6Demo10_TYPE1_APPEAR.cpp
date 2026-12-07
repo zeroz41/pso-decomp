@@ -116,7 +116,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         emitter->set_position(origin);
     }
     timer++;
-    if ((timer >= 500) || (plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_START)) {
+    if ((timer >= 500) || (plot->get_scene_state() != TBoss6PlotFalz::STATE_DEMO_START)) {
         queue_destruction();
     }
 }

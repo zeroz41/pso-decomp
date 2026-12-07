@@ -179,7 +179,7 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
         break;
     }
     timer++;
-    if (timer >= 407 || plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_APP_T2) {
+    if (timer >= 407 || plot->get_scene_state() != TBoss6PlotFalz::STATE_DEMO_APP_T2) {
         queue_destruction();
     }
 }

@@ -71,53 +71,53 @@ struct Boss6PartPositionSource {
     s32 idx;
 };
 
-// The first form's actions: the rows of boss6_type1_action_table, named as the table names them.
-enum TBoss6Type1_action {
-    BOSS6_TYPE1_ACTION_APPEAR = 0,
-    BOSS6_TYPE1_ACTION_RND_FLOAT = 1,
-    BOSS6_TYPE1_ACTION_RND_MOVE = 2,
-    BOSS6_TYPE1_ACTION_KAKUSAN = 3,
-    BOSS6_TYPE1_ACTION_KAKUSAN_MV = 4,
-    BOSS6_TYPE1_ACTION_SWORD = 5,
-    BOSS6_TYPE1_ACTION_SWORD2 = 6,
-    BOSS6_TYPE1_ACTION_SWORD3 = 7,
-    BOSS6_TYPE1_ACTION_SWORD_MV = 8,
-    BOSS6_TYPE1_ACTION_SWORD_MV2 = 9,
-    BOSS6_TYPE1_ACTION_SWORD_MV3 = 10,
-    BOSS6_TYPE1_ACTION_SWORD_U = 11,
-    BOSS6_TYPE1_ACTION_SWORD_U2 = 12,
-    BOSS6_TYPE1_ACTION_SWORD_U3 = 13,
-    BOSS6_TYPE1_ACTION_SWORD_U4 = 14,
-    BOSS6_TYPE1_ACTION_SWORD_U5 = 15,
-    BOSS6_TYPE1_ACTION_SWORD_D = 16,
-    BOSS6_TYPE1_ACTION_SWORD_D2 = 17,
-    BOSS6_TYPE1_ACTION_SWORD_D3 = 18,
-    BOSS6_TYPE1_ACTION_SWORD_D4 = 19,
-    BOSS6_TYPE1_ACTION_SWORD_D5 = 20,
-    BOSS6_TYPE1_ACTION_TAILATK_MV = 21,
-    BOSS6_TYPE1_ACTION_FLLSR_MV = 22,
-    BOSS6_TYPE1_ACTION_SCREAM = 23,
-    BOSS6_TYPE1_ACTION_CHAL_UD = 24,
-    BOSS6_TYPE1_ACTION_CHAL_FLOAT = 25,
-    BOSS6_TYPE1_ACTION_GOTO_CENTOP = 26,
-    BOSS6_TYPE1_ACTION_CENTOP_D = 27,
-    BOSS6_TYPE1_ACTION_CENTOP_U = 28,
-    BOSS6_TYPE1_ACTION_DOWN_CENTOP = 29,
-    BOSS6_TYPE1_ACTION_LAND_CENTOP = 30,
-    BOSS6_TYPE1_ACTION_BOMB_CENTOP = 31,
-    BOSS6_TYPE1_ACTION_TKOF_CENTOP = 32,
-    BOSS6_TYPE1_ACTION_RET_RND_UD = 33,
-    BOSS6_TYPE1_ACTION_GOTO_CENBTM = 34,
-    BOSS6_TYPE1_ACTION_CENBTM_D = 35,
-    BOSS6_TYPE1_ACTION_CENBTM_U = 36,
-    BOSS6_TYPE1_ACTION_PUT_MINE = 37,
-    BOSS6_TYPE1_ACTION_RET_RND_DU = 38,
-    BOSS6_TYPE1_ACTION_WAITNEXT = 39,
-    BOSS6_TYPE1_ACTION_DEAD = 40,
-    BOSS6_TYPE1_ACTION_COUNT = 41,
-};
-
 struct TBoss6Type1 : public TObjEnemy {
+    // The first form's actions: the rows of boss6_type1_action_table, named as the table names them.
+    enum action_id {
+        ACTION_APPEAR = 0,
+        ACTION_RND_FLOAT = 1,
+        ACTION_RND_MOVE = 2,
+        ACTION_KAKUSAN = 3,
+        ACTION_KAKUSAN_MV = 4,
+        ACTION_SWORD = 5,
+        ACTION_SWORD2 = 6,
+        ACTION_SWORD3 = 7,
+        ACTION_SWORD_MV = 8,
+        ACTION_SWORD_MV2 = 9,
+        ACTION_SWORD_MV3 = 10,
+        ACTION_SWORD_U = 11,
+        ACTION_SWORD_U2 = 12,
+        ACTION_SWORD_U3 = 13,
+        ACTION_SWORD_U4 = 14,
+        ACTION_SWORD_U5 = 15,
+        ACTION_SWORD_D = 16,
+        ACTION_SWORD_D2 = 17,
+        ACTION_SWORD_D3 = 18,
+        ACTION_SWORD_D4 = 19,
+        ACTION_SWORD_D5 = 20,
+        ACTION_TAILATK_MV = 21,
+        ACTION_FLLSR_MV = 22,
+        ACTION_SCREAM = 23,
+        ACTION_CHAL_UD = 24,
+        ACTION_CHAL_FLOAT = 25,
+        ACTION_GOTO_CENTOP = 26,
+        ACTION_CENTOP_D = 27,
+        ACTION_CENTOP_U = 28,
+        ACTION_DOWN_CENTOP = 29,
+        ACTION_LAND_CENTOP = 30,
+        ACTION_BOMB_CENTOP = 31,
+        ACTION_TKOF_CENTOP = 32,
+        ACTION_RET_RND_UD = 33,
+        ACTION_GOTO_CENBTM = 34,
+        ACTION_CENBTM_D = 35,
+        ACTION_CENBTM_U = 36,
+        ACTION_PUT_MINE = 37,
+        ACTION_RET_RND_DU = 38,
+        ACTION_WAITNEXT = 39,
+        ACTION_DEAD = 40,
+        ACTION_COUNT = 41,
+    };
+
     TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params);
     virtual ~TBoss6Type1();
     void render_laser();
@@ -384,7 +384,7 @@ struct TBoss6Type1Action {
     void (TBoss6Type1::*update)();
 };
 
-extern TBoss6Type1Action boss6_type1_action_table[BOSS6_TYPE1_ACTION_COUNT];
+extern TBoss6Type1Action boss6_type1_action_table[TBoss6Type1::ACTION_COUNT];
 
 // Scene archive ids of the two Olga Flow body part models.
 extern s32 boss6_type1_part_model_ids[];

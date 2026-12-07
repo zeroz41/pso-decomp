@@ -10,17 +10,17 @@ struct NJS_OBJECT;
 struct NJS_MOTION;
 class TParticleCtrl;
 
-// TBoss7TentacleNeedle::state.
-enum TBoss7TentacleNeedle_state {
-    BARBA_RAY_NEEDLE_STATE_WAIT = 0,
-    BARBA_RAY_NEEDLE_STATE_RISE = 1,
-    BARBA_RAY_NEEDLE_STATE_STING = 2,
-    BARBA_RAY_NEEDLE_STATE_SINK = 3,
-};
-
 // A needle Barba Ray drives up through the floor under a player: it waits, rises (motion 0), stings every
 // player standing over it (motion 1) and sinks away (motion 2).
 struct TBoss7TentacleNeedle : public TObject {
+    // Values of state.
+    enum state_id {
+        STATE_WAIT = 0,
+        STATE_RISE = 1,
+        STATE_STING = 2,
+        STATE_SINK = 3,
+    };
+
     TBoss7TentacleNeedle(TObject *parent, Vec *pos);
     virtual ~TBoss7TentacleNeedle();
     virtual void render();

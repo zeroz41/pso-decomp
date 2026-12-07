@@ -87,7 +87,7 @@ s32 TBoss6PlotFalz::is_phase_reached() {
     if (!p) {
         return 0;
     }
-    return TBoss6PlotFalz::instance->get_scene_state() >= BOSS6_PLOT_STATE_DEMO_END ? 1 : 0;
+    return TBoss6PlotFalz::instance->get_scene_state() >= STATE_DEMO_END ? 1 : 0;
 }
 
 s32 TBoss6PlotFalz::is_flag_set() {
@@ -519,7 +519,7 @@ f32 TBoss6PlotFalz::get_value() {
 
 s32 TBoss6PlotFalz::is_boss_active() {
     if ((TBoss6PlotFalz::type2_instance == NULL) ||
-        (TBoss6PlotFalz::type2_instance->get_state() == BOSS6_TYPE2_ACTION_DEAD)) {
+        (TBoss6PlotFalz::type2_instance->get_state() == TBoss6Type2::ACTION_DEAD)) {
         return 0;
     }
     return 1;
@@ -527,7 +527,7 @@ s32 TBoss6PlotFalz::is_boss_active() {
 
 s32 TBoss6PlotFalz::is_type1_active() {
     if ((TBoss6PlotFalz::type1_instance == NULL) ||
-        (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == BOSS6_TYPE1_ACTION_DEAD)) {
+        (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == TBoss6Type1::ACTION_DEAD)) {
         return 0;
     }
     return 1;
@@ -895,7 +895,7 @@ void handle_6xA3_olga_flow_boss_actions(game_subcommand *subcommand) {
     boss = (TBoss6PlotFalz *)get_enemy_entity(message->header.client_id);
     if (boss != NULL && boss == TBoss6PlotFalz::instance) {
         phase = message->phase;
-        if (phase >= 0 && phase < BOSS6_PLOT_STATE_COUNT && phase != boss->get_scene_state()) {
+        if (phase >= 0 && phase < TBoss6PlotFalz::STATE_COUNT && phase != boss->get_scene_state()) {
             boss->set_state(phase);
         }
         mode = message->mode;
@@ -922,14 +922,14 @@ void TBoss6PlotFalz::send_6xA3_action(s8 phase) {
 
 TBoss6PlotFalz::~TBoss6PlotFalz() {
     switch (state_index) {
-    case BOSS6_PLOT_STATE_DEMO_END:
-    case BOSS6_PLOT_STATE_OL_ENDING:
+    case STATE_DEMO_END:
+    case STATE_OL_ENDING:
         send_entity_set_flags();
         break;
     }
     if (!this->is_online_or_split_screen()) {
         stop_audio_streams();
-        if (state_index == BOSS6_PLOT_STATE_DEMO_END) {
+        if (state_index == STATE_DEMO_END) {
             play_area_music("HALL.adx");
         }
     }
@@ -993,7 +993,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     TBoss6PlotFalz::fade_amount = -1.0f;
     spawn_variant = 0;
     state_index = -1;
-    set_state(BOSS6_PLOT_STATE_FALL_ELEV);
+    set_state(STATE_FALL_ELEV);
 }
 
 #pragma pop

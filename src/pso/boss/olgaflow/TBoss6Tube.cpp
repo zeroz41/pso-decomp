@@ -70,7 +70,7 @@ TBoss6Tube::TBoss6Tube(TObject *parent) : TObject(parent) {
     scroll_phase = 0;
     TBoss6Tube::reset_state();
     timer = 0;
-    state = BOSS6_TUBE_STATE_COUNTDOWN;
+    state = STATE_COUNTDOWN;
 }
 
 TBoss6Tube::~TBoss6Tube() {
@@ -80,14 +80,14 @@ TBoss6Tube::~TBoss6Tube() {
 void TBoss6Tube::run_task() {
     if ((run_task_check_stub() == 0) && (TObjEneDD::query_teammate_state() == 0)) {
         switch (state) {
-        case BOSS6_TUBE_STATE_COUNTDOWN:
+        case STATE_COUNTDOWN:
             update_timer();
             return;
-        case BOSS6_TUBE_STATE_WARP:
+        case STATE_WARP:
             spawn_trap();
             update_scroll_delta();
             return;
-        case BOSS6_TUBE_STATE_WOBBLE:
+        case STATE_WOBBLE:
             update_wobble();
             break;
         }
@@ -98,7 +98,7 @@ void TBoss6Tube::update_timer() {
     timer = timer + 1;
     if ((s32)timer >= 270) {
         timer = 0;
-        state = BOSS6_TUBE_STATE_WARP;
+        state = STATE_WARP;
         play_sound_effect(0x4003351F, 0, 0, 0);
         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
     }
@@ -171,7 +171,7 @@ void TBoss6Tube::render() {
     }
     mode = 0;
     switch (plot_falz->get_scene_state()) {
-    case BOSS6_PLOT_STATE_VS_TYPE1: {
+    case TBoss6PlotFalz::STATE_VS_TYPE1: {
         f32 v = TBoss6PlotFalz::get_value();
         if (v < (-10.0f)) {
             mode = 1;
@@ -180,8 +180,8 @@ void TBoss6Tube::render() {
         }
         break;
     }
-    case BOSS6_PLOT_STATE_DEMO_START:
-    case BOSS6_PLOT_STATE_DEMO_DED_T1:
+    case TBoss6PlotFalz::STATE_DEMO_START:
+    case TBoss6PlotFalz::STATE_DEMO_DED_T1:
         mode = 3;
         break;
     }
@@ -221,11 +221,11 @@ s32 TBoss6Tube::run_task_check_stub() {
 
 void TBoss6Tube::start_wobble() {
     timer = 0;
-    state = BOSS6_TUBE_STATE_WOBBLE;
+    state = STATE_WOBBLE;
 }
 
-// BOSS6_TUBE_STATE_WARP: spawn the trap and run update_scroll_delta.
+// TBoss6Tube::STATE_WARP: spawn the trap and run update_scroll_delta.
 void TBoss6Tube::activate_warp() {
-    state = BOSS6_TUBE_STATE_WARP;
+    state = STATE_WARP;
     play_sound_effect(0x4003351F, 0, 0, 0);
 }

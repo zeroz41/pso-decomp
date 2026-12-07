@@ -233,7 +233,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         break;
     }
     timer++;
-    if (timer >= 714 || plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_END) {
+    if (timer >= 714 || plot->get_scene_state() != TBoss6PlotFalz::STATE_DEMO_END) {
         queue_destruction();
     }
 }

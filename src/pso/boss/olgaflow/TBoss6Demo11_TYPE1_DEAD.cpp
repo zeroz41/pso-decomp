@@ -170,7 +170,7 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
         break;
     }
     timer++;
-    if (timer >= 257 || plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_DED_T1) {
+    if (timer >= 257 || plot->get_scene_state() != TBoss6PlotFalz::STATE_DEMO_DED_T1) {
         queue_destruction();
     }
 }

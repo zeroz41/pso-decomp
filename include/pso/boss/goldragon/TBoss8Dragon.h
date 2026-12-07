@@ -19,60 +19,60 @@ struct ControllerInputContext;
 struct G_GolDragonBossActions_6xA8;
 class TBoss8DragonColli;
 
-// The mode numbers, named after their handlers in dispatch_action.
-enum TBoss8Dragon_mode {
-    GOL_DRAGON_MODE_IDLE = 0,
-    GOL_DRAGON_MODE_STAND = 1,
-    GOL_DRAGON_MODE_WALKING = 2,
-    GOL_DRAGON_MODE_BREATH_ATTACK = 3,
-    GOL_DRAGON_MODE_TAIL_ATTACK = 4,
-    GOL_DRAGON_MODE_LIFT = 5,
-    GOL_DRAGON_MODE_TURN_AND_CHARGE = 6,
-    GOL_DRAGON_MODE_AIR_FIRE = 7,
-    GOL_DRAGON_MODE_FALL = 8,
-    GOL_DRAGON_MODE_HEAD_DOWN_ATTACK = 9,
-    GOL_DRAGON_MODE_FALL_TO_HEAD_DOWN_ATTACK = 10,
-    GOL_DRAGON_MODE_FALL_TO_STRETCH = 11,
-    GOL_DRAGON_MODE_FALL_TO_DEATH = 12,
-    GOL_DRAGON_MODE_STRETCH = 13,
-    GOL_DRAGON_MODE_ROAR = 14,
-    GOL_DRAGON_MODE_DIVE = 15,
-    GOL_DRAGON_MODE_BURROW_FIRST_RUN = 16,
-    GOL_DRAGON_MODE_BURROW_REPEAT_RUN = 17,
-    GOL_DRAGON_MODE_BURROW_OUTWARD_RUN = 18,
-    GOL_DRAGON_MODE_LEAP = 19,
-    GOL_DRAGON_MODE_DEATH = 21,
-    GOL_DRAGON_MODE_FADE = 22,
-    GOL_DRAGON_MODE_FADE_OUT = 23,
-    GOL_DRAGON_MODE_CONTROLLED_STAND = 24,
-    GOL_DRAGON_MODE_CONTROLLED_WALK = 25,
-    GOL_DRAGON_MODE_CONTROLLED_HOVER = 26,
-    GOL_DRAGON_MODE_CONTROLLED_FLIGHT = 27,
-    GOL_DRAGON_MODE_CONTROLLED_BURROW = 28,
-    GOL_DRAGON_MODE_CONTROLLED_BURROW_RUN = 29,
-    GOL_DRAGON_MODE_APPEARANCE = 30,
-    GOL_DRAGON_MODE_WAIT_FOR_PLAYERS = 31,
-    GOL_DRAGON_MODE_WANDER = 32,
-    GOL_DRAGON_MODE_SPINNING_PROJECTILE_ATTACK = 35,
-    GOL_DRAGON_MODE_SPIRAL = 36,
-    GOL_DRAGON_MODE_CIRCLE_FLIGHT = 37,
-    GOL_DRAGON_MODE_UNDERGROUND_RUN = 38,
-    GOL_DRAGON_MODE_VANISH_WALK = 39,
-    GOL_DRAGON_MODE_APPEAR_WALK = 40,
-    GOL_DRAGON_MODE_VANISH_LIFT = 41,
-    GOL_DRAGON_MODE_APPEAR_FALL = 42,
-    GOL_DRAGON_MODE_PARTS_BURROW = 43,
-};
-
-// Entries of the action tables that are not modes (pick_next_action).
-enum TBoss8Dragon_sequence_marker {
-    GOL_DRAGON_SEQUENCE_RESTART_PRIMARY = 33,   // sequenceCursor back to 0: the primary sequence
-    GOL_DRAGON_SEQUENCE_RESTART_SECONDARY = 34, // sequenceCursor back to 50: the secondary sequence
-};
-
 // The gold dragon (Episode 2's Gol Dragon) boss.
 class TBoss8Dragon : public TObjEneDD_ST {
 public:
+    // The mode numbers, named after their handlers in dispatch_action.
+    enum mode_id {
+        MODE_IDLE = 0,
+        MODE_STAND = 1,
+        MODE_WALKING = 2,
+        MODE_BREATH_ATTACK = 3,
+        MODE_TAIL_ATTACK = 4,
+        MODE_LIFT = 5,
+        MODE_TURN_AND_CHARGE = 6,
+        MODE_AIR_FIRE = 7,
+        MODE_FALL = 8,
+        MODE_HEAD_DOWN_ATTACK = 9,
+        MODE_FALL_TO_HEAD_DOWN_ATTACK = 10,
+        MODE_FALL_TO_STRETCH = 11,
+        MODE_FALL_TO_DEATH = 12,
+        MODE_STRETCH = 13,
+        MODE_ROAR = 14,
+        MODE_DIVE = 15,
+        MODE_BURROW_FIRST_RUN = 16,
+        MODE_BURROW_REPEAT_RUN = 17,
+        MODE_BURROW_OUTWARD_RUN = 18,
+        MODE_LEAP = 19,
+        MODE_DEATH = 21,
+        MODE_FADE = 22,
+        MODE_FADE_OUT = 23,
+        MODE_CONTROLLED_STAND = 24,
+        MODE_CONTROLLED_WALK = 25,
+        MODE_CONTROLLED_HOVER = 26,
+        MODE_CONTROLLED_FLIGHT = 27,
+        MODE_CONTROLLED_BURROW = 28,
+        MODE_CONTROLLED_BURROW_RUN = 29,
+        MODE_APPEARANCE = 30,
+        MODE_WAIT_FOR_PLAYERS = 31,
+        MODE_WANDER = 32,
+        MODE_SPINNING_PROJECTILE_ATTACK = 35,
+        MODE_SPIRAL = 36,
+        MODE_CIRCLE_FLIGHT = 37,
+        MODE_UNDERGROUND_RUN = 38,
+        MODE_VANISH_WALK = 39,
+        MODE_APPEAR_WALK = 40,
+        MODE_VANISH_LIFT = 41,
+        MODE_APPEAR_FALL = 42,
+        MODE_PARTS_BURROW = 43,
+    };
+
+    // Entries of the action tables that are not modes (pick_next_action).
+    enum sequence_marker_id {
+        SEQUENCE_RESTART_PRIMARY = 33,   // sequenceCursor back to 0: the primary sequence
+        SEQUENCE_RESTART_SECONDARY = 34, // sequenceCursor back to 50: the secondary sequence
+    };
+
     TBoss8Dragon(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss8Dragon();
     virtual void run_task();
@@ -270,7 +270,7 @@ public:
     void calc_forward_point(f32 *x, f32 *z);
     void update_position_history(); // as TBoss1Dragon::update_position_history
     void set_state_22();
-    // Nonzero once the dragon has left GOL_DRAGON_MODE_APPEARANCE (update_appearance_state).
+    // Nonzero once the dragon has left MODE_APPEARANCE (update_appearance_state).
     s32 has_appeared();
     void check_death();
     void select_next_action();
@@ -311,10 +311,10 @@ public:
     void update_wander_state(s32 event);
     void update_appear_walk_state(s32 event);
     void update_vanish_walk_state(s32 event);
-    // GOL_DRAGON_MODE_UNDERGROUND_RUN, as TBoss1Dragon::handle_fall_state: underground run to the arena centre, then
-    // GOL_DRAGON_MODE_LEAP.
+    // MODE_UNDERGROUND_RUN, as TBoss1Dragon::handle_fall_state: underground run to the arena centre, then
+    // MODE_LEAP.
     void handle_fall_state(s32 event);
-    // As TBoss1Dragon::state_circle_flight: circles underground, then GOL_DRAGON_MODE_UNDERGROUND_RUN.
+    // As TBoss1Dragon::state_circle_flight: circles underground, then MODE_UNDERGROUND_RUN.
     void state_circle_flight(s32 event);
     void handle_walk_state(s32 event);
     // The update_controlled_* handlers run while a player steers the dragon (player_controlled).
@@ -352,9 +352,9 @@ public:
     void handle_tail_attack_state(s32 event);
     void state_breath_attack(s32 event);
     void update_walking_state(s32 event);
-    // A controller sends it to GOL_DRAGON_MODE_BREATH_ATTACK, GOL_DRAGON_MODE_LIFT or GOL_DRAGON_MODE_CONTROLLED_WALK.
+    // A controller sends it to MODE_BREATH_ATTACK, MODE_LIFT or MODE_CONTROLLED_WALK.
     void update_stand_state(s32 event);
-    // No motion of its own; the next choice picks the next action (GOL_DRAGON_MODE_CONTROLLED_STAND when controlled).
+    // No motion of its own; the next choice picks the next action (MODE_CONTROLLED_STAND when controlled).
     void update_idle_state(s32 event);
     static CurvePathPoint dive_height_curve[3];
     static s32 part_stat_param_ids[5];

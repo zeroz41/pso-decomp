@@ -5,14 +5,14 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/enemy/TObjEnemyCustom.h"
 
-// The modes, named after their handlers in dispatch_state (0 and 1 both hover).
-enum TBoss3VoloptHiraisin_mode {
-    VOLOPT_HIRAISIN_MODE_HIT = 4,
-    VOLOPT_HIRAISIN_MODE_DROP = 5,
-    VOLOPT_HIRAISIN_MODE_DESCEND = 7,
-};
-
 struct TBoss3VoloptHiraisin : public TObjEnemyCustom {
+    // The modes, named after their handlers in dispatch_state (0 and 1 both hover).
+    enum mode_id {
+        MODE_HIT = 4,
+        MODE_DROP = 5,
+        MODE_DESCEND = 7,
+    };
+
     TBoss3VoloptHiraisin(TObjBase *parent, u16 id, s32 index);
     TBoss3VoloptHiraisin(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss3VoloptHiraisin();

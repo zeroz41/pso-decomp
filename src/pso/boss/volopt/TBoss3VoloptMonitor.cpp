@@ -270,16 +270,16 @@ void TBoss3VoloptMonitor::run_task() {
 
 void TBoss3VoloptMonitor::dispatch_state() {
     switch (mode) {
-    case VOLOPT_MONITOR_MODE_WAIT:
+    case MODE_WAIT:
         update_wait();
         return;
-    case VOLOPT_MONITOR_MODE_IDLE:
+    case MODE_IDLE:
         update_idle();
         return;
-    case VOLOPT_MONITOR_MODE_HIT:
+    case MODE_HIT:
         update_hit();
         return;
-    case VOLOPT_MONITOR_MODE_DESTROYED:
+    case MODE_DESTROYED:
         update_destroyed();
         return;
     }
@@ -340,7 +340,7 @@ void TBoss3VoloptMonitor::update_hit() {
     case 1:
         if (--timer <= 0) {
             clear_actor_flags(0x200200);
-            this->update_if_active(VOLOPT_MONITOR_MODE_WAIT);
+            this->update_if_active(MODE_WAIT);
             behavior_flags &= ~1;
         }
         break;

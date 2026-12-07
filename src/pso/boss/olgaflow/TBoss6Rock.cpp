@@ -125,12 +125,12 @@ TBoss6Rock::TBoss6Rock(TObject *parent, s32 index) : TObjCollidable(parent) {
     map_csn = 0;
     randomize_motion();
     command = 0;
-    fall_state = BOSS6_ROCK_WAITING;
+    fall_state = FALL_STATE_WAITING;
     marker = create();
 }
 
 TBoss6Rock::~TBoss6Rock() {
-    if (fall_state != BOSS6_ROCK_WAITING) {
+    if (fall_state != FALL_STATE_WAITING) {
         spawn_crush_rocks(&rock_point, kind_index);
     }
     release_object();
@@ -146,20 +146,20 @@ void TBoss6Rock::run_task() {
         return;
     }
     switch (fall_state) {
-    case BOSS6_ROCK_WAITING:
+    case FALL_STATE_WAITING:
         init_spin_params();
         break;
-    case BOSS6_ROCK_FALLING:
+    case FALL_STATE_FALLING:
         update_fall();
         break;
-    case BOSS6_ROCK_LANDED:
+    case FALL_STATE_LANDED:
         break_and_release();
         break;
     }
     if (marker != NULL) {
         NJS_OBJECT *model = get_bml_model(boss6_rock_resource, boss6_rock_kind_params[kind_index].model_id);
         u64 pos = (saddr)&position;
-        marker->set_target(fall_state != BOSS6_ROCK_WAITING, (Vec *)pos, &rotation.x, boss6_rock_texture_list, model,
+        marker->set_target(fall_state != FALL_STATE_WAITING, (Vec *)pos, &rotation.x, boss6_rock_texture_list, model,
                            boss6_rock_kind_params[kind_index].radius);
     }
 }
@@ -171,7 +171,7 @@ void TBoss6Rock::render() {
 }
 
 void TBoss6Rock::draw_model() {
-    if (fall_state == BOSS6_ROCK_WAITING) {
+    if (fall_state == FALL_STATE_WAITING) {
         return;
     }
     if (marker != NULL) {
@@ -192,7 +192,7 @@ void TBoss6Rock::draw_model() {
 void TBoss6Rock::init_spin_params() {
     if (command != 0) {
         fall_speed = -9.0f * __fmadds(0.5f, (rock_index & 3) / 3.0f, 0.5f * (rock_index / 32.0f));
-        fall_state = BOSS6_ROCK_FALLING;
+        fall_state = FALL_STATE_FALLING;
         kind_index = next_kind_index;
         fast_fall = next_fast_fall;
     }
@@ -220,7 +220,7 @@ void TBoss6Rock::update_fall() {
         spawn_particle_effect(&position, 544);
         spawn_particle_effect(&position, 546);
         TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
-        fall_state = BOSS6_ROCK_LANDED;
+        fall_state = FALL_STATE_LANDED;
     }
 }
 
@@ -234,7 +234,7 @@ void TBoss6Rock::break_and_release() {
         play_sound_effect(0x4006AB1F, &position, 0, 0);
         release_object();
         randomize_motion();
-        fall_state = BOSS6_ROCK_WAITING;
+        fall_state = FALL_STATE_WAITING;
     }
 }
 
@@ -384,7 +384,7 @@ void TBoss6Rock::reset_rock_state(s32 i) {
         return;
     }
     rock = TBoss6Rock::instance_table[i];
-    if (rock == NULL || rock->fall_state != BOSS6_ROCK_LANDED) {
+    if (rock == NULL || rock->fall_state != FALL_STATE_LANDED) {
         return;
     }
     rock->command = 0;
@@ -399,7 +399,7 @@ s32 TBoss6Rock::is_rock_valid(s32 i) {
     if (rock == NULL) {
         return 0;
     }
-    return rock->fall_state == BOSS6_ROCK_LANDED;
+    return rock->fall_state == FALL_STATE_LANDED;
 }
 
 s32 TBoss6Rock::is_rock_state_2(int i) {

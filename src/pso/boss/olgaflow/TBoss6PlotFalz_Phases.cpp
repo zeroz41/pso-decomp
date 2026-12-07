@@ -30,7 +30,7 @@ void TBoss6PlotFalz::enter_fall_elev() {
 
 void TBoss6PlotFalz::advance_if_ready() {
     if (is_ready()) {
-        send_6xA3_action(BOSS6_PLOT_STATE_VS_TYPE1);
+        send_6xA3_action(STATE_VS_TYPE1);
     }
 }
 
@@ -40,7 +40,7 @@ void TBoss6PlotFalz::advance_intro_timer() {
     }
     state_timer = state_timer + 1;
     if (state_timer > 300) {
-        set_state(BOSS6_PLOT_STATE_DEMO_START);
+        set_state(STATE_DEMO_START);
     }
 }
 
@@ -56,14 +56,14 @@ void TBoss6PlotFalz::init_proto1_adx() {
 
 void TBoss6PlotFalz::tick_demo_start() {
     if (is_ready()) {
-        send_6xA3_action(BOSS6_PLOT_STATE_VS_TYPE1);
+        send_6xA3_action(STATE_VS_TYPE1);
     }
 }
 
 void TBoss6PlotFalz::tick_timeout() {
     TBoss6PlotFalz::refresh_players_equipment();
     if (++state_timer > 500) {
-        set_state(BOSS6_PLOT_STATE_VS_TYPE1);
+        set_state(STATE_VS_TYPE1);
     }
 }
 
@@ -78,7 +78,7 @@ void TBoss6PlotFalz::enter_active_state() {
 
 void TBoss6PlotFalz::update_phase() {
     if (!TBoss6PlotFalz::is_type1_active() || is_ready()) {
-        send_6xA3_action(BOSS6_PLOT_STATE_DEMO_DED_T1);
+        send_6xA3_action(STATE_DEMO_DED_T1);
     }
 }
 
@@ -98,7 +98,7 @@ void TBoss6PlotFalz::reset_and_recreate() {
 
 void TBoss6PlotFalz::set_state4_if_ready() {
     if (is_ready()) {
-        send_6xA3_action(BOSS6_PLOT_STATE_DEMO_WAIT_T2);
+        send_6xA3_action(STATE_DEMO_WAIT_T2);
     }
 }
 
@@ -113,7 +113,7 @@ void TBoss6PlotFalz::update_demo_ded_t1() {
         apply_fade_alpha(0, f);
     }
     if (++state_timer > 257) {
-        set_state(BOSS6_PLOT_STATE_DEMO_WAIT_T2);
+        set_state(STATE_DEMO_WAIT_T2);
     }
 }
 
@@ -130,7 +130,7 @@ void TBoss6PlotFalz::init_hall_boss_scene() {
 void TBoss6PlotFalz::check_and_advance_state() {
     TBoss6Demo15_TYPE2_WAIT *wait = wait_demo;
     if ((wait != NULL) && ((wait->get_plot_state() != 0) || is_ready())) {
-        send_6xA3_action(BOSS6_PLOT_STATE_DEMO_APP_T2);
+        send_6xA3_action(STATE_DEMO_APP_T2);
     }
 }
 
@@ -162,14 +162,14 @@ void TBoss6PlotFalz::stop_adx_audio() {
 
 void TBoss6PlotFalz::advance_phase_if_ready() {
     if (is_ready()) {
-        this->send_6xA3_action(BOSS6_PLOT_STATE_VS_TYPE2);
+        this->send_6xA3_action(STATE_VS_TYPE2);
     }
 }
 
 void TBoss6PlotFalz::advance_timer() {
     TBoss6PlotFalz::refresh_players_equipment();
     if (++state_timer > 408) {
-        this->set_state(BOSS6_PLOT_STATE_VS_TYPE2);
+        this->set_state(STATE_VS_TYPE2);
     }
 }
 
@@ -184,7 +184,7 @@ void TBoss6PlotFalz::enter_vs_type2() {
 
 void TBoss6PlotFalz::check_action_7() {
     if (!TBoss6PlotFalz::is_boss_active() || is_ready()) {
-        send_6xA3_action(BOSS6_PLOT_STATE_DEMO_END);
+        send_6xA3_action(STATE_DEMO_END);
     }
 }
 
@@ -222,7 +222,7 @@ void TBoss6PlotFalz::update_plot_timer() {
     }
     if (++state_timer > 714) {
         if (is_online_or_split_screen()) {
-            set_state(BOSS6_PLOT_STATE_OL_ENDING);
+            set_state(STATE_OL_ENDING);
             return;
         }
         TBoss6PlotFalz::end_cutscene_camera();
@@ -245,7 +245,7 @@ void TBoss6PlotFalz::update_ol_ending() {
     }
 }
 
-TBoss6PlotFalzScriptState boss6_plot_falz_script_states[BOSS6_PLOT_STATE_COUNT] = {
+TBoss6PlotFalzScriptState boss6_plot_falz_script_states[TBoss6PlotFalz::STATE_COUNT] = {
     { "FALL_ELEV", &TBoss6PlotFalz::enter_fall_elev, 0, &TBoss6PlotFalz::advance_if_ready,
       &TBoss6PlotFalz::advance_intro_timer },
     { "DEMO_START", &TBoss6PlotFalz::init_proto1_adx, 0, &TBoss6PlotFalz::tick_demo_start,

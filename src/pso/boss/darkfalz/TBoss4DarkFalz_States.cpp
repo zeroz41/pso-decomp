@@ -65,7 +65,7 @@ extern Vec dark_falz_demo1_position;
 
 void TBoss4DarkFalz::update_leader_editor() {
     if (!check_demo_mode()) {
-        change_state(DARK_FALZ_STATE_WAIT_CASKET);
+        change_state(STATE_WAIT_CASKET);
     }
 }
 
@@ -82,12 +82,12 @@ void TBoss4DarkFalz::check_players_near_center() {
     for (i = 0; i < registered_player_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && horizontal_distance_squared(&v, &p->body_center) <= lim) {
-            send_action_packet(DARK_FALZ_STATE_DEMO_WARP0);
+            send_action_packet(STATE_DEMO_WARP0);
             return;
         }
     }
     if (force_action_stub() != 0) {
-        send_action_packet(DARK_FALZ_STATE_DEMO_WARP0);
+        send_action_packet(STATE_DEMO_WARP0);
     }
 }
 
@@ -119,7 +119,7 @@ void TBoss4DarkFalz::update_demo_warp0() {
         set_fade(0xFFFFFF, t);
     }
     if (--state_timer < 0) {
-        change_state(DARK_FALZ_STATE_DEMO_WARP1);
+        change_state(STATE_DEMO_WARP1);
     }
 }
 
@@ -141,7 +141,7 @@ void TBoss4DarkFalz::update_demo_warp1() {
     timer = state_timer - 1;
     state_timer = timer;
     if (timer <= 0) {
-        change_state(DARK_FALZ_STATE_ZAKO);
+        change_state(STATE_ZAKO);
     }
 }
 
@@ -154,7 +154,7 @@ void TBoss4DarkFalz::enter_zako() {
 
 void TBoss4DarkFalz::check_timeout() {
     if ((is_timer_expired() != 0) || (force_action_stub() != 0)) {
-        send_action_packet(DARK_FALZ_STATE_APP_TYPE1);
+        send_action_packet(STATE_APP_TYPE1);
     }
 }
 
@@ -198,7 +198,7 @@ void TBoss4DarkFalz::update_intro_demo() {
             intro_tower = NULL;
         }
         set_story_flag_or_send_quest_flag(0x32);
-        change_state(DARK_FALZ_STATE_TYPE1);
+        change_state(STATE_TYPE1);
         return;
     }
     state_timer = next + 1;
@@ -219,9 +219,9 @@ void TBoss4DarkFalz::spawn_type1() {
 
 void TBoss4DarkFalz::request_action_7() {
     if ((TBoss4DarkFalz::type1_instance == NULL) ||
-        (TBoss4DarkFalz::type1_instance->get_state() == BOSS4_TYPE1_STATE_DEAD) ||
-        (TBoss4DarkFalz::type1_instance->get_state() == BOSS4_TYPE1_STATE_WAITKILL) || (force_action_stub() != 0)) {
-        send_action_packet(DARK_FALZ_STATE_APP_TYPE2);
+        (TBoss4DarkFalz::type1_instance->get_state() == TBoss4Type1::STATE_DEAD) ||
+        (TBoss4DarkFalz::type1_instance->get_state() == TBoss4Type1::STATE_WAITKILL) || (force_action_stub() != 0)) {
+        send_action_packet(STATE_APP_TYPE2);
     }
 }
 
@@ -260,7 +260,7 @@ void TBoss4DarkFalz::update_spawn_type2_countdown() {
         set_data.entry.id = entity_id + 0x1FF;
         TBoss4DarkFalz::type2_instance = TBoss4Type2::create(&set_data);
         set_story_flag_or_send_quest_flag(0x34);
-        change_state(DARK_FALZ_STATE_TYPE2);
+        change_state(STATE_TYPE2);
     }
 }
 
@@ -271,9 +271,9 @@ void TBoss4DarkFalz::update_parts() {
 
 void TBoss4DarkFalz::request_action_9() {
     if ((TBoss4DarkFalz::type2_instance == NULL) ||
-        (TBoss4DarkFalz::type2_instance->get_phase() == BOSS4_TYPE2_ACTION_DEAD) ||
-        (TBoss4DarkFalz::type2_instance->get_phase() == BOSS4_TYPE2_ACTION_WAITKILL) || (force_action_stub() != 0)) {
-        send_action_packet(DARK_FALZ_STATE_DIE_TYPE2);
+        (TBoss4DarkFalz::type2_instance->get_phase() == TBoss4Type2::ACTION_DEAD) ||
+        (TBoss4DarkFalz::type2_instance->get_phase() == TBoss4Type2::ACTION_WAITKILL) || (force_action_stub() != 0)) {
+        send_action_packet(STATE_DIE_TYPE2);
     }
 }
 
@@ -323,10 +323,10 @@ void TBoss4DarkFalz::update_timer() {
     state_timer = timer;
     if (timer < 0) {
         if (game_difficulty_selection == DIFFICULTY_NORMAL) {
-            change_state(DARK_FALZ_STATE_GET_RING);
+            change_state(STATE_GET_RING);
             return;
         }
-        change_state(DARK_FALZ_STATE_DEMO_WARP2);
+        change_state(STATE_DEMO_WARP2);
     }
 }
 
@@ -355,7 +355,7 @@ void TBoss4DarkFalz::update_get_ring() {
     state_timer = t;
     if (t < 0) {
         if (TBoss4DarkFalz::is_online_or_split_screen()) {
-            change_state(DARK_FALZ_STATE_OL_ENDING);
+            change_state(STATE_OL_ENDING);
             return;
         }
         handle_defeat();
@@ -377,7 +377,7 @@ void TBoss4DarkFalz::update_countdown_shrink() {
     timer = state_timer - 1;
     state_timer = timer;
     if (timer <= 0) {
-        this->change_state(DARK_FALZ_STATE_DEMO_WARP3);
+        this->change_state(STATE_DEMO_WARP3);
     }
 }
 
@@ -404,7 +404,7 @@ void TBoss4DarkFalz::update_demo_warp3() {
         set_data.entry.enemy_index = set_index + 510;
         set_data.entry.id = entity_id + 510;
         TBoss4DarkFalz::type3_instance = TBoss4Type3::create(&set_data);
-        change_state(DARK_FALZ_STATE_TYPE3);
+        change_state(STATE_TYPE3);
     }
 }
 
@@ -415,10 +415,10 @@ void TBoss4DarkFalz::start_phase() {
 
 void TBoss4DarkFalz::request_action_e() {
     if ((TBoss4DarkFalz::type3_instance == NULL) ||
-        (TBoss4DarkFalz::type3_instance->get_action_state() == BOSS4_TYPE3_STATE_DEAD) ||
-        (TBoss4DarkFalz::type3_instance->get_action_state() == BOSS4_TYPE3_STATE_WAITKILL) ||
+        (TBoss4DarkFalz::type3_instance->get_action_state() == TBoss4Type3::STATE_DEAD) ||
+        (TBoss4DarkFalz::type3_instance->get_action_state() == TBoss4Type3::STATE_WAITKILL) ||
         (force_action_stub() != 0)) {
-        send_action_packet(DARK_FALZ_STATE_DIE_TYPE3);
+        send_action_packet(STATE_DIE_TYPE3);
     }
 }
 
@@ -467,7 +467,7 @@ void TBoss4DarkFalz::update_fade_countdown() {
     state_timer = t;
     if (t < 0) {
         if (TBoss4DarkFalz::is_online_or_split_screen()) {
-            change_state(DARK_FALZ_STATE_OL_ENDING);
+            change_state(STATE_OL_ENDING);
             return;
         }
         handle_defeat();

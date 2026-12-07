@@ -88,8 +88,8 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
     recalc_combat_stats(volopt_cage_combat_stats, NULL, NULL, 1.0f, 1.0f);
     actorFlags |= 0x40000 | 0x8000;
     actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
-    next_action = VOLOPT_CAGE_MODE_RISE;
-    mode = VOLOPT_CAGE_MODE_RISE;
+    next_action = MODE_RISE;
+    mode = MODE_RISE;
     volopt_cage_textures = volopt_p02_resources->models[18].texlist;
     status = 0;
 }
@@ -111,7 +111,7 @@ void TObjVoloptCage::run_task() {
         run_demo_task();
         return;
     }
-    if (mode != VOLOPT_CAGE_MODE_RISE) {
+    if (mode != MODE_RISE) {
         if (is_actor_dead()) {
             run_death_reaction();
         } else if (was_hit()) {
@@ -134,16 +134,16 @@ void TObjVoloptCage::run_task() {
 
 void TObjVoloptCage::update_state() {
     switch (mode) {
-    case VOLOPT_CAGE_MODE_RISE:
+    case MODE_RISE:
         update_rise();
         return;
-    case VOLOPT_CAGE_MODE_CAPTURE:
+    case MODE_CAPTURE:
         update_capture();
         return;
-    case VOLOPT_CAGE_MODE_HIT:
+    case MODE_HIT:
         update_collision_state();
         return;
-    case VOLOPT_CAGE_MODE_BREAKUP:
+    case MODE_BREAKUP:
         update_breakup();
         return;
     }
