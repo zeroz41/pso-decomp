@@ -1952,7 +1952,7 @@ s32 spawn_objects_at_pos(s16 room, s16 wave) {
     return spawned;
 }
 
-s32 find_enemy_factory_entry(const volatile EnemySetRecord *row, EnemyFactoryEntry *out) {
+s32 find_enemy_factory_entry(EnemySetRecord *row, EnemyFactoryEntry *out) {
     s32 index = 0;
     EnemyFactoryEntry *table = enemy_factory_area_table[get_current_floor_area()];
     EnemyFactoryEntry *entry = table;

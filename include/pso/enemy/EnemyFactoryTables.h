@@ -132,5 +132,5 @@ struct EnemyFactoryEntry {
 };
 
 extern EnemyFactoryEntry *enemy_factory_area_table[AREA_COUNT];
-s32 find_enemy_factory_entry(const volatile EnemySetRecord *row, EnemyFactoryEntry *out);
+s32 find_enemy_factory_entry(EnemySetRecord *row, EnemyFactoryEntry *out);
 #endif
