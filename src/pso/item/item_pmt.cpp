@@ -24,7 +24,7 @@
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-void *item_pmt;
+RelocatedFile *item_pmt; // ItemPMT.prs; item_pmt_tbl is its root
 
 ItemPmt *item_pmt_tbl;
 TItemDrop *item_mgr;
@@ -62,7 +62,7 @@ void unload_items() {
 }
 
 void free_item_pmt() {
-    delete (RelocatedFile *)item_pmt;
+    delete item_pmt;
     item_pmt = NULL;
     item_pmt_tbl = NULL;
 }
