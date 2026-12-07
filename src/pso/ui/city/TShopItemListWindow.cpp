@@ -342,7 +342,7 @@ void TShopItemListWindow::handle_amount_confirm() {
                         n = player->inventory_objects->count_items_by_id(&shop_items[sel]);
                         status_window->set_quantity(n);
                     }
-                    if (is_single_purchase_shop_item((u8 *)&shop_items[sel])) {
+                    if (is_single_purchase_shop_item(&shop_items[sel])) {
                         mark_shop_tool_sold_out(sel, get_split_screen_slot());
                     }
                     item_list->save_cursor_selection();

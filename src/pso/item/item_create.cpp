@@ -1008,9 +1008,9 @@ void cleanup_game_objects() {
     item_ground_placement_enabled = 1;
 }
 
-s32 compare_item_data_masked(void *item, void *other, s32 mode) {
-    u8 *a = (u8 *)item;
-    u8 *b = (u8 *)other;
+s32 compare_item_data_masked(const TItemData *item, const TItemData *other, s32 mode) {
+    const u8 *a = item->data1.data_u8;
+    const u8 *b = other->data1.data_u8;
     s32 r;
     s32 m;
     s32 t;
@@ -1067,14 +1067,14 @@ s32 compare_item_data_masked(void *item, void *other, s32 mode) {
     return r;
 }
 
-s32 item_identity_matches(u8 *item, u8 *other) {
+s32 item_identity_matches(TItemData *item, TItemData *other) {
     u8 item_type;
     u8 item_group;
     if (item != NULL && other != NULL) {
-        item_type = item[0];
-        if (item_type == other[0]) {
-            item_group = item[1];
-            if (item_group == other[1]) {
+        item_type = item->data1.data_u8[0];
+        if (item_type == other->data1.data_u8[0]) {
+            item_group = item->data1.data_u8[1];
+            if (item_group == other->data1.data_u8[1]) {
                 switch ((s32)item_type) {
                 case ITEM_TYPE_WEAPON:
                     return compare_item_data_masked(item, other, 0x41);

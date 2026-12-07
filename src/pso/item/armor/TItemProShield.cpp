@@ -253,7 +253,7 @@ void TItemProShield::apply_shield_effect_flags() {
     }
 }
 
-s32 TObjPlayer::count_nearby_players_with_shield(u16 idx, u8 *item) {
+s32 TObjPlayer::count_nearby_players_with_shield(u16 idx, const TItemData *item) {
     s32 key;
     TObjPlayer *me;
     s32 count;
@@ -269,7 +269,8 @@ s32 TObjPlayer::count_nearby_players_with_shield(u16 idx, u8 *item) {
                 other = get_player_by_client_id(i);
                 if (other != NULL && key == other->get_floor() &&
                     horizontal_distance_squared(&me->position, &other->position) < 2500.0 &&
-                    (shield = other->get_equipped_shield()) != NULL && item[2] == shield->get_item_index()) {
+                    (shield = other->get_equipped_shield()) != NULL &&
+                    item->data1.data_u8[2] == shield->get_item_index()) {
                     count++;
                 }
             }

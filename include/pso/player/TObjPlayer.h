@@ -414,7 +414,7 @@ struct TObjPlayer : public TObjChara {
     // The items equipped in the armor and shield slots (2 and 3), or 0.
     TItem *get_equipped_armor();
     TItem *get_equipped_shield();
-    static s32 count_nearby_players_with_shield(u16 idx, u8 *item);
+    static s32 count_nearby_players_with_shield(u16 idx, const TItemData *item);
     void set_flag_10000();
     void set_state_flags(u32 v);
     s16 is_status_subsystem_ready();

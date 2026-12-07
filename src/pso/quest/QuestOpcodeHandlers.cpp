@@ -3373,7 +3373,7 @@ void qst_op_delete_bank_item(u8 regs, u8 dst) {
     item.data1.data_u8[3] = qst_registers[(u8)regs++].i;
     item.data1.data_u8[4] = qst_registers[(u8)regs++].i;
     item.data1.data_u8[5] = qst_registers[regs].i;
-    if (delete_bank_item((u8 *)&item, 0) != 0) {
+    if (delete_bank_item(&item, 0) != 0) {
         qst_registers[dst].i = 1;
     } else {
         qst_registers[dst].i = 0;

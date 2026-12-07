@@ -367,7 +367,7 @@ s32 CharacterSaveRecord::find_bank_item(TItemData *item) {
     entry = bank_items;
     i = 0;
     do {
-        if (!entry->is_empty() && item_identity_matches((u8 *)item, (u8 *)entry->item.data1.data_u8)) {
+        if (!entry->is_empty() && item_identity_matches(item, &entry->item)) {
             return 1;
         }
         i++;

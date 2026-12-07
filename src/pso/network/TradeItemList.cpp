@@ -183,7 +183,7 @@ s32 TradeItemList::add_trade_item(u32 id, s32 count) {
                 found = find_item_by_id(e->id);
                 if (found != NULL) {
                     found->copy_to_item_data(&other);
-                    if (item_identity_matches((u8 *)&other, (u8 *)&data)) {
+                    if (item_identity_matches(&other, &data)) {
                         e->count += count;
                         if (e->count > found->get_max_stack_size()) {
                             return 2;

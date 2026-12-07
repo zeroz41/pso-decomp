@@ -37,8 +37,6 @@ __declspec(section ".data") f32 challenge_retry_window_pos[2] = { 360.0f, 125.0f
 }
 
 const char *obj_challenge_retry_class_name = "TObjChallengeRetry";
-void build_6x9D_packet(u8 *packet);
-void build_6x97_packet(u8 *packet);
 extern "C" {
 
 TObjChallengeRetry *TObjChallengeRetry::create(TObject *parent) {
@@ -381,10 +379,9 @@ void G_SetChallengeTime_6x95::bswap() {
     bswap_32(&unused[1]);
 }
 
-void build_6x97_packet(u8 *packet) {
-    G_ClientIDHeader *header = (G_ClientIDHeader *)packet;
-    header->subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
-    header->size = 5;
+void build_6x97_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
+    packet->header.subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
+    packet->header.size = 5;
 }
 
 void bswap_client_id_packet(G_SelectChallengeModeFailureOption_6x97 *packet) {
@@ -400,10 +397,9 @@ void send_and_handle_60_wrapper(G_SelectChallengeModeFailureOption_6x97 *packet)
     send_subcommand(packet);
 }
 
-void build_6x9D_packet(u8 *packet) {
-    G_ClientIDHeader *header = (G_ClientIDHeader *)packet;
-    header->subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
-    header->size = 2;
+void build_6x9D_packet(G_SetChallengeDeadFlag_6x9D *packet) {
+    packet->header.subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
+    packet->header.size = 2;
 }
 
 void send_challenge_dead_flag_packet(G_SetChallengeDeadFlag_6x9D *packet) {

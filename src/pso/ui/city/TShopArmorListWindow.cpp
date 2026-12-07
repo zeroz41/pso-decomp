@@ -305,7 +305,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
                 }
                 send_6x25_equip_item(player, it.id, 0);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_armor_sold_out(i, base);
                 }
                 item_list->save_cursor_selection();
@@ -321,7 +321,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
                 it.id = advance_item_id_counter(local_client_id);
                 try_buy_item(player, &it);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_armor_sold_out(i, base);
                 }
                 item_list->save_cursor_selection();
@@ -338,7 +338,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
             it.id = advance_item_id_counter(local_client_id);
             try_buy_item(player, &it);
             update_selection(&stock[i]);
-            if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+            if (is_single_purchase_shop_item(&stock[i])) {
                 mark_shop_armor_sold_out(i, base);
             }
             item_list->save_cursor_selection();
@@ -369,7 +369,7 @@ void TShopArmorListWindow::handle_equip_offer() {
                 c.id = advance_item_id_counter(local_client_id);
                 try_buy_item(player, &c);
                 update_selection(&stock[i]);
-                if (is_single_purchase_shop_item((u8 *)&stock[i])) {
+                if (is_single_purchase_shop_item(&stock[i])) {
                     mark_shop_armor_sold_out(i, get_split_screen_slot());
                 }
                 item_list->save_cursor_selection();

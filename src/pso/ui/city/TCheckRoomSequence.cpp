@@ -275,13 +275,16 @@ void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) 
     }
 }
 
-s32 delete_bank_item(u8 *item, s32 slot) {
+s32 delete_bank_item(const TItemData *item, s32 slot) {
     BankItemRecord *rec = bank_item_records_by_slot[slot];
     s32 i;
     for (i = 0; i < 200; i++, rec++) {
-        if (!rec->is_empty() && rec->item.data1.data_u8[0] == item[0] && rec->item.data1.data_u8[1] == item[1] &&
-            rec->item.data1.data_u8[2] == item[2] && rec->item.data1.data_u8[3] == item[3] &&
-            rec->item.data1.data_u8[4] == item[4] && rec->item.data1.data_u8[5] == item[5]) {
+        if (!rec->is_empty() && rec->item.data1.data_u8[0] == item->data1.data_u8[0] &&
+            rec->item.data1.data_u8[1] == item->data1.data_u8[1] &&
+            rec->item.data1.data_u8[2] == item->data1.data_u8[2] &&
+            rec->item.data1.data_u8[3] == item->data1.data_u8[3] &&
+            rec->item.data1.data_u8[4] == item->data1.data_u8[4] &&
+            rec->item.data1.data_u8[5] == item->data1.data_u8[5]) {
             TCheckRoomSequence::init_item_entry(rec);
             copy_bank_to_card_window(slot);
             return 1;

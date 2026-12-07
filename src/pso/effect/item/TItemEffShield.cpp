@@ -163,7 +163,7 @@ void TItemEffShieldPulse::run_task() {
         item.data1.data_u8[0] = ITEM_TYPE_ARMOR;
         item.data1.data_u8[1] = ARMOR_GROUP_SHIELD;
         item.data1.data_u8[2] = item_index;
-        if ((s16)TObjPlayer::count_nearby_players_with_shield(client_id, (u8 *)&item) > 0 && particle_id != -1) {
+        if ((s16)TObjPlayer::count_nearby_players_with_shield(client_id, &item) > 0 && particle_id != -1) {
             player = get_player_by_client_id(client_id);
             if (player != NULL) {
                 if (is_item_area_enabled(player->get_area()) == 1) {

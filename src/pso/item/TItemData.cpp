@@ -1651,7 +1651,7 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
     if (data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_SHIELD) {
         u8 id = data1.data_u8[2];
         if (id >= 0x53 && id <= 0x82) {
-            s32 count = TObjPlayer::count_nearby_players_with_shield(player->get_entity_id(), data1.data_u8);
+            s32 count = TObjPlayer::count_nearby_players_with_shield(player->get_entity_id(), this);
             u8 kind = (data1.data_u8[2] - 0x53) % 8;
             s16 bonus_per_player[8] = { 0, 50, 25, 25, 100, 50, 50, 10 };
             s16 amount = count * bonus_per_player[kind];

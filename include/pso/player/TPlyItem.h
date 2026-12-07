@@ -99,7 +99,7 @@ public:
     void set_flag_and_update(TObjPlayer *player);
     s32 count_items_by_id(TItemData *data);
     TItemList *find_first_inventory_entry(TItemData *data);
-    TItemList *set_mode_and_refresh_object(void *data);
+    TItemList *set_mode_and_refresh_object(TItemData *data);
     void destroy_subobjects(TObjPlayer *player);
     TItemList *start_inventory_update(int key);
     // Reduces every item of the type and group (battle rules take the player's traps).

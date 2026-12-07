@@ -56,7 +56,7 @@ s32 *item_id_write_cursor;
 s32 inventory_walk_progress_count;
 s32 inventory_walk_visit_count;
 TItem **player_owner_collect_cursor;
-void *inventory_search_item_data;
+TItemData *inventory_search_item_data;
 TPlyInventoryItem *owned_item_export_cursor;
 u8 item_reduce_type;
 u8 item_reduce_group;
@@ -99,7 +99,7 @@ TItemList *TItemList::find_item_by_id() {
 }
 
 TItemList *find_matching_inventory_item_node(TObject *root) {
-    s32 data[8];
+    TItemData data;
     TItemList *node;
     TItemList *found;
     TItem *owner;
@@ -107,8 +107,8 @@ TItemList *find_matching_inventory_item_node(TObject *root) {
         if (TItemList::is_item_valid(node)) {
             owner = node->get_owner_if_alive();
             if (owner != NULL) {
-                owner->copy_to_item_data((TItemData *)data);
-                if (item_identity_matches((u8 *)(data), (u8 *)inventory_search_item_data)) {
+                owner->copy_to_item_data(&data);
+                if (item_identity_matches(&data, inventory_search_item_data)) {
                     return node;
                 }
             }
@@ -122,7 +122,7 @@ TItemList *find_matching_inventory_item_node(TObject *root) {
 }
 
 TItemList *TItemList::find_inventory_item_matching_data() {
-    s32 data[8];
+    TItemData data;
     TItemList *node;
     TItemList *found;
     TItem *owner;
@@ -130,8 +130,8 @@ TItemList *TItemList::find_inventory_item_matching_data() {
         if (TItemList::is_item_valid(node)) {
             owner = node->get_owner_if_alive();
             if (owner != NULL) {
-                owner->copy_to_item_data((TItemData *)data);
-                if (compare_item_data_masked(data, inventory_search_item_data, 0) != 0) {
+                owner->copy_to_item_data(&data);
+                if (compare_item_data_masked(&data, inventory_search_item_data, 0) != 0) {
                     return node;
                 }
             }
@@ -145,7 +145,7 @@ TItemList *TItemList::find_inventory_item_matching_data() {
 }
 
 void TItemList::count_items_recursive() {
-    s32 item_data[7];
+    TItemData item_data;
     TItemList *down;
 
     TItem *temp;
@@ -153,8 +153,8 @@ void TItemList::count_items_recursive() {
     down = (TItemList *)m_down;
     while (down != NULL) {
         if (TItemList::is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL)) {
-            temp->copy_to_item_data((TItemData *)&item_data[0]);
-            if (item_identity_matches((u8 *)&item_data[0], (u8 *)inventory_search_item_data)) {
+            temp->copy_to_item_data(&item_data);
+            if (item_identity_matches(&item_data, inventory_search_item_data)) {
                 inventory_walk_visit_count += 1;
             }
         }
@@ -340,7 +340,7 @@ void TPlyItem::destroy_subobjects(TObjPlayer *player) {
     item_root->queue_destruction();
 }
 
-TItemList *TPlyItem::set_mode_and_refresh_object(void *data) {
+TItemList *TPlyItem::set_mode_and_refresh_object(TItemData *data) {
     inventory_search_item_data = data;
     return find_matching_inventory_item_node(item_list);
 }
