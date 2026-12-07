@@ -396,7 +396,7 @@ char *get_password_input_buffer(void);
 
 extern TPlyChallenge lobby_player_status_records[];
 
-u8 *copy_join_lobby_entry(u8 *dst, u8 *src);
+TPlyJoinLobbyEntry *copy_join_lobby_entry(TPlyJoinLobbyEntry *dst, TPlyJoinLobbyEntry *src);
 
 const char *get_connection_message_text(s32 id);
 char *get_access_key_input_buffer(void);

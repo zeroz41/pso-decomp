@@ -205,15 +205,13 @@ inline void EnemyStateRecord::bswap() {
     bswap_16(reinterpret_cast<u16 *>(&damage));
 }
 
-u8 *copy_join_lobby_entry(u8 *to, u8 *from) {
-    TPlyJoinLobbyEntry *dst = (TPlyJoinLobbyEntry *)to;
-    TPlyJoinLobbyEntry *src = (TPlyJoinLobbyEntry *)from;
+TPlyJoinLobbyEntry *copy_join_lobby_entry(TPlyJoinLobbyEntry *dst, TPlyJoinLobbyEntry *src) {
     __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&dst->tag, &src->tag);
     dst->ip_addr = src->ip_addr;
     dst->client_id = src->client_id;
     __memcpy(dst->name, src->name, sizeof(dst->name));
     copy_char_data(&dst->char_data, &src->char_data);
-    return to;
+    return dst;
 }
 
 inline TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {

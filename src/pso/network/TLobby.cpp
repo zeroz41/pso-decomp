@@ -2369,7 +2369,7 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     if (lobby_state != LOBBY_STATE_UI_DESTROYED && lobby_state != LOBBY_STATE_BURST_DONE) {
         return;
     }
-    copy_join_lobby_entry((u8 *)&e, (u8 *)entries);
+    copy_join_lobby_entry((TPlyJoinLobbyEntry *)&e, entries);
     if (e.client_id == local_client_id) {
         ((TPlyJoinLobbyEntry *)&e)->~TPlyJoinLobbyEntry();
         return;
@@ -2487,7 +2487,7 @@ void TLobby::on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id) {
     LobbyPlayerEntry e;
     TObjPlayer *p;
     TObjPlayer *plr;
-    copy_join_lobby_entry((u8 *)&e, (u8 *)entries);
+    copy_join_lobby_entry((TPlyJoinLobbyEntry *)&e, entries);
     designated_client_id = leader_id;
     if (e.client_id == local_client_id) {
         lobby_debug_printf_stub(lobby_debug_burst_overwrite_format, e.client_id);
