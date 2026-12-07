@@ -41,15 +41,6 @@ LAYOUT_ASSERT(RawIpv6Receive_src_offset, offsetof(RawIpv6Receive, src) == 8);
 LAYOUT_ASSERT(RawIpv6Receive_dst_offset, offsetof(RawIpv6Receive, dst) == 0x18);
 LAYOUT_ASSERT(RawIpv6Receive_size, sizeof(RawIpv6Receive) == 0x28);
 
-
-/* The IP options tcp_connect takes (AVE-TCP at_ip_option, see TTcpSocket.cpp): family 4 or 6, then the options. */
-typedef struct NetIpOption {
-    u32 family;
-    u8 opts[12];
-} NetIpOption;
-
-
-
 void deliver_to_receive_callback(NetworkReceiveCallback cb, NetworkReceivePrefix *hdr, NetPacket *pkt);
 /* The avetcp.a version strings; avetcp_init checks the banner's leading '\n' through avetcp_version_banner_ptr. */
 const u8 avetcp_version_banner[] =

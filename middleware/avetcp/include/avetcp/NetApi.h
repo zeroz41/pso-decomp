@@ -30,6 +30,26 @@ typedef struct IfConfigRequest {
     u8 pad1C[4];
 } IfConfigRequest;
 
+/* The IP options tcp_connect takes (AVE-TCP at_ip_option): family 4 or 6, then that family's options. */
+typedef struct NetIp4Option {
+    u8 ttl;
+    u8 svctype;
+    u8 df_flag;
+} NetIp4Option;
+typedef struct NetIp6Option {
+    u8 traffic_class;
+    u32 flow_label;
+    u8 hop_limit;
+} NetIp6Option;
+typedef struct NetIpOption {
+    u32 family;
+    union {
+        u8 opts[12];
+        NetIp4Option ip4;
+        NetIp6Option ip6;
+    };
+} NetIpOption;
+
 struct send_buffs;
 struct NetworkAddress;
 
@@ -55,6 +75,7 @@ s16 tcp_get_opt(s16 nh, s16 type, u32 *opt);
 s32 tcp_delete(s32 nh);
 s32 tcp_abort(s32 nh);
 s32 tcp_bind(s32 nh, struct NetworkAddress *addr, u16 port);
+s16 tcp_connect(s32 nh, struct NetworkAddress *addr, u16 port, NetIpOption *opt);
 s16 tcp_create(void);
 s16 tcp_send(s32 nh, TcpCompletion notify, char bufnum, struct send_buffs *sb);
 s32 tcp_stat(s32 nh, s16 *stat, s16 *backlog, u32 *sendwin, u32 *recvwin);
