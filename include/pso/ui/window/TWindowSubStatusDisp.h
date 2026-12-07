@@ -62,7 +62,6 @@ struct TWindowSubStatusDisp : public TWindowBase {
     static void render_forward();
     static void begin_render();
     static const char *get_meseta_unit();
-    static u32 calc_text_width(const char *s);
     static f32 get_card_window_scale(s32 client_id);
     static s32 get_card_window_flags(s32 client_id);
     static void append_play_time(u32 time);

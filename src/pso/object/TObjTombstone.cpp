@@ -9,7 +9,6 @@
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/object/DisplayNames.h"
 #include <ginja/TextureState.h>
@@ -507,7 +506,7 @@ void TObjTombstone::draw_name_labels() {
         NJS_POINT2 p = screen;
         name = this->labels[i];
         if (strlen(name) != 0) {
-            p.x = __fnmsubs(0.5f, TWindowSubStatusDisp::calc_text_width(name), p.x);
+            p.x = __fnmsubs(0.5f, calc_single_line_text_width(name), p.x);
             if (a > 0.0f) {
                 s32 j;
                 for (j = 0; j < ARRAY_COUNT(tombstone_name_label_offset_table); j++) {
