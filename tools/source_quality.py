@@ -421,6 +421,9 @@ CATALOG: tuple[Pattern, ...] = (
        r"\b(?:Recovered\w*_[0-9a-f]{8,}|[A-Za-z]\w*_(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{12,})\b", "names",
        fix="name the type for what it holds, `typedef void (*AhxNotifyCallback)(void *);`, or declare the object with "
            "its type spelled out where only one object has it"),
+    _p("addr_arrow", "Members reached through the object's own address", "(&fade)->start(); &(&state)->keyboard",
+       r"(?<![\w>)\]])\(\s*&\s*[A-Za-z_][\w.]*(?:\[[^\]\n]*\])*\s*\)\s*->", "decompiler", needle=r"\(\s*&",
+       fix="use the member on the object itself, `fade.start();`, `&state.keyboard`"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
