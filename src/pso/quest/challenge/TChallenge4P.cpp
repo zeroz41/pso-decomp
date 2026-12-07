@@ -588,7 +588,7 @@ s32 TLobby::get_clamped_time_limit() {
 }
 
 s32 TLobby::is_value_out_of_range(s32 seed) {
-    if ((seed < TLobby::get_clamped_time_limit()) || (seed > 0x8C9F)) {
+    if ((seed < get_clamped_time_limit()) || (seed > 0x8C9F)) {
         return 1;
     }
     return 0;

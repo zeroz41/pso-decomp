@@ -46,7 +46,7 @@ int get_opening_movie_selector(void) {
 TMovie::TMovie(TObject *parent, const char *filename, void (*finish_callback)(TMovie *), s32 movie_mode,
                s32 is_normal_ending, s32)
     : TObject(parent) {
-    m_name = TMovie::class_name;
+    m_name = class_name;
     this->finish_callback = finish_callback;
     module = NULL;
     this->movie_mode = movie_mode;

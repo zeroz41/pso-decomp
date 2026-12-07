@@ -199,7 +199,7 @@ s32 TObjCityMainWarp::get_floor_warp_bit(s32 floor) {
 void TObjCityMainWarp::set_active_bit(s32 floor) {
     s32 floor_warp_bit;
 
-    floor_warp_bit = TObjCityMainWarp::get_floor_warp_bit(floor);
+    floor_warp_bit = get_floor_warp_bit(floor);
     if (floor_warp_bit >= 0) {
         city_main_warp_enabled_destinations |= 1 << floor_warp_bit;
     }
@@ -326,7 +326,7 @@ void TObjCityMainWarp::update_warp_flags_from_story() {
 void TObjCityMainWarp::clear_active_bit(s32 floor) {
     s32 floor_warp_bit;
 
-    floor_warp_bit = TObjCityMainWarp::get_floor_warp_bit(floor);
+    floor_warp_bit = get_floor_warp_bit(floor);
     if (floor_warp_bit >= 0) {
         city_main_warp_enabled_destinations &= ~(1 << floor_warp_bit);
     }

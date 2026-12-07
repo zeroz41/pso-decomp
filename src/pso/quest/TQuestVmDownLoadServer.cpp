@@ -117,7 +117,7 @@ void TQuestVmDownLoadServer::free_download_buffers() {
     quest_download_in_progress = 0;
     quest_total_download_bytes = 0;
     quest_received_file_bytes = 0;
-    TQuestVmDownLoadServer::reset_download();
+    reset_download();
 }
 
 void TQuestVmDownLoadServer::free_buffers() {
@@ -158,7 +158,7 @@ void TQuestVmDownLoadServer::free_buffers() {
     quest_download_in_progress = 0;
     quest_total_download_bytes = 0;
     quest_received_file_bytes = 0;
-    TQuestVmDownLoadServer::reset_download();
+    reset_download();
 }
 
 void TQuestVmDownLoadServer::begin_file_download(TRecvDownloadHead &download_head) {
@@ -265,17 +265,15 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
                 quest_download_window->close();
                 quest_download_window = NULL;
             }
-            v = TQuestVmDownLoadServer::get_serial_access();
+            v = get_serial_access();
             if (v == 0) {
-                v = TQuestVmDownLoadServer::poll_serial_access();
+                v = poll_serial_access();
             }
             download_rng_seed_pair[1] = v;
             download_rng_seed_pair[0] = v;
-            TQuestVmDownLoadServer::encrypt_download_data(quest_download_file_state.words(),
-                                                          quest_download_file_state.size);
-            TQuestVmDownLoadServer::encrypt_download_data(quest_download_file_slot.words(),
-                                                          quest_download_file_slot.size);
-            TQuestVmDownLoadServer::create();
+            encrypt_download_data(quest_download_file_state.words(), quest_download_file_state.size);
+            encrypt_download_data(quest_download_file_slot.words(), quest_download_file_slot.size);
+            create();
         }
         break;
     case 1:
@@ -284,17 +282,15 @@ void TQuestVmDownLoadServer::receive_file_chunk(TRecvDownload &download) {
                 quest_download_window->close();
                 quest_download_window = NULL;
             }
-            v = TQuestVmDownLoadServer::get_serial_access();
+            v = get_serial_access();
             if (v == 0) {
-                v = TQuestVmDownLoadServer::poll_serial_access();
+                v = poll_serial_access();
             }
             download_rng_seed_pair[1] = v;
             download_rng_seed_pair[0] = v;
-            TQuestVmDownLoadServer::encrypt_download_data(quest_download_file_state.words(),
-                                                          quest_download_file_state.size);
-            TQuestVmDownLoadServer::encrypt_download_data(quest_download_file_slot.words(),
-                                                          quest_download_file_slot.size);
-            TQuestVmDownLoadServer::create();
+            encrypt_download_data(quest_download_file_state.words(), quest_download_file_state.size);
+            encrypt_download_data(quest_download_file_slot.words(), quest_download_file_slot.size);
+            create();
         }
         break;
     case 2:
@@ -595,7 +591,7 @@ void TQuestVmDownLoadServer::close_window() {
 }
 
 void TQuestVmDownLoadServer::update_mc_select() {
-    if ((this->message_window == 0) || TMessageWindowController::is_ready()) {
+    if ((this->message_window == 0) || is_ready()) {
         if (this->mc_select == NULL) {
             TScene::reset_counter();
             if (lobby_player_construction_window != NULL) {
@@ -675,7 +671,7 @@ void TQuestVmDownLoadServer::check_memcard_slot() {
         case -0xFD:
             seq = new TMCFormatSequence(this, slot);
             seq->done_callback = reset_state_on_format_done;
-            seq->error_callback = TQuestVmDownLoadServer::reset_state_on_format_error;
+            seq->error_callback = reset_state_on_format_error;
             this->state = 22;
             break;
         case -1:
@@ -1011,7 +1007,7 @@ void TQuestVmDownLoadServer::destroy() {
     if (lobby_player_construction_window != NULL) {
         lobby_player_construction_window->allow_rendering();
     }
-    TQuestVmDownLoadServer::free_buffers();
+    free_buffers();
     queue_destruction();
 }
 
@@ -1074,7 +1070,7 @@ void TQuestVmDownLoadServer::show_status_message(const char *text, s32 flags) {
     if (this->message_window == NULL) {
         static const NJS_POINT2 window_size = { 444.0f, 84.0f };
         NJS_POINT2 sp = window_size;
-        this->message_window = TMessageWindowController::create_window(get_window_layout_position(47), &sp);
+        this->message_window = create_window(get_window_layout_position(47), &sp);
     }
     TMessageWindowController::display_message(text, flags | 0x80);
 }
@@ -1088,7 +1084,7 @@ void TQuestVmDownLoadServer::close_message() {
 
 void TQuestVmDownLoadServer::handle_status_message_input() {
     ControllerInputContext *p;
-    if (this->message_window == 0 || TMessageWindowController::is_ready()) {
+    if (this->message_window == 0 || is_ready()) {
         p = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(p, BUTTON_A) || test_pressed_buttons_packed(p, BUTTON_B)) {
             TAdMcSelectGC::update_state();
@@ -1149,7 +1145,7 @@ void TQuestVmDownLoadServer::reset_state_on_format_error(TMCFormatSequence *) {
 }
 
 void TQuestVmDownLoadServer::check_dismiss_to_close_input() {
-    if (this->message_window == 0 || TMessageWindowController::is_ready()) {
+    if (this->message_window == 0 || is_ready()) {
         ControllerInputContext *p = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(p, BUTTON_A) || test_pressed_buttons_packed(p, BUTTON_B)) {
             this->state = 17;

@@ -45,7 +45,7 @@ void PlayerFollowParticles::set_owner_id(u16 id) {
 }
 
 TPlyFollowParticleCtrl::TPlyFollowParticleCtrl(TObjBase *owner) : TObjCollidable(tl_06) {
-    m_name = TPlyFollowParticleCtrl::class_name;
+    m_name = class_name;
     set_collision_body(&ply_follow_collision_body);
     register_object_by_id();
     bodies->flags &= ~1;
@@ -67,7 +67,7 @@ void TPlyFollowParticleCtrl::run_task() {
 }
 
 TPlyPtclObjectLeftHand::TPlyPtclObjectLeftHand(TObjBase *owner) : TPlyFollowParticleCtrl(owner) {
-    m_name = TPlyPtclObjectLeftHand::class_name;
+    m_name = class_name;
 }
 
 TPlyPtclObjectLeftHand::~TPlyPtclObjectLeftHand() {}
@@ -83,7 +83,7 @@ Vec *TPlyPtclObjectLeftHand::get_center() {
 }
 
 TPlyPtclObjectRightHand::TPlyPtclObjectRightHand(TObjBase *owner) : TPlyFollowParticleCtrl(owner) {
-    m_name = TPlyPtclObjectRightHand::class_name;
+    m_name = class_name;
 }
 
 TPlyPtclObjectRightHand::~TPlyPtclObjectRightHand() {}

@@ -1045,8 +1045,8 @@ void TItemWeapon::draw_weapon_model() {
                 draw_model_motion(this->item_model, this->model_motion, this->motion_frame);
                 clear_motion_packed_rotation();
             }
-            TItem::end_material_color();
-            TItem::end_effect_render();
+            end_material_color();
+            end_effect_render();
             this->end_particle_tev();
             this->end_shield_tev();
             TEquippedWeaponDrawTask::end_fade();

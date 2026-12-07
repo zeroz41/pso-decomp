@@ -59,7 +59,7 @@ void TTecZonde::run_task() {
         return;
     }
     t = static_cast<TObjChara *>(find_entity_by_id(targets.records[0].id));
-    if (TObject::is_parents_unqueued(t)) {
+    if (is_parents_unqueued(t)) {
         for (i = 0; i < ARRAY_COUNT(segs); i++) {
             s = &segs[i];
             s->start.y = 100.0f + t->position.y;
@@ -148,7 +148,7 @@ void TTecZonde::run_task() {
             }
         }
     }
-    if (t != NULL && TObject::is_parents_unqueued(t) && TObjCollidable::is_valid_and_active(t)) {
+    if (t != NULL && is_parents_unqueued(t) && TObjCollidable::is_valid_and_active(t)) {
         apply_to_target(t);
     }
     queue_destruction();

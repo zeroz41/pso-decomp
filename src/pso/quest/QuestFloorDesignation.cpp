@@ -70,7 +70,7 @@ void open_session(const char *path) {
 void TLobby::update_and_reset(u8 *quest) {
     quest_dat_buffer = quest;
     populate_quest_floor_sets();
-    TLobby::init_id_tables();
+    init_id_tables();
     floor_set_flags = 1;
     quest_dat_buffer = NULL;
 }
@@ -127,7 +127,7 @@ s32 TLobby::handle_msg_type1(s32 floor) {
                 rows = (FloorObjectSetRow *)(record + 1);
                 convert_quest_object_rows(rows, byte_size);
                 assign_object_ids(rows, (s32)(byte_size / sizeof(FloorObjectSetRow)), get_floor_area(record_floor));
-                TLobby::load_object_set_entries(record_floor, (u8 *)rows, byte_size);
+                load_object_set_entries(record_floor, (u8 *)rows, byte_size);
                 return 1;
             }
             if (type == 0) {
@@ -161,7 +161,7 @@ s32 TLobby::handle_msg_type2(s32 floor) {
                 rows = (EnemySetRecord *)(record + 1);
                 bswap_enemy_set_rows(rows, size);
                 reserve_enemy_set_actor_ids((u8 *)rows, size / sizeof(EnemySetRecord), get_floor_area(record_floor));
-                TLobby::init_floor_enemy_count(record_floor, (u8 *)rows, size);
+                init_floor_enemy_count(record_floor, (u8 *)rows, size);
                 return 1;
             }
             if (type == 0) {
@@ -283,13 +283,13 @@ void set_quest_floor_designation_ex(s16 mode, s32 floor, s32 area, s32 layout, s
 
 void TLobby::rebuild_all(u8 *quest) {
     quest_dat_buffer = quest;
-    TLobby::handle_msg_type1_for_idle_slots();
-    TLobby::init_sub_state();
+    handle_msg_type1_for_idle_slots();
+    init_sub_state();
     init_item_drop_rng();
-    TLobby::init_floor_encounter_sections();
-    TLobby::free_boss4rock();
-    TLobby::rebuild_entry();
-    TLobby::init_id_tables();
+    init_floor_encounter_sections();
+    free_boss4rock();
+    rebuild_entry();
+    init_id_tables();
     floor_set_flags = 1;
     quest_dat_buffer = NULL;
 }
@@ -299,7 +299,7 @@ void TLobby::handle_msg_type1_for_idle_slots() {
     for (i = 0; i < FLOOR_COUNT; i++) {
         switch (quest_floor_designations[i]) {
         case 0:
-            TLobby::handle_msg_type1(i);
+            handle_msg_type1(i);
             break;
         case 1:
         case 2:
@@ -316,7 +316,7 @@ void TLobby::init_floor_encounter_sections() {
         ok = 0;
         switch (quest_floor_designations[i]) {
         case 0:
-            if (TLobby::handle_msg_type2(i) != 0) {
+            if (handle_msg_type2(i) != 0) {
                 ok = 1;
             }
             if (ok == 1) {
@@ -329,7 +329,7 @@ void TLobby::init_floor_encounter_sections() {
             break;
         }
         if (ok == 0) {
-            TLobby::init_buffers(i, quest_dat_buffer);
+            init_buffers(i, quest_dat_buffer);
         }
     }
 }

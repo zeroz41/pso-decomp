@@ -114,7 +114,7 @@ void WallHitPacket::send() {
 }
 
 void WallHitPacket::byteswap() {
-    G_UpdateObjectState_6x0B::bswap();
+    bswap();
     bswap_16(&update_reason);
     bswap_16(&remaining_hits);
 }

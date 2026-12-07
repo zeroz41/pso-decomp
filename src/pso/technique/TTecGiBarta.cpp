@@ -73,7 +73,7 @@ void TTecGiBarta::render() {}
 
 TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     s32 i;
-    m_name = TTecGiBarta::class_name;
+    m_name = class_name;
     calc_params();
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         hitIds[i] = NO_ENTITY_ID;
@@ -88,7 +88,7 @@ TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTe
 
 TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     s32 i;
-    m_name = TTecGiBarta::class_name;
+    m_name = class_name;
     calc_params();
     halfWidth = 12.0f;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

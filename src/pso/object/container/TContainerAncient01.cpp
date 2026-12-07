@@ -179,7 +179,7 @@ TContainerAncient01::~TContainerAncient01() {
 void TContainerAncient01::load_resources() {
     BmlResource *p;
     container_ancient01_bml_resource = NULL;
-    if (TContainerAncient01::is_global_state_in_table()) {
+    if (is_global_state_in_table()) {
         p = new BmlResource(5, &container_ancient01_resource_descriptor_2, 0, 0, NULL);
         container_ancient01_effect_id_table[0] = 560;
         container_ancient01_bml_resource = p;
@@ -310,7 +310,7 @@ void TContainerAncient01::open_container() {
         clear_player_status_flag(0, 1);
         spawn_effect(&this->position, container_ancient01_effect_id_table[0]);
         spawn_effect(&this->position, container_ancient01_effect_id_table[1]);
-        if (!TContainerAncient01::is_global_state_in_table()) {
+        if (!is_global_state_in_table()) {
             request_box_item_drop(&position, 1);
         }
         set_flag8();

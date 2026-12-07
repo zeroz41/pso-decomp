@@ -535,7 +535,7 @@ TObjBase *TOContainerAncientEnemyCommon::create(ObjectSetData *set_data) {
 }
 
 TOContainerAncientEnemyRare::TOContainerAncientEnemyRare(ObjectSetData *set_data) : TOContainerAncientEnemy(set_data) {
-    m_name = TOContainerAncientEnemyRare::class_name;
+    m_name = class_name;
     texlist = *ancient_container_fragment_texture_lists;
 }
 

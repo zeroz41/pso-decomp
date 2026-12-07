@@ -154,7 +154,7 @@ void TObjPlayer::render_tree(NJS_OBJECT *model) {
             chunk_model_node_callback(node);
         }
         if (node->child != NULL) {
-            TObjPlayer::render_tree(node->child);
+            render_tree(node->child);
         }
         pop_matrix();
         node = node->sibling;

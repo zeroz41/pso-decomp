@@ -246,7 +246,7 @@ void TItemAttackCol::create(TObject *parent, WeaponEffectDescriptor *params) {
 }
 
 TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) : TItemAttackColBase(parent, params) {
-    m_name = TItemAttackCol::name;
+    m_name = name;
     VecCopy(&start_position, &params->position);
     if (params->flags & 1) {
         VecCopy(&velocity, &params->direction);
@@ -399,7 +399,7 @@ void TItemAttackCol::render() {
             rotate_matrix_by_node_angles(rotation, 1);
             rotate_matrix_by_node_angles(spin, 1);
             scale_current_matrix(&scale.x);
-            draw_node_tree_with_callback(model, TItemAttackCol::add_to_active_list);
+            draw_node_tree_with_callback(model, add_to_active_list);
             pop_matrix();
             attack_collider_render_owner = 0;
             end_effect_render();

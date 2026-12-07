@@ -51,11 +51,11 @@ void TItemWeaponDoubleCannon::transform_model_node() {
     player_list = get_model_node_counter();
     switch (player_list) {
     case 1:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_z(NULL, rotation_z);
         return;
     case 4:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_z(NULL, -rotation_z);
         return;
     }

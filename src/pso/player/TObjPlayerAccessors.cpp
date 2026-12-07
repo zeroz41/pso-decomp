@@ -324,14 +324,14 @@ s32 TObjPlayer::clamp_index_to_max(s32 level) {
     max_level = level;
     if (max_level < 0) {
         max_level = 0;
-    } else if (max_level > TObjPlayer::get_max_level()) {
-        max_level = TObjPlayer::get_max_level();
+    } else if (max_level > get_max_level()) {
+        max_level = get_max_level();
     }
     return max_level;
 }
 
 s32 TObjPlayer::clamp_nested_index() {
-    return TObjPlayer::clamp_index_to_max(this->stat_block->level);
+    return clamp_index_to_max(this->stat_block->level);
 }
 
 void TObjPlayer::clear_flag_20000() {

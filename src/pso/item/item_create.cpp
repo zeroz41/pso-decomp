@@ -495,8 +495,8 @@ void G_StandardDropItemRequest_PC_V3_BB_6x60::send() {
 }
 
 s32 TItemMenuCtrl::query_flag(s32 flag_bit) {
-    if (TItemMenuCtrl::instance != NULL) {
-        return TItemMenuCtrl::instance->menu_flags.test_flags_any(1 << flag_bit);
+    if (instance != NULL) {
+        return instance->menu_flags.test_flags_any(1 << flag_bit);
     }
     return 0;
 }

@@ -665,7 +665,7 @@ void TQuestListVM::close() {
     if (!tmp_buf_is_free()) {
         tmp_buf_release(tmp_buf_owner_name);
     }
-    TQuestListVM::reset();
+    reset();
     queue_destruction();
 }
 

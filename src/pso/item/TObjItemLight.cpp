@@ -15,7 +15,7 @@
 const char *TObjItemLight::class_name = "TObjItemLight";
 
 TObjItemLight::TObjItemLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = TObjItemLight::class_name;
+    m_name = class_name;
     apply_object_set_data(set_data);
     m_particle = 0;
     m_radius = scale.x;

@@ -106,7 +106,7 @@ TItemTimerEventConfusionCurse::~TItemTimerEventConfusionCurse() {}
 TItemTimerEventParalysisCurse::~TItemTimerEventParalysisCurse() {}
 
 TItemTimerEvent::TItemTimerEvent(TItemHeapObject *parent, u16 client, s32 period) : TItemHeapObject(parent) {
-    m_name = TItemTimerEvent::class_name;
+    m_name = class_name;
     client_id = client;
     player = 0;
     interval = period;

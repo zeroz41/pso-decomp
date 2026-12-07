@@ -289,14 +289,14 @@ void TObjContainerJungEx::update_state() {
 void TObjContainerJungEx::draw_model() {
     switch (this->mode) {
     case 0:
-        set_texture_list(TObjContainerJungEx::get_textures(0));
+        set_texture_list(get_textures(0));
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
         scale_matrix(0, 0.85f, 0.85f, 0.85f);
-        draw_ginja_object(TObjContainerJungEx::get_model(0));
+        draw_ginja_object(get_model(0));
         begin_effect_render();
-        draw_ginja_object(TObjContainerJungEx::get_model(3));
+        draw_ginja_object(get_model(3));
         end_effect_render();
         pop_matrix();
     case 1:
@@ -326,15 +326,15 @@ void TObjContainerJungEx::spawn_break_effects() const {
     a.pos.y = position.y;
     a.pos.z = position.z;
     a.floor_y = position.y;
-    a.model = TObjContainerJungEx::get_model(1);
-    a.textures = TObjContainerJungEx::get_textures(0);
+    a.model = get_model(1);
+    a.textures = get_textures(0);
     TObjChipParams b = container_jung_ex_spawn_params_b;
     b.pos.x = position.x;
     b.pos.y = position.y;
     b.pos.z = position.z;
     b.floor_y = position.y;
-    b.model = TObjContainerJungEx::get_model(2);
-    b.textures = TObjContainerJungEx::get_textures(0);
+    b.model = get_model(2);
+    b.textures = get_textures(0);
     spawn_particle_effect_with_flags(&position, 69, 0x40);
     spawn_particle_effect_with_flags(&position, 70, 0x40);
     new TObjChip(tl_05, &a);

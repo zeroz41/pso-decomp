@@ -56,7 +56,7 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
     s32 j;
     s32 k;
     s32 r;
-    this->m_name = TTecGiFoie::name;
+    this->m_name = name;
     calc_params();
     if (this->collidable != NULL) {
         this->collidable->bodies->radius = 5.0f + this->params.range;

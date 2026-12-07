@@ -71,7 +71,7 @@ const char *TEnding::class_name = TEnding::class_name_string;
 void reset_ending_stub() {}
 
 TEnding::TEnding() : TObject(tl_window) {
-    m_name = TEnding::class_name;
+    m_name = class_name;
     reset_ending_stub();
     cleanup_game_objects();
     set_current_floor_area(1);
@@ -166,7 +166,7 @@ void TEnding::start_ending_scene() {
 
 void TEnding::start_secret_ending_scene() {
     secret_ending_active = 1;
-    TEnding::start_ending_scene();
+    start_ending_scene();
 }
 
 void run_game_frame(void) {

@@ -83,16 +83,16 @@ void TItemWeaponEvilCurst::transform_model_node() {
         rotate_matrix_y(0, swing_angle);
         return;
     case 2:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     case 3:
         rotate_matrix_y(0, -swing_angle);
         return;
     case 4:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     case 6:
-        TItem::begin_effect_render();
+        begin_effect_render();
         break;
     case 0:
     case 5:

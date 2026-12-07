@@ -183,8 +183,8 @@ void TObjBgmColCtrl::run_task() {
         ((get_current_floor_area() == AREA_LOBBY) || (get_player_by_client_id(local_client_id) != NULL)) &&
         (get_quest_bgm_issued_flag() == 0)) {
         if (is_split_screen_active() == 1) {
-            if (!TObjBgmColCtrl::is_active()) {
-                TObjBgmColCtrl::play_lobby_theme_music();
+            if (!is_active()) {
+                play_lobby_theme_music();
             }
         } else {
             bgm_zone_claimed = 0;
@@ -193,12 +193,12 @@ void TObjBgmColCtrl::run_task() {
                 root->run_tasks();
             }
             if (bgm_zone_claimed == 0) {
-                if (!TObjBgmColCtrl::is_active()) {
-                    TObjBgmColCtrl::play_lobby_theme_music();
+                if (!is_active()) {
+                    play_lobby_theme_music();
                 }
                 if ((get_current_floor_area() == AREA_LOBBY) &&
                     ((s32)TLobby::event_theme_id != (s32)bgm_col_ctrl_current_theme_id)) {
-                    TObjBgmColCtrl::play_lobby_theme_music();
+                    play_lobby_theme_music();
                 }
             }
         }

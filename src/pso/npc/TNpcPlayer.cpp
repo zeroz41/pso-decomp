@@ -800,24 +800,24 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
+                     &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
+                     &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
+                     &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
+                     &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
-                                 &npc_player_char_data);
+        send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
+                     &npc_player_char_data);
         break;
     }
     copy_player_visual_record(&npc_player_char_data.m_disp_part2, &npc_player_visual_record);
@@ -885,7 +885,7 @@ TPlyCharData *load_npc_player_template(s32 index) {
 }
 
 TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, TObject *parent) : TObject(parent) {
-    m_name = TNpcPlayer::name;
+    m_name = name;
     chatter_id = 25;
     in_combat = 0;
     zeroed_word = 0;
@@ -937,7 +937,7 @@ void TNpcPlayer::AiParams::copy(AiParams *src) {
 }
 
 TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, TObject *parent) : TObject(parent) {
-    m_name = TNpcPlayer::name;
+    m_name = name;
     chatter_id = 25;
     in_combat = 0;
     zeroed_word = 0;

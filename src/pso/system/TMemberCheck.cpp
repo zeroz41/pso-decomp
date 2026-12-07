@@ -31,7 +31,7 @@ TMemberCheck::TMemberCheck(TObject *parent) : TObject(parent) {
     m_name = member_check_name_ptr;
     member_window = 0;
     memset(names, 0, sizeof(names));
-    TMemberCheck::previous_member_count = count_members();
+    previous_member_count = count_members();
     open_member_name_window();
 }
 
@@ -44,8 +44,8 @@ TMemberCheck::~TMemberCheck() {
 
 void TMemberCheck::run_task() {
     s32 n = count_members();
-    if (TMemberCheck::previous_member_count != n) {
-        TMemberCheck::previous_member_count = n;
+    if (previous_member_count != n) {
+        previous_member_count = n;
         open_member_name_window();
     }
     update_member_proximity();

@@ -159,7 +159,7 @@ void TItem::operator delete(void *p) {
 }
 
 TItem::TItem(TObject *parent, TItemData *item) : TObjCollidable(parent) {
-    m_name = TItem::name;
+    m_name = name;
     set_actor_flags(0x80000000);
     copy_collision_body(&collision_body, &item_collider_body);
     cursor_action.set_pick_up();
@@ -909,7 +909,7 @@ void TItem::end_effect_render() {
 }
 
 void TItem::begin_particle_tev() {
-    TItem::begin_effect_render();
+    begin_effect_render();
     if (!item_render_state.test_flags_any(ITEM_RENDER_PARTICLE_TEV)) {
         setup_particle_tev(0);
         set_texlist(texlist);

@@ -15,7 +15,7 @@ TItem *TItemMoney::create(TItemData *item) {
 
 TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, data) {
     int max = MESETA_MAX; // an int cap, not the s32 amount
-    m_name = TItemMoney::name;
+    m_name = name;
     amount = data->data2.data_u32;
     if (max < amount) {
         amount = max;

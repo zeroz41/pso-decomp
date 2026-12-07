@@ -95,7 +95,7 @@ void TTecShot::spawn_miss_effect() {}
 // The facing form starts 5 units higher.
 TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     s32 i;
-    m_name = TTecBarta::class_name;
+    m_name = class_name;
     init_parameters();
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
         hitIds[i] = NO_ENTITY_ID;
@@ -112,7 +112,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
 
 TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     s32 i;
-    m_name = TTecBarta::class_name;
+    m_name = class_name;
     init_parameters();
     collisionBody.flags = 0x40003;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

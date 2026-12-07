@@ -110,7 +110,7 @@ void TObjNpcEnemy::draw_debug_info() {
     debug_printf_at(0x130018, "<- ENEMY NUMBER");
     debug_printf_at(0x13001A, "<- MOTION TEST");
     set_debug_text_color(0xF0F0F0FF);
-    p = TObjNpcEnemy::get_entry_by_index((s16)this->rotation.x);
+    p = get_entry_by_index((s16)this->rotation.x);
     if (p != this->entry) {
         set_npc_data(p);
     }

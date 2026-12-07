@@ -58,7 +58,7 @@ u8 PlayerTechniqueState::get_valid_technique() {
 }
 
 void TObjPlayer::split_capped_value(u8 level, u8 *capped, u8 *overflow) {
-    if (TObjPlayer::is_invalid_slot(level) || (level <= 14U)) {
+    if (is_invalid_slot(level) || (level <= 14U)) {
         *capped = level;
         *overflow = 0;
         return;

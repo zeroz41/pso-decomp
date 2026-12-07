@@ -1084,7 +1084,7 @@ s32 TLobby::init_floor_enemy_count(s32 floor, u8 *source, s32 size) {
 }
 
 s32 TLobby::load_object_set_entries(s32 floor, u8 *rows, s32 byte_size) {
-    if (TLobby::load_floor_enemy_group_entries(floor, (FloorObjectSetRow *)rows, byte_size) == 1) {
+    if (load_floor_enemy_group_entries(floor, (FloorObjectSetRow *)rows, byte_size) == 1) {
         floor_object_set_counts[floor] = byte_size / sizeof(FloorObjectSetRow);
         return 1;
     }

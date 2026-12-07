@@ -160,7 +160,7 @@ void TTecRaFoie::run_task() {
         return;
     }
     chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
-    if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
+    if (is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
         update_detonation(&chara->body_center);
     }
 }
@@ -333,7 +333,7 @@ void TTecRaFoie::spawn_effects(Vec *) {
     }
     if (m_targets.count != 0) {
         chara = (TObjChara *)find_entity_by_id(m_targets.records[0].id);
-        if (TObject::is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
+        if (is_parents_unqueued(chara) && TObjCollidable::is_valid_and_active(chara)) {
             Vec point = chara->body_center;
             spawn_particle_effect(&point, 57);
             emitter = spawn_particle_effect(&point, 26);

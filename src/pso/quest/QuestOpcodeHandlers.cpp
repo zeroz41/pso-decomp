@@ -1105,7 +1105,7 @@ void set_quest_exit_callback(s32 quest_exit_callback) {
 }
 
 void TRaderMapCore::set_mode(int mode) {
-    TRaderMapCore::render_mode = mode;
+    render_mode = mode;
 }
 
 int quest_op_F821_split_screen_stub(s32, s32, s32, TItemData *) {

@@ -273,13 +273,13 @@ void TItemMagSub::render() {
         drawn_node = 0;
         selected_node = 0;
         if (animation != NULL) {
-            set_chunk_model_node_callback(TItemMagSub::update_node_oscillation);
+            set_chunk_model_node_callback(update_node_oscillation);
             set_motion_packed_rotation();
             draw_model_motion(model, animation, animation_frame);
             clear_motion_packed_rotation();
             set_chunk_model_node_callback(0);
         } else {
-            draw_node_tree_with_callback(model, TItemMagSub::update_node_oscillation);
+            draw_node_tree_with_callback(model, update_node_oscillation);
         }
         drawn_node = 0;
         pop_matrix();
@@ -307,7 +307,7 @@ void TItemMagSub::render_shadows() {
         drawn_node = 0;
         selected_node = 0;
         if (animation != NULL) {
-            set_chunk_model_node_callback(TItemMagSub::update_node_oscillation);
+            set_chunk_model_node_callback(update_node_oscillation);
             set_motion_packed_rotation();
             draw_model_motion(model, animation, animation_frame);
             clear_motion_packed_rotation();

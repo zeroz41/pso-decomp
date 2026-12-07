@@ -310,7 +310,7 @@ void TOMine::detonate() {
     check_enemy_body_collisions(this);
     for (i = 0; i < 16; i++) {
         obj = TObjPlayer::get_battle_param(i);
-        if (TObjCollidable::is_valid_and_active(obj)) {
+        if (is_valid_and_active(obj)) {
             DirectAttackPayload pair = attack;
             f32 r = obj->receive_direct_attack(this, pair, NULL, -1, -1);
             if (attack.kind < ATTACK_KIND_DARK) {
@@ -633,7 +633,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
     s32 floor;
     f32 area_scale;
 
-    m_name = TOMineTrap::class_name;
+    m_name = class_name;
     owner_message_state = 0;
     if (owner != NULL) {
         set_owner_entity_id(owner->get_entity_id());
@@ -761,7 +761,7 @@ void TOMineTrap::destroy_matching_traps() {
     s32 i;
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         obj = TObjPlayer::get_player_data(i);
-        if (obj != 0 && obj->check_value_equals(TOMineTrap::class_name)) {
+        if (obj != 0 && obj->check_value_equals(class_name)) {
             obj->queue_destruction();
         }
     }
@@ -808,7 +808,7 @@ void TOMineTrap::run_task() {
             if (id == NO_ENTITY_ID) {
                 continue;
             }
-            if (id == get_owner_entity_id() && TOMineTrap::get_trap_count() != 1) {
+            if (id == get_owner_entity_id() && get_trap_count() != 1) {
                 continue;
             }
             if (id < FIRST_ENEMY_ID) {
@@ -845,7 +845,7 @@ void TOMineTrap::run_task() {
                     }
                     target->record_attack_source(get_owner_entity_id());
                 }
-            } else if (p->check_value_equals(TOMineTrap::class_name)) {
+            } else if (p->check_value_equals(class_name)) {
                 if (horizontal_distance_squared(&position, &p->position) < trigger_radius * trigger_radius) {
                     target = p;
                     target->receive_physical_attack(this, 1.0f);
@@ -892,8 +892,7 @@ s32 TOMineTrap::find_target_in_range() {
         if (id == NO_ENTITY_ID) {
             continue;
         }
-        if (id == get_owner_entity_id() && TOMineTrap::get_trap_count() != 1 &&
-            lobby_rule_settings.get_rules_active() != 0) {
+        if (id == get_owner_entity_id() && get_trap_count() != 1 && lobby_rule_settings.get_rules_active() != 0) {
             continue;
         }
         if (id < FIRST_ENEMY_ID) {
@@ -949,7 +948,7 @@ f32 TOMineTrap::receive_physical_attack(TObjChara *attacker, f32) {
     case 0:
     case 1:
     case 2:
-        if ((attacker != NULL) && attacker->check_value_equals(TOMineTrap::class_name)) {
+        if ((attacker != NULL) && attacker->check_value_equals(class_name)) {
             set_triggered();
             if (set_params[1] > 15) {
                 set_params[1] = 15;

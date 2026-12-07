@@ -88,7 +88,7 @@ NJS_TEXLIST *door_jungle_main_gvm_texture;
 TODoorJungleMain::TODoorJungleMain(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
-    motion = get_bml_motion(TODoorJungleMain::bml_resource, 0);
+    motion = get_bml_motion(bml_resource, 0);
     animation_step = 1.0f;
     animation_end_frame = 0.0f;
     init_collision_body_parts(this, TODoorJungleMain_collision_body_parts, 1);
@@ -200,11 +200,11 @@ void TODoorJungleMain::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         if (door_flags & DOOR_FLAG_UNLOCKED) {
-            draw_ginja_model_with_motion(get_bml_model(TODoorJungleMain::bml_resource, 3), motion, animation_end_frame);
+            draw_ginja_model_with_motion(get_bml_model(bml_resource, 3), motion, animation_end_frame);
         } else {
-            draw_ginja_object(get_bml_model(TODoorJungleMain::bml_resource, 3));
+            draw_ginja_object(get_bml_model(bml_resource, 3));
             for (i = 0; i < ARRAY_COUNT(ids) - switch_count; i++) {
-                draw_ginja_object(get_bml_model(TODoorJungleMain::bml_resource, ids[i]));
+                draw_ginja_object(get_bml_model(bml_resource, ids[i]));
             }
         }
         pop_matrix();
@@ -212,7 +212,7 @@ void TODoorJungleMain::render() {
 }
 
 void TODoorJungleMain::load_resources() {
-    TODoorJungleMain::bml_resource = new BmlResource(0x1, &bm_o_jungle_doormain_resource_descriptor, 0, 0, NULL);
+    bml_resource = new BmlResource(0x1, &bm_o_jungle_doormain_resource_descriptor, 0, 0, NULL);
     door_jungle_main_gvm_texture = LoadPvmFileTls("o_jungle_doormain.gvm");
 }
 
@@ -222,9 +222,9 @@ void TODoorJungleMain::free_static_resources() {
         safe_free(door_jungle_main_gvm_texture);
         door_jungle_main_gvm_texture = NULL;
     }
-    if (TODoorJungleMain::bml_resource != NULL) {
-        delete (BmlResource *)TODoorJungleMain::bml_resource;
-        TODoorJungleMain::bml_resource = NULL;
+    if (bml_resource != NULL) {
+        delete (BmlResource *)bml_resource;
+        bml_resource = NULL;
     }
 }
 

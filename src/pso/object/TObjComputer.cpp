@@ -76,7 +76,7 @@ TObjComputer::TObjComputer(TObject *parent, ObjectSetData *placement) : TObjMesB
         set_params[1] = 1;
     }
     if (computer_model_archive != NULL) {
-        screen_model = get_bml_model(computer_model_archive, TObjComputer::screen_model_indices[set_params[1]]);
+        screen_model = get_bml_model(computer_model_archive, screen_model_indices[set_params[1]]);
     } else {
         queue_destruction();
         return;
@@ -163,7 +163,7 @@ void TObjComputer::draw_model() {
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(NULL, rotation.y);
-    if (TObjComputer::screen_model_indices[set_params[1]] == 1) {
+    if (screen_model_indices[set_params[1]] == 1) {
         u32 tick = actor_frame_tick;
         if (tick != last_scroll_tick && uv_scroll_time >= 1.0f) {
             last_scroll_tick = tick;
@@ -190,7 +190,7 @@ void TObjComputer::draw_model() {
 void TObjComputer::debug_draw_label() {
     this->TObjMesBase::debug_draw_label();
     this->set_params[1] %= 2;
-    screen_model = get_bml_model(computer_model_archive, TObjComputer::screen_model_indices[this->set_params[1]]);
+    screen_model = get_bml_model(computer_model_archive, screen_model_indices[this->set_params[1]]);
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x130021, "<- MODEL SELECT");
     set_debug_text_color(0xF0F0F0FF);
@@ -220,27 +220,27 @@ void TObjGbAdvance::update_idle() {
 
 void TObjGbAdvance::render() {
     if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
-        set_texture_list(get_bml_texlist(TObjGbAdvance::resource, 0));
+        set_texture_list(get_bml_texlist(resource, 0));
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        draw_ginja_object(get_bml_model(TObjGbAdvance::resource, 0));
-        draw_ginja_object(get_bml_model(TObjGbAdvance::resource, 1));
-        draw_ginja_object(get_bml_model(TObjGbAdvance::resource, 2));
-        draw_ginja_object(get_bml_model(TObjGbAdvance::resource, 3));
+        draw_ginja_object(get_bml_model(resource, 0));
+        draw_ginja_object(get_bml_model(resource, 1));
+        draw_ginja_object(get_bml_model(resource, 2));
+        draw_ginja_object(get_bml_model(resource, 3));
         pop_matrix();
     }
 }
 
 void TObjGbAdvance::load_resource_instance() {
     BmlResource *archive = new BmlResource(5, &bm_obj_gba_resource_descriptor, 0, 0, NULL);
-    TObjGbAdvance::resource = archive;
+    resource = archive;
 }
 
 void TObjGbAdvance::free_shared_data() {
-    if (TObjGbAdvance::resource != NULL) {
-        delete TObjGbAdvance::resource;
-        TObjGbAdvance::resource = NULL;
+    if (resource != NULL) {
+        delete resource;
+        resource = NULL;
     }
 }
 

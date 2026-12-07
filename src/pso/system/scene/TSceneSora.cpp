@@ -56,7 +56,7 @@ void TSceneSora::load_sky_resources() {
     s32 ok;
     AdxfHandle *p;
     BmlResource *o;
-    TSceneSora::instance = 0;
+    instance = 0;
     sky_bml_resource = NULL;
     has_sky_motion = 0;
     if (lookup_floor_map_selection(get_current_floor(), &ref) != 0) {
@@ -92,7 +92,7 @@ void TSceneSora::load_sky_resources() {
             o = init_bin_model_request(o, 1, models, motions, NULL, NULL, NULL);
         }
         sky_bml_resource = o;
-        TSceneSora::sky_active_flag = 1;
+        sky_active_flag = 1;
     }
 }
 
@@ -107,10 +107,10 @@ void TSceneSora::release_sky_scene() {
 
 void TSceneSora::create_instance() {
     if (sky_bml_resource != NULL) {
-        TSceneSora::instance = new TSceneSora(tl_05);
+        instance = new TSceneSora(tl_05);
         return;
     }
-    TSceneSora::instance = 0;
+    instance = 0;
 }
 
 TSceneSora::TSceneSora(TObject *parent) : TObjBase(parent) {
@@ -127,7 +127,7 @@ TSceneSora::TSceneSora(TObject *parent) : TObjBase(parent) {
 }
 
 TSceneSora::~TSceneSora() {
-    TSceneSora::instance = 0;
+    instance = 0;
 }
 
 void TSceneSora::run_task() {
@@ -147,7 +147,7 @@ void TSceneSora::run_task() {
 }
 
 void TSceneSora::render() {
-    if ((s32)TSceneSora::sky_active_flag != 0) {
+    if ((s32)sky_active_flag != 0) {
         begin_effect_render();
         set_texture_list(get_bml_texlist(sky_bml_resource, 0));
         push_matrix();

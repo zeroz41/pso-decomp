@@ -102,12 +102,12 @@ void TTecGrants::run_task() {
         return;
     }
     entity = find_entity_by_id(targets.records[0].id);
-    if (TObject::is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity) && (frames == 0)) {
+    if (is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity) && (frames == 0)) {
         new TTecGrantsEffect(entity, level, tl_07);
     }
     frames += 1;
     if (frames > 30) {
-        if ((entity != NULL) && TObject::is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
+        if ((entity != NULL) && is_parents_unqueued(entity) && TObjCollidable::is_valid_and_active(entity)) {
             apply_to_target((TObjChara *)entity);
         }
         queue_destruction();

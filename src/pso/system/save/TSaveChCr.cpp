@@ -40,7 +40,7 @@ TSaveChCr *TSaveChCr::create(s32 mode) {
 }
 
 TSaveChCr::TSaveChCr(TObject *parent, s32 mode) : TObject(parent) {
-    m_name = TSaveChCr::class_name;
+    m_name = class_name;
     this->mode = mode;
     read_fail_count = 0;
     status_checked = 0;

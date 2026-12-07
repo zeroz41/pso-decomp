@@ -163,7 +163,7 @@ void TItemShootDrillLauncher::render() {
     NJS_OBJECT *render_node;
     NJS_OBJECT *object;
 
-    if (TItemShootModel::is_owner_alive()) {
+    if (is_owner_alive()) {
         object = this->model;
         if ((object != NULL) && (this->texture_list != NULL)) {
             render_node = object->child->sibling;

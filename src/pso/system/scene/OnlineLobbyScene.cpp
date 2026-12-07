@@ -205,7 +205,7 @@ void TAdDialingSelectGC::update_dial_image() {
 }
 
 TAdDialingGC *TAdDialingGC::get_instance(void) {
-    return TAdDialingGC::instance;
+    return instance;
 }
 
 void select_game_player_actions(void) {
@@ -605,11 +605,11 @@ void TLobby::free_objects() {
     }
     clear_enabled_main_warps();
     THunterGuildSeqOffline::reset_quest_result_callbacks();
-    TLobby::clear_counter();
-    TLobby::reset_door_state();
+    clear_counter();
+    reset_door_state();
     TObjDoor::reset_instance();
-    TLobby::set_cleanup_flag();
-    TLobby::reset_quest_counter();
+    set_cleanup_flag();
+    reset_quest_counter();
     clear_ult_map();
 }
 

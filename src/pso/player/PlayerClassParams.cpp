@@ -224,7 +224,7 @@ s32 TObjPlayer::get_current_state_field(s8 cls, s32 lvl) {
 }
 
 s32 TObjPlayer::get_class_state_field(s32 lvl) {
-    return TObjPlayer::get_current_state_field(get_class_index(), lvl);
+    return get_current_state_field(get_class_index(), lvl);
 }
 
 PlayerLevelTableRow *get_ply_level_table_row(s8 cls, s32 level) {

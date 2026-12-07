@@ -71,11 +71,11 @@ Vec tombstone_position_table[4];
 }
 
 s32 TCameraCtrl::get_viewport_x() {
-    return TCameraCtrl::viewport_x;
+    return viewport_x;
 }
 
 s32 TCameraCtrl::get_viewport_y() {
-    return TCameraCtrl::viewport_y;
+    return viewport_y;
 }
 
 TObjTombstone *TObjTombstone::create(TObject *parent, s32 client, const TObjTombstoneRecord *record) {
@@ -91,7 +91,7 @@ void TObjTombstone::load_resources() {
     if (tombstone_shared_resource_object == NULL) {
         res = new BmlResource(1, &tombstone_resource_descriptor, 0, 0, NULL);
         tombstone_shared_resource_object = res;
-        TObjTombstone::reset_matrix();
+        reset_matrix();
     }
 }
 
@@ -99,7 +99,7 @@ void TObjTombstone::destroy() {
     if (tombstone_shared_resource_object != NULL) {
         delete tombstone_shared_resource_object;
         tombstone_shared_resource_object = NULL;
-        TObjTombstone::reset_matrix();
+        reset_matrix();
     }
 }
 
@@ -410,7 +410,7 @@ void TObjTombstone::render() {
 }
 
 s32 TObjTombstone::check_height_ready() {
-    if (TObjTombstone::check_all_players_active() == 0) {
+    if (check_all_players_active() == 0) {
         return 0;
     }
     if (this->local_distance > 500.0f) {

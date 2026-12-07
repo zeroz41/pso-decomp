@@ -65,7 +65,7 @@ static const Vec tec_megid_offset_vec = { 0.0f, 0.0f, -5.0f };
 // The facing form: the technique starts at `pos` and flies along the y angle `angle`.
 TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     s32 i;
-    m_name = TTecMegid::class_name;
+    m_name = class_name;
     init_parameters();
     pad_178 = 0.0f;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
@@ -82,7 +82,7 @@ TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecSho
 // The aimed form: the technique flies from `pos` towards `target`.
 TTecMegid::TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     s32 i;
-    m_name = TTecMegid::class_name;
+    m_name = class_name;
     init_parameters();
     pad_178 = 0.0f;
     for (i = 0; i < ARRAY_COUNT(hitIds); i++) {

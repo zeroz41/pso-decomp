@@ -110,8 +110,8 @@ void TItemLoad::init_resources() {
     BmlResource *resource;
     s32 *slots;
     s32 i;
-    TItemLoad::alloc_work_buffer();
-    TItemLoad::alloc_all_models();
+    alloc_work_buffer();
+    alloc_all_models();
     resource = new BmlResource(5, &item_bml_resource_descriptor, 0, 0, NULL);
     bml_resource = resource;
     completed_model_load_task_root = new TObject(NULL);
@@ -136,12 +136,12 @@ void TItemLoad::free_all() {
     model_load_task_root = NULL;
     completed_model_load_task_root = NULL;
     model_slot_in_use = NULL;
-    TItemLoad::free_all_models();
-    TItemLoad::free_work_buffer();
+    free_all_models();
+    free_work_buffer();
 }
 
 TItemLoad::TItemLoad(TObject *parent) : TObject(parent) {
-    m_name = TItemLoad::name;
+    m_name = name;
     disallow_rendering();
 }
 
@@ -152,7 +152,7 @@ void TItemLoad::run_task() {
 void TItemLoad::update() {
     TItemModelLoadTask *task;
 
-    TItemLoad::update_all();
+    update_all();
     if (model_load_task_root != NULL && completed_model_load_task_root != NULL) {
         task = (TItemModelLoadTask *)model_load_task_root->m_down;
         if (task != NULL) {

@@ -528,7 +528,7 @@ void TPlayerBattleCtrl4P::begin_battle_reload_fade() {
         }
         stop_audio_streams();
         reload_ready = 0;
-        init_fadeout_state(TPlayerBattleCtrl4P::init);
+        init_fadeout_state(init);
         set_phase_state(2);
     }
 }
@@ -536,7 +536,7 @@ void TPlayerBattleCtrl4P::begin_battle_reload_fade() {
 void TPlayerBattleCtrl4P::finish_battle_reload() {
     if (reload_ready != 0) {
         reset_players();
-        TLobby::set_fade_params(TPlayerBattleCtrl4P::reset_ctrl_to_default);
+        TLobby::set_fade_params(reset_ctrl_to_default);
         set_phase_state(3);
     }
 }
@@ -544,7 +544,7 @@ void TPlayerBattleCtrl4P::finish_battle_reload() {
 void TPlayerBattleCtrl4P::idle_reload_done() {}
 
 void TPlayerBattleCtrl4P::return_to_hunters_guild() {
-    new TScreenFadeOut(tl_00, TPlayerBattleCtrl4P::reset_random_enemies_mode);
+    new TScreenFadeOut(tl_00, reset_random_enemies_mode);
     queue_destruction();
 }
 

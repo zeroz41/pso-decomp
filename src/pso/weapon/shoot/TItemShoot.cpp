@@ -101,7 +101,7 @@ TItemShoot *TItemShoot::spawn_shoot_particle(TItemWeapon *owner, const Vec *pos,
 }
 
 TItemShoot::TItemShoot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) : TObject(tl_05) {
-    m_name = TItemShoot::class_name;
+    m_name = class_name;
     VecCopy(&m_pos, pos);
     VecCopy(&m_dir, VecCopy(&end_pos, dir));
     m_life = life;
@@ -159,7 +159,7 @@ TItemShoot *TItemShootModel::create_shoot_model(TItemWeapon *owner, const Vec *p
 
 TItemShootModel::TItemShootModel(TItemWeapon *weapon, const Vec *pos, const Vec *dir, f32 life)
     : TItemShoot(weapon, pos, dir, life) {
-    m_name = TItemShootModel::class_name;
+    m_name = class_name;
     model = weapon->second_model;
     texture_list = weapon->get_texlist();
     if (0.0f != m_dir.y) {

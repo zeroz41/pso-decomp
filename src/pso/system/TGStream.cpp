@@ -122,7 +122,7 @@ TGStream::TGStream(const char *file, s32 direct_read_mode) {
 
     adxf_handle = 0;
     archive_entry = NULL;
-    TGStream::reset();
+    reset();
     archive_entry = find_gsl_entry(file, 1);
     if (archive_entry != NULL) {
         adxf_handle = gsl_adxf_handle;

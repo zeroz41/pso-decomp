@@ -83,7 +83,7 @@ void TTecGiZonde::deliver_chain_hits() {
     TObjCollidable *actor;
     for (i = 0; i < targetList.count; i++) {
         actor = find_entity_by_id(targetList.records[i].id);
-        if (TObject::is_parents_unqueued(actor) && TObjCollidable::is_valid_and_active(actor)) {
+        if (is_parents_unqueued(actor) && TObjCollidable::is_valid_and_active(actor)) {
             apply_to_target((TObjChara *)actor);
         }
     }
@@ -107,7 +107,7 @@ s32 TTecGiZonde::find_chain_targets() {
     TObjChara *b;
     void *p;
     e = (TObjChara *)find_entity_by_id(targetList.records[0].id);
-    if (!TObject::is_parents_unqueued(e)) {
+    if (!is_parents_unqueued(e)) {
         return 0;
     }
     d.x = e->bodies[targetList.records[0].flag].center.x - position.x;
@@ -158,7 +158,7 @@ s32 TTecGiZonde::find_chain_targets() {
     for (i = 0; i < targetList.count - 1; i++) {
         a = (TObjChara *)find_entity_by_id(targetList.records[i].id);
         b = (TObjChara *)find_entity_by_id(targetList.records[i + 1].id);
-        if (TObject::is_parents_unqueued(a) && TObject::is_parents_unqueued(b)) {
+        if (is_parents_unqueued(a) && is_parents_unqueued(b)) {
             if ((a->actorFlags & ACTOR_FLAG_ENEMY) && (b->actorFlags & ACTOR_FLAG_ENEMY) &&
                 TObjCollidable::is_valid_and_active(a) && TObjCollidable::is_valid_and_active(b) &&
                 a->is_actor_dead() && b->is_actor_dead()) {

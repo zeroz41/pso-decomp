@@ -366,7 +366,7 @@ void TObjFogCollisionPoison::create() {
 
 // One manager per client: registers itself in fog_collision_poison_instances[index].
 TObjFogCollision_Manager::TObjFogCollision_Manager(TObject *parent, s32 index) : TObject(parent) {
-    m_name = TObjFogCollision_Manager::class_name;
+    m_name = class_name;
     player = index;
     fog_collision_poison_instances[player] = this;
     hit_count = 0;

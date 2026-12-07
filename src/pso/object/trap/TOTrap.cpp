@@ -203,7 +203,7 @@ void TOTrap::render() {
 TOTrap::~TOTrap() {}
 
 TOTrap::TOTrap(TObject *parent) : TObjChara(parent) {
-    m_name = TOTrap::class_name;
+    m_name = class_name;
     range = dist = 0.0f;
     player = NO_ENTITY_ID;
     visible = 1;

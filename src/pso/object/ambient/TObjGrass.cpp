@@ -336,7 +336,7 @@ void TObjGrass::render() {
     } else {
         toggle_particle_effect();
         grass_render_node_index = 0;
-        set_chunk_model_node_callback(TObjGrass::update_camera_vec_by_stage);
+        set_chunk_model_node_callback(update_camera_vec_by_stage);
         if (fading_in == 1) {
             if (fade.has_visible_opacity()) {
                 saved_model_render_flags = model_render_flags;

@@ -141,8 +141,8 @@ void CursorAction::set_telepipe() {
 
 void TTecLuker::reset_visit_counts_on_floor_load() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
-        TTecLuker::visit_counts[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(visit_counts); i++) {
+        visit_counts[i] = 0;
     }
 }
 
@@ -155,13 +155,13 @@ void reset_telepipe_visit_counts(void) {
 
 void TTecLuker::reset_visit_counts_on_floor_free() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(TTecLuker::visit_counts); i++) {
-        TTecLuker::visit_counts[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(visit_counts); i++) {
+        visit_counts[i] = 0;
     }
 }
 
 TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
-    m_name = TTecLuker::name;
+    m_name = name;
     phase = 0;
     warp_frames = 0;
     field = NULL;
@@ -249,7 +249,7 @@ void TTecLuker::run_task() {
             if (queue->is_first_slot_placed()) {
                 VecCopy(&pipe_pos, &source->position);
                 if (!telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller) &&
-                    ((s8)TTecLuker::visit_counts[sourceId] >= 1)) {
+                    ((s8)visit_counts[sourceId] >= 1)) {
                     queue_destruction();
                     return;
                 }
@@ -260,7 +260,7 @@ void TTecLuker::run_task() {
     case 1:
         visit_slot = sourceId;
         if (visit_slot < 4U) {
-            TTecLuker::visit_counts[visit_slot] = TTecLuker::visit_counts[visit_slot] + 1;
+            visit_counts[visit_slot] = visit_counts[visit_slot] + 1;
         }
         if (telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller)) {
             queue_destruction();
@@ -428,7 +428,7 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
 TTelepipeEffect::~TTelepipeEffect() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(particles); i++) {
-        if (TObject::is_parents_unqueued(particles[i])) {
+        if (is_parents_unqueued(particles[i])) {
             particles[i]->queue_destruction();
             particles[i] = NULL;
         }
@@ -464,7 +464,7 @@ void TTelepipeEffect::run_task() {
         }
         if (nearest_sq >= 102400.0f) {
             for (i = 0; i < ARRAY_COUNT(particles); i++) {
-                if (TObject::is_parents_unqueued(particles[i])) {
+                if (is_parents_unqueued(particles[i])) {
                     particles[i]->enable();
                     if (marker != 0) {
                         marker->hide();
@@ -474,7 +474,7 @@ void TTelepipeEffect::run_task() {
             return;
         }
         for (i = 0; i < ARRAY_COUNT(particles); i++) {
-            if (TObject::is_parents_unqueued(particles[i])) {
+            if (is_parents_unqueued(particles[i])) {
                 particles[i]->clear_active_flag();
                 if (marker != 0) {
                     marker->show();
@@ -485,7 +485,7 @@ void TTelepipeEffect::run_task() {
     }
     if (horizontal_distance_squared(&pos, &camera_ctrl_instance->pos) >= 102400.0f) {
         for (i = 0; i < ARRAY_COUNT(particles); i++) {
-            if (TObject::is_parents_unqueued(particles[i])) {
+            if (is_parents_unqueued(particles[i])) {
                 particles[i]->enable();
                 if (marker != 0) {
                     marker->hide();
@@ -495,7 +495,7 @@ void TTelepipeEffect::run_task() {
         return;
     }
     for (i = 0; i < ARRAY_COUNT(particles); i++) {
-        if (TObject::is_parents_unqueued(particles[i])) {
+        if (is_parents_unqueued(particles[i])) {
             particles[i]->clear_active_flag();
             if (marker != 0) {
                 marker->show();
@@ -657,7 +657,7 @@ void create_quest_telepipe_for_client(u16 client) {
 void TTecLuker::create_for_player(int client, Vec *pos) {
     TObjPlayer *player = get_player_by_client_id((s32)(u16)client);
     if (player != NULL) {
-        TTecLuker::create(player, pos, pos, 10);
+        create(player, pos, pos, 10);
     }
 }
 

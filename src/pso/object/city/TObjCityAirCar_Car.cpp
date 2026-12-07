@@ -140,7 +140,7 @@ TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
     s32 i;
     s32 j;
     Lane *lane;
-    m_name = TObjCityAirCar_Ctrl::class_name;
+    m_name = class_name;
     pad_1C = 0;
     pad_20 = 0.0f;
     rare_car_counter = 20;
@@ -214,7 +214,7 @@ void TObjCityAirCar_Ctrl::run_task() {
 void TObjCityAirCar_Ctrl::render() {}
 
 TObjCityAirCar_Car::TObjCityAirCar_Car(TObject *parent, s32 lane, s32 model_type, f32 path_speed) : TObjBase(parent) {
-    m_name = TObjCityAirCar_Car::class_name;
+    m_name = class_name;
     path_frame = 0.0f;
     this->lane = lane;
     this->model_type = model_type;

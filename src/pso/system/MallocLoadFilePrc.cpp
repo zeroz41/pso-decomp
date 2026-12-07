@@ -128,7 +128,7 @@ s32 is_area_transfer_pending() {
 }
 
 void TLobby::clear_callback_and_reset_keyboard() {
-    TLobby::set_keyboard_mode(0);
+    set_keyboard_mode(0);
     clear_controller_reset_request();
 }
 
@@ -744,7 +744,7 @@ void run_frame() {
 }
 
 void TAdPlayerLoadGC::set_state(int state) {
-    TAdPlayerLoadGC::load_state = state;
+    load_state = state;
 }
 
 TObject *get_load_fade_task(void) {
