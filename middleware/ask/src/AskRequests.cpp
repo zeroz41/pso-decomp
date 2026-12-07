@@ -450,11 +450,16 @@ s32 ask_request_turn_page(ImeRequestWord *args) {
     }
     return ask_page_node_count;
 }
+
+/* Index of the last candidate node on the current page. */
+inline s32 last_page_node_index(void) {
+    return ask_page_node_count - 1;
+}
+
 s32 handle_list_scroll(ImeRequestWord *args) {
     char *b;
     char *a;
     s32 n;
-    u8 unused[8];
     if (ask_state != 3) {
         return 0;
     }
@@ -472,11 +477,11 @@ s32 handle_list_scroll(ImeRequestWord *args) {
             }
             seek_ask_text_page(n - 1, 1);
         } else {
-            ask_page_node_index = ask_page_node_count - 1;
+            ask_page_node_index = last_page_node_index();
         }
         break;
     case 21:
-        if (ask_page_node_index < ask_page_node_count - 1) {
+        if (ask_page_node_index < last_page_node_index()) {
             ask_page_node_index++;
         } else if (ask_text_next_page(0, 0) == 0) {
             seek_ask_text_page(0, 1);
