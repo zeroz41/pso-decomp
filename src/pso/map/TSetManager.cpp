@@ -1927,7 +1927,7 @@ s32 spawn_objects_at_pos(s16 room, s16 wave) {
             set_object = create_set_object_from_row(row);
             if (set_object != NULL) {
                 row->object = set_object;
-                row->flags = (s16)(row->flags | 0x12);
+                row->flags |= 0x12;
                 set_object->room = row->placement.room;
                 set_object->set_group = row->placement.wave;
                 set_object->set_index = row->placement.set_index;
@@ -2094,7 +2094,7 @@ void attach_objects_by_id(s32 floor) {
             set_object = create_set_object_from_row(row);
             if (set_object != NULL) {
                 row->object = set_object;
-                row->flags = (s16)(row->flags | 2);
+                row->flags |= 2;
                 set_object->room = row->placement.room;
                 set_object->set_index = row->placement.set_index;
                 set_object->set_entry = row;
@@ -2105,7 +2105,7 @@ void attach_objects_by_id(s32 floor) {
             } else {
                 row->object = NULL;
             }
-            row->flags = (s16)(row->flags & 0xFFFFFFFE);
+            row->flags &= 0xFFFFFFFE;
         }
     }
 }
@@ -2125,7 +2125,7 @@ void assign_objects_to_slots(FloorObjectSetRow *rows, s32 object_count) {
             set_object = create_set_object_from_row(row);
             if (set_object != NULL) {
                 row->object = set_object;
-                row->flags = (s16)(row->flags | 2);
+                row->flags |= 2;
                 set_object->room = row->placement.room;
                 set_object->set_index = row->placement.set_index;
                 set_object->set_entry = row;
@@ -2136,7 +2136,7 @@ void assign_objects_to_slots(FloorObjectSetRow *rows, s32 object_count) {
             } else {
                 row->object = NULL;
             }
-            row->flags = (s16)(row->flags & 0xFFFFFFFE);
+            row->flags &= 0xFFFFFFFE;
         }
     }
 }

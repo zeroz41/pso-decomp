@@ -142,7 +142,7 @@ void TWindowFukidasi::run_task() {
         this->clear_flag();
         this->clear_flag2c_bit100();
         this->window_flags = (s32)((this->window_flags) & 0xFFFFFFFE);
-        balloon_flags = (u8)(balloon_flags | 0x10);
+        balloon_flags |= 0x10;
         state = 8U;
     case 8:
         if (this->approach(0.0f) != 0) {
@@ -429,20 +429,20 @@ void TWindowFukidasi::init_flags(s32 flags) {
     if (this->is_closed()) {
         this->window_flags |= 1;
     }
-    this->balloon_flags = (u8)(this->balloon_flags & ~0x50);
+    this->balloon_flags &= ~0x50;
     if (flags & 2) {
-        this->balloon_flags = (u8)(this->balloon_flags | 8);
+        this->balloon_flags |= 8;
     } else {
-        this->balloon_flags = (u8)(this->balloon_flags & 0xFFFFFFF7);
+        this->balloon_flags &= 0xFFFFFFF7;
     }
     if (flags & 0x20) {
-        this->balloon_flags = (u8)(this->balloon_flags | 2);
+        this->balloon_flags |= 2;
         this->set_flag();
         this->set_flag2c_bit200();
         this->slot = 4;
         return;
     }
-    this->balloon_flags = (u8)(this->balloon_flags & 0xFFFFFFFD);
+    this->balloon_flags &= 0xFFFFFFFD;
 }
 
 // Dead-stripped from the DOL: no code of it survives, only its literal (1e6,
