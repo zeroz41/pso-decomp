@@ -56,7 +56,7 @@ TAdDialingGC::TAdDialingGC(TObject *parent) : TObject(parent) {
     this->dial_step = 0;
     this->frame = 0;
     this->m_28 = 0;
-    this->selection = 0;
+    this->link_status.state = 0;
     this->prev_selection = 0;
     this->wait_frames = 0;
     this->dial_flags = 0;
@@ -313,7 +313,7 @@ void TAdDialingGC::show_guide_button() {
 
 void TAdDialingGC::update_state_display() {
     if (this->dial_step == 2) {
-        switch (this->selection) {
+        switch (this->link_status.state) {
         case 0:
             this->update_status_display();
             break;
@@ -335,7 +335,7 @@ void TAdDialingGC::update_state_display() {
         }
     }
     if (this->dial_step == 1) {
-        switch (this->selection) {
+        switch (this->link_status.state) {
         case 0:
             TAdDialingGC::update_dialing_display(23);
             break;
@@ -362,13 +362,13 @@ void TAdDialingGC::update_state_display() {
 }
 
 void TAdDialingGC::update_selection() {
-    this->prev_selection = this->selection;
+    this->prev_selection = this->link_status.state;
     if ((s32)net_session_mode != 0) {
-        this->selection = 0;
+        this->link_status.state = 0;
         return;
     }
-    ppp_stat((NetLinkStatus *)&this->_pad2C);
-    if ((s16)this->prev_selection != this->selection) {
+    ppp_stat(&this->link_status);
+    if ((s16)this->prev_selection != this->link_status.state) {
         this->frame = 0;
     }
 }
