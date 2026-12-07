@@ -269,11 +269,21 @@ s32 store_name_record(char *name, AskRequest *req, s32 attr) {
     return 0;
 }
 
+inline void copy_record_text(u8 *s, u8 *p) {
+    while (*s != 0) {
+        if (IsSjisLead(*s)) {
+            *p++ = *s++;
+        } else {
+            *p++ = 0xFF;
+        }
+        *p++ = *s++;
+    }
+}
+
 void append_message_text(u8 *record, s32 size, AskRequest *msg, u8 attr) {
     u16 cur;
     s32 v;
     u8 *p;
-    u8 *s;
     cur = record[0];
     cur += record[1] << 8;
     v = size + cur;
@@ -285,27 +295,9 @@ void append_message_text(u8 *record, s32 size, AskRequest *msg, u8 attr) {
     if (msg->x8 != 0 || msg->x7 >= 0x2D) {
         *p++ = msg->x8;
     }
-    s = msg->text;
-    while (*s != 0) {
-        if (IsSjisLead(*s)) {
-            *p++ = *s++;
-        } else {
-            *p++ = 0xFF;
-        }
-        *p++ = *s++;
-    }
+    copy_record_text(msg->text, p);
 }
 
-inline void copy_record_text(u8 *s, u8 *p) {
-    while (*s != 0) {
-        if (IsSjisLead(*s)) {
-            *p++ = *s++;
-        } else {
-            *p++ = 0xFF;
-        }
-        *p++ = *s++;
-    }
-}
 void build_message_packet(u8 *record, s32 size, AskRequest *msg, u8 attr) {
     u8 unused[8];
     *record++ = size % 256;
