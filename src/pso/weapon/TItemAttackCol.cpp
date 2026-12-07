@@ -111,15 +111,10 @@ void TItemAttackColBase::check_hits() {
     reset_global_table();
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source) {
     destination->target = source->target;
     destination->body = source->body;
 }
-
-#pragma pop
 
 s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
     s32 ok;

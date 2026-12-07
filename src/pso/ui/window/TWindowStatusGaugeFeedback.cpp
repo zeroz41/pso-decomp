@@ -125,9 +125,6 @@ void TWindowStatusGaugeFeedback::calc_bar_width() {
     shown = (s16)target;
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy4(void *destination, const void *source) {
     u8 *dst = static_cast<u8 *>(destination);
     const u8 *src = static_cast<const u8 *>(source);
@@ -136,8 +133,6 @@ void copy4(void *destination, const void *source) {
     dst[2] = src[2];
     dst[3] = src[3];
 }
-
-#pragma pop
 
 void TWindowStatusGaugeFeedback::start_text_color_transition(u32 rgb, f32 time) {
     ColorBytes c;

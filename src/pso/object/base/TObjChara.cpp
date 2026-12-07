@@ -474,9 +474,6 @@ s16 TObjChara::get_eic() {
     return this->element_resist[ELEMENT_ICE];
 }
 
-#pragma push
-#pragma scheduling off
-
 s32 TObjChara::is_locally_controlled() {
     return (u8)(this->control_state == 1);
 }
@@ -487,8 +484,6 @@ Vec *VecCopy(Vec *dst, const Vec *src) {
     dst->z = src->z;
     return dst;
 }
-
-#pragma pop
 
 void TObjChara::get_pos(Vec *out) {
     VecCopy(out, &this->body_center);

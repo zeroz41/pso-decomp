@@ -719,9 +719,6 @@ void save_challenge_tombstone_spot(s32 client) {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source) {
     destination->phase = source->phase;
     destination->layout = source->layout;
@@ -733,8 +730,6 @@ void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot
     destination->position = source->position;
 #endif
 }
-
-#pragma pop
 
 void spawn_player_tombstones2() {
     s32 i;

@@ -61,14 +61,9 @@ TObjChip::TObjChip(TObject *parent, const TObjChipParams *params) : TObject(pare
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void TObjChip::copy_debris_params(TObjChipParams *dst, const TObjChipParams *src) {
     *dst = *src;
 }
-
-#pragma pop
 
 TObjChip::TObjChip(TObject *parent, TObjChipSpawnParams *params) : TObject(parent) {
     m_name = obj_chip_class_name_ptr;

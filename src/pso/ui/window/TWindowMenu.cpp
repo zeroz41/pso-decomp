@@ -69,15 +69,10 @@ s32 TWindowAddition::is_entry_selectable(s32 index) {
     return ((TWindowLayoutEntry *)entry_list.items[index])->flags & 1;
 }
 
-#pragma push
-#pragma scheduling off
-
 void WindowScrollBar::set_extent(const NJS_POINT2 *size) {
     extent.x = size->x;
     extent.y = size->y;
 }
-
-#pragma pop
 
 TWindowMenu::TWindowMenu(u32 count, s32 client, const NJS_POINT2 *position)
     : TWindowAddition((u8 *)&menu_window_descriptor, (s16)client, (u8 *)position) {

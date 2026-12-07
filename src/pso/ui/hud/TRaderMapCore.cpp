@@ -688,9 +688,6 @@ void TRaderMapCore::draw_compass(s32 mode) {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void RadarMapViewState::copy_transform(const RadarMapViewState *source) {
     camera.px = source->camera.px;
     camera.py = source->camera.py;
@@ -703,8 +700,6 @@ void RadarMapViewState::copy_transform(const RadarMapViewState *source) {
     camera.n_clip = source->camera.n_clip;
     camera.f_clip = source->camera.f_clip;
 }
-
-#pragma pop
 
 void TRaderMapCore::update_follow_projection(s32 mode) {
     RadarMapViewState *view = &radar_map_view_state[0];

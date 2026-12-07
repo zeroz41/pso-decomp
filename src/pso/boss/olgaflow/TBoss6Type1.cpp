@@ -313,16 +313,11 @@ void TBoss6Type1::set_sync_data(OlgaFlowActionMsg *message) {
     message->random_factor = static_cast<s8>(127.0f * ((1.0f / 32768.0f) * static_cast<f32>(rand())));
 }
 
-#pragma push
-#pragma scheduling off
-
 void TBoss6Type1::load_params(const OlgaFlowActionMsg *message) {
     is_upside_down = message->is_upside_down;
     target_mode = message->target_mode;
     random_factor = message->random_factor;
 }
-
-#pragma pop
 
 void send_flow_action_if_idle(TBoss6Type1 *boss6_type1, s32 action) {
     OlgaFlowActionMsg message;

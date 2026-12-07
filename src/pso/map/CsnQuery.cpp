@@ -179,9 +179,6 @@ CsnGroup *query_collision_segment_groups(Vec *a, Vec *b, u32 mask) {
     return csn_query_groups[0];
 }
 
-#pragma push
-#pragma scheduling off
-
 void WallPolygon::copy_wall_polygon(const CsnFace *source) {
     // The first two indices are one aligned word in each record.
     *reinterpret_cast<u32 *>(face.vertex) = *reinterpret_cast<const u32 *>(source->vertex);
@@ -191,8 +188,6 @@ void WallPolygon::copy_wall_polygon(const CsnFace *source) {
     __memcpy(&face.center, &source->center, sizeof(Vec));
     face.radius = source->radius;
 }
-
-#pragma pop
 
 s32 prepare_wall_query_polygons(Vec *pos, f32 r, u32 mask) {
     s32 i;

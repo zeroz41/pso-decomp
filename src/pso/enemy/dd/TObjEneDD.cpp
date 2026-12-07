@@ -195,9 +195,6 @@ BmlResource *load_enemy_bml_resource(BmlResourceDescriptor *descriptor) {
     return new BmlResource(1, descriptor, 0, 0, NULL);
 }
 
-#pragma push
-#pragma scheduling off
-
 void BmlResourceDescriptor::copy_from(const BmlResourceDescriptor &other) {
     archive_filename = other.archive_filename;
     model_filenames = other.model_filenames;
@@ -205,8 +202,6 @@ void BmlResourceDescriptor::copy_from(const BmlResourceDescriptor &other) {
     model_count = other.model_count;
     motion_count = other.motion_count;
 }
-
-#pragma pop
 
 BmlResource *load_enemy_bml_resource_named(BmlResourceDescriptor *descriptor, const char *archive_filename) {
     BmlResourceDescriptor copy;

@@ -45,9 +45,6 @@ TObjOnlineEndingHexMove *TObjOnlineEndingHexMove::create(TObject *parent) {
     return new TObjOnlineEndingHexMove(parent);
 }
 
-#pragma push
-#pragma scheduling off
-
 EndingHexLineParams *TObjOnlineEndingHexMove::copy_move_params(EndingHexLineParams *dest,
                                                                const EndingHexLineParams *src) {
     dest->speed = src->speed;
@@ -56,8 +53,6 @@ EndingHexLineParams *TObjOnlineEndingHexMove::copy_move_params(EndingHexLinePara
     dest->count = src->count;
     return dest;
 }
-
-#pragma pop
 
 TObjOnlineEndingHexMove::TObjOnlineEndingHexMove(TObject *parent) : TObject(parent) {
     s32 i;
@@ -363,15 +358,10 @@ void TObjOnlineEndingHexLine::render() {
 
 #pragma pop
 
-#pragma push
-#pragma scheduling off
-
 void copy_ending_hex_point(EndingHexPoint *point, const EndingHexPoint *source) {
     point->x = source->x;
     point->y = source->y;
 }
-
-#pragma pop
 
 void TObjOnlineEndingHexLine::step_line() {
     s16 dx;

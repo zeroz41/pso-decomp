@@ -66,9 +66,6 @@ TChCrLoadReq::TChCrLoadReq(TObjPlayer *player) : TObject(player) {
     reset_request();
 }
 
-#pragma push
-#pragma scheduling off
-
 void CharacterPreviewLoadArgs::copy_from(const CharacterPreviewLoadArgs *source) {
     appearance = source->appearance;
     completion_flags = source->completion_flags;
@@ -79,8 +76,6 @@ void CharacterPreviewLoadArgs::copy_from(const CharacterPreviewLoadArgs *source)
     other_textures = source->other_textures;
     head_textures = source->head_textures;
 }
-
-#pragma pop
 
 TChCrLoadReq::TChCrLoadReq(TObject *parent, const CharacterPreviewLoadArgs *args) : TObject(parent) {
     m_name = TChCrLoadReq::name;

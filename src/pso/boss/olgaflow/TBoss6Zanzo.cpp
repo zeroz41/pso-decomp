@@ -137,14 +137,9 @@ void TBoss6Zanzo::draw_trail() {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy_boss6_trail_point(Boss6TrailPoint *dest, const Boss6TrailPoint *source) {
     *dest = *source;
 }
-
-#pragma pop
 
 void TBoss6Zanzo::copy_trail_buffer(Boss6TrailFrame *dest, Boss6TrailFrame *source) {
     Boss6TrailPoint *src;

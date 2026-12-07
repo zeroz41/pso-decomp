@@ -832,15 +832,10 @@ void TObjEneGyaranzo::spawn_missile_volley() {
 
 #pragma pool_data reset
 
-#pragma push
-#pragma scheduling off
-
 void EnemyTargetCandidate::copy_from(const EnemyTargetCandidate *source) {
     id = source->id;
     distance_squared = source->distance_squared;
 }
-
-#pragma pop
 
 void TObjEneGyaranzo::select_targets() {
     s32 count;

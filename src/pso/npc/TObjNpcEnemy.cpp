@@ -280,9 +280,6 @@ void TObjNpcEnemy::register_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlis
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 NpcAnimationBinding &NpcAnimationBinding::operator=(const NpcAnimationBinding &other) {
     motions = other.motions;
     actions = other.actions;
@@ -291,8 +288,6 @@ NpcAnimationBinding &NpcAnimationBinding::operator=(const NpcAnimationBinding &o
     debug_action_limit = other.debug_action_limit;
     return *this;
 }
-
-#pragma pop
 
 void TObjNpcEnemy::register_animated_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlist,
                                            const NpcAnimationBinding *animation, f32 radius, f32 y_offset) {

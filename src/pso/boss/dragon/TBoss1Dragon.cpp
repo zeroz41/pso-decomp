@@ -315,9 +315,6 @@ void fill_value_array(PointerBuffer *buffer) {
     buffer->count = 0;
 }
 
-#pragma push
-#pragma scheduling off
-
 void EnemyStateRecord::copy_header(const EnemyStateRecord *source) {
     flags = source->flags;
     drop_id = source->drop_id;
@@ -327,8 +324,6 @@ void EnemyStateRecord::copy_header(const EnemyStateRecord *source) {
     defense_status = source->defense_status;
     defense_status_level = source->defense_status_level;
 }
-
-#pragma pop
 
 s32 TObjEnemy::exchange_object_state(EnemyStateRecord *record, s16 mode) {
     s16 index;
@@ -457,14 +452,9 @@ s32 TBoss1Dragon::countModelNodes(NJS_OBJECT *source) {
     return count;
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy_model_node(NJS_OBJECT *dst, const NJS_OBJECT *src) {
     *dst = *src;
 }
-
-#pragma pop
 
 NJS_OBJECT *TBoss1Dragon::cloneModelHierarchy(NJS_OBJECT *source, NJS_OBJECT *output, void *model) {
     NJS_OBJECT *current = output;
@@ -1810,16 +1800,11 @@ void TBoss1Dragon::apply_ground_impact_attack() {
     reload_difficulty_stats();
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy_dragon_attack_params(DragonAttackParams *destination, const DragonAttackParams *source) {
     __memcpy(&destination->attack, &source->attack, sizeof(DirectAttackPayload));
     destination->radius = source->radius;
     __memcpy(&destination->contact, &source->contact, sizeof(AreaAttackContact));
 }
-
-#pragma pop
 
 void TBoss1Dragon::sweep_death_body_attack() {
     Vec *pts[8];
