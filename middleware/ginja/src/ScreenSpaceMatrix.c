@@ -3,9 +3,7 @@
 #include <ginja/ScreenPrimitiveDraw.h>
 #include <ginja/GinjaView.h>
 #include <ginja/RenderSbssGlobals.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
-#undef PSO_SDK_COMPACT_MATH
 #include <dolphin/mtx.h>
 
 

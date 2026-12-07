@@ -1,7 +1,5 @@
 #include "types.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXManage.h>
-#undef PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSCache.h>
 #include "pso/system/TLanguage.h"
 #include "pso/render/GvplPaletteFile.h"

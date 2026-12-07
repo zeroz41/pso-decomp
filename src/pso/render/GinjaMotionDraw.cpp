@@ -8,9 +8,7 @@
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/ModelDrawContext.h>
 #include "pso/system/NinjaTypes.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXTransform.h>
-#undef PSO_SDK_COMPACT_MATH
 #include <dolphin/mtx.h>
 
 void render_matrix_chain(NJS_OBJECT *model) {

@@ -32,9 +32,7 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/CameraCapture.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "AngleUnits.h"
 
 // Defined at the end of the file, where the original places it with the other out-of-line helpers.

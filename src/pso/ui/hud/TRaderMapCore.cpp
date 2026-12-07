@@ -49,10 +49,8 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/AngleLookup.h>
 #include "pso/system/ControllerInputState.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/gx/GXCull.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/object/base/TObjBase.h"

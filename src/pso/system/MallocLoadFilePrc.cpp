@@ -41,9 +41,7 @@
 #include "pso/system/ControllerInput.h"
 #include <stdio.h>
 #include <string.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/dvd.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/SubtractiveRng.h"
 #include "pso/system/BmlResource.h"

@@ -10,9 +10,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/system/TextGroup.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
-#undef PSO_SDK_COMPACT_MATH
 
 // Check-window position for slots A and B.
 static const NJS_POINT2 mc_check_window_positions[2] = {

@@ -1,8 +1,6 @@
 #include "types.h"
 #include <dolphin/ar.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSCache.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/system/AramPool.h"
 #include "pso/system/memory.h"
 #include "pso/network/TLobby.h"

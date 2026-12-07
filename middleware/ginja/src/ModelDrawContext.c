@@ -10,10 +10,8 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include <ginja/GinjaModelQueue.h>
 #include <ginja/MatrixStack.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXPixel.h>
-#undef PSO_SDK_COMPACT_MATH
 
 
 // Defined at the end of the unit.

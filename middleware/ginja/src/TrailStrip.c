@@ -1,4 +1,3 @@
-#define PSO_SDK_COMPACT_MATH
 #include <ginja/TrailStrip.h>
 #include "types.h"
 #include <ginja/ScreenPrimitiveDraw.h>

@@ -1,5 +1,4 @@
 /* Ginja's system layer: the video mode, the external frame buffers, GX's setup and the frame flip. */
-#define PSO_SDK_COMPACT_MATH
 #include "types.h"
 #include <ginja/gjSystem.h>
 #include <ginja/ModelDrawContext.h>

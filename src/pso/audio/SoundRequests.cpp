@@ -16,9 +16,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/player/PlayerSlots.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSRtc.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/render/NinjaUtil.h"
 #include "ArrayCount.h"
 

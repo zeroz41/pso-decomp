@@ -19,11 +19,9 @@
 #include "pso/ui/TLogo.h"
 #include <ginja/gjSystem.h>
 #include "pso/system/ControllerInputState.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXFrameBuffer.h>
 #include <dolphin/os/OSRtc.h>
 #include <dolphin/vi.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/NinjaUtil.h"

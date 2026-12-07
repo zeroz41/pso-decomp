@@ -1,4 +1,3 @@
-#define PSO_SDK_COMPACT_MATH
 #include "types.h"
 #include <string.h>
 #include <dolphin/os.h>
@@ -8,7 +7,6 @@
 #include <cri/cvfs/GcciRequests.h>
 #include <cri/cvfs/Gcci.h>
 #include <cri/cvfs/CvFsErrorBridge.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "IntLimits.h"
 #include "ArrayCount.h"
 

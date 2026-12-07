@@ -1,6 +1,5 @@
 /* ETHLIB, the Broadband Adapter's Ethernet driver (a C library, built with GC/1.2.5n): register reads and writes
  * over EXI, the receive/send DMA chain and its buffers, the MAC address, the multicast filter and the link status. */
-#define PSO_SDK_COMPACT_MATH
 #include <eth/eth.h>
 
 #include "types.h"
@@ -8,7 +7,6 @@
 #include <string.h>
 #include <dolphin/exi.h>
 #include <dolphin/os.h>
-#undef PSO_SDK_COMPACT_MATH
 
 /* Adapter state: the receive message queue and the interrupt statistics, one counter per cause of the NIC's
  * interrupt register (0x09) as bba_exi_interrupt services them. */

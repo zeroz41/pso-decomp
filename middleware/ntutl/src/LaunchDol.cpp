@@ -1,11 +1,9 @@
 #include "types.h"
 #include <string.h>
 #include <ntutl/SharedMemory.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSError.h>
 #include <dolphin/os/OSReset.h>
-#undef PSO_SDK_COMPACT_MATH
 
 s32 shared_memory_ready;
 

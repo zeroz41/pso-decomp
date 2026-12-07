@@ -11,9 +11,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/player/PlayerSlots.h"
-#define PSO_SDK_COMPACT_MATH
 #include "pso/render/NinjaUtil.h"
-#undef PSO_SDK_COMPACT_MATH
 #include "fused.h"
 
 TBattleProximitySound *TBattleProximitySound::instance;

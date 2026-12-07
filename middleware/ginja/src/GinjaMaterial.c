@@ -1,7 +1,5 @@
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
-#undef PSO_SDK_COMPACT_MATH
 #include <ginja/ModelDrawCallback.h>
 #include <ginja/GinjaMaterialState.h>
 #include <ginja/GinjaMaterialCache.h>

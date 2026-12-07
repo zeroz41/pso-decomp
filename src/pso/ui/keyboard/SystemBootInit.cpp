@@ -1,7 +1,6 @@
 #include "types.h"
 #include <cri/adx/AdxUiBridge.h>
 #include <ginja/gjSystem.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlloc.h>
 #include <dolphin/os/OSArena.h>
@@ -10,7 +9,6 @@
 #include <dolphin/vi.h>
 #include <dolphin/pad.h>
 #include <dolphin/gx.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/ui/keyboard/SystemBootInitInternal.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"

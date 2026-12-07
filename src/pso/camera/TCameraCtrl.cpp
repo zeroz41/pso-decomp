@@ -1,7 +1,5 @@
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/gx/GXCull.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "pso/ui/frontend/CharacterSelectionRequest.h"
 #include "types.h"
 #include "pso/camera/TCameraFixed.h"

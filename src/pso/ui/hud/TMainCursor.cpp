@@ -57,11 +57,9 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/technique/TechniqueId.h"
 #include "AngleUnits.h"
-#define PSO_SDK_COMPACT_MATH
 #include "pso/effect/TEffect.h"
 #include "pso/item/item_pmt.h"
 #include <ginja/DebugFont.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 
 #ifdef __MWERKS__

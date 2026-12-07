@@ -1,10 +1,8 @@
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSThread.h>
 #include <cri/adx/AdxError.h>
 #include <cri/adx/Adxf.h>
 #include <cri/adx/AdxLock.h>
 #include <cri/adx/AdxtEntryAfs.h>
-#undef PSO_SDK_COMPACT_MATH
 #include <string.h>
 #include <cri/adx/AdxEncoder.h>
 #include <cri/adx/AdxStreamRuntime.h>

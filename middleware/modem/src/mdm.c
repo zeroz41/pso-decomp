@@ -1,4 +1,3 @@
-#define PSO_SDK_COMPACT_MATH
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,7 +8,6 @@
 #include <dolphin/exi.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSReset.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 
 // Transmit side of the modem EXI transfer (MDMInit clears it as one block).

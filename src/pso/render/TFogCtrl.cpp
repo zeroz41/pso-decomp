@@ -23,12 +23,10 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <ginja/AngleLookup.h>
 #include <ginja/GinjaView.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXPixel.h>
 #include "pso/system/GameModeQueries.h"
 #include "pso/map/FloorArea.h"
-#undef PSO_SDK_COMPACT_MATH
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "fused.h"

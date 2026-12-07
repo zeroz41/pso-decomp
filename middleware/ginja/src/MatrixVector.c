@@ -5,10 +5,8 @@
 #include <ginja/RenderSbssGlobals.h>
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXGet.h>
 #include <dolphin/gx/GXTransform.h>
-#undef PSO_SDK_COMPACT_MATH
 
 void scale_matrix_vec3(u8 *matrix, u8 *vec) {
     const Vec *scale = (const Vec *)vec;

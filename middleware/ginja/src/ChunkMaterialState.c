@@ -10,9 +10,7 @@
 #include <ginja/ModelRenderState.h>
 #include <ginja/TextureLoad.h>
 #include <ginja/MatrixOps.h>
-#define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXLighting.h>
-#undef PSO_SDK_COMPACT_MATH
 #include <ginja/gjLight.h>
 #include "ArrayCount.h"
 

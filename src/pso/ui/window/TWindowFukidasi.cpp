@@ -36,7 +36,6 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include <ginja/DebugFont.h>
 #include <ginja/GinjaDrawUtil.h>
-#define PSO_SDK_COMPACT_MATH
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
@@ -44,7 +43,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/math/Vec2Constants.h"
 #include "pso/ui/window/BoundedStrlen.h"
-#undef PSO_SDK_COMPACT_MATH
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
