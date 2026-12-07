@@ -1913,8 +1913,7 @@ s32 TAdSinglePlyChrSelectGC::setup_player_battle_ctrls(void) {
     get_character_select_request_buffer();
     i = 0;
     do {
-        if (((get_player_by_client_id(i) != NULL) && (((volatile long)is_technique_ready()) == 0)) &&
-            !is_challenge_quest_active()) {
+        if (get_player_by_client_id(i) != NULL && !is_technique_ready() && !is_challenge_quest_active()) {
             char_data = TAdSinglePlyChrSelectGC::get_char_index(i);
             if (char_data != NULL) {
                 char_data->capture_client_player((u16)i);

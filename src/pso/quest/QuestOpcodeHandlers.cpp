@@ -5839,7 +5839,7 @@ void qst_op_get_section_id() {
     player = get_player_by_client_id(qst_args[0].i);
     out_reg = (u8)qst_args[1].i;
     if (player != 0U) {
-        qst_registers[out_reg].i = (volatile unsigned long)player->get_section_id();
+        qst_registers[out_reg].i = player->get_section_id();
         return;
     }
     qst_registers[out_reg].i = -1;
