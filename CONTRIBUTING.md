@@ -60,7 +60,8 @@ It must end in `PASS`. `tools/check_pr.py` runs these checks, which you can also
   bytes are zero and nothing lives there. `ninja changes` lists the per-function differences.
 - `python tools/link_units.py check` checks that every unit in `linked_units.txt` still links from source. objdiff
   can score a unit 100% while its object won't link. One example is a constant or string turned into a literal
-  that `symbols.txt` still exports as a global.
+  that `symbols.txt` still exports as a global. It fails at once when `symbols.txt` is newer than the last build
+  (after `sym_sync.py --write`), since the split objects still carry the old names: run `ninja` first.
 - `python tools/sym_sync.py` checks that `symbols.txt` names and sizes each data object the way the source does,
   and that every `force_active` entry in `config.yml` still names a symbol. After you rename a table, split one
   into several or rename a function, run `python tools/sym_sync.py --write`; it renames `force_active` and

@@ -12,7 +12,8 @@ must be 100% (a code-only unit whose .ctors/.rodata differ stays out), and
 its compiled object must pass the link checks below.
 
 Usage:
-  link_units.py check           # exit 1 if any listed unit is no longer linkable
+  link_units.py check           # exit 1 if any listed unit is no longer linkable,
+                                # or if symbols.txt changed since the last build
   link_units.py scan            # report candidates / regressions (no write)
   link_units.py scan --write    # add candidates, drop regressions, write list
   link_units.py bisect          # after a build.sha1 failure: find the culprit
@@ -1010,7 +1011,20 @@ def _proven_by_dol(u: dict) -> bool:
     return source.startswith("libs/") and report_scores_exact(u)
 
 
+def _symbols_changed_since_build() -> bool:
+    """symbols.txt edited after the last build: report.json and the split objects still carry the old names.
+    dtk rewrites config.json on every split but only the objects that change, so config.json dates the split."""
+    try:
+        edited = SYMBOLS.stat().st_mtime_ns
+    except OSError:
+        return False
+    return any(p.exists() and edited > p.stat().st_mtime_ns for p in (REPORT, SPLIT_CONFIG))
+
+
 def check() -> int:
+    if _symbols_changed_since_build():
+        print("link_units check: symbols.txt changed since the last build: run ninja first")
+        return 1
     units = load_report()
     linked = set(_read_list(LINKED))
     exact = {unit_name(u): unit_is_exact(u) or (unit_name(u) in linked and _proven_by_dol(u))
