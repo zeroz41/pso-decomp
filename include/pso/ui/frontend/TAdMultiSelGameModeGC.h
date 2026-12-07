@@ -10,20 +10,33 @@ class TAdSelectTxtGC;
 class TAdSelectCurGC;
 class TAdGuideTxtGC;
 
-// run_task's steps. CURSOR moves on the game mode lines, MENU has one of their option menus open, BACK (the B button)
-// returns to the scene update_transition_state picks and START_GAME starts the offline game.
-enum TAdMultiSelGameModeGC_state {
-    MULTI_SEL_STATE_INIT = 0,
-    MULTI_SEL_STATE_CURSOR = 1,
-    MULTI_SEL_STATE_MENU = 2,
-    MULTI_SEL_STATE_BACK = 3,
-    MULTI_SEL_STATE_START_GAME = 4,
-};
-
 class TAdMultiSelGameModeGC : public TObject {
 public:
+    // The run_task steps (its handler table).
+    enum state_id {
+        STATE_INIT = 0,   // run_state_0
+        STATE_CURSOR = 1, // run_state_1: moves between the menu lines
+        STATE_MENU = 2,   // run_state_2: a line's option menu is open
+        STATE_LEAVE = 3,  // update_transition_state (B)
+        STATE_START = 4,  // exit_keyboard_mode: the offline game starts
+    };
+
+    // The cursor's menu lines, in TEXT_GROUP_MULTI_GAME_MODE_SELECT order (their guide texts 0-3).
+    enum menu_id {
+        MENU_DIFFICULTY = 0,
+        MENU_RULE = 1,
+        MENU_EPISODE = 2,
+        MENU_START = 3, // "Game will start."
+    };
+
+    // The constructor mode: where the screen was opened from, which is where B goes back to (update_transition_state).
+    enum mode_id {
+        MODE_FROM_CONFIRM = 0,     // back to the confirm scene
+        MODE_FROM_CHANGE_MENU = 1, // back to the change menu ("Returning to Game Set Up Selection screen")
+    };
+
     static const char *name;
-    TAdMultiSelGameModeGC(TObject *parent, s32 mode);
+    TAdMultiSelGameModeGC(TObject *parent, mode_id mode);
     virtual ~TAdMultiSelGameModeGC();
     virtual void run_task();
 
@@ -38,16 +51,16 @@ public:
     void run_state_1();
     void run_state_0();
 
-    TAdMultiSelGameModeGC_state state; // 0x1C
-    s32 mode;                          // 0x20: the ctor's mode; update_transition_state picks the next scene by it
-    s32 selection;                     // 0x24: the cursor's line this frame
-    s32 prev_selection;                // 0x28: last frame's; the guide text follows a change
-    TWindowMenu *menu;                 // 0x2C: the open option menu (build_mode_menu)
-    TAdSelectTxtGC *difficulty_text;   // 0x30: shows game_difficulty_selection
-    TAdSelectTxtGC *rule_text;         // 0x34: shows multi_sel_rule
-    TAdSelectTxtGC *episode_text;      // 0x38: shows multi_sel_episode, the episode handed to select_episode
-    TAdSelectCurGC *cursor;            // 0x3C
-    TAdGuideTxtGC *guide;              // 0x40
+    state_id state;                  // 0x1C: run_task's step
+    mode_id mode;                    // 0x20: the ctor's mode; update_transition_state picks the next scene by it
+    s32 selection;                   // 0x24: the cursor's line this frame
+    s32 prev_selection;              // 0x28: last frame's; the guide text follows a change
+    TWindowMenu *menu;               // 0x2C: the open option menu (build_mode_menu)
+    TAdSelectTxtGC *difficulty_text; // 0x30: shows game_difficulty_selection
+    TAdSelectTxtGC *rule_text;       // 0x34: shows multi_sel_rule
+    TAdSelectTxtGC *episode_text;    // 0x38: shows multi_sel_episode, the episode handed to select_episode
+    TAdSelectCurGC *cursor;          // 0x3C
+    TAdGuideTxtGC *guide;            // 0x40
 };
 
 LAYOUT_ASSERT(TAdMultiSelGameModeGC_size, sizeof(TAdMultiSelGameModeGC) == 0x44);

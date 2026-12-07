@@ -18,7 +18,7 @@ TItem *TItemWeaponSBeatsBlade::create(TItemData *item) {
 
 TItemWeaponSBeatsBlade::TItemWeaponSBeatsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_x = ANGLE_DEGREES(60);
-    set_weapon_flags(0x600);
+    set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS);
 }
 
 void TItemWeaponSBeatsBlade::transform_model_node() {

@@ -75,7 +75,7 @@ TItem *TItemProShield::create(TItemData *item) {
 
 TItemProShield::TItemProShield(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     m_name = name;
-    set_attach_slot(3);
+    set_attach_slot(EQUIP_SLOT_SHIELD);
     pmt = (ShieldPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
     effect_entry = &shield_table[pmt->block_effect];
     technique_boosts = get_shield_pmt_entry(pmt->technique_boost);
@@ -222,7 +222,7 @@ void TItemProShield::apply_shield_effect_flags() {
         break;
     case 49:
         set_attach_joint(58);
-        effect_flags.set(EQUIP_EFFECT_TRAP_VISION);
+        effect_flags.set(EQUIP_EFFECT_TIMER_EVENT);
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
         break;
     case 48:

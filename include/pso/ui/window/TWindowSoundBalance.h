@@ -34,7 +34,7 @@ struct TWindowSoundBalance : public TWindowBase {
 
 LAYOUT_ASSERT(TWindowSoundBalance_size, sizeof(TWindowSoundBalance) == 0x68);
 
-// GaugeLayoutRecord, the type 1 record (0x24 bytes) behind entries 2 and 3, which
+// GaugeLayoutRecord, the LAYOUT_RECORD_STATUS_GAUGE record (0x24 bytes) behind entries 2 and 3, which
 // set_music_gain (entry 2) and set_sound_effect_gain (entry 3) drive as gauges (TWindowStatusGauge::target).
 struct GaugeLayoutRecord {
     s32 type;

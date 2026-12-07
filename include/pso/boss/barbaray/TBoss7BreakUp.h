@@ -8,21 +8,21 @@
 class TBreakUpMdlData;
 struct NJS_OBJECT;
 
-// BarbaRayBreakupPiece::state.
-enum BarbaRayBreakupPiece_state {
-    BARBA_RAY_BREAKUP_PIECE_FLYING = 0,
-    BARBA_RAY_BREAKUP_PIECE_SINKING = 1,
-    BARBA_RAY_BREAKUP_PIECE_FADING = 2,
-    BARBA_RAY_BREAKUP_PIECE_FADED = 3,
-};
-
 // One flying piece of a De Rol Le breakup.
 struct BarbaRayBreakupPiece {
+    // Values of state.
+    enum state_id {
+        STATE_FALLING = 0,
+        STATE_SINKING = 1,
+        STATE_FADING = 2,
+        STATE_DONE = 3,
+    };
+
     Vec position;
     Vec velocity;
     s32 angles[3]; // x, y, z; angles[1] is also the spin added to x (and twice to z) every frame
     f32 opacity;   // fades out after the piece lands on the deck
-    s32 state;     // 0 flying, 1 sinking into the sea, 2 fading on the deck, 3 faded
+    state_id state;
 
     s32 update();
 };

@@ -29,7 +29,7 @@ void set_menu_index_main(s32 index);
 s32 is_camera_state_active();
 // --- end of C functions
 
-// Output mode 0 mono, 1 stereo, 2 surround: sets the ADX mono flag and the sound state's mode.
+// Takes a sound_output_mode: sets the ADX mono flag and the sound state's mode.
 void apply_sound_output_mode(s32 mode);
 
 #endif

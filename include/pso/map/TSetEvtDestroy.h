@@ -35,10 +35,20 @@ class TEnemyTaskList;
 
 class TSetEvtDestroy : public TObject {
 public:
+    // Values of m_phase.
+    enum phase_id {
+        // Count m_countdown down, then spawn the event's enemies.
+        PHASE_COUNTDOWN,
+        // Until every spawned enemy is defeated.
+        PHASE_WAIT_DEFEATED,
+        // Run the event's action stream once, then end.
+        PHASE_RUN_ACTIONS,
+    };
+
     SetDestroyEventRecord *m_event_record;
     WaveEventContext m_event_context;
     s32 m_countdown;
-    s32 m_phase;
+    s32 m_phase; // phase_id
     TEnemyTaskList *m_enemy_tasks;
 
 public:

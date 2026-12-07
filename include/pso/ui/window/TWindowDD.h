@@ -24,6 +24,113 @@ enum word_select_dialog_state {
     WORD_SELECT_CLOSED = 3,     // set_state: windows closed without accepting
 };
 
+// What TWindowDD::get_mode_code reports of dialog_state to the chat window.
+enum word_select_result {
+    WORD_SELECT_RESULT_NONE = 0,     // still open
+    WORD_SELECT_RESULT_FINISHED = 1, // WORD_SELECT_FINISHED: the message was accepted
+    WORD_SELECT_RESULT_CLOSED = 2,   // WORD_SELECT_CLOSED: closed without a message
+};
+
+// TWindowDD::pending_transition: a level change waiting for the word windows' tween to end.
+enum word_select_transition {
+    WORD_SELECT_TRANSITION_NONE = 0,
+    WORD_SELECT_TRANSITION_OPEN_LEVEL = 1,  // advance_word_select_level
+    WORD_SELECT_TRANSITION_CLOSE_LEVEL = 2, // pop_menu_level
+};
+
+// TWindowDD::get_word_select_context: where the player is, which picks the first word list.
+enum word_select_context {
+    WORD_SELECT_CONTEXT_LOBBY = 0,
+    WORD_SELECT_CONTEXT_PIONEER2 = 1,
+    WORD_SELECT_CONTEXT_FIELD = 2,
+    WORD_SELECT_CONTEXT_FIELD_ENEMIES = 3, // enemies active in the player's room (enemies_active)
+    WORD_SELECT_CONTEXT_BATTLE = 4,        // battle mode (lobby_player_count)
+    WORD_SELECT_CONTEXT_CHALLENGE = 5,
+};
+
+// TWindowDD::state: what the current word page asks for. The quoted prompts are the words of
+// word_select_state_table (ws_data_us.bin); the list each state shows comes from get_entry_value_*.
+enum word_select_state {
+    WORD_SELECT_STATE_FORM = 0,            // "Select Form.": the fixed phrase groups and the two CREATE entries
+    WORD_SELECT_STATE_FIXED_PHRASE = 1,    // a phrase of a FIXED group; a target follows
+    WORD_SELECT_STATE_LIST_ALL_PHRASE = 2, // a phrase after LIST ALL: accepted without a target
+    WORD_SELECT_STATE_ANSWER = 3,          // an answer (ANSWERS, Reply/Confirmation, Recommended answer)
+    WORD_SELECT_STATE_QUESTION_WORD = 5,   // "Select doubt pronoun": What, Where, Which, ...
+    WORD_SELECT_STATE_QUESTION_PHRASE = 6, // the rest of the question ("do you want"); a target follows
+    // CREATE A CONVERSATION in Japanese: topic, noun, predicate, end mark.
+    WORD_SELECT_STATE_JAPANESE_TOPIC = 7, // "Select Topic."
+    WORD_SELECT_STATE_JAPANESE_NOUN = 8,
+    WORD_SELECT_STATE_JAPANESE_PREDICATE = 9,
+    WORD_SELECT_STATE_JAPANESE_VERB_END_MARK = 10, // after a verb: "?" asks for a target
+    WORD_SELECT_STATE_JAPANESE_END_MARK = 11,
+    // CREATE A CONVERSATION in the other languages: topic, subject, verb, object, end mark ...
+    WORD_SELECT_STATE_TOPIC = 12,   // "Select Topic."
+    WORD_SELECT_STATE_SUBJECT = 13, // "Select Subject.": I, a player, Everybody, OTHER SUBJECTS
+    WORD_SELECT_STATE_VERB = 14,
+    WORD_SELECT_STATE_OBJECT = 15,
+    WORD_SELECT_STATE_SENTENCE_END_MARK = 16,
+    // ... or, for USER INFORMATION and OTHER SUBJECTS, what is described, its description, end mark.
+    WORD_SELECT_STATE_DESCRIPTION_SUBJECT = 17, // "Select Target."
+    WORD_SELECT_STATE_DESCRIPTION = 18,
+    WORD_SELECT_STATE_DESCRIPTION_END_MARK = 19,
+    WORD_SELECT_STATE_TARGET = 20, // "Select Target.": Everybody or a player; accepting it ends the message
+    WORD_SELECT_STATE_COUNT = 21,
+};
+
+// What an entry of the "Select Form." list starts (lookup_item_category): a row of
+// word_select_type_state_table.
+enum word_select_form_category {
+    WORD_SELECT_FORM_QUESTION = 0,              // CREATE A QUESTION
+    WORD_SELECT_FORM_JAPANESE_CONVERSATION = 1, // CREATE A CONVERSATION in Japanese
+    WORD_SELECT_FORM_CONVERSATION = 2,          // CREATE A CONVERSATION
+    WORD_SELECT_FORM_LIST_ALL = 3,              // LIST ALL
+    WORD_SELECT_FORM_ANSWER = 4,                // the answer groups
+    WORD_SELECT_FORM_FIXED_PHRASE = 5,          // every other entry: a group of fixed phrases
+    WORD_SELECT_FORM_CATEGORY_COUNT = 6,
+};
+
+// The columns of word_select_type_state_table.
+enum word_select_form_column {
+    WORD_SELECT_FORM_MESSAGE_TYPE = 0, // word_select_message_type
+    WORD_SELECT_FORM_NEXT_STATE = 1,   // word_select_state
+    WORD_SELECT_FORM_COLUMN_COUNT = 2,
+};
+
+// Element list ids below zero (get_element_ptr): the lists the window builds itself and the placeholders it
+// resolves. Ids from 0 up are lists of the word select data file.
+enum word_select_list_id {
+    WORD_SELECT_LIST_CONTEXT_PHRASES = -30,     // in the form list: stands for the phrase list of word_select_context
+    WORD_SELECT_LIST_ANSWERS = -40,             // the remembered phrase's recommended answers, then the general ones
+    WORD_SELECT_LIST_RECOMMENDED_ANSWERS = -45, // the remembered phrase's recommended answers
+    WORD_SELECT_LIST_END_MARKS = -50,           // the end mark list of the language's data file
+    WORD_SELECT_LIST_TARGETS = -60,             // Everybody, the other players
+    WORD_SELECT_LIST_PEOPLE = -70,              // I, the other players, He, She, Everybody
+    WORD_SELECT_LIST_SUBJECTS = -80,            // I, the other players, Everybody, OTHER SUBJECTS
+    WORD_SELECT_LIST_SPEAKER_AND_PLAYERS = -90, // I, the other players, Everybody
+};
+
+// The subject of a description message, set from its first word: the English, French, German and Spanish
+// formatters pick the verb form that follows by it.
+enum word_select_subject {
+    WORD_SELECT_SUBJECT_I = 0,         // WORD_SELECT_WORD_I
+    WORD_SELECT_SUBJECT_PLAYER = 1,    // another player by name
+    WORD_SELECT_SUBJECT_EVERYBODY = 2, // WORD_SELECT_WORD_EVERYBODY
+    WORD_SELECT_SUBJECT_OTHER = 3,     // he, she or any other word
+};
+
+// The words that carry the message's number (TWindowDD::classify_id); the values index
+// word_select_numeric_limits.
+enum word_select_number_kind {
+    WORD_SELECT_NUMBER_MESETA = 0,
+    WORD_SELECT_NUMBER_WEAPON = 1,
+    WORD_SELECT_NUMBER_TECHNIQUE = 2, // its level
+    WORD_SELECT_NUMBER_VISUAL_LOBBY = 3,
+    WORD_SELECT_NUMBER_LEVEL = 4,
+    WORD_SELECT_NUMBER_YEARS_OLD = 5,
+    WORD_SELECT_NUMBER_KIND_COUNT = 6,
+    WORD_SELECT_NUMBER_NONE = 7, // any other word: no number
+};
+
 struct TWindowDDValueList {
     s16 *values;
     s32 count;
@@ -36,7 +143,7 @@ struct TWindowDDStateEntry {
     u8 pad_6[0x2];
 };
 
-extern TWindowDDStateEntry word_select_state_table[21];
+extern TWindowDDStateEntry word_select_state_table[WORD_SELECT_STATE_COUNT];
 
 // work_buffer and window_dd_buffer_a each hold 128 characters.
 enum WindowDDBufferSize { WINDOW_DD_BUFFER_SIZE = 128 };
@@ -50,7 +157,7 @@ struct TWindowDD : public TObject {
     static TWindowDDValueList *ws_data_table;
     static TWindowDDValueList *ws_data_base;
     static char *work_buffer;
-    static s32 window_mode;
+    static s32 window_mode; // language of the loaded word select data
     // Twelve name strings of 0x18 bytes in window_dd_buffer_b, one per client id.
     static char **player_name_buffers;
     // Six word lists allocated as one block; their ids live in word_select_word_storage.
@@ -62,7 +169,7 @@ struct TWindowDD : public TObject {
     u8 pad_1e[0x2];
     s32 depth; // levels opened so far; each has a word window
     TWindowDD_WS_Word *word_windows[8];
-    s32 level_states[8];                // the state a level was in when the next level was opened
+    word_select_state level_states[8];  // the state a level was in when the next level was opened
     TWindowDD_WS_String *labels[6];     // SELECT, NEXT, the entry text, the message text and two cursor labels
     TWindowDD_WS_ScrollBar *scroll_bar; // shows where the visible rows sit in the word list
     TWindowWordSelectMode *mode_window; // the three-row mode indicator
@@ -74,9 +181,9 @@ struct TWindowDD : public TObject {
     s32 enemies_active;
     s32 selection_confirmed;
     word_select_dialog_state dialog_state;
-    s32 pending_transition; // 0 none, 1 open the next level, 2 close this one
-    s32 state;              // run_state's switch
-    s32 next_state;
+    s32 pending_transition;  // word_select_transition
+    word_select_state state; // run_state's switch
+    word_select_state next_state;
     s32 dialog_locked;
     s32 extra_window_count;
     WordSelectMessage *output;       // the caller's message, written when the player accepts
@@ -88,13 +195,13 @@ struct TWindowDD : public TObject {
     s32 pad_104;
     static s32 apply_both_choices(void *unused, s32 buttons);
     static s32 check_all_ready(s32 floor);
-    void enter_state_19();
-    void enter_state_18();
-    void enter_state_9();
-    void update_dispatch();
-    void update_layout();
-    void update_transition();
-    void update();
+    void handle_description_state();
+    void handle_description_subject_state();
+    void handle_japanese_noun_state();
+    void handle_japanese_topic_state();
+    void handle_question_phrase_state();
+    void handle_question_word_state();
+    void handle_fixed_phrase_state();
     static TWindowDDValueList *get_element_ptr(s32 list_id);
     virtual void render();
     void reset_selection(WordSelectMessage *message);
@@ -115,10 +222,10 @@ struct TWindowDD : public TObject {
     static void append_word_select_word_with_number(WordSelectMessage *entry, s16 id, const char *word, char *buf,
                                                     s32 *pos);
     static void append_word_select_token(s16 id, char *buf, s32 *pos);
-    static void convert_type3_message(WordSelectMessage *src, WordSelectMessage *dst);
+    static void convert_japanese_conversation(WordSelectMessage *src, WordSelectMessage *dst);
     static void append_word_inside_phrase(WordSelectMessage *src, s16 id, const char *verb, const char *phrase,
                                           char *buf, s32 *pos);
-    static s32 classify_id(s16 id);
+    static word_select_number_kind classify_id(s16 id);
     static s32 get_player_battle_flag_state(u16 client);
     static s32 is_non_topic_word(s16 id);
     void destroy_menu_entry(s32 offset);
@@ -126,7 +233,7 @@ struct TWindowDD : public TObject {
     TWindowDD_WS_Word *init_last_child();
     s32 setup_entry(s16 id);
     s16 get_current_child_index();
-    TWindowDDStateEntry *get_state_entry(s32 state);
+    TWindowDDStateEntry *get_state_entry(word_select_state state);
     void move_label_to_start(s32 index);
     void refresh_sub(TWindowDD_WS_Word *page);
     void apply_input(TWindowDD_WS_Word *page);
@@ -166,19 +273,19 @@ struct TWindowDD : public TObject {
     static void append_char(s8 c, char *buf, s32 *pos);
     static void append_string(const char *str, char *buf, s32 *pos);
     static TWindowDDValueList *get_entry(s32 index);
-    void handle_confirm_input();
+    void handle_form_state();
     void update_selection_state();
-    void enter_state_16();
+    void handle_object_state();
     void apply_entry_layout();
-    void update_state();
+    void handle_verb_state();
     s32 update_close_flag();
-    void handle_input();
+    void handle_target_state();
     void run_state();
-    void handle_state_3();
-    void handle_state_9();
-    void handle_state_12();
-    void handle_state_13();
-    void handle_final_word_state();
+    void handle_answer_state();
+    void handle_japanese_predicate_state();
+    void handle_topic_state();
+    void handle_subject_state();
+    void handle_end_mark_state();
     void store_selected_word();
     void store_selected_word_plain();
     void begin_word_select_state();
@@ -247,9 +354,9 @@ extern char **ws_word_strings;
 extern s16 *ws_word_string_index;
 extern s32 window_dd_element_count;
 extern s32 twindowdd_entry_count;
-// Archive words 4-6 (not in Japanese): two variant lists for word ids 0x5AC-0x5F9, three inflected-form
-// lists for word ids 0x5FA-0x682 plus a list of words used without a lead-in, and the form (0-3) each
-// word id 0x2C9-0x552 selects. Names inferred from the formatters.
+// Archive words 4-6 (not in Japanese): two variant lists for the verbs (WORD_SELECT_WORD_FIRST_VERB..LAST_VERB),
+// three inflected-form lists for word ids 0x5FA-0x682 plus a list of words used without a lead-in, and the form
+// (0-3) each word id 0x2C9-0x552 selects. Names inferred from the formatters.
 extern TWindowDDValueList *ws_word_variant_lists;
 extern TWindowDDValueList *ws_word_form_lists;
 extern u8 *ws_word_form_index;
@@ -298,14 +405,14 @@ extern const s32 category2_id_count;
 extern const s32 category3_id_count;
 extern const s32 category4_id_count;
 
-s32 get_word_select_type_state(s32 state, s32 item);
+s32 get_word_select_type_state(word_select_form_column column, s32 item);
 // The confirm handler's lookups for the chosen word id: its next state and its message type.
-s32 get_word_next_state(TWindowDD *window, s32 id);
-s32 get_word_message_type(TWindowDD *window, s16 id);
+word_select_state get_word_next_state(TWindowDD *window, s32 id);
+word_select_message_type get_word_message_type(TWindowDD *window, s16 id);
 // Moves id to the front of the recent word-select ids.
 void push_recent_id(s16 id);
 // Upper bounds of the numeric word-select entries, indexed by TWindowDD::classify_id.
-extern const s32 word_select_numeric_limits[6];
+extern const s32 word_select_numeric_limits[WORD_SELECT_NUMBER_KIND_COUNT];
 extern const f32 window_dd_row_height;
 extern const s32 window_dd_tween_ticks;
 extern const f32 window_dd_visible_rows;
@@ -383,9 +490,9 @@ void init_ws_data_tables();
 struct ItemCategoryIds {
     const s32 *ids;
     s32 count;
-    s32 category;
+    word_select_form_category category;
 };
 
-s32 lookup_item_category(s32 item);
+word_select_form_category lookup_item_category(s32 item);
 
 #endif

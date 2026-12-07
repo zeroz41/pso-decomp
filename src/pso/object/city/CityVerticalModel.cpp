@@ -14,8 +14,8 @@
 
 TObjCityVerticalModel::TObjCityVerticalModel(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     apply_object_set_data(set_data);
-    state = 1;
-    last_state = 2;
+    state = CITY_VERTICAL_MODEL_RISE;
+    last_state = CITY_VERTICAL_MODEL_SINK;
     wait_timer = 0;
     y_offset = 0.0f;
 }
@@ -28,38 +28,38 @@ TObjBase *create_city_vertical_model(ObjectSetData *set_data) {
 
 void TObjCityVerticalModel::run_task() {
     switch (state) {
-    case 0:
+    case CITY_VERTICAL_MODEL_WAIT:
         wait_timer--;
         if (wait_timer <= 0) {
             wait_timer = 300;
-            if (last_state == 2) {
-                state = 1;
+            if (last_state == CITY_VERTICAL_MODEL_SINK) {
+                state = CITY_VERTICAL_MODEL_RISE;
                 y_offset = -200.0f;
                 return;
             }
-            state = 2;
+            state = CITY_VERTICAL_MODEL_SINK;
             y_offset = 200.0f;
         }
         break;
-    case 1:
+    case CITY_VERTICAL_MODEL_RISE:
         y_offset += 2.0f;
         if (y_offset >= 200.0f) {
-            last_state = 1;
-            state = 0;
+            last_state = CITY_VERTICAL_MODEL_RISE;
+            state = CITY_VERTICAL_MODEL_WAIT;
         }
         break;
-    case 2:
+    case CITY_VERTICAL_MODEL_SINK:
         y_offset -= 2.0f;
         if (y_offset <= -200.0f) {
-            last_state = 2;
-            state = 0;
+            last_state = CITY_VERTICAL_MODEL_SINK;
+            state = CITY_VERTICAL_MODEL_WAIT;
         }
         break;
     }
 }
 
 void TObjCityVerticalModel::render() {
-    if (state != 0) {
+    if (state != CITY_VERTICAL_MODEL_WAIT) {
         if (!update_object_view_visibility(600.0f, 50.0f)) {
             y_offset = y_offset;
             return;
@@ -76,5 +76,5 @@ void TObjCityVerticalModel::render() {
 
 void TObjCityVerticalModel::start_rising(s32) {
     y_offset = 0.0f;
-    state = 1;
+    state = CITY_VERTICAL_MODEL_RISE;
 }

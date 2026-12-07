@@ -18,7 +18,7 @@ TItem *create_dark_meteor_weapon(TItemData *item) {
 }
 
 TItemWeaponDarkMeteor::TItemWeaponDarkMeteor(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation_z = 0;
     shot_callback = TItemShoot::spawn_shoot_particle;
 }

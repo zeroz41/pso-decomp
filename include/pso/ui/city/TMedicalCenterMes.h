@@ -7,11 +7,18 @@
 
 struct TObjPlayer;
 
+// TMedicalCenterMes::state
+enum medical_center_mes_state_id {
+    MEDICAL_CENTER_MES_OPEN = 0,         // opens the window with the "rough time" message
+    MEDICAL_CENTER_MES_WAIT_CONFIRM = 1, // waits for the A button
+    MEDICAL_CENTER_MES_CLOSE = 2,
+};
+
 class TMedicalCenterMes : public TObject, public TMessageWindowController {
 public:
     static s32 slot_flags[4];
     TObjPlayer *player;
-    s32 state;
+    medical_center_mes_state_id state;
 
     TMedicalCenterMes(TObject *parent, TObjPlayer *player);
     virtual ~TMedicalCenterMes();

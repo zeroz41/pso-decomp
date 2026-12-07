@@ -41,82 +41,82 @@
 s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
     s32 v;
     switch (mode) {
-    case 0:
+    case WORD_SELECT_STATE_FORM:
         v = read_indexed_value(get_initial_word_select_list(), value_index);
-        if (v == -0x1E) {
+        if (v == WORD_SELECT_LIST_CONTEXT_PHRASES) {
             switch (this->get_word_select_context()) {
-            case 1:
+            case WORD_SELECT_CONTEXT_PIONEER2:
                 v = 0x10;
                 break;
-            case 0:
+            case WORD_SELECT_CONTEXT_LOBBY:
                 v = 0xF;
                 break;
-            case 3:
+            case WORD_SELECT_CONTEXT_FIELD_ENEMIES:
                 v = 0x12;
                 break;
-            case 2:
+            case WORD_SELECT_CONTEXT_FIELD:
                 v = 0x11;
                 break;
-            case 4:
+            case WORD_SELECT_CONTEXT_BATTLE:
                 v = 0x13;
                 break;
-            case 5:
+            case WORD_SELECT_CONTEXT_CHALLENGE:
                 v = 0x14;
                 break;
             }
         }
         break;
-    case 1:
-    case 2:
-    case 6:
-        v = -0x3C;
+    case WORD_SELECT_STATE_FIXED_PHRASE:
+    case WORD_SELECT_STATE_LIST_ALL_PHRASE:
+    case WORD_SELECT_STATE_QUESTION_PHRASE:
+        v = WORD_SELECT_LIST_TARGETS;
         break;
-    case 3: {
+    case WORD_SELECT_STATE_ANSWER: {
         s16 resolved = read_resolved_value(entry_id, value_index);
         if (is_topic_word(resolved)) {
-            if (resolved == 0x43) {
-                v = -0x46;
-            } else if (resolved == 0x44) {
-                v = -0x5A;
+            if (resolved == WORD_SELECT_WORD_TOPIC_USER_INFORMATION) {
+                v = WORD_SELECT_LIST_PEOPLE;
+            } else if (resolved == WORD_SELECT_WORD_TOPIC_HOBBY) {
+                v = WORD_SELECT_LIST_SPEAKER_AND_PLAYERS;
             } else {
-                v = -0x50;
+                v = WORD_SELECT_LIST_SUBJECTS;
             }
         } else {
-            v = -0x3C;
+            v = WORD_SELECT_LIST_TARGETS;
         }
         break;
     }
-    case 5:
+    case WORD_SELECT_STATE_QUESTION_WORD:
         v = read_indexed_value(0xE, value_index);
         break;
-    case 12: {
+    case WORD_SELECT_STATE_TOPIC: {
         s16 t = read_resolved_value(0xF9, value_index);
-        if (t == 0x43) {
-            v = -0x46;
-        } else if (t == 0x44) {
-            v = -0x5A;
+        if (t == WORD_SELECT_WORD_TOPIC_USER_INFORMATION) {
+            v = WORD_SELECT_LIST_PEOPLE;
+        } else if (t == WORD_SELECT_WORD_TOPIC_HOBBY) {
+            v = WORD_SELECT_LIST_SPEAKER_AND_PLAYERS;
         } else {
-            v = -0x50;
+            v = WORD_SELECT_LIST_SUBJECTS;
         }
     } break;
-    case 13:
-        if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = ws_data_table[15].values[this->selected_word - 0x37];
+    case WORD_SELECT_STATE_SUBJECT:
+        if (read_resolved_value(WORD_SELECT_LIST_SUBJECTS, value_index) == WORD_SELECT_WORD_OTHER_SUBJECTS) {
+            v = ws_data_table[15].values[this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC];
         } else {
-            v = ws_data_table[16].values[this->selected_word - 0x37];
+            v = ws_data_table[16].values[this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC];
         }
         break;
-    case 14:
-        v = read_indexed_value(0xF, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_VERB:
+        v = read_indexed_value(0xF, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 15:
-        v = -0x32;
+    case WORD_SELECT_STATE_OBJECT:
+        v = WORD_SELECT_LIST_END_MARKS;
         break;
-    case 17:
-        v = read_indexed_value(0x11, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_DESCRIPTION_SUBJECT:
+        v = read_indexed_value(0x11, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 18:
-        v = -0x32;
+    case WORD_SELECT_STATE_DESCRIPTION:
+        v = WORD_SELECT_LIST_END_MARKS;
         break;
     default:
         v = -1;
@@ -128,82 +128,82 @@ s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
 s32 TWindowDD::get_entry_value_german(u32 mode, s32 entry_id, s32 value_index) {
     s32 v;
     switch (mode) {
-    case 0:
+    case WORD_SELECT_STATE_FORM:
         v = read_indexed_value(get_initial_word_select_list(), value_index);
-        if (v == -0x1E) {
+        if (v == WORD_SELECT_LIST_CONTEXT_PHRASES) {
             switch (this->get_word_select_context()) {
-            case 1:
+            case WORD_SELECT_CONTEXT_PIONEER2:
                 v = 0x10;
                 break;
-            case 0:
+            case WORD_SELECT_CONTEXT_LOBBY:
                 v = 0xF;
                 break;
-            case 3:
+            case WORD_SELECT_CONTEXT_FIELD_ENEMIES:
                 v = 0x12;
                 break;
-            case 2:
+            case WORD_SELECT_CONTEXT_FIELD:
                 v = 0x11;
                 break;
-            case 4:
+            case WORD_SELECT_CONTEXT_BATTLE:
                 v = 0x13;
                 break;
-            case 5:
+            case WORD_SELECT_CONTEXT_CHALLENGE:
                 v = 0x14;
                 break;
             }
         }
         break;
-    case 1:
-    case 2:
-    case 6:
-        v = -0x3C;
+    case WORD_SELECT_STATE_FIXED_PHRASE:
+    case WORD_SELECT_STATE_LIST_ALL_PHRASE:
+    case WORD_SELECT_STATE_QUESTION_PHRASE:
+        v = WORD_SELECT_LIST_TARGETS;
         break;
-    case 3: {
+    case WORD_SELECT_STATE_ANSWER: {
         s16 resolved = read_resolved_value(entry_id, value_index);
         if (is_topic_word(resolved)) {
-            if (resolved == 0x43) {
-                v = -0x46;
-            } else if (resolved == 0x44) {
-                v = -0x5A;
+            if (resolved == WORD_SELECT_WORD_TOPIC_USER_INFORMATION) {
+                v = WORD_SELECT_LIST_PEOPLE;
+            } else if (resolved == WORD_SELECT_WORD_TOPIC_HOBBY) {
+                v = WORD_SELECT_LIST_SPEAKER_AND_PLAYERS;
             } else {
-                v = -0x50;
+                v = WORD_SELECT_LIST_SUBJECTS;
             }
         } else {
-            v = -0x3C;
+            v = WORD_SELECT_LIST_TARGETS;
         }
         break;
     }
-    case 5:
+    case WORD_SELECT_STATE_QUESTION_WORD:
         v = read_indexed_value(0xE, value_index);
         break;
-    case 12: {
+    case WORD_SELECT_STATE_TOPIC: {
         s16 t = read_resolved_value(0xF9, value_index);
-        if (t == 0x43) {
-            v = -0x46;
-        } else if (t == 0x44) {
-            v = -0x5A;
+        if (t == WORD_SELECT_WORD_TOPIC_USER_INFORMATION) {
+            v = WORD_SELECT_LIST_PEOPLE;
+        } else if (t == WORD_SELECT_WORD_TOPIC_HOBBY) {
+            v = WORD_SELECT_LIST_SPEAKER_AND_PLAYERS;
         } else {
-            v = -0x50;
+            v = WORD_SELECT_LIST_SUBJECTS;
         }
     } break;
-    case 13:
-        if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = ws_data_table[15].values[this->selected_word - 0x37];
+    case WORD_SELECT_STATE_SUBJECT:
+        if (read_resolved_value(WORD_SELECT_LIST_SUBJECTS, value_index) == WORD_SELECT_WORD_OTHER_SUBJECTS) {
+            v = ws_data_table[15].values[this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC];
         } else {
-            v = ws_data_table[16].values[this->selected_word - 0x37];
+            v = ws_data_table[16].values[this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC];
         }
         break;
-    case 14:
-        v = read_indexed_value(0xF, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_VERB:
+        v = read_indexed_value(0xF, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 15:
-        v = -0x32;
+    case WORD_SELECT_STATE_OBJECT:
+        v = WORD_SELECT_LIST_END_MARKS;
         break;
-    case 17:
-        v = read_indexed_value(0x11, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_DESCRIPTION_SUBJECT:
+        v = read_indexed_value(0x11, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 18:
-        v = -0x32;
+    case WORD_SELECT_STATE_DESCRIPTION:
+        v = WORD_SELECT_LIST_END_MARKS;
         break;
     default:
         v = -1;
@@ -215,82 +215,82 @@ s32 TWindowDD::get_entry_value_german(u32 mode, s32 entry_id, s32 value_index) {
 s32 TWindowDD::get_entry_value_spanish(u32 mode, s32 entry_id, s32 value_index) {
     s32 v;
     switch (mode) {
-    case 0:
+    case WORD_SELECT_STATE_FORM:
         v = read_indexed_value(get_initial_word_select_list(), value_index);
-        if (v == -0x1E) {
+        if (v == WORD_SELECT_LIST_CONTEXT_PHRASES) {
             switch (this->get_word_select_context()) {
-            case 1:
+            case WORD_SELECT_CONTEXT_PIONEER2:
                 v = 0x10;
                 break;
-            case 0:
+            case WORD_SELECT_CONTEXT_LOBBY:
                 v = 0xF;
                 break;
-            case 3:
+            case WORD_SELECT_CONTEXT_FIELD_ENEMIES:
                 v = 0x12;
                 break;
-            case 2:
+            case WORD_SELECT_CONTEXT_FIELD:
                 v = 0x11;
                 break;
-            case 4:
+            case WORD_SELECT_CONTEXT_BATTLE:
                 v = 0x13;
                 break;
-            case 5:
+            case WORD_SELECT_CONTEXT_CHALLENGE:
                 v = 0x14;
                 break;
             }
         }
         break;
-    case 1:
-    case 2:
-    case 6:
-        v = -0x3C;
+    case WORD_SELECT_STATE_FIXED_PHRASE:
+    case WORD_SELECT_STATE_LIST_ALL_PHRASE:
+    case WORD_SELECT_STATE_QUESTION_PHRASE:
+        v = WORD_SELECT_LIST_TARGETS;
         break;
-    case 3: {
+    case WORD_SELECT_STATE_ANSWER: {
         s16 resolved = read_resolved_value(entry_id, value_index);
         if (is_topic_word(resolved)) {
-            if (resolved == 0x43) {
-                v = -0x46;
-            } else if (resolved == 0x44) {
-                v = -0x5A;
+            if (resolved == WORD_SELECT_WORD_TOPIC_USER_INFORMATION) {
+                v = WORD_SELECT_LIST_PEOPLE;
+            } else if (resolved == WORD_SELECT_WORD_TOPIC_HOBBY) {
+                v = WORD_SELECT_LIST_SPEAKER_AND_PLAYERS;
             } else {
-                v = -0x50;
+                v = WORD_SELECT_LIST_SUBJECTS;
             }
         } else {
-            v = -0x3C;
+            v = WORD_SELECT_LIST_TARGETS;
         }
         break;
     }
-    case 5:
+    case WORD_SELECT_STATE_QUESTION_WORD:
         v = read_indexed_value(0xE, value_index);
         break;
-    case 12: {
+    case WORD_SELECT_STATE_TOPIC: {
         s16 t = read_resolved_value(0xF9, value_index);
-        if (t == 0x43) {
-            v = -0x46;
-        } else if (t == 0x44) {
-            v = -0x5A;
+        if (t == WORD_SELECT_WORD_TOPIC_USER_INFORMATION) {
+            v = WORD_SELECT_LIST_PEOPLE;
+        } else if (t == WORD_SELECT_WORD_TOPIC_HOBBY) {
+            v = WORD_SELECT_LIST_SPEAKER_AND_PLAYERS;
         } else {
-            v = -0x50;
+            v = WORD_SELECT_LIST_SUBJECTS;
         }
     } break;
-    case 13:
-        if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = ws_data_table[15].values[this->selected_word - 0x37];
+    case WORD_SELECT_STATE_SUBJECT:
+        if (read_resolved_value(WORD_SELECT_LIST_SUBJECTS, value_index) == WORD_SELECT_WORD_OTHER_SUBJECTS) {
+            v = ws_data_table[15].values[this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC];
         } else {
-            v = ws_data_table[16].values[this->selected_word - 0x37];
+            v = ws_data_table[16].values[this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC];
         }
         break;
-    case 14:
-        v = read_indexed_value(0xF, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_VERB:
+        v = read_indexed_value(0xF, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 15:
-        v = -0x32;
+    case WORD_SELECT_STATE_OBJECT:
+        v = WORD_SELECT_LIST_END_MARKS;
         break;
-    case 17:
-        v = read_indexed_value(0x11, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_DESCRIPTION_SUBJECT:
+        v = read_indexed_value(0x11, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 18:
-        v = -0x32;
+    case WORD_SELECT_STATE_DESCRIPTION:
+        v = WORD_SELECT_LIST_END_MARKS;
         break;
     default:
         v = -1;
@@ -311,10 +311,10 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
         return 1;
     }
     switch (src->type) {
-    case 1:
+    case WORD_SELECT_MESSAGE_PHRASE:
         append_word_select_entry_words(src, buf, &pos);
         break;
-    case 2:
+    case WORD_SELECT_MESSAGE_QUESTION:
         if (n > 2) {
             n = 2;
         }
@@ -330,31 +330,31 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
             append_word_select_token(src->ids[2], buf, &pos);
         }
         break;
-    case 3:
+    case WORD_SELECT_MESSAGE_JAPANESE_CONVERSATION:
         if (n > 1) {
             WordSelectMessage copy;
-            convert_type3_message(src, &copy);
+            convert_japanese_conversation(src, &copy);
             pos = format_french_message(&copy, buf, player);
         } else {
             append_word_select_token(src->ids[0], buf, &pos);
         }
         break;
-    case 4: {
+    case WORD_SELECT_MESSAGE_SENTENCE: {
         s32 id = src->ids[0];
         k = 0;
-        if (id == 0x2C4) {
+        if (id == WORD_SELECT_WORD_I) {
             append_word_select_token(id, buf, &pos);
-        } else if (id == 0x2C7) {
+        } else if (id == WORD_SELECT_WORD_EVERYBODY) {
             append_word_select_token(id, buf, &pos);
             append_char(',', buf, &pos);
             append_string(ws_word_strings[0xA58 / 4], buf, &pos);
             k = 2;
-        } else if (id >= 0x68C && id <= 0x697) {
+        } else if (id >= WORD_SELECT_WORD_FIRST_PLAYER && id <= WORD_SELECT_WORD_LAST_PLAYER) {
             append_word_select_token(id, buf, &pos);
             append_char(',', buf, &pos);
             append_string(ws_word_strings[0xA4C / 4], buf, &pos);
             k = 1;
-        } else if (id == 0x698) {
+        } else if (id == WORD_SELECT_WORD_YOU) {
             append_string(ws_word_strings[0xA4C / 4], buf, &pos);
             k = 1;
         }
@@ -370,7 +370,7 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     p = &ws_word_variant_lists[0];
                 }
-                append_string(ws_word_strings[p->values[i - 0x5AC]], buf, &pos);
+                append_string(ws_word_strings[p->values[i - WORD_SELECT_WORD_FIRST_VERB]], buf, &pos);
             }
         }
         if (n > 2) {
@@ -383,32 +383,32 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
         buf[0] = to_upper_latin1(buf[0]);
         break;
     }
-    case 5: {
+    case WORD_SELECT_MESSAGE_DESCRIPTION: {
         s32 mode;
         k = src->ids[0];
         append_word_select_word(src, k, buf, &pos);
-        if (k == 0x2C4) {
-            mode = 0;
+        if (k == WORD_SELECT_WORD_I) {
+            mode = WORD_SELECT_SUBJECT_I;
             i = get_player_battle_flag_state(player);
-        } else if (k == 0x2C7) {
+        } else if (k == WORD_SELECT_WORD_EVERYBODY) {
             append_char(',', buf, &pos);
             append_string(ws_word_strings[0xA58 / 4], buf, &pos);
-            mode = 2;
+            mode = WORD_SELECT_SUBJECT_EVERYBODY;
             if (get_player_battle_flag_state(player) == 2) {
                 i = 3;
             } else {
                 i = 1;
             }
-        } else if (k >= 0x68C && k <= 0x697) {
+        } else if (k >= WORD_SELECT_WORD_FIRST_PLAYER && k <= WORD_SELECT_WORD_LAST_PLAYER) {
             append_char(',', buf, &pos);
             append_string(ws_word_strings[0xA4C / 4], buf, &pos);
-            mode = 1;
-            i = get_player_battle_flag_state(k - 0x68C);
+            mode = WORD_SELECT_SUBJECT_PLAYER;
+            i = get_player_battle_flag_state(k - WORD_SELECT_WORD_FIRST_PLAYER);
         } else {
-            mode = 3;
-            if (k == 0x2C5) {
+            mode = WORD_SELECT_SUBJECT_OTHER;
+            if (k == WORD_SELECT_WORD_HE) {
                 i = 0;
-            } else if (k == 0x2C6) {
+            } else if (k == WORD_SELECT_WORD_SHE) {
                 i = 2;
             } else {
                 switch (ws_word_form_index[clamp_range_2C9_552(k)]) {
@@ -441,16 +441,16 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
             }
             if (found != 0) {
                 switch (mode) {
-                case 0:
+                case WORD_SELECT_SUBJECT_I:
                     append_string(ws_word_strings[0x1A8C / 4], buf, &pos);
                     break;
-                case 1:
+                case WORD_SELECT_SUBJECT_PLAYER:
                     append_string(ws_word_strings[0x1A94 / 4], buf, &pos);
                     break;
-                case 2:
+                case WORD_SELECT_SUBJECT_EVERYBODY:
                     append_string(ws_word_strings[0x1A90 / 4], buf, &pos);
                     break;
-                case 3:
+                case WORD_SELECT_SUBJECT_OTHER:
                     append_string(ws_word_strings[0x1A98 / 4], buf, &pos);
                     break;
                 }
@@ -477,8 +477,8 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
         buf[0] = to_upper_latin1(buf[0]);
         break;
     }
-    case 6:
-        src->format_type6_message(buf, &pos);
+    case WORD_SELECT_MESSAGE_LIST_ALL_PHRASE:
+        src->format_list_all_phrase(buf, &pos);
         break;
     }
     buf[pos++] = 0;
@@ -495,10 +495,10 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
         return 1;
     }
     switch (src->type) {
-    case 1:
+    case WORD_SELECT_MESSAGE_PHRASE:
         append_word_select_entry_words(src, buf, &pos);
         break;
-    case 2:
+    case WORD_SELECT_MESSAGE_QUESTION:
         if (n > 2) {
             n = 2;
         }
@@ -517,16 +517,16 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             append_word_select_token(src->ids[2], buf, &pos);
         }
         break;
-    case 3:
+    case WORD_SELECT_MESSAGE_JAPANESE_CONVERSATION:
         if (n > 1) {
             WordSelectMessage copy;
-            convert_type3_message(src, &copy);
+            convert_japanese_conversation(src, &copy);
             pos = format_german_message(&copy, buf, player);
         } else {
             append_word_select_token(src->ids[0], buf, &pos);
         }
         break;
-    case 4: {
+    case WORD_SELECT_MESSAGE_SENTENCE: {
         s32 id1;
         s32 k;
         const char *s1;
@@ -534,19 +534,19 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
         s32 id4 = src->ids[0];
         s1 = 0;
         k = 0;
-        if (id4 == 0x2C4) {
-            s1 = get_word_select_token_text(0x2C4);
-        } else if (id4 == 0x2C7) {
+        if (id4 == WORD_SELECT_WORD_I) {
+            s1 = get_word_select_token_text(WORD_SELECT_WORD_I);
+        } else if (id4 == WORD_SELECT_WORD_EVERYBODY) {
             append_word_select_token(id4, buf, &pos);
             append_char(',', buf, &pos);
             k = 2;
             s1 = ws_word_strings[0x2A6];
-        } else if (id4 >= 0x68C && id4 <= 0x697) {
+        } else if (id4 >= WORD_SELECT_WORD_FIRST_PLAYER && id4 <= WORD_SELECT_WORD_LAST_PLAYER) {
             append_word_select_token(id4, buf, &pos);
             append_char(',', buf, &pos);
             k = 1;
             s1 = ws_word_strings[0x2A3];
-        } else if (id4 == 0x698) {
+        } else if (id4 == WORD_SELECT_WORD_YOU) {
             k = 1;
             s1 = ws_word_strings[0x2A3];
         }
@@ -562,9 +562,9 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     pp = &ws_word_variant_lists[0];
                 }
-                s2 = ws_word_strings[pp->values[id1 - 0x5AC]];
+                s2 = ws_word_strings[pp->values[id1 - WORD_SELECT_WORD_FIRST_VERB]];
             }
-            if (n > 3 && src->ids[3] == 0x685) {
+            if (n > 3 && src->ids[3] == WORD_SELECT_WORD_QUESTION_MARK) {
                 if (s1 != 0 && s2 != 0) {
                     append_word_inside_phrase(src, id1, s1, s2, buf, &pos);
                 }
@@ -586,20 +586,20 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
         buf[0] = to_upper_latin1(buf[0]);
         break;
     }
-    case 5: {
+    case WORD_SELECT_MESSAGE_DESCRIPTION: {
         s32 mode;
         char *s3;
         const char *s1;
         id = src->ids[0];
         s3 = 0;
-        if (id == 0x2C4) {
-            mode = 0;
+        if (id == WORD_SELECT_WORD_I) {
+            mode = WORD_SELECT_SUBJECT_I;
             kind = get_player_battle_flag_state(player);
             s1 = get_word_select_token_text(id);
-        } else if (id == 0x2C7) {
+        } else if (id == WORD_SELECT_WORD_EVERYBODY) {
             append_word_select_token(id, buf, &pos);
             append_char(',', buf, &pos);
-            mode = 2;
+            mode = WORD_SELECT_SUBJECT_EVERYBODY;
             {
                 s32 st = get_player_battle_flag_state(player);
                 kind = 1;
@@ -608,17 +608,17 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
                 }
             }
             s1 = ws_word_strings[0x2A6];
-        } else if (id >= 0x68C && id <= 0x697) {
+        } else if (id >= WORD_SELECT_WORD_FIRST_PLAYER && id <= WORD_SELECT_WORD_LAST_PLAYER) {
             append_word_select_token(id, buf, &pos);
             append_char(',', buf, &pos);
-            mode = 1;
-            kind = get_player_battle_flag_state(id - 0x68C);
+            mode = WORD_SELECT_SUBJECT_PLAYER;
+            kind = get_player_battle_flag_state(id - WORD_SELECT_WORD_FIRST_PLAYER);
             s1 = ws_word_strings[0x2A3];
         } else {
-            mode = 3;
-            if (id == 0x2C5) {
+            mode = WORD_SELECT_SUBJECT_OTHER;
+            if (id == WORD_SELECT_WORD_HE) {
                 kind = 0;
-            } else if (id == 0x2C6) {
+            } else if (id == WORD_SELECT_WORD_SHE) {
                 kind = 2;
             } else {
                 switch (ws_word_form_index[clamp_range_2C9_552(id)]) {
@@ -652,20 +652,20 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             }
             if (found) {
                 switch (mode) {
-                case 0:
+                case WORD_SELECT_SUBJECT_I:
                     s3 = ws_word_strings[0x6A6];
                     break;
-                case 1:
+                case WORD_SELECT_SUBJECT_PLAYER:
                     s3 = ws_word_strings[0x6A8];
                     break;
-                case 2:
+                case WORD_SELECT_SUBJECT_EVERYBODY:
                     s3 = ws_word_strings[0x6A7];
                     break;
-                case 3:
+                case WORD_SELECT_SUBJECT_OTHER:
                     s3 = ws_word_strings[0x6A9];
                     break;
                 }
-                if (n > 2 && src->ids[2] == 0x685) {
+                if (n > 2 && src->ids[2] == WORD_SELECT_WORD_QUESTION_MARK) {
                     if (s1 != 0 && s3 != 0) {
                         append_word_inside_phrase(src, src->ids[0], s1, s3, buf, &pos);
                     }
@@ -695,7 +695,7 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
                 append_word_select_word_with_number(src, id, ws_word_strings[pp->values[clamp_range_5FA_682(id)]], buf,
                                                     &pos);
             }
-        } else if (src->ids[0] == 0x2C7) {
+        } else if (src->ids[0] == WORD_SELECT_WORD_EVERYBODY) {
             append_string(s1, buf, &pos);
         } else {
             append_word_select_word(src, src->ids[0], buf, &pos);
@@ -706,15 +706,15 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
         buf[0] = to_upper_latin1(buf[0]);
         break;
     }
-    case 6:
-        src->format_type6_message(buf, &pos);
+    case WORD_SELECT_MESSAGE_LIST_ALL_PHRASE:
+        src->format_list_all_phrase(buf, &pos);
         break;
     }
     buf[pos++] = 0;
     return pos;
 }
 
-/* Spanish word-select formatter (window mode 4): the ?/! ids 0x685/0x686 open with "\xBF"/"\xA1". */
+/* Spanish word-select formatter (LANGUAGE_SPANISH): the ? and ! words open with "\xBF"/"\xA1". */
 
 // Appends the term after the count word, chosen by the mode the first term set
 static inline void append_second_term(s32 id, s32 mode, char *buf, s32 *pos) {
@@ -728,7 +728,7 @@ static inline void append_second_term(s32 id, s32 mode, char *buf, s32 *pos) {
         } else {
             p = &ws_word_variant_lists[0];
         }
-        TWindowDD::append_string(ws_word_strings[p->values[id - 0x5AC]], buf, pos);
+        TWindowDD::append_string(ws_word_strings[p->values[id - WORD_SELECT_WORD_FIRST_VERB]], buf, pos);
     }
 }
 
@@ -744,10 +744,10 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
         return 1;
     }
     switch (src->type) {
-    case 1:
+    case WORD_SELECT_MESSAGE_PHRASE:
         append_word_select_entry_words(src, buf, &pos);
         break;
-    case 2:
+    case WORD_SELECT_MESSAGE_QUESTION:
         if (n > 2) {
             n = 2;
         }
@@ -763,37 +763,37 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             append_word_select_token(src->ids[2], buf, &pos);
         }
         break;
-    case 3:
+    case WORD_SELECT_MESSAGE_JAPANESE_CONVERSATION:
         if (n > 1) {
             WordSelectMessage copy;
-            convert_type3_message(src, &copy);
+            convert_japanese_conversation(src, &copy);
             pos = format_spanish_message(&copy, buf, player);
         } else {
             append_word_select_token(src->ids[0], buf, &pos);
         }
         break;
-    case 4: {
+    case WORD_SELECT_MESSAGE_SENTENCE: {
         if (n > 3) {
-            if (src->ids[3] == 0x685) {
+            if (src->ids[3] == WORD_SELECT_WORD_QUESTION_MARK) {
                 append_string("\xBF", buf, &pos);
-            } else if (src->ids[3] == 0x686) {
+            } else if (src->ids[3] == WORD_SELECT_WORD_EXCLAMATION_MARK) {
                 append_string("\xA1", buf, &pos);
             }
         }
         s = src->ids[0];
-        if (s != 0x2C8) {
+        if (s != WORD_SELECT_WORD_OTHER_SUBJECTS) {
             append_word_select_token(s, buf, &pos);
         }
         i = 0;
-        if (s == 0x2C7) {
+        if (s == WORD_SELECT_WORD_EVERYBODY) {
             append_char(',', buf, &pos);
             append_string(ws_word_strings[0xA8C / 4], buf, &pos);
             i = 2;
-        } else if (s >= 0x68C && s <= 0x697) {
+        } else if (s >= WORD_SELECT_WORD_FIRST_PLAYER && s <= WORD_SELECT_WORD_LAST_PLAYER) {
             append_char(',', buf, &pos);
             append_string(ws_word_strings[0xA80 / 4], buf, &pos);
             i = 1;
-        } else if (s == 0x698) {
+        } else if (s == WORD_SELECT_WORD_YOU) {
             append_string(ws_word_strings[0xA80 / 4], buf, &pos);
             i = 1;
         }
@@ -810,22 +810,22 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
         buf[0] = to_upper_latin1(buf[0]);
         break;
     }
-    case 5: {
+    case WORD_SELECT_MESSAGE_DESCRIPTION: {
         s32 mode;
         if (n > 2) {
-            if (src->ids[2] == 0x685) {
+            if (src->ids[2] == WORD_SELECT_WORD_QUESTION_MARK) {
                 append_string("\xBF", buf, &pos);
-            } else if (src->ids[2] == 0x686) {
+            } else if (src->ids[2] == WORD_SELECT_WORD_EXCLAMATION_MARK) {
                 append_string("\xA1", buf, &pos);
             }
         }
         k = src->ids[0];
         append_word_select_word(src, k, buf, &pos);
-        if (k == 0x2C4) {
-            mode = 0;
+        if (k == WORD_SELECT_WORD_I) {
+            mode = WORD_SELECT_SUBJECT_I;
             i = get_player_battle_flag_state(player);
-        } else if (k == 0x2C7) {
-            mode = 2;
+        } else if (k == WORD_SELECT_WORD_EVERYBODY) {
+            mode = WORD_SELECT_SUBJECT_EVERYBODY;
             append_char(',', buf, &pos);
             append_string(ws_word_strings[0xA8C / 4], buf, &pos);
             if (get_player_battle_flag_state(player) == 2) {
@@ -833,16 +833,16 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             } else {
                 i = 1;
             }
-        } else if (k >= 0x68C && k <= 0x697) {
-            mode = 1;
+        } else if (k >= WORD_SELECT_WORD_FIRST_PLAYER && k <= WORD_SELECT_WORD_LAST_PLAYER) {
+            mode = WORD_SELECT_SUBJECT_PLAYER;
             append_char(',', buf, &pos);
             append_string(ws_word_strings[0xA80 / 4], buf, &pos);
-            i = get_player_battle_flag_state(k - 0x68C);
+            i = get_player_battle_flag_state(k - WORD_SELECT_WORD_FIRST_PLAYER);
         } else {
-            mode = 3;
-            if (k == 0x2C5) {
+            mode = WORD_SELECT_SUBJECT_OTHER;
+            if (k == WORD_SELECT_WORD_HE) {
                 i = 0;
-            } else if (k == 0x2C6) {
+            } else if (k == WORD_SELECT_WORD_SHE) {
                 i = 2;
             } else {
                 switch (ws_word_form_index[clamp_range_2C9_552(k)]) {
@@ -869,16 +869,16 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             case 0:
                 found = 1;
                 switch (mode) {
-                case 0:
+                case WORD_SELECT_SUBJECT_I:
                     s = 0x697;
                     break;
-                case 1:
+                case WORD_SELECT_SUBJECT_PLAYER:
                     s = 0x699;
                     break;
-                case 2:
+                case WORD_SELECT_SUBJECT_EVERYBODY:
                     s = 0x698;
                     break;
-                case 3:
+                case WORD_SELECT_SUBJECT_OTHER:
                     s = 0x69A;
                     break;
                 }
@@ -886,16 +886,16 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             case 1:
                 found = 1;
                 switch (mode) {
-                case 0:
+                case WORD_SELECT_SUBJECT_I:
                     s = 0x69B;
                     break;
-                case 1:
+                case WORD_SELECT_SUBJECT_PLAYER:
                     s = 0x279;
                     break;
-                case 2:
+                case WORD_SELECT_SUBJECT_EVERYBODY:
                     s = 0x69C;
                     break;
-                case 3:
+                case WORD_SELECT_SUBJECT_OTHER:
                     s = 0x69D;
                     break;
                 }
@@ -930,8 +930,8 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
         buf[0] = to_upper_latin1(buf[0]);
         break;
     }
-    case 6:
-        src->format_type6_message(buf, &pos);
+    case WORD_SELECT_MESSAGE_LIST_ALL_PHRASE:
+        src->format_list_all_phrase(buf, &pos);
         break;
     }
     buf[pos++] = 0;
@@ -949,10 +949,10 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         return 1;
     }
     switch (src->type) {
-    case 1:
+    case WORD_SELECT_MESSAGE_PHRASE:
         append_word_select_entry_words(src, buf, &pos);
         break;
-    case 2:
+    case WORD_SELECT_MESSAGE_QUESTION:
         if (n > 2) {
             n = 2;
         }
@@ -970,31 +970,31 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
             append_word_select_token(src->ids[2], buf, &pos);
         }
         break;
-    case 3:
+    case WORD_SELECT_MESSAGE_JAPANESE_CONVERSATION:
         if (n > 1) {
             WordSelectMessage copy;
-            convert_type3_message(src, &copy);
+            convert_japanese_conversation(src, &copy);
             pos = format_english_message(&copy, buf, player);
         } else {
             append_word_select_token(src->ids[0], buf, &pos);
         }
         break;
-    case 4: {
+    case WORD_SELECT_MESSAGE_SENTENCE: {
         s32 id = src->ids[0];
         s32 k;
-        if (id != 0x2C8) {
+        if (id != WORD_SELECT_WORD_OTHER_SUBJECTS) {
             append_word_select_token(id, buf, &pos);
         }
         k = 0;
-        if (id == 0x2C7) {
+        if (id == WORD_SELECT_WORD_EVERYBODY) {
             append_char(',', buf, &pos);
             append_string(ws_word_strings[(0xA60 / 4)], buf, &pos);
             k = 2;
-        } else if (id >= 0x68C && id <= 0x697) {
+        } else if (id >= WORD_SELECT_WORD_FIRST_PLAYER && id <= WORD_SELECT_WORD_LAST_PLAYER) {
             append_char(',', buf, &pos);
             append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
             k = 2;
-        } else if (id == 0x698) {
+        } else if (id == WORD_SELECT_WORD_YOU) {
             append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
             k = 2;
         }
@@ -1004,7 +1004,8 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
             if (k == 0) {
                 append_word_select_token(i, buf, &pos);
             } else {
-                append_string(ws_word_strings[(ws_word_variant_lists->values[i - 0x5AC])], buf, &pos);
+                append_string(ws_word_strings[(ws_word_variant_lists->values[i - WORD_SELECT_WORD_FIRST_VERB])], buf,
+                              &pos);
             }
         }
         if (n > 2) {
@@ -1027,22 +1028,22 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         buf[0] = to_upper_latin1(buf[0]);
         break;
     }
-    case 5: {
+    case WORD_SELECT_MESSAGE_DESCRIPTION: {
         s32 kind;
         s32 id = src->ids[0];
         append_word_select_word(src, id, buf, &pos);
-        if (id == 0x2C4) {
-            kind = 0;
-        } else if (id == 0x2C7) {
-            kind = 2;
+        if (id == WORD_SELECT_WORD_I) {
+            kind = WORD_SELECT_SUBJECT_I;
+        } else if (id == WORD_SELECT_WORD_EVERYBODY) {
+            kind = WORD_SELECT_SUBJECT_EVERYBODY;
             append_char(',', buf, &pos);
             append_string(ws_word_strings[(0xA60 / 4)], buf, &pos);
-        } else if (id >= 0x68C && id <= 0x697) {
-            kind = 1;
+        } else if (id >= WORD_SELECT_WORD_FIRST_PLAYER && id <= WORD_SELECT_WORD_LAST_PLAYER) {
+            kind = WORD_SELECT_SUBJECT_PLAYER;
             append_char(',', buf, &pos);
             append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
         } else {
-            kind = 3;
+            kind = WORD_SELECT_SUBJECT_OTHER;
             buf[0] = to_upper_latin1(buf[0]);
         }
         if (n > 1) {
@@ -1059,21 +1060,21 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
             }
             if (notfound != 0) {
                 switch (kind) {
-                case 0:
+                case WORD_SELECT_SUBJECT_I:
                     append_string(ws_word_strings[(6012 / 4)], buf, &pos);
                     break;
-                case 1:
-                case 2:
+                case WORD_SELECT_SUBJECT_PLAYER:
+                case WORD_SELECT_SUBJECT_EVERYBODY:
                     append_string(ws_word_strings[(6016 / 4)], buf, &pos);
                     break;
-                case 3:
+                case WORD_SELECT_SUBJECT_OTHER:
                     append_string(ws_word_strings[(6020 / 4)], buf, &pos);
                     break;
                 }
                 show_message_by_count(buf, &pos);
             }
             str = 0;
-            if (kind == 2) {
+            if (kind == WORD_SELECT_SUBJECT_EVERYBODY) {
                 for (i = 0; i < ws_word_form_lists[1].count; i++) {
                     if (b == ws_word_form_lists[1].values[i]) {
                         str = ws_word_strings[(ws_word_form_lists[2].values[i])];
@@ -1093,8 +1094,8 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         buf[0] = to_upper_latin1(buf[0]);
         break;
     }
-    case 6:
-        src->format_type6_message(buf, &pos);
+    case WORD_SELECT_MESSAGE_LIST_ALL_PHRASE:
+        src->format_list_all_phrase(buf, &pos);
         break;
     }
     buf[pos++] = 0;
@@ -1109,10 +1110,10 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
         return 1;
     }
     switch (entry->type) {
-    case 1:
+    case WORD_SELECT_MESSAGE_PHRASE:
         append_word_select_entry_words(entry, buf, &pos);
         break;
-    case 2:
+    case WORD_SELECT_MESSAGE_QUESTION:
         if (n > 2) {
             n = 2;
         }
@@ -1128,7 +1129,7 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
             append_word_select_token(entry->ids[2], buf, &pos);
         }
         break;
-    case 3:
+    case WORD_SELECT_MESSAGE_JAPANESE_CONVERSATION:
         if (n > 3) {
             n = 3;
         }
@@ -1146,7 +1147,7 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
             append_word_select_token(entry->ids[3], buf, &pos);
         }
         break;
-    case 4:
+    case WORD_SELECT_MESSAGE_SENTENCE:
         if (n > 2) {
             append_word_select_word(entry, entry->ids[2], buf, &pos);
         }
@@ -1160,7 +1161,7 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
         append_prompt_newline(buf, &pos);
         append_word_select_token(entry->ids[0], buf, &pos);
         break;
-    case 5: {
+    case WORD_SELECT_MESSAGE_DESCRIPTION: {
         s32 i;
         for (i = 0; i < n; i++) {
             if (i != 2) {
@@ -1169,8 +1170,8 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
             append_word_select_word(entry, entry->ids[i], buf, &pos);
         }
     } break;
-    case 6:
-        entry->format_type6_message(buf, &pos);
+    case WORD_SELECT_MESSAGE_LIST_ALL_PHRASE:
+        entry->format_list_all_phrase(buf, &pos);
         break;
     }
     buf[pos++] = 0;
@@ -1180,82 +1181,82 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
 s32 TWindowDD::get_entry_value_english(u32 mode, s32 entry_id, s32 value_index) {
     s32 v;
     switch (mode) {
-    case 0:
+    case WORD_SELECT_STATE_FORM:
         v = read_indexed_value(get_initial_word_select_list(), value_index);
-        if (v == -0x1E) {
+        if (v == WORD_SELECT_LIST_CONTEXT_PHRASES) {
             switch (this->get_word_select_context()) {
-            case 1:
+            case WORD_SELECT_CONTEXT_PIONEER2:
                 v = 0x10;
                 break;
-            case 0:
+            case WORD_SELECT_CONTEXT_LOBBY:
                 v = 0xF;
                 break;
-            case 3:
+            case WORD_SELECT_CONTEXT_FIELD_ENEMIES:
                 v = 0x12;
                 break;
-            case 2:
+            case WORD_SELECT_CONTEXT_FIELD:
                 v = 0x11;
                 break;
-            case 4:
+            case WORD_SELECT_CONTEXT_BATTLE:
                 v = 0x13;
                 break;
-            case 5:
+            case WORD_SELECT_CONTEXT_CHALLENGE:
                 v = 0x14;
                 break;
             }
         }
         break;
-    case 1:
-    case 2:
-    case 6:
-        v = -0x3C;
+    case WORD_SELECT_STATE_FIXED_PHRASE:
+    case WORD_SELECT_STATE_LIST_ALL_PHRASE:
+    case WORD_SELECT_STATE_QUESTION_PHRASE:
+        v = WORD_SELECT_LIST_TARGETS;
         break;
-    case 3: {
+    case WORD_SELECT_STATE_ANSWER: {
         s16 resolved = read_resolved_value(entry_id, value_index);
         if (is_topic_word(resolved)) {
-            if (resolved == 0x43) {
-                v = -0x46;
-            } else if (resolved == 0x44) {
-                v = -0x5A;
+            if (resolved == WORD_SELECT_WORD_TOPIC_USER_INFORMATION) {
+                v = WORD_SELECT_LIST_PEOPLE;
+            } else if (resolved == WORD_SELECT_WORD_TOPIC_HOBBY) {
+                v = WORD_SELECT_LIST_SPEAKER_AND_PLAYERS;
             } else {
-                v = -0x50;
+                v = WORD_SELECT_LIST_SUBJECTS;
             }
         } else {
-            v = -0x3C;
+            v = WORD_SELECT_LIST_TARGETS;
         }
         break;
     }
-    case 5:
+    case WORD_SELECT_STATE_QUESTION_WORD:
         v = read_indexed_value(0xE, value_index);
         break;
-    case 12: {
+    case WORD_SELECT_STATE_TOPIC: {
         s16 t = read_resolved_value(0xF9, value_index);
-        if (t == 0x43) {
-            v = -0x46;
-        } else if (t == 0x44) {
-            v = -0x5A;
+        if (t == WORD_SELECT_WORD_TOPIC_USER_INFORMATION) {
+            v = WORD_SELECT_LIST_PEOPLE;
+        } else if (t == WORD_SELECT_WORD_TOPIC_HOBBY) {
+            v = WORD_SELECT_LIST_SPEAKER_AND_PLAYERS;
         } else {
-            v = -0x50;
+            v = WORD_SELECT_LIST_SUBJECTS;
         }
     } break;
-    case 13:
-        if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = ws_data_table[15].values[this->selected_word - 0x37];
+    case WORD_SELECT_STATE_SUBJECT:
+        if (read_resolved_value(WORD_SELECT_LIST_SUBJECTS, value_index) == WORD_SELECT_WORD_OTHER_SUBJECTS) {
+            v = ws_data_table[15].values[this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC];
         } else {
-            v = ws_data_table[16].values[this->selected_word - 0x37];
+            v = ws_data_table[16].values[this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC];
         }
         break;
-    case 14:
-        v = read_indexed_value(0xF, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_VERB:
+        v = read_indexed_value(0xF, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 15:
-        v = -0x32;
+    case WORD_SELECT_STATE_OBJECT:
+        v = WORD_SELECT_LIST_END_MARKS;
         break;
-    case 17:
-        v = read_indexed_value(0x11, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_DESCRIPTION_SUBJECT:
+        v = read_indexed_value(0x11, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 18:
-        v = -0x32;
+    case WORD_SELECT_STATE_DESCRIPTION:
+        v = WORD_SELECT_LIST_END_MARKS;
         break;
     default:
         v = -1;
@@ -1269,59 +1270,59 @@ s32 TWindowDD::get_entry_value_japanese(u32 mode, s32 entry_id, s32 value_index)
     s16 resolved_id;
 
     switch (mode) {
-    case 0:
+    case WORD_SELECT_STATE_FORM:
         value = read_indexed_value(get_initial_word_select_list(), value_index);
-        if (value == -0x1E) {
+        if (value == WORD_SELECT_LIST_CONTEXT_PHRASES) {
             switch (this->get_word_select_context()) {
-            case 1:
+            case WORD_SELECT_CONTEXT_PIONEER2:
                 value = 0x10;
                 break;
-            case 0:
+            case WORD_SELECT_CONTEXT_LOBBY:
                 value = 0xF;
                 break;
-            case 3:
+            case WORD_SELECT_CONTEXT_FIELD_ENEMIES:
                 value = 0x12;
                 break;
-            case 2:
+            case WORD_SELECT_CONTEXT_FIELD:
                 value = 0x11;
                 break;
-            case 4:
+            case WORD_SELECT_CONTEXT_BATTLE:
                 value = 0x13;
                 break;
-            case 5:
+            case WORD_SELECT_CONTEXT_CHALLENGE:
                 value = 0x14;
                 break;
             }
         }
         break;
-    case 1:
-    case 2:
-    case 6:
-        value = -0x3C;
+    case WORD_SELECT_STATE_FIXED_PHRASE:
+    case WORD_SELECT_STATE_LIST_ALL_PHRASE:
+    case WORD_SELECT_STATE_QUESTION_PHRASE:
+        value = WORD_SELECT_LIST_TARGETS;
         break;
-    case 3:
+    case WORD_SELECT_STATE_ANSWER:
         resolved_id = read_resolved_value(entry_id, value_index);
         if (is_topic_word(resolved_id)) {
-            value = read_indexed_value(0xF, resolved_id - 0x37);
+            value = read_indexed_value(0xF, resolved_id - WORD_SELECT_WORD_FIRST_TOPIC);
         } else {
-            value = -0x3C;
+            value = WORD_SELECT_LIST_TARGETS;
         }
         break;
-    case 5:
+    case WORD_SELECT_STATE_QUESTION_WORD:
         value = read_indexed_value(0xE, value_index);
         break;
-    case 7:
+    case WORD_SELECT_STATE_JAPANESE_TOPIC:
         value = read_indexed_value(0xF, value_index);
         break;
-    case 8:
-        value = read_indexed_value(0x10, this->selected_word - 0x37);
+    case WORD_SELECT_STATE_JAPANESE_NOUN:
+        value = read_indexed_value(0x10, this->selected_word - WORD_SELECT_WORD_FIRST_TOPIC);
         break;
-    case 9:
-        value = -0x32;
+    case WORD_SELECT_STATE_JAPANESE_PREDICATE:
+        value = WORD_SELECT_LIST_END_MARKS;
         break;
-    case 10:
-        if (read_resolved_value(0x118, value_index) == 0x685) {
-            value = -0x3C;
+    case WORD_SELECT_STATE_JAPANESE_VERB_END_MARK:
+        if (read_resolved_value(0x118, value_index) == WORD_SELECT_WORD_QUESTION_MARK) {
+            value = WORD_SELECT_LIST_TARGETS;
         } else {
             value = -1;
         }
@@ -1346,7 +1347,7 @@ void TWindowDD::build_item_list() {
     s32 i;
     s32 j;
     switch (window_mode) {
-    case 0:
+    case LANGUAGE_JAPANESE:
         kind = 0x11;
         id = 0xE;
         break;
@@ -1354,21 +1355,21 @@ void TWindowDD::build_item_list() {
         kind = 0x12;
         id = 0xE;
         break;
-    case 4:
+    case LANGUAGE_SPANISH:
         kind = 0x12;
         id = 0xE;
         break;
-    case 2:
+    case LANGUAGE_GERMAN:
         kind = 0x12;
         id = 0xE;
         break;
-    case 3:
+    case LANGUAGE_FRENCH:
         kind = 0x12;
         id = 0xE;
         break;
     }
     sel = NULL;
-    idx = this->menu_index - 0x7F;
+    idx = this->menu_index - WORD_SELECT_WORD_FIRST_ANSWERABLE_PHRASE;
     entry = get_entry(kind);
     if (entry != NULL && idx >= 0 && idx < entry->count) {
         sel = get_element_ptr(entry->values[idx]);
@@ -1425,17 +1426,17 @@ TWindowDDValueList *TWindowDD::get_element_ptr(s32 index) {
     if (index == -1) {
         return NULL;
     }
-    if (index == -0x32) {
+    if (index == WORD_SELECT_LIST_END_MARKS) {
         switch ((s32)window_mode) {
-        case 0:
+        case LANGUAGE_JAPANESE:
             return &TWindowDD::ws_data_base[280];
         default:
             return &TWindowDD::ws_data_base[292];
-        case 4:
+        case LANGUAGE_SPANISH:
             return &TWindowDD::ws_data_base[292];
-        case 2:
+        case LANGUAGE_GERMAN:
             return &TWindowDD::ws_data_base[292];
-        case 3:
+        case LANGUAGE_FRENCH:
             return &TWindowDD::ws_data_base[293];
         }
     } else {
@@ -1445,17 +1446,17 @@ TWindowDDValueList *TWindowDD::get_element_ptr(s32 index) {
         switch (index) {
         default:
             return NULL;
-        case -60:
+        case WORD_SELECT_LIST_TARGETS:
             return &word_select_lists[2];
-        case -70:
+        case WORD_SELECT_LIST_PEOPLE:
             return &word_select_lists[3];
-        case -40:
+        case WORD_SELECT_LIST_ANSWERS:
             return &word_select_lists[0];
-        case -45:
+        case WORD_SELECT_LIST_RECOMMENDED_ANSWERS:
             return &word_select_lists[1];
-        case -80:
+        case WORD_SELECT_LIST_SUBJECTS:
             return &word_select_lists[4];
-        case -90:
+        case WORD_SELECT_LIST_SPEAKER_AND_PLAYERS:
             return &word_select_lists[5];
         }
     }
@@ -1486,7 +1487,7 @@ void ws_data_load(void) {
     WordSelectDataDEFR *fr_data;
 
     switch ((s32)TWindowDD::window_mode) {
-    case 0:
+    case LANGUAGE_JAPANESE:
         jp_data = (WordSelectDataUS *)load_encrypted_archive_data("ws_data_jp.bin");
         ws_data_jp = jp_data;
         ws_word_strings = jp_data->word_strings;
@@ -1509,7 +1510,7 @@ void ws_data_load(void) {
         window_dd_element_count = 0x126;
         twindowdd_entry_count = 0x13;
         return;
-    case 4:
+    case LANGUAGE_SPANISH:
         es_data = (WordSelectDataEU *)load_encrypted_archive_data("ws_data_es.bin");
         ws_data_es = es_data;
         ws_word_strings = es_data->word_strings;
@@ -1523,7 +1524,7 @@ void ws_data_load(void) {
         window_dd_element_count = 0x126;
         twindowdd_entry_count = 0x13;
         return;
-    case 2:
+    case LANGUAGE_GERMAN:
         de_data = (WordSelectDataDEFR *)load_encrypted_archive_data("ws_data_de.bin");
         ws_data_de = de_data;
         ws_word_strings = de_data->word_strings;
@@ -1536,7 +1537,7 @@ void ws_data_load(void) {
         window_dd_element_count = 0x126;
         twindowdd_entry_count = 0x13;
         return;
-    case 3:
+    case LANGUAGE_FRENCH:
         fr_data = (WordSelectDataDEFR *)load_encrypted_archive_data("ws_data_fr.bin");
         TWindowDD::ws_data_fr = fr_data;
         ws_word_strings = fr_data->word_strings;
@@ -1556,22 +1557,22 @@ s32 TWindowDD::get_initial_word_select_list() {
     s32 list_base = 0;
     s32 offset;
     switch (get_word_select_context()) {
-    case 0:
+    case WORD_SELECT_CONTEXT_LOBBY:
         list_base = 1;
         break;
-    case 1:
+    case WORD_SELECT_CONTEXT_PIONEER2:
         list_base = 3;
         break;
-    case 2:
+    case WORD_SELECT_CONTEXT_FIELD:
         list_base = 5;
         break;
-    case 3:
+    case WORD_SELECT_CONTEXT_FIELD_ENEMIES:
         list_base = 7;
         break;
-    case 4:
+    case WORD_SELECT_CONTEXT_BATTLE:
         list_base = 9;
         break;
-    case 5:
+    case WORD_SELECT_CONTEXT_CHALLENGE:
         list_base = 0xB;
         break;
     }
@@ -1622,14 +1623,14 @@ void TWindowDD::reset_selection(WordSelectMessage *message) {
 }
 
 void WordSelectMessage::remember_selected_id() {
-    if ((type == 1) && TWindowDD::is_rememberable_word(ids[0])) {
+    if ((type == WORD_SELECT_MESSAGE_PHRASE) && TWindowDD::is_rememberable_word(ids[0])) {
         remembered_word_select_id = ids[0];
     }
 }
 
 s32 TWindowDD::is_rememberable_word(s16 id) {
     u8 in_range = 0;
-    if ((id >= 0x7F) && (id <= 0x138)) {
+    if ((id >= WORD_SELECT_WORD_FIRST_ANSWERABLE_PHRASE) && (id <= WORD_SELECT_WORD_LAST_ANSWERABLE_PHRASE)) {
         in_range = 1;
     }
     return in_range;
@@ -1647,13 +1648,13 @@ void TWindowDD::build_player_word_lists() {
     s16 *l3;
     TObjPlayer *player;
     s16 v;
-    list[n++] = 0x2c7;
+    list[n++] = WORD_SELECT_WORD_EVERYBODY;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         player = get_player_by_client_id(i);
         if (player != NULL) {
             strncpy(player_name_buffers[i], player->appearance.name, PLAYER_NAME_BUFFER_SIZE);
             if (i != local_client_id) {
-                list[n++] = i + 0x68c;
+                list[n++] = i + WORD_SELECT_WORD_FIRST_PLAYER;
                 if (n >= 16) {
                     break;
                 }
@@ -1665,27 +1666,27 @@ void TWindowDD::build_player_word_lists() {
     word_select_lists[2].count = n;
     j = 0;
     l1 = word_select_lists[3].values;
-    l1[j++] = 0x2c4;
+    l1[j++] = WORD_SELECT_WORD_I;
     for (k = 0; k < n - 1; k++) {
         l1[j++] = list[k + 1];
     }
-    l1[j++] = 0x2c5;
-    l1[j++] = 0x2c6;
-    l1[j++] = 0x2c7;
+    l1[j++] = WORD_SELECT_WORD_HE;
+    l1[j++] = WORD_SELECT_WORD_SHE;
+    l1[j++] = WORD_SELECT_WORD_EVERYBODY;
     word_select_lists[3].count = j;
     j2 = 0;
     l2 = word_select_lists[4].values;
     l3 = word_select_lists[5].values;
-    l2[j2++] = 0x2c4;
-    *l3++ = 0x2c4;
+    l2[j2++] = WORD_SELECT_WORD_I;
+    *l3++ = WORD_SELECT_WORD_I;
     for (k = 0; k < n - 1; k++) {
         v = list[k + 1];
         l2[j2++] = v;
         *l3++ = v;
     }
-    l2[j2++] = 0x2c7;
-    *l3 = 0x2c7;
-    l2[j2++] = 0x2c8;
+    l2[j2++] = WORD_SELECT_WORD_EVERYBODY;
+    *l3 = WORD_SELECT_WORD_EVERYBODY;
+    l2[j2++] = WORD_SELECT_WORD_OTHER_SUBJECTS;
     word_select_lists[4].count = j2;
     word_select_lists[5].count = j2 - 1;
 }
@@ -1695,45 +1696,45 @@ void TWindowDD::open(WordSelectMessage *message, u16 speaker) {
     TWindowCtrl::open(speaker, window_dd_buffer_a, 0x4F);
 }
 
-// 0x45D-0x46F are the technique names; RYUKER and REVERSER have no level.
+// RYUKER and REVERSER have no level.
 s32 TWindowDD::is_levelled_technique_word(s16 id) {
     u8 r = 0;
-    if (id >= 0x45d && id <= 0x46f && id != 0x46d && id != 0x46e) {
+    if (id >= WORD_SELECT_WORD_FIRST_TECHNIQUE && id <= WORD_SELECT_WORD_LAST_TECHNIQUE &&
+        id != WORD_SELECT_WORD_RYUKER && id != WORD_SELECT_WORD_REVERSER) {
         r = 1;
     }
     return r;
 }
 
-// 0x300-0x395 are the weapon names (SABER .. RABBIT WAND).
 s32 TWindowDD::is_weapon_word(s16 id) {
     u8 in_range = 0;
-    if ((id >= 0x300) && (id <= 0x395)) {
+    if ((id >= WORD_SELECT_WORD_FIRST_WEAPON) && (id <= WORD_SELECT_WORD_LAST_WEAPON)) {
         in_range = 1;
     }
     return in_range;
 }
 
-s32 TWindowDD::classify_id(s16 id) {
-    s32 kind;
+word_select_number_kind TWindowDD::classify_id(s16 id) {
+    word_select_number_kind kind;
 
-    if (id == 0x2E4) {
-        return 0;
+    if (id == WORD_SELECT_WORD_MESETA) {
+        return WORD_SELECT_NUMBER_MESETA;
     }
     if (is_weapon_word(id)) {
-        return 1;
+        return WORD_SELECT_NUMBER_WEAPON;
     }
     if (is_levelled_technique_word(id)) {
-        return 2;
+        return WORD_SELECT_NUMBER_TECHNIQUE;
     }
-    if (id == 0x4F3) {
-        return 3;
+    if (id == WORD_SELECT_WORD_VISUAL_LOBBY) {
+        return WORD_SELECT_NUMBER_VISUAL_LOBBY;
     }
-    if (id == 0x635) {
-        return 4;
+    if (id == WORD_SELECT_WORD_LEVEL) {
+        return WORD_SELECT_NUMBER_LEVEL;
     }
-    kind = 7;
-    if (id == 0x650) {
-        kind = 5;
+    kind = WORD_SELECT_NUMBER_NONE;
+    if (id == WORD_SELECT_WORD_YEARS_OLD) {
+        kind = WORD_SELECT_NUMBER_YEARS_OLD;
     }
     return kind;
 }
@@ -1755,7 +1756,7 @@ s32 TWindowDD::get_player_battle_flag_state(u16 client) {
     return 0;
 }
 
-void WordSelectMessage::format_type6_message(char *buf, s32 *pos) {
+void WordSelectMessage::format_list_all_phrase(char *buf, s32 *pos) {
     s32 n_tokens;
     s32 n;
     s32 i;
@@ -1792,7 +1793,7 @@ void TWindowDD::append_word_select_word(WordSelectMessage *entry, s16 id, char *
 void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s16 id, const char *word, char *buf,
                                                     s32 *pos) {
     char num[20];
-    s32 kind;
+    word_select_number_kind kind;
     s32 value;
     s32 limit;
     s32 len;
@@ -1803,7 +1804,7 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
     s32 i;
 
     kind = classify_id(id);
-    if (kind != 7) {
+    if (kind != WORD_SELECT_NUMBER_NONE) {
         value = entry->get_numeric_parameter();
         limit = word_select_numeric_limits[kind];
         if (value > 0) {
@@ -1812,9 +1813,9 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
             }
             format_int_decimal(value, num);
             switch (kind) {
-            case 0:
-            case 5:
-                if (kind == 5 && TWindowDD::window_mode == 2) {
+            case WORD_SELECT_NUMBER_MESETA:
+            case WORD_SELECT_NUMBER_YEARS_OLD:
+                if (kind == WORD_SELECT_NUMBER_YEARS_OLD && TWindowDD::window_mode == LANGUAGE_GERMAN) {
                     len = strlen(word);
                     s32 need = len + strlen(num) + 1;
                     if (!can_append_chars(need, pos)) {
@@ -1843,24 +1844,24 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
                     }
                 } else {
                     append_string(num, buf, pos);
-                    if (window_mode != 0) {
+                    if (window_mode != LANGUAGE_JAPANESE) {
                         append_char(' ', buf, pos);
                     }
                     append_string(word, buf, pos);
                 }
                 break;
-            case 1:
+            case WORD_SELECT_NUMBER_WEAPON:
                 append_string(word, buf, pos);
                 append_char('+', buf, pos);
                 append_string(num, buf, pos);
                 break;
-            case 2:
+            case WORD_SELECT_NUMBER_TECHNIQUE:
                 append_string(word, buf, pos);
                 append_string(" Lv.", buf, pos);
                 append_string(num, buf, pos);
                 break;
-            case 3:
-            case 4:
+            case WORD_SELECT_NUMBER_VISUAL_LOBBY:
+            case WORD_SELECT_NUMBER_LEVEL:
                 append_string(word, buf, pos);
                 append_string(num, buf, pos);
                 break;
@@ -1871,21 +1872,21 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
     append_string(word, buf, pos);
 }
 
-// Rewrites a type-3 message for the formatters: type 4 with the words reordered when the second word is a
-// variant word (0x5AC-0x5F9), type 5 with the same words otherwise.
-void TWindowDD::convert_type3_message(WordSelectMessage *src, WordSelectMessage *dst) {
+// Rewrites a Japanese conversation message for the formatters: a sentence with the words reordered when the
+// second word is a verb, a description with the same words otherwise.
+void TWindowDD::convert_japanese_conversation(WordSelectMessage *src, WordSelectMessage *dst) {
     s16 id;
     s16 n = src->count;
     if (n > 1) {
         id = src->ids[1];
         if (is_verb_word(id)) {
-            dst->type = 4;
+            dst->type = WORD_SELECT_MESSAGE_SENTENCE;
             if (n > 3) {
                 dst->ids[0] = src->ids[3];
-            } else if (n > 2 && src->ids[2] == 0x685) {
-                dst->ids[0] = 0x698;
+            } else if (n > 2 && src->ids[2] == WORD_SELECT_WORD_QUESTION_MARK) {
+                dst->ids[0] = WORD_SELECT_WORD_YOU;
             } else {
-                dst->ids[0] = 0x2C4;
+                dst->ids[0] = WORD_SELECT_WORD_I;
             }
             dst->ids[1] = id;
             dst->ids[2] = src->ids[0];
@@ -1897,7 +1898,7 @@ void TWindowDD::convert_type3_message(WordSelectMessage *src, WordSelectMessage 
             }
         } else {
             s32 i;
-            dst->type = 5;
+            dst->type = WORD_SELECT_MESSAGE_DESCRIPTION;
             for (i = 0; i < n; i++) {
                 dst->ids[i] = src->ids[i];
             }
@@ -1907,27 +1908,24 @@ void TWindowDD::convert_type3_message(WordSelectMessage *src, WordSelectMessage 
     dst->numeric_parameter = src->numeric_parameter;
 }
 
-// Word ids index the word select data; 0x37-0x45 are the "TOPIC: ..." words.
 s32 TWindowDD::is_topic_word(s16 id) {
     u8 r = 0;
-    if (id >= 0x37 && id <= 0x45) {
+    if (id >= WORD_SELECT_WORD_FIRST_TOPIC && id <= WORD_SELECT_WORD_LAST_TOPIC) {
         r = 1;
     }
     return r;
 }
 
-// 0x2C8 is OTHER SUBJECTS.
 s32 TWindowDD::is_non_topic_word(s16 id) {
-    if (id == 0x2C8) {
+    if (id == WORD_SELECT_WORD_OTHER_SUBJECTS) {
         return 0;
     }
     return is_topic_word(id) ? 0 : 1;
 }
 
-// 0x5AC-0x5F9 are the verbs ("want", "will give", ...).
 s32 is_verb_word(s16 value) {
     u8 in_range = 0;
-    if (value >= 0x5ac && value <= 0x5f9) {
+    if (value >= WORD_SELECT_WORD_FIRST_VERB && value <= WORD_SELECT_WORD_LAST_VERB) {
         in_range = 1;
     }
     return in_range;
@@ -2121,7 +2119,7 @@ s16 TWindowDD::get_current_child_index() {
     return -1;
 }
 
-TWindowDDStateEntry *TWindowDD::get_state_entry(s32 state) {
+TWindowDDStateEntry *TWindowDD::get_state_entry(word_select_state state) {
     return &word_select_state_table[state];
 }
 
@@ -2233,15 +2231,15 @@ int TWindowDD::test_input_flag_4() {
 
 s32 dispatch_by_window_mode(TWindowDD *window, u32 window_mode, s32 entry_id, s32 value_index) {
     switch ((s32)TWindowDD::window_mode) {
-    case 0:
+    case LANGUAGE_JAPANESE:
         return window->get_entry_value_japanese(window_mode, entry_id, value_index);
     default:
         return window->get_entry_value_english(window_mode, entry_id, value_index);
-    case 4:
+    case LANGUAGE_SPANISH:
         return window->get_entry_value_spanish(window_mode, entry_id, value_index);
-    case 2:
+    case LANGUAGE_GERMAN:
         return window->get_entry_value_german(window_mode, entry_id, value_index);
-    case 3:
+    case LANGUAGE_FRENCH:
         return window->get_entry_value_french(window_mode, entry_id, value_index);
     }
 }
@@ -2249,33 +2247,33 @@ s32 dispatch_by_window_mode(TWindowDD *window, u32 window_mode, s32 entry_id, s3
 s32 TWindowDD::get_word_select_context() {
     floor_area area = get_current_floor_area();
     if (area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
-        return 1;
+        return WORD_SELECT_CONTEXT_PIONEER2;
     }
     if (area == AREA_LOBBY) {
-        return 0;
+        return WORD_SELECT_CONTEXT_LOBBY;
     }
     if (TObjPlayer::get_player_count() != 0) {
-        return 4;
+        return WORD_SELECT_CONTEXT_BATTLE;
     }
     if (is_challenge_mode()) {
-        return 5;
+        return WORD_SELECT_CONTEXT_CHALLENGE;
     }
-    return (enemies_active != 0 ? 1 : 0) + 2;
+    return (enemies_active != 0 ? 1 : 0) + WORD_SELECT_CONTEXT_FIELD;
 }
 
-s32 get_word_next_state(TWindowDD *window, s32 id) {
-    return get_word_select_type_state(1, id);
+word_select_state get_word_next_state(TWindowDD *window, s32 id) {
+    return (word_select_state)get_word_select_type_state(WORD_SELECT_FORM_NEXT_STATE, id);
 }
 
-s32 get_word_message_type(TWindowDD *window, s16 id) {
-    return get_word_select_type_state(0, id);
+word_select_message_type get_word_message_type(TWindowDD *window, s16 id) {
+    return (word_select_message_type)get_word_select_type_state(WORD_SELECT_FORM_MESSAGE_TYPE, id);
 }
 
 s32 TWindowDD::get_mode_code() {
     if (dialog_state == WORD_SELECT_FINISHED) {
-        return 1;
+        return WORD_SELECT_RESULT_FINISHED;
     }
-    return (dialog_state == WORD_SELECT_CLOSED) ? 2 : 0;
+    return (dialog_state == WORD_SELECT_CLOSED) ? (s32)WORD_SELECT_RESULT_CLOSED : (s32)WORD_SELECT_RESULT_NONE;
 }
 
 void TWindowDD::set_state() {
@@ -2536,10 +2534,10 @@ void TWindowBase::calc_inner_rect(WindowDrawContext *context) {
 
 const char *get_word_select_token_text(s16 id) {
     char **names = TWindowDD::player_name_buffers;
-    if (id >= 0x68C && id <= 0x697) {
-        return names[id - 0x68C];
+    if (id >= WORD_SELECT_WORD_FIRST_PLAYER && id <= WORD_SELECT_WORD_LAST_PLAYER) {
+        return names[id - WORD_SELECT_WORD_FIRST_PLAYER];
     }
-    if (id == 0x698) {
+    if (id == WORD_SELECT_WORD_YOU) {
         return 0;
     }
     return ws_word_strings[ws_word_string_index[id]];

@@ -18,27 +18,34 @@ struct DoorModelSet {
     NJS_OBJECT *signal_back;  // fs_obj_doa_shingo_ura
 };
 
-// The states of a door; run_task and render pick an update and a draw for each. LOCKED waits for the floor switch,
-// UNLOCK_CAMERA holds a fixed camera on the door for cameraTicks frames and CLOSED opens when a player comes within 70.
-enum TObjDoor_state {
-    DOOR_STATE_LOCKED = 0,
-    DOOR_STATE_UNLOCK_CAMERA = 1,
-    DOOR_STATE_CLOSED = 2,
-    DOOR_STATE_CLOSING = 3,
-    DOOR_STATE_OPENING = 4,
-    DOOR_STATE_OPEN = 5,
-};
-
 struct TObjDoor : public TObjCollidable {
+    // state: the index into run_task's and render's per-state tables.
+    enum state_id {
+        STATE_LOCKED = 0,        // waiting for switchId
+        STATE_UNLOCK_CAMERA = 1, // the fixed camera shot of the door unlocking, cameraTicks frames
+        STATE_CLOSED = 2,        // opens when a player comes within 70
+        STATE_CLOSING = 3,
+        STATE_OPENING = 4,
+        STATE_OPEN = 5,
+        STATE_STATE_COUNT = 6,
+    };
+
+    // cameraMode: whether unlocking shows the door through a fixed camera (set_params[2] odd).
+    enum camera_mode_id {
+        CAMERA_NONE = 0,    // no shot: the door goes straight to closed
+        CAMERA_PENDING = 1, // the shot starts once the fixed camera can be taken
+        CAMERA_ACTIVE = 2,  // the shot runs for cameraTicks, then the player cameras return
+    };
+
     TObjDoor(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjDoor();
     virtual void render();
     virtual void run_task();
-    TObjDoor_state state;
+    state_id state;
     s32 behavior;
     f32 frame;
     f32 accentFrame;
-    s8 cameraMode;
+    s8 cameraMode; // camera_mode_id
     u8 padBD[3];
     s32 cameraTicks;
     f32 glow;
@@ -47,14 +54,14 @@ struct TObjDoor : public TObjCollidable {
     s32 label;
     static void reset_instance();
     s32 is_visible(f32 far_dist, f32 near_dist);
-    // render's draw per TObjDoor_state.
+    // render's draw per state (STATE_LOCKED .. STATE_OPEN).
     void draw_locked();
     void update_timer();
     void draw_closed();
     void draw_closing();
     void draw_opening();
     void draw_model();
-    // run_task's update per TObjDoor_state.
+    // run_task's update per state_id.
     void update_locked_pulse();
     void update_anim();
     void draw_closed_glow();
@@ -76,7 +83,7 @@ struct TObjDoor : public TObjCollidable {
 };
 
 LAYOUT_ASSERT(TObjDoor_size, sizeof(TObjDoor) == 0xD4);
-// Set by the quest opcode masterkey_on; doors then run in state 0.
+// Set by the quest opcode masterkey_on; doors then run in TObjDoor::STATE_LOCKED.
 extern s32 door_masterkey_on;
 // 1 when no player on this floor is within radius of the door (expect_clear 1), or when one is (expect_clear 0).
 s32 check_player_door_proximity(TObjDoor *door, s32 expect_clear, f32 radius);

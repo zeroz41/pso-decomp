@@ -143,23 +143,23 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
     case 207: {
         Vec p = camera_position;
         vec3_add_to(&p, &boss6_type2_dead_burst_offset);
-        spawn_particle_effect_with_flags(&p, 545, 0x40);
-        spawn_particle_effect_with_flags(&p, 559, 0x40);
+        spawn_particle_effect_with_flags(&p, 545, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&p, 559, PARTICLE_FLAG_ANY_DISTANCE);
         break;
     }
     case 428:
-        spawn_particle_effect_with_flags(&effect_position_8, 547, 0x40);
+        spawn_particle_effect_with_flags(&effect_position_8, 547, PARTICLE_FLAG_ANY_DISTANCE);
         break;
     case 570: {
         Vec p = camera_position;
         vec3_add_to(&p, &boss6_type2_dead_final_offset);
-        spawn_particle_effect_with_flags(&p, 164, 0x40);
-        spawn_particle_effect_with_flags(&p, 227, 0x40);
+        spawn_particle_effect_with_flags(&p, 164, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(&p, 227, PARTICLE_FLAG_ANY_DISTANCE);
         break;
     }
     }
     if (timer >= 300 && timer < 442) {
-        spawn_particle_effect_with_flags(&effect_position_8, 558, 0x40);
+        spawn_particle_effect_with_flags(&effect_position_8, 558, PARTICLE_FLAG_ANY_DISTANCE);
     }
     {
         Vec *ptrs[4];
@@ -173,7 +173,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
                 if (emitters[i] == 0) {
                     emitters[i] = create_particle_emitter(ptrs[i], boss6_type2_death_emitter_ranges[i].id);
                     if (emitters[i] != 0) {
-                        emitters[i]->set_flags(0x40);
+                        emitters[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                     }
                 } else {
                     emitters[i]->set_position(ptrs[i]);
@@ -208,7 +208,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
                 subtract_vector(&d, &c);
                 d.y = 0.0f;
                 if (!(vector_length(&d) > 0.25f)) {
-                    p->actorFlags |= 0x600;
+                    p->actorFlags |= ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE;
                 }
             }
         }
@@ -225,7 +225,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         break;
     }
     timer++;
-    if (timer >= 714 || plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_END) {
+    if (timer >= 714 || plot->get_scene_state() != TBoss6PlotFalz::STATE_DEMO_END) {
         queue_destruction();
     }
 }

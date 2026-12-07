@@ -1,6 +1,7 @@
 #ifndef PSO_SYSTEM_SCENE_TENDINGPIC_H
 #define PSO_SYSTEM_SCENE_TENDINGPIC_H
 #include "pso/system/task/TObject.h"
+#include "pso/system/scene/EndingPictureSequence.h"
 #include "types.h"
 #include <stddef.h>
 
@@ -11,8 +12,8 @@ struct EndingPictureQuad {
 
 class TEndingPic : public TObject {
 public:
-    // The picture sequence state; 1 starts it (advance_animation_state).
-    static s32 animation_state;
+    // The picture sequence state (advance_animation_state); start_ending_pic_sequence starts it.
+    static ending_picture_state animation_state;
     TEndingPic(TObject *parent);
     virtual ~TEndingPic();
     virtual void run_task();

@@ -111,19 +111,19 @@ s32 TObjQuestColBase::is_within_range(f32 range_sq) {
     return 0;
 }
 
-s32 TObjQuestColBase::update_trigger_state(f32 range) {
+quest_col_trigger_state TObjQuestColBase::update_trigger_state(f32 range) {
     if (is_within_range(range * range)) {
         if ((s32)outside != 0) {
             outside = 0;
-            return 1;
+            return QUEST_COL_TRIGGER_ENTERED;
         }
-        return 0;
+        return QUEST_COL_TRIGGER_INSIDE;
     }
     if ((s32)outside != 0) {
-        return 2;
+        return QUEST_COL_TRIGGER_OUTSIDE;
     }
     outside = 1;
-    return 3;
+    return QUEST_COL_TRIGGER_LEFT;
 }
 
 // --- TObjQuestCol ---
@@ -135,7 +135,7 @@ TObjQuestCol::TObjQuestCol(TObject *parent, ObjectSetData *set_data) : TObjQuest
 }
 
 int TObjQuestCol::is_triggered() {
-    if (update_trigger_state(radius) == 1) {
+    if (update_trigger_state(radius) == QUEST_COL_TRIGGER_ENTERED) {
         return 1;
     }
     return 0;
@@ -170,7 +170,7 @@ TObjQuestColA::TObjQuestColA(TObject *parent, ObjectSetData *set_data) : TObjQue
 
 int TObjQuestColA::is_triggered() {
     TObjPlayer *player;
-    s32 trigger;
+    quest_col_trigger_state trigger;
 
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
@@ -183,13 +183,13 @@ int TObjQuestColA::is_triggered() {
             return 0;
         }
         trigger = update_trigger_state(radius);
-        if (trigger == 1) {
+        if (trigger == QUEST_COL_TRIGGER_ENTERED) {
             player->disable_primary_action_input();
         }
-        if (trigger == 3) {
+        if (trigger == QUEST_COL_TRIGGER_LEFT) {
             player->enable_action_input();
         }
-        if (trigger == 0) {
+        if (trigger == QUEST_COL_TRIGGER_INSIDE) {
             player->disable_primary_action_input();
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
@@ -222,7 +222,13 @@ TObjQuestColA *create_quest_col_a(ObjectSetData *arg, s32 *out_id) {
 
 // The lock's one collision body; init_collision_body_parts copies it, the ctors raise it by scale.y.
 static const CollisionBody quest_col_a_lock_collision_desc = {
-    { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 0.0f, 0.0f },
+    5.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 const char *obj_quest_col_alock_class_name = "TObjQuestColALock";
@@ -230,7 +236,8 @@ const char *obj_quest_col_alock_class_name = "TObjQuestColALock";
 TObjQuestColALock::TObjQuestColALock(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = obj_quest_col_alock_class_name;
     init_collision_body_parts(this, &quest_col_a_lock_collision_desc, 1);
-    set_indexed_flags(0, 0xF0);
+    set_indexed_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
+                             COLLISION_BODY_IGNORE_ATTACK);
     bodies->offset.y += scale.y;
     refresh_collision_body_centers();
     actorFlags |= ACTOR_FLAG_OBJECT;
@@ -244,7 +251,7 @@ TObjQuestColALock::~TObjQuestColALock() {
 
 int TObjQuestColALock::is_triggered() {
     TObjPlayer *player;
-    s32 trigger;
+    quest_col_trigger_state trigger;
 
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
@@ -258,13 +265,13 @@ int TObjQuestColALock::is_triggered() {
         }
         submit_cursor_candidate(this, -1);
         trigger = update_trigger_state(radius);
-        if (trigger == 1) {
+        if (trigger == QUEST_COL_TRIGGER_ENTERED) {
             player->disable_primary_action_input();
         }
-        if (trigger == 3) {
+        if (trigger == QUEST_COL_TRIGGER_LEFT) {
             player->enable_action_input();
         }
-        if (trigger == 0) {
+        if (trigger == QUEST_COL_TRIGGER_INSIDE) {
             player->disable_primary_action_input();
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
@@ -391,7 +398,7 @@ TObjQuestColApcINW::TObjQuestColApcINW(TObject *parent, ObjectSetData *set_data)
 }
 
 int TObjQuestColApcINW::is_triggered() {
-    if (update_trigger_state(radius) == 1) {
+    if (update_trigger_state(radius) == QUEST_COL_TRIGGER_ENTERED) {
         TObjPlayer *p = get_player_by_client_id(local_client_id);
         if (p == NULL) {
             return 0;
@@ -509,23 +516,24 @@ const char *quest_col_a_lock2_name = "TObjQuestColALock2";
 TObjQuestColALock2::TObjQuestColALock2(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = quest_col_a_lock2_name;
     init_collision_body_parts(this, &quest_col_a_lock_collision_desc, 1);
-    set_indexed_flags(0, 0xF0);
+    set_indexed_flags(0, COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
+                             COLLISION_BODY_IGNORE_ATTACK);
     bodies->offset.y += scale.y;
     refresh_collision_body_centers();
     actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     manager_kind = set_params[1];
-    if (manager_kind < 0) {
-        manager_kind = 0;
+    if (manager_kind < QUEST_MANAGER_MISSION) {
+        manager_kind = QUEST_MANAGER_MISSION;
     }
-    if (manager_kind > 1) {
-        manager_kind = 1;
+    if (manager_kind > QUEST_MANAGER_AREA) {
+        manager_kind = QUEST_MANAGER_AREA;
     }
     switch (manager_kind) {
-    case 0:
+    case QUEST_MANAGER_MISSION:
         thread_root = quest_mission_manager;
         break;
-    case 1:
+    case QUEST_MANAGER_AREA:
         thread_root = quest_area_manager;
         break;
     default:
@@ -541,7 +549,7 @@ TObjQuestColALock2::~TObjQuestColALock2() {
 
 int TObjQuestColALock2::is_triggered() {
     TObjPlayer *player;
-    s32 trigger;
+    quest_col_trigger_state trigger;
 
     player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
@@ -555,13 +563,13 @@ int TObjQuestColALock2::is_triggered() {
         }
         submit_cursor_candidate(this, -1);
         trigger = update_trigger_state(radius);
-        if (trigger == 1) {
+        if (trigger == QUEST_COL_TRIGGER_ENTERED) {
             player->disable_primary_action_input();
         }
-        if (trigger == 3) {
+        if (trigger == QUEST_COL_TRIGGER_LEFT) {
             player->enable_action_input();
         }
-        if (trigger == 0) {
+        if (trigger == QUEST_COL_TRIGGER_INSIDE) {
             player->disable_primary_action_input();
             if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
@@ -602,17 +610,17 @@ const char *quest_col2_name = "TObjQuestCol2";
 TObjQuestCol2::TObjQuestCol2(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = quest_col2_name;
     manager_kind = set_params[1];
-    if (manager_kind < 0) {
-        manager_kind = 0;
+    if (manager_kind < QUEST_MANAGER_MISSION) {
+        manager_kind = QUEST_MANAGER_MISSION;
     }
-    if (manager_kind > 1) {
-        manager_kind = 1;
+    if (manager_kind > QUEST_MANAGER_AREA) {
+        manager_kind = QUEST_MANAGER_AREA;
     }
     switch (manager_kind) {
-    case 0:
+    case QUEST_MANAGER_MISSION:
         thread_root = quest_mission_manager;
         break;
-    case 1:
+    case QUEST_MANAGER_AREA:
         thread_root = quest_area_manager;
         break;
     default:
@@ -622,7 +630,7 @@ TObjQuestCol2::TObjQuestCol2(TObject *parent, ObjectSetData *set_data) : TObjQue
 }
 
 int TObjQuestCol2::is_triggered() {
-    if (update_trigger_state(radius) == 1) {
+    if (update_trigger_state(radius) == QUEST_COL_TRIGGER_ENTERED) {
         return 1;
     }
     return 0;

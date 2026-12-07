@@ -23,7 +23,7 @@
 TimerWindowLayout window_timer_layout_entries = {
     1,
     1,
-    { 3, { 0.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
 };
 
 WindowDescriptor window_timer_layout = {

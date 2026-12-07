@@ -16,6 +16,7 @@
 #include <ginja/DebugFont.h>
 #include "types.h"
 #include "fused.h"
+#include "pso/technique/TTecZondeEff.h"
 
 const char *TeneFakeTecThunderEff::class_name = "TeneFakeTecThunderEff";
 // The bolt's textures (set up by init_fake_tec_texlist) and the texture
@@ -183,7 +184,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
     f32 dy;
     f32 dz;
     s32 i;
-    s32 axis;
+    TTecZondeEff::axis_id axis;
     f32 fx;
     f32 fy;
     f32 fz;
@@ -214,18 +215,18 @@ void TeneFakeTecThunderEff::build_beam_points() {
     fz = fabs_float(delta.z);
     if (fx > fy) {
         if (fx > fz) {
-            axis = 0;
+            axis = TTecZondeEff::AXIS_X;
         } else {
-            axis = 2;
+            axis = TTecZondeEff::AXIS_Z;
         }
     } else if (fy > fz) {
-        axis = 1;
+        axis = TTecZondeEff::AXIS_Y;
     } else {
-        axis = 2;
+        axis = TTecZondeEff::AXIS_Z;
     }
     p = jitter_dirs;
     switch (axis) {
-    case 0: {
+    case TTecZondeEff::AXIS_X: {
         f32 u;
         f32 k;
         f32 inv = 1.0f / delta.x;
@@ -245,7 +246,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
         }
         break;
     }
-    case 1: {
+    case TTecZondeEff::AXIS_Y: {
         f32 u;
         f32 inv = 1.0f / delta.y;
         f32 e2;
@@ -264,7 +265,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
         }
         break;
     }
-    case 2: {
+    case TTecZondeEff::AXIS_Z: {
         f32 u;
         f32 inv = 1.0f / delta.z;
         f32 e2;

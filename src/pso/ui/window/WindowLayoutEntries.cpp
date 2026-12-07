@@ -54,72 +54,72 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
         rec = const_cast<u32 *>(desc->recs);
         while (cols-- != 0) {
             switch (*rec) {
-            case 0:
+            case LAYOUT_RECORD_RECT:
                 o = (WindowSpritePart *)(new TWindowLayoutRect(reinterpret_cast<WindowLayoutRectRecord *>(rec),
                                                                client));
                 *out = o;
                 rec += 20 / 4;
                 break;
-            case 1:
+            case LAYOUT_RECORD_STATUS_GAUGE:
                 o = (WindowSpritePart *)(new TWindowStatusGauge(reinterpret_cast<StatusGaugeLayout *>(rec), client));
                 *out = o;
                 rec += sizeof(StatusGaugeLayout) / 4;
                 break;
-            case 2:
+            case LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK:
                 o = (WindowSpritePart *)(new TWindowStatusGaugeFeedback(reinterpret_cast<LayoutEntryCopyRecord *>(rec),
                                                                         client));
                 *out = o;
                 rec += sizeof(LayoutEntryCopyRecord) / 4;
                 break;
-            case 3:
+            case LAYOUT_RECORD_TEXT:
                 o = (WindowSpritePart *)(new WindowTextEntry(reinterpret_cast<TextLayoutRecord *>(rec), client));
                 *out = o;
                 rec += sizeof(TextLayoutRecord) / 4;
                 break;
-            case 4:
+            case LAYOUT_RECORD_NUMBER:
                 o = (WindowSpritePart *)(new TWindowLayoutNumber(reinterpret_cast<ValueLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 28 / 4;
                 break;
-            case 5:
+            case LAYOUT_RECORD_COUNTING_NUMBER:
                 o = (WindowSpritePart *)(new TWindowLayoutCountingNumber(reinterpret_cast<ValueLayoutRecord *>(rec),
                                                                          client));
                 *out = o;
                 rec += 28 / 4;
                 break;
-            case 6:
+            case LAYOUT_RECORD_SPRITE_PART:
                 o = new WindowSpritePart(reinterpret_cast<SpritePartLayoutRecord *>(rec), client);
                 *out = o;
                 rec += sizeof(SpritePartLayoutRecord) / 4;
                 break;
-            case 7:
+            case LAYOUT_RECORD_DIRECT_SPRITE_PART:
                 o = (WindowSpritePart *)(new WindowSpritePart(reinterpret_cast<DirectSpritePartLayoutRecord *>(rec),
                                                               client));
                 *out = o;
                 rec += sizeof(DirectSpritePartLayoutRecord) / 4;
                 break;
-            case 8:
+            case LAYOUT_RECORD_ITEM_LIST_ROW:
                 o = (WindowSpritePart *)(new ItemListRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 1;
                 break;
-            case 9:
+            case LAYOUT_RECORD_LABEL_VALUE_ROW:
                 o = (WindowSpritePart *)(new LabelValueRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 1;
                 break;
-            case 10:
+            case LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW:
                 o = (WindowSpritePart *)(new HelpItemRarityStarRow(reinterpret_cast<PointLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 12 / 4;
                 break;
-            case 11:
+            case LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW:
                 o = (WindowSpritePart *)(new HelpItemStatCompareRow(reinterpret_cast<PointLayoutRecord *>(rec),
                                                                     client));
                 *out = o;
                 rec += 12 / 4;
                 break;
-            case 12:
+            case LAYOUT_RECORD_GAME_LIST_ROW:
                 o = (WindowSpritePart *)(new TGameListRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 1;

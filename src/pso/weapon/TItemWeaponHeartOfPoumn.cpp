@@ -16,7 +16,7 @@ TItem *TItemWeaponHeartOfPoumn::create(TItemData *item) {
 TItemWeaponHeartOfPoumn::TItemWeaponHeartOfPoumn(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 1, 2);
     set_weapon_trail_joints(this, 3, 3, 4);
-    set_weapon_flags(0x201);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 TItemWeaponHeartOfPoumn::~TItemWeaponHeartOfPoumn() {}

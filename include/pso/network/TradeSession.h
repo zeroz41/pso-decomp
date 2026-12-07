@@ -19,9 +19,79 @@ extern u8 trade_proposal_state;
 extern s32 trade_proposal_delay;
 extern TWindowSubTradeMain *trade_main_window;
 
+// G_ModifyTradeProposal_6xA6::what, the proposal type. Named after the columns of
+// trade_proposal_state_handlers and the senders: 0 asks to trade (send_6xA6_modify_trade_proposal),
+// 1/2 come from TWindowSubTradeMain::draw_request/draw_offer, 6 from send_trade_busy_reply and 7 from
+// cancel_trade_for_member_out_of_range.
+enum trade_proposal_what {
+    TRADE_PROPOSAL_REQUEST = 0,
+    TRADE_PROPOSAL_ITEM_MOVE = 1,
+    TRADE_PROPOSAL_ITEM_AMOUNT = 2,
+    TRADE_PROPOSAL_OFFER_CONFIRMATION = 3,
+    TRADE_PROPOSAL_FINAL_CONFIRMATION = 4,
+    TRADE_PROPOSAL_CANCEL = 5,
+    TRADE_PROPOSAL_BUSY = 6,
+    TRADE_PROPOSAL_OUT_OF_RANGE = 7,
+    TRADE_PROPOSAL_WHAT_COUNT = 8,
+};
+
+// G_ModifyTradeProposal_6xA6::result, what the sender did with the proposal type. Named after the senders:
+// 0 goes out with every new request, item change and confirmation, 2 / 3 answer a trade request
+// (send_trade_proposal_modify accepts, TWindowTradeRequest::reset_trade turns it down: text "has turned down the
+// trade proposal") and 4 takes a confirmation back or cancels the trade (update_trade_proposal_state, cancel_trade).
+// Nothing sends 1.
+enum trade_proposal_result {
+    TRADE_PROPOSAL_RESULT_PROPOSED = 0,
+    TRADE_PROPOSAL_RESULT_ACCEPTED = 2,
+    TRADE_PROPOSAL_RESULT_DECLINED = 3,
+    TRADE_PROPOSAL_RESULT_WITHDRAWN = 4,
+};
+
+// trade_protocol_flags. The low four bits are the trade range bits, one per client id. The rest follow the
+// trade window: the local player asks for a confirmation (set_local_trade_offer_confirmation,
+// set_local_trade_final_confirmation), update_trade_proposal_state sends it 30 frames later, and the partner's
+// confirmations arrive in handle_trade_offer_confirmation / handle_trade_final_confirmation.
+enum trade_protocol_flag {
+    TRADE_PROTOCOL_FLAG_LOCAL_OFFER_CONFIRM_REQUESTED = 0x10,
+    TRADE_PROTOCOL_FLAG_LOCAL_OFFER_CONFIRMED = 0x20,
+    TRADE_PROTOCOL_FLAG_PARTNER_OFFER_CONFIRMED = 0x40,
+    TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRM_REQUESTED = 0x80,
+    TRADE_PROTOCOL_FLAG_LOCAL_FINAL_CONFIRMED = 0x100,
+    TRADE_PROTOCOL_FLAG_PARTNER_FINAL_CONFIRMED = 0x200,
+    // The trade list went to the server (send_trade_list); TLobby::clear_flag400 cancels it and clears the bit.
+    TRADE_PROTOCOL_FLAG_LIST_SENT = 0x400,
+    TRADE_PROTOCOL_FLAG_SESSION_MASK = 0x7F0,
+};
+
+// trade_proposal_state, the row of trade_proposal_state_handlers. Named after the code that enters each state:
+// send_6xA6_modify_trade_proposal (request sent), handle_state_init (request received), the accepted request
+// (handle_trade_request_reply, send_trade_proposal_modify), update_trade_proposal_state (the local offer and final
+// confirmations), update_trade_list_send (both sides confirmed: send the list), apply_trade_items (own items taken
+// out, send_trade_ready) and handle_trade_received_items.
+enum trade_proposal_state_id {
+    TRADE_PROPOSAL_STATE_NONE = 0,
+    TRADE_PROPOSAL_STATE_REQUEST_SENT = 1,
+    TRADE_PROPOSAL_STATE_REQUEST_RECEIVED = 2,
+    TRADE_PROPOSAL_STATE_EDITING_OFFER = 3,
+    TRADE_PROPOSAL_STATE_OFFER_CONFIRMED = 4,
+    TRADE_PROPOSAL_STATE_FINAL_CONFIRMED = 5,
+    TRADE_PROPOSAL_STATE_SEND_LIST = 6,
+    TRADE_PROPOSAL_STATE_LIST_SENT = 7,
+    TRADE_PROPOSAL_STATE_ITEMS_GIVEN = 8,
+    TRADE_PROPOSAL_STATE_ITEMS_RECEIVED = 9,
+    TRADE_PROPOSAL_STATE_COUNT = 10,
+};
+
+// The flags of the D4 trade result command (handle_reset_choice): texts "Fail to exchange item(s)." and
+// "Item(s) exchanged.".
+enum trade_result_id {
+    TRADE_RESULT_FAILED = 0,
+    TRADE_RESULT_EXCHANGED = 1,
+};
+
 // Handlers of a 6xA6 trade proposal, by trade state and proposal type (what).
 typedef void (*TradeProposalHandler)(G_ModifyTradeProposal_6xA6 *proposal);
-extern "C" TradeProposalHandler trade_proposal_state_handlers[10][8];
+extern "C" TradeProposalHandler trade_proposal_state_handlers[TRADE_PROPOSAL_STATE_COUNT][TRADE_PROPOSAL_WHAT_COUNT];
 
 TradeItemList *get_trade_list_items(void);
 TradeItemList *get_trade_offer_items(void);
@@ -60,7 +130,7 @@ const char *build_trade_partner_status_text(void);
 void send_6xA6_modify_trade_proposal(s32 client_id);
 
 void snapshot_trade_inventories(void);
-// Buys the partner's traded items (the D3 list) once the trade reached state 8.
+// Buys the partner's traded items (the D3 list) once the own items are given (TRADE_PROPOSAL_STATE_ITEMS_GIVEN).
 void handle_trade_received_items(TTradeList *trade_list);
 s32 are_both_trade_offers_confirmed(void);
 void clear_local_trade_final_confirmation(void);

@@ -110,7 +110,7 @@ void TTecDeband::apply_to_player(TObjPlayer *player) {
     if (!player->is_script_controlled()) {
         player->receive_direct_attack(source, hit, 0, TECHNIQUE_DEBAND, -1);
         if (!is_split_screen()) {
-            TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 0xA);
+            TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), ATTACK_KIND_DEBAND);
         }
     }
 }

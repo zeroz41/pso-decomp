@@ -69,7 +69,7 @@ TSetEvtDestroy::TSetEvtDestroy(TObject *parent, SetDestroyEventRecord *event) : 
         m_event_context.stream = (u8 *)set + set->action_stream_offset;
         m_event_context.cursor = event->action_offset;
         m_countdown = event->delay_ticks;
-        m_phase = 0;
+        m_phase = PHASE_COUNTDOWN;
         m_enemy_tasks = new TEnemyTaskList(this, 32);
     } else {
         queue_destruction();
@@ -88,25 +88,25 @@ TSetEvtDestroy::~TSetEvtDestroy() {
 
 void TSetEvtDestroy::run_task() {
     switch (m_phase) {
-    case 0:
+    case PHASE_COUNTDOWN:
         if (m_event_record->flags & 0x10) {
-            m_phase = 2;
+            m_phase = PHASE_RUN_ACTIONS;
         }
         if (--m_countdown < 0) {
             if (spawn_matching_objects(m_event_record->room, m_event_record->wave, m_enemy_tasks) != 0) {
-                m_phase = 1;
+                m_phase = PHASE_WAIT_DEFEATED;
             } else {
-                m_phase = 2;
+                m_phase = PHASE_RUN_ACTIONS;
             }
         }
         break;
-    case 1:
+    case PHASE_WAIT_DEFEATED:
         if (!m_enemy_tasks->has_undefeated_entry()) {
             m_event_record->flags |= 0x10;
-            m_phase = 2;
+            m_phase = PHASE_RUN_ACTIONS;
         }
         break;
-    case 2:
+    case PHASE_RUN_ACTIONS:
         if (!(m_event_record->flags & 8)) {
             m_event_record->flags |= 8;
             set_wave_event_stream(&m_event_context);

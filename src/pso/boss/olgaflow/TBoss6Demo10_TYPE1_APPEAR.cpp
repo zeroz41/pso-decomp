@@ -84,7 +84,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
     case 1:
         emitter = create_particle_emitter(origin, 528);
         if (emitter != NULL) {
-            emitter->set_flags(0x40);
+            emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         break;
     case 428:
@@ -95,7 +95,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         }
         emitter = create_particle_emitter(origin, 529);
         if (emitter != NULL) {
-            emitter->set_flags(0x40);
+            emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         break;
     case 285:
@@ -105,7 +105,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         }
         emitter = create_particle_emitter(origin, 528);
         if (emitter != NULL) {
-            emitter->set_flags(0x40);
+            emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         break;
     }
@@ -113,7 +113,7 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         emitter->set_position(origin);
     }
     timer++;
-    if ((timer >= 500) || (plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_START)) {
+    if ((timer >= 500) || (plot->get_scene_state() != TBoss6PlotFalz::STATE_DEMO_START)) {
         queue_destruction();
     }
 }

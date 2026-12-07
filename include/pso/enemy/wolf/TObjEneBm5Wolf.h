@@ -36,30 +36,62 @@ struct TObjEneBm5WolfList {
     void remove(TObjEneBm5WolfNode *node);
 };
 
-// The states (TObjEneBm5Wolf::mode), named after their handlers in dispatch_action. run_task starts PACK_REACTION when
-// reaction_delay runs out, as the Ul Gibbon's does.
-enum TObjEneBm5Wolf_state {
-    SAVAGE_WOLF_STATE_ANCHOR = 0,
-    SAVAGE_WOLF_STATE_APPEARING = 1,
-    SAVAGE_WOLF_STATE_SLEEPING = 2,
-    SAVAGE_WOLF_STATE_EMPTY = 3,
-    SAVAGE_WOLF_STATE_ALERTED = 4,
-    SAVAGE_WOLF_STATE_STANDING = 5,
-    SAVAGE_WOLF_STATE_HOWLING = 6,
-    SAVAGE_WOLF_STATE_ROAMING = 7,
-    SAVAGE_WOLF_STATE_CHASING = 8,
-    SAVAGE_WOLF_STATE_FLANKING = 9,
-    SAVAGE_WOLF_STATE_CIRCLING = 10,
-    SAVAGE_WOLF_STATE_LUNGE = 11,
-    SAVAGE_WOLF_STATE_RETURNING = 12,
-    SAVAGE_WOLF_STATE_REPOSITIONING = 13,
-    SAVAGE_WOLF_STATE_PACK_REACTION = 14,
-    SAVAGE_WOLF_STATE_HURT = 15,
-    SAVAGE_WOLF_STATE_DYING = 16,
-    SAVAGE_WOLF_STATE_DESPAWN = 17,
-};
-
 struct TObjEneBm5Wolf : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action (PACK_REACTION runs action, entered when
+    // reaction_delay runs out: the pack reaction schedule_pack_reaction sets up).
+    enum mode_id {
+        MODE_ANCHOR = 0,
+        MODE_APPEARING = 1,
+        MODE_SLEEPING = 2,
+        MODE_EMPTY_UNUSED = 3,
+        MODE_ALERTED = 4,
+        MODE_STANDING = 5,
+        MODE_HOWLING = 6,
+        MODE_ROAMING = 7,
+        MODE_CHASING = 8,
+        MODE_FLANKING = 9,
+        MODE_CIRCLING = 10,
+        MODE_LUNGE = 11,
+        MODE_RETURNING = 12,
+        MODE_REPOSITIONING = 13,
+        MODE_PACK_REACTION = 14,
+        MODE_HURT = 15,
+        MODE_DYING = 16,
+        MODE_DESPAWN = 17,
+    };
+
+    // The steps (substate) of the handlers that run in several steps; other handlers count frames in it.
+    enum roaming_substate_id {
+        ROAMING_SUBSTATE_WALK = 0,
+        ROAMING_SUBSTATE_SLOW_DOWN = 1,
+        ROAMING_SUBSTATE_REST = 2,
+    };
+
+    enum lunge_substate_id {
+        LUNGE_SUBSTATE_LEAP = 0,
+        LUNGE_SUBSTATE_RECOVER = 1,
+        LUNGE_SUBSTATE_DONE = 2,
+    };
+
+    enum repositioning_substate_id {
+        REPOSITIONING_SUBSTATE_PICK_DIRECTION = 0,
+        REPOSITIONING_SUBSTATE_HOP = 1,
+        REPOSITIONING_SUBSTATE_DONE = 2,
+    };
+
+    enum dying_substate_id {
+        DYING_SUBSTATE_FALL_DOWN = 0,
+        DYING_SUBSTATE_SINK = 1,
+        DYING_SUBSTATE_DONE = 2,
+    };
+
+    // random_phase in circling_state (roaming_state keeps a random number in it).
+    enum circling_random_phase_id {
+        CIRCLING_RANDOM_PHASE_START = 0, // picks the circle around the target
+        CIRCLING_RANDOM_PHASE_CIRCLE = 1,
+        CIRCLING_RANDOM_PHASE_BLOCKED = 2, // ten failed moves: 80 frames on another heading
+    };
+
     TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm5Wolf();
     virtual void run_task();

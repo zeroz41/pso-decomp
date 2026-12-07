@@ -34,27 +34,31 @@ static const TechniqueEmitterSourceRow megid_band0_emitters[2] = {
     { 456, 0, 0.0f },
 };
 static const TechniqueEmitterSourceRow megid_band1_emitters[2] = {
-    { 453, 0x40, 1.4f },
-    { 456, 0x40, 1.4f },
+    { 453, TECHNIQUE_EMITTER_SCALED, 1.4f },
+    { 456, TECHNIQUE_EMITTER_SCALED, 1.4f },
 };
 static const TechniqueEmitterSourceRow megid_band2_emitters[2] = {
-    { 453, 0x40, 1.8f },
-    { 456, 0x40, 1.8f },
+    { 453, TECHNIQUE_EMITTER_SCALED, 1.8f },
+    { 456, TECHNIQUE_EMITTER_SCALED, 1.8f },
 };
 static const TechniqueEmitterSourceRow megid_band3_emitters[3] = {
-    { 452, 2, 1.0f },
-    { 453, 0x40, 2.2f },
-    { 456, 0x40, 2.2f },
+    { 452, TECHNIQUE_EMITTER_FORWARD, 1.0f },
+    { 453, TECHNIQUE_EMITTER_SCALED, 2.2f },
+    { 456, TECHNIQUE_EMITTER_SCALED, 2.2f },
 };
 static const TechniqueEmitterSourceRow megid_band4_emitters[3] = {
-    { 452, 2, 1.0f },
-    { 453, 0x40, 2.6f },
-    { 456, 0x40, 2.6f },
+    { 452, TECHNIQUE_EMITTER_FORWARD, 1.0f },
+    { 453, TECHNIQUE_EMITTER_SCALED, 2.6f },
+    { 456, TECHNIQUE_EMITTER_SCALED, 2.6f },
 };
 static const TechniqueEmitterSourceRow megid_band5_emitters[5] = {
-    { 452, 2, 1.0f }, { 453, 0x40, 3.0f }, { 456, 0x40, 3.0f }, { 455, 0, 1.0f }, { 463, 0x1002, 1.0f },
+    { 452, TECHNIQUE_EMITTER_FORWARD, 1.0f },
+    { 453, TECHNIQUE_EMITTER_SCALED, 3.0f },
+    { 456, TECHNIQUE_EMITTER_SCALED, 3.0f },
+    { 455, 0, 1.0f },
+    { 463, TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_REFRACTION, 1.0f },
 };
-static const TechniqueEmitterSourceTable megid_emitter_bands[6] = {
+static const TechniqueEmitterSourceTable megid_emitter_bands[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { megid_band0_emitters, 2 }, { megid_band1_emitters, 2 }, { megid_band2_emitters, 2 },
     { megid_band3_emitters, 3 }, { megid_band4_emitters, 3 }, { megid_band5_emitters, 5 },
 };
@@ -104,7 +108,7 @@ void TTecMegid::run_task() {
         return;
     }
     for (i = 0; i < megid_emitter_bands[band].count; i++) {
-        if (megid_emitter_bands[band].rows[i].flags & 4) {
+        if (megid_emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_OFFSET) {
             Vec off = tec_megid_offset_vec;
             Vec p;
             push_matrix_from(identity_matrix);
@@ -204,21 +208,21 @@ void TTecMegid::spawn_particle_emitters() {
         mode = 0;
         row = &megid_emitter_bands[this->band].rows[i];
         flags = row->flags;
-        if (flags & 0x1000) {
-            mode = 0x2000;
+        if (flags & TECHNIQUE_EMITTER_REFRACTION) {
+            mode = PARTICLE_FLAG_REFRACTION;
         }
-        if (flags & 2) {
+        if (flags & TECHNIQUE_EMITTER_FORWARD) {
             emitters[i] = spawn_particle_effect_with_rotation(&position, &dir, row->entry, mode | 0x1000);
         } else {
             emitters[i] = spawn_continuous_particle_effect_with_flags(&position, row->entry, mode | 0x1000);
         }
         if (emitters[i] != 0) {
             row = &megid_emitter_bands[this->band].rows[i];
-            if (row->flags & 0x40) {
+            if (row->flags & TECHNIQUE_EMITTER_SCALED) {
                 ((TParticleCtrl *)(emitters[i]))->set_scale(row->scale, row->scale);
             }
-            if (megid_emitter_bands[this->band].rows[i].flags & 0x20) {
-                model_index = megid_emitter_bands[this->band].rows[i].flags >> 16;
+            if (megid_emitter_bands[this->band].rows[i].flags & TECHNIQUE_EMITTER_MODEL) {
+                model_index = megid_emitter_bands[this->band].rows[i].flags >> TECHNIQUE_EMITTER_MODEL_NUMBER_SHIFT;
                 attach_particle_model(static_cast<TParticleCtrl *>(emitters[i]),
                                       get_bml_model(technique_effect_bml, model_index), technique_texture_list, 0, 1,
                                       1.0f);

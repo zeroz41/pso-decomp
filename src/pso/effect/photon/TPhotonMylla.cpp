@@ -105,7 +105,7 @@ TPhotonMylla::TPhotonMylla(PhotonSummonParams *params) {
         break;
     }
     if (has_more == 1) {
-        summon_flags |= 1;
+        summon_flags |= PHOTON_SUMMON_ANOTHER_FOLLOWS;
     }
     power = params->level;
     if (is_first == 0) {

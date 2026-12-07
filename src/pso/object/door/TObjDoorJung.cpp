@@ -35,9 +35,13 @@ const char *bm_obj_beamdoa_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_obj_beamdoa_resource_descriptor = {
     "bm_obj_beamdoa.bml", bm_obj_beamdoa_model_names, bm_obj_beamdoa_motion_names, 2, 0,
 };
-CollisionBody door_jung_collision_desc = {
-    { 0.0f, 20.0f, 0.0f }, 10.0f, 30.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f
-};
+CollisionBody door_jung_collision_desc = { { 0.0f, 20.0f, 0.0f },
+                                           10.0f,
+                                           30.0f,
+                                           COLLISION_SHAPE_BOX,
+                                           COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+                                           { 0.0f, 0.0f, 0.0f },
+                                           0.0f };
 const char *door_jung_class_name = "TObjDoorJung";
 
 GinjaModel *door_jung_child_table[4];
@@ -69,7 +73,7 @@ TObjDoorJung::~TObjDoorJung() {
 void TObjDoorJung::run_task() {
     if (switch_doors_force_closed != 0) {
         this->door_flags &= ~DOOR_FLAG_UNLOCKED;
-        this->clear_player_status_flag(0, 8);
+        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
     } else {
         this->update_door_switch_state();
     }
@@ -90,11 +94,11 @@ void TObjDoorJung::update_door_switch_state() {
     }
     if (ok != 0) {
         door_flags |= DOOR_FLAG_UNLOCKED;
-        set_indexed_flags(0, 8);
+        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         return;
     }
     door_flags &= ~DOOR_FLAG_UNLOCKED;
-    clear_player_status_flag(0, 8);
+    clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 void TObjDoorJung::render() {

@@ -15,13 +15,13 @@ TItem *TItemWeaponRubyBullet::create(TItemData *item) {
 }
 
 TItemWeaponRubyBullet::TItemWeaponRubyBullet(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x8000);
+    set_weapon_flags(WEAPON_FLAG_SHOT_MODEL);
 }
 
 TItemWeaponRubyBullet::~TItemWeaponRubyBullet() {}
 
 void TItemWeaponRubyBullet::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->flags |= 0x1C;
+    desc->flags |= ATTACK_COL_FLAG_REFRACTION_PARTICLE | ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM | ATTACK_COL_FLAG_ROLL;
     // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
     copy_argb(&desc->color, &get_weapon_color());

@@ -8,6 +8,13 @@
 // hold_time frames, then sinks and destroys itself (TObjBoss1MokoHill_SoloM spawns it).
 class TObjBoss1MokoHill_Solo : public TObject {
 public:
+    // Values of state.
+    enum state_id {
+        STATE_RISING = 0,
+        STATE_HOLDING = 1,
+        STATE_SINKING = 2,
+    };
+
     TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time);
     virtual ~TObjBoss1MokoHill_Solo();
     virtual void render();
@@ -20,7 +27,7 @@ public:
     f32 peak_height; // 0x38
     s32 pad_3C;      // set to a random 20..40, never read
     s32 timer;       // 0x40: frames held at peak_height
-    s32 state;       // 0x44: 0 rising, 1 holding, 2 sinking
+    state_id state;  // 0x44
     s32 v2_mode;     // 0x48: TObjEneDD::check_v2_mode() at creation; picks the material override in render
     s32 hold_time;   // 0x4C
     static const char *name;

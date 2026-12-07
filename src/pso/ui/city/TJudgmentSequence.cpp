@@ -39,7 +39,7 @@ TJudgmentSequence::TJudgmentSequence(TObject *parent, TObjPlayer *player) : TSho
     meseta_window = 0;
     counter_camera = NULL;
     judgment_sequence_instance = this;
-    set_state(0);
+    set_state(JUDGMENT_RESTORE_PLAYER_STATE);
     slot_flags[get_split_screen_slot()] = 1;
 }
 
@@ -59,29 +59,29 @@ TJudgmentSequence::~TJudgmentSequence() {
 
 void TJudgmentSequence::update_state() {
     switch (state) {
-    case 0:
+    case JUDGMENT_RESTORE_PLAYER_STATE:
         restore_player_state();
         break;
-    case 1:
+    case JUDGMENT_OPEN_GREETING:
         setup_counter_camera();
         break;
-    case 2:
+    case JUDGMENT_GREETING_ACK:
         handle_confirm();
         break;
-    case 3:
+    case JUDGMENT_OPEN_ITEM_WINDOW:
         open_judgment_window();
         break;
-    case 4:
+    case JUDGMENT_CLOSE:
         handle_close_input();
         break;
-    case 5:
+    case JUDGMENT_ITEM_WINDOW_OPEN:
         break;
     }
 }
 
 void TJudgmentSequence::restore_player_state() {
     TShopSequence::restore_player_state();
-    set_state(1);
+    set_state(JUDGMENT_OPEN_GREETING);
 }
 
 void TJudgmentSequence::setup_counter_camera() {
@@ -93,13 +93,13 @@ void TJudgmentSequence::setup_counter_camera() {
     create_message_window(get_window_layout_position(44), &pos);
     send_message(TEKKER_TEXT_WELCOME, 1);
     meseta_window = (TWindowBase *)create_meseta_window(((s32)get_player_entity_id()) & 0xFFFF);
-    set_state(2);
+    set_state(JUDGMENT_GREETING_ACK);
     counter_camera = set_service_counter_camera(this, 2);
 }
 
 void TJudgmentSequence::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        set_state(3);
+        set_state(JUDGMENT_OPEN_ITEM_WINDOW);
     }
 }
 
@@ -108,7 +108,7 @@ void TJudgmentSequence::open_judgment_window() {
     o->m_16c = on_judgment_item_window_state_8;
     o->on_close = on_judgment_closed;
     o->on_cancel = on_judgment_cancelled;
-    set_state(5);
+    set_state(JUDGMENT_ITEM_WINDOW_OPEN);
 }
 
 void TJudgmentSequence::handle_close_input() {
@@ -121,18 +121,18 @@ void TJudgmentSequence::handle_close_input() {
 void TJudgmentSequence::on_judgment_cancelled(TShopWindowBase *window) {
     if (window != NULL) {
         window->send_message(TEKKER_TEXT_GOODBYE, 1);
-        window->set_state(4);
+        window->set_state(JUDGMENT_CLOSE);
     }
 }
 
 void on_judgment_item_window_state_8(TShopWindowBase *window) {
     if (window != NULL) {
-        window->set_state(4);
+        window->set_state(JUDGMENT_CLOSE);
     }
 }
 
 void TJudgmentSequence::on_judgment_closed(TShopWindowBase *window) {
     if (window != NULL) {
-        window->set_state(4);
+        window->set_state(JUDGMENT_CLOSE);
     }
 }

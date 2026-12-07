@@ -258,11 +258,11 @@ void TBoss6SwordWave::spawn_wave_ring_particles() {
             v.x = __fmadds(outer_radius, sin_table_lookup(angle), v.x);
             v.z = __fmadds(outer_radius, cos_table_lookup(angle), v.z);
             if (!(xyz_distance(&v, &sword_wave_arena_center) > 400.0f)) {
-                spawn_particle_effect_with_flags(&v, 530, 0x40);
+                spawn_particle_effect_with_flags(&v, 530, PARTICLE_FLAG_ANY_DISTANCE);
                 if (owner->get_rotation_timer() == 0) {
                     spawn_particle_effect(&v, 531);
                 } else {
-                    spawn_particle_effect_with_flags(&v, 553, 0x2000);
+                    spawn_particle_effect_with_flags(&v, 553, PARTICLE_FLAG_REFRACTION);
                 }
             }
         }
@@ -292,10 +292,10 @@ TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_p
         if (this->radius > 15.0f) {
             scale = this->radius / 15.0f;
         }
-        if ((particle = spawn_particle_effect_with_flags(&this->position, 530, 0x40)) != NULL) {
+        if ((particle = spawn_particle_effect_with_flags(&this->position, 530, PARTICLE_FLAG_ANY_DISTANCE)) != NULL) {
             particle->set_scale(scale, 1.0f);
         }
-        if ((particle = spawn_particle_effect_with_flags(&this->position, 531, 0x40)) != NULL) {
+        if ((particle = spawn_particle_effect_with_flags(&this->position, 531, PARTICLE_FLAG_ANY_DISTANCE)) != NULL) {
             particle->set_scale(scale, 1.0f);
         }
     }

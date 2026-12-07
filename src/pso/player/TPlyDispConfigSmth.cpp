@@ -24,6 +24,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 s32 LockOnPaletteOverride::is_active() {
     return active;
@@ -52,12 +53,12 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
     TItemData item;
     TItem *w;
     switch (kind) {
-    case 0:
+    case ACTION_PALETTE_MODE_NONE:
         return 0;
-    case 1:
+    case ACTION_PALETTE_MODE_INTERACT:
         return 1;
-    case 2:
-        if (arg == 2) {
+    case ACTION_PALETTE_MODE_ATTACK:
+        if (arg == PLAYER_ATTACK_KIND_SPECIAL) {
             w = get_equipped_weapon();
             if (w != NULL) {
                 if (!weapon_has_extra_attack((TItemWeapon *)w)) {
@@ -71,7 +72,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
             return 1;
         }
         break;
-    case 3:
+    case ACTION_PALETTE_MODE_TECHNIQUE:
         if (validate_and_clear_slot(&technique_state, arg) != 0) {
             return 0;
         }
@@ -79,70 +80,70 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
             return 1;
         }
         break;
-    case 4:
+    case ACTION_PALETTE_MODE_ITEM:
         item.init();
         item.data1.data_u8[0] = ITEM_TYPE_TOOL;
         switch (arg) {
-        case 0:
+        case ACTION_PALETTE_ITEM_MONOMATE:
             item.data1.data_u8[1] = TOOL_GROUP_MATE;
             item.data1.data_u8[2] = 0;
             break;
-        case 1:
+        case ACTION_PALETTE_ITEM_DIMATE:
             item.data1.data_u8[1] = TOOL_GROUP_MATE;
             item.data1.data_u8[2] = 1;
             break;
-        case 2:
+        case ACTION_PALETTE_ITEM_TRIMATE:
             item.data1.data_u8[1] = TOOL_GROUP_MATE;
             item.data1.data_u8[2] = 2;
             break;
-        case 3:
+        case ACTION_PALETTE_ITEM_MONOFLUID:
             if (is_android()) {
                 return 0;
             }
             item.data1.data_u8[1] = TOOL_GROUP_FLUID;
             item.data1.data_u8[2] = 0;
             break;
-        case 4:
+        case ACTION_PALETTE_ITEM_DIFLUID:
             if (is_android()) {
                 return 0;
             }
             item.data1.data_u8[1] = TOOL_GROUP_FLUID;
             item.data1.data_u8[2] = 1;
             break;
-        case 5:
+        case ACTION_PALETTE_ITEM_TRIFLUID:
             if (is_android()) {
                 return 0;
             }
             item.data1.data_u8[1] = TOOL_GROUP_FLUID;
             item.data1.data_u8[2] = 2;
             break;
-        case 6:
+        case ACTION_PALETTE_ITEM_ANTIDOTE:
             if (is_android()) {
                 return 0;
             }
             item.data1.data_u8[1] = TOOL_GROUP_STATUS_CURE;
             item.data1.data_u8[2] = 0;
             break;
-        case 7:
+        case ACTION_PALETTE_ITEM_ANTIPARALYSIS:
             if (is_android()) {
                 return 0;
             }
             item.data1.data_u8[1] = TOOL_GROUP_STATUS_CURE;
             item.data1.data_u8[2] = 1;
             break;
-        case 8:
+        case ACTION_PALETTE_ITEM_SOL_ATOMIZER:
             item.data1.data_u8[1] = TOOL_GROUP_SOL_ATOMIZER;
             break;
-        case 9:
+        case ACTION_PALETTE_ITEM_MOON_ATOMIZER:
             item.data1.data_u8[1] = TOOL_GROUP_MOON_ATOMIZER;
             break;
-        case 10:
+        case ACTION_PALETTE_ITEM_STAR_ATOMIZER:
             item.data1.data_u8[1] = TOOL_GROUP_STAR_ATOMIZER;
             break;
-        case 11:
+        case ACTION_PALETTE_ITEM_TELEPIPE:
             item.data1.data_u8[1] = TOOL_GROUP_TELEPIPE;
             break;
-        case 12:
+        case ACTION_PALETTE_ITEM_TRAP_VISION:
             if (is_android()) {
                 return 0;
             }
@@ -159,7 +160,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
             }
             switch (arg) {
             case 13:
-                if (is_trap_stock_empty(this, 0)) {
+                if (is_trap_stock_empty(this, TRAP_KIND_FIRE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -167,7 +168,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 14:
-                if (is_trap_stock_empty(this, 1)) {
+                if (is_trap_stock_empty(this, TRAP_KIND_FREEZE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -175,7 +176,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 15:
-                if (is_trap_stock_empty(this, 2)) {
+                if (is_trap_stock_empty(this, TRAP_KIND_SLOW)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -183,7 +184,7 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
                 }
                 break;
             case 16:
-                if (is_trap_stock_empty(this, 3)) {
+                if (is_trap_stock_empty(this, TRAP_KIND_CONFUSE)) {
                     return 0;
                 }
                 if (!TWindowCtrl::is_client_countdown_done(get_entity_id())) {
@@ -196,12 +197,12 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
             return 1;
         }
         break;
-    case 5:
+    case ACTION_PALETTE_MODE_PHOTON_BLAST:
         if ((s8)photon_blast_gauge.get_blast_level(arg) == (s8)get_empty_action_entry()) {
             return 0;
         }
         break;
-    case 7:
+    case ACTION_PALETTE_MODE_CURSOR_ACTION:
         return 1;
     }
     return is_palette_entry_displayable(kind, arg) ? 1 : 0;
@@ -211,12 +212,13 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
     s32 tec;
 
     switch (kind) {
-    case 0:
+    case ACTION_PALETTE_MODE_NONE:
         return 0;
-    case 1:
+    case ACTION_PALETTE_MODE_INTERACT:
         return 1;
-    case 2:
-        if (test_actor_flags(0x20006) || !is_current_area_item_enabled() || get_camera_field() == 0) {
+    case ACTION_PALETTE_MODE_ATTACK:
+        if (test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
+            !is_current_area_item_enabled() || get_camera_field() == 0) {
             return 0;
         }
         if (sub == 2) {
@@ -230,8 +232,10 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
             }
         }
         return 1;
-    case 3:
-        if (technique_state.test_flag_2() || test_actor_flags(0x20006) || get_camera_field() == 0) {
+    case ACTION_PALETTE_MODE_TECHNIQUE:
+        if (technique_state.test_flag_2() ||
+            test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
+            get_camera_field() == 0) {
             return 0;
         }
         if (tp - calc_technique_parameters(tec = sub, technique_state.get_cast_technique_level(sub), get_entity_id())
@@ -255,19 +259,19 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
             break;
         }
         return 1;
-    case 4:
+    case ACTION_PALETTE_MODE_ITEM:
         if (get_camera_field() == 0) {
             return 0;
         }
         switch (sub) {
-        case 9:
+        case ACTION_PALETTE_ITEM_MOON_ATOMIZER:
             if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                 return 0;
             }
             break;
-        case 10:
+        case ACTION_PALETTE_ITEM_STAR_ATOMIZER:
             break;
-        case 11:
+        case ACTION_PALETTE_ITEM_TELEPIPE:
             if (!is_warp_enabled()) {
                 return 0;
             }
@@ -277,12 +281,14 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
             break;
         }
         return 1;
-    case 5:
-        if (!photon_blast_gauge.has_ready_flag() || test_actor_flags(0x20006) || get_camera_field() == 0) {
+    case ACTION_PALETTE_MODE_PHOTON_BLAST:
+        if (!photon_blast_gauge.has_ready_flag() ||
+            test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_FLAG_ACTIONS_DISABLED) ||
+            get_camera_field() == 0) {
             return 0;
         }
         return 1;
-    case 7:
+    case ACTION_PALETTE_MODE_CURSOR_ACTION:
         return 1;
     }
     return 0;
@@ -323,7 +329,7 @@ void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *p
             set_action_channel_inactive(tag);
         }
         i += 1;
-    } while (i < 4);
+    } while (i < ACTION_PALETTE_SLOT_COUNT);
 }
 
 int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
@@ -335,7 +341,7 @@ int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
         tag = m_tags1;
     }
     for (i = 0; i < ARRAY_COUNT(m_tags1); i++, tag++) {
-        if (get_action_palette_tag_mode(tag) != 0) {
+        if (get_action_palette_tag_mode(tag) != ACTION_PALETTE_MODE_NONE) {
             return 0;
         }
     }
@@ -350,19 +356,19 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabl
     if (player != NULL && player->lock_on_cursor != NULL) {
         forced = &player->lock_on_cursor->palette_override;
         if (forced->is_active()) {
-            if (get_action_palette_tag_mode(forced) == 1) {
+            if (get_action_palette_tag_mode(forced) == ACTION_PALETTE_MODE_INTERACT) {
                 if (type == get_action_palette_tag_mode(forced)) {
-                    return 0;
+                    return ACTION_PALETTE_SLOT_TARGET;
                 }
             } else if (matches_type_and_enabled(forced, type, enabled)) {
-                return 0;
+                return ACTION_PALETTE_SLOT_TARGET;
             }
         }
     }
     tag = get_row(row);
     slot = 0;
     do {
-        if (get_action_palette_tag_mode(tag) == 1) {
+        if (get_action_palette_tag_mode(tag) == ACTION_PALETTE_MODE_INTERACT) {
             if (type == get_action_palette_tag_mode(tag)) {
                 return slot;
             }
@@ -371,7 +377,7 @@ s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabl
         }
         slot++;
         tag++;
-    } while (slot < 4);
+    } while (slot < ACTION_PALETTE_SLOT_COUNT);
     return -1;
 }
 

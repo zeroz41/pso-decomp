@@ -116,7 +116,7 @@ void TBoss2PhotonBullet::run_task() {
     position.x = travel.x;
     position.z = travel.z;
     if (effect == NULL) {
-        effect = spawn_continuous_particle_effect_with_flags(&travel, 223, 0x40);
+        effect = spawn_continuous_particle_effect_with_flags(&travel, 223, PARTICLE_FLAG_ANY_DISTANCE);
     } else {
         effect->set_position(&travel);
     }

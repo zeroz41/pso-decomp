@@ -32,7 +32,7 @@ s32 TShopItemTecSequence::slot_table[4];
 extern "C" {
 extern const char *shop_item_tec_sequence_class_name;
 s32 shop_tec_pending_message;
-s32 shop_tec_pending_state;
+tools_shop_state_id shop_tec_pending_state;
 TShopItemTecSequence *item_tec_sequence_instance;
 }
 
@@ -61,14 +61,14 @@ void TShopItemTecSequence::release_slot_table() {
 
 TShopItemTecSequence::TShopItemTecSequence(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
     m_name = shop_item_tec_sequence_class_name;
-    state = 0;
+    state = TOOLS_SHOP_RESTORE_PLAYER_STATE;
     this->player = player;
     choice_menu = NULL;
     meseta_window = NULL;
     counter_camera = NULL;
     item_tec_sequence_instance = this;
     shop_tec_pending_message = 0;
-    shop_tec_pending_state = 0;
+    shop_tec_pending_state = TOOLS_SHOP_RESTORE_PLAYER_STATE;
     slot_table[get_split_screen_slot()] = 1;
 }
 
@@ -92,26 +92,26 @@ TShopItemTecSequence::~TShopItemTecSequence() {
 
 void TShopItemTecSequence::update_state() {
     switch (state) {
-    case 0:
+    case TOOLS_SHOP_RESTORE_PLAYER_STATE:
         TShopSequence::restore_player_state();
-        set_state(1);
+        set_state(TOOLS_SHOP_OPEN_GREETING);
         return;
-    case 1:
+    case TOOLS_SHOP_OPEN_GREETING:
         open_greeting();
         return;
-    case 2:
+    case TOOLS_SHOP_BUY_SELL_CHOICE:
         update_buy_sell_choice();
         return;
-    case 3:
+    case TOOLS_SHOP_OPEN_BUY_WINDOW:
         open_item_list_window();
         return;
-    case 4:
+    case TOOLS_SHOP_OPEN_SELL_WINDOW:
         open_sell_window();
         return;
-    case 7:
+    case TOOLS_SHOP_CLOSE:
         close_if_done();
         return;
-    case 6:
+    case TOOLS_SHOP_MESSAGE_ACK:
         handle_select();
     default:
         return;
@@ -123,9 +123,9 @@ void TShopItemTecSequence::open_greeting() {
     pos.x = 332.0f;
     pos.y = 80.0f;
     create_message_window(get_window_layout_position(44), &pos);
-    display_shop_message(46, 1);
+    display_shop_message(SHOP_TEXT_TOOLS_SHOP_WELCOME, 1);
     meseta_window = (TWindowBase *)create_meseta_window((u16)get_player_entity_id());
-    set_state(2);
+    set_state(TOOLS_SHOP_BUY_SELL_CHOICE);
     counter_camera = set_service_counter_camera(this, 5);
 }
 
@@ -144,22 +144,22 @@ void TShopItemTecSequence::update_buy_sell_choice() {
     if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();
         if (r == 0) {
-            display_shop_message(11, 1);
-            set_state(3);
+            display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
+            set_state(TOOLS_SHOP_OPEN_BUY_WINDOW);
             choice_menu->close();
             choice_menu = NULL;
             return;
         }
         if (r == 1) {
-            set_state(4);
+            set_state(TOOLS_SHOP_OPEN_SELL_WINDOW);
             choice_menu->close();
             choice_menu = NULL;
             return;
         }
     }
     if (choice_menu != NULL && choice_menu->is_cancelled()) {
-        display_shop_message(44, 1);
-        set_state(7);
+        display_shop_message(SHOP_TEXT_THANK_YOU, 1);
+        set_state(TOOLS_SHOP_CLOSE);
         choice_menu->close();
         choice_menu = NULL;
     }
@@ -169,7 +169,7 @@ void TShopItemTecSequence::open_item_list_window() {
     TShopItemListWindow *o = new TShopItemListWindow(tl_05, this, player);
     o->on_close = close;
     reset_controller_input_state();
-    this->set_state(5);
+    this->set_state(TOOLS_SHOP_WINDOW_OPEN);
 }
 
 void TShopItemTecSequence::open_sell_window() {
@@ -177,7 +177,7 @@ void TShopItemTecSequence::open_sell_window() {
     o->on_close = close;
     o->on_empty = select_and_advance;
     reset_controller_input_state();
-    set_state(5);
+    set_state(TOOLS_SHOP_WINDOW_OPEN);
 }
 
 void TShopItemTecSequence::close_if_done() {
@@ -197,17 +197,17 @@ void TShopItemTecSequence::handle_select() {
 
 void TShopItemTecSequence::close(TShopWindowBase *window) {
     if (window != NULL) {
-        window->display_shop_message(26, 1);
-        window->set_state(2);
+        window->display_shop_message(SHOP_TEXT_ANY_OTHER_HELP, 1);
+        window->set_state(TOOLS_SHOP_BUY_SELL_CHOICE);
     }
 }
 
 void TShopItemTecSequence::select_and_advance(TShopWindowBase *window) {
     if (window != NULL) {
-        window->display_shop_message(27, 1);
-        window->set_state(6);
-        shop_tec_pending_message = 26;
-        shop_tec_pending_state = 2;
+        window->display_shop_message(SHOP_TEXT_NO_ITEMS_TO_SELL, 1);
+        window->set_state(TOOLS_SHOP_MESSAGE_ACK);
+        shop_tec_pending_message = SHOP_TEXT_ANY_OTHER_HELP;
+        shop_tec_pending_state = TOOLS_SHOP_BUY_SELL_CHOICE;
     }
 }
 

@@ -138,16 +138,16 @@ void TObjEneShark::update_attack_trail() {
 void TObjEneShark::apply_clamped_mode_param() {
     s32 raw_subtype = subtype;
     if (raw_subtype < 0) {
-        subtype = 0;
-    } else if (raw_subtype > 2) {
-        subtype = 2;
+        subtype = SUBTYPE_EVIL_SHARK;
+    } else if (raw_subtype > SUBTYPE_GUIL_SHARK) {
+        subtype = SUBTYPE_GUIL_SHARK;
     }
     switch ((s32)subtype) {
-    case 2:
+    case SUBTYPE_GUIL_SHARK:
         variant = 1;
         set_param(RT_INDEX_GUIL_SHARK);
         return;
-    case 1:
+    case SUBTYPE_PAL_SHARK:
         variant = 0;
         set_param(RT_INDEX_PAL_SHARK);
         return;
@@ -161,24 +161,24 @@ void TObjEneShark::apply_clamped_mode_param() {
 void TObjEneShark::beast_update_appear() {
     advance_animation();
     switch (phase) {
-    case 0:
+    case APPEAR_PHASE_START:
     default:
         if (appearing != 0) {
             fade.start_fade_in();
             play_area_sound_effect(&position);
-            phase = 1;
+            phase = APPEAR_PHASE_FADE_IN;
         } else {
-            phase = 2;
+            phase = APPEAR_PHASE_DONE;
         }
         break;
-    case 1:
+    case APPEAR_PHASE_FADE_IN:
         if (fade.advance_toward_max() == 1) {
-            phase = 2;
+            phase = APPEAR_PHASE_DONE;
             appearing = 0;
         }
         break;
-    case 2:
-        mode = 1;
+    case APPEAR_PHASE_DONE:
+        mode = MODE_IDLE;
         phase = 0;
         break;
     }
@@ -200,17 +200,17 @@ void update_particle_by_phase(NJS_OBJECT *) {
 
 void TObjEneShark::render() {
     s32 res;
-    s32 mode;
+    s32 camera;
     s32 fade;
     s32 v28;
     s16 v27;
     s16 v26;
-    if (actorFlags & 0x02000000) {
+    if (actorFlags & ACTOR_FLAG_HIDDEN) {
         return;
     }
-    mode = 0;
+    camera = 0;
     if (is_split_screen()) {
-        mode = TCameraCtrl::get_camera_mode();
+        camera = TCameraCtrl::get_camera_mode();
     }
     res = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
     if (res == 0) {
@@ -218,7 +218,7 @@ void TObjEneShark::render() {
     }
     fade = 0;
     if (TObjEneDD::check_v2_mode()) {
-        RenderFadeState *f = &camera_fades[mode];
+        RenderFadeState *f = &camera_fades[camera];
         f->update();
         fade = f->updateFromCamera(&body_center);
     }
@@ -233,10 +233,10 @@ void TObjEneShark::render() {
         draw_chunk_object(model);
     } else {
         switch (this->mode) {
-        case 0:
-        case 1:
-        case 8:
-        case 9: {
+        case MODE_APPEAR:
+        case MODE_IDLE:
+        case MODE_DEAD:
+        case MODE_RETIRE_CORPSE: {
             s16 *p = model->child->sibling->chunk_model->polygon_list;
             s16 t = p[3];
             model->child->sibling->chunk_model->polygon_list[3] = (u8)p[3];
@@ -275,7 +275,7 @@ void TObjEneShark::render() {
             }
         } else {
             if (fade != 0) {
-                camera_fades[mode].set_flags_and_apply_damage_color();
+                camera_fades[camera].set_flags_and_apply_damage_color();
             }
             if (fade != 0) {
                 if (defer_render() == 0) {
@@ -291,7 +291,7 @@ void TObjEneShark::render() {
                 draw_motion_model();
             }
             if (fade != 0) {
-                camera_fades[mode].clear_flag_and_notify();
+                camera_fades[camera].clear_flag_and_notify();
             }
         }
         set_chunk_model_node_callback(0);
@@ -301,10 +301,10 @@ void TObjEneShark::render() {
             model->child->sibling->sibling->chunk_model->polygon_list[3] = v27;
         }
         switch (this->mode) {
-        case 0:
-        case 1:
-        case 8:
-        case 9:
+        case MODE_APPEAR:
+        case MODE_IDLE:
+        case MODE_DEAD:
+        case MODE_RETIRE_CORPSE:
             model->child->sibling->chunk_model->polygon_list[3] = v28;
             break;
         }
@@ -313,10 +313,10 @@ void TObjEneShark::render() {
     model_render_flags &= ~1;
     restore_scene_lighting();
     switch (this->mode) {
-    case 0:
-    case 1:
-    case 8:
-    case 9:
+    case MODE_APPEAR:
+    case MODE_IDLE:
+    case MODE_DEAD:
+    case MODE_RETIRE_CORPSE:
         return;
     default: {
         Vec v;
@@ -385,11 +385,13 @@ EnemyMoveParams shark_movement_params[3] = {
     { 300.0f, 1.0f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
 // Per-subtype collision body the ctor hands init_collision_body_parts.
+// clang-format off
 CollisionBody shark_collision_body_table[3] = {
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 TObjEnemy *TObjEneShark::create(EnemyPlacement *setData) {
     TObjControl *parent = new TObjControl(tl_04);
@@ -545,23 +547,23 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     resetTimer = 15;
     timer = resetTimer;
-    phase = 0;
+    phase = APPEAR_PHASE_START;
     retreat_timer = 0;
     pad_376 = 0;
     in_group = 0;
     child_count = 0;
-    add_target_attributes(2);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     if (TObjEneDD::check_v2_mode()) {
         switch ((s32)subtype) {
-        case 0:
+        case SUBTYPE_EVIL_SHARK:
         default:
             color = 0xFF20FF20;
             break;
-        case 1:
+        case SUBTYPE_PAL_SHARK:
             color = 0xFFFF0040;
             break;
-        case 2:
+        case SUBTYPE_GUIL_SHARK:
             color = 0xFFFFFF00;
             break;
         }
@@ -570,10 +572,10 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
         default:
             color = 0xFF0000FF;
             break;
-        case 1:
+        case SUBTYPE_PAL_SHARK:
             color = 0xFFFF0000;
             break;
-        case 2:
+        case SUBTYPE_GUIL_SHARK:
             color = 0xFFFFFF00;
             break;
         }

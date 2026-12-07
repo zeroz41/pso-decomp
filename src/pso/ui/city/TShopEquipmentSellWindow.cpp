@@ -42,7 +42,7 @@ TShopEquipmentSellWindow::TShopEquipmentSellWindow(TObject *parent, TShopWindowB
 
     this->entry_count = 0;
     this->title_text = title_text;
-    this->state = 0;
+    this->state = SHOP_SELL_BUILD_LIST;
     this->sell_count = 1;
     this->cursor = 0;
     this->last_cursor = 0;
@@ -89,32 +89,32 @@ TShopEquipmentSellWindow::~TShopEquipmentSellWindow() {
 void TShopEquipmentSellWindow::update_state() {
     void (*callback)(TShopWindowBase *);
     switch (this->state) {
-    case 0:
+    case SHOP_SELL_BUILD_LIST:
         build_sell_list();
         return;
-    case 1:
+    case SHOP_SELL_SELECT:
         handle_selection();
         return;
-    case 2:
+    case SHOP_SELL_SELL_CONFIRM:
         handle_sell_confirm();
         return;
-    case 3:
+    case SHOP_SELL_AMOUNT_INPUT:
         handle_input_window_result();
         return;
-    case 5:
+    case SHOP_SELL_RETURN_TO_LIST:
         close();
         return;
-    case 4:
+    case SHOP_SELL_WALLET_FULL:
         update();
         return;
-    case 8:
+    case SHOP_SELL_CLOSE:
         callback = this->on_close;
         if (callback != NULL) {
             callback(this->sequence);
         }
         queue_destruction();
         return;
-    case 7:
+    case SHOP_SELL_CLOSE_EMPTY:
         callback = this->on_empty;
         if (callback != NULL) {
             callback(this->sequence);
@@ -144,14 +144,14 @@ void TShopEquipmentSellWindow::build_sell_list() {
         }
     }
     if (this->entry_count == 0) {
-        set_state(7);
+        set_state(SHOP_SELL_CLOSE_EMPTY);
         if (this->item_list != NULL) {
             this->item_list->reset_list();
         }
         return;
     }
-    display_shop_message(12, 1);
-    set_state(1);
+    display_shop_message(SHOP_TEXT_WHAT_TO_SELL, 1);
+    set_state(SHOP_SELL_SELECT);
     if (this->item_list == NULL) {
         this->item_list =
             create_item_list_window(get_shop_text(this->title_text), this->entry_count, this->player->get_entity_id());
@@ -231,7 +231,7 @@ void TShopEquipmentSellWindow::handle_selection() {
         this->last_cursor = i;
     }
     if (is_cancel_pressed()) {
-        set_state(8);
+        set_state(SHOP_SELL_CLOSE);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
@@ -246,7 +246,7 @@ void TShopEquipmentSellWindow::handle_selection() {
                 if (this->number_input != NULL && get_active_view_count() > 2) {
                     this->number_input->set_scale(0.75f, 0.75f);
                 }
-                set_state(3);
+                set_state(SHOP_SELL_AMOUNT_INPUT);
                 return;
             }
         }
@@ -258,7 +258,7 @@ void TShopEquipmentSellWindow::handle_selection() {
             this->confirm_menu->align_menu_entry_positions();
             this->confirm_menu->set_ready_flag();
             this->confirm_menu->set_position_xy(get_scale(), get_scale());
-            set_state(2);
+            set_state(SHOP_SELL_SELL_CONFIRM);
         }
     }
 }
@@ -267,7 +267,7 @@ void TShopEquipmentSellWindow::close() {
     if (this->item_list != NULL) {
         this->item_list->clear_decided();
     }
-    set_state(1);
+    set_state(SHOP_SELL_SELECT);
 }
 
 void TShopEquipmentSellWindow::handle_input_window_result() {
@@ -284,13 +284,13 @@ void TShopEquipmentSellWindow::handle_input_window_result() {
         this->sell_count = this->number_input->get_value();
         this->number_input->close();
         this->number_input = NULL;
-        set_state(2);
+        set_state(SHOP_SELL_SELL_CONFIRM);
         return;
     }
     if (this->number_input != NULL && this->number_input->is_cancelled()) {
         this->number_input->close();
         this->number_input = NULL;
-        set_state(5);
+        set_state(SHOP_SELL_RETURN_TO_LIST);
     }
 }
 
@@ -306,33 +306,33 @@ void TShopEquipmentSellWindow::handle_sell_confirm() {
                 this->confirm_menu->close();
                 this->confirm_menu = NULL;
                 this->cursor = i;
-                set_state(0);
+                set_state(SHOP_SELL_BUILD_LIST);
                 return;
             }
-            display_shop_message(28, 1);
+            display_shop_message(SHOP_TEXT_WALLET_FULL, 1);
             this->confirm_menu->close();
             this->confirm_menu = NULL;
-            set_state(4);
+            set_state(SHOP_SELL_WALLET_FULL);
             return;
         }
         if (r == 1) {
             this->confirm_menu->close();
             this->confirm_menu = NULL;
-            set_state(5);
+            set_state(SHOP_SELL_RETURN_TO_LIST);
             return;
         }
     }
     if (this->confirm_menu != NULL && this->confirm_menu->is_cancelled()) {
         this->confirm_menu->close();
         this->confirm_menu = NULL;
-        set_state(5);
+        set_state(SHOP_SELL_RETURN_TO_LIST);
     }
 }
 
 void TShopEquipmentSellWindow::update() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(12, 1);
-        set_state(5);
+        display_shop_message(SHOP_TEXT_WHAT_TO_SELL, 1);
+        set_state(SHOP_SELL_RETURN_TO_LIST);
     }
 }
 

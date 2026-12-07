@@ -5,6 +5,7 @@
 #include "pso/quest/QuestVm.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/map/Episode.h"
+#include "pso/system/GbaDownloadRuntime.h"
 
 struct TItemData;
 struct TObjPlayer;
@@ -17,7 +18,7 @@ int is_player_casting_technique(TObjPlayer *p);
 int is_player_attacking(TObjPlayer *p);
 int is_player_idle(TObjPlayer *p);
 void gba_set_identifiers(int a0, int a1);
-int get_gba_download_state(void);
+gba_download_state_id get_gba_download_state(void);
 void set_screen_bw(void);
 void clear_lobby_count(void);
 void set_ult_map(void);
@@ -40,8 +41,19 @@ s32 get_npc_object_number(TObjNpcBase *npc);
 s32 get_field_d4(void *p);
 
 extern int quest_active_flag;
-// Random-enemy mode the quest script selected (0 = off).
-extern int evt2_random_enemies_mode;
+
+// Where the quest that is starting comes from: TQuestThread::create_by_mode reads its script there and
+// setup_quest_list its floor sets. The counter sequences set it when they close.
+enum quest_source_id {
+    QUEST_SOURCE_NONE = 0,
+    QUEST_SOURCE_OFFLINE_FILE = 1,         // the disc file the offline counter chose
+    QUEST_SOURCE_ONLINE = 2,               // downloaded from the online counter
+    QUEST_SOURCE_MEMCARD_DOWNLOAD = 3,     // a download quest file (TQuestListVM)
+    QUEST_SOURCE_ONLINE_CHALLENGE = 4,     // online in challenge mode: rebuilds every floor's sets
+    QUEST_SOURCE_OFFLINE_FILE_REFRESH = 5, // the offline file through refresh_quest_list
+};
+
+extern quest_source_id quest_source;
 
 char *expand_message_substitutions(u8 *source, char *result);
 // Hands a chat line the local player sent to the chat sensors and the sensor capture.

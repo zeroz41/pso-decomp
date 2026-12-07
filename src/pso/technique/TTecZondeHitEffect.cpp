@@ -7,7 +7,7 @@ TTecZondeHitEffect::TTecZondeHitEffect(Vec *hit_pos, Vec *source_pos, TObject *p
     VecCopy(&m_source_pos, source_pos);
     m_effect_id = effect_id;
     m_timer = 0;
-    spawn_particle_effect_with_flags(&m_hit_pos, m_effect_id, 0x40);
+    spawn_particle_effect_with_flags(&m_hit_pos, m_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
 }
 
 TTecZondeHitEffect::~TTecZondeHitEffect() {}

@@ -25,7 +25,7 @@ const char *TWindowDD_WS_Word::class_name = "TWindowDD_WS_Word";
 TWindowDD_WS_WordLayout word_select_page_layout = {
     1,
     1,
-    { 3, { 0.0f, 0.0f }, 0.2f, window_dd_color_white, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.2f, window_dd_color_white, 0x40, NULL },
 };
 __declspec(section ".data") NJS_POINT2 word_page_position = { word_page_x, word_page_y };
 WindowDescriptor word_select_page_descriptor = {

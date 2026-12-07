@@ -79,7 +79,7 @@ TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, 
     direction.y = 0.0f;
     direction.z = cos_table_lookup(angle);
     attack_history = history;
-    bodies->shape = 1;
+    bodies->shape = COLLISION_SHAPE_BOX;
     Angle3 angles = { 0, angle - ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
     effect = create_particle_controller_with_angles(&position, &angles, 528, 0x32, 2);
     effect->clear_active_flag();
@@ -121,7 +121,7 @@ void TObjEneDellBiter_Eff_TpAbsorb1::run_task() {
         bodies->half_width = 2.5f;
         bodies->radius = 2.5f;
         update_enemy_collision_flags();
-        if (bodies->flags & 0x200000) {
+        if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
             queue_destruction();
             return;
         }

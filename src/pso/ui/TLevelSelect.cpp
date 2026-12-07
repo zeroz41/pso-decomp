@@ -75,8 +75,8 @@ TLevelSelect::TLevelSelect() : TObject(tl_01) {
             m_cursor = new TAdSelectCurGC(this, entries, &pos);
             m_cursor->append_entry(&entries[0]);
             m_guide = new TAdGuideTxtGC(this);
-            m_guide->set_line(0, get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, 0));
-            m_guide->set_line(1, get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, 1));
+            m_guide->set_line(0, get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, TEXT_DIFFICULTY_SELECT_PROMPT));
+            m_guide->set_line(1, get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, TEXT_DIFFICULTY_SELECT_NORMAL));
             switch (m_unlocked_count) {
             case 1:
                 m_cursor->append_entry(&entries[1]);
@@ -101,7 +101,8 @@ TLevelSelect::~TLevelSelect() {}
 void TLevelSelect::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (game_difficulty_selection != m_cursor->selection_index()) {
-        m_guide->set_line(1, get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, m_cursor->selection_index() + 1));
+        m_guide->set_line(1, get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT,
+                                                      m_cursor->selection_index() + TEXT_DIFFICULTY_SELECT_NORMAL));
     }
     game_difficulty_selection = m_cursor->selection_index();
     switch (m_cursor->confirmation_result()) {
@@ -122,17 +123,20 @@ void TLevelSelect::run_task() {
 int TLevelSelect::count_unlocked_difficulties(void) {
     u8 f = 0;
     int n;
-    if (get_story_flag_in_bank(0, 0x35) != 0 || get_story_flag_in_bank(0, 0x57) != 0) {
+    if (get_story_flag_in_bank(DIFFICULTY_NORMAL, STORY_FLAG_DARK_FALZ_SECOND_FORM_DEFEATED) != 0 ||
+        get_story_flag_in_bank(DIFFICULTY_NORMAL, STORY_FLAG_OLGA_FLOW_DEFEATED) != 0) {
         f = 1;
     }
     n = f;
     f = 0;
-    if (get_story_flag_in_bank(1, 0x37) != 0 || get_story_flag_in_bank(1, 0x57) != 0) {
+    if (get_story_flag_in_bank(DIFFICULTY_HARD, STORY_FLAG_DARK_FALZ_THIRD_FORM_DEFEATED) != 0 ||
+        get_story_flag_in_bank(DIFFICULTY_HARD, STORY_FLAG_OLGA_FLOW_DEFEATED) != 0) {
         f = 1;
     }
     n += f;
     f = 0;
-    if (get_story_flag_in_bank(2, 0x37) != 0 || get_story_flag_in_bank(2, 0x57) != 0) {
+    if (get_story_flag_in_bank(DIFFICULTY_VERY_HARD, STORY_FLAG_DARK_FALZ_THIRD_FORM_DEFEATED) != 0 ||
+        get_story_flag_in_bank(DIFFICULTY_VERY_HARD, STORY_FLAG_OLGA_FLOW_DEFEATED) != 0) {
         f = 1;
     }
     n += f;

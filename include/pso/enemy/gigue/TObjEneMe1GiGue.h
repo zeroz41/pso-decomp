@@ -17,6 +17,67 @@ struct GiGueParameters {
 class TObjChara;
 
 struct TObjEneMe1GiGue : public TObjEnemyCustom {
+    // The Gi Gue's modes (TObjEnemyCustom::mode, next_action and resume_action); the comments name the dispatch_state
+    // handler each runs.
+    enum mode_id {
+        MODE_IDLE = 0,         // update_idle_state
+        MODE_CIRCLE = 1,       // update_circling_state
+        MODE_ATTACK = 2,       // update_attack
+        MODE_MISS = 3,         // TObjEnemyCustom::update_state_machine (never requested)
+        MODE_HIT = 4,          // update_hit_reaction
+        MODE_BREAK_APART = 5,  // break_apart
+        MODE_APPEAR = 7,       // init
+        MODE_MULTI_SHOT = 9,   // update_multi_shot_state
+        MODE_MISSILE = 10,     // update_missile_state
+        MODE_TECHNIQUE = 11,   // update_technique_state
+        MODE_BARRIER = 12,     // action: creates the TObjEneMe1GiGueBarrier (picked on barrierChance)
+        MODE_RUSH_ATTACK = 13, // update_rush_attack
+        MODE_LANDING = 14,     // update_landing_state
+    };
+
+    // The steps (state) of the handlers that run in several steps.
+    enum idle_step_id {
+        IDLE_STEP_WANDER = 1, // 150 frames around home_position
+        IDLE_STEP_REST = 2,   // 90 frames standing, then from the start
+    };
+
+    enum circling_step_id {
+        CIRCLING_STEP_CIRCLE = 1, // walks a full circle, attacks when the target comes in front
+        CIRCLING_STEP_WANDER = 2, // 100 units toward home, then circles again or idles
+    };
+
+    enum missile_step_id {
+        MISSILE_STEP_WIND_UP = 1, // to frame 5
+        MISSILE_STEP_CHARGE = 2,  // to frame 20: the missile
+        MISSILE_STEP_HOLD = 3,    // until state_timer runs out
+        MISSILE_STEP_DONE = 4,    // picks the next mode
+    };
+
+    enum multi_shot_step_id {
+        MULTI_SHOT_STEP_WIND_UP = 1, // to frame 5
+        MULTI_SHOT_STEP_CHARGE = 2,  // to frame 10: a shot at one of the targets
+        MULTI_SHOT_STEP_HOLD = 3,    // until state_timer runs out, then the next volley
+        MULTI_SHOT_STEP_WANDER = 4,  // 45 frames toward home after the third volley
+    };
+
+    enum technique_step_id {
+        TECHNIQUE_STEP_WIND_UP = 1, // to frame 5: the cast particle
+        TECHNIQUE_STEP_CHARGE = 2,  // to frame 10: casts Zalure and Jellen
+        TECHNIQUE_STEP_HOLD = 3,    // until the motion ends
+    };
+
+    enum create_barrier_step_id {
+        CREATE_BARRIER_STEP_CREATE = 1, // creates the TObjEneMe1GiGueBarrier
+        CREATE_BARRIER_STEP_WANDER = 2, // 45 frames toward home
+    };
+
+    enum rush_attack_step_id {
+        RUSH_ATTACK_STEP_WAIT = 1,     // rushDelay frames on the ground (set together with motion 1)
+        RUSH_ATTACK_STEP_TAKE_OFF = 2, // rises to the flight height
+        RUSH_ATTACK_STEP_FLY = 3,      // to the destination or a wall
+        RUSH_ATTACK_STEP_LAND = 4,     // comes down
+    };
+
     TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneMe1GiGue();
     void move_around_center(const Vec *center, f32 radius);
@@ -97,7 +158,8 @@ struct TObjEneMe1GiGue : public TObjEnemyCustom {
     void run_demo_task();
     s32 get_gigue_int_parameter(s32 i);   // entry i of the boss parameter ints
     f32 get_gigue_float_parameter(s32 i); // entry i of the boss parameter floats
-    void update_attack();                 // mode 2 (run_attack_action's); empty, the attacks are modes 9-11
+    // MODE_ATTACK (run_attack_action's): empty, the attacks are MODE_MULTI_SHOT..MODE_TECHNIQUE.
+    void update_attack();
 };
 
 LAYOUT_ASSERT(TObjEneMe1GiGue_size, sizeof(TObjEneMe1GiGue) == 0x458);

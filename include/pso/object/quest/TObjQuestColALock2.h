@@ -12,7 +12,7 @@ struct TObjQuestColALock2 : public TObjQuestColBase {
     virtual TQuestThread *start_quest_thread();
     virtual void draw_debug_bounds();
     TQuestManager *thread_root; // quest_mission_manager or quest_area_manager, per manager_kind
-    s32 manager_kind;
+    s32 manager_kind;           // set_params[1]: a quest_manager_kind
     static TObjBase *create(ObjectSetData *set_data);
 };
 

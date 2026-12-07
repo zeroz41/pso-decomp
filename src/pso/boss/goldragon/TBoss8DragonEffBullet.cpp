@@ -3,6 +3,7 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/TObjControl.h"
+#include "pso/object/base/AttackKind.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -28,20 +29,20 @@ TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source,
     target_distance = normalize_vector_safe(&direction);
     traveled_distance = 0.0f;
     lifetime = 0;
-    state = 0;
+    state = GOL_DRAGON_BULLET_STATE_FLIGHT;
     mode = bullet_mode;
     owner_id = entity_id;
     trail = NULL;
     secondary_emitter = NULL;
     play_sound_effect(0x4003B20B, &position, 0, 0);
     switch (mode) {
-    case 1:
+    case ATTACK_KIND_FIRE:
         particles = &dragon_bullet_particles_mode1;
         break;
-    case 2:
+    case ATTACK_KIND_ICE:
         particles = &dragon_bullet_particles_mode2;
         break;
-    case 3:
+    case ATTACK_KIND_THUNDER:
         particles = &dragon_bullet_particles_mode3;
         break;
     }
@@ -62,7 +63,7 @@ TBoss8DragonEffBullet::~TBoss8DragonEffBullet() {
 
 void TBoss8DragonEffBullet::run_task() {
     switch (state) {
-    case 0: {
+    case GOL_DRAGON_BULLET_STATE_FLIGHT: {
         f32 step = 25.0f;
         traveled_distance += step;
         f32 current_distance = traveled_distance;
@@ -70,16 +71,17 @@ void TBoss8DragonEffBullet::run_task() {
         if (current_distance > target) {
             lifetime = 0;
             step = target - (current_distance - step);
-            state = 1;
+            state = GOL_DRAGON_BULLET_STATE_IMPACT;
         }
         position.x = __fmadds(direction.x, step, position.x);
         position.y = __fmadds(direction.y, step, position.y);
         position.z = __fmadds(direction.z, step, position.z);
         if (trail == NULL) {
-            trail = spawn_continuous_particle_effect_with_flags(&position, particles->trail, 0x40);
+            trail =
+                spawn_continuous_particle_effect_with_flags(&position, particles->trail, PARTICLE_FLAG_ANY_DISTANCE);
         }
-        if (mode == 3 && secondary_emitter == NULL) {
-            secondary_emitter = spawn_continuous_particle_effect_with_flags(&position, 516, 0x40);
+        if (mode == ATTACK_KIND_THUNDER && secondary_emitter == NULL) {
+            secondary_emitter = spawn_continuous_particle_effect_with_flags(&position, 516, PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (trail != NULL) {
             trail->set_position(&position);
@@ -89,10 +91,10 @@ void TBoss8DragonEffBullet::run_task() {
         }
         return;
     }
-    case 1:
+    case GOL_DRAGON_BULLET_STATE_IMPACT:
         lifetime++;
         if (lifetime == 1) {
-            spawn_particle_effect_with_flags(&position, particles->impact, 0x40);
+            spawn_particle_effect_with_flags(&position, particles->impact, PARTICLE_FLAG_ANY_DISTANCE);
             if (secondary_emitter != NULL) {
                 secondary_emitter->queue_destruction();
                 secondary_emitter = NULL;
@@ -105,12 +107,12 @@ void TBoss8DragonEffBullet::run_task() {
             ((TBoss8Dragon *)get_enemy_entity(owner_id))->apply_fireball_impact_damage(&position, mode);
         }
         if (lifetime <= 2) {
-            spawn_particle_effect_with_flags(&position, particles->burst, 0x40);
+            spawn_particle_effect_with_flags(&position, particles->burst, PARTICLE_FLAG_ANY_DISTANCE);
             return;
         }
-        state = 2;
+        state = GOL_DRAGON_BULLET_STATE_DELAYED_DESTRUCTION;
         return;
-    case 2:
+    case GOL_DRAGON_BULLET_STATE_DELAYED_DESTRUCTION:
         lifetime++;
         if (lifetime > 100) {
             queue_destruction();

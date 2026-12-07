@@ -55,7 +55,7 @@ void TAdRayGC::destroy_instance() {
 
 TAdRayGC::TAdRayGC(TObject *parent) : TObject(parent) {
     m_name = name;
-    state = 0;
+    state = STATE_LEFT;
     frames = -1;
 }
 
@@ -64,18 +64,18 @@ TAdRayGC::~TAdRayGC() {}
 void TAdRayGC::run_task() {
     frames += 1;
     switch (state) {
-    case 0:
+    case STATE_LEFT:
         if (frames > 12) {
-            state = 1;
+            state = STATE_BOTH;
         }
         break;
-    case 1:
+    case STATE_BOTH:
         if (frames > 18) {
-            state = 2;
+            state = STATE_RIGHT;
             return;
         }
         break;
-    case 2:
+    case STATE_RIGHT:
         if (frames > 31) {
             frames = 32;
             queue_destruction();
@@ -89,15 +89,15 @@ void TAdRayGC::render() {
         set_color_blending_mode(0, 8);
         set_color_blending_mode(1, 10);
         switch (state) {
-        case 0:
-            draw_ray_quads(frames, -1, 0);
+        case STATE_LEFT:
+            draw_ray_quads(frames, -1, SIDE_LEFT);
             break;
-        case 1:
-            draw_ray_quads(frames, -1, 0);
-            draw_ray_quads(frames - 13, -1, 1);
+        case STATE_BOTH:
+            draw_ray_quads(frames, -1, SIDE_LEFT);
+            draw_ray_quads(frames - 13, -1, SIDE_RIGHT);
             break;
-        case 2:
-            draw_ray_quads(frames - 13, -1, 1);
+        case STATE_RIGHT:
+            draw_ray_quads(frames - 13, -1, SIDE_RIGHT);
             break;
         }
         set_color_blending_mode(0, 8);
@@ -105,11 +105,11 @@ void TAdRayGC::render() {
     }
 }
 
-void TAdRayGC::draw_ray_quads(s32 frame, s32 color, s32 side) {
+void TAdRayGC::draw_ray_quads(s32 frame, s32 color, side_id side) {
     u32 texture;
     u32 i;
     switch (side) {
-    case 0:
+    case SIDE_LEFT:
         texture = frame;
         for (i = 0; i < 2; i++) {
             begin_screen_draw(1);
@@ -119,7 +119,7 @@ void TAdRayGC::draw_ray_quads(s32 frame, s32 color, s32 side) {
             end_screen_draw();
         }
         break;
-    case 1:
+    case SIDE_RIGHT:
         texture = frame + 20;
         for (i = 2; i < ARRAY_COUNT(TAdRayGC_ray_quad_table); i++) {
             begin_screen_draw(1);

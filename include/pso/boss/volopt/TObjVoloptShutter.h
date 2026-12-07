@@ -6,18 +6,31 @@
 
 struct NJS_TEXLIST;
 
-// The states run_task switches on; close() and open() start the two moves.
-enum TObjVoloptShutter_state {
-    VOLOPT_SHUTTER_STATE_IDLE = 0,
-    VOLOPT_SHUTTER_STATE_CLOSING = 1,
-    VOLOPT_SHUTTER_STATE_OPENING = 2,
-};
-
 // One of the shutters of Vol Opt's room. CLOSING runs update_shutter_slide
 // (both panels return to 0), OPENING runs update_shutter_state (the panels move
 // to -3 and -18); each finishes in two phases counted by substate.
 class TObjVoloptShutter : public TObject {
 public:
+    // The states run_task switches on; close() and open() start the two moves.
+    enum state_id {
+        STATE_IDLE = 0,
+        STATE_CLOSING = 1,
+        STATE_OPENING = 2,
+    };
+
+    // substate while OPENING (update_shutter_state): the front panel drops by 3 (offset_y), then both
+    // slide back by 18 (offset_z).
+    enum opening_substate_id {
+        OPENING_DROP = 0,
+        OPENING_SLIDE = 1,
+    };
+
+    // substate while CLOSING (update_shutter_slide): the same two moves undone in reverse order.
+    enum closing_substate_id {
+        CLOSING_SLIDE = 0,
+        CLOSING_RISE = 1,
+    };
+
     s32 index;
     s32 state;
     s32 substate;

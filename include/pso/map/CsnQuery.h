@@ -56,6 +56,19 @@ s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const 
 s32 select_deepest_wall_ray(WallRayQuery *query, WallRayResult *result);
 s32 query_segment_wall_meshes(Vec *from, Vec *to, u32 mask, CsnGroup **groups);
 s32 check_line_hits_walls(Vec *from, Vec *to, u32 mask, CsnGroup **groups);
+
+// What intersect_wall_triangle_one_sided records in wall_query_hit_result for a hit.
+enum wall_ray_hit_mode {
+    // The hit nearest the origin, flagged in the hit buffer.
+    WALL_RAY_HIT_NEAREST,
+    // Every hit overwrites the one record (callers stop at the first).
+    WALL_RAY_HIT_FIRST,
+    // Each hit in the next record, up to 32.
+    WALL_RAY_HIT_ALL_UNUSED,
+    // The nearest hit's point, normal and flags only.
+    WALL_RAY_HIT_NEAREST_POINT,
+};
+
 s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *face, Vec *vertices, s32 mode);
 CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **cache, u32 mask);
 CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to);

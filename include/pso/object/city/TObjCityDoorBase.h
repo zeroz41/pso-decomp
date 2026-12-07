@@ -19,6 +19,14 @@ struct CityDoorParams {
 // center): it opens while a player stands near and closes when they leave.
 class TObjCityDoorBase : public TObjCollidable {
 public:
+    // Values of phase.
+    enum phase_id {
+        PHASE_CLOSED = 0,
+        PHASE_OPENING = 1,
+        PHASE_OPEN = 2,
+        PHASE_CLOSING = 3,
+    };
+
     TObjCityDoorBase(TObject *parent, ObjectSetData *set, const CityDoorParams *params);
     virtual ~TObjCityDoorBase();
     virtual s32 check_player_in_range(f32 range_sq);
@@ -33,7 +41,7 @@ public:
     // The door's view check: update_object_view_visibility with the
     // params' view values; the doors draw only when it is nonzero.
     virtual s32 is_in_view();
-    s32 phase;     // 0 closed, 1 opening, 2 open, 3 closing
+    phase_id phase;
     f32 end_frame; // the open motion's last frame
     f32 frame;
     const CityDoorParams *params;

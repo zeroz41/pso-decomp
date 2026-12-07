@@ -56,7 +56,7 @@ void TChCrTagInformation::update_selected_char() {
         return;
     }
     switch (TChCrCharSelect::get_selected_index()) {
-    case 0:
+    case CHAR_SELECT_INPUT_CURSOR:
         c = TChCrCharSelect::get_selected_char();
         if (c >= 0) {
             select_char_creation_tag_info(this, c);
@@ -108,6 +108,6 @@ void TChCrTagInformation::draw_char_info_sprites() {
     draw_ui_sprite_scaled(0x40, &k, &js, -1.8125f, alpha);
 }
 
-int TChCrCharSelect::get_selected_index() {
+char_select_input_mode_id TChCrCharSelect::get_selected_index() {
     return input_mode;
 }

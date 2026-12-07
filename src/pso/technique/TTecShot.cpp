@@ -64,15 +64,18 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect()
     }
     this->collisionBody.radius = 5.0f;
     this->collisionBody.half_width = 1.0f;
-    this->collisionBody.shape = 1;
+    this->collisionBody.shape = COLLISION_SHAPE_BOX;
     if (this->source->get_entity_id() < 4U) {
         if (((TObjPlayer *)this->source)->pk_state.is_enabled()) {
-            this->collisionBody.flags = 0x40007;
+            this->collisionBody.flags =
+                COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
         } else {
-            this->collisionBody.flags = 0x40107;
+            this->collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH |
+                                        COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_ATTACK;
         }
     } else {
-        this->collisionBody.flags = 0x40007;
+        this->collisionBody.flags =
+            COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     }
     this->collidable = new TObjCollidable(this);
     if (this->collidable != NULL) {
@@ -133,15 +136,18 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     }
     this->collisionBody.radius = 5.0f;
     this->collisionBody.half_width = 1.0f;
-    this->collisionBody.shape = 1;
+    this->collisionBody.shape = COLLISION_SHAPE_BOX;
     if (this->source->get_entity_id() < 4U) {
         if (((TObjPlayer *)this->source)->pk_state.is_enabled()) {
-            this->collisionBody.flags = 0x40007;
+            this->collisionBody.flags =
+                COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
         } else {
-            this->collisionBody.flags = 0x40107;
+            this->collisionBody.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH |
+                                        COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_ATTACK;
         }
     } else {
-        this->collisionBody.flags = 0x40007;
+        this->collisionBody.flags =
+            COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     }
     this->collidable = new TObjCollidable(this);
     if (this->collidable != NULL) {

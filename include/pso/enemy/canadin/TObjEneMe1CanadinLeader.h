@@ -6,6 +6,21 @@
 #include "pso/enemy/canadin/TObjEneMe1Canadin.h"
 
 struct TObjEneMe1CanadinLeader : public TObjEneMe1Canadin {
+    // The leader's formation states: it signals with a core colour fade (start_fade_sequence), then orders
+    // the members marked for that wave to attack (order_attack) or lets them all go (release_from_formation).
+    enum formation_state_id {
+        FORMATION_STATE_NONE = 0,               // the constructor's value, until state_activate starts the first signal
+        FORMATION_STATE_SIGNAL_FIRST_WAVE = 1,  // starts fade sequence 0
+        FORMATION_STATE_ORDER_FIRST_WAVE = 2,   // fade over: orders the members with status flag 0x200 to attack
+        FORMATION_STATE_FIRST_WAVE_OUT = 3,     // until status flag 8 is set
+        FORMATION_STATE_SIGNAL_SECOND_WAVE = 4, // starts fade sequence 2
+        FORMATION_STATE_ORDER_SECOND_WAVE = 5,  // fade over: orders the members with status flag 0x100 to attack
+        FORMATION_STATE_SECOND_WAVE_OUT = 6,    // until status flag 0x10 asks for the release
+        FORMATION_STATE_SIGNAL_RELEASE = 7,     // starts fade sequence 4
+        FORMATION_STATE_RELEASE = 8,            // fade over: releases every member and itself from the formation
+        FORMATION_STATE_RELEASED = 9,           // nothing more to do
+    };
+
     TObjEneMe1CanadinLeader(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneMe1CanadinLeader();
     virtual void run_task();
@@ -23,7 +38,7 @@ struct TObjEneMe1CanadinLeader : public TObjEneMe1Canadin {
     s32 member_total;
     s32 member_count;
     TObjEneMe1Canadin *members[8];
-    s32 formation_state;
+    formation_state_id formation_state;
     void update_formation_state();
     static TObjEnemy *create(EnemyPlacement *set_data);
     static TObjEneMe1Canadin *create_canadin(TObjEneMe1Canadin *leader, Vec *position, s32 id, s32 index);

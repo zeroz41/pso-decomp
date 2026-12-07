@@ -31,8 +31,8 @@ const char *TWindowSnapShot::class_name = "TWindowSnapShot";
 SnapShotWindowLayout window_snapshot_layout_entries = {
     2,
     1,
-    { 6, { 372.0f, 240.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 4 },
-    { 3, { 399.0f, 240.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_SPRITE_PART, { 372.0f, 240.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_TEXT, { 399.0f, 240.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 WindowDescriptor window_snapshot_layout = {
@@ -50,7 +50,7 @@ TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position) : TWindowBase(&wind
         this->result_flags |= 2;
     }
     entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
-    TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(TEXT_GROUP_OPTIONS, 19));
+    TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(TEXT_GROUP_OPTIONS, TEXT_OPTIONS_CANCEL));
 }
 
 TWindowSnapShot::~TWindowSnapShot() {}
@@ -80,7 +80,9 @@ void TWindowSnapShot::render() {
             draw_screen_snapshot(position);
         }
     } else {
-        draw_window_text(&context->inner_x, get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 7), -1, 0, 1000000.0f);
+        draw_window_text(&context->inner_x,
+                         get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_SNAPSHOT_FILE_CORRUPT), -1, 0,
+                         1000000.0f);
     }
 }
 

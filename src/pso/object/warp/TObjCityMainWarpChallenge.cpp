@@ -1,12 +1,14 @@
 #include "pso/object/city/CityTraffic.h"
 #include "types.h"
 #include <string.h>
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/object/warp/TObjWarpBossMulti.h"
 #include "pso/technique/TTelepipeSelectField.h"
 #include "pso/ui/window/TWindowMessageYesNo.h"
 #include "pso/object/warp/TObjCityMainWarpChallenge.h"
+#include "pso/object/warp/BossWarpState.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TWindowSubComCard.h"
@@ -107,13 +109,13 @@ TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetD
         key_id = set_params[1];
     }
     if (key_id >= 0) {
-        next_state = 4;
-        state = 4;
+        next_state = BOSS_WARP_STATE_WAIT_FLOOR_SWITCH;
+        state = BOSS_WARP_STATE_WAIT_FLOOR_SWITCH;
     } else {
-        next_state = 0;
-        state = 0;
+        next_state = BOSS_WARP_STATE_CONFIRM;
+        state = BOSS_WARP_STATE_CONFIRM;
     }
-    state_step = 0;
+    state_step = BOSS_WARP_STEP_ENTER;
     state_flags = 0;
     model = city_common_model_archive->models[0].model;
     motion = city_common_model_archive->motions[5].motion;
@@ -133,13 +135,13 @@ TObjCityMainWarpChallenge::~TObjCityMainWarpChallenge() {
 
 void TObjCityMainWarpChallenge::run_task() {
     if (check_demo_mode() != 1) {
-        if (!(state_flags & 1) && state != next_state) {
-            if (state_step != -1) {
-                state_step = -1;
+        if (!(state_flags & BOSS_WARP_FLAG_HOLD_STATE) && state != next_state) {
+            if (state_step != BOSS_WARP_STEP_LEAVE) {
+                state_step = BOSS_WARP_STEP_LEAVE;
                 update_state();
             }
             state = next_state;
-            state_step = 0;
+            state_step = BOSS_WARP_STEP_ENTER;
         }
         count_players_in_warp_radius();
         update_state();
@@ -188,19 +190,19 @@ void TObjCityMainWarpChallenge::debug_print_area_num() {
 
 void TObjCityMainWarpChallenge::update_state() {
     switch (state) {
-    case 0:
+    case BOSS_WARP_STATE_CONFIRM:
         update_challenge_state();
         return;
-    case 1:
+    case BOSS_WARP_STATE_ACTIVATED:
         update_warp_sequence();
         return;
-    case 2:
+    case BOSS_WARP_STATE_AREA_TRANSFER:
         update_area_transfer();
         return;
-    case 3:
+    case BOSS_WARP_STATE_BATTLE_IN_NEXT_AREA:
         update_warp_window();
         return;
-    case 4:
+    case BOSS_WARP_STATE_WAIT_FLOOR_SWITCH:
         update_floor_switch_state();
         return;
     }
@@ -214,12 +216,13 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
     f32 pos[2];
 
     switch (this->state) {
-    case 0:
+    case BOSS_WARP_STATE_CONFIRM:
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                this->yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(65),
-                                                                  get_window_layout_position(54), 368.0f);
+                this->yes_no_window->open_yes_no_prompt_with_text(
+                    TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_CONFIRM_PLAYERS),
+                    get_window_layout_position(54), 368.0f);
                 this->yes_no_window->set_menu_selected_index(1);
                 this->yes_no_window->set_choice_menu_flag70_bit10();
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
@@ -228,11 +231,12 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
             }
         }
         break;
-    case 1:
+    case BOSS_WARP_STATE_ACTIVATED:
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                initialize_option_dialog(this->yes_no_window, TWindowSubStatusDisp::get_message_10(66),
+                initialize_option_dialog(this->yes_no_window,
+                                         TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_ACTIVATED),
                                          get_window_layout_position(54), 368.0f);
             }
         }
@@ -255,7 +259,8 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         for (j = 0; j < this->player_count; j++) {
             this->player_list_window->advance_matching_entries(this->player_in_range[j] != 0, j);
             color = 0xF0F0F0FF;
-            if (this->state == 1 && (player = get_player_by_client_id(j)) != NULL && (player)->check_player_flag1()) {
+            if (this->state == BOSS_WARP_STATE_ACTIVATED && (player = get_player_by_client_id(j)) != NULL &&
+                (player)->check_player_flag1()) {
                 color = 0xFFFF00FF;
             }
             this->player_list_window->set_item_color(color, j);
@@ -314,22 +319,22 @@ void TObjCityMainWarpChallenge::count_players_in_warp_radius() {
 void TObjCityMainWarpChallenge::update_challenge_state() {
     s32 r;
     if (player_on_dest_floor == 1) {
-        next_state = 3;
+        next_state = BOSS_WARP_STATE_BATTLE_IN_NEXT_AREA;
         return;
     }
     switch (state_step) {
-    case 0:
+    case BOSS_WARP_STEP_ENTER:
         warp_triggered = 0;
         warp_effect_timer = 0;
-        state_step = 1;
+        state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER;
         model = city_common_model_archive->models[0].model;
         motion = city_common_model_archive->motions[5].motion;
         break;
-    case 1:
+    case BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER:
         if (find_local_city_warp_player(this, warp_range) != 0) {
             update_warp_dialogs();
             trigger_warp_effect(local_client_id);
-            state_step = 2;
+            state_step = BOSS_WARP_CONFIRM_STEP_ASK;
             break;
         }
         if (menu_window != NULL) {
@@ -341,50 +346,50 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
             player_list_window = 0;
         }
         break;
-    case 2:
+    case BOSS_WARP_CONFIRM_STEP_ASK:
         update_warp_dialogs();
         if (yes_no_window != 0) {
             if (yes_no_window->is_cancelled()) {
-                state_step = 3;
+                state_step = BOSS_WARP_CONFIRM_STEP_RELEASE;
             } else if (yes_no_window->is_child_visible()) {
                 r = yes_no_window->get_selected_value();
                 if (r == 0) {
                     trigger_warp_effect(local_client_id);
                     warp_triggered = 1;
-                    send_6x6A_set_boss_warp_state(1);
-                    state_step = 5;
+                    send_6x6A_set_boss_warp_state(BOSS_WARP_STATE_ACTIVATED);
+                    state_step = BOSS_WARP_CONFIRM_STEP_SENT;
                 } else if (r == 1) {
-                    state_step = 3;
+                    state_step = BOSS_WARP_CONFIRM_STEP_RELEASE;
                 }
             }
         }
         if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
             is_local_client_floor_leader() && are_all_players_in_range()) {
-            send_6x6A_set_boss_warp_state(2);
-            state_step = 5;
+            send_6x6A_set_boss_warp_state(BOSS_WARP_STATE_AREA_TRANSFER);
+            state_step = BOSS_WARP_CONFIRM_STEP_SENT;
         }
-        if (state_step != 2) {
+        if (state_step != BOSS_WARP_CONFIRM_STEP_ASK) {
             close_windows();
         }
         break;
-    case 3:
+    case BOSS_WARP_CONFIRM_STEP_RELEASE:
         release_warp_effect(local_client_id);
-        state_step = 4;
+        state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER_LEAVE;
         break;
-    case 4:
+    case BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER_LEAVE:
         if (find_local_city_warp_player(this, warp_range) == 0) {
-            state_step = 1;
+            state_step = BOSS_WARP_CONFIRM_STEP_WAIT_PLAYER;
             break;
         }
         if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
             is_local_client_floor_leader() && are_all_players_in_range()) {
-            send_6x6A_set_boss_warp_state(2);
-            state_step = 5;
+            send_6x6A_set_boss_warp_state(BOSS_WARP_STATE_AREA_TRANSFER);
+            state_step = BOSS_WARP_CONFIRM_STEP_SENT;
         }
         break;
-    case 5:
+    case BOSS_WARP_CONFIRM_STEP_SENT:
         break;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         close_windows();
         break;
     }
@@ -393,14 +398,14 @@ void TObjCityMainWarpChallenge::update_challenge_state() {
 void TObjCityMainWarpChallenge::update_warp_sequence() {
     s32 r;
     switch (this->state_step) {
-    case 0:
+    case BOSS_WARP_STEP_ENTER:
         this->warp_countdown = 300;
         play_sound_effect(0x40003205, &this->position, 0, 0);
-        this->state_step = 1;
+        this->state_step = BOSS_WARP_ACTIVATED_STEP_COUNTDOWN;
         this->model = city_common_model_archive->models[0].model;
         this->motion = city_common_model_archive->motions[5].motion;
         break;
-    case 1:
+    case BOSS_WARP_ACTIVATED_STEP_COUNTDOWN:
         if (find_local_city_warp_player(this, this->warp_range) != 0) {
             this->update_warp_dialogs();
             if (this->warp_triggered == 0) {
@@ -417,15 +422,15 @@ void TObjCityMainWarpChallenge::update_warp_sequence() {
                     r = this->are_all_players_in_range();
                 }
                 if (r != 0) {
-                    this->send_6x6A_set_boss_warp_state(2);
-                    this->state_step = 2;
+                    this->send_6x6A_set_boss_warp_state(BOSS_WARP_STATE_AREA_TRANSFER);
+                    this->state_step = BOSS_WARP_ACTIVATED_STEP_SENT;
                 }
             }
         }
         break;
-    case 2:
+    case BOSS_WARP_ACTIVATED_STEP_SENT:
         break;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         close_windows();
         break;
     }
@@ -435,48 +440,49 @@ void TObjCityMainWarpChallenge::update_area_transfer() {
     TObjPlayer *player;
 
     switch (state_step) {
-    case 0:
+    case BOSS_WARP_STEP_ENTER:
         state_timer = 150;
-        state_step = 1;
-        state_flags |= 1;
+        state_step = BOSS_WARP_TRANSFER_STEP_WAIT;
+        state_flags |= BOSS_WARP_FLAG_HOLD_STATE;
         model = city_common_model_archive->models[0].model;
         motion = city_common_model_archive->motions[5].motion;
         return;
-    case 1:
+    case BOSS_WARP_TRANSFER_STEP_WAIT:
         if (TObjCityMainWarp::get_phase_flag() == 0) {
             player = find_local_city_warp_player(this, warp_range);
             if (player != NULL) {
                 release_warp_effect(local_client_id);
                 dest_floor = city_main_warp_destination_id;
                 confirm_area_transfer(player);
-                state_step = 2;
+                state_step = BOSS_WARP_TRANSFER_STEP_FINISH;
             }
         }
         if (--state_timer <= 0) {
-            state_step = 2;
+            state_step = BOSS_WARP_TRANSFER_STEP_FINISH;
         }
         break;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         break;
-    case 2:
-        state_flags &= ~1;
-        next_state = 3;
+    case BOSS_WARP_TRANSFER_STEP_FINISH:
+        state_flags &= ~BOSS_WARP_FLAG_HOLD_STATE;
+        next_state = BOSS_WARP_STATE_BATTLE_IN_NEXT_AREA;
         break;
     }
 }
 
 void TObjCityMainWarpChallenge::update_warp_window() {
     switch (state_step) {
-    case 0:
-        state_step = 1;
+    case BOSS_WARP_STEP_ENTER:
+        state_step = BOSS_WARP_STEP_RUN;
         model = NULL;
         return;
-    case 1:
+    case BOSS_WARP_STEP_RUN:
         if (find_local_city_warp_player(this, warp_range) != NULL) {
             if (menu_window == NULL) {
                 menu_window = create_window_menu_default(get_window_layout_position(53), 7);
                 if (menu_window != NULL) {
-                    menu_window->add_text_entry(TWindowSubStatusDisp::get_message_10(64), 0, 0, -1);
+                    menu_window->add_text_entry(
+                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRANSPORTER_BATTLE_IN_NEXT_AREA), 0, 0, -1);
                     menu_window->disable_input();
                     menu_window->calc_window_size();
                     menu_window->align_menu_entry_positions();
@@ -495,10 +501,10 @@ void TObjCityMainWarpChallenge::update_warp_window() {
             TWindowCtrl::unsuppress_slot(local_client_id);
         }
         if (player_on_dest_floor == 0) {
-            next_state = 0;
+            next_state = BOSS_WARP_STATE_CONFIRM;
         }
         return;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         if (menu_window != NULL) {
             menu_window->close();
             menu_window = NULL;
@@ -512,16 +518,16 @@ void TObjCityMainWarpChallenge::update_warp_window() {
 
 void TObjCityMainWarpChallenge::update_floor_switch_state() {
     switch (state_step) {
-    case 0:
+    case BOSS_WARP_STEP_ENTER:
         model = NULL;
-        state_step = 1;
+        state_step = BOSS_WARP_STEP_RUN;
         break;
-    case 1:
+    case BOSS_WARP_STEP_RUN:
         if (key_id >= 0 && is_current_floor_switch_set((u16)key_id) == 1) {
-            next_state = 0;
+            next_state = BOSS_WARP_STATE_CONFIRM;
         }
         break;
-    case -1:
+    case BOSS_WARP_STEP_LEAVE:
         break;
     }
 }

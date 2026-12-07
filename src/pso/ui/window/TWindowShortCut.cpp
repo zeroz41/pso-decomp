@@ -1,4 +1,5 @@
 #include <ginja/FloatRound.h>
+#include "pso/system/TextGroup.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -15,6 +16,7 @@
 
 #include "pso/ui/chat/TWindowSubSymbolChat.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
+#include "pso/ui/chat/ChatShortcut.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/enemy/BattleParamTables.h"
@@ -32,17 +34,17 @@ const char *TWindowShortCut::class_name = "TWindowShortCut";
 ShortCutWindowLayout window_short_cut_layout_entries = {
     11,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-    { 3, { 100.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
-    { 6, { 112.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
-    { 6, { 130.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-    { 3, { 100.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
-    { 6, { 112.0f, 20.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
-    { 3, { 130.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
-    { 3, { 100.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
-    { 3, { 112.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 100.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { LAYOUT_RECORD_SPRITE_PART, { 112.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 130.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 100.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { LAYOUT_RECORD_SPRITE_PART, { 112.0f, 20.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_TEXT, { 130.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 100.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { LAYOUT_RECORD_TEXT, { 112.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
 };
 WindowDescriptor window_short_cut_layout = {
     { 405.0f, 188.0f },
@@ -58,7 +60,7 @@ TWindowShortCut::TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *cha
     : TWindowBase(&window_short_cut_layout, 4, position) {
     WindowHeading *heading;
     m_name = class_name;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(53), this->client_index);
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONTENTS_TITLE), this->client_index);
     this->heading = heading;
     this->preview_window = NULL;
     this->symbol_preview = NULL;
@@ -110,9 +112,9 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     WindowTextEntry *preview = (WindowTextEntry *)get_array_entry(10);
 
     kind = shortcut[0];
-    set_text_entry_string(shortcut_label, TWindowSubStatusDisp::get_message_10(196), 0);
+    set_text_entry_string(shortcut_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_KEY), 0);
     get_shortcut_entry_codes(index, &icon, &icon_detail, client_index);
-    if (icon != 51) {
+    if (icon != ITEM_LIST_ICON_NONE) {
         const NJS_POINT2 *origin = get_entry_ptr(icon);
         shortcut_icon->flags &= ~2;
         shortcut_icon->set_sprite_uv_from_pixels(origin->x, origin->y);
@@ -122,20 +124,21 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
 
     const NJS_POINT2 *detail_origin = get_entry_ptr(icon_detail);
     detail_icon->set_sprite_uv_from_pixels(detail_origin->x, detail_origin->y);
-    set_text_entry_string(kind_label, TWindowSubStatusDisp::get_message_10(197), 0);
-    set_text_entry_string(kind_name, TWindowSubStatusDisp::get_message_10(192 + kind), 0);
+    set_text_entry_string(kind_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CATEGORY), 0);
+    set_text_entry_string(kind_name,
+                          TWindowSubStatusDisp::get_message_10((TEXT_MENU_SHORTCUT_KIND_KEYBOARD - 1) + kind), 0);
     s32 kind_sprite = shortcut_kind_sprites[kind - 1];
     const NJS_POINT2 *kind_origin = get_entry_ptr(kind_sprite);
     kind_icon->set_sprite_uv_from_pixels(kind_origin->x, kind_origin->y);
 
     position.x = 211.0f;
     position.y = 380.0f;
-    set_text_entry_string(preview_label, TWindowSubStatusDisp::get_message_10(53), 0);
+    set_text_entry_string(preview_label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONTENTS_TITLE), 0);
 
     switch (kind) {
-    case 0:
+    case CHAT_SHORTCUT_KIND_NONE:
         break;
-    case 1: {
+    case CHAT_SHORTCUT_KIND_TEXT: {
         char *text = get_chat_shortcut_text(shortcut + 1);
         set_text_entry_string(preview, text, 0);
         preview->measure_text(200.0f);
@@ -149,7 +152,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         preview_window->set_depth(50060.0f);
         break;
     }
-    case 2: {
+    case CHAT_SHORTCUT_KIND_WORD_SELECT: {
         char *buffer = get_shared_text_buffer();
         u16 player = (u16)local_client_id;
         TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(shortcut + 1), buffer, player);
@@ -165,7 +168,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         preview_window->set_depth(50060.0f);
         break;
     }
-    case 3: {
+    case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
         SymbolChatPreset *preset = TWindowChat::open_symbol_chat(shortcut + 1);
         set_text_entry_string(preview, preset->get_symbol_chat_data(), 0);
         f32 height;

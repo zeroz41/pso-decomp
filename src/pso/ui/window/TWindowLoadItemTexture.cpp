@@ -15,7 +15,7 @@
 LoadItemTextureWindowLayout TWindowLoadItemTexture::layout_entries = {
     1,
     1,
-    { 6, { -4.0f, -10.0f }, { 0.0f, 0.0f }, 0.0f, 0.0f, 0.5f, -1, NULL, 0, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { -4.0f, -10.0f }, { 0.0f, 0.0f }, 0.0f, 0.0f, 0.5f, -1, NULL, 0, 6 },
 };
 
 WindowDescriptor TWindowLoadItemTexture::window_descriptor = {

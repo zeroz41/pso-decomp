@@ -113,7 +113,7 @@ void TObjEneMe1GiGueMissile::explode(const Vec *pos) {
             hit.kind = ATTACK_KIND_PHYSICAL;
             hit.power = power;
             if (p->receive_direct_attack(owner, hit, NULL, -1, -1) > 0.0f) {
-                p->set_actor_flags(0x600);
+                p->set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
             }
             if (get_current_floor_area() == AREA_TOWER) {
                 play_sound_effect(0x4003A312, &p->position, 0, 0);

@@ -38,33 +38,82 @@ struct TObjEneBm5GibonUList {
     TObjEneBm5GibonUNode *tail;
 };
 
-// The states (TObjEneBm5GibonU::mode), named after their handlers in dispatch_action. ANCHOR and DESPAWN carry
-// the names of the wolf's handlers for the same states; schedule_pack_reaction starts PACK_REACTION.
-enum TObjEneBm5GibonU_state {
-    GIBBON_STATE_ANCHOR = 0,
-    GIBBON_STATE_APPEARING = 1,
-    GIBBON_STATE_SPOT_APPEARING = 2,
-    GIBBON_STATE_SLEEPING = 3,
-    GIBBON_STATE_EMPTY = 4,
-    GIBBON_STATE_ALERTED = 5,
-    GIBBON_STATE_STANDING = 6,
-    GIBBON_STATE_HOWLING = 7,
-    GIBBON_STATE_ROAMING = 8,
-    GIBBON_STATE_CHASING = 9,
-    GIBBON_STATE_FLANKING = 10,
-    GIBBON_STATE_IDLE = 11,
-    GIBBON_STATE_LUNGE = 12,
-    GIBBON_STATE_RETURNING = 13,
-    GIBBON_STATE_REPOSITIONING = 14,
-    GIBBON_STATE_PACK_REACTION = 15,
-    GIBBON_STATE_HURT = 16,
-    GIBBON_STATE_DYING = 17,
-    GIBBON_STATE_DESPAWN = 18,
-    GIBBON_STATE_BACKJUMP = 19,
-    GIBBON_STATE_CAST_TECHNIQUE = 20,
-};
-
 struct TObjEneBm5GibonU : public TObjEneDD_ST {
+    // The state numbers, named after their handlers in dispatch_action (INIT: handle_state
+    // picks one of the two appearances; DESTROY: handle_message queues the destruction; CIRCLING runs run_idle_state;
+    // PACK_REACTION runs action, entered when reaction_delay runs out, as the Wolf's).
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_APPEARING = 1,
+        STATE_SPOT_APPEARING = 2,
+        STATE_SLEEPING = 3,
+        STATE_EMPTY = 4,
+        STATE_ALERTED = 5,
+        STATE_STANDING = 6,
+        STATE_HOWLING = 7,
+        STATE_ROAMING = 8,
+        STATE_CHASING = 9,
+        STATE_FLANKING = 10,
+        STATE_CIRCLING = 11,
+        STATE_LUNGE = 12,
+        STATE_RETURNING = 13,
+        STATE_REPOSITIONING = 14,
+        STATE_PACK_REACTION = 15,
+        STATE_HURT = 16,
+        STATE_DYING = 17,
+        STATE_DESTROY = 18,
+        STATE_BACKJUMP = 19,
+        STATE_CAST_TECHNIQUE = 20,
+    };
+
+    // appear_mode, named after render_debug's texts.
+    enum appear_mode_id {
+        APPEAR_JUMP = 0,
+        APPEAR_SPOT = 1,
+    };
+
+    // The steps (substate) of the handlers that run in several steps; other handlers count frames in it.
+    enum roaming_substate_id {
+        ROAMING_SUBSTATE_WALK = 0,
+        ROAMING_SUBSTATE_SLOW_DOWN = 1,
+        ROAMING_SUBSTATE_REST = 2,
+    };
+
+    enum lunge_substate_id {
+        LUNGE_SUBSTATE_LEAP = 0,
+        LUNGE_SUBSTATE_DONE = 1,
+    };
+
+    enum repositioning_substate_id {
+        REPOSITIONING_SUBSTATE_PICK_DIRECTION = 0,
+        REPOSITIONING_SUBSTATE_HOP = 1,
+        REPOSITIONING_SUBSTATE_DONE = 2,
+    };
+
+    enum dying_substate_id {
+        DYING_SUBSTATE_FALL_DOWN = 0,
+        DYING_SUBSTATE_SINK = 1,
+        DYING_SUBSTATE_DONE = 2,
+    };
+
+    enum backjump_substate_id {
+        BACKJUMP_SUBSTATE_JUMP = 0,
+        BACKJUMP_SUBSTATE_DONE = 1,
+    };
+
+    enum cast_technique_substate_id {
+        CAST_TECHNIQUE_SUBSTATE_AIM = 0,
+        CAST_TECHNIQUE_SUBSTATE_CAST = 1,
+        CAST_TECHNIQUE_SUBSTATE_DONE = 2,
+    };
+
+    // random_phase in run_idle_state, which circles the target (the roaming handler keeps a random number in it).
+    enum circling_random_phase_id {
+        CIRCLING_RANDOM_PHASE_START = 0, // picks the circle around the target
+        CIRCLING_RANDOM_PHASE_CIRCLE = 1,
+        CIRCLING_RANDOM_PHASE_BLOCKED = 2, // ten failed moves: 80 frames on another heading
+    };
+
     TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm5GibonU();
     virtual void run_task();
@@ -83,10 +132,10 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     TObjEneBm5GibonUNode instance_node;
     TObjEnemyColorFade appear_fade;
     RenderFadeState camera_fades[4];
-    s32 is_leader;      // render_debug "L/M:LEADER" / "MEMBER"
-    s32 technique_type; // state_cast_technique switch, case 1 casts GiBarta
-    s32 group_id;       // render_debug "GROUP:%2d"
-    s32 appear_mode;    // render_debug 1 = "SPOT APPEAR", else "JUMP APPEAR"
+    s32 is_leader;              // render_debug "L/M:LEADER" / "MEMBER"
+    s32 technique_type;         // state_cast_technique switch, case 1 casts GiBarta
+    s32 group_id;               // render_debug "GROUP:%2d"
+    appear_mode_id appear_mode; // render_debug "SPOT APPEAR" / "JUMP APPEAR"
     u16 leader_id;
     u8 _pad476[0x2];
     s32 turn_offset;
@@ -95,7 +144,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     f32 desired_speed;
     f32 current_speed;
     f32 run_distance;     // distance run since the last RUN_FOIE roll (every 50 units)
-    f32 backjump_chance;  // 0.4 + parameters[2] ("BACKJUMP(+0.4f)"), picks GIBBON_STATE_BACKJUMP over the lunge
+    f32 backjump_chance;  // 0.4 + parameters[2] ("BACKJUMP(+0.4f)"), picks STATE_BACKJUMP over the lunge
     f32 run_foie_chance;  // 0.3 + parameters[3] ("RUN_FOIE(+0.3f)"), foie while running
     f32 back_foie_chance; // 0.3 + parameters[4] ("BACK_FOIE(+0.3f)"), foie after a back jump
     s32 status_flags;

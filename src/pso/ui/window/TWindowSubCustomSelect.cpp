@@ -1,5 +1,6 @@
 #pragma defer_codegen off
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowScrollBar.h"
 #include "pso/ui/window/TWindowSubCustomEquip.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -19,18 +20,20 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/player/PlayerAttackKind.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "fused.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/technique/TechniqueId.h"
 
 SubCustomSelectWindowLayout window_sub_custom_select_layout_entries = {
     3,
     1,
-    { 6, { 3.0f, 9.0f }, { 56.0f, 47.0f }, 196.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 4 },
-    { 6, { 6.0f, 11.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 3, 4 },
-    { 4, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { LAYOUT_RECORD_SPRITE_PART, { 3.0f, 9.0f }, { 56.0f, 47.0f }, 196.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 6.0f, 11.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 3, 4 },
+    { LAYOUT_RECORD_NUMBER, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
 };
 WindowDescriptor TWindowSubCustomSelect::window_settings = {
     { 204.0f, 188.0f },
@@ -51,7 +54,7 @@ void TWindowSubCustomSelect::handle_cancel() {
 void TWindowSubCustomSelect::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
     this->state_flags |= 1;
-    this->status_display->set_state(2);
+    this->status_display->set_state(HEADING_STATE_DECIDED);
 }
 
 #pragma fp_contract on
@@ -148,8 +151,8 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
         return;
     }
     e = action_table;
-    for (i = 0; e->mode != 8; i++, e++) {
-        if (e->mode == 0) {
+    for (i = 0; e->mode != ACTION_PALETTE_MODE_TABLE_END; i++, e++) {
+        if (e->mode == ACTION_PALETTE_MODE_NONE) {
             continue;
         }
         fx = 58.0f * (f32)(i % 3);
@@ -221,19 +224,34 @@ TWindowSubCustomSelect::~TWindowSubCustomSelect() {
     delete status_display;
 }
 
-// The palette actions offered per row of 3 cells; mode 8 ends the list.
+// The palette actions offered per row of 3 cells; ACTION_PALETTE_MODE_TABLE_END ends the list.
+// clang-format off
 const PaletteAction custom_select_organic_action_table[40] = {
-    { 2, 0x0 },  { 2, 0x1 },  { 2, 0x2 }, { 3, 0x0 }, { 3, 0x6 }, { 3, 0x3 },  { 3, 0x1 }, { 3, 0x7 },
-    { 3, 0x4 },  { 3, 0x2 },  { 3, 0x8 }, { 3, 0x5 }, { 3, 0x9 }, { 3, 0x12 }, { 0, 0x0 }, { 3, 0xF },
-    { 3, 0x10 }, { 3, 0x11 }, { 3, 0xD }, { 3, 0xA }, { 3, 0xB }, { 3, 0xC },  { 3, 0xE }, { 0, 0x0 },
-    { 4, 0x0 },  { 4, 0x1 },  { 4, 0x2 }, { 4, 0x3 }, { 4, 0x4 }, { 4, 0x5 },  { 4, 0x6 }, { 4, 0x7 },
-    { 4, 0x8 },  { 4, 0x9 },  { 4, 0xA }, { 0, 0x0 }, { 4, 0xB }, { 4, 0xC },  { 0, 0x0 }, { 8, 0x0 },
+    { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_NORMAL }, { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_HEAVY }, { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_SPECIAL },
+    { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_FOIE }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_ZONDE }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_BARTA },
+    { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_GIFOIE }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_GIZONDE }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_GIBARTA },
+    { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_RAFOIE }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_RAZONDE }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_RABARTA },
+    { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_GRANTS }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_MEGID }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_RESTA }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_ANTI }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_REVERSER },
+    { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_SHIFTA }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_DEBAND }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_JELLEN },
+    { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_ZALURE }, { ACTION_PALETTE_MODE_TECHNIQUE, TECHNIQUE_RYUKER }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MONOMATE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_DIMATE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TRIMATE },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MONOFLUID }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_DIFLUID }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TRIFLUID },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_ANTIDOTE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_ANTIPARALYSIS }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_SOL_ATOMIZER },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MOON_ATOMIZER }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_STAR_ATOMIZER }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TELEPIPE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TRAP_VISION }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_TABLE_END, 0 },
 };
 const PaletteAction custom_select_android_action_table[20] = {
-    { 2, 0x0 }, { 2, 0x1 }, { 2, 0x2 },  { 4, 0x0 }, { 4, 0x1 }, { 4, 0x2 }, { 4, 0x9 },
-    { 4, 0xA }, { 0, 0x0 }, { 4, 0xB },  { 4, 0x8 }, { 0, 0x0 }, { 4, 0xD }, { 4, 0xE },
-    { 0, 0x0 }, { 4, 0xF }, { 4, 0x10 }, { 0, 0x0 }, { 8, 0x0 }, { 0, 0x0 },
+    { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_NORMAL }, { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_HEAVY }, { ACTION_PALETTE_MODE_ATTACK, PLAYER_ATTACK_KIND_SPECIAL },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MONOMATE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_DIMATE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TRIMATE },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MOON_ATOMIZER }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_STAR_ATOMIZER }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_TELEPIPE }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_SOL_ATOMIZER }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_FIRE_TRAP }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_FREEZE_TRAP }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_SLOW_TRAP }, { ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_CONFUSE_TRAP }, { ACTION_PALETTE_MODE_NONE, 0 },
+    { ACTION_PALETTE_MODE_TABLE_END, 0 }, { ACTION_PALETTE_MODE_NONE, 0 },
 };
+// clang-format on
 
 TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     : TWindowAddition(&TWindowSubCustomSelect::window_settings, static_cast<s16>(client),
@@ -264,11 +282,11 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     this->cursor_frame = 0;
     e = action_table;
     this->row_count = 0;
-    while (e->mode != 8) {
+    while (e->mode != ACTION_PALETTE_MODE_TABLE_END) {
         e += 3;
         (this->row_count)++;
     }
-    o = new WindowHeading(TWindowSubStatusDisp::get_message_10(34), client_index);
+    o = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ACTION_LIST_TITLE), client_index);
     status_display = o;
     pos.x = 196.0f;
     pos.y = __fmadds(51.0f, (f32)(s8)row_count, 18.0f);

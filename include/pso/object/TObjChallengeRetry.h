@@ -10,18 +10,18 @@ struct G_SelectChallengeModeFailureOption_6x97;
 struct G_SetChallengeTime_6x95;
 struct G_ShowChallengeTimeRecordsWindow_6x8A;
 
-// The steps run_task goes through after a challenge is lost (TObjChallengeRetry::state).
-enum TObjChallengeRetry_state {
-    CHALLENGE_RETRY_STATE_START = 0,       // waits on Pioneer 2 until no player has actor flag 0x02000000
-    CHALLENGE_RETRY_STATE_MENU_CLOSED = 1, // the designated client closed the menu: A opens it again
-    CHALLENGE_RETRY_STATE_MENU = 2,        // the designated client picks the retry option
-    CHALLENGE_RETRY_STATE_WAIT_CHOICE = 3, // waits for the failure option (get_challenge_failure_choice)
-    CHALLENGE_RETRY_STATE_COUNTDOWN = 4,   // 30 frames, then confirm_challenge_retry
-};
-
 class TObjChallengeRetry : public TObject {
 public:
-    TObjChallengeRetry_state state;
+    // state (update_state_0 acts only in Pioneer 2).
+    enum state_id {
+        STATE_WAIT_IN_PIONEER2 = 0,  // until no player has actor flag 0x02000000
+        STATE_CONFIRM = 1,           // the menu was closed: A opens it again
+        STATE_RETRY_MENU = 2,        // the designated client picks the retry option
+        STATE_LOSS_SEQUENCE = 3,     // waits for the option (get_challenge_failure_choice)
+        STATE_DESTROY_COUNTDOWN = 4, // 30 frames, then confirm_challenge_retry
+    };
+
+    state_id state;
     s32 is_designated;  // is_designated_client(), refreshed every frame
     s32 selection_sent; // set once the retry choice went out
     s32 countdown;

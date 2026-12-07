@@ -22,33 +22,33 @@ TItemWeaponYasminkov3000R::TItemWeaponYasminkov3000R(TObject *parent, TItemData 
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
     slide.x = slide.y = slide.z = 0.0f;
-    slide_state = 0;
+    slide_state = WEAPON_OPEN_STATE_CLOSED;
 }
 
 TItemWeaponYasminkov3000R::~TItemWeaponYasminkov3000R() {}
 
 void TItemWeaponYasminkov3000R::update_weapon() {
     switch (slide_state) {
-    case 1:
+    case WEAPON_OPEN_STATE_CLOSING:
         if (0.0f < slide.z) {
             slide.z -= 0.5f;
             if (slide.z <= 0.0f) {
                 slide.z = 0.0f;
-                slide_state = 0;
+                slide_state = WEAPON_OPEN_STATE_CLOSED;
             }
         }
         break;
-    case 2:
+    case WEAPON_OPEN_STATE_OPENING:
         if (slide.z < 1.4f) {
             slide.z += 0.5f;
             if (1.4f <= slide.z) {
                 slide.z = 1.4f;
-                slide_state = 3;
+                slide_state = WEAPON_OPEN_STATE_OPEN;
             }
         }
         break;
-    case 3:
-        slide_state = 1;
+    case WEAPON_OPEN_STATE_OPEN:
+        slide_state = WEAPON_OPEN_STATE_CLOSING;
         break;
     }
 }
@@ -59,7 +59,7 @@ void TItemWeaponYasminkov3000R::emit_marker_effects() {
     Vec muzzle;
     s32 a;
 
-    slide_state = 2;
+    slide_state = WEAPON_OPEN_STATE_OPENING;
     a = owner->rotation.y - ANGLE_DEGREES(90);
     dir.x = sin_table_lookup(a);
     dir.y = 1.0f;

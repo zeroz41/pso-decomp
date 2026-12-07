@@ -2,6 +2,7 @@
 #define PSO_WEAPON_TITEMWEAPONYASMINKOV9000M_H
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
+#include "pso/weapon/WeaponOpenState.h"
 
 // The Yasminkov 9000M weapon class (old names
 // yasminkov_9000m_*): two guns, the second drawn at joint 35 by draw_held_model.
@@ -18,7 +19,7 @@ public:
     virtual ~TItemWeaponYasminkov9000M();
     TItemWeaponYasminkov9000M(TObject *parent, TItemData *item);
     static TItem *create(TItemData *item);
-    s32 slide_state; // 2 opening, 3 open, 1 closing, 0 closed
+    weapon_open_state slide_state;
     Vec slide;
     Vec muzzles[2];  // joint 3 of each gun
     Vec ejectors[2]; // joint 1 of each gun

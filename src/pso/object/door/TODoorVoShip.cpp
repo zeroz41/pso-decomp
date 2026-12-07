@@ -26,9 +26,11 @@ BmlResourceDescriptor door_vo_ship_resource_descriptor = {
 
 const char *door_vo_ship_class_name = "TODoorVoShip";
 
+// clang-format off
 static CollisionBody door_vo_ship_collision_body[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT },
 };
+// clang-format on
 
 BmlResource *TODoorVoShip::bml_resource;
 
@@ -50,18 +52,18 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapOb
     model_radius = 200.0f;
     light_flags = SEAL_LIGHTS;
     light_color.a = light_color.r = light_color.g = light_color.b = 0.0f;
-    if (get_story_flag(0x2C) != 0) {
+    if (get_story_flag(STORY_FLAG_FOREST_MONUMENT) != 0) {
         light_flags &= ~SEAL_LIGHT_1;
     }
-    if (get_story_flag(0x2D) != 0) {
+    if (get_story_flag(STORY_FLAG_CAVE_MONUMENT) != 0) {
         light_flags &= ~SEAL_LIGHT_2;
     }
-    if (get_story_flag(0x2E) != 0) {
+    if (get_story_flag(STORY_FLAG_MINE_MONUMENT) != 0) {
         light_flags &= ~SEAL_LIGHT_3;
     }
-    if (get_story_flag(0x2F) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
+    if (get_story_flag(STORY_FLAG_RUINS_SEAL_OPEN) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
         light_flags &= ~SEAL_LIGHTS;
-        clear_player_status_flag(0, 1);
+        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     }
 }
 
@@ -148,18 +150,18 @@ void TODoorVoShip::run_task() {
                 light_flags |= FADE_RISING;
             }
         }
-        if (get_story_flag(0x2C) != 0) {
+        if (get_story_flag(STORY_FLAG_FOREST_MONUMENT) != 0) {
             light_flags &= ~SEAL_LIGHT_1;
         }
-        if (get_story_flag(0x2D) != 0) {
+        if (get_story_flag(STORY_FLAG_CAVE_MONUMENT) != 0) {
             light_flags &= ~SEAL_LIGHT_2;
         }
-        if (get_story_flag(0x2E) != 0) {
+        if (get_story_flag(STORY_FLAG_MINE_MONUMENT) != 0) {
             light_flags &= ~SEAL_LIGHT_3;
         }
-        if (get_story_flag(0x2F) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
+        if (get_story_flag(STORY_FLAG_RUINS_SEAL_OPEN) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
             light_flags &= ~SEAL_LIGHTS;
-            clear_player_status_flag(0, 1);
+            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         }
     }
 }

@@ -4,16 +4,17 @@
 #include <avetcp/TcpSendQueue.h>
 #include <avetcp/NetworkReceiveCallback.h>
 #include <avetcp/NetworkTimer.h>
+#include <avetcp/IPv6Send.h>
 
 /* NetApi.c: stack start-up and shutdown. */
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct NetPacket;
 
-/* if_config's request: an address to bring an interface up with. */
-typedef struct IfConfigRequest {
-    s32 family; /* 4: AT_IP4_IfUp, 6: bring_up_ipv6_interface */
+/* An interface address: what if_get writes, one record per address, and what if_config brings an interface up
+   with. */
+typedef struct IfAddrRecord {
+    s32 family; /* 4: IPv4 (AT_IP4_IfUp), 6: IPv6 (bring_up_ipv6_interface) */
     union {
         struct {
             u32 addr;
@@ -27,31 +28,34 @@ typedef struct IfConfigRequest {
             Ipv6EventCallback callback;
         } ipv6;
     };
-    u8 pad1C[4];
-} IfConfigRequest;
+} IfAddrRecord;
+LAYOUT_ASSERT(IfAddrRecord_size, sizeof(IfAddrRecord) == 0x1C);
 
-/* The IP options tcp_connect takes (AVE-TCP at_ip_option): family 4 or 6, then that family's options. */
+/* tcp_connect's IP options (AVE-TCP at_ip_option): the family must match the address's; NULL or family 0
+   selects all zeroes. */
 typedef struct NetIp4Option {
     u8 ttl;
-    u8 svctype;
+    u8 tos;
     u8 df_flag;
 } NetIp4Option;
-typedef struct NetIp6Option {
-    u8 traffic_class;
-    u32 flow_label;
-    u8 hop_limit;
-} NetIp6Option;
+
+typedef union NetIpOptions {
+    NetIp4Option ip4;
+    NetIPv6SendOptions ip6;
+} NetIpOptions;
+
 typedef struct NetIpOption {
     u32 family;
-    union {
-        u8 opts[12];
-        NetIp4Option ip4;
-        NetIp6Option ip6;
-    };
+    NetIpOptions opts;
 } NetIpOption;
+LAYOUT_ASSERT(NetIpOption_opts_offset, offsetof(NetIpOption, opts) == 4);
+LAYOUT_ASSERT(NetIpOption_size, sizeof(NetIpOption) == 0x10);
 
 struct send_buffs;
 struct NetworkAddress;
+
+s16 if_config(s16 iface, IfAddrRecord *req);
+s16 tcp_connect(s32 nh, struct NetworkAddress *addr, u16 port, NetIpOption *opt);
 
 s32 raw_socket_deliver(struct NetPacket *pkt, u8 *src, u8 *dst, NetworkReceiveCallback cb, s16 index);
 s32 raw_socket_deliver_ipv4(struct NetPacket *pkt, u32 src, u32 dst, NetworkReceiveCallback cb, s16 index);
@@ -75,11 +79,10 @@ s16 tcp_get_opt(s16 nh, s16 type, u32 *opt);
 s32 tcp_delete(s32 nh);
 s32 tcp_abort(s32 nh);
 s32 tcp_bind(s32 nh, struct NetworkAddress *addr, u16 port);
-s16 tcp_connect(s32 nh, struct NetworkAddress *addr, u16 port, NetIpOption *opt);
 s16 tcp_create(void);
 s16 tcp_send(s32 nh, TcpCompletion notify, char bufnum, struct send_buffs *sb);
 s32 tcp_stat(s32 nh, s16 *stat, s16 *backlog, u32 *sendwin, u32 *recvwin);
-s16 if_get(s16 iface, void *hdr_src, s32 len, void *buf);
+s16 if_get(s16 iface, IfAddrRecord *records, s32 len, void *link_addr);
 #ifdef __cplusplus
 }
 #endif

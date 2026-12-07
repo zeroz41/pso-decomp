@@ -2,10 +2,10 @@
 #define PSO_TECHNIQUE_TECHNIQUEEMITTER_H
 
 #include "types.h"
+#include "pso/technique/TechniqueEmitterFlag.h"
 
 // One particle emitter an area technique places for a band (get_technique_level_tier): the
-// particle entry, flags (0x40 scales the emitter by scale, 0x20 attaches the technique model
-// numbered by the high half) and the scale.
+// particle entry, flags (technique_emitter_flag, the model number in the high half) and the scale.
 struct TechniqueEmitter {
     u32 entry;
     u32 flags;

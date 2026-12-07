@@ -373,7 +373,7 @@ void TEffIndirectCtrl::run_task() {
         vertical_phase += recipe->vertical_step;
         horizontal_amplitude = recipe->horizontal_amplitude;
         vertical_amplitude = recipe->vertical_amplitude;
-        IndirectTask modes[3] = {
+        IndirectTask modes[INDIRECT_MODE_COUNT] = {
             &TEffIndirectCtrl::update_scroll_mode,
             &TEffIndirectCtrl::eff_indirect_update_and_flush,
             &TEffIndirectCtrl::update_eff_indirect,
@@ -381,7 +381,7 @@ void TEffIndirectCtrl::run_task() {
         if ((actor_frame_tick & 0x1F) == 0) {
             jitter = recipe->variation * ((1.0f / 32768.0f) * rand());
         }
-        if (recipe->mode < 3) {
+        if (recipe->mode < INDIRECT_MODE_COUNT) {
             (this->*modes[recipe->mode])();
         }
         source_index = recipe->source_index;

@@ -25,7 +25,7 @@ TItem *TItemWeaponPArmsBlade::create(TItemData *item) {
 }
 
 TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x201);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 void TItemWeaponPArmsBlade::draw_held_model() {

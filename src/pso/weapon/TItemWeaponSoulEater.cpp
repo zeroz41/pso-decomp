@@ -23,7 +23,7 @@ TItem *TItemWeaponSoulEater::create(TItemData *item) {
 TItemWeaponSoulEater::TItemWeaponSoulEater(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
     if (get_item_index() == 1) {
-        set_weapon_flags(0x22);
+        set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     }
 }
 

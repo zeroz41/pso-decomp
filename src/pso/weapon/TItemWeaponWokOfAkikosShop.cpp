@@ -13,7 +13,7 @@ TItem *TItemWeaponWokOfAkikosShop::create(TItemData *item) {
 }
 
 TItemWeaponWokOfAkikosShop::TItemWeaponWokOfAkikosShop(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x800201);
+    set_weapon_flags(WEAPON_FLAG_WHOLE_MODEL | WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 TItemWeaponWokOfAkikosShop::~TItemWeaponWokOfAkikosShop() {}

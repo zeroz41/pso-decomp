@@ -19,7 +19,11 @@ const char *TBoss8DragonColli_C::name = "TBoss8DragonColli_C";
 const char *TBoss8DragonColli::name = "TBoss8DragonColli";
 
 CollisionBody boss8_collision_segment_desc = {
-    { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003,
+    { 0.0f, 0.0f, 0.0f },
+    25.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
 };
 
 TBoss8DragonColli_C::TBoss8DragonColli_C(TObject *parent, s32 count, Vec *offset, f32 scale) : TObjCollidable(parent) {
@@ -44,7 +48,7 @@ TBoss8DragonColli_C::TBoss8DragonColli_C(TObject *parent, s32 count, Vec *offset
         e->offset.z = z;
         z -= step;
         e->radius = scale;
-        e->flags = 0x10003;
+        e->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT;
         e++;
     }
     refresh_collision_body_centers();
@@ -60,13 +64,13 @@ TBoss8DragonColli_C::~TBoss8DragonColli_C() {
 void TBoss8DragonColli_C::set_segment_flags() {
     s32 i;
     for (i = 0; i < body_count; i++)
-        bodies[i].flags |= 1;
+        bodies[i].flags |= COLLISION_BODY_ENABLED;
 }
 
 void TBoss8DragonColli_C::clear_segment_flags() {
     s32 i;
     for (i = 0; i < body_count; i++)
-        bodies[i].flags &= ~1;
+        bodies[i].flags &= ~COLLISION_BODY_ENABLED;
 }
 
 // Places the chain at local_position from pos turned by angle and enables its bodies.

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/TWindowSubQuestBoard.h"
 #include "pso/ui/window/WindowDrawContext.h"
@@ -31,16 +32,16 @@ SubQuestBoardSelectWindowLayout window_sub_quest_board_select_layout_entries = {
     8,
     1,
     {
-        { 3, { 210.0f, 6.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-        { 3, { 385.0f, 53.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+        { LAYOUT_RECORD_TEXT, { 210.0f, 6.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { LAYOUT_RECORD_TEXT, { 385.0f, 53.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
     },
     {
-        { 6, { 39.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
-        { 6, { 103.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
-        { 6, { 167.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
-        { 6, { 231.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
-        { 6, { 295.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
-        { 6, { 392.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 39.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 103.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 167.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 231.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 295.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 392.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
     },
 };
 WindowDescriptor TWindowSubQuestBoardSelect::window_parameters = {
@@ -63,7 +64,7 @@ TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
     WindowTextEntry *entry_0;
     WindowHeading *heading;
     m_name = class_name;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(43), this->client_index);
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_QUEST_BOARD_TITLE), this->client_index);
     this->status_disp = heading;
     state_flags = 0;
     entry_0 = static_cast<WindowTextEntry *>(this->get_array_entry(0));

@@ -26,7 +26,7 @@ struct TWindowKeyBoardBase : public TWindowBase {
     u16 state_flags;
     u16 request_flags; // set_flag62_bit2 / bit8 mark confirmed / cancelled
     u8 m_input_mode;
-    s8 active_input_mode; // get_input_mode returns it; the chat shortcut handlers set it
+    s8 active_input_mode; // get_input_mode returns it; the chat shortcut handlers set it (chat_shortcut_index)
     u8 _pad66[0x2];
     KeyboardTextBuffer *active_text;
     KeyboardTextBuffer m_text;

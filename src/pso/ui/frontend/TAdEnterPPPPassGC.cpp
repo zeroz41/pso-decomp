@@ -1,4 +1,5 @@
 #include "pso/system/SoundEffect.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/memory.h"
 #include "pso/network/NetworkConnect.h"
@@ -36,8 +37,8 @@ char ppp_password_buffer[32] = "";
 TAdEnterPPPPassGC::TAdEnterPPPPassGC(TObject *parent) : TAdEnterBaseGC(parent) {
     s32 ok;
     m_name = name;
-    reset(3);
-    password_entry_dispatch_state = PASSWORD_ENTRY_STATE_OPEN;
+    reset(SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD);
+    password_entry_dispatch_state = PASSWORD_ENTRY_STATE_OPEN_KEYBOARD;
     text_length = 0;
     if (load_network_info() != 0) {
         init_account_entries();
@@ -55,7 +56,7 @@ TAdEnterPPPPassGC::TAdEnterPPPPassGC(TObject *parent) : TAdEnterBaseGC(parent) {
         } else {
             ok = 1;
         }
-    } else if (has_network_adapter(1) != 0 && *get_modem_login_password() != 0) {
+    } else if (has_network_adapter(NETWORK_ADAPTER_MODE_MODEM) != 0 && *get_modem_login_password() != 0) {
         ok = 1;
     }
     if (ok != 0) {
@@ -92,14 +93,15 @@ void TAdEnterPPPPassGC::run_task() {
 }
 
 void TAdEnterPPPPassGC::open_keyboard_window() {
-    prompt_window = show_message_window(this, 3);
+    prompt_window = show_message_window(this, TEXT_SERIAL_ENTRY_ENTER_PROVIDER_PASSWORD);
     callback_window = create_default_callback();
     if (select_cursor != NULL) {
         select_cursor->reset_entries();
         select_cursor->append_entry(pass_selection_positions[2]);
         select_cursor->lock_navigation();
     }
-    password_entry_keyboard_control = TAdEnterSerialAccessGC::create_keyboard_control(this, 3);
+    password_entry_keyboard_control =
+        TAdEnterSerialAccessGC::create_keyboard_control(this, SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD);
     password_entry_dispatch_state = PASSWORD_ENTRY_STATE_INPUT;
 }
 
@@ -124,7 +126,7 @@ void TAdEnterPPPPassGC::update_password_input() {
                 if (select_cursor != NULL) {
                     select_cursor->lock_navigation();
                 }
-            } else if (TAdEnterSerialAccessGC::forward_input(this, 3, buf) == 0) {
+            } else if (TAdEnterSerialAccessGC::forward_input(this, SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD, buf) == 0) {
                 password_entry_keyboard_control->clear_keyboard_flag60_bit1();
                 play_sound_effect(0x53F06, 0, 0, 0);
             } else {
@@ -153,7 +155,7 @@ void TAdEnterPPPPassGC::update_password_input() {
     }
     if (select_cursor->confirmation_result() == 1 && password_entry_keyboard_control->is_confirmed()) {
         set_password(buf);
-        pending_dispatch_state = PASSWORD_ENTRY_STATE_CONFIRMED;
+        pending_dispatch_state = PASSWORD_ENTRY_STATE_NEXT;
         password_entry_dispatch_state = PASSWORD_ENTRY_STATE_CLOSE;
     }
     text_length = strlen(buf);

@@ -29,6 +29,12 @@ struct SlicerTargetList {
 // afterimage every frame.
 class TTecSlicer : public TObjBase {
 public:
+    // Bits of flags.
+    enum flag_id {
+        FLAG_NO_TARGET_LEFT = 0x1, // the captured list is used up: it only flies on
+        FLAG_DONE = 0x2,           // run_task destroys it; no setter found
+    };
+
     TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *position, int angle);
     virtual ~TTecSlicer();
     virtual void run_task();
@@ -42,7 +48,7 @@ public:
     Vec origin;      // where it was thrown; hits land within range of it
     Vec destination; // the target it flies at
     f32 speed, range, radius;
-    FlagWord flags; // 1 no target left, 2 done
+    FlagWord flags; // flag_id
     u16 targetId;
     s8 targetPart;
     u8 paddingC7;

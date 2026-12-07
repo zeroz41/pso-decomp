@@ -55,7 +55,8 @@ const NJS_POINT2 enter_base_callback_position = { 73.0f, 220.0f };
 
 const NJS_POINT2 enter_base_callback_size = { 494.0f, 60.0f };
 
-// create_parts: TAdSelectCurGC rects; entry mode 3 starts at the third position and the second size.
+// create_parts: TAdSelectCurGC rects; SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD starts at the third position and the
+// second size.
 const TAdEnterBaseGC::Position enter_base_cursor_positions[4] = {
     { 155.0f, 231.0f }, { 155.0f, 251.0f }, { 87.0f, 231.0f }, { 87.0f, 251.0f }
 };
@@ -99,9 +100,9 @@ u32 serial_access_entered_value_table[4] = { 0 };
 // The TU's .sbss, in this order; TAdEnterPasswordGC and TAdEnterPPPPassGC share the first two.
 TKeyBoardControl *password_entry_keyboard_control;
 
-PasswordEntryState password_entry_dispatch_state;
+password_entry_state password_entry_dispatch_state;
 
-s32 TAdEnterBaseGC::entry_mode;
+serial_entry_field TAdEnterBaseGC::entry_mode;
 
 char serial_access_hex_string_buf[64];
 
@@ -111,7 +112,7 @@ s32 is_pso_pass_save_accepted(void) {
 
 TAdEnterBaseGC::TAdEnterBaseGC(TObject *parent) : TObject(parent) {
     m_name = class_name;
-    reset(0);
+    reset(SERIAL_ENTRY_FIELD_SERIAL_NUMBER);
 }
 
 TAdEnterBaseGC::~TAdEnterBaseGC() {
@@ -129,10 +130,10 @@ TAdEnterBaseGC::~TAdEnterBaseGC() {
     }
 }
 
-void TAdEnterBaseGC::reset(int a1) {
+void TAdEnterBaseGC::reset(serial_entry_field field) {
     this->close_delay_ticks = 0;
-    this->pending_dispatch_state = PASSWORD_ENTRY_STATE_OPEN;
-    entry_mode = a1;
+    this->pending_dispatch_state = PASSWORD_ENTRY_STATE_OPEN_KEYBOARD;
+    entry_mode = field;
     input_valid = 0;
     prev_input_valid = 0;
     this->m_28 = 0;
@@ -145,7 +146,7 @@ void TAdEnterBaseGC::reset(int a1) {
 void TAdEnterBaseGC::create_parts() {
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
-    if (entry_mode == 3) {
+    if (entry_mode == SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
         this->select_cursor =
             new TAdSelectCurGC(tl_clipout, reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_positions[2]),
                                reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_sizes[1]));
@@ -159,7 +160,8 @@ void TAdEnterBaseGC::create_parts() {
 void TAdEnterBaseGC::run_task() {}
 
 void TAdEnterBaseGC::get_title_position(Position *position) {
-    u32 half_width = calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4)) >> 1;
+    u32 half_width =
+        calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER)) >> 1;
     f32 offset = half_width;
     f32 x = enter_base_text_anchor[0];
     offset = x - offset;
@@ -167,11 +169,11 @@ void TAdEnterBaseGC::get_title_position(Position *position) {
     position->y = enter_base_text_anchor[1];
 }
 
-int TAdEnterSerialAccessGC::forward_input(void *window, s32 mode, const char *buf) {
-    return validate_input(window, mode, buf);
+int TAdEnterSerialAccessGC::forward_input(void *window, serial_entry_field field, const char *buf) {
+    return validate_input(window, field, buf);
 }
 
-int TAdEnterSerialAccessGC::validate_input(void *window, s32 mode, const char *text) {
+int TAdEnterSerialAccessGC::validate_input(void *window, serial_entry_field field, const char *text) {
     s32 i;
     s32 n;
 
@@ -179,28 +181,28 @@ int TAdEnterSerialAccessGC::validate_input(void *window, s32 mode, const char *t
     max.n[2] = strlen(text);
     max.n[3] = strlen(text);
     LengthLimits min = { 10, 12, 1, 0 };
-    if (strlen(text) < min.n[mode]) {
+    if (strlen(text) < min.n[field]) {
         return 0;
     }
-    switch (mode) {
-    case 0:
-    case 1:
-        n = max.n[mode];
+    switch (field) {
+    case SERIAL_ENTRY_FIELD_SERIAL_NUMBER:
+    case SERIAL_ENTRY_FIELD_ACCESS_KEY:
+        n = max.n[field];
         for (i = 0; i < n; i++, text++) {
             if (!is_digit(*text)) {
                 return 0;
             }
         }
         break;
-    case 2:
-        n = max.n[mode];
+    case SERIAL_ENTRY_FIELD_PASSWORD:
+        n = max.n[field];
         for (i = 0; i < n; i++, text++) {
             if (!is_alnum(*text)) {
                 return 0;
             }
         }
         break;
-    case 3:
+    case SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD:
         break;
     }
     return 1;
@@ -249,33 +251,33 @@ void clear_serial_buffer() {
     }
 }
 
-s32 TAdEnterSerialAccessGC::has_serial_input(TObject *parent, s32 field) {
+s32 TAdEnterSerialAccessGC::has_serial_input(TObject *parent, serial_entry_field field) {
     return *get_serial_text(parent, field) ? 1 : 0;
 }
 
-const char *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, s32 field) {
-    if (field == 3) {
+const char *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, serial_entry_field field) {
+    if (field == SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
         return "";
     }
-    if (field == 2 && !is_pso_pass_save_accepted()) {
+    if (field == SERIAL_ENTRY_FIELD_PASSWORD && !is_pso_pass_save_accepted()) {
         return "";
     }
     if (TAdSinglePlyChrSelectGC::get_instance()->serial_number[0] != 0) {
         switch (field) {
-        case 0:
+        case SERIAL_ENTRY_FIELD_SERIAL_NUMBER:
             return serial_to_hex_string(TAdSinglePlyChrSelectGC::get_instance()->serial_number);
-        case 1:
+        case SERIAL_ENTRY_FIELD_ACCESS_KEY:
             return TAdSinglePlyChrSelectGC::get_instance()->access_key;
-        case 2:
+        case SERIAL_ENTRY_FIELD_PASSWORD:
             return TAdSinglePlyChrSelectGC::get_instance()->password;
         }
     } else if (serial_access_entered_value_table[field] == get_serial_seed()) {
         switch (field) {
-        case 0:
+        case SERIAL_ENTRY_FIELD_SERIAL_NUMBER:
             return get_raw_serial_input_buffer();
-        case 1:
+        case SERIAL_ENTRY_FIELD_ACCESS_KEY:
             return get_access_key_input_buffer();
-        case 2:
+        case SERIAL_ENTRY_FIELD_PASSWORD:
             return get_password_input_buffer();
         }
     }
@@ -294,7 +296,7 @@ TWindowCallBack *TAdEnterBaseGC::create_default_callback() {
                                                    render_entry_window);
 }
 
-TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *parent, s32 field) {
+TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *parent, serial_entry_field field) {
     TKeyBoardControl *kb;
     if (field < 0 || field >= ARRAY_COUNT(serial_keyboard_field_width_table)) {
         return NULL;
@@ -308,7 +310,7 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
     if (has_serial_input(parent, field) != 0) {
         kb->set_text(get_serial_text(parent, field));
     }
-    if (field != 3) {
+    if (field != SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD) {
         kb->set_composer_flag62_bit4();
     }
     return kb;
@@ -317,16 +319,16 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
 void render_entry_window(TWindowCallBack *window, WindowDrawContext *draw_context) {
     window->draw_window_frame(draw_context);
     draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f,
-                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4), -1);
+                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, TEXT_SERIAL_ENTRY_REGISTER), -1);
     switch (TAdEnterBaseGC::entry_mode) {
-    case 0:
-    case 1:
+    case SERIAL_ENTRY_FIELD_SERIAL_NUMBER:
+    case SERIAL_ENTRY_FIELD_ACCESS_KEY:
         entry_window_render_stub();
         return;
-    case 2:
+    case SERIAL_ENTRY_FIELD_PASSWORD:
         draw_entry_field_box();
         return;
-    case 3:
+    case SERIAL_ENTRY_FIELD_PROVIDER_PASSWORD:
         draw_masked_password_field(draw_context);
         return;
     }

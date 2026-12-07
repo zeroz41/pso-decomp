@@ -104,7 +104,7 @@ void draw_compass_sprite(const NJS_SPRITE *sprite, s32 idx, s32 color, s32 flags
 void advance_chunk_plist(s16 **plist) {
     s16 *p = *plist;
     s32 type = *p & 0xFF;
-    if (type == 0xFF) {
+    if (type == NJD_CE) {
         *plist = p + 1;
         return;
     }
@@ -112,7 +112,7 @@ void advance_chunk_plist(s16 **plist) {
         *plist = p + 1;
         return;
     }
-    if ((s16)type == 1) {
+    if ((s16)type == NJD_CB_BA) {
         *plist = p + 1;
         return;
     }
@@ -124,15 +124,15 @@ void advance_chunk_plist(s16 **plist) {
         *plist = p + 1;
         return;
     }
-    if ((s16)type == 5) {
+    if ((s16)type == NJD_CB_DP) {
         *plist = p + 1;
         return;
     }
-    if ((s16)type == 4) {
+    if ((s16)type == NJD_CB_CP) {
         *plist = p + 1;
         return;
     }
-    if ((s16)type == 8) {
+    if ((s16)type == NJD_TINYOFF) {
         *plist = p + 2;
         return;
     }

@@ -10,6 +10,15 @@ class TParticleCtrl;
 struct TWindowSimpleStatus;
 
 struct TWindowEffectParty : public TObject {
+    // state: where run_task moves the effect next.
+    enum state_id {
+        STATE_START = 0,
+        STATE_MOVE_TO_PARTY_COLUMN = 1, // sideways to x 296, keeping its y
+        STATE_MOVE_TO_TARGET_Y = 2,     // along x 296 to the target's y
+        STATE_MOVE_TO_TARGET = 3,
+        STATE_ARRIVED = 4, // queues its destruction
+    };
+
     static const char *class_name;
     TWindowEffectParty(TObject *object, u16 source, u16 target, s32 effect_id);
     virtual ~TWindowEffectParty();

@@ -57,7 +57,7 @@ struct CharacterSaveRecord {
     // The player's own GuildCardEntry (set_com_card_window fills it); set up by init_guild_card_tag.
     u8 guild_card[144];
     SymbolChatPreset symbol_chat_presets[12];
-    ChatShortcut chat_shortcuts[20];
+    ChatShortcut chat_shortcuts[CHAT_SHORTCUT_COUNT];
     char short_mail_text[SHORT_MAIL_TEXT_SIZE]; // the auto-reply text
     char info_board_text[SHORT_MAIL_TEXT_SIZE];
     // Battle results sent with the character data (61/98) and shown in the lobby.

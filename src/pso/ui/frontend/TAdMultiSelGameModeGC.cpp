@@ -71,11 +71,11 @@ void TAdMultiSelGameModeGC::render() {}
 
 s32 TAdMultiSelGameModeGC::is_mode_entry_enabled(s32 menu, u32 idx) {
     switch (menu) {
-    case 0:
+    case MENU_DIFFICULTY:
         return idx < (u32)(get_max_difficulty_for_party_level() + 1) ? 1 : 0;
-    case 1:
+    case MENU_RULE:
         return 1;
-    case 2:
+    case MENU_EPISODE:
         if (multi_sel_rule == MULTI_SEL_RULE_BATTLE) {
             return idx == 0 ? 1 : 0;
         }
@@ -122,10 +122,10 @@ void TAdMultiSelGameModeGC::exit_keyboard_mode() {
 
 void TAdMultiSelGameModeGC::update_transition_state() {
     switch (mode) {
-    case 0:
+    case MODE_FROM_CONFIRM:
         TAdMultiChgGameModeGC::open_multi_confirm_scene();
         return;
-    case 1:
+    case MODE_FROM_CHANGE_MENU:
         TAdMultiChgGameModeGC::open_multi_chg_game_mode_scene();
         return;
     }
@@ -133,21 +133,21 @@ void TAdMultiSelGameModeGC::update_transition_state() {
 
 void TAdMultiSelGameModeGC::run_state_2() {
     switch (cursor->selection_index()) {
-    case 0:
+    case MENU_DIFFICULTY:
         if (menu->is_cancelled()) {
-            cursor->set_selection_state(1);
-            state = MULTI_SEL_STATE_CURSOR;
+            cursor->set_selection_state(TAdSelectCurGC::COMMAND_CLEAR_CONFIRMATION);
+            state = STATE_CURSOR;
         } else if (menu->is_decided()) {
             game_difficulty_selection = menu->get_selected_value();
             difficulty_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[4], game_difficulty_selection);
-            cursor->set_selection_state(1);
-            state = MULTI_SEL_STATE_CURSOR;
+            cursor->set_selection_state(TAdSelectCurGC::COMMAND_CLEAR_CONFIRMATION);
+            state = STATE_CURSOR;
         }
         break;
-    case 1:
+    case MENU_RULE:
         if (menu->is_cancelled()) {
-            cursor->set_selection_state(1);
-            state = MULTI_SEL_STATE_CURSOR;
+            cursor->set_selection_state(TAdSelectCurGC::COMMAND_CLEAR_CONFIRMATION);
+            state = STATE_CURSOR;
         } else if (menu->is_decided()) {
             switch (menu->get_selected_value()) {
             case 0:
@@ -170,14 +170,14 @@ void TAdMultiSelGameModeGC::run_state_2() {
                 game_difficulty_selection = DIFFICULTY_NORMAL;
                 difficulty_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[4], 0);
             }
-            cursor->set_selection_state(1);
-            state = MULTI_SEL_STATE_CURSOR;
+            cursor->set_selection_state(TAdSelectCurGC::COMMAND_CLEAR_CONFIRMATION);
+            state = STATE_CURSOR;
         }
         break;
-    case 2:
+    case MENU_EPISODE:
         if (menu->is_cancelled()) {
-            cursor->set_selection_state(1);
-            state = MULTI_SEL_STATE_CURSOR;
+            cursor->set_selection_state(TAdSelectCurGC::COMMAND_CLEAR_CONFIRMATION);
+            state = STATE_CURSOR;
         } else if (menu->is_decided()) {
             switch (menu->get_selected_value()) {
             case 0:
@@ -190,11 +190,11 @@ void TAdMultiSelGameModeGC::run_state_2() {
                 break;
             }
             episode_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[6], multi_sel_episode + 4);
-            cursor->set_selection_state(1);
-            state = MULTI_SEL_STATE_CURSOR;
+            cursor->set_selection_state(TAdSelectCurGC::COMMAND_CLEAR_CONFIRMATION);
+            state = STATE_CURSOR;
         }
         break;
-    case 3:
+    case MENU_START:
         break;
     }
 }
@@ -210,17 +210,17 @@ void TAdMultiSelGameModeGC::run_state_1() {
     }
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
-        state = MULTI_SEL_STATE_BACK;
+        state = STATE_LEAVE;
     } else if (cursor->confirmation_result() == 1) {
         switch (cursor->selection_index()) {
-        case 0:
-        case 1:
-        case 2:
+        case MENU_DIFFICULTY:
+        case MENU_RULE:
+        case MENU_EPISODE:
             menu = build_mode_menu(cursor->selection_index());
-            state = MULTI_SEL_STATE_MENU;
+            state = STATE_MENU;
             break;
-        case 3:
-            state = MULTI_SEL_STATE_START_GAME;
+        case MENU_START:
+            state = STATE_START;
             break;
         }
     }
@@ -228,7 +228,7 @@ void TAdMultiSelGameModeGC::run_state_1() {
 }
 
 void TAdMultiSelGameModeGC::run_state_0() {
-    state = MULTI_SEL_STATE_CURSOR;
+    state = STATE_CURSOR;
 }
 
 void TAdMultiSelGameModeGC::run_task() {
@@ -269,10 +269,10 @@ TAdMultiSelGameModeGC::~TAdMultiSelGameModeGC() {}
 
 #pragma pool_data off
 
-TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObject(parent) {
+TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, mode_id mode) : TObject(parent) {
     m_name = name;
-    state = MULTI_SEL_STATE_INIT;
-    selection = 3;
+    state = STATE_INIT;
+    selection = MENU_START;
     this->mode = mode;
     prev_selection = -1;
     guide = 0;

@@ -9,14 +9,26 @@
 struct BmlResource;
 struct TObjEneRecon;
 
-// How the box is mounted, named after the debug overlay's "TYPE :" line.
-enum TObjEneRecobox_mount_type {
-    RECOBOX_MOUNT_NORMAL = 0, // standing on the floor
-    RECOBOX_MOUNT_BOTTOM = 1, // hanging upside down (the model turns 180 degrees)
-    RECOBOX_MOUNT_SIDE = 2,   // on a wall (the model turns 90 degrees)
-};
-
 struct TObjEneRecobox : public TObjEneDD_ST {
+    // Mode numbers, named after their handlers in dispatch_action or what they run (FADE_IN fades the box in,
+    // OPEN plays the opening motion to its end, SPAWN_RECONS spawns recons with update_child_spawn).
+    enum mode_id {
+        MODE_IDLE = 0,
+        MODE_FADE_IN = 1,
+        MODE_CLOSED = 2,
+        MODE_OPEN = 3,
+        MODE_SPAWN_RECONS = 4,
+        MODE_CLOSE = 5,
+        MODE_DEATH = 6,
+    };
+
+    // How the box is mounted (mount_type, from the set data's variant); names from the debug display.
+    enum mount_type_id {
+        MOUNT_TYPE_NORMAL = 0, // on the floor: Recons leave upward
+        MOUNT_TYPE_BOTTOM = 1, // hanging upside down (rotated 180 degrees): Recons leave downward
+        MOUNT_TYPE_SIDE = 2,   // on a wall (rotated 90 degrees): Recons leave forward
+    };
+
     TObjEneRecobox(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneRecobox();
     virtual void run_task();
@@ -63,7 +75,7 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     f32 get_recon_offset_max();
 
     TObjEnemyColorFade fade;
-    TObjEneRecobox_mount_type mount_type;
+    mount_type_id mount_type;
     s32 floor_flags; // flags of the floor under the box (update_floor_probe); 0x4000 = reflective
     Vec floor_point; // that floor point: the reflection plane of render_trap_model_if_visible
     u8 pad_3F0[0x4];

@@ -80,20 +80,20 @@ void setup_quest_list() {
     next_enemy_set_actor_id = 0;
     map_object_id_counter = 0;
     map_set_enemy_id_counter = 0;
-    switch (evt2_random_enemies_mode) {
-    case 1:
+    switch (quest_source) {
+    case QUEST_SOURCE_OFFLINE_FILE:
         open_session(get_offline_quest_filename_buffer_b());
         break;
-    case 2:
+    case QUEST_SOURCE_ONLINE:
         TLobby::update_and_reset(TQuestListOnline::get_quest_list_flag());
         break;
-    case 3:
+    case QUEST_SOURCE_MEMCARD_DOWNLOAD:
         TLobby::update_and_reset(TQuestListVM::get_quest_dat());
         break;
-    case 4:
+    case QUEST_SOURCE_ONLINE_CHALLENGE:
         TLobby::rebuild_all(TQuestListOnline::get_quest_list_flag());
         break;
-    case 5:
+    case QUEST_SOURCE_OFFLINE_FILE_REFRESH:
         refresh_quest_list(get_offline_quest_filename_buffer_b());
         break;
     }
@@ -207,13 +207,13 @@ void populate_quest_floor_sets(void) {
     init_handle(0x8000);
     for (i = 0; i < FLOOR_COUNT; i++) {
         switch (quest_floor_designations[i]) {
-        case 0:
+        case QUEST_FLOOR_DESIGNATION_QUEST_DATA:
             TLobby::handle_msg_type1(i);
             TLobby::handle_msg_type2(i);
             load_quest_encounter_section(i);
             break;
-        case 1:
-        case 2:
+        case QUEST_FLOOR_DESIGNATION_CURRENT_AREA_SETS:
+        case QUEST_FLOOR_DESIGNATION_DESIGNATED_AREA_SETS:
             if (get_floor_map_selection(i, &sel) == 1 && sel.area >= 0) {
                 open_gsl_archive("gsl_set_object.gsl");
                 load_area_object_set(i, sel.area, sel.terrain, sel.entities);
@@ -226,7 +226,7 @@ void populate_quest_floor_sets(void) {
                 close_gsl_archive();
             }
             break;
-        case 3:
+        case QUEST_FLOOR_DESIGNATION_EMPTY:
             break;
         }
     }
@@ -244,16 +244,16 @@ void set_quest_floor_designation(s16 mode, s32 floor, s32 terrain, s32 unused) {
         return;
     }
     switch (mode) {
-    case 0:
+    case QUEST_FLOOR_DESIGNATION_QUEST_DATA:
         set_floor_map_selection(floor, floor, terrain, 0);
         quest_floor_designations[floor] = mode;
         break;
-    case 2:
+    case QUEST_FLOOR_DESIGNATION_DESIGNATED_AREA_SETS:
         set_floor_map_selection(floor, floor, terrain, 0);
         quest_floor_designations[floor] = mode;
         break;
-    case 1:
-    case 3:
+    case QUEST_FLOOR_DESIGNATION_CURRENT_AREA_SETS:
+    case QUEST_FLOOR_DESIGNATION_EMPTY:
         quest_floor_designations[floor] = mode;
         break;
     }
@@ -264,16 +264,16 @@ void set_quest_floor_designation_ex(s16 mode, s32 floor, s32 area, s32 layout, s
         return;
     }
     switch (mode) {
-    case 0:
+    case QUEST_FLOOR_DESIGNATION_QUEST_DATA:
         set_floor_map_selection(floor, area, layout, 0);
         quest_floor_designations[floor] = mode;
         break;
-    case 2:
+    case QUEST_FLOOR_DESIGNATION_DESIGNATED_AREA_SETS:
         set_floor_map_selection(floor, area, layout, entities);
         quest_floor_designations[floor] = mode;
         break;
-    case 1:
-    case 3:
+    case QUEST_FLOOR_DESIGNATION_CURRENT_AREA_SETS:
+    case QUEST_FLOOR_DESIGNATION_EMPTY:
         quest_floor_designations[floor] = mode;
         break;
     default:
@@ -298,12 +298,12 @@ void TLobby::handle_msg_type1_for_idle_slots() {
     s32 i;
     for (i = 0; i < FLOOR_COUNT; i++) {
         switch (quest_floor_designations[i]) {
-        case 0:
+        case QUEST_FLOOR_DESIGNATION_QUEST_DATA:
             handle_msg_type1(i);
             break;
-        case 1:
-        case 2:
-        case 3:
+        case QUEST_FLOOR_DESIGNATION_CURRENT_AREA_SETS:
+        case QUEST_FLOOR_DESIGNATION_DESIGNATED_AREA_SETS:
+        case QUEST_FLOOR_DESIGNATION_EMPTY:
             break;
         }
     }
@@ -315,7 +315,7 @@ void TLobby::init_floor_encounter_sections() {
     for (i = 0; i < FLOOR_COUNT; i++) {
         ok = 0;
         switch (quest_floor_designations[i]) {
-        case 0:
+        case QUEST_FLOOR_DESIGNATION_QUEST_DATA:
             if (handle_msg_type2(i) != 0) {
                 ok = 1;
             }
@@ -323,9 +323,9 @@ void TLobby::init_floor_encounter_sections() {
                 load_quest_encounter_section(i);
             }
             break;
-        case 1:
-        case 2:
-        case 3:
+        case QUEST_FLOOR_DESIGNATION_CURRENT_AREA_SETS:
+        case QUEST_FLOOR_DESIGNATION_DESIGNATED_AREA_SETS:
+        case QUEST_FLOOR_DESIGNATION_EMPTY:
             break;
         }
         if (ok == 0) {

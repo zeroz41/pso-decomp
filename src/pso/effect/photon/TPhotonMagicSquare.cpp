@@ -53,7 +53,7 @@ TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, u16 o
     }
     pos.y += 2.0f;
     age = 0;
-    state = 0;
+    state = STATE_GROW_IN;
     duration = 55;
     fade_rate = 0.1f;
     flash_period = 2;
@@ -75,7 +75,7 @@ TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const
     copy_argb(&color, &color_palette[palette_index]);
     VecCopy(&this->pos, pos);
     age = 0;
-    state = 0;
+    state = STATE_GROW_IN;
     this->duration = duration;
     fade_rate = 0.04f;
     flash_period = 0xFFFFFF;
@@ -96,7 +96,7 @@ TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const
     copy_argb(&color, &color_palette[palette_index]);
     VecCopy(&this->pos, pos);
     age = 0;
-    state = 0;
+    state = STATE_GROW_IN;
     this->duration = duration;
     this->fade_rate = fade_rate;
     flash_period = 0xFFFFFF;
@@ -106,10 +106,10 @@ TPhotonMagicSquare::~TPhotonMagicSquare() {}
 
 void TPhotonMagicSquare::run_task() {
     if (age > duration) {
-        state = 1;
+        state = STATE_FADE_OUT;
     }
     switch (state) {
-    case 0:
+    case STATE_GROW_IN:
         if (color.a < 1.0f) {
             color.a = __fmadds(2.0f, fade_rate, color.a);
         }
@@ -118,7 +118,7 @@ void TPhotonMagicSquare::run_task() {
             scale.z = __fmadds(2.0f, fade_rate, scale.z);
         }
         break;
-    case 1:
+    case STATE_FADE_OUT:
         if (color.a > 0.0f) {
             color.a -= fade_rate;
         }

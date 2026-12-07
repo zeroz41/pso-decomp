@@ -7,6 +7,19 @@
 
 class TWindowEffectLight : public TObject {
 public:
+    // effect_kind: what the flash is drawn as.
+    enum kind_id {
+        // Outlines in one colour, over an action palette slot.
+        KIND_GREEN_OUTLINE = 0,
+        KIND_RED_OUTLINE = 1,
+        KIND_WHITE_OUTLINE = 2,
+        // Bars over a soft keyboard key, named after the columns the key spans.
+        KIND_KEY_1_COLUMN = 3,
+        KIND_KEY_2_COLUMNS = 4,
+        KIND_KEY_4_COLUMNS = 5,
+        KIND_KEY_10_COLUMNS = 6,
+    };
+
     static const char *class_name;
     TWindowEffectLight(void *position, s16 kind, u32 id);
     virtual ~TWindowEffectLight();

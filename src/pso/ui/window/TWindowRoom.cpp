@@ -15,7 +15,7 @@
 RoomWindowLayout room_window_layout_entries = {
     1,
     1,
-    { 3, { 10.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_TEXT, { 10.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
 };
 
 WindowDescriptor room_window_base_parameters = {

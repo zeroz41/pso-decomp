@@ -10,6 +10,14 @@ struct TWindowKeyBoardSoft;
 
 class TWindowChat : public TObject {
 public:
+    // inputMode (a u8): what the chat types with; X cycles through them while the text is empty.
+    enum input_mode_id {
+        INPUT_MODE_KEYBOARD = 0,    // the soft keyboard
+        INPUT_MODE_WORD_SELECT = 1, // TWindowDD
+        INPUT_MODE_SYMBOL_CHAT = 2, // TSymbolChatMenu
+        INPUT_MODE_COUNT = 3,
+    };
+
     static const char *class_name;
     virtual void render();
     TWindowChat(TObject *object, ChatShortcut *result);
@@ -44,7 +52,7 @@ public:
     class TWindowBase *auxiliaryWindow;
     class TSymbolChatMenu *symbolChatWindow;
     class TWindowDD *wordSelectWindow;
-    ChatShortcut *result; // what the player chose: kind 1 text, 2 word select, 3 symbol chat, then its payload
+    ChatShortcut *result; // what the player chose: its chat_shortcut_kind, then its payload
 public:
     void update();
     void handle_input();

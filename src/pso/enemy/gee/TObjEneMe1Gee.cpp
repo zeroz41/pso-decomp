@@ -77,7 +77,13 @@ s32 *gee_node4_diffuse;
 EnemyMoveParams me1_gee_init_params = { 225.0f, 0.0f, 0x600 };
 
 CollisionBody gee_collision_body = {
-    { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
+    { 0.0f, 0.0f, 0.0f },
+    8.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f,
 };
 
 const char *bm_ene_me1_gee_model_names[3] = { "me1_y_mb.nj", "needle_body.gj", NULL };
@@ -262,14 +268,14 @@ void TObjEneMe1Gee::init_state() {
     this->particle_emitter = 0;
     copy_argb(&this->core_color, (NJS_ARGB *)&me1_gee_map_core_default_vec4);
     this->core_color.a = 0.0f;
-    this->fade_mode = 0;
+    this->fade_mode = FADE_NONE;
     this->core_color_packed = 0;
     this->fade_sequence = 0;
     this->fade_step_timer = 0;
     this->fade_cursor = 0;
     this->copy_pos();
     TObjEneDD::set_part_position(this, &this->bodies->offset, 0);
-    this->mode = GEE_STATE_SPAWN;
+    this->mode = STATE_SPAWN;
     this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
     if (this->leader != NULL) {
         this->leader_id = this->leader->get_entity_id();
@@ -314,14 +320,14 @@ BmlResource *TObjEneMe1Gee::get_resource_bundle() {
 void TObjEneMe1Gee::refresh_target() {}
 
 void TObjEneMe1Gee::run_death_reaction() {
-    if ((this->mode != GEE_STATE_DEAD) && (this->mode != GEE_STATE_VANISH)) {
-        this->transition_enemy_state(GEE_STATE_DEAD);
+    if ((this->mode != STATE_DEAD) && (this->mode != STATE_VANISH)) {
+        this->transition_enemy_state(STATE_DEAD);
     }
 }
 
 void TObjEneMe1Gee::run_hit_reaction() {
-    if (this->mode != GEE_STATE_HURT) {
-        this->transition_enemy_state(GEE_STATE_HURT);
+    if (this->mode != STATE_HURT) {
+        this->transition_enemy_state(STATE_HURT);
     }
 }
 
@@ -467,20 +473,20 @@ void TObjEneMe1Gee::update() {
 
 void TObjEneMe1Gee::select_next_attack_state() {
     if (this->status_flags & 0x100) {
-        this->transition_enemy_state(GEE_STATE_MELEE_ATTACK);
+        this->transition_enemy_state(STATE_MELEE_ATTACK);
         return;
     }
     if (this->kind == 0) {
         if (this->attack_pattern < 2) {
-            this->transition_enemy_state(GEE_STATE_RANGED_ATTACK);
+            this->transition_enemy_state(STATE_RANGED_ATTACK);
             this->attack_pattern += 1;
             return;
         }
-        this->transition_enemy_state(GEE_STATE_MELEE_ATTACK);
+        this->transition_enemy_state(STATE_MELEE_ATTACK);
         this->attack_pattern = 0;
         return;
     }
-    this->transition_enemy_state(GEE_STATE_RANGED_ATTACK);
+    this->transition_enemy_state(STATE_RANGED_ATTACK);
 }
 
 void TObjEneMe1Gee::check_collisions() {
@@ -488,11 +494,11 @@ void TObjEneMe1Gee::check_collisions() {
 }
 
 void TObjEneMe1Gee::set_melee_body_flags() {
-    this->bodies->flags |= 0x28;
+    this->bodies->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY;
 }
 
 void TObjEneMe1Gee::clear_melee_body_flags() {
-    this->bodies->flags &= ~0x28;
+    this->bodies->flags &= ~(COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY);
 }
 
 s32 TObjEneMe1Gee::find_attack_target(f32 *out, f32 range) {
@@ -544,7 +550,7 @@ void TObjEneMe1Gee::spawn_members() {}
 s32 TObjEneMe1Gee::check_retreat_trigger() {
     if (this->status_flags & 0x40) {
         this->status_flags &= 0xFFFFFFBF;
-        this->transition_enemy_state(GEE_STATE_VANISH);
+        this->transition_enemy_state(STATE_VANISH);
         return 1;
     }
     return 0;
@@ -552,7 +558,7 @@ s32 TObjEneMe1Gee::check_retreat_trigger() {
 
 s32 TObjEneMe1Gee::check_death_trigger() {
     if (this->current_target == NULL) {
-        this->transition_enemy_state(GEE_STATE_RETURN_HOME);
+        this->transition_enemy_state(STATE_RETURN_HOME);
         return 1;
     }
     return 0;
@@ -582,27 +588,27 @@ s32 TObjEneMe1Gee::acquire_target(f32 range) {
 
 void TObjEneMe1Gee::update_fade_sequence() {
     switch (this->fade_mode) {
-    case 0:
+    case FADE_NONE:
         break;
-    case 1:
+    case FADE_OUT:
         if (this->core_color.a > 0.0f) {
             this->core_color.a -= 0.06f;
         } else {
             this->core_color.a = 0.0f;
-            this->fade_mode = 0;
+            this->fade_mode = FADE_NONE;
         }
         this->update_packed_color();
         break;
-    case 2:
+    case FADE_IN:
         if (this->core_color.a < 1.0f) {
             this->core_color.a += 0.06f;
         } else {
             this->core_color.a = 1.0f;
-            this->fade_mode = 0;
+            this->fade_mode = FADE_NONE;
         }
         this->update_packed_color();
         break;
-    case 3:
+    case FADE_SEQUENCE:
         (this->fade_step_timer)++;
         if ((f32)this->fade_step_timer >= 2.0f) {
             this->fade_step_timer = 0;
@@ -611,7 +617,7 @@ void TObjEneMe1Gee::update_fade_sequence() {
                 this->core_color.a = 0.0f;
                 break;
             case 'c':
-                this->fade_mode = 0;
+                this->fade_mode = FADE_NONE;
                 copy_argb(&this->core_color, (NJS_ARGB *)&gee_formation_reset_vec4);
                 break;
             case 'a':
@@ -626,7 +632,7 @@ void TObjEneMe1Gee::update_fade_sequence() {
 
 void TObjEneMe1Gee::start_fade_sequence(s32 sequence) {
     this->set_core_color(&gee_formation_fade_start_color);
-    this->fade_mode = 3;
+    this->fade_mode = FADE_SEQUENCE;
     this->fade_sequence = sequence;
     this->fade_step_timer = 2;
     this->fade_cursor = 0;
@@ -656,7 +662,7 @@ int TObjEneMe1Gee::has_no_members() {
 }
 
 void TObjEneMe1Gee::wake_leader() {
-    if (this->mode == GEE_STATE_HOVER) {
+    if (this->mode == STATE_HOVER) {
         this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
         this->leader->order_activation_now();
     }
@@ -739,55 +745,55 @@ void TObjEneMe1Gee::set_flag3c8_bit40() {
 // high_appear, which climbs at appear_speed.
 void TObjEneMe1Gee::dispatch_action(u32 state, s32 mode) {
     switch (state) {
-    case GEE_STATE_SPAWN:
+    case STATE_SPAWN:
         state_spawn(mode);
         break;
-    case GEE_STATE_APPEAR:
+    case STATE_APPEAR:
         state_appear(mode);
         break;
-    case GEE_STATE_HIGH_APPEAR:
+    case STATE_HIGH_APPEAR:
         state_high_appear(mode);
         break;
-    case GEE_STATE_HOVER:
+    case STATE_HOVER:
         state_hover(mode);
         break;
-    case GEE_STATE_ACTIVATE:
+    case STATE_ACTIVATE:
         state_activate(mode);
         break;
-    case GEE_STATE_RISE:
+    case STATE_RISE:
         state_rise(mode);
         break;
-    case GEE_STATE_FORMATION:
+    case STATE_FORMATION:
         state_formation(mode);
         break;
-    case GEE_STATE_RANGED_ATTACK:
+    case STATE_RANGED_ATTACK:
         state_ranged_attack(mode);
         break;
-    case GEE_STATE_MELEE_ATTACK:
+    case STATE_MELEE_ATTACK:
         state_melee_attack(mode);
         break;
-    case GEE_STATE_ORBIT:
+    case STATE_ORBIT:
         state_orbit(mode);
         break;
-    case GEE_STATE_REGROUP:
+    case STATE_REGROUP:
         state_regroup(mode);
         break;
-    case GEE_STATE_VANISH:
+    case STATE_VANISH:
         state_vanish(mode);
         break;
-    case GEE_STATE_HURT:
+    case STATE_HURT:
         hurt_state(mode);
         break;
-    case GEE_STATE_DEAD:
+    case STATE_DEAD:
         state_dead(mode);
         break;
-    case GEE_STATE_RETURN_HOME:
+    case STATE_RETURN_HOME:
         state_return_home(mode);
         break;
-    case GEE_STATE_MOTION_TEST:
+    case STATE_MOTION_TEST:
         state_motion_test(mode);
         break;
-    case GEE_STATE_MOVE_FORWARD:
+    case STATE_MOVE_FORWARD:
         state_move_forward(mode);
         break;
     }
@@ -797,10 +803,10 @@ void TObjEneMe1Gee::state_spawn(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(GEE_STATE_HOVER);
+        set_next_mode(STATE_HOVER);
         this->set_intangible();
         this->status_flags |= 0x400000;
-        this->fade_mode = 1;
+        this->fade_mode = FADE_OUT;
         this->stage = 0;
         return;
     case ENEMY_STATE_DECIDE:
@@ -809,9 +815,9 @@ void TObjEneMe1Gee::state_spawn(s32 mode) {
                 this->status_flags |= 0x100000;
             }
             if (this->status_flags & 0x02000000) {
-                this->transition_enemy_state(GEE_STATE_APPEAR);
+                this->transition_enemy_state(STATE_APPEAR);
             } else {
-                this->transition_enemy_state(GEE_STATE_HIGH_APPEAR);
+                this->transition_enemy_state(STATE_HIGH_APPEAR);
             }
         }
     case ENEMY_STATE_LEAVE:
@@ -830,17 +836,17 @@ void TObjEneMe1Gee::state_appear(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(GEE_STATE_HOVER);
+        set_next_mode(STATE_HOVER);
         this->status_flags &= 0xFFBFFFFF;
         this->set_intangible();
         this->actorFlags = (this->actorFlags & 0xFEFFFFFF);
-        this->fade_mode = 1;
+        this->fade_mode = FADE_OUT;
         fade.start_fade_in();
         play_area_sound_effect(&this->position);
         return;
     case ENEMY_STATE_DECIDE:
         if (this->fade.advance_toward_max() != 0) {
-            this->transition_enemy_state(GEE_STATE_HOVER);
+            this->transition_enemy_state(STATE_HOVER);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -861,35 +867,35 @@ void TObjEneMe1Gee::state_high_appear(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(GEE_STATE_HOVER);
+        this->set_next_mode(STATE_HOVER);
         this->status_flags &= 0xFFBFFFFF;
         this->status_flags &= 0xFFF7FFFF;
         this->actorFlags |= 0x01000000;
         this->set_intangible();
-        this->fade_mode = 1;
+        this->fade_mode = FADE_OUT;
         this->fade.start_fade_in();
         VecCopy(&pos, &this->position);
         pos.y += 150.0f;
         this->hover_y = pos.y;
         play_appear_effects(&pos);
         this->set_invulnerable();
-        this->stage = 0;
+        this->stage = HIGH_APPEAR_STAGE_FADE_IN;
         return;
     case ENEMY_STATE_DECIDE:
         if (this->status_flags & 0x80000) {
-            this->transition_enemy_state(GEE_STATE_HOVER);
+            this->transition_enemy_state(STATE_HOVER);
             this->clear_invulnerable();
         }
         return;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->stage) {
-        case 0:
+        case HIGH_APPEAR_STAGE_FADE_IN:
             if (this->fade.advance_toward_max() != 0) {
-                this->stage = 1;
+                this->stage = HIGH_APPEAR_STAGE_CLIMB;
             }
             break;
-        case 1:
+        case HIGH_APPEAR_STAGE_CLIMB:
             this->climb_to_hover_height();
             break;
         }
@@ -907,19 +913,19 @@ void TObjEneMe1Gee::state_hover(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(GEE_STATE_HOVER);
+        set_next_mode(STATE_HOVER);
         this->status_flags &= 0xFFBFFFFF;
         this->clear_intangible();
         this->actorFlags &= 0xFEFFFFFF;
-        this->fade_mode = 1;
+        this->fade_mode = FADE_OUT;
         break;
     case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (this->status_flags & 1) {
                 this->status_flags &= 0xFFFFFFFE;
-                this->transition_enemy_state(GEE_STATE_ACTIVATE);
+                this->transition_enemy_state(STATE_ACTIVATE);
             } else if (this->enemy_has_live_target() != 0) {
-                this->transition_enemy_state(GEE_STATE_ACTIVATE);
+                this->transition_enemy_state(STATE_ACTIVATE);
             }
         }
         break;
@@ -947,7 +953,7 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(GEE_STATE_ACTIVATE);
+        this->set_next_mode(STATE_ACTIVATE);
         this->status_flags &= 0xFFBFFFFF;
         this->clear_intangible();
         this->actorFlags &= 0xFEFFFFFF;
@@ -955,16 +961,16 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
         this->core_color.g = gee_formation_reset_vec4.g;
         this->core_color.b = gee_formation_reset_vec4.b;
         this->update_packed_color();
-        this->stage = 0;
+        this->stage = ACTIVATE_STAGE_DELAY;
         return;
     case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (this->status_flags & 2) {
                 this->status_flags &= ~0x2;
                 if (this->kind == 1) {
-                    this->transition_enemy_state(GEE_STATE_FORMATION);
+                    this->transition_enemy_state(STATE_FORMATION);
                 } else {
-                    this->transition_enemy_state(GEE_STATE_RISE);
+                    this->transition_enemy_state(STATE_RISE);
                 }
             }
         }
@@ -975,29 +981,29 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
         advance_animation();
         this->update_linked_position(200.0f);
         switch (this->stage) {
-        case 2:
+        case ACTIVATE_STAGE_UNUSED:
             break;
-        case 0:
+        case ACTIVATE_STAGE_DELAY:
             this->attack_delay -= 1;
             if (this->attack_delay <= 0) {
-                this->fade_mode = 2;
-                this->stage = 1;
+                this->fade_mode = FADE_IN;
+                this->stage = ACTIVATE_STAGE_FADE_IN;
             }
             break;
-        case 1:
-            if (this->fade_mode == 0) {
+        case ACTIVATE_STAGE_FADE_IN:
+            if (this->fade_mode == FADE_NONE) {
                 this->status_flags |= 0x8000;
                 switch (this->kind) {
                 case 0:
                     this->start_formation();
                 case 1:
-                    this->stage = 3;
+                    this->stage = ACTIVATE_STAGE_DONE;
                     break;
                 }
             }
             this->update();
             break;
-        case 3:
+        case ACTIVATE_STAGE_DONE:
             this->update();
             break;
         }
@@ -1014,7 +1020,7 @@ void TObjEneMe1Gee::state_rise(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(GEE_STATE_RISE);
+        set_next_mode(STATE_RISE);
         this->status_flags &= 0xFFBFFFFF;
         this->clear_intangible();
         this->actorFlags |= 0x01000000;
@@ -1041,14 +1047,14 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(GEE_STATE_FORMATION);
+        set_next_mode(STATE_FORMATION);
         this->status_flags &= 0xFFBFFFFF;
         this->clear_intangible();
         this->actorFlags |= 0x01000000;
-        this->stage = 0;
+        this->stage = FORMATION_STAGE_WAIT;
         return;
     case ENEMY_STATE_DECIDE:
-        if ((this->check_retreat_trigger() == 0) && (this->stage == 3)) {
+        if ((this->check_retreat_trigger() == 0) && (this->stage == FORMATION_STAGE_DONE)) {
             this->attack_count = 0;
             this->select_next_attack_state();
         }
@@ -1059,35 +1065,35 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
         advance_animation();
         this->update_linked_position(200.0f);
         switch (this->stage) {
-        case 0:
+        case FORMATION_STAGE_WAIT:
             if (this->status_flags & 4) {
                 this->status_flags &= ~0x4;
                 if (this->has_status_flag(0x200)) {
-                    this->stage = 1;
+                    this->stage = FORMATION_STAGE_FADE;
                     start_fade_sequence(1);
                 } else {
-                    this->stage = 2;
+                    this->stage = FORMATION_STAGE_HOVER;
                     start_fade_sequence(3);
                 }
             }
             update();
             this->update_upper_hover_height();
             break;
-        case 1:
-            if (this->fade_mode == 0) {
-                this->stage = 3;
+        case FORMATION_STAGE_FADE:
+            if (this->fade_mode == FADE_NONE) {
+                this->stage = FORMATION_STAGE_DONE;
             }
             update();
             this->update_upper_hover_height();
             break;
-        case 2:
+        case FORMATION_STAGE_HOVER:
             update();
-            if (this->fade_mode != 0) {
+            if (this->fade_mode != FADE_NONE) {
                 this->update_upper_hover_height();
             } else {
                 this->hover_toward(this->position.y + this->random_hover_height);
                 if (this->status_flags & 0x80000) {
-                    this->stage = 3;
+                    this->stage = FORMATION_STAGE_DONE;
                 }
             }
             break;
@@ -1104,29 +1110,30 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
     Vec *dir = &this->work_point;
     switch (mode) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(GEE_STATE_RANGED_ATTACK);
+        this->set_next_mode(STATE_RANGED_ATTACK);
         this->status_flags |= 0x10000;
         this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->actorFlags |= 0x1000000;
         this->set_core_color(&gee_formation_reset_vec4);
-        this->stage = 1;
+        this->stage = RANGED_ATTACK_STAGE_APPROACH;
         this->stage_timer = 0;
         this->eff_line = NULL;
         this->particle_emitter = NULL;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->check_retreat_trigger() == 0 && this->check_death_trigger() == 0 && this->stage == 6) {
+        if (this->check_retreat_trigger() == 0 && this->check_death_trigger() == 0 &&
+            this->stage == RANGED_ATTACK_STAGE_DONE) {
             if (this->status_flags & 0x100000) {
-                this->transition_enemy_state(GEE_STATE_ORBIT);
+                this->transition_enemy_state(STATE_ORBIT);
             } else {
-                this->transition_enemy_state(GEE_STATE_REGROUP);
+                this->transition_enemy_state(STATE_REGROUP);
             }
         }
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        if (this->stage == 1) {
+        if (this->stage == RANGED_ATTACK_STAGE_APPROACH) {
             if (this->update_linked_position(200.0f) == 0) {
                 break;
             }
@@ -1135,22 +1142,22 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
         }
         this->enemy_copy_target_destination();
         switch (this->stage) {
-        case 1:
+        case RANGED_ATTACK_STAGE_APPROACH:
             this->update_velocity();
             if (this->check_can_attack() != 0) {
-                this->stage = 2;
+                this->stage = RANGED_ATTACK_STAGE_START_AIM;
                 this->status_flags |= 0x40000;
             }
             enemy_turn_and_move_xz_slide(512, 0.5f);
             break;
-        case 2:
+        case RANGED_ATTACK_STAGE_START_AIM:
             this->update_velocity();
             this->update_angle();
-            this->stage = 3;
+            this->stage = RANGED_ATTACK_STAGE_AIM;
             this->set_core_color(&me1_gee_map_core_default_vec4);
             VecCopy(dir, &this->destination);
             break;
-        case 3: {
+        case RANGED_ATTACK_STAGE_AIM: {
             Vec d;
             this->update_velocity();
             this->update_angle();
@@ -1166,7 +1173,7 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
             this->stage_timer++;
             if (this->stage_timer > this->kind_params->aim_time) {
                 this->requested_action = 1;
-                this->stage = 4;
+                this->stage = RANGED_ATTACK_STAGE_SHOOT;
                 this->stage_timer = 0;
                 if (this->eff_line != NULL) {
                     this->eff_line->queue_destruction();
@@ -1182,10 +1189,10 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
             }
             break;
         }
-        case 4:
+        case RANGED_ATTACK_STAGE_SHOOT:
             this->stage_timer++;
             if (this->stage_timer >= 15) {
-                this->stage = 5;
+                this->stage = RANGED_ATTACK_STAGE_WAIT;
                 this->status_flags &= ~0x40000;
                 this->set_core_color(&gee_formation_reset_vec4);
                 this->attack_count++;
@@ -1209,14 +1216,14 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
                 }
             }
             break;
-        case 5:
+        case RANGED_ATTACK_STAGE_WAIT:
             this->stage_timer++;
             if (this->stage_timer > this->kind_params->shot_interval) {
                 this->stage_timer = 0;
                 if (this->attack_count >= this->kind_params->shots_per_attack) {
-                    this->stage = 6;
+                    this->stage = RANGED_ATTACK_STAGE_DONE;
                 } else {
-                    this->stage = 1;
+                    this->stage = RANGED_ATTACK_STAGE_APPROACH;
                 }
             }
             break;
@@ -1245,25 +1252,26 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(GEE_STATE_MELEE_ATTACK);
+        this->set_next_mode(STATE_MELEE_ATTACK);
         this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->actorFlags &= ~0x1000000;
         this->status_flags &= ~0x80000;
-        this->stage = 0;
+        this->stage = MELEE_ATTACK_STAGE_WAIT;
         this->stage_timer = 40;
         this->stage_counter = 0;
         this->work_speed = 0.0f;
         this->orbit_radius = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->check_retreat_trigger() == 0 && this->check_death_trigger() == 0 && this->stage == 5) {
-            this->transition_enemy_state(GEE_STATE_ORBIT);
+        if (this->check_retreat_trigger() == 0 && this->check_death_trigger() == 0 &&
+            this->stage == MELEE_ATTACK_STAGE_DONE) {
+            this->transition_enemy_state(STATE_ORBIT);
         }
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        if (this->stage == 0) {
+        if (this->stage == MELEE_ATTACK_STAGE_WAIT) {
             if (this->update_linked_position(200.0f) == 0) {
                 break;
             }
@@ -1271,17 +1279,17 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
             break;
         }
         switch (this->stage) {
-        case 0:
+        case MELEE_ATTACK_STAGE_WAIT:
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->update_angle();
             this->stage_timer++;
             if (this->stage_timer > 40) {
                 this->stage_timer = 0;
-                this->stage = 1;
+                this->stage = MELEE_ATTACK_STAGE_DASH;
                 if (this->status_flags & 0x40000) {
                     if (this->destination_distance < 40.0f) {
-                        this->stage = 2;
+                        this->stage = MELEE_ATTACK_STAGE_APPROACH;
                         this->set_core_color(&me1_gee_map_core_default_vec4);
                     }
                 } else if (this->destination_distance < 100.0f) {
@@ -1293,13 +1301,13 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
                             this->status_flags |= 0x40000;
                         }
                     } else {
-                        this->stage = 5;
+                        this->stage = MELEE_ATTACK_STAGE_DONE;
                     }
                 }
             }
             this->hover_toward(this->position.y + this->hover_offset);
             break;
-        case 1:
+        case MELEE_ATTACK_STAGE_DASH:
             if (this->stage_timer == 0) {
                 f32 z;
                 f32 x;
@@ -1332,14 +1340,14 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
             this->stage_timer++;
             if (this->stage_timer >= 4) {
                 this->stage_timer = 0;
-                this->stage = 0;
+                this->stage = MELEE_ATTACK_STAGE_WAIT;
                 this->clear_melee_body_flags();
             }
             this->hover_y += this->orbit_radius;
             this->move_to_wall_clamped_destination(this->destination_direction.x, this->destination_direction.z,
                                                    this->work_speed);
             break;
-        case 2:
+        case MELEE_ATTACK_STAGE_APPROACH:
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->update_angle();
@@ -1347,35 +1355,35 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
             if (this->destination_distance < 18.0f) {
                 if (this->is_hover_low()) {
                     this->stage_timer = 0;
-                    this->stage = 3;
+                    this->stage = MELEE_ATTACK_STAGE_START_STRIKE;
                 }
             } else {
                 if (this->destination_distance > 40.0f) {
-                    this->stage = 1;
+                    this->stage = MELEE_ATTACK_STAGE_DASH;
                 }
                 enemy_turn_and_move_xz_clamped(512, this->kind_params->melee_speed);
             }
             break;
-        case 3:
+        case MELEE_ATTACK_STAGE_START_STRIKE:
             this->requested_action = 1;
-            this->stage = 4;
+            this->stage = MELEE_ATTACK_STAGE_STRIKE;
             play_sound_effect(this->handle_message(0x3AD15), &this->body_center, 0, 0);
-        case 4:
+        case MELEE_ATTACK_STAGE_STRIKE:
             this->enemy_copy_target_destination();
             this->update_velocity();
             this->update_angle();
             this->stage_timer++;
             if (this->requested_action == 0) {
                 if (this->attack_count >= 3) {
-                    this->stage = 5;
+                    this->stage = MELEE_ATTACK_STAGE_DONE;
                 } else {
                     this->stage_timer = 0;
                     if (this->destination_distance < 13.0f) {
-                        this->stage = 3;
+                        this->stage = MELEE_ATTACK_STAGE_START_STRIKE;
                     } else if (this->destination_distance < 40.0f) {
-                        this->stage = 2;
+                        this->stage = MELEE_ATTACK_STAGE_APPROACH;
                     } else {
-                        this->stage = 1;
+                        this->stage = MELEE_ATTACK_STAGE_DASH;
                         this->set_core_color(&gee_formation_reset_vec4);
                         if (this->destination_distance > 100.0f) {
                             this->status_flags &= ~0x40000;
@@ -1397,7 +1405,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
             }
             this->update_hover_height();
             break;
-        case 5:
+        case MELEE_ATTACK_STAGE_DONE:
             break;
         }
         this->check_collisions();
@@ -1417,11 +1425,11 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(GEE_STATE_ORBIT);
+        this->set_next_mode(STATE_ORBIT);
         this->status_flags &= 0xFFBFFFFF;
         this->clear_intangible();
         this->attack_count = 0;
-        this->stage = 1;
+        this->stage = ORBIT_STAGE_CIRCLE;
         this->set_melee_body_flags();
         this->stage_timer = 0;
         this->stage_counter = 0;
@@ -1442,7 +1450,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
         this->advance_animation();
         if (this->update_linked_position(200.0f) != 0) {
             switch (this->stage) {
-            case 1: {
+            case ORBIT_STAGE_CIRCLE: {
                 if (this->stage_timer == 0) {
                     f32 t;
                     this->enemy_copy_target_destination();
@@ -1465,7 +1473,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
                 this->stage_timer++;
                 if (this->stage_timer >= 8) {
                     this->stage_counter++;
-                    this->stage = 0;
+                    this->stage = ORBIT_STAGE_WAIT;
                     this->clear_melee_body_flags();
                 }
                 this->hover_y += this->work_speed;
@@ -1483,7 +1491,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
                 this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z)) + ANGLE_DEGREES(180);
                 break;
             }
-            case 0:
+            case ORBIT_STAGE_WAIT:
                 this->enemy_copy_target_destination();
                 this->update_velocity();
                 this->update_angle();
@@ -1491,7 +1499,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
                 this->stage_timer++;
                 if (this->stage_timer > 30) {
                     this->stage_timer = 0;
-                    this->stage = 1;
+                    this->stage = ORBIT_STAGE_CIRCLE;
                 }
                 break;
             }
@@ -1508,7 +1516,7 @@ void TObjEneMe1Gee::state_regroup(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(GEE_STATE_REGROUP);
+        this->set_next_mode(STATE_REGROUP);
         this->status_flags &= 0xFFBFFFFF;
         this->set_intangible();
         if (this->kind == 1) {
@@ -1519,7 +1527,7 @@ void TObjEneMe1Gee::state_regroup(s32 mode) {
         return;
     case ENEMY_STATE_DECIDE:
         if ((this->check_retreat_trigger() == 0) && (this->destination_distance < 1.0f)) {
-            this->transition_enemy_state(GEE_STATE_FORMATION);
+            this->transition_enemy_state(STATE_FORMATION);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1548,15 +1556,15 @@ void TObjEneMe1Gee::hurt_state(s32 mode) {
         this->actorFlags &= ~0x1000000;
         this->stage = 0;
         if (this->hover_y > 5.0f + (this->position.y + this->hover_height)) {
-            this->stage_timer = 0;
+            this->stage_timer = HURT_STAGE_DROP;
         } else {
-            this->stage_timer = 2;
+            this->stage_timer = HURT_STAGE_WAIT;
         }
         this->work_speed = 0.0f;
         this->orbit_radius = 0.0f;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->stage_timer == 3) {
+        if (this->stage_timer == HURT_STAGE_DONE) {
             this->transition_enemy_state(this->next_mode);
         }
         break;
@@ -1569,35 +1577,35 @@ void TObjEneMe1Gee::hurt_state(s32 mode) {
         this->velocity.x = v.x * len;
         this->velocity.z = v.z * len;
         switch (this->stage_timer) {
-        case 0:
+        case HURT_STAGE_DROP:
             this->work_speed -= 0.13f;
             if (this->work_speed < -4.0f) {
                 this->work_speed = -4.0f;
             }
             this->hover_y += this->work_speed;
             if (this->hover_y < 12.0f + (this->position.y + this->hover_height)) {
-                this->stage_timer = 1;
+                this->stage_timer = HURT_STAGE_BRAKE;
                 if (this->work_speed > -2.0f) {
                     this->work_speed = -2.0f;
                 }
                 this->orbit_radius = (this->work_speed * this->work_speed) / 30.0f;
             }
             break;
-        case 1:
+        case HURT_STAGE_BRAKE:
             this->work_speed += this->orbit_radius;
             this->hover_y += this->work_speed;
             if (this->work_speed >= 0.0f) {
                 if (this->hover_y > this->position.y + this->hover_height) {
                     this->hover_y = this->position.y + this->hover_height;
                     this->stage = 0;
-                    this->stage_timer = 2;
+                    this->stage_timer = HURT_STAGE_WAIT;
                 }
             }
             break;
-        case 2:
+        case HURT_STAGE_WAIT:
             this->stage++;
             if (this->stage >= this->kind_params->hurt_wait_time) {
-                this->stage_timer = 3;
+                this->stage_timer = HURT_STAGE_DONE;
             }
             break;
         }
@@ -1614,7 +1622,7 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(GEE_STATE_VANISH);
+        this->set_next_mode(STATE_VANISH);
         this->set_intangible();
         this->status_flags &= 0xFFBFFFFF;
         this->actorFlags |= ACTOR_FLAG_DEAD;
@@ -1640,13 +1648,13 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
 void TObjEneMe1Gee::state_return_home(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(GEE_STATE_RETURN_HOME);
+        set_next_mode(STATE_RETURN_HOME);
         this->status_flags &= 0xFFBFFFFF;
         this->clear_intangible();
-        this->stage = 0;
+        this->stage = RETURN_HOME_STAGE_WAIT;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->stage == 2) {
+        if (this->stage == RETURN_HOME_STAGE_DONE) {
             this->select_next_attack_state();
         }
     case ENEMY_STATE_LEAVE:
@@ -1654,17 +1662,17 @@ void TObjEneMe1Gee::state_return_home(s32 mode) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         if (this->update_linked_position(200.0f) != 0) {
-            this->stage = 2;
+            this->stage = RETURN_HOME_STAGE_DONE;
         }
         switch (this->stage) {
-        case 0:
+        case RETURN_HOME_STAGE_WAIT:
             this->stage_timer += 1;
             if (this->stage_timer >= 60) {
-                this->stage = 1;
+                this->stage = RETURN_HOME_STAGE_RETURN;
             }
             this->hover_toward(this->position.y + this->hover_offset);
             break;
-        case 1:
+        case RETURN_HOME_STAGE_RETURN:
             set_target_destination(&this->home_position);
             this->update_velocity();
             update_angle();
@@ -1795,14 +1803,14 @@ void TObjEneMe1Gee::render() {
         translate_matrix(0, 0.0f, this->hover_offset, 0.0f);
         rotate_matrix_y(0, this->rotation.y);
         draw_now = 1;
-        if ((this->mode == GEE_STATE_APPEAR) || (this->mode == GEE_STATE_VANISH)) {
+        if ((this->mode == STATE_APPEAR) || (this->mode == STATE_VANISH)) {
             this->fade.set_flags_and_apply_damage_color();
             if (this->defer_render() != 0) {
                 draw_now = 0;
             }
         }
         if (draw_now != 0) {
-            if (this->mode != GEE_STATE_SELF_DESTRUCT) {
+            if (this->mode != STATE_SELF_DESTRUCT) {
                 me1_gee_render_node_index = 0;
                 gee_camera_ctrl_step_ptr = this->node_points;
                 set_chunk_model_node_callback(advance_camera_ctrl_step);
@@ -1825,7 +1833,7 @@ void TObjEneMe1Gee::render() {
                 set_chunk_model_node_callback(NULL);
             }
         }
-        if ((this->mode == GEE_STATE_APPEAR) || (this->mode == GEE_STATE_VANISH)) {
+        if ((this->mode == STATE_APPEAR) || (this->mode == STATE_VANISH)) {
             this->fade.clear_flag_and_notify();
         }
         pop_matrix();
@@ -1912,11 +1920,11 @@ void TObjEneMe1GeeLeader::select_next_attack_state() {
     case 0:
     case 1:
         this->attack_pattern++;
-        this->transition_enemy_state(GEE_STATE_RANGED_ATTACK);
+        this->transition_enemy_state(STATE_RANGED_ATTACK);
         break;
     case 2:
         this->attack_pattern = 0;
-        this->transition_enemy_state(GEE_STATE_MELEE_ATTACK);
+        this->transition_enemy_state(STATE_MELEE_ATTACK);
         break;
     }
 }
@@ -1968,7 +1976,7 @@ s32 TObjEneMe1GeeLeader::check_retreat_trigger() {
     s32 i;
     if (this->status_flags & 0x40) {
         this->status_flags &= ~0x40;
-        this->transition_enemy_state(GEE_STATE_VANISH);
+        this->transition_enemy_state(STATE_VANISH);
         for (i = 0; i < this->member_count; i++) {
             this->members[i]->set_flag3c8_bit40();
         }
@@ -1990,7 +1998,7 @@ void TObjEneMe1GeeLeader::remove_member(TObjEneMe1Gee *member) {
             break;
         }
     }
-    if ((s32)this->formation_state == 3) {
+    if ((s32)this->formation_state == FORMATION_STATE_FIRST_WAVE_OUT) {
         s32 lim = (s32)ceil_to_float((f32)this->member_total / (f32)this->kind_params->group_size);
         if (this->member_count <= this->member_total - lim) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
@@ -2031,16 +2039,16 @@ void TObjEneMe1GeeLeader::update_formation_state() {
 
     if (this->status_flags & 0x10) {
         this->status_flags &= ~0x10;
-        this->formation_state = 7;
+        this->formation_state = FORMATION_STATE_SIGNAL_RELEASE;
     }
     switch (this->formation_state) {
-    case 1:
+    case FORMATION_STATE_SIGNAL_FIRST_WAVE:
         this->start_fade_sequence(0);
-        this->formation_state = 2;
+        this->formation_state = FORMATION_STATE_ORDER_FIRST_WAVE;
         break;
-    case 2:
-        if (this->fade_mode == 0) {
-            this->formation_state = 3;
+    case FORMATION_STATE_ORDER_FIRST_WAVE:
+        if (this->fade_mode == FADE_NONE) {
+            this->formation_state = FORMATION_STATE_FIRST_WAVE_OUT;
             this->status_flags &= ~8;
             copy_argb(&this->core_color, (NJS_ARGB *)&gee_formation_reset_vec4);
             for (i = 0; i < this->member_count; i++) {
@@ -2050,19 +2058,19 @@ void TObjEneMe1GeeLeader::update_formation_state() {
             }
         }
         break;
-    case 3:
+    case FORMATION_STATE_FIRST_WAVE_OUT:
         if (this->status_flags & 8) {
-            this->formation_state = 4;
+            this->formation_state = FORMATION_STATE_SIGNAL_SECOND_WAVE;
         }
         break;
-    case 4:
+    case FORMATION_STATE_SIGNAL_SECOND_WAVE:
         this->start_fade_sequence(2);
-        this->formation_state = 5;
+        this->formation_state = FORMATION_STATE_ORDER_SECOND_WAVE;
         break;
-    case 5:
-        if (this->fade_mode == 0) {
+    case FORMATION_STATE_ORDER_SECOND_WAVE:
+        if (this->fade_mode == FADE_NONE) {
             copy_argb(&this->core_color, (NJS_ARGB *)&gee_formation_reset_vec4);
-            this->formation_state = 6;
+            this->formation_state = FORMATION_STATE_SECOND_WAVE_OUT;
             for (i = 0; i < this->member_count; i++) {
                 if (this->members[i]->has_status_flag(0x100)) {
                     this->members[i]->order_attack();
@@ -2070,13 +2078,13 @@ void TObjEneMe1GeeLeader::update_formation_state() {
             }
         }
         break;
-    case 7:
+    case FORMATION_STATE_SIGNAL_RELEASE:
         this->start_fade_sequence(4);
-        this->formation_state = 8;
+        this->formation_state = FORMATION_STATE_RELEASE;
         break;
-    case 8:
-        if (this->fade_mode == 0) {
-            this->formation_state = 9;
+    case FORMATION_STATE_RELEASE:
+        if (this->fade_mode == FADE_NONE) {
+            this->formation_state = FORMATION_STATE_RELEASED;
             copy_argb(&this->core_color, (NJS_ARGB *)&gee_formation_reset_vec4);
             for (j = 0; j < this->member_count; j++) {
                 this->members[j]->release_from_formation();
@@ -2084,7 +2092,7 @@ void TObjEneMe1GeeLeader::update_formation_state() {
             this->release_from_formation();
         }
         break;
-    case 9:
+    case FORMATION_STATE_RELEASED:
         break;
     }
 }
@@ -2098,12 +2106,12 @@ void TObjEneMe1GeeLeader::state_activate(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(GEE_STATE_ACTIVATE);
+        this->set_next_mode(STATE_ACTIVATE);
         this->clear_intangible();
         this->core_color.r = gee_formation_reset_vec4.r;
         this->core_color.g = gee_formation_reset_vec4.g;
         this->core_color.b = gee_formation_reset_vec4.b;
-        this->stage = 0;
+        this->stage = ACTIVATE_STAGE_DELAY;
         for (k = 2, i = 0; i < this->member_count; k += 2, i++) {
             this->members[i]->order_activation(this->current_target, k);
         }
@@ -2111,23 +2119,23 @@ void TObjEneMe1GeeLeader::state_activate(s32 msg) {
     case ENEMY_STATE_DECIDE:
         if (this->status_flags & 2) {
             this->status_flags &= ~2;
-            this->formation_state = 1;
-            this->transition_enemy_state(GEE_STATE_RISE);
+            this->formation_state = FORMATION_STATE_SIGNAL_FIRST_WAVE;
+            this->transition_enemy_state(STATE_RISE);
         }
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
         this->update_linked_position(200.0f);
         switch (this->stage) {
-        case 0:
+        case ACTIVATE_STAGE_DELAY:
             (this->attack_delay)--;
             if (this->attack_delay <= 0) {
-                this->fade_mode = 2;
-                this->stage = 1;
+                this->fade_mode = FADE_IN;
+                this->stage = ACTIVATE_STAGE_FADE_IN;
             }
             break;
-        case 1:
-            if (this->fade_mode == 0) {
+        case ACTIVATE_STAGE_FADE_IN:
+            if (this->fade_mode == FADE_NONE) {
                 this->status_flags |= 0x8000;
                 for (j = 0; j < this->member_count; j++) {
                     if (!this->members[j]->is_activated()) {
@@ -2157,7 +2165,7 @@ void TObjEneMe1GeeLeader::state_rise(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(GEE_STATE_RISE);
+        this->set_next_mode(STATE_RISE);
         this->clear_intangible();
         break;
     case ENEMY_STATE_DECIDE:

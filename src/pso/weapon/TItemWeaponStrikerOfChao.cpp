@@ -21,7 +21,7 @@ TItem *TItemWeaponStrikerOfChao::create(TItemData *item) {
 }
 
 TItemWeaponStrikerOfChao::TItemWeaponStrikerOfChao(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     swing_angle = 0;
     swing_rising = 1;
 }

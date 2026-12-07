@@ -5,12 +5,28 @@
 
 struct GbaJoybootState;
 
-// The program sent to the GBA; a larger one is not sent (TLobby::update_alloc_size).
-enum GbaDownloadBufferSize { GBA_DOWNLOAD_BUFFER_SIZE = 0x40000 };
+// gba_download_state, the progress of the joyboot download to the GBA: reset by gba_joyboot_set_send_buffer, RETRY
+// while the GBA is not ready, TIMED_OUT after 120 failed tries, TRANSFERRING once GBAJoyBootAsync started and DONE from
+// its callback.
+enum gba_download_state_id {
+    GBA_DOWNLOAD_IDLE = 0,
+    GBA_DOWNLOAD_RETRY = 1,
+    GBA_DOWNLOAD_TIMED_OUT = 2,
+    GBA_DOWNLOAD_TRANSFERRING = 3,
+    GBA_DOWNLOAD_DONE = 4,
+};
+
+// GbaJoybootState::phase, the steps of update_gba_joyboot_transfer.
+enum gba_joyboot_phase {
+    GBA_JOYBOOT_PHASE_WAIT_DEVICE = 0,
+    GBA_JOYBOOT_PHASE_PREPARE_IMAGE = 1,
+    GBA_JOYBOOT_PHASE_START = 2,
+    GBA_JOYBOOT_PHASE_TRANSFER = 3,
+};
 
 extern u8 *gba_download_data_buffer;
 extern u32 gba_download_data_size;
-extern volatile s32 gba_download_state;
+extern volatile gba_download_state_id gba_download_state;
 extern u8 gba_identifier_value;
 extern u16 gba_identifier_slot_plus_1;
 

@@ -38,8 +38,14 @@ __declspec(section ".data") const char *bm_obj_door_space_motion_names[2] = { "f
 BmlResourceDescriptor bm_obj_door_space_resource_descriptor = { "bm_obj_door_space.bml", bm_obj_door_space_model_names,
                                                                 bm_obj_door_space_motion_names, 1, 1 };
 
-CollisionBody door_four_light_collision_body_params = { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003,
-                                                        { 0.0f, 0.0f, 0.0f },  0.0f };
+CollisionBody door_four_light_collision_body_params = { { 0.0f, 20.0f, 0.0f },
+                                                        10.0f,
+                                                        20.0f,
+                                                        COLLISION_SHAPE_BOX,
+                                                        COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                            COLLISION_BODY_OBJECT,
+                                                        { 0.0f, 0.0f, 0.0f },
+                                                        0.0f };
 
 const char *door_four_light_ruins_class_name = "TODoorFourLightRuins";
 const FourLightNodeTable door_four_light_ruins_index_table = { 3, 4, 6, 8, 2, 5, 7, 9 };
@@ -97,7 +103,7 @@ void TODoorFourLightRuins::render() {
             return;
         case DOOR_CLOSED:
             cc = this->lock_mode;
-            if ((cc == 2) || (cc == 3)) {
+            if ((cc == LOCK_SWITCH) || (cc == LOCK_SWITCH_LATCH)) {
                 draw_model_and_lights();
                 return;
             }
@@ -297,7 +303,7 @@ void TODoorFourLightSpace::render() {
             return;
         case DOOR_CLOSED:
             cc = this->lock_mode;
-            if ((cc == 2) || (cc == 3)) {
+            if ((cc == LOCK_SWITCH) || (cc == LOCK_SWITCH_LATCH)) {
                 draw_lights();
                 return;
             }

@@ -55,9 +55,11 @@ const char *TObjHashiVersus1::class_name = "TObjHashiVersus1";
 const char *TObjHashiVersus2::class_name = "TObjHashiVersus2";
 
 // Boxes 9 deep and 40 wide along the bridge.
+// clang-format off
 CollisionBody hashi_collision_bodies[1] = {
-    { { 0.0f, 0.0f, 30.0f }, 9.0f, 40.0f, 1, 0x10003 },
+    { { 0.0f, 0.0f, 30.0f }, 9.0f, 40.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT },
 };
+// clang-format on
 CollisionBody hashi_versus1_collision_bodies[2] = {
     { { 0.0f, 0.0f, 15.0f }, 9.0f, 40.0f, 1, 0x10003 },
     { { 0.0f, 0.0f, -15.0f }, 9.0f, 40.0f, 1, 0x10003 },
@@ -109,11 +111,11 @@ TObjHashiBase::TObjHashiBase(TObject *parent, ObjectSetData *set_data) : TObjMap
     view_range = hashi_view_depth;
     model_radius = hashi_model_radius;
     if (is_current_floor_switch_set((u16)switchId) == 1) {
-        object_state = 2;
+        object_state = STATE_RAISED;
         raisedHeight = position.y;
         riseSpeed = hashi_rise_speed;
     } else {
-        object_state = 0;
+        object_state = STATE_WAIT_FOR_SWITCH;
         raisedHeight = position.y;
         position.y -= hashi_start_drop;
         riseSpeed = hashi_rise_speed;
@@ -126,29 +128,29 @@ void TObjHashiBase::run_task() {
     f32 height;
     s32 index;
     switch (object_state) {
-    case 0:
+    case STATE_WAIT_FOR_SWITCH:
         if (is_current_floor_switch_set((u16)switchId)) {
-            object_state = 1;
+            object_state = STATE_RISING;
             return;
         }
         break;
-    case 1:
+    case STATE_RISING:
         position.y += riseSpeed;
         if (position.y > (height = raisedHeight)) {
             position.y = height;
-            object_state = 2;
+            object_state = STATE_RAISED;
             return;
         }
         break;
-    case 2:
+    case STATE_RAISED:
         index = 0;
         while (index < body_count) {
-            set_indexed_flags(index, 8);
+            set_indexed_flags(index, COLLISION_BODY_IGNORE_PLAYER);
             ++index;
         }
-        object_state = 3;
+        object_state = STATE_DONE;
         break;
-    case 3:
+    case STATE_DONE:
         break;
     }
 }

@@ -149,16 +149,16 @@ void draw_loading_overlay(void) {
 void render_info_icon_overlay(void) {
     s32 instance = get_card_load_sequence_state();
     switch (instance) {
-    case 5:
-    case 6:
-    case 11:
-    case 12:
-    case 15:
-    case 19:
+    case CARD_LOAD_SEQUENCE_START_CHARACTER_WRITE:
+    case CARD_LOAD_SEQUENCE_WAIT_CHARACTER_WRITE:
+    case CARD_LOAD_SEQUENCE_WAIT_CHARACTER_WRITE_UNUSED:
+    case CARD_LOAD_SEQUENCE_WAIT_GUILD_CARD_WRITE:
+    case CARD_LOAD_SEQUENCE_WAIT_SYSTEM_FILE_WRITE:
+    case CARD_LOAD_SEQUENCE_WAIT_SLOT_A_CHARACTER_WRITE:
         update_pulse_colors(0);
         draw_loading_overlay();
         return;
-    case 18:
+    case CARD_LOAD_SEQUENCE_WAIT_SLOT_B_CHARACTER_WRITE:
         update_pulse_colors(1);
         draw_loading_overlay();
     default:

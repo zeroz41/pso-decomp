@@ -29,10 +29,10 @@ TItemWeaponPanzerFaust::TItemWeaponPanzerFaust(TObject *parent, TItemData *item)
     pad_1f8 = 0.1f;
     reload_timer = 0;
     shot_speed = 10.0f;
-    set_weapon_flags(0x8000);
+    set_weapon_flags(WEAPON_FLAG_SHOT_MODEL);
     if (get_item_index() == 1) {
         pad_238 = 10.0f;
-        descriptor_flags = 0x80;
+        descriptor_flags = ATTACK_COL_FLAG_NO_DIRECT_HIT;
     } else {
         pad_238 = 2.5f;
         descriptor_flags = 0;

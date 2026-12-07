@@ -94,7 +94,7 @@ TObjBase *TObjDoor::create(ObjectSetData *set_data) {
 TObjDoor::TObjDoor(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
     this->m_name = name;
     apply_object_set_data(set_data);
-    this->state = DOOR_STATE_LOCKED;
+    this->state = STATE_LOCKED;
     this->accentFrame = 0.0f;
     this->frame = 0.0f;
     this->behavior = 1;
@@ -104,11 +104,11 @@ TObjDoor::TObjDoor(TObject *parent, ObjectSetData *set_data) : TObjCollidable(pa
     this->phase = 0;
     this->switchId = (u8)this->set_params[0];
     this->label = (u8)((u32)this->set_params[0] >> 8) % 10;
-    if (this->cameraMode < 0) {
-        this->cameraMode = 0;
+    if (this->cameraMode < CAMERA_NONE) {
+        this->cameraMode = CAMERA_NONE;
     }
-    if (this->cameraMode > 1) {
-        this->cameraMode = 1;
+    if (this->cameraMode > CAMERA_PENDING) {
+        this->cameraMode = CAMERA_PENDING;
     }
     init_collision_body_parts(this, &collision_desc, 1);
     this->actorFlags |= ACTOR_FLAG_OBJECT;
@@ -121,19 +121,19 @@ TObjDoor::~TObjDoor() {
 }
 
 void TObjDoor::run_task() {
-    static void (TObjDoor::*update_fns[6])() = {
+    static void (TObjDoor::*update_fns[STATE_STATE_COUNT])() = {
         &TObjDoor::update_locked_pulse, &TObjDoor::update_anim,         &TObjDoor::draw_closed_glow,
         &TObjDoor::update_closing,      &TObjDoor::update_opening_glow, &TObjDoor::update_open,
     };
-    TObjDoor_state saved = this->state;
+    state_id saved = this->state;
     if (door_masterkey_on != 0) {
-        this->state = DOOR_STATE_LOCKED;
-        set_indexed_flags(0, 1);
+        this->state = STATE_LOCKED;
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
     } else {
         update_state();
     }
     (this->*update_fns[this->state])();
-    if (this->state == DOOR_STATE_LOCKED) {
+    if (this->state == STATE_LOCKED) {
         minimap_render_gate(&this->position, 0xFFFF0000, this->rotation.y, 0, 0);
     } else {
         minimap_render_gate(&this->position, 0xFF00FF00, this->rotation.y, 0, 0);
@@ -146,30 +146,30 @@ void TObjDoor::run_task() {
 void TObjDoor::update_state() {
     Vec target, position;
     switch (this->state) {
-    case DOOR_STATE_LOCKED:
+    case STATE_LOCKED:
         if (is_current_floor_switch_set((u16)this->switchId) == 1) {
             if (door_masterkey_on == 0)
                 this->accentFrame = 0.0f;
-            if (this->cameraMode == 0)
-                this->state = DOOR_STATE_CLOSED;
+            if (this->cameraMode == CAMERA_NONE)
+                this->state = STATE_CLOSED;
             else
-                this->state = DOOR_STATE_UNLOCK_CAMERA;
+                this->state = STATE_UNLOCK_CAMERA;
         }
-        set_indexed_flags(0, 1);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
         return;
-    case DOOR_STATE_UNLOCK_CAMERA:
-        if (this->cameraMode == 1 && activate_camera_mode(CAMERA_MODE_FIXED) != 0) {
+    case STATE_UNLOCK_CAMERA:
+        if (this->cameraMode == CAMERA_PENDING && activate_camera_mode(CAMERA_MODE_FIXED) != 0) {
             VecCopy(&target, &this->position);
             VecCopy(&position, (const Vec *)((f32 *)&this->scale));
             set_active_camera_pose(&position, &target);
-            this->cameraMode = 2;
+            this->cameraMode = CAMERA_ACTIVE;
         }
-        if (this->cameraMode == 2) {
+        if (this->cameraMode == CAMERA_ACTIVE) {
             s32 ticks = this->cameraTicks - 1;
             this->cameraTicks = ticks;
             if (ticks == 0) {
                 restore_player_cameras();
-                this->state = DOOR_STATE_CLOSED;
+                this->state = STATE_CLOSED;
                 return;
             }
         }
@@ -179,50 +179,50 @@ void TObjDoor::update_state() {
                 this->accentFrame = 0.0f;
         }
         return;
-    case DOOR_STATE_CLOSED:
-        set_indexed_flags(0, 1);
+    case STATE_CLOSED:
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
         if (check_player_door_proximity(this, 0, 70.0f)) {
             this->frame = 0.0f;
-            this->state = DOOR_STATE_OPENING;
-            clear_player_status_flag(0, 1);
+            this->state = STATE_OPENING;
+            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         }
         break;
-    case DOOR_STATE_OPENING:
+    case STATE_OPENING:
         play_persistent_sound(0x49e08, this, &this->position, 0, 0);
         this->frame += 1.8f;
         if (this->frame > (motion_table[0]->nbFrame - 1)) {
             this->frame = (motion_table[0]->nbFrame - 1);
-            this->state = DOOR_STATE_OPEN;
+            this->state = STATE_OPEN;
         }
         break;
-    case DOOR_STATE_CLOSING:
+    case STATE_CLOSING:
         play_persistent_sound(0x49e08, this, &this->position, 0, 0);
         this->frame -= 1.8f;
         if (this->frame < 0.0f) {
             this->frame = 0.0f;
-            this->state = DOOR_STATE_CLOSED;
+            this->state = STATE_CLOSED;
         }
         break;
-    case DOOR_STATE_OPEN:
-        clear_player_status_flag(0, 1);
+    case STATE_OPEN:
+        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         if (check_player_door_proximity(this, 1, 100.0f)) {
-            this->state = DOOR_STATE_CLOSING;
-            set_indexed_flags(0, 1);
+            this->state = STATE_CLOSING;
+            set_indexed_flags(0, COLLISION_BODY_ENABLED);
         }
         break;
     }
 }
 
 void TObjDoor::render() {
-    static void (TObjDoor::*draw_fns[6])() = {
+    static void (TObjDoor::*draw_fns[STATE_STATE_COUNT])() = {
         &TObjDoor::draw_locked,  &TObjDoor::update_timer, &TObjDoor::draw_closed,
         &TObjDoor::draw_closing, &TObjDoor::draw_opening, &TObjDoor::draw_model,
     };
-    TObjDoor_state saved = this->state;
+    state_id saved = this->state;
     if (door_masterkey_on != 0) {
-        this->state = DOOR_STATE_LOCKED;
+        this->state = STATE_LOCKED;
     }
-    if (this->state == DOOR_STATE_LOCKED || this->state == DOOR_STATE_CLOSED) {
+    if (this->state == STATE_LOCKED || this->state == STATE_CLOSED) {
         if (is_visible(700.0f, 250.0f)) {
             (this->*draw_fns[this->state])();
         }

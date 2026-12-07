@@ -7,6 +7,6 @@
 void TWindowMenuIconLine::clear_decided() {
     this->state_flags &= ~0x2;
     if (this->status_display != NULL) {
-        this->status_display->set_state(1);
+        this->status_display->set_state(HEADING_STATE_ACTIVE);
     }
 }

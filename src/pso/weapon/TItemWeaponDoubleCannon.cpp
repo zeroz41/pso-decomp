@@ -34,7 +34,7 @@ TItem *TItemWeaponDoubleCannon::create(TItemData *item) {
 }
 
 TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x100022);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_NORMAL | WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_speed = 10.0f;
     rotation_z = 0;
 }
@@ -100,7 +100,7 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
     if (found == 0) {
         Vec off;
         push_matrix_from(identity_matrix);
-        WeaponRangeRecord *range = get_weapon_range_record(this, 2);
+        WeaponRangeRecord *range = get_weapon_range_record(this, PLAYER_ATTACK_KIND_SPECIAL);
         off.x = off.y = 0.0f;
         off.z = range->reach;
         rotate_matrix_y(0, owner->rotation.y);
@@ -121,7 +121,7 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
             CollisionBody *part = &t->bodies[e->get_captured_target_collider_index()];
             CapturedTarget *e2 = ext->get_captured_target_entry(i);
             atk.reserved = 0;
-            atk.kind = 1;
+            atk.kind = PLAYER_ATTACK_KIND_HEAVY;
             atk.source = owner->get_entity_id();
             atk.target = t->get_entity_id();
             atk.weapon = get_item_id();
@@ -131,7 +131,7 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
         }
     }
     {
-        WeaponRangeRecord *range = get_weapon_range_record(this, 2);
+        WeaponRangeRecord *range = get_weapon_range_record(this, PLAYER_ATTACK_KIND_SPECIAL);
         s32 ang = owner->rotation.y;
         Vec o;
         Vec v;

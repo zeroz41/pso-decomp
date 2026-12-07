@@ -14,12 +14,34 @@ class TObjEnePanarms;
 
 class TObjEnePanBARA : public TObjEnemy {
 public:
+    // States of a Pan Arms half, named after their {enter, update} pairs in panarms_state_fn_table (14 is left unnamed).
+    enum state_id {
+        STATE_RESET = 0,
+        STATE_SPLIT = 1,
+        STATE_WAIT = 2,
+        STATE_MOVE_TO_TARGET = 3,
+        STATE_SLIDE_IN = 4,
+        STATE_MERGE = 5,
+        STATE_DAMAGE = 6,
+        STATE_DEAD = 7,
+        STATE_VANISHED = 8,
+        STATE_CHASE_TARGET = 9,
+        STATE_RETREAT = 10,
+        STATE_ATTACK = 11,
+        STATE_CALL_PARTNER = 12,
+        STATE_MOVE_TO_PARTNER = 13,
+        STATE_HEAL = 15,
+        STATE_PARTNER_DIED = 16,
+        STATE_COUNT = 17,
+    };
+
     TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 index);
     virtual ~TObjEnePanBARA();
     void set_state(s32 next);
     // Links the half to the body and to the other half (the body's constructor).
     void set_links(TObjEnePanarms *body, TObjEnePanBARA *partner);
-    // Death: run_death_reaction enters state 7 (sink), whose update enters state 8 when it ends.
+    // Death: run_death_reaction enters STATE_DEAD (sink), whose update enters STATE_VANISHED
+    // when it ends.
     s32 is_dying();
     int get_state_flag();
     int is_slide_in_done();
@@ -106,8 +128,8 @@ public:
     s32 action_timer;
     s32 target_id;          // entity id of the attack target (find_entity_by_id)
     s32 split_hp;           // hp the half starts with when the body splits
-    s32 heal_called;        // set by state 12 (half 0 calls the other half to heal); blocks is_below_half_hp
-    s32 partner_death_seen; // set by state 16, which check_can_attack enters once the partner dies
+    s32 heal_called;        // set by STATE_CALL_PARTNER (half 0 calls the other half to heal); blocks is_below_half_hp
+    s32 partner_death_seen; // set by STATE_PARTNER_DIED, which check_can_attack enters once the partner dies
     Vec partner_delta;      // partner position - position, y zeroed (run_task)
     s32 partner_angle;      // facing toward the partner
     f32 partner_distance;

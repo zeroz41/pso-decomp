@@ -5,6 +5,12 @@
 
 class TObjWarnChime : public TObject {
 public:
+    // m_state, named after the handler run_task calls in each.
+    enum state_id {
+        STATE_RESET = 0,
+        STATE_UPDATE_WHEN_CAMERA_ACTIVE = 1,
+    };
+
     s32 m_state;
     s32 m_countdown;
     s32 m_chime_interval;

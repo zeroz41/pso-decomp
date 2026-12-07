@@ -43,10 +43,10 @@ void TItemProArmor::free() {}
 TItem *TItemProArmor::create(TItemData *item) {
     if (item != NULL) {
         switch (((ArmorPmtEntry *)lookup_item_pmt_record(item->data1.data_u8))->model_type) {
-        case 0:
-        case 1:
+        case ARMOR_MODEL_PLAIN:
+        case ARMOR_MODEL_REFRESH_STATS:
             return new TItemProArmor(tl_05, item);
-        case 2:
+        case ARMOR_MODEL_PARTICLE:
             return new TItemProArmorParticle(tl_05, item);
         }
     }
@@ -55,7 +55,7 @@ TItem *TItemProArmor::create(TItemData *item) {
 
 TItemProArmor::TItemProArmor(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     m_name = item_pro_armor_class_name;
-    set_attach_slot(2);
+    set_attach_slot(EQUIP_SLOT_ARMOR);
     armor_flags = 0;
     slot_count = item->data1.data_u8[5];
     dfp_bonus = TItemData::get_dfp_bonus(item);
@@ -145,19 +145,19 @@ void TItemProArmor::carry_over_stats(TItemData *data, TItem *item) {
 void TItemProArmor::apply_armor_effect_flags() {
     switch (get_item_index()) {
     case 35:
-        effect_flags.set(EQUIP_EFFECT_TRAP_VISION);
+        effect_flags.set(EQUIP_EFFECT_TIMER_EVENT);
         break;
     case 51:
         effect_flags.set(EQUIP_EFFECT_PARALYSIS_IMMUNITY);
         break;
     }
     switch (pmt->model_type) {
-    case 0:
+    case ARMOR_MODEL_PLAIN:
         break;
-    case 1:
+    case ARMOR_MODEL_REFRESH_STATS:
         armor_flags |= ARMOR_FLAG_REFRESH_STATS;
         break;
-    case 2:
+    case ARMOR_MODEL_PARTICLE:
         break;
     }
 }

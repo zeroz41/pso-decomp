@@ -32,9 +32,11 @@
 #include "AngleUnits.h"
 #include "pso/object/base/AttackKind.h"
 
+// clang-format off
 static CollisionBody volopt_missile_collision_body[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8101 },
+    { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_ENEMY },
 };
+// clang-format on
 
 static s32 volopt_missile_expire_tick;
 
@@ -96,15 +98,15 @@ void TBoss3VoloptMissile::run_task() {
         explode_and_destroy();
         return;
     }
-    bodies->flags &= ~6;
+    bodies->flags &= ~(COLLISION_BODY_LOW | COLLISION_BODY_HIGH);
     if (position.y < 22.0f) {
-        bodies->flags |= 2;
+        bodies->flags |= COLLISION_BODY_LOW;
     } else {
-        bodies->flags |= 4;
+        bodies->flags |= COLLISION_BODY_HIGH;
     }
     this->check_object_collisions();
     check_enemy_body_collisions(this);
-    if (bodies->flags & 0x180000) {
+    if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         explode_and_destroy();
         return;
     }
@@ -140,7 +142,7 @@ void TBoss3VoloptMissile::explode_and_destroy() {
     bodies->radius = 15.0f;
     clear_battle_param_slots();
     this->check_object_collisions();
-    if (bodies->flags & 0x80000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {

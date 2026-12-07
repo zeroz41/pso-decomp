@@ -24,7 +24,7 @@
 #include "AngleUnits.h"
 
 void TItemWeaponInfernoBazooka::emit_marker_effects() {
-    recoil_state = 1;
+    recoil_state = BAZOOKA_RECOIL_SLIDING_BACK;
 }
 
 TItemWeaponInfernoBazooka::~TItemWeaponInfernoBazooka() {}
@@ -45,7 +45,7 @@ TItem *TItemWeaponInfernoBazooka::create(TItemData *item) {
 TItemWeaponInfernoBazooka::TItemWeaponInfernoBazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     barrel_offset = 0.0f;
     impact_callback = spawn_flame_wall_impact;
-    recoil_state = 0;
+    recoil_state = BAZOOKA_RECOIL_AT_REST;
     hit_callback = play_target_impact_effect;
     shot_callback = create_shoot_model_with_particles;
     shot_speed = 15.0f;
@@ -55,10 +55,10 @@ void TItemWeaponInfernoBazooka::update_weapon() {
     s32 ang;
     Vec v;
     s32 rotation[3];
-    if (this->recoil_state == 1) {
+    if (this->recoil_state == BAZOOKA_RECOIL_SLIDING_BACK) {
         ::approach_value(&barrel_offset, -0.5f, -2.0f);
         if (barrel_offset == -2.0f) {
-            this->recoil_state = 2;
+            this->recoil_state = BAZOOKA_RECOIL_RETURNING;
             ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);
             v.y = 0.0f;
@@ -68,10 +68,10 @@ void TItemWeaponInfernoBazooka::update_weapon() {
             rotation[2] = 0;
             launch_weapon_casing(tl_05, this, 3, &v, rotation);
         }
-    } else if (this->recoil_state == 2) {
+    } else if (this->recoil_state == BAZOOKA_RECOIL_RETURNING) {
         ::approach_value(&barrel_offset, 0.2f, 0.0f);
         if (barrel_offset == 0.0f) {
-            this->recoil_state = 0;
+            this->recoil_state = BAZOOKA_RECOIL_AT_REST;
         }
     }
 }

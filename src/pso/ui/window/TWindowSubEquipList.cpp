@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
@@ -12,7 +13,7 @@ const char *TWindowSubEquipList::class_name = "TWindowSubEquipList";
 TWindowSubEquipList::TWindowSubEquipList(const NJS_POINT2 *position, s32 client)
     : TWindowMenuIconLine(position, 8, client) {
     m_name = class_name;
-    ensure_status_display(TWindowSubStatusDisp::get_message_10(37));
+    ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EQUIPMENT_LIST_TITLE));
 }
 
 TWindowSubEquipList::~TWindowSubEquipList() {}

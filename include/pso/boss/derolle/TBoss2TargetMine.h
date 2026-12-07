@@ -5,6 +5,20 @@
 
 class TBoss2TargetMine : public TBoss2Mine {
 public:
+    // state_launch's steps (TBoss2Mine::step).
+    enum launch_step_id {
+        LAUNCH_STEP_FLY_UNUSED = 0,  // straight on for 15 frames
+        LAUNCH_STEP_OPEN_SPIKES = 1, // straight on until the spikes are fully open
+        LAUNCH_STEP_HOME_IN = 2,     // slows down and turns towards its place by the target
+        LAUNCH_STEP_DONE = 3,        // it got there: the mine is armed
+    };
+
+    // state_armed's steps (TBoss2Mine::step).
+    enum armed_step_id {
+        ARMED_STEP_COUNTDOWN = 0, // runs `timer` down while it follows the target
+        ARMED_STEP_DONE = 1,      // the mine explodes
+    };
+
     TBoss2TargetMine(TObject *parent, u16 entity_id, s32 set_index);
     virtual ~TBoss2TargetMine();
     virtual void state_launch(s32 reason);

@@ -85,23 +85,25 @@ BmlResourceDescriptor bm_obj_table_labo_resource_descriptor = {
     "bm_obj_table_labo.bml", bm_obj_table_labo_model_filenames, bm_obj_table_labo_motion_filenames, 1, 0,
 };
 
-LaboDesignObjectEntry labo_design_object_descriptors[7] = {
-    { 0, &bm_obj_comp_army_resource_descriptor },
-    { 1, &bm_obj_comp_norm_resource_descriptor },
-    { 2, &bm_obj_desk_resource_descriptor },
-    { 3, &bm_obj_partition_army_resource_descriptor },
-    { 4, &bm_obj_partition_norm_resource_descriptor },
-    { 5, &bm_obj_table_labo_resource_descriptor },
+LaboDesignObjectEntry labo_design_object_descriptors[LABO_DESIGN_COUNT + 1] = {
+    { LABO_DESIGN_COMPUTER_ARMY, &bm_obj_comp_army_resource_descriptor },
+    { LABO_DESIGN_COMPUTER_NORM, &bm_obj_comp_norm_resource_descriptor },
+    { LABO_DESIGN_DESK, &bm_obj_desk_resource_descriptor },
+    { LABO_DESIGN_PARTITION_ARMY, &bm_obj_partition_army_resource_descriptor },
+    { LABO_DESIGN_PARTITION_NORM, &bm_obj_partition_norm_resource_descriptor },
+    { LABO_DESIGN_TABLE, &bm_obj_table_labo_resource_descriptor },
     { -1, NULL },
 };
-CollisionBody labo_design_entry_table[6] = {
-    { { 0.0f, 20.0f, 0.0f }, 5.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 20.0f, 0.0f }, 5.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 20.0f, 0.0f }, 5.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 20.0f, 0.0f }, 5.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 20.0f, 0.0f }, 5.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 40.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+// clang-format off
+CollisionBody labo_design_entry_table[LABO_DESIGN_COUNT] = {
+    { { 0.0f, 20.0f, 0.0f }, 5.0f, 10.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 5.0f, 10.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 5.0f, 10.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 5.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 5.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 40.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *TObjLaboDesignBase::class_name = "TObjLaboDesignBase";
 
 typedef void (TObjLaboDesignBase::*RenderAction)();
@@ -133,16 +135,17 @@ void free_object_table(void) {
     }
 }
 
-BmlResource *get_labo_design_object(int design) {
+BmlResource *get_labo_design_object(labo_design_id design) {
     return labo_design_object_table[design];
 }
 
-CollisionBody *get_labo_design_entry(int design) {
+CollisionBody *get_labo_design_entry(labo_design_id design) {
     return &labo_design_entry_table[design];
 }
 
-TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, s32 state) : TObjCollidable(parent) {
-    s32 design;
+TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, labo_design_id state)
+    : TObjCollidable(parent) {
+    labo_design_id design;
     m_name = class_name;
     apply_object_set_data(set_data);
     this->state = state;
@@ -153,7 +156,7 @@ TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data,
     view_radius = 50.0f;
     map_csn = NULL;
     design = this->state;
-    if ((design == 3) || (design == 4)) {
+    if ((design == LABO_DESIGN_PARTITION_ARMY) || (design == LABO_DESIGN_PARTITION_NORM)) {
         ObjectSetData wall_set = *set_data;
         wall_set.scale.x = 40.0f;
         wall_set.scale.y = 20.0f;
@@ -205,19 +208,19 @@ void TObjLaboDesignBase::draw_node_tree(NJS_OBJECT *node) {
             end_effect_render();
         }
         push_matrix();
-        if (!(flags & 1)) {
+        if (!(flags & NJD_EVAL_UNIT_POS)) {
             post_translate_matrix(node->pos);
         }
-        if (!(flags & 2)) {
-            rotate_matrix_by_node_angles(node->ang, flags & 0x20);
+        if (!(flags & NJD_EVAL_UNIT_ANG)) {
+            rotate_matrix_by_node_angles(node->ang, flags & NJD_EVAL_ZXY_ANG);
         }
-        if (!(flags & 4)) {
+        if (!(flags & NJD_EVAL_UNIT_SCL)) {
             scale_current_matrix(node->scl);
         }
-        if (!(flags & 8)) {
+        if (!(flags & NJD_EVAL_HIDE)) {
             draw_ginja_model(node->model);
         }
-        if (!(flags & 0x10)) {
+        if (!(flags & NJD_EVAL_BREAK)) {
             child = node->child;
             if (child != NULL) {
                 draw_node_tree(child);
@@ -240,27 +243,27 @@ s32 TObjLaboDesignBase::update_object_view_visibility(f32 near_dist, f32 far_dis
 }
 
 TObjBase *TObjLaboDesignBase::create(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 0);
+    return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_COMPUTER_ARMY);
 }
 
 TObjBase *TObjLaboDesignBase::create_state1(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 1);
+    return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_COMPUTER_NORM);
 }
 
 TObjBase *TObjLaboDesignBase::create_state2(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 2);
+    return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_DESK);
 }
 
 TObjBase *TObjLaboDesignBase::create_state3(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 3);
+    return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_PARTITION_ARMY);
 }
 
 TObjBase *TObjLaboDesignBase::create_state4(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 4);
+    return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_PARTITION_NORM);
 }
 
 TObjBase *TObjLaboDesignBase::create_state5(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 5);
+    return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_TABLE);
 }
 
-BmlResource *labo_design_object_table[6];
+BmlResource *labo_design_object_table[LABO_DESIGN_COUNT];

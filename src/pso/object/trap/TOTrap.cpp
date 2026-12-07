@@ -53,7 +53,7 @@ void TOTrap::update_holding() {
         p = this->target;
         if (p != NULL) {
             u32 v = p->get_entity_id();
-            if (v < 0x1000U) {
+            if (v < FIRST_ENEMY_ID) {
                 pl = get_player_by_client_id(v);
                 if (pl->is_locally_controlled() && pl->check_player_flag1()) {
                     send_release_hold(pl);
@@ -73,7 +73,7 @@ void TOTrap::update_springing() {
         this->target = pl;
         if (this->target != 0) {
             if (horizontal_distance_squared(&this->target->position, &position) < this->dist * this->dist) {
-                this->mode = 3;
+                this->mode = MODE_HOLDING;
                 if (pl->is_locally_controlled()) {
                     send_6x2C_impose_hold(this->dist, pl, &position, this->set_params[0], 0);
                 }
@@ -99,7 +99,7 @@ void TOTrap::find_target_player() {
         this->target = get_player_by_client_id(this->player);
         if (this->target != 0) {
             if (horizontal_distance_squared(&this->target->position, &position) < this->range * this->range) {
-                this->mode = 2;
+                this->mode = MODE_SPRINGING;
             }
         } else {
             this->player = NO_ENTITY_ID;
@@ -116,7 +116,7 @@ void TOTrap::play_sounds() {
 }
 
 void TOTrap::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    if (state->flags == 4) {
+    if (state->flags == MODE_DESTROYED) {
         if (live == 1) {
             play_sounds();
         }
@@ -129,14 +129,14 @@ f32 TOTrap::receive_physical_attack(TObjChara *source, f32) {
     QuestObjectEntry saved;
     TObjPlayer *pl;
     u16 id;
-    if (this->entity_id >= 0x4000U && this->set_entry != NULL && access_object_saved_state(&saved, 1) != 0) {
-        this->mode = 4;
+    if (this->entity_id >= FIRST_OBJECT_ID && this->set_entry != NULL && access_object_saved_state(&saved, 1) != 0) {
+        this->mode = MODE_DESTROYED;
         saved.flags = this->mode;
         access_object_saved_state(&saved, 0);
         send_object_state_update(&saved);
         if (source != NULL) {
             id = ((TObjBase *)source)->get_entity_id();
-            if (id < 0x1000U) {
+            if (id < FIRST_ENEMY_ID) {
                 pl = get_player_by_client_id(id);
                 if (pl != NULL && pl->is_locally_controlled() && pl->check_player_flag1()) {
                     send_release_hold(pl);
@@ -155,19 +155,19 @@ void TOTrap::run_task() {
     if (!is_any_teammate_in_state()) {
         this->update_effects();
         switch (this->mode) {
-        case 0:
+        case MODE_FIND_TARGET:
             if (this->is_any_player_matching_stat()) {
-                this->mode = 1;
+                this->mode = MODE_SPOTTED;
             }
             this->find_target_player();
             return;
-        case 1:
+        case MODE_SPOTTED:
             this->submit_cursor_and_notify();
             return;
-        case 2:
+        case MODE_SPRINGING:
             this->update_springing();
             return;
-        case 3:
+        case MODE_HOLDING:
             this->update_holding();
             break;
         }

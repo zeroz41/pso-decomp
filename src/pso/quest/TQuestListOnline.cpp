@@ -20,11 +20,13 @@
 #include <stddef.h>
 #include "pso/network/TProtocol.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
+#include "pso/system/TMemberCheck.h"
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/quest/QuestStoryFlags.h"
+#include "pso/map/Episode.h"
 #include "pso/ui/city/TShopWindowBase.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/quest/TQuestListVM.h"
@@ -50,14 +52,14 @@ u8 *online_quest_bin_data;
 u8 *online_quest_dat_buffer;
 s32 quest_bin_decompressed_size;
 s32 online_quest_list_decompressed_size;
-s32 online_quest_list_state;
+episode_id online_quest_list_state; // the episode of the chosen list entry
 
 void TWindowMenu::clear_flag_and_release() {
     WindowHeading *temp;
     menu_flags &= ~2;
     temp = heading;
     if (temp != NULL) {
-        temp->set_state(1);
+        temp->set_state(HEADING_STATE_ACTIVE);
     }
 }
 
@@ -164,7 +166,7 @@ void TQuestListOnline::build_list_window() {
     if (sequence->is_message_ready()) {
         if (list_window == NULL) {
             id = player->get_entity_id();
-            list_window = create_item_list_window(get_guild_text(0), 64, id);
+            list_window = create_item_list_window(get_guild_text(GUILD_TEXT_TITLE), 64, id);
         } else {
             list_window->reset_list();
         }
@@ -246,13 +248,13 @@ void TQuestListOnline::handle_list_selection() {
             selected_entry.tag = quest_list_online_quest_list_buffer->entries[idx].tag;
             switch (quest_list_online_quest_list_buffer->entries[idx].tag.m_tag0) {
             case 1:
-                online_quest_list_state = 0;
+                online_quest_list_state = EPISODE_1;
                 break;
             case 2:
-                online_quest_list_state = 1;
+                online_quest_list_state = EPISODE_2;
                 break;
             default:
-                online_quest_list_state = 0;
+                online_quest_list_state = EPISODE_1;
                 break;
             }
             TLobby::protocol_instance->send_action(selected_entry, get_unlocked_tier(), "", "");
@@ -278,7 +280,7 @@ void TQuestListOnline::handle_list_selection() {
                 confirm_window = create_yes_no_window(get_window_layout_position(43), id, NULL, NULL);
                 confirm_window->set_position_xy(get_scale(), get_scale());
                 if (sequence != NULL) {
-                    sequence->display_guild_message(5, 1);
+                    sequence->display_guild_message(GUILD_TEXT_TAKE_OFFER, 1);
                 }
                 set_state(QUEST_LIST_ONLINE_CONFIRM);
             }
@@ -317,9 +319,9 @@ void TQuestListOnline::handle_quest_confirm() {
     if (this->confirm_window != NULL && this->confirm_window->is_decided()) {
         v = this->confirm_window->get_selected_value();
         if (v == 0) {
-            if (check_party_gathered() == 1) {
+            if (check_party_gathered() == PARTY_GATHERED) {
                 if (this->sequence != NULL) {
-                    sequence->display_guild_message(20, 1);
+                    sequence->display_guild_message(GUILD_TEXT_LOADING_ONLINE_QUEST, 1);
                 }
                 TLobby::protocol_instance->send_action(selected_entry, 0, "", "");
                 this->confirm_window->queue_destruction();
@@ -340,7 +342,7 @@ void TQuestListOnline::handle_quest_confirm() {
                 return;
             }
             if (this->sequence != NULL) {
-                sequence->display_guild_message(16, 1);
+                sequence->display_guild_message(GUILD_TEXT_PARTY_NOT_READY, 1);
             }
             (this->confirm_window)->clear_flag_and_release();
             return;
@@ -359,7 +361,7 @@ void TQuestListOnline::handle_quest_confirm() {
             selection_stage = n - 1;
             close_windows();
             if (this->sequence != NULL) {
-                sequence->display_guild_message(25, 1);
+                sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 1);
             }
             set_state(QUEST_LIST_ONLINE_BUILD_LIST);
             return;
@@ -379,7 +381,7 @@ void TQuestListOnline::handle_quest_confirm() {
         selection_stage = n - 1;
         close_windows();
         if (this->sequence != NULL) {
-            sequence->display_guild_message(25, 1);
+            sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 1);
         }
         set_state(QUEST_LIST_ONLINE_BUILD_LIST);
     }
@@ -479,24 +481,24 @@ void TQuestListOnline::close_windows() {
 u8 TQuestListOnline::get_unlocked_tier() {
     if (is_challenge_mode()) {
         switch (online_quest_list_state) {
-        case 0:
-            return (u8)party_min_cleared_stages(0);
-        case 1:
-            return (u8)party_min_cleared_stages(1);
+        case EPISODE_1:
+            return (u8)party_min_cleared_stages(RECORD_SET_EP1);
+        case EPISODE_2:
+            return (u8)party_min_cleared_stages(RECORD_SET_EP2);
         default:
             return 0;
         }
     } else {
-        if (get_story_flag(0x33) != 0) {
+        if (get_story_flag(STORY_FLAG_DARK_FALZ_FIRST_FORM_DEFEATED) != 0) {
             return 4U;
         }
-        if (get_story_flag(0x2A) != 0) {
+        if (get_story_flag(STORY_FLAG_VOL_OPT_DEFEATED) != 0) {
             return 3U;
         }
-        if (get_story_flag(0x20) != 0) {
+        if (get_story_flag(STORY_FLAG_DE_ROL_LE_DEFEATED) != 0) {
             return 2U;
         }
-        return (u8)(get_story_flag(0x17) != 0);
+        return (u8)(get_story_flag(STORY_FLAG_DRAGON_DEFEATED) != 0);
     }
 }
 
@@ -518,27 +520,27 @@ const char *TQuestListOnline::get_selected_entry() {
     return NULL;
 }
 
-s32 TQuestListOnline::get_list_state() {
+quest_list_online_open_list_id TQuestListOnline::get_list_state() {
     if ((void *)quest_list_online_instance == NULL) {
-        return 0;
+        return QUEST_LIST_ONLINE_OPEN_NONE;
     }
     if (quest_list_online_instance->list_window == NULL) {
-        return 0;
+        return QUEST_LIST_ONLINE_OPEN_NONE;
     }
     switch (quest_list_online_instance->get_selection_stage()) {
     case 0:
-        return 1;
+        return QUEST_LIST_ONLINE_OPEN_CATEGORIES;
     case 1:
     case 2:
         switch (online_quest_list_state) {
-        case 0:
-            return 2;
-        case 1:
-            return 3;
+        case EPISODE_1:
+            return QUEST_LIST_ONLINE_OPEN_EPISODE_1;
+        case EPISODE_2:
+            return QUEST_LIST_ONLINE_OPEN_EPISODE_2;
         default:
-            return 2;
+            return QUEST_LIST_ONLINE_OPEN_EPISODE_1;
         }
     default:
-        return 0;
+        return QUEST_LIST_ONLINE_OPEN_NONE;
     }
 }

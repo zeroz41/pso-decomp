@@ -22,9 +22,11 @@
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
 
+// clang-format off
 CollisionBody symbolchatcolli_collision_body_parts[1] = {
-    { { 0.0f, 80.0f, 0.0f }, 1.0f, 1.0f, 0, 0x10002, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 80.0f, 0.0f }, 1.0f, 1.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *symbolchatcolli_prs = "symbolchatcolli.prs";
 const char *symbolchat_colli_name = "TOSymbolchatColli";
 u8 *symbolchat_colli_param_table[4];

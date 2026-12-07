@@ -89,8 +89,8 @@ void TObjEneBalClaw::run_miss_reaction() {}
 
 TObjEneBalClaw::TObjEneBalClaw(TObject *parent) : TObjEnemyCustom(parent) {
     m_name = balclaw_class_name;
-    add_target_attributes(8);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     wobble_angle = 0;
     wobble_offset = 0.0f;
     clear_attack_flag();
@@ -151,7 +151,7 @@ void TObjEneBalClaw::free_resources() {
 }
 
 void TObjEneBalClaw::run_hit_reaction() {
-    set_state(4);
+    set_state(MODE_DAMAGE);
     behavior_flags |= 1;
 }
 
@@ -160,14 +160,14 @@ void TObjEneBalClaw::update_claw_angle() {
     f32 low;
 
     if (!(actorFlags & ACTOR_FLAG_DEAD)) {
-        bodies->flags &= ~6;
+        bodies->flags &= ~(COLLISION_BODY_LOW | COLLISION_BODY_HIGH);
         if (behavior_flags & 0x10000) {
             if (hover_height < hover_height_max) {
                 hover_height += 1.0f;
                 return;
             }
             hover_height = hover_height_max;
-            bodies->flags |= 4;
+            bodies->flags |= COLLISION_BODY_HIGH;
             return;
         }
         height = hover_height;
@@ -177,7 +177,7 @@ void TObjEneBalClaw::update_claw_angle() {
             return;
         }
         hover_height = low;
-        bodies->flags |= 2;
+        bodies->flags |= COLLISION_BODY_LOW;
     }
 }
 

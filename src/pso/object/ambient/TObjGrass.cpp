@@ -109,9 +109,11 @@ TObjMotionAction grass_grass_type_param_table[8] = {
 EnemyMoveParams grass_movement_params[1] = {
     { 400.0f, 0.75f, 0x100, { 0x1E0000, 0, 1, 0 } },
 };
+// clang-format off
 CollisionBody grass_collision_body_parts[1] = {
-    { { 0.0f, 15.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *grass_class_name = "TObjGrass";
 const NpcAnimationBinding grass_spawn_descriptor = { NULL, grass_grass_type_param_table, 0, 1, 8 };
 const Vec grass_zero_vector = { 0.0f, 0.0f, 0.0f };
@@ -157,7 +159,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &grass_collision_body_parts[variant], 1);
-    attack_kind = 0;
+    attack_kind = ATTACK_SWING;
     bind_enemy_combat_stats(grass_base_stats, grass_attack_params[attack_kind], grass_resistance_stats);
     movementParameters = &grass_movement_params[variant];
     referenceHp = hp;
@@ -165,12 +167,12 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     copy_position();
     register_object_by_id();
     charge_distance = 0.0f;
-    mode = 0;
-    phase = 0;
+    mode = MODE_IDLE;
+    phase = IDLE_PHASE_START_FADE_IN;
     particle_timer = 0;
     clear_hit_targets();
-    add_target_attributes(2);
-    set_actor_flags(0x04040000);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
+    set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     fade.reset_obstruction_fade();
     fading_in = 1;
     savers[0] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
@@ -273,31 +275,31 @@ void TObjGrass::run_task() {
     mode = this->mode;
     {
         switch (this->mode) {
-        case 0:
+        case MODE_IDLE:
             update_ai();
             break;
-        case 1:
+        case MODE_MOVE_FORWARD:
             this->update_move_forward();
             break;
-        case 2:
+        case MODE_CHASE_TARGET:
             update_chase_target();
             break;
-        case 3:
+        case MODE_SWING_ATTACK:
             this->update_swing_attack();
             break;
-        case 4:
+        case MODE_CHARGE_ATTACK:
             this->update_charge_attack();
             break;
-        case 5:
+        case MODE_WEB_ATTACK:
             update_web_attack();
             break;
-        case 6:
+        case MODE_MISS:
             update();
             break;
-        case 7:
+        case MODE_HIT_REACTION:
             this->update_hit_reaction();
             break;
-        case 8:
+        case MODE_DYING:
             update_dying();
             break;
         case 9:
@@ -305,7 +307,7 @@ void TObjGrass::run_task() {
         }
     }
     target = this->target;
-    if ((target != NULL) && (target->actorFlags & 0x02000800)) {
+    if ((target != NULL) && (target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         this->timer = 0;
         this->actorFlags &= ~0x200000;
         this->target = NULL;
@@ -317,7 +319,7 @@ void TObjGrass::run_task() {
 }
 
 void TObjGrass::render() {
-    if (actorFlags & 0x02000000) {
+    if (actorFlags & ACTOR_FLAG_HIDDEN) {
         return;
     }
     view_detail = classify_actor_view_detail(250.0f, 500.0f, 40.0f);
@@ -369,9 +371,9 @@ void TObjGrass::render() {
     VecCopy(&render_vec, &grass_render_vec);
     VecCopy(&origin_vec, &grass_origin_vec);
     switch (mode) {
-    case 0:
-    case 1:
-    case 8:
+    case MODE_IDLE:
+    case MODE_MOVE_FORWARD:
+    case MODE_DYING:
     case 9:
         break;
     default: {
@@ -411,7 +413,8 @@ void TObjGrass::refresh_target() {
                     break;
                 }
                 id = p->get_entity_id();
-                if (id < FIRST_OBJECT_ID && id != this->entity_id && !(p->actorFlags & 0x02000800)) {
+                if (id < FIRST_OBJECT_ID && id != this->entity_id &&
+                    !(p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
                     f32 xx;
                     f32 zz;
                     VecCopy(&v, &p->body_center);
@@ -435,7 +438,7 @@ void TObjGrass::refresh_target() {
             if (q != NULL) {
                 if (q->get_floor() == get_current_floor()) {
                     this->target = q;
-                    this->clear_actor_flags(0x04040000);
+                    this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
                     return;
                 }
             }
@@ -444,7 +447,7 @@ void TObjGrass::refresh_target() {
         }
         if (tid < 0x4000U) {
             this->target = get_enemy_entity(tid);
-            this->clear_actor_flags(0x04040000);
+            this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         }
     }
 }
@@ -452,11 +455,11 @@ void TObjGrass::refresh_target() {
 s32 TObjGrass::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
         switch (this->mode) {
-        case 0:
+        case MODE_IDLE:
             this->fading_in = 0;
-            this->phase = 2;
+            this->phase = IDLE_PHASE_PICK_ACTION;
             this->requested_action = 1;
-            clear_actor_flags(0x04040000);
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         }
         return 1;
     }
@@ -466,11 +469,11 @@ s32 TObjGrass::update_action_hold_status() {
 s32 TObjGrass::update_movement_status() {
     if (TObjChara::update_movement_status() != 0) {
         switch (this->mode) {
-        case 0:
+        case MODE_IDLE:
             this->fading_in = 0;
-            this->phase = 2;
+            this->phase = IDLE_PHASE_PICK_ACTION;
             this->requested_action = 1;
-            clear_actor_flags(0x04040000);
+            clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         }
         return 1;
     }
@@ -479,26 +482,26 @@ s32 TObjGrass::update_movement_status() {
 
 void TObjGrass::run_idle_action() {
     switch (this->mode) {
-    case 0:
+    case MODE_IDLE:
         switch (this->phase) {
-        case 0:
-        case 1:
+        case IDLE_PHASE_START_FADE_IN:
+        case IDLE_PHASE_FADE_IN:
             break;
         default:
-            this->phase = 2;
-        case 2:
+            this->phase = IDLE_PHASE_PICK_ACTION;
+        case IDLE_PHASE_PICK_ACTION:
             if (this->fading_in != 0) {
-                this->phase = 0;
+                this->phase = IDLE_PHASE_START_FADE_IN;
             }
             break;
         }
         break;
     default:
-        this->mode = 0;
+        this->mode = MODE_IDLE;
         if (this->fading_in != 0) {
-            this->phase = 0;
+            this->phase = IDLE_PHASE_START_FADE_IN;
         } else {
-            this->phase = 2;
+            this->phase = IDLE_PHASE_PICK_ACTION;
         }
         this->requested_action = 1;
         break;
@@ -508,24 +511,24 @@ void TObjGrass::run_idle_action() {
 void TObjGrass::update_ai() {
     advance_animation();
     switch (phase) {
-    case 0:
-        set_actor_flags(0x04040000);
+    case IDLE_PHASE_START_FADE_IN:
+        set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         fade.start_fade_in();
         play_area_sound_effect(&position);
-        phase = 1;
+        phase = IDLE_PHASE_FADE_IN;
         break;
-    case 1:
-        set_actor_flags(0x04040000);
+    case IDLE_PHASE_FADE_IN:
+        set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         if (fade.advance_toward_max() == 1) {
-            phase = 2;
+            phase = IDLE_PHASE_PICK_ACTION;
             requested_action = 1;
             fading_in = 0;
         }
         break;
     default:
-        phase = 2;
-    case 2:
-        clear_actor_flags(0x04040000);
+        phase = IDLE_PHASE_PICK_ACTION;
+    case IDLE_PHASE_PICK_ACTION:
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         switch (move_mode) {
         case 1:
             requested_action = 1;
@@ -607,7 +610,7 @@ void TObjGrass::update_ai() {
             break;
         default:
             requested_action = 0;
-            if (!(actorFlags & 0x800000)) {
+            if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
                 apply_actor_gravity(this, (s32 *)0, 0.0f);
             }
             break;
@@ -622,15 +625,15 @@ void TObjGrass::run_move_action() {
     s16 mode;
 
     mode = this->mode;
-    if ((mode >= 3) || (mode < 1)) {
+    if ((mode >= MODE_SWING_ATTACK) || (mode < MODE_MOVE_FORWARD)) {
         this->requested_action = 1;
         if (this->move_mode == 2) {
-            this->mode = 1;
+            this->mode = MODE_MOVE_FORWARD;
         } else {
-            this->mode = 2;
+            this->mode = MODE_CHASE_TARGET;
         }
-        this->phase = 0;
-        clear_actor_flags(0x04040000);
+        this->phase = CHASE_PHASE_TURN;
+        clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     }
 }
 
@@ -639,7 +642,7 @@ void TObjGrass::update_move_forward() {
     f32 d;
     f32 lo2;
     f32 hi2;
-    set_actor_flags(0x04040000);
+    set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     advance_animation();
     v.y = 0.0f;
     v.x = 0.0f;
@@ -667,7 +670,7 @@ void TObjGrass::update_chase_target() {
     f32 dist;
     s32 turn;
     EnemyMoveParams *prm;
-    clear_actor_flags(0x04040000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     prm = movementParameters;
     speed = prm->move_speed;
     turn = prm->turn_speed;
@@ -688,19 +691,19 @@ void TObjGrass::update_chase_target() {
     if (target != NULL) {
         switch (phase) {
         default:
-            phase = 0;
-        case 0: {
+            phase = CHASE_PHASE_TURN;
+        case CHASE_PHASE_TURN: {
             Vec v;
             dist = enemy_move_toward(this, turn, target->body_center, 0, 0.125f * speed);
             VecCopy(&v, &target->body_center);
             subtract_vector(&v, &body_center);
             turn = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             if (turn < attack_params->get_attack_angle()) {
-                phase = 1;
+                phase = CHASE_PHASE_PURSUE;
             }
             break;
         }
-        case 1: {
+        case CHASE_PHASE_PURSUE: {
             f32 r;
             enemy_pursue_point(this, turn, target->body_center, speed, 40.0f);
             dist = horizontal_distance_squared(&move_destination, &body_center);
@@ -709,7 +712,7 @@ void TObjGrass::update_chase_target() {
                 if (targetId == NO_ENTITY_ID) {
                     target = NULL;
                 } else {
-                    phase = 0;
+                    phase = CHASE_PHASE_TURN;
                 }
             }
             break;
@@ -743,9 +746,9 @@ s32 TObjGrass::is_target_in_attack_range() {
     Vec v;
 
     tgt = this->target;
-    if (tgt != NULL && T318 != NULL && !(tgt->actorFlags & 0x02000800)) {
+    if (tgt != NULL && T318 != NULL && !(tgt->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         if (test_actor_flags(0x2000)) {
-            BIND(2)
+            BIND(ATTACK_CHARGE)
         }
         dist = calc_xz_distance_sq(this, target, &v);
         ang = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
@@ -760,9 +763,9 @@ s32 TObjGrass::is_target_in_attack_range() {
             t = this->target;
             if (((TObjPlayer *)t)->check_player_flag1() == 1 ||
                 (enable_v2_features == 1 && t->test_actor_flags(ACTOR_STATUS_FREEZE))) {
-                T318 = TBL[0];
+                T318 = TBL[ATTACK_SWING];
                 if (IN_RANGE()) {
-                    BIND(0)
+                    BIND(ATTACK_SWING)
                 }
                 return 0;
             }
@@ -773,9 +776,9 @@ s32 TObjGrass::is_target_in_attack_range() {
                 }
             }
         } else if (target_id < FIRST_OBJECT_ID) {
-            T318 = TBL[0];
+            T318 = TBL[ATTACK_SWING];
             if (IN_RANGE()) {
-                BIND(0)
+                BIND(ATTACK_SWING)
             }
         }
     }
@@ -790,23 +793,23 @@ s32 TObjGrass::is_target_in_attack_range() {
 void TObjGrass::run_attack_action() {
     switch (this->attack_kind) {
     default:
-        this->attack_kind = 0;
-    case 0:
-        this->mode = 3;
+        this->attack_kind = ATTACK_SWING;
+    case ATTACK_SWING:
+        this->mode = MODE_SWING_ATTACK;
         break;
-    case 1:
-        this->mode = 5;
+    case ATTACK_WEB:
+        this->mode = MODE_WEB_ATTACK;
         break;
-    case 2:
-        this->mode = 4;
+    case ATTACK_CHARGE:
+        this->mode = MODE_CHARGE_ATTACK;
         this->charge_distance = 0.0f;
         clear_hit_targets();
         break;
     }
-    this->phase = 0;
+    this->phase = ATTACK_PHASE_AIM;
     this->requested_action = 1;
     this->actorFlags |= 0x200000;
-    this->actorFlags &= ~0x40000;
+    this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 
 void TObjGrass::update_swing_attack() {
@@ -815,12 +818,12 @@ void TObjGrass::update_swing_attack() {
     s32 ang;
     Vec *ent;
     s32 idx;
-    clear_actor_flags(0x04040000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     advance_animation();
     switch (this->phase) {
     default:
-        this->phase = 0;
-    case 0:
+        this->phase = ATTACK_PHASE_AIM;
+    case ATTACK_PHASE_AIM:
         if (this->target == NULL) {
             this->actorFlags &= ~0x200000;
             this->timer = 0;
@@ -830,7 +833,7 @@ void TObjGrass::update_swing_attack() {
             ang = turn_toward_direction(this->movementParameters->turn_speed, &to_target);
             apply_actor_gravity(this, (s32 *)0, 0.0f);
             if (ang < this->attack_params->get_attack_angle()) {
-                this->phase = 1;
+                this->phase = ATTACK_PHASE_STRIKE;
                 if (0.5f < random_ratio()) {
                     this->requested_action = 2;
                 } else {
@@ -839,7 +842,7 @@ void TObjGrass::update_swing_attack() {
             }
         }
         break;
-    case 1:
+    case ATTACK_PHASE_STRIKE:
         apply_actor_gravity(this, (s32 *)0, 0.0f);
         if (is_passing_frame(14.0f)) {
             if (this->target != NULL && this->target->select_melee_contact_body(this, 1.0f) != 0) {
@@ -894,12 +897,12 @@ void TObjGrass::update_swing_attack() {
             }
         }
         if (this->action_flags != 4U) {
-            this->phase = 2;
+            this->phase = ATTACK_PHASE_RECOVER;
             this->requested_action = 0;
             this->timer = 15;
         }
         break;
-    case 2:
+    case ATTACK_PHASE_RECOVER:
         apply_actor_gravity(this, (s32 *)0, 0.0f);
         (this->timer)--;
         if (this->timer < 0) {
@@ -926,7 +929,7 @@ void TObjGrass::update_charge_attack() {
         this->targetId = NO_ENTITY_ID;
         this->target = NULL;
     }
-    this->clear_actor_flags(0x40000);
+    this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     if (this->target == NULL) {
         this->targetId = NO_ENTITY_ID;
         this->clear_actor_flags(0x4202000);
@@ -935,10 +938,10 @@ void TObjGrass::update_charge_attack() {
     }
     switch (this->phase) {
     default:
-        this->phase = 0;
-    case 0:
-        this->clear_actor_flags(0x4000000);
-        this->clear_player_status_flag(0, 0x80);
+        this->phase = ATTACK_PHASE_AIM;
+    case ATTACK_PHASE_AIM:
+        this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
+        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
         play_persistent_sound(this->remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
         play_effect_if_v2(-0x200);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
@@ -968,10 +971,10 @@ void TObjGrass::update_charge_attack() {
                 vec3_add_to(&v, &this->body_center);
                 if (select_enemy_destination(this, v, 1) != 0 ||
                     select_enemy_destination(this, this->target->body_center, 1) != 0) {
-                    this->phase = 3;
+                    this->phase = ATTACK_PHASE_CHARGE_START;
                     this->requested_action = 7;
-                    this->set_actor_flags(0x4000000);
-                    this->set_indexed_flags(0, 0x80);
+                    this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
+                    this->set_indexed_flags(0, COLLISION_BODY_IGNORE_ATTACK);
                     copy_position_if_valid(this, this->body_center);
                     play_sound_effect(this->remap_sound_for_area(0x4003A806), &this->position, 0, 0);
                     play_effect_if_v2(-0x200);
@@ -979,7 +982,7 @@ void TObjGrass::update_charge_attack() {
                     if (this->targetId == NO_ENTITY_ID) {
                         this->target = NULL;
                     } else {
-                        this->phase = 2;
+                        this->phase = ATTACK_PHASE_RECOVER;
                         this->requested_action = 0;
                         this->timer = 90;
                     }
@@ -988,22 +991,22 @@ void TObjGrass::update_charge_attack() {
             }
         }
         break;
-    case 3:
-        this->set_actor_flags(0x4000000);
-        this->set_indexed_flags(0, 0x80);
+    case ATTACK_PHASE_CHARGE_START:
+        this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
+        this->set_indexed_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         this->advance_animation();
         apply_actor_gravity(this, (s32 *)0, 0.0f);
         if (this->action_flags != 0x20) {
-            this->phase = 1;
+            this->phase = ATTACK_PHASE_STRIKE;
             this->requested_action = 1;
-            this->clear_actor_flags(0x4000000);
-            this->clear_player_status_flag(0, 0x80);
+            this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
+            this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
         }
         break;
-    case 1: {
+    case ATTACK_PHASE_STRIKE: {
         s32 i;
-        this->clear_actor_flags(0x4000000);
-        this->clear_player_status_flag(0, 0x80);
+        this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
+        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
         for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
@@ -1018,7 +1021,7 @@ void TObjGrass::update_charge_attack() {
                 if (obj_is_hit_receivable(p) && this->find_actor_body_contact(p, 10000.0f) != 0 &&
                     p->select_melee_contact_body(this, 1.0f) != 0) {
                     f32 dmg = p->receive_physical_attack(this, 1.0f);
-                    p->set_actor_flags(0x400);
+                    p->set_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE);
                     p->apply_knockback_from_attacker(this, 2.0f * dmg);
                     if (!is_split_screen() && local_client_id == p->get_entity_id()) {
                         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
@@ -1048,7 +1051,7 @@ void TObjGrass::update_charge_attack() {
                 if (this->targetId == NO_ENTITY_ID) {
                     this->target = NULL;
                 } else {
-                    this->phase = 2;
+                    this->phase = ATTACK_PHASE_RECOVER;
                     this->requested_action = 0;
                     this->timer = 90;
                 }
@@ -1076,9 +1079,9 @@ void TObjGrass::update_charge_attack() {
         }
         break;
     }
-    case 2:
-        this->clear_actor_flags(0x4000000);
-        this->clear_player_status_flag(0, 0x80);
+    case ATTACK_PHASE_RECOVER:
+        this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
+        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
         apply_actor_gravity(this, (s32 *)0, 0.0f);
@@ -1110,10 +1113,10 @@ void TObjGrass::update_web_attack() {
         targetId = NO_ENTITY_ID;
         target = NULL;
     }
-    clear_actor_flags(0x4040000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     advance_animation();
     switch (phase) {
-    case 0:
+    case ATTACK_PHASE_AIM:
         if (target == NULL) {
             actorFlags &= ~0x200000;
             timer = 0;
@@ -1124,13 +1127,13 @@ void TObjGrass::update_web_attack() {
             d = turn_toward_direction(movementParameters->turn_speed, &v);
             apply_actor_gravity(this, (s32 *)0, 0.0f);
             if (d < grass_attack_params[1]->get_attack_angle()) {
-                phase = 1;
+                phase = ATTACK_PHASE_STRIKE;
                 requested_action = 4;
                 timer = 0;
             }
         }
         break;
-    case 1:
+    case ATTACK_PHASE_STRIKE:
         play_persistent_sound(remap_sound_for_area(0x40039E07), this, &position, 0, 0);
         apply_actor_gravity(this, (s32 *)0, 0.0f);
         if (target != NULL) {
@@ -1145,7 +1148,7 @@ void TObjGrass::update_web_attack() {
                 ang.y = 0;
                 ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(v2.x, v2.y));
                 spawn_directional_particle(&this->render_vec, &ang, 202);
-                if (this->action_flags != 4 && !this->target->test_actor_flags(0x4000000)) {
+                if (this->action_flags != 4 && !this->target->test_actor_flags(ACTOR_FLAG_INVULNERABLE)) {
                     if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         target->apply_movement_ailment(0);
                     } else {
@@ -1159,12 +1162,12 @@ void TObjGrass::update_web_attack() {
             this->action_flags &= ~4;
         }
         if (this->action_flags != 4) {
-            this->phase = 2;
+            this->phase = ATTACK_PHASE_RECOVER;
             this->requested_action = 1;
             this->timer = 15;
         }
         break;
-    case 2:
+    case ATTACK_PHASE_RECOVER:
         apply_actor_gravity(this, (s32 *)0, 0.0f);
         timer--;
         if (timer < 0) {
@@ -1180,8 +1183,8 @@ void TObjGrass::update_web_attack() {
 }
 
 void TObjGrass::run_miss_reaction() {
-    if (this->mode != 6) {
-        this->mode = 6;
+    if (this->mode != MODE_MISS) {
+        this->mode = MODE_MISS;
         this->requested_action = 0;
     }
     this->actorFlags &= ~0x640000;
@@ -1190,9 +1193,9 @@ void TObjGrass::run_miss_reaction() {
 void TObjGrass::update() {
     s16 timer;
 
-    this->clear_actor_flags(0x04040000);
+    this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     this->advance_animation();
-    if (!(this->actorFlags & 0x800000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, (s32 *)0, 0.0f);
     }
     update_collisions();
@@ -1201,7 +1204,7 @@ void TObjGrass::update() {
     timer = this->timer;
     this->timer = (timer - 1);
     if (timer < 0) {
-        this->actorFlags &= ~0x100;
+        this->actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
         this->timer = this->resetTimer;
         this->referenceHp = this->hp;
     }
@@ -1209,17 +1212,17 @@ void TObjGrass::update() {
 }
 
 void TObjGrass::run_hit_reaction() {
-    if (this->mode != 7) {
-        this->mode = 7;
+    if (this->mode != MODE_HIT_REACTION) {
+        this->mode = MODE_HIT_REACTION;
         this->requested_action = 5;
-        this->actorFlags &= ~0x40000;
+        this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
     }
     this->actorFlags &= ~0x200000;
 }
 
 void TObjGrass::update_hit_reaction() {
     CollisionBody *bodies;
-    clear_actor_flags(0x04040000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     advance_animation();
     this->velocity.z = 0.0f;
     this->velocity.x = 0.0f;
@@ -1230,9 +1233,9 @@ void TObjGrass::update_hit_reaction() {
         play_effect_if_v2(-0x200);
     }
     if ((this->action_flags) != 8U) {
-        this->actorFlags &= ~0x600;
+        this->actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
         bodies = this->bodies;
-        bodies->flags &= 0xFBFFFFFF;
+        bodies->flags &= ~COLLISION_BODY_HIT;
         if ((this->hp) < ((this->hpmax) * (this->parameters[0]))) {
             this->actorFlags |= 0x2000;
             this->target = NULL;
@@ -1249,11 +1252,11 @@ void TObjGrass::update_hit_reaction() {
 }
 
 void TObjGrass::run_death_reaction() {
-    if (this->mode != 8) {
-        this->mode = 8;
-        this->phase = 0;
+    if (this->mode != MODE_DYING) {
+        this->mode = MODE_DYING;
+        this->phase = DYING_PHASE_START;
         this->requested_action = 6;
-        this->bodies->flags &= ~0x8001;
+        this->bodies->flags &= ~(COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY);
         spawn_particle_effect(&this->body_center, 242);
         refresh_lobby_state();
         this->send_entity_set_flags();
@@ -1298,28 +1301,28 @@ void TObjGrass::update_camera_vec_by_stage(NJS_OBJECT *) {
 }
 
 void TObjGrass::update_dying() {
-    set_actor_flags(0x04040000);
+    set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     advance_animation();
     switch (phase) {
     default:
-        phase = 0;
-    case 0:
+        phase = DYING_PHASE_START;
+    case DYING_PHASE_START:
         apply_actor_gravity(this, (s32 *)0, 0.0f);
         if (is_passing_frame(0.0f)) {
             play_sound_effect(remap_sound_for_area(0x4003A804), &position, 0, 0);
-            phase = 1;
+            phase = DYING_PHASE_SLIDE;
         }
         break;
-    case 1:
+    case DYING_PHASE_SLIDE:
         move_with_wall_slide(this);
         velocity.x *= 0.5f;
         velocity.z *= 0.5f;
         if (is_passing_frame(23.0f)) {
-            phase = 2;
+            phase = DYING_PHASE_SINK;
             spawn_particle_effect(&position, 240);
         }
         break;
-    case 2:
+    case DYING_PHASE_SINK:
         if (is_passing_frame(32.0f)) {
             Vec v;
             v.y = 0.0f;
@@ -1348,7 +1351,7 @@ void TObjGrass::update_dying() {
         }
         parameters[2] -= 0.01f;
         if (parameters[2] < (-5.0f)) {
-            actorFlags |= 0x02000000;
+            actorFlags |= ACTOR_FLAG_HIDDEN;
             parameters[2] = -5.0f;
             queue_destruction();
         }
@@ -1369,7 +1372,7 @@ TObjGrassWeb::TObjGrassWeb(TObject *parent, TObjCollidable *target) : TObjBase(p
     if (target != NULL) {
         m_name = grass_web_class_name;
         VecCopy(&position, &target->position);
-        state = 0;
+        state = STATE_APPLY_TO_PLAYER;
         target_id = target->get_entity_id();
         set_params[0] = 180;
     } else {
@@ -1383,10 +1386,10 @@ void TObjGrassWeb::render() {}
 
 void TObjGrassWeb::run_task() {
     switch (this->state) {
-    case 0:
+    case STATE_APPLY_TO_PLAYER:
         apply_to_player();
         return;
-    case 1:
+    case STATE_HOLD:
         update_hold();
         return;
     default:
@@ -1398,7 +1401,7 @@ void TObjGrassWeb::run_task() {
 void TObjGrassWeb::apply_to_player() {
     TObjPlayer *player;
 
-    this->state = 1;
+    this->state = STATE_HOLD;
     player = get_player_by_client_id(this->target_id);
     if ((player != NULL) && player->is_locally_controlled() && player->all_parents_unqueued_for_destruction() &&
         !player->test_actor_flags(ACTOR_FLAG_DEAD)) {
@@ -1427,7 +1430,7 @@ void TObjGrassWeb::update_hold() {
         break;
     }
     if (set_params[0]-- < 0) {
-        state = 2;
+        state = STATE_DONE;
     }
 }
 

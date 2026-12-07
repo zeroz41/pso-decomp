@@ -24,6 +24,6 @@ LAYOUT_ASSERT(TBoss6PlotFalzScriptState_leave_offset, offsetof(TBoss6PlotFalzScr
 LAYOUT_ASSERT(TBoss6PlotFalzScriptState_tick_offset, offsetof(TBoss6PlotFalzScriptState, tick) == 0x1C);
 LAYOUT_ASSERT(TBoss6PlotFalzScriptState_update_offset, offsetof(TBoss6PlotFalzScriptState, update) == 0x28);
 
-extern TBoss6PlotFalzScriptState boss6_plot_falz_script_states[BOSS6_PLOT_STATE_COUNT];
+extern TBoss6PlotFalzScriptState boss6_plot_falz_script_states[TBoss6PlotFalz::STATE_COUNT];
 
 #endif

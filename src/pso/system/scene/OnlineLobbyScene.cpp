@@ -181,7 +181,7 @@ UdpTestGameEntry lobby_udp_test_game_entries[2] = {
 
 s16 lobby_floor_reload_pending;
 int new_game_setup_flags;
-s32 online_lobby_scene_handle;
+connect_result online_lobby_scene_handle;
 s32 online_lobby_frame_counter;
 
 void TAdDialingSelectGC::render() {}
@@ -225,7 +225,8 @@ void set_floor_transition_ready(FloorTransition *transition) {
 }
 
 void update_periodic_tick() {
-    if ((lobby_state_flags & 1) && ((actor_frame_tick % 900) == 0) && (TLobby::protocol_instance != NULL)) {
+    if ((lobby_state_flags & LOBBY_STATE_FLAG_KEEPALIVE) && ((actor_frame_tick % 900) == 0) &&
+        (TLobby::protocol_instance != NULL)) {
         TLobby::protocol_instance->send_keepalive();
     }
 }
@@ -281,7 +282,7 @@ void run_online_lobby_scene(void) {
     }
     TLoadCtrl::set_poll_input(1);
     TAdDialingGC::close();
-    if (online_lobby_scene_handle != 0) {
+    if (online_lobby_scene_handle != CONNECT_RESULT_OK) {
         TAdSinglePlyChrSelectGC::init();
         set_queued_main_phase(MAIN_PHASE_TITLE);
         request_main_phase(MAIN_PHASE_CHAR_SELECT);
@@ -347,7 +348,7 @@ void run_main_frame() {
     take_snapshot();
     run_challenge_frame();
     if ((TLobby::connection_lost == 0) &&
-        (poll_memcard_result((int)(s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != -1)) {
+        (poll_memcard_result((int)(s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != MEMCARD_RESULT_BUSY)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -400,7 +401,7 @@ void run_lobby_frame() {
     noop();
     take_snapshot();
     if ((TLobby::connection_lost == 0) &&
-        (poll_memcard_result((int)(s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != -1)) {
+        (poll_memcard_result((int)(s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != MEMCARD_RESULT_BUSY)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -450,7 +451,7 @@ void cleanup_online_lobby_scene(void) {
         i += 1;
     } while (i < 30);
     cleanup();
-    if (online_lobby_scene_handle == 0) {
+    if (online_lobby_scene_handle == CONNECT_RESULT_OK) {
         run_area_scene_cleanup(&floor_transition_state);
     }
     free_single_player_chr_select();
@@ -491,7 +492,7 @@ void change_floor_reload_area(void) {
     TKeyBoardControl::update();
     create_map_csn_ctrl();
     create_quad_sprites();
-    TLoadCtrl::start_loading(2);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_FLOOR);
     if (new_game_setup_flags & 1) {
         new_game_setup_flags &= ~1;
         reset_enemy_and_object_ids();
@@ -566,7 +567,7 @@ void start_quest_mission(void) {
     TQuestThread::clear_all_floor_handlers();
     create_map_csn_ctrl();
     create_quad_sprites();
-    TLoadCtrl::start_loading(1);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_QUEST);
     TQuestThread::create_by_mode();
     clear_quest_floor_designations();
     if (quest_mission_manager != NULL) {
@@ -713,7 +714,7 @@ void reload_lobby_floor_scene(void) {
     TKeyBoardControl::update();
     create_map_csn_ctrl();
     create_quad_sprites();
-    TLoadCtrl::start_loading(2);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_FLOOR);
     load_floor_object_set(15);
     initialize_floor_transition(&floor_transition_state, 15, TLobby::lobby_number);
     floor_transition_state.set_next_floor_index(0);

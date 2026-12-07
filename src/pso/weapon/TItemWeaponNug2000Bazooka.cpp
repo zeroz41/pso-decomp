@@ -18,7 +18,7 @@ TItem *create_nug2000_bazooka(TItemData *item) {
 }
 
 TItemWeaponNug2000Bazooka::TItemWeaponNug2000Bazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 void TItemWeaponNug2000Bazooka::emit_marker_effects() {
@@ -33,7 +33,7 @@ void TItemWeaponNug2000Bazooka::init_weapon_effect_descriptor(WeaponEffectDescri
     desc->spin[0] = -ANGLE_DEGREES(90);
     desc->particle = 443;
     desc->trail_particle = 444;
-    desc->flags |= 0x80;
+    desc->flags |= ATTACK_COL_FLAG_NO_DIRECT_HIT;
 }
 
 void spawn_fire_explosion_at(TItemWeapon *weapon, const Vec *pos) {

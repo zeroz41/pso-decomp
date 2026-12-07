@@ -30,17 +30,17 @@ TObjWarnChime::TObjWarnChime(TObject *parent) : TObject(parent) {
     for (i = 0; i < ARRAY_COUNT(m_player_hp_ratios); i++) {
         m_player_hp_ratios[i] = 1.0f;
     }
-    m_state = 0;
+    m_state = STATE_RESET;
 }
 
 TObjWarnChime::~TObjWarnChime() {}
 
 void TObjWarnChime::run_task() {
     switch (m_state) {
-    case 0:
+    case STATE_RESET:
         reset_state();
         return;
-    case 1:
+    case STATE_UPDATE_WHEN_CAMERA_ACTIVE:
         update_when_camera_active();
         return;
     }
@@ -50,13 +50,13 @@ void TObjWarnChime::reset_state() {
     m_countdown = -1;
     m_chime_interval = 0;
     if (should_update()) {
-        m_state = 1;
+        m_state = STATE_UPDATE_WHEN_CAMERA_ACTIVE;
     }
 }
 
 void TObjWarnChime::update_when_camera_active() {
     if (!should_update()) {
-        m_state = 0;
+        m_state = STATE_RESET;
         return;
     }
     update_player_hp_ratios();

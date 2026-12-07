@@ -5,18 +5,19 @@
 #include <dolphin/mtx.h>
 #include "types.h"
 #include "pso/item/TItemTimer.h"
+#include "pso/player/PlayerAttackKind.h"
 
 // The hit a delayed weapon attack carries to its target (launch_shot,
 // launch_rare_weapon_special, TItemWeaponDoubleCannon::fire_special_shots).
 struct DelayedWeaponHit {
     void copy_from(DelayedWeaponHit *source_record);
-    s32 reserved; // always 0
-    s32 kind;     // TItemWeapon::deliver_hit's attack_kind
-    s32 weapon;   // item id of the weapon
-    u16 source;   // entity id of the attacker
-    u16 target;   // entity id of the target
-    s16 collider; // the target's collision body
-    f32 damage;   // TItemWeapon::deliver_hit's scale
+    s32 reserved;            // always 0
+    player_attack_kind kind; // TItemWeapon::deliver_hit's attack_kind
+    s32 weapon;              // item id of the weapon
+    u16 source;              // entity id of the attacker
+    u16 target;              // entity id of the target
+    s16 collider;            // the target's collision body
+    f32 damage;              // TItemWeapon::deliver_hit's scale
 };
 
 class TItemAttacker : public TObject {

@@ -6,6 +6,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/TItem.h"
+#include "pso/item/ItemType.h"
 
 TItem *TItemToolMaterial::create(TItemData *item) {
     if (item != NULL) {
@@ -20,31 +21,32 @@ TItemToolMaterial::~TItemToolMaterial() {}
 
 void TItemToolMaterial::apply_use_effect() {
     switch (get_item_index()) {
-    case 0:
+    case MATERIAL_POWER:
         this->owner->add_power_material(2);
         break;
-    case 1:
-        if (!check_class_equip_permission(this->owner, 0xD7)) {
+    case MATERIAL_MIND:
+        if (!check_class_equip_permission(this->owner, EQUIP_CLASS_ANY_ANDROID)) {
             this->owner->add_mind_material(2);
         }
         break;
-    case 2:
+    case MATERIAL_EVADE:
         this->owner->add_evp_material(2);
         break;
-    case 3:
+    case MATERIAL_HP:
         if (calc_base_hp_bonus(owner->get_entity_id()) < 0xFA) {
             this->owner->add_hp_material(2);
         }
         break;
-    case 4:
-        if ((calc_base_tp_bonus(owner->get_entity_id()) < 0xFA) && !check_class_equip_permission(this->owner, 0xD7)) {
+    case MATERIAL_TP:
+        if ((calc_base_tp_bonus(owner->get_entity_id()) < 0xFA) &&
+            !check_class_equip_permission(this->owner, EQUIP_CLASS_ANY_ANDROID)) {
             this->owner->add_tp_material(2);
         }
         break;
-    case 5:
+    case MATERIAL_DEF:
         this->owner->add_dfp_material(2);
         break;
-    case 6:
+    case MATERIAL_LUCK:
         this->owner->add_luck_material(2);
         break;
     }

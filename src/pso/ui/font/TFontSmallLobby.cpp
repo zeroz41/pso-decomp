@@ -23,7 +23,7 @@ const char *TFontSmallLobby_class_name = "TFontSmallLobby";
 char *status_text_label_table[5] = { "J", "E", "G", "F", "S" };
 
 TFontPlayerStatusHelp::TFontPlayerStatusHelp(u32 id) : TFontSmallHelp(id, -1, -1, 0) {
-    card_status_bits = 5;
+    card_status_bits = PLAYER_STATUS_TEXT_COUNT; // none yet: the first update rebuilds the text
 }
 
 TFontPlayerStatusHelp::~TFontPlayerStatusHelp() {}
@@ -45,7 +45,7 @@ void TFontPlayerStatusHelp::run_task() {
         text_source = build_status_text((s32)this->player_id);
         set_help_text(text_source);
         if (text_source != NULL) {
-            if (this->card_status_bits == 3) {
+            if (this->card_status_bits == PLAYER_STATUS_TEXT_CHALLENGE_TITLE) {
                 client = (s32)this->player_id;
                 set_color(challenge_title_color(&lobby_player_status_records[client].challenge));
             } else {
@@ -79,16 +79,16 @@ char *build_status_text(s32 client_id) {
     lvl = p->get_actor_level_index();
     text_builder_reset();
     switch (mode) {
-    case 0:
+    case PLAYER_STATUS_TEXT_NAME:
         text_builder_append(name);
         break;
-    case 1:
+    case PLAYER_STATUS_TEXT_NAME_AND_LEVEL:
         text_builder_append(name);
         append_text_space();
         text_builder_append(status_text_label_table[idx]);
         append_padded_number(lvl + 1, 3);
         break;
-    case 2:
+    case PLAYER_STATUS_TEXT_BATTLE_RECORD:
         if ((s8)info[0x33] < 2) {
             return 0;
         }
@@ -97,13 +97,13 @@ char *build_status_text(s32 client_id) {
         text_builder_append(" D:");
         text_builder_append_int(lobby_player_status_records[client_id].battle_disconnect_count);
         break;
-    case 3:
+    case PLAYER_STATUS_TEXT_CHALLENGE_TITLE:
         if ((s8)info[0x33] < 2) {
             return 0;
         }
         text_builder_append(decode_challenge_rank_title(&lobby_player_status_records[client_id].challenge));
         break;
-    case 4:
+    case PLAYER_STATUS_TEXT_NONE:
         return 0;
     }
     return get_shared_text_buffer();
@@ -113,8 +113,8 @@ void advance_card_status(s32 local_client_id) {
     s32 card_status_bits;
 
     card_status_bits = get_card_status_bits(local_client_id) + 1;
-    if (card_status_bits >= 5) {
-        card_status_bits = 0;
+    if (card_status_bits >= PLAYER_STATUS_TEXT_COUNT) {
+        card_status_bits = PLAYER_STATUS_TEXT_NAME;
     }
     update_card_window_flags(local_client_id, card_status_bits);
 }

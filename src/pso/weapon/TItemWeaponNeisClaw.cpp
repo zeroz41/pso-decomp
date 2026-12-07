@@ -41,7 +41,7 @@ TItem *TItemWeaponNeisClaw::create(TItemData *item) {
 }
 
 TItemWeaponNeisClaw::TItemWeaponNeisClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     spin_angle = -ANGLE_DEGREES(170);
     second_spin_angle = -ANGLE_DEGREES(40);
 }
@@ -86,7 +86,7 @@ TItem *TItemWeaponGiGueBazooka::create(TItemData *item) {
 }
 
 TItemWeaponGiGueBazooka::TItemWeaponGiGueBazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x8000);
+    set_weapon_flags(WEAPON_FLAG_SHOT_MODEL);
     spin_angle = -ANGLE_DEGREES(40);
     second_spin_angle = -ANGLE_DEGREES(30);
     third_spin_angle = ANGLE_DEGREES(50);
@@ -129,7 +129,7 @@ void TItemWeaponGiGueBazooka::transform_model_node() {
 void TItemWeaponGiGueBazooka::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->hit_effect = TObjPlayer::spawn_fire_explosion_at_item;
     desc->wall_effect = spawn_fire_explosion_for_item;
-    desc->flags |= 0x80;
+    desc->flags |= ATTACK_COL_FLAG_NO_DIRECT_HIT;
 }
 
 void TObjPlayer::spawn_fire_explosion(TItemWeapon *weapon, const Vec *position) {

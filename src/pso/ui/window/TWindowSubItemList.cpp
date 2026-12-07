@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowScrollBar.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -15,7 +16,7 @@ const char *TWindowSubItemList::class_name = "TWindowSubItemList";
 TWindowSubItemList::TWindowSubItemList(const NJS_POINT2 *position, s32 client)
     : TWindowMenuIconLine(position, 36, client) {
     m_name = class_name;
-    ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
+    ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     create_menu_scroll_bar();
     reset_selected();
     item_count = 0;

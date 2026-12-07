@@ -38,6 +38,7 @@
 #include "pso/item/ItemType.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/quest/BattleRules.h"
+#include "pso/weapon/WeaponSpecialId.h"
 
 void *TItemDrop::relocatable_load_buffer;
 void *TItemDrop::second_relocatable_load_buffer;
@@ -385,10 +386,10 @@ void TItemDrop::select_enemy_drop(s32 rt_index, s32 area, TItemData *item) {
     }
     switch (r) {
     case 0:
-        kind = 5;
+        kind = DROP_KIND_MESETA;
         break;
     case 1:
-        kind = 4;
+        kind = DROP_KIND_TOOL;
         break;
     case 2:
         kind = common_probability_table->enemy_drop_kind[rt_index];
@@ -397,25 +398,25 @@ void TItemDrop::select_enemy_drop(s32 rt_index, s32 area, TItemData *item) {
         return;
     }
     switch (kind) {
-    case 0:
+    case DROP_KIND_WEAPON:
         item->data1.data_u8[0] = ITEM_TYPE_WEAPON;
         break;
-    case 1:
+    case DROP_KIND_FRAME:
         item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
         item->data1.data_u8[1] = ARMOR_GROUP_FRAME;
         break;
-    case 2:
+    case DROP_KIND_SHIELD:
         item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
         item->data1.data_u8[1] = ARMOR_GROUP_SHIELD;
         break;
-    case 3:
+    case DROP_KIND_UNIT:
         item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
         item->data1.data_u8[1] = ARMOR_GROUP_UNIT;
         break;
-    case 4:
+    case DROP_KIND_TOOL:
         item->data1.data_u8[0] = ITEM_TYPE_TOOL;
         break;
-    case 5:
+    case DROP_KIND_MESETA:
         item->data1.data_u8[0] = ITEM_TYPE_MESETA;
         item->data2.data_u32 = roll_meseta_range(common_probability_table->enemy_meseta, rt_index, 0, 1);
         break;
@@ -436,25 +437,25 @@ void TItemDrop::select_box_item(s32 area, TItemData *item) {
         return;
     }
     switch (select_weighted_byte(common_probability_table->box_kind_weights, area, 7, 10)) {
-    case 0:
+    case DROP_KIND_WEAPON:
         item->data1.data_u8[0] = ITEM_TYPE_WEAPON;
         break;
-    case 1:
+    case DROP_KIND_FRAME:
         item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
         item->data1.data_u8[1] = ARMOR_GROUP_FRAME;
         break;
-    case 2:
+    case DROP_KIND_SHIELD:
         item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
         item->data1.data_u8[1] = ARMOR_GROUP_SHIELD;
         break;
-    case 3:
+    case DROP_KIND_UNIT:
         item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
         item->data1.data_u8[1] = ARMOR_GROUP_UNIT;
         break;
-    case 4:
+    case DROP_KIND_TOOL:
         item->data1.data_u8[0] = ITEM_TYPE_TOOL;
         break;
-    case 5:
+    case DROP_KIND_MESETA:
         item->data1.data_u8[0] = ITEM_TYPE_MESETA;
         break;
     default:
@@ -602,7 +603,7 @@ void TItemDrop::set_flag(TItemData *item) {
             return;
         }
         special = item->data1.data_u8[4];
-        if (special != 0) {
+        if (special != WEAPON_SPECIAL_ID_NONE) {
             item->data1.data_u8[4] = (u8)(special | item_unidentified_flag);
         }
     }

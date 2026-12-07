@@ -1,5 +1,6 @@
 #pragma defer_codegen off
 #define TOBJECT_OUT_OF_LINE_HELPERS
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TObjResultWin.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -72,16 +73,17 @@ void TObjResultWin::build_result_text() {
     }
     c = m_result.stage_index + '1';
     split_challenge_time(m_result.current.time, &h, &m, &sec);
-    sprintf(tmp, challenge_result_time_format, get_message_text(84), get_message_text(83), c, h, m, sec);
+    sprintf(tmp, challenge_result_time_format, get_message_text(TEXT_GAME_MESSAGES_CLEAR_TIME),
+            get_message_text(TEXT_GAME_MESSAGES_STAGE), c, h, m, sec);
     strncat(m_text, tmp, 48);
     if (m_result.total_time != 0) {
         split_challenge_time(m_result.total_time, &h2, &m2, &s2);
-        sprintf(tmp, challenge_result_total_time_format, get_message_text(85), h2, m2, s2);
+        sprintf(tmp, challenge_result_total_time_format, get_message_text(TEXT_GAME_MESSAGES_TOTAL_TIME), h2, m2, s2);
         strncat(m_text, tmp, 48);
     }
     if (m_result.previous.time == 0) {
         strncat(m_text, challenge_result_indent, 48);
-        strncat(m_text, get_message_text(86), 48);
+        strncat(m_text, get_message_text(TEXT_GAME_MESSAGES_NEW_RECORD), 48);
     } else {
         d = m_result.current.time - m_result.previous.time;
         if (d == 0) {
@@ -91,13 +93,14 @@ void TObjResultWin::build_result_text() {
             sprintf(tmp, challenge_result_slower_time_format, h3, m3, s3);
         } else {
             split_challenge_time(-d, &h3, &m3, &s3);
-            sprintf(tmp, challenge_result_faster_time_format, h3, m3, s3, get_message_text(86));
+            sprintf(tmp, challenge_result_faster_time_format, h3, m3, s3,
+                    get_message_text(TEXT_GAME_MESSAGES_NEW_RECORD));
         }
         strncat(m_text, tmp, 48);
     }
     strncat(m_text, challenge_result_newline, 2);
-    if (resolve_challenge_record_set(-1) == 0) {
-        n = get_message_text(87);
+    if (resolve_challenge_record_set(RECORD_SET_CURRENT) == RECORD_SET_EP1) {
+        n = get_message_text(TEXT_GAME_MESSAGES_TITLE);
         if (m_result.previous.award_name[0] == 0 || strncmp(m_result.previous.award_name, m_result.current.award_name,
                                                             sizeof(m_result.previous.award_name)) == 0) {
             sprintf(tmp, challenge_result_value_format, n, m_result.current.award_name);
@@ -109,7 +112,7 @@ void TObjResultWin::build_result_text() {
         strncat(m_text, challenge_result_newline, 2);
     }
     if (m_result.current.rank != 0) {
-        n = get_message_text(88);
+        n = get_message_text(TEXT_GAME_MESSAGES_RANK);
         if (m_result.previous.rank == 0 || m_result.previous.rank == m_result.current.rank) {
             sprintf(tmp, challenge_result_value_format, n, challenge_result_rank_labels[m_result.current.rank]);
         } else {

@@ -2,6 +2,7 @@
 #define PSO_WEAPON_TITEMWEAPONYASMINKOV7000V_H
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
+#include "pso/weapon/WeaponOpenState.h"
 #include <dolphin/mtx/GeoTypes.h>
 
 class TItemWeaponYasminkov7000V : public TItemWeapon {
@@ -12,7 +13,7 @@ public:
     virtual void update_weapon();
     virtual void emit_marker_effects();
     virtual void transform_model_node();
-    s32 state;
+    weapon_open_state state;
     Vec model_offset; // transform_model_node's translation; y slides 0..2.7 with the shot
 };
 

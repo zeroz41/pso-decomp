@@ -55,20 +55,20 @@ TObjDFDemo1::TObjDFDemo1(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     VecCopy(&this->pos, pos);
     this->angle = angle;
     res = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(body_parts); i++) {
         int id = boss4_type1_model_ids[i];
         body_parts[i].model = get_bml_model(res, id);
         body_parts[i].texlist = get_bml_texlist(res, id);
         body_parts[i].motion = get_bml_motion(res, df_demo1_body_motion_ids[i]);
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(zanzo_parts); i++) {
         int id = boss4_zanzo_bml_index_table[i];
         zanzo_parts[i].model = get_bml_model(res, id);
         zanzo_parts[i].texlist = get_bml_texlist(res, id);
         zanzo_parts[i].motion = get_bml_motion(res, df_demo1_zanzo_motion_ids[i]);
     }
     frame = -0.5f;
-    for (s32 j = 0; j < 4; j++) {
+    for (s32 j = 0; j < ARRAY_COUNT(particle_emitters); j++) {
         particle_emitters[j] = NULL;
     }
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
@@ -79,7 +79,7 @@ TObjDFDemo1::TObjDFDemo1(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     df_demo1_camera_playback.play(ANGLE_DEGREES(90));
     play_sound_effect(0x4003A324, &position, 0, 1);
     scroll = 0.0f;
-    strips.init(df_demo1_strip_specs, 6);
+    strips.init(df_demo1_strip_specs, ARRAY_COUNT(df_demo1_strip_specs));
     timer = 0;
 }
 
@@ -91,7 +91,7 @@ const ModelNodeSpec df_demo1_strip_specs[6] = {
 TObjDFDemo1::~TObjDFDemo1() {
     s32 i;
     strips.destroy();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         if (particle_emitters[i] != NULL) {
             TParticleCtrl::release(particle_emitters[i]);
             particle_emitters[i] = NULL;
@@ -121,7 +121,7 @@ void TObjDFDemo1::run_task() {
                 vec3_add_to(&p, &pos);
                 particle_emitters[i] = create_particle_emitter(&p, df_demo1_emitters[i].effect);
                 if (particle_emitters[i] != NULL) {
-                    particle_emitters[i]->set_flags(0x40);
+                    particle_emitters[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
         }
@@ -129,7 +129,7 @@ void TObjDFDemo1::run_task() {
     if (timer >= 70 && timer <= 130) {
         TParticleCtrl *fx = spawn_particle_effect(&pos, 334);
         if (fx != NULL) {
-            fx->set_flags(0x40);
+            fx->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (timer == 70 || timer == 44) {
@@ -174,7 +174,7 @@ void TObjDFDemo1::draw_fading_model() {
     post_translate_matrix(&pos.x);
     rotate_matrix_y(NULL, angle);
     max = 30.0f;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(body_parts); i++) {
         set_texture_list(body_parts[i].texlist);
         f = frame;
         switch (i) {
@@ -236,7 +236,7 @@ void TObjDFDemo1::draw_zanzo_parts() {
     set_motion_packed_rotation();
     post_translate_matrix(&pos.x);
     rotate_matrix_y(NULL, angle);
-    for (j = 0; j < 2; j++) {
+    for (j = 0; j < ARRAY_COUNT(zanzo_parts); j++) {
         set_texture_list(zanzo_parts[j].texlist);
         draw_model_motion(zanzo_parts[j].model, zanzo_parts[j].motion, frame);
     }

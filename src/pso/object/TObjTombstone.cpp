@@ -3,6 +3,7 @@
 #include "types.h"
 #include <stdlib.h>
 #include "pso/object/TObjTombstone.h"
+#include "pso/system/TextGroup.h"
 #include "pso/system/vector.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/network/TLobby.h"
@@ -310,7 +311,7 @@ void TObjTombstone::format_player_name() {
 }
 
 void TObjTombstone::format_label() {
-    sprintf(this->labels[1], "%s%d", get_message_text(77), this->record.deaths);
+    sprintf(this->labels[1], "%s%d", get_message_text(TEXT_GAME_MESSAGES_TIMES_FAILED), this->record.deaths);
     this->labels[1][47] = 0;
 }
 
@@ -319,7 +320,7 @@ void TObjTombstone::build_name_text() {
     if (this->record.display_name[0] == 0 || contains_profanity(this->record.display_name) != 0) {
         buf[0] = 0;
     } else {
-        sprintf(buf, "%s%s", get_message_text(76), this->record.display_name);
+        sprintf(buf, "%s%s", get_message_text(TEXT_GAME_MESSAGES_TEAM_NAME), this->record.display_name);
     }
     buf[47] = 0;
 }
@@ -332,7 +333,7 @@ void TObjTombstone::format_enemy_text() {
     if (this->record.rt_index > 0) {
         name = enemy_name_for_rt_index(this->record.rt_index);
         if (name != 0) {
-            strncpy(fmt, get_message_text(78), sizeof(fmt) - 1);
+            strncpy(fmt, get_message_text(TEXT_GAME_MESSAGES_DEFEATED_BY), sizeof(fmt) - 1);
             fmt[sizeof(fmt) - 1] = 0;
             sprintf(text, fmt, name);
         }
@@ -396,9 +397,9 @@ f32 TObjTombstone::get_distance_to_local_player_xz() {
 void TObjTombstone::render() {
     if (check_height_ready()) {
         update_render_flags();
-        switch (resolve_challenge_record_set(-1)) {
-        case 2:
-        case 3:
+        switch (resolve_challenge_record_set(RECORD_SET_CURRENT)) {
+        case RECORD_SET_EP1_SPLIT:
+        case RECORD_SET_EP2_SPLIT:
             update_fade_by_distance();
             break;
         default:
@@ -427,7 +428,7 @@ s32 TObjTombstone::check_all_players_active() {
     }
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->test_actor_flags(0x02000000)) {
+        if (player != NULL && player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             return 0;
         }
     }

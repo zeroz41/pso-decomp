@@ -444,7 +444,7 @@ void TWindowMenuIconLine::handle_open() {
     }
     this->state_flags |= 2;
     if (this->status_display != NULL) {
-        this->status_display->set_state(2);
+        this->status_display->set_state(HEADING_STATE_DECIDED);
     }
 }
 
@@ -574,7 +574,7 @@ void TWindowMenuIconLine::add_status_entry(s8 flags, const char *src, s32 item) 
         } else if (flags & 4) {
             category_icon = 15;
         } else {
-            category_icon = 51;
+            category_icon = ITEM_LIST_ICON_NONE;
         }
         ItemListRow *row = static_cast<ItemListRow *>(get_array_entry(index));
         row->init_status_entry(category_icon, src, item);
@@ -627,7 +627,8 @@ void TWindowMenuIconLine::add_battle_stat_entry(s32 stat, s32 item, s32 gray_out
             }
             if (value > 0) {
                 row = (ItemListRow *)get_array_entry(entry_count);
-                row->setup_stat_line(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, stat + 19), value, item);
+                row->setup_stat_line(
+                    get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, stat + TEXT_BATTLE_MODE_DAMAGE_TRAP), value, item);
                 if ((gray_out != 0) && (!is_current_area_item_enabled() || is_boss_area())) {
                     row->flags |= 0x80;
                 }
@@ -745,7 +746,7 @@ void TWindowMenuIconLine::deactivate() {
     disable_input();
     set_close_flag();
     if (status_display != NULL) {
-        status_display->set_state(0);
+        status_display->set_state(HEADING_STATE_INACTIVE);
     }
 }
 
@@ -753,9 +754,9 @@ void TWindowMenuIconLine::deactivate() {
 void TWindowMenuIconLine::activate() {
     if (status_display != NULL) {
         if (is_decided()) {
-            status_display->set_state(2);
+            status_display->set_state(HEADING_STATE_DECIDED);
         } else {
-            status_display->set_state(1);
+            status_display->set_state(HEADING_STATE_ACTIVE);
         }
     }
     clear_close_flag();
@@ -764,7 +765,7 @@ void TWindowMenuIconLine::activate() {
 
 void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player) {
     // pairs of entry codes handed to init_entry by TWindowSubShortCutList::draw_entry
-    static const u8 entry_code_pairs[20][2] = {
+    static const u8 entry_code_pairs[CHAT_SHORTCUT_COUNT][2] = {
         { 0x33, 0x1C }, { 0x33, 0x1E }, { 0x33, 0x1F }, { 0x33, 0x1D }, { 0x1A, 0x1C }, { 0x1A, 0x1E }, { 0x1A, 0x1F },
         { 0x1A, 0x1D }, { 0x33, 0x20 }, { 0x33, 0x21 }, { 0x33, 0x22 }, { 0x33, 0x23 }, { 0x33, 0x24 }, { 0x33, 0x25 },
         { 0x33, 0x26 }, { 0x33, 0x27 }, { 0x33, 0x28 }, { 0x33, 0x29 }, { 0x33, 0x2A }, { 0x33, 0x2B },

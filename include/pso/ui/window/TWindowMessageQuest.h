@@ -7,6 +7,13 @@
 #include "pso/ui/window/TWindowMessage.h"
 
 struct TWindowMessageQuest : public TWindowMessage {
+    // The frame modes (set_frame_mode; quest scripts pick one), named after what render draws.
+    enum frame_mode_id {
+        FRAME_QUEST = 0,
+        FRAME_WINDOW = 1,
+        FRAME_NONE = 2,
+    };
+
     TWindowMessageQuest(const NJS_POINT2 *position);
     virtual ~TWindowMessageQuest();
     static const char *class_name;

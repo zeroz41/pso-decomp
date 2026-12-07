@@ -5,6 +5,16 @@
 #include "pso/object/trap/TOTrapAncient02.h"
 
 struct TOTrapAncient02R : public TOTrapAncient02 {
+    // technique values: the technique update_springing casts for each.
+    enum trap_technique_id {
+        TRAP_TECHNIQUE_FOIE = 0,
+        TRAP_TECHNIQUE_ZONDE = 1,
+        TRAP_TECHNIQUE_GIBARTA = 2,
+        TRAP_TECHNIQUE_MEGID = 3,
+        TRAP_TECHNIQUE_GIFOIE = 4,
+        TRAP_TECHNIQUE_COUNT = 5,
+    };
+
     TOTrapAncient02R(TObject *parent, ObjectSetData *set_data);
     virtual ~TOTrapAncient02R();
     void init_trap_object_id();
@@ -24,7 +34,7 @@ struct TOTrapAncient02R : public TOTrapAncient02 {
     virtual f32 receive_physical_attack(TObjChara *, f32);
     virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
     virtual s32 select_melee_contact_body(TObjChara *, f32);
-    s32 technique; // name inferred: set param 6 clamped to 0-4, picks the technique update_springing casts (Foie, Zonde, Gibarta, Megid, Gifoie)
+    s32 technique;  // a trap_technique_id: set param 6, clamped
     s32 tech_level; // name inferred: scale.z + 2 * difficulty + 1, the level update_springing casts it at
     s32 switch_id;  // name inferred: set param 5, the floor switch find_target_player waits for (-1: none)
     s32 hits;       // name inferred: scale.y clamped to 1-256, counted down by receive_physical_attack

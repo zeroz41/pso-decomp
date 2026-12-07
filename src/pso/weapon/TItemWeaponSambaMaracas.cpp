@@ -13,7 +13,7 @@ TItem *TItemWeaponSambaMaracas::create(TItemData *item) {
 }
 
 TItemWeaponSambaMaracas::TItemWeaponSambaMaracas(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x203);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     shot_callback = spawn_shoot_particle_9f;
     shot_speed = 11.0f;
 }

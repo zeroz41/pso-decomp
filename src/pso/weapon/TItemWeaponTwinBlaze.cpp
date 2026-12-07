@@ -27,7 +27,7 @@ TItem *TItemWeaponTwinBlaze::create(TItemData *item) {
 }
 
 TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(10);
     floor_area = -1;
 }

@@ -37,8 +37,10 @@
 #include "pso/object/base/AttackKind.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-CollisionBody gyaranzo_missile_collision_body_b = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8001,
-                                                    { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody gyaranzo_missile_collision_body_b = {
+    { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_ENEMY,
+    { 0.0f, 0.0f, 0.0f }, 0.0f
+};
 
 const char *gyaranzo_missile_class_name = "TObjGyaranzoMissile";
 static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = { { ATTACK_KIND_PHYSICAL, 0.0f } };
@@ -97,17 +99,17 @@ void TObjGyaranzoMissile::run_task() {
         Vec ground = position;
         if (project_actor_to_ground(this, &ground, 0) == 1) {
             if (position.y - ground.y < 22.0f) {
-                bodies->flags |= 2;
-                bodies->flags &= ~4;
+                bodies->flags |= COLLISION_BODY_LOW;
+                bodies->flags &= ~COLLISION_BODY_HIGH;
                 check_object_collisions();
                 check_enemy_body_collisions(this);
-                if (bodies->flags & 0x180000) {
+                if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
                     explode();
                     return;
                 }
             } else {
-                bodies->flags &= ~2;
-                bodies->flags |= 4;
+                bodies->flags &= ~COLLISION_BODY_LOW;
+                bodies->flags |= COLLISION_BODY_HIGH;
             }
         }
     }
@@ -137,7 +139,7 @@ void TObjGyaranzoMissile::explode() {
     clear_battle_param_slots();
     check_object_collisions();
     check_enemy_body_collisions(this);
-    if (bodies->flags & 0x180000) {
+    if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {

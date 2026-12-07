@@ -14,7 +14,7 @@ TItem *TItemWeaponSRankClaw::create(TItemData *item) {
 }
 
 TItemWeaponSRankClaw::TItemWeaponSRankClaw(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(1);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
 }
 
 void TItemWeaponSRankClaw::draw_held_model() {

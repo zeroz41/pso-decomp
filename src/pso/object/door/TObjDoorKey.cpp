@@ -45,9 +45,11 @@ const char *abeno_fs_obj001_fosuno_model_names[4] = { "abeno_fs_obj001_fosuno.gj
 const char *abeno_fs_obj001_fosuno_motion_names[1] = { NULL };
 BmlResourceDescriptor door_key_resource_descriptor = { "abeno_fs_obj001_fosuno.bml", abeno_fs_obj001_fosuno_model_names,
                                                        abeno_fs_obj001_fosuno_motion_names, 3, 0 };
+// clang-format off
 CollisionBody door_key_collision_body_parts[] = {
-    { { 0.0f, 10.0f, 0.0f }, 7.0f, 50.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 10.0f, 0.0f }, 7.0f, 50.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 /* beam colour (a, r, g, b) per key id */
 NJS_ARGB door_key_beam_color_table[10] = {
     { 1.0f, 0.8235294f, 0.09803922f, 0.09803922f }, { 1.0f, 0.09803922f, 0.09803922f, 0.8235294f },
@@ -117,7 +119,7 @@ TObjDoorKey::TObjDoorKey(TObject *parent, ObjectSetData *set_entry) : TOKey(pare
     this->register_object_by_id();
     Vec pos = this->position;
     pos.y += 10.0f;
-    particle = spawn_continuous_particle_effect_with_flags(&pos, 96, 0x40);
+    particle = spawn_continuous_particle_effect_with_flags(&pos, 96, PARTICLE_FLAG_ANY_DISTANCE);
     this->cursor_action.set_use();
 }
 

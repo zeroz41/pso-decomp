@@ -21,17 +21,25 @@ struct RockKindParams {
     f32 pad_10;
 };
 
-// TBoss6Rock::fall_state.
-enum TBoss6Rock_fall_state {
-    BOSS6_ROCK_WAITING = 0,
-    BOSS6_ROCK_FALLING = 1,
-    BOSS6_ROCK_LANDED = 2,
-};
-
 // One of the 32 rocks of the Olga Flow arena (TBoss6Type2): it waits at its
 // point until commanded (set_rock_target), then falls from 450 units, lands
 // as a TObjMapCsn collision box and later breaks into TBoss6CrushRock pieces.
 struct TBoss6Rock : public TObjCollidable {
+    // Values of fall_state.
+    enum fall_state_id {
+        FALL_STATE_WAITING = 0,
+        FALL_STATE_FALLING = 1,
+        FALL_STATE_LANDED = 2,
+    };
+
+    // Values of command.
+    enum command_id {
+        COMMAND_NONE = 0, // a waiting rock stays up; a landed rock breaks
+        // set_rock_target: a waiting rock falls; once landed it stays until the command is cleared (a fast fall clears
+        // it on landing).
+        COMMAND_DROP = 2,
+    };
+
     TBoss6Rock(TObject *parent, s32 index);
     virtual ~TBoss6Rock();
     // Pushes the players out of a landed rock, hurting them when it lands.
@@ -45,8 +53,8 @@ struct TBoss6Rock : public TObjCollidable {
     s32 next_kind_index;      // kind of the next fall
     s32 fast_fall;            // fast fall (1)
     s32 next_fast_fall;       // fast fall of the next fall
-    s32 fall_state;           // a TBoss6Rock_fall_state
-    s32 command;              // command: 0 none, 2 hold the landed rock
+    s32 fall_state;           // a fall_state_id
+    command_id command;       // COMMAND_DROP also holds the landed rock
     f32 fall_speed;           // fall speed
     s32 spin_speed;           // y spin per frame
     Vec rock_point;           // its point

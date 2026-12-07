@@ -9,6 +9,18 @@ struct TObjPlayer;
 class TWindowBase;
 struct TWindowMenu;
 
+// TShopEquipmentGearSequence::state (the Guards Shop), named after update_state's handlers.
+enum guards_shop_state_id {
+    GUARDS_SHOP_RESTORE_PLAYER_STATE = 0,
+    GUARDS_SHOP_OPEN_GREETING = 1,
+    GUARDS_SHOP_BUY_SELL_CHOICE = 2,
+    GUARDS_SHOP_OPEN_BUY_WINDOW = 3,
+    GUARDS_SHOP_OPEN_SELL_WINDOW = 4,
+    GUARDS_SHOP_WINDOW_OPEN = 5, // no handler: the buy or sell window runs
+    GUARDS_SHOP_CLOSE = 6,
+    GUARDS_SHOP_MESSAGE_ACK = 7, // then the pending message and state
+};
+
 struct TShopEquipmentGearSequence : public TShopSequence {
     static s32 window_slot_table[4];
     TShopEquipmentGearSequence(TObject *parent, TObjPlayer *player);

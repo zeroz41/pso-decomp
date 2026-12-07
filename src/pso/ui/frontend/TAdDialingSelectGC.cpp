@@ -25,6 +25,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/system/TextGroup.h"
 
 void TAdDialingSelectGC::run_task() {
     Vec pos = { 0.0f, 0.0f, 0.0f };
@@ -32,37 +33,37 @@ void TAdDialingSelectGC::run_task() {
     activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose(&pos, &target);
     switch (this->state) {
-    case 0:
-        this->state = 1;
-    case 1:
+    case STATE_START:
+        this->state = STATE_WAIT_CHOICE;
+    case STATE_WAIT_CHOICE:
         if (this->option_window != NULL) {
             if (this->option_window->is_finished()) {
-                this->state = 2;
+                this->state = STATE_CLOSE_OPTION_WINDOW;
             } else {
                 this->selection = this->option_window->get_dial_selection();
                 if (this->selection != 4) {
-                    this->state = 2;
+                    this->state = STATE_CLOSE_OPTION_WINDOW;
                 }
             }
         }
         break;
-    case 2:
+    case STATE_CLOSE_OPTION_WINDOW:
         if (this->option_window != NULL) {
             this->option_window->queue_destruction();
             this->option_window = NULL;
         }
-        this->state = 3;
-    case 3:
-        if (get_card_load_sequence_state() == 0) {
-            this->state = 4;
+        this->state = STATE_WAIT_CARD_IDLE;
+    case STATE_WAIT_CARD_IDLE:
+        if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
+            this->state = STATE_START_SYSTEM_FILE_CHECK;
         }
         break;
-    case 4:
+    case STATE_START_SYSTEM_FILE_CHECK:
         if (this->card == NULL) {
             this->card = TCheckMemoryCard::create_system_file_check(this, NULL, 0);
         }
-        this->state = 5;
-    case 5:
+        this->state = STATE_WAIT_SYSTEM_FILE_CHECK;
+    case STATE_WAIT_SYSTEM_FILE_CHECK:
         if (this->card != NULL && this->card->is_card_ready() == 1) {
             this->card->queue_destruction();
             this->card = NULL;
@@ -70,36 +71,36 @@ void TAdDialingSelectGC::run_task() {
                 pso_system_load_gc();
             }
             this->timer = 0;
-            this->state = 6;
+            this->state = STATE_CHECK_SAVING;
         }
         break;
-    case 6:
-        if (get_card_load_sequence_state() == 0) {
-            this->state = 8;
+    case STATE_CHECK_SAVING:
+        if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
+            this->state = STATE_EXIT_DELAY;
         } else {
             DialingWindowPos a = { 80.0f, 176.0f };
             DialingWindowPos b = { 479.0f, 207.0f };
             this->window = create_message_window_for_size((NJS_POINT2 *)&a, (NJS_POINT2 *)&b);
-            (this->window)->append_line(get_message_text(12), 1);
-            this->state = 7;
+            (this->window)->append_line(get_message_text(TEXT_GAME_MESSAGES_SAVING), 1);
+            this->state = STATE_WAIT_SAVING;
         }
         break;
-    case 7:
-        if (get_card_load_sequence_state() == 0) {
+    case STATE_WAIT_SAVING:
+        if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
             this->window->close();
             this->window = NULL;
-            this->state = 8;
+            this->state = STATE_EXIT_DELAY;
         }
         break;
-    case 8:
+    case STATE_EXIT_DELAY:
         this->timer++;
         if ((f32)this->timer > 7.5f) {
             this->update_dial_image();
-            this->state = 9;
+            this->state = STATE_DONE;
             TAdMultiChgGameModeGC::open_time_set_scene();
         }
         break;
-    case 9:
+    case STATE_DONE:
         break;
     }
 }
@@ -126,7 +127,7 @@ TAdDialingSelectGC::TAdDialingSelectGC() : TObject(tl_00) {
     new TAdTitleGC(this, 3);
     set_fallback_main_phase(MAIN_PHASE_TIME_SET);
     this->selection = 4;
-    this->state = 0;
+    this->state = STATE_START;
     this->timer = 0;
     this->option_window = new TWindowOptionCtrl(this);
     this->window = NULL;

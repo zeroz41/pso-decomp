@@ -52,7 +52,7 @@ enum AdxRnaWorkSize { ADX_RNA_WORK_SIZE = 0xA000 };
 void *se_stream_buffer;
 u8 *adx_rna_work_buffer;
 s32 music_active;
-s32 music_state;
+music_state_id music_state;
 s32 music_fade_slot_index;
 void *lbl_805D62EC;
 s32 music_next_cue;
@@ -67,7 +67,7 @@ s32 music_loop_started;
 s32 lbl_805D6314 = lbl_805D3710;
 s32 music_active_mode_index;
 s32 music_target_id;
-s32 music_sequencer_fade_state;
+music_sequencer_state music_sequencer_fade_state;
 s32 music_sequencer_timer;
 f32 music_fade_step;
 s32 music_fade_frames_remaining;
@@ -259,7 +259,7 @@ void init_adx_audio_system(void) {
     bgm_stream_buffer_total_size = 2 * BGM_STREAM_WORK_SIZE;
     se_stream_buffer_size = SE_STREAM_WORK_SIZE;
     music_active = 0;
-    music_state = 0;
+    music_state = MUSIC_STATE_STOPPED;
     lbl_805D62EC = NULL;
     music_fade_frames_remaining = 0;
     music_slot_entries[1][0] = 0;
@@ -313,7 +313,7 @@ void update_music_fade(void) {
             stop_audio_stream(adxt_players[1 - music_fade_slot_index]);
             st = adxt_get_stat(adxt_players[music_fade_slot_index]);
             if (st == 0 || st == 5) {
-                music_state = 0;
+                music_state = MUSIC_STATE_STOPPED;
             }
         }
     }
@@ -327,7 +327,7 @@ void play_area_music(const char *name) {
     update_all_zones(name);
     release_bgm_resource();
     flag = 1;
-    if (music_state != 0) {
+    if (music_state != MUSIC_STATE_STOPPED) {
         if (music_active == 0) {
             music_fade_slot_index = 1 - music_fade_slot_index;
             music_fade_volumes[music_fade_slot_index] = -music_fade_full_scale;
@@ -347,7 +347,7 @@ void play_area_music(const char *name) {
     adxt_pause(adxt_players[music_fade_slot_index], 0);
     close_option_window();
     music_active = 0;
-    music_state = 1;
+    music_state = MUSIC_STATE_PLAYING;
     strncpy(music_slot_entries[music_fade_slot_index], name, sizeof(music_slot_entries[music_fade_slot_index]));
 }
 
@@ -359,7 +359,7 @@ void stop_audio_streams() {
     }
     music_fade_frames_remaining = 0;
     music_active = 0;
-    music_state = 0;
+    music_state = MUSIC_STATE_STOPPED;
 }
 
 void start_music_crossfade(s32 frames) {
@@ -381,7 +381,7 @@ void TLoadCtrl::step() {
 void turn_off_bgm_p2(void) {
     adxt_pause(adxt_players[music_fade_slot_index], 1);
     adxt_pause(adxt_players[2], 1);
-    music_state = 2;
+    music_state = MUSIC_STATE_PAUSED;
 }
 
 void turn_on_bgm_p2(void) {
@@ -390,10 +390,10 @@ void turn_on_bgm_p2(void) {
     adxt_pause(adxt_players[2], 0);
     status = adxt_get_stat(adxt_players[music_fade_slot_index]);
     if ((status == 0) || (status == 5)) {
-        music_state = 0;
+        music_state = MUSIC_STATE_STOPPED;
         return;
     }
-    music_state = 1;
+    music_state = MUSIC_STATE_PLAYING;
 }
 
 void play_cue_stream_file(const char *name) {
@@ -426,14 +426,14 @@ void update_music_sequencer(void) {
     if (music_active != 1) {
         return;
     }
-    if (music_state != 1) {
+    if (music_state != MUSIC_STATE_PLAYING) {
         return;
     }
     music_slot_progress[music_fade_slot_index]++;
     if (music_sequencer_timer > 0) {
         music_sequencer_timer--;
-    } else if (music_sequencer_fade_state == 0 && music_target_id != music_active_mode_index) {
-        music_sequencer_fade_state = 1;
+    } else if (music_sequencer_fade_state == MUSIC_SEQUENCER_PASSAGES && music_target_id != music_active_mode_index) {
+        music_sequencer_fade_state = MUSIC_SEQUENCER_SWITCH_MODE;
         music_sequencer_timer = 600;
     }
     if (music_slot_progress[music_fade_slot_index] < music_cue_threshold &&
@@ -442,7 +442,7 @@ void update_music_sequencer(void) {
     }
     passage = &music_program->modes[music_active_mode_index][music_sequencer_passage_index];
     switch (music_sequencer_fade_state) {
-    case 0:
+    case MUSIC_SEQUENCER_PASSAGES:
         if (++music_passage_index >= passage->count) {
             music_sequencer_passage_index = passage->next;
             music_passage_index = 0;
@@ -457,28 +457,28 @@ void update_music_sequencer(void) {
             music_next_cue = passage->first + music_passage_index;
         }
         break;
-    case 1:
+    case MUSIC_SEQUENCER_SWITCH_MODE:
         music_sequencer_passage_index = passage->next;
         music_passage_index = 0;
         music_active_mode_index = 1 - music_active_mode_index;
         music_sequencer_timer = 600;
         if (passage->transition >= 0) {
             music_next_cue = passage->transition;
-            music_sequencer_fade_state = 2;
+            music_sequencer_fade_state = MUSIC_SEQUENCER_TRANSITION;
         } else {
             music_next_cue = music_program->modes[music_target_id][music_sequencer_passage_index].first;
             music_loop_started = 1;
-            music_sequencer_fade_state = 0;
+            music_sequencer_fade_state = MUSIC_SEQUENCER_PASSAGES;
         }
         break;
-    case 2:
+    case MUSIC_SEQUENCER_TRANSITION:
         if (music_loop_started) {
             music_next_cue = passage->repeat;
         } else {
             music_next_cue = passage->first;
             music_loop_started = 1;
         }
-        music_sequencer_fade_state = 0;
+        music_sequencer_fade_state = MUSIC_SEQUENCER_PASSAGES;
         break;
     }
     music_slot_cues[music_fade_slot_index] = music_next_cue;
@@ -498,9 +498,9 @@ void init_music_sequencer(s32 program) {
     music_loop_started = 0;
     stop_audio_streams();
     music_active = 1;
-    music_state = 1;
+    music_state = MUSIC_STATE_PLAYING;
     music_fade_slot_index = 0;
-    music_sequencer_fade_state = 0;
+    music_sequencer_fade_state = MUSIC_SEQUENCER_PASSAGES;
     music_target_id = MUSIC_MODE_NORMAL;
     music_active_mode_index = MUSIC_MODE_NORMAL;
     music_slot_progress[0] = 0;
@@ -579,7 +579,7 @@ void set_and_notify_default() {
 }
 
 u8 *get_current_slot_entry() {
-    if (music_state == 1) {
+    if (music_state == MUSIC_STATE_PLAYING) {
         return (u8 *)music_slot_entries[music_fade_slot_index];
     }
     return (u8 *)lobby_current_slot_entry;

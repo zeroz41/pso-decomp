@@ -94,7 +94,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     currentWeapon = (TItemWeapon *)find_item_by_id(weaponHandle);
     init_launch_angles(currentPlayer, launch->facing);
     set_launch_midpoint(currentPlayer, &launch->first_joint, &launch->second_joint);
-    range = get_weapon_range_record(currentWeapon, 0)->reach;
+    range = get_weapon_range_record(currentWeapon, PLAYER_ATTACK_KIND_NORMAL)->reach;
     speed = 6.0f;
     VecCopy(&origin, &this->position);
     VecCopy(&destination, &this->position);
@@ -102,7 +102,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     captured = currentPlayer->get_extended_state();
     if (captured != NULL) {
         if (captured->get_captured_target_count() == 0) {
-            flags.set(1);
+            flags.set(FLAG_NO_TARGET_LEFT);
         } else {
             for (i = 0; i != captured->get_captured_target_count(); i++) {
                 entry = captured->get_captured_target_entry(i);
@@ -139,14 +139,14 @@ void TTecSlicer::run_task() {
         color = NULL;
     }
     new TSlicerHistory(this, texlist, color, weaponHandle);
-    if (!flags.test_flags_any(1)) {
+    if (!flags.test_flags_any(FLAG_NO_TARGET_LEFT)) {
         update();
     }
     advance_position();
     if (star != NULL) {
         star->copy_position(&position);
     }
-    if (flags.test_flags_any(2)) {
+    if (flags.test_flags_any(FLAG_DONE)) {
         queue_destruction();
         return;
     }
@@ -200,7 +200,7 @@ void TTecSlicer::update() {
     if (horizontal_distance_squared(&position, &destination) < 100.0f) {
         deliver_target_hit();
         if (capturedTargets.get_next_captured_target(&destination, &targetId, &targetPart, &radius) == 0) {
-            flags.set(1);
+            flags.set(FLAG_NO_TARGET_LEFT);
         } else {
             VecCopy(&direction, &destination);
             subtract_vector(&direction, &position);
@@ -253,7 +253,8 @@ void TTecSlicer::deliver_target_hit() {
         if (dist < reach * reach) {
             target = resolve_hittable_target(targetId, targetPart);
             if (target != NULL) {
-                currentWeapon->deliver_hit(currentPlayer, target, attackKind, damageMultiplier, targetPart);
+                currentWeapon->deliver_hit(currentPlayer, target, (player_attack_kind)attackKind, damageMultiplier,
+                                           targetPart);
             }
         }
     }

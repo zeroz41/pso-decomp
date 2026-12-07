@@ -62,9 +62,11 @@
 #include "pso/object/base/AttackKind.h"
 
 /* A half's one collision sphere (init_collision_body_parts in the constructor). */
+// clang-format off
 CollisionBody panbara_collision_body[1] = {
-    { { 0.0f, 16.5f, 0.0f }, 7.5f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 16.5f, 0.0f }, 7.5f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 /* The two halves' motions, picked by the half's index through panbara_motion_params_by_half. */
 TObjMotionAction panbara_pal_motion_params[10] = {
@@ -114,7 +116,7 @@ const f32 panbara_max_move_speed[2] = { 0.6f, 0.3f };
 const s32 panbara_retreat_angle_offset[2] = { 0x800, -0x800 };
 
 // Indexed by the half's state: set_state runs enter, run_task runs update.
-PanBARAState panarms_state_fn_table[17] = {
+PanBARAState panarms_state_fn_table[TObjEnePanBARA::STATE_COUNT] = {
     { &TObjEnePanBARA::reset_state, &TObjEnePanBARA::snap_to_parent_position },
     { &TObjEnePanBARA::init_split, &TObjEnePanBARA::handle_split_flag },
     { &TObjEnePanBARA::start_action, &TObjEnePanBARA::update_wait },
@@ -154,7 +156,7 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
     s32 i;
 
     m_name = pan_bara_name;
-    add_target_attributes(2);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     apply_set_data(setData);
     // The statements of TObjEnemy::clear_lobby_object_state, expanded here.
     EnemyStateRecord objectState;
@@ -224,9 +226,9 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
     for (i = 0; i < ARRAY_COUNT(fades); i++) {
         fades[i].activate_and_dispatch();
     }
-    state = 0;
-    prev_state = 0;
-    set_state(0);
+    state = STATE_RESET;
+    prev_state = STATE_RESET;
+    set_state(STATE_RESET);
 }
 
 TObjEnePanBARA::~TObjEnePanBARA() {
@@ -240,8 +242,8 @@ void TObjEnePanBARA::run_task() {
     Vec a;
     f32 s;
 
-    if (state != 0 && check_demo_mode()) {
-        set_state(0);
+    if (state != STATE_RESET && check_demo_mode()) {
+        set_state(STATE_RESET);
     }
     partner_delta.x = partner->position.x - position.x;
     partner_delta.y = 0.0f;
@@ -255,23 +257,23 @@ void TObjEnePanBARA::run_task() {
     }
     (this->*fn)();
     if (visible != 0) {
-        actorFlags &= ~0x02000000;
+        actorFlags &= ~ACTOR_FLAG_HIDDEN;
     } else {
-        actorFlags |= 0x02000000;
+        actorFlags |= ACTOR_FLAG_HIDDEN;
     }
     update_prev_position();
-    if (state == 0) {
+    if (state == STATE_RESET) {
         return;
     }
     if (visible != 0) {
-        if (state != 7) {
+        if (state != STATE_DEAD) {
             submit_cursor_candidate(this, -1);
         }
         advance_animation();
         switch (state) {
-        case 7:
+        case STATE_DEAD:
             break;
-        case 1:
+        case STATE_SPLIT:
             s = frame / 35.0f;
             calc_part_position(&a, NULL);
             subtract_vector(&a, &body_center);
@@ -280,7 +282,7 @@ void TObjEnePanBARA::run_task() {
             vec3_add_to(&a, &body_center);
             minimap_render_dot(&a, RADAR_ENEMY_COLOR, 1, 0);
             break;
-        case 5: {
+        case STATE_MERGE: {
             s = frame / 45.0f;
             Vec b = body_center;
             subtract_vector(&b, &rejoin_position);
@@ -295,7 +297,7 @@ void TObjEnePanBARA::run_task() {
         }
     }
     if (collision_enabled == 0) {
-        collision_body_parts->flags &= ~1;
+        collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     }
 }
 
@@ -362,7 +364,7 @@ void TObjEnePanBARA::update_linked_effect() {
         rotate_matrix_y(NULL, rotation.y);
         rotate_matrix_x(NULL, tilt_x + ANGLE_DEGREES(90));
         scale_matrix(NULL, 2.0f, 2.0f, 1.0f);
-        if (state != 7 && state != 8) {
+        if (state != STATE_DEAD && state != STATE_VANISHED) {
             draw_blob_shadow(0);
         }
         pop_matrix();
@@ -372,62 +374,62 @@ void TObjEnePanBARA::update_linked_effect() {
 void TObjEnePanBARA::run_death_reaction() {
     s32 st = this->state;
     switch (st) {
-    case 7:
-    case 8:
+    case STATE_DEAD:
+    case STATE_VANISHED:
         return;
     default:
-        if (st == 0) {
+        if (st == STATE_RESET) {
             this->rotation.y = this->body->rotation.y + panarms_turn_delta_table[this->half_index];
             VecCopy(&this->position, &this->body->position);
             this->position.x = __fmadds(10.0f, sin_table_lookup(this->rotation.y), this->position.x);
             this->position.z = __fmadds(10.0f, cos_table_lookup(this->rotation.y), this->position.z);
             VecCopy(&this->body_center, &this->position);
         }
-        set_state(7);
+        set_state(STATE_DEAD);
         break;
     }
 }
 
 void TObjEnePanBARA::run_hit_reaction() {
     switch (state) {
-    case 0:
-    case 1:
-    case 5:
-    case 6:
+    case STATE_RESET:
+    case STATE_SPLIT:
+    case STATE_MERGE:
+    case STATE_DAMAGE:
         break;
     default:
         actorFlags &= ~ACTOR_FLAG_HIT;
-        set_state(6);
+        set_state(STATE_DAMAGE);
         break;
     }
 }
 
 void TObjEnePanBARA::run_miss_reaction() {
-    this->actorFlags &= ~0x100;
+    this->actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
 }
 
 void TObjEnePanBARA::start_split() {
     VecCopy(&position, &body->position);
     rotation.y = body->rotation.y;
-    set_state(1);
+    set_state(STATE_SPLIT);
 }
 
 void TObjEnePanBARA::init_state() {
     update_offset_from_parent();
-    set_state(3);
+    set_state(STATE_MOVE_TO_TARGET);
 }
 
 void TObjEnePanBARA::do_action_2() {
-    set_state(2);
+    set_state(STATE_WAIT);
 }
 
 void TObjEnePanBARA::start_merge() {
-    set_state(5);
+    set_state(STATE_MERGE);
 }
 
 void TObjEnePanBARA::reset_split() {
-    if (state != 0) {
-        set_state(0);
+    if (state != STATE_RESET) {
+        set_state(STATE_RESET);
     }
 }
 
@@ -596,7 +598,7 @@ void TObjEnePanBARA::spawn_periodic_particle() {
 }
 
 void TObjEnePanBARA::reset_state() {
-    collision_body_parts->flags &= ~1;
+    collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     move_speed = 0.0f;
     visible = 0;
     collision_enabled = 0;
@@ -610,7 +612,7 @@ void TObjEnePanBARA::snap_to_parent_position() {
 }
 
 void TObjEnePanBARA::init_split() {
-    collision_body_parts->flags &= ~1;
+    collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 0;
     this->hp = (this->body->hp + 1) / 2;
@@ -624,15 +626,15 @@ void TObjEnePanBARA::init_split() {
 void TObjEnePanBARA::handle_split_flag() {
     if (this->motion_flags & MOTION_HELD) {
         calc_default_part_position();
-        set_state(2);
+        set_state(STATE_WAIT);
     }
 }
 
 void TObjEnePanBARA::start_action() {
     this->set_random_action_timer(15, 60);
-    collision_body_parts->flags |= 1;
+    collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->collision_enabled = 1;
-    if (this->prev_state == 1) {
+    if (this->prev_state == STATE_SPLIT) {
         this->motion_flags |= MOTION_NO_BLEND;
     } else {
         this->motion_flags &= ~MOTION_NO_BLEND;
@@ -660,10 +662,10 @@ void TObjEnePanBARA::update_wait() {
     }
     if (this->half_index == 1 && partner->is_phase_12()) {
         if (partner_distance < 27.5f) {
-            set_state(10);
+            set_state(STATE_RETREAT);
             return;
         }
-        set_state(13);
+        set_state(STATE_MOVE_TO_PARTNER);
         return;
     }
     idx = find_nearest_visible_player(this, &v, 500.0f);
@@ -711,25 +713,25 @@ void TObjEnePanBARA::update_wait() {
     a.z *= move_speed;
     try_move_with_detour(&a);
     if (is_below_half_hp()) {
-        set_state(12);
+        set_state(STATE_CALL_PARTNER);
         return;
     }
     if (check_can_attack() != 0) {
-        set_state(16);
+        set_state(STATE_PARTNER_DIED);
         return;
     }
     if (find_target_in_front() != 0) {
         e = find_entity_by_id(this->target_id);
         if (e != NULL && horizontal_distance_squared(&e->position, &position) < 756.25f) {
-            set_state(10);
+            set_state(STATE_RETREAT);
             return;
         }
-        set_state(9);
+        set_state(STATE_CHASE_TARGET);
     }
 }
 
 void TObjEnePanBARA::init_state_1() {
-    collision_body_parts->flags |= 1;
+    collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(1);
 }
@@ -738,11 +740,11 @@ void TObjEnePanBARA::update_move_to_target() {
     Vec step;
     f32 dist;
     if (check_can_attack() != 0) {
-        set_state(16);
+        set_state(STATE_PARTNER_DIED);
         return;
     }
     if (this->partner->is_dying()) {
-        set_state(2);
+        set_state(STATE_WAIT);
         return;
     }
     VecCopy(&step, &this->rejoin_position);
@@ -755,7 +757,8 @@ void TObjEnePanBARA::update_move_to_target() {
     } else {
         normalize_vector(&step);
     }
-    if (collision_body_parts->flags & 0x01C00000) {
+    if (collision_body_parts->flags &
+        (COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY | COLLISION_BODY_BLOCKED_BY_OBJECT)) {
         f32 t = step.x;
         step.x = step.z;
         step.z = -t;
@@ -775,12 +778,12 @@ void TObjEnePanBARA::update_move_to_target() {
     step.z *= this->move_speed;
     try_move_with_detour(&step);
     if (horizontal_distance_squared(&this->rejoin_position, &this->position) < 56.25f) {
-        set_state(4);
+        set_state(STATE_SLIDE_IN);
     }
 }
 
 void TObjEnePanBARA::init_state_16() {
-    collision_body_parts->flags |= 1;
+    collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->action_timer = 22;
     this->motion_flags &= ~MOTION_NO_BLEND;
     set_requested_action(1);
@@ -793,11 +796,11 @@ void TObjEnePanBARA::update_slide_in() {
     f32 fraction;
     s32 frames_left;
     if (check_can_attack() != 0) {
-        set_state(16);
+        set_state(STATE_PARTNER_DIED);
         return;
     }
     if (this->partner->is_dying()) {
-        set_state(2);
+        set_state(STATE_WAIT);
         return;
     }
     frames_left = this->action_timer - 5;
@@ -820,7 +823,7 @@ void TObjEnePanBARA::update_slide_in() {
 #pragma fp_contract reset
 
 void TObjEnePanBARA::restore_from_linked_object() {
-    collision_body_parts->flags &= ~1;
+    collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     VecCopy(&this->position, &this->body->position);
     this->rotation.y = this->body->rotation.y;
     this->motion_flags |= MOTION_NO_BLEND;
@@ -829,11 +832,11 @@ void TObjEnePanBARA::restore_from_linked_object() {
 
 void TObjEnePanBARA::update_hit_state() {
     if (this->partner->is_dying()) {
-        set_state(2);
+        set_state(STATE_WAIT);
         return;
     }
     if (this->motion_flags & MOTION_HELD) {
-        set_state(0);
+        set_state(STATE_RESET);
     }
 }
 
@@ -889,13 +892,13 @@ void TObjEnePanBARA::update_dead() {
         }
         this->position.y += -0.15625f;
         if (this->action_timer < 0) {
-            set_state(8);
+            set_state(STATE_VANISHED);
         }
     }
 }
 
 void TObjEnePanBARA::enter_vanished() {
-    collision_body_parts->flags &= ~1;
+    collision_body_parts->flags &= ~COLLISION_BODY_ENABLED;
     visible = 0;
     collision_enabled = 0;
 }
@@ -903,7 +906,7 @@ void TObjEnePanBARA::enter_vanished() {
 void TObjEnePanBARA::update_vanished() {}
 
 void TObjEnePanBARA::init_state_2() {
-    collision_body_parts->flags |= 1;
+    collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 1;
     this->action_timer = 90;
@@ -916,8 +919,8 @@ void TObjEnePanBARA::update_chase_target() {
     TObjCollidable *p;
 
     p = find_entity_by_id((u16)this->target_id);
-    if (p == NULL || (p->actorFlags & 0x02000800)) {
-        set_state(2);
+    if (p == NULL || (p->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
+        set_state(STATE_WAIT);
         return;
     }
     this->action_timer--;
@@ -945,26 +948,26 @@ void TObjEnePanBARA::update_chase_target() {
     step.z *= this->move_speed;
     try_move_with_detour(&step);
     if (this->move_speed == 0.0f) {
-        set_state(10);
+        set_state(STATE_RETREAT);
         return;
     }
     if (horizontal_distance_squared(&p->position, &this->position) < 625.0f) {
-        set_state(11);
+        set_state(STATE_ATTACK);
         return;
     }
     if (is_below_half_hp()) {
-        set_state(12);
+        set_state(STATE_CALL_PARTNER);
         return;
     }
     if (check_can_attack() != 0) {
-        set_state(16);
+        set_state(STATE_PARTNER_DIED);
         return;
     }
     spawn_periodic_particle();
 }
 
 void TObjEnePanBARA::init_action() {
-    collision_body_parts->flags |= 1;
+    collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->set_random_action_timer(15, 30);
     this->visible = 1;
     this->collision_enabled = 1;
@@ -983,7 +986,7 @@ void TObjEnePanBARA::update_retreat() {
     } else {
         if ((this->move_speed += 0.025f) >= 0.0f) {
             this->move_speed = 0.0f;
-            set_state(2);
+            set_state(STATE_WAIT);
             return;
         }
     }
@@ -992,18 +995,18 @@ void TObjEnePanBARA::update_retreat() {
     v.y = 0.0f;
     try_move_with_detour(&v);
     if (is_below_half_hp()) {
-        set_state(12);
+        set_state(STATE_CALL_PARTNER);
         return;
     }
     if (check_can_attack() != 0) {
-        set_state(16);
+        set_state(STATE_PARTNER_DIED);
         return;
     }
     this->spawn_periodic_particle();
 }
 
 void TObjEnePanBARA::init_attack_state2() {
-    collision_body_parts->flags |= 1;
+    collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 1;
     this->move_speed = 0.0f;
@@ -1016,8 +1019,8 @@ void TObjEnePanBARA::update_attack() {
     TObjCollidable *entity;
 
     entity = find_entity_by_id((u16)this->target_id);
-    if (entity == NULL || (entity->actorFlags & 0x02000800)) {
-        set_state(2);
+    if (entity == NULL || (entity->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
+        set_state(STATE_WAIT);
         return;
     }
     if (--this->action_timer == 0) {
@@ -1033,13 +1036,13 @@ void TObjEnePanBARA::update_attack() {
                                    0x200);
     }
     if (this->motion_flags & MOTION_HELD) {
-        set_state(10);
+        set_state(STATE_RETREAT);
     }
 }
 
 void TObjEnePanBARA::enter_call_partner() {
     if (this->half_index != 1) {
-        collision_body_parts->flags |= 1;
+        collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         this->visible = 1;
         this->collision_enabled = 1;
         this->move_speed = 0.0f;
@@ -1053,15 +1056,15 @@ void TObjEnePanBARA::enter_call_partner() {
 
 void TObjEnePanBARA::update_call_partner() {
     if (partner->has_reached_partner()) {
-        set_state(15);
+        set_state(STATE_HEAL);
         return;
     }
     if (check_can_attack() != 0) {
-        set_state(16);
+        set_state(STATE_PARTNER_DIED);
         return;
     }
     if ((--this->action_timer < 0 && !partner->is_moving_to_partner()) || this->partner->is_dying()) {
-        set_state(2);
+        set_state(STATE_WAIT);
         return;
     }
     this->rotation.y = approach_angle_limited(
@@ -1076,7 +1079,7 @@ void TObjEnePanBARA::update_call_partner() {
 
 void TObjEnePanBARA::start_phase2_timer150() {
     if (this->half_index != 0) {
-        collision_body_parts->flags |= 1;
+        collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         this->visible = 1;
         this->collision_enabled = 1;
         this->move_speed = 0.0f;
@@ -1089,11 +1092,11 @@ void TObjEnePanBARA::start_phase2_timer150() {
 void TObjEnePanBARA::update_move_to_partner() {
     Vec v;
     if (check_can_attack() != 0) {
-        set_state(16);
+        set_state(STATE_PARTNER_DIED);
         return;
     }
     if (--this->action_timer < 0 || !partner->is_phase_12()) {
-        set_state(2);
+        set_state(STATE_WAIT);
         return;
     }
     VecCopy(&v, &partner_delta);
@@ -1122,7 +1125,7 @@ void TObjEnePanBARA::update_move_to_partner() {
 
 void TObjEnePanBARA::start_phase3_timer12() {
     if (this->half_index != 0) {
-        collision_body_parts->flags |= 1;
+        collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         this->visible = 1;
         this->collision_enabled = 1;
         this->move_speed = 0.0f;
@@ -1134,7 +1137,7 @@ void TObjEnePanBARA::start_phase3_timer12() {
 
 void TObjEnePanBARA::update_move_timer() {
     if (this->partner->is_dying() || (this->motion_flags & MOTION_HELD)) {
-        set_state(10);
+        set_state(STATE_RETREAT);
         return;
     }
     if (--this->action_timer == 0) {
@@ -1145,7 +1148,7 @@ void TObjEnePanBARA::update_move_timer() {
 
 void TObjEnePanBARA::init_open_state() {
     if (this->half_index != 1) {
-        collision_body_parts->flags |= 1;
+        collision_body_parts->flags |= COLLISION_BODY_ENABLED;
         this->visible = 1;
         this->collision_enabled = 1;
         this->move_speed = 0.0f;
@@ -1169,12 +1172,12 @@ void TObjEnePanBARA::update_heal() {
         play_sound_effect(this->remap_sound_for_area(0x4003BC31), &position, 0, 0);
     }
     if (this->motion_flags & MOTION_HELD) {
-        set_state(2);
+        set_state(STATE_WAIT);
     }
 }
 
 void TObjEnePanBARA::init_attack_state() {
-    collision_body_parts->flags |= 1;
+    collision_body_parts->flags |= COLLISION_BODY_ENABLED;
     this->visible = 1;
     this->collision_enabled = 1;
     this->move_speed = 0.0f;
@@ -1195,7 +1198,7 @@ void TObjEnePanBARA::update_action_timer() {
     s32 prev_rotation;
 
     if (--this->action_timer < 0) {
-        set_state(2);
+        set_state(STATE_WAIT);
         return;
     }
     prev_rotation = this->rotation.y;
@@ -1220,8 +1223,8 @@ void TObjEnePanarms::spawn_npc_pair() {
 
 int TObjEnePanarms::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags |= 0x02000000;
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags &= 0xFDFFFFFF;
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }

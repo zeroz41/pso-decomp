@@ -61,13 +61,22 @@ const char *bm_boss7_crawfish_motion_names[7] = { "begin_begin_body.njm",
 BmlResourceDescriptor bm_boss7_crawfish_resource_descriptor = { "bm_boss7_crawfish.bml", bm_boss7_crawfish_model_names,
                                                                 bm_boss7_crawfish_motion_names, 2, 6 };
 // The action table the ctor installs (name inferred).
-TObjMotionAction crawfish_action_table[6] = {
-    { MOTION_MODE_CHAIN, 3, 0, 0.6f, 0 }, { MOTION_MODE_ONCE, 0, 1, 0.6f, 0 }, { MOTION_MODE_CHAIN, 5, 2, 0.7f, 0 },
-    { MOTION_MODE_LOOP, 0, 3, 0.6f, 0 },  { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 }, { MOTION_MODE_LOOP, 0, 5, 1.9f, 0 },
+TObjMotionAction crawfish_action_table[TBoss7Crawfish::MOTION_COUNT] = {
+    { MOTION_MODE_CHAIN, TBoss7Crawfish::MOTION_WALK, 0, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 0.6f, 0 },
+    { MOTION_MODE_CHAIN, TBoss7Crawfish::MOTION_WAIT, 2, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 3, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 1.9f, 0 },
 };
 const char *TBoss7Crawfish::class_name = "TBoss7Crawfish";
-const CollisionBody crawfish_collision_body_desc = { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003,
-                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
+const CollisionBody crawfish_collision_body_desc = { { 0.0f, 0.0f, 0.0f },
+                                                     10.0f,
+                                                     0.0f,
+                                                     COLLISION_SHAPE_SPHERE,
+                                                     COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                                     { 0.0f, 0.0f, 0.0f },
+                                                     0.0f };
 // is_visible measures the crawfish's distance from here (the arena centre is inferred).
 const Vec boss7_arena_center = { 0.0f, 0.0f, 0.0f };
 
@@ -116,10 +125,10 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     set_collision_body(&collision_body);
     set_action_table(crawfish_action_table);
     set_motion_list(shared_resource->motions);
-    set_anim_timer(2);
+    set_anim_timer(MOTION_RIDE);
     set_animation(requested_action);
     set_requested_action(requested_action);
-    add_target_attributes(2);
+    add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     apply_set_data(set);
     if (is_small_variant()) {
         set_param(RT_INDEX_PIG_RAY);
@@ -135,7 +144,7 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     get_or_assign_entity_id(0);
     register_object_by_id();
     clear_object_state_exchange();
-    change_state(CRAWFISH_STATE_WAIT);
+    change_state(MODE_ATTACK);
     still.z = 0.0f;
     still.y = 0.0f;
     still.x = 0.0f;
@@ -159,49 +168,49 @@ TBoss7Crawfish::~TBoss7Crawfish() {
 }
 
 void TBoss7Crawfish::run_task() {
-    if ((mode != CRAWFISH_STATE_DESTROY) && test_actor_flags(ACTOR_FLAG_DEAD)) {
-        change_state(CRAWFISH_STATE_DEATH);
+    if ((mode != MODE_DESTROY) && test_actor_flags(ACTOR_FLAG_DEAD)) {
+        change_state(MODE_DAMAGE);
     }
     switch (mode) {
-    case CRAWFISH_STATE_WAIT:
+    case MODE_ATTACK:
         update_attack_state();
         break;
-    case CRAWFISH_STATE_AIM:
+    case MODE_AIM:
         aim_at_nearest_player();
         break;
-    case CRAWFISH_STATE_MOVE:
+    case MODE_WALK:
         update_motion_and_release();
         break;
-    case CRAWFISH_STATE_STOP:
+    case MODE_DIVE:
         update();
         break;
-    case CRAWFISH_STATE_DEATH:
+    case MODE_DAMAGE:
         advance_to_band_check();
         break;
-    case CRAWFISH_STATE_DESTROY:
+    case MODE_DESTROY:
         check_band_and_destroy();
         break;
     }
     refresh_collision_body_centers();
-    if (!(bodies->flags & 0x02000000)) {
+    if (!(bodies->flags & COLLISION_BODY_INVULNERABLE)) {
         submit_cursor_candidate(this, -1);
     }
     add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
     advance_animation();
 }
 
-void TBoss7Crawfish::change_state(s32 state) {
+void TBoss7Crawfish::change_state(mode_id state) {
     s32 i;
     mode = state;
-    bodies->flags |= 0x02000000;
+    bodies->flags |= COLLISION_BODY_INVULNERABLE;
     switch (mode) {
-    case CRAWFISH_STATE_WAIT:
+    case MODE_ATTACK:
         attack_timer = params->wait_time - 10;
         break;
-    case CRAWFISH_STATE_AIM:
+    case MODE_AIM:
         break;
-    case CRAWFISH_STATE_MOVE:
-        set_anim_timer(0);
+    case MODE_WALK:
+        set_anim_timer(MOTION_BEGIN);
         for (i = 0; i < ARRAY_COUNT(hits); i++) {
             hits[i].target = NULL;
             hits[i].body = 0;
@@ -210,14 +219,14 @@ void TBoss7Crawfish::change_state(s32 state) {
         free_child();
         effect = create_particle_emitter(&position, 523);
         break;
-    case CRAWFISH_STATE_STOP:
-        set_anim_timer(4);
+    case MODE_DIVE:
+        set_anim_timer(MOTION_DIVE);
         break;
-    case CRAWFISH_STATE_DEATH:
+    case MODE_DAMAGE:
         spawn_effect(0x3990E);
-        set_anim_timer(1);
+        set_anim_timer(MOTION_DAMAGE);
         break;
-    case CRAWFISH_STATE_DESTROY:
+    case MODE_DESTROY:
         break;
     }
 }
@@ -247,12 +256,12 @@ s32 TBoss7Crawfish::try_move_by_delta(const Vec *delta) {
 
 void TBoss7Crawfish::update_attack_state() {
     if (--attack_timer < 0) {
-        change_state(CRAWFISH_STATE_AIM);
+        change_state(MODE_AIM);
     }
-    if ((get_requested_action() == 2) && is_passing_frame(9.0f)) {
+    if ((get_requested_action() == MOTION_RIDE) && is_passing_frame(9.0f)) {
         CollisionBody *body = bodies;
-        if (body->flags & 0x02000000) {
-            body->flags &= ~0x02000000;
+        if (body->flags & COLLISION_BODY_INVULNERABLE) {
+            body->flags &= ~COLLISION_BODY_INVULNERABLE;
         }
         if (is_small_variant()) {
             spawn_effect(0x3A80A);
@@ -260,7 +269,7 @@ void TBoss7Crawfish::update_attack_state() {
             spawn_effect(0x3A80B);
         }
     }
-    if (bodies->flags & 0x02000000) {
+    if (bodies->flags & COLLISION_BODY_INVULNERABLE) {
         register_attack_hits();
     }
 }
@@ -279,7 +288,7 @@ void TBoss7Crawfish::aim_at_nearest_player() {
         velocity.z = speed * cos_table_lookup(rotation.y);
     }
     rotation.y = RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z);
-    change_state(CRAWFISH_STATE_MOVE);
+    change_state(MODE_WALK);
 }
 
 void TBoss7Crawfish::update_motion_and_release() {
@@ -290,7 +299,7 @@ void TBoss7Crawfish::update_motion_and_release() {
     }
     if (try_move_by_delta(&velocity) == 0) {
         free_child();
-        change_state(CRAWFISH_STATE_STOP);
+        change_state(MODE_DIVE);
         return;
     }
     play_persistent_sound_at_position(0x3A80C);
@@ -308,7 +317,7 @@ void TBoss7Crawfish::update() {
 }
 
 void TBoss7Crawfish::advance_to_band_check() {
-    change_state(CRAWFISH_STATE_DESTROY);
+    change_state(MODE_DESTROY);
 }
 
 void TBoss7Crawfish::check_band_and_destroy() {

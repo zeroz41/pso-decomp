@@ -13,6 +13,7 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>
+#include "pso/technique/TechniqueEmitterFlag.h"
 #include "pso/technique/TTecGrantsFlash.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
@@ -65,12 +66,12 @@ static const GrantsEffectEntry grants_effect_entries_5[4] = {
     { 0x1C2, 0, 0 }, { 0x1D4, 0, 0 }, { 0x1C9, 0, 0 }, { 0x1DA, 0, 0 }
 };
 
-const GrantsEmitterSet grants_effect_emitter_table[6] = {
+const GrantsEmitterSet grants_effect_emitter_table[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { grants_emitter_parts_0, 3 }, { grants_emitter_parts_1, 3 }, { grants_emitter_parts_2, 3 },
     { grants_emitter_parts_3, 3 }, { grants_emitter_parts_4, 3 }, { grants_emitter_parts_5, 3 },
 };
 
-const GrantsEffectSet technique_effect_entry_table[6] = {
+const GrantsEffectSet technique_effect_entry_table[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { grants_effect_entries_0, 3 }, { grants_effect_entries_1, 3 }, { grants_effect_entries_2, 3 },
     { grants_effect_entries_3, 3 }, { grants_effect_entries_4, 3 }, { grants_effect_entries_5, 4 },
 };
@@ -204,12 +205,13 @@ void TTecGrantsEffect::run_task() {
             obj = find_entity_by_id(owner_id);
             if (obj != NULL) {
                 const GrantsEffectEntry *e = &technique_effect_entry_table[tier].ents[i];
-                if (e->flags & 0x20) {
+                if (e->flags & TECHNIQUE_EMITTER_MODEL) {
                     r = spawn_particle_effect(&obj->position, e->effect);
                     if (r != NULL) {
                         attach_particle_model(
                             r,
-                            get_bml_model(technique_effect_bml, technique_effect_entry_table[tier].ents[i].flags >> 16),
+                            get_bml_model(technique_effect_bml, technique_effect_entry_table[tier].ents[i].flags >>
+                                                                    TECHNIQUE_EMITTER_MODEL_NUMBER_SHIFT),
                             technique_texture_list, NULL, 1, 1.0f);
                     }
                 } else {

@@ -9,21 +9,22 @@
 #include "pso/ui/charcreate/TChCrEffWall.h"
 
 const char *TChCrEffTag::name = "TChCrEffTag";
-s32 TChCrEffTag::selected_heading = -1;
-static const s32 heading_sprite_ids[] = { 0xA4, 0xA5, 0xA6, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xA3 };
+TChCrEffTag::heading_id TChCrEffTag::selected_heading = TChCrEffTag::HEADING_NONE;
+static const s32 heading_sprite_ids[TChCrEffTag::HEADING_COUNT] = { 0xA4, 0xA5, 0xA6, 0x9B, 0x9C, 0x9D,
+                                                                    0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xA3 };
 
 TChCrEffTag *create_TChCrEffTag(TObject *parent) {
     return new TChCrEffTag(parent);
 }
 
-void TChCrEffTag::set_eff_tag(int a0) {
-    selected_heading = a0;
+void TChCrEffTag::set_eff_tag(heading_id heading) {
+    selected_heading = heading;
 }
 
 TChCrEffTag::TChCrEffTag(TObject *parent) : TObject(parent) {
     m_name = name;
-    heading = -1;
-    selected_heading = -1;
+    heading = HEADING_NONE;
+    selected_heading = HEADING_NONE;
     label = NULL;
     targetWidth = 100.0f;
     width = 100.0f;
@@ -67,7 +68,7 @@ void TChCrEffTag::refresh_label() {
         label->start_fade_out();
         label = NULL;
     }
-    this->heading = (s32)selected_heading;
+    this->heading = selected_heading;
     heading = this->heading;
     if (heading >= 0) {
         pos.x = 27.0f;

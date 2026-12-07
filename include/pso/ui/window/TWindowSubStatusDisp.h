@@ -19,6 +19,13 @@ struct SummaryPageLayout;
 class ItemListRow;
 
 struct TWindowSubStatusDisp : public TWindowBase {
+    // The pages of the status window, as the category menu lists them.
+    enum page_id {
+        PAGE_PLAYER_PARAMETER = 0,
+        PAGE_ONLINE_SCORE = 1,
+        PAGE_OFFLINE_SCORE = 2,
+    };
+
     static WindowDescriptor window_layout;
     static NumberedTimesLayout numbered_times_layout;
     static RankTimeRecordsLayout rank_time_records_layout;
@@ -31,7 +38,7 @@ struct TWindowSubStatusDisp : public TWindowBase {
     static const char *class_name;
     virtual void run_task();
     virtual void render();
-    s16 page;                   // index into the dispatch_page_init/update page tables
+    s16 page;                   // page_id: picks the dispatch_page_init/update page table
     s16 requested_page;         // the page the owner wants shown (set_requested_page); run_task switches to it
     NJS_TEXLIST *body_textures; // the shown player's body textures, drawn by the summary page's portrait sprite
     PageIndicator *page_indicator;

@@ -16,10 +16,20 @@ public:
     void set_count(s32 count);
 };
 
+// The kinds of trap a player places (TOMineTrap picks its attack by it), in the order of the action palette's
+// trap entries.
+enum trap_kind {
+    TRAP_KIND_FIRE = 0,    // "Fire trap": ATTACK_KIND_FIRE damage
+    TRAP_KIND_FREEZE = 1,  // "Freeze trap": ATTACK_KIND_ICE
+    TRAP_KIND_SLOW = 2,    // "Slo-mo trap": ATTACK_KIND_SLOW
+    TRAP_KIND_CONFUSE = 3, // "Confusion trap": ATTACK_KIND_CONFUSE
+    TRAP_KIND_COUNT = 4,
+};
+
 // A player's trap stock, one count per trap kind (0..20).
 class PlayerTrapCounts {
 public:
-    s8 counts[4];
+    s8 counts[TRAP_KIND_COUNT];
 
     // Nonzero when no trap of this kind is left.
     s32 is_empty(s32 kind);

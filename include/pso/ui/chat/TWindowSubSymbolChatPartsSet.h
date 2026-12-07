@@ -13,6 +13,16 @@ struct WindowDrawContext;
 
 class TWindowBase;
 
+// TWindowSubSymbolChatPartsSet::selection_mode: what the cursor places. A face part goes anywhere on
+// the 64x64 face (with an optional mirrored twin); an object part goes in one of the four corners
+// (SymbolChatPayload::facial_parts).
+enum symbol_chat_parts_set_mode_id {
+    SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART = 0,    // init_symbol_layout
+    SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART = 1,  // set_selection_and_refresh
+    SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART = 2,   // select_symbol_chat_record
+    SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART = 3, // select_symbol_chat_record
+};
+
 struct TWindowSubSymbolChatPartsSet : public TWindowChatSymbol {
     static const char *class_name;
     TWindowSubSymbolChatPartsSet(const NJS_POINT2 *position, s16 index, s32 *first, s32 *second);

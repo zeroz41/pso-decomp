@@ -31,163 +31,179 @@ const char *TWindowSubStatusDisp::class_name = "TWindowSubStatusDisp";
 SummaryPageLayout TWindowSubStatusDisp::summary_page_layout = {
     18,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 210.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "Lv" },
-    { 4, { 269.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 1 },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 7, { 271.0f, 20.0f }, { 32.0f, 32.0f }, 0.0f, 0.0f, 1.0f, 1.0f, 0.5f, 0xFFFFFFFF, NULL, 0, 4 },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 128.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 128.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 128.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 210.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "Lv" },
+    { LAYOUT_RECORD_NUMBER, { 269.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 1 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_DIRECT_SPRITE_PART,
+      { 271.0f, 20.0f },
+      { 32.0f, 32.0f },
+      0.0f,
+      0.0f,
+      1.0f,
+      1.0f,
+      0.5f,
+      0xFFFFFFFF,
+      NULL,
+      0,
+      4 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 128.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 128.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 128.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 StatPageLayout TWindowSubStatusDisp::stat_page_layout = {
     36,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
 };
 
 ResistanceLayout TWindowSubStatusDisp::resistance_layout = {
     30,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
 };
 
 RecordSummaryLayout TWindowSubStatusDisp::record_summary_layout = {
     16,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 138.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 138.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 138.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 138.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 134.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 216.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 138.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 138.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 138.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 138.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 134.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 216.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
 };
 
 RankTimeRecordsLayout TWindowSubStatusDisp::rank_time_records_layout = {
     16,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 106.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
-    { 3, { 116.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 106.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { LAYOUT_RECORD_TEXT, { 116.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
 };
 
 NumberedTimesLayout TWindowSubStatusDisp::numbered_times_layout = {
     10,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 160.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 160.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 160.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
-    { 3, { 160.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 160.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 160.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 160.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { LAYOUT_RECORD_TEXT, { 160.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
 };
 
 WindowDescriptor TWindowSubStatusDisp::window_layout = { { 312.0f, 160.0f }, 50050.0f, NULL, 3 };
 
 extern "C" {
-const s32 status_disp_vt5_message_ids[4] = { 0x91, 0x92, 0x91, 0x92 };
+const s32 status_disp_vt5_message_ids[4] = {
+    TEXT_MENU_CHALLENGE_TIME_RECORD_1,
+    TEXT_MENU_CHALLENGE_TIME_RECORD_2,
+    TEXT_MENU_CHALLENGE_TIME_RECORD_1,
+    TEXT_MENU_CHALLENGE_TIME_RECORD_2,
+};
 }
 
 #include "types.h"
@@ -202,7 +218,7 @@ TWindowSubStatusDisp::TWindowSubStatusDisp(s32 client)
     : TWindowBase(&TWindowSubStatusDisp::window_layout, client, get_window_layout_position(25)) {
     m_name = class_name;
     client_index = client;
-    page = 0;
+    page = PAGE_PLAYER_PARAMETER;
     requested_page = page;
     scale_x = 1.0f;
     scale_y = 1.0f;
@@ -262,13 +278,13 @@ void TWindowSubStatusDisp::dispatch_page_init() {
     };
 
     switch (page) {
-    case 0:
+    case PAGE_PLAYER_PARAMETER:
         (this->*page0[page_indicator->get_type()])();
         break;
-    case 1:
+    case PAGE_ONLINE_SCORE:
         (this->*page1[page_indicator->get_type()])();
         break;
-    case 2:
+    case PAGE_OFFLINE_SCORE:
         (this->*page2[page_indicator->get_type()])();
         break;
     }
@@ -294,13 +310,13 @@ void TWindowSubStatusDisp::dispatch_page_update() {
     };
 
     switch (page) {
-    case 0:
+    case PAGE_PLAYER_PARAMETER:
         (this->*page0[page_indicator->get_type()])();
         break;
-    case 1:
+    case PAGE_ONLINE_SCORE:
         (this->*page1[page_indicator->get_type()])();
         break;
-    case 2:
+    case PAGE_OFFLINE_SCORE:
         (this->*page2[page_indicator->get_type()])();
         break;
     }
@@ -317,11 +333,11 @@ void TWindowSubStatusDisp::vt0() {
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::summary_page_layout, this->client_index);
     e = (WindowTextEntry *)get_array_entry(6);
-    set_text_entry_string(e, get_message_10(128), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_TOTAL_EXP), 0x20);
     e = (WindowTextEntry *)get_array_entry(10);
-    set_text_entry_string(e, get_message_10(129), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_TO_NEXT_LV), 0x20);
     e = (WindowTextEntry *)get_array_entry(14);
-    set_text_entry_string(e, get_message_10(130), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_MONEY), 0x20);
     e = (WindowTextEntry *)get_array_entry(17);
     set_text_entry_string(e, get_meseta_unit(), 0x20);
     pl = get_player_by_client_id(this->client_index);
@@ -367,17 +383,17 @@ void TWindowSubStatusDisp::vt1() {
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::stat_page_layout, this->client_index);
     e = (WindowTextEntry *)get_array_entry(0);
-    set_text_entry_string(e, get_message_10(131), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_ATP), 0x20);
     e = (WindowTextEntry *)get_array_entry(6);
-    set_text_entry_string(e, get_message_10(132), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_DFP), 0x20);
     e = (WindowTextEntry *)get_array_entry(12);
-    set_text_entry_string(e, get_message_10(133), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_MST), 0x20);
     e = (WindowTextEntry *)get_array_entry(18);
-    set_text_entry_string(e, get_message_10(134), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_ATA), 0x20);
     e = (WindowTextEntry *)get_array_entry(24);
-    set_text_entry_string(e, get_message_10(135), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_EVP), 0x20);
     e = (WindowTextEntry *)get_array_entry(30);
-    set_text_entry_string(e, get_message_10(136), 0x20);
+    set_text_entry_string(e, get_message_10(TEXT_MENU_LCK), 0x20);
 }
 
 void TWindowSubStatusDisp::vt12() {
@@ -434,15 +450,15 @@ void TWindowSubStatusDisp::vt2() {
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::resistance_layout, this->client_index);
     entry = (WindowTextEntry *)get_array_entry(0);
-    set_text_entry_string(entry, get_message_10(137), 0x20);
+    set_text_entry_string(entry, get_message_10(TEXT_MENU_EFR), 0x20);
     entry = (WindowTextEntry *)get_array_entry(6);
-    set_text_entry_string(entry, get_message_10(138), 0x20);
+    set_text_entry_string(entry, get_message_10(TEXT_MENU_EIC), 0x20);
     entry = (WindowTextEntry *)get_array_entry(12);
-    set_text_entry_string(entry, get_message_10(139), 0x20);
+    set_text_entry_string(entry, get_message_10(TEXT_MENU_ETH), 0x20);
     entry = (WindowTextEntry *)get_array_entry(18);
-    set_text_entry_string(entry, get_message_10(140), 0x20);
+    set_text_entry_string(entry, get_message_10(TEXT_MENU_EDK), 0x20);
     entry = (WindowTextEntry *)get_array_entry(24);
-    set_text_entry_string(entry, get_message_10(141), 0x20);
+    set_text_entry_string(entry, get_message_10(TEXT_MENU_ELT), 0x20);
 }
 
 void TWindowSubStatusDisp::vt13() {
@@ -477,17 +493,17 @@ void TWindowSubStatusDisp::vt3() {
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::record_summary_layout, this->client_index);
     label = (WindowTextEntry *)get_array_entry(0);
-    set_text_entry_string(label, get_message_10(142), 0);
+    set_text_entry_string(label, get_message_10(TEXT_MENU_ONLINE_BATTLE_RECORD), 0);
     label = (WindowTextEntry *)get_array_entry(1);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 6), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_1ST), 0);
     label = (WindowTextEntry *)get_array_entry(4);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 7), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_2ND), 0);
     label = (WindowTextEntry *)get_array_entry(7);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 8), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_3RD), 0);
     label = (WindowTextEntry *)get_array_entry(10);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 9), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_4TH), 0);
     label = (WindowTextEntry *)get_array_entry(13);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 14), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_DISCONNECTED), 0);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(3));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_online_first_place_count((u16)this->client_index);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(6));
@@ -513,15 +529,15 @@ void TWindowSubStatusDisp::vt7() {
     }
     init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::record_summary_layout, this->client_index);
     label = (WindowTextEntry *)get_array_entry(0);
-    set_text_entry_string(label, get_message_10(143), 0);
+    set_text_entry_string(label, get_message_10(TEXT_MENU_OFFLINE_BATTLE_RECORD), 0);
     label = (WindowTextEntry *)get_array_entry(1);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 6), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_1ST), 0);
     label = (WindowTextEntry *)get_array_entry(4);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 7), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_2ND), 0);
     label = (WindowTextEntry *)get_array_entry(7);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 8), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_3RD), 0);
     label = (WindowTextEntry *)get_array_entry(10);
-    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 9), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_4TH), 0);
     ((WindowTextEntry *)get_array_entry(13))->hide();
     ((WindowTextEntry *)get_array_entry(14))->hide();
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(3));
@@ -540,7 +556,7 @@ void TWindowSubStatusDisp::vt18() {}
 // rank letters by clear rank
 const char *challenge_rank_letters[4] = { "", "B", "A", "S" };
 
-// Best-time records page: page == 2 shows the split-screen record sets.
+// Best-time records page: TWindowSubStatusDisp::PAGE_OFFLINE_SCORE shows the split-screen record sets.
 void TWindowSubStatusDisp::vt4() {
     enum { RecordEntryHidden = 2 };
 
@@ -549,12 +565,12 @@ void TWindowSubStatusDisp::vt4() {
     }
     init_window_layout_entries(&entry_list, &TWindowSubStatusDisp::rank_time_records_layout, client_index);
     page_indicator->get_type();
-    s32 slot = page == 2 ? RECORD_SET_EP1_SPLIT : RECORD_SET_EP1;
+    s32 slot = page == PAGE_OFFLINE_SCORE ? RECORD_SET_EP1_SPLIT : RECORD_SET_EP1;
     WindowTextEntry *title = (WindowTextEntry *)get_array_entry(0);
     if (slot == RECORD_SET_EP1) {
-        set_text_entry_string(title, get_message_10(144), 0);
+        set_text_entry_string(title, get_message_10(TEXT_MENU_ONLINE_CHALLENGE_RANK), 0);
     } else {
-        set_text_entry_string(title, get_message_10(147), 0);
+        set_text_entry_string(title, get_message_10(TEXT_MENU_OFFLINE_CHALLENGE_RANK), 0);
     }
 
     title = (WindowTextEntry *)get_array_entry(1);
@@ -569,7 +585,7 @@ void TWindowSubStatusDisp::vt4() {
         title->flags &= ~RecordEntryHidden;
         spacer->flags &= ~RecordEntryHidden;
         value->flags &= ~RecordEntryHidden;
-        set_text_entry_string(title, get_message_10(155), 0);
+        set_text_entry_string(title, get_message_10(TEXT_MENU_CHALLENGE_TITLE), 0);
         set_text_entry_string(value, player_name, 0x20);
         value->color = get_challenge_title_color(client_index);
     }
@@ -587,9 +603,9 @@ void TWindowSubStatusDisp::vt4() {
         spacer->flags &= ~RecordEntryHidden;
         value->flags &= ~RecordEntryHidden;
         if (slot == RECORD_SET_EP1) {
-            set_text_entry_string(title, get_message_10(152), 0);
+            set_text_entry_string(title, get_message_10(TEXT_MENU_ONLINE_CHALLENGE_STAGE_RANK), 0);
         } else {
-            set_text_entry_string(title, get_message_10(154), 0);
+            set_text_entry_string(title, get_message_10(TEXT_MENU_OFFLINE_CHALLENGE_STAGE_RANK), 0);
         }
         set_text_entry_string(value, challenge_rank_letters[rank], 0);
     }
@@ -607,9 +623,9 @@ void TWindowSubStatusDisp::vt4() {
         spacer->flags &= ~RecordEntryHidden;
         value->flags &= ~RecordEntryHidden;
         if (slot == RECORD_SET_EP1) {
-            set_text_entry_string(title, get_message_10(149), 0);
+            set_text_entry_string(title, get_message_10(TEXT_MENU_ONLINE_CHALLENGE_TIME), 0);
         } else {
-            set_text_entry_string(title, get_message_10(151), 0);
+            set_text_entry_string(title, get_message_10(TEXT_MENU_OFFLINE_CHALLENGE_TIME), 0);
         }
         text_builder_reset();
         append_play_time(time);
@@ -617,7 +633,7 @@ void TWindowSubStatusDisp::vt4() {
     }
 
     slot = RECORD_SET_EP2;
-    if (page == 2) {
+    if (page == PAGE_OFFLINE_SCORE) {
         slot = RECORD_SET_EP2_SPLIT;
     }
     title = (WindowTextEntry *)get_array_entry(10);
@@ -632,7 +648,7 @@ void TWindowSubStatusDisp::vt4() {
         title->flags &= ~RecordEntryHidden;
         spacer->flags &= ~RecordEntryHidden;
         value->flags &= ~RecordEntryHidden;
-        set_text_entry_string(title, get_message_10(153), 0);
+        set_text_entry_string(title, get_message_10(TEXT_MENU_EP2_CHALLENGE_STAGE_RANK), 0);
         set_text_entry_string(value, challenge_rank_letters[rank], 0);
     }
 
@@ -648,7 +664,7 @@ void TWindowSubStatusDisp::vt4() {
         title->flags &= ~RecordEntryHidden;
         spacer->flags &= ~RecordEntryHidden;
         value->flags &= ~RecordEntryHidden;
-        set_text_entry_string(title, get_message_10(150), 0);
+        set_text_entry_string(title, get_message_10(TEXT_MENU_EP2_CHALLENGE_TIME), 0);
         text_builder_reset();
         append_play_time(time);
         set_text_entry_string(value, get_shared_text_buffer(), 0x20);
@@ -697,10 +713,10 @@ void TWindowSubStatusDisp::vt5() {
 
 void TWindowSubStatusDisp::vt16() {}
 
-// The record set this page shows: page 2 shows the split-screen sets.
+// The record set this page shows: TWindowSubStatusDisp::PAGE_OFFLINE_SCORE shows the split-screen sets.
 s32 TWindowSubStatusDisp::get_display_mode() {
     s32 r;
-    if (page == 2) {
+    if (page == PAGE_OFFLINE_SCORE) {
         s8 t = page_indicator->get_type();
         r = RECORD_SET_EP2_SPLIT;
         if (t == 2)

@@ -49,9 +49,9 @@ TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TOb
     VecCopy(&this->position, position);
     kind = (s32)(6.0f * ((1.0f / 32768.0f) * (f32)rand()));
     if (TObjBoss2Tunnel::spawn_effect(&this->position, &prev_position, &ground_normal) == 0) {
-        state = DE_ROL_LE_CEIL_JUNK_FALLING_INTO_WATER;
+        state = STATE_FALLING_INTO_WATER;
     } else {
-        state = DE_ROL_LE_CEIL_JUNK_FALLING_ONTO_GROUND;
+        state = STATE_FALLING_ONTO_GROUND;
         home_position.y = prev_position.y + height_offset_table[kind];
     }
     rotation.y = random_angle();
@@ -78,14 +78,14 @@ void TObjBoss2CeilJunk::run_task() {
     f32 rad;
     f32 h;
     switch (state) {
-    case DE_ROL_LE_CEIL_JUNK_FALLING_INTO_WATER:
+    case STATE_FALLING_INTO_WATER:
         velocity.y += -0.3f;
         if (velocity.y < -10.0f) {
             velocity.y = -10.0f;
         }
         position.y += velocity.y;
         if (position.y <= boss2_ceil_junk_water_level) {
-            state = DE_ROL_LE_CEIL_JUNK_SINKING;
+            state = STATE_SINKING;
             VecCopy(&p, &position);
             switch (kind) {
             case 0:
@@ -103,13 +103,13 @@ void TObjBoss2CeilJunk::run_task() {
             create_particle(&p, id);
         }
         break;
-    case DE_ROL_LE_CEIL_JUNK_SINKING:
+    case STATE_SINKING:
         position.y -= 3.0f;
         if (position.y < (-50.0f)) {
             queue_destruction();
         }
         break;
-    case DE_ROL_LE_CEIL_JUNK_FALLING_ONTO_GROUND:
+    case STATE_FALLING_ONTO_GROUND:
         velocity.y += -0.3f;
         if (velocity.y < -10.0f) {
             velocity.y = -10.0f;
@@ -144,13 +144,13 @@ void TObjBoss2CeilJunk::run_task() {
                 velocity.y *= -0.5f;
                 velocity.x = 2.0f * sin_table_lookup(rotation.y);
                 velocity.z = 2.0f * cos_table_lookup(rotation.y);
-                state = DE_ROL_LE_CEIL_JUNK_BOUNCING_AWAY;
+                state = STATE_BOUNCING_AWAY;
                 play_sound_effect(0x4003A801, &position, 0, 0);
                 TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
             }
         }
         break;
-    case DE_ROL_LE_CEIL_JUNK_BOUNCING_AWAY:
+    case STATE_BOUNCING_AWAY:
         velocity.y += -0.3f;
         if (velocity.y < -10.0f) {
             velocity.y = -10.0f;
@@ -171,7 +171,7 @@ void TObjBoss2CeilJunk::run_task() {
 
 void TObjBoss2CeilJunk::render() {
     float shadow_scale;
-    if (state == DE_ROL_LE_CEIL_JUNK_FALLING_ONTO_GROUND) {
+    if (state == STATE_FALLING_ONTO_GROUND) {
         Vec s;
         f32 t = radius_table[kind];
         shadow_scale = 0.2f * t;

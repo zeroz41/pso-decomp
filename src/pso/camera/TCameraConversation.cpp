@@ -109,7 +109,7 @@ TCameraPan::~TCameraPan() {
 
 void TCameraPan::run_task() {
     approach_vector_fixed_distance(&look_at, &look_goal, &look_at, step);
-    if (get_camera_override_flags() == 1) {
+    if (get_camera_override_flags() == CAMERA_OVERRIDE_FIXED) {
         set_fixed_camera_override(&camera_ctrl_instance->pos, &look_at);
     }
     frame++;

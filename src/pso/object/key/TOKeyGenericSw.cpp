@@ -38,9 +38,11 @@ const char *fs_obj_hanyousu_light_j_motion_names[] = { "fs_obj_hanyousu_light.nj
 BmlResourceDescriptor fs_obj_hanyousu_light_j_resource_descriptor = {
     "fs_obj_hanyousu_light_j.bml", fs_obj_hanyousu_light_j_model_names, fs_obj_hanyousu_light_j_motion_names, 1, 1,
 };
+// clang-format off
 CollisionBody key_generic_sw_collision_body[] = {
-    { { 0.0f, 10.0f, 0.0f }, 5.0f, 5.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 10.0f, 0.0f }, 5.0f, 5.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *key_generic_sw_name = "TOKeyGenericSw";
 // The body and the light.
 BmlResource *key_generic_sw_shared_resource_ptrs[2];

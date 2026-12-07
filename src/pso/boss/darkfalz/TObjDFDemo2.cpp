@@ -25,6 +25,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
+#include "ArrayCount.h"
 #include "AngleUnits.h"
 
 const char *TObjDFDemo2::name = "TObjDFDemo2";
@@ -45,7 +46,7 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
     this->angle = angle;
     this->variant = variant;
     archive = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         int id = boss4_zanzo_bml_index_table[i]; // an int BML index, not the table's s32
         this->parts[i].model = get_bml_model(archive, id);
         this->parts[i].texlist = get_bml_texlist(archive, id);
@@ -70,7 +71,7 @@ void TObjDFDemo2::run_task() {
     if (timer == 144) {
         effect = spawn_particle_effect(&camera_position, 195);
         if (effect != NULL) {
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         play_sound_effect(0x4003AD15, &camera_position, 0, 1);
         start_pad_rumble_all(0xC0, 15);
@@ -79,7 +80,7 @@ void TObjDFDemo2::run_task() {
         if (variant != 0 || timer <= 220) {
             effect = spawn_particle_effect(&camera_position, 334);
             if (effect != NULL) {
-                effect->set_flags(0x40);
+                effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
         break;
@@ -113,7 +114,7 @@ void TObjDFDemo2::render() {
     set_motion_packed_rotation();
     post_translate_matrix(&camera_position.x);
     rotate_matrix_y(0, angle);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(parts); i++) {
         set_texture_list(parts[i].texlist);
         draw_model_motion(parts[i].model, parts[i].motion, frame);
     }

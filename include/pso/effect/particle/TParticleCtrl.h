@@ -62,9 +62,9 @@ public:
     s32 emit_phase;               // 0x20, angle stepped by the entry's emission frequency
     f32 emit_rate;                // 0x24, scales the entry's emission rate
     ParticleParam *emitter_entry; // 0x28
-    // 0x2C: 1 skips the next run, 0x10/0x80 spawn orbit and radial children in those modes, 0x40 emits at any
-    // distance, 0x100 tints the children, 0x200 (0x400) attaches the model (looped), 0x800/0x4000 parent them
-    // under tl_clipout, 0x2000 marks them active.
+    // 0x2C, particle_flag bits and: 1 skips the next run, 0x10/0x80 spawn orbit and radial children in those
+    // modes, 0x100 tints the children, 0x200 (0x400) attaches the model (looped), 0x800/0x4000 parent them
+    // under tl_clipout.
     u16 emit_flags;
     u16 owner_id;             // 0x2E, NO_ENTITY_ID for none
     s32 oneshot;              // 0x30, 1: destroyed after its first run

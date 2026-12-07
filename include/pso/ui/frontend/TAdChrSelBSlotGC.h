@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/ui/frontend/CardCheckState.h"
 
 struct CharacterSlotPosition;
 
@@ -19,7 +20,46 @@ struct TWindowMessageYesNo;
 struct PlayerSlotLabel;
 
 struct TAdChrSelBSlotGC : public TObject {
-    static int global_state;
+    // state: the index into run_task's handler table.
+    enum state_id {
+        STATE_CLOSED = 0, // reset_windows: everything closed
+        // The slot B card checks: each shows its slot message while the card check state stays there.
+        STATE_NO_CARD = 1,
+        STATE_UNSUPPORTED_DEVICE = 2,
+        STATE_INCOMPATIBLE = 3,
+        STATE_DAMAGED = 4,
+        STATE_CORRUPT = 5,        // the card needs formatting: opens the format prompt
+        STATE_FORMAT_PROMPT = 6,  // yes opens the confirmation, no or cancel goes to NOT_FORMATTED
+        STATE_NOT_FORMATTED = 7,  // shows the "not formatted" message
+        STATE_FORMAT_CONFIRM = 8, // yes starts the format, no or cancel goes to NOT_FORMATTED
+        STATE_FORMATTING = 9,     // until the format ends
+        STATE_FORMATTED = 10,     // until a button press
+        STATE_FORMAT_FAILED = 11, // until a button press
+        // The slot B file checks.
+        STATE_CHARACTER_FILE_CORRUPT = 12,
+        STATE_NO_CHARACTER_FILE = 13,
+        STATE_SYSTEM_FILE_CORRUPT = 14,
+        STATE_NO_SYSTEM_FILE = 15,
+        STATE_CHARACTER_DATA_CORRUPT = 16,
+        STATE_PSO12_CHARACTER_FILE = 17,
+        // Until the card check reaches CARD_CHECK_STATE_B_READY; then places the plates.
+        STATE_WAIT_CARD_READY = 18,
+        // Until the plate is ready; then fills in the character entries.
+        STATE_FILL_SLOT_ENTRIES = 19,
+        STATE_READY = 20,              // the creator polls for this
+        STATE_START_CHECKED_SAVE = 21, // set by the creator: saves ...
+        STATE_START_CLOSING_SAVE = 22, // set by the creator: saves ...
+        STATE_WAIT_CHECKED_SAVE = 23,  // ... and waits for the card
+        STATE_SAVE_FAILED = 24,        // the save got MEMCARD_RESULT_UNSUPPORTED_DEVICE
+        STATE_SAVE_DONE = 25,          // back to NO_CARD once the card check restarts
+        STATE_WAIT_CLOSING_SAVE = 26,  // ... and goes to CLOSED when the card is idle
+        STATE_START_SAVE = 27,         // set by the creator: saves ...
+        STATE_WAIT_SAVE = 28,          // ... and waits for the card
+        STATE_SAVE_FINISHED = 29,      // the creator polls for this
+        STATE_COUNT = 30,
+    };
+
+    static card_check_state published_card_check_state;
     static const char *name;
     TAdChrSelBSlotGC(TObject *parent);
     virtual ~TAdChrSelBSlotGC();
@@ -27,9 +67,9 @@ struct TAdChrSelBSlotGC : public TObject {
     virtual void render();
     virtual void run_task();
     // state, prev_state, state_frames: names inferred from run_task (same layout as TAdChrSelASlotGC)
-    s32 state;        // 0x1C
-    s32 prev_state;   // 0x20
-    s32 state_frames; // 0x24
+    state_id state;      // 0x1C
+    state_id prev_state; // 0x20
+    s32 state_frames;    // 0x24
     void create_children();
     static void render(void *self);
     s32 is_character_transferred(u32 i);
@@ -42,8 +82,8 @@ struct TAdChrSelBSlotGC : public TObject {
     void run_state_24();
     void update_load_state();
     void set_state_confirm();
-    void set_state(s32 value);
-    s32 get_state();
+    void set_state(state_id value);
+    state_id get_state();
     s32 is_state_closing();
     void enter_state17();
     void run_state_20();
@@ -68,7 +108,7 @@ struct TAdChrSelBSlotGC : public TObject {
     void close_windows();
     void reset_windows();
     static TAdChrSelBSlotGC *create(TObject *parent);
-    int get_global_state();
+    card_check_state get_published_card_check_state();
     static TAdChrSelASlotGC *get_global_slot_data();
     TAdChrSelSlotGC *slot_gc;   // 0x28
     TAdPlyChrSelPlateGC *plate; // 0x2C

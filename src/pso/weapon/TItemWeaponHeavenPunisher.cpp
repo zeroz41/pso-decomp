@@ -34,7 +34,7 @@ TItem *create_heaven_punisher(TItemData *item) {
 }
 
 TItemWeaponHeavenPunisher::TItemWeaponHeavenPunisher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 u32 *copy_attack_targets(u32 *dst, u32 *src) {

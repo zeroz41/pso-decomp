@@ -13,11 +13,30 @@ struct BmlResource;
 class TParticleCtrl;
 
 struct TObjEnePanarms : public TObjEnemy {
+    // The states, named after their {enter, update} pairs in panarms_state_table.
+    enum state_id {
+        STATE_IDLE = 0,
+        STATE_WAIT_HIDDEN = 1,
+        STATE_RISE = 2,
+        STATE_MOVE = 3,
+        STATE_DEAD = 4,
+        STATE_CHARGE_BEAM_UP = 5,
+        STATE_BEAM_UP = 6,
+        STATE_CHARGE_BEAM_DOWN = 7,
+        STATE_BEAM_DOWN = 8,
+        STATE_SPLIT = 9,
+        STATE_SEPARATED = 10,
+        STATE_MERGE = 11,
+        STATE_REJOIN = 12,
+        STATE_SPIN = 13,
+        STATE_COUNT = 14,
+    };
+
     TObjEnePanarms(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEnePanarms();
     virtual void run_task();
     virtual void render();
-    // State 10 (separated) when a half starts dying while the body is up; 1 if it switched.
+    // STATE_SEPARATED when a half starts dying while the body is up; 1 if it switched.
     s32 check_half_dying();
     void run_death_reaction();
     void run_hit_reaction();
@@ -49,10 +68,9 @@ struct TObjEnePanarms : public TObjEnemy {
     static TObjEnemy *create(EnemyPlacement *setData);
     int get_state_flag();
     // State table (enter, update), named after the action each state plays (panarms_motion_param_table):
-    // 0 idle (demo), 1 wait hidden under the ground, 2 rise out of it, 3 move (walkl / walkr),
-    // 4 dead (deada / deadb), 5 charge the upper beam (btameu), 6 upper beam (beamup),
-    // 7 charge the lower beam (btamed), 8 lower beam (beamdwn), 9 split (cry), 10 separated,
-    // 11 merge, 12 rejoin (cry), 13 spin (walk).
+    // idle (demo), wait hidden under the ground, rise out of it, move (walkl / walkr), dead (deada /
+    // deadb), charge the upper beam (btameu), upper beam (beamup), charge the lower beam (btamed),
+    // lower beam (beamdwn), split (cry), separated, merge, rejoin (cry), spin (walk).
     void enter_idle();
     void try_activate();
     void enter_wait_hidden();

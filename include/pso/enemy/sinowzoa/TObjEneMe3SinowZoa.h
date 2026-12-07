@@ -21,30 +21,109 @@ struct TObjEneMe3SinowZoaParams {
     s32 attack_tech_level;   // level of its Gibarta
 };
 
-// The states (TObjEneMe3SinowZoa::mode), named after their handlers in dispatch_action. TObjEneMe3Stelth uses the same slots.
-enum TObjEneMe3SinowZoa_state {
-    SINOW_ZOA_STATE_RESET = 0,
-    SINOW_ZOA_STATE_FADE_IN = 1,
-    SINOW_ZOA_STATE_CHASE = 2,
-    SINOW_ZOA_STATE_AMBUSH = 3,
-    SINOW_ZOA_STATE_REVEAL = 4,
-    SINOW_ZOA_STATE_APPEAR = 5,
-    SINOW_ZOA_STATE_CHASE_TARGET = 6,
-    SINOW_ZOA_STATE_F_ATTACK = 7,
-    SINOW_ZOA_STATE_SWORD = 8,
-    SINOW_ZOA_STATE_BACKSTEP = 9,
-    SINOW_ZOA_STATE_VANISH = 10,
-    SINOW_ZOA_STATE_CAST_TECHNIQUE = 11,
-    SINOW_ZOA_STATE_WARP = 12,
-    SINOW_ZOA_STATE_WAIT = 13,
-    SINOW_ZOA_STATE_KNOCKBACK = 14,
-    SINOW_ZOA_STATE_DEATH = 15,
-    SINOW_ZOA_STATE_CAST_BARTA = 16,
-    SINOW_ZOA_STATE_STEALTH_ON = 17,
-    SINOW_ZOA_STATE_STEALTH_OFF = 18,
-};
-
 struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action. TObjEneMe3Stelth uses the same slots.
+    enum mode_id {
+        MODE_RESET = 0,
+        MODE_FADE_IN = 1,
+        MODE_CHASE = 2,
+        MODE_AMBUSH = 3,
+        MODE_REVEAL = 4,
+        MODE_APPEAR = 5,
+        MODE_CHASE_TARGET = 6,
+        MODE_F_ATTACK = 7,
+        MODE_SWORD = 8,
+        MODE_BACKSTEP = 9,
+        MODE_VANISH = 10,
+        MODE_CAST_TECHNIQUE = 11,
+        MODE_WARP = 12,
+        MODE_WAIT = 13,
+        MODE_KNOCKBACK = 14,
+        MODE_DEATH = 15,
+        MODE_CAST_BARTA = 16,
+        MODE_STEALTH_ON = 17,
+        MODE_STEALTH_OFF = 18,
+    };
+
+    // The steps (state_step) of the handlers that run in several steps.
+    enum appear_step_id {
+        APPEAR_STEP_START = 0,
+        APPEAR_STEP_FALL = 1,
+        APPEAR_STEP_LAND = 2,
+        APPEAR_STEP_DONE = 3,
+    };
+
+    enum f_attack_step_id {
+        F_ATTACK_STEP_BLEND_IN = 0,
+        F_ATTACK_STEP_TURN = 1,
+        F_ATTACK_STEP_CHECK_PATH = 2,
+        F_ATTACK_STEP_UNSTEALTH = 3,
+        F_ATTACK_STEP_LEAP = 4,
+        F_ATTACK_STEP_RESTEALTH = 5,
+        F_ATTACK_STEP_LAND = 6,
+        F_ATTACK_STEP_CANCEL = 7, // the leap is called off (blocked path, no ground there)
+    };
+
+    enum sword_step_id {
+        SWORD_STEP_UNSTEALTH = 0,
+        SWORD_STEP_SWING = 1,
+        SWORD_STEP_HOLD = 2,
+        SWORD_STEP_RESTEALTH = 3,
+        SWORD_STEP_DONE = 4,
+    };
+
+    enum backstep_step_id {
+        BACKSTEP_STEP_TURN = 0,
+        BACKSTEP_STEP_JUMP = 1,
+        BACKSTEP_STEP_LAND = 2,
+        BACKSTEP_STEP_DONE = 3,
+    };
+
+    enum cast_technique_step_id {
+        CAST_TECHNIQUE_STEP_UNSTEALTH = 0,
+        CAST_TECHNIQUE_STEP_CAST = 1,
+        CAST_TECHNIQUE_STEP_WAIT = 2,
+        CAST_TECHNIQUE_STEP_SUPPORT = 3, // Shifta, then Deband
+        CAST_TECHNIQUE_STEP_RESTEALTH = 4,
+    };
+
+    enum vanish_step_id {
+        VANISH_STEP_MOTION_UNUSED = 0,
+        VANISH_STEP_FADE_OUT = 1,
+        VANISH_STEP_DONE = 2,
+    };
+
+    enum death_step_id {
+        DEATH_STEP_FALL_DOWN = 0,
+        DEATH_STEP_DELAY = 1,
+        DEATH_STEP_DESTROY = 2,
+    };
+
+    enum warp_step_id {
+        WARP_STEP_MOTION = 0,
+        WARP_STEP_FADE_OUT = 1,
+        WARP_STEP_DONE = 2,
+    };
+
+    enum cast_barta_step_id {
+        CAST_BARTA_STEP_AIM = 0,
+        CAST_BARTA_STEP_UNSTEALTH = 1,
+        CAST_BARTA_STEP_CAST = 2,
+        CAST_BARTA_STEP_WAIT = 3,
+        CAST_BARTA_STEP_RESTEALTH = 4,
+        CAST_BARTA_STEP_DONE = 5,
+    };
+
+    enum stealth_on_step_id {
+        STEALTH_ON_STEP_MOTION = 0,
+        STEALTH_ON_STEP_FADE_OUT = 1,
+    };
+
+    enum stealth_off_step_id {
+        STEALTH_OFF_STEP_MOTION = 0,
+        STEALTH_OFF_STEP_FADE_IN = 1,
+    };
+
     TObjEneMe3SinowZoa(TObject *parent);
     virtual ~TObjEneMe3SinowZoa();
     virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32, s32);
@@ -75,7 +154,7 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     virtual s32 try_run_effect_m7();
     virtual void on_target_lost();
     virtual void apply_effect_pair();
-    // State 0 (the ctor enters it, state_vanish ends in it): back at home_position, intangible,
+    // MODE_RESET (the ctor enters it, state_vanish ends in it): back at home_position, intangible,
     // then fade_in or ambush after 5 steps (fade_in_start).
     virtual void state_reset(s32 mode);
     virtual void setup_move();
@@ -85,7 +164,7 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     void run_miss_reaction();
     void refresh_target();
     s32 stealthed;
-    s32 fade_in_start; // parameters[0] 0 or 2: state 0 leads to fade_in (wait motion), else to ambush (t_wait)
+    s32 fade_in_start; // parameters[0] 0 or 2: RESET leads to FADE_IN (wait motion), else to ambush (t_wait)
     s32 kind_index;
     s32 behavior_flags;
     s32 floor_flags; // check_floor_contact: the floor's contact flags (0x4000 reflective)
@@ -115,12 +194,10 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     // (state_appear) and the lunge speed (state_sword).
     f32 state_values[4];
     TObject *owned_objects[2]; // never set here; the dtor queues them for destruction
-    // dispatch_action's state handlers, named after the motion each requests (the
-    // motion names of bm_ene_me3_shinowa_zoa_motion_names) and the states they lead to:
-    // 1 fade_in, 3 ambush (t_wait, then 4), 4 reveal (material alpha ramps up once a
-    // target is near, then 5), 5 appear, 7 f_attack, 8 sword, 9 backstep, 10 vanish (fades
-    // out, back to state 0 at home), 11 cast_technique, 12 warp (next to the target),
-    // 13 wait, 14 knockback, 15 death, 16 cast_barta, 17 stealth_on, 18 stealth_off.
+    // dispatch_action's state handlers (mode_id), named after the motion each requests (the
+    // motion names of bm_ene_me3_shinowa_zoa_motion_names): ambush plays t_wait, then REVEAL; reveal ramps the
+    // material alpha up once a target is near, then APPEAR; vanish fades out, back to RESET at home; warp moves
+    // next to the target.
     // TObjEneMe3Stelth uses the same names for the same slots.
     void state_knockback(s32 mode);
     void state_wait(s32 mode);

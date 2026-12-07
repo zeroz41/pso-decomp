@@ -46,6 +46,29 @@ enum tool_group_id {
     TOOL_GROUP_COUNT = 24,
 };
 
+// Byte 2 of a TOOL_GROUP_MATERIAL item, named after the TObjPlayer
+// add_*_material call TItemToolMaterial::apply_use_effect makes for it.
+enum material_id {
+    MATERIAL_POWER = 0,
+    MATERIAL_MIND = 1,
+    MATERIAL_EVADE = 2,
+    MATERIAL_HP = 3,
+    MATERIAL_TP = 4,
+    MATERIAL_DEF = 5,
+    MATERIAL_LUCK = 6,
+};
+
+// Byte 2 of a TOOL_GROUP_MAG_CELL item (TItemMag::evolve_special_form and
+// check_evolution_cond), in the order of the item name text.
+enum mag_cell_id {
+    MAG_CELL_OF_MAG_502 = 0,
+    MAG_CELL_OF_MAG_213 = 1,
+    MAG_CELL_PARTS_OF_ROBOCHAO = 2,
+    MAG_CELL_HEART_OF_OPA_OPA = 3,
+    MAG_CELL_HEART_OF_PIAN = 4,
+    MAG_CELL_HEART_OF_CHAO = 5,
+};
+
 // Byte 1 of an ITEM_TYPE_WEAPON item: the index into weapon_factory_table and
 // the item_pmt weapon lists. Each group is named after the class its factory
 // slot builds or, for the slots sharing a class, after the group's first

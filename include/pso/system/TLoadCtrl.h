@@ -6,19 +6,18 @@
 
 class TAdFadeGC;
 
-// The loading screens: start_loading's mode, kept in loading_mode.
-enum LoadingScreen {
-    LOADING_SCREEN_NOW_LOADING = 0,
-    LOADING_SCREEN_QUEST = 1,
-    // start_loading picks FLOOR_BACK or FLOOR_FORWARD from select_area_entrance, or NOW_LOADING when the
-    // entrance is neither.
-    LOADING_SCREEN_FLOOR = 2,
-    // The floor-load tube to an earlier floor, and to the same or a later one.
-    LOADING_SCREEN_FLOOR_BACK = 3,
-    LOADING_SCREEN_FLOOR_FORWARD = 4,
-};
-
 struct TLoadCtrl : public TObject {
+    // loading_mode: which loading screen and loading music start_loading sets up.
+    enum loading_mode_id {
+        LOADING_MODE_NOW_LOADING = 0, // TNowLoading
+        LOADING_MODE_QUEST = 1,       // TAdLoadQuestGC
+        // Only passed to start_loading: picks LOADING_MODE_FLOOR_MAP1/MAP2 by the area entrance, else
+        // LOADING_MODE_NOW_LOADING.
+        LOADING_MODE_FLOOR = 2,
+        LOADING_MODE_FLOOR_MAP1 = 3, // TAdFloorLoadGC: the tube to an earlier floor
+        LOADING_MODE_FLOOR_MAP2 = 4, // TAdFloorLoadGC: the tube to the same or a later floor
+    };
+
     TLoadCtrl(TObject *parent);
     virtual ~TLoadCtrl();
     // Nonzero: run_task polls the controllers and the keyboard while loading.
@@ -37,8 +36,7 @@ struct TLoadCtrl : public TObject {
 
     // The running loader, NULL when none is.
     static TLoadCtrl *instance;
-    // The LoadingScreen start_loading picked.
-    static s32 loading_mode;
+    static loading_mode_id loading_mode;
     static const char *class_name;
 };
 

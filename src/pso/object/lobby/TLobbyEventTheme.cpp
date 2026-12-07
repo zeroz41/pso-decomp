@@ -17,7 +17,7 @@ s32 get_theme_lobby_type() {
     case LOBBY_EVENT_KOUHAKU:
         theme = LOBBY_EVENT_NONE;
         break;
-    case LOBBY_EVENT_KOUHAKU_SAKURA:
+    case LOBBY_EVENT_SAKURA_KOUHAKU:
         theme = LOBBY_EVENT_SAKURA;
         break;
     }
@@ -84,7 +84,7 @@ s32 TLobbyEventTheme::ended() {
 }
 
 s32 is_lobby_event_active(void) {
-    return TLobby::get_filtered_event_theme() != 0;
+    return TLobby::get_filtered_event_theme() != LOBBY_EVENT_NONE;
 }
 
 s32 TLobby::get_filtered_event_theme() {
@@ -99,7 +99,7 @@ s32 TLobby::get_filtered_event_theme() {
     case LOBBY_EVENT_WEDDING:
     case LOBBY_EVENT_MOMIJI:
     case LOBBY_EVENT_KOUHAKU:
-    case LOBBY_EVENT_KOUHAKU_SAKURA:
+    case LOBBY_EVENT_SAKURA_KOUHAKU:
         return event_theme_id;
     }
     return LOBBY_EVENT_NONE;

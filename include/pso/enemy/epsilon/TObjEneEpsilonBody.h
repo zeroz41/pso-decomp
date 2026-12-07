@@ -25,32 +25,94 @@ struct EpsilonGuardAttackPatterns {
 // The shared table dispatch_shared_handler_a(35) returns for the body.
 struct EpsilonBodySharedParams {
     u8 pad_00[0x4];
-    f32 fire_step;  // how far the fire travels per frame toward the target (action 2)
-    f32 fire_power; // power of the fire explosion's direct attack (action 2)
+    f32 fire_step;  // how far the fire travels per frame toward the target (the fire state)
+    f32 fire_power; // power of the fire explosion's direct attack (the fire state)
     u8 pad_0C[0xC];
-    s32 fire_travel_frames;    // frames the fire travels before it stops (action 2)
-    s32 fire_fuse_frames;      // frames from stop to explosion (action 2)
+    s32 fire_travel_frames;    // frames the fire travels before it stops (the fire state)
+    s32 fire_fuse_frames;      // frames from stop to explosion (the fire state)
     s32 attack_pattern_frames; // reloads attack_pattern_timer
-    s32 rest_frames;           // frames of rest after an attack pattern (action 4)
-};
-
-// The states (TObjEneEpsilonBody::mode), named after their handlers in dispatch_action. GUARD_ATTACK lets
-// update_attack_pattern send the guards; DAMAGE is entered from run_hit_reaction and DESTROY from run_death_reaction.
-enum TObjEneEpsilonBody_state {
-    EPSILON_STATE_WAIT = 0,
-    EPSILON_STATE_FADE_IN = 1,
-    EPSILON_STATE_FIRE = 2,
-    EPSILON_STATE_GUARD_ACTION = 3,
-    EPSILON_STATE_GUARD_ATTACK = 4,
-    EPSILON_STATE_PRE_WARP = 5,
-    EPSILON_STATE_WARP = 6,
-    EPSILON_STATE_RETURN_HOME = 7,
-    EPSILON_STATE_DAMAGE = 8,
-    EPSILON_STATE_DESTROY = 9,
+    s32 rest_frames;           // frames of rest after an attack pattern (the rest state)
 };
 
 class TObjEneEpsilonBody : public TObjEneEpsilon {
 public:
+    // The mode numbers, named after their handlers in dispatch_action (REST: rest_frames). STATE_REST lets
+    // update_attack_pattern send the guards; run_hit_reaction enters STATE_FADE and run_death_reaction
+    // STATE_DESTROY.
+    enum state_id {
+        STATE_WAIT = 0,
+        STATE_FADE_IN = 1,
+        STATE_FIRE = 2,
+        STATE_GUARD_ACTION = 3,
+        STATE_REST = 4,
+        STATE_PRE_WARP = 5,
+        STATE_WARP = 6,
+        STATE_RETURN_HOME = 7,
+        STATE_FADE = 8,
+        STATE_DESTROY = 9,
+    };
+
+    // The steps (action_step) of the handlers that run in several steps.
+    enum fire_step_id {
+        FIRE_STEP_FIRE = 0, // sends fires at the players
+        FIRE_STEP_DONE = 1, // flag 8 was set: on to the guard action
+    };
+
+    // The fire state keeps the step of the current fire in action_timer (fire_timer counts the frames).
+    enum fire_shot_step_id {
+        FIRE_SHOT_STEP_PICK_TARGET = 0, // the next player slot with a valid player
+        FIRE_SHOT_STEP_TRAVEL = 1,      // the fire runs along the ground toward the target for fire_travel_frames
+        FIRE_SHOT_STEP_FUSE = 2,        // fire_fuse_frames, then the explosion
+        FIRE_SHOT_STEP_COOL_DOWN = 3,   // 30 frames before the next target
+    };
+
+    enum guard_action_step_id {
+        GUARD_ACTION_STEP_ASSIGN_TARGETS = 0, // up to 15 frames for assign_guard_targets
+        GUARD_ACTION_STEP_WAIT_GUARDS = 1,    // until every guard is active (at most 60 frames)
+        GUARD_ACTION_STEP_NO_TARGETS = 2,     // back to the fire state
+        GUARD_ACTION_STEP_DONE = 3,           // on to the rest state
+    };
+
+    enum rest_step_id {
+        REST_STEP_WAIT = 0,  // until the guards are all back or the attack pattern asks for a pause
+        REST_STEP_PAUSE = 1, // rest_frames
+        REST_STEP_DONE = 2,  // on to the pre-warp state
+    };
+
+    enum pre_warp_step_id {
+        PRE_WARP_STEP_CALL_GUARDS = 0, // up to 15 frames for notify_guards_if_ready
+        PRE_WARP_STEP_WAIT_GUARDS = 1, // until every guard is ready (at most 60 frames)
+        PRE_WARP_STEP_DELAY = 2,       // 8 frames
+        PRE_WARP_STEP_CLOSE = 3,       // guards in: 8 more frames
+        PRE_WARP_STEP_CANCEL = 4,      // the guards were not ready: back to the rest state
+        PRE_WARP_STEP_DONE = 5,        // on to the warp state
+    };
+
+    enum warp_step_id {
+        WARP_STEP_GROW = 0,         // the effect grows to full size
+        WARP_STEP_CHANGE_COLOR = 1, // 30 frames blending to the next body colour
+        WARP_STEP_SHRINK = 2,       // the effect shrinks away
+        WARP_STEP_DONE = 3,         // on to the fire state
+    };
+
+    enum return_home_step_id {
+        RETURN_HOME_STEP_WAIT = 0,     // flag 0x80 clear: stays; else fades out at once
+        RETURN_HOME_STEP_FADE_OUT = 1, // until the fade has decayed, then moves to home_position
+        RETURN_HOME_STEP_STAY = 2,     // flag 0x80 was clear: nothing more happens here
+        RETURN_HOME_STEP_DONE = 3,     // on to the wait state
+    };
+
+    enum fade_step_id {
+        FADE_STEP_FLASH_UP = 0,   // flash_level rises to 255
+        FADE_STEP_FLASH_DOWN = 1, // and falls back to 0
+        FADE_STEP_DONE = 2,       // on to the rest state
+    };
+
+    enum destroy_step_id {
+        DESTROY_STEP_DELAY = 0,     // 20 frames, then the body breaks up
+        DESTROY_STEP_BROKEN_UP = 1, // goes once the guards are gone
+    };
+
     TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneEpsilonBody();
     virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
@@ -111,10 +173,10 @@ public:
     s32 flags;             // state bits; set_guard_state picks the model from flags & 0x2, update_guard_flag sets 0x80
     s16 guarded;           // 1 while flags & 0x2 shows the guarded model (set_guard_state)
     s16 color_index;       // index of the body colour epsilon_body_colors and of get_table_value_by_index
-    s32 fire_phase_timer;  // counts down in action 2; tick_timer_set_flag sets flags & 0x8 at 0
-    s32 guard_phase_timer; // counts down in action 4; tick_stun_timer sets flags & 0x4 at 0
+    s32 fire_phase_timer;  // counts down in the fire state; tick_timer_set_flag sets flags & 0x8 at 0
+    s32 guard_phase_timer; // counts down in the rest state; tick_stun_timer sets flags & 0x4 at 0
     s32 attack_pattern_timer; // counts down to the next update_attack_pattern row
-    u32 flash_level;          // 0..0xFF ramp of update_fade, the red of the action-8 model colour
+    u32 flash_level;          // 0..0xFF ramp of update_fade, the red of the fade state's model colour
     s32 fire_phase_frames;    // init_params, reloads fire_phase_timer
     s32 guard_phase_frames;   // init_params, reloads guard_phase_timer
     f32 move_speed;           // speed handed to enemy_turn_and_move_on_ground
@@ -126,15 +188,17 @@ public:
     NJS_ARGB color;      // copied from epsilon_body_colors[color_index], written into the guard parts
     NJS_ARGB color_step; // per-frame step from color toward epsilon_body_colors[color_index] (handle_warp_state)
     TObjEnemyColorFade fade;
-    u16 guard_ids[4];    // entity ids of the four TObjEneEpsilonGuard it spawns
-    s32 action_step;     // sub-step of the current action
-    s32 action_timer;    // frame counter in most actions; the 0..3 phase of action 2 (fire_timer counts there)
-    s32 fire_timer;      // frames left in the current fire phase of action 2 (fire_travel_frames, fire_fuse_frames, 30)
+    u16 guard_ids[4]; // entity ids of the four TObjEneEpsilonGuard it spawns
+    s32 action_step;  // sub-step of the current action
+    // frame counter in most actions; a fire_shot_step_id in the fire state (fire_timer counts there)
+    s32 action_timer;
+    // frames left in the current fire phase of the fire state (fire_travel_frames, fire_fuse_frames, 30)
+    s32 fire_timer;
     s32 target_player;   // player index from get_player_data, NO_ENTITY_ID for none
-    s32 target_slot;     // guard slot counter handed to select_slot_target, +1 per pick (action 2)
-    f32 effect_scale;    // 0..1 x/z scale of the warp effect model (handle_warp_state, render_body_effect); action 2
-                         // keeps the facing cosine toward its destination here
-    Vec fire_position;   // where action 2's fire travels to and explodes (a TFireExplosion fire explosion)
+    s32 target_slot;     // guard slot counter handed to select_slot_target, +1 per pick (the fire state)
+    f32 effect_scale;    // 0..1 x/z scale of the warp effect model (handle_warp_state, render_body_effect); the fire
+                         // state keeps the facing cosine toward its destination here
+    Vec fire_position;   // where the fire state's fire travels to and explodes (a TFireExplosion fire explosion)
     Vec target_position; // copied from the target player's position
 };
 

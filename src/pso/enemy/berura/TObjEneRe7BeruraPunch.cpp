@@ -22,10 +22,12 @@
 const char *re7_berura_punch_name = "TObjEneRe7BeruraPunch";
 
 // The punch's two collision spheres (radius 3).
+// clang-format off
 CollisionBody re7_berura_punch_collision_body_templates[2] = {
-    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 TObjEneRe7BeruraPunch *TObjEneRe7Berura::spawn_punch() {
     return new TObjEneRe7BeruraPunch(this, this);
@@ -39,7 +41,7 @@ TObjEneRe7BeruraPunch::TObjEneRe7BeruraPunch(TObject *parent, TObjBase *owner)
 }
 
 void TObjEneRe7BeruraPunch::init() {
-    this->state = 0;
+    this->state = STATE_IDLE;
     this->arm = 0;
     this->direction.x = 0.0f;
     this->direction.y = 0.0f;
@@ -79,16 +81,16 @@ void TObjEneRe7BeruraPunch::run_task() {
         return;
     }
     switch (this->state) {
-    case 0:
+    case STATE_IDLE:
         break;
-    case 1:
+    case STATE_FLYING:
         this->update_flight();
         break;
-    case 2:
+    case STATE_FADE_OUT:
         this->update_velocity_and_snap();
         break;
     }
-    if (this->state == 1) {
+    if (this->state == STATE_FLYING) {
         ang.x = 0;
         ang.y = this->rotation.y + ANGLE_DEGREES(90);
         ang.z = -ANGLE_DEGREES(90);
@@ -164,7 +166,7 @@ void TObjEneRe7BeruraPunch::snap_to_ground() {
 }
 
 void TObjEneRe7BeruraPunch::deactivate() {
-    this->state = 0;
+    this->state = STATE_IDLE;
 }
 
 void TObjEneRe7BeruraPunch::launch(s32 arm, const Vec *position, const Vec *destination) {
@@ -184,7 +186,7 @@ void TObjEneRe7BeruraPunch::launch(s32 arm, const Vec *position, const Vec *dest
     this->direction.z = cos_table_lookup(this->rotation.y);
     this->range = 300.0f;
     this->reset();
-    this->state = 1;
+    this->state = STATE_FLYING;
 }
 
 s32 TObjEneRe7BeruraPunch::update_attack_collision() {
@@ -199,7 +201,7 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
     refresh_collision_body_centers();
     this->update_enemy_collision_flags();
     bodies = this->bodies;
-    if ((bodies[0].flags | bodies[1].flags) & 0x200000) {
+    if ((bodies[0].flags | bodies[1].flags) & COLLISION_BODY_TOUCHES_OBJECT) {
         return 1;
     }
     if (owner != 0) {
@@ -242,7 +244,7 @@ void TObjEneRe7BeruraPunch::update_flight() {
     }
     this->snap_to_ground();
     if ((blocked != 0) || (update_attack_collision() != 0) || (this->distance > this->range)) {
-        this->state = 2;
+        this->state = STATE_FADE_OUT;
         owner = (TObjEneRe7Berura *)find_entity_by_id(this->owner_id);
         if (owner != NULL) {
             owner->clear_arm_flying();
@@ -252,7 +254,7 @@ void TObjEneRe7BeruraPunch::update_flight() {
 
 void TObjEneRe7BeruraPunch::update_velocity_and_snap() {
     if (this->fade.decay_value_toward_floor() != 0) {
-        this->state = 0;
+        this->state = STATE_IDLE;
     }
     this->travel_position.x = __fmadds(0.2f, 10.0f * this->direction.x, this->travel_position.x);
     this->travel_position.z = __fmadds(0.2f, 10.0f * this->direction.z, this->travel_position.z);
@@ -260,10 +262,10 @@ void TObjEneRe7BeruraPunch::update_velocity_and_snap() {
 }
 
 void TObjEneRe7BeruraPunch::render() {
-    if (this->state != 0) {
+    if (this->state != STATE_IDLE) {
         saved_model_render_flags = model_render_flags;
         TObjEneDD::enable_model_depth_write();
-        if (this->state == 2) {
+        if (this->state == STATE_FADE_OUT) {
             this->fade.set_flags_and_apply_damage_color();
             if (this->defer_render() != 0) {
                 model_render_flags = saved_model_render_flags;
@@ -279,7 +281,7 @@ void TObjEneRe7BeruraPunch::render() {
         scale_matrix(0, this->scale, this->scale, 1.0f);
         TObjEneRe7Berura::draw_arm(this->arm);
         pop_matrix();
-        if (this->state == 2) {
+        if (this->state == STATE_FADE_OUT) {
             this->fade.clear_flag_and_notify();
         }
         end_effect_render();

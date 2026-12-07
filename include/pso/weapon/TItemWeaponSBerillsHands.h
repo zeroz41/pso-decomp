@@ -5,8 +5,8 @@
 
 struct NJS_TEXLIST;
 
-// S-Berill's Hands (WEAPON_GROUP_S_BERILLS_HANDS): #1 sets weapon flag 0x800 once charge_ticks has counted down, and
-// from then on transform_model_node sways the projected texture by sway_offset.
+// S-Berill's Hands (WEAPON_GROUP_S_BERILLS_HANDS): #1 sets WEAPON_FLAG_DEFERRED_DRAW once charge_ticks has counted
+// down, and from then on transform_model_node sways the projected texture by sway_offset.
 class TItemWeaponSBerillsHands : public TItemWeapon {
 public:
     virtual ~TItemWeaponSBerillsHands();

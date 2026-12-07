@@ -77,7 +77,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
                 technique_contact_list.count = 15;
                 break;
             }
-        } else if ((p->actorFlags & ACTOR_FLAG_OBJECT) && !(p->actorFlags & 0x80000000)) {
+        } else if ((p->actorFlags & ACTOR_FLAG_OBJECT) && !(p->actorFlags & ACTOR_FLAG_ITEM)) {
             if (collider->find_actor_body_contact(p, 10000.0f) != 0)
                 return 0;
         }
@@ -122,7 +122,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
                     }
                 }
             }
-        } else if ((p->actorFlags & ACTOR_FLAG_OBJECT) && !(p->actorFlags & 0x80000000)) {
+        } else if ((p->actorFlags & ACTOR_FLAG_OBJECT) && !(p->actorFlags & ACTOR_FLAG_ITEM)) {
             if (collider->find_actor_body_contact(p, 10000.0f) != 0)
                 return 0;
         }
@@ -331,8 +331,8 @@ TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06)
     collision_body.offset.z = 0.0f;
     collision_body.radius = 5.0f;
     collision_body.half_width = 1.0f;
-    collision_body.shape = 1;
-    collision_body.flags = 0x40007;
+    collision_body.shape = COLLISION_SHAPE_BOX;
+    collision_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_ATTACK;
     collider = new TObjCollidable(this);
     if (collider != NULL) {
         init_collision_body_parts(collider, &collision_body, 1);

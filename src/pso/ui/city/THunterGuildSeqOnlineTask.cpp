@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/system/memory.h"
 #include "pso/system/TScreenFadeOut.h"
 #include "pso/system/task/TMainTask.h"
@@ -149,7 +150,7 @@ void begin_file_download(TRecvDownloadHead &file) {
     if (online_quest_download_window == NULL) {
         NJS_POINT2 p = download_window_size;
         online_quest_download_window = create_message_window_for_size(get_window_layout_position(44), &p);
-        online_quest_download_window->append_line(get_guild_text(20), 1);
+        online_quest_download_window->append_line(get_guild_text(GUILD_TEXT_LOADING_ONLINE_QUEST), 1);
         online_quest_download_window->complete_reveal();
         online_quest_download_window->set_depth(37000.0f);
         main_task.begin_frame();
@@ -239,7 +240,8 @@ void handle_quest_download_chunk(TRecvDownload &download) {
             NJS_POINT2 pos = download_barrier_window_size;
             online_quest_download_barrier_window =
                 create_message_window_for_size(get_window_layout_position(190), &pos);
-            online_quest_download_barrier_window->append_line(get_message_text(97), 1);
+            online_quest_download_barrier_window->append_line(
+                get_message_text(TEXT_GAME_MESSAGES_WAIT_FOR_OTHER_DOWNLOADS), 1);
             online_quest_download_barrier_window->set_depth(36000.0f);
             online_quest_download_barrier_window->complete_reveal();
         }
@@ -252,7 +254,7 @@ void handle_quest_ready() {
     TObjPlayer *p;
     OnlineQuestDownloadState *q;
     s32 r;
-    s32 m;
+    quest_source_id m;
     if (TQuestListOnline::init() != 0) {
         q = &quest_list_online_bin_download_state;
         TQuestListOnline::decompress_quest_buffer(q->buffer, q->size);
@@ -260,16 +262,16 @@ void handle_quest_ready() {
         decompress_online_quest_dat(q->buffer, q->size);
         set_enemy_mode_flag();
         r = is_challenge_mode();
-        m = 2;
+        m = QUEST_SOURCE_ONLINE;
         if (r != 0) {
-            m = 4;
+            m = QUEST_SOURCE_ONLINE_CHALLENGE;
         }
-        evt2_random_enemies_mode = m;
+        quest_source = m;
         set_keyboard_input_flag();
         TWindowCtrl::unsuppress_slot(local_client_id);
     } else {
         TLobby::clear_counter();
-        evt2_random_enemies_mode = 0;
+        quest_source = QUEST_SOURCE_NONE;
         clear_keyboard_input_flag();
         q = &quest_list_online_bin_download_state;
         if (q->buffer != NULL) {
@@ -313,7 +315,7 @@ void close_windows_and_reset() {
     OnlineQuestDownloadState *q;
     if (get_input() == 0) {
         TLobby::clear_counter();
-        evt2_random_enemies_mode = 0;
+        quest_source = QUEST_SOURCE_NONE;
         clear_keyboard_input_flag();
         q = &quest_list_online_bin_download_state;
         if (q->buffer != NULL) {

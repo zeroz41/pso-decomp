@@ -183,8 +183,8 @@ void TAdSinglePlyChrSelectGC::set_save_slot(int a0) {
     chr_select_save_slot = a0;
 }
 
-void TAdSinglePlyChrSelectGC::set_player_index(int a0) {
-    card_load_sequence_state = a0;
+void TAdSinglePlyChrSelectGC::set_card_load_sequence_state(card_load_sequence_state_id state) {
+    card_load_sequence_state = state;
 }
 
 CharacterFile *TAdSinglePlyChrSelectGC::get_instance() {

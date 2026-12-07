@@ -34,35 +34,50 @@
 #include "ArrayCount.h"
 
 static const TechniqueEmitterSourceRow giBarta_band0_emitters[3] = {
-    { 384, 4, 0.0f },
-    { 385, 0x42, 1.0f },
-    { 386, 0x20022, 0.0f },
+    { 384, TECHNIQUE_EMITTER_OFFSET, 0.0f },
+    { 385, TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_SCALED, 1.0f },
+    { 386, TECHNIQUE_EMITTER_MODEL_NUMBER(2) | TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_MODEL, 0.0f },
 };
 static const TechniqueEmitterSourceRow giBarta_band1_emitters[3] = {
-    { 384, 4, 0.0f },
-    { 385, 0x42, 1.2f },
-    { 387, 0x20062, 1.4f },
+    { 384, TECHNIQUE_EMITTER_OFFSET, 0.0f },
+    { 385, TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_SCALED, 1.2f },
+    { 387,
+      TECHNIQUE_EMITTER_MODEL_NUMBER(2) | TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_MODEL |
+          TECHNIQUE_EMITTER_SCALED,
+      1.4f },
 };
 static const TechniqueEmitterSourceRow giBarta_band2_emitters[3] = {
-    { 384, 4, 0.0f },
-    { 385, 0x42, 1.4f },
-    { 388, 0x20062, 1.4f },
+    { 384, TECHNIQUE_EMITTER_OFFSET, 0.0f },
+    { 385, TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_SCALED, 1.4f },
+    { 388,
+      TECHNIQUE_EMITTER_MODEL_NUMBER(2) | TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_MODEL |
+          TECHNIQUE_EMITTER_SCALED,
+      1.4f },
 };
 static const TechniqueEmitterSourceRow giBarta_band3_emitters[3] = {
-    { 384, 4, 0.0f },
-    { 385, 0x42, 1.6f },
-    { 389, 0x30062, 1.6f },
+    { 384, TECHNIQUE_EMITTER_OFFSET, 0.0f },
+    { 385, TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_SCALED, 1.6f },
+    { 389,
+      TECHNIQUE_EMITTER_MODEL_NUMBER(3) | TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_MODEL |
+          TECHNIQUE_EMITTER_SCALED,
+      1.6f },
 };
 static const TechniqueEmitterSourceRow giBarta_band4_emitters[3] = {
-    { 384, 4, 0.0f },
-    { 385, 0x42, 1.8f },
-    { 390, 0x30062, 1.8f },
+    { 384, TECHNIQUE_EMITTER_OFFSET, 0.0f },
+    { 385, TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_SCALED, 1.8f },
+    { 390,
+      TECHNIQUE_EMITTER_MODEL_NUMBER(3) | TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_MODEL |
+          TECHNIQUE_EMITTER_SCALED,
+      1.8f },
 };
 static const TechniqueEmitterSourceRow giBarta_band5_emitters[2] = {
-    { 385, 0x42, 2.2f },
-    { 398, 0x30062, 2.2f },
+    { 385, TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_SCALED, 2.2f },
+    { 398,
+      TECHNIQUE_EMITTER_MODEL_NUMBER(3) | TECHNIQUE_EMITTER_FORWARD | TECHNIQUE_EMITTER_MODEL |
+          TECHNIQUE_EMITTER_SCALED,
+      2.2f },
 };
-static const TechniqueEmitterSourceTable gibarta_emitter_bands[6] = {
+static const TechniqueEmitterSourceTable gibarta_emitter_bands[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { giBarta_band0_emitters, 3 }, { giBarta_band1_emitters, 3 }, { giBarta_band2_emitters, 3 },
     { giBarta_band3_emitters, 3 }, { giBarta_band4_emitters, 3 }, { giBarta_band5_emitters, 2 },
 };
@@ -186,10 +201,10 @@ void TTecGiBarta::create_particles() {
 #else
         pos = position;
 #endif
-        if (gibarta_emitter_bands[band].rows[i].flags & 0x800) {
+        if (gibarta_emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_LOWERED) {
             pos.y -= 5.0f;
         }
-        if (gibarta_emitter_bands[band].rows[i].flags & 2) {
+        if (gibarta_emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_FORWARD) {
             emitter =
                 spawn_continuous_particle_with_direction(&pos, &angles, gibarta_emitter_bands[band].rows[i].entry);
         } else {
@@ -205,20 +220,21 @@ void TTecGiBarta::create_particles() {
             p2.x = position.x + off.x;
             p2.y = position.y + off.y;
             p2.z = position.z + off.z;
-            if (gibarta_emitter_bands[band].rows[i].flags & 0x800) {
+            if (gibarta_emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_LOWERED) {
                 p2.y -= 5.0f;
             }
             emitter = create_particle_emitter(&p2, gibarta_emitter_bands[band].rows[i].entry);
         }
         if (emitter != NULL) {
-            if (gibarta_emitter_bands[band].rows[i].flags & 0x40) {
+            if (gibarta_emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_SCALED) {
                 emitter->set_scale(gibarta_emitter_bands[band].rows[i].scale,
                                    gibarta_emitter_bands[band].rows[i].scale);
             }
-            if (gibarta_emitter_bands[band].rows[i].flags & 0x20) {
+            if (gibarta_emitter_bands[band].rows[i].flags & TECHNIQUE_EMITTER_MODEL) {
                 attach_particle_model(
                     emitter,
-                    get_bml_model(technique_effect_bml, (u16)(gibarta_emitter_bands[band].rows[i].flags >> 16)),
+                    get_bml_model(technique_effect_bml, (u16)(gibarta_emitter_bands[band].rows[i].flags >>
+                                                              TECHNIQUE_EMITTER_MODEL_NUMBER_SHIFT)),
                     technique_texture_list, 0, 0, 1.0f);
             }
         }

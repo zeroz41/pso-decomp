@@ -43,10 +43,10 @@ SubMagPhotonWindowLayout window_sub_mag_photon_layout_entries = {
     4,
     1,
     {
-        { 6, { 14.0f, 19.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 2, 4 },
-        { 6, { 64.0f, 51.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
-        { 6, { 108.0f, 25.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
-        { 6, { 20.0f, 77.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 14.0f, 19.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 2, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 64.0f, 51.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 108.0f, 25.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 20.0f, 77.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
     },
 };
 WindowDescriptor TWindowSubMagPhoton::layout_descriptor = {
@@ -163,9 +163,9 @@ void TWindowSubMagPhoton::init_photon_blast_entries() {
         photon_blasts[photon_blast_slot_order[i]] = blast;
         WindowSpritePart *e = (WindowSpritePart *)this->get_array_entry(i + 1);
         if (blast != -1) {
-            draw_action_palette_icon(e, 5, blast);
+            draw_action_palette_icon(e, ACTION_PALETTE_MODE_PHOTON_BLAST, blast);
         } else {
-            draw_action_palette_icon(e, 0, 0);
+            draw_action_palette_icon(e, ACTION_PALETTE_MODE_NONE, 0);
         }
     }
 }

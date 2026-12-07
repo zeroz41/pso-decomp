@@ -5,6 +5,21 @@
 
 class TEndingC : public TObject {
 public:
+    // phase, the fades of the ending backdrop: it waits for get_ending_c_start_seconds, fades in and starts
+    // the picture sequence, then every cycle stays shown, fades out and in twice and starts over; DONE after the sixth
+    // cycle.
+    enum phase_id {
+        PHASE_WAIT_START = 0,
+        PHASE_FIRST_FADE_IN = 1,
+        PHASE_SHOWN = 2,
+        PHASE_FADE_OUT = 3,
+        PHASE_FADE_IN = 4,
+        PHASE_SECOND_FADE_OUT = 5,
+        PHASE_SECOND_FADE_IN = 6,
+        PHASE_DONE = 7,
+        PHASE_FADE_OUT_UNUSED = 8,
+    };
+
     TEndingC(TObject *parent);
     virtual void render();
     virtual void run_task();

@@ -21,11 +21,13 @@ const char *TWindowPartyStatus::class_name = "TWindowPartyStatus";
 PartyStatusWindowLayout party_status_layout_entries = {
     5,
     1,
-    { 6, { 7.0f, 7.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
-    { 3, { 45.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
-    { 4, { 100.0f, 19.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
-    { { 2, { 44.0f, 7.0f }, 0.5f, 0xFF00FF15, 0x20, 57.0f, 0, 0 }, 0xFF00CA9E, 0xFFFF2924 },
-    { 3, { 48.0f, 19.0f }, 0.5f, 0xFFFFFFFF, 4, "Lv" },
+    { LAYOUT_RECORD_SPRITE_PART, { 7.0f, 7.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_TEXT, { 45.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
+    { LAYOUT_RECORD_NUMBER, { 100.0f, 19.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
+    { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 44.0f, 7.0f }, 0.5f, 0xFF00FF15, 0x20, 57.0f, 0, 0 },
+      0xFF00CA9E,
+      0xFFFF2924 },
+    { LAYOUT_RECORD_TEXT, { 48.0f, 19.0f }, 0.5f, 0xFFFFFFFF, 4, "Lv" },
 };
 
 WindowDescriptor party_status_window_params = {

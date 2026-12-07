@@ -13,11 +13,12 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowTradeRequest.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
+#include "pso/object/base/AttackKind.h"
 
 ComCardFollowerLayout com_card_follower_layout_entries = {
     1,
     1,
-    { 6, { 0.0f, 0.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
 };
 
 WindowDescriptor com_card_follower_window_descriptor = {
@@ -88,29 +89,29 @@ void TWindowComCardFollower::set_selected_index(s32 value) {
     }
 }
 
-s32 get_status_effect_icon_index(u32 status) {
+status_effect_icon_id get_status_effect_icon_index(u32 status) {
     switch (status) {
-    case 3:
-        return 1;
-    case 9:
-        return 6;
-    case 10:
-        return 8;
-    case 11:
-        return 7;
-    case 12:
-        return 9;
-    case 15:
-        return 3;
-    case 16:
-        return 4;
-    case 17:
-        return 5;
-    case 18:
-        return 0;
-    case 2:
-        return 2;
+    case ATTACK_KIND_THUNDER:
+        return STATUS_EFFECT_ICON_THUNDER;
+    case ATTACK_KIND_SHIFTA:
+        return STATUS_EFFECT_ICON_SHIFTA;
+    case ATTACK_KIND_DEBAND:
+        return STATUS_EFFECT_ICON_DEBAND;
+    case ATTACK_KIND_JELLEN:
+        return STATUS_EFFECT_ICON_JELLEN;
+    case ATTACK_KIND_ZALURE:
+        return STATUS_EFFECT_ICON_ZALURE;
+    case ATTACK_KIND_POISON:
+        return STATUS_EFFECT_ICON_POISON;
+    case ATTACK_KIND_PARALYSIS:
+        return STATUS_EFFECT_ICON_PARALYSIS;
+    case ATTACK_KIND_SLOW:
+        return STATUS_EFFECT_ICON_SLOW;
+    case ATTACK_KIND_CONFUSE:
+        return STATUS_EFFECT_ICON_CONFUSE;
+    case ATTACK_KIND_ICE:
+        return STATUS_EFFECT_ICON_ICE;
     default:
-        return 14;
+        return STATUS_EFFECT_ICON_NONE;
     }
 }

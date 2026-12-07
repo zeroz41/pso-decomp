@@ -4,7 +4,46 @@
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include <stddef.h>
 
-// The id of the entry selected in the character creation main menu.
+// TObjCMMainMenu::state: the index of run_task's handler table.
+enum cm_main_menu_state_id {
+    CM_MAIN_MENU_ROOT = 0,                // handle_creation_input
+    CM_MAIN_MENU_SUBMENU = 1,             // a submenu task runs; it ends with clear_task_state
+    CM_MAIN_MENU_CONFIRMATION = 2,        // update_confirmation
+    CM_MAIN_MENU_CONFIRMED = 3,           // is_state_3
+    CM_MAIN_MENU_CANCELLED = 4,           // is_state_4
+    CM_MAIN_MENU_FINISH_CONFIRMATION = 5, // finish_confirmation
+    CM_MAIN_MENU_FINISH_CANCEL = 6,       // finish_cancel
+};
+
+// The entries of the character creation main menu: the index of TObjCMMainMenu::menu_entries.
+enum cm_main_menu_entry_id {
+    CM_MAIN_MENU_ENTRY_HEAD = 0,         // open_assign_menu, CM_APPEARANCE_KIND_HEAD
+    CM_MAIN_MENU_ENTRY_FACE = 1,         // open_assign_menu, CM_APPEARANCE_KIND_FACE
+    CM_MAIN_MENU_ENTRY_HAIR = 2,         // open_hair_menu
+    CM_MAIN_MENU_ENTRY_COSTUME = 3,      // open_assign_menu, CM_APPEARANCE_KIND_COSTUME
+    CM_MAIN_MENU_ENTRY_SKIN = 4,         // open_assign_menu, CM_APPEARANCE_KIND_SKIN
+    CM_MAIN_MENU_ENTRY_ANDROID_SKIN = 5, // the same, in the android lists
+    CM_MAIN_MENU_ENTRY_PROPORTION = 6,   // open_proportion_menu
+    CM_MAIN_MENU_ENTRY_NAME = 7,         // open_name_menu
+    CM_MAIN_MENU_ENTRY_AUTO = 8,         // open_auto_mk_menu
+    CM_MAIN_MENU_ENTRY_CONFIRM = 9,      // confirm_selection
+    CM_MAIN_MENU_ENTRY_COUNT,
+};
+
+// TObjCMMainMenu::mode: which list of entries the menu offers (creation_menu_mode_lists). The constructor picks
+// the full lists for a character without a section ID and the limited ones for a character that has one. It
+// clears character flags 0xA before it tests them, so it never picks the name-only and confirm-only lists.
+enum cm_main_menu_mode_id {
+    CM_MAIN_MENU_MODE_FULL_HUMAN = 0,      // face, hair, costume, skin, proportion, name, auto, confirm
+    CM_MAIN_MENU_MODE_FULL_ANDROID = 1,    // head, skin, proportion, name, auto, confirm
+    CM_MAIN_MENU_MODE_NAME_ONLY = 2,       // name, confirm
+    CM_MAIN_MENU_MODE_LIMITED_HUMAN = 3,   // hair, costume, confirm
+    CM_MAIN_MENU_MODE_LIMITED_ANDROID = 4, // head, skin, confirm
+    CM_MAIN_MENU_MODE_CONFIRM_ONLY = 5,    // confirm
+    CM_MAIN_MENU_MODE_COUNT,
+};
+
+// The cm_main_menu_entry_id of the entry selected in the character creation main menu.
 extern s32 creation_menu_selected_entry;
 u32 get_character_creation_selected_entry_id();
 // The appearance being built in character creation.
@@ -15,7 +54,7 @@ class TChCrEffFade;
 
 // The action and optional assign-menu kind for one character creation choice.
 struct CreationMenuEntry {
-    s32 kind;
+    cm_appearance_kind_id kind;
     void (TObjCMMainMenu::*select)();
 };
 
@@ -33,11 +72,11 @@ public:
     virtual void render();
     void handle_creation_input();
     void empty_state();
-    // State 2, after confirm_selection: waits for the figure, then fades out on the decide button.
+    // CM_MAIN_MENU_CONFIRMATION, after confirm_selection: waits for the figure, then fades out on the decide button.
     void update_confirmation();
-    // State 5: counts the delay down, then moves to state 3.
+    // Counts the delay down, then moves to CM_MAIN_MENU_CONFIRMED.
     void finish_confirmation();
-    // State 6: counts the delay down, then moves to state 4.
+    // Counts the delay down, then moves to CM_MAIN_MENU_CANCELLED.
     void finish_cancel();
     void draw_nothing();
     // Draws the class, name and section id being confirmed.
@@ -48,7 +87,7 @@ public:
     void after_render();
     void after_state_update();
     CharacterAppearanceFields *character;
-    s32 mode;
+    cm_main_menu_mode_id mode;
     s32 *entries;
     s32 entry_count;
     s32 selected_entry;
@@ -67,7 +106,7 @@ public:
     static s32 validate_character_name(char *name);
     s32 is_state_4();
     // Kind of the menu_entries row the cursor is on.
-    s32 get_selected_menu_entry_kind();
+    cm_appearance_kind_id get_selected_menu_entry_kind();
     s32 is_state_3();
     static TChCrEffFade *create_fade(s32 duration, s32 mode);
     static s32 try_pay_fee();
@@ -95,11 +134,10 @@ public:
     static s32 *get_name_buffer();
 
     static const char *class_name;
-    // Which run_task handler runs: 0 is the root menu, 1 a submenu, 2 the confirmation (is_state_3/4
-    // read 3 and 4).
-    static s32 state;
+    // Which run_task handler runs.
+    static cm_main_menu_state_id state;
     // What each main menu entry opens.
-    static CreationMenuEntry menu_entries[10];
+    static CreationMenuEntry menu_entries[CM_MAIN_MENU_ENTRY_COUNT];
 };
 
 LAYOUT_ASSERT(CreationMainMenuSize, sizeof(TObjCMMainMenu) == 0x58);

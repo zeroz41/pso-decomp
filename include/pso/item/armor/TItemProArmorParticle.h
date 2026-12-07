@@ -11,7 +11,7 @@ enum {
     ARMOR_PARTICLE_PER_AREA = 2, // update_equipped spawns the particle in each new area
 };
 
-// An armor of PMT model type 2 (TItemProArmor::create): a particle effect
+// An ARMOR_MODEL_PARTICLE armor (TItemProArmor::create): a particle effect
 // follows its owner while it is equipped.
 struct TItemProArmorParticle : public TItemProArmor {
     TItemProArmorParticle(TObject *parent, TItemData *item);

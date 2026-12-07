@@ -14,7 +14,8 @@ TItem *TItemWeaponLavisBlade::create(TItemData *item) {
 }
 
 TItemWeaponLavisBlade::TItemWeaponLavisBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x100622);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_NORMAL | WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS |
+                     WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     shot_callback = create_lavis_shot;
     shot_speed = 10.0f;
 }

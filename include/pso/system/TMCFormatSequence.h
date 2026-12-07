@@ -7,23 +7,22 @@
 struct TWindowMenu;
 struct TWindowMessagePage;
 
-// run_task's states. CONFIRM waits for the yes/no menu and starts the format on yes, FORMATTING polls the card until
-// the format ends, FAILED shows the error message and DONE follows a format, a no or a cancel.
-enum TMCFormatSequence_state {
-    MC_FORMAT_STATE_OPEN_WINDOWS = 0,
-    MC_FORMAT_STATE_CONFIRM = 1,
-    MC_FORMAT_STATE_FORMATTING = 2,
-    MC_FORMAT_STATE_FAILED = 3,
-    MC_FORMAT_STATE_DONE = 4,
-};
-
 // Formats a memory card after asking for confirmation. Field names are inferred from their uses in
 // TQuestVmDownLoadServer.cpp (the class's TU).
 class TMCFormatSequence : public TObject {
 public:
-    void (*done_callback)(TMCFormatSequence *sequence);  // called in DONE: formatted, declined or cancelled
-    void (*error_callback)(TMCFormatSequence *sequence); // called in FAILED, after the error message
-    TMCFormatSequence_state state;
+    // state
+    enum state_id {
+        STATE_OPEN_PROMPT = 0, // opens the question and the yes/no menu
+        STATE_CONFIRM = 1,     // waits for the answer; yes starts the format
+        STATE_FORMATTING = 2,  // waits for the card
+        STATE_ERROR_ACK = 3,   // "format failed" shown: A calls error_callback
+        STATE_DONE_ACK = 4,    // formatted, declined or cancelled: A calls done_callback
+    };
+
+    void (*done_callback)(TMCFormatSequence *sequence);  // called in STATE_DONE_ACK
+    void (*error_callback)(TMCFormatSequence *sequence); // called in STATE_ERROR_ACK
+    state_id state;
     s32 card_slot;     // the card channel probed and formatted
     s32 message_group; // get_localized_text_entry(message_group, message_id):
     s32 message_id;    // the question open_windows shows

@@ -510,16 +510,9 @@ s16 NetIPv6SelectSourceAddress(u8 *out, u8 *dst, s16 idx) {
 }
 
 extern s16 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8 *out) {
-    struct Ipv6IfaceAddrRecord { /* as Ipv4IfaceAddrRecord, kind 6 */
-        u32 kind;
-        u8 addr[16];
-        s16 prefix_len;
-        s16 flags;
-        Ipv6EventCallback callback;
-    };
     s16 n;
     s16 i;
-    struct Ipv6IfaceAddrRecord rec;
+    IfAddrRecord rec;
     Ipv6Iface *ent;
     NetBufferRef ref;
     Ipv6AddrNode *cur;
@@ -537,11 +530,11 @@ extern s16 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8
     if ((s16)len < sizeof(rec)) {
         return -2;
     }
-    rec.kind = 6;
-    NetMemcpy(rec.addr, ent->addr, 16);
-    rec.prefix_len = ent->prefix_len;
-    rec.flags = ent->flags;
-    rec.callback = ent->callback;
+    rec.family = 6;
+    NetMemcpy(rec.ipv6.addr, ent->addr, 16);
+    rec.ipv6.prefix_len = ent->prefix_len;
+    rec.ipv6.flags = ent->flags;
+    rec.ipv6.callback = ent->callback;
     set_value_and_enable(&ref, &rec);
     netbuf_copy_by_ref(self, &ref, sizeof(rec));
     netbuf_ref_advance(self, sizeof(rec));
@@ -550,11 +543,11 @@ extern s16 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8
     n = 0;
     len -= sizeof(rec);
     while ((s16)len >= sizeof(rec) && cur != NULL && n < st->max_addrs) {
-        rec.kind = 6;
-        NetMemcpy(rec.addr, &cur->addr, 16);
-        rec.prefix_len = cur->prefix_len;
-        rec.flags = cur->flags;
-        rec.callback = 0;
+        rec.family = 6;
+        NetMemcpy(rec.ipv6.addr, &cur->addr, 16);
+        rec.ipv6.prefix_len = cur->prefix_len;
+        rec.ipv6.flags = cur->flags;
+        rec.ipv6.callback = 0;
         set_value_and_enable(&ref, &rec);
         netbuf_copy_by_ref(self, &ref, sizeof(rec));
         netbuf_ref_advance(self, sizeof(rec));

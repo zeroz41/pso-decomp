@@ -58,7 +58,7 @@ int get_quest_bgm_issued_flag(void) {
 }
 
 s32 TObjBgmColCtrl::is_active() {
-    return (u8)(music_state != 0);
+    return (u8)(music_state != MUSIC_STATE_STOPPED);
 }
 
 TObjBgmCol::TObjBgmCol(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
@@ -77,7 +77,7 @@ TObjBgmCol::~TObjBgmCol() {}
 void TObjBgmCol::run_task() {
     if (get_quest_bgm_issued_flag() == 0) {
         switch (check()) {
-        case 1:
+        case CHECK_ENTERED:
             if (bgm_zone_category != this->category) {
                 if (this->category == BGM_ZONE_CITY) {
                     TObjBgmColCtrl::play_lobby_theme_music();
@@ -88,31 +88,31 @@ void TObjBgmCol::run_task() {
             }
             bgm_zone_claimed = 1;
             return;
-        case 0:
+        case CHECK_INSIDE:
             bgm_zone_claimed = 1;
             break;
-        case 2:
+        case CHECK_OUTSIDE:
             break;
         }
     }
 }
 
-s32 TObjBgmCol::check() {
+TObjBgmCol::check_id TObjBgmCol::check() {
     f32 radius;
 
     radius = this->radius;
     if (is_within_distance(radius * radius)) {
         if ((s32)this->outside != 0) {
             this->outside = 0;
-            return 1;
+            return CHECK_ENTERED;
         }
-        return 0;
+        return CHECK_INSIDE;
     }
     if ((s32)this->outside != 0) {
-        return 2;
+        return CHECK_OUTSIDE;
     }
     this->outside = 1;
-    return 3;
+    return CHECK_LEFT;
 }
 
 s32 TObjBgmCol::is_within_distance(f32 distance_sq) {
@@ -238,7 +238,7 @@ void TObjBgmColCtrl::play_lobby_theme_music() {
         play_area_music("open.adx");
         break;
     case LOBBY_EVENT_KOUHAKU:
-    case LOBBY_EVENT_EVENT_MUSIC:
+    case LOBBY_EVENT_MUSIC_ONLY:
         play_area_music("Event.adx");
         break;
     case LOBBY_EVENT_WEDDING:

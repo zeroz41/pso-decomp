@@ -115,9 +115,9 @@ TItem *create_s_berills_hands_weapon(TItemData *item) {
 }
 
 TItemWeaponSBerillsHands::TItemWeaponSBerillsHands(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     if (get_item_index() == 1) {
-        set_weapon_flags(0x800);
+        set_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW);
     }
     charge_ticks = 5;
     sway_offset = 0;
@@ -138,7 +138,7 @@ void TItemWeaponSBerillsHands::update_weapon() {
         if (get_item_index() == 1) {
             charge_ticks--;
             if (charge_ticks == 0) {
-                set_weapon_flags(0x800);
+                set_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW);
             }
         }
     } else {
@@ -157,5 +157,5 @@ void TItemWeaponSBerillsHands::draw_held_model() {
 
 void TItemWeaponSBerillsHands::emit_marker_effects() {
     charge_ticks = 5;
-    clear_weapon_flags(0x800U);
+    clear_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW);
 }

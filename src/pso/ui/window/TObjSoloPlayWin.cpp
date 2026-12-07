@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TObjSoloPlayWin.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -25,17 +26,17 @@ TObjSoloPlayWin *TObjSoloPlayWin::create(TObject *parent) {
 TObjSoloPlayWin::TObjSoloPlayWin(TObject *parent) : TObject(parent) {
     m_name = class_name;
     m_result_window = 0;
-    m_state = 0;
+    m_state = STATE_START_WIN_TIMER;
 }
 
 TObjSoloPlayWin::~TObjSoloPlayWin() {}
 
 void TObjSoloPlayWin::run_task() {
     switch (m_state) {
-    case 0:
+    case STATE_START_WIN_TIMER:
         start_win_timer();
         return;
-    case 1:
+    case STATE_UPDATE_CLOSE_TIMER:
         update_close_timer();
         return;
     }
@@ -45,7 +46,7 @@ void TObjSoloPlayWin::start_win_timer() {
     if (m_result_window == 0 && can_start_win_timer() && has_at_most_one_player()) {
         open_result_window();
         m_countdown = 300;
-        m_state = 1;
+        m_state = STATE_UPDATE_CLOSE_TIMER;
     }
 }
 
@@ -66,14 +67,14 @@ void TObjSoloPlayWin::open_result_window() {
     m_result_window = TWindowMessage::create(get_window_layout_position(62), solo_play_result_window_extent, 1);
     if (m_result_window != 0) {
         m_result_window->set_depth(70200.0f);
-        m_result_window->append_line(get_message_text(95), 2);
+        m_result_window->append_line(get_message_text(TEXT_GAME_MESSAGES_CHALLENGE_NEEDS_OTHER_USERS), 2);
     }
 }
 
 s32 TObjSoloPlayWin::can_start_win_timer() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (has_window_task_root() == 1 && area_allows_win_timer() && player != NULL &&
-        !player->test_actor_flags(0x02000000)) {
+        !player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         return 1;
     }
     return 0;

@@ -6,6 +6,14 @@
 
 class TWindowCheckBox;
 
+enum party_gathered_id {
+    PARTY_NOT_GATHERED = 0,  // a player is off Pioneer 2 or too far from the designated client
+    PARTY_GATHERED = 1,      // every player is near the designated client
+    PARTY_SINGLE_MEMBER = 2, // a one-member party
+};
+
+party_gathered_id check_party_gathered();
+
 class TMemberCheck : public TObject {
 public:
     static s32 previous_member_count;

@@ -17,16 +17,16 @@ int TObjEnePanarms::get_state_flag() {
 }
 
 s32 TObjEnePanBARA::is_dead() {
-    return (u8)(state == 8);
+    return (u8)(state == STATE_VANISHED);
 }
 
 s32 TObjEnePanBARA::is_attacking() {
-    return (u8)(state == 11);
+    return (u8)(state == STATE_ATTACK);
 }
 
 int TObjEnePanBARA::is_slide_in_done() {
     u8 result = 0;
-    if (state == 4 && action_timer < 0) {
+    if (state == STATE_SLIDE_IN && action_timer < 0) {
         result = 1;
     }
     return result;
@@ -37,7 +37,7 @@ int TObjEnePanBARA::get_state_flag() {
 }
 
 s32 TObjEnePanBARA::is_dying() {
-    return state == 7 || state == 8;
+    return state == STATE_DEAD || state == STATE_VANISHED;
 }
 
 void TObjMotion::init(s16 action) {

@@ -198,7 +198,7 @@ void TWindowKeyBoardHard::set_mode3() {
 }
 
 void TWindowKeyBoardHard::update_modifier_flags() {
-    if (hardware_keyboard_state.get_key_state() != 0) {
+    if (hardware_keyboard_state.get_key_state() != KEYBOARD_LAYOUT_JP) {
         if (hardware_keyboard_state.is_key_pressed(0x56) || hardware_keyboard_state.is_key_pressed(0x5B)) {
             input_flags |= 2;
         } else {
@@ -220,7 +220,8 @@ void TWindowKeyBoardHard::update_modifier_flags() {
     } else {
         input_flags &= ~0x8;
     }
-    if ((hardware_keyboard_state.get_key_state() == 2) || (hardware_keyboard_state.get_key_state() == 3)) {
+    if ((hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_FR) ||
+        (hardware_keyboard_state.get_key_state() == KEYBOARD_LAYOUT_DE)) {
         input_flags |= 1;
     } else {
         input_flags &= ~0x1;
@@ -317,16 +318,16 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
 
     busy = current_language;
     switch (hardware_keyboard_state.get_key_state()) {
-    case 0:
+    case KEYBOARD_LAYOUT_JP:
         key = keyboard_jp_unshifted_map[key];
         break;
-    case 2:
+    case KEYBOARD_LAYOUT_FR:
         key = keyboard_fr_unshifted_map[key];
         break;
-    case 4:
+    case KEYBOARD_LAYOUT_ES:
         key = keyboard_es_unshifted_map[key];
         break;
-    case 3:
+    case KEYBOARD_LAYOUT_DE:
         key = keyboard_de_unshifted_map[key];
         break;
     default:
@@ -461,11 +462,11 @@ s32 TWindowKeyBoardHard::poll_input() {
         return 3;
     }
     switch ((s32)hardware_keyboard_state.get_key_state()) {
-    case 4:
+    case KEYBOARD_LAYOUT_ES:
         return 1;
-    case 2:
+    case KEYBOARD_LAYOUT_FR:
         return 0;
-    case 3:
+    case KEYBOARD_LAYOUT_DE:
         return 2;
     default:
         return 3;
@@ -503,9 +504,9 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
     } else {
         shift = input_flags & 0x80;
     }
-    if (!(m_control->composition_flags & 1) || hardware_keyboard_state.get_key_state() != 0) {
+    if (!(m_control->composition_flags & 1) || hardware_keyboard_state.get_key_state() != KEYBOARD_LAYOUT_JP) {
         switch (hardware_keyboard_state.get_key_state()) {
-        case 0:
+        case KEYBOARD_LAYOUT_JP:
             if ((input_flags & 4) && current_language == LANGUAGE_JAPANESE) {
                 *out_char = keyboard_jp_symbol_map[key];
             } else if (shift != 0) {
@@ -514,7 +515,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
                 *out_char = keyboard_jp_unshifted_map[key];
             }
             break;
-        case 2:
+        case KEYBOARD_LAYOUT_FR:
             if (input_flags & 8) {
                 *out_char = keyboard_fr_alternate_map[key];
             } else if (shift != 0) {
@@ -523,7 +524,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
                 *out_char = keyboard_fr_unshifted_map[key];
             }
             break;
-        case 4:
+        case KEYBOARD_LAYOUT_ES:
             if (input_flags & 8) {
                 *out_char = keyboard_es_alternate_map[key];
             } else if (shift != 0) {
@@ -532,7 +533,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
                 *out_char = keyboard_es_unshifted_map[key];
             }
             break;
-        case 3:
+        case KEYBOARD_LAYOUT_DE:
             if (input_flags & 8) {
                 *out_char = keyboard_de_alternate_map[key];
             } else if (shift != 0) {

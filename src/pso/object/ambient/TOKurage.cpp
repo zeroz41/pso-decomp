@@ -72,11 +72,11 @@ void TOKurage::render() {
         rotate_matrix_zyx(NULL, rotation.x, rotation.y, rotation.z);
         set_texture_list(texlist);
         switch (state) {
-        case 4:
+        case STATE_VANISH:
             saved_model_render_flags = model_render_flags;
             model_render_flags |= 0x10;
             if (color.a < 0.0f) {
-                state = 3;
+                state = STATE_RETURN_HOME;
             } else {
                 color.a -= 0.01f;
             }
@@ -137,11 +137,11 @@ void TOKurage::run_task() {
         }
     }
     switch (state) {
-    case 0:
+    case STATE_HOVER:
         velocity.x *= 0.8f;
         velocity.z *= 0.8f;
         break;
-    case 1:
+    case STATE_DRIFT:
         if (rising == 0) {
             Vec dir;
             Vec out;
@@ -161,7 +161,7 @@ void TOKurage::run_task() {
             velocity.z *= 0.85f;
         }
         break;
-    case 2:
+    case STATE_TURN:
         if (turn_dir == 0) {
             rotation.y = (f32)rotation.y + __fmadds(200.0f, (1.0f / 32768.0f) * (f32)rand(), 200.0f);
         } else {
@@ -186,7 +186,7 @@ void TOKurage::run_task() {
             velocity.z *= 0.75f;
         }
         break;
-    case 3: {
+    case STATE_RETURN_HOME: {
         Vec d;
         VecCopy(&d, &home);
         subtract_vector(&d, &position);
@@ -196,11 +196,11 @@ void TOKurage::run_task() {
         d.z /= 5.0f;
         VecCopy(&velocity, &d);
         if (xyz_distance(&home, &position) < scale.y / 5.0f) {
-            state = 1;
+            state = STATE_DRIFT;
         }
         break;
     }
-    case 4: {
+    case STATE_VANISH: {
         Vec d;
         VecCopy(&d, &position);
         subtract_vector(&d, &home);
@@ -222,13 +222,13 @@ void TOKurage::run_task() {
         timer--;
     } else {
         switch (state) {
-        case 0:
-            state = 1;
+        case STATE_HOVER:
+            state = STATE_DRIFT;
             timer = __fmadds(2.0f, 20.0f * ((1.0f / 32768.0f) * (f32)rand()), 20.0f);
             break;
-        case 1:
+        case STATE_DRIFT:
             if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
-                state = 2;
+                state = STATE_TURN;
                 timer = __fmadds(50.0f, (1.0f / 32768.0f) * (f32)rand(), 50.0f);
                 if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     turn_dir = 0;
@@ -236,13 +236,13 @@ void TOKurage::run_task() {
                     turn_dir = 1;
                 }
             } else {
-                state = 0;
+                state = STATE_HOVER;
                 timer = __fmadds(30.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
             }
             break;
-        case 2:
+        case STATE_TURN:
             if ((1.0f / 32768.0f) * (f32)rand() < 0.4f) {
-                state = 2;
+                state = STATE_TURN;
                 timer = __fmadds(50.0f, (1.0f / 32768.0f) * (f32)rand(), 50.0f);
                 if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     turn_dir = 0;
@@ -250,11 +250,11 @@ void TOKurage::run_task() {
                     turn_dir = 1;
                 }
             } else {
-                state = 1;
+                state = STATE_DRIFT;
                 timer = __fmadds(2.0f, 30.0f * ((1.0f / 32768.0f) * (f32)rand()), 30.0f);
             }
             break;
-        case 3:
+        case STATE_RETURN_HOME:
             if (turn_dir == 0) {
                 rotation.y = (f32)rotation.y + __fmadds(200.0f, (1.0f / 32768.0f) * (f32)rand(), 200.0f);
             } else {
@@ -266,10 +266,10 @@ void TOKurage::run_task() {
                 pop_matrices(1);
             }
             if (xyz_distance(&home, &position) < scale.y / 5.0f) {
-                state = 1;
+                state = STATE_DRIFT;
             }
             break;
-        case 4: {
+        case STATE_VANISH: {
             Vec d;
             VecCopy(&d, &position);
             subtract_vector(&d, &home);
@@ -297,7 +297,7 @@ void TOKurage::init() {
     velocity.y = 0.0f;
     velocity.z = 0.0f;
     lift = 0.0f;
-    state = 0;
+    state = STATE_HOVER;
     rising = 0;
     timer = 30;
     bob_phase = 0;
@@ -317,13 +317,13 @@ void TOKurage::debug_print_ranges() {
 
 void TOKurage::update_state() {
     if (is_any_player_within_radius_xz(scale.x * scale.x) == 1) {
-        state = 4;
+        state = STATE_VANISH;
     }
 }
 
 void TOKurage::check_player_distance() {
-    if ((xyz_distance(&home, &position) > scale.y) && (state != 4)) {
-        state = 3;
+    if ((xyz_distance(&home, &position) > scale.y) && (state != STATE_VANISH)) {
+        state = STATE_RETURN_HOME;
     }
 }
 

@@ -392,7 +392,7 @@ s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *
         return 0;
     }
     switch (mode) {
-    case 0:
+    case WALL_RAY_HIT_NEAREST:
         if (t < csn_query_nearest_hit_t) {
             csn_query_nearest_hit_t = t;
             csn_query_hit_buffer->hit_mask = 1;
@@ -401,13 +401,13 @@ s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *
             wall_query_hit_result->flags = face->flags;
         }
         break;
-    case 1:
+    case WALL_RAY_HIT_FIRST:
         csn_query_hit_buffer->hit_mask = 1;
         VecCopy(&wall_query_hit_result->point, &scratch_vec5);
         VecCopy(&wall_query_hit_result->normal, &n);
         wall_query_hit_result->flags = face->flags;
         break;
-    case 2:
+    case WALL_RAY_HIT_ALL_UNUSED:
         if (csn_query_hit_count >= 32) {
             return 0;
         }
@@ -418,7 +418,7 @@ s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *
         wall_query_hit_result++;
         csn_query_hit_count++;
         break;
-    case 3:
+    case WALL_RAY_HIT_NEAREST_POINT:
         if (t < csn_query_nearest_hit_t) {
             csn_query_nearest_hit_t = t;
             VecCopy(&wall_query_hit_result->point, &scratch_vec5);
@@ -448,7 +448,7 @@ s32 check_line_hits_walls(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
         face = model->faces;
         vertices = model->vertices;
         for (; i < n; i++, face++) {
-            if (intersect_wall_triangle_one_sided(from, &dir, mask, face, vertices, 1) != 0) {
+            if (intersect_wall_triangle_one_sided(from, &dir, mask, face, vertices, WALL_RAY_HIT_FIRST) != 0) {
                 return 1;
             }
         }
@@ -476,7 +476,7 @@ s32 query_segment_wall_meshes(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
         face = model->faces;
         vertices = model->vertices;
         for (; i < n; i++, face++) {
-            intersect_wall_triangle_one_sided(from, &dir, mask, face, vertices, 0);
+            intersect_wall_triangle_one_sided(from, &dir, mask, face, vertices, WALL_RAY_HIT_NEAREST);
         }
     }
     return csn_query_hit_buffer->hit_mask;
@@ -522,7 +522,8 @@ s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit) {
     wall_query_hit_result = hit;
     csn_query_nearest_hit_t = 2.0f;
     for (; p->vertices != NULL; p++) {
-        if (intersect_wall_triangle_one_sided(from, &dir, mask, &p->face, p->vertices, 3) != 0) {
+        if (intersect_wall_triangle_one_sided(from, &dir, mask, &p->face, p->vertices, WALL_RAY_HIT_NEAREST_POINT) !=
+            0) {
             r = 1;
         }
     }

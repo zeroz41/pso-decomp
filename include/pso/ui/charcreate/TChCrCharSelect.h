@@ -4,17 +4,17 @@
 #include "pso/system/task/TObject.h"
 #include "types.h"
 
-// Where the character select's input goes (TChCrCharSelect::input_mode); run_task calls the handler of each.
-enum TChCrCharSelect_mode {
-    CHCR_CHAR_SELECT_MODE_CURSOR = 0, // handle_cursor_input: up/down picks a character, A or right opens its slots
-    CHCR_CHAR_SELECT_MODE_SLOTS = 1,  // handle_menu_input: up/down picks a slot, B or left goes back, A applies
-    CHCR_CHAR_SELECT_MODE_APPLY = 2,  // tick_and_apply_selection: applies the selection after apply_delay frames
+// TChCrCharSelect::input_mode: the index of run_task's handler table.
+enum char_select_input_mode_id {
+    CHAR_SELECT_INPUT_CURSOR = 0,          // handle_cursor_input: moves selected_char_index
+    CHAR_SELECT_INPUT_MENU = 1,            // handle_menu_input: moves selected_slot_index
+    CHAR_SELECT_INPUT_APPLY_SELECTION = 2, // tick_and_apply_selection
 };
 
 class TChCrCharSelect : public TObject {
 public:
     static const char *name;
-    static TChCrCharSelect_mode input_mode;
+    static char_select_input_mode_id input_mode;
     static s32 selected_slot_index;
     static s32 selected_char_index;
     TChCrCharSelect(TObject *parent);
@@ -30,7 +30,7 @@ public:
     static TChCrCharSelect *create(TObject *parent);
     static void init_and_create(TObject *parent);
     static void reset_proportions();
-    static int get_selected_index();
+    static char_select_input_mode_id get_selected_index();
     static int get_selected_char();
     static int get_instance();
 

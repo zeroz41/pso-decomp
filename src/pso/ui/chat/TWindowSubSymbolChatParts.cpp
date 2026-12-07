@@ -1,4 +1,5 @@
 #include <ginja/FloatRound.h>
+#include "pso/system/TextGroup.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "types.h"
 #include "pso/ui/window/WindowScrollBar.h"
@@ -32,15 +33,17 @@
 
 const char *TWindowSubSymbolChatParts::class_name = "TWindowSubSymbolChatParts";
 
+// clang-format off
 SymbolChatPartsWindowLayout symbol_chat_parts_layout_entries = {
     3,
     1,
     {
-        { 6, { 89.0f, 14.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.4f, -1, &hud_texlist, 0xA, 4 },
-        { 6, { 14.0f, 14.0f }, { 32.0f, 32.0f }, 0.0f, 192.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
-        { 6, { 94.0f, 14.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.6f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 89.0f, 14.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.4f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 14.0f, 14.0f }, { 32.0f, 32.0f }, 0.0f, 192.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 94.0f, 14.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.6f, -1, &hud_texlist, 0xA, 4 },
     },
 };
+// clang-format on
 WindowDescriptor symbol_chat_parts_window_layout = {
     { 178.0f, 188.0f },
     50050.0f,
@@ -60,7 +63,7 @@ TWindowSubSymbolChatParts::TWindowSubSymbolChatParts(const NJS_POINT2 *position,
     item_count = 0;
     flip_u = flip_u_flag;
     flip_v = flip_v_flag;
-    p = new WindowHeading(TWindowSubStatusDisp::get_message_10(51), client_index);
+    p = new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_LIST_TITLE), client_index);
     heading = p;
     v.x = 0.0f;
     v.y = 0.0f;
@@ -107,13 +110,13 @@ void TWindowSubSymbolChatParts::render() {
     ctx = get_draw_context();
     draw_window_frame(ctx);
     switch ((s8)view_mode) {
-    case SYMBOL_PARTS_VIEW_ICONS:
+    case SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS:
         draw_part_icons(ctx);
         break;
-    case SYMBOL_PARTS_VIEW_CHOICES:
+    case SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS:
         draw_part_choices(ctx);
         break;
-    case SYMBOL_PARTS_VIEW_PRESETS:
+    case SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS:
         draw_preset_parts(ctx);
         break;
     }
@@ -135,20 +138,20 @@ void TWindowSubSymbolChatParts::init_help(s32 *help_value) {
     e0->kind = 0;
     item_count = 68;
     update_row_count();
-    view_mode = SYMBOL_PARTS_VIEW_ICONS;
+    view_mode = SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS;
 }
 
 void TWindowSubSymbolChatParts::open(s8 *selected_value) {
     selection = selected_value;
     item_count = 192;
     update_row_count();
-    view_mode = SYMBOL_PARTS_VIEW_CHOICES;
+    view_mode = SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS;
 }
 
 void TWindowSubSymbolChatParts::update_height() {
     item_count = TWindowSubSymbolChat::compute_total_height();
     update_row_count();
-    view_mode = SYMBOL_PARTS_VIEW_PRESETS;
+    view_mode = SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS;
 }
 
 void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
@@ -364,14 +367,14 @@ void TWindowSubSymbolChatParts::handle_add() {
     }
     play_sound_effect(0x52D01, 0, 0, 0);
     this->result_flags |= 1;
-    this->heading->set_state(2);
+    this->heading->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatParts::add_part() {
     s32 symbol_index;
 
     symbol_index = this->calc_symbol_index();
-    if (((s8)this->view_mode != SYMBOL_PARTS_VIEW_ICONS) || (symbol_index >= (s16)this->item_count) ||
+    if (((s8)this->view_mode != SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS) || (symbol_index >= (s16)this->item_count) ||
         (TWindowSubSymbolChat::count_instance_empty_slots() < 2)) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
@@ -379,7 +382,7 @@ void TWindowSubSymbolChatParts::add_part() {
     play_sound_effect(0x52D01, 0, 0, 0);
     *help = 1;
     this->result_flags |= 1;
-    this->heading->set_state(2);
+    this->heading->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatParts::handle_cancel() {

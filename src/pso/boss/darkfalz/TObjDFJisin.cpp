@@ -41,6 +41,7 @@ struct NJS_OBJECT;
 #include <ginja/MatrixVector.h>
 #include <ginja/ChunkModelDraw.h>
 #include "pso/boss/darkfalz/TObjDFJisin.h"
+#include "ArrayCount.h"
 #include <ginja/ProjectedStripDraw.h>
 #include "pso/ui/charcreate/TCharaMaking.h"
 #include <ginja/TextureState.h>
@@ -101,7 +102,7 @@ TObjDFUsoTower::TObjDFUsoTower(TObject *parent) : TObjBase(parent) {
     this->texlist = get_bml_texlist(TOBoss4::model_resource, 5);
     VecCopy(&position, &uso_tower_start_position);
     fade_alpha = 0.0f;
-    fade_state = 0;
+    fade_state = FADE_BY_CAMERA_DISTANCE;
 }
 
 TObjDFUsoTower::~TObjDFUsoTower() {}
@@ -110,7 +111,7 @@ void TObjDFUsoTower::run_task() {
     f32 d;
     f32 r;
     switch (fade_state) {
-    case 0: {
+    case FADE_BY_CAMERA_DISTANCE: {
         Vec v = camera_ctrl_instance->pos;
         subtract_vector(&v, &position);
         v.y = 0.0f;
@@ -125,12 +126,12 @@ void TObjDFUsoTower::run_task() {
         fade_alpha = 0.4f * r;
         break;
     }
-    case 1:
+    case FADE_IN:
         if ((fade_alpha += 0.033333335f) > 1.0f) {
             fade_alpha = 1.0f;
         }
         break;
-    case 2:
+    case FADE_OUT:
         if ((fade_alpha += -0.033333335f) < 0.0f) {
             fade_alpha = 0.0f;
         }
@@ -384,7 +385,7 @@ TObjDFTenchuFuru::TObjDFTenchuFuru(TObject *parent, const Vec *position) : TObje
     VecCopy(&pos, position);
     pos.y += 300.0f;
     if ((effect = create_particle_emitter(&pos, 308)) != NULL) {
-        effect->set_flags(0x40);
+        effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -412,7 +413,7 @@ TObjDFRecover::TObjDFRecover(TObject *parent, u16 id, const Vec *position) : TOb
     target_id = id;
     effect = NULL;
     VecCopy(&cached_position, position);
-    phase = 0;
+    phase = PHASE_DELAY;
     countdown = 5;
 }
 
@@ -440,7 +441,7 @@ void TObjDFRecover::run_task() {
     countdown -= 1;
     current_phase = phase;
     switch (current_phase) {
-    case 0:
+    case PHASE_DELAY:
         if (countdown <= 0) {
             emitter = create_particle_emitter(&position, 235);
             effect = emitter;
@@ -448,23 +449,23 @@ void TObjDFRecover::run_task() {
                 queue_destruction();
                 return;
             }
-            effect->set_flags(0x40);
+            effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             countdown = 10;
-            phase = 1;
+            phase = PHASE_EMITTER;
         }
         break;
-    case 1:
+    case PHASE_EMITTER:
         effect->set_position(&position);
         if (countdown <= 0) {
             TParticleCtrl::release(effect);
             effect = NULL;
             start_pad_rumble_client(0xC0, 15, (int)(s16)target_id);
             countdown = 11;
-            phase = 2;
+            phase = PHASE_SPAWN_BALLS;
             return;
         }
         break;
-    case 2:
+    case PHASE_SPAWN_BALLS:
         if ((countdown % 5) == 0) {
             play_sound_effect(0x4003AD19, 0, 0, 0);
             TObjDFRecBall::create(m_up, &position, &cached_position);
@@ -492,7 +493,7 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
     speed = 1.0f;
     timer = 150;
     if ((model = create_particle_emitter(&pos, 175)) != NULL) {
-        model->set_flags(0x40);
+        model->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -603,7 +604,7 @@ void TObjDFJisin::spawn_particle_f3(const Vec *point) {
     position.y += 2.0f;
     effect = spawn_particle_effect(&position, 243);
     if (effect != NULL) {
-        effect->set_flags(0x40);
+        effect->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -664,19 +665,19 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
         homing_rate = 0.5f;
     }
     lock_distance = FUSED_MUL_ADD(-50.0f, homing_rate, 60.0f);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(effects); i++) {
         if ((effects[i] = create_particle_emitter(&body_center, particle_emitter_id_table[i])) != NULL) {
-            effects[i]->set_flags(0x40);
+            effects[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
-    state = DF_HORMING_STATE_LEVEL_OUT;
+    state = STATE_LEVEL_OUT;
 }
 
 #pragma fp_contract reset
 
 TObjDFHorming::~TObjDFHorming() {
     s32 i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(effects); i++) {
         if (effects[i] != NULL) {
             TParticleCtrl::release(effects[i]);
             effects[i] = NULL;
@@ -701,13 +702,13 @@ void TObjDFHorming::run_task() {
     target_distance = xyz_distance(&body_center, &target_position);
     VecCopy(&prev_position, &body_center);
     switch (state) {
-    case DF_HORMING_STATE_LEVEL_OUT:
+    case STATE_LEVEL_OUT:
         approach_target_height();
         break;
-    case DF_HORMING_STATE_STEER:
+    case STATE_STEER:
         steer_homing_direction();
         break;
-    case DF_HORMING_STATE_LOCKED:
+    case STATE_LOCKED:
         check_attack_trigger();
         break;
     }
@@ -731,7 +732,7 @@ void TObjDFHorming::run_task() {
             return;
         }
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(effects); i++) {
         if (effects[i] != NULL) {
             if (i == 1) {
                 VecCopy(&d, &body_center);
@@ -761,7 +762,7 @@ void TObjDFHorming::approach_target_height() {
         velocity.y -= 0.05f;
     }
     if (fabs_float(dy) < 50.0f) {
-        state = DF_HORMING_STATE_STEER;
+        state = STATE_STEER;
     }
 }
 
@@ -786,7 +787,7 @@ void TObjDFHorming::steer_homing_direction() {
     velocity.y = __fmadds(k, velocity.y, inv * d.y);
     velocity.z = __fmadds(k, velocity.z, inv * d.z);
     if (target_distance <= lock_distance && xyz_distance(&velocity, &prev) <= 0.001f) {
-        state = DF_HORMING_STATE_LOCKED;
+        state = STATE_LOCKED;
     }
 }
 
@@ -795,7 +796,7 @@ void TObjDFHorming::steer_homing_direction() {
 // TObjDFYutai, TBoss4Type3::create_yutai and TObjDFHorming::check_attack_trigger open the TU's text.
 void TObjDFHorming::check_attack_trigger() {
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE && lifetime >= 120 && target_distance > 2.5f * lock_distance) {
-        state = DF_HORMING_STATE_STEER;
+        state = STATE_STEER;
     }
 }
 
@@ -808,15 +809,15 @@ TObjDFYutai::TObjDFYutai(TObject *parent, s32 kind, u16 player_id) : TObject(par
     this->kind = kind;
     this->player_id = player_id;
     switch (this->kind) {
-    case 0:
+    case FADE_OUT_SLOW:
         t = 1.0f;
         rate = -0.011111111f;
         break;
-    case 1:
+    case FADE_IN:
         t = 0.0f;
         rate = 0.016666668f;
         break;
-    case 2:
+    case FADE_OUT_FAST:
         t = 1.0f;
         rate = -0.11111111f;
         break;

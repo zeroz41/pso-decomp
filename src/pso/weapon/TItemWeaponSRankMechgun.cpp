@@ -16,7 +16,7 @@ TItem *TItemWeaponSRankMechgun::create(TItemData *item) {
 }
 
 TItemWeaponSRankMechgun::TItemWeaponSRankMechgun(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(0x203);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     impact_callback = spawn_weapon_impact_effect;
 }
 

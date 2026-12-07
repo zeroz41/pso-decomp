@@ -23,7 +23,7 @@ TItem *TItemWeaponSRankNeedle::create(TItemData *item) {
 }
 
 TItemWeaponSRankNeedle::TItemWeaponSRankNeedle(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     hit_callback = spawn_target_needle;
     impact_callback = spawn_needle_wall_impact;
     shot_callback = TItemShootModel::create_shoot_model;

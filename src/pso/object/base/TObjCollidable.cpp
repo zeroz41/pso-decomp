@@ -191,21 +191,21 @@ void TObjCollidable::check_object_collisions() {
     CollisionBody *contact;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags &= ~0x480000;
+        body->flags &= ~(COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_BLOCKED_BY_PLAYER);
         for (j = 0; j < registered_player_count; j++) {
             player = TObjPlayer::get_player_data(j);
-            if (player != NULL && player->entity_id < 0x1000U) {
+            if (player != NULL && player->entity_id < FIRST_ENEMY_ID) {
                 contact = find_actor_body_contact(player, 10000.0f);
                 if (contact != NULL) {
-                    bodies->flags |= 0x80000;
+                    bodies->flags |= COLLISION_BODY_TOUCHES_PLAYER;
                     if (!check_body_flag_pair(bodies->flags, contact->flags) &&
                         respond_to_body_contact(this, player, contact) != 0) {
-                        bodies->flags |= 0x400000;
+                        bodies->flags |= COLLISION_BODY_BLOCKED_BY_PLAYER;
                     }
                 }
             }
         }
-        if (!(bodies->flags & 0x480000)) {
+        if (!(bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_BLOCKED_BY_PLAYER))) {
             refresh_collision_body_centers();
         }
     }
@@ -216,17 +216,17 @@ void check_enemy_body_collisions(TObjCollidable *actor) {
     s32 i;
     CollisionBody *contact;
     if (actor->bodies != NULL) {
-        actor->bodies->flags &= ~0x900000;
+        actor->bodies->flags &= ~(COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
         for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
             other = TObjPlayer::get_player_data(i);
             if (other != NULL) {
                 if (actor->room == other->room || actor->entity_id < FIRST_ENEMY_ID) {
                     contact = actor->find_actor_body_contact(other, 10000.0f);
                     if (contact != NULL) {
-                        actor->bodies->flags |= 0x100000;
+                        actor->bodies->flags |= COLLISION_BODY_TOUCHES_ENEMY;
                         if (!check_body_flag_pair(actor->bodies->flags, contact->flags) &&
                             respond_to_body_contact(actor, other, contact) != 0) {
-                            actor->bodies->flags |= 0x800000;
+                            actor->bodies->flags |= COLLISION_BODY_BLOCKED_BY_ENEMY;
                         }
                     }
                 }
@@ -241,14 +241,14 @@ void TObjCollidable::update_enemy_collision_flags() {
     CollisionBody *contact;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags &= 0xFEDFFFFF;
+        body->flags &= ~(COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT);
         for (j = registered_player_count + registered_enemy_count; j < entity_table_count; j++) {
             player = TObjPlayer::get_player_data(j);
             if (player != NULL) {
                 contact = find_actor_body_contact(player, 10000.0f);
                 if (contact != NULL && !check_body_flag_pair(bodies->flags, contact->flags) &&
                     respond_to_body_contact(this, player, contact) != 0) {
-                    bodies->flags |= 0x01200000;
+                    bodies->flags |= COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT;
                 }
             }
         }
@@ -260,7 +260,8 @@ CollisionBody *TObjCollidable::check_actor_body_contact(TObjCollidable *target, 
     CollisionBodySet b;
     CollisionBody *hit;
 
-    if (target != this && target != NULL && !(actorFlags & ACTOR_FLAG_DEAD) && !(target->actorFlags & 0x80000800)) {
+    if (target != this && target != NULL && !(actorFlags & ACTOR_FLAG_DEAD) &&
+        !(target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_ITEM))) {
         if (range * range < horizontal_distance_squared(&position, &target->position)) {
             return NULL;
         }
@@ -276,7 +277,7 @@ CollisionBody *TObjCollidable::check_actor_body_contact(TObjCollidable *target, 
             hit = refresh_actor_body_spheres(a, b);
             if (hit != NULL) {
                 find_or_alloc_battle_param_slot(target);
-                hit->flags |= 0x04000000;
+                hit->flags |= COLLISION_BODY_HIT;
                 return hit;
             }
         }
@@ -287,11 +288,11 @@ CollisionBody *TObjCollidable::check_actor_body_contact(TObjCollidable *target, 
 void TAttackCollider::update_body_contact_flag(f32 range) {
     CollisionBody *body = bodies;
     if (body) {
-        body->flags &= ~0x80000;
+        body->flags &= ~COLLISION_BODY_TOUCHES_PLAYER;
         for (s32 i = 0; i < registered_player_count; i++) {
             TObjCollidable *actor = entity_table[i];
             if (actor && check_actor_body_contact(actor, range)) {
-                bodies->flags |= 0x80000;
+                bodies->flags |= COLLISION_BODY_TOUCHES_PLAYER;
             }
         }
     }
@@ -302,15 +303,16 @@ void TObjCollidable::mark_enemy_body_contacts() {
     s32 i;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags &= ~0x100000;
+        body->flags &= ~COLLISION_BODY_TOUCHES_ENEMY;
         for (i = 0; i < entity_table_count; i++) {
             actor = entity_table[i];
             if (actor == NULL) {
                 break;
             }
             u16 actor_id = actor->get_entity_id();
-            if (actor_id >= 0x1000U && actor_id < 0x4000U && check_actor_body_contact(actor, 100.0f) != NULL) {
-                bodies->flags |= 0x100000;
+            if (actor_id >= FIRST_ENEMY_ID && actor_id < FIRST_OBJECT_ID &&
+                check_actor_body_contact(actor, 100.0f) != NULL) {
+                bodies->flags |= COLLISION_BODY_TOUCHES_ENEMY;
             }
         }
     }
@@ -319,7 +321,8 @@ void TObjCollidable::mark_enemy_body_contacts() {
 CollisionBody *TObjCollidable::find_actor_body_contact(TObjCollidable *target, f32 limit) {
     CollisionBodySet source, destination;
     CollisionBody *result;
-    if (target != this && target != NULL && !(actorFlags & ACTOR_FLAG_DEAD) && !(target->actorFlags & 0x80000800)) {
+    if (target != this && target != NULL && !(actorFlags & ACTOR_FLAG_DEAD) &&
+        !(target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_ITEM))) {
         if (limit < horizontal_distance_squared(&position, &target->position)) {
             return NULL;
         }
@@ -381,15 +384,15 @@ CollisionBody *refresh_actor_body_spheres(CollisionBodySet source_set, Collision
                 VecCopy(&destination->center, &worldB);
                 VecCopy(&worldB, &destination_set.position);
                 switch (source->shape) {
-                case 1:
+                case COLLISION_SHAPE_BOX:
                     switch (destination->shape) {
-                    case 1:
+                    case COLLISION_SHAPE_BOX:
                         build_collision_box_corners(worldA, facingA, source, &boxAA);
                         build_collision_box_corners(worldB, facingB, destination, &boxBB);
                         if (test_box_overlap(boxAA.corners, boxBB.corners))
                             return destination;
                         break;
-                    case 0:
+                    case COLLISION_SHAPE_SPHERE:
                     default:
                         build_collision_box_corners(worldA, facingA, source, &boxAB);
                         test_collider_sphere_overlap_xz(worldB, destination, &sphereAB);
@@ -398,16 +401,16 @@ CollisionBody *refresh_actor_body_spheres(CollisionBodySet source_set, Collision
                         break;
                     }
                     break;
-                case 0:
+                case COLLISION_SHAPE_SPHERE:
                 default:
                     switch (destination->shape) {
-                    case 1:
+                    case COLLISION_SHAPE_BOX:
                         test_collider_sphere_overlap_xz(worldA, source, &sphereBA);
                         build_collision_box_corners(worldB, facingB, destination, &boxBA);
                         if (test_box_sphere_contact(boxBA.corners, &sphereBA))
                             return destination;
                         break;
-                    case 0:
+                    case COLLISION_SHAPE_SPHERE:
                     default:
                         test_collider_sphere_overlap_xz(worldA, source, &sphereAA);
                         test_collider_sphere_overlap_xz(worldB, destination, &sphereBB);
@@ -465,8 +468,8 @@ s32 test_player_overlap_with_players(TObjCollidable *, TObjCollidable *source, V
         a.facing = source->rotation.y;
         for (i = registered_player_count; i < entity_table_count; i++) {
             other = TObjPlayer::get_player_data(i);
-            if (other != NULL && other != source && !other->test_actor_flags(0x80000800) && other->bodies != NULL &&
-                horizontal_distance_squared(&source->position, &other->position) < 10000.0f) {
+            if (other != NULL && other != source && !other->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_ITEM) &&
+                other->bodies != NULL && horizontal_distance_squared(&source->position, &other->position) < 10000.0f) {
                 b.colliders = other->bodies;
                 b.count = other->body_count;
                 VecCopy(&b.position, &other->position);
@@ -488,44 +491,54 @@ s32 check_body_flags(s32 flags, s32 other_flags) {
     s32 shared;
 
     shared = flags & other_flags;
-    if (!(shared & 1)) {
+    if (!(shared & COLLISION_BODY_ENABLED)) {
         return 0;
     }
-    if (!(shared & 6)) {
+    if (!(shared & (COLLISION_BODY_LOW | COLLISION_BODY_HIGH))) {
         return 0;
     }
-    if (((flags & 8) && (other_flags & 0x2000)) || ((other_flags & 8) && (flags & 0x2000))) {
+    if (((flags & COLLISION_BODY_IGNORE_PLAYER) && (other_flags & COLLISION_BODY_PLAYER)) ||
+        ((other_flags & COLLISION_BODY_IGNORE_PLAYER) && (flags & COLLISION_BODY_PLAYER))) {
         return 0;
     }
-    if (((flags & 0x10) && (other_flags & 0x4000)) || ((other_flags & 0x10) && (flags & 0x4000))) {
+    if (((flags & COLLISION_BODY_IGNORE_NPC) && (other_flags & COLLISION_BODY_NPC)) ||
+        ((other_flags & COLLISION_BODY_IGNORE_NPC) && (flags & COLLISION_BODY_NPC))) {
         return 0;
     }
-    if (((flags & 0x20) && (other_flags & 0x8000)) || ((other_flags & 0x20) && (flags & 0x8000))) {
+    if (((flags & COLLISION_BODY_IGNORE_ENEMY) && (other_flags & COLLISION_BODY_ENEMY)) ||
+        ((other_flags & COLLISION_BODY_IGNORE_ENEMY) && (flags & COLLISION_BODY_ENEMY))) {
         return 0;
     }
-    if (((flags & 0x40) && (other_flags & 0x10000)) || ((other_flags & 0x40) && (flags & 0x10000))) {
+    if (((flags & COLLISION_BODY_IGNORE_OBJECT) && (other_flags & COLLISION_BODY_OBJECT)) ||
+        ((other_flags & COLLISION_BODY_IGNORE_OBJECT) && (flags & COLLISION_BODY_OBJECT))) {
         return 0;
     }
-    if (((flags & 0x80) && (other_flags & 0x40000)) || ((other_flags & 0x80) && (flags & 0x40000))) {
+    if (((flags & COLLISION_BODY_IGNORE_ATTACK) && (other_flags & COLLISION_BODY_ATTACK)) ||
+        ((other_flags & COLLISION_BODY_IGNORE_ATTACK) && (flags & COLLISION_BODY_ATTACK))) {
         return 0;
     }
     return 1;
 }
 
 s32 check_body_flag_pair(s32 flags, s32 other_flags) {
-    if (((flags & 0x2000) && (other_flags & 0x100)) || ((flags & 0x100) && (other_flags & 0x2000))) {
+    if (((flags & COLLISION_BODY_PLAYER) && (other_flags & COLLISION_BODY_NO_RESPONSE_PLAYER)) ||
+        ((flags & COLLISION_BODY_NO_RESPONSE_PLAYER) && (other_flags & COLLISION_BODY_PLAYER))) {
         return 1;
     }
-    if (((flags & 0x4000) && (other_flags & 0x200)) || ((flags & 0x200) && (other_flags & 0x4000))) {
+    if (((flags & COLLISION_BODY_NPC) && (other_flags & COLLISION_BODY_NO_RESPONSE_NPC)) ||
+        ((flags & COLLISION_BODY_NO_RESPONSE_NPC) && (other_flags & COLLISION_BODY_NPC))) {
         return 1;
     }
-    if (((flags & 0x8000) && (other_flags & 0x400)) || ((flags & 0x400) && (other_flags & 0x8000))) {
+    if (((flags & COLLISION_BODY_ENEMY) && (other_flags & COLLISION_BODY_NO_RESPONSE_ENEMY)) ||
+        ((flags & COLLISION_BODY_NO_RESPONSE_ENEMY) && (other_flags & COLLISION_BODY_ENEMY))) {
         return 1;
     }
-    if (((flags & 0x10000) && (other_flags & 0x800)) || ((flags & 0x800) && (other_flags & 0x10000))) {
+    if (((flags & COLLISION_BODY_OBJECT) && (other_flags & COLLISION_BODY_NO_RESPONSE_OBJECT)) ||
+        ((flags & COLLISION_BODY_NO_RESPONSE_OBJECT) && (other_flags & COLLISION_BODY_OBJECT))) {
         return 1;
     }
-    if (((flags & 0x40000) && (other_flags & 0x1000)) || ((flags & 0x1000) && (other_flags & 0x40000))) {
+    if (((flags & COLLISION_BODY_ATTACK) && (other_flags & COLLISION_BODY_NO_RESPONSE_ATTACK)) ||
+        ((flags & COLLISION_BODY_NO_RESPONSE_ATTACK) && (other_flags & COLLISION_BODY_ATTACK))) {
         return 1;
     }
     return 0;
@@ -534,7 +547,7 @@ s32 check_body_flag_pair(s32 flags, s32 other_flags) {
 s32 respond_to_body_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact) {
     if (other != NULL && contact != NULL) {
         switch (contact->shape) {
-        case 0:
+        case COLLISION_SHAPE_SPHERE:
             return resolve_actor_sphere_contact(actor, other, contact);
         default:
             return resolve_player_box_contact(actor, other, contact);
@@ -669,7 +682,7 @@ s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *, Collis
         }
         tangent_scale = 0.25f;
     }
-    if (actor->entity_id >= 0x1000U) {
+    if (actor->entity_id >= FIRST_ENEMY_ID) {
         push_matrix_from(&identity_matrix);
         rotate_matrix_y(0, turn);
         rotate_vector_by_current_matrix(&displacement, &displacement);
@@ -974,10 +987,11 @@ TObjChara *resolve_hittable_target(u16 actor_id, s16 collider) {
     if (target == NULL) {
         return NULL;
     }
-    if (!target->all_parents_unqueued_for_destruction() || target->test_actor_flags(0x04040800)) {
+    if (!target->all_parents_unqueued_for_destruction() ||
+        target->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE)) {
         return NULL;
     }
-    if (!target->test_elt_flag(collider, 1)) {
+    if (!target->test_elt_flag(collider, COLLISION_BODY_ENABLED)) {
         return NULL;
     }
     if (obj_is_hit_receivable(target) == 0) {
@@ -1073,7 +1087,7 @@ void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count) {
         body->center.x = __fmadds(body->offset.x, s, pos.x);
         body->center.y = pos.y + body->offset.y;
         body->center.z = __fmadds(body->offset.z, c, pos.z);
-        if (body->shape == 1) {
+        if (body->shape == COLLISION_SHAPE_BOX) {
             build_collision_box_corners(pos, facing, body, &box);
         } else {
             sphere.center.x = body->center.x;
@@ -1084,7 +1098,7 @@ void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count) {
         entry = &entity_table[start];
         for (i = count; i != 0; i--) {
             actor = *entry++;
-            if (actor != NULL && !(actor->actorFlags & 0x80000800) && actor->bodies != NULL &&
+            if (actor != NULL && !(actor->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_ITEM)) && actor->bodies != NULL &&
                 horizontal_distance_squared(&pos, &actor->position) < 40000.0f) {
                 Vec other_pos = actor->position;
                 other_body = actor->bodies;
@@ -1102,7 +1116,7 @@ void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count) {
                         other_body->center.x = other_pos.x + offset.x;
                         other_body->center.y = other_pos.y + offset.y;
                         other_body->center.z = other_pos.z + offset.z;
-                        if (other_body->shape == 1) {
+                        if (other_body->shape == COLLISION_SHAPE_BOX) {
                             build_collision_box_corners(other_pos, other_facing, other_body, &other_box);
                             if (shape == 1) {
                                 if (test_box_overlap(box.corners, other_box.corners)) {

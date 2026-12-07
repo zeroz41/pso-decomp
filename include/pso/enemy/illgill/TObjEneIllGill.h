@@ -18,6 +18,67 @@ struct IllGillAttackBehavior {
 };
 
 struct TObjEneIllGill : public TObjEnemy {
+    // The mode numbers, named after their handlers in run_task (mode 9 runs nothing).
+    enum mode_id {
+        MODE_IDLE = 0,
+        MODE_FORWARD_MOVEMENT = 1,
+        MODE_CHASE_TARGET = 2,
+        MODE_WEAPON_ATTACK = 3,
+        MODE_CHARGE_ATTACK = 4,
+        MODE_SHADOW_ATTACK = 5,
+        // update_state_6: waits out actionTimer and clears ACTOR_FLAG_ATTACK_MISSED (as TObjEnemyCustom's
+        // TObjEnemyCustom::MODE_MISS); never set
+        MODE_MISS_UNUSED = 6,
+        MODE_DAMAGE_RECOVERY = 7,
+        MODE_DEATH_FALL = 8,
+    };
+
+    // The special the weapon attack hits with (weaponSpecial; 0 before the first weapon attack).
+    enum special_id {
+        SPECIAL_FREEZE = 1,
+        SPECIAL_THUNDER = 2,
+        SPECIAL_INSTANT_DEATH = 3,
+    };
+
+    // The phases (phase) of the handlers that run in several phases.
+    enum idle_phase_id {
+        IDLE_PHASE_START = 0,
+        IDLE_PHASE_FADE_IN = 1,
+        IDLE_PHASE_WANDER = 2,
+    };
+
+    enum chase_target_phase_id {
+        CHASE_TARGET_PHASE_APPROACH = 0,
+        CHASE_TARGET_PHASE_PURSUE = 2,
+    };
+
+    enum weapon_attack_phase_id {
+        WEAPON_ATTACK_PHASE_TURN = 0,
+        WEAPON_ATTACK_PHASE_SWING = 2,
+        WEAPON_ATTACK_PHASE_REST = 3,
+    };
+
+    enum death_fall_phase_id {
+        DEATH_FALL_PHASE_START = 0,
+        DEATH_FALL_PHASE_SLIDE = 2,
+        DEATH_FALL_PHASE_FALL_DOWN = 3,
+        DEATH_FALL_PHASE_DELAY = 4,
+    };
+
+    enum shadow_attack_phase_id {
+        SHADOW_ATTACK_PHASE_TURN = 0,
+        SHADOW_ATTACK_PHASE_WIND_UP = 1,
+        SHADOW_ATTACK_PHASE_CAST = 2,
+        SHADOW_ATTACK_PHASE_REST = 4,
+    };
+
+    enum charge_attack_phase_id {
+        CHARGE_ATTACK_PHASE_AIM = 0,
+        CHARGE_ATTACK_PHASE_WIND_UP = 1,
+        CHARGE_ATTACK_PHASE_CHARGE = 2,
+        CHARGE_ATTACK_PHASE_RECOVER = 4,
+    };
+
     TObjEneIllGill(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneIllGill();
     virtual s32 is_target_in_attack_range();
@@ -34,7 +95,7 @@ struct TObjEneIllGill : public TObjEnemy {
     TObjEnemyColorFade fade;
     s32 fadingIn;
     s32 attackType;
-    s32 weaponSpecial;
+    s32 weaponSpecial; // special_id
     s32 actionTimer;
     s32 deathTimer;
     s32 hitFrame;

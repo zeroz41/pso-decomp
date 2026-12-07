@@ -12,6 +12,26 @@ struct NJS_TEXLIST;
 struct NJS_OBJECT;
 
 struct TOMine : public TObjChara {
+    // mode values, shared by TOMineTrap. WAIT and ARMED both look for a target; set_armed sets ARMED,
+    // update_trigger/set_triggered TRIGGERED, run_task detonates in DETONATE, detonate() ends in DETONATED; DESTROYED is
+    // the saved state receive_physical_attack sends (the mine is removed).
+    enum mode_id {
+        MODE_WAIT = 0,
+        MODE_UNUSED = 1,
+        MODE_ARMED = 2,
+        MODE_TRIGGERED = 3,
+        MODE_DETONATE = 4,
+        MODE_DESTROYED = 5,
+        MODE_DETONATED = 6,
+    };
+
+    // behavior values (from scale.z), named after the function run_task calls for each.
+    enum behavior_id {
+        BEHAVIOR_STAY = 0,
+        BEHAVIOR_GROUP = 1,
+        BEHAVIOR_FOLLOW = 2,
+    };
+
     TOMine(TObject *parent);
     virtual ~TOMine();
     virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
@@ -47,8 +67,8 @@ struct TOMine : public TObjChara {
     virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
     Vec float_position;         // copied from position on spawn; y bobs in update_float_height
     u32 float_flags;            // bit 2: it has reached its float height
-    s32 behavior;               // 0 stays put, 1 triggered with its group, 2 follows its target (from scale.z)
-    s32 group_id;               // scale.z: mines of one group are triggered together (behavior 1)
+    s32 behavior;               // a behavior_id (from scale.z)
+    s32 group_id;               // scale.z: mines of one group are triggered together (BEHAVIOR_GROUP)
     f32 detect_radius;          // inferred: detection radius (find_target_in_range squares it)
     f32 trigger_radius;         // trigger radius (squared against horizontal_distance_squared)
     DirectAttackPayload attack; // passed by value to receive_direct_attack

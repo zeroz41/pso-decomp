@@ -6,19 +6,28 @@
 #include "pso/system/task/TObject.h"
 
 struct TAdMcCheckGC : public TObject {
+    // check_step: the check the task is waiting on. A step is left when its check passes; after 10 frames
+    // without passing it shows its warning (the slot's text of TEXT_GROUP_CHARACTER_CARD_ERRORS, as in card_check_state).
+    enum check_step_id {
+        CHECK_STEP_NO_CARD,
+        CHECK_STEP_UNSUPPORTED_DEVICE,
+        CHECK_STEP_INCOMPATIBLE,
+        CHECK_STEP_DAMAGED,
+        CHECK_STEP_CORRUPT, // slot A only
+        CHECK_STEP_DONE,
+    };
+
     static const char *name;
     TAdMcCheckGC(TObject *parent, s32 slot);
     virtual ~TAdMcCheckGC();
-    // Check steps: 0 waits for a card, 1-4 test it, 5 is done. Each test step
-    // shows its warning window after 10 frames without passing.
-    u32 check_step;
+    check_step_id check_step;
     u32 previous_step;
     u32 step_frames;
     s32 card_slot;
     TObject *warning_windows[4];
     virtual void render();
     TObject *create(s32 message);
-    s32 get_check_step();
+    check_step_id get_check_step();
     // Returns the check task of card slot `slot`, creating it under `parent` if there is none.
     static TAdMcCheckGC *get_instance(TObject *parent, s32 slot);
     virtual void run_task();

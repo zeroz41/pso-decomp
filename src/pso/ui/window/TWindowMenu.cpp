@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/player/LocalClientId.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/WindowScrollBar.h"
 #include "pso/ui/window/TWindowKeyBoardBase.h"
@@ -39,7 +40,7 @@
 void set_window_menu_rows(s32 rows);
 
 const f64 com_card_minimum_entry_height = 0.0;
-MenuWindowLayout menu_window_layout = { 1, 0, { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 } };
+MenuWindowLayout menu_window_layout = { 1, 0, { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 } };
 WindowDescriptor menu_window_descriptor = { { 0.0f, 0.0f }, 50050.0f, &menu_window_layout, 3 };
 const char *TWindowMenu::class_name = "TWindowMenu";
 
@@ -227,12 +228,12 @@ TWindowMenu *init_shop_judgment_window(const NJS_POINT2 *p) {
 TWindowMenu *create_yes_no_window(const NJS_POINT2 *position, s32 id, const char *yes_text, const char *no_text) {
     TWindowMenu *window_menu = create_window_menu(position, 2, id);
     if (yes_text == NULL) {
-        window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(91), 6, 0);
+        window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_YES), 6, 0);
     } else {
         window_menu->add_text_entry(yes_text, 6, 0);
     }
     if (no_text == NULL) {
-        window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(92), 6, 1);
+        window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO), 6, 1);
     } else {
         window_menu->add_text_entry(no_text, 6, 1);
     }
@@ -595,7 +596,7 @@ void TWindowMenu::confirm_selection() {
             this->menu_flags |= 2;
             window_sub_status_disp = (u8 *)this->heading;
             if (window_sub_status_disp != NULL) {
-                ((WindowHeading *)window_sub_status_disp)->set_state(2);
+                ((WindowHeading *)window_sub_status_disp)->set_state(HEADING_STATE_DECIDED);
             }
         }
     }
@@ -698,7 +699,7 @@ void TWindowMenu::update_scroll_target_position() {
 void TWindowMenuInfomation::clear_flag_and_release2() {
     state_flags &= ~2;
     if (heading != NULL) {
-        heading->set_state(1);
+        heading->set_state(HEADING_STATE_ACTIVE);
     }
 }
 

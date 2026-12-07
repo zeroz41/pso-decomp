@@ -6,7 +6,7 @@
 struct TypeLayoutRecord;
 
 // One game of the game list: the lock icon, the game name, its episode, mode and difficulty
-// columns and the player count (case 12 of init_window_layout_entries).
+// columns and the player count (LAYOUT_RECORD_GAME_LIST_ROW in init_window_layout_entries).
 class TGameListRow : public TWindowLayoutRect {
 public:
     s32 index;

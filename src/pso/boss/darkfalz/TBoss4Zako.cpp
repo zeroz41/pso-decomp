@@ -35,9 +35,11 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 
+// clang-format off
 CollisionBody TBoss4Zako_collision_body_parts[1] = {
-    { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, 0, 0x807A, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 static const char boss4_zako_class_name_string[] = "TBoss4Zako";
 static const char boss4_uro_class_name_string[] = "TBoss4Uro";
@@ -60,11 +62,11 @@ void TBoss4DarkFalz::count_minion_lost() {
 }
 
 s32 TBoss4Zako::is_hunting() {
-    return state == BOSS4_ZAKO_STATE_MOVE_TO_TARGET || state == BOSS4_ZAKO_STATE_SURROUND_PLAYER;
+    return state == STATE_MOVE_TO_TARGET || state == STATE_SURROUND_PLAYER;
 }
 
 s32 TBoss4Zako::is_not_sinking() {
-    return (u8)(state != BOSS4_ZAKO_STATE_SINK);
+    return (u8)(state != STATE_SINK);
 }
 
 TBoss4Zako *TBoss4Zako::create(TBoss4ZakoSetData *set_data) {
@@ -75,7 +77,7 @@ TBoss4Zako *TBoss4Zako::create(TBoss4ZakoSetData *set_data) {
 
 TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy(parent) {
     m_name = name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     owner->count_minion_spawned();
     apply_set_data(&set_data->entry);
@@ -96,7 +98,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     set_param(RT_INDEX_UNKNOWN);
     target_id = 0;
     if ((emitter = create_particle_emitter(&position, 259)) != 0) {
-        emitter->set_flags(0x40);
+        emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
     speed = 0.0f;
     velocity.z = 0.0f;
@@ -119,7 +121,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     if (max_speed_alt <= one_third || max_speed_alt > 10.208332f) {
         max_speed_alt = 1.0208333f;
     }
-    state = BOSS4_ZAKO_STATE_RISE;
+    state = STATE_RISE;
 }
 
 #pragma fp_contract reset
@@ -134,7 +136,7 @@ TBoss4Zako::~TBoss4Zako() {
 }
 
 void TBoss4Zako::run_death_reaction() {
-    if (state != BOSS4_ZAKO_STATE_SINK) {
+    if (state != STATE_SINK) {
         set_state3();
     }
 }
@@ -142,7 +144,7 @@ void TBoss4Zako::run_death_reaction() {
 void TBoss4Zako::run_task() {
     void (TBoss4Zako::*fn)();
 
-    if (is_not_sinking() && owner->get_phase() != DARK_FALZ_STATE_ZAKO) {
+    if (is_not_sinking() && owner->get_phase() != TBoss4DarkFalz::STATE_ZAKO) {
         set_state3();
     }
     if (is_hunting()) {
@@ -163,7 +165,7 @@ void TBoss4Zako::run_task() {
     fn = state_handlers[state];
     if (fn) {
         (this->*fn)();
-        if (state == BOSS4_ZAKO_STATE_MOVE_TO_TARGET || state == BOSS4_ZAKO_STATE_SURROUND_PLAYER) {
+        if (state == STATE_MOVE_TO_TARGET || state == STATE_SURROUND_PLAYER) {
             position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
@@ -194,12 +196,12 @@ void TBoss4Zako::run_task() {
         queue_entry(&position, rotation.x, rotation.y);
         if (is_not_sinking()) {
             if (surfaced != 0) {
-                collision->flags |= 1;
+                collision->flags |= COLLISION_BODY_ENABLED;
                 update_collisions();
                 submit_cursor_candidate(this, -1);
                 minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
             } else {
-                collision->flags &= ~1;
+                collision->flags &= ~COLLISION_BODY_ENABLED;
                 add_radar_scaled_marker(&body_center, 0xFF7F5126, 1, 1, 1.0f);
             }
         }
@@ -214,7 +216,7 @@ void TBoss4Zako::update_rise_state() {
     if (position.y < 6.0f) {
         if ((position.y += one_third) > 6.0f) {
             position.y = 6.0f;
-            state = BOSS4_ZAKO_STATE_MOVE_TO_TARGET;
+            state = STATE_MOVE_TO_TARGET;
         }
     }
 }
@@ -242,7 +244,7 @@ void TBoss4Zako::update_move_to_target_state() {
                 return;
             }
             state_timer = 180;
-            state = BOSS4_ZAKO_STATE_SURROUND_PLAYER;
+            state = STATE_SURROUND_PLAYER;
         }
         return;
     }
@@ -269,7 +271,7 @@ void TBoss4Zako::update_surround_player_state() {
     s32 ang;
     if (pl == NULL) {
         state_timer = 60;
-        state = BOSS4_ZAKO_STATE_MOVE_TO_TARGET;
+        state = STATE_MOVE_TO_TARGET;
         return;
     }
     Vec t = pl->position;
@@ -296,7 +298,7 @@ void TBoss4Zako::update_surround_player_state() {
     vec3_add_to(&position, &velocity);
     if (--state_timer < 0) {
         state_timer = 60;
-        state = BOSS4_ZAKO_STATE_MOVE_TO_TARGET;
+        state = STATE_MOVE_TO_TARGET;
     }
 }
 
@@ -316,7 +318,7 @@ void TBoss4Zako::update_sink_state() {
 void TBoss4Zako::set_state3() {
     owner->count_minion_lost();
     surfaced = 0;
-    state = BOSS4_ZAKO_STATE_SINK;
+    state = STATE_SINK;
 }
 
 void TBoss4Zako::apply_contact_damage() {
@@ -368,8 +370,8 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     orbit_center.x = 0.0f;
     orbit_center.y = 0.0f;
     orbit_center.z = 0.0f;
-    state = 4;
-    collision->flags |= 1;
+    state = STATE_FALL;
+    collision->flags |= COLLISION_BODY_ENABLED;
 }
 
 #pragma fp_contract reset
@@ -377,10 +379,10 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
 TBoss4Uro::~TBoss4Uro() {}
 
 void TBoss4Uro::run_death_reaction() {
-    if (state != BOSS4_ZAKO_STATE_SINK) {
+    if (state != STATE_SINK) {
         distribute_experience();
         owner->count_minion_lost();
-        state = BOSS4_ZAKO_STATE_SINK;
+        state = STATE_SINK;
     }
 }
 
@@ -415,9 +417,9 @@ void TBoss4Uro::clamp_min_player_distance() {
 }
 
 void TBoss4Uro::run_task() {
-    if (state != BOSS4_ZAKO_STATE_SINK && owner->get_phase() != DARK_FALZ_STATE_TYPE1) {
+    if (state != STATE_SINK && owner->get_phase() != TBoss4DarkFalz::STATE_TYPE1) {
         owner->count_minion_lost();
-        state = BOSS4_ZAKO_STATE_SINK;
+        state = STATE_SINK;
         return;
     }
     static void (TBoss4Uro::*state_handlers[5])() = {
@@ -426,7 +428,7 @@ void TBoss4Uro::run_task() {
     void (TBoss4Uro::*fn)() = state_handlers[state];
     if (fn) {
         (this->*fn)();
-        if (state == 2) {
+        if (state == STATE_ORBIT) {
             position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
@@ -544,7 +546,7 @@ void TBoss4Uro::vt6() {
     if (position.y < 6.0f) {
         velocity.y = 0.0f;
         position.y = 6.0f;
-        state = 2;
+        state = STATE_ORBIT;
     }
 }
 
@@ -578,28 +580,28 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     velocity.z *= speed;
     position.y = -13.0f;
     charge_timer = 150;
-    state = BOSS4_ZAKO_STATE_RISE;
-    collision->flags |= 1;
+    state = STATE_RISE;
+    collision->flags |= COLLISION_BODY_ENABLED;
 }
 
 TBoss4Bishi::~TBoss4Bishi() {}
 
 void TBoss4Bishi::run_death_reaction() {
-    if (state != BOSS4_ZAKO_STATE_SINK) {
+    if (state != STATE_SINK) {
         distribute_experience();
         enter_state_3();
     }
 }
 
 void TBoss4Bishi::enter_state_3() {
-    if (state != BOSS4_ZAKO_STATE_SINK) {
+    if (state != STATE_SINK) {
         owner->count_minion_lost();
-        state = BOSS4_ZAKO_STATE_SINK;
+        state = STATE_SINK;
     }
 }
 
 void TBoss4Bishi::run_task() {
-    if (state != BOSS4_ZAKO_STATE_SINK && owner->get_phase() != DARK_FALZ_STATE_TYPE2) {
+    if (state != STATE_SINK && owner->get_phase() != TBoss4DarkFalz::STATE_TYPE2) {
         enter_state_3();
         return;
     }
@@ -609,7 +611,7 @@ void TBoss4Bishi::run_task() {
     void (TBoss4Bishi::*fn)() = state_handlers[state];
     if (fn) {
         (this->*fn)();
-        if (state == 2) {
+        if (state == STATE_CHARGE) {
             position.y = __fmadds(0.099999994f, sin_table_lookup(bob_angle), position.y);
             bob_angle += bob_angle_step;
         }
@@ -640,7 +642,7 @@ void TBoss4Bishi::update_rise_state() {
     if (position.y < 6.0f) {
         if ((position.y += 1.1111112f) > 6.0f) {
             position.y = 6.0f;
-            state = 2;
+            state = STATE_CHARGE;
         }
     }
 }

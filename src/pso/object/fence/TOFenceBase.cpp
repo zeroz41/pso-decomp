@@ -21,9 +21,9 @@ void TOFenceBase::close() {}
 void TOFenceBase::open() {}
 
 TOFenceBase::TOFenceBase(TObject *parent) : TObjMapObject(parent) {
-    object_state = 0;
+    object_state = STATE_CLOSED;
     switch_id = -1;
-    trigger_mode = 0;
+    trigger_mode = TRIGGER_NEVER;
     is_open = 0;
     texture_variant = 0;
 }
@@ -66,10 +66,10 @@ void TOFenceBase::run_task() {
         return;
     }
     switch (object_state) {
-    case 0:
+    case STATE_CLOSED:
         check_trigger();
         break;
-    case 1:
+    case STATE_OPEN:
         update_trigger();
         break;
     }
@@ -84,14 +84,14 @@ void TOFenceBase::run_task() {
 // Open: closes once no player is within 100 or the switch is cleared.
 void TOFenceBase::update_trigger() {
     switch (trigger_mode) {
-    case 0:
+    case TRIGGER_NEVER:
         break;
-    case 1:
+    case TRIGGER_PLAYER_NEAR:
         if (is_any_player_within_radius_xz(10000.0f) != 1) {
             close();
         }
         break;
-    case 2:
+    case TRIGGER_SWITCH:
         if (is_current_floor_switch_set((u16)switch_id) != 1) {
             close();
         }
@@ -100,18 +100,18 @@ void TOFenceBase::update_trigger() {
     play_persistent_sound(0x4004C10F, this, &position, 0, 0);
 }
 
-// Closed: opens once a player is within 70 (trigger 1) or the switch is set
-// (trigger 2).
+// Closed: opens once a player is within 70 (TOFenceBase::TRIGGER_PLAYER_NEAR) or the
+// switch is set (TOFenceBase::TRIGGER_SWITCH).
 void TOFenceBase::check_trigger() {
     switch (trigger_mode) {
-    case 0:
+    case TRIGGER_NEVER:
         break;
-    case 1:
+    case TRIGGER_PLAYER_NEAR:
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
             open();
         }
         break;
-    case 2:
+    case TRIGGER_SWITCH:
         if (is_current_floor_switch_set((u16)switch_id) == 1) {
             open();
         }

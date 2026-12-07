@@ -38,15 +38,15 @@ void submit_chat_text(char *text) {
 
 void chat_dispatch_accepted_result(ChatShortcut *submission) {
     switch (submission->kind.value) {
-    case 1:
+    case CHAT_SHORTCUT_KIND_TEXT:
         submit_chat_text(submission->body.text);
         return;
-    case 2:
+    case CHAT_SHORTCUT_KIND_WORD_SELECT:
         G_WordSelect_6x74::send_message(&submission->body.message);
         return;
-    case 3:
+    case CHAT_SHORTCUT_KIND_SYMBOL_CHAT:
         send_selected_symbol_chat(&submission->body.symbol_chat_preset);
-    case 0:
+    case CHAT_SHORTCUT_KIND_NONE:
         return;
     }
 }
@@ -85,7 +85,7 @@ ChatShortcutKind &ChatShortcutKind::operator=(const ChatShortcutKind &src) {
 }
 
 s32 is_chat_shortcut_set(s32 index) {
-    if (get_chat_shortcut(index)->kind.value != 0) {
+    if (get_chat_shortcut(index)->kind.value != CHAT_SHORTCUT_KIND_NONE) {
         return 1;
     }
     return 0;

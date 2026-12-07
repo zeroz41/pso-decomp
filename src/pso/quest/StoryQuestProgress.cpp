@@ -43,7 +43,7 @@ void apply_story_quest_unlock_rules(void *unusedDifficulty) {
         set_story_flag_or_send_quest_flag(0x8A);
     }
     if ((get_story_flag(0x65) != 0) && (get_story_flag(0x67) != 0) && (get_story_flag(0x6B) != 0) &&
-        (get_story_flag(0x30) != 0)) {
+        (get_story_flag(STORY_FLAG_RUINS_REACHED) != 0)) {
         set_story_flag_or_send_quest_flag(0x92);
         set_story_flag_or_send_quest_flag(0x88);
     }
@@ -56,10 +56,10 @@ void apply_story_quest_unlock_rules(void *unusedDifficulty) {
     if ((get_story_flag(0x8B) != 0) && (get_story_flag(0x7F) != 0) && (get_story_flag(0x21) != 0)) {
         set_story_flag_or_send_quest_flag(0x8C);
     }
-    if ((get_story_flag(0x7F) != 0) && (get_story_flag(0x30) != 0)) {
+    if ((get_story_flag(0x7F) != 0) && (get_story_flag(STORY_FLAG_RUINS_REACHED) != 0)) {
         set_story_flag_or_send_quest_flag(0x90);
     }
-    if ((get_story_flag(0x8D) != 0) && (get_story_flag(0x30) != 0) && (get_story_flag(0x91) != 0)) {
+    if ((get_story_flag(0x8D) != 0) && (get_story_flag(STORY_FLAG_RUINS_REACHED) != 0) && (get_story_flag(0x91) != 0)) {
         set_story_flag_or_send_quest_flag(0x8E);
         set_story_flag_or_send_quest_flag(0x94);
     }
@@ -108,7 +108,7 @@ s32 are_all_story_quests_complete(void) {
 s32 should_record_episode1_quest_completion(void) {
     s32 all_complete;
     s32 i;
-    if (get_story_flag(0x3FE) == 1) {
+    if (get_story_flag(STORY_FLAG_EPISODE1_SECRET_ENDING_SEEN) == 1) {
         return 0;
     }
     all_complete = 1;

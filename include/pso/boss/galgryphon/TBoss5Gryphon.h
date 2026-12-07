@@ -20,9 +20,28 @@ struct Boss5GryphonActionStep;
 struct G_GalGryphonBossActions_6x9F;
 struct G_GalGryphonBossActions_6xA0;
 
+// The steps of the state handlers that run a step machine, one enum per handler, named after the handler's mode.
+// Each handler starts at its first step on ENEMY_STATE_ENTER.
+
+// update_ground_takeoff.
+enum TBoss5Gryphon_ground_takeoff_step {
+    GAL_GRYPHON_GROUND_TAKEOFF_STEP_WIND_UP = 0,   // the takeoff motion up to frame 25, then it leaves the ground
+    GAL_GRYPHON_GROUND_TAKEOFF_STEP_RISE = 1,      // rises faster each frame, to frame 27
+    GAL_GRYPHON_GROUND_TAKEOFF_STEP_LEVEL_OFF = 2, // slows into the flight height, to frame 30
+    GAL_GRYPHON_GROUND_TAKEOFF_STEP_RECOVER = 3,   // the motion ends
+};
+
+// update_offscreen_dive.
+enum TBoss5Gryphon_offscreen_dive_step {
+    GAL_GRYPHON_OFFSCREEN_DIVE_STEP_LIGHTNING = 0, // falls nose down and spinning; wing lightning every 5 frames
+    GAL_GRYPHON_OFFSCREEN_DIVE_STEP_PULL_UP = 1,   // the kiriland motion to frame 7: the pitch and roll go back to 0
+    GAL_GRYPHON_OFFSCREEN_DIVE_STEP_SINK = 2,      // falls on to the ground by frame 17, then the landing impact
+    GAL_GRYPHON_OFFSCREEN_DIVE_STEP_DONE = 3,      // on the ground until the motion entry's frames run out
+};
+
 // Per-state work area at 0x6DC (TBoss5Gryphon::work / dive / lightning share it).
 struct Boss5GryphonStepWork {
-    s32 step;         // the handler's step switch; wait_for_players counts frames in it
+    s32 step;         // the handler's step (its TBoss5Gryphon_*_step enum); wait_for_players counts frames in it
     s32 timer;        // frames in the step
     s32 substep;      // update_demo_state's frame-cue switch
     s32 demo_flag;    // update_demo_state hands its address to the TBoss5GryphonDemo
@@ -33,17 +52,17 @@ struct Boss5GryphonStepWork {
 };
 
 struct Boss5GryphonDiveWork {
-    s32 step;
-    s32 frame_limit; // frames left in the motion entry when step 0 ends
+    TBoss5Gryphon_offscreen_dive_step step;
+    s32 frame_limit; // frames left in the motion entry when the LIGHTNING step ends
     u32 pad_8;
-    s32 frame; // frames in step 0
+    s32 frame; // frames in the LIGHTNING step
     u32 pad_10[2];
     f32 fall_speed; // position.y drops by it each frame
 };
 
 struct Boss5GryphonTakeoffWork {
     u32 pad_0;
-    s32 step; // update_ground_takeoff's step switch
+    TBoss5Gryphon_ground_takeoff_step step; // update_ground_takeoff's step switch
 };
 
 struct Boss5GryphonLightningWork {
@@ -51,16 +70,140 @@ struct Boss5GryphonLightningWork {
     s32 frame;
 };
 
-// TBoss5Gryphon::flight_mode, named after its setters (enter_ground_mode, enter_flight_mode, ...).
-enum TBoss5Gryphon_flight_mode {
-    GAL_GRYPHON_FLIGHT_MODE_GROUND = 0,
-    GAL_GRYPHON_FLIGHT_MODE_FLIGHT = 1,
-    GAL_GRYPHON_FLIGHT_MODE_LOW_FLIGHT = 2,
-    GAL_GRYPHON_FLIGHT_MODE_OFFSCREEN = 3,
-    GAL_GRYPHON_FLIGHT_MODE_COUNT = 4,
-};
-
 struct TBoss5Gryphon : public TObjEneDD_ST {
+    // update_shockwave_attack.
+    enum shockwave_attack_step_id {
+        SHOCKWAVE_ATTACK_STEP_START = 0,   // falls through to the charge
+        SHOCKWAVE_ATTACK_STEP_CHARGE = 1,  // the charge particle runs, then the shock wave is created
+        SHOCKWAVE_ATTACK_STEP_RECOVER = 2, // the motion ends
+    };
+
+    // update_landing_attack.
+    enum landing_attack_step_id {
+        LANDING_ATTACK_STEP_HOVER = 0,   // at the flight height up to frame 1
+        LANDING_ATTACK_STEP_SINK = 1,    // drops to the ground by frame 23, then the landing impact
+        LANDING_ATTACK_STEP_RECOVER = 2, // the motion ends
+    };
+
+    // update_death_state.
+    enum death_step_id {
+        DEATH_STEP_MOTION = 0, // until the death motion holds its last frame
+        DEATH_STEP_WAIT = 1,   // 50 frames
+    };
+
+    // update_demo_state.
+    enum demo_step_id {
+        DEMO_STEP_MOTION = 0, // the opening motion with its effect, sound and rumble cues
+        DEMO_STEP_DONE = 1,   // flies at the demo position until the first action script starts
+    };
+
+    // update_glide_in.
+    enum glide_in_step_id {
+        GLIDE_IN_STEP_RISE = 0,        // rises above the flight height, to frame 18
+        GLIDE_IN_STEP_SINK = 1,        // 30 frames down to the low flight height
+        GLIDE_IN_STEP_WAIT_MOTION = 2, // until the kaku loop motion plays
+    };
+
+    // update_bezier_descent.
+    enum bezier_descent_step_id {
+        BEZIER_DESCENT_STEP_SINK = 0,    // down the landing curve to the ground by frame 20, then the impact
+        BEZIER_DESCENT_STEP_RECOVER = 1, // the motion ends
+    };
+
+    // update_dive_motion.
+    enum dive_step_id {
+        DIVE_STEP_CLIMB = 0,     // 39 frames up from the low flight height; the kakuout motion from frame 17
+        DIVE_STEP_LEVEL_OFF = 1, // eases back down to the flight height until the motion ends
+    };
+
+    // update_spiral_in.
+    enum spiral_in_step_id {
+        SPIRAL_IN_STEP_RISE = 0,        // rises above the flight height, to frame 9
+        SPIRAL_IN_STEP_SINK = 1,        // 20 frames down to the low flight height
+        SPIRAL_IN_STEP_WAIT_MOTION = 2, // until the kiri loop motion plays
+    };
+
+    // handle_descend_state.
+    enum descend_step_id {
+        DESCEND_STEP_SINK = 0,    // down the descend curve to the ground by frame 17, then the impact
+        DESCEND_STEP_RECOVER = 1, // the motion ends
+    };
+
+    // handle_takeoff_state.
+    enum takeoff_step_id {
+        TAKEOFF_STEP_CLIMB = 0,     // 39 frames up from the low flight height; the kiriout motion from frame 11
+        TAKEOFF_STEP_LEVEL_OFF = 1, // eases back down to the flight height until the motion ends
+    };
+
+    // update_offscreen_climb.
+    enum offscreen_climb_step_id {
+        OFFSCREEN_CLIMB_STEP_RISE = 0,  // rises faster each frame, to frame 5
+        OFFSCREEN_CLIMB_STEP_CLIMB = 1, // 40 frames straight up, then it is offscreen
+    };
+
+    // flight_mode, named after its setters (enter_ground_mode, enter_flight_mode, ...).
+    enum flight_mode_id {
+        FLIGHT_MODE_GROUND = 0,
+        FLIGHT_MODE_FLIGHT = 1,
+        FLIGHT_MODE_LOW_FLIGHT = 2,
+        FLIGHT_MODE_OFFSCREEN = 3,
+        FLIGHT_MODE_COUNT = 4,
+    };
+
+    // The rows of boss5_gryphon_action_table (TObjMotion::requested_action), named after the motion file each one
+    // plays. A row with a tag in its TObjMotionAction::flags carries its own index there; the handlers compare
+    // action_flags with it.
+    enum motion_id {
+        MOTION_STAND = 0,
+        MOTION_WALK = 1,
+        MOTION_HOE = 2,
+        MOTION_TAKEOFF = 3,
+        MOTION_FLY = 4,
+        MOTION_LAND = 5,
+        MOTION_KAKUIN = 6,
+        MOTION_KAKU = 7,
+        MOTION_KAKUOUT = 8,
+        MOTION_KAKULAND = 9,
+        MOTION_RUNIN = 10,
+        MOTION_RUN = 11,
+        MOTION_RUNOUT = 12,
+        MOTION_HUSEIN = 13,
+        MOTION_HUSE = 14,
+        MOTION_HUSEOUT = 15,
+        MOTION_TUNOIN = 16,
+        MOTION_TUNO = 17,
+        MOTION_TUNOUT = 18,
+        MOTION_KIRIN = 19,
+        MOTION_KIRI = 20,
+        MOTION_KIRIOUT = 21,
+        MOTION_KIRILAND = 22,
+        MOTION_HOUKO = 23,
+        MOTION_SHOT = 24,
+        MOTION_OP = 25,
+        MOTION_DEAD = 26,
+        MOTION_COUNT = 27,
+    };
+
+    // Values of flags.
+    enum flag_id {
+        // The saved enemy state says the gryphon is dead: run_task sends its flags and destroys it.
+        FLAG_ALREADY_BEATEN = 0x1,
+        // apply_remote_action took another client's motion entry; flush_pending_effect sends the next of its own.
+        FLAG_REMOTE_ACTION_PENDING = 0x2,
+        // Set by the handlers that change the flight mode, while they run: hp 0 does not start the death yet.
+        FLAG_DEFER_DEATH = 0x4,
+        FLAG_DEATH_STARTED = 0x8,  // set_animation_by_state has started the death script
+        FLAG_GROUND_MOVE = 0x10,   // walking or running: apply_velocity moves it over the ground collision
+        FLAG_KEEP_VELOCITY = 0x20, // running: apply_velocity leaves out the flight mode's scale_size
+        FLAG_DEAD = 0x40,          // get_flag_bit6; set by the death state: run_task keeps ACTOR_FLAG_DEAD on
+        FLAG_NO_BODIES = 0x80,     // demo, death and destroy: update_body_colliders disables every body
+        // Set by update_spiral_in: the low flight plays the kiri motion and hits with the body, not the wings.
+        FLAG_KIRI_FLIGHT = 0x100,
+        // Set by a GAL_GRYPHON_ACTION_CHOICE_FLIGHT_ATTACK that did not force the offscreen dive: at action level 5 and up
+        // the next one does (and clears it).
+        FLAG_DIVE_DUE = 0x200,
+    };
+
     TBoss5Gryphon(TObject *parent, EnemyPlacement *data);
     virtual ~TBoss5Gryphon();
     int get_flag_bit6();
@@ -82,31 +225,31 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void update_death_state(s32);
     void update_ground_takeoff(s32);
     void update_shockwave_attack(s32);
-    void update_turning_flight(s32); // fly (action 4): flies on, turning by motion->args.flight.turn
+    void update_turning_flight(s32); // fly motion: flies on, turning by motion->args.flight.turn
     void circle_arena(s32);
     void move_to_motion_destination(s32);
     void update_landing_attack(s32);
-    void update_glide_in(s32); // kakuin motion (action 6): glides down into low flight
+    void update_glide_in(s32); // kakuin motion: glides down into low flight
     void update_low_flight_straight(s32);
     void update_low_flight_circle(s32);
     void update_bezier_descent(s32);
     void update_dive_motion(s32);
-    void update_spiral_in(s32); // kirin motion (action 0x13): the same drop into low flight
+    void update_spiral_in(s32); // kirin motion: the same drop into low flight
     void handle_descend_state(s32);
     void handle_takeoff_state(s32);
-    void update_run_in(s32); // runin motion (action 10)
+    void update_run_in(s32); // runin motion
     void state_move(s32);
-    void update_run_out(s32);    // runout motion (action 12): skids to a stop
-    void update_crouch_in(s32);  // husein motion (action 13)
-    void update_crouch(s32);     // huse motion (action 14)
-    void update_crouch_out(s32); // huseout motion (action 15)
-    void update_horn_in(s32);    // tunoin motion (action 16), before update_ground_lightning_attack
+    void update_run_out(s32);    // runout motion: skids to a stop
+    void update_crouch_in(s32);  // husein motion
+    void update_crouch(s32);     // huse motion
+    void update_crouch_out(s32); // huseout motion
+    void update_horn_in(s32);    // tunoin motion, before update_ground_lightning_attack
     void update_ground_lightning_attack(s32);
-    void update_horn_out(s32); // tunout motion (action 18)
+    void update_horn_out(s32); // tunout motion
     void update_offscreen_climb(s32);
-    void update_offscreen_dive(s32); // kiri / kiriland motions (actions 20, 22): drops from offscreen onto a player
+    void update_offscreen_dive(s32); // kiri / kiriland motions: drops from offscreen onto a player
     void update_roar_state(s32);
-    void update_howl_state(s32); // houko motion (action 23)
+    void update_howl_state(s32); // houko motion
     void update_mode_idle(s32);  // stand, fly or kaku loop for the current flight_mode
     void handle_message(s32);
     virtual void run_task();
@@ -132,13 +275,13 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     s32 targetRefreshCounter;
     Boss5GryphonMotionEntry motions[2];
     Boss5GryphonMotionEntry *motion;
-    u32 flags;                             // 1 destroy, 2 remote action pending, 0x40 get_flag_bit6
-    TObject sub_tasks;                     // the Colli and Snarl tasks hang under it; run_task runs its tasks
-    s32 run_mode;                          // 0 runs the actions, 1 holds them while the lobby is not ready
-    TBoss5Gryphon_flight_mode flight_mode; // set by the enter_*_mode setters
-    Vec body_points[10];                   // update_local_colliders_from_world turns them into body offsets
-    Vec sound_origin;                      // projected from the camera each frame; sounds play from it
-    Vec last_body_center;                  // body_center, copied at the end of each run_task
+    u32 flags;         // flag_id bits
+    TObject sub_tasks; // the Colli and Snarl tasks hang under it; run_task runs its tasks
+    boss_run_mode run_mode;
+    flight_mode_id flight_mode; // set by the enter_*_mode setters
+    Vec body_points[10];        // update_local_colliders_from_world turns them into body offsets
+    Vec sound_origin;           // projected from the camera each frame; sounds play from it
+    Vec last_body_center;       // body_center, copied at the end of each run_task
     AreaAttackHistory *attack_history;
     TBoss5GryphonColli *collider;
     RenderFadeState renderFadeStates[4];
@@ -155,7 +298,7 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
 
     u32 pad_720;
     TParticleCtrl *particles[3];             // spawned and moved by update_low_flight_particles in low flight
-    s32 run_mode_changed;                    // run_task sets it when run_mode drops back to 0
+    s32 run_mode_changed;                    // run_task sets it when run_mode returns to OWNER
     TParticleCtrl *parts[16];                // update_ground_effects keeps one on the ground under each body point
     Boss5GryphonActionStep *script_entry;    // the action script step being run
     Boss5GryphonActionStep **action_scripts; // boss5_gryphon_action_scripts

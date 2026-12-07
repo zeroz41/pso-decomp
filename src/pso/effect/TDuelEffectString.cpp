@@ -54,10 +54,10 @@ void TDuelEffectString::render() {
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(6, color);
     switch (kind) {
-    case 0:
+    case DUEL_BANNER_START:
         render_start_banner(scale);
         break;
-    case 1:
+    case DUEL_BANNER_END:
         render_end_banner(scale);
         break;
     }

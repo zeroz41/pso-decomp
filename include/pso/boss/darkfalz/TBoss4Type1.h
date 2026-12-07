@@ -7,6 +7,7 @@ struct BmlResource;
 struct TBoss4FormSetData;
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/boss/darkfalz/DarkFalzMotionKind.h"
 #include <stddef.h>
 
 class ModelNodePositionCapture;
@@ -15,22 +16,22 @@ struct CollisionBody;
 
 struct TBoss4DarkFalz;
 
-// The rows of boss4_type1_states, named after their name strings.
-enum TBoss4Type1_state {
-    BOSS4_TYPE1_STATE_APPEAR = 0,
-    BOSS4_TYPE1_STATE_WAITNEXT = 1,
-    BOSS4_TYPE1_STATE_MOVESTNDPOS = 2,
-    BOSS4_TYPE1_STATE_DEAD = 3,
-    BOSS4_TYPE1_STATE_WAITKILL = 4,
-    BOSS4_TYPE1_STATE_HAKILOOP = 5,
-    BOSS4_TYPE1_STATE_PAKULOOP = 6,
-    BOSS4_TYPE1_STATE_HAKIEND = 7,
-    BOSS4_TYPE1_STATE_BEAM_L = 8,
-    BOSS4_TYPE1_STATE_BEAM_R = 9,
-    BOSS4_TYPE1_STATE_TENCHU = 10,
-};
-
 struct TBoss4Type1 : public TObjEnemy {
+    // The rows of boss4_type1_states, named after their name strings.
+    enum state_id {
+        STATE_APPEAR = 0,
+        STATE_WAITNEXT = 1,
+        STATE_MOVESTNDPOS = 2,
+        STATE_DEAD = 3,
+        STATE_WAITKILL = 4,
+        STATE_HAKILOOP = 5,
+        STATE_PAKULOOP = 6,
+        STATE_HAKIEND = 7,
+        STATE_BEAM_L = 8,
+        STATE_BEAM_R = 9,
+        STATE_TENCHU = 10,
+    };
+
     TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data);
     virtual ~TBoss4Type1();
     virtual void run_task();
@@ -143,8 +144,8 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist);
 // Scene archive ids of the six Dark Falz body models.
 extern s32 boss4_type1_model_ids[];
 
-// One row of boss4_type1_motion_states: the playback kind (update_boss4_phase_timer: 0 loop,
-// 1 hold, 2 chain to next), the row it chains to and the motion of each of the six body parts.
+// One row of boss4_type1_motion_states: the playback kind (a dark_falz_motion_kind, played by
+// update_boss4_phase_timer), the row it chains to and the motion of each of the six body parts.
 struct TBoss4Type1Motion {
     s32 kind, next, motions[6];
 };

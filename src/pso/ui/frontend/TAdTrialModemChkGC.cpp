@@ -28,7 +28,7 @@ void TAdTrialModemChkGC::on_close() {
 }
 
 const char *TAdTrialModemChkGC::get_message_text() {
-    return get_localized_text_entry(TEXT_GROUP_NO_DATA, 0);
+    return get_localized_text_entry(TEXT_GROUP_NO_DATA, TEXT_NO_DATA_NO_DATA);
 }
 
 void TAdTrialModemChkGC::render() {

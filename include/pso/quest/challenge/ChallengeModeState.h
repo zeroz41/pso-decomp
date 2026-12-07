@@ -27,6 +27,30 @@ struct ChallengeRankOverride {
     s32 color;      // ARGB
 };
 
+// What the challenge record window shows (ChallengeModeState::record_window_mode): the leader's
+// place in the online quest list, sent to the other players. The modes after EP2_PROGRESS show
+// the times of one stage: the nine of Episode 1, then the five of Episode 2.
+enum challenge_record_window_mode {
+    CHALLENGE_RECORD_WINDOW_CLOSED = 0,
+    CHALLENGE_RECORD_WINDOW_EP1_PROGRESS = 1,
+    CHALLENGE_RECORD_WINDOW_EP2_PROGRESS = 2,
+    CHALLENGE_RECORD_WINDOW_MODE_COUNT = 17,
+};
+
+// What check_challenge_rank_time / challenge_check_rank_time return and ChallengeModeState::result_rank keeps: the
+// index of the rank threshold the clear time reached, or why no prize is given. Named after the prize messages of
+// TChallenge4PResult::handle_result_code: "Rank S", "Rank A", "Rank B", "You have already received a prize", "Your
+// inventory is full" and "Error !!".
+enum challenge_rank_check {
+    CHALLENGE_RANK_CHECK_ERROR = -4,
+    CHALLENGE_RANK_CHECK_INVENTORY_FULL = -3,
+    CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED = -2,
+    CHALLENGE_RANK_CHECK_NO_PRIZE = -1,
+    CHALLENGE_RANK_CHECK_RANK_B = 0,
+    CHALLENGE_RANK_CHECK_RANK_A = 1,
+    CHALLENGE_RANK_CHECK_RANK_S = 2,
+};
+
 // The running challenge-mode session. Both structs are copied with their implicit operator=
 // (challenge_settings_defaults resets the session); the copy code fixes the member split.
 struct ChallengeModeState {
@@ -35,7 +59,7 @@ struct ChallengeModeState {
     s32 current_floor;          // the floor the challenge time window was last made for
     s32 base_time;              // set by the set_cmode_base_time quest opcode
     s32 min_clear_time;         // encoded; challenge_min_clear_time decodes it
-    s32 result_rank;            // the rank check_challenge_rank_time gave, negative on failure
+    s32 result_rank;            // challenge_rank_check: the rank check_challenge_rank_time gave
     s32 rank_result_color;      // ARGB colour of rank_result_title
     s32 rank_override_count;    // entries of rank_overrides in use
     s32 failed;                 // set once any (or every) player died
@@ -45,7 +69,7 @@ struct ChallengeModeState {
     s32 solo_play_notice_shown; // the solo play notice closed; it is not shown again
     s32 retry_menu_disabled;    // set by the quest opcode that disables the retry menu
     s32 client_died[4];         // per client: listed in the dead-list window
-    s32 record_window_mode;     // 0 closed, 1/2 progress, 3..16 a stage's times
+    s32 record_window_mode;     // challenge_record_window_mode
     TWindowMessage *record_window;
     char rank_result_title[12]; // obfuscated; the title for a character no override matches
     ChallengeRankOverride rank_overrides[16];

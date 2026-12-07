@@ -920,7 +920,7 @@ struct G_ModifyTradeProposal_6xA6 : game_subcommand {
     struct G_ClientIDHeader header;
     u8 what;
     u8 result;
-    // what 7: the member who left trade range. bswap leaves it alone, so it travels big-endian.
+    // TRADE_PROPOSAL_OUT_OF_RANGE: the member who left trade range. bswap leaves it alone, so it travels big-endian.
     s16 out_of_range_client_id;
     u32 item_id;
     u32 amount;
@@ -1028,7 +1028,7 @@ LAYOUT_ASSERT(G_PickUpItem_6x59Size, sizeof(G_PickUpItem_6x59) == 0xC);
 // handle_6x83_place_trap. Size checked: G_PlaceTrap_6x83::init sets the header size to 2 words.
 struct G_PlaceTrap_6x83 : game_subcommand {
     struct G_ClientIDHeader header;
-    s16 trap_type;
+    s16 trap_type; // trap_kind
     s16 trap_index;
     void bswap();
     G_PlaceTrap_6x83 &operator=(G_PlaceTrap_6x83 &src);

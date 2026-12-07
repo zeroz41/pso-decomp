@@ -37,7 +37,7 @@ TItem *TItemWeaponPsychoWand::create(TItemData *item) {
 }
 
 TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation_z = 0;
     extension = 0.0f;
     last_tp = -1;

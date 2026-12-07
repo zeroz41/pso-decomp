@@ -41,11 +41,13 @@ BmlResourceDescriptor TORockJungleS01_resource_descriptor = {
     "bm_o_rock_jungle.bml", bm_o_rock_jungle_model_names, bm_o_rock_jungle_motion_names, 5, 0,
 };
 // One collision body each for the small, middle and large rocks.
+// clang-format off
 CollisionBody rock_jungle_collision_body_parts[3] = {
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 8.0f, 12.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 8.0f, 12.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 // The scale of the map collision each rock creates.
 Vec rock_jungle_vec3_table[3] = {
     { 32.0f, 20.0f, 12.0f },

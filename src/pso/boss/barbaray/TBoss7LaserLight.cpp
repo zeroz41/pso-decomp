@@ -118,7 +118,7 @@ TBoss7DeRolLeCLaserTrail::TBoss7DeRolLeCLaserTrail(TObject *parent, s32 limit, s
     m_limit = limit;
     m_effect_id = effect_id;
     m_particle = NULL;
-    m_state = 0;
+    m_state = STATE_FILLING;
 }
 
 TBoss7DeRolLeCLaserTrail::~TBoss7DeRolLeCLaserTrail() {
@@ -139,30 +139,30 @@ void TBoss7DeRolLeCLaserTrail::push_ring_point(const Vec *pos) {
 
 void TBoss7DeRolLeCLaserTrail::run_task() {
     if (m_particle == NULL) {
-        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, 0x40);
+        m_particle = spawn_continuous_particle_effect_with_flags(m_points, m_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
         if (m_particle != NULL) {
             m_particle->enable();
         }
     } else {
         switch (m_state) {
-        case 0:
+        case STATE_FILLING:
             if (m_head >= m_limit) {
-                m_state = 1;
+                m_state = STATE_REPLAYING;
                 m_cur = 0;
             }
             m_particle->enable();
             break;
-        case 1:
+        case STATE_REPLAYING:
             m_particle->set_position(&m_points[m_cur]);
             m_cur++;
             if (m_cur >= NUM_POINTS) {
                 m_cur = 0;
             }
             if (m_cur == m_head) {
-                m_state = 2;
+                m_state = STATE_DONE;
             }
             break;
-        case 2:
+        case STATE_DONE:
             m_particle->enable();
             break;
         }

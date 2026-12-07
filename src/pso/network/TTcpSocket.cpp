@@ -220,9 +220,9 @@ int TTcpSocket::open() {
         connect_addr.ipv4 = m_dst_addr.addr;
 
         connect_option.family = 4;
-        connect_option.ip4.ttl = 120;
-        connect_option.ip4.svctype = 0;
-        connect_option.ip4.df_flag = 0;
+        connect_option.opts.ip4.ttl = 120;
+        connect_option.opts.ip4.tos = 0;
+        connect_option.opts.ip4.df_flag = 0;
 
         if (tcp_connect(m_sock_fd, &connect_addr, m_dst_port, &connect_option)) {
             log(get_sock_status_name(m_sock_fd));

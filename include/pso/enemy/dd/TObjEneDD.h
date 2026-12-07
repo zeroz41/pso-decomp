@@ -6,6 +6,16 @@
 
 struct CsnHit;
 struct DragonAttackParams;
+
+// How a boss's run_task treats its action sequence (the bosses' run_mode fields). Online it follows
+// TObjEneDD::is_local_floor_leader every frame; offline it stays OWNER.
+enum boss_run_mode {
+    BOSS_RUN_MODE_OWNER = 0,    // this machine is the floor leader: it runs the action sequence
+    BOSS_RUN_MODE_FOLLOWER = 1, // another machine is: the sequence is held, only the current action updates
+    // De Rol Le and Barba Ray reach it only from the debug pad: the action gets ENEMY_STATE_DEBUG_DECIDE.
+    BOSS_RUN_MODE_DEBUG = 2,
+};
+
 class AreaAttackHistory;
 class TObjEneDD_ST;
 struct TargetCandidate;
@@ -71,7 +81,7 @@ struct TObjEneDD : public TObjEnemy {
     void initialize_enemy_state(s32 rt_index);
     s32 get_random_scaled();
     f32 rand_range(f32 low, f32 high);
-    // target_attribute_mask bits 8, 4, 2 and 1 (what a weapon's attribute bonus targets).
+    // Add TARGET_ATTRIBUTE_DARK, _MACHINE, _A_BEAST and _NATIVE to target_attribute_mask.
     void add_dark_attribute();
     void add_machine_attribute();
     void add_altered_beast_attribute();

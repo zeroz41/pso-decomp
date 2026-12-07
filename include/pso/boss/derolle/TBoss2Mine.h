@@ -6,24 +6,32 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/vector.h"
 
-// The states (TBoss2Mine::mode), named after their handlers in dispatch_action.
-enum TBoss2Mine_state {
-    DE_ROL_LE_MINE_STATE_HIDDEN = 0,
-    DE_ROL_LE_MINE_STATE_LAUNCH = 1,
-    DE_ROL_LE_MINE_STATE_ARMED = 2,
-    DE_ROL_LE_MINE_STATE_EXPLODE = 3,
-    DE_ROL_LE_MINE_STATE_DESTROYED = 4,
-};
-
-// pulse_phase, the warning flash.
-enum TBoss2Mine_pulse_phase {
-    DE_ROL_LE_MINE_PULSE_BRIGHTENING = 0,
-    DE_ROL_LE_MINE_PULSE_FADING = 1,
-    DE_ROL_LE_MINE_PULSE_WAITING = 2,
-    DE_ROL_LE_MINE_PULSE_OFF = 3,
-};
-
 struct TBoss2Mine : public TObjEneDD {
+    // The states (mode), named after their handlers in dispatch_action.
+    enum state_id {
+        STATE_HIDDEN = 0,
+        STATE_LAUNCH = 1,
+        STATE_ARMED = 2,
+        STATE_EXPLODE = 3,
+        STATE_DESTROYED = 4,
+    };
+
+    // pulse_phase, the warning flash.
+    enum pulse_phase_id {
+        PULSE_BRIGHTENING = 0,
+        PULSE_FADING = 1,
+        PULSE_WAITING = 2,
+        PULSE_OFF = 3,
+    };
+
+    // Values of mine_flags.
+    enum flag_id {
+        FLAG_HIDDEN = 0x1,
+        FLAG_ON_GROUND = 0x2, // draws the ground shadow
+        FLAG_FLASHING = 0x4,
+        FLAG_LAUNCH_REQUESTED = 0x100,
+    };
+
     // variant picks the row of the stat tables: 0 for the floor mines
     // (TBoss2FloorMine), 1 for the launched ones (TBoss2TargetMine); inferred.
     TBoss2Mine(TObject *parent, u16 entity_id, s32 set_index, s32 variant);
@@ -66,7 +74,7 @@ struct TBoss2Mine : public TObjEneDD {
     static void load_resources();
     static void free_resources();
 
-    u32 mine_flags; // 1 hidden, 2 on the ground (shadow), 4 flashing, 0x100 launch requested
+    u32 mine_flags; // flag_id
     Vec target_pos;
     Vec throw_dir;
     s32 spike_angle; // how far the eight spikes are opened
@@ -76,7 +84,7 @@ struct TBoss2Mine : public TObjEneDD {
     f32 pulse_step;
     s32 pulse_wait;
     s32 pulse_interval;
-    s32 pulse_phase; // 0 brightening, 1 fading, 2 waiting, 3 off
+    pulse_phase_id pulse_phase;
     s32 step;
     s32 timer;
     s32 pad_3d0;

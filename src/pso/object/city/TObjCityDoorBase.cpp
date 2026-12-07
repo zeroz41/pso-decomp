@@ -152,7 +152,7 @@ s32 get_challenge_state() {
 TObjCityDoorBase::TObjCityDoorBase(TObject *parent, ObjectSetData *set, const CityDoorParams *params)
     : TObjCollidable(parent) {
     apply_object_set_data(set);
-    phase = 0;
+    phase = PHASE_CLOSED;
     end_frame = 0.0f;
     frame = 0.0f;
     this->params = params;
@@ -192,42 +192,42 @@ s32 TObjCityDoorBase::is_any_city_player_in_range(const Vec *center, f32 range_s
 
 void TObjCityDoorBase::begin_state_1() {
     if (check_player_in_range(params->open_range_sq)) {
-        phase = 1;
+        phase = PHASE_OPENING;
         city_door_play_open_sound();
-        bodies->flags &= ~1;
+        bodies->flags &= ~COLLISION_BODY_ENABLED;
     }
 }
 
 void TObjCityDoorBase::city_door_tick_opening() {
     if (!check_player_in_range(params->close_range_sq)) {
-        phase = 3;
+        phase = PHASE_CLOSING;
         city_door_play_close_sound();
         return;
     }
     frame += params->speed;
     if (frame >= end_frame) {
         frame = end_frame;
-        phase = 2;
+        phase = PHASE_OPEN;
     }
 }
 
 void TObjCityDoorBase::city_door_tick_closing() {
     if (check_player_in_range(params->open_range_sq)) {
-        phase = 1;
+        phase = PHASE_OPENING;
         city_door_play_open_sound();
     } else {
         frame -= params->speed;
         if (frame <= 0.0f) {
             frame = 0.0f;
-            phase = 0;
-            bodies->flags |= 1;
+            phase = PHASE_CLOSED;
+            bodies->flags |= COLLISION_BODY_ENABLED;
         }
     }
 }
 
 void TObjCityDoorBase::check_ground_or_fall() {
     if (!check_player_in_range(params->close_range_sq)) {
-        phase = 3;
+        phase = PHASE_CLOSING;
         city_door_play_close_sound();
     }
 }
@@ -242,16 +242,16 @@ void TObjCityDoorBase::city_door_play_open_sound() {
 
 void TObjCityDoorBase::dispatch_state() {
     switch (phase) {
-    case 0:
+    case PHASE_CLOSED:
         begin_state_1();
         return;
-    case 1:
+    case PHASE_OPENING:
         city_door_tick_opening();
         return;
-    case 2:
+    case PHASE_OPEN:
         check_ground_or_fall();
         return;
-    case 3:
+    case PHASE_CLOSING:
         city_door_tick_closing();
         return;
     }
@@ -347,11 +347,11 @@ void TObjCityDoor_Warp::city_door_play_close_sound() {
 
 void TObjCityDoor_Warp::run_task() {
     if (!is_rader_map_active()) {
-        phase = 0;
+        phase = PHASE_CLOSED;
     }
     dispatch_state();
     if (!is_rader_map_active()) {
-        bodies->flags |= 1;
+        bodies->flags |= COLLISION_BODY_ENABLED;
     }
 }
 

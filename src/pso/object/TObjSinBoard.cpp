@@ -144,8 +144,8 @@ void load_memcard_file(void) {
     }
     do {
         r = TAdPlayerLoadGC::get_card_file_info(slot, memcard_file_099_name, &stat);
-    } while ((u32)r == 0xFFFFFFFF);
-    if (r != 0) {
+    } while ((u32)r == MEMCARD_RESULT_BUSY);
+    if (r != MEMCARD_RESULT_OK) {
         return;
     }
     buf = alloc(stat.blocks << 13);
@@ -157,7 +157,7 @@ void load_memcard_file(void) {
     while (poll_memcard_result(slot) != 0) {
         run_frame();
     }
-    if (verify_card_save_header(&hdr, buf) != 0) {
+    if (verify_card_save_header(&hdr, buf) != MEMCARD_RESULT_OK) {
         safe_free(buf);
         return;
     }

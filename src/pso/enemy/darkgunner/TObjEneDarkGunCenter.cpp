@@ -30,8 +30,8 @@ TObjEneDarkGunCenter::TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_
     apply_set_data(set_data);
     register_by_id();
     VecCopy(&body_center, &position);
-    actorFlags |= 0x06000000 | ACTOR_FLAG_DEAD;
-    state = DARK_GUN_CENTER_STATE_FIND_PLAYER;
+    actorFlags |= (ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE) | ACTOR_FLAG_DEAD;
+    state = STATE_SEARCH;
     set_param(RT_INDEX_DARK_GUNNER);
     selected_gunner = -1;
     gunner_count = 0;
@@ -64,7 +64,7 @@ void TObjEneDarkGunCenter::run_task() {
     }
     gather_gunners();
     switch (state) {
-    case DARK_GUN_CENTER_STATE_FIND_PLAYER:
+    case STATE_SEARCH:
         if (is_actor_cadence_frame(30)) {
             id = find_nearest_visible_player(this, NULL, 1000.0f);
             if (id != NO_ENTITY_ID) {
@@ -80,50 +80,50 @@ void TObjEneDarkGunCenter::run_task() {
                     ang += ANGLE_DEGREES(30);
                 }
                 state_timer = 90;
-                state = DARK_GUN_CENTER_STATE_PRE_MOVE;
+                state = STATE_DELAY;
             } else {
                 send_gunners_home();
             }
         }
         break;
-    case DARK_GUN_CENTER_STATE_PRE_MOVE:
+    case STATE_DELAY:
         state_timer--;
         if (state_timer <= 0) {
             move_gunners();
             state_timer = 210;
-            state = DARK_GUN_CENTER_STATE_LANDING;
+            state = STATE_LAND;
         }
         break;
-    case DARK_GUN_CENTER_STATE_LANDING:
+    case STATE_LAND:
         state_timer--;
         if (all_gunners_landed() || state_timer <= 0) {
-            state = DARK_GUN_CENTER_STATE_SELECT_DEATH_GUNNER;
+            state = STATE_SELECT;
         }
         break;
-    case DARK_GUN_CENTER_STATE_SELECT_DEATH_GUNNER:
+    case STATE_SELECT:
         if (find_nearest_visible_player(this, NULL, 1000.0f) != NO_ENTITY_ID) {
             move_gunners();
             select_death_gunner();
         } else {
-            state = DARK_GUN_CENTER_STATE_FIND_PLAYER;
+            state = STATE_SEARCH;
         }
         break;
-    case DARK_GUN_CENTER_STATE_MOVE:
+    case STATE_MOVE:
         state_timer--;
         if (state_timer <= 0) {
             start_gunners_attack();
         }
         break;
-    case DARK_GUN_CENTER_STATE_ATTACK:
+    case STATE_ATTACK:
         state_timer--;
         if (state_timer <= 0) {
-            state = DARK_GUN_CENTER_STATE_SELECT_DEATH_GUNNER;
+            state = STATE_SELECT;
         }
         break;
-    case DARK_GUN_CENTER_STATE_HIDE:
+    case STATE_HIDE:
         state_timer--;
         if (state_timer <= 0) {
-            state = DARK_GUN_CENTER_STATE_SELECT_DEATH_GUNNER;
+            state = STATE_SELECT;
         }
         break;
     }
@@ -229,13 +229,13 @@ void TObjEneDarkGunCenter::move_gunners() {
         }
     }
     state_timer = 120;
-    state = DARK_GUN_CENTER_STATE_MOVE;
+    state = STATE_MOVE;
 }
 
 void TObjEneDarkGunCenter::start_gunners_attack() {
     s32 i;
     state_timer = 420;
-    state = DARK_GUN_CENTER_STATE_ATTACK;
+    state = STATE_ATTACK;
     for (i = 0; i < gunner_count; i++) {
         TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
         if (gunner != NULL) {
@@ -247,7 +247,7 @@ void TObjEneDarkGunCenter::start_gunners_attack() {
 void TObjEneDarkGunCenter::hide_gunners() {
     s32 i;
     state_timer = 120;
-    state = DARK_GUN_CENTER_STATE_HIDE;
+    state = STATE_HIDE;
     for (i = 0; i < gunner_count; i++) {
         TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
         if (gunner != NULL) {

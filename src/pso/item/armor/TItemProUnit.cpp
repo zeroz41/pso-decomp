@@ -43,7 +43,7 @@ TItem *TItemProUnit::create(TItemData *item) {
 TItemProUnit::TItemProUnit(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     UnitPmtEntry *pmt;
     m_name = item_pro_unit_class_name;
-    set_attach_slot(item->data1.data_u8[4] + 9);
+    set_attach_slot(item->data1.data_u8[4] + EQUIP_SLOT_UNIT_1);
     technique_bonus = 0;
     evp_scale = 1.0f;
     pmt = (UnitPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
@@ -72,8 +72,8 @@ void TItemProUnit::apply_unit_effect_flags() {
     case UNIT_EFFECT_STATUS_CLEANSE:
         effect_flags.set(EQUIP_EFFECT_STATUS_CLEANSE);
         return;
-    case UNIT_EFFECT_TRAP_VISION:
-        effect_flags.set(EQUIP_EFFECT_TRAP_VISION);
+    case UNIT_EFFECT_TIMER_EVENT:
+        effect_flags.set(EQUIP_EFFECT_TIMER_EVENT);
         return;
     case UNIT_EFFECT_EVP_SCALE:
         evp_scale = 1.0f + (f32)effect_amount / 100.0f;
@@ -128,7 +128,7 @@ void TItemProUnit::apply_owner_bonuses() {
     u8 total;
     if (technique_bonus != 0) {
         for (i = 0; i != TECHNIQUE_COUNT; i++) {
-            if (i == 14 || i == 17) {
+            if (i == TECHNIQUE_RYUKER || i == TECHNIQUE_REVERSER) {
                 continue;
             }
             level = owner->technique_state.get_cast_technique_level(i);
@@ -157,7 +157,7 @@ void TItemProUnit::update_equipped() {
 }
 
 void TItemProUnit::on_unequip() {
-    set_attach_slot(9);
+    set_attach_slot(EQUIP_SLOT_UNIT_1);
 }
 
 void TItemProUnit::remove_owner_bonuses() {
@@ -175,7 +175,7 @@ void TItemProUnit::remove_owner_bonuses() {
 }
 
 void TItemProUnit::write_item_data(TItemData *data) {
-    data->data1.data_u8[4] = (s8)get_attach_slot() - 9;
+    data->data1.data_u8[4] = (s8)get_attach_slot() - EQUIP_SLOT_UNIT_1;
     data->set_unit_modifier(modifier);
 }
 

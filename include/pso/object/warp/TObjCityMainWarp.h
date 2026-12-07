@@ -4,6 +4,14 @@
 #include "types.h"
 #include "pso/object/warp/TObjAreaWarp.h"
 
+// The destination sets of the city main warp (TObjCityMainWarp::select_type), as debug_print_area_num prints them.
+enum city_main_warp_select_type {
+    CITY_MAIN_WARP_SELECT_NORMAL = 0,      // "SELECT TYPE NORMAL"
+    CITY_MAIN_WARP_SELECT_VR = 1,          // "SELECT TYPE VR"
+    CITY_MAIN_WARP_SELECT_CTRL_CENTER = 2, // "SELECT TYPE CTRL CENTER"
+    CITY_MAIN_WARP_SELECT_TYPE_COUNT = 3,
+};
+
 struct TObjCityMainWarp : public TObjAreaWarp {
     static void free_resources();
     static const char *class_name;
@@ -32,8 +40,7 @@ struct TObjCityMainWarp : public TObjAreaWarp {
     // keep their own list.
     s32 episode1_menu_destinations[17];
     s32 episode2_menu_destinations[17];
-    // set_params[1] clamped to 0-2; debug_print_area_num prints it as "SELECT TYPE NORMAL",
-    // "SELECT TYPE VR" or "SELECT TYPE CTRL CENTER".
+    // set_params[1], a city_main_warp_select_type.
     s32 select_type;
 };
 

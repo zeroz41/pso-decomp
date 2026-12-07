@@ -123,7 +123,7 @@ TObjEnemy::~TObjEnemy() {
     this->unregister_object();
     if (this->set_entry != NULL) {
         entity_id = this->entity_id;
-        if ((entity_id >= 0x1000U) && (entity_id < 0x4000U)) {
+        if ((entity_id >= FIRST_ENEMY_ID) && (entity_id < FIRST_OBJECT_ID)) {
             this->mask_sub_flags(-3);
             this->set_entry = NULL;
         }
@@ -153,7 +153,7 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
         bound_stats_for_hp = stat_block;
         this->hpmax = bound_stats_for_hp->stats.hp + bound_stats_for_hp->level;
         this->hp = this->hpmax;
-        if (has_target_attribute(4U)) {
+        if (has_target_attribute(TARGET_ATTRIBUTE_MACHINE)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
@@ -641,13 +641,13 @@ s32 TObjEnemy::sync_enemy_state(s32 status) {
         pkt.damage = this->hpmax - this->hp;
         pkt.flags = this->actorFlags;
         switch (status) {
-        case 9:
-        case 11:
+        case ATTACK_KIND_SHIFTA:
+        case ATTACK_KIND_JELLEN:
             pkt.attack_status = status;
             pkt.attack_status_level = 0.1f * ((f32)this->get_status_effect_timer(STATUS_SLOT_ATTACK) / 30.0f - 40.0f);
             break;
-        case 10:
-        case 12:
+        case ATTACK_KIND_DEBAND:
+        case ATTACK_KIND_ZALURE:
             pkt.defense_status = status;
             pkt.defense_status_level = 0.1f * ((f32)this->get_status_effect_timer(STATUS_SLOT_DEFENSE) / 30.0f - 40.0f);
             break;
@@ -750,18 +750,18 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(game_subcommand *subcommand) 
     }
     e->set_actor_flags(flags);
     switch (flags) {
-    case 2:
+    case ACTOR_STATUS_PARALYSIS:
         e->apply_paralysis();
         break;
-    case 3:
+    case ACTOR_STATUS_POISON | ACTOR_STATUS_PARALYSIS:
         break;
-    case 4:
+    case ACTOR_STATUS_SHOCK:
         e->apply_shock_status();
         break;
-    case 16:
+    case ACTOR_STATUS_CONFUSE:
         e->apply_confusion_status();
         break;
-    case 32:
+    case ACTOR_STATUS_FREEZE:
         e->apply_movement_ailment(0);
         break;
     }
@@ -769,7 +769,7 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(game_subcommand *subcommand) 
 
 TObjControl::TObjControl(TObject *parent) : TObject(parent) {
     m_name = control_name;
-    m_decision_mode = 2;
+    m_decision_mode = DECISION_MODE_AI;
     m_reserved = 0;
 }
 
@@ -815,13 +815,13 @@ void TObjControl::run_task() {
         }
         if (!(enemy->actorFlags & 0x600000)) {
             if (enemy->controller_input != NULL) {
-                m_decision_mode = 0;
+                m_decision_mode = DECISION_MODE_CONTROLLER_INPUT;
             } else {
-                m_decision_mode = 2;
+                m_decision_mode = DECISION_MODE_AI;
             }
             mode = m_decision_mode;
             switch (mode) {
-            case 0:
+            case DECISION_MODE_CONTROLLER_INPUT:
                 input = enemy->controller_input;
                 if (input->pressed_buttons & BUTTON_A) {
                     enemy->run_attack_action();
@@ -833,8 +833,8 @@ void TObjControl::run_task() {
                 }
                 enemy->run_idle_action();
                 break;
-            case 1:
-            case 2:
+            case DECISION_MODE_UNUSED:
+            case DECISION_MODE_AI:
                 enemy->refresh_target();
                 if (enemy->has_no_target()) {
                     enemy->run_idle_action();

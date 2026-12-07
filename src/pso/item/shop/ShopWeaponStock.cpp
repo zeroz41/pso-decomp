@@ -165,7 +165,7 @@ void generate_shop_weapon_stock(s32 tbl) {
                 stock[shop_weapon_stock_counts[tbl]++].copy_from(&item);
             }
         }
-        sort_shop_items(stock, shop_weapon_stock_counts[tbl], 2);
+        sort_shop_items(stock, shop_weapon_stock_counts[tbl], SHOP_SORT_BY_CODE);
     }
 }
 

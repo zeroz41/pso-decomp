@@ -8,7 +8,7 @@ const char *chcr_tag_class_name = "TChCrTag";
 TChCrTag::TChCrTag(TObject *object, s32 index) : TObject(object) {
     m_name = chcr_tag_class_name;
     m_index = index;
-    m_fade_state = 0;
+    m_fade_state = FADE_STATE_IN;
     m_fade = 0.0f;
     m_highlight = 0.0f;
     m_highlight_in_step = 0.13333334f;
@@ -41,7 +41,7 @@ void TChCrTag::run_task() {
         }
     }
     switch (m_fade_state) {
-    case 0:
+    case FADE_STATE_IN:
         fade = m_fade;
         if (fade < 1.0f) {
             m_fade = fade + m_fade_in_step;
@@ -49,12 +49,12 @@ void TChCrTag::run_task() {
                 m_fade = 1.0f;
             }
         }
-        if (TChCrCharSelect::get_selected_index() == 2) {
-            m_fade_state = 1;
+        if (TChCrCharSelect::get_selected_index() == CHAR_SELECT_INPUT_APPLY_SELECTION) {
+            m_fade_state = FADE_STATE_OUT;
             break;
         }
         break;
-    case 1:
+    case FADE_STATE_OUT:
         m_fade += m_fade_out_step;
         if (m_fade <= 0.0f) {
             m_fade = 0.0f;

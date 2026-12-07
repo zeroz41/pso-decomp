@@ -25,6 +25,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixTransforms.h>
+#include "ArrayCount.h"
 #include "AngleUnits.h"
 
 const char *TObjDFDemo0::name = "TObjDFDemo0";
@@ -65,7 +66,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
 
     m_name = name;
     h = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(models); i++) {
         int id = boss4_type1_model_ids[i]; // an int BML index, not the table's s32
         models[i] = get_bml_model(h, id);
         texture_lists[i] = get_bml_texlist(h, id);
@@ -73,10 +74,10 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     }
     loop_frame = -0.5f;
     motion_frame = -0.5f;
-    for (j = 0; j < 5; j++) {
+    for (j = 0; j < ARRAY_COUNT(particle_emitters); j++) {
         particle_emitters[j] = NULL;
     }
-    strips.init(model_node_entries, 7);
+    strips.init(model_node_entries, ARRAY_COUNT(model_node_entries));
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&df_demo0_center, &df_demo0_center, &df_demo0_camera_angles);
     df_demo0_camera_playback.play(ANGLE_DEGREES(92));
@@ -88,7 +89,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
 TObjDFDemo0::~TObjDFDemo0() {
     s32 i;
     strips.destroy();
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         if (particle_emitters[i] != NULL) {
             TParticleCtrl::release(particle_emitters[i]);
             particle_emitters[i] = NULL;
@@ -100,7 +101,7 @@ TObjDFDemo0::~TObjDFDemo0() {
 void TObjDFDemo0::run_task() {
     s32 i;
     f32 v;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(particle_emitters); i++) {
         DFDemo0Emitter *e = &TObjDFDemo0::entry_table[i];
         s32 t = timer;
         if (t >= e->end) {
@@ -112,7 +113,7 @@ void TObjDFDemo0::run_task() {
             if (particle_emitters[i] == NULL) {
                 particle_emitters[i] = create_particle_emitter(&e->position, e->effect_id);
                 if (particle_emitters[i] != NULL) {
-                    particle_emitters[i]->set_flags(0x40);
+                    particle_emitters[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             }
             switch (i) {
@@ -143,7 +144,7 @@ void TObjDFDemo0::run_task() {
             vec3_add_to(&c, &df_demo0_burst_offsets[t - 140]);
             p = spawn_particle_effect(&c, 330);
             if (p != NULL) {
-                p->set_flags(0x40);
+                p->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
     }
@@ -212,7 +213,7 @@ void TObjDFDemo0::render() {
         push_matrix();
         set_motion_packed_rotation();
         post_translate_matrix((f32 *)&df_demo0_model_offset);
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ARRAY_COUNT(models); i++) {
             frame = motion_frame;
             if (i == 0 || i == 1) {
                 frame = loop_frame;

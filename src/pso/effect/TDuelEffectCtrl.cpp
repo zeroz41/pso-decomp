@@ -35,10 +35,10 @@ TDuelEffectCtrl::~TDuelEffectCtrl() {
 
 void TDuelEffectCtrl::run_task() {
     switch (m_state) {
-    case 0:
+    case STATE_START_COUNTDOWN:
         update_duel_start_countdown();
         break;
-    case 1:
+    case STATE_END:
         update_duel_end_effect();
         break;
     }
@@ -70,7 +70,7 @@ void TDuelEffectCtrl::update_duel_start_countdown() {
         play_sound_effect(0x4B210, 0, 0, 0);
         break;
     case 150:
-        new TDuelEffectString(m_effect, (f32 *)duel_countdown_pos, 0);
+        new TDuelEffectString(m_effect, (f32 *)duel_countdown_pos, DUEL_BANNER_START);
         break;
     case 160:
         spawn_particle_effect_with_flags(&duel_start_countdown_effect_pos, 497, 0x48C0);
@@ -85,7 +85,7 @@ void TDuelEffectCtrl::update_duel_start_countdown() {
 void TDuelEffectCtrl::update_duel_end_effect() {
     switch (m_frameCount) {
     case 0:
-        new TDuelEffectString(m_effect, (f32 *)duel_end_banner_pos, 1);
+        new TDuelEffectString(m_effect, (f32 *)duel_end_banner_pos, DUEL_BANNER_END);
         play_duel_result_stream("end.adx", 150);
         break;
     case 30:

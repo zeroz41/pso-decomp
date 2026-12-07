@@ -7,7 +7,7 @@
 struct WindowDrawContext;
 struct TextLayoutRecord;
 
-// A text label part of a window entry list (case 3 of init_window_layout_entries): filled by
+// A text label part of a window entry list (LAYOUT_RECORD_TEXT in init_window_layout_entries): filled by
 // set_text_entry_string, revealed by update and drawn by render.
 class WindowTextEntry : public TWindowLayoutRect {
 public:

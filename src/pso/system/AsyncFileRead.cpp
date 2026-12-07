@@ -16,7 +16,7 @@
 AsyncFileReadRequest *async_file_read_current_request;
 AsyncFileReadRequest *lobby_stack_entry_list_tail;
 s32 lobby_list_entry_count;
-s32 async_file_read_state;
+async_file_read_state_id async_file_read_state;
 u8 *async_file_read_sector_buffer;
 AdxfHandle *lobby_download_state_ptr;
 s32 lobby_list_next_id;
@@ -61,7 +61,7 @@ void init_download_state() {
     lobby_stack_entry_list_tail = NULL;
     async_file_read_current_request = NULL;
     lobby_download_state_ptr = 0;
-    async_file_read_state = 0;
+    async_file_read_state = ASYNC_FILE_READ_STATE_IDLE;
     lobby_list_entry_count = 0;
     lobby_list_next_id = 0;
     game_heap = new THeap(0x4000, 0x20);
@@ -76,53 +76,53 @@ void destroy_game_heap() {
 
 void process_async_file_reads(void) {
     switch (async_file_read_state) {
-    case 0:
+    case ASYNC_FILE_READ_STATE_IDLE:
         if (async_file_read_current_request != NULL) {
-            if (async_file_read_current_request->flags & 0x200) {
+            if (async_file_read_current_request->flags & ASYNC_FILE_READ_FLAG_CANCELLED) {
                 pop_and_close();
             } else {
-                async_file_read_current_request->flags |= 0x100;
-                if (async_file_read_current_request->flags & 2) {
+                async_file_read_current_request->flags |= ASYNC_FILE_READ_FLAG_STARTED;
+                if (async_file_read_current_request->flags & ASYNC_FILE_READ_FLAG_TEXTURE) {
                     async_file_read_texture_buffer = tmp_buf_use_req("FSVR_READPVM");
                     if (async_file_read_texture_buffer != NULL) {
                         lobby_download_state_ptr = ADXF_Open(async_file_read_current_request->name, 0);
                         ADXF_ReadNw(lobby_download_state_ptr, async_file_read_current_request->count,
                                     async_file_read_texture_buffer);
-                        async_file_read_state = 3;
+                        async_file_read_state = ASYNC_FILE_READ_STATE_READ_TEXTURE;
                     }
-                } else if (async_file_read_current_request->flags & 4) {
-                    async_file_read_state = 4;
+                } else if (async_file_read_current_request->flags & ASYNC_FILE_READ_FLAG_BML) {
+                    async_file_read_state = ASYNC_FILE_READ_STATE_LOAD_BML;
                 } else {
                     AdxfHandle *h = lobby_download_state_ptr = ADXF_Open(async_file_read_current_request->name, 0);
                     if (h != 0) {
                         if (async_file_read_current_request->count > 1) {
                             ADXF_ReadNw(h, async_file_read_current_request->count - 1,
                                         async_file_read_current_request->dst);
-                            async_file_read_state = 1;
+                            async_file_read_state = ASYNC_FILE_READ_STATE_READ_SECTORS;
                         } else {
                             ADXF_ReadNw(h, 1, async_file_read_sector_buffer);
-                            async_file_read_state = 2;
+                            async_file_read_state = ASYNC_FILE_READ_STATE_READ_LAST_SECTOR;
                         }
                     }
                 }
             }
         }
         break;
-    case 1:
-        if (async_file_read_current_request->flags & 0x200) {
+    case ASYNC_FILE_READ_STATE_READ_SECTORS:
+        if (async_file_read_current_request->flags & ASYNC_FILE_READ_FLAG_CANCELLED) {
             destroy_instance();
             pop_and_close();
-            async_file_read_state = 0;
+            async_file_read_state = ASYNC_FILE_READ_STATE_IDLE;
         } else if (ADXF_GetStat(lobby_download_state_ptr) == 3) {
             ADXF_ReadNw(lobby_download_state_ptr, 1, async_file_read_sector_buffer);
-            async_file_read_state = 2;
+            async_file_read_state = ASYNC_FILE_READ_STATE_READ_LAST_SECTOR;
         }
         break;
-    case 2:
-        if (async_file_read_current_request->flags & 0x200) {
+    case ASYNC_FILE_READ_STATE_READ_LAST_SECTOR:
+        if (async_file_read_current_request->flags & ASYNC_FILE_READ_FLAG_CANCELLED) {
             destroy_instance();
             pop_and_close();
-            async_file_read_state = 0;
+            async_file_read_state = ASYNC_FILE_READ_STATE_IDLE;
         } else if (ADXF_GetStat(lobby_download_state_ptr) == 3) {
             u8 *dst = async_file_read_current_request->dst + ((async_file_read_current_request->count - 1) << 11);
             s32 n = async_file_read_current_request->size % 0x800;
@@ -144,21 +144,21 @@ void process_async_file_reads(void) {
             notify_and_close();
         }
         break;
-    case 3:
-        if (async_file_read_current_request->flags & 0x200) {
+    case ASYNC_FILE_READ_STATE_READ_TEXTURE:
+        if (async_file_read_current_request->flags & ASYNC_FILE_READ_FLAG_CANCELLED) {
             destroy_instance();
             pop_and_close();
-            async_file_read_state = 0;
+            async_file_read_state = ASYNC_FILE_READ_STATE_IDLE;
         } else if (ADXF_GetStat(lobby_download_state_ptr) == 3) {
             load_gvm_texture_archive(async_file_read_texture_buffer, async_file_read_current_request->tex);
             tmp_buf_release("FSVR_READPVM");
             notify_and_close();
         }
         break;
-    case 4:
+    case ASYNC_FILE_READ_STATE_LOAD_BML:
         if (LoadBmlExec(async_file_read_current_request->mode, async_file_read_current_request->name) != 0) {
             pop_and_close();
-            async_file_read_state = 0;
+            async_file_read_state = ASYNC_FILE_READ_STATE_IDLE;
         }
         break;
     }
@@ -181,7 +181,7 @@ s32 request_file_read(const char *filename, void *destination, s32 *completion, 
         entry = link_into_list(entry);
     }
     strncpy(entry->name, filename, sizeof(entry->name));
-    entry->flags = 1;
+    entry->flags = ASYNC_FILE_READ_FLAG_FILE;
     entry->dst = static_cast<u8 *>(destination);
     entry->size = ADXF_GetFsizeByte(file);
     entry->count = ADXF_GetFsizeSct(file);
@@ -214,7 +214,7 @@ s32 create_named_entry(const char *name, void *buffer, AsyncFileReadCallback cal
         entry = link_into_list(entry);
     }
     strncpy(entry->name, name, sizeof(entry->name));
-    entry->flags = 1;
+    entry->flags = ASYNC_FILE_READ_FLAG_FILE;
     entry->dst = static_cast<u8 *>(buffer);
     entry->size = ADXF_GetFsizeByte(file);
     entry->count = ADXF_GetFsizeSct(file);
@@ -234,7 +234,7 @@ void process_pending_resources(void) {
     AsyncFileReadRequest *p;
     pump_frames();
     for (p = async_file_read_current_request; p != 0; p = p->next) {
-        p->flags |= 0x200;
+        p->flags |= ASYNC_FILE_READ_FLAG_CANCELLED;
     }
 }
 
@@ -259,7 +259,7 @@ s32 create_file_load_entry(const char *name, NJS_TEXLIST *texture, AsyncFileRead
         entry = link_into_list(entry);
     }
     strncpy(entry->name, name, sizeof(entry->name));
-    entry->flags = 2;
+    entry->flags = ASYNC_FILE_READ_FLAG_TEXTURE;
     entry->tex = texture;
     entry->count = ADXF_GetFsizeSct(file);
     ADXF_Close(file);
@@ -295,7 +295,7 @@ void notify_and_close() {
         callback(async_file_read_current_request->params);
     }
     pop_and_close();
-    async_file_read_state = 0;
+    async_file_read_state = ASYNC_FILE_READ_STATE_IDLE;
 }
 
 void add_named_entry(BmlResource *resource, const char *filename) {
@@ -306,7 +306,7 @@ void add_named_entry(BmlResource *resource, const char *filename) {
         entry = link_into_list(entry);
     }
     strncpy(entry->name, filename, sizeof(entry->name));
-    entry->flags = 4;
+    entry->flags = ASYNC_FILE_READ_FLAG_BML;
     entry->mode = resource;
 }
 
@@ -317,7 +317,7 @@ s32 cancel_async_file_read(AsyncFileReadRequest *request) {
     }
     for (n = async_file_read_current_request; n != NULL; n = n->next) {
         if (n->id == request->id) {
-            n->flags |= 0x200;
+            n->flags |= ASYNC_FILE_READ_FLAG_CANCELLED;
             return 1;
         }
     }
@@ -325,7 +325,7 @@ s32 cancel_async_file_read(AsyncFileReadRequest *request) {
 }
 
 s32 is_async_file_read_busy() {
-    if (async_file_read_state != 0) {
+    if (async_file_read_state != ASYNC_FILE_READ_STATE_IDLE) {
         return 1;
     }
     return async_file_read_current_request != NULL ? TRUE : FALSE;

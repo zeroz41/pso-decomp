@@ -12,11 +12,23 @@ struct PlyPltAnimVec2 {
 class TAdPlyPltAnimGC;
 
 struct TAdPlyPltAnimCtrlGC : public TObject {
+    enum state_id {
+        STATE_IDLE = 0,
+        // Each waits for its entry of ply_plt_anim_time_threshold_table, then starts that plate's animation.
+        STATE_START_PLATE_0 = 1,
+        STATE_START_PLATE_1 = 2,
+        STATE_START_PLATE_2 = 3,
+        STATE_START_PLATE_3 = 4,
+        STATE_START_PLATE_4 = 5,
+        STATE_WAIT_END = 6, // until frame 27
+        STATE_DONE = 7,
+    };
+
     static const char *class_name;
     TAdPlyPltAnimCtrlGC(TObject *parent);
     virtual ~TAdPlyPltAnimCtrlGC();
     virtual void render();
-    u32 state;
+    state_id state;
     u32 frame;
     PlyPltAnimVec2 plate_position;
     static void render(void *self);

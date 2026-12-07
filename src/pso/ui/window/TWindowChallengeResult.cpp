@@ -20,13 +20,13 @@ ChallengeResultLayout challenge_result_window_layout = {
     6,
     1,
     {
-        { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-        { 3, { 233.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-        { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-        { 3, { 233.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-        { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { LAYOUT_RECORD_TEXT, { 233.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { LAYOUT_RECORD_TEXT, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { LAYOUT_RECORD_TEXT, { 233.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { LAYOUT_RECORD_TEXT, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
     },
-    { 4, { 233.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_NUMBER, { 233.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
 };
 
 WindowDescriptor challenge_result_window_descriptor = {

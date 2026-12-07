@@ -122,19 +122,19 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
     switch (timer) {
     case 14:
         q = &effect_points[4];
-        spawn_particle_effect_with_flags(q, 540, 0x40);
-        spawn_particle_effect_with_flags(q, 541, 0x40);
+        spawn_particle_effect_with_flags(q, 540, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(q, 541, PARTICLE_FLAG_ANY_DISTANCE);
         break;
     case 78:
         q = &effect_points[3];
-        spawn_particle_effect_with_flags(q, 540, 0x40);
-        spawn_particle_effect_with_flags(q, 541, 0x40);
+        spawn_particle_effect_with_flags(q, 540, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(q, 541, PARTICLE_FLAG_ANY_DISTANCE);
         break;
     }
     if (timer >= 185 && !(timer & 3)) {
         q = &effect_points[0];
-        spawn_particle_effect_with_flags(q, 316, 0x40);
-        spawn_particle_effect_with_flags(q, 317, 0x40);
+        spawn_particle_effect_with_flags(q, 316, PARTICLE_FLAG_ANY_DISTANCE);
+        spawn_particle_effect_with_flags(q, 317, PARTICLE_FLAG_ANY_DISTANCE);
     }
     found = 0;
     for (i = 0; i < ARRAY_COUNT(fish_spawn_entry_table); i++) {
@@ -144,7 +144,7 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
             if (emitter == NULL) {
                 emitter = create_particle_emitter(p, 543);
                 if (emitter != NULL) {
-                    emitter->set_flags(0x40);
+                    emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
                 }
             } else {
                 emitter->set_position(p);
@@ -170,7 +170,7 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
         break;
     }
     timer++;
-    if (timer >= 257 || plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_DED_T1) {
+    if (timer >= 257 || plot->get_scene_state() != TBoss6PlotFalz::STATE_DEMO_DED_T1) {
         queue_destruction();
     }
 }

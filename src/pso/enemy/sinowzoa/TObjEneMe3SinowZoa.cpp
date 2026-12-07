@@ -104,7 +104,13 @@ s32 me3_sinow_zoa_render_node_index;
 TBreakUpMdlData *me3_sinow_zoa_breakup_model;
 
 EnemyMoveParams TObjEneMe3SinowZoa_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
-CollisionBody sinow_zoa_collision_parts = { { 0.0f, 0.0f, 0.0f }, 12.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody sinow_zoa_collision_parts = { { 0.0f, 0.0f, 0.0f },
+                                            12.0f,
+                                            0.0f,
+                                            COLLISION_SHAPE_SPHERE,
+                                            COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                            { 0.0f, 0.0f, 0.0f },
+                                            0.0f };
 const char *bm_ene_me3_shinowa_zoa_model_names[] = {
     sinow_zoa_model,
     NULL,
@@ -304,9 +310,9 @@ void TObjEneMe3SinowZoaReal::init_enemy() {
     owned_objects[0] = NULL;
     owned_objects[1] = NULL;
     if (this->stealthed == 1) {
-        set_indexed_flags(0, 0x08000000);
+        set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
     } else {
-        this->clear_player_status_flag(0, 0x08000000);
+        this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
     }
 }
 
@@ -357,11 +363,11 @@ void TObjEneMe3SinowZoa::update_stealth_fade() {
                 this->stealthed = 0;
                 this->behavior_flags &= ~0x100004;
                 this->behavior_flags |= 0x40000;
-                clear_player_status_flag(0, 0x08000000);
+                clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
             }
         }
-        if (this->mode == SINOW_ZOA_STATE_STEALTH_ON) {
-            transition_enemy_state(SINOW_ZOA_STATE_STEALTH_OFF);
+        if (this->mode == MODE_STEALTH_ON) {
+            transition_enemy_state(MODE_STEALTH_OFF);
         }
     } else {
         flags = this->behavior_flags;
@@ -369,11 +375,11 @@ void TObjEneMe3SinowZoa::update_stealth_fade() {
             if (this->stealthed != 0) {
                 if (fade.decay_value_toward_floor() != 0) {
                     this->behavior_flags |= 0x40000;
-                    set_indexed_flags(0, 0x08000000);
+                    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
                 }
             } else if (fade.advance_toward_max() != 0) {
                 this->behavior_flags |= 0x40000;
-                clear_player_status_flag(0, 0x08000000);
+                clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
             }
         }
     }
@@ -382,8 +388,8 @@ void TObjEneMe3SinowZoa::update_stealth_fade() {
 void TObjEneMe3SinowZoa::refresh_target() {}
 
 void TObjEneMe3SinowZoa::run_death_reaction() {
-    if (this->mode != SINOW_ZOA_STATE_DEATH) {
-        transition_enemy_state(SINOW_ZOA_STATE_DEATH);
+    if (this->mode != MODE_DEATH) {
+        transition_enemy_state(MODE_DEATH);
     }
 }
 
@@ -391,10 +397,10 @@ void TObjEneMe3SinowZoa::run_hit_reaction() {
     if (this->behavior_flags & 1) {
         clear_attack_receipts();
         if ((this->stealthed == 1) && (random_ratio() <= this->stealth_off_chance)) {
-            transition_enemy_state(SINOW_ZOA_STATE_STEALTH_OFF);
+            transition_enemy_state(MODE_STEALTH_OFF);
         }
-    } else if (this->mode != SINOW_ZOA_STATE_KNOCKBACK) {
-        transition_enemy_state(SINOW_ZOA_STATE_KNOCKBACK);
+    } else if (this->mode != MODE_KNOCKBACK) {
+        transition_enemy_state(MODE_KNOCKBACK);
     }
 }
 
@@ -466,11 +472,13 @@ s32 TObjEneMe3SinowZoa::check_body_collision_at(s32 angle, f32 distance) {
     body->offset.z = distance;
     body->radius = distance;
     body->half_width = 12.0f;
-    body->shape = 1;
-    body->flags = 0x9D01;
+    body->shape = COLLISION_SHAPE_BOX;
+    body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                  COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     rotation.y = angle;
     check_enemy_body_collisions(this);
-    res = (body->flags & 0x380000) != 0;
+    res = (body->flags &
+           (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     copy_collision_body(body, &sinow_zoa_collision_parts);
     body->flags = flags;
     rotation.y = rot;
@@ -481,7 +489,7 @@ s32 TObjEneMe3SinowZoa::is_in_sword_range(f32) {
     f32 facing;
     if (fabs_float(current_target->position.y - position.y) >= 20.0f) {
         if (random_ratio() <= warp_chance) {
-            transition_enemy_state(SINOW_ZOA_STATE_WARP);
+            transition_enemy_state(MODE_WARP);
         } else {
             return 0;
         }
@@ -636,61 +644,61 @@ void TObjEneMe3SinowZoa::cast_technique() {
 
 void TObjEneMe3SinowZoa::dispatch_action(u32 state, s32 mode) {
     switch (state) {
-    case SINOW_ZOA_STATE_RESET:
+    case MODE_RESET:
         state_reset(mode);
         return;
-    case SINOW_ZOA_STATE_FADE_IN:
+    case MODE_FADE_IN:
         state_fade_in(mode);
         return;
-    case SINOW_ZOA_STATE_AMBUSH:
+    case MODE_AMBUSH:
         state_ambush(mode);
         return;
-    case SINOW_ZOA_STATE_CHASE:
+    case MODE_CHASE:
         state_chase(mode);
         return;
-    case SINOW_ZOA_STATE_REVEAL:
+    case MODE_REVEAL:
         state_reveal(mode);
         return;
-    case SINOW_ZOA_STATE_APPEAR:
+    case MODE_APPEAR:
         state_appear(mode);
         return;
-    case SINOW_ZOA_STATE_CHASE_TARGET:
+    case MODE_CHASE_TARGET:
         state_chase_target(mode);
         return;
-    case SINOW_ZOA_STATE_F_ATTACK:
+    case MODE_F_ATTACK:
         state_f_attack(mode);
         return;
-    case SINOW_ZOA_STATE_SWORD:
+    case MODE_SWORD:
         state_sword(mode);
         return;
-    case SINOW_ZOA_STATE_BACKSTEP:
+    case MODE_BACKSTEP:
         state_backstep(mode);
         return;
-    case SINOW_ZOA_STATE_WAIT:
+    case MODE_WAIT:
         state_wait(mode);
         return;
-    case SINOW_ZOA_STATE_VANISH:
+    case MODE_VANISH:
         state_vanish(mode);
         return;
-    case SINOW_ZOA_STATE_CAST_TECHNIQUE:
+    case MODE_CAST_TECHNIQUE:
         state_cast_technique(mode);
         return;
-    case SINOW_ZOA_STATE_KNOCKBACK:
+    case MODE_KNOCKBACK:
         state_knockback(mode);
         return;
-    case SINOW_ZOA_STATE_DEATH:
+    case MODE_DEATH:
         state_death(mode);
         return;
-    case SINOW_ZOA_STATE_WARP:
+    case MODE_WARP:
         state_warp(mode);
         return;
-    case SINOW_ZOA_STATE_CAST_BARTA:
+    case MODE_CAST_BARTA:
         state_cast_barta(mode);
         return;
-    case SINOW_ZOA_STATE_STEALTH_ON:
+    case MODE_STEALTH_ON:
         state_stealth_on(mode);
         return;
-    case SINOW_ZOA_STATE_STEALTH_OFF:
+    case MODE_STEALTH_OFF:
         state_stealth_off(mode);
     default:
         return;
@@ -702,10 +710,10 @@ void TObjEneMe3SinowZoa::state_reset(s32 mode) {
     case ENEMY_STATE_ENTER:
         if (this->fade_in_start == 1) {
             this->requested_action = 2;
-            set_next_mode(SINOW_ZOA_STATE_FADE_IN);
+            set_next_mode(MODE_FADE_IN);
         } else {
             this->requested_action = 0;
-            set_next_mode(SINOW_ZOA_STATE_AMBUSH);
+            set_next_mode(MODE_AMBUSH);
         }
         set_intangible();
         this->behavior_flags |= 2;
@@ -724,9 +732,9 @@ void TObjEneMe3SinowZoa::state_reset(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (this->state_step > 5) {
             if (this->fade_in_start == 1) {
-                this->transition_enemy_state(SINOW_ZOA_STATE_FADE_IN);
+                this->transition_enemy_state(MODE_FADE_IN);
             } else {
-                this->transition_enemy_state(SINOW_ZOA_STATE_AMBUSH);
+                this->transition_enemy_state(MODE_AMBUSH);
             }
         }
     case ENEMY_STATE_LEAVE:
@@ -748,7 +756,7 @@ void TObjEneMe3SinowZoa::state_fade_in(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 2;
-        this->set_next_mode(SINOW_ZOA_STATE_RESET);
+        this->set_next_mode(MODE_RESET);
         this->set_intangible();
         this->behavior_flags &= ~0x100002;
         this->behavior_flags |= 5;
@@ -765,9 +773,9 @@ void TObjEneMe3SinowZoa::state_fade_in(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (this->fade.advance_toward_max() != 0) {
             if (this->stealthed == 1) {
-                this->transition_enemy_state(SINOW_ZOA_STATE_CHASE);
+                this->transition_enemy_state(MODE_CHASE);
             } else {
-                this->transition_enemy_state(SINOW_ZOA_STATE_WAIT);
+                this->transition_enemy_state(MODE_WAIT);
             }
         }
         break;
@@ -790,7 +798,7 @@ void TObjEneMe3SinowZoa::state_chase(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 9;
-        this->set_next_mode(SINOW_ZOA_STATE_WAIT);
+        this->set_next_mode(MODE_WAIT);
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->state_step = 0;
@@ -800,7 +808,7 @@ void TObjEneMe3SinowZoa::state_chase(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (this->acquire_target(200.0f) != 0) {
             if (this->destination_distance <= 40.0f) {
-                this->transition_enemy_state(SINOW_ZOA_STATE_WAIT);
+                this->transition_enemy_state(MODE_WAIT);
                 return;
             }
             timer = this->state_timer - 1;
@@ -808,12 +816,12 @@ void TObjEneMe3SinowZoa::state_chase(s32 mode) {
             if ((timer <= 0) && (this->is_target_in_range() != 0)) {
                 this->state_timer = 60;
                 if (this->random_ratio() <= 0.01f) {
-                    this->transition_enemy_state(SINOW_ZOA_STATE_F_ATTACK);
+                    this->transition_enemy_state(MODE_F_ATTACK);
                     return;
                 }
             }
         } else if (this->state_step >= 3600) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_WAIT);
+            this->transition_enemy_state(MODE_WAIT);
             return;
         }
         break;
@@ -842,7 +850,7 @@ void TObjEneMe3SinowZoa::state_ambush(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(SINOW_ZOA_STATE_RESET);
+        this->set_next_mode(MODE_RESET);
         this->set_intangible();
         this->behavior_flags |= 7;
         this->fade.start_fade_in();
@@ -852,7 +860,7 @@ void TObjEneMe3SinowZoa::state_ambush(s32 mode) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->fade.advance_toward_max() != 0) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_REVEAL);
+            this->transition_enemy_state(MODE_REVEAL);
             break;
         }
     case ENEMY_STATE_UPDATE:
@@ -869,7 +877,7 @@ void TObjEneMe3SinowZoa::state_reveal(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(SINOW_ZOA_STATE_APPEAR);
+        set_next_mode(MODE_APPEAR);
         this->set_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->state_step = 0;
@@ -877,7 +885,7 @@ void TObjEneMe3SinowZoa::state_reveal(s32 mode) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->state_step > 30) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_APPEAR);
+            this->transition_enemy_state(MODE_APPEAR);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -920,11 +928,11 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
-        this->set_next_mode(SINOW_ZOA_STATE_WAIT);
+        this->set_next_mode(MODE_WAIT);
         this->clear_intangible();
         this->behavior_flags &= ~0x100006;
         this->behavior_flags |= 1;
-        this->state_step = 0;
+        this->state_step = APPEAR_STEP_START;
         this->move_speed = 0.0f;
         if (this->enemy_has_live_target() != 0) {
             this->enemy_copy_target_destination();
@@ -932,21 +940,21 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
         }
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 3) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_WAIT);
+        if (this->state_step == APPEAR_STEP_DONE) {
+            this->transition_enemy_state(MODE_WAIT);
         }
         break;
     case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
-        case 0:
+        case APPEAR_STEP_START:
             node_height = this->get_node_height();
             this->advance_animation();
             this->state_values[0] = this->get_node_height();
             this->body_y += node_height - this->state_values[0];
-            this->state_step = 1;
+            this->state_step = APPEAR_STEP_FALL;
             this->body_offset_y = this->body_y - this->position.y;
             break;
-        case 1:
+        case APPEAR_STEP_FALL:
             this->advance_animation();
             if (this->frame > 29.0f) {
                 this->frame = 29.0f;
@@ -961,15 +969,15 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
             this->state_values[0] = height;
             if (this->body_y < this->position.y) {
                 this->body_y = this->position.y;
-                this->state_step = 2;
+                this->state_step = APPEAR_STEP_LAND;
                 play_sound_effect(0x4003A82A, &this->position, 0, 0);
                 this->check_and_notify();
             }
             break;
-        case 2:
+        case APPEAR_STEP_LAND:
             if (this->test_motion_held()) {
                 this->requested_action = 9;
-                this->state_step = 3;
+                this->state_step = APPEAR_STEP_DONE;
                 this->body_y = this->position.y;
                 this->body_offset_y = 0.0f;
             }
@@ -992,7 +1000,7 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 10;
-        this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->destination_distance = 300.0f;
@@ -1002,15 +1010,15 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL) {
             this->on_target_lost();
-            this->transition_enemy_state(SINOW_ZOA_STATE_WAIT);
+            this->transition_enemy_state(MODE_WAIT);
             return;
         }
         if (is_in_sword_range(state_values[0]) != 0) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_SWORD);
+            this->transition_enemy_state(MODE_SWORD);
             return;
         }
         if (this->is_target_in_range() != 0) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_F_ATTACK);
+            this->transition_enemy_state(MODE_F_ATTACK);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1038,34 +1046,34 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 6;
-        this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->behavior_flags |= 0x10000;
-        this->state_step = 0;
+        this->state_step = F_ATTACK_STEP_BLEND_IN;
         this->move_speed = 0.0f;
         this->set_active();
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 7 || this->test_motion_held()) {
+        if (this->state_step == F_ATTACK_STEP_CANCEL || this->test_motion_held()) {
             if (this->update_ground_contact() == 0) {
-                this->transition_enemy_state(SINOW_ZOA_STATE_VANISH);
+                this->transition_enemy_state(MODE_VANISH);
             } else {
-                this->transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+                this->transition_enemy_state(MODE_CHASE_TARGET);
             }
         }
         break;
     case ENEMY_STATE_UPDATE:
         switch ((u32)this->state_step) {
-        case 0:
+        case F_ATTACK_STEP_BLEND_IN:
             this->advance_animation();
             if (this->motion_flags & MOTION_BLEND_DONE) {
-                this->state_step = 1;
+                this->state_step = F_ATTACK_STEP_TURN;
             }
             this->update_ground_contact();
             this->check_collisions();
             break;
-        case 1: {
+        case F_ATTACK_STEP_TURN: {
             s32 target;
             this->advance_animation();
             if (validate_target() != 0) {
@@ -1078,13 +1086,13 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
             }
             this->rotation.y = approach_angle_limited(this->rotation.y, target, 0x1000);
             if (this->is_passing_frame(10.0f)) {
-                this->state_step = 2;
+                this->state_step = F_ATTACK_STEP_CHECK_PATH;
             }
             this->update_ground_contact();
             this->check_collisions();
             break;
         }
-        case 2:
+        case F_ATTACK_STEP_CHECK_PATH:
             this->advance_animation();
             if (validate_target() != 0) {
                 this->enemy_copy_target_destination();
@@ -1092,7 +1100,7 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
             }
             if (this->frame + this->play_speed >= 14.0f) {
                 if (this->check_body_collision_at(this->rotation.y, this->destination_distance - 20.0f) != 0) {
-                    this->state_step = 7;
+                    this->state_step = F_ATTACK_STEP_CANCEL;
                 } else {
                     Vec v;
                     f32 d = this->destination_distance - 20.0f;
@@ -1107,36 +1115,36 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
                                 this->fade.reset_obstruction_fade();
                                 this->behavior_flags |= 0x100000;
                                 this->behavior_flags |= 0x40000;
-                                this->clear_player_status_flag(0, 0x08000000);
-                                this->state_step = 3;
+                                this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+                                this->state_step = F_ATTACK_STEP_UNSTEALTH;
                             } else {
-                                this->state_step = 4;
+                                this->state_step = F_ATTACK_STEP_LEAP;
                             }
                             this->state_values[0] = (this->destination_distance - 20.0f) / 12.857143f;
                             this->set_invulnerable();
                             play_sound_effect(0x4003A82C, &this->position, 0, 0);
                         } else {
-                            this->state_step = 7;
+                            this->state_step = F_ATTACK_STEP_CANCEL;
                         }
                     } else {
-                        this->state_step = 7;
+                        this->state_step = F_ATTACK_STEP_CANCEL;
                     }
                 }
             }
             this->update_ground_contact();
             this->check_collisions();
             break;
-        case 3:
+        case F_ATTACK_STEP_UNSTEALTH:
             if (this->fade.advance_timer(0.2f) != 0) {
-                this->state_step = 4;
+                this->state_step = F_ATTACK_STEP_LEAP;
             }
-        case 4:
+        case F_ATTACK_STEP_LEAP:
             this->advance_animation();
             if (this->frame + this->play_speed >= 23.0f) {
                 if (this->behavior_flags & 0x100000) {
-                    this->state_step = 5;
+                    this->state_step = F_ATTACK_STEP_RESTEALTH;
                 } else {
-                    this->state_step = 6;
+                    this->state_step = F_ATTACK_STEP_LAND;
                 }
                 this->clear_invulnerable();
                 play_sound_effect(0x4003A82A, &this->position, 0, 0);
@@ -1145,14 +1153,14 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
             this->move_with_wall_slide_commit(this->destination_direction.x, this->destination_direction.z,
                                               this->state_values[0]);
             break;
-        case 5:
+        case F_ATTACK_STEP_RESTEALTH:
             if (this->frame > 15.0f && this->fade.decay_value_toward_floor() != 0) {
                 this->behavior_flags &= ~0x100000;
-                this->state_step = 6;
+                this->state_step = F_ATTACK_STEP_LAND;
                 this->behavior_flags |= 0x40000;
-                this->set_indexed_flags(0, 0x08000000);
+                this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
             }
-        case 6:
+        case F_ATTACK_STEP_LAND:
             this->advance_animation();
             if (this->is_passing_frame(25.0f) && this->enemy_check_target_valid() != 0) {
                 if (this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
@@ -1183,35 +1191,35 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 7;
-        this->set_next_mode(SINOW_ZOA_STATE_WARP);
+        this->set_next_mode(MODE_WARP);
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->behavior_flags |= 0x10000;
         this->behavior_flags |= 0x40000;
-        this->clear_player_status_flag(0, 0x08000000);
+        this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
         if (this->stealthed != 0) {
             this->fade.set_rate(0.05f);
             this->fade.reset_obstruction_fade();
             this->behavior_flags |= 0x100000;
-            this->state_step = 0;
+            this->state_step = SWORD_STEP_UNSTEALTH;
         } else {
-            this->state_step = 1;
+            this->state_step = SWORD_STEP_SWING;
         }
         this->state_timer = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 4) {
+        if (this->state_step == SWORD_STEP_DONE) {
             this->behavior_flags |= 0x80000;
             this->select_next_attack_state();
         }
         return;
     case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
-        case 0:
+        case SWORD_STEP_UNSTEALTH:
             if (this->fade.advance_timer(0.2f) != 0) {
-                this->state_step = 1;
+                this->state_step = SWORD_STEP_SWING;
             }
-        case 1:
+        case SWORD_STEP_SWING:
             this->advance_animation();
             this->attack_and_unequip();
             if (this->frame < 20.0f) {
@@ -1238,25 +1246,25 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
                 this->update_ground_contact();
             }
             if (this->test_motion_held()) {
-                this->state_step = 2;
+                this->state_step = SWORD_STEP_HOLD;
             }
             break;
-        case 2:
+        case SWORD_STEP_HOLD:
             this->state_timer += 1;
             if (this->state_timer >= me3_sinow_zoa_kind_param_tbls[this->kind_index]->sword_hold_frames) {
                 if (this->behavior_flags & 0x100000) {
-                    this->state_step = 3;
+                    this->state_step = SWORD_STEP_RESTEALTH;
                 } else {
-                    this->state_step = 4;
+                    this->state_step = SWORD_STEP_DONE;
                 }
             }
             this->update_ground_contact();
             break;
-        case 3:
+        case SWORD_STEP_RESTEALTH:
             if (this->fade.decay_value_toward_floor() != 0) {
-                this->state_step = 4;
+                this->state_step = SWORD_STEP_DONE;
                 this->behavior_flags |= 0x40000;
-                this->set_indexed_flags(0, 0x08000000);
+                this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
             }
             break;
         }
@@ -1273,12 +1281,12 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 3;
-        this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
         zero = 0;
         this->behavior_flags &= 0xFFEFFFF8;
         this->attack_count = zero;
-        this->state_step = 3;
+        this->state_step = BACKSTEP_STEP_DONE;
         if (this->acquire_target(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
@@ -1287,49 +1295,49 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
             if (this->check_body_collision_at(this->backstep_angle + ANGLE_DEGREES(180), 80.0f) == 0) {
                 this->destination_direction.x *= -1.0f;
                 this->destination_direction.z *= -1.0f;
-                this->state_step = 0;
+                this->state_step = BACKSTEP_STEP_TURN;
                 this->move_speed = 7.111111f;
             }
         }
         this->set_active();
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 3) {
+        if (this->state_step == BACKSTEP_STEP_DONE) {
             if ((this->stealthed == 0) && (this->random_ratio() <= this->stealth_on_chance)) {
-                this->transition_enemy_state(SINOW_ZOA_STATE_STEALTH_ON);
+                this->transition_enemy_state(MODE_STEALTH_ON);
             } else if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
                     if (this->random_ratio() > me3_sinow_zoa_kind_param_tbls[this->kind_index]->support_tech_chance) {
-                        this->transition_enemy_state(SINOW_ZOA_STATE_CAST_BARTA);
+                        this->transition_enemy_state(MODE_CAST_BARTA);
                     } else {
-                        this->transition_enemy_state(SINOW_ZOA_STATE_CAST_TECHNIQUE);
+                        this->transition_enemy_state(MODE_CAST_TECHNIQUE);
                     }
                 } else {
-                    this->transition_enemy_state(SINOW_ZOA_STATE_CAST_BARTA);
+                    this->transition_enemy_state(MODE_CAST_BARTA);
                 }
             } else if (this->random_ratio() <= this->warp_chance) {
-                this->transition_enemy_state(SINOW_ZOA_STATE_WARP);
+                this->transition_enemy_state(MODE_WARP);
             } else {
-                this->transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+                this->transition_enemy_state(MODE_CHASE_TARGET);
             }
         }
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->state_step) {
-        case 0:
+        case BACKSTEP_STEP_TURN:
             this->rotation.y = approach_angle_limited(this->rotation.y, this->backstep_angle, ANGLE_DEGREES(70));
             if ((this->frame + this->play_speed) >= 15.0f) {
-                this->state_step = 1;
+                this->state_step = BACKSTEP_STEP_JUMP;
                 this->set_invulnerable();
                 play_sound_effect(0x4003A829, &this->position, 0, 0);
             }
             this->update_ground_contact();
             this->check_collisions();
             return;
-        case 1:
+        case BACKSTEP_STEP_JUMP:
             if ((this->frame + this->play_speed) >= 24.0f) {
-                this->state_step = 2;
+                this->state_step = BACKSTEP_STEP_LAND;
                 this->clear_invulnerable();
                 play_sound_effect(0x4003A82A, &this->position, 0, 0);
                 this->check_and_notify();
@@ -1337,9 +1345,9 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
             this->move_clamped_on_ground(this->destination_direction.x, this->destination_direction.z,
                                          this->move_speed);
             return;
-        case 2:
+        case BACKSTEP_STEP_LAND:
             if (this->test_motion_held()) {
-                this->state_step = 3;
+                this->state_step = BACKSTEP_STEP_DONE;
             }
             this->update_ground_contact();
             this->check_collisions();
@@ -1357,7 +1365,7 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         (this->requested_action) = 8;
-        this->set_next_mode(SINOW_ZOA_STATE_CAST_TECHNIQUE);
+        this->set_next_mode(MODE_CAST_TECHNIQUE);
         this->clear_intangible();
         (this->behavior_flags) &= ~0x100007;
         if ((this->stealthed) != 0) {
@@ -1365,16 +1373,16 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
             this->fade.reset_obstruction_fade();
             (this->behavior_flags) |= 0x100000;
             (this->behavior_flags) |= 0x40000;
-            this->clear_player_status_flag(0, 0x08000000);
-            (this->state_step) = 0;
+            this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+            (this->state_step) = CAST_TECHNIQUE_STEP_UNSTEALTH;
         } else {
-            (this->state_step) = 1;
+            (this->state_step) = CAST_TECHNIQUE_STEP_CAST;
         }
         (this->state_timer) = 0;
         break;
     case ENEMY_STATE_DECIDE:
         if ((this->state_timer) > me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->cast_duration) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+            this->transition_enemy_state(MODE_CHASE_TARGET);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -1382,28 +1390,28 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch ((this->state_step)) {
-        case 0:
+        case CAST_TECHNIQUE_STEP_UNSTEALTH:
             this->advance_animation();
             if (this->fade.advance_timer(0.2f) != 0) {
-                (this->state_step) = 1;
+                (this->state_step) = CAST_TECHNIQUE_STEP_CAST;
             }
-        case 1:
+        case CAST_TECHNIQUE_STEP_CAST:
             if (this->test_motion_held()) {
                 cast_technique();
                 if (check_v2_mode()) {
-                    (this->state_step) = 3;
+                    (this->state_step) = CAST_TECHNIQUE_STEP_SUPPORT;
                 } else if ((this->behavior_flags) & 0x100000) {
-                    (this->state_step) = 4;
+                    (this->state_step) = CAST_TECHNIQUE_STEP_RESTEALTH;
                 } else {
-                    (this->state_step) = 2;
+                    (this->state_step) = CAST_TECHNIQUE_STEP_WAIT;
                 }
                 (this->state_timer) = 0;
             }
             break;
-        case 2:
+        case CAST_TECHNIQUE_STEP_WAIT:
             (this->state_timer)++;
             break;
-        case 3:
+        case CAST_TECHNIQUE_STEP_SUPPORT:
             (this->state_timer)++;
             if ((this->state_timer) == 5) {
                 TTecSifta::create(
@@ -1414,18 +1422,18 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
                     this, &this->position,
                     clamp_frame_index(me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
                 if ((this->behavior_flags) & 0x100000) {
-                    (this->state_step) = 4;
+                    (this->state_step) = CAST_TECHNIQUE_STEP_RESTEALTH;
                 } else {
-                    (this->state_step) = 2;
+                    (this->state_step) = CAST_TECHNIQUE_STEP_WAIT;
                 }
                 (this->state_timer) = 0;
             }
             break;
-        case 4:
+        case CAST_TECHNIQUE_STEP_RESTEALTH:
             if (this->fade.decay_value_toward_floor() != 0) {
-                (this->state_step) = 2;
+                (this->state_step) = CAST_TECHNIQUE_STEP_WAIT;
                 (this->behavior_flags) |= 0x40000;
-                this->set_indexed_flags(0, 0x08000000);
+                this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
             }
             break;
         }
@@ -1438,7 +1446,7 @@ void TObjEneMe3SinowZoa::state_wait(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 9;
-        set_next_mode(SINOW_ZOA_STATE_WAIT);
+        set_next_mode(MODE_WAIT);
         this->behavior_flags &= 0xFFEFFFF8;
         this->set_intangible();
         this->attack_count = 0;
@@ -1446,9 +1454,9 @@ void TObjEneMe3SinowZoa::state_wait(s32 mode) {
         break;
     case ENEMY_STATE_DECIDE:
         if (update_linked_position(200.0f) != 0) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+            this->transition_enemy_state(MODE_CHASE_TARGET);
         } else if (this->state_step >= 90) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_VANISH);
+            this->transition_enemy_state(MODE_VANISH);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -1466,30 +1474,30 @@ void TObjEneMe3SinowZoa::state_vanish(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 8;
-        this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->set_intangible();
         this->behavior_flags &= ~0x100003;
         this->behavior_flags |= 4;
         this->fade.set_rate_from_divisor(30);
         this->fade.reset_color();
-        this->state_step = 1;
+        this->state_step = VANISH_STEP_FADE_OUT;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 2) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_RESET);
+        if (this->state_step == VANISH_STEP_DONE) {
+            this->transition_enemy_state(MODE_RESET);
         }
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->state_step) {
-        case 0:
+        case VANISH_STEP_MOTION_UNUSED:
             if (this->test_motion_held()) {
-                this->state_step = 1;
+                this->state_step = VANISH_STEP_FADE_OUT;
             }
             break;
-        case 1:
+        case VANISH_STEP_FADE_OUT:
             if (this->fade.decay_value_toward_floor() != 0) {
-                this->state_step = 2;
+                this->state_step = VANISH_STEP_DONE;
             }
             break;
         }
@@ -1515,7 +1523,7 @@ void TObjEneMe3SinowZoa::state_knockback(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
             if (this->stealthed == 1 && this->random_ratio() <= this->stealth_off_chance) {
-                this->transition_enemy_state(SINOW_ZOA_STATE_STEALTH_OFF);
+                this->transition_enemy_state(MODE_STEALTH_OFF);
             } else {
                 this->transition_enemy_state(this->next_mode);
             }
@@ -1550,17 +1558,17 @@ void TObjEneMe3SinowZoa::state_death(s32 mode) {
         this->refresh_and_send_entity_flags();
         this->disable_body_collision();
         this->behavior_flags &= 0xFFEFFFF8;
-        this->state_step = 0;
+        this->state_step = DEATH_STEP_FALL_DOWN;
         break;
     case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
-        case 0:
+        case DEATH_STEP_FALL_DOWN:
             this->advance_animation();
             if (this->is_passing_frame(18.0f) || this->is_passing_frame(28.0f)) {
                 play_sound_effect(0x4003A82A, &this->position, 0, 0);
             }
             if (this->test_motion_held()) {
-                this->state_step = 1;
+                this->state_step = DEATH_STEP_DELAY;
                 this->state_timer = 0;
                 v.x = 0.0f;
                 v.y = 10.0f;
@@ -1569,10 +1577,10 @@ void TObjEneMe3SinowZoa::state_death(s32 mode) {
                 spawn_effect_f8(&v, 20);
             }
             break;
-        case 1:
+        case DEATH_STEP_DELAY:
             this->state_timer += 1;
             if (this->state_timer >= 20) {
-                this->state_step = 2;
+                this->state_step = DEATH_STEP_DESTROY;
                 this->behavior_flags |= 2;
                 create_breakup_mdl(me3_sinow_zoa_breakup_model, &sinow_zoa_breakup_params, this->texlist,
                                    &this->position, this->rotation.y);
@@ -1584,7 +1592,7 @@ void TObjEneMe3SinowZoa::state_death(s32 mode) {
             }
             this->update_ground_contact();
             break;
-        case 2:
+        case DEATH_STEP_DESTROY:
             this->queue_destruction();
             break;
         }
@@ -1602,35 +1610,35 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 12;
-        this->set_next_mode(SINOW_ZOA_STATE_WARP);
+        this->set_next_mode(MODE_WARP);
         this->set_intangible();
         this->behavior_flags &= ~0x100006;
         this->behavior_flags |= 1;
-        this->state_step = 0;
+        this->state_step = WARP_STEP_MOTION;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 2) {
+        if (this->state_step == WARP_STEP_DONE) {
             this->stealthed = 1;
             this->behavior_flags |= 0x40000;
-            this->set_indexed_flags(0, 0x08000000);
+            this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
                     if (this->random_ratio() > me3_sinow_zoa_kind_param_tbls[this->kind_index]->support_tech_chance) {
-                        this->transition_enemy_state(SINOW_ZOA_STATE_CAST_BARTA);
+                        this->transition_enemy_state(MODE_CAST_BARTA);
                     } else {
-                        this->transition_enemy_state(SINOW_ZOA_STATE_CAST_TECHNIQUE);
+                        this->transition_enemy_state(MODE_CAST_TECHNIQUE);
                     }
                 } else {
-                    this->transition_enemy_state(SINOW_ZOA_STATE_CAST_BARTA);
+                    this->transition_enemy_state(MODE_CAST_BARTA);
                 }
             } else {
-                this->transition_enemy_state(SINOW_ZOA_STATE_FADE_IN);
+                this->transition_enemy_state(MODE_FADE_IN);
             }
         }
         break;
     case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
-        case 0:
+        case WARP_STEP_MOTION:
             this->advance_animation();
             if (this->test_motion_held()) {
                 this->behavior_flags |= 4;
@@ -1638,12 +1646,12 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
                 this->fade.set_rate_from_divisor(30);
                 VecCopy(&v, &this->position);
                 v.y = this->body_y - 20.0f;
-                this->state_step = 1;
+                this->state_step = WARP_STEP_FADE_OUT;
             }
             this->update_ground_contact();
             this->check_collisions();
             break;
-        case 1:
+        case WARP_STEP_FADE_OUT:
             if (this->fade.decay_value_toward_floor() != 0) {
                 this->behavior_flags |= 2;
                 if (this->update_linked_position(200.0f) != 0) {
@@ -1676,7 +1684,7 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
                         }
                     }
                 }
-                this->state_step = 2;
+                this->state_step = WARP_STEP_DONE;
             }
             break;
         }
@@ -1688,7 +1696,7 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
 }
 
 void TObjEneMe3SinowZoa::render() {
-    s32 mode;
+    s32 detail;
     s32 draw;
     s32 i;
 
@@ -1698,15 +1706,15 @@ void TObjEneMe3SinowZoa::render() {
     }
     is_alternate_variant();
     if (this->behavior_flags & 2) {
-        mode = 0;
+        detail = 0;
     } else if (is_online()) {
-        mode = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
+        detail = this->classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
     } else if (this->update_object_view_visibility(400.0f, 15.0f) != 0) {
-        mode = 1;
+        detail = 1;
     } else {
-        mode = 0;
+        detail = 0;
     }
-    if (mode != 0) {
+    if (detail != 0) {
         if (this->render_model_if_visible() != 0) {
             return;
         }
@@ -1747,7 +1755,7 @@ void TObjEneMe3SinowZoa::render() {
             translate_matrix(0, 0.0f, this->body_offset_y, 0.0f);
             rotate_matrix_y(0, this->rotation.y);
             me3_sinow_zoa_render_node_index = 0;
-            if (mode == 1) {
+            if (detail == 1) {
                 this->draw();
             } else {
                 this->draw_motion_model();
@@ -1842,7 +1850,7 @@ void TObjEneMe3SinowZoa::render_demo() {
                 }
             }
         }
-        if (mode == SINOW_ZOA_STATE_RESET) {
+        if (mode == MODE_RESET) {
             s32 idx = requested_action;
             if (idx < 0) {
                 idx = 0;
@@ -1882,21 +1890,21 @@ void TObjEneMe3SinowZoa::state_stealth_on(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 12;
-        this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= ~0x100002;
         this->behavior_flags |= 5;
         this->fade.set_rate_from_divisor(30);
         play_sound_effect(0x4003AD2F, &this->position, 0, 0);
-        this->state_step = 0;
+        this->state_step = STEALTH_ON_STEP_MOTION;
         break;
     case ENEMY_STATE_DECIDE:
-        if ((this->state_step == 1) && (this->fade.decay_value_toward_floor() != 0)) {
+        if ((this->state_step == STEALTH_ON_STEP_FADE_OUT) && (this->fade.decay_value_toward_floor() != 0)) {
             this->stealthed = 1;
-            this->transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+            this->transition_enemy_state(MODE_CHASE_TARGET);
             this->behavior_flags &= ~5;
             this->behavior_flags |= 0x40000;
-            this->set_indexed_flags(0, 0x08000000);
+            this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
             break;
         }
     case ENEMY_STATE_LEAVE:
@@ -1904,7 +1912,7 @@ void TObjEneMe3SinowZoa::state_stealth_on(s32 mode) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->test_motion_held()) {
-            this->state_step = 1;
+            this->state_step = STEALTH_ON_STEP_FADE_OUT;
         }
         this->update_ground_contact();
         this->check_collisions();
@@ -1916,19 +1924,19 @@ void TObjEneMe3SinowZoa::state_stealth_off(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 11;
-        this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= ~0x100002;
         this->behavior_flags |= 5;
         this->fade.set_rate_from_divisor(30);
         this->stealthed = 0;
         this->behavior_flags |= 0x40000;
-        this->clear_player_status_flag(0, 0x08000000U);
-        this->state_step = 0;
+        this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+        this->state_step = STEALTH_OFF_STEP_MOTION;
         break;
     case ENEMY_STATE_DECIDE:
-        if ((this->state_step == 1) && (this->fade.advance_toward_max() != 0)) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+        if ((this->state_step == STEALTH_OFF_STEP_FADE_IN) && (this->fade.advance_toward_max() != 0)) {
+            this->transition_enemy_state(MODE_CHASE_TARGET);
             this->behavior_flags &= ~5;
             break;
         }
@@ -1937,7 +1945,7 @@ void TObjEneMe3SinowZoa::state_stealth_off(s32 mode) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->test_motion_held()) {
-            this->state_step = 1;
+            this->state_step = STEALTH_OFF_STEP_FADE_IN;
         }
         this->update_ground_contact();
         this->check_collisions();
@@ -1974,24 +1982,24 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
         break;
     case ENEMY_STATE_ENTER:
         this->requested_action = 10;
-        this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->behavior_flags |= 0x10000;
         this->enemy_copy_target_destination();
-        this->state_step = 0;
+        this->state_step = CAST_BARTA_STEP_AIM;
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 5) {
-            this->transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+        if (this->state_step == CAST_BARTA_STEP_DONE) {
+            this->transition_enemy_state(MODE_CHASE_TARGET);
         }
         break;
     case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
-        case 0:
+        case CAST_BARTA_STEP_AIM:
         default:
             if (this->current_target == NULL) {
-                this->transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+                this->transition_enemy_state(MODE_CHASE_TARGET);
                 break;
             }
             angle = seek_destination(&diff);
@@ -2001,26 +2009,26 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
                     this->fade.reset_obstruction_fade();
                     this->behavior_flags |= 0x100000;
                     this->behavior_flags |= 0x40000;
-                    this->clear_player_status_flag(0, 0x08000000);
-                    this->state_step = 1;
+                    this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+                    this->state_step = CAST_BARTA_STEP_UNSTEALTH;
                 } else {
-                    this->state_step = 2;
+                    this->state_step = CAST_BARTA_STEP_CAST;
                 }
                 this->requested_action = 8;
             } else {
                 this->requested_action = 10;
             }
             break;
-        case 1:
+        case CAST_BARTA_STEP_UNSTEALTH:
             this->advance_animation();
             if (this->fade.advance_timer(0.2f) != 0) {
-                this->state_step = 2;
+                this->state_step = CAST_BARTA_STEP_CAST;
             }
-        case 2:
+        case CAST_BARTA_STEP_CAST:
             this->advance_animation();
             if (this->test_motion_held()) {
                 this->state_timer = 0;
-                this->state_step = 3;
+                this->state_step = CAST_BARTA_STEP_WAIT;
             }
             if (this->is_passing_frame(10.0f)) {
                 this->advance_animation();
@@ -2053,26 +2061,26 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
                             clamp_frame_index(me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
                     }
                 } else if (this->behavior_flags & 0x100000) {
-                    this->state_step = 4;
+                    this->state_step = CAST_BARTA_STEP_RESTEALTH;
                 } else {
-                    this->state_step = 5;
+                    this->state_step = CAST_BARTA_STEP_DONE;
                 }
             }
             break;
-        case 3:
+        case CAST_BARTA_STEP_WAIT:
             if (++this->state_timer >= 40) {
                 if (this->behavior_flags & 0x100000) {
-                    this->state_step = 4;
+                    this->state_step = CAST_BARTA_STEP_RESTEALTH;
                 } else {
-                    this->state_step = 5;
+                    this->state_step = CAST_BARTA_STEP_DONE;
                 }
             }
             break;
-        case 4:
+        case CAST_BARTA_STEP_RESTEALTH:
             if (this->fade.decay_value_toward_floor() != 0) {
-                this->state_step = 5;
+                this->state_step = CAST_BARTA_STEP_DONE;
                 this->behavior_flags |= 0x40000;
-                this->set_indexed_flags(0, 0x08000000);
+                this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
             }
             break;
         }
@@ -2088,25 +2096,26 @@ s32 TObjEneMe3SinowZoa::check_move_collision(const Vec *pos) {
     Vec saved_position;
     body = this->bodies;
     saved = body->flags;
-    body->flags = 0x9D01U;
+    body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                  COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     VecCopy(&saved_position, &this->position);
     VecCopy(&this->position, pos);
     clear_battle_param_slots();
     this->check_collisions();
     this->update_enemy_collision_flags();
-    if (body->flags & 0x80000) {
+    if (body->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         if (get_valid_target_player(this->current_target->get_entity_id()) == 0) {
             VecCopy(&this->position, &saved_position);
             clear_battle_param_slots();
             return 1;
         }
     }
-    if ((body->flags & 0x100000) && get_valid_target_player(this->entity_id) == 0) {
+    if ((body->flags & COLLISION_BODY_TOUCHES_ENEMY) && get_valid_target_player(this->entity_id) == 0) {
         VecCopy(&this->position, &saved_position);
         clear_battle_param_slots();
         return 1;
     }
-    r = (body->flags & 0x200000) != 0;
+    r = (body->flags & COLLISION_BODY_TOUCHES_OBJECT) != 0;
     VecCopy(&this->position, &saved_position);
     clear_battle_param_slots();
     copy_collision_body(body, &sinow_zoa_collision_parts);
@@ -2118,9 +2127,9 @@ f32 TObjEneMe3SinowZoa::receive_direct_attack(TObjBase *source, DirectAttackPayl
                                               s32, s32) {
     f32 damage = TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
     if (this->stealthed == 1 && random_ratio() <= this->stealth_off_chance) {
-        transition_enemy_state(SINOW_ZOA_STATE_STEALTH_OFF);
-    } else if (mode == SINOW_ZOA_STATE_CHASE) {
-        transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+        transition_enemy_state(MODE_STEALTH_OFF);
+    } else if (mode == MODE_CHASE) {
+        transition_enemy_state(MODE_CHASE_TARGET);
     }
     return damage;
 }
@@ -2134,7 +2143,7 @@ TObjEneMe3SinowZoaReal::TObjEneMe3SinowZoaReal(TObject *parent, EnemyPlacement *
     invoke_initialization_hook(set_data);
     setup_move_bounds();
     init_enemy();
-    mode = SINOW_ZOA_STATE_RESET;
+    mode = MODE_RESET;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -2151,10 +2160,10 @@ void TObjEneMe3SinowZoaReal::run_hit_reaction() {
 void TObjEneMe3SinowZoaReal::select_next_attack_state() {
     this->attack_count += 1;
     if ((this->attack_count >= 2) || (this->random_ratio() < 0.5f)) {
-        transition_enemy_state(SINOW_ZOA_STATE_BACKSTEP);
+        transition_enemy_state(MODE_BACKSTEP);
         return;
     }
-    transition_enemy_state(SINOW_ZOA_STATE_CHASE_TARGET);
+    transition_enemy_state(MODE_CHASE_TARGET);
 }
 
 void TObjEneMe3SinowZoaReal::on_target_lost() {}

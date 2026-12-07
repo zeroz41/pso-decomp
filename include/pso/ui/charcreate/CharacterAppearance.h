@@ -27,11 +27,24 @@ struct CharacterAppearanceFields {
 };
 
 LAYOUT_ASSERT(CharacterAppearanceFields_size, sizeof(CharacterAppearanceFields) == 0x50);
+
 LAYOUT_ASSERT(CharacterAppearanceFields_head, offsetof(CharacterAppearanceFields, head) == 0x3e);
 LAYOUT_ASSERT(CharacterAppearanceFields_rgb, offsetof(CharacterAppearanceFields, red) == 0x42);
 LAYOUT_ASSERT(CharacterAppearanceFields_extraModel, offsetof(CharacterAppearanceFields, extraModel) == 0x1C);
 LAYOUT_ASSERT(CharacterAppearanceFields_flags, offsetof(CharacterAppearanceFields, flags) == 0x32);
 LAYOUT_ASSERT(CharacterAppearanceFields_hair, offsetof(CharacterAppearanceFields, hair) == 0x40);
+
+// One of the appearance choices of character creation: the index of its field counted from
+// CharacterAppearanceFields::costume and of its number of choices in CharacterClassAppearance::counts.
+// The kind of a creation main menu row and of the TObjCMAssignMenu it opens.
+enum cm_appearance_kind_id {
+    CM_APPEARANCE_KIND_NONE = -1, // a menu row that sets no appearance field
+    CM_APPEARANCE_KIND_COSTUME = 0,
+    CM_APPEARANCE_KIND_SKIN = 1,
+    CM_APPEARANCE_KIND_FACE = 2,
+    CM_APPEARANCE_KIND_HEAD = 3,
+    CM_APPEARANCE_KIND_HAIR = 4,
+};
 
 f32 calc_character_height(CharacterAppearanceFields *appearance);
 

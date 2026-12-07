@@ -13,7 +13,9 @@ struct TechniqueParams {
     s16 tp_cost;      // the TP the cast takes (callers subtract it from the player's TP)
     s16 charge_speed; // "CH_SPD" in TTecShot's readout; lowered per level above 4, at least 0
     s16 mental;       // "MENTAL" in TTecShot's readout; raised by mental_per_level per level
-    s16 effect_kind;  // 1 Foie line, 2 Barta line, 3 Zonde line and Grants, 5 Megid, 6-14 one per support technique
+    // an attack_kind_id: the technique's kind, except ATTACK_KIND_ICE for Barta (its hit is ICE_NO_FREEZE) and
+    // ATTACK_KIND_THUNDER for Grants (its hit is LIGHT)
+    s16 effect_kind;
     s32 angle; // angle units in the table; Foie, Rafoie, Barta, Gibarta and Megid still multiply it by DEGREES_TO_ANGLE
     s32 pad_1C;   // angle-unit values in the table (40 or 90 degrees); only copied
     s16 duration; // frames an area lasts (RaBarta); lowered every 5 or 10 levels, at least 10

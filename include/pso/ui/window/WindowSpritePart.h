@@ -37,7 +37,7 @@ public:
     void set_sprite_uv_bounds(f32 u0, f32 v0, f32 u1, f32 v1);
     void set_sprite_uv_from_pixels(f32 x, f32 y);
     void set_sprite_dimensions(f32 width, f32 height);
-    // Shows the guild card help panel for help_mode (hidden for 0xE).
+    // Shows the status icon help_mode (a status_effect_icon_id; hidden for STATUS_EFFECT_ICON_NONE).
     void set_help_mode(s32 help_mode);
 };
 

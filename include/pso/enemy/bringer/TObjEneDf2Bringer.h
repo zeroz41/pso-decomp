@@ -29,23 +29,64 @@ struct BringerParameters {
     s32 rush_distance;   // farther than this it charges
 };
 
-// The states (TObjEneDf2Bringer::mode), named after their handlers in dispatch_action. START is the constructor's
-// state and moves on to HIDDEN at once.
-enum TObjEneDf2Bringer_state {
-    CHAOS_BRINGER_STATE_START = 0,
-    CHAOS_BRINGER_STATE_HIDDEN = 1,
-    CHAOS_BRINGER_STATE_EMERGE = 2,
-    CHAOS_BRINGER_STATE_FADE_OUT = 3,
-    CHAOS_BRINGER_STATE_WALK = 4,
-    CHAOS_BRINGER_STATE_RUSH = 5,
-    CHAOS_BRINGER_STATE_SLASH = 6,
-    CHAOS_BRINGER_STATE_STAGGER = 7,
-    CHAOS_BRINGER_STATE_SHOT = 8,
-    CHAOS_BRINGER_STATE_DAMAGE = 9,
-    CHAOS_BRINGER_STATE_DEATH = 10,
-};
-
 struct TObjEneDf2Bringer : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action. STATE_INIT is the constructor's state and
+    // moves on to STATE_HIDDEN at once.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_HIDDEN = 1,
+        STATE_EMERGE = 2,
+        STATE_FADE_OUT = 3,
+        STATE_WALK = 4,
+        STATE_RUSH = 5,
+        STATE_SLASH = 6,
+        STATE_STAGGER = 7,
+        STATE_SHOT = 8,
+        STATE_DAMAGE = 9,
+        STATE_DEATH = 10,
+    };
+
+    // The steps (step) of the handlers that run in several steps.
+    enum rush_step_id {
+        RUSH_STEP_WIND_UP = 0, // the starting motion to its end, turning to the target
+        RUSH_STEP_RUSH = 1,    // runs until it hits something or passes the target
+        RUSH_STEP_BRAKE = 2,   // slows down; the stop motion after 10 frames
+        RUSH_STEP_DONE = 3,    // on to the next stage or the stagger state
+    };
+
+    enum shot_step_id {
+        SHOT_STEP_DRAIN = 0, // the ring at frame 8, drains the visible players' TP at frame 12
+        SHOT_STEP_TURN = 1,  // to the farthest visible player
+        SHOT_STEP_SHOOT = 2, // the shot at frame 14; in v2 up to three shots
+        SHOT_STEP_REST = 3,  // 60 frames
+        SHOT_STEP_DONE = 4,  // back to the walk state
+    };
+
+    enum fade_out_step_id {
+        FADE_OUT_STEP_WAIT_FOR_TARGET = 0, // 60 frames with no target in reach
+        FADE_OUT_STEP_FADE_OUT = 1,        // until the body has faded away
+        FADE_OUT_STEP_TARGET_FOUND = 2,    // a target came into reach: back to the walk state
+        FADE_OUT_STEP_FADED_OUT = 3,       // on to the hidden state
+    };
+
+    enum walk_step_id {
+        WALK_STEP_WALK = 0,     // toward the target
+        WALK_STEP_IN_REACH = 1, // within attack_distance and facing the target: on to the slash state
+    };
+
+    // The emerge and slash handlers keep their step in counter (step counts frames there).
+    enum emerge_step_id {
+        EMERGE_STEP_WALK = 0, // walks in for 20 frames while it fades in
+        EMERGE_STEP_STOP = 1, // the stop motion to its end
+        EMERGE_STEP_DONE = 2, // on to the walk state
+    };
+
+    enum slash_step_id {
+        SLASH_STEP_SLASH = 0,   // the slash motion to its end
+        SLASH_STEP_RECOVER = 1, // slash_recover_frames
+        SLASH_STEP_DONE = 2,    // on to the next stage or the walk state
+    };
+
     TObjEneDf2Bringer(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneDf2Bringer();
     virtual s32 acquire_target(f32);

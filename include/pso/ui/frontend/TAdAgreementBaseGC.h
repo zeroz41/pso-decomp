@@ -10,6 +10,16 @@ struct WindowDrawContext;
 class TAdSelectCurGC;
 
 struct TAdAgreementBaseGC : public TObject {
+    // The update_state states, named after the code each case runs.
+    enum state_id {
+        STATE_OPEN = 0,    // create_agreement_callback
+        STATE_SELECT = 1,  // waits for the cursor's choice or B
+        STATE_CLOSING = 2, // closes the window, then enters next_state
+        STATE_AGREE = 3,   // on_agree
+        STATE_DECLINE = 4, // on_decline
+        STATE_CANCEL = 5,  // on_cancel
+    };
+
     TAdAgreementBaseGC(TObject *parent);
     virtual ~TAdAgreementBaseGC();
     virtual void on_closing();

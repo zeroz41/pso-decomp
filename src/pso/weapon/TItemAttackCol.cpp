@@ -52,8 +52,10 @@ TItemAttackColBase::TItemAttackColBase(TObject *parent, AttackColParams *params)
     body.offset.z = 0.0f;
     body.radius = params->radius;
     body.half_width = 0.0f;
-    body.shape = 0;
-    body.flags = 0x41F07;
+    body.shape = COLLISION_SHAPE_SPHERE;
+    body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
+                 COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+                 COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ATTACK;
     body.center.x = 0.0f;
     body.center.y = 0.0f;
     body.center.z = 0.0f;
@@ -133,8 +135,9 @@ s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
         this->room != hit->target->get_room()) {
         ok = 0;
     }
-    if (hit->target->test_actor_flags(0x04000000) || ((flags = hit->target->bodies[hit->body].flags) & 0x02000000) ||
-        (flags & 0x1000) || (flags & 0x80)) {
+    if (hit->target->test_actor_flags(ACTOR_FLAG_INVULNERABLE) ||
+        ((flags = hit->target->bodies[hit->body].flags) & COLLISION_BODY_INVULNERABLE) ||
+        (flags & COLLISION_BODY_NO_RESPONSE_ATTACK) || (flags & COLLISION_BODY_IGNORE_ATTACK)) {
         ok = 0;
     }
     if (ok != 0) {
@@ -169,7 +172,7 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
     TObjChara *target;
     TObjPlayer *player;
     TItem *item;
-    s32 kind;
+    player_attack_kind kind;
     f32 dealt;
     target = (TObjChara *)hit->target;
     player = get_player_by_client_id(this->client_id);
@@ -180,14 +183,14 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
         kind = this->attack_kind;
         dealt = 0.0f;
         switch (kind) {
-        case 0:
+        case PLAYER_ATTACK_KIND_NORMAL:
             dealt = target->receive_physical_attack(player, this->damage_scale);
             break;
-        case 1:
+        case PLAYER_ATTACK_KIND_HEAVY:
             dealt = target->receive_physical_attack(player, this->damage_scale);
             target->apply_knockback_from_attacker(player, 0.1f * dealt);
             break;
-        case 2:
+        case PLAYER_ATTACK_KIND_SPECIAL:
             target->receive_weapon_special_attack(player, target_body);
             break;
         }
@@ -217,7 +220,7 @@ void reset_attack_params(AttackColParams *params) {
     params->item_id = -1;
     params->accuracy = 0.0f;
     params->damage_scale = 1.0f;
-    params->attack_kind = 0;
+    params->attack_kind = PLAYER_ATTACK_KIND_NORMAL;
 }
 
 WeaponEffectDescriptor *reset_weapon_effect_descriptor(WeaponEffectDescriptor *params) {
@@ -248,7 +251,7 @@ void TItemAttackCol::create(TObject *parent, WeaponEffectDescriptor *params) {
 TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) : TItemAttackColBase(parent, params) {
     m_name = name;
     VecCopy(&start_position, &params->position);
-    if (params->flags & 1) {
+    if (params->flags & ATTACK_COL_FLAG_AIMED) {
         VecCopy(&velocity, &params->direction);
         normalize_vector(&velocity);
         rotation[0] = -(s32)(RADIANS_TO_ANGLE *
@@ -281,7 +284,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     extra_scale[1] = 1.0f;
     extra_scale[2] = 1.0f;
     hit_wall_flags.reset();
-    if (params->flags & 2) {
+    if (params->flags & ATTACK_COL_FLAG_STAR_LIGHT) {
         const StarLightParameters star = {
             params->star_width,
             7.0f,
@@ -296,7 +299,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     hit_wall = params->wall_effect;
     hit_object = params->hit_effect;
     flags = params->flags;
-    if (params->flags & 0x800) {
+    if (params->flags & ATTACK_COL_FLAG_INSTANT) {
         check_object_hits();
         if (hit_wall != NULL) {
             hit_wall(item_id, &body_set.position, &velocity);
@@ -324,8 +327,9 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
         } else {
             trail_particle = NULL;
         }
-        if (params->flags & 0x10) {
-            continuous_particle = spawn_continuous_particle_effect_with_flags(&body_set.position, 414, 0x2000);
+        if (params->flags & ATTACK_COL_FLAG_REFRACTION_PARTICLE) {
+            continuous_particle =
+                spawn_continuous_particle_effect_with_flags(&body_set.position, 414, PARTICLE_FLAG_REFRACTION);
         } else {
             continuous_particle = NULL;
         }
@@ -357,10 +361,10 @@ void TItemAttackCol::run_task() {
         disallow_rendering();
         return;
     }
-    if (flags & 4) {
+    if (flags & ATTACK_COL_FLAG_ROLL) {
         shift_collision_bounds();
     }
-    if (flags & 0x20) {
+    if (flags & ATTACK_COL_FLAG_SPIN) {
         spin[1] += ANGLE_DEGREES(12);
     }
     this->move_by_velocity();
@@ -429,12 +433,12 @@ void TItemAttackCol::move_by_velocity() {
 }
 
 void TItemAttackCol::on_hit(ActorBodyHit *hit) {
-    if (!(flags & 0x80)) {
+    if (!(flags & ATTACK_COL_FLAG_NO_DIRECT_HIT)) {
         if (resolve_attack_col_hit(hit) != 0) {
             if (hit_object != NULL) {
                 hit_object(item_id, hit, &velocity);
             }
-            if (flags & 0x100) {
+            if (flags & ATTACK_COL_FLAG_DAMAGE_FALLOFF) {
                 damage_scale *= 0.75f;
             }
         }
@@ -442,7 +446,7 @@ void TItemAttackCol::on_hit(ActorBodyHit *hit) {
         if (hit_object != NULL) {
             hit_object(item_id, hit, &velocity);
         }
-        if (flags & 0x200) {
+        if (flags & ATTACK_COL_FLAG_WEAPON_HIT) {
             TItemWeapon *weapon = (TItemWeapon *)find_item_by_id(item_id);
             TObjPlayer *attacker = get_player_by_client_id(client_id);
             if (weapon != NULL) {
@@ -463,9 +467,9 @@ void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) {
 }
 
 // Called for each node of the model before add_to_active_list counts it:
-// with flag 8 the second node drawn gets the collider's extra rotation and scale.
+// with ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM the second node drawn gets the collider's extra rotation and scale.
 void apply_extra_node_transform(TItemAttackCol *col, NJS_OBJECT *node) {
-    if ((col->flags & 8) && attack_collider_active_count == 1) {
+    if ((col->flags & ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM) && attack_collider_active_count == 1) {
         rotate_matrix_by_node_angles(col->extra_rotation, 1);
         scale_current_matrix(col->extra_scale);
     }

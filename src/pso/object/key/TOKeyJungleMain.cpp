@@ -27,9 +27,11 @@ const char *bm_obj_jungle_mkey_motion_names[] = { "fe_obj_start_sw_naka.njm", "f
 BmlResourceDescriptor bm_obj_jungle_mkey_resource_descriptor = {
     "bm_obj_jungle_mkey.bml", bm_obj_jungle_mkey_model_names, bm_obj_jungle_mkey_motion_names, 2, 2,
 };
+// clang-format off
 CollisionBody TOKeyJungleMain_collision_body_parts[] = {
-    { { 0.0f, 10.0f, 0.0f }, 5.0f, 5.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 10.0f, 0.0f }, 5.0f, 5.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *key_jungle_main_class_name = "TOKeyJungleMain";
 BmlResource *key_jungle_main_static_model_resource;
 

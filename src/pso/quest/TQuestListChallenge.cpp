@@ -90,24 +90,24 @@ void TQuestListChallenge::handle_confirm_select() {
                 s32 index = list_window->get_cursor_value();
                 const QuestListStageEntry *catalog = entries;
                 prepare_offline_quest_filenames(catalog[index].filename);
-                set_state(CHALLENGE_LIST_STATE_ACCEPT);
+                set_state(QUEST_LIST_CHALLENGE_ACCEPT);
                 return;
             }
             if (selected_menu_value == 1) {
                 close_windows();
                 if (sequence != NULL) {
-                    sequence->display_guild_message(25, 0x80);
+                    sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 0x80);
                 }
-                set_state(CHALLENGE_LIST_STATE_OPEN_LIST);
+                set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
                 return;
             }
         }
         if (confirmation != NULL && confirmation->is_cancelled() == 1) {
             close_windows();
             if (sequence != NULL) {
-                sequence->display_guild_message(25, 0x80);
+                sequence->display_guild_message(GUILD_TEXT_RECOMMENDATIONS, 0x80);
             }
-            set_state(CHALLENGE_LIST_STATE_OPEN_LIST);
+            set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
         }
     }
 }
@@ -143,7 +143,7 @@ void TQuestListChallenge::update_selection() {
         }
     }
     if (list_window != NULL && list_window->is_cancelled() == 1) {
-        set_state(CHALLENGE_LIST_STATE_CANCEL);
+        set_state(QUEST_LIST_CHALLENGE_CANCEL);
         return;
     }
     if (list_window != NULL && list_window->is_decided() == 1) {
@@ -164,9 +164,9 @@ void TQuestListChallenge::update_selection() {
             confirmation = create_quest_confirmation_menu(get_window_layout_position(43), id, NULL, NULL);
             confirmation->set_position_xy(get_scale(), get_scale());
             if (sequence != NULL) {
-                sequence->display_guild_message(5, 0x80);
+                sequence->display_guild_message(GUILD_TEXT_TAKE_OFFER, 0x80);
             }
-            set_state(CHALLENGE_LIST_STATE_CONFIRM);
+            set_state(QUEST_LIST_CHALLENGE_CONFIRM);
         }
     }
 }
@@ -178,13 +178,13 @@ void TQuestListChallenge::create_quest_list_window() {
 
     if (sequence->is_message_ready() && list_window == NULL) {
         id = player->get_entity_id();
-        list_window = create_item_list_window(get_guild_text(0), 64, id);
+        list_window = create_item_list_window(get_guild_text(GUILD_TEXT_TITLE), 64, id);
         for (i = 0; i < count; i++) {
             e = get_quest_list_text(text_group, entries[i].title_text);
             list_window->add_list_entry(44, e, i);
         }
         list_window->calc_content_extent();
-        set_state(CHALLENGE_LIST_STATE_SELECT);
+        set_state(QUEST_LIST_CHALLENGE_SELECT);
     }
 }
 
@@ -250,7 +250,7 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
         count = 8;
         break;
     }
-    set_state(CHALLENGE_LIST_STATE_OPEN_LIST);
+    set_state(QUEST_LIST_CHALLENGE_CREATE_LIST);
     quest_list_challenge_active_instance = this;
 }
 

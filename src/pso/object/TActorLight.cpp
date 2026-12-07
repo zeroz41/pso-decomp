@@ -373,7 +373,7 @@ TechniqueContactList *TTecShot::query_technique_enemy_contacts(TObjBase *source)
                     break;
                 }
             }
-        } else if ((pd->actorFlags & ACTOR_FLAG_OBJECT) && !(pd->actorFlags & 0x80000000)) {
+        } else if ((pd->actorFlags & ACTOR_FLAG_OBJECT) && !(pd->actorFlags & ACTOR_FLAG_ITEM)) {
             if (collidable->find_actor_body_contact(pd, 10000.0f) != 0) {
                 return 0;
             }

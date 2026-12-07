@@ -10,6 +10,28 @@ struct NJS_OBJECT;
 class TAttackTraceStrip;
 
 struct TObjEneDolmOlm : public TObjEneBeastBase {
+    // The modes the Dolmolm adds to TObjEneBeastBase::mode_id, named after their handlers in run_task.
+    enum mode_id { MODE_RETREAT = 10, MODE_SPECIAL_ATTACK = 11 };
+
+    // The phases (phase) of the handlers that run in several phases.
+    enum appear_phase_id {
+        APPEAR_PHASE_START = 0,   // fades in only when appearing is set
+        APPEAR_PHASE_FADE_IN = 1, // until the fade reaches its maximum
+        APPEAR_PHASE_DONE = 2,    // on to the idle mode
+    };
+
+    enum retreat_phase_id {
+        RETREAT_PHASE_START = 0,   // the walk motion at double speed
+        RETREAT_PHASE_RETREAT = 1, // backs away until it has gone 50 units or is out of the target's reach
+        RETREAT_PHASE_DONE = 2,    // back to the approach mode
+    };
+
+    // The subtypes (subtype, from the set data), named after the rt index each one registers.
+    enum subtype_id {
+        SUBTYPE_DOLMOLM = 0,
+        SUBTYPE_DOLMDARL = 2,
+    };
+
     TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data);
     static TObjEnemy *create(EnemyPlacement *set_data);
     virtual ~TObjEneDolmOlm();
@@ -19,8 +41,8 @@ struct TObjEneDolmOlm : public TObjEneBeastBase {
     s32 check_path_ahead(s32 angle, f32 speed);
     // clamps variant to 0/1, loads its model, resamples the attack trails and sets the mode odds (name inferred)
     void apply_variant();
-    void update_retreat();        // mode 10 (name inferred)
-    void update_special_attack(); // mode 11 (name inferred)
+    void update_retreat();        // MODE_RETREAT (name inferred)
+    void update_special_attack(); // MODE_SPECIAL_ATTACK (name inferred)
     void spawn_ground_effects(Vec *pos);
     virtual void run_attack_action();
     virtual void run_idle_action();
@@ -37,11 +59,11 @@ struct TObjEneDolmOlm : public TObjEneBeastBase {
     virtual void update_attack_trail();
     TObjEnemyColorFade fade;
     TAttackTraceStrip *attack_traces[2]; // driven by update_attack_trail
-    f32 retreat_chance;        // 0.3 + parameters[2]: select_post_attack_mode's odds of mode 10 (update_retreat)
-    f32 special_attack_chance; // 0.3 + parameters[3]: run_attack_action's odds of mode 11 (update_special_attack)
-    f32 retreat_distance;      // how far update_retreat has backed away; it stops at 50
-    Vec floor_point;           // the floor hit under it, or its position off a reflecting floor
-    u32 floor_flags;           // the floor hit's flags; 0x4000 is a reflecting floor
+    f32 retreat_chance;                  // 0.3 + parameters[2]: select_post_attack_mode's odds of MODE_RETREAT
+    f32 special_attack_chance;           // 0.3 + parameters[3]: run_attack_action's odds of MODE_SPECIAL_ATTACK
+    f32 retreat_distance;                // how far update_retreat has backed away; it stops at 50
+    Vec floor_point;                     // the floor hit under it, or its position off a reflecting floor
+    u32 floor_flags;                     // the floor hit's flags; 0x4000 is a reflecting floor
     void load_params_from_table(s32 i);
     static void load_shared_resources();
     static void free_shared_resources();
@@ -60,10 +82,10 @@ struct TObjMotionAction;
 // What dispatch_shared_handler_a(78 / 79) gives each variant.
 struct DolmOlmBehaviorParams {
     f32 params[4];     // the ctor copies them to far_move_speed, far_anim_speed, near_move_speed and near_anim_speed
-    f32 special_range; // how near the target has to be for mode 11 (update_special_attack)
+    f32 special_range; // how near the target has to be for TObjEneDolmOlm::MODE_SPECIAL_ATTACK
     f32 pad_14;
-    s32 special_angle; // how far off its heading the target may be for mode 11's hit
-    s32 special_power; // mode 11's hit passes 30 times this to TObjPlayer::play_effect
+    s32 special_angle; // how far off its heading the target may be for TObjEneDolmOlm::MODE_SPECIAL_ATTACK's hit
+    s32 special_power; // TObjEneDolmOlm::MODE_SPECIAL_ATTACK's hit passes 30 times this to TObjPlayer::play_effect
 };
 
 s32 max_difficulty_level_stub(void);

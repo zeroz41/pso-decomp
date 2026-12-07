@@ -25,7 +25,7 @@ TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, TItemData 
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
-    state = 0;
+    state = WEAPON_OPEN_STATE_CLOSED;
     model_offset.x = model_offset.y = model_offset.z = 0.0f;
 }
 
@@ -33,7 +33,7 @@ TItemWeaponYasminkov7000V::~TItemWeaponYasminkov7000V() {}
 
 void TItemWeaponYasminkov7000V::emit_marker_effects() {
     Vec muzzle;
-    this->state = 2;
+    this->state = WEAPON_OPEN_STATE_OPENING;
     get_gun_point(&muzzle);
     spawn_particle_effect(&muzzle, 9);
 }
@@ -43,24 +43,24 @@ void TItemWeaponYasminkov7000V::update_weapon() {
     s32 casing_angles[3];
     s32 angle;
     switch (this->state) {
-    case 1:
+    case WEAPON_OPEN_STATE_CLOSING:
         this->model_offset.y -= 0.90000004f;
         if (this->model_offset.y <= 0.0f) {
             this->model_offset.y = 0.0f;
-            this->state = 0;
+            this->state = WEAPON_OPEN_STATE_CLOSED;
             break;
         }
         break;
-    case 2:
+    case WEAPON_OPEN_STATE_OPENING:
         this->model_offset.y += 0.90000004f;
         if (2.7f <= this->model_offset.y) {
             this->model_offset.y = 2.7f;
-            this->state = 3;
+            this->state = WEAPON_OPEN_STATE_OPEN;
             break;
         }
         break;
-    case 3:
-        this->state = 1;
+    case WEAPON_OPEN_STATE_OPEN:
+        this->state = WEAPON_OPEN_STATE_CLOSING;
         angle = this->owner->rotation.y - ANGLE_DEGREES(90);
         casing_velocity.x = sin_table_lookup(angle);
         casing_velocity.y = 1.0f;

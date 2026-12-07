@@ -105,7 +105,7 @@ s32 TWindowSubTechnique::lookup_technique(s16 technique, s32 client) {
     if (player == NULL) {
         return 0;
     }
-    return player->can_use_palette_action(3, technique);
+    return player->can_use_palette_action(ACTION_PALETTE_MODE_TECHNIQUE, technique);
 }
 
 void TWindowSubTechnique::draw_technique_row(s16 id, s32 client, TWindowMenu *list) {
@@ -139,8 +139,9 @@ void TWindowSubTechnique::rebuildTechniqueList(TWindowMenu *list, s32 category) 
 
 TWindowMenu *TWindowSubTechnique::create_title_window(s32 category) {
     TWindowMenu *titled_window_menu;
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(19), 5,
-                                                   TWindowSubStatusDisp::get_message_10(48), playerIndex);
+    titled_window_menu =
+        create_titled_window_menu(get_window_layout_position(19), 5,
+                                  TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUES_TITLE), playerIndex);
     titled_window_menu->set_depth(get_main_menu_layer_depth(parent_menu, 1));
     titled_window_menu->set_flag70_bit100();
     titled_window_menu->set_flag70_bit10();
@@ -150,15 +151,19 @@ TWindowMenu *TWindowSubTechnique::create_title_window(s32 category) {
 TWindowMenu *TWindowSubTechnique::open_menu() {
     TWindowMenu *titled_window_menu;
 
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(18), 5,
-                                                   TWindowSubStatusDisp::get_message_10(47), this->playerIndex);
+    titled_window_menu =
+        create_titled_window_menu(get_window_layout_position(18), 5,
+                                  TWindowSubStatusDisp::get_message_10(TEXT_MENU_TYPE_TITLE), this->playerIndex);
     titled_window_menu->set_depth(get_main_menu_layer_depth(parent_menu, 0));
     titled_window_menu->set_flag70_bit100();
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(156), 6, 0);
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(157), 6, 1);
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(158), 6, 2);
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(159), 6, 3);
-    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(160), 6, 4);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_SIMPLE_ATTACK), 6,
+                                       0);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_NORMAL_ATTACK), 6,
+                                       1);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_HARD_ATTACK), 6,
+                                       2);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_HEAL), 6, 3);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TECHNIQUE_TYPE_SUPPORT), 6, 4);
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(179.0f);
     titled_window_menu->align_menu_entry_positions();
@@ -189,7 +194,7 @@ void TWindowSubTechnique::update_selected_help(s16 technique) {
                 text_builder_append(get_technique_description_text(TECHNIQUE_COUNT));
                 text_builder_append_int(cast_technique_level + 1);
             }
-            text_builder_append(get_help_text_string(46));
+            text_builder_append(get_help_text_string(TEXT_HELP_REQUIRED_TP));
             text_builder_append_int(calc_technique_parameters(technique, cast_technique_level, NO_ENTITY_ID)->tp_cost);
             text_builder_append(get_technique_description_text(technique));
             help_window->append_line(get_shared_text_buffer(), 0x82);
@@ -203,8 +208,8 @@ void TWindowSubTechnique::run_task() {
     s32 port = is_player_input_active(playerIndex);
     TObjPlayer *player = get_player_by_client_id(playerIndex);
     switch (state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_OPEN_CATEGORY_MENU:
         if (help_window != NULL) {
             help_window->close();
             help_window = NULL;
@@ -217,8 +222,8 @@ void TWindowSubTechnique::run_task() {
         technique_menu->set_status_flag_80();
         get_current_selection(&shown_tp, &shown_hold_status, playerIndex);
         category_menu->clear_flag_and_release();
-        state = 2;
-    case 2: {
+        state = STATE_CATEGORY_MENU;
+    case STATE_CATEGORY_MENU: {
         s32 r = category_changed();
         if (r == 1 || update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
             rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
@@ -228,13 +233,13 @@ void TWindowSubTechnique::run_task() {
         }
         if (category_menu->is_cancelled()) {
             parent_menu->on_submenu_closed();
-            state = 6;
+            state = STATE_CLOSED;
         } else if (category_menu->is_decided()) {
-            state = 3;
+            state = STATE_OPEN_TECHNIQUE_MENU;
         }
         break;
     }
-    case 3:
+    case STATE_OPEN_TECHNIQUE_MENU:
         help_window =
             TWindowMessage::create(get_window_layout_position(20), technique_help_window_size, 1, playerIndex);
         help_window->set_depth(get_main_menu_layer_depth(parent_menu, 2));
@@ -243,33 +248,33 @@ void TWindowSubTechnique::run_task() {
         technique_menu->show_selection_highlight();
         technique_menu->clear_flag_and_release();
         technique_menu->clear_cancelled();
-        state = 4;
-    case 4:
+        state = STATE_TECHNIQUE_MENU;
+    case STATE_TECHNIQUE_MENU:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
             rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
         }
         update_selected_help((s16)technique_menu->get_selected_value());
         if (technique_menu->is_cancelled()) {
-            state = 1;
+            state = STATE_OPEN_CATEGORY_MENU;
         }
         if (technique_menu->is_decided()) {
-            state = 5;
+            state = STATE_TECHNIQUE_DECIDED;
         }
         break;
-    case 5:
+    case STATE_TECHNIQUE_DECIDED:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (is_technique_available(technique_menu->get_selected_value(), playerIndex) == 0 ||
             test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
-            state = 1;
+            state = STATE_OPEN_CATEGORY_MENU;
         } else if (player->try_equip_item((s16)technique_menu->get_selected_value()) != 0) {
-            state = 1;
+            state = STATE_OPEN_CATEGORY_MENU;
         }
         break;
-    case 6:
+    case STATE_CLOSED:
         break;
     }
 }
@@ -298,7 +303,7 @@ TWindowSubTechnique::TWindowSubTechnique(TWindowMainMenu *parent, s32 client) : 
     help_window = NULL;
     current_category = -1;
     help_technique = TECHNIQUE_NONE;
-    state = 0;
+    state = STATE_INIT;
 }
 
 const char *get_technique_description_text(s32 technique) {

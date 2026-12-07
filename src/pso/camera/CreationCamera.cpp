@@ -139,14 +139,14 @@ void CreationCamera::update_auto() {
 void CreationCamera::frame_menu_selection() {
     CreationCameraShot wanted;
     switch (get_character_creation_selected_entry_id()) {
-    case 0:
-    case 1:
-    case 2:
-    case 4:
+    case CM_MAIN_MENU_ENTRY_HEAD:
+    case CM_MAIN_MENU_ENTRY_FACE:
+    case CM_MAIN_MENU_ENTRY_HAIR:
+    case CM_MAIN_MENU_ENTRY_SKIN:
         wanted = CREATION_SHOT_FACE;
         break;
-    case 6:
-    case 8:
+    case CM_MAIN_MENU_ENTRY_PROPORTION:
+    case CM_MAIN_MENU_ENTRY_AUTO:
         wanted = CREATION_SHOT_MEDIUM;
         break;
     default:

@@ -12,6 +12,23 @@ struct TWindowMessage;
 struct TWindowMessageYesNo;
 
 struct TWindowSubInformationBoard : public TObject {
+    // The states of run_task. The view and write entries of the menu carry the state they start as their value.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_OPEN_MENU = 1,
+        STATE_MENU = 2,
+        STATE_VIEW_BOARD = 3,
+        STATE_WAIT_FOR_BOARD = 4,
+        STATE_RELEASE_BOARD = 5,
+        STATE_OPEN_BOARD_PAGES = 6,
+        STATE_BOARD_PAGES = 7,
+        STATE_CLOSE_BOARD_PAGES = 8,
+        STATE_WRITE = 9,
+        STATE_KEYBOARD = 10,
+        STATE_CLOSE_KEYBOARD = 11,
+        STATE_CLOSED = 12,
+    };
+
     static const char *class_name;
     TWindowSubInformationBoard(TObject *parent, s32 client);
     virtual ~TWindowSubInformationBoard();

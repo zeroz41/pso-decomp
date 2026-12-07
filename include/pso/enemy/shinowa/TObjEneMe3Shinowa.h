@@ -21,29 +21,76 @@ struct TObjEneMe3ShinowaParams {
     s32 sword_hold_frames;  // frames state_sword_attack holds frame 25
 };
 
-// The states (TObjEneMe3Shinowa::mode), named after their handlers in dispatch_action. RESET puts it back at its home
-// position, like the Sinow Zoa's state 0.
-enum TObjEneMe3Shinowa_state {
-    SINOW_BEAT_STATE_RESET = 0,
-    SINOW_BEAT_STATE_FADE_APPEAR = 1,
-    SINOW_BEAT_STATE_T_WAIT = 2,
-    SINOW_BEAT_STATE_DROP_APPEAR = 3,
-    SINOW_BEAT_STATE_CHASE_TARGET = 4,
-    SINOW_BEAT_STATE_F_ATTACK = 5,
-    SINOW_BEAT_STATE_SWORD_ATTACK = 6,
-    SINOW_BEAT_STATE_BACKSTEP = 7,
-    SINOW_BEAT_STATE_SCATTER = 8,
-    SINOW_BEAT_STATE_VANISH = 9,
-    SINOW_BEAT_STATE_CAST_SUPPORT = 10,
-    SINOW_BEAT_STATE_WAIT = 11,
-    SINOW_BEAT_STATE_DAMAGE = 12,
-    SINOW_BEAT_STATE_BREAK_APART = 13,
-    SINOW_BEAT_STATE_SPLIT_MIRAGES = 14,
-    SINOW_BEAT_STATE_FADE_OUT = 15,
-    SINOW_BEAT_STATE_TOGGLE_CLOAK = 16,
-};
-
 struct TObjEneMe3Shinowa : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action (RESET runs action, which resets
+    // the Sinow like the Sinow Zoa's state_reset).
+    enum mode_id {
+        MODE_RESET = 0,
+        MODE_FADE_APPEAR = 1,
+        MODE_T_WAIT = 2,
+        MODE_DROP_APPEAR = 3,
+        MODE_CHASE_TARGET = 4,
+        MODE_F_ATTACK = 5,
+        MODE_SWORD_ATTACK = 6,
+        MODE_BACKSTEP = 7,
+        MODE_SCATTER = 8,
+        MODE_VANISH = 9,
+        MODE_CAST_SUPPORT = 10,
+        MODE_WAIT = 11,
+        MODE_DAMAGE = 12,
+        MODE_BREAK_APART = 13,
+        MODE_SPLIT_MIRAGES = 14,
+        MODE_FADE_OUT = 15,
+        MODE_TOGGLE_CLOAK = 16,
+    };
+
+    // The steps (state_step) of the handlers that run in several steps.
+    enum drop_appear_step_id {
+        DROP_APPEAR_STEP_START = 0,
+        DROP_APPEAR_STEP_FALL = 1,
+        DROP_APPEAR_STEP_LAND = 2,
+        DROP_APPEAR_STEP_DONE = 3,
+    };
+
+    enum f_attack_step_id {
+        F_ATTACK_STEP_BLEND_IN = 0,
+        F_ATTACK_STEP_TURN = 1,
+        F_ATTACK_STEP_CHECK_PATH = 2,
+        F_ATTACK_STEP_LEAP = 3,
+        F_ATTACK_STEP_LAND = 4,
+        F_ATTACK_STEP_CANCEL = 5, // the leap is called off (blocked path, no ground there)
+    };
+
+    enum sword_attack_step_id {
+        SWORD_ATTACK_STEP_SWING = 0,
+        SWORD_ATTACK_STEP_HOLD = 1,
+    };
+
+    enum backstep_step_id {
+        BACKSTEP_STEP_TURN = 0,
+        BACKSTEP_STEP_JUMP = 1,
+        BACKSTEP_STEP_LAND = 2,
+        BACKSTEP_STEP_DONE = 3,
+    };
+
+    enum cast_support_step_id {
+        CAST_SUPPORT_STEP_CAST = 0,
+        CAST_SUPPORT_STEP_WAIT = 1,
+        CAST_SUPPORT_STEP_SUPPORT = 2, // Shifta, then Deband
+    };
+
+    enum vanish_step_id {
+        VANISH_STEP_MOTION_UNUSED = 0,
+        VANISH_STEP_FADE_OUT = 1,
+        VANISH_STEP_DONE = 2,
+    };
+
+    enum break_apart_step_id {
+        BREAK_APART_STEP_FALL_DOWN = 0,
+        BREAK_APART_STEP_DELAY = 1,
+        BREAK_APART_STEP_DESTROY = 2,
+    };
+
     TObjEneMe3Shinowa(TObject *parent);
     virtual ~TObjEneMe3Shinowa();
     virtual s32 acquire_target(f32);
@@ -61,8 +108,9 @@ struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     virtual void on_target_lost();
     virtual void apply_effect_pair();
     virtual void action(s32);
-    // inferred: states 14-16. 14 plays the transform motion and sends the mirages out (Real), 15 fades a mirage out
-    // and parks it (Mirage), 16 plays the transform motion and toggles the cloak (behavior_flags 0x80000, Real).
+    // MODE_SPLIT_MIRAGES plays the transform motion and sends the mirages out (Real), MODE_FADE_OUT
+    // fades a mirage out and parks it (Mirage), MODE_TOGGLE_CLOAK plays the transform motion and toggles the
+    // cloak (behavior_flags 0x80000, Real).
     virtual void state_split_mirages(s32);
     virtual void state_fade_out(s32);
     virtual void state_toggle_cloak(s32);

@@ -22,6 +22,17 @@ extern QuestObjectEntry *quest_object_entries;
 // Stores entry as quest object index's state; 0 when index is past the table.
 s32 set_quest_object_entry(s16 index, QuestObjectEntry *entry);
 
+// quest_floor_designations[floor], set by the map_designate / map_designate_ex quest opcodes. Named after what
+// populate_quest_floor_sets loads for the floor: the sets in the quest's own data, the stock object / enemy / event
+// sets of the floor's map selection, or nothing. Designations 0 and 2 also set the floor's map selection; 1 keeps
+// the one the floor has.
+enum quest_floor_designation_id {
+    QUEST_FLOOR_DESIGNATION_QUEST_DATA = 0,
+    QUEST_FLOOR_DESIGNATION_CURRENT_AREA_SETS = 1,
+    QUEST_FLOOR_DESIGNATION_DESIGNATED_AREA_SETS = 2,
+    QUEST_FLOOR_DESIGNATION_EMPTY = 3,
+};
+
 void clear_quest_floor_designations(void);
 bool load_quest_encounter_section(s32 floor);
 void populate_quest_floor_sets(void);

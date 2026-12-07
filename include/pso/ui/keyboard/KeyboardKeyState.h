@@ -12,9 +12,19 @@ struct KeyboardKeyRepeat {
     s8 timer;
 };
 
+// The layout of the connected keyboard (get_keyboard_port_layout); each has its key maps in
+// KeyboardCharacterMaps.h.
+enum keyboard_layout {
+    KEYBOARD_LAYOUT_JP = 0,
+    KEYBOARD_LAYOUT_US = 1,
+    KEYBOARD_LAYOUT_FR = 2,
+    KEYBOARD_LAYOUT_DE = 3,
+    KEYBOARD_LAYOUT_ES = 4,
+};
+
 struct KeyboardKeyState {
     s8 port;
-    u8 mode;
+    u8 mode; // keyboard_layout
     u8 pending_count;
     u8 raw_count;
     s8 reports;

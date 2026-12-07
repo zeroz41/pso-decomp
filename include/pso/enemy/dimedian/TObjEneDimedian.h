@@ -11,6 +11,20 @@ class TObject;
 class TAttackTraceStrip;
 
 struct TObjEneDimedian : public TObjEneBeastBase {
+    // The phases (phase) of beast_update_appear.
+    enum appear_phase_id {
+        APPEAR_PHASE_START = 0,   // fades in only when appearing is set
+        APPEAR_PHASE_FADE_IN = 1, // until the fade reaches its maximum
+        APPEAR_PHASE_DONE = 2,    // on to the idle mode
+    };
+
+    // The subtypes (subtype, from the set data), named after the rt index each one registers.
+    enum subtype_id {
+        SUBTYPE_DIMENIAN = 0,
+        SUBTYPE_LA_DIMENIAN = 1,
+        SUBTYPE_SO_DIMENIAN = 2,
+    };
+
     TObjEneDimedian(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneDimedian();
     virtual void render();

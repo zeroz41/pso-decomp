@@ -7,26 +7,25 @@ class TCheckMemoryCard;
 struct TWindowMenu;
 struct TWindowMessage;
 
-// The states of TCharSaveSequence, named after the handler run_task's table runs for each (RETRY_MENU and the four
-// after it all run handle_retry_menu). The retry menus follow a full card (NO_SPACE), a missing character file or one
-// that init_and_register refuses (NO_FILE), a save header that differs (HEADER_MISMATCH) and a failed card read or write
-// (CARD_ERROR).
-enum TCharSaveSequence_state {
-    CHAR_SAVE_STATE_CHECK_MEMORY_CARD = 0,
-    CHAR_SAVE_STATE_WAIT_CARD_CHECK = 1,
-    CHAR_SAVE_STATE_CHARACTER_READ = 2,
-    CHAR_SAVE_STATE_LOAD_RESULT = 3,
-    CHAR_SAVE_STATE_START_FILE_WRITE = 4,
-    CHAR_SAVE_STATE_WAIT_FILE_WRITE = 5,
-    CHAR_SAVE_STATE_CHECK_MEMCARD_SPACE = 6,
-    CHAR_SAVE_STATE_SETUP = 7,
-    CHAR_SAVE_STATE_PLAYER_LOAD = 8,
-    CHAR_SAVE_STATE_RETRY_MENU = 9,
-    CHAR_SAVE_STATE_RETRY_NO_SPACE = 10,
-    CHAR_SAVE_STATE_RETRY_NO_FILE = 11,
-    CHAR_SAVE_STATE_RETRY_HEADER_MISMATCH = 12,
-    CHAR_SAVE_STATE_RETRY_CARD_ERROR = 13,
-    CHAR_SAVE_STATE_DESTROY = 14,
+// TCharSaveSequence::state: the index of run_task's handler table. The RETRY states run handle_retry_menu after an
+// error message.
+enum char_save_state_id {
+    CHAR_SAVE_START_CARD_CHECK = 0,      // start_check_memory_card
+    CHAR_SAVE_WAIT_CARD_CHECK = 1,       // wait_card_check
+    CHAR_SAVE_START_CHARACTER_READ = 2,  // start_character_read
+    CHAR_SAVE_LOAD_RESULT = 3,           // handle_load_result
+    CHAR_SAVE_START_CHARACTER_WRITE = 4, // update_select_state: start_character_file_write
+    CHAR_SAVE_WAIT_CHARACTER_WRITE = 5,  // wait_character_file_write
+    CHAR_SAVE_CHECK_MEMCARD_SPACE = 6,   // check_memcard_space: room for the Guild Card file
+    CHAR_SAVE_SETUP = 7,                 // update_setup
+    CHAR_SAVE_PLAYER_LOAD = 8,           // handle_player_load
+    CHAR_SAVE_RETRY_UNUSED = 9,          // handle_retry_menu
+    CHAR_SAVE_RETRY_NO_SPACE = 10,       // "... requires: 1 file and 10 blocks to create Guild Card File."
+    CHAR_SAVE_RETRY_MISSING_FILE = 11,   // report_missing_file; also a corrupt character file
+    CHAR_SAVE_RETRY_SAVE_MISMATCH = 12,  // the character file is not the one this game started with
+    CHAR_SAVE_RETRY_SAVE_FAILED = 13,    // "Attempt to save was unsuccessful."
+    CHAR_SAVE_DESTROY = 14,              // queue_destruction; set when the scene fades out
+    CHAR_SAVE_STATE_COUNT = 15,
 };
 
 // Created under tl_01 by init_single_player_char_select_scene; run_task steps the single-player character
@@ -60,7 +59,7 @@ public:
     void *download_buffer;
     s32 chr_select_state; // TAdSinglePlyChrSelectGC::get_chr_select_state() at construction
     s32 flag_count;       // TAdSinglePlyChrSelectGC::get_flag_count() at construction
-    TCharSaveSequence_state state;
+    char_save_state_id state;
     s32 unk_30;
     s32 unk_34;
     TWindowMessage *message_window; // the handlers append lines to it

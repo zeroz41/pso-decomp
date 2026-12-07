@@ -15,7 +15,7 @@ TObjEneBm9Mericarol_EffCurse3::TObjEneBm9Mericarol_EffCurse3(TObject *parent, TO
     age = 0;
     target = victim;
     if (target->is_alive()) {
-        effect = spawn_continuous_particle_effect_with_flags(&target->position, 525, 0x40);
+        effect = spawn_continuous_particle_effect_with_flags(&target->position, 525, PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 

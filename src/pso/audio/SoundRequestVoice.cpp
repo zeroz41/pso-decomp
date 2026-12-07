@@ -44,15 +44,15 @@ s32 SoundControlState::get_ms() {
 
 SoundRequestVoice::SoundRequestVoice() {
     owner = NULL;
-    state = 0;
+    state = SOUND_VOICE_FREE;
 }
 
 SoundRequestVoice::~SoundRequestVoice() {
-    state = 0;
+    state = SOUND_VOICE_FREE;
 }
 
 s32 SoundRequestVoice::init_sound_voice(s32 kind, s32 bank, s32 index, s32 flags) {
-    state = 0;
+    state = SOUND_VOICE_FREE;
     this->flags = flags;
     this->kind = kind;
     this->bank = bank;
@@ -92,7 +92,7 @@ s32 SoundRequestVoice::init_sound_voice(s32 kind, s32 bank, s32 index, s32 flags
     position = NULL;
     switch (this->kind) {
     case 0:
-        state = -1;
+        state = SOUND_VOICE_STARTING;
         update_random_flip_flag();
         break;
     }
@@ -107,10 +107,10 @@ s32 start_voice_fade(SoundRequestVoice *v, s32 step) {
                 v->fadeStep = step;
                 v->fade = -step;
             } else {
-                if (step == 0 && v->state == 1) {
+                if (step == 0 && v->state == SOUND_VOICE_PLAYING) {
                     sndFXKeyOff(v->token);
                 }
-                v->state = 0;
+                v->state = SOUND_VOICE_FREE;
             }
         }
         break;
@@ -777,11 +777,11 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
     switch (v->kind) {
     case 0:
         switch (v->state) {
-        case -1:
+        case SOUND_VOICE_STARTING:
             v->age++;
             v->effect = resolve_sound_effect_bank(v->owner, v->kind, v->bank, v->index);
             if (v->effect < 0) {
-                v->state = 0;
+                v->state = SOUND_VOICE_FREE;
                 return 0;
             }
             if (v->delay != 0) {
@@ -800,20 +800,22 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
             params.paraArray = ctl;
             ctl[0].ctrl = 0x80;
             ctl[0].paraData.value14 = v->pitch;
-            if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
+            if (!(lobby_state_flags & LOBBY_STATE_FLAG_SOUND_START_UNMASKED) &&
+                gba_joyboot_states[0].device_present == 0) {
                 level = OSDisableInterrupts();
             }
             v->token = sndFXStartParaInfo(v->effect, 0x7F, v->pan, v->studio, &params);
             send_voice_controller_updates(v);
-            if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
+            if (!(lobby_state_flags & LOBBY_STATE_FLAG_SOUND_START_UNMASKED) &&
+                gba_joyboot_states[0].device_present == 0) {
                 OSRestoreInterrupts(level);
             }
             send_sound_request_reverb(v);
-            v->state = 1;
+            v->state = SOUND_VOICE_PLAYING;
             break;
-        case 0:
+        case SOUND_VOICE_FREE:
             break;
-        case 1:
+        case SOUND_VOICE_PLAYING:
             if (v->flags & 0x80) {
                 v->pitchMoving += v->pitchVelocity;
                 if (v->pitchVelocity > 0) {
@@ -828,7 +830,7 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
             fade = v->fade;
             if (fade <= -0x7F) {
                 sndFXKeyOff(v->token);
-                v->state = 0;
+                v->state = SOUND_VOICE_FREE;
                 break;
             }
             step = v->fadeStep;
@@ -852,13 +854,13 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
                     v->previousPan = v->previousSurround = v->previousVolume = 0x88888888;
                     goto start;
                 }
-                v->state = 0;
+                v->state = SOUND_VOICE_FREE;
             } else {
                 send_voice_controller_updates(v);
                 sound_request_voice_update_pitch(v);
                 if ((v->flags & 1) && v->refresh < 0) {
                     sndFXKeyOff(v->token);
-                    v->state = 0;
+                    v->state = SOUND_VOICE_FREE;
                 }
             }
             break;

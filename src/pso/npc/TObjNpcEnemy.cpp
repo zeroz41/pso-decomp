@@ -81,24 +81,24 @@ void TObjNpcEnemy::update_state() {
     TObjNpcEnemyEntry *entry = this->entry;
 
     switch (entry->kind) {
-    case 0:
+    case TObjNpcEnemyEntry::KIND_CHUNK:
         set_motion_packed_rotation();
         draw_chunk_object(this->model);
         set_default_alpha_blend();
         clear_motion_packed_rotation();
         return;
-    case 1:
+    case TObjNpcEnemyEntry::KIND_ANIMATED_CHUNK:
         draw();
         return;
-    case 2:
+    case TObjNpcEnemyEntry::KIND_GINJA:
         set_motion_packed_rotation();
         draw_ginja_object(this->model);
         set_default_alpha_blend();
         clear_motion_packed_rotation();
         return;
-    case 3:
+    case TObjNpcEnemyEntry::KIND_ANIMATED_GINJA:
         draw_ginja_motion_model();
-    case 4:
+    case TObjNpcEnemyEntry::KIND_EMPTY:
         return;
     }
 }
@@ -122,12 +122,12 @@ void TObjNpcEnemy::draw_debug_info() {
         return;
     }
     switch (p->kind) {
-    case 0:
-    case 2:
-    case 4:
+    case TObjNpcEnemyEntry::KIND_CHUNK:
+    case TObjNpcEnemyEntry::KIND_GINJA:
+    case TObjNpcEnemyEntry::KIND_EMPTY:
         break;
-    case 1:
-    case 3:
+    case TObjNpcEnemyEntry::KIND_ANIMATED_CHUNK:
+    case TObjNpcEnemyEntry::KIND_ANIMATED_GINJA:
         if (p->animation.debug_action_limit <= this->rotation.z || this->rotation.z < 0) {
             set_debug_text_color(0xFF0000FF);
             debug_printf_at(0x24001A, "ERROR");
@@ -157,12 +157,12 @@ void TObjNpcEnemy::set_npc_data(TObjNpcEnemyEntry *data) {
     this->texlist = this->entry->texlist;
     this->requested_action = entry->animation.default_action;
     switch (this->entry->kind) {
-    case 0:
-    case 2:
-    case 4:
+    case TObjNpcEnemyEntry::KIND_CHUNK:
+    case TObjNpcEnemyEntry::KIND_GINJA:
+    case TObjNpcEnemyEntry::KIND_EMPTY:
         break;
-    case 1:
-    case 3:
+    case TObjNpcEnemyEntry::KIND_ANIMATED_CHUNK:
+    case TObjNpcEnemyEntry::KIND_ANIMATED_GINJA:
         init_motion(entry->animation.actions, entry->animation.motions, requested_action);
         break;
     }
@@ -171,7 +171,7 @@ void TObjNpcEnemy::set_npc_data(TObjNpcEnemyEntry *data) {
 
 void TObjNpcEnemy::request_action(s32) {
     TObjNpcEnemyEntry *entry = this->entry;
-    if (this->mode != NPC_STATE_WANDERING) {
+    if (this->mode != MODE_WANDERING) {
         this->requested_action = entry->animation.default_action;
         return;
     }
@@ -236,7 +236,7 @@ void TObjNpcEnemy::register_chunk(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlis
     TObjNpcEnemyEntry *entry = insert_slot_by_id(id);
     if (entry != NULL) {
         entry->id = id;
-        entry->kind = 0;
+        entry->kind = TObjNpcEnemyEntry::KIND_CHUNK;
         entry->y_offset = y_offset;
         entry->model = model;
         entry->texlist = texlist;
@@ -254,7 +254,7 @@ void TObjNpcEnemy::register_animated_chunk(s16 id, NJS_OBJECT *model, NJS_TEXLIS
     TObjNpcEnemyEntry *entry = insert_slot_by_id(id);
     if (entry != NULL) {
         entry->id = id;
-        entry->kind = 1;
+        entry->kind = TObjNpcEnemyEntry::KIND_ANIMATED_CHUNK;
         entry->y_offset = y_offset;
         entry->model = model;
         entry->texlist = texlist;
@@ -267,7 +267,7 @@ void TObjNpcEnemy::register_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlis
     TObjNpcEnemyEntry *entry = insert_slot_by_id(id);
     if (entry != NULL) {
         entry->id = id;
-        entry->kind = 2;
+        entry->kind = TObjNpcEnemyEntry::KIND_GINJA;
         entry->y_offset = y_offset;
         entry->model = model;
         entry->texlist = texlist;
@@ -294,7 +294,7 @@ void TObjNpcEnemy::register_animated_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIS
     TObjNpcEnemyEntry *entry = insert_slot_by_id(id);
     if (entry != NULL) {
         entry->id = id;
-        entry->kind = 3;
+        entry->kind = TObjNpcEnemyEntry::KIND_ANIMATED_GINJA;
         entry->y_offset = y_offset;
         entry->model = model;
         entry->texlist = texlist;
@@ -305,7 +305,7 @@ void TObjNpcEnemy::register_animated_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIS
 
 void TObjNpcEnemyEntry::reset() {
     id = 0;
-    kind = 4;
+    kind = KIND_EMPTY;
     y_offset = 0.0f;
     model = 0;
     texlist = 0;

@@ -16,16 +16,6 @@
 #include <avetcp/BufferRef.h>
 #include "ArrayCount.h"
 
-/* The IPv4 head of an if_config request (IfConfigRequest without the IPv6 part). */
-typedef struct Ipv4IfConfig {
-    s32 family; /* 4 */
-    s32 addr;
-    s32 mask;
-    s32 broadcast;
-} Ipv4IfConfig;
-
-
-s16 if_config(s16 iface, void *req);
 DhcpClientBuffers dhcp_buffers;
 extern u8 dhcp_domain_name[256];   /* defined at the end of the file */
 extern char dhcp_hostname[44];   /* defined at the end of the file */
@@ -384,7 +374,8 @@ static inline s32 dhcp_send_packet(s32 len, u32 to) {
 
 s32 dhcp_release_step(void) {
     s32 now;
-    IfConfigRequest opt;
+    u32 pad1[1];
+    IfAddrRecord opt;
     s32 len;
     get_time_ms(&now);
     switch (dhcp_step) {
@@ -562,8 +553,10 @@ static inline s16 dhcp_open_reply_socket(NetworkAddress *remote) {
 /* One step of the DHCP discover state machine (dhcp_step). */
 s32 dhcp_discover_step(void) {
     s32 now;
-    IfConfigRequest req;
-    IfConfigRequest req2;
+    u32 pad3[1];
+    IfAddrRecord req;
+    u32 pad4[1];
+    IfAddrRecord req2;
     NetworkAddress remote;
     s32 len;
     s16 sock;
@@ -963,15 +956,15 @@ static inline void dhcp_reset_state(s16 iface) {
 
 /* Brings the interface up (mode-4 request), then reads its 28-byte address record into addr. */
 static inline s32 dhcp_open_interface(s16 iface) {
-    s32 addr[7];
-    addr[0] = 4;
-    addr[1] = 0;
-    addr[2] = 0;
-    addr[3] = 0;
-    if (if_config(iface, addr) < 0) {
+    IfAddrRecord addr;
+    addr.family = 4;
+    addr.ipv4.addr = 0;
+    addr.ipv4.mask = 0;
+    addr.ipv4.broadcast = 0;
+    if (if_config(iface, &addr) < 0) {
         return -1;
     }
-    if (if_get(iface, addr, sizeof(addr), dhcp_client_hw_addr) < 0) {
+    if (if_get(iface, &addr, sizeof(addr), dhcp_client_hw_addr) < 0) {
         if_down(iface, 4);
         return -1;
     }
@@ -1013,29 +1006,28 @@ s32 ensure_dhcp_reply_socket(void) {
 
 s32 dhcp_set_interface_mode(s32 mode) {
     u8 hw_addr[6];
-    u8 buf[28];
-    u8 pad1[0xc];
-    struct Ipv4IfConfig req;
-    u8 pad[0x10];
-    struct Ipv4IfConfig req2;
+    IfAddrRecord buf;
+    IfAddrRecord req;
+    u32 pad[1];
+    IfAddrRecord req2;
     s32 ret;
     s32 r;
 
-    ret = if_get(dhcp_iface, buf, sizeof(buf), hw_addr) < 0 ? 0 : 1;
+    ret = if_get(dhcp_iface, &buf, sizeof(buf), hw_addr) < 0 ? 0 : 1;
     r = ret;
     if (ret != mode) {
         switch (mode) {
         case 1:
             req.family = 4;
-            req.addr = 0;
-            req.mask = -1;
-            req.broadcast = -1;
+            req.ipv4.addr = 0;
+            req.ipv4.mask = -1;
+            req.ipv4.broadcast = -1;
             if (if_config(dhcp_iface, &req) != 0) {
                 if_down(dhcp_iface, 4);
                 req2.family = 4;
-                req2.addr = 0;
-                req2.mask = -1;
-                req2.broadcast = -1;
+                req2.ipv4.addr = 0;
+                req2.ipv4.mask = -1;
+                req2.ipv4.broadcast = -1;
                 if (if_config(dhcp_iface, &req2) != 0) {
                     dhcp_error = 3;
                     r = 0;

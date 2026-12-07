@@ -56,7 +56,7 @@ char item_blank_texture_name[32];
 TItemLoad::~TItemLoad() {}
 
 BOOL TItemModelLoadTask::is_done() {
-    return state == 0;
+    return state == ITEM_MODEL_LOAD_DONE;
 }
 
 ItemModelResource *TItemModelLoadTask::get_resource() {
@@ -342,7 +342,7 @@ s32 TItemLoad::decompress_buffer(void *dst) {
 }
 
 AfsFileLoader::AfsFileLoader(const char *path, s32 id, s32 nfiles) : AfsPartition(path, id, nfiles) {
-    state = 0;
+    state = AFS_FILE_LOAD_IDLE;
     flags.reset();
 }
 
@@ -363,17 +363,17 @@ void AfsFileLoader::advance_load_state() {
     if (open(file_index) != NULL) {
         get_size_sectors();
         read(item_load_compressed_work_buffer);
-        state = 2;
+        state = AFS_FILE_LOAD_READ;
     }
 }
 
 void AfsFileLoader::update_load_state() {
     close();
     if (flags.test_flags_any(1)) {
-        state = 1;
+        state = AFS_FILE_LOAD_OPEN;
         return;
     }
-    state = 4;
+    state = AFS_FILE_LOAD_READ_DONE;
 }
 
 void AfsFileLoader::update_ring() {
@@ -395,14 +395,14 @@ void AfsFileLoader::reset_state() {
         item_load_work_buffer_busy = 0;
         flags.clear(4);
     }
-    state = 0;
+    state = AFS_FILE_LOAD_IDLE;
 }
 
 s32 AfsFileLoader::begin_load(s32 index) {
-    if (state == 0) {
+    if (state == AFS_FILE_LOAD_IDLE) {
         file_index = index;
         flags.clear(2);
-        state = 1;
+        state = AFS_FILE_LOAD_OPEN;
         return 1;
     }
     return 0;
@@ -410,13 +410,13 @@ s32 AfsFileLoader::begin_load(s32 index) {
 
 void AfsFileLoader::update_state() {
     switch (state) {
-    case 1:
+    case AFS_FILE_LOAD_OPEN:
         advance_load_state();
         return;
-    case 2:
+    case AFS_FILE_LOAD_READ:
         update_ring();
         return;
-    case 4:
+    case AFS_FILE_LOAD_READ_DONE:
         on_loaded();
     case 3:
         return;
@@ -428,7 +428,7 @@ void AfsFileLoader::reset_ring_state() {
         item_load_work_buffer_busy = 0;
         flags.clear(4);
     }
-    state = 0;
+    state = AFS_FILE_LOAD_IDLE;
     flags.reset();
 }
 
@@ -552,16 +552,16 @@ void TItemLoad::update_all() {
 }
 
 TItemModelLoadTask::TItemModelLoadTask(TObject *parent, s32 slot_index, s32 model, s32 texture)
-    : TObject(parent), slot(slot_index), state(0), model_index(model), texture_index(texture) {
-    state = 1;
+    : TObject(parent), slot(slot_index), state(ITEM_MODEL_LOAD_DONE), model_index(model), texture_index(texture) {
+    state = ITEM_MODEL_LOAD_START;
 }
 
 TItemModelLoadTask::~TItemModelLoadTask() {
     switch (state) {
-    case 2:
+    case ITEM_MODEL_LOAD_MODEL:
         item_model_chunk_loader->reset_ring_state();
         break;
-    case 3:
+    case ITEM_MODEL_LOAD_TEXTURES:
         item_texture_archive_loader->reset_ring_state();
         break;
     }
@@ -574,14 +574,14 @@ void TItemModelLoadTask::run_task() {
     s32 i;
 
     switch (state) {
-    case 1:
+    case ITEM_MODEL_LOAD_START:
         if ((item_model_chunk_loader != NULL) && (item_texture_archive_loader != NULL)) {
             item_model_chunk_loader->start_load_with_id(item_load_model_buffer + slot * ITEM_MODEL_SLOT_SIZE,
                                                         model_index);
-            state = 2;
+            state = ITEM_MODEL_LOAD_MODEL;
         }
         return;
-    case 2:
+    case ITEM_MODEL_LOAD_MODEL:
         if (item_model_chunk_loader->is_loaded() == 1) {
             for (i = 0; i != ARRAY_COUNT(resource.models); i++) {
                 resource.models[i] = item_model_chunk_loader->get_model(i);
@@ -589,17 +589,17 @@ void TItemModelLoadTask::run_task() {
             resource.texlist = item_model_chunk_loader->get_texlist();
             resource.motion = item_model_chunk_loader->get_motion();
             if (resource.texlist != NULL) {
-                state = 3;
+                state = ITEM_MODEL_LOAD_TEXTURES;
                 item_texture_archive_loader->begin_load_if_pending(resource.texlist, texture_index);
                 return;
             }
-            state = 0;
+            state = ITEM_MODEL_LOAD_DONE;
             return;
         }
         break;
-    case 3:
+    case ITEM_MODEL_LOAD_TEXTURES:
         if (item_texture_archive_loader->is_loaded() == 1) {
-            state = 0;
+            state = ITEM_MODEL_LOAD_DONE;
         }
         break;
     }

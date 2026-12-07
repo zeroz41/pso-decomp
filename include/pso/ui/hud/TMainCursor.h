@@ -48,12 +48,19 @@ public:
 
 class LockOnActionSlot;
 
+// TMainCursor::phase.
+enum main_cursor_phase_id {
+    MAIN_CURSOR_SHRINKING = 0, // the ring shrinking onto the target
+    MAIN_CURSOR_STEADY = 1,
+    MAIN_CURSOR_FADING_OUT = 2,
+};
+
 struct TMainCursor : public TObject {
-    TMainCursor(TObject *parent, u16 entity_id, s32 target_id, s32 action_palette, s32 active, u16 client_id, f32 size);
+    TMainCursor(TObject *parent, u16 entity_id, s32 target_id, action_palette_mode action_palette, s32 active,
+                u16 client_id, f32 size);
     virtual ~TMainCursor();
     void set_size(f32);
-    // 0 = ring shrinking onto the target, 1 = steady, 2 = fading out.
-    u32 phase;
+    u32 phase; // main_cursor_phase_id
     FlagWord state_flags;
     CursorOwner owner;
     u8 pad_26[0x2];

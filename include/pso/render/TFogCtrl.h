@@ -5,9 +5,17 @@
 
 #include "pso/system/task/TObject.h"
 
+// FogEntry::flags.
+enum fog_entry_flag {
+    // The waves move the distances.
+    FOG_ENTRY_WAVES = 2,
+    // The slot's scroll advances by waves[0].
+    FOG_ENTRY_SCROLL = 4,
+};
+
 // One fogentry.dat record.
 struct FogEntry {
-    u32 flags; // 2: waves move the distances, 4: the slot's scroll advances
+    u32 flags; // fog_entry_flag
     u32 color;
     f32 end;
     f32 start;
@@ -22,18 +30,28 @@ LAYOUT_ASSERT(FogEntry_size, sizeof(FogEntry) == 0x40);
 struct FogSlot {
     FogEntry params;
     s32 entry;  // index into fogentry.dat
-    f32 scroll; // 0..128, advanced by waves[0] while flags & 4
+    f32 scroll; // 0..128, advanced by waves[0] while flags has FOG_ENTRY_SCROLL
     s32 pad_48[3];
 };
 
 LAYOUT_ASSERT(FogSlot_size, sizeof(FogSlot) == 0x54);
 
 struct TFogCtrl : public TObject {
+    // What run_task does this frame (mode).
+    enum mode_id {
+        MODE_IDLE,
+        // Switch to the requested slot at once.
+        MODE_SWAP_SLOTS,
+        // Set up a blend from the current slot to the requested one.
+        MODE_START_BLEND,
+        MODE_BLENDING,
+    };
+
     TFogCtrl(TObject *parent, s32 index);
     virtual ~TFogCtrl();
     virtual void run_task();
     u32 dirty; // 1: color/end/start/width changed since the last apply_fog_entry
-    s32 mode;  // 0 idle, 1 swap slots, 2 start a blend, 3 blending
+    s32 mode;  // mode_id
     FogSlot slot_storage[4];
     FogSlot *slots[4]; // [3] holds the mix while blending
     s32 selected;

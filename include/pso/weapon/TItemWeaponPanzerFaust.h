@@ -21,7 +21,7 @@ public:
     u8 pad_204[0x234 - 0x204];
     s32 reload_timer; // 60 after a shot, counted down by update_weapon
     f32 pad_238;
-    u32 descriptor_flags; // ORed into the effect descriptor's flags
+    u32 descriptor_flags; // attack_col_flag bits ORed into the effect descriptor's flags
 };
 
 LAYOUT_ASSERT(TItemWeaponPanzerFaust_size, sizeof(TItemWeaponPanzerFaust) == 0x240);

@@ -1,26 +1,33 @@
 #include "types.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "ArrayCount.h"
+#include "pso/ui/Language.h"
 
 #pragma pool_data off
 
 // Indexed [category][column] by get_word_select_type_state.
-static const s32 word_select_type_state_table[6][2] = {
-    { 2, 5 }, { 3, 7 }, { 4, 12 }, { 6, 2 }, { 1, 3 }, { 1, 1 },
+static const s32 word_select_type_state_table[WORD_SELECT_FORM_CATEGORY_COUNT][WORD_SELECT_FORM_COLUMN_COUNT] = {
+    { WORD_SELECT_MESSAGE_QUESTION, WORD_SELECT_STATE_QUESTION_WORD },
+    { WORD_SELECT_MESSAGE_JAPANESE_CONVERSATION, WORD_SELECT_STATE_JAPANESE_TOPIC },
+    { WORD_SELECT_MESSAGE_SENTENCE, WORD_SELECT_STATE_TOPIC },
+    { WORD_SELECT_MESSAGE_LIST_ALL_PHRASE, WORD_SELECT_STATE_LIST_ALL_PHRASE },
+    { WORD_SELECT_MESSAGE_PHRASE, WORD_SELECT_STATE_ANSWER },
+    { WORD_SELECT_MESSAGE_PHRASE, WORD_SELECT_STATE_FIXED_PHRASE },
 };
-static const s32 category0_ids[] = { 11 };
-static const s32 category2_ids[] = { 12 };
-static const s32 category3_ids[] = { 13 };
+static const s32 category0_ids[] = { WORD_SELECT_WORD_CREATE_A_QUESTION };
+static const s32 category2_ids[] = { WORD_SELECT_WORD_CREATE_A_CONVERSATION };
+static const s32 category3_ids[] = { WORD_SELECT_WORD_LIST_ALL };
+// "FIXED:ANSWERS", "Fixed:Reply/Confirmation" (twice), "Fixed:Recommended answer".
 static const s32 category4_ids[] = { 2, 15, 24, 47 };
 
-s32 lookup_item_category(s32 item) {
+word_select_form_category lookup_item_category(s32 item) {
     static ItemCategoryIds categories[4] = {
-        { category0_ids, category0_id_count, 0 },
-        { category2_ids, category2_id_count, 2 },
-        { category3_ids, category3_id_count, 3 },
-        { category4_ids, category4_id_count, 4 },
+        { category0_ids, category0_id_count, WORD_SELECT_FORM_QUESTION },
+        { category2_ids, category2_id_count, WORD_SELECT_FORM_CONVERSATION },
+        { category3_ids, category3_id_count, WORD_SELECT_FORM_LIST_ALL },
+        { category4_ids, category4_id_count, WORD_SELECT_FORM_ANSWER },
     };
-    s32 r = 5;
+    word_select_form_category r = WORD_SELECT_FORM_FIXED_PHRASE;
     s32 i;
     s32 j;
     ItemCategoryIds *e;
@@ -34,18 +41,18 @@ s32 lookup_item_category(s32 item) {
                 break;
             }
         }
-        if (r != 5) {
+        if (r != WORD_SELECT_FORM_FIXED_PHRASE) {
             break;
         }
     }
-    if (r == 2 && TWindowDD::window_mode == 0) {
-        r = 1;
+    if (r == WORD_SELECT_FORM_CONVERSATION && TWindowDD::window_mode == LANGUAGE_JAPANESE) {
+        r = WORD_SELECT_FORM_JAPANESE_CONVERSATION;
     }
     return r;
 }
 
-s32 get_word_select_type_state(s32 state, s32 item) {
-    return word_select_type_state_table[lookup_item_category(item)][state];
+s32 get_word_select_type_state(word_select_form_column column, s32 item) {
+    return word_select_type_state_table[lookup_item_category(item)][column];
 }
 
 void init_ws_data_tables() {

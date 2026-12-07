@@ -23,6 +23,14 @@ struct TItemReverseTechPicture {
     f32 depth;
 };
 
+// TItemReverseTechBG::state.
+enum reverse_tech_bg_state {
+    REVERSE_TECH_BG_FADE_IN = 0,
+    REVERSE_TECH_BG_HOLD = 1,
+    REVERSE_TECH_BG_FADE_OUT = 2,
+    REVERSE_TECH_BG_DONE = 3,
+};
+
 class TItemReverseTechBG : public TObject {
 public:
     TItemReverseTechBG(TObject *parent, TItemReverseTechPicture *picture);
@@ -40,7 +48,7 @@ public:
     QuadSpriteRect quad;
     f32 depth;
     s32 timer;
-    s32 state; // 0 fade in, 1 hold, 2 fade out, 3 done
+    reverse_tech_bg_state state;
     static const char *name;
 };
 

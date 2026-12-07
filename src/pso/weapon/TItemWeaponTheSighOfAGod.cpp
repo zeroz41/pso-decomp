@@ -20,8 +20,8 @@ TItem *TItemWeaponTheSighOfAGod::create(TItemData *item) {
 }
 
 TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    effect_flags.set(0x20);
-    set_weapon_flags(0x22);
+    effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     set_technique_roll_range(5);
 }
 

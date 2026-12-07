@@ -17,14 +17,14 @@ BreakInWindowLayout window_break_in_layout_entries = {
     8,
     1,
     {
-        { 6, { 72.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
-        { 6, { 76.0f, 0.0f }, { 32.0f, 30.0f }, 185.0f, 62.0f, 0.6f, -1, &hud_texlist, 0, 10 },
-        { 6, { 48.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
-        { 6, { 52.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 185.0f, 0.6f, -1, &hud_texlist, 0, 10 },
-        { 6, { 24.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
-        { 6, { 28.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 152.0f, 0.6f, -1, &hud_texlist, 0, 10 },
-        { 6, { 0.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
-        { 6, { 4.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 119.0f, 0.6f, -1, &hud_texlist, 0, 10 },
+        { LAYOUT_RECORD_SPRITE_PART, { 72.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
+        { LAYOUT_RECORD_SPRITE_PART, { 76.0f, 0.0f }, { 32.0f, 30.0f }, 185.0f, 62.0f, 0.6f, -1, &hud_texlist, 0, 10 },
+        { LAYOUT_RECORD_SPRITE_PART, { 48.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
+        { LAYOUT_RECORD_SPRITE_PART, { 52.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 185.0f, 0.6f, -1, &hud_texlist, 0, 10 },
+        { LAYOUT_RECORD_SPRITE_PART, { 24.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
+        { LAYOUT_RECORD_SPRITE_PART, { 28.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 152.0f, 0.6f, -1, &hud_texlist, 0, 10 },
+        { LAYOUT_RECORD_SPRITE_PART, { 0.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
+        { LAYOUT_RECORD_SPRITE_PART, { 4.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 119.0f, 0.6f, -1, &hud_texlist, 0, 10 },
     },
 };
 

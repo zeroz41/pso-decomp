@@ -33,14 +33,25 @@ LAYOUT_ASSERT(RlcHeader_size, sizeof(RlcHeader) == 0x20);
 // declared before the first virtual, here at 0x3C.
 class RlcArchive {
 public:
+    // error: the file has no size (init), reading it failed (open_stream), no file name was given
+    // (start_capture), the buffer could not be allocated (alloc_buffer), or the header is not set (get_chunk_count).
+    enum error_id {
+        ERROR_NONE = 0,
+        ERROR_NO_SIZE = 1,
+        ERROR_READ_FAILED = 2,
+        ERROR_NO_FILE = 3,
+        ERROR_NO_MEMORY = 4,
+        ERROR_NO_HEADER = 7,
+    };
+
     RlcHeader *header;            // 0x00 the archive header, at the start of buffer
     RlcDirectoryEntry *directory; // 0x04 buffer + the header's directory offset
     u8 *buffer;                   // 0x08 allocated file image
     s32 file_size;                // 0x0C
     u8 pad_10[0x4];
-    s32 loaded;    // 0x14 set once start_capture has read the file
-    s32 error;     // 0x18 set_mode: 1 no size, 2 read failed, 3 no file, 4 no memory, 7 no header
-    char name[32]; // 0x1C the file name, cut to 31 characters
+    s32 loaded;     // 0x14 set once start_capture has read the file
+    error_id error; // 0x18 set by set_mode
+    char name[32];  // 0x1C the file name, cut to 31 characters
 
     RlcArchive();
     virtual ~RlcArchive();
@@ -55,7 +66,7 @@ public:
     void reset();
     void update_both();
     s32 start_capture(const char *file);
-    void set_mode(s32 v);
+    void set_mode(error_id v);
     s32 get_buffer_size();
     s32 has_resource_size();
     RlcHeader *get_header();

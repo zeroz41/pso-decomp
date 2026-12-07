@@ -22,7 +22,7 @@ TItem *TItemWeaponDagger::create(TItemData *item) {
 
 TItemWeaponDagger::TItemWeaponDagger(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     u8 kind;
-    set_weapon_flags(0x600);
+    set_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS | WEAPON_FLAG_BOTH_HANDS);
     blade_scale = 1.0f;
     kind = item->data1.data_u8[2];
     if ((kind >= 5U) && (kind != 7)) {

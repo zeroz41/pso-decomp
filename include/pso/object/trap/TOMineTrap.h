@@ -11,8 +11,17 @@ struct TObjPlayer;
 s32 can_see_traps(TObjPlayer *player);
 
 struct TOMineTrap : public TOMine {
+    // G_TriggerTrap_6x80::what: the mode change handle_6x80_trigger_trap applies (set_armed, set_triggered, set_state);
+    // only DETONATE is ever sent.
+    enum command_id {
+        COMMAND_ARM_UNUSED = 0,
+        COMMAND_TRIGGER_UNUSED = 1,
+        COMMAND_DETONATE = 2,
+        COMMAND_COUNT = 3,
+    };
+
     static const char *class_name; // m_name of every TOMineTrap; TObjPlayer counts and finds traps by it
-    // owner: the actor that placed it; kind 0-3 picks the attack; slot is its index among the owner's traps.
+    // owner: the actor that placed it; kind (trap_kind) picks the attack; slot is its index among the owner's traps.
     TOMineTrap(TObjBase *owner, s16 kind, s16 slot);
     virtual ~TOMineTrap();
     virtual void spawn_disp_objects();

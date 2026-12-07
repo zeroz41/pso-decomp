@@ -73,7 +73,7 @@ TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *p
     step.x = 0.0f;
     step.y = 0.0f;
     step.z = 0.0f;
-    if (flags & 0x2000) {
+    if (flags & PARTICLE_FLAG_REFRACTION) {
         request_indirect_effect(0x1F);
     }
 }
@@ -86,7 +86,7 @@ TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *p
     sprite.pos.z = __fmadds(entry->spawn_spread.z, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->z);
     flags = particle_flags;
     if (flags & 0x80) {
-        sprite.type = 1;
+        sprite.type = QUAD_SPRITE_SCREEN_SPACE;
     }
     target_id = target;
     origin.x = position->x;
@@ -104,7 +104,7 @@ TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *p
     step.x = 0.0f;
     step.y = 0.0f;
     step.z = 0.0f;
-    if (flags & 0x2000) {
+    if (flags & PARTICLE_FLAG_REFRACTION) {
         request_indirect_effect(0x1F);
     }
 }
@@ -206,7 +206,7 @@ void TParticleRadial::render() {
             pop_matrix();
         }
     } else {
-        if (draw_flags & 0x2000) {
+        if (draw_flags & PARTICLE_FLAG_REFRACTION) {
             draw_particle_refraction_quad();
             return;
         }

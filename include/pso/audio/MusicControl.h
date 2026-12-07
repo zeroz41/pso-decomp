@@ -60,8 +60,26 @@ struct TLoadCtrlProgram {
 void start_music_crossfade(s32 frames);
 void play_area_music(const char *name);
 void update_music_fade(void);
-// Nonzero while area music plays.
-extern s32 music_state;
+
+// The music streams' playback (music_state).
+enum music_state_id {
+    MUSIC_STATE_STOPPED,
+    MUSIC_STATE_PLAYING,
+    // turn_off_bgm_p2 paused it.
+    MUSIC_STATE_PAUSED,
+};
+
+extern music_state_id music_state;
+
+// What update_music_sequencer queues next (music_sequencer_fade_state).
+enum music_sequencer_state {
+    // The current mode's passages in turn.
+    MUSIC_SEQUENCER_PASSAGES,
+    // A mode change is due: move to the other mode's list, through the passage's transition cue when it has one.
+    MUSIC_SEQUENCER_SWITCH_MODE,
+    // The transition cue is queued: the new mode's passage follows.
+    MUSIC_SEQUENCER_TRANSITION,
+};
 
 u8 *get_current_slot_entry();
 void set_and_notify_default();

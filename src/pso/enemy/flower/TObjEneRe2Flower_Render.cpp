@@ -77,7 +77,7 @@ void TObjEneRe2Flower::render() {
         render_demo();
         return;
     }
-    if (mode == LILY_STATE_DESTROY) {
+    if (mode == STATE_DESTROY) {
         return;
     }
     if (is_online()) {
@@ -92,7 +92,7 @@ void TObjEneRe2Flower::render() {
         visible = 0;
     }
     if (visible != 0) {
-        if (mode != LILY_STATE_DIE) {
+        if (mode != STATE_DIE) {
             Vec v = re2_flower_shadow_scale[0];
             draw_ground_shadow(&v, 0);
         }
@@ -121,7 +121,7 @@ void TObjEneRe2Flower::render() {
         node_points[1].z = re2_flower_zero;
         scale_matrix(0, re2_flower_draw_scale, re2_flower_draw_scale, re2_flower_draw_scale);
         set_chunk_model_node_callback(update_effect_sequence);
-        if (mode == LILY_STATE_SELF_DESTRUCT) {
+        if (mode == STATE_SELF_DESTRUCT) {
             s32 c = (blink_level & 0xFF) << 16;
             re2_flower_node_index = -1;
             toggle_particle_effect();
@@ -194,7 +194,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
         clear_intangible();
         clear_child_flags();
         flags &= ~8;
-        set_next_mode(LILY_STATE_SELF_DESTRUCT);
+        set_next_mode(STATE_SELF_DESTRUCT);
         if (!(flags & 4)) {
             flags |= 4;
             state_step = 0;
@@ -210,10 +210,10 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (state_step > 450) {
             actorFlags |= ACTOR_FLAG_DEAD;
-            transition_enemy_state(LILY_STATE_DIE);
+            transition_enemy_state(STATE_DIE);
             VecCopy(&v, &position);
             v.y += re2_flower_five;
-            spawn_particle_effect_with_flags(&v, 211, 0x40);
+            spawn_particle_effect_with_flags(&v, 211, PARTICLE_FLAG_ANY_DISTANCE);
             {
                 DragonAttackParams prm = re2_flower_tower_attack_params;
                 prm.contact.recoil = prm.attack.power = re2_flower_movement_params->values.floats[0];
@@ -283,14 +283,14 @@ void TObjEneRe2Flower::state_laugh(s32 reason) {
         clear_intangible();
         clear_child_flags();
         flags &= ~8;
-        set_next_mode(LILY_STATE_CHASE_TARGET);
+        set_next_mode(STATE_CHASE_TARGET);
         state_step = 0;
         play_sound_effect(remap_sound_for_variant(0x4003A315), &position, 0, 0);
         play_effect_if_v2(-0x200);
         return;
     case ENEMY_STATE_DECIDE:
         if (is_passing_frame(frame_count - re2_flower_one)) {
-            transition_enemy_state(LILY_STATE_CHASE_TARGET);
+            transition_enemy_state(STATE_CHASE_TARGET);
         }
         update_ground_contact();
         update_body_colliders();

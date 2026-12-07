@@ -37,7 +37,11 @@ const char *TBoss1DragonColli::name = "TBoss1DragonColli";
 #pragma inline_depth(1)
 
 CollisionBody TBoss1DragonColli_sphere_chain_desc = {
-    { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003,
+    { 0.0f, 0.0f, 0.0f },
+    25.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
 };
 
 #pragma push
@@ -72,7 +76,7 @@ TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f
         e->offset.z = z;
         z -= step;
         e->radius = scale;
-        e->flags = 0x10003;
+        e->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT;
         e++;
     }
     this->refresh_collision_body_centers();
@@ -88,14 +92,14 @@ TBoss1DragonColli_C::~TBoss1DragonColli_C() {
 void TBoss1DragonColli_C::set_segment_flags() {
     s32 i;
     for (i = 0; i < this->body_count; i++) {
-        this->bodies[i].flags |= 1;
+        this->bodies[i].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
 void TBoss1DragonColli_C::clear_segment_flags() {
     s32 i;
     for (i = 0; i < this->body_count; i++) {
-        this->bodies[i].flags &= ~1;
+        this->bodies[i].flags &= ~COLLISION_BODY_ENABLED;
     }
 }
 

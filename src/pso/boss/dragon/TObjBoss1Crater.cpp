@@ -36,7 +36,7 @@ s32 TObjBoss1Crater::instance_count;
 // The crater's hit: kind and power (run_task replaces both), the body radius the ctor gives it, and the
 // recoil pair run_task passes to call_vt13_with_default.
 
-extern const DragonAttackParams boss1_crater_attack_params = { 1, 50.0f, 20.0f, { 0.0f, 1 } };
+extern const DragonAttackParams boss1_crater_attack_params = { ATTACK_KIND_FIRE, 50.0f, 20.0f, { 0.0f, 1 } };
 const char *TObjBoss1Crater::name = "TObjBoss1Crater";
 
 TObjBoss1Crater *TObjBoss1Crater::instance_list[20];
@@ -146,7 +146,7 @@ void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, 
     CollisionBody *body;
     for (i = 0; i < chara->body_count; i++) {
         body = (CollisionBody *)((u8 *)chara->bodies + off);
-        if (body->flags & 0x04000000) {
+        if (body->flags & COLLISION_BODY_HIT) {
             DirectAttackPayload payload = *attack;
             chara->receive_direct_attack(owner, payload, body, -1, -1);
             if (attack_kind == ATTACK_KIND_ICE_NO_FREEZE && !(chara->actorFlags & ACTOR_STATUS_FREEZE)) {

@@ -38,7 +38,7 @@ void TObjMotion::set_motion_interpolation_flag() {
 }
 
 void TMotionModel::stop() {
-    state = 1;
+    state = STATE_STOPPED;
 }
 
 NJS_OBJECT *TDrawableModel::get_model() {
@@ -497,21 +497,21 @@ void TMotionModel::play_forward() {
     s32 cur_state = state;
     next = frame + speed;
     switch (cur_state) {
-    case 0:
+    case STATE_LOOP:
         count = frame_count;
         if (next >= count) {
             next -= count;
         }
         frame = next;
         return;
-    case 2:
+    case STATE_PLAY_TO_END:
         last = frame_count - 1.0f;
         if (next >= last) {
             next = last;
             stop();
         }
         frame = next;
-    case 1:
+    case STATE_STOPPED:
         return;
     }
 }
@@ -521,19 +521,19 @@ void TMotionModel::play_backward() {
     s32 cur_state = state;
     next = frame - speed;
     switch (cur_state) {
-    case 0:
+    case STATE_LOOP:
         if (next < 0.0f) {
             next += frame_count;
         }
         frame = next;
         return;
-    case 2:
+    case STATE_PLAY_TO_END:
         if (next <= 0.0f) {
             next = 0.0f;
             stop();
         }
         frame = next;
-    case 1:
+    case STATE_STOPPED:
         return;
     }
 }

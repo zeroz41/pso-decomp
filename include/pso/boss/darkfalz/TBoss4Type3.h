@@ -6,6 +6,7 @@
 struct BmlResource;
 struct TBoss4FormSetData;
 #include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/boss/darkfalz/DarkFalzMotionKind.h"
 #include <stddef.h>
 #include "pso/enemy/TObjEnemy.h"
 
@@ -21,34 +22,47 @@ struct CollisionBody;
 struct TBoss4DarkFalz;
 
 // Dark Falz's third form. Field names are inferred from their uses in TBoss4Type3.cpp.
-// A row of TBoss4Type3__anim_state_table: how the animation ends (0 loops, 1 holds
-// its last frame, 2 goes on to next) and the motion of each of the three models.
+// A row of TBoss4Type3__anim_state_table: how the animation ends (a dark_falz_motion_kind), the row a
+// chaining one goes on to and the motion of each of the three models.
 struct Type3MotionView {
     s32 kind, next, motions[3];
 };
 
-// The rows of boss4_type3_states, named after their name strings.
-enum TBoss4Type3_state {
-    BOSS4_TYPE3_STATE_APPEAR = 0,
-    BOSS4_TYPE3_STATE_WAITNEXT = 1,
-    BOSS4_TYPE3_STATE_WAITKILL = 2,
-    BOSS4_TYPE3_STATE_DEAD = 3,
-    BOSS4_TYPE3_STATE_CUT = 4,
-    BOSS4_TYPE3_STATE_CUT2 = 5,
-    BOSS4_TYPE3_STATE_CUT3 = 6,
-    BOSS4_TYPE3_STATE_CUT4 = 7,
-    BOSS4_TYPE3_STATE_CUT5 = 8,
-    BOSS4_TYPE3_STATE_GOUP = 9,
-    BOSS4_TYPE3_STATE_GODOWN = 10,
-    BOSS4_TYPE3_STATE_HORMING = 11,
-    BOSS4_TYPE3_STATE_LMAGIC = 12,
-    BOSS4_TYPE3_STATE_DMAGIC = 13,
-    BOSS4_TYPE3_STATE_CAPTURE = 14,
-    BOSS4_TYPE3_STATE_BURA = 15,
-    BOSS4_TYPE3_STATE_LIBERA = 16,
-};
-
 struct TBoss4Type3 : public TObjEnemy {
+    // Where the third form stands besides the sixteen ring positions (0-15): at the centre of the arena or
+    // high above it (interp_position_between_nodes; GOUP moves it up, GODOWN back down).
+    enum node_id {
+        NODE_CENTER = 16,
+        NODE_ABOVE = 17,
+    };
+
+    // Which follow camera offsets request_follow_camera_default_offsets asks for.
+    enum camera_mode_id {
+        CAMERA_DEFAULT = 0,
+        CAMERA_CLOSE = 1,
+    };
+
+    // The rows of boss4_type3_states, named after their name strings.
+    enum state_id {
+        STATE_APPEAR = 0,
+        STATE_WAITNEXT = 1,
+        STATE_WAITKILL = 2,
+        STATE_DEAD = 3,
+        STATE_CUT = 4,
+        STATE_CUT2 = 5,
+        STATE_CUT3 = 6,
+        STATE_CUT4 = 7,
+        STATE_CUT5 = 8,
+        STATE_GOUP = 9,
+        STATE_GODOWN = 10,
+        STATE_HORMING = 11,
+        STATE_LMAGIC = 12,
+        STATE_DMAGIC = 13,
+        STATE_CAPTURE = 14,
+        STATE_BURA = 15,
+        STATE_LIBERA = 16,
+    };
+
     TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data);
     virtual ~TBoss4Type3();
     virtual void render();
@@ -74,7 +88,7 @@ struct TBoss4Type3 : public TObjEnemy {
     CollisionBody *collision;
     s32 state_timer;
     f32 move_ratio; // 0 at prev_node, 1 at node
-    s32 node;       // 0-15 a ring position, 16 the centre, 17 above it
+    s32 node;       // 0-15 a ring position or a node_id
     s32 prev_node;
     s32 heading; // in sixteenths of a turn
     s32 prev_heading;
@@ -105,7 +119,7 @@ struct TBoss4Type3 : public TObjEnemy {
     Vec node_positions[3][6]; // render_lists' captured node positions
     SampledMotionPoints *trail_samples[2];
     TAttackTraceStrip *trails[2];
-    s32 camera_mode; // 1 for the close follow camera
+    camera_mode_id camera_mode;
 
     void update_libera();
     void advance_libera();

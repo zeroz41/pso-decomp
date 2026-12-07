@@ -5,6 +5,12 @@
 #include "types.h"
 #include "pso/network/protocol/subcmd_6x.h"
 
+// WallHitPacket::update_reason (save_and_send_state's argument).
+enum wall_hit_reason {
+    WALL_HIT_DAMAGED = 0, // remaining_hits went down
+    WALL_HIT_BROKEN = 1,  // the last hit: break the wall
+};
+
 // The 6x86 wall hit subcommand: a 6x0B object-state message plus the hit
 // reason and the wall's remaining hits (four 32-bit words).
 struct WallHitPacket : G_UpdateObjectState_6x0B {

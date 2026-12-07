@@ -24,9 +24,11 @@ BmlResourceDescriptor door_vs2door01_resource_descriptor = {
 
 const char *door_vs2door01_class_name = "TODoorVS2Door01";
 
+// clang-format off
 static CollisionBody door_vs2door01_collision_body[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT },
 };
+// clang-format on
 
 BmlResource *TODoorVS2Door01::bml_resource;
 NJS_TEXLIST **TODoorVS2Door01::texture_lists;
@@ -142,7 +144,7 @@ s32 TODoorVS2Door01::is_in_view_depth(f32 min_radius) {
 void TODoorVS2Door01::update_closed() {
     if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f)) {
         object_state = DOOR_OPENING;
-        set_indexed_flags(0, 8);
+        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         play_sound_effect(0x4004AA0B, &position, 0, 0);
     }
 }
@@ -158,7 +160,7 @@ void TODoorVS2Door01::update_opening() {
 void TODoorVS2Door01::update_open() {
     if (!(door_flags & DOOR_FLAG_UNLOCKED) || !is_any_player_within_radius_xz(10000.0f)) {
         object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, 8);
+        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
         play_sound_effect(0x4004AA0B, &position, 0, 0);
     }
 }

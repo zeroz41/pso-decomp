@@ -55,7 +55,7 @@ TObjEneRe2Flower_EffCurse3::TObjEneRe2Flower_EffCurse3(TObject *parent, TObjBase
     timer = 0;
     this->target = target;
     if (this->target->is_alive()) {
-        effect = spawn_continuous_particle_effect_with_flags(&this->target->position, 222, 0x40);
+        effect = spawn_continuous_particle_effect_with_flags(&this->target->position, 222, PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 

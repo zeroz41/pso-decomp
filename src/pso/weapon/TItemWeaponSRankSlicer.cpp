@@ -22,7 +22,7 @@ TItem *create_s_rank_slicer_weapon(TItemData *item) {
 }
 
 TItemWeaponSRankSlicer::TItemWeaponSRankSlicer(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 void TItemWeaponSRankSlicer::emit_marker_effects() {

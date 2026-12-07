@@ -631,7 +631,7 @@ void TCameraCtrl::cycle_spectate_target() {
         }
         candidate = get_player_by_client_id(slot);
         if (candidate != 0) {
-            if (candidate->get_floor() == local->get_floor() && !candidate->test_actor_flags(0x02000000)) {
+            if (candidate->get_floor() == local->get_floor() && !candidate->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
                 view_state.spectate_client = slot;
                 reset_cameras_to_actor(candidate, 0);
                 for (i = 0; i < 4; i++) {
@@ -1320,7 +1320,7 @@ u16 TCameraCtrl::get_nth_view_player_id(s32 n) {
     request = get_character_select_request_buffer();
     for (i = 0; i < ARRAY_COUNT(request->player_ids); i++) {
         v = request->player_ids[i];
-        if (v >= 0 && v != 0xFFFF) {
+        if (v >= 0 && v != NO_ENTITY_ID) {
             if (count == n) {
                 result = v;
             }

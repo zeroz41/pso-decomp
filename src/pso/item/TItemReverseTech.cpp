@@ -219,7 +219,7 @@ const char *TItemReverseTechPart1::name = "TItemReverseTechPart1";
 
 TItemReverseTechPart1::TItemReverseTechPart1(TObject *parent, NJS_TEXLIST *texlist) : TObject(parent) {
     m_name = name;
-    state = 0;
+    state = REVERSE_TECH_PART1_WAIT;
     timer = 0;
     fade_in_time = 150;
     hold_time = 3900;
@@ -233,9 +233,9 @@ TItemReverseTechPart1::~TItemReverseTechPart1() {}
 
 void TItemReverseTechPart1::run_task() {
     switch (state) {
-    case 0:
+    case REVERSE_TECH_PART1_WAIT:
         break;
-    case 1:
+    case REVERSE_TECH_PART1_FADE_IN:
         if (ring == NULL) {
             ring = new TAdRicoRingCtrl(this);
             if (ring != NULL) {
@@ -243,15 +243,15 @@ void TItemReverseTechPart1::run_task() {
             }
         }
         if (timer == fade_in_time) {
-            state = 2;
+            state = REVERSE_TECH_PART1_HOLD;
             timer = 0;
         } else {
             timer++;
         }
         break;
-    case 2:
+    case REVERSE_TECH_PART1_HOLD:
         if (timer == hold_time) {
-            state = 3;
+            state = REVERSE_TECH_PART1_FADE_OUT;
             timer = 0;
             if (ring != NULL) {
                 ring->start_rings_anim(fade_in_time);
@@ -261,15 +261,15 @@ void TItemReverseTechPart1::run_task() {
             timer++;
         }
         break;
-    case 3:
+    case REVERSE_TECH_PART1_FADE_OUT:
         if (timer == fade_out_time) {
-            state = 4;
+            state = REVERSE_TECH_PART1_DONE;
             timer = 0;
         } else {
             timer++;
         }
         break;
-    case 4:
+    case REVERSE_TECH_PART1_DONE:
         queue_destruction();
         break;
     }
@@ -278,7 +278,7 @@ void TItemReverseTechPart1::run_task() {
 void TItemReverseTechPart2::destroy_and_flag(TObject *fade) {
     fade->queue_destruction();
     if (TItemReverseTechPart1::instance != NULL) {
-        TItemReverseTechPart1::instance->state = 1;
+        TItemReverseTechPart1::instance->state = REVERSE_TECH_PART1_FADE_IN;
     }
 }
 
@@ -416,7 +416,7 @@ TItemReverseTechBG::TItemReverseTechBG(TObject *parent, TItemReverseTechPicture 
     quad.u1 = picture->u1;
     quad.v1 = picture->v1;
     depth = picture->depth;
-    state = 0;
+    state = REVERSE_TECH_BG_FADE_IN;
     timer = 0;
 }
 
@@ -424,7 +424,7 @@ TItemReverseTechBG::~TItemReverseTechBG() {}
 
 void TItemReverseTechBG::run_task() {
     switch (state) {
-    case 0:
+    case REVERSE_TECH_BG_FADE_IN:
         if (alpha != 0xFF) {
             alpha += alpha_step;
             if (alpha > 0xFF) {
@@ -433,33 +433,33 @@ void TItemReverseTechBG::run_task() {
         }
         if (timer == fade_time) {
             alpha = 0xFF;
-            state = 1;
+            state = REVERSE_TECH_BG_HOLD;
             timer = 0;
         } else {
             timer++;
         }
         break;
-    case 1:
+    case REVERSE_TECH_BG_HOLD:
         if (timer == hold_time) {
-            state = 2;
+            state = REVERSE_TECH_BG_FADE_OUT;
             timer = 0;
         } else {
             timer++;
         }
         break;
-    case 2:
+    case REVERSE_TECH_BG_FADE_OUT:
         if (alpha != 0) {
             alpha -= alpha_step;
         }
         if (timer == fade_time) {
             alpha = 0;
-            state = 3;
+            state = REVERSE_TECH_BG_DONE;
             timer = 0;
         } else {
             timer++;
         }
         break;
-    case 3:
+    case REVERSE_TECH_BG_DONE:
         queue_destruction();
         return;
     }

@@ -13,7 +13,7 @@
 
 // Accessors of Dark Falz and its forms, defined here and compiled only by TBoss4DarkFalz_States.cpp.
 
-void TObjDFUsoTower::set_fade_state(s32 state) {
+void TObjDFUsoTower::set_fade_state(fade_state_id state) {
     fade_state = state;
 }
 

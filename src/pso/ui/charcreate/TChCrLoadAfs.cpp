@@ -25,7 +25,7 @@ TChCrLoadAfs::TChCrLoadAfs(TObject *object, u32 archive, u32 entry) : TObject(ob
     source_20 = archive;
     source_24 = entry;
     buffer_address = 0;
-    load_state = CHCR_LOAD_AFS_STATE_START;
+    load_state = LOAD_STATE_START;
     state_30 = 0;
     timer = 900;
 }
@@ -48,7 +48,7 @@ TChCrLoadAfs::~TChCrLoadAfs() {
 
 void TChCrLoadAfs::run_task() {
     if (--timer < 0) {
-        load_state = CHCR_LOAD_AFS_STATE_FAILED;
+        load_state = LOAD_STATE_FAILED;
         return;
     }
     static TChCrLoadAfsHandler tbl[] = {
@@ -69,18 +69,18 @@ void TChCrLoadAfs::start_download() {
         handle = ADXF_OpenAfs(source_20, source_24);
         load_handle = handle;
         if (handle == NULL) {
-            load_state = CHCR_LOAD_AFS_STATE_FAILED;
+            load_state = LOAD_STATE_FAILED;
             return;
         }
         count = ADXF_GetFsizeSct(load_handle);
         buffer = static_cast<u8 *>(alloc(count << 11));
         buffer_address = buffer;
         if (buffer == NULL) {
-            load_state = CHCR_LOAD_AFS_STATE_FAILED;
+            load_state = LOAD_STATE_FAILED;
             return;
         }
         ADXF_ReadNw(load_handle, count, buffer_address);
-        load_state = CHCR_LOAD_AFS_STATE_READING;
+        load_state = LOAD_STATE_READING;
     }
 }
 
@@ -94,11 +94,11 @@ void TChCrLoadAfs::poll_load() {
         break;
     case 1:
     default:
-        load_state = CHCR_LOAD_AFS_STATE_FAILED;
+        load_state = LOAD_STATE_FAILED;
         return;
     }
     release_load_slot();
-    load_state = CHCR_LOAD_AFS_STATE_DONE;
+    load_state = LOAD_STATE_DONE;
 }
 
 void TChCrLoadAfs::empty_state_2() {}
@@ -107,7 +107,7 @@ void TChCrLoadAfs::empty_state_3() {}
 
 s32 TChCrLoadAfs::try_begin_load() {
     if (state_30 != 0) {
-        load_state = CHCR_LOAD_AFS_STATE_FAILED;
+        load_state = LOAD_STATE_FAILED;
         return 0;
     }
     if (chcr_load_afs_busy_flag != 0) {
@@ -121,7 +121,7 @@ s32 TChCrLoadAfs::try_begin_load() {
 void TChCrLoadAfs::release_load_slot() {
     if (state_30 != 0) {
         if (chcr_load_afs_busy_flag == 0) {
-            load_state = CHCR_LOAD_AFS_STATE_FAILED;
+            load_state = LOAD_STATE_FAILED;
             return;
         }
         state_30 = 0;

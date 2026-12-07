@@ -3,6 +3,7 @@
 #include "pso/system/TScreenFadeIn.h"
 #include "pso/ui/frontend/TAdSEGAlogo.h"
 #include "types.h"
+#include "pso/ui/frontend/LogoState.h"
 #include "pso/ui/frontend/TitleBackground.h"
 #include "pso/ui/city/THunterGuildSeqOffline.h"
 #include "pso/system/NinjaTypes.h"
@@ -51,7 +52,7 @@ void free_held_object() {
 TAdSEGAlogo::TAdSEGAlogo(TObject *parent) : TObject(parent) {
     m_name = class_name;
     m_wait_frames = 0;
-    state = 0;
+    state = LOGO_STATE_FADE_IN;
     sega_logo_done_flag = 0;
     init_logo_state(0);
     new TScreenFadeIn(tl_00, request_destroy);
@@ -61,15 +62,15 @@ TAdSEGAlogo::~TAdSEGAlogo() {}
 
 void TAdSEGAlogo::run_task() {
     switch (state) {
-    case 0:
+    case LOGO_STATE_FADE_IN:
         break;
-    case 1:
+    case LOGO_STATE_SHOW:
         if ((f32)++m_wait_frames > 60.0f) {
-            state = 2;
+            state = LOGO_STATE_FADE_OUT;
             new TScreenFadeOut(tl_00, destroy_and_mark_done);
         }
         break;
-    case 2:
+    case LOGO_STATE_FADE_OUT:
         break;
     }
 }
@@ -80,7 +81,7 @@ void TAdSEGAlogo::render() {
 
 void TAdSEGAlogo::request_destroy(TObject *fade) {
     fade->queue_destruction();
-    state = 1;
+    state = LOGO_STATE_SHOW;
 }
 
 void TAdSEGAlogo::destroy_and_mark_done(TObject *fade) {

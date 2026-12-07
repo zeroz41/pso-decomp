@@ -34,8 +34,13 @@ __declspec(section ".data") const char *fs_obj_ex_doa01_model_names[2] = { "fs_o
 __declspec(section ".data") const char *fs_obj_ex_doa01_motion_names[2] = { "fs_obj_ex_doa01.njm", NULL };
 BmlResourceDescriptor doa_ex01_resource_descriptor = { "fs_obj_ex_doa01.bml", fs_obj_ex_doa01_model_names,
                                                        fs_obj_ex_doa01_motion_names, 1, 1 };
-CollisionBody doa_ex01_collision_body_parts = { { 0.0f, 20.0f, -5.0f }, 10.0f, 20.0f, 1, 0x10003,
-                                                { 0.0f, 0.0f, 0.0f },   0.0f };
+CollisionBody doa_ex01_collision_body_parts = { { 0.0f, 20.0f, -5.0f },
+                                                10.0f,
+                                                20.0f,
+                                                COLLISION_SHAPE_BOX,
+                                                COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+                                                { 0.0f, 0.0f, 0.0f },
+                                                0.0f };
 const char *doa_ex01_name = "TObjDoaEx01";
 
 BmlResource *doa_ex01_resource_bundle;
@@ -169,7 +174,7 @@ void TObjDoaEx01::update_closed() {
     if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
             this->object_state = DOOR_OPENING;
-            set_indexed_flags(0, 8);
+            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
             switch (get_current_floor_area()) {
             case AREA_VR_TEMPLE_ALPHA:
             case AREA_VR_TEMPLE_BETA:
@@ -246,6 +251,6 @@ void TObjDoaEx01::update_closing() {
     if (this->animation_frame < 0.0f) {
         this->animation_frame = 0.0f;
         this->object_state = DOOR_CLOSED;
-        clear_player_status_flag(0, 8);
+        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
     }
 }

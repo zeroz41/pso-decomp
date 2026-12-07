@@ -30,7 +30,7 @@ void TODoorBase::run_task() {
     if (switch_doors_force_closed != 0) {
         object_state = DOOR_CLOSED;
         door_flags &= ~DOOR_FLAG_UNLOCKED;
-        clear_player_status_flag(0, 8);
+        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
     } else {
         update_door_switch_state();
     }
@@ -84,7 +84,7 @@ void TODoorBase::update_door_switch_state() {
 void TODoorBase::update_closed() {
     if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) == 1) {
         object_state = DOOR_OPENING;
-        set_indexed_flags(0, 8);
+        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         switch (get_current_floor_area()) {
         case AREA_CAVE1:
         case AREA_CAVE2:
@@ -152,7 +152,7 @@ void TODoorBase::update_open() {
         return;
     }
     object_state = DOOR_CLOSING;
-    clear_player_status_flag(0, 8);
+    clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
     switch (get_current_floor_area()) {
     case AREA_PIONEER2_EP1:
         break;

@@ -12,6 +12,27 @@ struct SymbolChatPayload;
 
 class TWindowFukidasi : public TWindowAddition {
 public:
+    // state, named after what run_task and render do in each.
+    enum state_id {
+        STATE_PLACE = 0, // render places the balloon at the speaker's head
+        STATE_OPEN = 1,
+        STATE_OPENING = 2,
+        STATE_SHOW = 3,
+        STATE_SHOWN = 4,
+        STATE_RESTART = 5, // shrink, then open again with the new content
+        STATE_RESTARTING = 6,
+        STATE_CLOSE = 7,
+        STATE_CLOSING = 8,
+        STATE_DESTROY = 9,
+    };
+
+    // Values of content_kind.
+    enum content_kind_id {
+        CONTENT_TEXT = 0,
+        CONTENT_SYMBOL_CHAT = 1,
+        CONTENT_NONE = 2,
+    };
+
     static const char *class_name;
     void init_flags(s32 flags);
     TWindowFukidasi(u16 speaker, const char *text, s32 client, f32 scale);
@@ -80,11 +101,11 @@ public:
     void set_text(const char *str, s32 flags);
     void open(SymbolChatPayload *payload, s32 flags);
 
-    u8 state;         // run_task's state machine
+    u8 state;         // state_id
     u8 balloon_flags; // bit 0 shown, 1 reveal, 2 active, 5 balloon visible
-    u8 content_kind;  // 0 text entry, 1 symbol chat, 2 none (calc_text_size)
+    u8 content_kind;  // content_kind_id
     s8 slot;          // the balloon slot taken from TWindowCtrl (alloc_nearest_free_slot)
-    s16 hide_ticks;   // frames left before the balloon starts to close (counts down in run_task state 4)
+    s16 hide_ticks;   // frames left before the balloon starts to close (counts down in STATE_SHOWN)
     u16 speaker_id;   // Speaker entity ID, or NO_ENTITY_ID for no entity.
     char *name;       // speaker name, drawn by draw_name_plate
     f32 scale;

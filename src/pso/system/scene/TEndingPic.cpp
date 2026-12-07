@@ -10,7 +10,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 
-s32 TEndingPic::animation_state;
+ending_picture_state TEndingPic::animation_state;
 
 const char *TEndingPic::name = "TEndingPic";
 extern "C" {
@@ -24,7 +24,7 @@ NJS_TEXLIST *get_ending_ab_wall_texture_list(void) {
 TEndingPic::TEndingPic(TObject *parent) : TObject(parent) {
     m_name = name;
     elapsed_ticks = -1;
-    animation_state = 0;
+    animation_state = ENDING_PICTURE_STATE_OFF;
     pad_20 = 0xFF;
     picture_pair = 0;
     next_picture = 0;
@@ -47,7 +47,7 @@ void TEndingPic::run_task() {
 }
 
 void TEndingPic::render() {
-    if (animation_state != 0) {
+    if (animation_state != ENDING_PICTURE_STATE_OFF) {
         set_texture_list(ending_pic_wall_texture_list);
         draw_current_pic();
     }
@@ -107,15 +107,15 @@ void TEndingPic::init_positions() {
 void TEndingPic::draw_current_pic() {
     begin_screen_draw(1);
     switch (animation_state) {
-    case 1:
-    case 3:
+    case ENDING_PICTURE_STATE_WAIT_FIRST:
+    case ENDING_PICTURE_STATE_WAIT_SECOND:
         break;
-    case 2:
+    case ENDING_PICTURE_STATE_SHOW_FIRST:
         set_draw_texture_and_color(picture_pair * 2 + 2, -1);
         draw_textured_quad_at_depth((f32 *)&quads[4], 0.0001f);
         break;
-    case 4:
-    case 5:
+    case ENDING_PICTURE_STATE_SHOW_SECOND:
+    case ENDING_PICTURE_STATE_LAST:
         set_draw_texture_and_color(picture_pair * 2 + 3, -1);
         draw_textured_quad_at_depth((f32 *)&quads[5], 0.0001f);
         break;
@@ -127,45 +127,45 @@ void TEndingPic::draw_current_pic() {
 
 void TEndingPic::advance_animation_state() {
     switch (animation_state) {
-    case 1: {
+    case ENDING_PICTURE_STATE_WAIT_FIRST: {
         s32 ticks = ++elapsed_ticks;
         s32 rate = timing_rate;
         if (ticks > rate * 3 - rate) {
-            animation_state = 2;
+            animation_state = ENDING_PICTURE_STATE_SHOW_FIRST;
             TEndingPicStage::set_picture(next_picture);
             ++next_picture;
         }
         break;
     }
-    case 2:
+    case ENDING_PICTURE_STATE_SHOW_FIRST:
         if (++elapsed_ticks > timing_rate * 13) {
-            animation_state = 3;
+            animation_state = ENDING_PICTURE_STATE_WAIT_SECOND;
             return;
         }
         break;
-    case 3: {
+    case ENDING_PICTURE_STATE_WAIT_SECOND: {
         s32 ticks = ++elapsed_ticks;
         s32 rate = timing_rate;
         if (ticks > rate * 14 - rate) {
-            animation_state = 4;
+            animation_state = ENDING_PICTURE_STATE_SHOW_SECOND;
             TEndingPicStage::set_picture(next_picture);
             ++next_picture;
             return;
         }
         break;
     }
-    case 4:
+    case ENDING_PICTURE_STATE_SHOW_SECOND:
         if (++elapsed_ticks > timing_rate * 24) {
             elapsed_ticks = 0;
-            animation_state = 1;
+            animation_state = ENDING_PICTURE_STATE_WAIT_FIRST;
             if (++picture_pair > 5) {
                 picture_pair = 5;
-                animation_state = 5;
+                animation_state = ENDING_PICTURE_STATE_LAST;
                 return;
             }
         }
         break;
-    case 5:
+    case ENDING_PICTURE_STATE_LAST:
         picture_pair = 5;
         break;
     }

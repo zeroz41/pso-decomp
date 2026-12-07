@@ -25,7 +25,7 @@ public:
 
 LAYOUT_ASSERT(TWindowDD_WS_String_size, sizeof(TWindowDD_WS_String) == 0x74);
 
-// Entry layout table of the window: one column, one row, one text record (type 3).
+// Entry layout table of the window: one column, one row, one LAYOUT_RECORD_TEXT record.
 struct TWindowDD_WS_StringLayout {
     u32 cols;
     u32 rows;

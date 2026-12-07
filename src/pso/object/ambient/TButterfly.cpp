@@ -93,11 +93,11 @@ void TButterfly::run_task() {
         }
     }
     switch (this->state) {
-    case 0:
+    case STATE_HOVER:
         this->velocity.x *= 0.8f;
         this->velocity.z *= 0.8f;
         break;
-    case 1:
+    case STATE_DRIFT:
         if (this->alt_mode == 0) {
             Vec dir;
             Vec out;
@@ -117,7 +117,7 @@ void TButterfly::run_task() {
             this->velocity.z *= 0.85f;
         }
         break;
-    case 2:
+    case STATE_TURN:
         if (this->turn_dir == 0) {
             this->rotation.y = (f32)this->rotation.y + __fmadds(200.0f, (1.0f / 32768.0f) * (f32)rand(), 200.0f);
         } else {
@@ -153,13 +153,13 @@ void TButterfly::run_task() {
         this->timer--;
     } else {
         switch (this->state) {
-        case 0:
-            this->state = 1;
+        case STATE_HOVER:
+            this->state = STATE_DRIFT;
             this->timer = __fmadds(2.0f, 20.0f * ((1.0f / 32768.0f) * (f32)rand()), 20.0f);
             break;
-        case 1:
+        case STATE_DRIFT:
             if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
-                this->state = 2;
+                this->state = STATE_TURN;
                 this->timer = __fmadds(50.0f, (1.0f / 32768.0f) * (f32)rand(), 50.0f);
                 if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     this->turn_dir = 0;
@@ -167,13 +167,13 @@ void TButterfly::run_task() {
                     this->turn_dir = 1;
                 }
             } else {
-                this->state = 0;
+                this->state = STATE_HOVER;
                 this->timer = __fmadds(30.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
             }
             break;
-        case 2:
+        case STATE_TURN:
             if ((1.0f / 32768.0f) * (f32)rand() < 0.4f) {
-                this->state = 2;
+                this->state = STATE_TURN;
                 this->timer = __fmadds(50.0f, (1.0f / 32768.0f) * (f32)rand(), 50.0f);
                 if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
                     this->turn_dir = 0;
@@ -181,7 +181,7 @@ void TButterfly::run_task() {
                     this->turn_dir = 1;
                 }
             } else {
-                this->state = 1;
+                this->state = STATE_DRIFT;
                 this->timer = __fmadds(2.0f, 30.0f * ((1.0f / 32768.0f) * (f32)rand()), 30.0f);
             }
             break;
@@ -206,7 +206,7 @@ void TButterfly::init_motion() {
     this->velocity.z = 0.0f;
     this->motion_frame = 0.5f * ((1.0f / 32768.0f) * (f32)rand());
     this->lift = 0.0f;
-    this->state = 0;
+    this->state = STATE_HOVER;
     this->alt_mode = 0;
     this->timer = 30;
     this->angle = 0;

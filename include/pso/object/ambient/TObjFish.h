@@ -10,6 +10,11 @@ struct NJS_OBJECT;
 
 // One fish of a school (0x44 bytes; init_fish_school allocates fish_count of them at fish).
 struct TObjFishEntry {
+    enum mode_id {
+        MODE_WANDER = 0,
+        MODE_RETURN_TO_TARGET = 1, // set once it is more than 100 from its target, cleared within it
+    };
+
     Vec pos; // relative to the school's position
     Vec target;
     Vec velocity;
@@ -20,18 +25,25 @@ struct TObjFishEntry {
     s16 anim;
     s16 timer;
     s32 seen; // render sets it when it retargets the fish at the camera; run_task clears it
-    s32 mode; // 1 while it swims back to its target
+    s32 mode; // mode_id
     u8 pad_3c[0x8];
 };
 
 struct TObjFish : public TObjBase {
+    // The school's visibility (update_state): hidden while a lobby event runs, back 40 frames after it ends.
+    enum school_state_id {
+        SCHOOL_HIDDEN = 0,
+        SCHOOL_APPEARING = 2,
+        SCHOOL_SHOWN = 3,
+    };
+
     TObjFish(TObject *parent, ObjectSetData *data);
     virtual ~TObjFish();
     s32 init_fish_school(Vec *bounds, s32 anim0_count, s32 anim1_count);
     s32 update_state();
     virtual void render();
     virtual void run_task();
-    s16 school_state;
+    s16 school_state; // school_state_id
     s16 state_timer;
     u32 fish_count;      // fish count
     u32 frame_counter;   // frame counter
@@ -54,6 +66,17 @@ LAYOUT_ASSERT(TObjFishEntry_timer_offset, offsetof(TObjFishEntry, timer) == 0x32
 LAYOUT_ASSERT(TObjFishEntry_seen_offset, offsetof(TObjFishEntry, seen) == 0x34);
 LAYOUT_ASSERT(TObjFishEntry_mode_offset, offsetof(TObjFishEntry, mode) == 0x38);
 LAYOUT_ASSERT(TObjFish_size, sizeof(TObjFish) == 0xA4);
+
+// The rows of fish_resource_name_table and the frame tables (fish_area_event_stage), named after each row's archive
+// (bm_sakana_obj_lobby.bml, ...): load_area_resource picks one per floor area.
+enum fish_area_stage {
+    FISH_AREA_LOBBY = 0,   // AREA_LOBBY and any other area
+    FISH_AREA_JUNGLE2 = 1, // AREA_JUNGLE_NORTH
+    FISH_AREA_JUNGLE5 = 2, // AREA_SEASIDE, AREA_SEASIDE_NIGHT
+    FISH_AREA_SEABED1 = 3, // AREA_SEABED_UPPER
+    FISH_AREA_SEABED2 = 4, // AREA_SEABED_LOWER
+    FISH_AREA_COUNT = 5,
+};
 
 struct TObjFishAreaResource {
     const char *models[4];

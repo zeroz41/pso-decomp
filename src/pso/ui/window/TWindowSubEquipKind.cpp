@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/window/TWindowSubEquipKind.h"
 #include "pso/ui/window/WindowTextDraw.h"
@@ -23,8 +24,13 @@
 
 const char *TWindowSubEquipKind::class_name = "TWindowSubEquipKind";
 
-// Message ids of the four status-display tab labels, indexed by the selected tab (f88).
-extern const s32 status_disp_tab_label_message_ids[4] = { 0xE2, 0xE0, 0xE1, 0xF5 };
+// Message ids of the trade status tab label, indexed by trade_state.
+extern const s32 status_disp_tab_label_message_ids[4] = {
+    TEXT_MENU_TRADE_STATUS_NOT_CONFIRMED,
+    TEXT_MENU_TRADE_STATUS_CONFIRMED,
+    TEXT_MENU_TRADE_STATUS_CONFIRMED_2,
+    TEXT_MENU_TRADE_STATUS_CHANGE,
+};
 
 extern "C" {
 
@@ -159,8 +165,8 @@ void TWindowMenuIconLine::build_weapon_shortcut_list() {
                 add_list_entry(item, ids[i]);
             }
         }
-        // The equipped weapon (equip slot 6) is listed after the inventory.
-        weapon = TObjPlayer::get_slot_value(player->equipped_items.items, 6);
+        // The equipped weapon is listed after the inventory.
+        weapon = TObjPlayer::get_slot_value(player->equipped_items.items, EQUIP_SLOT_WEAPON);
         if (weapon != NULL) {
             weapon_id = weapon->get_item_id();
             add_list_entry(weapon, weapon_id);

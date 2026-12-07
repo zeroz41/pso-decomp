@@ -209,11 +209,11 @@ void TObjPlayer::set_flag_4000() {
     this->set_state_flags(0x4000);
 }
 
-void TObjPlayer::set_return_destination(s32 destination) {
+void TObjPlayer::set_return_destination(player_return_destination destination) {
     this->return_destination = destination;
 }
 
-s32 TObjPlayer::get_return_destination() {
+player_return_destination TObjPlayer::get_return_destination() {
     return this->return_destination;
 }
 
@@ -557,7 +557,7 @@ Vec *get_marker_position(Vec *position) {
 void EquippedItems::clear() {
     s32 i;
     TItem **slot = items;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i < EQUIP_SLOT_COUNT; i++) {
         *slot++ = 0;
     }
 }
@@ -575,19 +575,19 @@ void ContactSurfaceState::clear_surface() {
 }
 
 void ContactSurfaceState::set_grass() {
-    word.set(2);
+    word.set(CONTACT_SURFACE_GRASS);
 }
 
 void ContactSurfaceState::set_water() {
-    word.set(4);
+    word.set(CONTACT_SURFACE_WATER);
 }
 
 void ContactSurfaceState::set_sand() {
-    word.set(8);
+    word.set(CONTACT_SURFACE_SAND);
 }
 
 void ContactSurfaceState::set_foot_stamp() {
-    word.set(0x10);
+    word.set(CONTACT_SURFACE_FOOT_STAMP);
 }
 
 f32 PlayerMoveSpeed::get_speed() {
@@ -686,7 +686,7 @@ s32 ContactSurfaceState::get_changed_flags() {
 }
 
 s32 ContactSurfaceState::has_water_or_sand(s32 v) {
-    return (u8)((v & 0xC) != 0);
+    return (u8)((v & (CONTACT_SURFACE_WATER | CONTACT_SURFACE_SAND)) != 0);
 }
 
 void ContactSurfaceState::set_timer(s32 v) {
@@ -758,7 +758,7 @@ void TPlayerLobbyMarker::set_material_index(u8 v) {
 }
 
 int ContactSurfaceState::has_water_ground_flag() {
-    return word.test_flags_any(4);
+    return word.test_flags_any(CONTACT_SURFACE_WATER);
 }
 
 void PlayerFollowParticles::set_grass_contact_point(const Vec *point) {
@@ -2140,7 +2140,7 @@ s32 TPlyDispConfigSmth::is_channel_active(s32 index) {
     return is_channel_active_at(bank, index);
 }
 
-void TPlyDispConfigSmth::set_tag(s32 row, s32 index, s32 mode, u16 slot) {
+void TPlyDispConfigSmth::set_tag(s32 row, s32 index, action_palette_mode mode, u16 slot) {
     gc_tag *tag = get_row(row) + index;
     set_action_palette_tag_mode(tag, static_cast<u8>(mode));
     set_action_palette_tag_slot(tag, static_cast<u8>(slot));
@@ -2150,7 +2150,7 @@ void TPlyDispConfigSmth::set_tag_slot(s32 row, s32 index, u16 slot) {
     set_action_palette_tag_slot(get_row(row) + index, static_cast<u8>(slot));
 }
 
-void TPlyDispConfigSmth::set_tag_mode(s32 row, s32 index, s32 mode) {
+void TPlyDispConfigSmth::set_tag_mode(s32 row, s32 index, action_palette_mode mode) {
     set_action_palette_tag_mode(get_row(row) + index, static_cast<u8>(mode));
 }
 

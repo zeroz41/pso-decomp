@@ -529,7 +529,7 @@ void TObjBoss2Tunnel::reset_state() {
     boss2_tunnel_state_flag = 0;
     snapshot_frame_center.y = 240.0f;
     snapshot_buffer = 0;
-    snapshot_state = 0;
+    snapshot_state = SNAPSHOT_STATE_IDLE;
     snapshot_saved_flag = 0;
     TQuestListVM::reset();
 }
@@ -710,7 +710,7 @@ s32 take_snapshot(void) {
     if (is_split_screen()) {
         return 0;
     }
-    if (get_card_load_sequence_state() != 0) {
+    if (get_card_load_sequence_state() != CARD_LOAD_SEQUENCE_IDLE) {
         return 0;
     }
     pad = get_pad_slot(0x12);
@@ -850,9 +850,9 @@ s32 take_snapshot(void) {
                     draw_loading_overlay();
                     end_effect_render();
                     render_tick();
-                } while (poll_memcard_result(1) == 0xFFFFFFFF);
-                if (TAdPlayerLoadGC::get_load_result(1) == 0xFFFFFF81) {
-                    TObjBoss2Tunnel::show_message_and_wait(-2);
+                } while (poll_memcard_result(1) == (u32)MEMCARD_RESULT_BUSY);
+                if (TAdPlayerLoadGC::get_load_result(1) == (u32)MEMCARD_RESULT_DAMAGED) {
+                    TObjBoss2Tunnel::show_message_and_wait(SNAPSHOT_FILE_CHECK_DAMAGED);
                 }
                 if (graph != NULL) {
                     delete graph;
@@ -862,7 +862,7 @@ s32 take_snapshot(void) {
                 }
                 end_effect_render();
             } else {
-                TObjBoss2Tunnel::show_message_and_wait(-2);
+                TObjBoss2Tunnel::show_message_and_wait(SNAPSHOT_FILE_CHECK_DAMAGED);
             }
         }
         tmp_buf_release(buffer_owner);
@@ -871,58 +871,60 @@ s32 take_snapshot(void) {
     return 0;
 }
 
-// Checks memory card slot B for the PSO_SCREEN file; *error gets the card error code (1 when
-// the file is missing). for_save == 1 also needs a free file entry and 15 free blocks.
+// Checks memory card slot B for the PSO_SCREEN file; *error gets a snapshot_file_check value.
+// for_save == 1 also needs a free file entry and 15 free blocks when the file is missing.
 s32 memcard_check_snapshot(s32 for_save, s32 *error) {
     s32 card_file;
 
-    if (get_card_load_sequence_state() != 0) {
+    if (get_card_load_sequence_state() != CARD_LOAD_SEQUENCE_IDLE) {
         return 0;
     }
     if (TAdPlayerLoadGC::probe_card_slot(1) == 0) {
         if (error != NULL) {
-            *error = -4;
+            *error = SNAPSHOT_FILE_CHECK_NO_CARD;
         }
         return 0;
     }
     if (TAdPlayerLoadGC::probe_and_check_card(1) == 0) {
         if (error != NULL) {
-            if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) == 0xff83U) {
+            if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) ==
+                (u32)(MEMCARD_RESULT_UNSUPPORTED_DEVICE + 0x10000)) {
                 if (error != NULL) {
-                    *error = -6;
+                    *error = SNAPSHOT_FILE_CHECK_UNSUPPORTED_DEVICE;
                 }
-            } else if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) == 0xff21U) {
+            } else if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) ==
+                       (u32)(MEMCARD_RESULT_INCOMPATIBLE + 0x10000)) {
                 if (error != NULL) {
-                    *error = -8;
+                    *error = SNAPSHOT_FILE_CHECK_INCOMPATIBLE;
                 }
             } else if (error != NULL) {
-                *error = -2;
+                *error = SNAPSHOT_FILE_CHECK_DAMAGED;
             }
         }
         return 0;
     }
-    if (TAdPlayerLoadGC::check_memcard_status(1) != 0) {
+    if (TAdPlayerLoadGC::check_memcard_status(1) != MEMCARD_RESULT_OK) {
         if (error != NULL) {
-            *error = -3;
+            *error = SNAPSHOT_FILE_CHECK_CORRUPT;
         }
         return 0;
     }
     if (poll_memcard_result(1) != 0) {
         if (error != NULL) {
-            *error = -2;
+            *error = SNAPSHOT_FILE_CHECK_DAMAGED;
         }
         return 0;
     }
     card_file = TAdPlayerLoadGC::find_card_file(1, snapshot_card_filename);
-    if (card_file == 0) {
+    if (card_file == MEMCARD_RESULT_OK) {
         if (error != NULL) {
-            *error = 1;
+            *error = SNAPSHOT_FILE_CHECK_FOUND;
         }
         return 1;
     }
-    if ((card_file + 0x10000) == 0xff41U) {
+    if ((card_file + 0x10000) == (u32)(MEMCARD_RESULT_FILE_CORRUPT + 0x10000)) {
         if (error != NULL) {
-            *error = -9;
+            *error = SNAPSHOT_FILE_CHECK_FILE_CORRUPT;
         }
         return 0;
     }
@@ -931,18 +933,18 @@ s32 memcard_check_snapshot(s32 for_save, s32 *error) {
     }
     if (get_memcard_free_files(1) < 1) {
         if (error != NULL) {
-            *error = -7;
+            *error = SNAPSHOT_FILE_CHECK_NO_FREE_FILE;
         }
         return 0;
     }
     if (TAdPlayerLoadGC::query_memcard_capacity(1, 0) < 15) {
         if (error != NULL) {
-            *error = -1;
+            *error = SNAPSHOT_FILE_CHECK_NO_SPACE;
         }
         return 0;
     }
     if (error != NULL) {
-        *error = 0;
+        *error = SNAPSHOT_FILE_CHECK_NO_FILE;
     }
     return 1;
 }
@@ -954,7 +956,7 @@ void load_data_buffers(void) {
 
     TObjBoss2Tunnel::snapshot_saved_flag = 0;
     TObjBoss2Tunnel::snapshot_buffer = xmalloc(TObjBoss2Tunnel::SNAPSHOT_CARD_BLOCKS * CARD_BLOCK_SIZE);
-    TObjBoss2Tunnel::snapshot_state = 0;
+    TObjBoss2Tunnel::snapshot_state = TObjBoss2Tunnel::SNAPSHOT_STATE_IDLE;
     init_capture_texture(0);
     buf = static_cast<ScreenSnapshot *>(xmalloc(sizeof(ScreenSnapshot)));
     boss2_tunnel_snapshot_buffer = buf;
@@ -990,20 +992,20 @@ s32 TObjBoss2Tunnel::save_snapshot() {
     s32 status;
 
     memcard_check_snapshot(1, &status);
-    if (status == 1) {
+    if (status == SNAPSHOT_FILE_CHECK_FOUND) {
         if ((s32)snapshot_saved_flag != 0) {
-            return -9;
+            return SNAPSHOT_FILE_CHECK_FILE_CORRUPT;
         }
         save_screen_snapshot();
         do {
             if (TAdPlayerLoadGC::probe_card_slot(1) == 0) {
                 snapshot_saved_flag = 0;
-                return -5;
+                return SNAPSHOT_FILE_CHECK_CARD_REMOVED;
             }
         } while (load_snapshot() == 0);
         if (!verify_snapshot_checksum()) {
             snapshot_saved_flag = 1;
-            return -9;
+            return SNAPSHOT_FILE_CHECK_FILE_CORRUPT;
         }
     }
     snapshot_saved_flag = 0;
@@ -1041,7 +1043,7 @@ s32 TObjBoss2Tunnel::save_snapshot_to_card() {
         return 0;
     }
     memcard_access_active = 1;
-    snapshot_state = 1;
+    snapshot_state = SNAPSHOT_STATE_WRITING;
     return 1;
 }
 
@@ -1052,7 +1054,7 @@ s32 save_screen_snapshot(void) {
     if (read_card_file(1, snapshot_card_filename, TObjBoss2Tunnel::snapshot_buffer) != 0) {
         return 0;
     }
-    TObjBoss2Tunnel::snapshot_state = 2;
+    TObjBoss2Tunnel::snapshot_state = TObjBoss2Tunnel::SNAPSHOT_STATE_READING;
     return 1;
 }
 
@@ -1060,9 +1062,9 @@ s32 TObjBoss2Tunnel::load_snapshot() {
     CardSaveDescriptor file;
     void *buf;
     if (poll_memcard_result(1) == 0) {
-        if (((s32)snapshot_state != 0) && ((s32)snapshot_state >= 0) && ((s32)snapshot_state < 3)) {
+        if (((s32)snapshot_state != SNAPSHOT_STATE_IDLE) && ((s32)snapshot_state >= 0) && ((s32)snapshot_state < 3)) {
             buf = get_capture_texture_pixels();
-            if (verify_card_save_header(&file, snapshot_buffer) == 0) {
+            if (verify_card_save_header(&file, snapshot_buffer) == MEMCARD_RESULT_OK) {
                 memcpy(buf, file.data + 8, sizeof(ScreenSnapshot));
                 DCFlushRange(buf, sizeof(ScreenSnapshot));
             }
@@ -1078,7 +1080,7 @@ BOOL TObjBoss2Tunnel::verify_snapshot_checksum() {
     ScreenSnapshot *snapshot;
     u32 saved;
     u32 sum;
-    if ((u32)verify_card_save_header(&ld, snapshot_buffer) == 0xFFFFFF20) {
+    if ((u32)verify_card_save_header(&ld, snapshot_buffer) == MEMCARD_RESULT_BAD_HEADER_CRC) {
         return FALSE;
     }
     snapshot = reinterpret_cast<ScreenSnapshot *>(ld.data);
@@ -1114,15 +1116,15 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
     s32 frames;
     if (win != NULL) {
         switch (message) {
-        case -2:
-        case -9:
-            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 3), 3);
+        case SNAPSHOT_FILE_CHECK_DAMAGED:
+        case SNAPSHOT_FILE_CHECK_FILE_CORRUPT:
+            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_CARD_DAMAGED), 3);
             break;
-        case -4:
-            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 13), 3);
+        case SNAPSHOT_FILE_CHECK_NO_CARD:
+            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_NO_CARD_IN_SLOT_B), 3);
             break;
         default:
-            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 12), 3);
+            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_NO_SPACE_TO_OVERWRITE), 3);
             break;
         }
         win->set_depth(36900.0f);
@@ -1172,13 +1174,13 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     TDLGraph *graph;
     s32 frames;
     if (win != NULL) {
-        win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 11), 3);
+        win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, TEXT_SNAPSHOT_OVERWRITE_PROMPT), 3);
         win->set_depth(36900.0f);
     }
     win->complete_reveal();
     graph = TDLGraph::create();
     if (graph != NULL) {
-        graph->set_graph_param(2);
+        graph->set_graph_param(DL_GRAPH_SHOW_PERCENT);
     }
     frames = 0;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {

@@ -29,15 +29,16 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/object/base/AttackKind.h"
 
-// Per band: the particle bursts of the explosion. Flag 0x10 bursts at the explosion's position
-// instead of 8 above it, flag 0x1000 spawns it with particle flag 0x2000.
+// Per band: the particle bursts of the explosion. TECHNIQUE_EMITTER_AT_BASE bursts at the explosion's
+// position instead of 8 above it.
 extern const TechniqueEmitter rafoie_bursts_low[1] = { { 494, 0, 1.0f } };
 extern const TechniqueEmitter rafoie_bursts_band_3[2] = { { 491, 0, 1.0f }, { 494, 0, 1.0f } };
 extern const TechniqueEmitter rafoie_bursts_band_4[2] = { { 393, 0, 1.0f }, { 494, 0, 1.0f } };
-extern const TechniqueEmitter rafoie_bursts_band_5[4] = {
-    { 396, 0, 1.0f }, { 494, 0, 1.0f }, { 482, 0x1000, 1.0f }, { 486, 0x10, 1.0f }
-};
-extern const TechniqueEmitterSet rafoie_burst_table[6] = {
+extern const TechniqueEmitter rafoie_bursts_band_5[4] = { { 396, 0, 1.0f },
+                                                          { 494, 0, 1.0f },
+                                                          { 482, TECHNIQUE_EMITTER_REFRACTION, 1.0f },
+                                                          { 486, TECHNIQUE_EMITTER_AT_BASE, 1.0f } };
+extern const TechniqueEmitterSet rafoie_burst_table[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { rafoie_bursts_low, 1 },    { rafoie_bursts_low, 1 },    { rafoie_bursts_low, 1 },
     { rafoie_bursts_band_3, 2 }, { rafoie_bursts_band_4, 2 }, { rafoie_bursts_band_5, 4 },
 };
@@ -389,10 +390,10 @@ void TFireExplosion::spawn_rafoie_explosion_bursts() {
         const TechniqueEmitter *row = &rafoie_burst_table[band].emitters[i];
         u16 mode = 0;
         TParticleCtrl *p;
-        if (row->flags & 0x1000) {
-            mode = 0x2000;
+        if (row->flags & TECHNIQUE_EMITTER_REFRACTION) {
+            mode = PARTICLE_FLAG_REFRACTION;
         }
-        if (row->flags & 0x10) {
+        if (row->flags & TECHNIQUE_EMITTER_AT_BASE) {
             p = spawn_particle_effect_with_flags(&position, row->entry, mode);
         } else {
             p = spawn_particle_effect_with_flags(&higher, row->entry, mode);

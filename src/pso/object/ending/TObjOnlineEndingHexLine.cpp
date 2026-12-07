@@ -84,23 +84,23 @@ void TObjOnlineEndingHexMove::run_task() {
             TAdGameStartGC::init_6x92(&pkt);
             pkt.client_id = local_client_id % 4;
             switch (pkt.client_id) {
-            case 0:
-            case 1:
-            case 3:
+            case ENDING_HEX_PARAM_SPEED:
+            case ENDING_HEX_PARAM_SCALE:
+            case ENDING_HEX_PARAM_POINTS:
                 switch (pkt.client_id) {
-                case 0:
+                case ENDING_HEX_PARAM_SPEED:
                     step = 0.093333334f;
                     max = 0.5f;
                     v = TObjOnlineEndingHexLine::hex_line_params.speed;
                     min = (1.0f / 30.0f);
                     break;
-                case 1:
+                case ENDING_HEX_PARAM_SCALE:
                     step = 0.2f;
                     max = 2.0f;
                     v = TObjOnlineEndingHexLine::hex_line_params.scale;
                     min = 1.0f;
                     break;
-                case 3:
+                case ENDING_HEX_PARAM_POINTS:
                     step = 5.8f;
                     max = 32.0f;
                     v = TObjOnlineEndingHexLine::hex_line_params.count;
@@ -120,7 +120,7 @@ void TObjOnlineEndingHexMove::run_task() {
                 }
                 pkt.value = v;
                 break;
-            case 2:
+            case ENDING_HEX_PARAM_ANGLE:
                 ang = TObjOnlineEndingHexLine::hex_line_params.angle;
                 if (test_previous_buttons_packed(pad, BUTTON_R)) {
                     ang += ANGLE_DEGREES(36);
@@ -244,14 +244,14 @@ void handle_6x92(game_subcommand *subcommand) {
     idx %= 4;
     if (get_player_by_client_id(idx) != NULL) {
         switch (idx) {
-        case 0:
+        case ENDING_HEX_PARAM_SPEED:
             if (v < (1.0f / 30.0f) || v > 0.5f) {
                 return;
             }
             online_ending_hex_line_param.speed = v;
             online_ending_hex_line_state.speed = (1.0f / 30.0f) * (v - TObjOnlineEndingHexLine::hex_line_params.speed);
             break;
-        case 1:
+        case ENDING_HEX_PARAM_SCALE:
             if (v < 1.0f || v > 2.0f) {
                 return;
             }
@@ -259,13 +259,13 @@ void handle_6x92(game_subcommand *subcommand) {
             online_ending_hex_line_param.scale = v;
             online_ending_hex_line_state.scale = (1.0f / 30.0f) * d;
             break;
-        case 2:
+        case ENDING_HEX_PARAM_ANGLE:
             online_ending_hex_line_param.angle = (s32)v;
             online_ending_hex_line_state.angle =
                 (s32)((1.0f / 30.0f) * (f32)angle_diff_s16(TObjOnlineEndingHexLine::hex_line_params.angle,
                                                            online_ending_hex_line_param.angle));
             break;
-        case 3:
+        case ENDING_HEX_PARAM_POINTS:
             if (v < 3.0f || v > 32.0f) {
                 return;
             }

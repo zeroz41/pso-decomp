@@ -12,7 +12,7 @@ struct WindowLayoutRectRecord {
     f32 height;
 };
 
-// A window part with a position and size (case 0 of init_window_layout_entries).
+// A window part with a position and size (LAYOUT_RECORD_RECT in init_window_layout_entries).
 class TWindowLayoutRect : public TWindowLayoutEntry {
 public:
     f32 x;

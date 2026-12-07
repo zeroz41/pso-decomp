@@ -106,7 +106,7 @@ TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : T
         this->scale.z = 0.0f;
         this->scale.y = 0.0f;
         this->scale.x = 0.0f;
-        this->state = 0;
+        this->state = FREEZE_SHELL_GROW;
         this->grow_frames = 0;
         this->color.a = 0.0f;
         this->color.r = 0.0f;
@@ -142,7 +142,7 @@ void TObjFreezeShell::create(TObjChara *chara, CollisionBody *body, s32 duration
 
     if (is_current_area_item_enabled() && (chara != NULL)) {
         entity_id = chara->get_entity_id();
-        if ((entity_id != NO_ENTITY_ID) && (entity_id < 0x4000U)) {
+        if ((entity_id != NO_ENTITY_ID) && (entity_id < FIRST_OBJECT_ID)) {
             new TObjFreezeShell(chara, body, duration);
         }
     }
@@ -161,11 +161,11 @@ void TObjFreezeShell::render() {
         rotate_matrix_y(0, this->rotation.y);
         scale_current_matrix(&this->scale.x);
         switch (this->state) {
-        case 0:
-        case 1:
+        case FREEZE_SHELL_GROW:
+        case FREEZE_SHELL_HOLD:
             draw_ginja_object(this->model);
             break;
-        case 2:
+        case FREEZE_SHELL_FADE:
             saved_model_render_flags = model_render_flags;
             model_render_flags = saved_model_render_flags | 0x8820;
             set_constant_material(&this->color);
@@ -183,7 +183,7 @@ void TObjFreezeShell::render() {
 void TObjFreezeShell::run_task() {
     TObject *active_entity;
     u16 id = this->owner_id;
-    if ((id != 0xffffU) && (id < 0x4000U)) {
+    if ((id != NO_ENTITY_ID) && (id < FIRST_OBJECT_ID)) {
         active_entity = find_active_entity_by_id(id);
     } else {
         active_entity = NULL;
@@ -199,16 +199,16 @@ void TObjFreezeShell::run_task() {
         return;
     }
     switch (this->state) {
-    case 0:
+    case FREEZE_SHELL_GROW:
         freeze_shell_grow();
         return;
-    case 1:
+    case FREEZE_SHELL_HOLD:
         freeze_shell_hold();
         return;
-    case 2:
+    case FREEZE_SHELL_FADE:
         update_freeze_shell_timer();
         return;
-    case 3:
+    case FREEZE_SHELL_DONE:
         freeze_shell_done();
         return;
     }
@@ -223,7 +223,7 @@ void TObjFreezeShell::freeze_shell_grow() {
     this->scale.y = size;
     this->scale.x = size;
     if (this->max_scale < this->scale.x) {
-        this->state = 1;
+        this->state = FREEZE_SHELL_HOLD;
     }
     this->grow_frames = (this->grow_frames + 1);
     if ((this->grow_frames % 3) == 0) {
@@ -251,7 +251,7 @@ void TObjFreezeShell::freeze_shell_hold() {
             return;
         }
     }
-    this->state = 2;
+    this->state = FREEZE_SHELL_FADE;
     effect = spawn_particle_effect(&this->owner_position, 339);
     if (effect != NULL) {
         attach_particle_model(effect, get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
@@ -269,7 +269,7 @@ void TObjFreezeShell::freeze_shell_hold() {
 void TObjFreezeShell::update_freeze_shell_timer() {
     this->color.a -= 0.4f;
     if (this->color.a <= -1.0f) {
-        this->state = 3;
+        this->state = FREEZE_SHELL_DONE;
         this->color.a = -1.0f;
     }
 }
@@ -282,7 +282,7 @@ f32 TObjFreezeShell::receive_physical_attack(TObjChara *attacker, f32) {
     if (attacker != NULL) {
         this->hit_count = (this->hit_count + 1);
         if (this->hit_count >= 3) {
-            this->state = 2;
+            this->state = FREEZE_SHELL_FADE;
         }
     }
     return 0.0f;

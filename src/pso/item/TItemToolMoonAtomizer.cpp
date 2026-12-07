@@ -24,7 +24,7 @@ void TItemToolMoonAtomizer::apply_use_effect() {
     if (this->owner->is_local_or_split_screen()) {
         cursor = this->owner->lock_on_cursor;
         if (cursor != NULL) {
-            slot = cursor->find_by_pos(4, 9);
+            slot = cursor->find_by_pos(ACTION_PALETTE_MODE_ITEM, ACTION_PALETTE_ITEM_MOON_ATOMIZER);
             if (slot != NULL) {
                 if (slot->target_records.get_record(0)->get_entity_id() != NO_ENTITY_ID) {
                     send_6x33_revive_player(this->owner->get_entity_id(),

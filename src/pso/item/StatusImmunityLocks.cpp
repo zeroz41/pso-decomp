@@ -13,16 +13,23 @@
 #include "pso/object/base/ActorFlags.h"
 
 // The lock-counted item effects (TItemLockCountCtrl objects), one per effect.
-TItemLockCountCtrl *item_effect_object_table[7];
+TItemLockCountCtrl *item_effect_object_table[ITEM_LOCK_EFFECT_COUNT];
 
 void TItemLockCountCtrl::init_effect_table() {
-    item_effect_object_table[0] = new TItemLockCountCtrl(0, 12, add_status_cleanse, remove_status_cleanse);
-    item_effect_object_table[1] = new TItemLockCountCtrl(0, 12, add_poison_immunity, remove_poison_immunity);
-    item_effect_object_table[2] = new TItemLockCountCtrl(0, 12, add_paralysis_immunity, remove_paralysis_immunity);
-    item_effect_object_table[3] = new TItemLockCountCtrl(0, 12, add_shock_immunity, remove_shock_immunity);
-    item_effect_object_table[4] = new TItemLockCountCtrl(0, 12, add_slow_immunity, remove_slow_immunity);
-    item_effect_object_table[5] = new TItemLockCountCtrl(0, 12, add_confusion_immunity, remove_confusion_immunity);
-    item_effect_object_table[6] = new TItemLockCountCtrl(0, 12, add_freeze_immunity, remove_freeze_immunity);
+    item_effect_object_table[ITEM_LOCK_STATUS_CLEANSE] =
+        new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, add_status_cleanse, remove_status_cleanse);
+    item_effect_object_table[ITEM_LOCK_POISON_IMMUNITY] =
+        new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, add_poison_immunity, remove_poison_immunity);
+    item_effect_object_table[ITEM_LOCK_PARALYSIS_IMMUNITY] =
+        new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, add_paralysis_immunity, remove_paralysis_immunity);
+    item_effect_object_table[ITEM_LOCK_SHOCK_IMMUNITY] =
+        new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, add_shock_immunity, remove_shock_immunity);
+    item_effect_object_table[ITEM_LOCK_SLOW_IMMUNITY] =
+        new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, add_slow_immunity, remove_slow_immunity);
+    item_effect_object_table[ITEM_LOCK_CONFUSION_IMMUNITY] =
+        new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, add_confusion_immunity, remove_confusion_immunity);
+    item_effect_object_table[ITEM_LOCK_FREEZE_IMMUNITY] =
+        new TItemLockCountCtrl(0, CLIENT_SLOT_COUNT, add_freeze_immunity, remove_freeze_immunity);
 }
 
 void free_all() {

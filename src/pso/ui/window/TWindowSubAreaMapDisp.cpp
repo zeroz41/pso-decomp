@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "pso/ui/window/TWindowSubAreaMapDisp.h"
 #include "pso/ui/window/TWindowArea.h"
@@ -39,7 +40,7 @@ int get_window_count_ratio_value(void) {
 }
 
 void TRaderMapCore::clear() {
-    view_mode = 0;
+    view_mode = RADAR_VIEW_FOLLOW;
 }
 
 void TWindowCtrl::clear_active_flag() {
@@ -63,7 +64,7 @@ TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
     this->m_name = class_name;
     if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         text_builder_reset();
-        text_builder_append(get_message_text(103));
+        text_builder_append(get_message_text(TEXT_GAME_MESSAGES_AREA));
         append_text_space();
         append_padded_number(get_window_count_ratio_value(), 2U);
         str = get_shared_text_buffer();
@@ -123,9 +124,11 @@ void TWindowSubAreaMapDisp::draw_zoom_button_hints(WindowDrawContext *context) {
     set_text_draw_params(context, 0, 0, scale, 100000.0f);
     pos.x = 487.0f + context->clip_x0;
     pos.y = 41.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, TWindowSubStatusDisp::get_message_10(283), color, 0, 1000000.0f);
+    draw_window_text((f32 *)&pos, TWindowSubStatusDisp::get_message_10(TEXT_MENU_L_BUTTON_ZOOM_IN), color, 0,
+                     1000000.0f);
     pos.y = 97.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, TWindowSubStatusDisp::get_message_10(284), color, 0, 1000000.0f);
+    draw_window_text((f32 *)&pos, TWindowSubStatusDisp::get_message_10(TEXT_MENU_R_BUTTON_ZOOM_OUT), color, 0,
+                     1000000.0f);
 }
 
 void TWindowSubAreaMapDisp::draw_pan_arrows(WindowDrawContext *context) {

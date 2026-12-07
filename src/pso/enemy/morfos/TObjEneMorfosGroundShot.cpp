@@ -96,7 +96,8 @@ s32 TObjEneMorfosGroundShot::snap_to_ground(Vec *position) {
 void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjCollidable *owner) {
     Vec v = pos;
     subtract_vector(&v, &vel);
-    if (target != 0 && target != owner && !(target->actorFlags & 0x04000A00)) {
+    if (target != 0 && target != owner &&
+        !(target->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE))) {
         if (!(xz_distance_squared(&v, &target->body_center) >
               (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
             DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, morfos_param_table_speed_copy };

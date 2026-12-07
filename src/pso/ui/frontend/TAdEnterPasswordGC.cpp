@@ -1,4 +1,5 @@
 #include "pso/system/SoundEffect.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/system/memory.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
@@ -33,8 +34,8 @@ char TAdEnterPasswordGC::input_buffer[9] = { 0 };
 
 TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent) {
     m_name = class_name;
-    reset(2);
-    password_entry_dispatch_state = PASSWORD_ENTRY_STATE_OPEN;
+    reset(SERIAL_ENTRY_FIELD_PASSWORD);
+    password_entry_dispatch_state = PASSWORD_ENTRY_STATE_OPEN_KEYBOARD;
     len = 0;
     if (TAdSinglePlyChrSelectGC::get_instance()->password[0] != 0) {
         set_password(TAdSinglePlyChrSelectGC::get_instance()->password);
@@ -68,14 +69,15 @@ void TAdEnterPasswordGC::run_task() {
 }
 
 void TAdEnterPasswordGC::open_keyboard_window() {
-    prompt_window = show_message_window(this, 2);
+    prompt_window = show_message_window(this, TEXT_SERIAL_ENTRY_ENTER_PASSWORD);
     callback_window = create_default_callback();
     if (select_cursor != NULL) {
         select_cursor->reset_entries();
         select_cursor->append_entry(enter_password_item_rect_table[0]);
         select_cursor->lock_navigation();
     }
-    password_entry_keyboard_control = TAdEnterSerialAccessGC::create_keyboard_control(this, 2);
+    password_entry_keyboard_control =
+        TAdEnterSerialAccessGC::create_keyboard_control(this, SERIAL_ENTRY_FIELD_PASSWORD);
     password_entry_dispatch_state = PASSWORD_ENTRY_STATE_INPUT;
 }
 
@@ -101,7 +103,7 @@ void TAdEnterPasswordGC::update_password_input() {
                 if (select_cursor != NULL) {
                     select_cursor->lock_navigation();
                 }
-            } else if (TAdEnterSerialAccessGC::forward_input(this, 2, buf) == 0) {
+            } else if (TAdEnterSerialAccessGC::forward_input(this, SERIAL_ENTRY_FIELD_PASSWORD, buf) == 0) {
                 password_entry_keyboard_control->clear_keyboard_flag60_bit1();
                 play_sound_effect(0x53F06, 0, 0, 0);
             } else {
@@ -132,8 +134,9 @@ void TAdEnterPasswordGC::update_password_input() {
     }
     if ((select_cursor->confirmation_result() == 1) && password_entry_keyboard_control->is_confirmed()) {
         strncpy(input_buffer, buf, sizeof(input_buffer));
-        TAdEnterSerialAccessGC::set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 2);
-        pending_dispatch_state = PASSWORD_ENTRY_STATE_CONFIRMED;
+        TAdEnterSerialAccessGC::set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(),
+                                                  SERIAL_ENTRY_FIELD_PASSWORD);
+        pending_dispatch_state = PASSWORD_ENTRY_STATE_NEXT;
         password_entry_dispatch_state = PASSWORD_ENTRY_STATE_CLOSE;
     }
     len = strlen(buf);

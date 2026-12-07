@@ -9,6 +9,15 @@ struct TWindowMessage;
 struct TWindowMenu;
 
 struct TAdYesNoBaseGC : public TObject {
+    // The run_dialog states, named after the code each case runs.
+    enum state_id {
+        STATE_OPEN = 0,    // creates the message and menu windows
+        STATE_SELECT = 1,  // waits for the menu's choice or B
+        STATE_CLOSING = 2, // closes the windows, then enters exit_state
+        STATE_ACCEPT = 3,  // on_accept
+        STATE_CANCEL = 4,  // on_cancel
+    };
+
     static const char *class_name;
     TAdYesNoBaseGC(TObject *parent);
     virtual ~TAdYesNoBaseGC();

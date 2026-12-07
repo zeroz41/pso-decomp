@@ -19,14 +19,14 @@ void ModelNodePositionCapture::clear() {
 }
 
 s32 TObjEnePanBARA::is_chasing_or_attacking() {
-    return state == 9 || state == 11;
+    return state == STATE_CHASE_TARGET || state == STATE_ATTACK;
 }
 
 int TObjEnePanBARA::find_nearest_enemy_with_flag_alt_target(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags |= 0x02000000;
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags &= ~0x02000000;
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }
 
@@ -47,7 +47,7 @@ s32 TObjEnePanBARA::has_reached_partner() {
 }
 
 s32 TObjEnePanBARA::is_moving_to_partner() {
-    return (u8)(state == 13);
+    return (u8)(state == STATE_MOVE_TO_PARTNER);
 }
 
 s32 TObjEnePanBARA::check_can_attack() {
@@ -59,7 +59,7 @@ s32 TObjEnePanBARA::check_can_attack() {
 }
 
 s32 TObjEnePanBARA::is_phase_12() {
-    return (u8)(state == 12);
+    return (u8)(state == STATE_CALL_PARTNER);
 }
 
 void TObjMotion::clear_motion_flags(s32 flags) {

@@ -14,12 +14,11 @@ struct TWindowSubStatusDisp;
 struct WindowScrollBar;
 struct WindowDrawContext;
 
-// What the parts window lists (view_mode), named after render's draw calls: the part icons (init_help), the 192
-// part choices (open) or the preset parts (update_height).
-enum TWindowSubSymbolChatParts_view_mode {
-    SYMBOL_PARTS_VIEW_ICONS = 0,
-    SYMBOL_PARTS_VIEW_CHOICES = 1,
-    SYMBOL_PARTS_VIEW_PRESETS = 2,
+// TWindowSubSymbolChatParts::view_mode: which list of parts the window shows.
+enum symbol_chat_parts_view_mode_id {
+    SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS = 0,   // init_help: the face parts to add
+    SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS = 1, // open: the object parts to add
+    SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS = 2, // update_height: the parts the symbol already has
 };
 
 struct TWindowSubSymbolChatParts : public TWindowAddition {

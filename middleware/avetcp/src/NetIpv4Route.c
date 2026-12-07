@@ -156,21 +156,13 @@ extern s16 AT_IP4_SrcAddrSel(u32 *out, u32 dst, s16 c)
   return -6;
 }
 
-typedef struct Ipv4IfaceAddrRecord {
-    s32 kind;
-    u32 addr;
-    u32 mask;
-    u32 broadcast;
-    u8 pad10[0xC];
-} Ipv4IfaceAddrRecord;
-LAYOUT_ASSERT(Ipv4IfaceAddrRecord_size_check, sizeof(Ipv4IfaceAddrRecord) == 0x1C);
 extern s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, void *buf) {
     Ipv4RoutingState *g = &ipv4_address_routing_state;
     Ipv4Iface *ifc;
     s16 n;
     s16 count;
     Ipv4Alias *alias;
-    Ipv4IfaceAddrRecord rec;
+    IfAddrRecord rec;
     NetBufferRef ref;
 
     if (idx < 0 || idx >= g->nifaces) {
@@ -184,10 +176,10 @@ extern s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, vo
     if ((s16)len < sizeof(rec)) {
         return -2;
     }
-    rec.kind = 4;
-    rec.addr = ifc->addr;
-    rec.mask = ifc->mask;
-    rec.broadcast = ifc->broadcast;
+    rec.family = 4;
+    rec.ipv4.addr = ifc->addr;
+    rec.ipv4.mask = ifc->mask;
+    rec.ipv4.broadcast = ifc->broadcast;
     set_value_and_enable(&ref, &rec);
     netbuf_copy_by_ref(out, &ref, sizeof(rec));
     netbuf_ref_advance(out, sizeof(rec));
@@ -196,10 +188,10 @@ extern s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, vo
     n = 0;
     len -= sizeof(rec);
     while ((s16)len >= sizeof(rec) && alias != NULL && n < g->max_aliases) {
-        rec.kind = 4;
-        rec.addr = alias->addr;
-        rec.mask = alias->mask;
-        rec.broadcast = alias->broadcast;
+        rec.family = 4;
+        rec.ipv4.addr = alias->addr;
+        rec.ipv4.mask = alias->mask;
+        rec.ipv4.broadcast = alias->broadcast;
         set_value_and_enable(&ref, &rec);
         netbuf_copy_by_ref(out, &ref, sizeof(rec));
         netbuf_ref_advance(out, sizeof(rec));

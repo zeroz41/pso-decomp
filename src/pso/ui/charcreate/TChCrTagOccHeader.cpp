@@ -32,7 +32,7 @@ TChCrTagOccHeader::~TChCrTagOccHeader() {}
 
 s32 TChCrTagOccHeader::is_selected() {
     switch (TChCrCharSelect::get_selected_index()) {
-    case 0:
+    case CHAR_SELECT_INPUT_CURSOR:
         if (this->m_index < 3 && this->m_index == TChCrCharSelect::get_selected_char()) {
             return 1;
         }

@@ -110,7 +110,7 @@ void TWindowKeyBoardBase::set_flag62_bit4() {
 
 TWindowChat::TWindowChat(TObject *object, ChatShortcut *result) : TObject(object) {
     m_name = class_name;
-    this->inputMode = 0;
+    this->inputMode = INPUT_MODE_KEYBOARD;
     this->flags = 2;
     this->composer = new TWindowKeyBoardBase;
     composer->init_keyboard_text_field(200, 2);
@@ -175,30 +175,30 @@ void TWindowChat::render() {}
 
 void TWindowChat::open_next_input_window() {
     if (flags & 2) {
-        result->kind.value = 1;
+        result->kind.value = CHAT_SHORTCUT_KIND_TEXT;
         copy_vec2(composer->target_position, get_window_layout_position(183));
         composer->tween_ticks = 3;
         return;
     }
     switch (static_cast<s8>(inputMode)) {
-    case 0:
-        result->kind.value = 1;
+    case INPUT_MODE_KEYBOARD:
+        result->kind.value = CHAT_SHORTCUT_KIND_TEXT;
         softKeyboard = new TWindowKeyBoardSoft(composer, local_client_id);
         softKeyboard->set_flag60_bit1();
         copy_vec2(composer->target_position, get_window_layout_position(184));
         composer->tween_ticks = 3;
         hardKeyboard->reset_status_text();
         return;
-    case 1: {
+    case INPUT_MODE_WORD_SELECT: {
         composer->reset_input();
-        result->kind.value = 2;
+        result->kind.value = CHAT_SHORTCUT_KIND_WORD_SELECT;
         wordSelectWindow = new TWindowDD(this, &result->body.message);
         hardKeyboard->reset_status_text();
         return;
     }
-    case 2:
+    case INPUT_MODE_SYMBOL_CHAT:
         composer->reset_input();
-        result->kind.value = 3;
+        result->kind.value = CHAT_SHORTCUT_KIND_SYMBOL_CHAT;
         symbolChatWindow = new TSymbolChatMenu(this);
         hardKeyboard->reset_status_text();
         return;
@@ -241,8 +241,8 @@ void TWindowChat::handle_chat_input() {
             close_all_children();
             inputMode = (inputMode + 1);
             mode = inputMode;
-            if (((s8)mode) >= 3) {
-                inputMode = (mode - 3);
+            if (((s8)mode) >= INPUT_MODE_COUNT) {
+                inputMode = (mode - INPUT_MODE_COUNT);
             }
             open_next_input_window();
         }
@@ -259,7 +259,7 @@ void TWindowChat::handle_input() {
             }
         } else {
             switch ((s8)this->inputMode) {
-            case 0:
+            case INPUT_MODE_KEYBOARD:
                 if ((this->submit_keyboard_input() != 0) && (closes_after_send() != 0)) {
                     if (is_mode_bit6()) {
                         player->init_parts();
@@ -270,7 +270,7 @@ void TWindowChat::handle_input() {
                     return;
                 }
                 break;
-            case 1:
+            case INPUT_MODE_WORD_SELECT:
                 if ((update_word_select_window() != 0) && (closes_after_send() != 0)) {
                     if (is_mode_bit6()) {
                         player->init_parts();
@@ -281,7 +281,7 @@ void TWindowChat::handle_input() {
                     return;
                 }
                 break;
-            case 2:
+            case INPUT_MODE_SYMBOL_CHAT:
                 if ((update_symbol_chat_window() != 0) && (closes_after_send() != 0)) {
                     if (is_mode_bit6()) {
                         player->init_parts();
@@ -334,29 +334,29 @@ void TWindowChat::handle_dpad_shortcuts() {
     }
     if (!test_previous_buttons_packed(pad, get_control_button_mask(local_client_id))) {
         if (test_pressed_buttons_packed(pad, BUTTON_UP)) {
-            send_chat_shortcut(0);
+            send_chat_shortcut(CHAT_SHORTCUT_UP);
         }
         if (test_pressed_buttons_packed(pad, BUTTON_DOWN)) {
-            send_chat_shortcut(3);
+            send_chat_shortcut(CHAT_SHORTCUT_DOWN);
         }
         if (test_pressed_buttons_packed(pad, BUTTON_RIGHT)) {
-            send_chat_shortcut(1);
+            send_chat_shortcut(CHAT_SHORTCUT_RIGHT);
         }
         if (test_pressed_buttons_packed(pad, BUTTON_LEFT)) {
-            send_chat_shortcut(2);
+            send_chat_shortcut(CHAT_SHORTCUT_LEFT);
         }
     } else {
         if (test_pressed_buttons_packed(pad, BUTTON_UP)) {
-            send_chat_shortcut(4);
+            send_chat_shortcut(CHAT_SHORTCUT_CONTROL_UP);
         }
         if (test_pressed_buttons_packed(pad, BUTTON_DOWN)) {
-            send_chat_shortcut(7);
+            send_chat_shortcut(CHAT_SHORTCUT_CONTROL_DOWN);
         }
         if (test_pressed_buttons_packed(pad, BUTTON_RIGHT)) {
-            send_chat_shortcut(5);
+            send_chat_shortcut(CHAT_SHORTCUT_CONTROL_RIGHT);
         }
         if (test_pressed_buttons_packed(pad, BUTTON_LEFT)) {
-            send_chat_shortcut(6);
+            send_chat_shortcut(CHAT_SHORTCUT_CONTROL_LEFT);
         }
     }
 }
@@ -407,7 +407,7 @@ s32 TWindowChat::submit_keyboard_input() {
     this->set_active_flag();
     if (composer->get_flag() != 0) {
         *this->result = *get_chat_shortcut((s8)composer->get_input_mode());
-        if ((this->result->kind.value == 3U) && !this->is_mode_bit6()) {
+        if ((this->result->kind.value == CHAT_SHORTCUT_KIND_SYMBOL_CHAT) && !this->is_mode_bit6()) {
             open_symbol_chat(&this->result->body.symbol_chat_preset)->update_selected_symbol();
         }
     } else {
@@ -424,14 +424,14 @@ s32 TWindowChat::update_word_select_window() {
         return 0;
     }
     mode_code = word_window->get_mode_code();
-    if (mode_code == 0) {
+    if (mode_code == WORD_SELECT_RESULT_NONE) {
         return 0;
     }
-    if (mode_code == 2) {
+    if (mode_code == WORD_SELECT_RESULT_CLOSED) {
         this->set_input_active();
         return 1;
     }
-    if (mode_code != 1) {
+    if (mode_code != WORD_SELECT_RESULT_FINISHED) {
         return 0;
     }
     this->set_active_flag();

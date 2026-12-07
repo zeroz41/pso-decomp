@@ -15,16 +15,18 @@ BmlResourceDescriptor bm_fd_obj_n_saku_4x4_resource_descriptor = { "bm_fd_obj_n_
                                                                    bm_fd_obj_n_saku_4x4_model_names,
                                                                    bm_fd_obj_n_saku_4x4_motion_names, 1, 1 };
 // The fence's four 40-long walls and the four corner posts.
+// clang-format off
 CollisionBody fence_ancient03_collision_bodies[8] = {
-    { { 0.0f, 0.0f, 20.0f }, 3.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, -20.0f }, 3.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 20.0f, 0.0f, 0.0f }, 20.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { -20.0f, 0.0f, 0.0f }, 20.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { -20.0f, 0.0f, -20.0f }, 3.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 20.0f, 0.0f, -20.0f }, 3.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { -20.0f, 0.0f, 20.0f }, 3.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 20.0f, 0.0f, 20.0f }, 3.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 20.0f }, 3.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, -20.0f }, 3.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 20.0f, 0.0f, 0.0f }, 20.0f, 3.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { -20.0f, 0.0f, 0.0f }, 20.0f, 3.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { -20.0f, 0.0f, -20.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 20.0f, 0.0f, -20.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { -20.0f, 0.0f, 20.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 20.0f, 0.0f, 20.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *TOFenceAncient03::class_name = "TOFenceAncient03";
 BmlResource *TOFenceAncient03::model_resource;
 NJS_TEXLIST **TOFenceAncient03::texlists;
@@ -33,19 +35,19 @@ void TOFenceAncient03::update_demo() {}
 
 void TOFenceAncient03::close() {
     s32 i;
-    object_state = 0;
+    object_state = STATE_CLOSED;
     is_open = 0;
     for (i = 0; i < 4; i++) {
-        clear_player_status_flag(i, 8);
+        clear_player_status_flag(i, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
 
 void TOFenceAncient03::open() {
     s32 i;
-    object_state = 1;
+    object_state = STATE_OPEN;
     is_open = 1;
     for (i = 0; i < 4; i++) {
-        set_indexed_flags(i, 8);
+        set_indexed_flags(i, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
 

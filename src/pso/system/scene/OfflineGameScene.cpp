@@ -424,7 +424,7 @@ void run_offline_area_transfer(void) {
     TKeyBoardControl::update();
     create_map_csn_ctrl();
     create_quad_sprites();
-    TLoadCtrl::start_loading(LOADING_SCREEN_FLOOR);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_FLOOR);
     leader_selection.find_leader_section_id(designated_client_id);
     load_area_scene_and_init(&floor_transition_state);
     unlock_main_warp_destination(get_current_floor());
@@ -484,7 +484,7 @@ void rebuild_area_keep_players() {
             break;
         }
     }
-    TLoadCtrl::start_loading(LOADING_SCREEN_QUEST);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_QUEST);
     TQuestThread::create_by_mode();
     clear_quest_floor_designations();
     {
@@ -555,7 +555,7 @@ void reload_offline_area() {
     create_map_csn_ctrl();
     create_quad_sprites();
     apply_phase_keyboard_mode();
-    TLoadCtrl::start_loading(LOADING_SCREEN_QUEST);
+    TLoadCtrl::start_loading(TLoadCtrl::LOADING_MODE_QUEST);
     reset_enemy_and_object_ids();
     load_set_gsl_files();
     load_area_event_sets();
@@ -581,7 +581,7 @@ void reload_offline_area() {
         }
     }
     load_battle_param_entry();
-    update_main_warp_visible_mask(0);
+    update_main_warp_visible_mask(CITY_MAIN_WARP_SELECT_NORMAL);
 }
 
 s32 TCameraCtrl::get_camera_no() {

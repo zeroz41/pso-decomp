@@ -7,6 +7,16 @@
 struct TObjPlayer;
 class TWindowBase;
 
+// TJudgmentSequence::state, named after what update_state runs for each one.
+enum judgment_state_id {
+    JUDGMENT_RESTORE_PLAYER_STATE = 0,
+    JUDGMENT_OPEN_GREETING = 1, // message window, welcome text, meseta window, counter camera
+    JUDGMENT_GREETING_ACK = 2,
+    JUDGMENT_OPEN_ITEM_WINDOW = 3,
+    JUDGMENT_CLOSE = 4,
+    JUDGMENT_ITEM_WINDOW_OPEN = 5, // a no-op: the item window's callbacks set the next state
+};
+
 struct TJudgmentSequence : public TShopSequence {
     static const char *class_name;
     static s32 slot_flags[4];

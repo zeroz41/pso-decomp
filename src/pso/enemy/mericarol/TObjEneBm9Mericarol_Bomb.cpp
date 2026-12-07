@@ -32,13 +32,13 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
         attack.kind = ATTACK_KIND_DARK;
     } else {
         switch (owner->get_phase()) {
-        case 1:
+        case TObjEneBm9Mericarol::PHASE_MERIKLE:
             attack.kind = ATTACK_KIND_ICE;
             break;
-        case 2:
+        case TObjEneBm9Mericarol::PHASE_MERICUS:
             attack.kind = ATTACK_KIND_THUNDER;
             break;
-        case 0:
+        case TObjEneBm9Mericarol::PHASE_MERICAROL:
         default:
             this->final_blast = final_blast;
             attack.kind = ATTACK_KIND_PHYSICAL;
@@ -47,13 +47,13 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     }
     this->attack.power = power;
     switch (owner->get_phase()) {
-    case 1:
+    case TObjEneBm9Mericarol::PHASE_MERIKLE:
         phase_effect_id = 522;
         break;
-    case 2:
+    case TObjEneBm9Mericarol::PHASE_MERICUS:
         phase_effect_id = 521;
         break;
-    case 0:
+    case TObjEneBm9Mericarol::PHASE_MERICAROL:
     default:
         phase_effect_id = 520;
         break;
@@ -135,11 +135,11 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
         position.z = pos.z;
         d = pos.y - position.y;
         if (d > 20.0f) {
-            bodies->flags |= 4;
-            bodies->flags &= ~2;
+            bodies->flags |= COLLISION_BODY_HIGH;
+            bodies->flags &= ~COLLISION_BODY_LOW;
         } else {
-            bodies->flags &= ~4;
-            bodies->flags |= 2;
+            bodies->flags &= ~COLLISION_BODY_HIGH;
+            bodies->flags |= COLLISION_BODY_LOW;
         }
         bodies->offset.y = d;
         if (this->deliver_direct_no_history(&this->contact, &this->attack) != 0) {
@@ -157,7 +157,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
             r1.x = 0;
             r1.y = this->yaw + ANGLE_DEGREES(90);
             r1.z = 0;
-            effect = spawn_particle_effect_with_rotation(&pos, &r1, 519, 0x40);
+            effect = spawn_particle_effect_with_rotation(&pos, &r1, 519, PARTICLE_FLAG_ANY_DISTANCE);
             if (effect != NULL) {
                 effect->enable();
             }
@@ -168,7 +168,7 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
             r2.x = 0;
             r2.y = this->yaw + ANGLE_DEGREES(90);
             r2.z = 0;
-            phase_effect = spawn_particle_effect_with_rotation(&pos, &r2, phase_effect_id, 0x40);
+            phase_effect = spawn_particle_effect_with_rotation(&pos, &r2, phase_effect_id, PARTICLE_FLAG_ANY_DISTANCE);
             if (phase_effect != NULL) {
                 phase_effect->enable();
             }
@@ -198,11 +198,11 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
     clear_battle_param_slots();
     if (contact->contact_flags & 1) {
         update_body_contact_flag(range);
-        mask |= 0x80000;
+        mask |= COLLISION_BODY_TOUCHES_PLAYER;
     }
     if (contact->contact_flags & 2) {
         mark_enemy_body_contacts();
-        mask |= 0x100000;
+        mask |= COLLISION_BODY_TOUCHES_ENEMY;
     }
     if (this->bodies->flags & mask) {
         for (i = 0; i < 16; i++) {

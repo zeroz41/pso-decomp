@@ -40,8 +40,8 @@ struct TWindowActionPalette : public TWindowBase {
 
 class TWindowLayoutNumber;
 
-// An action a palette slot can hold: its mode (draw_action_palette_icon's group: 2 attacks, 3
-// techniques, 4 items, 8 ends a custom-select table) and its slot within that mode.
+// An action a palette slot can hold: its mode (action_palette_mode, also draw_action_palette_icon's
+// group) and its slot within that mode.
 struct PaletteAction {
     u16 mode;
     u16 slot;

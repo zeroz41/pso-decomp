@@ -23,6 +23,16 @@ struct Boss6MagMineSetData {
 // one its constructor gives the object.
 class TBoss6MagMine : public TObjEnemy {
 public:
+    // state: the index of run_task's handler (state_0 .. state_4).
+    enum state_id {
+        STATE_DROP = 0,    // falls along flight_velocity until it is below the floor
+        STATE_RISE = 1,    // rises at destination to y 10
+        STATE_ARMED = 2,   // collides; explodes after 150 frames or when a player comes near
+        STATE_EXPLODE = 3, // explode, then destroyed
+        STATE_DEAD = 4,    // killed, or the boss is no longer active: destroyed without the blast
+        STATE_COUNT = 5,
+    };
+
     TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data);
     virtual ~TBoss6MagMine();
     void update_linked_state();
@@ -44,7 +54,7 @@ public:
     BmlResource *archive; // TBoss6PlotFalz::get_scene_archive(): texlist, model and motion
     Vec flight_velocity;  // level, towards destination at 4.166667 a frame; falls by 0.25
     Vec destination;      // the set data's destination
-    s32 state;            // 4 once killed
+    state_id state;
     s32 state_timer;
     f32 motion_frame;                // draw_model_motion's frame
     s32 attack_power;                // the param table's +4 (20 when not positive), varied 10% per hit

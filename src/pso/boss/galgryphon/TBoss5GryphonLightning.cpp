@@ -18,10 +18,10 @@ TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 sc
     VecCopy(&this->end, &this->start);
     this->scale = scale;
     this->age = 0;
-    this->effects[0] = spawn_continuous_particle_effect_with_flags(&this->start, 524, 0x40);
-    this->effects[1] = spawn_continuous_particle_effect_with_flags(&this->start, 526, 0x40);
-    this->effects[2] = spawn_continuous_particle_effect_with_flags(&this->end, 527, 0x40);
-    this->effects[3] = spawn_continuous_particle_effect_with_flags(&this->end, 534, 0x40);
+    this->effects[0] = spawn_continuous_particle_effect_with_flags(&this->start, 524, PARTICLE_FLAG_ANY_DISTANCE);
+    this->effects[1] = spawn_continuous_particle_effect_with_flags(&this->start, 526, PARTICLE_FLAG_ANY_DISTANCE);
+    this->effects[2] = spawn_continuous_particle_effect_with_flags(&this->end, 527, PARTICLE_FLAG_ANY_DISTANCE);
+    this->effects[3] = spawn_continuous_particle_effect_with_flags(&this->end, 534, PARTICLE_FLAG_ANY_DISTANCE);
     for (i = 0; i < ARRAY_COUNT(this->segments); i++) {
         VecCopy(&this->segments[i].pos, &this->start);
         this->segments[i].length = 0.0f;

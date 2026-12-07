@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/quest/challenge/ChallengeMode.h"
+#include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/quest/challenge/TChallenge.h"
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/window/TObjDeadListWin.h"
@@ -174,8 +175,8 @@ s32 check_challenge_rank_time(s32 clear_time) {
     s32 rank;
 
     if (!is_challenge_mode() || (challenge_mode_state.stage == -1) || (get_character_save_record(0xFFFF) == NULL)) {
-        challenge_mode_state.result_rank = -4;
-        return -4;
+        challenge_mode_state.result_rank = CHALLENGE_RANK_CHECK_ERROR;
+        return CHALLENGE_RANK_CHECK_ERROR;
     }
     fabs_float((f32)(clear_time - challenge_mode_state.base_time));
     if (is_challenge_time_invalid(clear_time)) {
@@ -183,16 +184,16 @@ s32 check_challenge_rank_time(s32 clear_time) {
     }
     rank = show_challenge_result(clear_time);
     if (rank == -1) {
-        challenge_mode_state.result_rank = -1;
-        return -1;
+        challenge_mode_state.result_rank = CHALLENGE_RANK_CHECK_NO_PRIZE;
+        return CHALLENGE_RANK_CHECK_NO_PRIZE;
     }
     if (rank < 0) {
-        challenge_mode_state.result_rank = -2;
-        return -2;
+        challenge_mode_state.result_rank = CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED;
+        return CHALLENGE_RANK_CHECK_PRIZE_ALREADY_RECEIVED;
     }
     if (count_free_inventory_slots() == 0) {
-        challenge_mode_state.result_rank = -3;
-        return -3;
+        challenge_mode_state.result_rank = CHALLENGE_RANK_CHECK_INVENTORY_FULL;
+        return CHALLENGE_RANK_CHECK_INVENTORY_FULL;
     }
     challenge_mode_state.result_rank = rank;
     return rank;

@@ -8,6 +8,7 @@
 #include "pso/npc/TObjNpcEnemy.h"
 #include "pso/npc/NpcAnimationBinding.h"
 #include "pso/object/lobby/LobbyPigeonPath.h"
+#include "pso/object/lobby/LobbyThemeFade.h"
 
 #include "types.h"
 #include <ginja/ChunkModelDraw.h>
@@ -859,31 +860,31 @@ TObjLobbyPigeon::~TObjLobbyPigeon() {}
 
 void TObjLobbyPigeon::update_lobby_pigeon_visibility() {
     switch (this->phase) {
-    case 0:
+    case LOBBY_FADE_HIDDEN:
         if (this->theme == filter_lobby_pigeon_theme(this)) {
-            this->phase = 2;
+            this->phase = LOBBY_FADE_IN;
         }
         break;
-    case 2: {
+    case LOBBY_FADE_IN: {
         f32 lim = 1.0f;
         this->scale += 0.1f;
         if (this->scale >= lim) {
             this->scale = lim;
-            this->phase = 3;
+            this->phase = LOBBY_FADE_SHOWN;
         }
     } break;
-    case 1: {
+    case LOBBY_FADE_OUT: {
         f32 lim = 0.0f;
         this->scale -= 0.1f;
         if (this->scale <= lim) {
             this->scale = lim;
-            this->phase = 0;
+            this->phase = LOBBY_FADE_HIDDEN;
         }
     } break;
-    case 3:
+    case LOBBY_FADE_SHOWN:
     default:
         if (this->theme != filter_lobby_pigeon_theme(this)) {
-            this->phase = 1;
+            this->phase = LOBBY_FADE_OUT;
         }
         break;
     }
@@ -918,7 +919,7 @@ void TObjLobbyPigeon::update() {
 void TObjLobbyPigeon::draw() {
     if (check_demo_mode() == 1 && TMainTask::get_render_pass() == 0)
         draw_line_strip(this->model, this->path, 1.0f);
-    if (this->phase == 0 || lobby_pigeon_lobby_type == NULL)
+    if (this->phase == LOBBY_FADE_HIDDEN || lobby_pigeon_lobby_type == NULL)
         return;
     set_texture_list(lobby_pigeon_lobby_type);
     push_matrix();
@@ -927,7 +928,7 @@ void TObjLobbyPigeon::draw() {
     post_translate_matrix(&this->path_position.x);
     rotate_matrix_y(0, this->path_yaw);
     rotate_matrix_z(0, this->path_roll);
-    if (this->phase != 3)
+    if (this->phase != LOBBY_FADE_SHOWN)
         scale_matrix(0, this->scale, this->scale, this->scale);
     draw_model_motion(this->model, this->motion, this->motion_frame);
     pop_matrix();
@@ -943,21 +944,21 @@ void TObjLobbyPigeon::select_lobby_pigeon_model() {
     }
     theme_param = this->set_params[1];
     if (theme_param < 1) {
-        this->theme = 0;
+        this->theme = LOBBY_EVENT_NONE;
     } else if (this->model_index == 0) {
         if (theme_param > 1) {
-            this->theme = 3;
+            this->theme = LOBBY_EVENT_VALENTINE;
         } else {
-            this->theme = 10;
+            this->theme = LOBBY_EVENT_WEDDING;
         }
     } else {
-        this->theme = 5;
+        this->theme = LOBBY_EVENT_HALLOWEEN;
     }
     if (this->theme == filter_lobby_pigeon_theme(this)) {
-        this->phase = 3;
+        this->phase = LOBBY_FADE_SHOWN;
         return;
     }
-    this->phase = 0;
+    this->phase = LOBBY_FADE_HIDDEN;
 }
 
 s32 TObjLobbyPigeon::initialize_lobby_pigeon_path() {

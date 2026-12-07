@@ -42,7 +42,7 @@ TObjEneMe1GiGueBarrier::TObjEneMe1GiGueBarrier(TObject *parent, TObjEneMe1GiGue 
     rotation.y = owner->get_rotation_y();
     timer = owner->get_barrier_duration();
     owner->set_barrier_active();
-    phase = 0;
+    phase = PHASE_OPEN;
     model = me1_gi_gue_barrier_barrier_resource_object->models[2].model;
     models = me1_gi_gue_barrier_barrier_resource_object->models;
     texlist = models[2].texlist;
@@ -70,9 +70,9 @@ void TObjEneMe1GiGueBarrier::run_task() {
     advance_animation();
     timer -= 1;
     switch (phase) {
-    case 0:
+    case PHASE_OPEN:
         if (motion_flags & MOTION_HELD) {
-            phase = 1;
+            phase = PHASE_HOLD;
             requested_action = 1;
             if (get_current_floor_area() == AREA_TOWER) {
                 play_sound_effect(0x4003A316, &position, 0, 0);
@@ -81,15 +81,15 @@ void TObjEneMe1GiGueBarrier::run_task() {
             }
         }
         break;
-    case 2:
+    case PHASE_CLOSE:
         if (motion_flags & MOTION_HELD) {
             queue_destruction();
         }
         break;
     default:
-    case 1:
+    case PHASE_HOLD:
         if (timer <= 0 || owner->is_active_state()) {
-            phase = 2;
+            phase = PHASE_CLOSE;
             requested_action = 2;
         }
         break;

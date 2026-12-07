@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowDrawContext.h"
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -20,8 +21,8 @@
 QuantityWindowLayout quantity_window_layout_entries = {
     2,
     1,
-    { 3, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
-    { 4, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
+    { LAYOUT_RECORD_NUMBER, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0, 0 },
 };
 
 WindowDescriptor quantity_window_layout = {
@@ -44,7 +45,7 @@ TWindowQuantity::TWindowQuantity(s32 client)
     const char *id;
     f32 n;
     m_name = class_name;
-    id = get_message_text(1);
+    id = get_message_text(TEXT_GAME_MESSAGES_ITEM_QUANTITY);
     n = (f32)calc_text_width(id);
     width = calc_title_overflow_width(24.0f + (12.0f + n));
     e0 = (WindowTextEntry *)this->get_array_entry(0);

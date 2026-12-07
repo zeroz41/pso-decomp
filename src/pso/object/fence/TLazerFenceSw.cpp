@@ -74,9 +74,11 @@ const char *fe_obj_switch_laz_j_motion_names[3] = { "fe_obj_switch_laz.njm", "fs
 BmlResourceDescriptor fe_obj_switch_laz_j_resource_descriptor = { "fe_obj_switch_laz_j.bml",
                                                                   fe_obj_switch_laz_j_model_names,
                                                                   fe_obj_switch_laz_j_motion_names, 3, 2 };
+// clang-format off
 CollisionBody lazer_fence_sw_collision_body_part[] = {
-    { { 0.0f, 10.0f, 0.0f }, 7.0f, 12.0f, 1, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 10.0f, 0.0f }, 7.0f, 12.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const u16 lazer_fence_sw_color_slots[4] = { 0, 1, 2, 3 };
 }
 const char *TLazerFenceSw::class_name = "TLazerFenceSw";

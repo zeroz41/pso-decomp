@@ -21,14 +21,14 @@ TBoss8DragonPart::~TBoss8DragonPart() {}
 
 void TBoss8DragonPart::run_task() {
     s16 mode;
-    s32 state;
-    s32 old_state;
+    boss_run_mode state;
+    boss_run_mode old_state;
     s32 teammate_state;
     if (check_demo_mode()) {
         this->run_demo_task();
         return;
     }
-    if (this->flags & 8) {
+    if (this->flags & FLAG_ALREADY_BEATEN) {
         this->send_entity_set_flags();
         this->TObject::queue_destruction();
         return;
@@ -36,15 +36,15 @@ void TBoss8DragonPart::run_task() {
     if (this->player_controlled != 0) {
         this->freeze_player_at_self();
         this->controlTimer += 1;
-    } else if (is_online() && (this->lobby_state_locked == 0)) {
-        old_state = this->lobby_state;
+    } else if (is_online() && (this->run_mode_locked == 0)) {
+        old_state = this->run_mode;
         if (this->is_local_floor_leader()) {
-            this->lobby_state = 0;
-            if (this->lobby_state != old_state) {
-                this->lobby_state_changed = 1;
+            this->run_mode = BOSS_RUN_MODE_OWNER;
+            if (this->run_mode != old_state) {
+                this->run_mode_changed = 1;
             }
         } else {
-            this->lobby_state = 1;
+            this->run_mode = BOSS_RUN_MODE_FOLLOWER;
         }
     }
     teammate_state = query_teammate_state();
@@ -52,7 +52,7 @@ void TBoss8DragonPart::run_task() {
     this->update_defense_stat_status();
     if (teammate_state == 0) {
         mode = this->mode;
-        if ((mode == GOL_DRAGON_MODE_DEATH) || (mode == GOL_DRAGON_MODE_FADE_OUT)) {
+        if ((mode == MODE_DEATH) || (mode == MODE_FADE_OUT)) {
             this->actorFlags |= ACTOR_FLAG_DEAD;
         } else {
             this->actorFlags &= ~ACTOR_FLAG_DEAD;
@@ -73,10 +73,10 @@ void TBoss8DragonPart::run_task() {
                 this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             }
         } else {
-            state = this->lobby_state;
-            if (state != 1) {
-                if (state == 2) {
-                    this->dispatch_action(this->mode, ENEMY_STATE_PAD_DECIDE);
+            state = this->run_mode;
+            if (state != BOSS_RUN_MODE_FOLLOWER) {
+                if (state == BOSS_RUN_MODE_DEBUG) {
+                    this->dispatch_action(this->mode, ENEMY_STATE_DEBUG_DECIDE);
                 } else {
                     this->select_next_action();
                 }

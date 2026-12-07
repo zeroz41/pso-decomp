@@ -48,7 +48,7 @@ TSaveChCr::TSaveChCr(TObject *parent, s32 mode) : TObject(parent) {
     owned_window = NULL;
     timer = 0;
     create_backgrounds();
-    set_state(0);
+    set_state(STATE_CHECK_CARD);
 }
 
 TSaveChCr::~TSaveChCr() {
@@ -62,8 +62,8 @@ void TSaveChCr::run_task() {
     TSaveChCrStateActions *entry;
     TChCrCharSelect::reset_proportions();
     card_status = poll_memcard_status();
-    if (card_status & 1) {
-        set_state(0);
+    if (card_status & CARD_STATUS_NO_CARD) {
+        set_state(STATE_CHECK_CARD);
     }
     entry = &save_chcr_state_actions[state_index];
     TSaveChCrStateAction action = (*entry).task;
@@ -76,7 +76,7 @@ void TSaveChCr::run_task() {
     }
 }
 
-void TSaveChCr::set_state(s32 next_state) {
+void TSaveChCr::set_state(state_id next_state) {
     if (state_index != next_state) {
         state_index = next_state;
         TSaveChCrStateAction action = save_chcr_state_actions[state_index].first;
@@ -121,16 +121,16 @@ void TSaveChCr::open_message_window(const char *text) {
     }
 }
 
-void TSaveChCr::set_message_by_index(s32 message) {
-    SaveChCrMessageText texts[4] = { { TEXT_GROUP_MULTI_SAVE, 0 },
-                                     { TEXT_GROUP_GAME_MESSAGES, 0x62 },
-                                     { TEXT_GROUP_GAME_MESSAGES, 0xC },
-                                     { TEXT_GROUP_GAME_MESSAGES, 0xB } };
+void TSaveChCr::set_message_by_index(message_id message) {
+    SaveChCrMessageText texts[MESSAGE_COUNT] = { { TEXT_GROUP_MULTI_SAVE, TEXT_MULTI_SAVE_NO_CARD_IN_SLOT_A },
+                                                 { TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_SAVE_FILE_MISSING },
+                                                 { TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_SAVING },
+                                                 { TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_SAVE_FAILED } };
     SaveChCrMessageText *text = &texts[message];
     open_message_window(get_localized_text_entry(text->group, text->entry));
 }
 
-void TSaveChCr::close_and_advance(s32 message) {
+void TSaveChCr::close_and_advance(message_id message) {
     close_window();
     set_message_by_index(message);
 }
@@ -144,21 +144,21 @@ s32 TSaveChCr::poll_memcard_status() {
 
     if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
         this->status_checked = 0;
-        return 1;
+        return CARD_STATUS_NO_CARD;
     }
     if (TAdPlayerLoadGC::probe_and_check_card(0) == 0) {
         this->status_checked = 0;
-        return 4;
+        return CARD_STATUS_CHECK_FAILED;
     }
     if (poll_memcard_result(0) != 0) {
         this->read_fail_count = (this->read_fail_count + 1);
         this->status_checked = 0;
-        return 2;
+        return CARD_STATUS_BUSY;
     }
     this->read_fail_count = 0;
     if (TAdPlayerLoadGC::check_memcard_status(0) != 0) {
         this->status_checked = 0;
-        return 4;
+        return CARD_STATUS_CHECK_FAILED;
     }
     if (this->status_checked != 0) {
         return this->card_status;
@@ -166,18 +166,18 @@ s32 TSaveChCr::poll_memcard_status() {
     status = 0;
     this->status_checked = 1;
     if (TAdSinglePlyChrSelectGC::poll_memcard_status() == 0) {
-        status |= 4;
+        status |= CARD_STATUS_CHECK_FAILED;
     }
     if (has_no_save_files() == 0) {
-        status |= 4;
+        status |= CARD_STATUS_CHECK_FAILED;
     }
     return status;
 }
 
 s32 TSaveChCr::has_no_save_files() {
-    if ((TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != 0) ||
-        (TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != 0) ||
-        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != 0)) {
+    if ((TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != MEMCARD_RESULT_OK) ||
+        (TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != MEMCARD_RESULT_OK) ||
+        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != MEMCARD_RESULT_OK)) {
         return 0;
     }
     return 1;
@@ -185,8 +185,8 @@ s32 TSaveChCr::has_no_save_files() {
 
 void TSaveChCr::enter_check_state() {
     close_window();
-    if (card_status & 1) {
-        close_and_advance(0);
+    if (card_status & CARD_STATUS_NO_CARD) {
+        close_and_advance(MESSAGE_NO_CARD);
     }
 }
 
@@ -194,31 +194,31 @@ void TSaveChCr::update_save_state() {
     s32 card_status;
 
     card_status = this->card_status;
-    if (!(card_status & 2)) {
-        if (card_status & 1) {
+    if (!(card_status & CARD_STATUS_BUSY)) {
+        if (card_status & CARD_STATUS_NO_CARD) {
             if (owned_window == NULL) {
-                close_and_advance(0);
+                close_and_advance(MESSAGE_NO_CARD);
             }
         } else {
-            if (card_status & 4) {
-                set_state(1);
+            if (card_status & CARD_STATUS_CHECK_FAILED) {
+                set_state(STATE_SAVE_FILE_MISSING);
                 return;
             }
             if (card_status == 0) {
-                set_state(2);
+                set_state(STATE_SAVING);
             }
         }
     }
 }
 
 void TSaveChCr::save_1() {
-    close_and_advance(1);
+    close_and_advance(MESSAGE_SAVE_FILE_MISSING);
 }
 
 void TSaveChCr::update_saving() {}
 
 void TSaveChCr::close_and_advance_step2() {
-    close_and_advance(2);
+    close_and_advance(MESSAGE_SAVING);
 }
 
 void TSaveChCr::update_save_status() {
@@ -228,7 +228,7 @@ void TSaveChCr::update_save_status() {
         this->status_checked = 0;
         this->card_status = poll_memcard_status();
         if (this->card_status != 0) {
-            set_state(1);
+            set_state(STATE_SAVE_FILE_MISSING);
             return;
         }
         if (this->mode == 0) {
@@ -237,7 +237,7 @@ void TSaveChCr::update_save_status() {
             result = load_card_character();
         }
         if (result == 7) {
-            set_state(4);
+            set_state(STATE_CLOSE);
             return;
         }
         queue_destruction();
@@ -246,12 +246,12 @@ void TSaveChCr::update_save_status() {
 }
 
 void TSaveChCr::close_and_advance_to_3() {
-    close_and_advance(3);
+    close_and_advance(MESSAGE_SAVE_FAILED);
 }
 
 void TSaveChCr::save_if_dirty() {
     if (is_confirm_pressed()) {
-        set_state(4);
+        set_state(STATE_CLOSE);
     }
 }
 
@@ -268,7 +268,7 @@ void TSaveChCr::destroy_if_keyboard_idle() {
 
 // Per-state actions of TSaveChCr: the first runs when set_state enters the
 // state, the task runs every frame from run_task.
-TSaveChCrStateActions save_chcr_state_actions[5] = {
+TSaveChCrStateActions save_chcr_state_actions[TSaveChCr::STATE_COUNT] = {
     { &TSaveChCr::enter_check_state, &TSaveChCr::update_save_state },
     { &TSaveChCr::save_1, &TSaveChCr::update_saving },
     { &TSaveChCr::close_and_advance_step2, &TSaveChCr::update_save_status },

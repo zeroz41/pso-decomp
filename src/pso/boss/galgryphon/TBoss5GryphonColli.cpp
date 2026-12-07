@@ -18,7 +18,11 @@
 #include <ginja/MatrixReflect.h>
 
 CollisionBody TBoss5GryphonColli_sphere_chain_desc = {
-    { 0.0f, 0.0f, 0.0f }, 1.0f, 0.0f, 0, 0x8003,
+    { 0.0f, 0.0f, 0.0f },
+    1.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
 };
 
 const char *TBoss5GryphonColli_C::name = "TBoss5GryphonColli_C";
@@ -48,7 +52,7 @@ TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec
         body->offset.z = z;
         z -= step;
         body->radius = len;
-        body->flags = 0x10003;
+        body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT;
         body++;
     }
     refresh_collision_body_centers();
@@ -64,14 +68,14 @@ TBoss5GryphonColli_C::~TBoss5GryphonColli_C() {
 void TBoss5GryphonColli_C::set_segment_flags() {
     s32 i;
     for (i = 0; i < this->body_count; i++) {
-        this->bodies[i].flags |= 1;
+        this->bodies[i].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
 void TBoss5GryphonColli_C::clear_segment_flags() {
     s32 i;
     for (i = 0; i < this->body_count; i++) {
-        this->bodies[i].flags &= ~1;
+        this->bodies[i].flags &= ~COLLISION_BODY_ENABLED;
     }
 }
 

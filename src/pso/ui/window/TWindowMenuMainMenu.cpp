@@ -128,7 +128,7 @@ void TWindowMenuMainMenu::handle_navigation_input() {
 void TWindowMenuMainMenu::play_cursor_sound(int delta) {
     int n;
     play_sound_effect(0x54100, 0, 0, 0);
-    slots[selected_slot]->kind = 0;
+    slots[selected_slot]->kind = MAIN_MENU_ENTRY_KIND_NORMAL;
     n = find_free_item_slot();
     selected_slot += delta;
     if (selected_slot < 0) {
@@ -137,7 +137,7 @@ void TWindowMenuMainMenu::play_cursor_sound(int delta) {
     if (selected_slot > n - 1) {
         selected_slot = 0;
     }
-    slots[selected_slot]->kind = 1;
+    slots[selected_slot]->kind = MAIN_MENU_ENTRY_KIND_SELECTED;
 }
 
 void TWindowMenuMainMenu::handle_confirm() {
@@ -404,7 +404,7 @@ int TWindowMenuMainMenu::get_selected_slot() {
 
 void TWindowMenuMainMenu::set_selected_slot(int slot) {
     selected_slot = slot;
-    slots[selected_slot]->kind = 1;
+    slots[selected_slot]->kind = MAIN_MENU_ENTRY_KIND_SELECTED;
 }
 
 int TWindowMenuMainMenu::get_selected_item_type() {
@@ -442,7 +442,7 @@ void TWindowMenuMainMenu::park_selection() {
     slot = find_free_slot();
     slot->copy_color_entry(&buf);
     slot->set_row_target(&row);
-    slot->kind = 2;
+    slot->kind = MAIN_MENU_ENTRY_KIND_PARKED;
     state_flags |= 4;
     parked_row_count++;
 }
@@ -466,7 +466,7 @@ void TMainMenuEntry::init_color() {
     position.current[1] = 0.0f;
     fade = 0;
     icon = -1;
-    kind = 0;
+    kind = MAIN_MENU_ENTRY_KIND_NORMAL;
     flags = 0;
     tween = 0;
 }
@@ -492,7 +492,7 @@ void TMainMenuEntry::init_row_entry(NJS_POINT2 *row, s8 icon, s8 fade) {
     copy_vec2(&position.current[0], row);
     this->fade = fade;
     this->icon = icon;
-    kind = 0;
+    kind = MAIN_MENU_ENTRY_KIND_NORMAL;
     flags |= 1;
 }
 
@@ -522,7 +522,7 @@ void TMainMenuEntry::draw_item_labels(WindowDrawContext *context) {
         uv = &main_menu_label_uv_table[icon];
         TWindowSubStatusDisp::begin_render();
         switch (kind) {
-        case 0:
+        case MAIN_MENU_ENTRY_KIND_NORMAL:
             rgb = 0xFFFFFF;
             if (flags & 2) {
                 rgb = 0x686868;
@@ -534,11 +534,11 @@ void TMainMenuEntry::draw_item_labels(WindowDrawContext *context) {
             }
             color = rgb | ((s32)(255.0f * a) << 24);
             break;
-        case 1:
+        case MAIN_MENU_ENTRY_KIND_SELECTED:
             set_context_texture_palette_bank(2, 76);
             color = 0xFFFF6121;
             break;
-        case 2:
+        case MAIN_MENU_ENTRY_KIND_PARKED:
             set_context_texture_palette_bank(2, 76);
             color = 0xFF51EAFF;
             break;

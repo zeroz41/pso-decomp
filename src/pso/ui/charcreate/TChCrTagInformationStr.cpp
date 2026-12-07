@@ -25,7 +25,7 @@ TChCrTagInformationStr::TChCrTagInformationStr(TObject *parent, s32 tag_index) :
     frame = 0;
     delay = 5;
     alpha = 0.0f;
-    state = 0;
+    state = TAG_INFORMATION_STR_DELAY;
 }
 
 TChCrTagInformationStr::~TChCrTagInformationStr() {}
@@ -33,27 +33,27 @@ TChCrTagInformationStr::~TChCrTagInformationStr() {}
 void TChCrTagInformationStr::run_task() {
     s32 remaining;
     frame += 1;
-    if (state != 2 && tag_index != char_creation_tag_info_selected_index) {
-        state = 2;
+    if (state != TAG_INFORMATION_STR_FADE_OUT && tag_index != char_creation_tag_info_selected_index) {
+        state = TAG_INFORMATION_STR_FADE_OUT;
     }
     switch (state) {
-    case 0:
+    case TAG_INFORMATION_STR_DELAY:
         remaining = delay - 1;
         delay = remaining;
         if (remaining <= 0) {
             delay = 0;
-            state = 1;
+            state = TAG_INFORMATION_STR_FADE_IN;
             break;
         }
         break;
-    case 1:
+    case TAG_INFORMATION_STR_FADE_IN:
         alpha += 0.026666667f;
         if (alpha > 1.0f) {
             alpha = 1.0f;
             break;
         }
         break;
-    case 2:
+    case TAG_INFORMATION_STR_FADE_OUT:
         if (char_creation_tag_info_selected_index == -1) {
             alpha += -0.13333334f;
         } else {

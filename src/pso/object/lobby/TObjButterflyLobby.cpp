@@ -4,6 +4,7 @@
 #include <ginja/ModelDrawContext.h>
 #include "types.h"
 #include "pso/object/lobby/TObjButterflyLobby.h"
+#include "pso/object/lobby/LobbyThemeFade.h"
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 
@@ -56,9 +57,9 @@ TObjButterflyLobby::TObjButterflyLobby(TObject *parent, ObjectSetData *set_data)
     copy_xyz(&rotation, set_data->rotation);
     VecCopy(&scale, &set_data->scale);
     if (is_lobby_event_active()) {
-        appear_state = 0;
+        appear_state = LOBBY_FADE_HIDDEN;
     } else {
-        appear_state = 3;
+        appear_state = LOBBY_FADE_SHOWN;
     }
     appear_scale = 1.0f;
     if (set_data->set_params[0] < 1) {
@@ -110,11 +111,11 @@ void TObjButterflyLobby::run_task() {
         }
     }
     switch (this->flight_state) {
-    case 0:
+    case FLIGHT_STATE_HOVER:
         this->velocity.x *= 0.8f;
         this->velocity.z *= 0.8f;
         break;
-    case 1:
+    case FLIGHT_STATE_DRIFT:
         if (this->rising == 0) {
             Vec in;
             Vec out;
@@ -134,7 +135,7 @@ void TObjButterflyLobby::run_task() {
             this->velocity.z *= 0.85f;
         }
         break;
-    case 2:
+    case FLIGHT_STATE_TURN:
         if (this->turn_dir == 0) {
             this->rotation.y += __fmadds(200.0f, FRND(), 200.0f);
         } else {
@@ -192,13 +193,13 @@ void TObjButterflyLobby::run_task() {
         this->state_timer--;
     } else {
         switch (this->flight_state) {
-        case 0:
-            this->flight_state = 1;
+        case FLIGHT_STATE_HOVER:
+            this->flight_state = FLIGHT_STATE_DRIFT;
             this->state_timer = __fmadds(2.0f, 20.0f * FRND(), 20.0f);
             break;
-        case 1:
+        case FLIGHT_STATE_DRIFT:
             if (FRND() < 0.5f) {
-                this->flight_state = 2;
+                this->flight_state = FLIGHT_STATE_TURN;
                 this->state_timer = __fmadds(50.0f, FRND(), 50.0f);
                 if (FRND() < 0.5f) {
                     this->turn_dir = 0;
@@ -206,13 +207,13 @@ void TObjButterflyLobby::run_task() {
                     this->turn_dir = 1;
                 }
             } else {
-                this->flight_state = 0;
+                this->flight_state = FLIGHT_STATE_HOVER;
                 this->state_timer = __fmadds(30.0f, FRND(), 30.0f);
             }
             break;
-        case 2:
+        case FLIGHT_STATE_TURN:
             if (FRND() < 0.4f) {
-                this->flight_state = 2;
+                this->flight_state = FLIGHT_STATE_TURN;
                 this->state_timer = __fmadds(50.0f, FRND(), 50.0f);
                 if (FRND() < 0.5f) {
                     this->turn_dir = 0;
@@ -220,7 +221,7 @@ void TObjButterflyLobby::run_task() {
                     this->turn_dir = 1;
                 }
             } else {
-                this->flight_state = 1;
+                this->flight_state = FLIGHT_STATE_DRIFT;
                 this->state_timer = __fmadds(2.0f, 30.0f * FRND(), 30.0f);
             }
             break;
@@ -233,36 +234,36 @@ void TObjButterflyLobby::run_task() {
 
 void TObjButterflyLobby::update_fade() {
     switch (appear_state) {
-    case 0:
+    case LOBBY_FADE_HIDDEN:
         if (TLobbyEventTheme::ended() != 0) {
-            appear_state = 2;
+            appear_state = LOBBY_FADE_IN;
         }
         break;
-    case 2:
+    case LOBBY_FADE_IN:
         appear_scale += 0.1f;
         if (appear_scale >= 1.0f) {
             appear_scale = 1.0f;
-            appear_state = 3;
+            appear_state = LOBBY_FADE_SHOWN;
         }
         break;
-    case 1:
+    case LOBBY_FADE_OUT:
         appear_scale -= 0.1f;
         if (appear_scale <= 0.0f) {
             appear_scale = 0.0f;
-            appear_state = 0;
+            appear_state = LOBBY_FADE_HIDDEN;
         }
         break;
-    case 3:
+    case LOBBY_FADE_SHOWN:
     default:
         if (TLobbyEventTheme::started() != 0) {
-            appear_state = 1;
+            appear_state = LOBBY_FADE_OUT;
         }
         break;
     }
 }
 
 void TObjButterflyLobby::render() {
-    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && (this->appear_state != 0)) {
+    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && (this->appear_state != LOBBY_FADE_HIDDEN)) {
         set_texture_list(this->model_textures);
         draw_butterfly();
     }
@@ -275,7 +276,7 @@ void TObjButterflyLobby::init_params() {
     this->velocity.z = 0.0f;
     animation_frame = (0.5f * ((1.0f / 32768.0f) * (f32)rand()));
     this->lift = 0.0f;
-    this->flight_state = 0;
+    this->flight_state = FLIGHT_STATE_HOVER;
     this->rising = 0;
     this->state_timer = 30;
     this->bob_phase = 0;
@@ -288,7 +289,7 @@ void TObjButterflyLobby::draw_butterfly() {
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
     rotate_matrix_x(0, -ANGLE_DEGREES(45));
-    if (appear_state != 3) {
+    if (appear_state != LOBBY_FADE_SHOWN) {
         size = appear_scale;
         scale_matrix(0, size, size, size);
     }

@@ -3,6 +3,33 @@
 
 #include "types.h"
 
-s32 get_card_load_sequence_state(void);
+// The step of the memory card sequence that TAdSinglePlyChrSelectGC::run_save_load_sequence runs every frame. The
+// starters set a wait step after they begin a read or write; the sequence returns to idle when the card is done.
+enum card_load_sequence_state_id {
+    CARD_LOAD_SEQUENCE_IDLE = 0,
+    CARD_LOAD_SEQUENCE_INIT_FRESH_CHARACTER_CARD = 2,
+    CARD_LOAD_SEQUENCE_INIT_BATTLE_SELECTION = 3,
+    CARD_LOAD_SEQUENCE_PREPARE_SAVE_DATA = 4,
+    CARD_LOAD_SEQUENCE_START_CHARACTER_WRITE = 5,
+    CARD_LOAD_SEQUENCE_WAIT_CHARACTER_WRITE = 6,
+    CARD_LOAD_SEQUENCE_START_CHARACTER_READ = 7,
+    CARD_LOAD_SEQUENCE_WAIT_CHARACTER_READ = 8,
+    CARD_LOAD_SEQUENCE_APPLY_LOADED_CHARACTER = 9,
+    CARD_LOAD_SEQUENCE_START_CHARACTER_WRITE_UNUSED = 10, // repeats START_CHARACTER_WRITE
+    CARD_LOAD_SEQUENCE_WAIT_CHARACTER_WRITE_UNUSED = 11,  // repeats WAIT_CHARACTER_WRITE
+    CARD_LOAD_SEQUENCE_WAIT_GUILD_CARD_WRITE = 12,
+    CARD_LOAD_SEQUENCE_WAIT_GUILD_CARD_READ = 13,
+    CARD_LOAD_SEQUENCE_VERIFY_GUILD_CARD = 14,
+    CARD_LOAD_SEQUENCE_WAIT_SYSTEM_FILE_WRITE = 15,
+    CARD_LOAD_SEQUENCE_WAIT_SYSTEM_FILE_READ = 16,      // then verify_save_checksum(0)
+    CARD_LOAD_SEQUENCE_WAIT_SYSTEM_FILE_READ_KEEP = 17, // then verify_save_checksum(1): keeps a mismatching file
+    CARD_LOAD_SEQUENCE_WAIT_SLOT_B_CHARACTER_WRITE = 18,
+    CARD_LOAD_SEQUENCE_WAIT_SLOT_A_CHARACTER_WRITE = 19,
+    CARD_LOAD_SEQUENCE_WAIT_SLOT_B_CHARACTER_READ = 20,
+    CARD_LOAD_SEQUENCE_DECRYPT_SLOT_B_CHARACTER = 21,
+    CARD_LOAD_SEQUENCE_WAIT_SLOT_B_SYSTEM_FILE_READ = 22,
+};
+
+card_load_sequence_state_id get_card_load_sequence_state(void);
 
 #endif

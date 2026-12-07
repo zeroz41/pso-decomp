@@ -10,7 +10,7 @@ struct TypeLayoutRecord;
 
 struct TItem;
 
-// A window list row: two icons, a label and a suffix (case 8 of init_window_layout_entries).
+// A window list row: two icons, a label and a suffix (LAYOUT_RECORD_ITEM_LIST_ROW in init_window_layout_entries).
 class ItemListRow : public TWindowLayoutRect {
 public:
     s32 item;
@@ -65,6 +65,10 @@ struct ItemListPosition {
 LAYOUT_ASSERT(ItemListRow_size, sizeof(ItemListRow) == 0x38);
 LAYOUT_ASSERT(ItemListRow_icons_offset, offsetof(ItemListRow, status_icon) == 0x1C);
 LAYOUT_ASSERT(ItemListRow_label_offset, offsetof(ItemListRow, label) == 0x20);
+
+// The item icon index that draws nothing (ItemListRow::status_icon / category_icon, TGameListRow::icon): one past
+// the last entry of status_disp_item_icon_coord_table.
+#define ITEM_LIST_ICON_NONE 51
 
 // The pixel origin of item icon index on the HUD sprite sheet (status_disp_item_icon_coord_table).
 const NJS_POINT2 *get_entry_ptr(int index);

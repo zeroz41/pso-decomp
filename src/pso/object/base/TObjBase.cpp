@@ -274,7 +274,7 @@ s16 TObjBase::get_room() {
     if ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2)) {
         return 0;
     }
-    if (this->entity_id < 0x1000U) {
+    if (this->entity_id < FIRST_ENEMY_ID) {
         area = get_current_floor_area();
         if (((area - 1) <= 1U) || TContainerAncient01::is_global_state_in_table() || (area == AREA_DE_ROL_LE) ||
             (area == AREA_BARBA_RAY)) {
@@ -288,7 +288,7 @@ s16 TObjBase::get_room() {
 void TObjBase::set_room(s16 room) {
     u32 area;
 
-    if (entity_id < 0x1000U) {
+    if (entity_id < FIRST_ENEMY_ID) {
         area = get_current_floor_area();
         if ((area <= 2U) || ((s32)area == AREA_PIONEER2_EP2) || TContainerAncient01::is_global_state_in_table() ||
             ((s32)area == AREA_DE_ROL_LE) || ((s32)area == AREA_BARBA_RAY)) {

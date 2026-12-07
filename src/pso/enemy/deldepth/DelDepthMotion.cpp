@@ -126,9 +126,9 @@ s32 DelDepthMotion::get_type() {
 
 int TObjEneDelDepth::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags |= 0x02000000;
+    this->actorFlags |= ACTOR_FLAG_HIDDEN;
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags &= 0xFDFFFFFF;
+    this->actorFlags &= ~ACTOR_FLAG_HIDDEN;
     return static_cast<u16>(target_id);
 }
 

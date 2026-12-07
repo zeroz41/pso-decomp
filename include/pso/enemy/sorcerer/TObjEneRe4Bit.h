@@ -8,18 +8,25 @@
 
 struct TObjEneRe4Sorcerer;
 
-// The states (TObjEneRe4Bit::mode) of Bee R and Bee L, named after their handlers in dispatch_action. FOLLOW moves
-// to RAISE after set_state_flag_and_mode and to LOWER after set_attack_flag.
-enum TObjEneRe4Bit_state {
-    BEE_STATE_START = 0,
-    BEE_STATE_FOLLOW = 1,
-    BEE_STATE_RAISE = 2,
-    BEE_STATE_LOWER = 3,
-    BEE_STATE_DAMAGE = 5,
-    BEE_STATE_DEATH = 6,
-};
-
 struct TObjEneRe4Bit : public TObjEneDD_ST {
+    // The mode numbers of Bee R and Bee L, named after their handlers in dispatch_action (INIT:
+    // handle_state_message). MODE_WAIT moves to MODE_RAISE after set_state_flag_and_mode and to MODE_LOWER after
+    // set_attack_flag.
+    enum mode_id {
+        MODE_INIT = 0,
+        MODE_WAIT = 1, // handle_event: until the Sorcerer asks it to raise or lower
+        MODE_RAISE = 2,
+        MODE_LOWER = 3,
+        MODE_DAMAGE = 5,
+        MODE_DEATH = 6,
+    };
+
+    // The steps (state_step) of update_raise_state; the other handlers count frames in it.
+    enum raise_step_id {
+        RAISE_STEP_RISE = 0,
+        RAISE_STEP_HOLD = 1,
+    };
+
     TObjEneRe4Bit(TObject *parent, TObjEneRe4Sorcerer *owner, Vec *anchor, s32 enabled, u16 id, s32 set_index);
     virtual ~TObjEneRe4Bit();
     virtual void update_body_colliders();

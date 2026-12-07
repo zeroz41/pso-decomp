@@ -6,6 +6,14 @@
 
 class TQuestThread;
 
+// What update_trigger_state reports about the local player and the trigger's range.
+enum quest_col_trigger_state {
+    QUEST_COL_TRIGGER_INSIDE = 0,  // still in range
+    QUEST_COL_TRIGGER_ENTERED = 1, // came into range this update
+    QUEST_COL_TRIGGER_OUTSIDE = 2, // still out of range
+    QUEST_COL_TRIGGER_LEFT = 3,    // went out of range this update
+};
+
 // A quest collision trigger (TObjQuestCol.cpp holds the whole family and TQuestColCtrl).
 // run_task asks the subclass whether it triggered and, if so, has it start its quest thread.
 struct TObjQuestColBase : public TObjCollidable {
@@ -14,7 +22,7 @@ struct TObjQuestColBase : public TObjCollidable {
     virtual void draw_debug_bounds();
     virtual int is_triggered();
     virtual TQuestThread *start_quest_thread();
-    s32 update_trigger_state(f32);
+    quest_col_trigger_state update_trigger_state(f32);
     virtual void render();
     f32 radius; // scale.x; is_within_range tests radius squared (inferred name)
     u32 label;

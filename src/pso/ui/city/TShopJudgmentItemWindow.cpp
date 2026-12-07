@@ -83,38 +83,38 @@ TShopJudgmentItemWindow::~TShopJudgmentItemWindow() {
 
 void TShopJudgmentItemWindow::update_state() {
     switch (this->state) {
-    case 0:
+    case JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST:
         close();
         build_item_list();
         return;
-    case 1:
+    case JUDGMENT_ITEM_WINDOW_SELECT_ITEM:
         handle_input();
         return;
-    case 2:
+    case JUDGMENT_ITEM_WINDOW_FEE_CONFIRM:
         handle_judge_confirm();
         return;
-    case 3:
+    case JUDGMENT_ITEM_WINDOW_EXAMINING:
         create_result_windows();
         return;
-    case 4:
+    case JUDGMENT_ITEM_WINDOW_ACCEPT_RESULT_CHOICE:
         update_judge_confirm();
         return;
-    case 5:
+    case JUDGMENT_ITEM_WINDOW_PAID_ANYWAY_ACK:
         update();
         return;
-    case 6:
+    case JUDGMENT_ITEM_WINDOW_PAY_ANYWAY_CHOICE:
         handle_pay_confirm();
         return;
-    case 7:
+    case JUDGMENT_ITEM_WINDOW_EQUIP_NOW_CHOICE:
         handle_equip_prompt();
         return;
-    case 10:
+    case JUDGMENT_ITEM_WINDOW_CANCELLED:
         invoke_on_cancel_and_destroy();
         return;
-    case 8:
+    case JUDGMENT_ITEM_WINDOW_CALLBACK_16C_UNUSED:
         invoke_callback_16C_and_destroy();
         return;
-    case 11:
+    case JUDGMENT_ITEM_WINDOW_CLOSED:
         invoke_on_close_and_destroy();
     default:
         return;
@@ -145,10 +145,10 @@ void TShopJudgmentItemWindow::build_item_list() {
         }
     }
     if (item_count != 0) {
-        set_state(1);
+        set_state(JUDGMENT_ITEM_WINDOW_SELECT_ITEM);
     } else {
         send_message(TEKKER_TEXT_NO_UNKNOWN_ITEMS, 1);
-        set_state(11);
+        set_state(JUDGMENT_ITEM_WINDOW_CLOSED);
         return;
     }
     if (item_list == NULL) {
@@ -169,7 +169,7 @@ void TShopJudgmentItemWindow::build_item_list() {
 
 void TShopJudgmentItemWindow::handle_input() {
     if (is_cancel_pressed()) {
-        set_state(10);
+        set_state(JUDGMENT_ITEM_WINDOW_CANCELLED);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
@@ -178,7 +178,7 @@ void TShopJudgmentItemWindow::handle_input() {
             create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
         this->yes_no_menu->set_position_xy(get_scale(), get_scale());
         send_message(TEKKER_TEXT_FEE_CONFIRM, 1);
-        set_state(2);
+        set_state(JUDGMENT_ITEM_WINDOW_FEE_CONFIRM);
         play_sound_effect(0x52D01, 0, 0, 0);
     }
 }
@@ -194,7 +194,7 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
                     yes_no_menu->close();
                     this->yes_no_menu = NULL;
                     send_message(TEKKER_TEXT_NOT_ENOUGH_MESETA, 1);
-                    set_state(11);
+                    set_state(JUDGMENT_ITEM_WINDOW_CLOSED);
                     return;
                 }
                 cursor = item_list->get_cursor_value();
@@ -212,14 +212,14 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
                 yes_no_menu->close();
                 this->yes_no_menu = NULL;
                 send_message(TEKKER_TEXT_EXAMINING, 1);
-                set_state(3);
+                set_state(JUDGMENT_ITEM_WINDOW_EXAMINING);
                 return;
             }
             if (selected_menu_value == 1) {
                 yes_no_menu->close();
                 this->yes_no_menu = NULL;
                 send_message(TEKKER_TEXT_CHANGE_ITEM, 1);
-                set_state(1);
+                set_state(JUDGMENT_ITEM_WINDOW_SELECT_ITEM);
                 item_list->clear_decided();
                 return;
             }
@@ -228,7 +228,7 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
             yes_no_menu->close();
             this->yes_no_menu = NULL;
             send_message(TEKKER_TEXT_CHANGE_ITEM, 1);
-            set_state(1);
+            set_state(JUDGMENT_ITEM_WINDOW_SELECT_ITEM);
             item_list->clear_decided();
         }
     }
@@ -274,7 +274,7 @@ void TShopJudgmentItemWindow::create_result_windows() {
             this->help_window->set_displayed_item_colored(&judged_item);
         }
         send_message(TEKKER_TEXT_ACCEPT_RESULT, 1);
-        set_state(4);
+        set_state(JUDGMENT_ITEM_WINDOW_ACCEPT_RESULT_CHOICE);
     }
 }
 
@@ -305,7 +305,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                     send_message(TEKKER_TEXT_EQUIP_NOW, 1);
                     yes_no_menu->close();
                     yes_no_menu = NULL;
-                    set_state(7);
+                    set_state(JUDGMENT_ITEM_WINDOW_EQUIP_NOW_CHOICE);
                     return;
                 }
                 delete_item(player, selected_item.id, 1);
@@ -318,14 +318,14 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
                 }
-                set_state(0);
+                set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
                 return;
             }
             if (selected_menu_value == 1) {
                 yes_no_menu->close();
                 yes_no_menu = NULL;
                 send_message(TEKKER_TEXT_PAY_ANYWAY, 1);
-                set_state(6);
+                set_state(JUDGMENT_ITEM_WINDOW_PAY_ANYWAY_CHOICE);
                 return;
             }
         }
@@ -333,7 +333,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
             yes_no_menu->close();
             yes_no_menu = NULL;
             send_message(TEKKER_TEXT_PAY_ANYWAY, 1);
-            set_state(6);
+            set_state(JUDGMENT_ITEM_WINDOW_PAY_ANYWAY_CHOICE);
         }
     }
 }
@@ -383,7 +383,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
                 }
-                set_state(0);
+                set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
             }
             if (sel == 1) {
                 yes_no_menu->close();
@@ -396,7 +396,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
                 }
-                set_state(0);
+                set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
             }
         }
         if (yes_no_menu != NULL && yes_no_menu->is_cancelled()) {
@@ -410,7 +410,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
             if (get_shop_value() > 0) {
                 play_cue_stream_file("miniclear.adx");
             }
-            set_state(0);
+            set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
         }
     }
 }
@@ -420,7 +420,7 @@ void TShopJudgmentItemWindow::update() {
     this->timer = c;
     if (c <= 0 && is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
-        set_state(0);
+        set_state(JUDGMENT_ITEM_WINDOW_BUILD_ITEM_LIST);
     }
 }
 
@@ -458,14 +458,14 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
                 this->yes_no_menu = NULL;
                 reinterpret_cast<TObjChara *>(this->player)->try_spend_actor_meseta(100);
                 send_message(TEKKER_TEXT_PAID_ANYWAY, 1);
-                this->set_state(5);
+                this->set_state(JUDGMENT_ITEM_WINDOW_PAID_ANYWAY_ACK);
                 return;
             }
             if (selected_menu_value == 1) {
                 this->yes_no_menu->close();
                 this->yes_no_menu = NULL;
                 send_message(TEKKER_TEXT_ACCEPT_RESULT, 1);
-                this->set_state(4);
+                this->set_state(JUDGMENT_ITEM_WINDOW_ACCEPT_RESULT_CHOICE);
                 return;
             }
         }
@@ -473,7 +473,7 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
             this->yes_no_menu->close();
             this->yes_no_menu = NULL;
             send_message(TEKKER_TEXT_ACCEPT_RESULT, 1);
-            this->set_state(4);
+            this->set_state(JUDGMENT_ITEM_WINDOW_ACCEPT_RESULT_CHOICE);
         }
     }
 }

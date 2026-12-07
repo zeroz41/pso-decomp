@@ -26,7 +26,7 @@ const char *TWindowMessage::class_name = "TWindowMessage";
 MessageWindowLayout message_window_layout_entries = {
     1,
     0,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 WindowDescriptor message_window_settings = {

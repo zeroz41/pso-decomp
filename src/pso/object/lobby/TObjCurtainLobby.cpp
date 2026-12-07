@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/object/lobby/TObjCurtainLobby.h"
+#include "pso/object/lobby/LobbyThemeFade.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/TLobby.h"
@@ -27,9 +28,9 @@ TObjCurtainLobby::TObjCurtainLobby(TObject *parent, ObjectSetData *set_data) : T
     m_name = obj_curtain_lobby_class_name;
     apply_object_set_data(set_data);
     if (get_lobby_theme_clamped() == LOBBY_EVENT_KOUHAKU) {
-        state = 3;
+        state = LOBBY_FADE_SHOWN;
     } else {
-        state = 0;
+        state = LOBBY_FADE_HIDDEN;
     }
     scale = 1.0f;
     model = model_resource->models->model;
@@ -59,42 +60,42 @@ void TObjCurtainLobby::run_task() {
         demo_step();
     }
     switch (state) {
-    case 0:
+    case LOBBY_FADE_HIDDEN:
         if (get_lobby_theme_clamped() == LOBBY_EVENT_KOUHAKU) {
-            state = 2;
+            state = LOBBY_FADE_IN;
         }
         break;
-    case 2:
+    case LOBBY_FADE_IN:
         scale += 0.1f;
         if (scale >= 1.0f) {
             scale = 1.0f;
-            state = 3;
+            state = LOBBY_FADE_SHOWN;
         }
         break;
-    case 1:
+    case LOBBY_FADE_OUT:
         scale -= 0.1f;
         if (scale <= 0.0f) {
             scale = 0.0f;
-            state = 0;
+            state = LOBBY_FADE_HIDDEN;
         }
         break;
-    case 3:
+    case LOBBY_FADE_SHOWN:
     default:
         if (get_lobby_theme_clamped() != LOBBY_EVENT_KOUHAKU) {
-            state = 1;
+            state = LOBBY_FADE_OUT;
         }
         break;
     }
 }
 
 void TObjCurtainLobby::render() {
-    if (state != 0 && texlist != NULL) {
+    if (state != LOBBY_FADE_HIDDEN && texlist != NULL) {
         begin_effect_render();
         set_texture_list(texlist);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if (state != 3) {
+        if (state != LOBBY_FADE_SHOWN) {
             scale_matrix(NULL, scale, 1.0f, scale);
         }
         draw_ginja_object(model);
@@ -109,7 +110,7 @@ s32 TObjCurtainLobby::get_lobby_theme_clamped() {
     s32 theme = TLobby::get_filtered_event_theme();
     switch (theme) {
     case LOBBY_EVENT_KOUHAKU:
-    case LOBBY_EVENT_KOUHAKU_SAKURA:
+    case LOBBY_EVENT_SAKURA_KOUHAKU:
         theme = LOBBY_EVENT_KOUHAKU;
         break;
     }

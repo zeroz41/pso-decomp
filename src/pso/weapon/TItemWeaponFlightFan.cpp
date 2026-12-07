@@ -20,7 +20,7 @@ TItem *TItemWeaponFlightFan::create(TItemData *item) {
 }
 
 TItemWeaponFlightFan::TItemWeaponFlightFan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     rotation_x = 0;
     scale.x = scale.y = scale.z = 1.0f;
 }

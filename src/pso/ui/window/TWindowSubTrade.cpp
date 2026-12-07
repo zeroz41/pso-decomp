@@ -43,7 +43,7 @@ TWindowSubTrade::TWindowSubTrade(TWindowMainMenu *parent, s32 client) : TObject(
     this->m_message_window = NULL;
     this->m_confirm_prompt = NULL;
     claim_trade_sub_window(this);
-    this->state = 0;
+    this->state = STATE_INIT;
 }
 
 TWindowSubTrade::~TWindowSubTrade() {
@@ -66,8 +66,8 @@ TWindowSubTrade::~TWindowSubTrade() {
 void TWindowSubTrade::run_task() {
     s32 controller_index = is_player_input_active(this->client_id);
     switch (this->state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_OPEN_PLAYER_LIST:
         if (this->m_confirm_prompt != NULL) {
             this->m_confirm_prompt->close();
             this->m_confirm_prompt = NULL;
@@ -80,54 +80,54 @@ void TWindowSubTrade::run_task() {
             m_player_list = create_trade_partner_menu(this);
         }
         m_player_list->clear_flag_and_release();
-        this->state = 2U;
-    case 2:
+        this->state = STATE_PLAYER_LIST;
+    case STATE_PLAYER_LIST:
         if (this->m_player_list->is_cancelled()) {
             parent_menu->on_submenu_closed();
-            this->state = 7U;
+            this->state = STATE_CLOSED;
         } else if (m_player_list->is_decided()) {
-            this->state = 3U;
+            this->state = STATE_OPEN_CONFIRM_PROMPT;
         }
         break;
-    case 3:
+    case STATE_OPEN_CONFIRM_PROMPT:
         if (this->m_player_list != NULL) {
             this->selected_player = m_player_list->get_selected_value();
         }
         if (this->m_confirm_prompt == NULL) {
             this->m_confirm_prompt = this->open_trade_confirm_prompt(this->selected_player);
         }
-        this->state = 4U;
-    case 4:
+        this->state = STATE_CONFIRM_PROMPT;
+    case STATE_CONFIRM_PROMPT:
         if (this->m_confirm_prompt->is_cancelled()) {
-            this->state = 1U;
+            this->state = STATE_OPEN_PLAYER_LIST;
         } else if (m_confirm_prompt->is_child_visible()) {
             if (this->m_confirm_prompt->get_selected_value() == 0) {
-                this->state = 5U;
+                this->state = STATE_SEND_TRADE_PROPOSAL;
             } else {
-                this->state = 1U;
+                this->state = STATE_OPEN_PLAYER_LIST;
             }
         }
         break;
-    case 5:
+    case STATE_SEND_TRADE_PROPOSAL:
         if (this->m_confirm_prompt != NULL) {
             this->m_confirm_prompt->close();
             this->m_confirm_prompt = NULL;
         }
         if (this->m_message_window == NULL) {
-            this->m_message_window =
-                this->open_player_message_window(this->selected_player, TWindowSubStatusDisp::get_message_10(215));
+            this->m_message_window = this->open_player_message_window(
+                this->selected_player, TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSAL_SENT));
         }
         send_6xA6_modify_trade_proposal(this->selected_player);
-        this->state = 6U;
-    case 6:
+        this->state = STATE_PROPOSAL_SENT;
+    case STATE_PROPOSAL_SENT:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             cancel_trade();
-            this->state = 1U;
+            this->state = STATE_OPEN_PLAYER_LIST;
         }
         break;
-    case 7:
+    case STATE_CLOSED:
         break;
     }
 }
@@ -140,8 +140,8 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
     TObjPlayer *player;
     TWindowSubComCardList *list;
 
-    list = (TWindowSubComCardList *)create_titled_window_menu_default(get_window_layout_position(90), 4,
-                                                                      (TWindowSubStatusDisp::get_message_10(31)));
+    list = (TWindowSubComCardList *)create_titled_window_menu_default(
+        get_window_layout_position(90), 4, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_TO_TITLE)));
     for (i = 0; i < 4; i++) {
         if (i == local_client_id) {
             continue;
@@ -163,7 +163,7 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
         }
     }
     if (list->get_entry_count() <= 0) {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(210), 7, 0);
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(TEXT_MENU_NO_PLAYER), 7, 0);
     }
     list->set_flag70_bit10();
     list->set_scroll_target(224.0f, 88.0f);
@@ -190,7 +190,7 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
     if (player != NULL) {
         text_builder_append(player->get_name());
     }
-    text_builder_append(TWindowSubStatusDisp::get_message_10(214));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSE_PROMPT));
     prompt = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
     open_yes_no_prompt(prompt, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
@@ -201,5 +201,5 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
 
 void TWindowSubTrade::finish() {
     parent_menu->on_submenu_closed();
-    state = 7;
+    state = STATE_CLOSED;
 }

@@ -22,7 +22,7 @@
 u8 *gba_download_data_buffer;
 TDLGraph *gba_download_graph;
 u32 gba_download_data_size;
-volatile s32 gba_download_state;
+volatile gba_download_state_id gba_download_state;
 s32 gba_joyboot_send_length;
 u8 *gba_joyboot_send_buffer;
 u8 gba_joyboot_status;
@@ -38,7 +38,7 @@ void reset_joyboot_state(GbaJoybootState *state) {
     state->probe_counter = 0;
     state->reserved_02 = 0;
     state->timeout_counter = 0;
-    state->phase = 0;
+    state->phase = GBA_JOYBOOT_PHASE_WAIT_DEVICE;
     state->device_present = 0;
 }
 
@@ -55,45 +55,45 @@ void gba_joyboot_set_send_buffer(u8 *buffer, s32 length) {
     gba_joyboot_send_length = length;
     gba_joyboot_status = 0;
     reset_joyboot_state(gba_joyboot_states);
-    gba_download_state = 0;
+    gba_download_state = GBA_DOWNLOAD_IDLE;
 }
 
 #pragma pop
 
 void update_gba_joyboot_transfer(void) {
     probe_gba_device();
-    if (get_gba_download_state() == 2) {
-        gba_joyboot_states[0].phase = 0;
+    if (get_gba_download_state() == GBA_DOWNLOAD_TIMED_OUT) {
+        gba_joyboot_states[0].phase = GBA_JOYBOOT_PHASE_WAIT_DEVICE;
     }
     switch (gba_joyboot_states[0].phase) {
-    case 0:
+    case GBA_JOYBOOT_PHASE_WAIT_DEVICE:
         if (gba_joyboot_states[0].device_present != 0) {
-            gba_joyboot_states[0].phase = 1;
+            gba_joyboot_states[0].phase = GBA_JOYBOOT_PHASE_PREPARE_IMAGE;
         }
         break;
-    case 1:
+    case GBA_JOYBOOT_PHASE_PREPARE_IMAGE:
         stamp_joyboot_image(gba_identifier_slot_plus_1 - 1, gba_identifier_value);
         gba_clear_identifiers();
         gba_calc_joyboot_checksum();
-        gba_joyboot_states[0].phase = 2;
+        gba_joyboot_states[0].phase = GBA_JOYBOOT_PHASE_START;
         break;
-    case 2:
+    case GBA_JOYBOOT_PHASE_START:
         if (gba_joyboot_states[0].device_present != 0) {
             gba_start_joyboot();
-            if (get_gba_download_state() != 1) {
-                gba_joyboot_states[0].phase = 3;
+            if (get_gba_download_state() != GBA_DOWNLOAD_RETRY) {
+                gba_joyboot_states[0].phase = GBA_JOYBOOT_PHASE_TRANSFER;
             }
             GbaJoybootState *q = gba_joyboot_states;
             q->timeout_counter += 1;
             if ((f32)q->timeout_counter >= 120.0f) {
                 gba_joyboot_states[0].timeout_counter = 120;
-                gba_download_state = 2;
+                gba_download_state = GBA_DOWNLOAD_TIMED_OUT;
             }
         }
         break;
-    case 3:
-        if (get_gba_download_state() != 4 && get_gba_download_state() != 3) {
-            gba_joyboot_states[0].phase = 0;
+    case GBA_JOYBOOT_PHASE_TRANSFER:
+        if (get_gba_download_state() != GBA_DOWNLOAD_DONE && get_gba_download_state() != GBA_DOWNLOAD_TRANSFERRING) {
+            gba_joyboot_states[0].phase = GBA_JOYBOOT_PHASE_WAIT_DEVICE;
         }
         break;
     }
@@ -101,27 +101,27 @@ void update_gba_joyboot_transfer(void) {
 
 void probe_gba_device(void) {
     gba_joyboot_states[0].probe_counter += 1;
-    if (SIProbe(3) == SI_GBA) {
+    if (SIProbe(GBA_CHAN3) == SI_GBA) {
         gba_joyboot_states[0].probe_counter = 0;
         gba_joyboot_states[0].device_present = 1;
     } else {
         if (gba_joyboot_states[0].probe_counter >= 120.0f) {
             gba_joyboot_states[0].probe_counter = 120;
             gba_joyboot_states[0].device_present = 0;
-            gba_download_state = 2;
+            gba_download_state = GBA_DOWNLOAD_TIMED_OUT;
         } else {
-            gba_download_state = 1;
+            gba_download_state = GBA_DOWNLOAD_RETRY;
         }
     }
 }
 
 s32 gba_start_joyboot() {
-    if (GBAJoyBootAsync(3, 0, 4, gba_joyboot_send_buffer, gba_joyboot_send_length, &gba_joyboot_status,
-                        gba_joyboot_transfer_callback) == 0) {
-        gba_download_state = 3;
+    if (GBAJoyBootAsync(GBA_CHAN3, 0, 4, gba_joyboot_send_buffer, gba_joyboot_send_length, &gba_joyboot_status,
+                        gba_joyboot_transfer_callback) == GBA_READY) {
+        gba_download_state = GBA_DOWNLOAD_TRANSFERRING;
         return 1;
     }
-    gba_download_state = 1;
+    gba_download_state = GBA_DOWNLOAD_RETRY;
     return 0;
 }
 
@@ -169,8 +169,8 @@ void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
 u8 gba_download_update_graph() {
     u8 percentp;
 
-    if (get_gba_download_state() == 3) {
-        if (GBAGetProcessStatus(3, &percentp) == 0) {
+    if (get_gba_download_state() == GBA_DOWNLOAD_TRANSFERRING) {
+        if (GBAGetProcessStatus(GBA_CHAN3, &percentp) == GBA_READY) {
             return 0;
         }
         if (gba_download_graph != NULL) {
@@ -190,7 +190,7 @@ void gba_download_load_from_aram(s32 unused) {
 
     data_size = get_aligned_aram_alloc_size();
     gba_download_data_size = data_size;
-    if (data_size > GBA_DOWNLOAD_BUFFER_SIZE) {
+    if (data_size > GBA_JOYBOOT_PROGRAM_SIZE_MAX) {
         gba_download_data_size = 0;
         return;
     }
@@ -207,7 +207,7 @@ void gba_download_load_file(const char *filename) {
 
     resource_file_size = get_resource_file_size(filename);
     gba_download_data_size = resource_file_size;
-    if (resource_file_size > 0x40000U) {
+    if (resource_file_size > GBA_JOYBOOT_PROGRAM_SIZE_MAX) {
         gba_download_data_size = 0;
         return;
     }
@@ -220,30 +220,30 @@ void gba_download_load_file(const char *filename) {
 
 void gba_joyboot_transfer_callback(s32 channel, s32 status) {
     switch (status) {
-    case 0:
-        gba_download_state = 4;
+    case GBA_READY:
+        gba_download_state = GBA_DOWNLOAD_DONE;
         break;
-    case 1:
-    case 3:
-    case 4:
-        gba_download_state = 1;
+    case GBA_NOT_READY:
+    case GBA_JOYBOOT_UNKNOWN_STATE:
+    case GBA_JOYBOOT_ERR_INVALID:
+        gba_download_state = GBA_DOWNLOAD_RETRY;
         break;
     default:
-        gba_download_state = 1;
+        gba_download_state = GBA_DOWNLOAD_RETRY;
         break;
     }
     GbaJoybootState *q = gba_joyboot_states;
     q->timeout_counter += 1;
     if ((f32)q->timeout_counter >= 120.0f) {
         gba_joyboot_states[0].timeout_counter = 120;
-        gba_download_state = 2;
+        gba_download_state = GBA_DOWNLOAD_TIMED_OUT;
     }
 }
 
 void gba_download_alloc_buffer() {
     gba_download_data_buffer = NULL;
     gba_download_data_size = 0;
-    gba_download_data_buffer = static_cast<u8 *>(xmalloc(GBA_DOWNLOAD_BUFFER_SIZE));
+    gba_download_data_buffer = static_cast<u8 *>(xmalloc(GBA_JOYBOOT_PROGRAM_SIZE_MAX));
     gba_download_data_size = 0;
 }
 
@@ -262,7 +262,7 @@ void gba_download_create_graph() {
         graph = TDLGraph::create();
         gba_download_graph = graph;
         if (graph != NULL) {
-            graph->set_graph_param(2);
+            graph->set_graph_param(DL_GRAPH_SHOW_PERCENT);
         }
     }
 }

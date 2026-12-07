@@ -46,7 +46,7 @@ TItemTexLoad::TItemTexLoad(TObject *parent) : TObject(parent) {
     m_texture_entry.attr = 0;
     m_texture_list.nbTexture = 1;
     m_texture_index = -1;
-    m_state = 0;
+    m_state = ITEM_TEX_LOAD_IDLE;
     m_archive_buffer = ::operator new[](0x4800);
 }
 
@@ -57,14 +57,14 @@ TItemTexLoad::~TItemTexLoad() {
 }
 
 void TItemTexLoad::run_task() {
-    if (m_state == 1) {
+    if (m_state == ITEM_TEX_LOAD_READING) {
         switch (ADXF_GetStat(m_archive_handle)) {
         case 3:
             ADXF_Close(m_archive_handle);
             if (tmp_buf_is_free())
                 load_texture_archive();
             else
-                m_state = 3;
+                m_state = ITEM_TEX_LOAD_WAIT_TMP_BUF;
             break;
         case 1:
         case 4: {
@@ -74,14 +74,14 @@ void TItemTexLoad::run_task() {
             break;
         }
         }
-    } else if (m_state == 3) {
+    } else if (m_state == ITEM_TEX_LOAD_WAIT_TMP_BUF) {
         if (tmp_buf_is_free())
             load_texture_archive();
     }
 }
 
 NJS_TEXLIST *TItemTexLoad::ready_texture_list() {
-    if (m_state == 2)
+    if (m_state == ITEM_TEX_LOAD_READY)
         return &m_texture_list;
     return NULL;
 }
@@ -121,7 +121,7 @@ s32 TItemTexLoad::load_texture(s32 index) {
             unload_texture();
             return 0;
         }
-        m_state = 1;
+        m_state = ITEM_TEX_LOAD_READING;
         {
             s32 r = ADXF_GetFsizeSct(m_archive_handle);
             if (r < 0) {
@@ -136,11 +136,11 @@ s32 TItemTexLoad::load_texture(s32 index) {
 }
 
 void TItemTexLoad::unload_texture() {
-    if (m_state == 2)
+    if (m_state == ITEM_TEX_LOAD_READY)
         free_texture_if_valid(&m_texture_list);
-    if (m_state == 1)
+    if (m_state == ITEM_TEX_LOAD_READING)
         ADXF_Close(m_archive_handle);
-    m_state = 0;
+    m_state = ITEM_TEX_LOAD_IDLE;
     m_texture_index = -1;
 }
 
@@ -151,7 +151,7 @@ void TItemTexLoad::load_texture_archive() {
         prs_decompress_alloc(m_archive_buffer, r, 0x40000);
         load_gvm_texture_archive(r, &m_texture_list);
         tmp_buf_release(t);
-        m_state = 2;
+        m_state = ITEM_TEX_LOAD_READY;
     } else {
         unload_texture();
     }

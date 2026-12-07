@@ -96,7 +96,7 @@ TAdMultiPlyChrSelectGC *TAdMultiPlyChrSelectGC::get_state() {
     return instance;
 }
 
-s32 TAdMultiPlyChrSelectGC::get_current_state() {
+TAdMultiPlyChrSelectGC::state_id TAdMultiPlyChrSelectGC::get_current_state() {
     return state;
 }
 
@@ -534,13 +534,13 @@ void TAdChrSelPlyPlateGC::move_cursor(s32 x_, s32 y_, s32 dx, s32 dy, s32 depth)
     x++;
     y++;
     if (dy == -1)
-        dir = 0;
+        dir = CHR_SEL_PLATE_CURSOR_UP;
     if (dy == 1)
-        dir = 1;
+        dir = CHR_SEL_PLATE_CURSOR_DOWN;
     if (dx == -1)
-        dir = 2;
+        dir = CHR_SEL_PLATE_CURSOR_LEFT;
     if (dx == 1)
-        dir = 3;
+        dir = CHR_SEL_PLATE_CURSOR_RIGHT;
     ny = y + dy;
     nx = x + dx;
     if (multi_ply_chr_select_slot_table[ny][nx] == 1) {
@@ -554,12 +554,12 @@ void TAdChrSelPlyPlateGC::move_cursor(s32 x_, s32 y_, s32 dx, s32 dy, s32 depth)
     if (multi_ply_chr_select_slot_table[ny][nx] == 0) {
         CursorJump j = multi_chr_select_cursor_jump_table[ny][nx];
         switch (dir) {
-        case 0:
-        case 1:
+        case CHR_SEL_PLATE_CURSOR_UP:
+        case CHR_SEL_PLATE_CURSOR_DOWN:
             ny += j.v[dir];
             break;
-        case 2:
-        case 3:
+        case CHR_SEL_PLATE_CURSOR_LEFT:
+        case CHR_SEL_PLATE_CURSOR_RIGHT:
             nx += j.v[dir];
             break;
         }
@@ -788,7 +788,8 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
     }
     if (TAdMultiPlyChrSelectGC::select_mode == 1) {
         TAdMultiPlyChrSelectGC::get_state();
-        if (TAdMultiPlyChrSelectGC::get_state()->get_current_state() < 13) {
+        if (TAdMultiPlyChrSelectGC::get_state()->get_current_state() <
+            TAdMultiPlyChrSelectGC::STATE_ADD_SLOT_B_POSITIONS) {
             return;
         }
     }

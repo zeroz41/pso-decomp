@@ -16,7 +16,7 @@ static const DefaultQuestMessageExtent default_quest_message_extent = { { 384.0f
 
 TWindowMessageQuest::TWindowMessageQuest(const NJS_POINT2 *position) : TWindowMessage(position, 1, local_client_id) {
     this->m_name = class_name;
-    frame_mode = 0;
+    frame_mode = FRAME_QUEST;
 }
 
 TWindowMessageQuest::~TWindowMessageQuest() {}
@@ -24,17 +24,17 @@ TWindowMessageQuest::~TWindowMessageQuest() {}
 void TWindowMessageQuest::render() {
     WindowDrawContext *c = get_draw_context();
     switch (frame_mode) {
-    case 0:
+    case FRAME_QUEST:
         if (c->open_tick < 0) {
             c->scale[0] = (f32)open_tick / 7.5f;
             c->scale[1] = c->scale[0];
         }
         this->draw_quest_message_frame(c);
         break;
-    case 1:
+    case FRAME_WINDOW:
         draw_window_frame(c);
         break;
-    case 2:
+    case FRAME_NONE:
         break;
     }
     draw_visible_window_entries(this, &entry_list, c);
@@ -51,10 +51,10 @@ TWindowMessageQuest *create_quest_message_window_at(const NJS_POINT2 *position, 
 
 int dispatch_message_window_text(TWindowMessageQuest *window, const char *text, s32 flags) {
     switch (window->frame_mode) {
-    case 0:
+    case TWindowMessageQuest::FRAME_QUEST:
         return window->append_line_colored(text, flags, 0xFF000000);
-    case 1:
-    case 2:
+    case TWindowMessageQuest::FRAME_WINDOW:
+    case TWindowMessageQuest::FRAME_NONE:
         return window->append_line(text, flags);
     default:
         return 0;

@@ -7,6 +7,12 @@ class TObjPlayer;
 
 class TObjTailsTailsMove : public TObject {
 public:
+    // m_state, named after the handler run_task calls in each.
+    enum state_id {
+        STATE_FIND_VERTEX_LIST = 0,
+        STATE_ADVANCE_PHASE = 1,
+    };
+
     TObjTailsTailsMove(TObjPlayer *player);
     virtual ~TObjTailsTailsMove();
     virtual void run_task();

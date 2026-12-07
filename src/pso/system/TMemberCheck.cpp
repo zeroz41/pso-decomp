@@ -101,18 +101,18 @@ void TMemberCheck::update_member_proximity() {
     }
 }
 
-s32 check_party_gathered() {
+party_gathered_id check_party_gathered() {
     s32 i;
-    s32 result;
+    party_gathered_id result;
     s32 j;
     TObjPlayer *me;
     f32 lim;
     TObjPlayer *p;
     if (TObjPlayer::get_player_count() != 0 && count_members() == 1) {
-        return 2;
+        return PARTY_SINGLE_MEMBER;
     }
     if (is_challenge_mode() && count_members() == 1) {
-        return 2;
+        return PARTY_SINGLE_MEMBER;
     }
     for (i = 0; i < 4; i++) {
         TObjPlayer *q = get_player_by_client_id(i);
@@ -122,18 +122,18 @@ s32 check_party_gathered() {
             case AREA_PIONEER2_EP2:
                 break;
             default:
-                return 0;
+                return PARTY_NOT_GATHERED;
             }
         }
     }
-    result = 1;
+    result = PARTY_GATHERED;
     me = get_player_by_client_id(designated_client_id);
     lim = 625.0f;
     for (j = 0; j < 4; j++) {
         if (j != designated_client_id) {
             p = get_player_by_client_id(j);
             if (p != 0 && xz_distance_squared(&me->position, &p->position) > lim) {
-                result = 0;
+                result = PARTY_NOT_GATHERED;
             }
         }
     }

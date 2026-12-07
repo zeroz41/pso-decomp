@@ -60,7 +60,7 @@ TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_cli
     }
     particle = create_particle_emitter(&position, 532);
     if (particle != NULL) {
-        particle->set_flags(0x40);
+        particle->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
     frame = 0;
 }

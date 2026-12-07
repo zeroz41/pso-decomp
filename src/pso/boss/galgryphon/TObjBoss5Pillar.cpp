@@ -29,7 +29,7 @@ TObjBoss5Pillar *TObjBoss5Pillar::create(Vec *pos) {
 TObjBoss5Pillar::TObjBoss5Pillar(TObject *parent, Vec *pos) : TObject(parent) {
     m_name = class_name;
     VecCopy(&this->position, pos);
-    this->state = BOSS5_PILLAR_STATE_WAITING;
+    this->state = STATE_WAITING;
     this->frame = 0.0f;
     this->frame_step = 1.0f;
     this->timer = 0;
@@ -50,9 +50,9 @@ TObjBoss5Pillar::~TObjBoss5Pillar() {
 void TObjBoss5Pillar::run_task() {
     u32 last;
     switch (this->state) {
-    case BOSS5_PILLAR_STATE_WAITING:
+    case STATE_WAITING:
         break;
-    case BOSS5_PILLAR_STATE_PLAYING:
+    case STATE_PLAYING:
         if (this->smoke == NULL) {
             this->smoke = create_smoke(this, this->models[0]);
         }
@@ -60,10 +60,10 @@ void TObjBoss5Pillar::run_task() {
         last = this->motions[0]->nbFrame - 1;
         if ((f32)last <= this->frame) {
             this->frame = (f32)last;
-            this->state = BOSS5_PILLAR_STATE_SMOKE_SETTLING;
+            this->state = STATE_SMOKE_SETTLING;
         }
         break;
-    case BOSS5_PILLAR_STATE_SMOKE_SETTLING:
+    case STATE_SMOKE_SETTLING:
         if (this->smoke != NULL) {
             park_pillar_smoke_particles(this->smoke);
         }
@@ -72,10 +72,10 @@ void TObjBoss5Pillar::run_task() {
                 this->smoke->queue_destruction();
                 this->smoke = NULL;
             }
-            this->state = BOSS5_PILLAR_STATE_DONE;
+            this->state = STATE_DONE;
         }
         break;
-    case BOSS5_PILLAR_STATE_DONE:
+    case STATE_DONE:
         break;
     }
 }
@@ -85,7 +85,7 @@ void TObjBoss5Pillar::render() {
         push_matrix();
         set_texture_list(boss5_common_texture_list);
         post_translate_matrix(&this->position.x);
-        if (this->state != BOSS5_PILLAR_STATE_DONE) {
+        if (this->state != STATE_DONE) {
             begin_pillar_smoke_node_capture(this->smoke);
             draw_ginja_model_with_motion(this->models[0], this->motions[0], this->frame);
             end_pillar_smoke_node_capture(this->smoke);

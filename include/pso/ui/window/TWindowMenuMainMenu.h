@@ -19,6 +19,13 @@ struct MainMenuLabelUV {
     f32 u, v;
 };
 
+// How a main menu entry is drawn (TMainMenuEntry::kind).
+enum main_menu_entry_kind {
+    MAIN_MENU_ENTRY_KIND_NORMAL,   // white, grey when the choice is disabled
+    MAIN_MENU_ENTRY_KIND_SELECTED, // the entry under the cursor
+    MAIN_MENU_ENTRY_KIND_PARKED,   // the chosen entry kept above its open submenu (park_selection)
+};
+
 struct TMainMenuEntry {
     TMainMenuEntryPosition position;
     s8 fade;

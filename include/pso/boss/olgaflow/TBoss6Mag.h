@@ -60,18 +60,18 @@ struct TBoss6MagEmitter {
     s32 node;
 };
 
-// The mag's actions: the rows of boss6_type2_action_table, named as the table names them ("SET_SHOLDER" spelled out).
-enum TBoss6Mag_action {
-    BOSS6_MAG_ACTION_START = 0,
-    BOSS6_MAG_ACTION_SET_SHOULDER = 1,
-    BOSS6_MAG_ACTION_CHASE_PL = 2,
-    BOSS6_MAG_ACTION_SHOOT = 3,
-    BOSS6_MAG_ACTION_DEAD = 4,
-    BOSS6_MAG_ACTION_REVIVAL = 5,
-    BOSS6_MAG_ACTION_COUNT = 6,
-};
-
 struct TBoss6Mag : public TObjEnemy {
+    // The mag's actions: the rows of boss6_type2_action_table, named as the table names them ("SET_SHOLDER" spelled out).
+    enum action_id {
+        ACTION_START = 0,
+        ACTION_SET_SHOULDER = 1,
+        ACTION_CHASE_PL = 2,
+        ACTION_SHOOT = 3,
+        ACTION_DEAD = 4,
+        ACTION_REVIVAL = 5,
+        ACTION_COUNT = 6,
+    };
+
     TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params);
     virtual ~TBoss6Mag();
     virtual void run_task();
@@ -148,7 +148,7 @@ struct TBoss6Mag : public TObjEnemy {
     s32 index;
     s32 attackable;
     s32 initial_hp;
-    s32 segment_variant;
+    s32 segment_variant; // the owner's variant (an attack_kind_id): the element with the lowest resistance
     ActorParamBlock param_copy;
     s16 value_max;
     s16 value_min;
@@ -191,13 +191,13 @@ struct TBoss6MagAction {
     void (TBoss6Mag::*update)();
 };
 
-extern TBoss6MagAction boss6_type2_action_table[BOSS6_MAG_ACTION_COUNT];
+extern TBoss6MagAction boss6_type2_action_table[TBoss6Mag::ACTION_COUNT];
 
 void copy_mag_ramp(TBoss6MagRamp *dst, TBoss6MagRamp *src);
 void copy_mag_target(TBoss6MagTarget *dst, TBoss6MagTarget *src);
 
-// Motion table row: the play mode, the row change_motion moves to when a one-shot motion ends, the motion's
-// index in the scene archive and its speed.
+// Motion table row: the play mode, the row change_motion moves to when a BOSS6_MOTION_MODE_CHAIN motion ends, the
+// motion's index in the scene archive and its speed.
 struct TBoss6MagMotionEntry {
     s32 mode;
     s32 next;

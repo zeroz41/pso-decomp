@@ -4,7 +4,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
 
-// Draws the equipped weapons TItemWeapon::render_equipped queues (weapon flag 0x800) in two
+// Draws the equipped weapons TItemWeapon::render_equipped queues (WEAPON_FLAG_DEFERRED_DRAW) in two
 // draw-list passes, and scrolls the texture of drop model 5 each frame.
 class TEquippedWeaponDrawTask : public TObject {
 public:

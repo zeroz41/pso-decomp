@@ -49,9 +49,9 @@ TObjEnemy *TObjNpcBringer::create(EnemyPlacement *set_data) {
 }
 
 void TObjNpcBringer::request_action(s32) {
-    if (this->mode != NPC_STATE_WANDERING) {
-        this->requested_action = 0;
+    if (this->mode != MODE_WANDERING) {
+        this->requested_action = MOTION_STAND;
         return;
     }
-    this->requested_action = 1;
+    this->requested_action = MOTION_WALK;
 }

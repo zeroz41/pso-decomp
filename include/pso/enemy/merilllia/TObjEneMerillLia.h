@@ -18,6 +18,56 @@ struct MerillLiaBehaviorParams {
 };
 
 struct TObjEneMerillLia : public TObjEneBeastBase {
+    // The modes the Merill Lia adds to TObjEneBeastBase::mode_id, named after their handlers in run_task.
+    enum mode_id {
+        MODE_KAFUN_ATTACK = 10,
+        MODE_BURROW = 11,
+        MODE_SEARCH_TARGET = 12,
+        MODE_FADE_IN = 13,
+    };
+
+    // The phases (phase) of the handlers that run in several phases.
+    enum approach_phase_id {
+        APPROACH_PHASE_START = 0,
+        APPROACH_PHASE_MOVE = 1,
+    };
+
+    enum appear_phase_id {
+        APPEAR_PHASE_START = 0,
+        APPEAR_PHASE_MOTION = 1,
+        APPEAR_PHASE_DONE = 2,
+    };
+
+    enum group_chase_phase_id {
+        GROUP_CHASE_PHASE_START = 0,
+        GROUP_CHASE_PHASE_MOVE = 1,
+        GROUP_CHASE_PHASE_DONE = 2,
+    };
+
+    enum kafun_attack_phase_id {
+        KAFUN_ATTACK_PHASE_START = 0,
+        KAFUN_ATTACK_PHASE_CAST = 1,
+        KAFUN_ATTACK_PHASE_REST = 2,
+    };
+
+    enum burrow_phase_id {
+        BURROW_PHASE_START = 0,
+        BURROW_PHASE_MOTION = 1,
+        BURROW_PHASE_DONE = 2,
+    };
+
+    enum fade_in_phase_id {
+        FADE_IN_PHASE_START = 0,
+        FADE_IN_PHASE_FADE_IN = 1,
+        FADE_IN_PHASE_DONE = 2,
+    };
+
+    // The subtypes (subtype, from the set data), named after the rt index each one registers.
+    enum subtype_id {
+        SUBTYPE_MERILLIA = 0,
+        SUBTYPE_MERILTAS = 1,
+    };
+
     TObjEneMerillLia(TObject *parent, EnemyPlacement *setData);
     virtual ~TObjEneMerillLia();
     static TObjEnemy *create(EnemyPlacement *setData);
@@ -39,7 +89,7 @@ struct TObjEneMerillLia : public TObjEneBeastBase {
     virtual void run_attack_action();
     virtual void run_move_action();
     virtual void run_idle_action();
-    TObjEnemyColorFade fade; // the fade-in of its first appearance (mode 13)
+    TObjEnemyColorFade fade; // the fade-in of its first appearance (MODE_FADE_IN)
     s32 get_clamped_level();
     void select_subtype();
     void start_burrow();

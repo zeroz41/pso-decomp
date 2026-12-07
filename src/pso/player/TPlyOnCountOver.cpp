@@ -163,15 +163,15 @@ TPlyOnCreated::~TPlyOnCreated() {}
 TPlyOnCountOver::~TPlyOnCountOver() {}
 
 int ContactSurfaceState::has_grass_ground_flag() {
-    return word.test_flags_any(2);
+    return word.test_flags_any(CONTACT_SURFACE_GRASS);
 }
 
 int ContactSurfaceState::has_sand_ground_flag() {
-    return word.test_flags_any(8);
+    return word.test_flags_any(CONTACT_SURFACE_SAND);
 }
 
 int ContactSurfaceState::has_foot_stamp_flag() {
-    return word.test_flags_any(16);
+    return word.test_flags_any(CONTACT_SURFACE_FOOT_STAMP);
 }
 
 TPlayerLobbyMarker::TPlayerLobbyMarker(TObject *parent, u16 player_id, u8 material_index) : TObject(parent) {
@@ -239,15 +239,15 @@ TForceOperate::~TForceOperate() {}
 
 s32 ContactSurfaceState::get_contact_surface_type() {
     if (has_grass_ground_flag()) {
-        return 1;
+        return CONTACT_SURFACE_TYPE_GRASS;
     }
     if (has_water_ground_flag()) {
-        return 2;
+        return CONTACT_SURFACE_TYPE_WATER;
     }
     if (has_sand_ground_flag()) {
-        return 3;
+        return CONTACT_SURFACE_TYPE_SAND;
     }
-    return has_foot_stamp_flag() ? 4 : 0;
+    return has_foot_stamp_flag() ? (s32)CONTACT_SURFACE_TYPE_FOOT_STAMP : (s32)CONTACT_SURFACE_TYPE_NONE;
 }
 
 void *PlayerActionProvider::operator new(size_t size) {
@@ -402,7 +402,7 @@ void PlayerMoveSpeed::update(TObjPlayer *player, f32 speed) {
 }
 
 TItem *TObjPlayer::get_slot_value(TItem **slots, int slot) {
-    if (slot < 0 || slot >= 13) {
+    if (slot < 0 || slot >= EQUIP_SLOT_COUNT) {
         return 0;
     }
     return slots[slot];

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/keyboard/TKeyBoardControl.h"
 #include "pso/system/task/TObject.h"
@@ -29,7 +30,7 @@ extern const NJS_POINT2 make_team_comment_menu_position = { 389.0f, 251.0f };
 
 TWindowMakeTeam::TWindowMakeTeam(TObject *parent, s32 kind) : TObject(parent) {
     m_name = class_name;
-    state = 0;
+    state = STATE_INIT;
     flags = 0;
     this->kind = kind;
     m_menu = create_menu();
@@ -40,9 +41,9 @@ TWindowMakeTeam::TWindowMakeTeam(TObject *parent, s32 kind) : TObject(parent) {
     mode = GAME_PLAY_MODE_NORMAL;
     selected_value = DIFFICULTY_NORMAL;
     if (this->kind == 1 || this->kind == 2) {
-        m_menu->set_entry_string_by_id(get_mode_label(mode), 2);
+        m_menu->set_entry_string_by_id(get_mode_label(mode), MAKE_TEAM_ENTRY_PLAY_MODE);
     }
-    m_menu->set_entry_string_by_id(get_value_label(selected_value), 3);
+    m_menu->set_entry_string_by_id(get_value_label(selected_value), MAKE_TEAM_ENTRY_DIFFICULTY);
 }
 
 TWindowMakeTeam::~TWindowMakeTeam() {
@@ -64,8 +65,8 @@ TWindowMakeTeam::~TWindowMakeTeam() {
 
 void TWindowMakeTeam::run_task() {
     switch (this->state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_RETURN_TO_MENU:
         if (keyboard != NULL) {
             keyboard->queue_destruction();
             keyboard = NULL;
@@ -76,29 +77,29 @@ void TWindowMakeTeam::run_task() {
         }
         m_menu->clear_flag_and_release2();
         update_ok_button();
-        this->state = 2;
-    case 2:
+        this->state = STATE_MENU;
+    case STATE_MENU:
         if (m_menu->get_flag() != 0) {
             this->flags |= 2;
-            this->state = 11;
+            this->state = STATE_DONE;
         } else if (m_menu->is_open()) {
             set_state(m_menu->update_selected_entry());
         }
         break;
-    case 3: {
+    case STATE_OPEN_TEAM_NAME_KEYBOARD: {
         TKeyBoardControl *kb = new TKeyBoardControl(this, 14, 0, 4, local_client_id);
         keyboard = kb;
         keyboard->set_sub_position(get_window_layout_position(203));
         keyboard->set_depth(38500.0f);
         keyboard->set_composer_flag62_bit4();
         keyboard->set_text(name);
-        m_menu->set_entry_string_by_id(NULL, 0);
-        this->state = 4;
+        m_menu->set_entry_string_by_id(NULL, MAKE_TEAM_ENTRY_TEAM_NAME);
+        this->state = STATE_TEAM_NAME_KEYBOARD;
     }
-    case 4:
+    case STATE_TEAM_NAME_KEYBOARD:
         if (keyboard->is_cancelled()) {
-            m_menu->set_entry_string_by_id(name, 0);
-            this->state = 1;
+            m_menu->set_entry_string_by_id(name, MAKE_TEAM_ENTRY_TEAM_NAME);
+            this->state = STATE_RETURN_TO_MENU;
         }
         if (keyboard->is_confirmed()) {
             s32 n;
@@ -107,23 +108,23 @@ void TWindowMakeTeam::run_task() {
             mask_profanity_words(name, get_shared_text_buffer());
             n = measure_string_len(name);
             strncpy(name, get_shared_text_buffer(), n);
-            m_menu->set_entry_string_by_id(name, 0);
-            this->state = 1;
+            m_menu->set_entry_string_by_id(name, MAKE_TEAM_ENTRY_TEAM_NAME);
+            this->state = STATE_RETURN_TO_MENU;
         }
         break;
-    case 5: {
+    case STATE_OPEN_PASSWORD_KEYBOARD: {
         TKeyBoardControl *kb = new TKeyBoardControl(this, 16, 0, 0, local_client_id);
         keyboard = kb;
         keyboard->set_sub_position(get_window_layout_position(204));
         keyboard->set_depth(38500.0f);
         keyboard->set_text(comment);
-        m_menu->set_entry_string_by_id(NULL, 1);
-        this->state = 6;
+        m_menu->set_entry_string_by_id(NULL, MAKE_TEAM_ENTRY_PASSWORD);
+        this->state = STATE_PASSWORD_KEYBOARD;
     }
-    case 6:
+    case STATE_PASSWORD_KEYBOARD:
         if (keyboard->is_cancelled()) {
-            m_menu->set_entry_string_by_id(comment, 1);
-            this->state = 1;
+            m_menu->set_entry_string_by_id(comment, MAKE_TEAM_ENTRY_PASSWORD);
+            this->state = STATE_RETURN_TO_MENU;
         }
         if (keyboard->is_confirmed()) {
             s32 n;
@@ -132,36 +133,36 @@ void TWindowMakeTeam::run_task() {
             mask_profanity_words(comment, get_shared_text_buffer());
             n = measure_string_len(comment);
             strncpy(comment, get_shared_text_buffer(), n);
-            m_menu->set_entry_string_by_id(comment, 1);
-            this->state = 1;
+            m_menu->set_entry_string_by_id(comment, MAKE_TEAM_ENTRY_PASSWORD);
+            this->state = STATE_RETURN_TO_MENU;
         }
         break;
-    case 7:
+    case STATE_OPEN_PLAY_MODE_MENU:
         sub_menu = create_entry_menu_window();
-        this->state = 8;
-    case 8:
+        this->state = STATE_PLAY_MODE_MENU;
+    case STATE_PLAY_MODE_MENU:
         if (sub_menu->is_cancelled()) {
-            this->state = 1;
+            this->state = STATE_RETURN_TO_MENU;
         } else if (sub_menu->is_decided()) {
             this->mode = sub_menu->get_selected_value();
-            m_menu->set_entry_string_by_id(get_mode_label(this->mode), 2);
+            m_menu->set_entry_string_by_id(get_mode_label(this->mode), MAKE_TEAM_ENTRY_PLAY_MODE);
             send_state();
-            this->state = 1;
+            this->state = STATE_RETURN_TO_MENU;
         }
         break;
-    case 9:
+    case STATE_OPEN_DIFFICULTY_MENU:
         sub_menu = create_status_menu_window();
-        this->state = 10;
-    case 10:
+        this->state = STATE_DIFFICULTY_MENU;
+    case STATE_DIFFICULTY_MENU:
         if (sub_menu->is_cancelled()) {
-            this->state = 1;
+            this->state = STATE_RETURN_TO_MENU;
         } else if (sub_menu->is_decided()) {
             this->selected_value = sub_menu->get_selected_value();
-            m_menu->set_entry_string_by_id(get_value_label(this->selected_value), 3);
-            this->state = 1;
+            m_menu->set_entry_string_by_id(get_value_label(this->selected_value), MAKE_TEAM_ENTRY_DIFFICULTY);
+            this->state = STATE_RETURN_TO_MENU;
         }
         break;
-    case 11:
+    case STATE_DONE:
         break;
     }
 }
@@ -172,11 +173,16 @@ TWindowMenuInfomation *TWindowMakeTeam::create_menu() {
     TWindowMenuInfomation *information_counter_window;
 
     information_counter_window = create_information_counter_window(5);
-    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(77), 0, 0);
-    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(78), 0, 1);
-    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(79), 0, 2);
-    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(80), 0, 3);
-    information_counter_window->add_text_entry(TWindowSubStatusDisp::get_message_10(81), 4);
+    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TEAM_NAME), 0,
+                                                  MAKE_TEAM_ENTRY_TEAM_NAME);
+    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PASSWORD), 0,
+                                                  MAKE_TEAM_ENTRY_PASSWORD);
+    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PLAY_MODE), 0,
+                                                  MAKE_TEAM_ENTRY_PLAY_MODE);
+    information_counter_window->update_next_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DIFFICULTY), 0,
+                                                  MAKE_TEAM_ENTRY_DIFFICULTY);
+    information_counter_window->add_text_entry(TWindowSubStatusDisp::get_message_10(TEXT_MENU_REGISTRATION),
+                                               MAKE_TEAM_ENTRY_REGISTRATION);
     return information_counter_window;
 }
 
@@ -212,37 +218,37 @@ TWindowMenu *TWindowMakeTeam::create_status_menu_window() {
 void TWindowMakeTeam::update_ok_button() {
     const char *team_name = name;
     if (team_name != NULL && *team_name != 0) {
-        m_menu->mark_entry_by_id(4);
+        m_menu->mark_entry_by_id(MAKE_TEAM_ENTRY_REGISTRATION);
         return;
     }
-    m_menu->disable_entry_by_id(4);
+    m_menu->disable_entry_by_id(MAKE_TEAM_ENTRY_REGISTRATION);
 }
 
 void TWindowMakeTeam::send_state() {
     if ((s32)this->mode != GAME_PLAY_MODE_CHALLENGE) {
-        m_menu->mark_entry_by_id(3);
+        m_menu->mark_entry_by_id(MAKE_TEAM_ENTRY_DIFFICULTY);
         return;
     }
-    m_menu->disable_entry_by_id(3);
+    m_menu->disable_entry_by_id(MAKE_TEAM_ENTRY_DIFFICULTY);
 }
 
 void TWindowMakeTeam::set_state(s32 state) {
     switch (state) {
-    case 0:
-        this->state = 3;
+    case MAKE_TEAM_ENTRY_TEAM_NAME:
+        this->state = STATE_OPEN_TEAM_NAME_KEYBOARD;
         return;
-    case 1:
-        this->state = 5;
+    case MAKE_TEAM_ENTRY_PASSWORD:
+        this->state = STATE_OPEN_PASSWORD_KEYBOARD;
         return;
-    case 2:
-        this->state = 7;
+    case MAKE_TEAM_ENTRY_PLAY_MODE:
+        this->state = STATE_OPEN_PLAY_MODE_MENU;
         return;
-    case 3:
-        this->state = 9;
+    case MAKE_TEAM_ENTRY_DIFFICULTY:
+        this->state = STATE_OPEN_DIFFICULTY_MENU;
         return;
-    case 4:
+    case MAKE_TEAM_ENTRY_REGISTRATION:
         this->flags |= 1;
-        this->state = 11;
+        this->state = STATE_DONE;
         return;
     }
 }
@@ -267,9 +273,9 @@ s32 TWindowMakeTeam::is_enabled() {
 }
 
 const char *TWindowMakeTeam::get_mode_label(s8 index) {
-    return TWindowSubStatusDisp::get_message_10(index + 272);
+    return TWindowSubStatusDisp::get_message_10(index + TEXT_MENU_PLAY_MODE_NORMAL);
 }
 
 const char *TWindowMakeTeam::get_value_label(s8 index) {
-    return TWindowSubStatusDisp::get_message_10(index + 275);
+    return TWindowSubStatusDisp::get_message_10(index + TEXT_MENU_DIFFICULTY_NORMAL);
 }

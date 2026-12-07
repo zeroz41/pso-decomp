@@ -6,6 +6,14 @@
 struct CollisionBody;
 class TParticleCtrl;
 
+// The life of a freeze shell (TObjFreezeShell::state).
+enum freeze_shell_state {
+    FREEZE_SHELL_GROW,
+    FREEZE_SHELL_HOLD,
+    FREEZE_SHELL_FADE,
+    FREEZE_SHELL_DONE,
+};
+
 // The ice shell a freezing hit puts around a character: it grows to the
 // character's size, holds while the character stays frozen, and fades out.
 class TObjFreezeShell : public TObjChara {
@@ -29,7 +37,7 @@ public:
     virtual s32 select_melee_contact_body(TObjChara *, f32);
     virtual void render();
     virtual void run_task();
-    s32 state;              // 0 grow, 1 hold, 2 fade, 3 done
+    s32 state;              // freeze_shell_state
     f32 max_scale;          // the shell grows until its scale passes this
     s32 grow_frames;        // frames spent growing; a mist particle every third
     NJS_ARGB color;         // the fade colour; alpha drops each fading frame

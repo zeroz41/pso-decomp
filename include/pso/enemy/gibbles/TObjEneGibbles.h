@@ -22,6 +22,102 @@ struct GibblesAiParams {
 struct EnemyPlacement;
 
 struct TObjEneGibbles : public TObjEnemy {
+    // The mode numbers run_task dispatches on (HIT_REACTION: set by run_hit_reaction, run by update_action_state).
+    // WAIT_HIDDEN waits out of sight for a target within 200 units, DROP_IN falls onto it, LEAP_AWAY jumps off and
+    // fades out back to home_position.
+    enum mode_id {
+        MODE_INIT = 0,
+        MODE_WAIT_HIDDEN = 1,
+        MODE_DROP_IN = 2,
+        MODE_CHASE_TARGET = 3,
+        MODE_ATTACK = 4,
+        MODE_PUNCH = 5,
+        MODE_JUMP_ATTACK = 6,
+        MODE_GUARD = 7,
+        MODE_HIT_REACTION = 8,
+        MODE_DEAD = 9,
+        MODE_LEAP_AWAY = 10,
+        MODE_WANDER = 11,
+    };
+
+    // attack_kind: the row of gibbles_combat_stat_entries, named after the mode
+    // run_attack_action starts for it.
+    enum attack_choice_id {
+        COMBAT_ATTACK = 0,
+        COMBAT_JUMP_ATTACK = 1,
+        COMBAT_PUNCH = 2,
+    };
+
+    // The phases (phase) of the handlers that run in several phases.
+    enum leap_away_phase_id {
+        LEAP_AWAY_PHASE_START = 0,
+        LEAP_AWAY_PHASE_TAKE_OFF = 1,
+        LEAP_AWAY_PHASE_FADE_OUT = 2,
+        LEAP_AWAY_PHASE_DONE = 3,
+    };
+
+    enum wait_hidden_phase_id {
+        WAIT_HIDDEN_PHASE_START = 0,
+        WAIT_HIDDEN_PHASE_WAIT_FOR_TARGET = 1,
+        WAIT_HIDDEN_PHASE_DONE = 3,
+    };
+
+    enum drop_in_phase_id {
+        DROP_IN_PHASE_START = 0,
+        DROP_IN_PHASE_FALL = 1,
+        DROP_IN_PHASE_LAND = 3,
+    };
+
+    enum chase_target_phase_id {
+        CHASE_TARGET_PHASE_PICK_DESTINATION = 0,
+        CHASE_TARGET_PHASE_APPROACH = 1,
+        CHASE_TARGET_PHASE_ARRIVE = 3,
+    };
+
+    enum attack_phase_id {
+        ATTACK_PHASE_TURN = 0,
+        ATTACK_PHASE_WIND_UP = 1,
+        ATTACK_PHASE_SLAM_1 = 2,
+        ATTACK_PHASE_ADVANCE_2 = 3,
+        ATTACK_PHASE_SLAM_2 = 4,
+        ATTACK_PHASE_ADVANCE_3 = 5,
+        ATTACK_PHASE_SLAM_3 = 6,
+        ATTACK_PHASE_REST = 7,
+    };
+
+    enum punch_phase_id {
+        PUNCH_PHASE_START = 0,
+        PUNCH_PHASE_STRIKE = 1,
+        PUNCH_PHASE_FOLLOW_THROUGH = 2,
+        PUNCH_PHASE_DONE = 3,
+    };
+
+    enum jump_attack_phase_id {
+        JUMP_ATTACK_PHASE_START = 0,
+        JUMP_ATTACK_PHASE_WAIT = 4,
+        JUMP_ATTACK_PHASE_LEAP = 1,
+        JUMP_ATTACK_PHASE_LAND = 3,
+    };
+
+    enum guard_phase_id {
+        GUARD_PHASE_START = 0,
+        GUARD_PHASE_GUARD = 1,
+        GUARD_PHASE_DONE = 3,
+    };
+
+    enum hit_reaction_phase_id { // update_action_state
+        HIT_REACTION_PHASE_START = 0,
+        HIT_REACTION_PHASE_MOTION = 1,
+        HIT_REACTION_PHASE_RECOVER = 3,
+    };
+
+    enum dead_phase_id {
+        DEAD_PHASE_START = 0,
+        DEAD_PHASE_FALL_DOWN = 1,
+        DEAD_PHASE_SINK = 4,
+        DEAD_PHASE_DESTROY = 3,
+    };
+
     TObjEneGibbles(TObject *parent, EnemyPlacement *setData);
     virtual void run_death_reaction();
     virtual ~TObjEneGibbles();
@@ -54,13 +150,13 @@ struct TObjEneGibbles : public TObjEnemy {
     // 0x80 jump queued after a hit, 0x100 attacking (hits do not stagger it)
     s32 status_flags;
     u32 target_class_mask;    // the player classes it prefers (1 << preferred_class), tested in refresh_target
-    s16 attack_kind;          // row of gibbles_combat_stat_entries: 0 attack, 1 jump, 2 punch
-    s16 combo_count;          // (name inferred) finished mode-5 attacks; two clear the 0x108 flags
+    s16 attack_kind;          // attack_choice_id: row of gibbles_combat_stat_entries
+    s16 combo_count;          // (name inferred) finished MODE_PUNCH attacks; two clear the 0x108 flags
     s32 armor_state;          // 0x101 full, 0x102 above half, 0x103 cracked, 0 broken; 0x107/0x10E on a guard/hit
     s32 reported_armor_state; // armor_state as last copied by sync_state while on the ground
     s16 armor;                // 100 + parameters[0]; guarding wears it down, hits with the punch refill it
     s16 armor_max;
-    f32 jump_height;        // added to the drawn and body_center y in modes 2, 6 and 10
+    f32 jump_height;        // added to the drawn and body_center y in the DROP_IN, JUMP_ATTACK and LEAP_AWAY modes
     f32 jump_speed;         // per-frame change of jump_height
     f32 jump_attack_chance; // parameters[2]: random_ratio odds of the 0x10 jump attack
     f32 hit_jump_chance;    // parameters[3]: random_ratio odds of jumping away after a hit

@@ -88,7 +88,7 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, TObj
         sprite.angle = (s16)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         speed = __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
     }
-    if (flags & 0x2000) {
+    if (flags & PARTICLE_FLAG_REFRACTION) {
         request_indirect_effect(0x1F);
     }
 }
@@ -102,7 +102,7 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, Angl
     velocity.z = 0.0f;
     flags = particle_flags;
     if (flags & 0x80) {
-        sprite.type = 1;
+        sprite.type = QUAD_SPRITE_SCREEN_SPACE;
     }
     target_id = target;
     rot_x = direction->x;
@@ -141,7 +141,7 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, Angl
         sprite.angle = (s16)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         speed = __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
     }
-    if (flags & 0x2000) {
+    if (flags & PARTICLE_FLAG_REFRACTION) {
         request_indirect_effect(0x1F);
     }
 }
@@ -282,7 +282,7 @@ void TParticleBallistic::render() {
         restore_draw_list_mask();
         end_effect_render();
         pop_matrix();
-    } else if (draw_flags & 0x2000) {
+    } else if (draw_flags & PARTICLE_FLAG_REFRACTION) {
         draw_particle_refraction_quad();
     } else if (draw_flags & 0x800) {
         if (param->flags & 0x20) {
