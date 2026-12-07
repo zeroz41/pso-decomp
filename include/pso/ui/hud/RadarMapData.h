@@ -8,33 +8,24 @@
 
 struct GinjaModel;
 
-// Floor map resource formats read by TRaderMapCore: each map is an array of records, an optional texture list and a count.
-typedef struct RadarPieceInit {
-    s16 id, flags;
-    f32 translation[3];
-    u32 rotation[3];
-    f32 fade, radius;
-    void *object;
-} RadarPieceInit;
-
-typedef struct RadarPieceInitMap {
-    RadarPieceInit *pieces;
-    void *textures;
-    s32 count;
-} RadarPieceInitMap;
-
+// One piece of a floor's radar map. Flag 1: not discovered yet (walking within radius of it or reveal_region_by_id
+// clears it); flag 2: block_region_by_id stops walking from discovering it; flag 4: its model is a SceneModel.
+// A discovered piece fades in from -1 to TRaderMapCore::alpha_limit.
 struct RadarRegion {
     s16 id;
     s16 flags;
     f32 x, y, z;
-    u32 angles[3];
-    f32 fade, radius;
+    s32 angles[3];
+    f32 fade;
+    f32 radius;
     NJS_OBJECT *model;
 };
 
+// A floor's radar map (TRaderMapCore::floor_map_resource, loaded from the floor's "r.rel"): its pieces and their
+// textures.
 struct RadarRegionMap {
-    struct RadarRegion *regions;
-    void *textures;
+    RadarRegion *regions;
+    NJS_TEXLIST *textures;
     s32 count;
 };
 
@@ -47,27 +38,6 @@ struct RadarDot {
 
 struct RadarBackdropColor {
     f32 r, g, b, a;
-};
-
-struct RadarMeshModel {
-    u8 pad[4];
-    GinjaModel *mesh;
-};
-
-struct RadarBackdropRecord {
-    s16 id;
-    s16 flags;
-    f32 x, y, z;
-    s32 rx, ry, rz;
-    f32 alpha;
-    u8 pad20[4];
-    RadarMeshModel *model;
-};
-
-struct RadarBackdropMap {
-    RadarBackdropRecord *recs;
-    NJS_TEXLIST *tex;
-    s32 count;
 };
 
 struct RadarMarker {
