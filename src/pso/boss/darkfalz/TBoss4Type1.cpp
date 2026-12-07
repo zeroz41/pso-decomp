@@ -732,9 +732,6 @@ void TBoss4Type1::set_map_position(Vec *pos) {
     grid_z = (s32)((235.0f + pos->z) / 29.375f);
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TBoss4Type1::pick_target_position(Vec *out) {
     s32 a1;
     TObjPlayer *found;
@@ -774,14 +771,11 @@ void TBoss4Type1::pick_target_position(Vec *out) {
     s = 200.625f * random_ratio();
     a1 = (s32)(RADIANS_TO_ANGLE * atan2_float(-position.x, -position.z));
     b = (s32)(49152.0f * random_ratio());
-    ang = b + a1;
-    ang -= ANGLE_DEGREES(135);
+    ang = a1 + (b - ANGLE_DEGREES(135));
     out->x = s * sin_table_lookup(ang);
     out->y = 0.0f;
     out->z = s * cos_table_lookup(ang);
 }
-
-#pragma pop
 
 void TBoss4Type1::update_radar_markers() {
     f32 s;
