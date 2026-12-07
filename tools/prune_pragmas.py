@@ -31,7 +31,16 @@ without `--apply` every file is restored. A pragma inside an `#if` branch
 other than `#ifdef __MWERKS__` is left alone: the build may not compile it,
 so an unchanged object proves nothing about it.
 
-    prune_pragmas.py [paths ...] --work DIR [--apply] [-j N]
+With `--hoist`, a unit compiled with different settings for some of its
+functions is tried as one file-wide setting instead: per file and per code
+generation setting (kind and value) set inside a body or after the file's
+first function, every such occurrence of the kind goes (with a `push`/`pop`
+left scoping nothing) and the setting is written once after the includes (or
+else at the top of the file); it is kept only when the object is identical.
+All of a file's settings are tried together first, then each on its own.
+Headers are left alone under `--hoist`.
+
+    prune_pragmas.py [paths ...] --work DIR [--apply] [--hoist] [-j N]
 
 `paths` default to src/pso; middleware/ and libs/ paths work the same way
 (each unit with its own command). `--work` (or $PRUNE_PRAGMAS_WORK) is a
@@ -349,6 +358,78 @@ def render(lines: list[str], drop: set[int]) -> tuple[str, list[str]]:
     return "\n".join(out) + "\n", comments
 
 
+# --- hoisting ------------------------------------------------------------------
+
+# Pragmas that structure a file rather than set code generation.
+_STRUCT = re.compile(r"^\s*#\s*pragma\s+(once|push|pop|section|pack|mark|defer_codegen|cplusplus|warning|"
+                     r"ANSI_strict|force_active|bool|fp_contract)\b")
+_SETTING = re.compile(r"^\s*#\s*pragma\s+(\w+)\s*(.*?)\s*$")
+_INCLUDE = re.compile(r"^\s*#\s*include\b")
+
+
+def _strip_code(line: str) -> str:
+    line = re.sub(r'"([^"\\]|\\.)*"', '""', line)
+    return re.sub(r"//.*", "", line)
+
+
+def scoped_settings(lines: list[str]) -> tuple[dict[str, list[int]], dict[str, list[int]], int]:
+    """Code generation pragmas by kind: those set inside a body, after the
+    file's first function or inside a push/pop, those set file-wide, and the
+    first function's line."""
+    scoped: dict[str, list[int]] = {}
+    filewide: dict[str, list[int]] = {}
+    depth, first_fn, pushed = 0, -1, 0
+    for i, text in enumerate(lines):
+        s = _strip_code(text)
+        m = _SETTING.match(text)
+        word = m.group(1) if m else ""
+        pushed += (word == "push") - (word == "pop" and pushed > 0)
+        if m and not _STRUCT.match(text):
+            # a setting inside a push/pop scopes the functions there, even the first
+            inner = depth > 0 or first_fn >= 0 or pushed > 0
+            (scoped if inner else filewide).setdefault(m.group(1), []).append(i)
+        if depth == 0 and first_fn < 0 and re.search(r"\)\s*(const\s*)?\{\s*$", s):
+            first_fn = i
+        depth = max(0, depth + s.count("{") - s.count("}"))
+    return scoped, filewide, first_fn
+
+
+def _value(text: str) -> str:
+    return _SETTING.match(text).group(2)
+
+
+def emptied_blocks(tree: list[Node], drop: set[int]) -> set[int]:
+    """The push/pop lines of every block left scoping no pragma once `drop` goes."""
+    out: set[int] = set()
+
+    def walk(nodes):
+        for n in nodes:
+            walk(n.children)
+            if n.kind == "block" and (n.all_lines() - set(n.lines)) <= drop | out:
+                out.update(n.lines)
+    walk(tree)
+    return out
+
+
+def hoisted(lines: list[str], tree: list[Node], settings: list[tuple[str, str]],
+            scoped: dict[str, list[int]], first_fn: int, at_top: bool) -> tuple[str, set[int]]:
+    """The file with every scoped occurrence of each setting's kind gone and
+    the settings written once, file-wide; also the dropped lines."""
+    drop: set[int] = set()
+    for kind, _ in settings:
+        drop.update(scoped[kind])
+    drop |= emptied_blocks(tree, drop)
+    text = "\n".join(f"#pragma {k} {v}" if not v.startswith("(") else f"#pragma {k}{v}" for k, v in settings)
+    new = list(lines)
+    incs = [i for i in range(first_fn if first_fn >= 0 else len(lines)) if _INCLUDE.match(lines[i])]
+    if at_top or not incs:
+        new[0] = text + "\n\n" + new[0]
+    else:
+        new[incs[-1]] = new[incs[-1]] + "\n\n" + text
+    out, _ = render(new, drop)
+    return out, drop
+
+
 # --- per file ----------------------------------------------------------------
 
 class Interrupted(Exception):
@@ -367,11 +448,12 @@ def is_header(src: str) -> bool:
     return Path(src).suffix in HEADERS
 
 
-def prune_file(src: str, work: str, apply: bool, jobs: int = 1) -> dict:
+def prune_file(src: str, work: str, apply: bool, hoist: bool = False, jobs: int = 1) -> dict:
     """Prune one file: a source against its own unit, a header against every
-    unit that includes it (compiled `jobs` at a time)."""
+    unit that includes it (compiled `jobs` at a time). With `hoist`, try a
+    source's scoped settings as file-wide ones instead (headers are left)."""
     res = {"src": src, "pragmas": 0, "removed": 0, "kept": 0, "compiles": 0, "units": 0,
-           "recipe": "", "error": "", "comments": [], "kinds_removed": {}}
+           "recipe": "", "error": "", "comments": [], "kinds_removed": {}, "hoisted": []}
     header = is_header(src)
     path = ROOT / src
     original = path.read_text(errors="surrogateescape")
@@ -385,6 +467,15 @@ def prune_file(src: str, work: str, apply: bool, jobs: int = 1) -> dict:
     res["pragmas"] = len(pragma_lines)
     if not pragma_lines:
         return res
+    if hoist:
+        if header:
+            return res
+        scoped, filewide, first_fn = scoped_settings(lines)
+        # kinds set only in scopes (a kind also set file-wide is left as it is)
+        kinds = [k for k in scoped if k not in filewide]
+        res["pragmas"] = sum(len(v) for v in scoped.values())
+        if not kinds:
+            return res
     objs = includers(src) if header else [o for o in [object_for(src)] if o]
     units = [(o, compile_command(o)) for o in objs]
     res["units"] = len(units)
@@ -432,11 +523,51 @@ def prune_file(src: str, work: str, apply: bool, jobs: int = 1) -> dict:
             res["recipe"] = (f"differs from the built object ({len(stale)} of {len(units)}, stale build?);"
                              " compared with a fresh compile")
 
-        def same(drop: set[int]) -> bool:
-            text, _ = render(lines, drop)
+        def same_text(text: str) -> bool:
             path.write_text(text, errors="surrogateescape")
             got = compile_all("try", lambda i, o: not o or bool(same_object(refs[i], o)))
             return all(o and not same_object(r, o) for (o, _), r in zip(got, refs))
+
+        def same(drop: set[int]) -> bool:
+            return same_text(render(lines, drop)[0])
+
+        if hoist:
+            def values(kind):
+                vals = [_value(lines[i]) for i in scoped[kind] if _value(lines[i]) not in ("reset", "")]
+                return sorted(set(vals), key=lambda v: (-vals.count(v), v))
+
+            def attempt(settings):
+                for at_top in (False, True):
+                    text, dropped = hoisted(lines, tree, settings, scoped, first_fn, at_top)
+                    if same_text(text):
+                        return text, dropped, at_top
+                return None
+
+            accepted: list[tuple[str, str]] = []
+            best = None
+            first = [(k, values(k)[0]) for k in kinds if values(k)]
+            got = attempt(first) if len(first) > 1 else None
+            if got:
+                accepted, best = first, got
+            else:
+                for k in kinds:
+                    for v in values(k):
+                        got = attempt(accepted + [(k, v)])
+                        if got:
+                            accepted, best = accepted + [(k, v)], got
+                            break
+            if best:
+                final = best[0]
+                res["hoisted"] = [f"{k} {v}".replace(" (", "(") + (" (top)" if best[2] else "")
+                                  for k, v in accepted]
+                n = sum(len(scoped[k]) for k, _ in accepted)
+                res["removed"] = n
+                for k, _ in accepted:
+                    for i in scoped[k]:
+                        kv = f"{k} {_value(lines[i])}".strip()
+                        res["kinds_removed"][kv] = res["kinds_removed"].get(kv, 0) + 1
+            res["kept"] = res["pragmas"] - res["removed"]
+            return res
 
         drop: set[int] = set()
         if same(set(pragma_lines)):
@@ -507,6 +638,8 @@ def main(argv=None) -> int:
     ap.add_argument("--work", default=os.environ.get("PRUNE_PRAGMAS_WORK"),
                     help="scratch directory outside build/ (or $PRUNE_PRAGMAS_WORK)")
     ap.add_argument("--apply", action="store_true", help="write the kept removals")
+    ap.add_argument("--hoist", action="store_true",
+                    help="try each scoped code generation setting as one file-wide setting instead")
     ap.add_argument("-j", "--jobs", type=int, default=MAX_JOBS)
     ap.add_argument("--json", help="write the per-file results here")
     args = ap.parse_args(argv)
@@ -532,8 +665,10 @@ def main(argv=None) -> int:
               f" ({r['compiles']} compiles{units}){note}", flush=True)
         for c in r["comments"]:
             print(f"    comment removed: {c.strip()}")
+        if r.get("hoisted"):
+            print("    hoisted: " + ", ".join(r["hoisted"]))
     with cf.ProcessPoolExecutor(jobs, initializer=_init_worker) as ex:
-        futs = {ex.submit(prune_file, f, str(work), args.apply): f for f in files if not is_header(f)}
+        futs = {ex.submit(prune_file, f, str(work), args.apply, args.hoist): f for f in files if not is_header(f)}
         try:
             for fut in cf.as_completed(futs):
                 report(fut.result())
@@ -542,13 +677,14 @@ def main(argv=None) -> int:
                 f.cancel()
             raise
     for f in files:             # one header at a time, its includers `jobs` at a time
-        if is_header(f):
-            report(prune_file(f, str(work), args.apply, jobs))
+        if is_header(f) and not args.hoist:
+            report(prune_file(f, str(work), args.apply, False, jobs))
     total = sum(r["pragmas"] for r in results)
     removed = sum(r["removed"] for r in results)
     changed = sum(1 for r in results if r["removed"])
     stale = [r["src"] for r in results if r["recipe"].startswith("differs")]
-    print(f"{len(results)} files with pragmas: {removed} of {total} pragma lines removable in {changed} files"
+    what = "scoped settings hoisted" if args.hoist else "pragma lines removable"
+    print(f"{len(results)} files with pragmas: {removed} of {total} {what} in {changed} files"
           + ("" if args.apply else " (not applied)"))
     if stale:
         print(f"{len(stale)} files compared with a fresh compile (built object differs): " + ", ".join(stale[:10]))
