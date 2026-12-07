@@ -110,8 +110,7 @@ void clear_shop_weapon_flags(void) {
 #pragma optimization_level 1
 
 void get_shop_weapon_stock_item(TItemData *dst, s32 idx, s32 tbl) {
-    ItemDataBytes *arr = (ItemDataBytes *)shop_weapon_stock_buffers[tbl];
-    *(ItemDataBytes *)dst = arr[idx];
+    __memcpy(dst, &shop_weapon_stock_buffers[tbl][idx], sizeof(TItemData));
 }
 
 #pragma pop
