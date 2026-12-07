@@ -1022,7 +1022,8 @@ s32 TObjBoss2Tunnel::save_snapshot_to_card() {
     if (TObjBoss2Tunnel::snapshot_buffer == NULL) {
         return 0;
     }
-    memset(TObjBoss2Tunnel::snapshot_buffer, 0, 4);
+    // The size of the pointer, not of the image: only the image's first four bytes are cleared.
+    memset(TObjBoss2Tunnel::snapshot_buffer, 0, sizeof(TObjBoss2Tunnel::snapshot_buffer));
     memset(&c, 0, sizeof(c));
     strcpy(c.filename, episode_i_and_ii_card_filename.game_name);
     strcpy(c.title, snapshot_card_title);
