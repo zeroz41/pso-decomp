@@ -299,7 +299,7 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
     s32 fin;
     s32 t;
     u8 *optp;
-    u16 b;
+    int b;
     s32 retransmit_length;
     u8 *opt;
     TcpHdr *th = &tp->hdr;
@@ -336,7 +336,7 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
     if (mss < 0) {
         return mss;
     }
-    idle = (u32)__cntlzw(tp->snd_una - tp->snd_max) >> 5;
+    idle = tp->snd_max == tp->snd_una;
     if (tp->snd_max == tp->snd_una && tp->idle >= tp->rxtcur) {
         switch (tp->initial_window) {
         case 1:
@@ -346,7 +346,8 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
             tp->snd_cwnd = b * 2;
             break;
         case 3:
-            tp->snd_cwnd = ((s32)(b * 4) < (((s32)(b * 2) > 0x111c) ? (s32)(b * 2) : 0x111c)) ? (b * 4) : ((((s32)(b * 2) > 0x111c) ? (s32)(b * 2) : 0x111c));
+            // RFC 3390 initial window: min(4 * mss, max(2 * mss, 4380))
+            tp->snd_cwnd = (b * 4 < (b * 2 > 4380 ? b * 2 : 4380)) ? b * 4 : (b * 2 > 4380 ? b * 2 : 4380);
             break;
         default:
             tp->snd_cwnd = get_snd_space(tp);
