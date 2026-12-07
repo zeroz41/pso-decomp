@@ -1240,15 +1240,18 @@ s32 TBoss3Volopt::shuffle_p01_order() {
 void TBoss3Volopt::set_primary_p01s(s32 count) {
     s32 i;
     TBoss3VoloptP01 *p01;
+    s16 id; // held signed, like TBoss3VoloptCageShot::entity_id
     if (count == 0) {
         return;
     }
-    p01 = (TBoss3VoloptP01 *)find_entity_by_id(((volatile u16 *)volopt_target_entity_ids)[volopt_p01_order[0]]);
+    id = volopt_target_entity_ids[volopt_p01_order[0]];
+    p01 = (TBoss3VoloptP01 *)find_entity_by_id(id);
     if (p01 != NULL) {
         p01->set_primary(1);
     }
     for (i = 1; i < count; i++) {
-        p01 = (TBoss3VoloptP01 *)find_entity_by_id(((volatile u16 *)volopt_target_entity_ids)[volopt_p01_order[i]]);
+        id = volopt_target_entity_ids[volopt_p01_order[i]];
+        p01 = (TBoss3VoloptP01 *)find_entity_by_id(id);
         if (p01 != NULL) {
             p01->set_primary(0);
         }
