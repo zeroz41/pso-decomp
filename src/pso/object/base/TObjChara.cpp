@@ -1162,9 +1162,8 @@ s32 TObjChara::update_poison_status() {
             if ((s16)dmg < 1) {
                 dmg = 1;
             }
-            ((s32(*)(TObjChara *, s32, const s16 *))subtract_actor_hp)(
-                this, dmg + poison_damage_bonus_by_difficulty[game_difficulty_selection],
-                poison_damage_bonus_by_difficulty);
+            dmg += poison_damage_bonus_by_difficulty[game_difficulty_selection];
+            subtract_actor_hp(this, dmg);
             if (this->clamp_hp() <= 0) {
                 if (!this->test_actor_flags(ACTOR_FLAG_DEAD)) {
                     set_hp_clamped(1);
@@ -3025,11 +3024,12 @@ s32 TObjChara::damage_hp(s32 amount) {
     if (obj_isState2_324()) {
         return 0;
     }
-    return ((s32(*)(TObjChara *, s32))subtract_actor_hp)(this, amount);
+    return subtract_actor_hp(this, amount);
 }
 
-s32 subtract_actor_hp(TObjChara *actor, s16 amount) {
-    if (amount < 0) {
+// Callers pass whole s32 damage sums; only the low 16 bits count, the width of hp.
+s32 subtract_actor_hp(TObjChara *actor, s32 amount) {
+    if (static_cast<s16>(amount) < 0) {
         return 0;
     }
     actor->hp = static_cast<s16>(actor->hp - amount);

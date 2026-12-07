@@ -306,7 +306,7 @@ LAYOUT_ASSERT(TObjCharaAttackCreditSlotsOffset, offsetof(TObjChara, attack_credi
 void move_with_wall_slide(TObjChara *actor);
 
 s32 add_actor_hp(TObjChara *actor, s16 amount);
-s32 subtract_actor_hp(TObjChara *actor, s16 amount);
+s32 subtract_actor_hp(TObjChara *actor, s32 amount);
 s32 add_actor_tp(TObjChara *actor, s16 amount);
 s32 add_actor_hp_bonus(TObjChara *actor, s32 amount);
 s32 add_actor_tp_bonus(TObjChara *actor, s32 amount);
