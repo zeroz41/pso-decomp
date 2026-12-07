@@ -1400,7 +1400,11 @@ s32 TItemMag::evolve_rare_form() {
         dex = get_dex_level();
         mind = get_mind_level();
         def = get_def_level();
-        index = (u32)__cntlzw(check_class_equip_permission(owner, 0x7F)) >> 5;
+        if (check_class_equip_permission(owner, 0x7F)) {
+            index = 0;
+        } else {
+            index = 1;
+        }
         index += section * 2;
         if (!check_class_equip_permission(owner, 0xF9)) {
             if (check_class_equip_permission(owner, 0xFA)) {

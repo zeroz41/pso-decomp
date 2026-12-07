@@ -586,7 +586,10 @@ s32 TObjEneBalClawClaw::check_active() {
     if (actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
-    return (u32)__cntlzw(behavior_flags & 0x10000000) >> 5;
+    if (behavior_flags & 0x10000000) {
+        return 0;
+    }
+    return 1;
 }
 
 void TObjEneBalClawClaw::join_body(u16 body_id) {

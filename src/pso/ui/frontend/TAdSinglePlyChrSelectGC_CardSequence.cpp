@@ -400,7 +400,7 @@ s32 TAdSinglePlyChrSelectGC::is_ready() {
     if (is_challenge_quest_active()) {
         return 0;
     }
-    return (u32)__cntlzw(is_game_quest_active()) >> 5;
+    return is_game_quest_active() ? 0 : 1;
 }
 
 u16 TAdSinglePlyChrSelectGC::get_split_fourth_place_count(int client) {
@@ -608,7 +608,7 @@ CharacterSaveRecord::CharacterSaveRecord() {
 }
 
 s32 SystemSaveData::fields_equal(SystemSaveData *other) {
-    return (u32)__cntlzw(other->serial_seed - serial_seed) >> 5;
+    return serial_seed == other->serial_seed ? 1 : 0;
 }
 
 s32 TAdSinglePlyChrSelectGC::verify_card_player_data() {
@@ -1257,7 +1257,7 @@ s32 TAdSinglePlyChrSelectGC::check_slot_swap_allowed(CharacterFile *src_file, in
     if (dst_file->slots[dst_slot].record.creation_seconds == 0U) {
         return 0;
     }
-    return (u32)__cntlzw(dst_file->slots[dst_slot].copy_stamp.copied) >> 5;
+    return dst_file->slots[dst_slot].copy_stamp.copied ? 0 : 1;
 }
 
 s32 TAdSinglePlyChrSelectGC::is_same_slot_entry(CharacterFile *src_file, int src_slot, CharacterFile *dst_file,
@@ -1283,7 +1283,7 @@ s32 TAdSinglePlyChrSelectGC::is_same_slot_entry(CharacterFile *src_file, int src
     if (src_file->slots[src_slot].copy_stamp.copy_time != kb) {
         return 0;
     }
-    return (u32)__cntlzw(vb - va) >> 5;
+    return va == vb ? 1 : 0;
 }
 
 s32 TAdSinglePlyChrSelectGC::check_page_cross(CharacterFile *src_file, int src_slot, CharacterFile *dst_file,

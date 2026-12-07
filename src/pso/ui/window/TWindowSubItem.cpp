@@ -508,7 +508,7 @@ void TWindowSubItem::add_meseta_purpose_actions(TWindowMenu *titled_window_menu)
 void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
     s32 id;
 
-    id = ((u32)__cntlzw(4 - (item_id & 0xF)) >> 5) + 4;
+    id = ((item_id & 0xF) == 4 ? 1 : 0) + 4;
     if (!is_current_area_item_enabled() || is_boss_area()) {
         add_gray_text_entry(titled_window_menu, (const char *)(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15)), 6,
                             id);

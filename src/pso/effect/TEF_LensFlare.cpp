@@ -260,5 +260,8 @@ int TEF_LensFlare::is_player_out_of_range(f32 range_sq) {
     if (player == NULL) {
         return 0;
     }
-    return (u32)__cntlzw(horizontal_distance_squared(&player->position, &position) < range_sq) >> 5;
+    if (horizontal_distance_squared(&player->position, &position) < range_sq) {
+        return 0;
+    }
+    return 1;
 }

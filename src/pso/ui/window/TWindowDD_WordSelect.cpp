@@ -1946,7 +1946,7 @@ s32 TWindowDD::is_non_topic_word(s16 id) {
     if (id == 0x2C8) {
         return 0;
     }
-    return (u32)__cntlzw(is_topic_word(id)) >> 5;
+    return is_topic_word(id) ? 0 : 1;
 }
 
 // 0x5AC-0x5F9 are the verbs ("want", "will give", ...).

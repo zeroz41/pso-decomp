@@ -146,7 +146,7 @@ s32 TOSymbolchatColli::get_state() {
     if (is_current_floor_switch_set(switch_ids[1]) == 1) {
         return 2;
     }
-    return (u32)__cntlzw(1 - is_current_floor_switch_set(switch_ids[0])) >> 5;
+    return is_current_floor_switch_set(switch_ids[0]) == 1 ? 1 : 0;
 }
 
 void TOSymbolchatColli::open_balloon_chat(s32 state, u16 player) {

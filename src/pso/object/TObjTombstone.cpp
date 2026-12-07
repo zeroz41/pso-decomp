@@ -414,7 +414,10 @@ s32 TObjTombstone::check_height_ready() {
     if (TObjTombstone::check_all_players_active() == 0) {
         return 0;
     }
-    return (u32)__cntlzw(this->local_distance > 500.0f) >> 5;
+    if (this->local_distance > 500.0f) {
+        return 0;
+    }
+    return 1;
 }
 
 s32 TObjTombstone::check_all_players_active() {

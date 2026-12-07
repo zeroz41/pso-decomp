@@ -270,5 +270,5 @@ s32 TOHealGeneral::is_local_player(u16 client) {
     if (is_split_screen_active() == 1) {
         return 1;
     }
-    return (u32)__cntlzw((u32)(local_client_id - client)) >> 5;
+    return client == local_client_id ? 1 : 0;
 }

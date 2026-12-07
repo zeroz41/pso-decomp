@@ -57,5 +57,8 @@ void TItemWeaponPArmsBlade::draw_held_model() {
 }
 
 s32 TItemWeaponPArmsBlade::is_rand_below_threshold() {
-    return (u32)__cntlzw((((1.0f / 32768.0f) * (f32)rand()) < 0.3f)) >> 5;
+    if ((1.0f / 32768.0f) * (f32)rand() < 0.3f) {
+        return 0;
+    }
+    return 1;
 }

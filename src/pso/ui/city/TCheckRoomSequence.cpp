@@ -887,5 +887,5 @@ s32 TCheckRoomSequence::check_room_ready() {
     if (is_split_screen_active() == 0) {
         return 1;
     }
-    return (u32)__cntlzw(get_game_play_mode()) >> 5;
+    return get_game_play_mode() == GAME_PLAY_MODE_NORMAL ? 1 : 0;
 }

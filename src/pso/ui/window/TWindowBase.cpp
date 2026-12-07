@@ -115,7 +115,10 @@ s32 TWindowBase::is_open_and_unblocked() {
     if (this->is_closed()) {
         return 0;
     }
-    return (s32)((u32)__cntlzw(this->window_flags & 4) >> 5);
+    if (this->window_flags & 4) {
+        return 0;
+    }
+    return 1;
 }
 
 void hide_window(TWindowBase *window) {

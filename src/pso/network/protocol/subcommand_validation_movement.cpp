@@ -22,7 +22,7 @@ s32 validate_subcommand_client(G_ClientIDHeader *packet) {
     if (find_entity_by_id(packet->client_id) == 0U) {
         return 0;
     }
-    return (u32)__cntlzw(packet->is_local(packet->client_id)) >> 5;
+    return packet->is_local(packet->client_id) ? 0 : 1;
 }
 
 s32 validate_6x9B_level_up_all_techniques(G_LevelUpAllTechniques_6x9B *packet) {

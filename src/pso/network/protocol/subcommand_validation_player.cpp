@@ -118,15 +118,16 @@ s32 validate_6x2B_create_inventory_item(G_ClientIDHeader *packet) {
 }
 
 s32 validate_6x2C_impose_hold(G_ImposeHold_6x2C *packet) {
-    u32 cond;
     if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
     if (has_nonfinite_position(&packet->pos.x)) {
         return 0;
     }
-    cond = (packet->trigger_radius2 < 0.0f);
-    return (u32)__cntlzw(cond) >> 5;
+    if (packet->trigger_radius2 < 0.0f) {
+        return 0;
+    }
+    return 1;
 }
 
 s32 validate_6x2D_release_hold(G_ClientIDHeader *packet) {
@@ -149,7 +150,7 @@ s32 validate_6x2F_change_player_hp(G_ChangePlayerHP_6x2F *packet) {
     if (find_entity_by_id(packet->client_id) == 0U) {
         return 0;
     }
-    return (u32)__cntlzw((u32)get_entity_id_kind(packet->client_id)) >> 5;
+    return get_entity_id_kind(packet->client_id) ? 0 : 1;
 }
 
 s32 validate_6x30_change_player_level(G_ChangePlayerLevel_6x30 *packet) {
@@ -197,7 +198,7 @@ s32 validate_6x33_revive_player(G_RevivePlayer_6x33 *packet) {
     if (validate_subcommand_client(&packet->header) == 0) {
         return 0;
     }
-    return (u32)__cntlzw(get_entity_id_kind(packet->client_id2)) >> 5;
+    return get_entity_id_kind(packet->client_id2) ? 0 : 1;
 }
 
 s32 validate_6x37_photon_blast(G_PhotonBlast_6x37 *packet) {
@@ -211,7 +212,7 @@ s32 validate_6x38_donate_to_photon_blast(G_DonateToPhotonBlast_6x38 *packet) {
     if (validate_subcommand_client(&packet->header) == 0) {
         return 0;
     }
-    return (u32)__cntlzw(get_entity_id_kind(packet->target_client_id)) >> 5;
+    return get_entity_id_kind(packet->target_client_id) ? 0 : 1;
 }
 
 s32 validate_6x39_set_photon_blast_ready_flag(G_ClientIDHeader *packet) {
@@ -290,14 +291,14 @@ s32 validate_6x40_walk_to_position(G_WalkToPosition_6x40 *packet) {
     if (validate_subcommand_client(&packet->header) == 0) {
         return 0;
     }
-    return (u32)__cntlzw(has_nonfinite_position(&packet->pos.x)) >> 5;
+    return has_nonfinite_position(&packet->pos.x) ? 0 : 1;
 }
 
 s32 validate_6x42_move_to_position(G_MoveToPosition_6x41_6x42 *packet) {
     if (validate_subcommand_client(&packet->header) == 0) {
         return 0;
     }
-    return (u32)__cntlzw(has_nonfinite_position(&packet->pos.x)) >> 5;
+    return has_nonfinite_position(&packet->pos.x) ? 0 : 1;
 }
 
 s32 validate_6x43_attack(G_Attack_6x43_6x44_6x45 *packet) {

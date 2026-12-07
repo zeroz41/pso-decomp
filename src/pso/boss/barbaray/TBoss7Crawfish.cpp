@@ -439,5 +439,8 @@ void TBoss7Crawfish::register_attack_hits() {
 }
 
 s32 TBoss7Crawfish::is_within_x_limit() {
-    return (u32)__cntlzw((u32)(75.0f < position.x)) >> 5;
+    if (75.0f < position.x) {
+        return 0;
+    }
+    return 1;
 }

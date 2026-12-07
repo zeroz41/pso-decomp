@@ -3812,7 +3812,10 @@ s32 TObjPlayer::is_outside_movement_hold(f32 *pos) {
     z = center[1];
     dx = x - y;
     dz = z - pos[2];
-    return (u32)__cntlzw(movement_hold.get_radius_sq() > __fmadds(dx, dx, dz * dz)) >> 5;
+    if (movement_hold.get_radius_sq() > __fmadds(dx, dx, dz * dz)) {
+        return 0;
+    }
+    return 1;
 }
 
 PlayerSyncRecord::PlayerSyncRecord() {
@@ -6271,7 +6274,7 @@ s32 TObjPlayer::is_action_available() {
         return 0;
     }
     if (is_camera_ready()) {
-        return (u32)__cntlzw(test_actor_flags(0x20000)) >> 5;
+        return test_actor_flags(0x20000) ? 0 : 1;
     }
     return is_android() ? 1 : 0;
 }

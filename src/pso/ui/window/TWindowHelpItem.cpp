@@ -1258,7 +1258,6 @@ void TWindowHelpItem::format_description_with_price() {
 s32 TWindowHelpItem::is_item_already_equipped() {
     TItem *item;
     s32 field;
-    u32 diff;
     field = this->primary_id;
     if (field == -1) {
         return 0;
@@ -1270,6 +1269,5 @@ s32 TWindowHelpItem::is_item_already_equipped() {
     if (item->test_item_flags(ITEM_FLAG_EQUIPPED) == 0U) {
         return 0;
     }
-    diff = (u32)item->get_owner_client() - (u32)(s32)this->client_index;
-    return (s32)((u32)__cntlzw(diff) >> 5);
+    return this->client_index == item->get_owner_client() ? 1 : 0;
 }

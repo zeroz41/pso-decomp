@@ -115,7 +115,7 @@ s32 TObjCMMainMenu::validate_character_name(s8 *name) {
 
 s32 get_current_char_flag() {
     s32 x = (s8)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.section_id;
-    return (u32)__cntlzw(-1 - x) >> 5;
+    return x == -1 ? 1 : 0;
 }
 
 void reset_current_char_appearance(void) {

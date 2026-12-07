@@ -23,7 +23,10 @@ s32 sj_memory_buffer_is_chunk_available(SjMemoryBuffer* sj_memory_buffer, s32 si
     }
     *available_size = n;
     middleware_interrupt_lock_leave();
-    { u32 r = (u32)__cntlzw(requested_size - n) >> 5; return r; }
+    if (n != requested_size) {
+        return 0;
+    }
+    return 1;
 }
 
 void sj_memory_buffer_unget_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, SjChunk* sj_chunk) {

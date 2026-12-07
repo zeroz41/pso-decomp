@@ -161,7 +161,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
     } else {
         limit = max_width;
     }
-    sjis = (u32)__cntlzw(current_language) >> 5;
+    sjis = current_language == LANGUAGE_JAPANESE ? 1 : 0;
     small = (this->flags >> 2) & 1;
     if (small) {
         adv = TEXT_ENTRY_SMALL_ADVANCE;

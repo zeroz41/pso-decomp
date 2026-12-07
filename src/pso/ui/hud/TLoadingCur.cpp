@@ -159,7 +159,10 @@ s32 TLoadingCur::calc_clamp_offset(const f32 *screen, NJS_POINT2 *push) {
     } else {
         push->y = 0.0f;
     }
-    return (u32)__cntlzw((u32)(push->x * push->x + push->y * push->y <= 0.0f)) >> 5;
+    if (push->x * push->x + push->y * push->y <= 0.0f) {
+        return 0;
+    }
+    return 1;
 }
 
 Vec calc_loading_cursor_pos(TLoadingCur *cursor) {

@@ -1286,7 +1286,10 @@ s32 TObjEneMe1GiGue::check_vector_bit(Vec *pos) {
     if (hit == NULL) {
         return 0;
     }
-    return (u32)__cntlzw(hit->hit_mask & 4) >> 5;
+    if (hit->hit_mask & 4) {
+        return 0;
+    }
+    return 1;
 }
 
 BmlResource *TObjEneMe1GiGue::get_resource() {

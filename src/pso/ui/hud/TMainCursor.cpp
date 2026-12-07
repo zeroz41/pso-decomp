@@ -670,7 +670,7 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
 }
 
 void TLockOnCursor::set_cursor_pos(u16 part, s32 index) {
-    u32 eq = (u32)__cntlzw((u32)((u16)selection.target.get_entity_id() - part)) >> 5;
+    u32 eq = selection.target.get_entity_id() == part ? 1 : 0;
     set_target_part(&target_part, part, index, eq + 1);
 }
 

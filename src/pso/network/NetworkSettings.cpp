@@ -42,7 +42,7 @@ s32 is_confirmed() {
     s32 adapter_type;
 
     get_network_adapter_type(&adapter_type);
-    return (u32)__cntlzw(1 - adapter_type) >> 5;
+    return adapter_type == 1 ? 1 : 0;
 }
 
 s32 init_work(s32 unused, AccountConfigRecord *info) {
@@ -120,7 +120,7 @@ s32 is_pppoe_selected() {
     if (state == 0) {
         return 0;
     }
-    return (u32)__cntlzw(1 - state) >> 5;
+    return state == 1 ? 1 : 0;
 }
 
 s32 is_tone_dialing() {

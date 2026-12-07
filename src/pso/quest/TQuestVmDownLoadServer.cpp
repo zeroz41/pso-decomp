@@ -383,7 +383,7 @@ s32 TQuestVmDownLoadServer::verify_checksum(const u8 *data, s32 size) {
     copy[1] = 0;
     crc = calc_download_crc32(copy, size);
     safe_free(copy);
-    return (u32)__cntlzw((u32)(crc - stored)) >> 5;
+    return stored == crc ? 1 : 0;
 }
 
 QuestDownloadRecord *get_quest_download_file_header(void) {

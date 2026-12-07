@@ -2063,7 +2063,7 @@ s32 NpcPlayerView::is_player_lost() {
     if (v == NULL) {
         return 1;
     }
-    return (u32)__cntlzw(v->all_parents_unqueued_for_destruction()) >> 5;
+    return v->all_parents_unqueued_for_destruction() ? 0 : 1;
 }
 
 NpcPlayerView::~NpcPlayerView() {

@@ -23,7 +23,7 @@ s32 test_aabb_overlap(Vec *minA, Vec *maxA, Vec *minB, Vec *maxB) {
     if (maxA->z < minB->z) {
         return 0;
     }
-    return (u32) __cntlzw(minA->z > maxB->z) >> 5;
+    return !(minA->z > maxB->z);
 }
 
 #pragma push

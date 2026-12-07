@@ -330,7 +330,7 @@ TMainMenuEntry *TWindowMenuMainMenu::update_if_active(s32 id) {
 }
 
 s32 TWindowMenuMainMenu::is_not_split_screen() {
-    return (u32)__cntlzw(is_split_screen()) >> 5;
+    return is_split_screen() ? 0 : 1;
 }
 
 void TWindowMenuMainMenu::get_row_position(NJS_POINT2 *row, int index) {

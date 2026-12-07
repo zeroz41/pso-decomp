@@ -160,7 +160,10 @@ s32 is_near_designated_player(void) {
     if (designated_player == NULL) {
         return 0;
     }
-    return (u32)__cntlzw((u32)((xz_distance_squared(&player->position, &designated_player->position) > 625.0f))) >> 5;
+    if (xz_distance_squared(&player->position, &designated_player->position) > 625.0f) {
+        return 0;
+    }
+    return 1;
 }
 
 s32 get_offline_instance(s32 client_id) {
