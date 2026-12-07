@@ -23,10 +23,10 @@ SharedMemoryConnectParam *shared_memory_connect_param;
 
 extern "C" {
 // pad_03_8042E9FC_text: the frame-restore epilogue of the reset relocator
-// fn_8042E8C4 (previous unit).  That function leaves through an epilogue-free
+// LaunchDol (previous unit).  That function leaves through an epilogue-free
 // computed jump (lwz r0,0xE0(r26); isync; mtlr r0; blr), but the compiler
-// still emitted the lmw/mtlr/addi/blr restore after it; the split boundary at
-// 0x8042E9FC drops those 5 words into this unit as an unclaimed code gap.  No
+// still emitted the lmw/mtlr/addi/blr restore after it; the split boundary
+// after LaunchDol drops those 5 words into this unit as an unclaimed code gap.  No
 // C construct can produce an epilogue with no prologue: probed every installed
 // MWCC in build/compilers/GC/ (20 versions, flags -O4,p -inline off
 // -use_lmw_stmw on -lang=c++): an empty function gives `blr` (0x4), a
