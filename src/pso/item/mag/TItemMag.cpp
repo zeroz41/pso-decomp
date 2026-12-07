@@ -1913,9 +1913,6 @@ void TItemMag::carry_over_stats(TItemData *data, TItem *mag) {
     data->data1.data_u8[1] = type;
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 void TItemMag::resolve_color() {
     u8 color;
 
@@ -1924,7 +1921,7 @@ void TItemMag::resolve_color() {
     } else {
         color = owner->appearance.costume;
     }
-    color = color % 9;
+    color %= 9;
     if (color >= 7) {
         color = 9.0f * ((1.0f / 32768.0f) * (f32)rand());
     }
@@ -1933,5 +1930,3 @@ void TItemMag::resolve_color() {
     }
     stats.color = color;
 }
-
-#pragma pop
