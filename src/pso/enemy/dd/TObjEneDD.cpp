@@ -405,8 +405,7 @@ u16 TObjEneDD::enemy_nearest_visible_enemy(f32 range) {
     return this->enemy_nearest_visible_enemy_sq(range * range);
 }
 
-CsnHit *TObjEneDD::snap_to_ground_at(u8 *dest) {
-    const Vec *target = reinterpret_cast<const Vec *>(dest);
+CsnHit *TObjEneDD::snap_to_ground_at(Vec *target) {
     Vec probe;
     CsnHit *hit;
     probe.x = target->x;
@@ -511,7 +510,7 @@ CsnHit *TObjEneDD::try_move_actor_xz_on_ground(Vec *shot) {
     f32 y;
     CsnHit *hit;
     y = position.y;
-    hit = snap_to_ground_at(reinterpret_cast<u8 *>(shot));
+    hit = snap_to_ground_at(shot);
     if (hit != NULL) {
         prev_position.x = position.x;
         prev_position.y = y;
@@ -530,7 +529,7 @@ CsnHit *TObjEneDD::move_xz_on_ground(Vec *dest) {
     f32 y;
     CsnHit *hit;
     y = position.y;
-    hit = snap_to_ground_at(reinterpret_cast<u8 *>(dest));
+    hit = snap_to_ground_at(dest);
     if (hit != NULL) {
         VecCopy(&ground_normal, &hit->contact->normal);
     }

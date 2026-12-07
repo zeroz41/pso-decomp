@@ -44,7 +44,8 @@ struct TObjEneDD : public TObjEnemy {
     virtual void render_minimap_dot();
     virtual CsnHit *move_xz_on_ground(Vec *);
     virtual CsnHit *update_ground_contact();
-    virtual CsnHit *snap_to_ground_at(u8 *dest);
+    // Not const: a const target lets CW hoist the loads of target ahead of the stat block read.
+    virtual CsnHit *snap_to_ground_at(Vec *target);
     // The table ends at slot 103 (the word after it is padding): dispatch_action's state handlers
     // start at slot 104 and each subclass declares its own (TObjEneDD_ST f32, TBoss2Mine s32, FlyNest init).
 
