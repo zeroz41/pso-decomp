@@ -236,7 +236,8 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(44), dispatch_shared_handler_b(44), register_object(44));
+    bind_enemy_combat_stats(get_battle_stats_params(44), get_battle_attack_params(44),
+                            get_battle_resistance_params(44));
     referenceHp = prev_hp = hp;
     register_by_id();
     set_param(RT_INDEX_OLGA_FLOW);
@@ -930,7 +931,7 @@ void TBoss6Type2::load_battle_params() {
     const BattleMovementParams *rec;
     s32 first;
     s32 second;
-    rec = dispatch_shared_handler_a(44);
+    rec = get_battle_movement_params(44);
     rock_damage = (s32)rec->values.floats[1];
     if ((f32)rock_damage <= 0.0f) {
         rock_damage = default_battle_parameters.int_params[0];
@@ -966,7 +967,7 @@ void TBoss6Type2::load_battle_params() {
         iai_x2_percent = default_battle_parameters.int_params[6];
         iai_x3_percent = default_battle_parameters.int_params[7];
     }
-    rec = dispatch_shared_handler_a(47);
+    rec = get_battle_movement_params(47);
     base_walk_speed = rec->values.floats[0];
     if (base_walk_speed <= 0.0f) {
         base_walk_speed = default_battle_parameters.float_params[0];
@@ -983,7 +984,7 @@ void TBoss6Type2::load_battle_params() {
     if ((f32)info_stat_duration <= 0.0f) {
         info_stat_duration = default_battle_parameters.last_param;
     }
-    rec = dispatch_shared_handler_a(46);
+    rec = get_battle_movement_params(46);
     low_hp_walk_speed = rec->values.floats[2];
     if (low_hp_walk_speed <= 0.0f) {
         low_hp_walk_speed = default_battle_parameters.float_params[2];

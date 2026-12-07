@@ -132,13 +132,15 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     apply_set_data(set);
     if (is_small_variant()) {
         set_param(RT_INDEX_PIG_RAY);
-        bind_enemy_combat_stats(register_boss(8), dispatch_shared_handler_b(8), register_object(8));
-        params = (Boss7CrawfishParams *)dispatch_shared_handler_a(8);
+        bind_enemy_combat_stats(get_battle_stats_params(8), get_battle_attack_params(8),
+                                get_battle_resistance_params(8));
+        params = (Boss7CrawfishParams *)get_battle_movement_params(8);
         model = get_bml_model(shared_resource, 0);
     } else {
         set_param(RT_INDEX_UL_RAY);
-        bind_enemy_combat_stats(register_boss(9), dispatch_shared_handler_b(9), register_object(9));
-        params = (Boss7CrawfishParams *)dispatch_shared_handler_a(9);
+        bind_enemy_combat_stats(get_battle_stats_params(9), get_battle_attack_params(9),
+                                get_battle_resistance_params(9));
+        params = (Boss7CrawfishParams *)get_battle_movement_params(9);
         model = get_bml_model(shared_resource, 1);
     }
     get_or_assign_entity_id(0);

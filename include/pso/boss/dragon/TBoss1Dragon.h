@@ -522,7 +522,7 @@ struct DragonCaptureVectors {
     Vec vectors[3];
 };
 
-// The Dragon's block from dispatch_shared_handler_a (boss1_dragon_behavior_param_ids): the powers and the
+// The Dragon's block from get_battle_movement_params (boss1_dragon_movement_param_ids): the powers and the
 // landing radius its attacks put in their DragonAttackParams copies, the V2 speeds, and the body parts' defenses.
 struct Boss1DragonParams {
     f32 breath_attack_power;   // deliver_breath_attack

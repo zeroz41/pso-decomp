@@ -268,7 +268,7 @@ void apply_tenchu_hits(TObject *source) {
     f32 power;
     Vec pos;
 
-    power = (f32)((TBoss4Type2Params *)dispatch_shared_handler_a(54))->power;
+    power = (f32)((TBoss4Type2Params *)get_battle_movement_params(54))->power;
     spot = TBoss4Type2::tenchu_furu_array;
     for (i = 0; i < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); i++) {
         TParticleCtrl *effect = spawn_particle_effect(spot, boss4_type1_tenchu_hit_effect_ids[i & 1]);
@@ -331,7 +331,8 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(54), dispatch_shared_handler_b(54), register_object(54));
+    bind_enemy_combat_stats(get_battle_stats_params(54), get_battle_attack_params(54),
+                            get_battle_resistance_params(54));
     referenceHp = hp;
     register_by_id();
     set_param(RT_INDEX_DARK_FALZ);
@@ -351,12 +352,12 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     slot = 0;
     prev_turn = 1;
     turn = 1;
-    move_frames = ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->move_seconds;
+    move_frames = ((TBoss4Type2Params *)get_battle_movement_params(54))->move_seconds;
     if (move_frames < 1 || move_frames > 60) {
         move_frames = 25;
     }
     move_frames *= 30.0f;
-    uro_limit = dispatch_shared_handler_a(57)->values.integers[0];
+    uro_limit = get_battle_movement_params(57)->values.integers[0];
     if (uro_limit < 1) {
         uro_limit = 1;
     } else if (uro_limit > 6) {
@@ -1138,10 +1139,10 @@ void TBoss4Type1::update_tech_charge() {
         }
         play_sound_effect(0x4003A813, &position, 0, 1);
         if (idx == 0) {
-            TBoss4Type2Params *params = (TBoss4Type2Params *)dispatch_shared_handler_a(54);
+            TBoss4Type2Params *params = (TBoss4Type2Params *)get_battle_movement_params(54);
             TTecRaBarta::create(this, &grid_target, &grid_target, params->rabarta_level);
         } else {
-            TBoss4Type2Params *params = (TBoss4Type2Params *)dispatch_shared_handler_a(54);
+            TBoss4Type2Params *params = (TBoss4Type2Params *)get_battle_movement_params(54);
             TTecRaFoie::create(this, &grid_target, &grid_target, params->rafoie_level);
         }
         start_pad_rumble_all(0xC0, 15);

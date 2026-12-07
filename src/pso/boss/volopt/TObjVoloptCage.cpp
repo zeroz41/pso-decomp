@@ -41,8 +41,8 @@ BreakUpParamRow volopt_cage_breakup_params = {
     20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f,
 };
 
-player_stats *volopt_cage_combat_stats;
-VoloptCageParams *volopt_cage_params;
+player_stats *volopt_cage_stats_params;
+VoloptCageParams *volopt_cage_movement_params;
 static TBreakUpMdlData *volopt_cage_breakup_model;
 static NJS_OBJECT *volopt_cage_model;
 static NJS_TEXLIST *volopt_cage_textures;
@@ -87,7 +87,7 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
     register_by_id();
     set_param(RT_INDEX_VOL_OPT);
     position.y = -25.0f;
-    recalc_combat_stats(volopt_cage_combat_stats, NULL, NULL, 1.0f, 1.0f);
+    recalc_combat_stats(volopt_cage_stats_params, NULL, NULL, 1.0f, 1.0f);
     actorFlags |= ACTOR_FLAG_UNTARGETABLE | 0x8000;
     actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     next_action = MODE_RISE;
@@ -166,8 +166,8 @@ void TObjVoloptCage::render() {
 void TObjVoloptCage::init_break_model() {
     volopt_cage_model = boss3_volopt_resources->models[18].model;
     volopt_cage_breakup_model = new TBreakUpMdlData(volopt_cage_model);
-    volopt_cage_combat_stats = register_boss(38);
-    volopt_cage_params = (VoloptCageParams *)dispatch_shared_handler_a(38);
+    volopt_cage_stats_params = get_battle_stats_params(38);
+    volopt_cage_movement_params = (VoloptCageParams *)get_battle_movement_params(38);
 }
 
 void TObjVoloptCage::destroy() {

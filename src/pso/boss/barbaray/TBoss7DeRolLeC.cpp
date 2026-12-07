@@ -840,8 +840,8 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     if (boss7_joint_state == NULL) {
         boss7_joint_state = this;
     }
-    reset_hp(register_boss(15), dispatch_shared_handler_b(15), register_object(15));
-    boss_params = (TBoss7DeRolLeCParams *)dispatch_shared_handler_a(15);
+    reset_hp(get_battle_stats_params(15), get_battle_attack_params(15), get_battle_resistance_params(15));
+    boss_params = (TBoss7DeRolLeCParams *)get_battle_movement_params(15);
     invoke_initialization_hook(set_data);
     state_flags = 0;
     if (exchange_object_state(&state, 1) && (state.flags & ENEMY_STATE_BOSS_DEFEATED) == ENEMY_STATE_BOSS_DEFEATED) {
@@ -1232,7 +1232,7 @@ void TBoss7DeRolLeC::reload_stats_for_phase(s32 phase) {
         v = 17;
         break;
     }
-    reload_stats_keep_hp_tp(register_boss(15), dispatch_shared_handler_b(v), register_object(15));
+    reload_stats_keep_hp_tp(get_battle_stats_params(15), get_battle_attack_params(v), get_battle_resistance_params(15));
 }
 
 void TBoss7DeRolLeC::emit_hit_effect(const Vec *position) {
@@ -1242,11 +1242,11 @@ void TBoss7DeRolLeC::emit_hit_effect(const Vec *position) {
 }
 
 f32 TBoss7PhotonBullet::get_target_pos_y() {
-    return ((TBoss7DeRolLeCParams *)dispatch_shared_handler_a(15))->target_pos_y;
+    return ((TBoss7DeRolLeCParams *)get_battle_movement_params(15))->target_pos_y;
 }
 
 s32 TBoss7Joint_get_shell_max_hp(void) {
-    return ((TBoss7DeRolLeCParams *)dispatch_shared_handler_a(15))->shell_max_hp;
+    return ((TBoss7DeRolLeCParams *)get_battle_movement_params(15))->shell_max_hp;
 }
 
 void TBoss7DeRolLeC::set_position_index(s32 index) {

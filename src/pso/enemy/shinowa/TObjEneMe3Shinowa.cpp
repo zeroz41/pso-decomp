@@ -76,13 +76,13 @@ SampledMotionPoints *TObjEneMe3ShinowaMirage::sword_trail_a;
 SampledMotionPoints *TObjEneMe3ShinowaMirage::sword_trail_b;
 SampledMotionPoints *TObjEneMe3ShinowaMirage::attack_trail;
 
-// Per-variant parameter tables fetched from TLobby (TObjEneMe3Stelth names the same four
-// base/attack/resistance/behavior_params_by_variant).
+// Per-variant battle-param rows (TObjEneMe3Stelth names the same four
+// stelth_stats/attack/resistance/movement_params).
 Vec TObjEneMe3ShinowaMirage::node_origin;
-__declspec(section ".data") player_stats *TObjEneMe3ShinowaMirage::base_params_by_variant[2];
-__declspec(section ".data") AttackParams *TObjEneMe3ShinowaMirage::attack_params_by_variant[2];
-__declspec(section ".data") ActorParamBlock *TObjEneMe3ShinowaMirage::resistance_params_by_variant[2];
-__declspec(section ".data") TObjEneMe3ShinowaParams *TObjEneMe3ShinowaMirage::mirage_info_table[2];
+__declspec(section ".data") player_stats *TObjEneMe3ShinowaMirage::battle_stats_params[2];
+__declspec(section ".data") AttackParams *TObjEneMe3ShinowaMirage::battle_attack_params[2];
+__declspec(section ".data") ActorParamBlock *TObjEneMe3ShinowaMirage::battle_resistance_params[2];
+__declspec(section ".data") TObjEneMe3ShinowaParams *TObjEneMe3ShinowaMirage::battle_movement_params[2];
 
 // Copy of the model's texture list (the mirage swaps the first three texture addresses).
 __declspec(section ".data") NJS_TEXLIST TObjEneMe3ShinowaMirage::alternate_texture_list;
@@ -185,21 +185,20 @@ void load_shinowa_mirage_resources() {
             TObjEneMe3ShinowaMirage::alternate_texture_list.textures[i].texture;
     }
     for (s32 j = 0; j < 2; j++) {
-        TObjEneMe3ShinowaMirage::base_params_by_variant[j] = register_boss(shinowa_mirage_base_param_ids[j]);
+        TObjEneMe3ShinowaMirage::battle_stats_params[j] = get_battle_stats_params(shinowa_mirage_stats_param_ids[j]);
     }
     for (s32 j = 0; j < 2; j++) {
-        TObjEneMe3ShinowaMirage::attack_params_by_variant[j] =
-            dispatch_shared_handler_b(shinowa_mirage_attack_param_ids[j]);
+        TObjEneMe3ShinowaMirage::battle_attack_params[j] = get_battle_attack_params(shinowa_mirage_attack_param_ids[j]);
     }
     for (s32 j = 0; j < 2; j++) {
-        TObjEneMe3ShinowaMirage::resistance_params_by_variant[j] =
-            register_object(shinowa_mirage_resistance_param_ids[j]);
+        TObjEneMe3ShinowaMirage::battle_resistance_params[j] =
+            get_battle_resistance_params(shinowa_mirage_resistance_param_ids[j]);
     }
     for (s32 j = 0; j < 2; j++) {
-        TObjEneMe3ShinowaMirage::mirage_info_table[j] =
-            (TObjEneMe3ShinowaParams *)dispatch_shared_handler_a(shinowa_mirage_behavior_param_ids[j]);
+        TObjEneMe3ShinowaMirage::battle_movement_params[j] =
+            (TObjEneMe3ShinowaParams *)get_battle_movement_params(shinowa_mirage_movement_param_ids[j]);
     }
-    info = TObjEneMe3ShinowaMirage::mirage_info_table[0];
+    info = TObjEneMe3ShinowaMirage::battle_movement_params[0];
     TObjEneMe3ShinowaMirage::set_slot_min_clamped_value(6, info->sword_motion_speed);
     TObjEneMe3ShinowaMirage::set_slot_min_clamped_value(3, info->damage_motion_speed);
     TObjEneMe3ShinowaMirage::render_node_index = 0;
@@ -250,7 +249,7 @@ void load_shinowa_mirage_resources() {
         trail =
             (NJS_MOTION *)TObjEneMe3ShinowaMirage::bml_resource->motions[shinowa_mirage_motion_param_table[6].motion]
                 .motion;
-        step = TObjEneMe3ShinowaMirage::mirage_info_table[0]->sword_motion_speed;
+        step = TObjEneMe3ShinowaMirage::battle_movement_params[0]->sword_motion_speed;
         if (step < 0.1f) {
             step = 0.1f;
         }
@@ -329,9 +328,9 @@ void TObjEneMe3Shinowa::init_enemy() {
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(TObjEneMe3ShinowaMirage::base_params_by_variant[kind_index],
-             TObjEneMe3ShinowaMirage::attack_params_by_variant[kind_index],
-             TObjEneMe3ShinowaMirage::resistance_params_by_variant[kind_index]);
+    reset_hp(TObjEneMe3ShinowaMirage::battle_stats_params[kind_index],
+             TObjEneMe3ShinowaMirage::battle_attack_params[kind_index],
+             TObjEneMe3ShinowaMirage::battle_resistance_params[kind_index]);
     add_machine_attribute();
     movementParameters = &TObjEneMe3ShinowaMirage::init_params;
     wall_reach = 10.0f;
@@ -611,7 +610,7 @@ void TObjEneMe3Shinowa::select_gold_or_normal_variant() {
 }
 
 void TObjEneMe3Shinowa::cast_resta() {
-    s32 f = clamp_frame_index(TObjEneMe3ShinowaMirage::mirage_info_table[this->kind_index]->support_tech_level);
+    s32 f = clamp_frame_index(TObjEneMe3ShinowaMirage::battle_movement_params[this->kind_index]->support_tech_level);
     TTecResta::create(this, &this->position, f);
 }
 
@@ -884,9 +883,9 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
         behavior_flags &= ~0x3;
         destination_distance = 300.0f;
         if (behavior_flags & 0x10) {
-            move_speed = (f32)TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->weakened_walk_speed;
+            move_speed = (f32)TObjEneMe3ShinowaMirage::battle_movement_params[kind_index]->weakened_walk_speed;
         } else {
-            move_speed = (f32)TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->walk_speed;
+            move_speed = (f32)TObjEneMe3ShinowaMirage::battle_movement_params[kind_index]->walk_speed;
         }
         state_value = 0.0f;
         return;
@@ -1096,7 +1095,7 @@ void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
             }
             this->apply_effect_pair();
             if (this->frame >= 0.0f && this->frame <= 5.0f) {
-                info = TObjEneMe3ShinowaMirage::mirage_info_table[this->kind_index];
+                info = TObjEneMe3ShinowaMirage::battle_movement_params[this->kind_index];
                 move_to_shot_position(this->destination_direction.x, this->destination_direction.z, info->dist);
             } else {
                 this->update_ground_contact();
@@ -1108,7 +1107,8 @@ void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
             break;
         case SWORD_ATTACK_STEP_HOLD:
             this->state_timer++;
-            if (this->state_timer <= TObjEneMe3ShinowaMirage::mirage_info_table[this->kind_index]->sword_hold_frames) {
+            if (this->state_timer <=
+                TObjEneMe3ShinowaMirage::battle_movement_params[this->kind_index]->sword_hold_frames) {
                 this->frame = 25.0f;
             }
             this->update_ground_contact();
@@ -1337,7 +1337,7 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
         state_timer = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if (state_timer > TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->cast_duration) {
+        if (state_timer > TObjEneMe3ShinowaMirage::battle_movement_params[kind_index]->cast_duration) {
             transition_enemy_state(MODE_CHASE_TARGET);
         }
         break;
@@ -1365,11 +1365,12 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
             if (state_timer == 5) {
                 TTecSifta::create(
                     this, &position,
-                    clamp_frame_index(TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->support_tech_level));
+                    clamp_frame_index(TObjEneMe3ShinowaMirage::battle_movement_params[kind_index]->support_tech_level));
             } else if (state_timer == 10) {
-                TTecDeband::create(this, &position,
-                                   (s32)(clamp_frame_index(
-                                       TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->support_tech_level)));
+                TTecDeband::create(
+                    this, &position,
+                    (s32)(clamp_frame_index(
+                        TObjEneMe3ShinowaMirage::battle_movement_params[kind_index]->support_tech_level)));
                 state_step = CAST_SUPPORT_STEP_WAIT;
                 state_timer = 0;
             }

@@ -524,7 +524,7 @@ public:
     // No motion of its own; the next choice picks the next action (MODE_CONTROLLED_STAND when controlled).
     void update_idle_state(s32 event);
     static CurvePathPoint dive_height_curve[3];
-    static s32 part_stat_param_ids[5];
+    static s32 part_attack_param_ids[5];
     static const DragonAttackParams breath_params;
 };
 
@@ -544,7 +544,7 @@ extern Vec dragon_forward_reference_vec;
 extern Vec boss8_dragon_node_origin;
 extern Vec boss8_dragon_breath_local_points[3];
 
-// A tuning record of dispatch_shared_handler_a (ids 0x11-0x13 for the Gol Dragon): six floats,
+// A tuning record of get_battle_movement_params (ids 0x11-0x13 for the Gol Dragon): six floats,
 // then six words, each read per id.
 struct Boss8DragonParams {
     f32 values[6];

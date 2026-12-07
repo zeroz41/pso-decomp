@@ -77,9 +77,9 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-player_stats *grass_base_stats;
+player_stats *grass_stats_params;
 AttackParams **grass_attack_params; // the three attack parameter sets
-ActorParamBlock *grass_resistance_stats;
+ActorParamBlock *grass_resistance_params;
 BattleMovementParams *grass_battle_movement_params;
 s32 grass_render_node_index;
 BmlResource *grass_resource_bundle;
@@ -160,7 +160,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     set_requested_action(requested_action);
     init_collision_body_parts(this, &grass_collision_body_parts[variant], 1);
     attack_kind = ATTACK_SWING;
-    bind_enemy_combat_stats(grass_base_stats, grass_attack_params[attack_kind], grass_resistance_stats);
+    bind_enemy_combat_stats(grass_stats_params, grass_attack_params[attack_kind], grass_resistance_params);
     movementParameters = &grass_movement_params[variant];
     referenceHp = hp;
     update_prev_position();
@@ -211,12 +211,12 @@ void TObjGrass::load_resources() {
         grass_resource_bundle->models[0].model,
         (NJS_MOTION *)grass_resource_bundle->motions[grass_grass_type_param_table[3].motion].motion, 0x3C, 0x3E);
     grass_attack_params = new AttackParams *[3];
-    grass_base_stats = register_boss(78);
-    grass_attack_params[0] = dispatch_shared_handler_b(81);
-    grass_attack_params[2] = dispatch_shared_handler_b(82);
-    grass_attack_params[1] = dispatch_shared_handler_b(83);
-    grass_resistance_stats = register_object(77);
-    grass_battle_movement_params = dispatch_shared_handler_a(77);
+    grass_stats_params = get_battle_stats_params(78);
+    grass_attack_params[0] = get_battle_attack_params(81);
+    grass_attack_params[2] = get_battle_attack_params(82);
+    grass_attack_params[1] = get_battle_attack_params(83);
+    grass_resistance_params = get_battle_resistance_params(77);
+    grass_battle_movement_params = get_battle_movement_params(77);
     {
         NpcAnimationBinding binding = grass_spawn_descriptor;
         binding.motions = grass_resource_bundle->motions;

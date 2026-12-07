@@ -98,10 +98,10 @@ const char *bm5_wolf_class_name = "TObjEneBm5Wolf";
 
 static const NpcAnimationBinding bm5_wolf_spawn_descriptor = { NULL, wolf_action_table, 0, 1, 19 };
 
-__declspec(section ".data") player_stats *bm5_wolf_stat_params[2];
-__declspec(section ".data") AttackParams *wolf_stat_handle_a_table[2];
-__declspec(section ".data") ActorParamBlock *wolf_stat_handle_b_table[2];
-__declspec(section ".data") BattleMovementParams *wolf_param_table[2];
+__declspec(section ".data") player_stats *wolf_stats_params[2];
+__declspec(section ".data") AttackParams *wolf_attack_params[2];
+__declspec(section ".data") ActorParamBlock *wolf_resistance_params[2];
+__declspec(section ".data") BattleMovementParams *wolf_movement_params[2];
 s32 bm5_wolf_render_node_index;
 s32 bm5_wolf_render_joint_y_rotation;
 }
@@ -196,10 +196,10 @@ void TObjEneBm5Wolf::load_resources() {
     bm5_wolf_zero_vector.y = 0.0f;
     bm5_wolf_zero_vector.z = 0.0f;
     for (i = 0; i < 2; i++) {
-        bm5_wolf_stat_params[i] = register_boss(wolf_base_stat_ids[i]);
-        wolf_stat_handle_a_table[i] = dispatch_shared_handler_b(wolf_attack_stat_ids[i]);
-        wolf_stat_handle_b_table[i] = register_object(wolf_resist_stat_ids[i]);
-        wolf_param_table[i] = dispatch_shared_handler_a(wolf_param_ids[i]);
+        wolf_stats_params[i] = get_battle_stats_params(wolf_stats_param_ids[i]);
+        wolf_attack_params[i] = get_battle_attack_params(wolf_attack_param_ids[i]);
+        wolf_resistance_params[i] = get_battle_resistance_params(wolf_resistance_param_ids[i]);
+        wolf_movement_params[i] = get_battle_movement_params(wolf_movement_param_ids[i]);
     }
     {
         NpcAnimationBinding sp = bm5_wolf_spawn_descriptor;
@@ -272,7 +272,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     set_animation(requested_action);
     set_requested_action(requested_action);
     n = is_leader;
-    reset_hp(bm5_wolf_stat_params[n != 0], wolf_stat_handle_a_table[n != 0], wolf_stat_handle_b_table[n != 0]);
+    reset_hp(wolf_stats_params[n != 0], wolf_attack_params[n != 0], wolf_resistance_params[n != 0]);
     add_native_attribute();
     movementParameters = &bm5_wolf_decision_row;
     if (is_leader != 0) {

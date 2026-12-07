@@ -85,14 +85,14 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-// load_resources fills these per kind (0 and 1) from register_boss,
-// dispatch_shared_handler_b, register_object and
-// dispatch_shared_handler_a.
+// load_resources fills these per kind (0 and 1) from get_battle_stats_params,
+// get_battle_attack_params, get_battle_resistance_params and
+// get_battle_movement_params.
 Vec me3_sinow_zoa_zero_vector; // zeroed by the resource loader, never read
-player_stats *me3_sinow_zoa_base_params_by_variant[2];
-AttackParams *me3_sinow_zoa_attack_params_by_variant[2];
-ActorParamBlock *me3_sinow_zoa_resistance_params_by_variant[2];
-TObjEneMe3SinowZoaParams *me3_sinow_zoa_kind_param_tbls[2];
+player_stats *sinow_zoa_stats_params[2];
+AttackParams *sinow_zoa_attack_params[2];
+ActorParamBlock *sinow_zoa_resistance_params[2];
+TObjEneMe3SinowZoaParams *sinow_zoa_movement_params[2];
 // The model texture list with textures 0-2 swapped for 3-5 (load_resources); init_variant
 // installs it for the alternate form (named after the Stelth twin, load_shared_resources).
 NJS_TEXLIST me3_sinow_zoa_alternate_texture_list;
@@ -184,19 +184,19 @@ void TObjEneMe3SinowZoa::load_resources() {
             me3_sinow_zoa_alternate_texture_list.textures[i + 3].texture;
     }
     for (i = 0; i < 2; i++) {
-        me3_sinow_zoa_base_params_by_variant[i] = register_boss(sinow_zoa_base_param_ids[i]);
+        sinow_zoa_stats_params[i] = get_battle_stats_params(sinow_zoa_stats_param_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        me3_sinow_zoa_attack_params_by_variant[i] = dispatch_shared_handler_b(sinow_zoa_attack_param_ids[i]);
+        sinow_zoa_attack_params[i] = get_battle_attack_params(sinow_zoa_attack_param_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        me3_sinow_zoa_resistance_params_by_variant[i] = register_object(sinow_zoa_resistance_param_ids[i]);
+        sinow_zoa_resistance_params[i] = get_battle_resistance_params(sinow_zoa_resistance_param_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        me3_sinow_zoa_kind_param_tbls[i] =
-            (TObjEneMe3SinowZoaParams *)dispatch_shared_handler_a(sinow_zoa_kind_param_ids[i]);
+        sinow_zoa_movement_params[i] =
+            (TObjEneMe3SinowZoaParams *)get_battle_movement_params(sinow_zoa_movement_param_ids[i]);
     }
-    params = me3_sinow_zoa_kind_param_tbls[0];
+    params = sinow_zoa_movement_params[0];
     set_entry_value_clamped(7, params->sword_motion_speed);
     set_entry_value_clamped(4, params->damage_motion_speed);
     me3_sinow_zoa_render_node_index = 0;
@@ -283,8 +283,7 @@ void TObjEneMe3SinowZoaReal::init_enemy() {
     this->set_motion_list(me3_sinow_zoa_bml_resource->motions);
     set_animation(this->requested_action);
     kind = this->kind_index;
-    reset_hp(me3_sinow_zoa_base_params_by_variant[kind], me3_sinow_zoa_attack_params_by_variant[kind],
-             me3_sinow_zoa_resistance_params_by_variant[kind]);
+    reset_hp(sinow_zoa_stats_params[kind], sinow_zoa_attack_params[kind], sinow_zoa_resistance_params[kind]);
     this->add_machine_attribute();
     movementParameters = &TObjEneMe3SinowZoa_init_params;
     this->wall_reach = 10.0f;
@@ -623,19 +622,18 @@ void TObjEneMe3SinowZoa::init_variant() {
 
 void TObjEneMe3SinowZoa::cast_technique() {
     s32 lv;
-    lv = clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level);
+    lv = clamp_frame_index(sinow_zoa_movement_params[kind_index]->support_tech_level);
     if (is_alternate_variant()) {
         if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             TTecSifta::create(this, &position,
-                              clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+                              clamp_frame_index(sinow_zoa_movement_params[kind_index]->support_tech_level));
             TTecDeband::create(this, &position,
-                               clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+                               clamp_frame_index(sinow_zoa_movement_params[kind_index]->support_tech_level));
         } else {
-            TTecZarua::create_instance(
-                this, &position, &position,
-                clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+            TTecZarua::create_instance(this, &position, &position,
+                                       clamp_frame_index(sinow_zoa_movement_params[kind_index]->support_tech_level));
             TTecJelin::create(this, &position, &position,
-                              clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+                              clamp_frame_index(sinow_zoa_movement_params[kind_index]->support_tech_level));
         }
     } else {
         TTecResta::create(this, &position, lv);
@@ -1004,7 +1002,7 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->destination_distance = 300.0f;
-        this->move_speed = me3_sinow_zoa_kind_param_tbls[this->kind_index]->walk_speed;
+        this->move_speed = sinow_zoa_movement_params[this->kind_index]->walk_speed;
         this->state_values[0] = 0.0f;
         return;
     case ENEMY_STATE_DECIDE:
@@ -1239,7 +1237,7 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
             spawn_footstep_effects();
             cur_frame = this->frame;
             if (cur_frame >= 0.0f && cur_frame <= 5.0f) {
-                TObjEneMe3SinowZoaParams *rec = me3_sinow_zoa_kind_param_tbls[this->kind_index];
+                TObjEneMe3SinowZoaParams *rec = sinow_zoa_movement_params[this->kind_index];
                 this->move_to_shot_position(this->destination_direction.x, this->destination_direction.z,
                                             rec->sword_lunge_speed);
             } else {
@@ -1251,7 +1249,7 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
             break;
         case SWORD_STEP_HOLD:
             this->state_timer += 1;
-            if (this->state_timer >= me3_sinow_zoa_kind_param_tbls[this->kind_index]->sword_hold_frames) {
+            if (this->state_timer >= sinow_zoa_movement_params[this->kind_index]->sword_hold_frames) {
                 if (this->behavior_flags & 0x100000) {
                     this->state_step = SWORD_STEP_RESTEALTH;
                 } else {
@@ -1307,7 +1305,7 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
                 this->transition_enemy_state(MODE_STEALTH_ON);
             } else if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
-                    if (this->random_ratio() > me3_sinow_zoa_kind_param_tbls[this->kind_index]->support_tech_chance) {
+                    if (this->random_ratio() > sinow_zoa_movement_params[this->kind_index]->support_tech_chance) {
                         this->transition_enemy_state(MODE_CAST_BARTA);
                     } else {
                         this->transition_enemy_state(MODE_CAST_TECHNIQUE);
@@ -1381,7 +1379,7 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
         (this->state_timer) = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if ((this->state_timer) > me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->cast_duration) {
+        if ((this->state_timer) > sinow_zoa_movement_params[(this->kind_index)]->cast_duration) {
             this->transition_enemy_state(MODE_CHASE_TARGET);
         }
         break;
@@ -1414,13 +1412,12 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
         case CAST_TECHNIQUE_STEP_SUPPORT:
             (this->state_timer)++;
             if ((this->state_timer) == 5) {
-                TTecSifta::create(
-                    this, &this->position,
-                    clamp_frame_index(me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
+                TTecSifta::create(this, &this->position,
+                                  clamp_frame_index(sinow_zoa_movement_params[(this->kind_index)]->support_tech_level));
             } else if ((this->state_timer) == 10) {
                 TTecDeband::create(
                     this, &this->position,
-                    clamp_frame_index(me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
+                    clamp_frame_index(sinow_zoa_movement_params[(this->kind_index)]->support_tech_level));
                 if ((this->behavior_flags) & 0x100000) {
                     (this->state_step) = CAST_TECHNIQUE_STEP_RESTEALTH;
                 } else {
@@ -1623,7 +1620,7 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
             this->set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
-                    if (this->random_ratio() > me3_sinow_zoa_kind_param_tbls[this->kind_index]->support_tech_chance) {
+                    if (this->random_ratio() > sinow_zoa_movement_params[this->kind_index]->support_tech_chance) {
                         this->transition_enemy_state(MODE_CAST_BARTA);
                     } else {
                         this->transition_enemy_state(MODE_CAST_TECHNIQUE);
@@ -2054,11 +2051,11 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
                     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         TTecRaBarta::create(
                             this, &out, &this->position,
-                            clamp_frame_index(me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
+                            clamp_frame_index(sinow_zoa_movement_params[this->kind_index]->attack_tech_level));
                     } else {
                         TTecGiBarta::create_ex(
                             this, &out, this->rotation.y,
-                            clamp_frame_index(me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
+                            clamp_frame_index(sinow_zoa_movement_params[this->kind_index]->attack_tech_level));
                     }
                 } else if (this->behavior_flags & 0x100000) {
                     this->state_step = CAST_BARTA_STEP_RESTEALTH;

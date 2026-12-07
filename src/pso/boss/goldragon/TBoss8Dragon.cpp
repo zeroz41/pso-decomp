@@ -103,8 +103,8 @@
 #include "pso/object/base/ActorStatusFlags.h"
 
 extern u16 boss8_dragon_control_client_id;
-AttackParams *boss8_dragon_part_hp_stats[5];
-Boss8DragonParams *boss8_dragon_behavior_params[3];
+AttackParams *boss8_dragon_part_attack_params[5];
+Boss8DragonParams *boss8_dragon_battle_movement_params[3];
 Vec boss8_dragon_node_origin;
 Vec boss8_dragon_breath_local_points[3];
 // The empty chunk model every node of boss8_dragon_capture_model draws, so that rendering it only
@@ -215,15 +215,15 @@ extern const s32 boss8_dragon_action_pick_table_b[28] = {
     TBoss8Dragon::MODE_FADE,
     TBoss8Dragon::SEQUENCE_RESTART_PRIMARY,
 };
-s32 TBoss8Dragon::part_stat_param_ids[5] = {
+s32 TBoss8Dragon::part_attack_param_ids[5] = {
     18, 20, 21, 22, 23,
 };
-s32 boss8_dragon_behavior_param_ids[3] = {
+s32 boss8_dragon_movement_param_ids[3] = {
     17,
     18,
     19,
 };
-s32 boss8_dragon_attack_stat_indices[5] = { 0, 1, 2, 3, 4 };
+s32 boss8_dragon_attack_param_indices[5] = { 0, 1, 2, 3, 4 };
 EnemyMoveParams boss8_dragon_movement_params = { 225.0f, 0.0f, 0x600, { 0x500050, 0, 0, 0 } };
 // clang-format off
 CollisionBody boss8_dragon_collision_bodies[7] = {
@@ -428,16 +428,16 @@ void TBoss8Dragon::get_camera_offsets(Vec *target_offset, Vec *eye_offset) {
             VecCopy(eye_offset, &boss8_dragon_follow_camera_eye_offset);
             break;
         }
-        target_offset->y = boss8_dragon_behavior_params[1]->values[0];
-        target_offset->z = boss8_dragon_behavior_params[1]->values[1];
-        eye_offset->y = boss8_dragon_behavior_params[1]->values[2];
-        eye_offset->z = boss8_dragon_behavior_params[1]->values[3];
+        target_offset->y = boss8_dragon_battle_movement_params[1]->values[0];
+        target_offset->z = boss8_dragon_battle_movement_params[1]->values[1];
+        eye_offset->y = boss8_dragon_battle_movement_params[1]->values[2];
+        eye_offset->z = boss8_dragon_battle_movement_params[1]->values[3];
         break;
     case 0:
-        target_offset->y = boss8_dragon_behavior_params[1]->values[4];
-        target_offset->z = boss8_dragon_behavior_params[1]->values[5];
-        eye_offset->y = boss8_dragon_behavior_params[2]->values[0];
-        eye_offset->z = boss8_dragon_behavior_params[2]->values[1];
+        target_offset->y = boss8_dragon_battle_movement_params[1]->values[4];
+        target_offset->z = boss8_dragon_battle_movement_params[1]->values[5];
+        eye_offset->y = boss8_dragon_battle_movement_params[2]->values[0];
+        eye_offset->z = boss8_dragon_battle_movement_params[2]->values[1];
         break;
     }
 }
@@ -477,12 +477,12 @@ void TBoss8Dragon::load_resources() {
     boss8_dragon_capture_points_out = 0;
     boss8_dragon_capture_flags = 0;
     boss8_dragon_main_instance = 0;
-    for (i = 0; i < ARRAY_COUNT(boss8_dragon_part_hp_stats); i++) {
-        boss8_dragon_part_hp_stats[i] = dispatch_shared_handler_b(part_stat_param_ids[i]);
+    for (i = 0; i < ARRAY_COUNT(boss8_dragon_part_attack_params); i++) {
+        boss8_dragon_part_attack_params[i] = get_battle_attack_params(part_attack_param_ids[i]);
     }
-    for (j = 0; j < ARRAY_COUNT(boss8_dragon_behavior_params); j++) {
-        boss8_dragon_behavior_params[j] =
-            (Boss8DragonParams *)dispatch_shared_handler_a(boss8_dragon_behavior_param_ids[j]);
+    for (j = 0; j < ARRAY_COUNT(boss8_dragon_battle_movement_params); j++) {
+        boss8_dragon_battle_movement_params[j] =
+            (Boss8DragonParams *)get_battle_movement_params(boss8_dragon_movement_param_ids[j]);
     }
     boss8_dragon_pad_control = 0;
     boss8_dragon_player_control = 0;
@@ -539,7 +539,8 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->requested_action = MOTION_STAND;
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
-    reset_hp(register_boss(18), boss8_dragon_part_hp_stats[boss8_dragon_attack_stat_indices[0]], register_object(18));
+    reset_hp(get_battle_stats_params(18), boss8_dragon_part_attack_params[boss8_dragon_attack_param_indices[0]],
+             get_battle_resistance_params(18));
     this->add_native_attribute();
     this->movementParameters = &boss8_dragon_movement_params;
     initialize_enemy_state(RT_INDEX_GOL_DRAGON);
@@ -577,7 +578,7 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->airTurnTime = 0.0f;
     this->sequenceCursor = PRIMARY_SEQUENCE_START;
     this->hpThreshold = 0;
-    cfg = boss8_dragon_behavior_params[2];
+    cfg = boss8_dragon_battle_movement_params[2];
     this->finalHpThreshold = cfg->values[2] * this->hpmax / 100.0f;
     stat_block->proportions = 10.0f;
     update_damage_threshold();
@@ -875,13 +876,13 @@ void TBoss8Dragon::update_body_colliders() {
         set_collider_contact_high(&bodies[3]);
         set_collider_contact_high(&bodies[4]);
     }
-    bodies[0].defense = boss8_dragon_behavior_params[0]->ints[2];
-    bodies[1].defense = boss8_dragon_behavior_params[0]->ints[1];
-    bodies[2].defense = boss8_dragon_behavior_params[0]->ints[1];
-    bodies[3].defense = boss8_dragon_behavior_params[0]->ints[2];
-    bodies[4].defense = boss8_dragon_behavior_params[0]->ints[2];
-    bodies[5].defense = boss8_dragon_behavior_params[0]->ints[0];
-    bodies[6].defense = boss8_dragon_behavior_params[0]->ints[2];
+    bodies[0].defense = boss8_dragon_battle_movement_params[0]->ints[2];
+    bodies[1].defense = boss8_dragon_battle_movement_params[0]->ints[1];
+    bodies[2].defense = boss8_dragon_battle_movement_params[0]->ints[1];
+    bodies[3].defense = boss8_dragon_battle_movement_params[0]->ints[2];
+    bodies[4].defense = boss8_dragon_battle_movement_params[0]->ints[2];
+    bodies[5].defense = boss8_dragon_battle_movement_params[0]->ints[0];
+    bodies[6].defense = boss8_dragon_battle_movement_params[0]->ints[2];
 }
 
 s32 TBoss8Dragon::update_long_range_target_acquisition() {
@@ -1185,22 +1186,25 @@ s32 TBoss8Dragon::advance_air_turn() {
 }
 
 void TBoss8Dragon::reload_boss_stats() {
-    this->reload_stats_keep_hp_tp(register_boss(18), boss8_dragon_part_hp_stats[boss8_dragon_attack_stat_indices[0]],
-                                  register_object(18));
+    this->reload_stats_keep_hp_tp(get_battle_stats_params(18),
+                                  boss8_dragon_part_attack_params[boss8_dragon_attack_param_indices[0]],
+                                  get_battle_resistance_params(18));
 }
 
 void TBoss8Dragon::reset_tail_hp() {
-    this->reset_hp(NULL, boss8_dragon_part_hp_stats[1], NULL);
+    this->reset_hp(NULL, boss8_dragon_part_attack_params[1], NULL);
 }
 
 void TBoss8Dragon::reload_stats_for_phase() {
-    this->reload_stats_keep_hp_tp(register_boss(18), boss8_dragon_part_hp_stats[boss8_dragon_attack_stat_indices[2]],
-                                  register_object(18));
+    this->reload_stats_keep_hp_tp(get_battle_stats_params(18),
+                                  boss8_dragon_part_attack_params[boss8_dragon_attack_param_indices[2]],
+                                  get_battle_resistance_params(18));
 }
 
 void TBoss8Dragon::reload_impact_stats() {
-    this->reload_stats_keep_hp_tp(register_boss(18), boss8_dragon_part_hp_stats[boss8_dragon_attack_stat_indices[3]],
-                                  register_object(18));
+    this->reload_stats_keep_hp_tp(get_battle_stats_params(18),
+                                  boss8_dragon_part_attack_params[boss8_dragon_attack_param_indices[3]],
+                                  get_battle_resistance_params(18));
 }
 
 void handle_6xA8_gol_dragon_boss_actions(game_subcommand *subcommand) {
@@ -1384,10 +1388,10 @@ void TBoss8Dragon::apply_foot_step_attack(int side) {
         a = &this->node_positions[3];
         b = &this->node_positions[4];
     }
-    this->reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
+    this->reset_hp(NULL, boss8_dragon_part_attack_params[0], NULL);
     this->emit_effect(a, &params, this->attack_history);
     this->emit_effect(b, &params, this->attack_history);
-    this->reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
+    this->reset_hp(NULL, boss8_dragon_part_attack_params[0], NULL);
     spawn_particle_effect_with_flags(b, this->particle_ids[4], PARTICLE_FLAG_ANY_DISTANCE);
 }
 
@@ -1402,16 +1406,16 @@ void TBoss8Dragon::apply_foot_attack_pair_1() {
 void TBoss8Dragon::apply_landing_attack() {
     DragonAttackParams stack;
     copy_dragon_attack_params(&stack, &boss8_dragon_attack_sphere_params);
-    stack.radius = boss8_dragon_behavior_params[0]->values[3];
+    stack.radius = boss8_dragon_battle_movement_params[0]->values[3];
     reload_stats_for_phase();
     this->get_state_flags(&stack);
     this->reload_boss_stats();
 }
 
 void TBoss8Dragon::apply_head_fall_attack() {
-    this->reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
+    this->reset_hp(NULL, boss8_dragon_part_attack_params[4], NULL);
     this->get_state_flags(&boss8_dragon_head_fall_attack_params);
-    this->reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
+    this->reset_hp(NULL, boss8_dragon_part_attack_params[0], NULL);
 }
 
 void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
@@ -1435,7 +1439,7 @@ void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
     pos.x = __fmadds(sn, d, pos.x);
     pos.z = __fmadds(cs, d, pos.z);
     spawn_particle_effect_with_flags(&pos, this->particle_ids[4], PARTICLE_FLAG_ANY_DISTANCE);
-    this->reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
+    this->reset_hp(NULL, boss8_dragon_part_attack_params[4], NULL);
     c = c - a;
     d = b - a;
     a *= 2.0f;
@@ -1452,7 +1456,7 @@ void TBoss8Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
         draw_chunk_object(debug_cylinder_object);
         pop_matrix();
     }
-    this->reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
+    this->reset_hp(NULL, boss8_dragon_part_attack_params[0], NULL);
 }
 
 void TBoss8Dragon::sweep_head_fall_spheres_early() {
@@ -1474,7 +1478,7 @@ void TBoss8Dragon::sweep_death_body_attack() {
     DragonAttackParams e;
     Vec v;
     s32 i;
-    reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
+    reset_hp(NULL, boss8_dragon_part_attack_params[4], NULL);
     clear_pointer_buffer(this->attack_history);
     copy_dragon_attack_params(&e, &boss8_dragon_head_fall_attack_params);
     VecCopy(&v, &this->node_positions[12]);
@@ -1494,21 +1498,21 @@ void TBoss8Dragon::sweep_death_body_attack() {
     for (i = 0; i < 4; i++) {
         emit_effect(pts[i], &e, this->attack_history);
     }
-    reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
+    reset_hp(NULL, boss8_dragon_part_attack_params[0], NULL);
 }
 
 void TBoss8Dragon::apply_trail_attack() {}
 
 void TBoss8Dragon::setup_breath_instance(Vec *pos, u32 kind, AreaAttackHistory *history) {
     DragonAttackParams s = breath_params;
-    s.attack.power = boss8_dragon_behavior_params[0]->values[0];
+    s.attack.power = boss8_dragon_battle_movement_params[0]->values[0];
     s.attack.kind = kind;
     setup_instance(pos, &s, history);
 }
 
 void TBoss8Dragon::apply_fireball_impact_damage(Vec *pos, u32 kind) {
     DragonAttackParams s = boss8_dragon_fireball_impact_params;
-    s.attack.power = boss8_dragon_behavior_params[0]->values[1];
+    s.attack.power = boss8_dragon_battle_movement_params[0]->values[1];
     s.attack.kind = kind;
     this->setup_instance(pos, &s, 0);
 }
@@ -1516,7 +1520,7 @@ void TBoss8Dragon::apply_fireball_impact_damage(Vec *pos, u32 kind) {
 void TBoss8Dragon::apply_pillar_attack(Vec *pos, f32 radius) {
     DragonAttackParams s = boss8_dragon_pillar_attack_params;
     s.radius = radius;
-    s.attack.power = boss8_dragon_behavior_params[0]->values[2];
+    s.attack.power = boss8_dragon_battle_movement_params[0]->values[2];
     this->setup_instance(pos, &s, this->attack_history);
 }
 
@@ -1883,7 +1887,7 @@ void TBoss8Dragon::update_walking_state(s32 event) {
         this->set_active_flag();
         this->flags = (s32)(this->flags & ~0x36);
         this->stateStep = 0;
-        speed_param = boss8_dragon_behavior_params[0]->values[4];
+        speed_param = boss8_dragon_battle_movement_params[0]->values[4];
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
@@ -2246,7 +2250,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
         this->flags &= ~0x36;
         this->update_velocity();
         this->curve0.init(0.1f, (f32)(-0.1f), (f32)this->destination_distance,
-                          (f32)(2.0f + boss8_dragon_behavior_params[0]->values[5]));
+                          (f32)(2.0f + boss8_dragon_battle_movement_params[0]->values[5]));
         diff = angle_diff_s16(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x,
                                                                                      this->destination_direction.z)));
         if (diff >= 0) {
@@ -2256,7 +2260,7 @@ void TBoss8Dragon::state_turn_and_charge(s32 event) {
             this->airTurnDirection = -1;
         }
         this->curve1.init(16.0f, (f32)(-16.0f), (f32)((f32)diff),
-                          (f32)(s32)(256.0f * (2.0f + boss8_dragon_behavior_params[0]->values[5])));
+                          (f32)(s32)(256.0f * (2.0f + boss8_dragon_battle_movement_params[0]->values[5])));
         this->action_angle = this->rotation.y;
         this->stateStep = TURN_AND_CHARGE_STEP_TURN;
         this->fallVelocity = 0.0f;
@@ -2640,9 +2644,9 @@ void TBoss8Dragon::update_appear_fall_state(s32 event) {
             this->set_target_destination(&boss8_dragon_arena_center);
         }
         c = sin_table_lookup((s32)(ang = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()))));
-        v.x = __fmadds(boss8_dragon_behavior_params[2]->values[3], c, this->destination.x);
+        v.x = __fmadds(boss8_dragon_battle_movement_params[2]->values[3], c, this->destination.x);
         v.y = 30.0f;
-        v.z = __fmadds(boss8_dragon_behavior_params[2]->values[3], cos_table_lookup(ang), this->destination.z);
+        v.z = __fmadds(boss8_dragon_battle_movement_params[2]->values[3], cos_table_lookup(ang), this->destination.z);
         hit = csnVecterUnder(&v, 0x16EF);
         if ((hit != NULL) && (hit->contact->point.y <= 30.0f)) {
             this->destination.x = v.x;
@@ -3515,9 +3519,9 @@ void TBoss8Dragon::update_death_state(s32 event) {
                 VecCopy(&v, &boss8_dragon_death_impact_point_a);
                 rotate_xz_pair_by_angle(&v.x, &v.z, this->rotation.y);
                 vec3_add_to(&v, &position);
-                reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
+                reset_hp(NULL, boss8_dragon_part_attack_params[4], NULL);
                 emit_effect(&v, &e, 0);
-                reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
+                reset_hp(NULL, boss8_dragon_part_attack_params[0], NULL);
                 spawn_particle_effect_with_flags(&v, this->particle_ids[2], (s32)(PARTICLE_FLAG_ANY_DISTANCE));
                 if (this->particle_ids[3] != -1) {
                     spawn_particle_effect_with_flags(&position, this->particle_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
@@ -3529,9 +3533,9 @@ void TBoss8Dragon::update_death_state(s32 event) {
                 VecCopy(&v, &boss8_dragon_death_impact_point_b);
                 rotate_xz_pair_by_angle(&v.x, &v.z, this->rotation.y);
                 vec3_add_to(&v, &position);
-                reset_hp(NULL, boss8_dragon_part_hp_stats[4], NULL);
+                reset_hp(NULL, boss8_dragon_part_attack_params[4], NULL);
                 emit_effect(&v, &e, 0);
-                reset_hp(NULL, boss8_dragon_part_hp_stats[0], NULL);
+                reset_hp(NULL, boss8_dragon_part_attack_params[0], NULL);
                 spawn_particle_effect_with_flags(&v, this->particle_ids[2], (s32)(PARTICLE_FLAG_ANY_DISTANCE));
                 if (this->particle_ids[3] != -1) {
                     spawn_particle_effect_with_flags(&position, this->particle_ids[3], PARTICLE_FLAG_ANY_DISTANCE);
@@ -4194,7 +4198,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         }
         this->flags = (this->flags | 0x100);
         this->stateStep = 0;
-        speed_param = boss8_dragon_behavior_params[0]->values[4];
+        speed_param = boss8_dragon_battle_movement_params[0]->values[4];
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         return;
     case ENEMY_STATE_DEBUG_DECIDE:
@@ -4262,7 +4266,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
             this->renderFadeStates[i].set_speed(0.02f);
         }
         this->flags = (s32)(this->flags | 0x100);
-        speed_param = boss8_dragon_behavior_params[0]->values[4];
+        speed_param = boss8_dragon_battle_movement_params[0]->values[4];
         this->fallVelocity = (f32)(5.0f + TObjBoss2Tunnel::calc_scaled_value((s32)(320.0f * speed_param), speed_param));
         this->play_se_at_origin(0x4003A315);
         return;
@@ -4501,7 +4505,8 @@ void TBoss8Dragon::update_parts_burrow_state(s32 event) {
         break;
     }
     case ENEMY_STATE_LEAVE:
-        place_parts_in_ring(boss8_dragon_behavior_params[0]->ints[4], boss8_dragon_behavior_params[0]->ints[3], *p);
+        place_parts_in_ring(boss8_dragon_battle_movement_params[0]->ints[4],
+                            boss8_dragon_battle_movement_params[0]->ints[3], *p);
         this->clear_invulnerable();
         this->enable_body_collision();
         break;
@@ -4511,7 +4516,7 @@ void TBoss8Dragon::update_parts_burrow_state(s32 event) {
 void TBoss8Dragon::update_movement() {
     Vec old;
     Vec d;
-    f32 scale = 0.8f + boss8_dragon_behavior_params[0]->values[4];
+    f32 scale = 0.8f + boss8_dragon_battle_movement_params[0]->values[4];
     s32 iscale = (s32)(320.0f * scale);
     f32 v;
     if (this->motion_flags & MOTION_BLENDING) {

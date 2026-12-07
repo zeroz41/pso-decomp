@@ -17,7 +17,7 @@ void get_gryphon_follow_camera_offsets(Vec *target_offset, Vec *eye_offset);
 
 struct BmlResource;
 
-// Block 0x20 of the gryphon's parameters (boss5_gryphon_behavior_params[2]).
+// Block 0x20 of the gryphon's parameters (boss5_gryphon_battle_movement_params[2]).
 struct Boss5GryphonAttackParams {
     f32 snarl_power;     // apply_snarl_hit, times its scale
     f32 shockwave_power; // apply_shockwave_hit
@@ -33,8 +33,8 @@ struct Boss5GryphonAttackParams {
     s32 pad_2C;
 };
 
-// One of the gryphon's parameter blocks: dispatch_shared_handler_a of
-// boss5_gryphon_behavior_param_ids (0x1E, 0x1F, 0x20). The first two lead with the follow camera's
+// One of the gryphon's parameter blocks: get_battle_movement_params of
+// boss5_gryphon_movement_param_ids (0x1E, 0x1F, 0x20). The first two lead with the follow camera's
 // (y, z) target offset and eye offset pairs per flight mode, one run of twelve floats over both
 // (fill_follow_camera_params).
 union Boss5GryphonParams {
@@ -42,7 +42,7 @@ union Boss5GryphonParams {
     Boss5GryphonAttackParams attack;
 };
 
-extern Boss5GryphonParams *boss5_gryphon_behavior_params[3];
+extern Boss5GryphonParams *boss5_gryphon_battle_movement_params[3];
 
 // Gal Gryphon's particle model archive and texture list, loaded with the boss.
 extern BmlResource *boss5_gryphon_bml_resource;

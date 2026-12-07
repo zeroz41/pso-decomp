@@ -148,13 +148,13 @@ const char *re4_sorcerer_name = "TObjEneRe4Sorcerer";
 const NpcAnimationBinding re4_sorcerer_spawn_descriptor = { NULL, re4_sorcerer_action_params, 0, 0, 8 };
 }
 
-player_stats *re4_sorcerer_base_params;
+player_stats *re4_sorcerer_stats_params;
 
 AttackParams *re4_sorcerer_attack_params;
 
 ActorParamBlock *re4_sorcerer_resistance_params;
 
-s32 *sorcerer_behavior_params;
+s32 *re4_sorcerer_movement_params;
 
 BmlResource *sorcerer_bml_resource;
 
@@ -182,10 +182,10 @@ void TObjEneRe4Sorcerer::load_resources() {
     } else {
         sorcerer_bml_resource = load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
     }
-    re4_sorcerer_base_params = register_boss(10);
-    re4_sorcerer_attack_params = dispatch_shared_handler_b(10);
-    re4_sorcerer_resistance_params = register_object(10);
-    sorcerer_behavior_params = (s32 *)dispatch_shared_handler_a(10);
+    re4_sorcerer_stats_params = get_battle_stats_params(10);
+    re4_sorcerer_attack_params = get_battle_attack_params(10);
+    re4_sorcerer_resistance_params = get_battle_resistance_params(10);
+    re4_sorcerer_movement_params = (s32 *)get_battle_movement_params(10);
     re4_sorcerer_render_node_index = 0;
     re4_sorcerer_saved_render_flags = 0;
     re4_sorcerer_effect_render_scale = 0.0f;
@@ -239,7 +239,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(re4_sorcerer_base_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
+    reset_hp(re4_sorcerer_stats_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
     add_dark_attribute();
     movementParameters = &re4_sorcerer_init_params;
     initialize_enemy_state(RT_INDEX_CHAOS_SORCERER);
@@ -616,18 +616,18 @@ s32 TObjEneRe4Sorcerer::cast_technique() {
             targets.records[0].id = current_target->get_entity_id();
             targets.records[0].flag = 0;
             if (check_v2_mode()) {
-                TTecGrants::create(this, src, &targets, clamp_frame_index(sorcerer_behavior_params[6]));
+                TTecGrants::create(this, src, &targets, clamp_frame_index(re4_sorcerer_movement_params[6]));
             } else if (get_episode() == EPISODE_2) {
-                TTecGiZonde::create(this, src, &targets, clamp_frame_index(sorcerer_behavior_params[6]));
+                TTecGiZonde::create(this, src, &targets, clamp_frame_index(re4_sorcerer_movement_params[6]));
             } else {
-                TTecRaFoie::create_ex(this, src, &targets, clamp_frame_index(sorcerer_behavior_params[6]));
+                TTecRaFoie::create_ex(this, src, &targets, clamp_frame_index(re4_sorcerer_movement_params[6]));
             }
         } else if (check_v2_mode()) {
-            TTecMegid::create(this, src, &current_target->position, clamp_frame_index(sorcerer_behavior_params[7]));
+            TTecMegid::create(this, src, &current_target->position, clamp_frame_index(re4_sorcerer_movement_params[7]));
         } else {
             VecCopy(&v, &current_target->position);
             subtract_vector(&v, src);
-            frame = clamp_frame_index(sorcerer_behavior_params[7]);
+            frame = clamp_frame_index(re4_sorcerer_movement_params[7]);
             TTecGiBarta::create_ex(this, src, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)), frame);
         }
         return 1;
@@ -645,7 +645,7 @@ s32 TObjEneRe4Sorcerer::cast_resta() {
         } else {
             spell_data = &position;
         }
-        TTecResta::create(this, spell_data, clamp_frame_index(sorcerer_behavior_params[8]));
+        TTecResta::create(this, spell_data, clamp_frame_index(re4_sorcerer_movement_params[8]));
         return 1;
     }
     return 0;

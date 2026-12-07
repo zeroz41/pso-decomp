@@ -73,15 +73,15 @@ CollisionBody balclaw_body_collision = { { 0.0f, 18.0f, 0.0f },
                                          { 0.0f, 0.0f, 0.0f },
                                          0.0f };
 
-player_stats *balclaw_body_base_params[2];
+player_stats *balclaw_body_stats_params[2];
 AttackParams *balclaw_body_attack_params[2];
 ActorParamBlock *balclaw_body_resistance_params[2];
-BalClawBehaviorParams *balclaw_body_behavior_params[2];
+BalClawBehaviorParams *balclaw_body_movement_params[2];
 const char *balclaw_body_class_name = balclaw_body_class_name_text;
 
 // int_params[0] is the hp percent at which the body turns on its target (update_damage).
 s32 TObjEneBalClawBody::get_int_parameter(s32 i) {
-    return balclaw_body_behavior_params[variant]->int_params[i];
+    return balclaw_body_movement_params[variant]->int_params[i];
 }
 
 int TObjEneBalClawBody::is_form_1() {
@@ -129,7 +129,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
         child_ids[i] = NO_ENTITY_ID;
     }
     this->set_form(1);
-    bind_enemy_combat_stats(balclaw_body_base_params[0], balclaw_body_attack_params[0],
+    bind_enemy_combat_stats(balclaw_body_stats_params[0], balclaw_body_attack_params[0],
                             balclaw_body_resistance_params[0]);
     effects[0] = NULL;
     effects[1] = NULL;

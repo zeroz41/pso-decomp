@@ -198,7 +198,7 @@ void TObjBs4CutAtk::run_task() {
             DirectAttackPayload hit;
             attacker = (TObjBase *)m_up;
             hit.kind = ATTACK_KIND_PHYSICAL;
-            hit.power = *(s16 *)register_boss(56);
+            hit.power = *(s16 *)get_battle_stats_params(56);
             player->receive_direct_attack(attacker, hit, NULL, -1, -1);
         }
     }
@@ -233,7 +233,8 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(56), dispatch_shared_handler_b(56), register_object(56));
+    bind_enemy_combat_stats(get_battle_stats_params(56), get_battle_attack_params(56),
+                            get_battle_resistance_params(56));
     referenceHp = drained_hp = hp;
     register_by_id();
     set_param(RT_INDEX_DARK_FALZ);
@@ -257,7 +258,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     node_tables.init(boss4_type3_model_node_specs, ARRAY_COUNT(boss4_type3_model_node_specs));
     prev_hp = hp;
     radius_shown = 0;
-    radius_hidden = dispatch_shared_handler_a(56)->values.integers[3];
+    radius_hidden = get_battle_movement_params(56)->values.integers[3];
     fade = 1.0f;
     fade_timer = 0;
     prev_node = NODE_CENTER;
@@ -1134,7 +1135,7 @@ void TBoss4Type3::update_homing() {
         }
         camera_mode = CAMERA_DEFAULT;
     }
-    n = dispatch_shared_handler_a(56)->values.integers[2];
+    n = get_battle_movement_params(56)->values.integers[2];
     if (n < 1 || n > 8) {
         n = 4;
     }
@@ -1192,7 +1193,7 @@ void TBoss4Type3::update_light_magic() {
         }
     }
     if (state_timer == 69) {
-        level = dispatch_shared_handler_a(56)->values.integers[0];
+        level = get_battle_movement_params(56)->values.integers[0];
         for (i = 0; i < 4; i++) {
             if (is_player_in_boss_area(i)) {
                 TargetCursorList targets;
@@ -1235,7 +1236,7 @@ void TBoss4Type3::update_dark_magic() {
     s32 i;
     f32 s;
     if (state_timer == 70) {
-        level = dispatch_shared_handler_a(56)->values.integers[1];
+        level = get_battle_movement_params(56)->values.integers[1];
         for (i = 0; i < TLobby::get_registered_player_count(); i++) {
             player = get_player_by_client_id(i);
             if (is_player_in_boss_area(i)) {

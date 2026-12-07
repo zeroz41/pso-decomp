@@ -39,9 +39,9 @@
 #include "pso/enemy/EnemyRtIndex.h"
 
 static const char *TBoss3VoloptCore_name = "TBoss3VoloptCore";
-static player_stats *core_combat_stats_a;
-static AttackParams *core_combat_stats_b;
-static ActorParamBlock *core_combat_stats_c;
+static player_stats *core_stats_params;
+static AttackParams *core_attack_params;
+static ActorParamBlock *core_resistance_params;
 static TBoss3VoloptOrbitSpeeds *core_orbit_speeds;
 static BmlResource *core_resources;
 s32 boss3_volopt_core_active_flag;
@@ -117,7 +117,7 @@ void TBoss3VoloptCore::init_params() {
     init_collision_body_parts(this, core_body_parts, 1);
     variant = 0;
     movementParameters = &core_movement;
-    recalc_combat_stats(core_combat_stats_a, core_combat_stats_b, core_combat_stats_c, 1.0f, 1.0f);
+    recalc_combat_stats(core_stats_params, core_attack_params, core_resistance_params, 1.0f, 1.0f);
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
@@ -154,10 +154,10 @@ TObjEnemy *TBoss3VoloptCore::create(EnemyPlacement *set_data) {
 
 void TBoss3VoloptCore::load_resources() {
     core_resources = boss3_volopt_resources;
-    core_combat_stats_a = register_boss(33);
-    core_combat_stats_b = dispatch_shared_handler_b(33);
-    core_combat_stats_c = register_object(33);
-    core_orbit_speeds = (TBoss3VoloptOrbitSpeeds *)dispatch_shared_handler_a(33);
+    core_stats_params = get_battle_stats_params(33);
+    core_attack_params = get_battle_attack_params(33);
+    core_resistance_params = get_battle_resistance_params(33);
+    core_orbit_speeds = (TBoss3VoloptOrbitSpeeds *)get_battle_movement_params(33);
 }
 
 void TBoss3VoloptCore::release() {}

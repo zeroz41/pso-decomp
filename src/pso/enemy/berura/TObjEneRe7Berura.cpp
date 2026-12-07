@@ -61,9 +61,9 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 extern "C" {
-player_stats *re7_berura_stat_handle_table[1];
-ActorParamBlock *re7_berura_shared_object_handles[1];
-void *re7_berura_handler_table_a[1];
+player_stats *re7_berura_stats_params[1];
+ActorParamBlock *re7_berura_resistance_params[1];
+void *re7_berura_movement_params[1];
 BmlResource *re7_berura_shared_resource;
 s32 re7_berura_demo_state;
 // the render flags demo_frame_callback/advance_state save while one node draws with 0x8000 cleared (name inferred)
@@ -84,15 +84,15 @@ SampledMotionPoints *belra_trail_buffer;
 extern TObjMotionAction re7_berura_animation_definitions[];
 }
 
-extern AttackParams *re7_berura_attack_stat_handles[];
+extern AttackParams *re7_berura_attack_params[];
 
 extern const NpcAnimationBinding ene_re7_berura_attack_def;
-// The lobby table ids load_static_resources registers: base stats
-// (register_boss), resistances (register_object), lobby parameters
-// (dispatch_shared_handler_a); see TObjEneDD::reset_hp. Names inferred.
-const s32 berura_base_stat_ids[1] = { 14 };
-const s32 berura_resist_stat_ids[1] = { 14 };
-const s32 berura_lobby_param_ids[1] = { 14 };
+// The battle-param row ids load_static_resources reads: stats (get_battle_stats_params),
+// resistances (get_battle_resistance_params), movement parameters (get_battle_movement_params);
+// see TObjEneDD::reset_hp. Names inferred.
+const s32 berura_stats_param_ids[1] = { 14 };
+const s32 berura_resistance_param_ids[1] = { 14 };
+const s32 berura_movement_param_ids[1] = { 14 };
 
 EnemyMoveParams berura_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
@@ -137,7 +137,7 @@ const NpcAnimationBinding ene_re7_berura_attack_def = { NULL, re7_berura_animati
 extern const Vec berura_shadow_scale = { 2.0f, 1.0f, 2.0f };
 
 f32 re7_berura_zero_vector[3]; // zeroed by the resource loader, never read
-AttackParams *re7_berura_attack_stat_handles[2];
+AttackParams *re7_berura_attack_params[2];
 TObjEneRe7BeruraPart re7_berura_detached_part_states[2];
 
 void TObjEneRe7BeruraPart::hide() {
@@ -233,16 +233,16 @@ void TObjEneRe7Berura::load_static_resources() {
         (NJS_MOTION *)re7_berura_shared_resource->motions[re7_berura_animation_definitions[2].motion].motion, pair,
         vecs);
     for (i = 0; i < 1; i++) {
-        re7_berura_stat_handle_table[i] = register_boss(berura_base_stat_ids[i]);
+        re7_berura_stats_params[i] = get_battle_stats_params(berura_stats_param_ids[i]);
     }
     for (s32 j = 0; j < 2; j++) {
-        re7_berura_attack_stat_handles[j] = dispatch_shared_handler_b(berura_attack_stat_ids[j]);
+        re7_berura_attack_params[j] = get_battle_attack_params(berura_attack_param_ids[j]);
     }
     for (i = 0; i < 1; i++) {
-        re7_berura_shared_object_handles[i] = register_object(berura_resist_stat_ids[i]);
+        re7_berura_resistance_params[i] = get_battle_resistance_params(berura_resistance_param_ids[i]);
     }
     for (i = 0; i < 1; i++) {
-        re7_berura_handler_table_a[i] = dispatch_shared_handler_a(berura_lobby_param_ids[i]);
+        re7_berura_movement_params[i] = get_battle_movement_params(berura_movement_param_ids[i]);
     }
     {
         NpcAnimationBinding atk = ene_re7_berura_attack_def;
@@ -294,9 +294,9 @@ void TObjEneRe7Berura::init_enemy() {
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(re7_berura_stat_handle_table[re7_berura_base_stat_rows[0]],
-             re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[0]],
-             re7_berura_shared_object_handles[re7_berura_resist_stat_rows[0]]);
+    reset_hp(re7_berura_stats_params[re7_berura_stats_param_rows[0]],
+             re7_berura_attack_params[re7_berura_attack_param_rows[0]],
+             re7_berura_resistance_params[re7_berura_resistance_param_rows[0]]);
     add_dark_attribute();
     movementParameters = &berura_init_params;
     initialize_enemy_state(RT_INDEX_DARK_BELRA);
@@ -600,15 +600,15 @@ void TObjEneRe7Berura::destroy_parts() {
 }
 
 void TObjEneRe7Berura::reload_stats_from_tables() {
-    this->reload_stats_keep_hp_tp(re7_berura_stat_handle_table[re7_berura_base_stat_rows[1]],
-                                  re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[1]],
-                                  re7_berura_shared_object_handles[re7_berura_resist_stat_rows[1]]);
+    this->reload_stats_keep_hp_tp(re7_berura_stats_params[re7_berura_stats_param_rows[1]],
+                                  re7_berura_attack_params[re7_berura_attack_param_rows[1]],
+                                  re7_berura_resistance_params[re7_berura_resistance_param_rows[1]]);
 }
 
 void TObjEneRe7Berura::reload_base_stats() {
-    reload_stats_keep_hp_tp(re7_berura_stat_handle_table[re7_berura_base_stat_rows[0]],
-                            re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[0]],
-                            re7_berura_shared_object_handles[re7_berura_resist_stat_rows[0]]);
+    reload_stats_keep_hp_tp(re7_berura_stats_params[re7_berura_stats_param_rows[0]],
+                            re7_berura_attack_params[re7_berura_attack_param_rows[0]],
+                            re7_berura_resistance_params[re7_berura_resistance_param_rows[0]]);
 }
 
 void TObjEneRe7Berura::play_band_sound() {

@@ -12,11 +12,11 @@ extern "C" {
 extern TObjMotionAction me3_stelth_animation_descriptors[13];
 extern const NJS_ARGB me3_stelth_offset_vec;
 extern const BreakUpParamRow me3_stelth_breakup_params;
-// TLobby kind ids, one list per TLobby table load_shared_resources registers them with.
-extern const s32 stelth_base_stat_ids[2];
-extern const s32 stelth_attack_stat_ids[2];
-extern const s32 stelth_resist_stat_ids[2];
-extern const s32 stelth_param_ids[2];
+// Battle-param row ids, one list per table load_shared_resources reads.
+extern const s32 stelth_stats_param_ids[2];
+extern const s32 stelth_attack_param_ids[2];
+extern const s32 stelth_resistance_param_ids[2];
+extern const s32 stelth_movement_param_ids[2];
 extern const char stelth_model[];
 extern const char stelth_t_wait_motion[];
 extern const char stelth_apper_motion[];

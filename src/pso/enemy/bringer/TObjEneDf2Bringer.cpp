@@ -121,10 +121,10 @@ TObjMotionAction bringer_motion_actions[11] = {
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
 
-player_stats *bringer_boss_stats_handle;
-AttackParams *bringer_boss_stats_ptr_b;
-ActorParamBlock *bringer_object_handle;
-BringerParameters *df2_bringer_params;
+player_stats *bringer_stats_params;
+AttackParams *bringer_attack_params;
+ActorParamBlock *bringer_resistance_params;
+BringerParameters *bringer_movement_params;
 BmlResource *TObjEneDf2Bringer::resource_bundle;
 s32 df2_bringer_render_node_index;
 s32 df2_bringer_render_rotation_x;
@@ -164,15 +164,15 @@ void TObjEneDf2Bringer::load_resources() {
     } else {
         resource_bundle = load_enemy_bml_resource(&bm_ene_df2_bringer_resource_descriptor);
     }
-    bringer_boss_stats_handle = register_boss(13);
-    bringer_boss_stats_ptr_b = dispatch_shared_handler_b(13);
-    bringer_object_handle = register_object(13);
-    df2_bringer_params = (BringerParameters *)dispatch_shared_handler_a(13);
+    bringer_stats_params = get_battle_stats_params(13);
+    bringer_attack_params = get_battle_attack_params(13);
+    bringer_resistance_params = get_battle_resistance_params(13);
+    bringer_movement_params = (BringerParameters *)get_battle_movement_params(13);
     df2_bringer_render_node_index = 0;
     df2_bringer_render_rotation_x = 0;
     df2_bringer_render_point_cursor = 0;
-    set_entry_value_clamped(4, df2_bringer_params->action4_speed);
-    set_entry_value_clamped(5, df2_bringer_params->action5_speed);
+    set_entry_value_clamped(4, bringer_movement_params->action4_speed);
+    set_entry_value_clamped(5, bringer_movement_params->action5_speed);
     SampledMotionPoints *sampled = new SampledMotionPoints(4, 7.0f, 14.0f, bringer_motion_actions[4].speed);
     df2_bringer_trail_buffer = sampled;
     {
@@ -265,7 +265,7 @@ void TObjEneDf2Bringer::init_enemy() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
-    reset_hp(bringer_boss_stats_handle, bringer_boss_stats_ptr_b, bringer_object_handle);
+    reset_hp(bringer_stats_params, bringer_attack_params, bringer_resistance_params);
     add_dark_attribute();
     this->movementParameters = &bringer_init_params;
     initialize_enemy_state(RT_INDEX_CHAOS_BRINGER);
@@ -420,7 +420,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
             if (obj_is_hit_receivable(player) && attack_target_history_add(attack_history, player) != 0) {
                 DirectAttackPayload h;
                 h.kind = ATTACK_KIND_PHYSICAL;
-                h.power = df2_bringer_params->rush_power;
+                h.power = bringer_movement_params->rush_power;
                 player->receive_direct_attack(this, h, 0, -1, -1);
                 if (is_player_entity_id(player->get_entity_id())) {
                     if (check_v2_mode()) {
@@ -766,7 +766,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
             transition_enemy_state(STATE_FADE_OUT);
-        } else if (destination_distance >= (f32)df2_bringer_params->rush_distance && rush_count < 2) {
+        } else if (destination_distance >= (f32)bringer_movement_params->rush_distance && rush_count < 2) {
             transition_enemy_state(STATE_RUSH);
         } else if (step == WALK_STEP_IN_REACH) {
             transition_enemy_state(STATE_SLASH);
@@ -784,7 +784,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
         rotation.y = approach_angle_limited(rotation.y, ang, 0x300);
         twist_angle =
             TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
-        prm = df2_bringer_params;
+        prm = bringer_movement_params;
         if (destination_distance <= (f32)prm->attack_distance) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
             t = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), t);
@@ -813,7 +813,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         status_flags &= ~7;
         step = RUSH_STEP_WIND_UP;
         counter = 0;
-        speed = df2_bringer_params->rush_speed;
+        speed = bringer_movement_params->rush_speed;
         clear_pointer_buffer(attack_history);
         set_active();
         break;
@@ -856,10 +856,11 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             spawn_particle_if_in_band();
             hit = 0;
             if (enemy_probe_wall_ahead(destination_direction.x, destination_direction.z,
-                                       30.0f * df2_bringer_params->rush_speed) != 0) {
+                                       30.0f * bringer_movement_params->rush_speed) != 0) {
                 hit = 1;
             }
-            move_clamped_on_ground(destination_direction.x, destination_direction.z, df2_bringer_params->rush_speed);
+            move_clamped_on_ground(destination_direction.x, destination_direction.z,
+                                   bringer_movement_params->rush_speed);
             if (has_move_failures(1)) {
                 hit = 1;
             }
@@ -882,7 +883,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             if (hit != 0) {
                 step = RUSH_STEP_BRAKE;
                 counter = 0;
-                stagger_timer = df2_bringer_params->stagger_frames;
+                stagger_timer = bringer_movement_params->stagger_frames;
                 status_flags &= ~4;
                 set_next_mode(STATE_STAGGER);
                 play_sound_effect(remap_sound_for_area(0x4003B40E), &position, 0, 0);
@@ -981,7 +982,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
             break;
         case SLASH_STEP_RECOVER:
             step++;
-            if ((f32)step >= df2_bringer_params->slash_recover_frames) {
+            if ((f32)step >= bringer_movement_params->slash_recover_frames) {
                 counter = SLASH_STEP_DONE;
             }
             break;
@@ -1136,7 +1137,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 }
             }
             if (is_passing_frame(14.0f)) {
-                f32 spd = (f32)df2_bringer_params->shot_speed;
+                f32 spd = (f32)bringer_movement_params->shot_speed;
                 if (drained_tp > 150) {
                     spd *= 2.0f;
                 } else if (drained_tp > 70) {

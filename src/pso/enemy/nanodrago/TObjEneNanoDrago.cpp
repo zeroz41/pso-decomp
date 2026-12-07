@@ -107,12 +107,12 @@ inline f32 xz_length_squared(Vec *v) {
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
-// inferred: the per-variant tables load_resources fetches from TLobby (register_boss,
-// dispatch_shared_handler_b, register_object; boss5_gryphon_base/attack/resistance_params twins)
-player_stats *nano_drago_base_params;
+// inferred: the per-variant rows load_resources fetches (get_battle_stats_params,
+// get_battle_attack_params, get_battle_resistance_params; boss5_gryphon_stats/attack/resistance_params twins)
+player_stats *nano_drago_stats_params;
 AttackParams *nano_drago_attack_params;
 ActorParamBlock *nano_drago_resistance_params;
-NanoDragoBehaviorParams *nano_drago_behavior_params;
+NanoDragoBehaviorParams *nano_drago_movement_params;
 BmlResource *nano_drago_entry_params_resource;
 // Filled by update_attack_parameters, read by the NanoDrago projectiles.
 f32 nano_drago_single_beam_speed;
@@ -184,7 +184,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     init_collision_body_parts(this, nano_drago_bodies, 2);
     bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &nano_drago_movement;
-    bind_enemy_combat_stats(nano_drago_base_params, nano_drago_attack_params, nano_drago_resistance_params);
+    bind_enemy_combat_stats(nano_drago_stats_params, nano_drago_attack_params, nano_drago_resistance_params);
     update_attack_parameters();
     requested_action = 0;
     set_animation(requested_action);
@@ -232,10 +232,10 @@ void TObjEneNanoDrago::load_resources() {
 
     resource = (u8 *)new BmlResource(1, &bm_ene_nanodrago_resource_descriptor, 0, 0, NULL);
     nano_drago_entry_params_resource = (BmlResource *)resource;
-    nano_drago_base_params = register_boss(26);
-    nano_drago_attack_params = dispatch_shared_handler_b(26);
-    nano_drago_resistance_params = register_object(26);
-    nano_drago_behavior_params = (NanoDragoBehaviorParams *)dispatch_shared_handler_a(26);
+    nano_drago_stats_params = get_battle_stats_params(26);
+    nano_drago_attack_params = get_battle_attack_params(26);
+    nano_drago_resistance_params = get_battle_resistance_params(26);
+    nano_drago_movement_params = (NanoDragoBehaviorParams *)get_battle_movement_params(26);
     NpcAnimationBinding binding = { nano_drago_entry_params_resource->motions, nanodrago_action_table, 0, 1, 12 };
     modelEntries = nano_drago_entry_params_resource->models;
     TObjNpcEnemy::register_animated_chunk(0x22, modelEntries[0].model, modelEntries[0].texlist, &binding, 15.0f, 0.0f);

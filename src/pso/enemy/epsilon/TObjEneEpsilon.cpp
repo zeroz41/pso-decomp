@@ -66,14 +66,14 @@ void TObjEneEpsilon::load_assets() {
     epsilon_bml_resource = new BmlResource(1, &epsilon_guard_resource_descriptor, 0, 0, NULL);
     epsilon_body_breakup_model = new TBreakUpMdlData(get_bml_model(epsilon_bml_resource, 5));
     epsilon_guard_breakup_model = new TBreakUpMdlData(get_bml_model(epsilon_bml_resource, 6));
-    epsilon_body_boss_stat_handle = register_boss(35);
-    epsilon_body_shared_handler_b = dispatch_shared_handler_b(35);
-    epsilon_body_registered_object_handle = register_object(35);
-    epsilon_body_shared_params = (EpsilonBodySharedParams *)dispatch_shared_handler_a(35);
-    epsilon_guard_boss_stat_handle = register_boss(36);
-    epsilon_guard_shared_handler_b = dispatch_shared_handler_b(36);
-    epsilon_guard_registered_object_handle = register_object(36);
-    epsilon_guard_movement_params = (TObjEneEpsilonGuardParams *)dispatch_shared_handler_a(36);
+    epsilon_body_stats_params = get_battle_stats_params(35);
+    epsilon_body_attack_params = get_battle_attack_params(35);
+    epsilon_body_resistance_params = get_battle_resistance_params(35);
+    epsilon_body_battle_movement_params = (EpsilonBodyMovementParams *)get_battle_movement_params(35);
+    epsilon_guard_stats_params = get_battle_stats_params(36);
+    epsilon_guard_attack_params = get_battle_attack_params(36);
+    epsilon_guard_resistance_params = get_battle_resistance_params(36);
+    epsilon_guard_movement_params = (TObjEneEpsilonGuardParams *)get_battle_movement_params(36);
     epsilon_guard_part_color_table[0] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->chunk_model->polygon_list;
     epsilon_guard_part_color_table[1] =
         (u8 *)get_bml_model(epsilon_bml_resource, 0)

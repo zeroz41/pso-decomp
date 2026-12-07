@@ -92,7 +92,8 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     TObjChara::velocity.y = 0.0f;
     TObjChara::velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(53), dispatch_shared_handler_b(53), register_object(53));
+    bind_enemy_combat_stats(get_battle_stats_params(53), get_battle_attack_params(53),
+                            get_battle_resistance_params(53));
     referenceHp = hp;
     register_by_id();
     set_param(RT_INDEX_UNKNOWN);
@@ -113,11 +114,11 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     spin_ratio = 0.0f;
     bob_angle = 65536.0f * random_ratio();
     bob_angle_step = FUSED_MUL_ADD(2184.0f, random_ratio(), 1092.0f);
-    max_speed = dispatch_shared_handler_a(53)->values.floats[0];
+    max_speed = get_battle_movement_params(53)->values.floats[0];
     if (max_speed <= one_third || max_speed > 5.833333f) {
         max_speed = 0.5833333f;
     }
-    max_speed_alt = dispatch_shared_handler_a(57)->values.floats[0];
+    max_speed_alt = get_battle_movement_params(57)->values.floats[0];
     if (max_speed_alt <= one_third || max_speed_alt > 10.208332f) {
         max_speed_alt = 1.0208333f;
     }

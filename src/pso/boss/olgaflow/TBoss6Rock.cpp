@@ -72,7 +72,7 @@ void TBoss6Rock::load_resources() {
     for (i = 0; i < ARRAY_COUNT(instance_table); i++) {
         instance_table[i] = NULL;
     }
-    boss6_rock_damage = dispatch_shared_handler_a(44)->values.floats[3];
+    boss6_rock_damage = get_battle_movement_params(44)->values.floats[3];
     if (boss6_rock_damage < 1) {
         boss6_rock_damage = 20;
     }

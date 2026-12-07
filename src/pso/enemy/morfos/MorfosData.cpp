@@ -8,7 +8,7 @@ __declspec(section ".rodata") const s32 morfos_attack_param_ids[2] = {
     80,
 };
 
-__declspec(section ".rodata") const s32 morfos_base_params_index[2] = {
+__declspec(section ".rodata") const s32 morfos_stats_params_index[2] = {
     0,
     0,
 };

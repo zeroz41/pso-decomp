@@ -85,9 +85,9 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
 
-player_stats *dellbiter_boss_stat_handle;
-AttackParams *dell_biter_shared_handler_param;
-ActorParamBlock *dellbiter_object_stat_handle;
+player_stats *dell_biter_stats_params;
+AttackParams *dell_biter_attack_params;
+ActorParamBlock *dell_biter_resistance_params;
 DelbiterMovementParameters *dell_biter_movement_params;
 BmlResource *dell_biter_shared_model_resource;
 s32 dell_biter_demo_script_step;
@@ -168,10 +168,10 @@ void TObjEneDellBiter::load_resources() {
     } else {
         dell_biter_shared_model_resource = load_enemy_bml_resource(&dell_biter_bml_resource);
     }
-    dellbiter_boss_stat_handle = register_boss(13);
-    dell_biter_shared_handler_param = dispatch_shared_handler_b(13);
-    dellbiter_object_stat_handle = register_object(13);
-    dell_biter_movement_params = (DelbiterMovementParameters *)dispatch_shared_handler_a(13);
+    dell_biter_stats_params = get_battle_stats_params(13);
+    dell_biter_attack_params = get_battle_attack_params(13);
+    dell_biter_resistance_params = get_battle_resistance_params(13);
+    dell_biter_movement_params = (DelbiterMovementParameters *)get_battle_movement_params(13);
     dell_biter_demo_script_step = 0;
     dell_biter_demo_rotate_x_angle = 0;
     dell_biter_demo_script_cursor = 0;
@@ -225,7 +225,7 @@ void TObjEneDellBiter::init_params() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
-    reset_hp(dellbiter_boss_stat_handle, dell_biter_shared_handler_param, dellbiter_object_stat_handle);
+    reset_hp(dell_biter_stats_params, dell_biter_attack_params, dell_biter_resistance_params);
     add_dark_attribute();
     movementParameters = &TObjEneDellBiter::param_table;
     initialize_enemy_state(RT_INDEX_DELBITER);
@@ -424,7 +424,7 @@ void TObjEneDellBiter::update_contact_attacks() {
         attack_bodies[1]->rotation.y = rotation.y;
         VecCopy(&attack_bodies[1]->position, &part_positions[1]);
         attack_bodies[1]->refresh_collision_body_centers();
-        AreaAttackContact attack = { dell_biter_shared_handler_param->get_atp_min(), 1 };
+        AreaAttackContact attack = { dell_biter_attack_params->get_atp_min(), 1 };
         if (is_confused()) {
             attack.contact_flags |= 2;
         }

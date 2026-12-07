@@ -40,9 +40,9 @@ void clear_cage_shot_in_flight(TObjEnemyCustom *boss) {
     boss->behavior_flags &= ~TBoss3VoloptP02::BEHAVIOR_FLAG_CAGE_SHOT_IN_FLIGHT;
 }
 
-// Float twin of TObjVoloptCage::get_int_param (volopt_cage_params).
+// Float twin of TObjVoloptCage::get_int_param (volopt_cage_movement_params).
 f32 TObjVoloptCage::get_float_param(s32 index) {
-    return volopt_cage_params->float_params[index];
+    return volopt_cage_movement_params->float_params[index];
 }
 
 TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 target) : TObjCollidable(owner) {

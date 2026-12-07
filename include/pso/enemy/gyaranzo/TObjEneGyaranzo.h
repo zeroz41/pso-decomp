@@ -94,7 +94,7 @@ extern BmlResource *gyaranzo_bml_resource;
 // The frame count after which spawn_missile_volley's missiles go off.
 extern s32 gyaranzo_missile_volley_end_time;
 
-// The Gyaranzo parameter table (dispatch_shared_handler_a(29)).
+// The Gyaranzo parameter table (get_battle_movement_params(29)).
 struct GyaranzoParameters {
     f32 floats[6];
     s32 ints[4];

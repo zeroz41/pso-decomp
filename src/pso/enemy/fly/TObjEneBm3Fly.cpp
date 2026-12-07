@@ -47,10 +47,10 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-player_stats *bm3_fly_boss_stat_handle;
+player_stats *bm3_fly_stats_params;
 AttackParams *bm3_fly_attack_params;
-ActorParamBlock *bm3_fly_resist_stats;
-Bm3FlyParameters *bm3_fly_lobby_params;
+ActorParamBlock *bm3_fly_resistance_params;
+Bm3FlyParameters *bm3_fly_movement_params;
 BmlResource *bm3_fly_nest_resources;
 TBreakUpMdlData *bm3_fly_breakup_model;
 
@@ -82,10 +82,10 @@ void TObjEneBm3Fly::load_resources() {
     bm3_fly_nest_resources = TObjEneBm3FlyNest::get_bml_resource();
     model = new TBreakUpMdlData(bm3_fly_nest_resources->models[0].model);
     bm3_fly_breakup_model = model;
-    bm3_fly_boss_stat_handle = register_boss(0);
-    bm3_fly_attack_params = dispatch_shared_handler_b(0);
-    bm3_fly_resist_stats = register_object(0);
-    bm3_fly_lobby_params = (Bm3FlyParameters *)dispatch_shared_handler_a(0);
+    bm3_fly_stats_params = get_battle_stats_params(0);
+    bm3_fly_attack_params = get_battle_attack_params(0);
+    bm3_fly_resistance_params = get_battle_resistance_params(0);
+    bm3_fly_movement_params = (Bm3FlyParameters *)get_battle_movement_params(0);
     {
         NpcAnimationBinding binding = bm3_fly_resource_binding_desc;
         binding.motions = bm3_fly_nest_resources->motions;
@@ -132,7 +132,7 @@ void TObjEneBm3Fly::init_child_params() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
-    this->reset_hp(bm3_fly_boss_stat_handle, bm3_fly_attack_params, bm3_fly_resist_stats);
+    this->reset_hp(bm3_fly_stats_params, bm3_fly_attack_params, bm3_fly_resistance_params);
     add_native_attribute();
     this->movementParameters = &bm3_fly_decision_row;
     this->initialize_enemy_state(RT_INDEX_MOTHMANT);
@@ -332,7 +332,7 @@ void TObjEneBm3Fly::update_dd_flag(f32 x, f32 z, f32 speed) {
 }
 
 void TObjEneBm3Fly::update_state_flag() {
-    if (enemy_turn_and_move_xz_slide(this->movementParameters->turn_speed, bm3_fly_lobby_params->distance) != 0) {
+    if (enemy_turn_and_move_xz_slide(this->movementParameters->turn_speed, bm3_fly_movement_params->distance) != 0) {
         this->status_flags |= BM3_FLY_SHADOW;
         return;
     }
@@ -757,7 +757,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             break;
         case ATTACK_STEP_WIND_UP:
             this->counter++;
-            if (this->counter >= bm3_fly_lobby_params->attack_wind_up_frames) {
+            if (this->counter >= bm3_fly_movement_params->attack_wind_up_frames) {
                 this->counter = 0;
                 this->step = ATTACK_STEP_STRIKE;
                 this->requested_action = 2;

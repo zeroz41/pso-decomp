@@ -127,11 +127,11 @@ BreakUpParamRow gyaranzo_death_breakup_params = {
     20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f,
 };
 
-player_stats *gyaranzo_boss_stats_handle;
+player_stats *gyaranzo_stats_params;
 
-AttackParams *gyaranzo_boss_stats_ptr_b;
+AttackParams *gyaranzo_attack_params;
 
-ActorParamBlock *gyaranzo_object_handle;
+ActorParamBlock *gyaranzo_resistance_params;
 
 GyaranzoParameters *gyaranzo_missile_param_table;
 
@@ -165,7 +165,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
     init_collision_body_parts(this, gyaranzo_collision_bodies, 1);
     variant = 0;
     movementParameters = &gyaranzo_move_params;
-    bind_enemy_combat_stats(gyaranzo_boss_stats_handle, gyaranzo_boss_stats_ptr_b, gyaranzo_object_handle);
+    bind_enemy_combat_stats(gyaranzo_stats_params, gyaranzo_attack_params, gyaranzo_resistance_params);
     init_params_from_table();
     requested_action = 0;
     set_animation(requested_action);
@@ -223,10 +223,10 @@ void TObjEneGyaranzo::load_resources() {
     gyaranzo_broken_node13 = find_model_node(gyaranzo_bml_resource->models[3].model, 13);
     gyaranzo_breakup_model_obj =
         new TBreakUpMdlData(gyaranzo_bml_resource->models[3].model, get_bml_motion(gyaranzo_bml_resource, 3), 54.0f);
-    gyaranzo_boss_stats_handle = register_boss(29);
-    gyaranzo_boss_stats_ptr_b = dispatch_shared_handler_b(29);
-    gyaranzo_object_handle = register_object(29);
-    gyaranzo_missile_param_table = (GyaranzoParameters *)dispatch_shared_handler_a(29);
+    gyaranzo_stats_params = get_battle_stats_params(29);
+    gyaranzo_attack_params = get_battle_attack_params(29);
+    gyaranzo_resistance_params = get_battle_resistance_params(29);
+    gyaranzo_missile_param_table = (GyaranzoParameters *)get_battle_movement_params(29);
     {
         NpcAnimationBinding pos = { NULL, gyaranzo_action_table, 0, 1, 8 };
         pos.motions = gyaranzo_bml_resource->motions;

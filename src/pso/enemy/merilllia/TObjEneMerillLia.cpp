@@ -74,10 +74,10 @@
 
 // TObjPlayer member defined in TObjControl.cpp with no declaration in TObjPlayer.h.
 
-player_stats **merill_lia_rock_stats_table;
-AttackParams **merill_lia_rock_buffer;
-ActorParamBlock **merill_lia_rock_aux_buffer;
-MerillLiaBehaviorParams **merill_lia_behavior_params;
+player_stats **merill_lia_stats_params;
+AttackParams **merill_lia_attack_params;
+ActorParamBlock **merill_lia_resistance_params;
+MerillLiaBehaviorParams **merill_lia_battle_movement_params;
 BmlResource *merill_lia_bml_resource;
 
 const char *merill_lia_model_names[3] = {
@@ -169,8 +169,8 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &merill_lia_collision_bodies[subtype], 1);
-    bind_enemy_combat_stats(merill_lia_rock_stats_table[subtype], merill_lia_rock_buffer[subtype],
-                            merill_lia_rock_aux_buffer[subtype]);
+    bind_enemy_combat_stats(merill_lia_stats_params[subtype], merill_lia_attack_params[subtype],
+                            merill_lia_resistance_params[subtype]);
     movementParameters = &merill_lia_movement_params[subtype];
     referenceHp = hp;
     update_prev_position();
@@ -188,12 +188,12 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     add_target_attributes(TARGET_ATTRIBUTE_A_BEAST);
     set_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     corpse_offset_y = 0.0f;
-    far_move_speed = merill_lia_behavior_params[subtype]->far_move_speed;
-    far_anim_speed = merill_lia_behavior_params[subtype]->far_anim_speed;
-    near_move_speed = merill_lia_behavior_params[subtype]->near_move_speed;
-    near_anim_speed = merill_lia_behavior_params[subtype]->near_anim_speed;
-    retreat_speed = merill_lia_behavior_params[subtype]->retreat_speed;
-    react_hp_ratio = merill_lia_behavior_params[subtype]->react_hp_percent / 100.0f;
+    far_move_speed = merill_lia_battle_movement_params[subtype]->far_move_speed;
+    far_anim_speed = merill_lia_battle_movement_params[subtype]->far_anim_speed;
+    near_move_speed = merill_lia_battle_movement_params[subtype]->near_move_speed;
+    near_anim_speed = merill_lia_battle_movement_params[subtype]->near_anim_speed;
+    retreat_speed = merill_lia_battle_movement_params[subtype]->retreat_speed;
+    react_hp_ratio = merill_lia_battle_movement_params[subtype]->react_hp_percent / 100.0f;
     appearing = 1;
     mode = MODE_FADE_IN;
     requested_action = 1;
@@ -219,18 +219,18 @@ void TObjEneMerillLia::load_resources() {
     merill_lia_collision_bodies[0].radius = 7.0f;
     merill_lia_collision_bodies[1].radius = 7.0f;
     merill_lia_collision_bodies[2].radius = 8.0f;
-    merill_lia_rock_stats_table = new player_stats *[2];
-    merill_lia_rock_buffer = new AttackParams *[2];
-    merill_lia_rock_aux_buffer = new ActorParamBlock *[2];
-    merill_lia_behavior_params = new MerillLiaBehaviorParams *[2];
-    merill_lia_rock_stats_table[0] = register_boss(75);
-    merill_lia_rock_stats_table[1] = register_boss(76);
-    merill_lia_rock_buffer[0] = dispatch_shared_handler_b(78);
-    merill_lia_rock_buffer[1] = dispatch_shared_handler_b(79);
-    merill_lia_rock_aux_buffer[0] = register_object(74);
-    merill_lia_rock_aux_buffer[1] = register_object(75);
-    merill_lia_behavior_params[0] = (MerillLiaBehaviorParams *)dispatch_shared_handler_a(74);
-    merill_lia_behavior_params[1] = (MerillLiaBehaviorParams *)dispatch_shared_handler_a(75);
+    merill_lia_stats_params = new player_stats *[2];
+    merill_lia_attack_params = new AttackParams *[2];
+    merill_lia_resistance_params = new ActorParamBlock *[2];
+    merill_lia_battle_movement_params = new MerillLiaBehaviorParams *[2];
+    merill_lia_stats_params[0] = get_battle_stats_params(75);
+    merill_lia_stats_params[1] = get_battle_stats_params(76);
+    merill_lia_attack_params[0] = get_battle_attack_params(78);
+    merill_lia_attack_params[1] = get_battle_attack_params(79);
+    merill_lia_resistance_params[0] = get_battle_resistance_params(74);
+    merill_lia_resistance_params[1] = get_battle_resistance_params(75);
+    merill_lia_battle_movement_params[0] = (MerillLiaBehaviorParams *)get_battle_movement_params(74);
+    merill_lia_battle_movement_params[1] = (MerillLiaBehaviorParams *)get_battle_movement_params(75);
     {
         s16 ids[2] = { 44, 46 };
         NpcAnimationBinding motions = { NULL, merill_lia_action_table, 0, 2, 12 };
@@ -244,21 +244,21 @@ void TObjEneMerillLia::load_resources() {
 }
 
 void TObjEneMerillLia::free_resources() {
-    if (merill_lia_rock_stats_table != NULL) {
-        delete[] merill_lia_rock_stats_table;
-        merill_lia_rock_stats_table = NULL;
+    if (merill_lia_stats_params != NULL) {
+        delete[] merill_lia_stats_params;
+        merill_lia_stats_params = NULL;
     }
-    if (merill_lia_rock_buffer != NULL) {
-        delete[] merill_lia_rock_buffer;
-        merill_lia_rock_buffer = NULL;
+    if (merill_lia_attack_params != NULL) {
+        delete[] merill_lia_attack_params;
+        merill_lia_attack_params = NULL;
     }
-    if (merill_lia_rock_aux_buffer != NULL) {
-        delete[] merill_lia_rock_aux_buffer;
-        merill_lia_rock_aux_buffer = NULL;
+    if (merill_lia_resistance_params != NULL) {
+        delete[] merill_lia_resistance_params;
+        merill_lia_resistance_params = NULL;
     }
-    if (merill_lia_behavior_params != NULL) {
-        delete[] merill_lia_behavior_params;
-        merill_lia_behavior_params = NULL;
+    if (merill_lia_battle_movement_params != NULL) {
+        delete[] merill_lia_battle_movement_params;
+        merill_lia_battle_movement_params = NULL;
     }
     if (merill_lia_bml_resource != NULL) {
         delete merill_lia_bml_resource;
@@ -763,7 +763,7 @@ void TObjEneMerillLia::update_kafun_attack() {
             }
             pop_matrix();
             TTecKafun::create(this, &pos, ATTACK_KIND_POISON, 211, get_clamped_level(),
-                              merill_lia_behavior_params[subtype]->kafun_value, 20.0f);
+                              merill_lia_battle_movement_params[subtype]->kafun_value, 20.0f);
             play_kafun_sound();
         }
         if (action_flags != 4) {

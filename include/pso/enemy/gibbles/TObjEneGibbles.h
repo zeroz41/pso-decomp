@@ -9,7 +9,7 @@ struct TObjPlayer;
 #include "pso/render/RenderFadeState.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
-// gibbles_ai_parameters, dispatch_shared_handler_a(61) (names inferred)
+// gibbles_battle_movement_params, get_battle_movement_params(61) (names inferred)
 struct GibblesAiParams {
     f32 pad_00;
     f32 attack_recovery; // frames it rests after the three-hit attack
@@ -40,7 +40,7 @@ struct TObjEneGibbles : public TObjEnemy {
         MODE_WANDER = 11,
     };
 
-    // attack_kind: the row of gibbles_combat_stat_entries, named after the mode
+    // attack_kind: the row of gibbles_attack_params, named after the mode
     // run_attack_action starts for it.
     enum attack_choice_id {
         COMBAT_ATTACK = 0,
@@ -148,7 +148,7 @@ struct TObjEneGibbles : public TObjEnemy {
     // 0x80 jump queued after a hit, 0x100 attacking (hits do not stagger it)
     s32 status_flags;
     u32 target_class_mask;    // the player classes it prefers (1 << preferred_class), tested in refresh_target
-    s16 attack_kind;          // attack_choice_id: row of gibbles_combat_stat_entries
+    s16 attack_kind;          // attack_choice_id: row of gibbles_attack_params
     s16 combo_count;          // (name inferred) finished MODE_PUNCH attacks; two clear the 0x108 flags
     s32 armor_state;          // 0x101 full, 0x102 above half, 0x103 cracked, 0 broken; 0x107/0x10E on a guard/hit
     s32 reported_armor_state; // armor_state as last copied by sync_state while on the ground

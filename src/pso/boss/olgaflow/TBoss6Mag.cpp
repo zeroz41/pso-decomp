@@ -112,7 +112,8 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = NULL;
-    bind_enemy_combat_stats(register_boss(46), dispatch_shared_handler_b(46), register_object(46));
+    bind_enemy_combat_stats(get_battle_stats_params(46), get_battle_attack_params(46),
+                            get_battle_resistance_params(46));
     referenceHp = hp;
     initial_hp = hp;
     register_by_id();
@@ -127,7 +128,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     init_motion_state();
     capture = ModelNodePositionCapture::create(boss6_mag_capture_nodes, node_positions);
     copy_mag_target(&chase_target, (TBoss6MagTarget *)&boss6_mag_initial_target);
-    tuning = (f32 *)dispatch_shared_handler_a(46);
+    tuning = (f32 *)get_battle_movement_params(46);
     dead_duration = (s32)tuning[0];
     if ((f32)dead_duration <= 0.0f) {
         dead_duration = 150;

@@ -509,9 +509,11 @@ void TObjEneSlimeOne::initialize_slime_instance_state() {
     this->velocity.x = 0.0f;
     this->target = NULL;
     if (*variant == 0) {
-        this->bind_enemy_combat_stats(register_boss(48), dispatch_shared_handler_b(48), register_object(48));
+        this->bind_enemy_combat_stats(get_battle_stats_params(48), get_battle_attack_params(48),
+                                      get_battle_resistance_params(48));
     } else {
-        this->bind_enemy_combat_stats(register_boss(52), dispatch_shared_handler_b(52), register_object(52));
+        this->bind_enemy_combat_stats(get_battle_stats_params(52), get_battle_attack_params(52),
+                                      get_battle_resistance_params(52));
     }
     this->referenceHp = this->hp;
     this->register_by_id();
@@ -1323,7 +1325,7 @@ TObjEneSlimeWaterBomb::TObjEneSlimeWaterBomb(TObjEneSlimeOne *parent, TObjEneSli
     movement.z = 0.6f * c;
     lifetime = 0.0f;
     particle = create_particle_emitter(&position, 207);
-    attack_power = *(f32 *)dispatch_shared_handler_a(slime_attack_param_by_variant[this->owner->get_variant()]);
+    attack_power = *(f32 *)get_battle_movement_params(slime_attack_param_by_variant[this->owner->get_variant()]);
     if (attack_power < 0.0f) {
         attack_power = 0.0f;
     }
@@ -1509,7 +1511,7 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     }
     hit.kind = ATTACK_KIND_PHYSICAL;
     result = 0;
-    hit.power = *(s16 *)register_boss(slime_tail_attack_param_ids[this->owner->get_variant()]);
+    hit.power = *(s16 *)get_battle_stats_params(slime_tail_attack_param_ids[this->owner->get_variant()]);
     id = find_nearest_visible_player(this, 0, 25.0f);
     if (id != NO_ENTITY_ID && id != this->last_hit_player) {
         e = get_player_by_client_id(id);

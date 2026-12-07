@@ -22,8 +22,8 @@ struct EpsilonGuardAttackPatterns {
     s32 v[20][4];
 };
 
-// The shared table dispatch_shared_handler_a(35) returns for the body.
-struct EpsilonBodySharedParams {
+// The row get_battle_movement_params(35) returns for the body.
+struct EpsilonBodyMovementParams {
     u8 pad_00[0x4];
     f32 fire_step;  // how far the fire travels per frame toward the target (the fire state)
     f32 fire_power; // power of the fire explosion's direct attack (the fire state)
@@ -204,11 +204,11 @@ public:
 
 LAYOUT_ASSERT(TObjEneEpsilonBody_size, sizeof(TObjEneEpsilonBody) == 0x514);
 
-// Stat handles and shared parameters the resource loader registers with TLobby for the body.
-extern player_stats *epsilon_body_boss_stat_handle;
-extern AttackParams *epsilon_body_shared_handler_b;
-extern ActorParamBlock *epsilon_body_registered_object_handle;
-extern EpsilonBodySharedParams *epsilon_body_shared_params;
+// The battle-param rows TObjEneEpsilon::load_assets fetches for the body.
+extern player_stats *epsilon_body_stats_params;
+extern AttackParams *epsilon_body_attack_params;
+extern ActorParamBlock *epsilon_body_resistance_params;
+extern EpsilonBodyMovementParams *epsilon_body_battle_movement_params;
 
 TObjEnemy *create_TObjEneEpsilonBody(EnemyPlacement *set_data);
 

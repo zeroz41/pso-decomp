@@ -49,10 +49,11 @@ struct CopyDataObject {
     CopyDataBlk b;
 };
 
-BattleMovementParams *dispatch_shared_handler_a(s32 index);
-ActorParamBlock *register_object(s32 index);
-AttackParams *dispatch_shared_handler_b(s32 index);
-player_stats *register_boss(s32 index);
+// The one-argument getters read the current difficulty's tables (get_battle_param_* with battle_parameter_difficulty).
+BattleMovementParams *get_battle_movement_params(s32 index);
+ActorParamBlock *get_battle_resistance_params(s32 index);
+AttackParams *get_battle_attack_params(s32 index);
+player_stats *get_battle_stats_params(s32 index);
 s32 calc_alpha_shifted(f32 alpha);
 f32 calc_location_text_x_offset();
 f32 calc_clock_x_offset();

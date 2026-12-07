@@ -357,7 +357,7 @@ player_stats *get_battle_param_stats(s32 difficulty, s32 index) {
     return &battle_param_stats[index];
 }
 
-player_stats *register_boss(s32 index) {
+player_stats *get_battle_stats_params(s32 index) {
     return get_battle_param_stats(battle_parameter_difficulty, index);
 }
 
@@ -365,7 +365,7 @@ AttackParams *get_battle_param_attack(s32 difficulty, s32 index) {
     return &battle_param_attacks[index];
 }
 
-AttackParams *dispatch_shared_handler_b(s32 index) {
+AttackParams *get_battle_attack_params(s32 index) {
     return get_battle_param_attack(battle_parameter_difficulty, index);
 }
 
@@ -373,7 +373,7 @@ ActorParamBlock *get_battle_param_resistance(s32 difficulty, s32 index) {
     return &battle_param_resistances[index];
 }
 
-ActorParamBlock *register_object(s32 index) {
+ActorParamBlock *get_battle_resistance_params(s32 index) {
     return get_battle_param_resistance(battle_parameter_difficulty, index);
 }
 
@@ -381,7 +381,7 @@ BattleMovementParams *get_battle_param_movement(s32 difficulty, s32 index) {
     return &battle_param_movement[index];
 }
 
-BattleMovementParams *dispatch_shared_handler_a(s32 index) {
+BattleMovementParams *get_battle_movement_params(s32 index) {
     return get_battle_param_movement(battle_parameter_difficulty, index);
 }
 

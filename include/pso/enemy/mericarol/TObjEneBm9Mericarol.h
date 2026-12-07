@@ -161,13 +161,13 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     TParticleCtrl *charge_effect; // destroyed when the shot ends, as the Re2 Flower twin's
 };
 
-extern TObjEneBm9MericarolParams *mericarol_species_param_table[TObjEneBm9Mericarol::SPECIES_COUNT];
+extern TObjEneBm9MericarolParams *mericarol_species_movement_params[TObjEneBm9Mericarol::SPECIES_COUNT];
 
-// MericarolData.cpp: the battle-parameter ids of the three species, one table per TLobby lookup.
-extern const u32 mericarol_species_hp_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_attack_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_resist_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
-extern const u32 mericarol_species_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
+// MericarolData.cpp: the battle-parameter ids of the three species, one table per getter.
+extern const u32 mericarol_species_stats_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
+extern const u32 mericarol_species_attack_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
+extern const u32 mericarol_species_resistance_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
+extern const u32 mericarol_species_movement_param_ids[TObjEneBm9Mericarol::SPECIES_COUNT];
 
 LAYOUT_ASSERT(TObjEneBm9MericarolParams_size, sizeof(TObjEneBm9MericarolParams) == 0x30);
 LAYOUT_ASSERT(TObjEneBm9MericarolFadeOffset, offsetof(TObjEneBm9Mericarol, appear_fade) == 0x46C);

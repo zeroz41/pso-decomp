@@ -260,7 +260,8 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     velocity.y = 0.0f;
     velocity.x = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(43), dispatch_shared_handler_b(43), register_object(43));
+    bind_enemy_combat_stats(get_battle_stats_params(43), get_battle_attack_params(43),
+                            get_battle_resistance_params(43));
     referenceHp = hp;
     register_by_id();
     set_param(RT_INDEX_OLGA_FLOW);
@@ -749,7 +750,7 @@ void TBoss6Type1::draw_part_motions() {
 }
 
 void TBoss6Type1::load_params_from_table() {
-    const BattleMovementParams *rec = dispatch_shared_handler_a(43);
+    const BattleMovementParams *rec = get_battle_movement_params(43);
     this->beam_damage = (s32)rec->values.floats[0];
     if ((f32)this->beam_damage <= 0.0f) {
         this->beam_damage = (s32)param_table[0];
@@ -794,7 +795,7 @@ void TBoss6Type1::load_params_from_table() {
     if (this->laser_fire_time <= 0) {
         this->laser_fire_time = (s32)param_table[9];
     }
-    this->low_hp_float_time = (s32)dispatch_shared_handler_a(47)->values.floats[5];
+    this->low_hp_float_time = (s32)get_battle_movement_params(47)->values.floats[5];
     if ((f32)this->low_hp_float_time <= 0.0f) {
         this->low_hp_float_time = (s32)param_table[11];
     }

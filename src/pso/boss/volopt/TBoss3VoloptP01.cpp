@@ -52,10 +52,10 @@ static const char *TBoss3VoloptP01_class_name = "TBoss3VoloptP01";
 static const Vec volopt_p01_node_origin = { 0.0f, 0.0f, 0.0f };
 static const DirectAttackPayload volopt_p01_zonde_attack = { ATTACK_KIND_THUNDER, 0.0f };
 
-static player_stats *volopt_p01_boss_stat_handle_a;
-static AttackParams *volopt_p01_shared_handler_b;
-static ActorParamBlock *volopt_p01_object_handle;
-static TBoss3VoloptP01Params *volopt_p01_shared_handler_handle;
+static player_stats *volopt_p01_stats_params;
+static AttackParams *volopt_p01_attack_params;
+static ActorParamBlock *volopt_p01_resistance_params;
+static TBoss3VoloptP01Params *volopt_p01_movement_params;
 BmlResource *TBoss3VoloptP01::resource_bundle;
 TBreakUpMdlData *TBoss3VoloptP01::breakup_model;
 static NJS_OBJECT *volopt_p01_chunk_list;
@@ -92,7 +92,7 @@ void TBoss3VoloptP01::load_model(s32 index) {
 }
 
 s32 TBoss3VoloptP01::get_shared_value(s32 index) {
-    return volopt_p01_shared_handler_handle->values[index];
+    return volopt_p01_movement_params->values[index];
 }
 
 void TargetCursorRecord::init_cursor_record() {
@@ -145,8 +145,7 @@ void TBoss3VoloptP01::init_params() {
     init_collision_body_parts(this, &volopt_p01_collision_parts, 1);
     variant = 0;
     movementParameters = &volopt_p01_movement;
-    recalc_combat_stats(volopt_p01_boss_stat_handle_a, volopt_p01_shared_handler_b, volopt_p01_object_handle, 1.0f,
-                        1.0f);
+    recalc_combat_stats(volopt_p01_stats_params, volopt_p01_attack_params, volopt_p01_resistance_params, 1.0f, 1.0f);
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
@@ -178,10 +177,10 @@ void TBoss3VoloptP01::init_breakup_effect() {
     resource_bundle = boss3_volopt_resources;
     breakup_model = new TBreakUpMdlData(resource_bundle->models[17].model);
     volopt_p01_chunk_list = find_model_node(resource_bundle->models[17].model, 13);
-    volopt_p01_boss_stat_handle_a = register_boss(34);
-    volopt_p01_shared_handler_b = dispatch_shared_handler_b(34);
-    volopt_p01_object_handle = register_object(34);
-    volopt_p01_shared_handler_handle = (TBoss3VoloptP01Params *)dispatch_shared_handler_a(34);
+    volopt_p01_stats_params = get_battle_stats_params(34);
+    volopt_p01_attack_params = get_battle_attack_params(34);
+    volopt_p01_resistance_params = get_battle_resistance_params(34);
+    volopt_p01_movement_params = (TBoss3VoloptP01Params *)get_battle_movement_params(34);
     volopt_p01_breakup_color_ptr = reinterpret_cast<u8 *>(volopt_p01_chunk_list->chunk_model->polygon_list);
 }
 

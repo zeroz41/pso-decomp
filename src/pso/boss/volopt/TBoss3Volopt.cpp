@@ -393,9 +393,9 @@ void TBoss3Volopt::load_resources() {
     TObjVoloptCage::init_break_model();
     volopt_p02_id = NO_ENTITY_ID;
     volopt_resources_loaded = 0;
-    volopt_phase1_camera = (VoloptCameraParams *)dispatch_shared_handler_a(39);
-    volopt_phase2_camera = (VoloptCameraParams *)dispatch_shared_handler_a(40);
-    volopt_cage_camera = (VoloptCameraParams *)dispatch_shared_handler_a(41);
+    volopt_phase1_camera = (VoloptCameraParams *)get_battle_movement_params(39);
+    volopt_phase2_camera = (VoloptCameraParams *)get_battle_movement_params(40);
+    volopt_cage_camera = (VoloptCameraParams *)get_battle_movement_params(41);
 }
 
 void TBoss3Volopt::free_parts() {

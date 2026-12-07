@@ -82,10 +82,11 @@ extern const char *bm_ene_df1_saver_motion_names[12];
 }
 SaverNodePoint saver_particle_node_position;
 extern "C" {
-player_stats *saver_boss_stat_handle;
-AttackParams **player_object_ptr_array;
-ActorParamBlock *saver_object_stat_handle;
-f32 *saver_ai_params; // [0] attack motion speed, [1] attack recovery frames, [2] walk speed, [3] walk motion speed
+player_stats *saver_stats_params;
+AttackParams **saver_attack_params;
+ActorParamBlock *saver_resistance_params;
+// [0] attack motion speed, [1] attack recovery frames, [2] walk speed, [3] walk motion speed
+f32 *saver_battle_movement_params;
 BmlResource *saver_bml_resource;
 s16 *saver_scroll_polygons; // polygon list whose uvs run_task scrolls once a frame
 s32 saver_scroll_tick;
@@ -176,7 +177,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     init_collision_body_parts(this, saver_collision_body_part_table, 1);
     attack_index = ATTACK_INDEX_SLASH;
     step_counter = 0;
-    bind_enemy_combat_stats(saver_boss_stat_handle, player_object_ptr_array[attack_index], saver_object_stat_handle);
+    bind_enemy_combat_stats(saver_stats_params, saver_attack_params[attack_index], saver_resistance_params);
     movementParameters = &saver_move_params;
     referenceHp = hp;
     update_prev_position();
@@ -236,13 +237,13 @@ void initialize_saver_resources(void) {
     saver_nail_trail_points->sample_node_offsets(saver_bml_resource->models[0].model,
                                                  (saver_bml_resource->motions[saver_action_table[3].motion].motion), 25,
                                                  &pos, &dir);
-    player_object_ptr_array = new AttackParams *[3];
-    saver_boss_stat_handle = register_boss(82);
-    player_object_ptr_array[0] = dispatch_shared_handler_b(87);
-    player_object_ptr_array[2] = dispatch_shared_handler_b(88);
-    player_object_ptr_array[1] = dispatch_shared_handler_b(89);
-    saver_object_stat_handle = register_object(81);
-    saver_ai_params = (f32 *)dispatch_shared_handler_a(81);
+    saver_attack_params = new AttackParams *[3];
+    saver_stats_params = get_battle_stats_params(82);
+    saver_attack_params[0] = get_battle_attack_params(87);
+    saver_attack_params[2] = get_battle_attack_params(88);
+    saver_attack_params[1] = get_battle_attack_params(89);
+    saver_resistance_params = get_battle_resistance_params(81);
+    saver_battle_movement_params = (f32 *)get_battle_movement_params(81);
     NpcAnimationBinding init = saver_init_binding_desc;
     init.motions = saver_bml_resource->motions;
     TObjNpcEnemy::register_animated_chunk(0x1A, saver_bml_resource->models[0].model,
@@ -251,9 +252,9 @@ void initialize_saver_resources(void) {
 }
 
 void TObjEneSaver::free_resources() {
-    if (player_object_ptr_array != NULL) {
-        delete[] player_object_ptr_array;
-        player_object_ptr_array = NULL;
+    if (saver_attack_params != NULL) {
+        delete[] saver_attack_params;
+        saver_attack_params = NULL;
     }
     if (saver_attack_trail_points != NULL) {
         delete saver_attack_trail_points;
@@ -794,7 +795,7 @@ void TObjEneSaver::update_move_toward_target() {
         switch (phase) {
         case MOVE_TOWARD_TARGET_PHASE_PICK_DESTINATION: {
             if (select_enemy_destination(this, t->body_center, 1) != 0) {
-                set_override_speed(saver_ai_params[3]);
+                set_override_speed(saver_battle_movement_params[3]);
                 phase = MOVE_TOWARD_TARGET_PHASE_APPROACH;
                 copy_position_if_valid(this, body_center);
                 apply_actor_gravity(this, NULL, 0.0f);
@@ -802,8 +803,8 @@ void TObjEneSaver::update_move_toward_target() {
             break;
         }
         case MOVE_TOWARD_TARGET_PHASE_APPROACH: {
-            enemy_move_toward(this, movementParameters->turn_speed, t->body_center, 0, saver_ai_params,
-                              saver_ai_params[2]);
+            enemy_move_toward(this, movementParameters->turn_speed, t->body_center, 0, saver_battle_movement_params,
+                              saver_battle_movement_params[2]);
             dist = horizontal_distance_squared(&move_destination, &position);
             if (dist < 22500.0f) {
                 state_flags &= ~0x10;
@@ -853,9 +854,9 @@ s32 TObjEneSaver::is_target_in_attack_range() {
             flags = state_flags;
             if (flags & 8) {
                 attack_index = ATTACK_INDEX_NAIL;
-                if (dist <= (radius + player_object_ptr_array[attack_index]->get_attack_range()) *
-                                (radius + player_object_ptr_array[attack_index]->get_attack_range()) &&
-                    ang <= player_object_ptr_array[attack_index]->get_attack_angle()) {
+                if (dist <= (radius + saver_attack_params[attack_index]->get_attack_range()) *
+                                (radius + saver_attack_params[attack_index]->get_attack_range()) &&
+                    ang <= saver_attack_params[attack_index]->get_attack_angle()) {
                     return 1;
                 }
             } else if (flags & 0x10) {
@@ -866,9 +867,9 @@ s32 TObjEneSaver::is_target_in_attack_range() {
                 }
             } else {
                 attack_index = ATTACK_INDEX_SLASH;
-                if (dist <= (radius + player_object_ptr_array[attack_index]->get_attack_range()) *
-                                (radius + player_object_ptr_array[attack_index]->get_attack_range()) &&
-                    ang <= player_object_ptr_array[attack_index]->get_attack_angle()) {
+                if (dist <= (radius + saver_attack_params[attack_index]->get_attack_range()) *
+                                (radius + saver_attack_params[attack_index]->get_attack_range()) &&
+                    ang <= saver_attack_params[attack_index]->get_attack_angle()) {
                     return 1;
                 }
             }
@@ -889,7 +890,7 @@ void TObjEneSaver::run_attack_action() {
         if ((s32)(RADIANS_TO_ANGLE * a) < 16) {
             phase = ATTACK_PHASE_WIND_UP;
             requested_action = 2;
-            set_override_speed(*saver_ai_params);
+            set_override_speed(*saver_battle_movement_params);
         } else {
             phase = ATTACK_PHASE_TURN;
             requested_action = 1;
@@ -907,7 +908,7 @@ void TObjEneSaver::run_attack_action() {
         requested_action = 4;
         break;
     }
-    bind_enemy_combat_stats(NULL, player_object_ptr_array[attack_index], NULL);
+    bind_enemy_combat_stats(NULL, saver_attack_params[attack_index], NULL);
     bodies->flags |= COLLISION_BODY_ENABLED;
     actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE);
     actorFlags |= 0x200000;
@@ -971,7 +972,7 @@ void TObjEneSaver::state_attack() {
             if (a < 16) {
                 phase = ATTACK_PHASE_WIND_UP;
                 requested_action = 2;
-                set_override_speed(saver_ai_params[0]);
+                set_override_speed(saver_battle_movement_params[0]);
                 if (check_path_obstructed(this, &target->body_center) == 1) {
                     velocity.x = velocity.y = velocity.z = 0.0f;
                 } else {
@@ -1038,7 +1039,7 @@ void TObjEneSaver::state_attack() {
         }
         if (action_flags != 4) {
             phase = ATTACK_PHASE_REST;
-            resetTimer = saver_ai_params[1];
+            resetTimer = saver_battle_movement_params[1];
         }
         break;
     case ATTACK_PHASE_REST:

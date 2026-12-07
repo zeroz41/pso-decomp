@@ -952,9 +952,9 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    base_params = register_boss(44);
-    attack_params = dispatch_shared_handler_b(44);
-    resistance_params = register_object(44);
+    base_params = get_battle_stats_params(44);
+    attack_params = get_battle_attack_params(44);
+    resistance_params = get_battle_resistance_params(44);
     bind_enemy_combat_stats(base_params, attack_params, resistance_params);
     register_entity_by_id(this);
     actorFlags |= ACTOR_FLAG_HIDDEN;

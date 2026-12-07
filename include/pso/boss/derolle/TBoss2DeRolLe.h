@@ -42,7 +42,7 @@ struct DeRolLeActionTargetPacket : game_subcommand {
     s32 target_id;
 };
 
-// Boss parameter block 15 from dispatch_shared_handler_a (TBoss7DeRolLeCParams is its twin).
+// Boss parameter block 15 from get_battle_movement_params (TBoss7DeRolLeCParams is its twin).
 struct TBoss2DeRolLeParams {
     f32 laser_power;      // the laser hit's attack power
     f32 bullet_power;     // TBoss2PhotonBullet's attack power
@@ -274,7 +274,7 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
         MOTION_COUNT = 17,
     };
 
-    // The attack stats reload_stats_for_phase loads (the rows of attack_params_table).
+    // The attack stats reload_stats_for_phase loads (the rows of battle_attack_params).
     enum stat_phase_id {
         STAT_PHASE_DEFAULT = 0,   // the boss's own attacks
         STAT_PHASE_CEIL_JUNK = 1, // a ceiling junk piece landing on a player (hit_with_ceil_junk_stats)
@@ -421,7 +421,7 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     TBoss2MotionProfile motion_x;     // drives position.x (TBoss7DeRolLeC's motion_x)
     TBoss2MotionProfile motion_z;     // drives position.z
     f32 height_offset;                // body height the render matrix is translated by (render)
-    s32 body_max_hp;                  // derolle_params[0]->body_hp
+    s32 body_max_hp;                  // de_rol_le_movement_params[0]->body_hp
     s32 body_hp;                      // drained by hits after the shell breaks; at 0 should_start_death is true
     // Drained by hits while the shell is whole; at 0 the shell breaks (FLAG_SHELL_BROKEN |
     // FLAG_BODY_BREAKUP_REQUESTED).
@@ -443,12 +443,12 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     TParticleCtrl *splash_ctrls[6]; // splash emitters kept on the joints (update_particle_ctrls)
     s32 splash_joint;               // when set, the joint the first splash pair moves to for one update
     static TBoss2DeRolLe *instance;
-    static ActorParamBlock *resistance_params[1];
-    static player_stats *base_params[1];
-    static AttackParams *attack_params_table[3];
+    static ActorParamBlock *battle_resistance_params[1];
+    static player_stats *battle_stats_params[1];
+    static AttackParams *battle_attack_params[3];
     static const Vec position_point_table[4];
     static Vec mine_ground_targets[5];
-    static s32 shared_handler_id_table[3];
+    static s32 attack_param_ids[3];
 };
 
 LAYOUT_ASSERT(TBoss2DeRolLe_size, sizeof(TBoss2DeRolLe) == 0x75C);

@@ -200,11 +200,11 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     void spawn_recoil_dust(Vec *dir);
 };
 
-// Stat ids of the two variants (WolfData); load_resources registers them with TLobby.
-extern const u32 wolf_base_stat_ids[2];
-extern const u32 wolf_attack_stat_ids[2];
-extern const u32 wolf_resist_stat_ids[2];
-extern const u32 wolf_param_ids[2];
+// Battle-param row ids of the two variants (WolfData), read by load_resources through get_battle_*_params.
+extern const u32 wolf_stats_param_ids[2];
+extern const u32 wolf_attack_param_ids[2];
+extern const u32 wolf_resistance_param_ids[2];
+extern const u32 wolf_movement_param_ids[2];
 
 LAYOUT_ASSERT(WolfOffset_current_target, offsetof(TObjEneBm5Wolf, current_target) == 0x390);
 LAYOUT_ASSERT(WolfOffset_destination, offsetof(TObjEneBm5Wolf, destination) == 0x394);

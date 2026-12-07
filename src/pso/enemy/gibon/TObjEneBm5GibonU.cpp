@@ -132,10 +132,10 @@ TObjMotionAction gibon_u_action_table[17] = {
 };
 const char *bm5_gibon_u_class_name = "TObjEneBm5GibonU";
 const NpcAnimationBinding bm5_gibon_u_spawn_params = { NULL, gibon_u_action_table, 0, 1, 17 };
-__declspec(section ".data") player_stats *bm5_gibon_u_stat_params[2];
-__declspec(section ".data") AttackParams *gibon_stat_handle_a_table[2];
-__declspec(section ".data") ActorParamBlock *gibon_stat_handle_b_table[2];
-__declspec(section ".data") u8 *gibon_param_table[2];
+__declspec(section ".data") player_stats *gibon_stats_params[2];
+__declspec(section ".data") AttackParams *gibon_attack_params[2];
+__declspec(section ".data") ActorParamBlock *gibon_resistance_params[2];
+__declspec(section ".data") u8 *gibon_battle_movement_params[2];
 __declspec(section ".data") f32 bm5_gibon_u_zero_vector[3]; // zeroed by the resource loader, never read
 }
 
@@ -227,10 +227,10 @@ void TObjEneBm5GibonU::load_resources() {
     v[1] = 0.0f;
     v[2] = 0.0f;
     for (i = 0; i < 2; i++) {
-        bm5_gibon_u_stat_params[i] = register_boss(gibon_base_stat_ids[i]);
-        gibon_stat_handle_a_table[i] = dispatch_shared_handler_b(gibon_attack_stat_ids[i]);
-        gibon_stat_handle_b_table[i] = register_object(gibon_resist_stat_ids[i]);
-        gibon_param_table[i] = (u8 *)dispatch_shared_handler_a(gibon_param_ids[i]);
+        gibon_stats_params[i] = get_battle_stats_params(gibon_stats_param_ids[i]);
+        gibon_attack_params[i] = get_battle_attack_params(gibon_attack_param_ids[i]);
+        gibon_resistance_params[i] = get_battle_resistance_params(gibon_resistance_param_ids[i]);
+        gibon_battle_movement_params[i] = (u8 *)get_battle_movement_params(gibon_movement_param_ids[i]);
     }
     NpcAnimationBinding sp = bm5_gibon_u_spawn_params;
     m = bm5_gibon_u_model_archive;
@@ -298,7 +298,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
     b = this->is_leader ? 1 : 0;
-    this->reset_hp(bm5_gibon_u_stat_params[b], gibon_stat_handle_a_table[b], gibon_stat_handle_b_table[b]);
+    this->reset_hp(gibon_stats_params[b], gibon_attack_params[b], gibon_resistance_params[b]);
     this->add_native_attribute();
     this->movementParameters = &bm5_gibon_u_movement_parameters;
     if (this->is_leader != 0) {

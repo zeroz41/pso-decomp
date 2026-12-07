@@ -659,8 +659,8 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     velocity.z = 1.2f * cos_table_lookup(ang) / scale;
     velocity.y = -6.0f / scale;
     speed = 6.0f;
-    damage = dispatch_shared_handler_a(56)->values.integers[4];
-    homing_rate = dispatch_shared_handler_a(56)->values.floats[0];
+    damage = get_battle_movement_params(56)->values.integers[4];
+    homing_rate = get_battle_movement_params(56)->values.floats[0];
     if (homing_rate < 0.0f || homing_rate > 1.0f) {
         homing_rate = 0.5f;
     }

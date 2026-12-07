@@ -236,11 +236,11 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     }
 };
 
-// Stat ids of the normal and the leader variant (GibonData); load_resources registers them with TLobby.
-extern const u32 gibon_base_stat_ids[2];
-extern const u32 gibon_attack_stat_ids[2];
-extern const u32 gibon_resist_stat_ids[2];
-extern const u32 gibon_param_ids[2];
+// Battle-param row ids of the normal and the leader variant (GibonData), read by load_resources.
+extern const u32 gibon_stats_param_ids[2];
+extern const u32 gibon_attack_param_ids[2];
+extern const u32 gibon_resistance_param_ids[2];
+extern const u32 gibon_movement_param_ids[2];
 
 LAYOUT_ASSERT(TObjEneBm5GibonU_size, sizeof(TObjEneBm5GibonU) == 0x568);
 LAYOUT_ASSERT(TObjEneBm5GibonU_pack_node, offsetof(TObjEneBm5GibonU, pack_node) == 0x3C0);

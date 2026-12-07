@@ -96,9 +96,9 @@
 
 // TObjEneDD.cpp's view-detail distances.
 
-player_stats *recobox_boss_register_id;
+player_stats *recobox_stats_params;
 AttackParams *recobox_attack_params;
-ActorParamBlock *recobox_shared_object_handle;
+ActorParamBlock *recobox_resistance_params;
 
 EnemyMoveParams TObjEneRecobox::movement = { 225.0f, 0.0f, 0x600 };
 
@@ -169,7 +169,7 @@ TObjMotionAction recobox_animation_entries[4] = {
 
 Vec recobox_zero_vector; // zeroed by the resource loader, never read
 
-BattleMovementParams *recobox_behavior_params;
+BattleMovementParams *recobox_movement_params;
 
 BmlResource *recobox_static_instance;
 
@@ -194,10 +194,10 @@ void TObjEneRecobox::load_resources() {
         }
         recobox_static_instance = res;
     }
-    recobox_boss_register_id = register_boss(65);
-    recobox_attack_params = dispatch_shared_handler_b(65);
-    recobox_shared_object_handle = register_object(65);
-    recobox_behavior_params = dispatch_shared_handler_a(65);
+    recobox_stats_params = get_battle_stats_params(65);
+    recobox_attack_params = get_battle_attack_params(65);
+    recobox_resistance_params = get_battle_resistance_params(65);
+    recobox_movement_params = get_battle_movement_params(65);
     TObjEneRecon::load_resources();
     {
         NpcAnimationBinding binding = recobox_resource_binding_desc;
@@ -260,7 +260,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(recobox_boss_register_id, recobox_attack_params, recobox_shared_object_handle);
+    reset_hp(recobox_stats_params, recobox_attack_params, recobox_resistance_params);
     add_machine_attribute();
     movementParameters = &movement;
     initialize_enemy_state(RT_INDEX_RECOBOX);

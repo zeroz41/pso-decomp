@@ -113,7 +113,7 @@ void TBoss6RockChase::damage_players_in_range() {
     s32 i;
     TObjPlayer *player;
     f32 range = boss6_rock_chase_model_radius_table[size_kind].radius;
-    damage = dispatch_shared_handler_a(44)->values.floats[3];
+    damage = get_battle_movement_params(44)->values.floats[3];
     if (damage < 1) {
         damage = 20;
     }

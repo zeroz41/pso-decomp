@@ -26,9 +26,9 @@ static const NJS_ARGB joint_flash_colors[TBoss2Joint::FLASH_COUNT] = {
 const char *TBoss2Joint::name = "TBoss2Joint";
 static const u32 joint_white_rgb = 0x00FFFFFF;
 
-__declspec(section ".data") s32 TBoss2Joint::param_table[2] = { 16, 16 };
-__declspec(section ".data") s32 TBoss2Joint::attack_stats[2] = { 15, 15 };
-__declspec(section ".data") s32 TBoss2Joint::resistance_stats[2] = { 16, 16 };
+__declspec(section ".data") s32 TBoss2Joint::stats_param_ids[2] = { 16, 16 };
+__declspec(section ".data") s32 TBoss2Joint::attack_param_ids[2] = { 15, 15 };
+__declspec(section ".data") s32 TBoss2Joint::resistance_param_ids[2] = { 16, 16 };
 EnemyMoveParams TBoss2Joint::movement = { 225.0f, 0.0f, 0x600 };
 CollisionBody TBoss2Joint::body = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
 
@@ -97,8 +97,8 @@ void TBoss2Joint::init_params() {
     model = NULL;
     texlist = 0;
     init_model(&TBoss2Joint::body, 1);
-    reset_hp(register_boss(param_table[0]), dispatch_shared_handler_b(attack_stats[0]),
-             register_object(resistance_stats[0]));
+    reset_hp(get_battle_stats_params(stats_param_ids[0]), get_battle_attack_params(attack_param_ids[0]),
+             get_battle_resistance_params(resistance_param_ids[0]));
     hp = 20000;
     hpmax = 20000;
     add_altered_beast_attribute();
@@ -193,8 +193,8 @@ void TBoss2Joint::enable_body_collision() {
 // Breaks the shell: marks it broken, reloads the broken stats and throws the breakup pieces.
 void TBoss2Joint::break_shell() {
     joint_flags |= SHELL_BROKEN;
-    reload_stats_keep_hp_tp(register_boss(param_table[1]), dispatch_shared_handler_b(attack_stats[1]),
-                            register_object(resistance_stats[1]));
+    reload_stats_keep_hp_tp(get_battle_stats_params(stats_param_ids[1]), get_battle_attack_params(attack_param_ids[1]),
+                            get_battle_resistance_params(resistance_param_ids[1]));
     hp = 20000;
     hpmax = 20000;
     new TBoss2JointBreakUp(this, &position);

@@ -239,7 +239,7 @@ public:
 };
 
 extern BmlResource *volopt_p02_resources;
-extern VoloptP02Params *volopt_p02_params;
+extern VoloptP02Params *volopt_p02_movement_params;
 
 void handle_6x18_vol_opt2_boss_actions(game_subcommand *subcommand);
 

@@ -159,7 +159,8 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    bind_enemy_combat_stats(register_boss(55), dispatch_shared_handler_b(55), register_object(55));
+    bind_enemy_combat_stats(get_battle_stats_params(55), get_battle_attack_params(55),
+                            get_battle_resistance_params(55));
     referenceHp = hp;
     register_by_id();
     set_param(RT_INDEX_DARK_FALZ);
@@ -179,18 +180,18 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     angle = 0;
     move_count = 0;
     target_player = NO_ENTITY_ID;
-    move_frames = floor_to_float(dispatch_shared_handler_a(55)->values.floats[0]);
+    move_frames = floor_to_float(get_battle_movement_params(55)->values.floats[0]);
     if (move_frames < 1 || move_frames > 25) {
         move_frames = 4;
     }
     move_frames *= 75;
     move_turn_frames = move_frames - 7;
-    v = dispatch_shared_handler_a(55)->values.integers[0];
+    v = get_battle_movement_params(55)->values.integers[0];
     if (v < 1 || v > 4) {
         v = 1;
     }
     stop_action = v + 8;
-    resta_level = dispatch_shared_handler_a(55)->values.integers[1];
+    resta_level = get_battle_movement_params(55)->values.integers[1];
     if (resta_level < 0 || resta_level > 14) {
         resta_level = 0;
     }
@@ -602,7 +603,7 @@ void TBoss4Type2::choose_action_after_move() {
 void TBoss4Type2::apply_resta_heal() {
     s16 power = stat_block->stats.mst;
     drain_player_hp(target_player,
-                    (power / 5) + (s32)TTecResta::calc_heal_amount(dispatch_shared_handler_a(55)->values.integers[1]));
+                    (power / 5) + (s32)TTecResta::calc_heal_amount(get_battle_movement_params(55)->values.integers[1]));
 }
 
 void TBoss4Type2::spawn_bishi_around_players() {
@@ -815,10 +816,10 @@ void TBoss4Type2::beam_update() {
         p.x = __fmadds(20.0f, beam_side.x, p.x);
         p.z = __fmadds(20.0f, beam_side.z, p.z);
         if (idx == 0) {
-            TTecRaBarta::create(this, &p, &p, ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rabarta_level);
+            TTecRaBarta::create(this, &p, &p, ((TBoss4Type2Params *)get_battle_movement_params(54))->rabarta_level);
         } else {
             const TBoss4Type2Params *params =
-                reinterpret_cast<const TBoss4Type2Params *>(dispatch_shared_handler_a(54));
+                reinterpret_cast<const TBoss4Type2Params *>(get_battle_movement_params(54));
             TTecRaFoie::create(this, &p, &p, params->rafoie_level);
         }
         add_radar_scaled_marker(&p, RADAR_ENEMY_COLOR, 1, 1, 2.5f);

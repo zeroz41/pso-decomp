@@ -202,7 +202,7 @@ void TObjEneDelDepth::load_assets() {
                                               shared_resource->models[1].texlist, &info,
                                               TObjEneDelDepth_collision_body_parts[0].radius, 0.0f);
     }
-    tune_params = (DelDepthParameters *)dispatch_shared_handler_a(48);
+    tune_params = (DelDepthParameters *)get_battle_movement_params(48);
 }
 
 void TObjEneDelDepth::free_shared_data() {
@@ -236,7 +236,8 @@ void TObjEneDelDepth::init() {
     this->velocity.y = 0.0f;
     velocity.x = 0.0f;
     this->target = 0;
-    this->bind_enemy_combat_stats(register_boss(48), dispatch_shared_handler_b(48), register_object(48));
+    this->bind_enemy_combat_stats(get_battle_stats_params(48), get_battle_attack_params(48),
+                                  get_battle_resistance_params(48));
     this->referenceHp = this->hp;
     register_by_id();
     this->movementParameters = 0;

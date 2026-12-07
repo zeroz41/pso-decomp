@@ -10,7 +10,7 @@
 class TObjEneMe1Canadin_EffLine;
 class TParticleCtrl;
 
-// The kind's parameter block (kind_params, from dispatch_shared_handler_a); the field layout is
+// The kind's parameter block (kind_params, from get_battle_movement_params); the field layout is
 // shared with TObjEneMe1GeeParams.
 struct TObjEneMe1CanadinParams {
     f32 melee_speed;         // chase step of the melee attack
@@ -231,11 +231,11 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void update_fade_sequence();
 };
 
-// Stat ids of the three kinds (CanadinData); load_resources registers them with TLobby.
-extern const u32 canadin_base_stat_ids[3];
-extern const u32 canadin_attack_stat_ids[3];
-extern const u32 canadin_resist_stat_ids[3];
-extern const u32 canadin_param_ids[3];
+// Battle-param row ids of the three kinds (CanadinData), read by load_resources through get_battle_*_params.
+extern const u32 canadin_stats_param_ids[3];
+extern const u32 canadin_attack_param_ids[3];
+extern const u32 canadin_resistance_param_ids[3];
+extern const u32 canadin_movement_param_ids[3];
 
 LAYOUT_ASSERT(TObjEneMe1Canadin_size, sizeof(TObjEneMe1Canadin) == 0x4CC);
 

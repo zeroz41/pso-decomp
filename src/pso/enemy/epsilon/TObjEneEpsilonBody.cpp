@@ -54,10 +54,10 @@ struct NJS_OBJECT;
 // Per-colour attack kind of the guards: fire, ice, thunder, dark (get_table_value_by_index).
 // Per-colour weapon special kind the body is immune to (get_immune_special_kind).
 
-player_stats *epsilon_body_boss_stat_handle;
-AttackParams *epsilon_body_shared_handler_b;
-ActorParamBlock *epsilon_body_registered_object_handle;
-EpsilonBodySharedParams *epsilon_body_shared_params;
+player_stats *epsilon_body_stats_params;
+AttackParams *epsilon_body_attack_params;
+ActorParamBlock *epsilon_body_resistance_params;
+EpsilonBodyMovementParams *epsilon_body_battle_movement_params;
 s32 epsilon_guard_camera_sample_phase;
 s32 *epsilon_guard_angle_sample_write_ptr;
 Vec *epsilon_guard_camera_sample_read_ptr;
@@ -123,7 +123,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     set_motion_list(epsilon_bml_resource->motions);
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(epsilon_body_boss_stat_handle, epsilon_body_shared_handler_b, epsilon_body_registered_object_handle);
+    reset_hp(epsilon_body_stats_params, epsilon_body_attack_params, epsilon_body_resistance_params);
     add_machine_attribute();
     movementParameters = &epsilon_body_movement_params;
     wall_reach = 10.0f;
@@ -133,7 +133,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     copy_argb(&color, (NJS_ARGB *)&epsilon_body_colors[color_index]);
     fire_phase_timer = fire_phase_frames;
     guard_phase_timer = guard_phase_frames;
-    attack_pattern_timer = epsilon_body_shared_params->attack_pattern_frames;
+    attack_pattern_timer = epsilon_body_battle_movement_params->attack_pattern_frames;
     action_step = 0;
     action_timer = 0;
     fire_timer = 0;
@@ -432,7 +432,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                         d->y += 10.0f;
                         if (project_actor_to_ground(this, d, 0) != 0) {
                             action_timer = FIRE_SHOT_STEP_TRAVEL;
-                            fire_timer = epsilon_body_shared_params->fire_travel_frames;
+                            fire_timer = epsilon_body_battle_movement_params->fire_travel_frames;
                         }
                     }
                 }
@@ -447,7 +447,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             VecCopy(&b, d);
             subtract_vector(&a, d);
             normalize_vector_xz(&a);
-            s = epsilon_body_shared_params->fire_step;
+            s = epsilon_body_battle_movement_params->fire_step;
             b.x = __fmadds(a.x, s, b.x);
             b.y += 10.0f;
             b.z = __fmadds(a.z, s, b.z);
@@ -457,7 +457,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             fire_timer--;
             if (fire_timer <= 0) {
                 action_timer = FIRE_SHOT_STEP_FUSE;
-                fire_timer = epsilon_body_shared_params->fire_fuse_frames;
+                fire_timer = epsilon_body_battle_movement_params->fire_fuse_frames;
             }
             play_persistent_sound(0x4003BC47, this, &position, 0, 0);
             break;
@@ -475,7 +475,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                     if (player != 0 && horizontal_distance_squared(&player->position, d) <= 1600.0f) {
                         DirectAttackPayload t;
                         t.kind = ATTACK_KIND_FIRE;
-                        t.power = epsilon_body_shared_params->fire_power;
+                        t.power = epsilon_body_battle_movement_params->fire_power;
                         if (player->receive_direct_attack(this, t, 0, -1, -1) > 0.0f) {
                             player->set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
                         }
@@ -587,7 +587,7 @@ void TObjEneEpsilonBody::action(s32 reason) {
                 update_attack_pattern();
                 if (flags & 0x10) {
                     action_step = REST_STEP_PAUSE;
-                    action_timer = epsilon_body_shared_params->rest_frames;
+                    action_timer = epsilon_body_battle_movement_params->rest_frames;
                 }
             }
             break;
@@ -1144,7 +1144,7 @@ void TObjEneEpsilonBody::update_attack_pattern() {
         }
     } else if (all_guard_state_flags_set()) {
         flags |= 0x400;
-        attack_pattern_timer = epsilon_body_shared_params->attack_pattern_frames;
+        attack_pattern_timer = epsilon_body_battle_movement_params->attack_pattern_frames;
     }
 }
 

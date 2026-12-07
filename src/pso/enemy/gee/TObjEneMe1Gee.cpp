@@ -126,10 +126,10 @@ const char *me1_gee_fade_command_streams[5] = {
 
 const char *me1_gee_class_name = "TObjEneMe1Gee";
 
-static player_stats *gee_boss_stat_handle_table[3];
-static AttackParams *gee_shared_handler_b_table[3];
-static ActorParamBlock *gee_object_handle_table[3];
-static TObjEneMe1GeeParams *gee_shared_handler_a_table[3];
+static player_stats *gee_stats_params[3];
+static AttackParams *gee_attack_params[3];
+static ActorParamBlock *gee_resistance_params[3];
+static TObjEneMe1GeeParams *gee_movement_params[3];
 static Vec gee_camera_ctrl_vec;
 
 void TObjEneMe1Gee::load_resources() {
@@ -147,11 +147,11 @@ void TObjEneMe1Gee::load_resources() {
     }
     TObjEneMe1Gee_NEEDLE::init_global();
     gee_model_node7 = find_model_node(me1_gee_resource_bundle->models->model, 7);
-    for (i = 0; i < ARRAY_COUNT(gee_boss_stat_handle_table); i++) {
-        gee_boss_stat_handle_table[i] = register_boss(gee_base_stat_ids[i]);
-        gee_shared_handler_b_table[i] = dispatch_shared_handler_b(gee_attack_stat_ids[i]);
-        gee_object_handle_table[i] = register_object(gee_resist_stat_ids[i]);
-        gee_shared_handler_a_table[i] = (TObjEneMe1GeeParams *)dispatch_shared_handler_a(gee_param_ids[i]);
+    for (i = 0; i < ARRAY_COUNT(gee_stats_params); i++) {
+        gee_stats_params[i] = get_battle_stats_params(gee_stats_param_ids[i]);
+        gee_attack_params[i] = get_battle_attack_params(gee_attack_param_ids[i]);
+        gee_resistance_params[i] = get_battle_resistance_params(gee_resistance_param_ids[i]);
+        gee_movement_params[i] = (TObjEneMe1GeeParams *)get_battle_movement_params(gee_movement_param_ids[i]);
     }
     me1_gee_render_node_index = 0;
     p = new TBreakUpMdlData(me1_gee_resource_bundle->models->model);
@@ -228,8 +228,7 @@ void TObjEneMe1Gee::init_state() {
     this->requested_action = 0;
     set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
-    this->reset_hp(gee_boss_stat_handle_table[this->kind], gee_shared_handler_b_table[this->kind],
-                   gee_object_handle_table[this->kind]);
+    this->reset_hp(gee_stats_params[this->kind], gee_attack_params[this->kind], gee_resistance_params[this->kind]);
     this->add_native_attribute();
     this->movementParameters = &me1_gee_init_params;
     this->initialize_enemy_state(RT_INDEX_GEE);
@@ -238,7 +237,7 @@ void TObjEneMe1Gee::init_state() {
     this->enemy_init_validate_period(45);
     this->set_active();
     this->actorFlags |= 0x01000000;
-    this->kind_params = gee_shared_handler_a_table[this->kind];
+    this->kind_params = gee_movement_params[this->kind];
     this->fade.reset_color();
     this->upper_hover_height = 45.0f;
     this->hover_height = 15.0f;

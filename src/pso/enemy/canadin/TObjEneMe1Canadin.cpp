@@ -121,10 +121,10 @@ const DragonAttackParams canadin_discharge_attack_params = { 3, 5.0f, 3.0f, { 3.
 const DragonAttackParams canadin_self_destruct_attack_params = { 3, 10.0f, 20.0f, { 3.0f, 1 } };
 const char *me1_canadin_class_name = "TObjEneMe1Canadin";
 const char *me1_canadin_leader_class_name = "TObjEneMe1CanadinLeader";
-player_stats *canadin_boss_stat_handle_table[3];
-AttackParams *canadin_shared_handler_b_table[3];
-ActorParamBlock *canadin_object_handle_table[3];
-TObjEneMe1CanadinParams *canadin_shared_handler_a_table[3];
+player_stats *canadin_stats_params[3];
+AttackParams *canadin_attack_params[3];
+ActorParamBlock *canadin_resistance_params[3];
+TObjEneMe1CanadinParams *canadin_movement_params[3];
 Vec canadin_node_origin;
 }
 
@@ -146,11 +146,12 @@ void TObjEneMe1Canadin::load_resources() {
     } else {
         bm_ene_me1_mb_resource = load_enemy_bml_resource(&bm_ene_me1_mb_resource_descriptor);
     }
-    for (i = 0; i < ARRAY_COUNT(canadin_boss_stat_handle_table); i++) {
-        canadin_boss_stat_handle_table[i] = register_boss(canadin_base_stat_ids[i]);
-        canadin_shared_handler_b_table[i] = dispatch_shared_handler_b(canadin_attack_stat_ids[i]);
-        canadin_object_handle_table[i] = register_object(canadin_resist_stat_ids[i]);
-        canadin_shared_handler_a_table[i] = (TObjEneMe1CanadinParams *)dispatch_shared_handler_a(canadin_param_ids[i]);
+    for (i = 0; i < ARRAY_COUNT(canadin_stats_params); i++) {
+        canadin_stats_params[i] = get_battle_stats_params(canadin_stats_param_ids[i]);
+        canadin_attack_params[i] = get_battle_attack_params(canadin_attack_param_ids[i]);
+        canadin_resistance_params[i] = get_battle_resistance_params(canadin_resistance_param_ids[i]);
+        canadin_movement_params[i] =
+            (TObjEneMe1CanadinParams *)get_battle_movement_params(canadin_movement_param_ids[i]);
     }
     me1_canadin_render_node_index = 0;
     canadin_leader_breakup_model = new TBreakUpMdlData(bm_ene_me1_mb_resource->models[1].model);
@@ -231,8 +232,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(canadin_boss_stat_handle_table[kind], canadin_shared_handler_b_table[kind],
-             canadin_object_handle_table[kind]);
+    reset_hp(canadin_stats_params[kind], canadin_attack_params[kind], canadin_resistance_params[kind]);
     add_machine_attribute();
     movementParameters = &canadin_setup_param_block;
     initialize_enemy_state(RT_INDEX_CANADINE);
@@ -241,7 +241,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     enemy_init_validate_period(45);
     set_active();
     actorFlags |= 0x01000000;
-    kind_params = canadin_shared_handler_a_table[kind];
+    kind_params = canadin_movement_params[kind];
     fade.reset_color();
     upper_hover_height = 45.0f;
     hover_height = 15.0f;

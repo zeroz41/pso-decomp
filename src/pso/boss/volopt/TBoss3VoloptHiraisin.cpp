@@ -49,10 +49,10 @@ static CollisionBody volopt_hiraisin_body_parts[1] = {
 };
 // clang-format on
 
-static player_stats *volopt_hiraisin_stats;
-static AttackParams *volopt_hiraisin_stats_b;
-static ActorParamBlock *volopt_hiraisin_object_params;
-static BattleMovementParams *volopt_hiraisin_stat_table;
+static player_stats *volopt_hiraisin_stats_params;
+static AttackParams *volopt_hiraisin_attack_params;
+static ActorParamBlock *volopt_hiraisin_resistance_params;
+static BattleMovementParams *volopt_hiraisin_movement_params;
 static BmlResource *volopt_hiraisin_resources;
 static NJS_OBJECT *volopt_hiraisin_spin_node;
 static TBreakUpMdlData *volopt_hiraisin_breakup_model;
@@ -95,7 +95,8 @@ void TBoss3VoloptHiraisin::init_params() {
     init_collision_body_parts(this, volopt_hiraisin_body_parts, 1);
     variant = 0;
     movementParameters = &volopt_hiraisin_movement;
-    recalc_combat_stats(volopt_hiraisin_stats, volopt_hiraisin_stats_b, volopt_hiraisin_object_params, 1.0f, 1.0f);
+    recalc_combat_stats(volopt_hiraisin_stats_params, volopt_hiraisin_attack_params, volopt_hiraisin_resistance_params,
+                        1.0f, 1.0f);
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
@@ -126,10 +127,10 @@ void TBoss3VoloptHiraisin::init_models() {
     volopt_hiraisin_spin_node->evalflags &= ~NJD_EVAL_UNIT_ANG;
     breakup = new TBreakUpMdlData(get_bml_model(volopt_hiraisin_resources, 16));
     volopt_hiraisin_breakup_model = breakup;
-    volopt_hiraisin_stats = register_boss(36);
-    volopt_hiraisin_stats_b = dispatch_shared_handler_b(36);
-    volopt_hiraisin_object_params = register_object(36);
-    volopt_hiraisin_stat_table = dispatch_shared_handler_a(36);
+    volopt_hiraisin_stats_params = get_battle_stats_params(36);
+    volopt_hiraisin_attack_params = get_battle_attack_params(36);
+    volopt_hiraisin_resistance_params = get_battle_resistance_params(36);
+    volopt_hiraisin_movement_params = get_battle_movement_params(36);
 }
 
 void TBoss3VoloptHiraisin::destroy() {

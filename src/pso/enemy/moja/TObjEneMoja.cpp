@@ -123,10 +123,10 @@ const char *moja_name = "TObjEneMoja";
 
 // What load_resources sets up and free_resources releases: the combat stat
 // blocks of the two variants, the archive and the punch's sampled trail.
-player_stats **moja_boss_stats_handles;
+player_stats **moja_stats_params;
 AttackParams **moja_attack_params;
-ActorParamBlock **moja_object_handles;
-BattleMovementParams **moja_behavior_params;
+ActorParamBlock **moja_resistance_params;
+BattleMovementParams **moja_battle_movement_params;
 BmlResource *moja_bml_resource;
 SampledMotionPoints *moja_punch_points;
 
@@ -162,8 +162,8 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     set_requested_action(requested_action);
     init_collision_body_parts(this, &moja_collision_body, 1);
     attack = ATTACK_PUNCH;
-    bind_enemy_combat_stats(moja_boss_stats_handles[variant], moja_attack_params[attack + variant * ATTACK_COUNT],
-                            moja_object_handles[variant]);
+    bind_enemy_combat_stats(moja_stats_params[variant], moja_attack_params[attack + variant * ATTACK_COUNT],
+                            moja_resistance_params[variant]);
     movementParameters = &moja_movement_params[variant];
     referenceHp = hp;
     update_prev_position();
@@ -216,22 +216,22 @@ void TObjEneMoja::load_resources() {
     points->sample_node_offsets(moja_bml_resource->models[1].model,
                                 (NJS_MOTION *)moja_bml_resource->motions[moja_motion_actions[3].motion].motion, 38,
                                 &first, &second);
-    moja_boss_stats_handles = new player_stats *[2];
+    moja_stats_params = new player_stats *[2];
     moja_attack_params = new AttackParams *[6];
-    moja_object_handles = new ActorParamBlock *[2];
-    moja_behavior_params = new BattleMovementParams *[2];
-    moja_boss_stats_handles[0] = register_boss(73);
-    moja_boss_stats_handles[1] = register_boss(74);
-    moja_attack_params[0] = dispatch_shared_handler_b(72);
-    moja_attack_params[1] = dispatch_shared_handler_b(73);
-    moja_attack_params[2] = dispatch_shared_handler_b(74);
-    moja_attack_params[3] = dispatch_shared_handler_b(75);
-    moja_attack_params[4] = dispatch_shared_handler_b(76);
-    moja_attack_params[5] = dispatch_shared_handler_b(77);
-    moja_object_handles[0] = register_object(72);
-    moja_object_handles[1] = register_object(73);
-    moja_behavior_params[0] = dispatch_shared_handler_a(72);
-    moja_behavior_params[1] = dispatch_shared_handler_a(73);
+    moja_resistance_params = new ActorParamBlock *[2];
+    moja_battle_movement_params = new BattleMovementParams *[2];
+    moja_stats_params[0] = get_battle_stats_params(73);
+    moja_stats_params[1] = get_battle_stats_params(74);
+    moja_attack_params[0] = get_battle_attack_params(72);
+    moja_attack_params[1] = get_battle_attack_params(73);
+    moja_attack_params[2] = get_battle_attack_params(74);
+    moja_attack_params[3] = get_battle_attack_params(75);
+    moja_attack_params[4] = get_battle_attack_params(76);
+    moja_attack_params[5] = get_battle_attack_params(77);
+    moja_resistance_params[0] = get_battle_resistance_params(72);
+    moja_resistance_params[1] = get_battle_resistance_params(73);
+    moja_battle_movement_params[0] = get_battle_movement_params(72);
+    moja_battle_movement_params[1] = get_battle_movement_params(73);
     s16 ids[3] = { 0x32, 0x33, 0x34 };
     NpcAnimationBinding binding = { moja_bml_resource->motions, moja_motion_actions, 0, 2, 9 };
     for (s32 i = 0; i < ARRAY_COUNT(ids); i++) {
@@ -242,21 +242,21 @@ void TObjEneMoja::load_resources() {
 }
 
 void TObjEneMoja::free_resources() {
-    if (moja_boss_stats_handles != NULL) {
-        delete[] moja_boss_stats_handles;
-        moja_boss_stats_handles = NULL;
+    if (moja_stats_params != NULL) {
+        delete[] moja_stats_params;
+        moja_stats_params = NULL;
     }
     if (moja_attack_params != NULL) {
         delete[] moja_attack_params;
         moja_attack_params = NULL;
     }
-    if (moja_object_handles != NULL) {
-        delete[] moja_object_handles;
-        moja_object_handles = NULL;
+    if (moja_resistance_params != NULL) {
+        delete[] moja_resistance_params;
+        moja_resistance_params = NULL;
     }
-    if (moja_behavior_params != NULL) {
-        delete[] moja_behavior_params;
-        moja_behavior_params = NULL;
+    if (moja_battle_movement_params != NULL) {
+        delete[] moja_battle_movement_params;
+        moja_battle_movement_params = NULL;
     }
     if (moja_punch_points != NULL) {
         delete moja_punch_points;
@@ -769,7 +769,7 @@ void TObjEneMoja::update_approach_state() {
             play_effect_if_v2(-0x200);
         }
         if (action_flags != 0x20U) {
-            set_override_speed(moja_behavior_params[variant]->values.floats[3]);
+            set_override_speed(moja_battle_movement_params[variant]->values.floats[3]);
             requested_action = 2;
             if (select_enemy_destination(this, target->body_center, 1) != 0) {
                 copy_position_if_valid(this, body_center);
@@ -784,8 +784,9 @@ void TObjEneMoja::update_approach_state() {
         t = target;
         if (t != NULL) {
             if (movementParameters->search_range * movementParameters->search_range <
-                enemy_pursue_point(this, movementParameters->turn_speed, t->body_center, moja_behavior_params[variant],
-                                   moja_behavior_params[variant]->values.floats[2], 30.0f)) {
+                enemy_pursue_point(this, movementParameters->turn_speed, t->body_center,
+                                   moja_battle_movement_params[variant],
+                                   moja_battle_movement_params[variant]->values.floats[2], 30.0f)) {
                 target = NULL;
             }
             if (horizontal_distance_squared(&move_destination, &position) <
@@ -898,7 +899,7 @@ void TObjEneMoja::update_punch_attack() {
     Vec *e;
     switch (phase) {
     case PUNCH_ATTACK_PHASE_START:
-        set_override_speed(moja_behavior_params[variant]->values.floats[0]);
+        set_override_speed(moja_battle_movement_params[variant]->values.floats[0]);
         phase = PUNCH_ATTACK_PHASE_PUNCH;
     case PUNCH_ATTACK_PHASE_PUNCH:
         advance_animation();
@@ -952,7 +953,7 @@ void TObjEneMoja::update_punch_attack() {
                 break;
             default:
                 requested_action = 0;
-                timer = (s16)moja_behavior_params[variant]->values.floats[1];
+                timer = (s16)moja_battle_movement_params[variant]->values.floats[1];
                 break;
             }
         }

@@ -157,13 +157,13 @@ const Vec derolle_mine_offsets[5] = {
 // inferred: the effect handle_laser_attack_state spawns where the laser hits
 const DragonAttackParams derolle_laser_hit_effect_params = { 0, 120.0f, 16.0f, { 20.0f, 1 } };
 
-s32 de_rol_le_base_param_ids[1] = { 15 };
+s32 de_rol_le_stats_param_ids[1] = { 15 };
 
 s32 de_rol_le_resistance_param_ids[1] = { 15 };
 
-// inferred: the ids load_resources passes to dispatch_shared_handler_a, the
-// counterpart of TBoss2DeRolLe::shared_handler_id_table (dispatch_shared_handler_b)
-s32 de_rol_le_shared_handler_a_ids[1] = { 15 };
+// inferred: the ids load_resources passes to get_battle_movement_params, the
+// counterpart of TBoss2DeRolLe::attack_param_ids (get_battle_attack_params)
+s32 de_rol_le_movement_param_ids[1] = { 15 };
 
 // The four points matrix_mult_vec_array places along a breakup piece (derolle_capture_node_points).
 Vec derolle_part_transform_template[4] = {
@@ -273,7 +273,7 @@ s32 derolle_action_sequence_table[50] = {
     TBoss2DeRolLe::SEQUENCE_STEP_RESTART,
 };
 
-s32 TBoss2DeRolLe::shared_handler_id_table[3] = { 15, 16, 17 };
+s32 TBoss2DeRolLe::attack_param_ids[3] = { 15, 16, 17 };
 
 EnemyMoveParams boss2_derolle_movement = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
@@ -352,9 +352,9 @@ const char *boss2_de_rol_le_class_name = "TBoss2DeRolLe";
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
-player_stats *TBoss2DeRolLe::base_params[1];
-ActorParamBlock *TBoss2DeRolLe::resistance_params[1];
-TBoss2DeRolLeParams *derolle_params[1];
+player_stats *TBoss2DeRolLe::battle_stats_params[1];
+ActorParamBlock *TBoss2DeRolLe::battle_resistance_params[1];
+TBoss2DeRolLeParams *de_rol_le_movement_params[1];
 BmlResource *boss2_derolle_resource;
 // derolle_capture_node_points's state while the body draws (derolle_begin_node_capture sets it up).
 s32 derolle_capture_node_index;
@@ -376,7 +376,7 @@ TBoss2JointMaterial *derolle_segment_joint_node_offsets[10];
 
 TBoss2JointMaterial *boss2_derolle_segment_color_targets[10];
 
-AttackParams *TBoss2DeRolLe::attack_params_table[3];
+AttackParams *TBoss2DeRolLe::battle_attack_params[3];
 NJS_ARGB derolle_capture_color; // the body colour while it draws (derolle_begin_node_capture)
 Vec derolle_capture_origin;     // the node-local point derolle_capture_node_points places
 
@@ -547,16 +547,17 @@ void TBoss2DeRolLe::load_resources() {
     derolle_capture_tentacle_matrices = NULL;
     derolle_capture_node_matrices = NULL;
     for (i = 0; i < 1; i++) {
-        base_params[i] = register_boss(de_rol_le_base_param_ids[i]);
+        battle_stats_params[i] = get_battle_stats_params(de_rol_le_stats_param_ids[i]);
     }
-    for (i = 0; i < ARRAY_COUNT(attack_params_table); i++) {
-        attack_params_table[i] = dispatch_shared_handler_b(shared_handler_id_table[i]);
-    }
-    for (i = 0; i < 1; i++) {
-        resistance_params[i] = register_object(de_rol_le_resistance_param_ids[i]);
+    for (i = 0; i < ARRAY_COUNT(battle_attack_params); i++) {
+        battle_attack_params[i] = get_battle_attack_params(attack_param_ids[i]);
     }
     for (i = 0; i < 1; i++) {
-        derolle_params[i] = (TBoss2DeRolLeParams *)dispatch_shared_handler_a(de_rol_le_shared_handler_a_ids[i]);
+        battle_resistance_params[i] = get_battle_resistance_params(de_rol_le_resistance_param_ids[i]);
+    }
+    for (i = 0; i < 1; i++) {
+        de_rol_le_movement_params[i] =
+            (TBoss2DeRolLeParams *)get_battle_movement_params(de_rol_le_movement_param_ids[i]);
     }
     instance = 0;
     TBoss2Tentacle::load_shared_model();
@@ -653,7 +654,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     requested_action = MOTION_ENTER;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(base_params[0], attack_params_table[0], resistance_params[0]);
+    reset_hp(battle_stats_params[0], battle_attack_params[0], battle_resistance_params[0]);
     add_altered_beast_attribute();
     movementParameters = &boss2_derolle_movement;
     initialize_enemy_state(RT_INDEX_DE_ROL_LE);
@@ -701,8 +702,8 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     motion_x.init_float_block();
     motion_z.init_float_block();
     height_offset = 0.0f;
-    body_max_hp = body_hp = derolle_params[0]->body_hp;
-    shell_hp = derolle_params[0]->shell_hp;
+    body_max_hp = body_hp = de_rol_le_movement_params[0]->body_hp;
+    shell_hp = de_rol_le_movement_params[0]->shell_hp;
     hpmax = hp = 20000;
     photon_pad_level = 0;
     laser_light = new TBoss2LaserLight(&part_group, &laser_light_pos);
@@ -1001,7 +1002,7 @@ void TBoss2DeRolLe::reload_stats_for_phase(stat_phase_id kind) {
         b = 0;
         break;
     }
-    reload_stats_keep_hp_tp(base_params[a], attack_params_table[i], resistance_params[b]);
+    reload_stats_keep_hp_tp(battle_stats_params[a], battle_attack_params[i], battle_resistance_params[b]);
 }
 
 // A ceiling junk piece that lands on a player (TObjBoss2CeilJunk) hits it through the boss.
@@ -1029,15 +1030,15 @@ void TBoss2DeRolLe::emit_tentacle_hit_effect(Vec *pos) {
 }
 
 f32 TBoss2DeRolLe::get_bullet_power() {
-    return derolle_params[0]->bullet_power;
+    return de_rol_le_movement_params[0]->bullet_power;
 }
 
 f32 TBoss2DeRolLe::get_mine_power() {
-    return derolle_params[0]->mine_power;
+    return de_rol_le_movement_params[0]->mine_power;
 }
 
 s32 TBoss2DeRolLe::get_shell_max_hp() {
-    return derolle_params[0]->shell_max_hp;
+    return de_rol_le_movement_params[0]->shell_max_hp;
 }
 
 void TBoss2DeRolLe::set_position_index(s32 index) {
@@ -2760,8 +2761,8 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
         state_ints[0] = 0;
         state_ints[1] = 0;
         if (check_v2_mode()) {
-            state_ints[2] = derolle_params[0]->volley_interval;
-            state_ints[3] = derolle_params[0]->volley_hold_time;
+            state_ints[2] = de_rol_le_movement_params[0]->volley_interval;
+            state_ints[3] = de_rol_le_movement_params[0]->volley_hold_time;
         } else {
             state_ints[2] = 180;
             state_ints[3] = 120;
@@ -2985,9 +2986,9 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
                 state_step = CEILING_PASS_STEP_SINK_AFTER_PASS;
                 state_floats[1] = 0.0f;
             }
-            if (random_ratio() <= derolle_params[0]->ceil_junk_chance) {
+            if (random_ratio() <= de_rol_le_movement_params[0]->ceil_junk_chance) {
                 VecCopy(&v, &position);
-                v.x = __fmadds(derolle_params[0]->ceil_junk_drift, calc_elapsed_scaled(), v.x);
+                v.x = __fmadds(de_rol_le_movement_params[0]->ceil_junk_drift, calc_elapsed_scaled(), v.x);
                 v.z = __fnmsubs(100.0f, random_ratio(), v.z);
                 v.y += 10.0f + height_offset;
                 TObjBoss2CeilJunk::create(&v);
@@ -3362,7 +3363,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
                 }
                 {
                     DragonAttackParams r = derolle_laser_hit_effect_params;
-                    r.attack.power = derolle_params[0]->laser_power;
+                    r.attack.power = de_rol_le_movement_params[0]->laser_power;
                     TObjEneDD::setup_instance(this, hit, &r, attack_history);
                 }
             }

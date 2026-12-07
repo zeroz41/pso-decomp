@@ -39,11 +39,11 @@ const NJS_ARGB boss2_mine_render_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 extern "C" {
 
-__declspec(section ".data") s32 boss2_mine_params[2] = { 17, 17 };
+__declspec(section ".data") s32 boss2_mine_stats_param_ids[2] = { 17, 17 };
 
-__declspec(section ".data") s32 boss2_mine_attack_params[2] = { 15, 15 };
+__declspec(section ".data") s32 boss2_mine_attack_param_ids[2] = { 15, 15 };
 
-__declspec(section ".data") s32 boss2_mine_resist_params[2] = { 17, 17 };
+__declspec(section ".data") s32 boss2_mine_resistance_param_ids[2] = { 17, 17 };
 
 EnemyMoveParams boss2_mine_movement[2] = {
     { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } },
@@ -102,9 +102,9 @@ void TBoss2Mine::init(s32 variant) {
     this->model = boss2_derolle_resource->models[3].model;
     this->texlist = boss2_derolle_resource->models[2].texlist;
     this->init_model(&boss2_mine_collision_body, 1);
-    this->reset_hp(register_boss(boss2_mine_params[variant]),
-                   dispatch_shared_handler_b(boss2_mine_attack_params[variant]),
-                   register_object(boss2_mine_resist_params[variant]));
+    this->reset_hp(get_battle_stats_params(boss2_mine_stats_param_ids[variant]),
+                   get_battle_attack_params(boss2_mine_attack_param_ids[variant]),
+                   get_battle_resistance_params(boss2_mine_resistance_param_ids[variant]));
     this->add_altered_beast_attribute();
     this->movementParameters = &boss2_mine_movement[variant];
     this->wall_reach = 3.0f;

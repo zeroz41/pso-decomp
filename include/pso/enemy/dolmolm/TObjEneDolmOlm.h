@@ -79,7 +79,7 @@ struct BmlResource;
 struct SampledMotionPoints;
 struct TObjMotionAction;
 
-// What dispatch_shared_handler_a(78 / 79) gives each variant.
+// What get_battle_movement_params(78 / 79) gives each variant.
 struct DolmOlmBehaviorParams {
     f32 params[4];     // the ctor copies them to far_move_speed, far_anim_speed, near_move_speed and near_anim_speed
     f32 special_range; // how near the target has to be for TObjEneDolmOlm::MODE_SPECIAL_ATTACK
@@ -93,10 +93,10 @@ s32 max_difficulty_level_stub(void);
 extern BmlResource *dolm_olm_resource_bundle;
 extern SampledMotionPoints *dolm_olm_left_attack_samples;  // the left attack's (action 3) trail samples
 extern SampledMotionPoints *dolm_olm_right_attack_samples; // the right attack's (action 4) trail samples
-extern player_stats **dolm_olm_combat_stat_id_pair;
-extern AttackParams **dolm_olm_shared_handler_ids;
-extern ActorParamBlock **dolm_olm_registered_object_ids;
-extern DolmOlmBehaviorParams **dolm_olm_behavior_params_by_variant;
+extern player_stats **dolm_olm_stats_params;
+extern AttackParams **dolm_olm_attack_params;
+extern ActorParamBlock **dolm_olm_resistance_params;
+extern DolmOlmBehaviorParams **dolm_olm_battle_movement_params;
 extern s32 dolm_olm_effect_render_state;
 extern TObjMotionAction dolm_olm_param_table[13];
 extern const char *obj_ene_dolm_olm_class_name;

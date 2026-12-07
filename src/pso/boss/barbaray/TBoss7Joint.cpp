@@ -73,7 +73,7 @@ s32 TBoss7Joint::init_params() {
     copy_collision_body(&collision_body, &boss7_joint_collision_body_desc);
     set_collision_body(&collision_body);
     transform_part_positions();
-    reset_hp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
+    reset_hp(get_battle_stats_params(16), get_battle_attack_params(15), get_battle_resistance_params(16));
     hp = 20000;
     hpmax = 20000;
     add_altered_beast_attribute();
@@ -148,7 +148,8 @@ void TBoss7Joint::enable_body_collision() {
 
 void TBoss7Joint::break_shell() {
     part_flags |= 1;
-    reload_stats_keep_hp_tp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
+    reload_stats_keep_hp_tp(get_battle_stats_params(16), get_battle_attack_params(15),
+                            get_battle_resistance_params(16));
     hp = 20000;
     hpmax = 20000;
     new TBoss7JointBreakUp(this, &position, index);

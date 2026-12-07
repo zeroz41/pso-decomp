@@ -218,7 +218,8 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
     velocity.x = velocity.y = velocity.z = 0.0f;
     move_velocity.x = move_velocity.y = move_velocity.z = 0.0f;
     target = NULL;
-    bind_enemy_combat_stats(register_boss(49), dispatch_shared_handler_b(49), register_object(49));
+    bind_enemy_combat_stats(get_battle_stats_params(49), get_battle_attack_params(49),
+                            get_battle_resistance_params(49));
     referenceHp = hp;
     register_entity_by_id(this);
     set_param(RT_INDEX_PAN_ARMS);
@@ -232,12 +233,12 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
     max_hp = hp;
     has_split = 0;
     move_count = 0;
-    pad_470 = ((PanarmsParams *)dispatch_shared_handler_a(49))->pad_0;
-    search_range = ((PanarmsParams *)dispatch_shared_handler_a(49))->search_range;
+    pad_470 = ((PanarmsParams *)get_battle_movement_params(49))->pad_0;
+    search_range = ((PanarmsParams *)get_battle_movement_params(49))->search_range;
     if (search_range < 5) {
         search_range = 5;
     }
-    wait_frames = ((PanarmsParams *)dispatch_shared_handler_a(49))->wait_frames;
+    wait_frames = ((PanarmsParams *)get_battle_movement_params(49))->wait_frames;
     if (wait_frames < 0) {
         wait_frames = 0;
     }

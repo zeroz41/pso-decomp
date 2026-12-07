@@ -65,10 +65,10 @@
 #include "fused.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-player_stats *ene_me1_gigue_boss_id;
+player_stats *gigue_stats_params;
 AttackParams *gigue_attack_params;
 ActorParamBlock *gigue_resistance_params;
-GiGueParameters *me1_gi_gue_param_table;
+GiGueParameters *gigue_battle_movement_params;
 BmlResource *gigue_resource;
 TBreakUpMdlData *gigue_breakup_model;
 f32 gigue_missile_speed;
@@ -148,11 +148,11 @@ void TObjEneMe1GiGue::load_params_from_table(s32 i) {
 void TObjEneMe1GiGue::update_attack() {}
 
 f32 TObjEneMe1GiGue::get_gigue_float_parameter(s32 i) {
-    return me1_gi_gue_param_table->floats[i];
+    return gigue_battle_movement_params->floats[i];
 }
 
 s32 TObjEneMe1GiGue::get_gigue_int_parameter(s32 i) {
-    return me1_gi_gue_param_table->ints[i];
+    return gigue_battle_movement_params->ints[i];
 }
 
 void TObjEneMe1GiGue::run_miss_reaction() {}
@@ -177,7 +177,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     init_collision_body_parts(this, gigue_collision_bodies, 2);
     bodies[1].flags &= ~COLLISION_BODY_ENABLED;
     movementParameters = &gigue_move_params;
-    bind_enemy_combat_stats(ene_me1_gigue_boss_id, gigue_attack_params, gigue_resistance_params);
+    bind_enemy_combat_stats(gigue_stats_params, gigue_attack_params, gigue_resistance_params);
     update_direction();
     load_params();
     requested_action = 0;
@@ -234,10 +234,10 @@ void TObjEneMe1GiGue::load_resources() {
     } else {
         gigue_resource = new BmlResource(1, &gigue_bml_descriptor, 0, 0, NULL);
     }
-    ene_me1_gigue_boss_id = register_boss(26);
-    gigue_attack_params = dispatch_shared_handler_b(26);
-    gigue_resistance_params = register_object(26);
-    me1_gi_gue_param_table = (GiGueParameters *)dispatch_shared_handler_a(26);
+    gigue_stats_params = get_battle_stats_params(26);
+    gigue_attack_params = get_battle_attack_params(26);
+    gigue_resistance_params = get_battle_resistance_params(26);
+    gigue_battle_movement_params = (GiGueParameters *)get_battle_movement_params(26);
     gigue_breakup_model = new TBreakUpMdlData(gigue_resource->models->model);
     TObjEneMe1GiGueMissile::init_global();
     TObjEneMe1GiGueBarrier::init_global();

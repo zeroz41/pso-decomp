@@ -67,9 +67,9 @@
 #include "pso/weapon/WeaponSpecialKind.h"
 extern "C" {
 BmlResource *illGillResource;
-player_stats *ill_gill_boss_registration_id;
+player_stats *ill_gill_stats_params;
 ActorParamBlock *ill_gill_resistance_params;
-IllGillAttackBehavior *illGillAttackBehavior;
+IllGillAttackBehavior *ill_gill_movement_params;
 s32 illGillModelNodeIndex;
 extern const char *TObjEneIllGill_model_file_list[2];
 extern const char *TObjEneIllGill_motion_name_table[11];
@@ -112,7 +112,7 @@ CollisionBody illGillCollisionBody = { { 0.0f, 13.200001f, 0.0f },
                                        COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
                                        { 0.0f, 0.0f, 0.0f },
                                        0.0f };
-AttackParams *ill_gill_combat_parameter_variants[4] = { 0, 0, 0, 0 };
+AttackParams *ill_gill_attack_params[4] = { 0, 0, 0, 0 };
 const char *TObjEneIllGill_class_name = "TObjEneIllGill";
 const NpcAnimationBinding illGillAnimBinding = { NULL, illGillActions, 0, 1, 10 };
 const Vec ill_gill_target_zero_vec = { 0.0f, 0.0f, 0.0f };
@@ -124,13 +124,13 @@ void TObjEneIllGill::load_shared_resources() {
     Vec *q;
 
     illGillResource = new BmlResource(1, &illGillResourceDescriptor, 0, 0, NULL);
-    ill_gill_boss_registration_id = register_boss(38);
-    ill_gill_combat_parameter_variants[0] = dispatch_shared_handler_b(38);
-    ill_gill_combat_parameter_variants[1] = dispatch_shared_handler_b(39);
-    ill_gill_combat_parameter_variants[2] = dispatch_shared_handler_b(40);
-    ill_gill_combat_parameter_variants[3] = dispatch_shared_handler_b(41);
-    ill_gill_resistance_params = register_object(38);
-    illGillAttackBehavior = (IllGillAttackBehavior *)dispatch_shared_handler_a(38);
+    ill_gill_stats_params = get_battle_stats_params(38);
+    ill_gill_attack_params[0] = get_battle_attack_params(38);
+    ill_gill_attack_params[1] = get_battle_attack_params(39);
+    ill_gill_attack_params[2] = get_battle_attack_params(40);
+    ill_gill_attack_params[3] = get_battle_attack_params(41);
+    ill_gill_resistance_params = get_battle_resistance_params(38);
+    ill_gill_movement_params = (IllGillAttackBehavior *)get_battle_movement_params(38);
     illGillModelNodeIndex = 0;
     q = &illGillWeaponEffectPosition;
     q->x = q->y = q->z = 0.0f;
@@ -180,7 +180,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjE
     register_object_by_id();
     movementParameters = &illGillMovement;
     attackType = 0;
-    this->bind_enemy_combat_stats(ill_gill_boss_registration_id, ill_gill_combat_parameter_variants[attackType],
+    this->bind_enemy_combat_stats(ill_gill_stats_params, ill_gill_attack_params[attackType],
                                   ill_gill_resistance_params);
     deathTimer = 0;
     mode = MODE_IDLE;
@@ -650,7 +650,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
         !(this->target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         if (test_actor_flags(0x2000)) {
             this->attackType = 3;
-            bind_enemy_combat_stats(NULL, ill_gill_combat_parameter_variants[this->attackType], NULL);
+            bind_enemy_combat_stats(NULL, ill_gill_attack_params[this->attackType], NULL);
             return 1;
         }
         dist = calc_xz_distance_sq(this, this->target, &v);
@@ -667,35 +667,35 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
             pl = this->target;
             if (((TObjPlayer *)pl)->check_player_flag1() == 1 ||
                 (enable_v2_features == 1 && pl->test_actor_flags(ACTOR_STATUS_FREEZE))) {
-                this->attack_params = ill_gill_combat_parameter_variants[0];
+                this->attack_params = ill_gill_attack_params[0];
                 if (dist <= (rad + this->attack_params->get_attack_range()) *
                                 (rad + this->attack_params->get_attack_range()) &&
                     ang <= this->attack_params->get_attack_angle()) {
                     this->attackType = 0;
-                    bind_enemy_combat_stats(NULL, ill_gill_combat_parameter_variants[this->attackType], NULL);
+                    bind_enemy_combat_stats(NULL, ill_gill_attack_params[this->attackType], NULL);
                     return 1;
                 }
                 return 0;
             }
-            for (i = 0; i < ARRAY_COUNT(ill_gill_combat_parameter_variants); i++) {
+            for (i = 0; i < ARRAY_COUNT(ill_gill_attack_params); i++) {
                 f32 r2;
                 s32 m;
-                this->attack_params = ill_gill_combat_parameter_variants[i];
+                this->attack_params = ill_gill_attack_params[i];
                 r2 = (rad + this->attack_params->get_attack_range()) * (rad + this->attack_params->get_attack_range());
                 m = this->attack_params->get_attack_angle();
                 if (dist <= r2 && ang <= m) {
                     this->attackType = i;
-                    bind_enemy_combat_stats(NULL, ill_gill_combat_parameter_variants[this->attackType], NULL);
+                    bind_enemy_combat_stats(NULL, ill_gill_attack_params[this->attackType], NULL);
                     return 1;
                 }
             }
         } else if (id < FIRST_OBJECT_ID) {
-            this->attack_params = ill_gill_combat_parameter_variants[0];
+            this->attack_params = ill_gill_attack_params[0];
             if (dist <=
                     (rad + this->attack_params->get_attack_range()) * (rad + this->attack_params->get_attack_range()) &&
                 ang <= this->attack_params->get_attack_angle()) {
                 this->attackType = 0;
-                bind_enemy_combat_stats(NULL, ill_gill_combat_parameter_variants[this->attackType], NULL);
+                bind_enemy_combat_stats(NULL, ill_gill_attack_params[this->attackType], NULL);
                 return 1;
             }
         }
@@ -756,7 +756,7 @@ void TObjEneIllGill::update_weapon_attack() {
     }
     this->clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     {
-        play_speed = illGillAttackBehavior->animationSpeed * action_table[requested_action].speed;
+        play_speed = ill_gill_movement_params->animationSpeed * action_table[requested_action].speed;
     }
     this->advance_animation();
     switch (this->phase) {
@@ -844,19 +844,19 @@ void TObjEneIllGill::update_weapon_attack() {
                 switch (this->weaponSpecial) {
                 case SPECIAL_FREEZE:
                     set_model_id(WEAPON_SPECIAL_FREEZE);
-                    set_model_param((int)(s16)illGillAttackBehavior->specialParameter);
+                    set_model_param((int)(s16)ill_gill_movement_params->specialParameter);
                     (this->target)->receive_weapon_special_attack(this, 0);
                     play_sound_effect(0x40039E54, &position, 0, 0);
                     break;
                 case SPECIAL_THUNDER:
                     set_model_id(WEAPON_SPECIAL_THUNDER);
-                    set_model_param((int)(s16)illGillAttackBehavior->specialParameter);
+                    set_model_param((int)(s16)ill_gill_movement_params->specialParameter);
                     (this->target)->receive_weapon_special_attack(this, 0);
                     play_sound_effect(0x40039E54, &position, 0, 0);
                     break;
                 case SPECIAL_INSTANT_DEATH:
                     set_model_id(WEAPON_SPECIAL_INSTANT_DEATH);
-                    set_model_param((int)(s16)illGillAttackBehavior->thirdSpecialParameter);
+                    set_model_param((int)(s16)ill_gill_movement_params->thirdSpecialParameter);
                     if ((this->target)->receive_weapon_special_attack(this, 0) <= 0.0f) {
                         (this->target)->receive_physical_attack(this, 1.0f);
                     }
@@ -1097,7 +1097,7 @@ void TObjEneIllGill::update_shadow_attack() {
             subtract_vector(&v, &body_center);
             a = this->turn_toward_direction(movementParameters->turn_speed, &v);
             apply_actor_gravity(this, (s32 *)0, 0.0f);
-            if (a < (ill_gill_combat_parameter_variants[2])->get_attack_angle()) {
+            if (a < (ill_gill_attack_params[2])->get_attack_angle()) {
                 this->phase = SHADOW_ATTACK_PHASE_WIND_UP;
                 this->requested_action = 4;
                 this->actionTimer = 0;
@@ -1131,7 +1131,7 @@ void TObjEneIllGill::update_shadow_attack() {
             VecCopy(&w, &target->body_center);
             subtract_vector(&w, &body_center);
             a = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(w.x, w.z)));
-            if (a < (ill_gill_combat_parameter_variants[2])->get_attack_angle()) {
+            if (a < (ill_gill_attack_params[2])->get_attack_angle()) {
                 VecCopy(&w, &target->position);
                 subtract_vector(&w, &shadowEffectPosition);
                 atan2_float(w.z, newton_sqrtf(w.x * w.x + w.y * w.y));
@@ -1231,7 +1231,7 @@ void TObjEneIllGill::update_charge_attack() {
                     } else {
                         this->phase = CHARGE_ATTACK_PHASE_RECOVER;
                         this->requested_action = 9;
-                        this->actionTimer = illGillAttackBehavior->recoveryFrames;
+                        this->actionTimer = ill_gill_movement_params->recoveryFrames;
                     }
                     this->clear_charge_hits();
                 }
@@ -1269,7 +1269,7 @@ void TObjEneIllGill::update_charge_attack() {
                     } else {
                         this->phase = CHARGE_ATTACK_PHASE_RECOVER;
                         this->requested_action = 9;
-                        this->actionTimer = illGillAttackBehavior->recoveryFrames;
+                        this->actionTimer = ill_gill_movement_params->recoveryFrames;
                     }
                     this->clear_charge_hits();
                 }
@@ -1344,7 +1344,7 @@ void TObjEneIllGill::update_charge_attack() {
                 } else {
                     this->phase = CHARGE_ATTACK_PHASE_RECOVER;
                     this->requested_action = 9;
-                    this->actionTimer = illGillAttackBehavior->recoveryFrames;
+                    this->actionTimer = ill_gill_movement_params->recoveryFrames;
                     this->free_resources();
                 }
                 this->clear_charge_hits();

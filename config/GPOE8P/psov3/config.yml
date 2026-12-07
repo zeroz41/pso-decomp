@@ -303,8 +303,8 @@ force_active:
   - __ct__12TBoss1DragonFP7TObjectP14EnemyPlacement
   - boss1_dragon_arena_center
   - boss1_dragon_primary_sequence_table
-  - boss1_dragon_behavior_params
-  - boss1_dragon_base_params
+  - boss1_dragon_movement_params
+  - boss1_dragon_stats_params
   - boss1_dragon_resistance_params
   - boss1_dragon_resource
   - boss1_dragon_capture_node
@@ -319,7 +319,7 @@ force_active:
   - foot_step_attack_params__12TBoss1Dragon
   - gravity_accel__12TBoss1Dragon
   - boss1_dragon_head_fall_attack_params
-  - boss1_dragon_part_hp_stats
+  - boss1_dragon_part_attack_params
   - handle_walk_state__12TBoss1DragonFUl
   - update_controlled_flight_state__12TBoss1DragonFUl
   - update_controlled_hover_state__12TBoss1DragonFUl
@@ -337,7 +337,7 @@ force_active:
   - set_burrow_height__12TBoss1DragonFv
   - set_flight_height__12TBoss1DragonFv
   - play_sound_if_in_band__12TBoss1DragonFv
-  - param_table__11TBoss2Joint
+  - stats_param_ids__11TBoss2Joint
   - __ct__18TBoss2PhotonBulletFP7TObjectP8TObjBaseP3VecP3Vecf
   - name__18TBoss2PhotonBullet
   - name__15TBoss2PhotonPad
@@ -985,7 +985,7 @@ force_active:
   - run_demo_task__18TObjEneBalClawClawFv
   - __ct__18TObjEneBalClawClawFP7TObjectP18TObjEneBalClawBodyUslPC3Vecll
   - __ct__18TObjEneBalClawClawFP7TObjectP14EnemyPlacement
-  - beast_boss4_rock_handler_ids
+  - beast_attack_params
   - __ct__12TObjEneBeastFP7TObjectP14EnemyPlacement
   - bm3_fly_nest_attachment_sample_origin
   - __ct__17TObjEneBm3FlyNestFP7TObjectP14EnemyPlacement
@@ -1001,7 +1001,7 @@ force_active:
   - render_demo__13TObjEneBm3FlyFv
   - dispatch_action__13TObjEneBm3FlyFUll
   - __ct__16TObjEneBm5GibonUFP7TObjectP14EnemyPlacement
-  - bm5_gibon_u_stat_params
+  - gibon_stats_params
   - bm5_gibon_u_instance_list
   - bm5_gibon_u_movement_parameters
   - bm5_gibon_u_pack_member_list
@@ -1039,7 +1039,7 @@ force_active:
   - bm5_wolf_instance_list
   - bm5_wolf_pack_member_list
   - bm5_wolf_render_node_index
-  - bm5_wolf_stat_params
+  - wolf_stats_params
   - __ct__18TObjEneBm5WolfNodeFv
   - __ct__19TObjEneBm9MericarolFP7TObjectP14EnemyPlacement
   - __vt__19TObjEneBm9Mericarol
@@ -1057,7 +1057,7 @@ force_active:
   - play_move_sound__17TObjEneDf2BringerFv
   - target_farthest_visible_player__17TObjEneDf2BringerFv
   - check_rush_hits__17TObjEneDf2BringerFv
-  - dimedian_boss_objects
+  - dimedian_resistance_params
   - __ct__15TObjEneDimedianFP7TObjectP14EnemyPlacement
   - dolm_olm_param_table
   - update_special_attack__14TObjEneDolmOlmFv
@@ -1179,13 +1179,13 @@ force_active:
   - state_ambush__18TObjEneMe3SinowZoaFl
   - is_in_sword_range__18TObjEneMe3SinowZoaFf
   - me3_stelth_alternate_texture_list
-  - me3_stelth_attack_params_by_variant
-  - me3_stelth_base_params_by_variant
+  - stelth_attack_params
+  - stelth_stats_params
   - me3_stelth_bml_resource
   - me3_stelth_breakup_model
   - me3_stelth_material_color_pointers
   - me3_stelth_render_node_index
-  - me3_stelth_resistance_params_by_variant
+  - stelth_resistance_params
   - me3_stelth_shared_params
   - state_warp__16TObjEneMe3StelthFl
   - state_knockback__16TObjEneMe3StelthFl
@@ -1218,7 +1218,7 @@ force_active:
   - update_damage_state__13TObjEneRe4BitFl
   - update_lower_state__13TObjEneRe4BitFl
   - update_raise_state__13TObjEneRe4BitFl
-  - TObjEneRe4Bit_boss_handles
+  - re4_bit_stats_params
   - __ct__18TObjEneRe4SorcererFP7TObjectP14EnemyPlacement
   - update_damage_state__18TObjEneRe4SorcererFl
   - update_cure_state__18TObjEneRe4SorcererFl
@@ -1234,11 +1234,11 @@ force_active:
   - dispatch_action__18TObjEneRe4SorcererFUll
   - re7_berura_punch_collision_body_templates
   - __ct__16TObjEneRe7BeruraFP7TObjectP14EnemyPlacement
-  - re7_berura_attack_stat_handles
+  - re7_berura_attack_params
   - movement__14TObjEneRecobox
   - __ct__14TObjEneRecoboxFP7TObjectP14EnemyPlacement
   - recobox_resource_bundle
-  - recobox_shared_object_handle
+  - recobox_resistance_params
   - __vt__14TObjEneRecobox
   - recon_bomb_name
   - recon_ai_parameters
@@ -3992,7 +3992,7 @@ force_active:
   - bm3_flynest_collider_params
   - bm4_ps_ma_body_motion_names
   - bm5_wolf_decision_row
-  - bm9_mericarol_species_hp_table
+  - mericarol_species_stats_params
   - bm_butterfly_lobby_model_names
   - bm_butterfly_lobby_motion_names
   - bm_butterfly_lobby_resource_descriptor
@@ -4357,10 +4357,10 @@ force_active:
   - boss06_rock_dat_motion_names
   - boss1_dragon_action_sequence_table
   - boss1_dragon_action_sequence_table_b
-  - boss1_dragon_attack_param_ids
+  - boss1_dragon_part_attack_param_ids
   - boss1_dragon_attack_sphere_params
-  - boss1_dragon_attack_stat_indices
-  - boss1_dragon_base_stat_indices
+  - boss1_dragon_attack_param_indices
+  - boss1_dragon_stats_param_indices
   - boss1_dragon_bml_descriptor
   - boss1_dragon_capture_node_table
   - boss1_dragon_collision_body_parts
@@ -4369,15 +4369,15 @@ force_active:
   - boss1_dragon_init_params
   - boss1_dragon_normal_action_table
   - boss1_dragon_normal_particle_table
-  - boss1_dragon_behavior_param_ids
-  - boss1_dragon_resistance_stat_indices
+  - boss1_dragon_movement_param_ids
+  - boss1_dragon_resistance_param_indices
   - boss1_dragon_sequence_remap_table
   - boss1_dragon_visibility_distance
   - boss2_dust_output_table
   - boss2_dust_points
   - boss2_dust_random_angles
   - boss2_dust_rotation_table
-  - boss2_mine_params
+  - boss2_mine_stats_param_ids
   - boss2_tunnel_color
   - boss2_tunnel_color_table
   - boss2_tunnel_effect_name_table
@@ -4388,8 +4388,8 @@ force_active:
   - boss2_tunnel_spawn_timer_table_b
   - boss2_tunnel_state_flag
   - boss2_tunnel_state_flags
-  - boss4_rock_pool
-  - boss4_rock_shared_handler_ids
+  - beast_resistance_params
+  - beast_battle_movement_params
   - boss4_type2_attack_pattern_table
   - boss4_type2_class_name
   - boss4_type3_collision_body_desc
@@ -5397,8 +5397,8 @@ force_active:
   - dimedian_attack_left_motion_filename
   - dimedian_attack_right_motion_filename
   - dimedian_bml_filename
-  - dimedian_boss_object_buf
-  - dimedian_buffer_ptr
+  - dimedian_stats_params
+  - dimedian_battle_movement_params
   - dimedian_collision_body_table
   - dimedian_damage_motion_filename
   - dimedian_dead_motion_filename
@@ -5710,7 +5710,7 @@ force_active:
   - ending_wall_archive_sh
   - ending_wall_archive_ul
   - ending_wall_texture_sets
-  - ene_beast_boss_id_buffer
+  - beast_stats_params
   - ene_berura_bml_descriptor
   - enemy_factories_floor_00
   - enemy_factories_floor_01
@@ -6417,7 +6417,7 @@ force_active:
   - giveup_window_handle_select__20TObjChallenge4PRetryFv
   - grab_player__11TBoss6Type2FUs
   - grass_camera_vec
-  - grass_resistance_stats
+  - grass_resistance_params
   - grass_origin_vec
   - grass_render_vec
   - gray_out_unusable_entries__18TWindowSubItemListFv
@@ -6620,7 +6620,7 @@ force_active:
   - illGillResourceDescriptor
   - illGillShadowEffectPosition
   - illGillWeaponEffectPosition
-  - ill_gill_combat_parameter_variants
+  - ill_gill_attack_params
   - increment_counter__23TAdSinglePlyChrSelectGCFv
   - increment_counters__23TAdSinglePlyChrSelectGCFv
   - increment_ref_and_set_flag__FPv
@@ -7054,9 +7054,9 @@ force_active:
   - labo_door_resource_descriptor
   - labo_door_resource_descriptor_2
   - language_lobby_texture_descriptor
-  - lappy_boss_stats_handles
-  - lappy_boss_stats_ptrs_b
-  - lappy_object_handles
+  - lappy_stats_params
+  - lappy_attack_params
+  - lappy_resistance_params
   - lappy_variant_speed_ptr_table
   - laser_fence4_collision_body_sets
   - laser_fence_switch_resource_descriptor
@@ -7728,23 +7728,23 @@ force_active:
   - saved_view_params__11TCameraCtrl
   - active_challenge_title
   - re7_berura_zero_vector
-  - canadin_shared_handler_b_table
-  - canadin_object_handle_table
-  - canadin_shared_handler_a_table
+  - canadin_attack_params
+  - canadin_resistance_params
+  - canadin_movement_params
   - saver_particle_node_position
   - fly_nest_vertex_indices
   - fly_nest_vertex_list
-  - wolf_param_table
+  - wolf_movement_params
   - bm5_wolf_zero_vector
   - player_render_texlist
-  - gibon_stat_handle_a_table
-  - gibon_stat_handle_b_table
-  - gibon_param_table
+  - gibon_attack_params
+  - gibon_resistance_params
+  - gibon_battle_movement_params
   - bm5_gibon_u_zero_vector
   - slime_tail_node_capture
-  - TObjEneRe4Bit_attack_handles
-  - TObjEneRe4Bit_resistance_handles
-  - TObjEneRe4Bit_behavior_params
+  - re4_bit_attack_params
+  - re4_bit_resistance_params
+  - re4_bit_movement_params
   - re4_sorcerer_zero_vector
   - me3_stelth_zero_vector
   - me3_stelth_body_node_position
@@ -7764,8 +7764,8 @@ force_active:
   - music_slot_sample_counts
   - music_afs_work_buffer
   - lbl_8051607C
-  - bm9_mericarol_species_attack_table
-  - bm9_mericarol_species_resist_table
+  - mericarol_species_attack_params
+  - mericarol_species_resistance_params
   - mericarol_zero_vector
   - mericarol_render_target
   - mericarol_render_texture_name
@@ -7867,11 +7867,11 @@ force_active:
   - boss1_dragon_fall_accel
   - boss5_gryphon_camera_player_distance
   - shadow_pass_requested
-  - dark_gunner_base_params_by_variant
-  - dark_gunner_attack_params_by_variant
-  - dark_gunner_resistance_params_by_variant
-  - dark_gunner_behavior_params
-  - saver_ai_params
+  - dark_gunner_stats_params
+  - dark_gunner_attack_params
+  - dark_gunner_resistance_params
+  - dark_gunner_battle_movement_params
+  - saver_battle_movement_params
   - saver_scroll_polygons
   - saver_scroll_tick
   - saver_render_node_index
@@ -7879,15 +7879,15 @@ force_active:
   - saver_attack_trail_points
   - saver_jump_trail_points
   - saver_nail_trail_points
-  - dimedian_attack_stat_table
-  - bm3_fly_nest_base_stats
-  - bm3_fly_nest_attack_stats
-  - bm3_fly_nest_resist_stats
-  - bm3_fly_nest_lobby_params
+  - dimedian_attack_params
+  - bm3_fly_nest_stats_params
+  - bm3_fly_nest_attack_params
+  - bm3_fly_nest_resistance_params
+  - bm3_fly_nest_battle_movement_params
   - bm3_fly_nest_bml
   - bm3_fly_nest_node_index
   - bm3_fly_nest_sample_cursor
-  - grass_base_stats
+  - grass_stats_params
   - grass_battle_movement_params
   - grass_left_attack_points
   - grass_right_attack_points
@@ -7932,7 +7932,7 @@ force_active:
   - boss7_tunnel_initialized
   - lbl_805D6AB0
   - recobox_attack_params
-  - recobox_behavior_params
+  - recobox_movement_params
   - lobby_action_motion_buffer
   - chr_select_logo_state
   - lbl_805D6D84
@@ -12633,7 +12633,7 @@ force_active:
   - player_motion_category_table
   - player_motion_clip_roots_b
   - player_number_text_buffer
-  - player_object_ptr_array
+  - saver_attack_params
   - player_pla_archive_texture_names
   - player_pla_body_textures
   - player_pla_body_textures_names
@@ -13141,7 +13141,7 @@ force_active:
   - receive_weapon_special_attack__19TContainerAncient01FP9TObjCharaP13CollisionBody
   - receive_weapon_special_attack__19TObjEneEpsilonGuardFP9TObjCharaP13CollisionBody
   - receive_weapon_special_attack__20TContainerAncient01RFP9TObjCharaP13CollisionBody
-  - recobox_boss_register_id
+  - recobox_stats_params
   - recobox_motion_name_table
   - record_camera_angle_samples__18TObjEneEpsilonBodyFP10NJS_OBJECT
   - record_camera_path_point__13TObjEneMorfosFP10NJS_OBJECT
@@ -14387,9 +14387,9 @@ force_active:
   - saved_depth_alpha_scene_state
   - saver_action_table
   - saver_bml_resource
-  - saver_boss_stat_handle
+  - saver_stats_params
   - saver_collision_body_part_table
-  - saver_object_stat_handle
+  - saver_resistance_params
   - scale_axis_value
   - scale_by_const__10TBoss6TubeFf
   - scale_by_level__14TOTrapChainSawFf
@@ -16747,8 +16747,8 @@ force_active:
   - voiceRemovePriority
   - voiceResetLastStarted
   - volopt_cage_breakup_params
-  - volopt_cage_combat_stats
-  - volopt_p02_params
+  - volopt_cage_stats_params
+  - volopt_p02_movement_params
   - vsUpdateBuffer
   - update_rise_state__11TBoss4BishiFv
   - state_0__13TBoss6MagMineFv
@@ -16782,8 +16782,8 @@ force_active:
   - __vt__13LabelValueRow
   - window_sub_game_end_active_flag
   - __vt__16WindowSpritePart
-  - wolf_stat_handle_a_table
-  - wolf_stat_handle_b_table
+  - wolf_attack_params
+  - wolf_resistance_params
   - worker_callback_flag_table
   - worker_callback_slots
   - write_item_data__10TItemMoneyFP9TItemData

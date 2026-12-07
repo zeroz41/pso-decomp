@@ -179,10 +179,12 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
     target = NULL;
     switch (half_index) {
     case 0:
-        bind_enemy_combat_stats(register_boss(50), dispatch_shared_handler_b(50), register_object(50));
+        bind_enemy_combat_stats(get_battle_stats_params(50), get_battle_attack_params(50),
+                                get_battle_resistance_params(50));
         break;
     case 1:
-        bind_enemy_combat_stats(register_boss(51), dispatch_shared_handler_b(51), register_object(51));
+        bind_enemy_combat_stats(get_battle_stats_params(51), get_battle_attack_params(51),
+                                get_battle_resistance_params(51));
         break;
     default:
         return;
@@ -202,17 +204,17 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
     move_speed = 0.0f;
     partner_death_seen = 0;
     if (half_index == 0) {
-        pad_460 = dispatch_shared_handler_a(50)->values.floats[0];
-        attack_power = dispatch_shared_handler_a(50)->values.floats[1];
+        pad_460 = get_battle_movement_params(50)->values.floats[0];
+        attack_power = get_battle_movement_params(50)->values.floats[1];
     } else {
-        pad_460 = dispatch_shared_handler_a(51)->values.floats[0];
-        jelin_chance = dispatch_shared_handler_a(51)->values.floats[1];
+        pad_460 = get_battle_movement_params(51)->values.floats[0];
+        jelin_chance = get_battle_movement_params(51)->values.floats[1];
         if (jelin_chance < 0.0f) {
             jelin_chance = 0.0f;
         } else if (jelin_chance > 1.0f) {
             jelin_chance = 1.0f;
         }
-        zalure_chance = dispatch_shared_handler_a(51)->values.floats[2];
+        zalure_chance = get_battle_movement_params(51)->values.floats[2];
         if (zalure_chance < 0.0f) {
             zalure_chance = 0.0f;
         } else if (zalure_chance > 1.0f) {
@@ -569,7 +571,7 @@ void TObjEnePanBARA::attack_target_player(s32 id) {
         }
         roll = random_ratio();
         if (roll <= jelin_chance) {
-            level = dispatch_shared_handler_a(51)->values.integers[1]; // Jelin level
+            level = get_battle_movement_params(51)->values.integers[1]; // Jelin level
             if (level < 0 || level > 14) {
                 level = 0;
             }
@@ -577,7 +579,7 @@ void TObjEnePanBARA::attack_target_player(s32 id) {
             return;
         }
         if (roll <= jelin_chance + zalure_chance) {
-            level = dispatch_shared_handler_a(51)->values.integers[2]; // Zalure level
+            level = get_battle_movement_params(51)->values.integers[2]; // Zalure level
             if (level < 0 || level > 14) {
                 level = 0;
             }
@@ -1164,7 +1166,7 @@ void TObjEnePanBARA::update_heal() {
         set_requested_action(4);
     }
     if ((f32)this->action_timer == -15.0f) {
-        level = dispatch_shared_handler_a(51)->values.integers[0]; // Resta level
+        level = get_battle_movement_params(51)->values.integers[0]; // Resta level
         if (level < 0 || level > 14) {
             level = 0;
         }

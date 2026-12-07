@@ -45,7 +45,7 @@ struct TObjEneDimedian : public TObjEneBeastBase {
     RenderFadeState camera_fades[4];     // one per camera (render indexes it by camera mode)
     static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
-    static void free_boss_objects();
+    static void free_resources();
 };
 
 LAYOUT_ASSERT(TObjEneDimedian_size, sizeof(TObjEneDimedian) == 0x43C);

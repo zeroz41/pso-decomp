@@ -387,27 +387,27 @@ TObjEnemy *TObjEneDimedian::create(EnemyPlacement *set_data) {
     return new TObjEneDimedian(control, set_data);
 }
 
-player_stats **dimedian_boss_object_buf;
-AttackParams **dimedian_attack_stat_table;
-ActorParamBlock **dimedian_boss_objects;
-f32 **dimedian_buffer_ptr;
+player_stats **dimedian_stats_params;
+AttackParams **dimedian_attack_params;
+ActorParamBlock **dimedian_resistance_params;
+f32 **dimedian_battle_movement_params;
 
-void TObjEneDimedian::free_boss_objects() {
-    if (dimedian_boss_object_buf != NULL) {
-        delete[] dimedian_boss_object_buf;
-        dimedian_boss_object_buf = NULL;
+void TObjEneDimedian::free_resources() {
+    if (dimedian_stats_params != NULL) {
+        delete[] dimedian_stats_params;
+        dimedian_stats_params = NULL;
     }
-    if (dimedian_attack_stat_table != NULL) {
-        delete[] dimedian_attack_stat_table;
-        dimedian_attack_stat_table = NULL;
+    if (dimedian_attack_params != NULL) {
+        delete[] dimedian_attack_params;
+        dimedian_attack_params = NULL;
     }
-    if (dimedian_boss_objects != NULL) {
-        delete[] dimedian_boss_objects;
-        dimedian_boss_objects = NULL;
+    if (dimedian_resistance_params != NULL) {
+        delete[] dimedian_resistance_params;
+        dimedian_resistance_params = NULL;
     }
-    if (dimedian_buffer_ptr != NULL) {
-        delete[] dimedian_buffer_ptr;
-        dimedian_buffer_ptr = NULL;
+    if (dimedian_battle_movement_params != NULL) {
+        delete[] dimedian_battle_movement_params;
+        dimedian_battle_movement_params = NULL;
     }
     if (dimedian_attack_right_trail != NULL) {
         delete dimedian_attack_right_trail;
@@ -446,22 +446,22 @@ void TObjEneDimedian::load_resources() {
     dimedian_attack_right_trail->sample_two_nodes(
         dimedian_resource_ptr->models->model,
         (NJS_MOTION *)dimedian_resource_ptr->motions[dimedian_action_table[4].motion].motion, 10, 13);
-    dimedian_boss_object_buf = new player_stats *[3];
-    dimedian_attack_stat_table = new AttackParams *[3];
-    dimedian_boss_objects = new ActorParamBlock *[3];
-    dimedian_buffer_ptr = new f32 *[3];
-    dimedian_boss_object_buf[0] = register_boss(83);
-    dimedian_boss_object_buf[1] = register_boss(84);
-    dimedian_boss_object_buf[2] = register_boss(85);
-    dimedian_attack_stat_table[0] = dispatch_shared_handler_b(90);
-    dimedian_attack_stat_table[1] = dispatch_shared_handler_b(91);
-    dimedian_attack_stat_table[2] = dispatch_shared_handler_b(92);
-    dimedian_boss_objects[0] = register_object(82);
-    dimedian_boss_objects[1] = register_object(83);
-    dimedian_boss_objects[2] = register_object(84);
-    dimedian_buffer_ptr[0] = (f32 *)dispatch_shared_handler_a(82);
-    dimedian_buffer_ptr[1] = (f32 *)dispatch_shared_handler_a(83);
-    dimedian_buffer_ptr[2] = (f32 *)dispatch_shared_handler_a(84);
+    dimedian_stats_params = new player_stats *[3];
+    dimedian_attack_params = new AttackParams *[3];
+    dimedian_resistance_params = new ActorParamBlock *[3];
+    dimedian_battle_movement_params = new f32 *[3];
+    dimedian_stats_params[0] = get_battle_stats_params(83);
+    dimedian_stats_params[1] = get_battle_stats_params(84);
+    dimedian_stats_params[2] = get_battle_stats_params(85);
+    dimedian_attack_params[0] = get_battle_attack_params(90);
+    dimedian_attack_params[1] = get_battle_attack_params(91);
+    dimedian_attack_params[2] = get_battle_attack_params(92);
+    dimedian_resistance_params[0] = get_battle_resistance_params(82);
+    dimedian_resistance_params[1] = get_battle_resistance_params(83);
+    dimedian_resistance_params[2] = get_battle_resistance_params(84);
+    dimedian_battle_movement_params[0] = (f32 *)get_battle_movement_params(82);
+    dimedian_battle_movement_params[1] = (f32 *)get_battle_movement_params(83);
+    dimedian_battle_movement_params[2] = (f32 *)get_battle_movement_params(84);
     {
         s16 ids[3] = { 0x1B, 0x1C, 0x1D };
         NpcAnimationBinding anim = { dimedian_resource_ptr->motions, dimedian_action_table, 0, 2, 12 };
@@ -507,8 +507,8 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &dimedian_collision_body_table[subtype], 1);
-    bind_enemy_combat_stats(dimedian_boss_object_buf[subtype], dimedian_attack_stat_table[subtype],
-                            dimedian_boss_objects[subtype]);
+    bind_enemy_combat_stats(dimedian_stats_params[subtype], dimedian_attack_params[subtype],
+                            dimedian_resistance_params[subtype]);
     movementParameters = &dimedian_movement_params[subtype];
     referenceHp = hp;
     update_prev_position();
@@ -555,10 +555,10 @@ TObjEneDimedian::TObjEneDimedian(TObject *parent, EnemyPlacement *set_data) : TO
     attack_trails[0] = TAttackTraceStrip::create(0xA0303030, color);
     attack_trails[1] = TAttackTraceStrip::create(0xA0303030, color);
     appearing = 1;
-    far_move_speed = dimedian_buffer_ptr[subtype][0];
-    far_anim_speed = dimedian_buffer_ptr[subtype][1];
-    near_move_speed = dimedian_buffer_ptr[subtype][2];
-    near_anim_speed = dimedian_buffer_ptr[subtype][3];
+    far_move_speed = dimedian_battle_movement_params[subtype][0];
+    far_anim_speed = dimedian_battle_movement_params[subtype][1];
+    near_move_speed = dimedian_battle_movement_params[subtype][2];
+    near_anim_speed = dimedian_battle_movement_params[subtype][3];
     for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
         camera_fades[i].activate_and_dispatch();
     }

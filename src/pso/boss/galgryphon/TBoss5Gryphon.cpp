@@ -114,12 +114,12 @@ const char *bm_modelparticle_gryphon_motion_names[2] = {
 BmlResourceDescriptor boss5_gryphon_bml_desc = {
     "bm_modelparticle_gryphon.bml", bm_modelparticle_gryphon_model_names, bm_modelparticle_gryphon_motion_names, 3, 1,
 };
-// Ids resolved into boss5_gryphon_attack_params / boss5_gryphon_behavior_params by the resource loader.
+// Ids resolved into boss5_gryphon_attack_params / boss5_gryphon_battle_movement_params by the resource loader.
 s32 boss5_gryphon_attack_param_ids[5] = { 30, 31, 32, 33, 34 };
-s32 boss5_gryphon_behavior_param_ids[3] = { 30, 31, 32 };
-s32 boss5_gryphon_base_stat_indices[3] = { 0, 0, 0 };
-s32 boss5_gryphon_attack_stat_indices[3] = { 0, 1, 2 };
-s32 boss5_gryphon_resistance_stat_indices[3] = { 0, 0, 0 };
+s32 boss5_gryphon_movement_param_ids[3] = { 30, 31, 32 };
+s32 boss5_gryphon_stats_param_indices[3] = { 0, 0, 0 };
+s32 boss5_gryphon_attack_param_indices[3] = { 0, 1, 2 };
+s32 boss5_gryphon_resistance_param_indices[3] = { 0, 0, 0 };
 EnemyMoveParams boss5_gryphon_movement_params = { 225.0f, 0.0f, 0x600 };
 // clang-format off
 CollisionBody boss5_gryphon_collision_body_parts[10] = {
@@ -183,7 +183,7 @@ const f32 gryphon_action_probability_table_b[9] = { 0.0f, 0.0f, 0.1f, 0.2f, 0.2f
 const s32 gryphon_bone_copy_index_table[10] = { 0, 1, 2, 12, 13, 11, 3, 5, 7, 9 };
 const s32 boss5_gryphon_point_index_table[5] = { 1, 2, 12, 13, 0 };
 AttackParams *boss5_gryphon_attack_params[5];
-Boss5GryphonParams *boss5_gryphon_behavior_params[3];
+Boss5GryphonParams *boss5_gryphon_battle_movement_params[3];
 Vec boss5_gryphon_bone_capture_origin;
 Vec boss5_gryphon_camera_pos_vec;
 u8 boss5_gryphon_direction_vec[16]; // a Vec; the split end counts the 4 bytes of .bss alignment after it
@@ -191,7 +191,7 @@ u8 boss5_gryphon_direction_vec[16]; // a Vec; the split end counts the 4 bytes o
 // per-frame gravity (TObjEneDD's -0.1f), the pair TBoss1Dragon names lift and gravity accel.
 f32 boss5_gryphon_lift_accel = gryphon_three * enemy_gravity_accel;
 f32 boss5_gryphon_gravity_accel = 2.0f * enemy_gravity_accel;
-player_stats *boss5_gryphon_base_params[1];
+player_stats *boss5_gryphon_stats_params[1];
 ActorParamBlock *boss5_gryphon_resistance_params[1];
 BmlResource *boss5_gryphon_body_bml_resource;
 BmlResource *boss5_gryphon_bml_resource;
@@ -358,8 +358,8 @@ inline s32 TBoss5Gryphon::angle_to_move_target() {
 }
 
 extern "C" {
-// Ids resolved into boss5_gryphon_base_params / boss5_gryphon_resistance_params by the resource loader.
-s32 boss5_gryphon_base_param_ids[1] = { 30 };
+// Ids resolved into boss5_gryphon_stats_params / boss5_gryphon_resistance_params by the resource loader.
+s32 boss5_gryphon_stats_param_ids[1] = { 30 };
 s32 boss5_gryphon_resistance_param_ids[1] = { 30 };
 const char *boss5_gryphon_type_name_pointer = boss5_gryphon_type_name;
 }
@@ -464,22 +464,22 @@ void TBoss5Gryphon::fill_follow_camera_params(Vec *target_offset, Vec *eye_offse
     default:
     case FLIGHT_MODE_LOW_FLIGHT:
     case FLIGHT_MODE_GROUND:
-        target_offset->y = boss5_gryphon_behavior_params[0]->camera[0];
-        target_offset->z = boss5_gryphon_behavior_params[0]->camera[1];
-        eye_offset->y = boss5_gryphon_behavior_params[0]->camera[2];
-        eye_offset->z = boss5_gryphon_behavior_params[0]->camera[3];
+        target_offset->y = boss5_gryphon_battle_movement_params[0]->camera[0];
+        target_offset->z = boss5_gryphon_battle_movement_params[0]->camera[1];
+        eye_offset->y = boss5_gryphon_battle_movement_params[0]->camera[2];
+        eye_offset->z = boss5_gryphon_battle_movement_params[0]->camera[3];
         return;
     case FLIGHT_MODE_FLIGHT:
-        target_offset->y = boss5_gryphon_behavior_params[0]->camera[4];
-        target_offset->z = boss5_gryphon_behavior_params[0]->camera[5];
-        eye_offset->y = boss5_gryphon_behavior_params[1]->camera[0];
-        eye_offset->z = boss5_gryphon_behavior_params[1]->camera[1];
+        target_offset->y = boss5_gryphon_battle_movement_params[0]->camera[4];
+        target_offset->z = boss5_gryphon_battle_movement_params[0]->camera[5];
+        eye_offset->y = boss5_gryphon_battle_movement_params[1]->camera[0];
+        eye_offset->z = boss5_gryphon_battle_movement_params[1]->camera[1];
         return;
     case FLIGHT_MODE_OFFSCREEN:
-        target_offset->y = boss5_gryphon_behavior_params[1]->camera[2];
-        target_offset->z = boss5_gryphon_behavior_params[1]->camera[3];
-        eye_offset->y = boss5_gryphon_behavior_params[1]->camera[4];
-        eye_offset->z = boss5_gryphon_behavior_params[1]->camera[5];
+        target_offset->y = boss5_gryphon_battle_movement_params[1]->camera[2];
+        target_offset->z = boss5_gryphon_battle_movement_params[1]->camera[3];
+        eye_offset->y = boss5_gryphon_battle_movement_params[1]->camera[4];
+        eye_offset->z = boss5_gryphon_battle_movement_params[1]->camera[5];
         return;
     }
 }
@@ -502,17 +502,17 @@ void load_boss5_gryphon_resources(void) {
     boss5_gryphon_render_flags = 0;
     boss5_gryphon_instance = NULL;
     for (s32 i = 0; i < 1; i++) {
-        boss5_gryphon_base_params[i] = register_boss(boss5_gryphon_base_param_ids[i]);
+        boss5_gryphon_stats_params[i] = get_battle_stats_params(boss5_gryphon_stats_param_ids[i]);
     }
     for (s32 i = 0; i < ARRAY_COUNT(boss5_gryphon_attack_params); i++) {
-        boss5_gryphon_attack_params[i] = dispatch_shared_handler_b(boss5_gryphon_attack_param_ids[i]);
+        boss5_gryphon_attack_params[i] = get_battle_attack_params(boss5_gryphon_attack_param_ids[i]);
     }
     for (s32 i = 0; i < 1; i++) {
-        boss5_gryphon_resistance_params[i] = register_object(boss5_gryphon_resistance_param_ids[i]);
+        boss5_gryphon_resistance_params[i] = get_battle_resistance_params(boss5_gryphon_resistance_param_ids[i]);
     }
-    for (s32 i = 0; i < ARRAY_COUNT(boss5_gryphon_behavior_params); i++) {
-        boss5_gryphon_behavior_params[i] =
-            (Boss5GryphonParams *)dispatch_shared_handler_a(boss5_gryphon_behavior_param_ids[i]);
+    for (s32 i = 0; i < ARRAY_COUNT(boss5_gryphon_battle_movement_params); i++) {
+        boss5_gryphon_battle_movement_params[i] =
+            (Boss5GryphonParams *)get_battle_movement_params(boss5_gryphon_movement_param_ids[i]);
     }
     TWindowCtrl::suppress_all_slots();
     TBoss5GryphonShockWave::select_particle_table();
@@ -573,9 +573,9 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
     this->requested_action = MOTION_STAND;
     this->set_animation(this->requested_action);
     this->set_requested_action(this->requested_action);
-    this->reset_hp(boss5_gryphon_base_params[boss5_gryphon_base_stat_indices[0]],
-                   boss5_gryphon_attack_params[boss5_gryphon_attack_stat_indices[0]],
-                   boss5_gryphon_resistance_params[boss5_gryphon_resistance_stat_indices[0]]);
+    this->reset_hp(boss5_gryphon_stats_params[boss5_gryphon_stats_param_indices[0]],
+                   boss5_gryphon_attack_params[boss5_gryphon_attack_param_indices[0]],
+                   boss5_gryphon_resistance_params[boss5_gryphon_resistance_param_indices[0]]);
     this->add_altered_beast_attribute();
     this->movementParameters = &boss5_gryphon_movement_params;
     this->initialize_enemy_state(RT_INDEX_GAL_GRYPHON);
@@ -819,16 +819,16 @@ void TBoss5Gryphon::update_body_colliders() {
         bodies[9].flags |= COLLISION_BODY_ENABLED;
         bodies[0].radius = gryphon_ten;
     }
-    bodies[0].defense = boss5_gryphon_behavior_params[2]->attack.body0_defense;
-    bodies[1].defense = boss5_gryphon_behavior_params[2]->attack.body1_4_defense;
-    bodies[2].defense = boss5_gryphon_behavior_params[2]->attack.body1_4_defense;
-    bodies[3].defense = boss5_gryphon_behavior_params[2]->attack.body1_4_defense;
-    bodies[4].defense = boss5_gryphon_behavior_params[2]->attack.body1_4_defense;
-    bodies[5].defense = boss5_gryphon_behavior_params[2]->attack.body5_defense;
-    bodies[6].defense = boss5_gryphon_behavior_params[2]->attack.body6_9_defense;
-    bodies[7].defense = boss5_gryphon_behavior_params[2]->attack.body6_9_defense;
-    bodies[8].defense = boss5_gryphon_behavior_params[2]->attack.body6_9_defense;
-    bodies[9].defense = boss5_gryphon_behavior_params[2]->attack.body6_9_defense;
+    bodies[0].defense = boss5_gryphon_battle_movement_params[2]->attack.body0_defense;
+    bodies[1].defense = boss5_gryphon_battle_movement_params[2]->attack.body1_4_defense;
+    bodies[2].defense = boss5_gryphon_battle_movement_params[2]->attack.body1_4_defense;
+    bodies[3].defense = boss5_gryphon_battle_movement_params[2]->attack.body1_4_defense;
+    bodies[4].defense = boss5_gryphon_battle_movement_params[2]->attack.body1_4_defense;
+    bodies[5].defense = boss5_gryphon_battle_movement_params[2]->attack.body5_defense;
+    bodies[6].defense = boss5_gryphon_battle_movement_params[2]->attack.body6_9_defense;
+    bodies[7].defense = boss5_gryphon_battle_movement_params[2]->attack.body6_9_defense;
+    bodies[8].defense = boss5_gryphon_battle_movement_params[2]->attack.body6_9_defense;
+    bodies[9].defense = boss5_gryphon_battle_movement_params[2]->attack.body6_9_defense;
 }
 
 void TBoss5Gryphon::update_long_range_target_acquisition() {
@@ -890,15 +890,15 @@ void TBoss5Gryphon::set_offscreen_height() {
 }
 
 void TBoss5Gryphon::reload_stats_for_type() {
-    reload_stats_keep_hp_tp(boss5_gryphon_base_params[boss5_gryphon_base_stat_indices[0]],
-                            boss5_gryphon_attack_params[boss5_gryphon_attack_stat_indices[0]],
-                            boss5_gryphon_resistance_params[boss5_gryphon_resistance_stat_indices[0]]);
+    reload_stats_keep_hp_tp(boss5_gryphon_stats_params[boss5_gryphon_stats_param_indices[0]],
+                            boss5_gryphon_attack_params[boss5_gryphon_attack_param_indices[0]],
+                            boss5_gryphon_resistance_params[boss5_gryphon_resistance_param_indices[0]]);
 }
 
 void TBoss5Gryphon::reload_stats_for_phase(void *) {
-    this->reload_stats_keep_hp_tp(boss5_gryphon_base_params[boss5_gryphon_base_stat_indices[2]],
-                                  boss5_gryphon_attack_params[boss5_gryphon_attack_stat_indices[2]],
-                                  boss5_gryphon_resistance_params[boss5_gryphon_resistance_stat_indices[2]]);
+    this->reload_stats_keep_hp_tp(boss5_gryphon_stats_params[boss5_gryphon_stats_param_indices[2]],
+                                  boss5_gryphon_attack_params[boss5_gryphon_attack_param_indices[2]],
+                                  boss5_gryphon_resistance_params[boss5_gryphon_resistance_param_indices[2]]);
 }
 
 void handle_6x9F_gal_gryphon_boss_actions(game_subcommand *subcommand) {
@@ -1035,8 +1035,8 @@ void TBoss5Gryphon::run_default_state() {
 void TBoss5Gryphon::emit_landing_impact() {
     DragonAttackParams stack;
     copy_dragon_attack_params(&stack, &boss5_gryphon_params_b);
-    stack.radius = boss5_gryphon_behavior_params[2]->attack.landing_radius;
-    reload_stats_for_phase(boss5_gryphon_behavior_params[2]);
+    stack.radius = boss5_gryphon_battle_movement_params[2]->attack.landing_radius;
+    reload_stats_for_phase(boss5_gryphon_battle_movement_params[2]);
     boss5_attack_floor_in_range(&position, &stack);
     emit_effect_at_position(&stack);
     reload_stats_for_type();
@@ -1135,27 +1135,27 @@ void TBoss5Gryphon::emit_ground_contact_attack() {
 
 void TBoss5Gryphon::apply_shockwave_hit(TBoss5Gryphon *owner, Vec *pos) {
     DragonAttackParams desc = gryphon_shockwave_hit_params;
-    desc.attack.power = boss5_gryphon_behavior_params[2]->attack.shockwave_power;
+    desc.attack.power = boss5_gryphon_battle_movement_params[2]->attack.shockwave_power;
     boss5_attack_floor_in_range(pos, &desc);
     setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_tornado_hit(TBoss5Gryphon *owner, Vec *pos) {
     DragonAttackParams desc = gryphon_tornado_hit_params;
-    desc.attack.power = boss5_gryphon_behavior_params[2]->attack.tornado_power;
+    desc.attack.power = boss5_gryphon_battle_movement_params[2]->attack.tornado_power;
     setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_snarl_hit(TBoss5Gryphon *owner, Vec *pos, f32 inner, f32 scale) {
     DragonAttackParams desc = gryphon_snarl_hit_params;
-    desc.attack.power = boss5_gryphon_behavior_params[2]->attack.snarl_power * scale;
+    desc.attack.power = boss5_gryphon_battle_movement_params[2]->attack.snarl_power * scale;
     desc.radius = inner;
     setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_lightning_hit(TBoss5Gryphon *owner, Vec *pos, f32 inner) {
     DragonAttackParams desc = gryphon_lightning_hit_params;
-    desc.attack.power = boss5_gryphon_behavior_params[2]->attack.lightning_power;
+    desc.attack.power = boss5_gryphon_battle_movement_params[2]->attack.lightning_power;
     desc.radius = inner;
     setup_instance(owner, pos, &desc, NULL);
 }
@@ -2697,11 +2697,11 @@ void TBoss5Gryphon::update_ground_lightning_attack(s32 event) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->emit_ground_contact_attack();
-        if (boss5_gryphon_behavior_params[2]->attack.action_level >= 2) {
+        if (boss5_gryphon_battle_movement_params[2]->attack.action_level >= 2) {
             this->spawn_lightning_effect();
             apply_lightning_hit(this, &this->position, gryphon_sixty);
         }
-        if (boss5_gryphon_behavior_params[2]->attack.action_level >= 4 && this->lightning.frame % 20 == 0) {
+        if (boss5_gryphon_battle_movement_params[2]->attack.action_level >= 4 && this->lightning.frame % 20 == 0) {
             this->fire_horn_lightning((this->lightning.frame / 20) & 1 ? 0 : 1, gryphon_four * this->rng.next_ratio());
         }
         this->spawn_ancient_trap(0x40032D11);
@@ -3290,19 +3290,19 @@ void TBoss5Gryphon::choose_next_action(Boss5GryphonActionStep *step) {
         }
         break;
     case GAL_GRYPHON_ACTION_CHOICE_FLIGHT_ATTACK:
-        if ((flags & FLAG_DIVE_DUE) && boss5_gryphon_behavior_params[2]->attack.action_level >= 5) {
+        if ((flags & FLAG_DIVE_DUE) && boss5_gryphon_battle_movement_params[2]->attack.action_level >= 5) {
             script_entry = action_scripts[9];
             flags &= ~FLAG_DIVE_DUE;
             break;
         }
         flags |= FLAG_DIVE_DUE;
-        if (r < gryphon_action_probability_table_a[boss5_gryphon_behavior_params[2]->attack.action_level]) {
+        if (r < gryphon_action_probability_table_a[boss5_gryphon_battle_movement_params[2]->attack.action_level]) {
             script_entry = action_scripts[9];
             break;
         }
         r = (f32)hp / (f32)hpmax;
         if (gryphon_random_unit_scale * (f32)rand() <
-            gryphon_action_probability_table_b[boss5_gryphon_behavior_params[2]->attack.action_level]) {
+            gryphon_action_probability_table_b[boss5_gryphon_battle_movement_params[2]->attack.action_level]) {
             if (gryphon_random_unit_scale * (f32)rand() < r) {
                 script_entry = action_scripts[7];
             } else {
@@ -3317,7 +3317,7 @@ void TBoss5Gryphon::choose_next_action(Boss5GryphonActionStep *step) {
         }
         break;
     case GAL_GRYPHON_ACTION_CHOICE_LANDING:
-        if (r < gryphon_action_probability_table_a[boss5_gryphon_behavior_params[2]->attack.action_level]) {
+        if (r < gryphon_action_probability_table_a[boss5_gryphon_battle_movement_params[2]->attack.action_level]) {
             script_entry = action_scripts[9];
         } else {
             script_entry = action_scripts[10];
@@ -3338,19 +3338,19 @@ void TBoss5Gryphon::choose_next_action(Boss5GryphonActionStep *step) {
         break;
     case GAL_GRYPHON_ACTION_CHOICE_GROUND_CHASE:
         if (r < gryphon_point_two) {
-            if (boss5_gryphon_behavior_params[2]->attack.action_level >= 2) {
+            if (boss5_gryphon_battle_movement_params[2]->attack.action_level >= 2) {
                 script_entry = action_scripts[19];
             } else {
                 script_entry = action_scripts[16];
             }
         } else if (r < gryphon_point_six) {
-            if (boss5_gryphon_behavior_params[2]->attack.action_level >= 4) {
+            if (boss5_gryphon_battle_movement_params[2]->attack.action_level >= 4) {
                 script_entry = action_scripts[20];
             } else {
                 script_entry = action_scripts[17];
             }
         } else {
-            if (boss5_gryphon_behavior_params[2]->attack.action_level >= 6) {
+            if (boss5_gryphon_battle_movement_params[2]->attack.action_level >= 6) {
                 script_entry = action_scripts[21];
             } else {
                 script_entry = action_scripts[18];

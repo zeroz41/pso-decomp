@@ -12,12 +12,11 @@ extern "C" {
 // TObjEneMe3SinowZoa.cpp .data; both animation bindings point at it.
 extern TObjMotionAction me3_sinow_zoa_animation_descriptors[13];
 extern const BreakUpParamRow sinow_zoa_breakup_params;
-// TLobby kind ids for the two Sinow Zoa kinds, one list per TLobby table
-// load_resources registers them with.
-extern const s32 sinow_zoa_base_param_ids[2];
+// Battle-param row ids for the two Sinow Zoa kinds, one list per table load_resources reads.
+extern const s32 sinow_zoa_stats_param_ids[2];
 extern const s32 sinow_zoa_attack_param_ids[2];
 extern const s32 sinow_zoa_resistance_param_ids[2];
-extern const s32 sinow_zoa_kind_param_ids[2];
+extern const s32 sinow_zoa_movement_param_ids[2];
 extern const char sinow_zoa_model[];
 extern const char sinow_zoa_t_wait_motion[];
 extern const char sinow_zoa_apper_motion[];
