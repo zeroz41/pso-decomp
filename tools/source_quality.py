@@ -262,6 +262,10 @@ CATALOG: tuple[Pattern, ...] = (
        "types", needle=r"define"),
     _p("static_this", "Own members called with this", "TWidget::update(this, dt)", _NEVER, "types",
        needle=r"this"),
+    _p("self_qual_call", "Own members called through the class name", "TWindowDD::append_char(buf, &pos)",
+       _NEVER, "decompiler",
+       fix="drop `C::`: a member calls its own class's members unqualified; keep it only to call a virtual "
+           "non-virtually"),
     _p("base_this_cast", "Casts of this to its own base class", "((TItemWeapon *)this)->get_tp()", _NEVER,
        "types", fix="the member as it is, `get_tp()`, or `TItemWeapon::get_tp()` where the class hides a "
                     "non-virtual one; a cast of this to a class it derives from changes nothing"),
@@ -2366,10 +2370,11 @@ _PAREN_CAST = re.compile(r"(?<![\w)\]])\(\s*(?:const\s+)?(?:" + _ARITH_TYPE + r"
 def paren_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast whose operand is a parenthesized name, member chain, address or number: `(T)(x)`,
     `(int)(voice->token)`, `(u32)(0xFF000000)`. The parentheses group nothing. An all-caps name is left out (a
-    macro's body may need them), and so is a second cast, `(f32)(s32)x`."""
+    macro's body may need them), and so is a second cast, `(f32)(s32)x` and `(s32)(uaddr)&x`, whose parenthesized
+    operand is a type."""
     code = blanked()
     return [(blanked.line(m.start()), _normal(m[0])) for m in _PAREN_CAST.finditer(code)
-            if not re.search(r"\(\s*-?\s*[A-Z][A-Z0-9_]+\s*\)$", m[0])]
+            if not re.search(r"\(\s*-?\s*(?:[A-Z][A-Z0-9_]+|" + _SCALAR + r")\s*\)$", m[0])]
 
 
 # a multiplication by zero: `[i * 0]`, `0 * x`
@@ -2570,6 +2575,45 @@ def cast_macros(blanked: "_Blanked") -> list[tuple[int, str]]:
                     r"\s*\(?\s*" + re.escape(param) + r"\b", match[3]):
                 out.append((line(match.start()), f"#define {match[1]}"))
                 break
+    return out
+
+
+_VIRTUAL_MEMBER = re.compile(r"\bvirtual\b[^;{}()]*?(~?[A-Za-z_]\w*)\s*\(")
+
+
+def virtual_members(blanked: "_Blanked") -> list[tuple[str, str]]:
+    """(class, member) of each member declared `virtual` in a class body here (a nested class's count as its outer
+    class's)."""
+    code, out = blanked(), []
+    for offset, _, name in blanked.bodies():
+        brace = code.find("{", offset)
+        close = _matching(code, brace) if brace >= 0 else -1
+        if close > brace:
+            out += [(name, match[1]) for match in _VIRTUAL_MEMBER.finditer(code, brace, close)]
+    return out
+
+
+_THIS_FIRST = re.compile(r"\s*(?:\(\s*[\w:]+\s*\*\s*\)\s*)?this\s*[,)]")
+
+
+def self_qualified_calls(blanked: "_Blanked") -> list[tuple[str, str, str, int]]:
+    """(class, member, call, line) of each `C::m(...)` in the body of a member of C, m not C's constructor or
+    destructor and the first argument not this (static_this counts those). A name the body or the parameter list
+    also uses as a variable is left out: there the qualifier picks the member over the local."""
+    code, out = blanked(), []
+    for d in blanked.defs():
+        owner = d.owner
+        if not owner or d.end <= d.open or owner + "::" not in code[d.open:d.end]:
+            continue
+        body = code[d.open:d.end]
+        for match in re.finditer(r"(?<![\w:>.])" + re.escape(owner) + r"::(~?\w+)\s*\(", body):
+            name = match[1]
+            if name in (owner, "~" + owner) or _THIS_FIRST.match(body, match.end()):
+                continue
+            uses = code[d.params[0]:d.params[1] + 1] + body
+            if re.search(r"(?<![\w:>.~])" + re.escape(name) + r"\b(?!\s*\()", uses):
+                continue
+            out.append((owner, name, f"{owner}::{name}(...)", blanked.line(d.open + match.start())))
     return out
 
 
@@ -3101,7 +3145,7 @@ PARSED = {
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
                "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast", "undefined_member", "duplicate_type",
-               "call_cast"}
+               "call_cast", "self_qual_call"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -3230,7 +3274,9 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
     """The facts typing_relations() reads from one file (see the section comment)."""
     text, code = blanked.text, blanked()
     facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "block_functions": [], "variables": [],
-                   "casts": [], "spelled": [], "members": [], "c_functions": [], "call_casts": []}
+                   "casts": [], "spelled": [], "members": [], "c_functions": [], "call_casts": [],
+                   "virtuals": virtual_members(blanked) if "virtual" in text else [],
+                   "self_quals": self_qualified_calls(blanked) if "::" in text else []}
     conditions = c_heads = None
     c_file = Path(rel).suffix.lower() == ".c"
     if "typedef" in text:
@@ -4332,8 +4378,16 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
                                         **{rel: s.typing for rel, s in scans.items()}}, scans).items():
         out[rel] += found
     units = {Path(rel).stem for rel in scans if Path(rel).suffix.lower() not in HEADER_SUFFIXES}
+    virtuals: dict[str, set[str]] = collections.defaultdict(set)
+    for facts in [*(facts for *_, facts in library.values()), *(scan.typing for scan in scans.values())]:
+        for owner, name in facts.get("virtuals", ()):
+            virtuals[classes.resolve(owner)].add(name)
     for rel, scan in scans.items():
         found = ownership(scan, classes) + base_this_casts(scan, classes)
+        for owner, name, text, line in scan.typing.get("self_quals", ()):
+            owner = classes.resolve(owner)
+            if not any(name in virtuals.get(c, ()) for c in (owner, *classes.ancestors(owner))):
+                found.append(Finding("self_qual_call", text, line))
         found += [Finding("cross_cast", text, line) for declared, cast, text, line in scan.var_casts
                   if classes.unrelated(declared, cast)]
         if config is not None:
