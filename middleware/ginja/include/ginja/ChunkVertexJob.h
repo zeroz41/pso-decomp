@@ -15,21 +15,13 @@ typedef struct ChunkVertexJob {
     s32 count;
 } ChunkVertexJob;
 
-// The vertex formats cache_chunk_vertex_colors reads (src) and writes (dst).
+// The vertex format cache_chunk_vertex_colors reads (src); it writes ChunkCachedVertex records (dst).
 typedef struct ColoredChunkVertex {
     Vec position;
     u32 color;
 } ColoredChunkVertex;
 
-typedef struct CachedChunkVertex {
-    Vec position;
-    Vec normal;
-    u32 color;
-    u32 padding;
-} CachedChunkVertex;
-
 LAYOUT_ASSERT(ColoredChunkVertexSize, sizeof(ColoredChunkVertex) == 0x10);
-LAYOUT_ASSERT(CachedChunkVertexSize, sizeof(CachedChunkVertex) == 0x20);
 
 // The dispatcher passes the matrix in r4; this format uses the current matrix
 // through matrix_mult_vec(NULL, ...), so the second argument is unused.
