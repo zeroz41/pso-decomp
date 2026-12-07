@@ -55,4 +55,7 @@ struct TObjPlayer;
 
 void send_star_atomizer_targets(TObjPlayer *player);
 
+// The Star Atomizer's effect: tells the players within range of user; nothing for a NULL user.
+void send_nearby_player_ids(TObjPlayer *user, f32 range);
+
 #endif
