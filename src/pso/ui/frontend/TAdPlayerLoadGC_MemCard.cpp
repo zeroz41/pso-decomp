@@ -69,7 +69,7 @@ s32 TAdPlayerLoadGC::check_card_result_code(s32 channel) {
     case CARD_RESULT_CANCELED:
     case CARD_RESULT_NOFILE:
     case CARD_RESULT_BUSY:
-    case 0:
+    case CARD_RESULT_READY:
         card_result_code = 0;
         return 1;
     case CARD_RESULT_IOERROR:
@@ -130,7 +130,7 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
                 case CARD_RESULT_FATAL_ERROR:
                     card_result_code = -0x7F;
                     return 0;
-                case 0:
+                case CARD_RESULT_READY:
                     return 1;
                 case CARD_RESULT_ENCODING:
                 case CARD_RESULT_BROKEN:
@@ -147,7 +147,7 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
             case CARD_RESULT_NOCARD:
                 card_result_code = -0xFF;
                 return 0;
-            case 0:
+            case CARD_RESULT_READY:
                 return 1;
             case CARD_RESULT_ENCODING:
             case CARD_RESULT_BROKEN:
@@ -610,7 +610,7 @@ s32 TAdPlayerLoadGC::probe_card_slot(s32 chan) {
     }
     if (sectorSize == 0x2000) {
         switch (probe_result) {
-        case 0:
+        case CARD_RESULT_READY:
             if (!(card_slot_state_flags & (4 << chan))) {
                 if ((mount_memcard(chan)) == 0) {
                     card_result_code = 0;
