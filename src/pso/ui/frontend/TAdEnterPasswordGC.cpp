@@ -59,11 +59,9 @@ void TAdEnterPasswordGC::run_task() {
     get_title_position(password_screen_status_line_position);
     prev_state = password_entry_dispatch_state;
     static StateHandler tbl[5] = {
-        (StateHandler)&TAdEnterPasswordGC::open_keyboard_window,
-        (StateHandler)&TAdEnterPasswordGC::update_password_input,
-        (StateHandler)&TAdEnterPasswordGC::request_transition,
-        (StateHandler)&TAdEnterPasswordGC::open_sn_ak_pass_confirm,
-        (StateHandler)&TAdEnterPasswordGC::close_window_and_destroy,
+        &TAdEnterPasswordGC::open_keyboard_window,     &TAdEnterPasswordGC::update_password_input,
+        &TAdEnterPasswordGC::request_transition,       &TAdEnterPasswordGC::open_sn_ak_pass_confirm,
+        &TAdEnterPasswordGC::close_window_and_destroy,
     };
     (this->*tbl[password_entry_dispatch_state])();
     if (prev_state != password_entry_dispatch_state) {
@@ -71,7 +69,7 @@ void TAdEnterPasswordGC::run_task() {
     }
 }
 
-void TAdEnterPasswordGC::open_keyboard_window(void *arg) {
+void TAdEnterPasswordGC::open_keyboard_window() {
     prompt_window = show_message_window(this, 2);
     callback_window = create_default_callback();
     if (select_cursor != NULL) {
@@ -83,7 +81,7 @@ void TAdEnterPasswordGC::open_keyboard_window(void *arg) {
     password_entry_dispatch_state = 1;
 }
 
-void TAdEnterPasswordGC::update_password_input(void *arg) {
+void TAdEnterPasswordGC::update_password_input() {
     char *buf = password_entry_keyboard_control->realloc_buffer();
     s32 prev;
     int cur;
@@ -144,15 +142,15 @@ void TAdEnterPasswordGC::update_password_input(void *arg) {
     delete[] buf;
 }
 
-void TAdEnterPasswordGC::request_transition(void *arg) {
+void TAdEnterPasswordGC::request_transition() {
     TAdMultiChgGameModeGC::open_lic_agreement_scene();
 }
 
-void TAdEnterPasswordGC::open_sn_ak_pass_confirm(void *arg) {
+void TAdEnterPasswordGC::open_sn_ak_pass_confirm() {
     TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene();
 }
 
-void TAdEnterPasswordGC::close_window_and_destroy(void *arg) {
+void TAdEnterPasswordGC::close_window_and_destroy() {
     s32 tick;
     if (prompt_window != NULL) {
         prompt_window->close();

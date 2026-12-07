@@ -4987,7 +4987,7 @@ force_active:
   - close_window__22TQuestVmDownLoadServerFv
   - close_window__17TCharSaveSequenceFv
   - close_window__9TSaveChCrFv
-  - close_window_and_destroy__18TAdEnterPasswordGCFPv
+  - close_window_and_destroy__18TAdEnterPasswordGCFv
   - close_message_window__20TObjChallenge4PRetryFv
   - close_windows__12TObjWarpBossFv
   - close_windows__12TQuestListVMFv
@@ -4997,7 +4997,7 @@ force_active:
   - close_windows__19TQuestListChallengeFv
   - close_windows__12TAdTimeSetGCFv
   - close_windows__9TObjLukerFv
-  - close_windows_and_advance__17TAdEnterPPPPassGCFPv
+  - close_windows_and_advance__17TAdEnterPPPPassGCFv
   - close_windows_and_cleanup__20TAdSystemFileCheckGCFv
   - close_windows_and_reopen__20TAdSystemFileCheckGCFv
   - close_windows_on_selection__20TAdSystemFileCheckGCFv
@@ -6141,7 +6141,7 @@ force_active:
   - format_quoted_name__13TObjTombstoneFv
   - format_trade_out_of_range_message__Fl
   - get_selected_index__15TSymbolChatMenuFv
-  - forward_chg_game_mode__17TAdEnterPPPPassGCFPv
+  - forward_chg_game_mode__17TAdEnterPPPPassGCFv
   - remove__20TObjEneBm5GibonUListFP20TObjEneBm5GibonUNode
   - remove_from_instance_list__16TObjEneBm5GibonUFv
   - remove_from_pack_member_list__16TObjEneBm5GibonUFv
@@ -8461,8 +8461,8 @@ force_active:
   - open_judgment_window__17TJudgmentSequenceFv
   - open_judgment_window__22THunterGuildSeqOfflineFv
   - open_keyboard__11TTitleSceneFv
-  - open_keyboard_window__17TAdEnterPPPPassGCFPv
-  - open_keyboard_window__18TAdEnterPasswordGCFPv
+  - open_keyboard_window__17TAdEnterPPPPassGCFv
+  - open_keyboard_window__18TAdEnterPasswordGCFv
   - open_keyboard_window__6TLobbyFv
   - open_layout_window__17TWindowSubComCardFv
   - open_lobby_menu__13TObjWarpLobbyFv
@@ -13716,8 +13716,8 @@ force_active:
   - request_timed_event__19TPlayerBattleCtrl4PFv
   - request_stand_action__14TObjEneDolmOlmFv
   - request_state_change__12TBoss1DragonFUl
-  - request_transition__17TAdEnterPPPPassGCFPv
-  - request_transition__18TAdEnterPasswordGCFPv
+  - request_transition__17TAdEnterPPPPassGCFv
+  - request_transition__18TAdEnterPasswordGCFv
   - request_transition__8TFogCtrlFll
   - draw_held_model__23TItemWeaponPanthersClawFv
   - draw_held_model__20TItemWeaponEvilCurstFv
@@ -14630,7 +14630,7 @@ force_active:
   - set_model__19TBoss3VoloptMonitorFl
   - set_motion_row_stride
   - approach_upper_hover_height__13TObjEneMe1GeeFv
-  - open_sn_ak_pass_confirm__18TAdEnterPasswordGCFPv
+  - open_sn_ak_pass_confirm__18TAdEnterPasswordGCFv
   - set_music_gain__19TWindowSoundBalanceFs
   - set_node_id__11TItemMagSubFll
   - set_node_offsets__10TBoss2MineFv
@@ -16138,8 +16138,8 @@ force_active:
   - update_particles__15TObjBoss2TunnelFv
   - update_parts_entries__28TWindowSubSymbolChatFaceTypeFv
   - update_parts_flags__11TBoss6Type2Fv
-  - update_password_input__17TAdEnterPPPPassGCFPv
-  - update_password_input__18TAdEnterPasswordGCFPv
+  - update_password_input__17TAdEnterPPPPassGCFv
+  - update_password_input__18TAdEnterPasswordGCFv
   - update_path_follow_rotation__13TObjJungleEbiFPC14EbiPathProfilef
   - update_path_motion__18TObjCityAirCar_CarFv
   - update_path_steering__16TObjJungleKamomeFv
