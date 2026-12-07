@@ -99,7 +99,7 @@ void TChCrLoadReq::reset_request() {
     }
     holds_load_slot = 0;
     timer = 0x1518;
-    state = 0;
+    state = CHCR_LOAD_REQ_STATE_REQUEST;
 }
 
 TChCrLoadReq::~TChCrLoadReq() {
@@ -126,14 +126,14 @@ void TChCrLoadReq::update_load_progress() {
     if (try_claim_load_slot() != 0) {
         request_model_loads();
         request_texture_loads();
-        state = 1;
+        state = CHCR_LOAD_REQ_STATE_PREVIEW;
     }
 }
 
 void TChCrLoadReq::try_advance_state() {
     if (are_preview_load_flags_clear()) {
         start_preview_loads();
-        state = 2;
+        state = CHCR_LOAD_REQ_STATE_FINISH;
     }
 }
 

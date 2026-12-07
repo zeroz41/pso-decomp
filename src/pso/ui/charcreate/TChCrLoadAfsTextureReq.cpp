@@ -68,7 +68,7 @@ void TChCrLoadAfsTextureReq::init_texture_table() {
     for (i = 0; i < ARRAY_COUNT(buffers); i++)
         buffers[i] = 0;
     textures_loaded = 0;
-    state = 0;
+    state = CHCR_TEXTURE_REQ_STATE_WAIT_SLOT;
     index = 0;
     suspended = 0;
     timeout_frames = 0x14FA;
@@ -148,7 +148,7 @@ void TChCrLoadAfsTextureReq::run_task() {
 
 void TChCrLoadAfsTextureReq::try_begin_load() {
     if (try_acquire_load_slot() != 0) {
-        state = 1;
+        state = CHCR_TEXTURE_REQ_STATE_READ;
     }
 }
 
@@ -167,7 +167,7 @@ void TChCrLoadAfsTextureReq::start_read() {
         buffers[index] = buf;
         if (buf != 0) {
             ADXF_ReadNw(load_handle, n, buffers[index]);
-            state = 2;
+            state = CHCR_TEXTURE_REQ_STATE_LOADING;
         }
     }
 }
@@ -199,13 +199,13 @@ void TChCrLoadAfsTextureReq::update_loading() {
         load_handle = 0;
         safe_free(buffers[index]);
         buffers[index] = 0;
-        state = 1;
+        state = CHCR_TEXTURE_REQ_STATE_READ;
         return;
     }
     ADXF_Close(load_handle);
     load_handle = 0;
     if (++index != count) {
-        state = 1;
+        state = CHCR_TEXTURE_REQ_STATE_READ;
         return;
     }
     for (i = 0; i < count; i++) {

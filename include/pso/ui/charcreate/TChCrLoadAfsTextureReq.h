@@ -17,6 +17,13 @@ struct TChCrLoadAfsTextureReqArgs {
 
 LAYOUT_ASSERT(TChCrLoadAfsTextureReqArgs_size, sizeof(TChCrLoadAfsTextureReqArgs) == 0x10);
 
+// The steps of a texture list load (TChCrLoadAfsTextureReq::state); run_task calls the handler of each.
+enum TChCrLoadAfsTextureReq_state {
+    CHCR_TEXTURE_REQ_STATE_WAIT_SLOT = 0, // try_begin_load: waits for one of the three load slots
+    CHCR_TEXTURE_REQ_STATE_READ = 1,      // start_read: opens and reads the next texture
+    CHCR_TEXTURE_REQ_STATE_LOADING = 2,   // update_loading: back to READ for a retry or the next texture
+};
+
 struct TChCrLoadAfsTextureReq : public TObject {
     static const char *name;
     static s32 active_load_count;
@@ -36,7 +43,7 @@ struct TChCrLoadAfsTextureReq : public TObject {
     s32 stop_count;
     s32 read_frames;
     s32 suspended;
-    s32 state;
+    TChCrLoadAfsTextureReq_state state;
     NJS_TEXLIST *textures;
     s32 *completion_flags;
     void *buffers[8];
