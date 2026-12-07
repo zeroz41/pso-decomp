@@ -132,7 +132,7 @@ void TObjOnlineEndingHexMove::run_task() {
                 } else {
                     ang -= ANGLE_DEGREES(36);
                 }
-                pkt.value = (s32)(u16)ang;
+                pkt.value = ang & 0xFFFF;
                 break;
             }
             TAdGameStartGC::send_6x92(&pkt);

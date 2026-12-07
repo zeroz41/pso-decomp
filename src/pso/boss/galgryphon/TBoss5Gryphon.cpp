@@ -3856,11 +3856,11 @@ s32 TBoss5Gryphon::get_player_pos_in_arc(s32 left, s32 client_id, Vec *org, Vec 
     }
     ang = angle_diff_s16((s32)(RADIANS_TO_ANGLE * atan2_float(px - org->x, pz - org->z)), this->rotation.y);
     if (left != 0) {
-        if ((f32)(s32)(u16)ang > 45056.0f) {
+        if ((f32)(ang & 0xFFFF) > 45056.0f) {
             return 0;
         }
     } else {
-        if ((f32)(s32)(u16)ang < 20480.0f) {
+        if ((f32)(ang & 0xFFFF) < 20480.0f) {
             return 0;
         }
     }

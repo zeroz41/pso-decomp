@@ -229,7 +229,7 @@ void TWindowSubCustomEquip::update_rotate_anim() {
     }
     angle = this->angle;
     if (target_angle != angle) {
-        if ((s32)(u16)(target_angle - angle) < 0xC00) {
+        if (((target_angle - angle) & 0xFFFF) < 0xC00) {
             this->angle = target_angle;
         } else {
             this->angle = (angle + 0xC00);
