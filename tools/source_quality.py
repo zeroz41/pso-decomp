@@ -2702,6 +2702,20 @@ class _Blanked:
 
 _HAS_CLASS = re.compile(r"\b(?:class|struct|union)\b")
 
+# The C standard <math.h> functions (C99 7.12, with their f and l forms) and MSL's float classification helpers.
+# A copy of one of their library bodies reads a float's bits through an integer pointer, as the library does.
+_MATH_LIBRARY = re.compile(
+    r"__fpclassify[fdl]?|__signbit[fdl]?"
+    r"|(?:a?(?:cos|sin|tan)h?|atan2|exp2?|expm1|frexp|ilogb|ldexp|log(?:10|1p|2|b)?|modf|scalbl?n|cbrt|fabs"
+    r"|hypot|pow|sqrt|erfc?|[lt]gamma|ceil|floor|nearbyint|l{0,2}rint|l{0,2}round|trunc|fmod|remainder|remquo"
+    r"|copysign|nan|nextafter|nexttoward|fdim|fmax|fmin|fma)[fl]?")
+
+
+def _math_library_lines(blanked: _Blanked) -> list[tuple[int, int]]:
+    """The first and last line of each free function defined here under a <math.h> or MSL helper name."""
+    return [(blanked.line(d.open), blanked.line(d.end)) for d in blanked.defs()
+            if not d.scope and not d.in_class and _MATH_LIBRARY.fullmatch(d.name)]
+
 
 def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> list[Finding]:
     """Every catalog finding of a file, with its 1-based line."""
@@ -2718,9 +2732,13 @@ def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> li
             continue
         if pattern.key in TREE_CHECKS:
             continue
-        for match in blanked.matches(pattern):
+        matches = blanked.matches(pattern)
+        library = _math_library_lines(blanked) if pattern.key == "punned_deref" and matches else []
+        for match in matches:
             line = line or _line_index(kept)
-            out.append(Finding(pattern.key, match[0][:80], line(match.start())))
+            at = line(match.start())
+            if not any(first <= at <= last for first, last in library):
+                out.append(Finding(pattern.key, match[0][:80], at))
     return out
 
 

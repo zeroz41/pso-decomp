@@ -121,7 +121,7 @@ elsewhere.
 | `static_init` | hand-written static initializers: `__declspec(section ".ctors") static void *const init = (void *)__sinit_TWidget_cpp;` | the global's constructor or initializer; the compiler writes `__sinit` and the `.ctors` entry |
 | `mangled_member`, `mangled_free`, `mangled_itanium` | hand-mangled names in source: `update__6TEnemyFv(p)` | the member: `p->update()` |
 | `flat_name` | members spelled as C names: `TEnemy__update(void *self)`, `TEnemy__instance` | a member or static member of the class |
-| `raw_offset`, `offset_cast`, `punned_deref` | `(u8 *)p + 0x30`, `(Vec *)(p + 0x178)`, `*(f32 *)(p + 0x18)`, `*(s32 *)&x` | a field of the right type |
+| `raw_offset`, `offset_cast`, `punned_deref` | `(u8 *)p + 0x30`, `(Vec *)(p + 0x178)`, `*(f32 *)(p + 0x18)`, `*(s32 *)&x`. A body of a C `<math.h>` function or of MSL's `__fpclassifyf`/`__signbitf` helpers, `modff` reading `*(int *)&x`, is the library's and its punned reads are not counted | a field of the right type |
 | `offset_member` | fields named after their offset: `unk_30`, `m_30c`, `field_96`, `unresolved_20`, `set_field_378`, `p->x7A`, `s.f3A`, `p->b9` | a name from evidence, or `pad_<offset>` for bytes nothing uses |
 | `pad_access` | `pad_<offset>` fields the code reads or writes: `p->pad_3E = 0` | a named field: bytes the code uses are not padding |
 | `offsetof_access`, `scalar_view` | `offsetof` used as an address, `p + offsetof(TWidget, pos)`, `bytes[offsetof(TWidget, pos)]`, and an object read as an array of scalars, `((s16 *)this)[9]`, `((u32 *)widget)[i]` where `widget` points to a class or struct | the field: `p->pos` |
