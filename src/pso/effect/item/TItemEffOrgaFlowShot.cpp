@@ -40,7 +40,7 @@ TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *
     hits_objects = 0;
     body.shape = 1;
     body.half_width = 10.0f;
-    rotation_y = params->rotation_y;
+    body_set.facing = params->rotation_y;
     angle = params->rotation_y;
     length = 0.0f;
     max_length = 200.0f;
@@ -120,9 +120,9 @@ void TItemEffOrgaFlowShot::update_position_from_velocity() {
     radius = 0.5f * length;
     body.radius = radius;
     body.half_width = 4.0f + spread;
-    position.x = __fmadds(forward.x, radius, trail[5].x);
-    position.y = trail[5].y;
-    position.z = __fmadds(forward.z, radius, trail[5].z);
+    body_set.position.x = __fmadds(forward.x, radius, trail[5].x);
+    body_set.position.y = trail[5].y;
+    body_set.position.z = __fmadds(forward.z, radius, trail[5].z);
 }
 
 void TItemEffOrgaFlowShot::update_segments() {

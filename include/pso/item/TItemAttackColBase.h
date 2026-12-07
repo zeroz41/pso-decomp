@@ -3,6 +3,7 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
+#include "pso/object/base/CollisionBodySet.h"
 
 // What TItemAttackColBase's constructor copies; reset_attack_params fills in
 // the defaults. The derived attack colliders' parameter blocks start with it.
@@ -30,10 +31,7 @@ public:
     virtual void on_hit(ActorBodyHit *hit);
     s32 has_game_join_id();
     s32 resolve_attack_col_hit(ActorBodyHit *hit);
-    CollisionBody *bodies; // its one body below
-    s32 body_count;
-    Vec position;
-    s32 rotation_y;
+    CollisionBodySet body_set; // its one body below, where it is and which way it faces
     CollisionBody body;
     ActorBodyHit hits[8]; // what it has hit so far
     s32 hit_count;
