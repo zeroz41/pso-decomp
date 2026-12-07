@@ -250,6 +250,11 @@ CATALOG: tuple[Pattern, ...] = (
        " beside an inline with that body", _NEVER, "decompiler",
        fix="call the inline, `ret = dns_send_query(e, found);`, and drop the locals the written-out copy declared for "
            "it (they are often dummy_local or fake_array hits); a function whose whole body is the inline's calls it"),
+    _p("volatile_pun", "Plain objects read or written as volatile", "*(const volatile f32 *)&divisor, "
+       "((volatile u16 *)ids)[i]", _NEVER, "decompiler",
+       fix="read or write the object as it is declared, `panarms_beam_up_speed`; a volatile that keeps a load or a "
+           "store in place stands for the original's statement order or a local it kept; a hardware register is "
+           "volatile in its own declaration (`vu16 *`) and an integer address cast is not counted"),
     _p("goto", "goto in game code", "goto busy;", _NEVER, "decompiler",
        fix="write the flow the branches make: if/else, a loop with break or continue, an early return; CW lays out "
            "a while as `b test; body; test: ...; bne body`"),
@@ -1492,6 +1497,33 @@ def open_coded_inlines(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
     return out
 
 
+# a cast to a pointer whose target is volatile: (volatile T *), (const volatile T *), (T *volatile *), (vu16 *)
+_VOLATILE_CAST = re.compile(r"\(\s*((?:(?:const|volatile|struct|class|union)\s+)*[A-Za-z_][\w:]*(?:\s+(?:const|volatile))*"
+                            r"\s*(?:\*\s*(?:(?:const|volatile)\b\s*)*)*\*\s*)\)\s*(?=[&\w(*])")
+_VOLATILE_TYPEDEF = re.compile(r"\bv[us](?:8|16|32|64)\b|\bvf(?:32|64)\b")
+_REGISTER_OPERAND = re.compile(r"\s*(?:\(\s*\w+\s*\)\s*)?\(?\s*(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\b")
+
+
+def volatile_puns(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each cast in game code (src/, include/) that reads or writes a plain object as volatile,
+    `*(const volatile f32 *)&divisor`, `((volatile u16 *)ids)[i]`, `static_cast<volatile Body *>(p)->flags = 0`:
+    a volatile only there to keep a load or a store in place. A hardware register, a cast of an integer address
+    (`(volatile u16 *)0xCC002000`), is not counted; the SDK and middleware keep their own."""
+    if not rel.startswith(_GAME_ROOTS):
+        return []
+    code = blanked()
+    out = []
+    for match in _VOLATILE_CAST.finditer(code):
+        kind = match[1]
+        pointee = kind[:kind.rfind("*")]   # what the outermost pointer points to
+        if not (re.search(r"\bvolatile\b", pointee) or _VOLATILE_TYPEDEF.search(pointee)) or \
+                _REGISTER_OPERAND.match(code, match.end()):
+            continue
+        operand = re.match(r"[&*\s]*[\w.\->]*", code[match.end():match.end() + 60])[0]
+        out.append((blanked.line(match.start()), f"({' '.join(kind.split())}){operand.strip()}"))
+    return out
+
+
 def _integer(text: str) -> int | None:
     """The value of an integer literal (decimal, hex or octal, with any suffix), or None."""
     literal = re.fullmatch(r"\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*", text)
@@ -2673,6 +2705,8 @@ PARSED = {
     "dummy_local": lambda rel, text, blanked: dummy_locals(blanked) if "[" in text else [],
     "fake_array": lambda rel, text, blanked: fake_arrays(blanked) if "[" in text else [],
     "open_coded_inline": lambda rel, text, blanked: open_coded_inlines(rel, blanked) if "inline" in text else [],
+    "volatile_pun": lambda rel, text, blanked: volatile_puns(rel, blanked) if "volatile" in text or "*)" in text
+    else [],
     "goto": lambda rel, text, blanked: gotos(rel, blanked) if "goto" in text else [],
     "once_loop": lambda rel, text, blanked: once_loops(blanked) if "while" in text or "for" in text else [],
     "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
