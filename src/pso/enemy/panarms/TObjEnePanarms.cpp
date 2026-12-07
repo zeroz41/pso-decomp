@@ -727,7 +727,7 @@ void TObjEnePanarms::update_rise() {
 }
 
 void TObjEnePanarms::enter_move() {
-    s16 action;
+    s32 action;
     switch (this->step_right) {
     case 0:
         this->step_right = 1;
@@ -807,7 +807,7 @@ void TObjEnePanarms::update_move() {
 }
 
 void TObjEnePanarms::enter_dead() {
-    s16 st;
+    s32 st;
     Vec v;
     this->state_timer = 164;
     refresh_lobby_state();
