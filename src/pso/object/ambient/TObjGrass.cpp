@@ -1230,11 +1230,11 @@ void TObjGrass::update_hit_reaction() {
         play_effect_if_v2(-0x200);
     }
     if ((this->action_flags) != 8U) {
-        this->actorFlags = (s32)((this->actorFlags) & 0xFFFFF9FF);
+        this->actorFlags &= 0xFFFFF9FF;
         bodies = this->bodies;
         bodies->flags &= 0xFBFFFFFF;
         if ((this->hp) < ((this->hpmax) * (this->parameters[0]))) {
-            this->actorFlags = (s32)((this->actorFlags) | 0x2000);
+            this->actorFlags |= 0x2000;
             this->target = NULL;
             this->targetId = (float)0xFFFF;
             VecCopy(&this->move_origin, &this->body_center);

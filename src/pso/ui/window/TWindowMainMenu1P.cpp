@@ -114,8 +114,8 @@ void TWindowMainMenu1P::update_backdrop_transition() {
     s32 flags_after;
     flags_now = menu_flags;
     if (!(flags_now & 1)) {
-        transition_x = (u8)((transition_x)-1);
-        transition_y = (u8)((transition_y) + -1);
+        transition_x -= 1;
+        transition_y -= 1;
         if (((s8)transition_x) < 0) {
             transition_x = 0;
         }
@@ -130,8 +130,8 @@ void TWindowMainMenu1P::update_backdrop_transition() {
             }
         }
     } else if (flags_now & 8) {
-        transition_x = (u8)((transition_x) + 1);
-        transition_y = (u8)((transition_y)-1);
+        transition_x += 1;
+        transition_y -= 1;
         if (((f32)(s8)transition_x) > 6.0f) {
             transition_x = 6U;
         }
@@ -139,8 +139,8 @@ void TWindowMainMenu1P::update_backdrop_transition() {
             transition_y = 0;
         }
     } else {
-        transition_x = (u8)((transition_x) + 1);
-        transition_y = (u8)((transition_y) + 1);
+        transition_x += 1;
+        transition_y += 1;
         if (((f32)(s8)transition_x) > 3.0f) {
             transition_x = 3U;
         }

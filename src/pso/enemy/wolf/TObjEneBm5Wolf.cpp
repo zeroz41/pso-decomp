@@ -829,7 +829,7 @@ void TObjEneBm5Wolf::sleeping_state(s32 event) {
         (this->set_intangible());
         this->enemy_clear_target();
         this->turn_offset = 0;
-        this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
+        this->status_flags &= 0xFFFFFFFE;
         return;
     case ENEMY_STATE_DECIDE:
         if ((this->status_flags) & 1) {
@@ -853,7 +853,7 @@ void TObjEneBm5Wolf::sleeping_state(s32 event) {
         (this->update_body_colliders());
         return;
     case ENEMY_STATE_LEAVE:
-        this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
+        this->status_flags &= 0xFFFFFFFE;
         break;
     }
 }

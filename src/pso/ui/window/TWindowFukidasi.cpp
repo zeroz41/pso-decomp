@@ -118,7 +118,7 @@ void TWindowFukidasi::run_task() {
         state = 4U;
     case 4:
         if (balloon_flags & 8) {
-            hide_ticks = (s16)((hide_ticks)-1);
+            hide_ticks -= 1;
             display_age += 0.1f;
             this->sort_depth += 0.1f;
             if ((hide_ticks) < 0) {
@@ -141,7 +141,7 @@ void TWindowFukidasi::run_task() {
     case 7:
         this->clear_flag();
         this->clear_flag2c_bit100();
-        this->window_flags = (s32)((this->window_flags) & 0xFFFFFFFE);
+        this->window_flags &= 0xFFFFFFFE;
         balloon_flags |= 0x10;
         state = 8U;
     case 8:

@@ -171,7 +171,7 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
         if (((id >= 0) && (id < 256)) && !is_current_floor_switch_set((u16)id)) {
             return 0.0f;
         }
-        this->hits_left = (s32)((this->hits_left) - 1);
+        this->hits_left -= 1;
         if (((s32)this->hits_left) <= 0) {
             this->hits_left = 0;
             send_state_change(1);
