@@ -13,13 +13,12 @@ s32 shared_memory_ready;
 // +0x90 and the 11-entry move/store table at +0x1c/+0x64/+0xac (base =
 // arg->0x104), then tail-jumps into the reloaded image at base+0xE0.
 //
-// The tail is an epilogue-free computed jump (lwz r0,0xE0(r26); isync;
-// mtlr r0; blr).  No installed MWCC (probed GC/1.2.5, 2.0p1, 2.5, 2.6,
-// 2.7, 3.0a5.2) can emit that from C: every inline-asm `blr` variant
-// still appends the lmw/mtlr/addi/blr epilogue, and the only
-// epilogue-dropping terminator (for(;;)) emits a `b .` word the object
-// does not contain.  Body is therefore kept as function-level asm
-// (nofralloc) per the TRK_MINNOW/musyx orig_asm precedent, byte-exact.
+// The tail jumps into the reloaded image (lwz r0,0xE0(r26); isync; mtlr r0;
+// blr) and never returns.  The compiler still emits the frame restore after
+// that jump; those 5 words sit in ntUtl.cpp as pad_03_8042E9FC_text.  The
+// body stays function-level asm until its two section loops are written as
+// C: they compare each offset against a register holding 0 and index the
+// address and size arrays with lwzx.
 
 extern "C" {
 
