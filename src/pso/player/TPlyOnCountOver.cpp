@@ -585,22 +585,13 @@ void set_arrival_override_pos(u16 slot, s32 heading, const Vec *pos) {
     VecCopy(&player_arrival_overrides[slot].pos, pos);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void set_arrival_override_coords(u16 slot, s32 heading, f32 x, f32 y, f32 z) {
-    s32 offset;
-    ArrivalOverride *entry;
-    offset = slot * sizeof(ArrivalOverride);
-    ((ArrivalOverride *)((u8 *)player_arrival_overrides + offset))->active = 1;
-    entry = (ArrivalOverride *)((u8 *)player_arrival_overrides + offset);
-    entry->heading = heading;
-    entry->pos.x = x;
-    entry->pos.y = y;
-    entry->pos.z = z;
+    player_arrival_overrides[slot].active = 1;
+    player_arrival_overrides[slot].heading = heading;
+    player_arrival_overrides[slot].pos.x = x;
+    player_arrival_overrides[slot].pos.y = y;
+    player_arrival_overrides[slot].pos.z = z;
 }
-
-#pragma pop
 
 void PlayerRequirementStats::set(TObjPlayer *player, player_stats *base_stats, AttackParams *attack_stats,
                                  ActorParamBlock *resistance_stats) {
