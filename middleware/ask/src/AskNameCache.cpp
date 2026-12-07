@@ -87,7 +87,7 @@ void relocate_name_record(s32 id) {
         return;
     }
     len = p[2];
-    strncpy(buf, (const char *)p + 3, len);
+    strncpy(buf, (const char *)&p[3], len);
     buf[len] = 0;
     c = buf[0];
     if (c >= 0xA0 && c < 0xF0) {
