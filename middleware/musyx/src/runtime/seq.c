@@ -435,7 +435,8 @@ u32 seqStartPlay(SynthSeqPage *norm, SynthSeqPage *drum, SynthMidiSetup *midiSet
     nseq->syncActive = 0;
     nseq->normtab = norm;
     nseq->drumtab = drum;
-    nseq->arrbase = (SynthSeqArr *)song;
+    arr = (SynthSeqArr *)song;
+    nseq->arrbase = arr;
     nseq->groupID = sgid;
     BuildTransTab(nseq->normTrans, nseq->normtab);
     BuildTransTab(nseq->drumTrans, nseq->drumtab);
@@ -488,7 +489,6 @@ u32 seqStartPlay(SynthSeqPage *norm, SynthSeqPage *drum, SynthMidiSetup *midiSet
         }
     }
 
-    arr = (SynthSeqArr *)song;
     if (arr->info & 0x80000000) {
         nseq->trackSectionTab = (u8 *)ARR_PTR(arr, arr->tsTab);
     } else {
