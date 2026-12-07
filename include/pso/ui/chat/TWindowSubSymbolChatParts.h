@@ -14,6 +14,14 @@ struct TWindowSubStatusDisp;
 struct WindowScrollBar;
 struct WindowDrawContext;
 
+// What the parts window lists (view_mode), named after render's draw calls: the part icons (init_help), the 192
+// part choices (open) or the preset parts (update_height).
+enum TWindowSubSymbolChatParts_view_mode {
+    SYMBOL_PARTS_VIEW_ICONS = 0,
+    SYMBOL_PARTS_VIEW_CHOICES = 1,
+    SYMBOL_PARTS_VIEW_PRESETS = 2,
+};
+
 struct TWindowSubSymbolChatParts : public TWindowAddition {
     TWindowSubSymbolChatParts(const NJS_POINT2 *position, s32 *flip_u_flag, s32 *flip_v_flag);
     virtual ~TWindowSubSymbolChatParts();

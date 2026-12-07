@@ -8,6 +8,15 @@ struct BmlMotionEntry;
 
 class TQuestThread;
 
+// The states (mode), named after the handlers run_task calls. run_move_action picks STANDING or WANDERING by variant,
+// interact starts CONVERSATION with the local player and run_idle_action returns to IDLE.
+enum TObjNpcBase_state {
+    NPC_STATE_IDLE = 0,
+    NPC_STATE_STANDING = 1,
+    NPC_STATE_WANDERING = 2,
+    NPC_STATE_CONVERSATION = 3,
+};
+
 struct TObjNpcBase : public TObjEnemy {
     TObjNpcBase(TObject *parent);
     virtual ~TObjNpcBase();

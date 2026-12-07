@@ -111,8 +111,8 @@ void TObjNpcBase::interact(u16 client) {
     if (message_label > 0) {
         if (client == local_client_id) {
             player = get_player_by_client_id(client);
-            if ((player != NULL) && (mode != 3)) {
-                mode = 3;
+            if ((player != NULL) && (mode != NPC_STATE_CONVERSATION)) {
+                mode = NPC_STATE_CONVERSATION;
                 phase = 0;
                 interactor = client;
                 targetId = client;
@@ -281,7 +281,7 @@ void TObjNpcBase::update_conversation() {
         }
         break;
     case 3:
-        mode = 0;
+        mode = NPC_STATE_IDLE;
         phase = 0;
         targetId = NO_ENTITY_ID;
         interactor = NO_ENTITY_ID;
@@ -374,14 +374,14 @@ void TObjNpcBase::update_standing() {
 
 void TObjNpcBase::run_move_action() {
     s16 current = mode;
-    if ((current >= 4) || (current < 1)) {
+    if ((current >= 4) || (current < NPC_STATE_STANDING)) {
         if (variant != 1) {
-            mode = 1;
+            mode = NPC_STATE_STANDING;
             phase = 0;
             request_action(0);
             return;
         }
-        mode = 2;
+        mode = NPC_STATE_WANDERING;
         phase = 0;
         request_action(0);
     }
@@ -390,15 +390,15 @@ void TObjNpcBase::run_move_action() {
 void TObjNpcBase::update_idle() {}
 
 void TObjNpcBase::run_idle_action() {
-    if (mode != 0) {
-        mode = 0;
+    if (mode != NPC_STATE_IDLE) {
+        mode = NPC_STATE_IDLE;
         phase = 0;
         request_action(0);
     }
 }
 
 void TObjNpcBase::refresh_target() {
-    if (mode != 3) {
+    if (mode != NPC_STATE_CONVERSATION) {
         if (is_actor_cadence_frame(30)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
             {
@@ -465,16 +465,16 @@ void TObjNpcBase::run_task() {
         }
     }
     switch (mode) {
-    case 0:
+    case NPC_STATE_IDLE:
         update_idle();
         break;
-    case 1:
+    case NPC_STATE_STANDING:
         update_standing();
         break;
-    case 2:
+    case NPC_STATE_WANDERING:
         update_wandering();
         break;
-    case 3:
+    case NPC_STATE_CONVERSATION:
         update_conversation();
         break;
     }
@@ -516,7 +516,7 @@ TObjNpcBase::TObjNpcBase(TObject *parent) : TObjEnemy(parent) {
         draws_chunk_model = 0;
         break;
     }
-    mode = 0;
+    mode = NPC_STATE_IDLE;
     actorFlags = 0x44000000;
     uses_area_flags = 0;
     if (1000.0f <= parameters[1]) {

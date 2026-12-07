@@ -70,7 +70,7 @@ void TObjNpcMoja::render() {
 }
 
 void TObjNpcMoja::request_action(s32) {
-    if (this->mode != 2) {
+    if (this->mode != NPC_STATE_WANDERING) {
         this->requested_action = 0;
         return;
     }

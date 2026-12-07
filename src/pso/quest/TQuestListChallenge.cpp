@@ -90,7 +90,7 @@ void TQuestListChallenge::handle_confirm_select() {
                 s32 index = list_window->get_cursor_value();
                 const QuestListStageEntry *catalog = entries;
                 prepare_offline_quest_filenames(catalog[index].filename);
-                set_state(3);
+                set_state(CHALLENGE_LIST_STATE_ACCEPT);
                 return;
             }
             if (selected_menu_value == 1) {
@@ -98,7 +98,7 @@ void TQuestListChallenge::handle_confirm_select() {
                 if (sequence != NULL) {
                     sequence->display_guild_message(25, 0x80);
                 }
-                set_state(0);
+                set_state(CHALLENGE_LIST_STATE_OPEN_LIST);
                 return;
             }
         }
@@ -107,7 +107,7 @@ void TQuestListChallenge::handle_confirm_select() {
             if (sequence != NULL) {
                 sequence->display_guild_message(25, 0x80);
             }
-            set_state(0);
+            set_state(CHALLENGE_LIST_STATE_OPEN_LIST);
         }
     }
 }
@@ -143,7 +143,7 @@ void TQuestListChallenge::update_selection() {
         }
     }
     if (list_window != NULL && list_window->is_cancelled() == 1) {
-        set_state(4);
+        set_state(CHALLENGE_LIST_STATE_CANCEL);
         return;
     }
     if (list_window != NULL && list_window->is_decided() == 1) {
@@ -166,7 +166,7 @@ void TQuestListChallenge::update_selection() {
             if (sequence != NULL) {
                 sequence->display_guild_message(5, 0x80);
             }
-            set_state(2);
+            set_state(CHALLENGE_LIST_STATE_CONFIRM);
         }
     }
 }
@@ -184,7 +184,7 @@ void TQuestListChallenge::create_quest_list_window() {
             list_window->add_list_entry(44, e, i);
         }
         list_window->calc_content_extent();
-        set_state(1);
+        set_state(CHALLENGE_LIST_STATE_SELECT);
     }
 }
 
@@ -250,7 +250,7 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
         count = 8;
         break;
     }
-    set_state(0);
+    set_state(CHALLENGE_LIST_STATE_OPEN_LIST);
     quest_list_challenge_active_instance = this;
 }
 

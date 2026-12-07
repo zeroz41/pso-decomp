@@ -16,6 +16,17 @@ struct QuestListStageEntry {
     const char *filename;
 };
 
+// update_state's steps (TShopWindowBase::state), named after their handlers. OPEN_LIST builds the stage list, SELECT
+// follows its cursor until a stage is picked (CONFIRM) or the list is cancelled (CANCEL, on_cancel), and ACCEPT hands
+// the confirmed stage to on_accept.
+enum TQuestListChallenge_state {
+    CHALLENGE_LIST_STATE_OPEN_LIST = 0,
+    CHALLENGE_LIST_STATE_SELECT = 1,
+    CHALLENGE_LIST_STATE_CONFIRM = 2,
+    CHALLENGE_LIST_STATE_ACCEPT = 3,
+    CHALLENGE_LIST_STATE_CANCEL = 4,
+};
+
 struct TQuestListChallenge : public TShopWindowBase {
     TQuestListChallenge(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player);
     virtual ~TQuestListChallenge();
@@ -46,7 +57,7 @@ struct TQuestListChallenge : public TShopWindowBase {
 
 LAYOUT_ASSERT(QuestListStageEntry_size, sizeof(QuestListStageEntry) == 0x10);
 LAYOUT_ASSERT(TQuestListChallenge_size, sizeof(TQuestListChallenge) == 0x5C);
-LAYOUT_ASSERT(TQuestListChallenge_state, offsetof(TQuestListChallenge, state) == 0x20);
+LAYOUT_ASSERT(TQuestListChallenge_state_offset, offsetof(TQuestListChallenge, state) == 0x20);
 LAYOUT_ASSERT(TQuestListChallenge_callbacks, offsetof(TQuestListChallenge, on_cancel) == 0x28);
 LAYOUT_ASSERT(TQuestListChallenge_windows, offsetof(TQuestListChallenge, confirmation) == 0x34);
 LAYOUT_ASSERT(TQuestListChallenge_entries, offsetof(TQuestListChallenge, entries) == 0x58);
