@@ -255,12 +255,12 @@ void draw_ui_sprite_scaled(s32 sprite_id, const vec2f *position, const vec2f *sc
 
 void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha,
                            f32 brightness) {
-    UISpriteTint tint;
+    NJS_ARGB tint;
     if (!(alpha <= 0.0f)) {
-        tint.alpha = alpha;
-        tint.channels[2] = brightness;
-        tint.channels[1] = brightness;
-        tint.channels[0] = brightness;
+        tint.a = alpha;
+        tint.b = brightness;
+        tint.g = brightness;
+        tint.r = brightness;
         draw_ui_sprite_tinted(sprite_id, (vec2f *)position, (vec2f *)scale, &tint, depth);
     }
 }
@@ -268,9 +268,9 @@ void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *sc
 // The pointers are not const: CW keeps each load after the previous store only for non-const
 // pointees (a const position/scale/tint hoists the loads above the stores). The angle and z of the
 // sprite are left unset.
-void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, UISpriteTint *tint, f32 depth) {
+void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, NJS_ARGB *tint, f32 depth) {
     NJS_SPRITE sprite;
-    if (!(tint->alpha <= 0.0f)) {
+    if (!(tint->a <= 0.0f)) {
         sprite.p.x = position->x;
         sprite.p.y = ui_sprite_scale * position->y;
         sprite.sx = scale->x;
@@ -278,7 +278,7 @@ void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, UISprit
         sprite.tlist = &creation_sprite_table;
         resolve_creation_sprite_table(&sprite.tanim, &sprite_id);
         copy_argb(&saved_model_draw_color, &model_material_color);
-        set_constant_material((const NJS_ARGB *)tint);
+        set_constant_material(tint);
         draw_with_camera(&sprite, sprite_id, 0x22, depth);
         copy_argb(&model_material_color, &saved_model_draw_color);
     }
