@@ -34,11 +34,11 @@ THunterGuildWarning *THunterGuildWarning::instance;
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/city/THunterGuildSeqOnlineTask.h"
 
-void *TLobby::create_tl05_object(TObjPlayer *player) {
+TShopSequence *TLobby::create_tl05_object(TObjPlayer *player) {
     return new THunterGuildSeqOnline_Server(tl_05, player);
 }
 
-void *create_lobby_object_05(TObjPlayer *player) {
+TShopSequence *create_lobby_object_05(TObjPlayer *player) {
     return new THunterGuildSeqOnline_Client(tl_05, player);
 }
 
@@ -116,7 +116,7 @@ int is_in_hunter_guild(int client_id) {
     return 0;
 }
 
-void *handle_main_phase(TObjPlayer *player) {
+TShopSequence *handle_main_phase(TObjPlayer *player) {
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         return THunterGuildSeqOffline::create(player);
     }
