@@ -133,7 +133,7 @@ void TTecGiFoie::run_task() {
         queue_destruction();
         return;
     }
-    if (TObject::is_parents_unqueued(this->orbits[0])) {
+    if (is_parents_unqueued(this->orbits[0])) {
         distance = newton_sqrtf(horizontal_distance_squared(&this->orbits[0]->pos, &this->position));
         if (this->collidable != NULL) {
             this->collidable->bodies->radius = 5.0f + distance;
@@ -148,7 +148,7 @@ void TTecGiFoie::run_task() {
 TTecGiFoie::~TTecGiFoie() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(this->orbits); i++) {
-        if (TObject::is_parents_unqueued(this->orbits[i])) {
+        if (is_parents_unqueued(this->orbits[i])) {
             this->orbits[i]->queue_destruction();
         }
     }
