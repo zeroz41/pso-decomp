@@ -75,7 +75,7 @@ u32 bba_multicast_hash(void *);
 void bba_receive_next_frame(void);
 void bba_exi_interrupt(s32 chan, OSContext *ctx);
 
-void wake_network_thread(void) {
+void wake_network_thread(s32 chan, OSContext *ctx) {
     OSWakeupThread(&network_thread_queue);
 }
 
@@ -315,7 +315,7 @@ void start_exi_dma_read(u16 reg) {
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
-    EXIDma(0, exi_dma_buffer, len, 0, exi_dma_write_length != 0 ? start_exi_dma_write : (EXICallback)bba_receive_dma_done);
+    EXIDma(0, exi_dma_buffer, len, 0, exi_dma_write_length != 0 ? start_exi_dma_write : bba_receive_dma_done);
 }
 
 void start_exi_dma_write(s32 chan, OSContext *ctx) {
@@ -327,11 +327,10 @@ void start_exi_dma_write(s32 chan, OSContext *ctx) {
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
-    EXIDma(0, exi_dma_write_buffer, len, 0, (EXICallback)bba_receive_dma_done);
+    EXIDma(0, exi_dma_write_buffer, len, 0, bba_receive_dma_done);
 }
 
-void bba_receive_dma_done(void) {
-    u8 pad[8];
+void bba_receive_dma_done(s32 chan, OSContext *ctx) {
     EXIDeselect(0);
     DCInvalidateRange(exi_dma_buffer, (exi_dma_read_length + 0x1F) & ~0x1F);
     if (exi_dma_write_length != 0) {
@@ -532,7 +531,7 @@ s32 init_bba_exi_adapter(s32 nego_mode) {
     __SIRegs[15] &= ~0x80000000;
     level = OSDisableInterrupts();
     for (;;) {
-        if (EXILock(0, 2, (EXICallback)wake_network_thread) == 1) {
+        if (EXILock(0, 2, wake_network_thread) == 1) {
             OSRestoreInterrupts(level);
             break;
         }
@@ -663,7 +662,7 @@ void bba_set_receive_callbacks(EthReceiveAllocCallback alloc_callback, EthReceiv
 
     e = OSDisableInterrupts();
     for (;;) {
-        if (EXILock(0, 2, (EXICallback)wake_network_thread) == 1) {
+        if (EXILock(0, 2, wake_network_thread) == 1) {
             OSRestoreInterrupts(e);
             break;
         }
@@ -756,7 +755,7 @@ void enable_network_multicast_address(void *address) {
   enabled = OSDisableInterrupts();
   while (1)
   {
-    if (EXILock(0, 2, (EXICallback)wake_network_thread) == 1)
+    if (EXILock(0, 2, wake_network_thread) == 1)
     {
       OSRestoreInterrupts(enabled);
       break;
@@ -812,7 +811,7 @@ u32 exi_read_status_byte(void) {
     u8 ret;
     enabled = OSDisableInterrupts();
     while (1) {
-        if (EXILock(0, 2, (EXICallback)wake_network_thread) == 1) {
+        if (EXILock(0, 2, wake_network_thread) == 1) {
             OSRestoreInterrupts(enabled);
             break;
         }
