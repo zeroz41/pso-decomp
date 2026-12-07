@@ -1372,8 +1372,10 @@ def _inline_pattern(code: str, definition: Definition) -> tuple[list, int] | Non
     """An inline's body as a token pattern: its parameters become ("param", i), which match any expression, and its
     locals ("local", name), which match one name; local declarations are dropped (`T x = e;` keeps `x = e;`), and a
     final `return e;` (or `r = e; return r;` for a local r) leaves `e`. None when the body has no call and only one
-    statement, or fewer than three names of its own: a field read or a setter alone is too common to say anything.
-    The second value is the number of statements."""
+    statement, or fewer than three names of its own (numbers count, except in a one-statement body): a field read,
+    a setter or a call forwarding a field alone is too common to say anything (musyx's `mcmdStopSample` is
+    `hwBreak(svoice->id & 0xFF);`, as macHandleActive breaks its voice). The second value is the number of
+    statements."""
     params = []
     for part in code[definition.params[0] + 1:definition.params[1]].split(","):
         names = re.findall(r"[A-Za-z_]\w*", re.sub(r"\[[^\]]*\]", "", part))
@@ -1413,7 +1415,8 @@ def _inline_pattern(code: str, definition: Definition) -> tuple[list, int] | Non
     calls = sum(1 for (kind, a), (_, b) in zip(pattern, pattern[1:]) if kind == "tok" and b == "("
                 and re.fullmatch(r"[A-Za-z_]\w*", a) and a not in _STATEMENT_WORDS)
     own = {t for kind, t in pattern if kind == "tok" and re.fullmatch(r"[A-Za-z_]\w*|\d\w*", t)}
-    if (not calls and len(kept) < 2) or len(own) < 3:
+    named = {t for t in own if not t[0].isdigit()}
+    if (not calls and len(kept) < 2) or len(own) < 3 or (len(kept) < 2 and len(named) < 3):
         return None
     if target is not None:
         pattern.insert(target, ("target", 0))
