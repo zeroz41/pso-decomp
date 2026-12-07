@@ -205,7 +205,7 @@ void TObjEneRecon::init_state() {
     pad_3E8[6] = 0.0f;
     pad_3E8[7] = 0.0f;
     pad_3E8[8] = 0.0f;
-    this->mode = 0;
+    this->mode = RECON_STATE_LAUNCH;
     this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
 }
 
@@ -287,31 +287,31 @@ void TObjEneRecon::run_task() {
 
 void TObjEneRecon::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case RECON_STATE_LAUNCH:
         state_launch(reason);
         return;
-    case 1:
+    case RECON_STATE_SEARCH:
         state_search(reason);
         return;
-    case 2:
+    case RECON_STATE_ATTACK:
         state_attack(reason);
         return;
-    case 3:
+    case RECON_STATE_BOMB_ATTACK:
         state_bomb_attack(reason);
         return;
-    case 4:
+    case RECON_STATE_ORBIT:
         state_orbit(reason);
         return;
-    case 6:
+    case RECON_STATE_DAMAGE:
         state_damage(reason);
         return;
-    case 7:
+    case RECON_STATE_DEATH:
         state_death(reason);
         return;
-    case 5:
+    case RECON_STATE_FADE_OUT:
         state_fade_out(reason);
         return;
-    case 8:
+    case RECON_STATE_DESTROY:
         handle_message(reason);
     default:
         return;
@@ -321,14 +321,14 @@ void TObjEneRecon::dispatch_action(u32 state, s32 reason) {
 void TObjEneRecon::refresh_target() {}
 
 void TObjEneRecon::run_death_reaction() {
-    if (mode != 7 && mode != 8) {
-        transition_enemy_state(7);
+    if (mode != RECON_STATE_DEATH && mode != RECON_STATE_DESTROY) {
+        transition_enemy_state(RECON_STATE_DEATH);
     }
 }
 
 void TObjEneRecon::run_hit_reaction() {
-    if (this->mode != 6) {
-        transition_enemy_state(6);
+    if (this->mode != RECON_STATE_DAMAGE) {
+        transition_enemy_state(RECON_STATE_DAMAGE);
     }
 }
 
@@ -397,7 +397,7 @@ void TObjEneRecon::check_collisions() {
 void TObjEneRecon::update_body_colliders() {
     f32 d;
     TObjChara *t = current_target;
-    if (t != NULL && this->mode == 2) {
+    if (t != NULL && this->mode == RECON_STATE_ATTACK) {
         position.y = t->position.y;
     } else {
         Vec v = position;
@@ -458,7 +458,7 @@ void TObjEneRecon::select_next_target() {
     }
     if (p->is_below_child_limit(target_id)) {
         orbit_since_strike = 0;
-        transition_enemy_state(2);
+        transition_enemy_state(RECON_STATE_ATTACK);
         return;
     }
     n = collect_enemy_target_candidates(hits, 10000.0f);
@@ -467,11 +467,11 @@ void TObjEneRecon::select_next_target() {
         if (id != target_id && p->is_below_child_limit(id)) {
             orbit_since_strike = 0;
             enemy_set_target_id(id);
-            transition_enemy_state(2);
+            transition_enemy_state(RECON_STATE_ATTACK);
             return;
         }
     }
-    transition_enemy_state(4);
+    transition_enemy_state(RECON_STATE_ORBIT);
     attacking = 0;
 }
 
@@ -488,7 +488,7 @@ void TObjEneRecon::retarget() {
     }
     if (p->is_below_child_limit(target_id)) {
         orbit_since_bomb = 0;
-        transition_enemy_state(3);
+        transition_enemy_state(RECON_STATE_BOMB_ATTACK);
         return;
     }
     n = collect_enemy_target_candidates(hits, 10000.0f);
@@ -497,11 +497,11 @@ void TObjEneRecon::retarget() {
         if (id != target_id && p->is_below_child_limit(id)) {
             orbit_since_bomb = 0;
             enemy_set_target_id(id);
-            transition_enemy_state(3);
+            transition_enemy_state(RECON_STATE_BOMB_ATTACK);
             return;
         }
     }
-    transition_enemy_state(4);
+    transition_enemy_state(RECON_STATE_ORBIT);
     attacking = 0;
 }
 
@@ -545,7 +545,7 @@ void TObjEneRecon::state_launch(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_step == 2) {
-            transition_enemy_state(1);
+            transition_enemy_state(RECON_STATE_SEARCH);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -627,14 +627,14 @@ void TObjEneRecon::state_search(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (acquire_counter >= 150) {
-            transition_enemy_state(5);
+            transition_enemy_state(RECON_STATE_FADE_OUT);
         }
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() != 0 || acquire_target(200.0f) != 0) {
-            transition_enemy_state(4);
+            transition_enemy_state(RECON_STATE_ORBIT);
         } else {
             acquire_counter++;
         }
@@ -665,20 +665,20 @@ void TObjEneRecon::state_attack(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (destination_distance > 450.0f) {
-            transition_enemy_state(1);
+            transition_enemy_state(RECON_STATE_SEARCH);
             break;
         }
         switch (state_step) {
         case 0:
         case 1:
             if (current_target == 0) {
-                transition_enemy_state(1);
+                transition_enemy_state(RECON_STATE_SEARCH);
             }
             break;
         case 2:
             break;
         case 3:
-            transition_enemy_state(4);
+            transition_enemy_state(RECON_STATE_ORBIT);
             break;
         }
         break;
@@ -768,19 +768,19 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (destination_distance > 450.0f) {
-            transition_enemy_state(1);
+            transition_enemy_state(RECON_STATE_SEARCH);
             break;
         }
         switch (state_step) {
         case 0:
             if (current_target == 0) {
-                transition_enemy_state(1);
+                transition_enemy_state(RECON_STATE_SEARCH);
             }
             break;
         case 1:
             break;
         case 2:
-            transition_enemy_state(4);
+            transition_enemy_state(RECON_STATE_ORBIT);
             break;
         }
         break;
@@ -831,7 +831,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
         recon_flags &= ~1;
         recon_flags |= 2;
         actorFlags |= 0x01000000;
-        if (mode == 4) {
+        if (mode == RECON_STATE_ORBIT) {
             state_step = 2;
         } else {
             state_step = 0;
@@ -842,7 +842,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
-            transition_enemy_state(5);
+            transition_enemy_state(RECON_STATE_FADE_OUT);
         } else if (orbit_since_strike > ANGLE_DEGREES(180) || orbit_since_strike < -ANGLE_DEGREES(180)) {
             select_next_target();
         } else if (orbit_since_bomb > 0x5000 || orbit_since_bomb < -0x5000) {
@@ -928,7 +928,7 @@ void TObjEneRecon::state_fade_out(s32 reason) {
             return;
         }
         if (box->is_anim_6() == 1) {
-            transition_enemy_state(7);
+            transition_enemy_state(RECON_STATE_DEATH);
             return;
         }
         if (fade.decay_value_toward_floor() != 0) {
@@ -1013,7 +1013,7 @@ void TObjEneRecon::state_death(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_step == 3) {
-            transition_enemy_state(8);
+            transition_enemy_state(RECON_STATE_DESTROY);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -1099,11 +1099,11 @@ s32 TObjEneRecon::calc_scaled_value() {
 }
 
 s32 TObjEneRecon::is_dead() {
-    return mode == 8 || mode == 7;
+    return mode == RECON_STATE_DESTROY || mode == RECON_STATE_DEATH;
 }
 
 s32 TObjEneRecon::is_anim_5() {
-    return (u8)(mode == 5);
+    return (u8)(mode == RECON_STATE_FADE_OUT);
 }
 
 void TObjEneRecon::update_ground_probe() {
@@ -1163,7 +1163,7 @@ void TObjEneRecon::render() {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                if ((mode == 5) && fade.has_visible_opacity()) {
+                if ((mode == RECON_STATE_FADE_OUT) && fade.has_visible_opacity()) {
                     fade.set_flags_and_apply_damage_color();
                     if (defer_render() != 0) {
                         draw_now = 0;
@@ -1199,7 +1199,7 @@ void TObjEneRecon::render() {
                     pop_matrix();
                     update_primary_light();
                 }
-                if ((mode == 5) && fade.has_visible_opacity()) {
+                if ((mode == RECON_STATE_FADE_OUT) && fade.has_visible_opacity()) {
                     fade.clear_flag_and_notify();
                 }
                 model_render_flags = saved_model_render_flags;

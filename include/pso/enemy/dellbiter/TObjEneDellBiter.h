@@ -29,6 +29,24 @@ struct DelbiterMovementParameters {
     s32 effect_duration;
 };
 
+// The states (TObjEneDellBiter::mode), named after their handlers in dispatch_action. START is the constructor's
+// state and moves on to HIDDEN at once.
+enum TObjEneDellBiter_state {
+    DELBITER_STATE_START = 0,
+    DELBITER_STATE_HIDDEN = 1,
+    DELBITER_STATE_EMERGE_WALK = 2,
+    DELBITER_STATE_EMERGE_RUN = 3,
+    DELBITER_STATE_WAIT = 4,
+    DELBITER_STATE_WALK = 5,
+    DELBITER_STATE_RUSH = 6,
+    DELBITER_STATE_ATTACK = 7,
+    DELBITER_STATE_HOWL = 8,
+    DELBITER_STATE_LASER = 9,
+    DELBITER_STATE_DAMAGE = 10,
+    DELBITER_STATE_DEATH = 11,
+    DELBITER_STATE_CHANGE = 12,
+};
+
 struct TObjEneDellBiter : public TObjEneDD_ST {
     TObjEneDellBiter(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneDellBiter();

@@ -26,6 +26,28 @@ struct TObjEneMe1GeeParams {
     s32 group_size;       // members per attack group (spawn_members, remove_member)
 };
 
+// The states (TObjEneMe1Gee::mode), named after their handlers in dispatch_action.
+enum TObjEneMe1Gee_state {
+    GEE_STATE_SPAWN = 0,
+    GEE_STATE_APPEAR = 1,
+    GEE_STATE_HIGH_APPEAR = 2,
+    GEE_STATE_HOVER = 3,
+    GEE_STATE_ACTIVATE = 4,
+    GEE_STATE_RISE = 5,
+    GEE_STATE_FORMATION = 6,
+    GEE_STATE_RANGED_ATTACK = 7,
+    GEE_STATE_MELEE_ATTACK = 8,
+    GEE_STATE_ORBIT = 9,
+    GEE_STATE_REGROUP = 10,
+    GEE_STATE_SELF_DESTRUCT = 11, // no handler; the render skips the model in it, as in the Canadine's SELF_DESTRUCT
+    GEE_STATE_VANISH = 12,
+    GEE_STATE_HURT = 13,
+    GEE_STATE_DEAD = 14,
+    GEE_STATE_RETURN_HOME = 15,
+    GEE_STATE_MOTION_TEST = 17,
+    GEE_STATE_MOVE_FORWARD = 18,
+};
+
 struct TObjEneMe1Gee : public TObjEneDD_ST {
     TObjEneMe1Gee(TObject *parent, TObjEneMe1Gee *leader, Vec *pos, u16 id, s32 index);
     TObjEneMe1Gee(TObject *parent, EnemyPlacement *set_data, s32 kind);

@@ -27,6 +27,23 @@ struct MorfosParams {
 
 struct EnemyPlacement;
 
+// The states (TObjEneMorfos::mode), named after their handlers in dispatch_action. START is the constructor's
+// state and moves on to FADE_IN at once.
+enum TObjEneMorfos_state {
+    MORFOS_STATE_START = 0,
+    MORFOS_STATE_FADE_IN = 1,
+    MORFOS_STATE_HIDDEN = 2,
+    MORFOS_STATE_APPEAR = 3,
+    MORFOS_STATE_WALK = 4,
+    MORFOS_STATE_ATTACK = 5,
+    MORFOS_STATE_BEAM = 6,
+    MORFOS_STATE_FADE_OUT = 7,
+    MORFOS_STATE_PATROL = 8,
+    MORFOS_STATE_ROTATING_PROJECTILE_BURST = 9,
+    MORFOS_STATE_DAMAGE = 10,
+    MORFOS_STATE_DEATH = 11,
+};
+
 struct TObjEneMorfos : public TObjEneDD_ST {
     TObjEneMorfos(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneMorfos();

@@ -257,7 +257,7 @@ void TObjEneDellBiter::init_params() {
     target_angle = 0;
     current_speed = 0.0f;
     rush_traveled = 0.0f;
-    mode = 1;
+    mode = DELBITER_STATE_HIDDEN;
     dispatch_action(mode, ENEMY_STATE_ENTER);
     effect = NULL;
     status_effects[0] = NULL;
@@ -325,19 +325,19 @@ void TObjEneDellBiter::run_task() {
 void TObjEneDellBiter::refresh_target() {}
 
 void TObjEneDellBiter::run_death_reaction() {
-    if (mode != 11) {
-        transition_enemy_state(11);
+    if (mode != DELBITER_STATE_DEATH) {
+        transition_enemy_state(DELBITER_STATE_DEATH);
     }
 }
 
 void TObjEneDellBiter::run_hit_reaction() {
-    if (mode != 10) {
+    if (mode != DELBITER_STATE_DAMAGE) {
         retarget_attacker();
         if (flags & 0x14) {
             this->clear_attack_receipts();
             return;
         }
-        transition_enemy_state(10);
+        transition_enemy_state(DELBITER_STATE_DAMAGE);
     }
 }
 
@@ -633,7 +633,7 @@ void TObjEneDellBiter::retarget_attacker() {
 
 s32 TObjEneDellBiter::check_low_hp_transition() {
     if (!(flags & 0x10) && hp <= hpmax / 2 && random_ratio() <= change_chance) {
-        transition_enemy_state(12);
+        transition_enemy_state(DELBITER_STATE_CHANGE);
         return 1;
     }
     return 0;
@@ -641,7 +641,7 @@ s32 TObjEneDellBiter::check_low_hp_transition() {
 
 s32 TObjEneDellBiter::try_laser() {
     if (random_ratio() <= laser_chance) {
-        transition_enemy_state(9);
+        transition_enemy_state(DELBITER_STATE_LASER);
         return 1;
     }
     return 0;
@@ -649,7 +649,7 @@ s32 TObjEneDellBiter::try_laser() {
 
 s32 TObjEneDellBiter::try_howl() {
     if (random_ratio() <= howl_chance) {
-        transition_enemy_state(8);
+        transition_enemy_state(DELBITER_STATE_HOWL);
         return 1;
     }
     return 0;
@@ -657,43 +657,43 @@ s32 TObjEneDellBiter::try_howl() {
 
 void TObjEneDellBiter::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case DELBITER_STATE_START:
         update_state(reason);
         return;
-    case 1:
+    case DELBITER_STATE_HIDDEN:
         update_hidden_state(reason);
         return;
-    case 2:
+    case DELBITER_STATE_EMERGE_WALK:
         update_emerge_walk_state(reason);
         return;
-    case 3:
+    case DELBITER_STATE_EMERGE_RUN:
         update_emerge_run_state(reason);
         return;
-    case 4:
+    case DELBITER_STATE_WAIT:
         update_wait_state(reason);
         return;
-    case 5:
+    case DELBITER_STATE_WALK:
         update_walk_state(reason);
         return;
-    case 6:
+    case DELBITER_STATE_RUSH:
         update_rush_state(reason);
         return;
-    case 7:
+    case DELBITER_STATE_ATTACK:
         update_attack_state(reason);
         return;
-    case 8:
+    case DELBITER_STATE_HOWL:
         update_howl_state(reason);
         return;
-    case 9:
+    case DELBITER_STATE_LASER:
         update_laser_state(reason);
         return;
-    case 12:
+    case DELBITER_STATE_CHANGE:
         update_change_state(reason);
         return;
-    case 10:
+    case DELBITER_STATE_DAMAGE:
         update_damage_state(reason);
         return;
-    case 11:
+    case DELBITER_STATE_DEATH:
         state_death(reason);
     default:
         return;
@@ -703,11 +703,11 @@ void TObjEneDellBiter::dispatch_action(u32 state, s32 reason) {
 void TObjEneDellBiter::update_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(0);
+        set_next_mode(DELBITER_STATE_START);
         state_timer = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        transition_enemy_state(1);
+        transition_enemy_state(DELBITER_STATE_HIDDEN);
         return;
     case ENEMY_STATE_UPDATE:
         state_timer = (state_timer + 1);
@@ -719,7 +719,7 @@ void TObjEneDellBiter::update_state(s32 reason) {
 void TObjEneDellBiter::update_hidden_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(1);
+        this->set_next_mode(DELBITER_STATE_HIDDEN);
         flags |= 1;
         this->set_intangible();
         VecCopy(&position, &home_position);
@@ -730,10 +730,10 @@ void TObjEneDellBiter::update_hidden_state(s32 reason) {
             this->update_velocity();
             rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
             if (run_type == 1) {
-                transition_enemy_state(3);
+                transition_enemy_state(DELBITER_STATE_EMERGE_RUN);
                 return;
             }
-            transition_enemy_state(2);
+            transition_enemy_state(DELBITER_STATE_EMERGE_WALK);
         } else {
         case ENEMY_STATE_LEAVE:
         case ENEMY_STATE_UPDATE:
@@ -747,7 +747,7 @@ void TObjEneDellBiter::update_emerge_walk_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
-        this->set_next_mode(5);
+        this->set_next_mode(DELBITER_STATE_WALK);
         flags &= 0xFFFFFFFE;
         flags |= 2;
         this->set_intangible();
@@ -763,7 +763,7 @@ void TObjEneDellBiter::update_emerge_walk_state(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (step == 2) {
-            transition_enemy_state(5);
+            transition_enemy_state(DELBITER_STATE_WALK);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -805,7 +805,7 @@ void TObjEneDellBiter::update_emerge_run_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 2;
-        this->set_next_mode(5);
+        this->set_next_mode(DELBITER_STATE_WALK);
         flags &= ~1;
         flags |= 6;
         bodies->flags |= 0x700;
@@ -826,7 +826,7 @@ void TObjEneDellBiter::update_emerge_run_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (step == 2) {
-            transition_enemy_state(5);
+            transition_enemy_state(DELBITER_STATE_WALK);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -842,7 +842,7 @@ void TObjEneDellBiter::update_emerge_run_state(s32 reason) {
                 step = 1;
                 state_timer = 0;
                 flags &= ~4;
-                this->set_next_mode(5);
+                this->set_next_mode(DELBITER_STATE_WALK);
                 play_sound_effect(this->remap_sound_for_area(0x40039B14), &position, 0, 0);
             }
             update_ground_contact();
@@ -878,7 +878,7 @@ void TObjEneDellBiter::update_wait_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(4);
+        this->set_next_mode(DELBITER_STATE_WAIT);
         flags &= 0xFFFFFFF8;
         this->set_intangible();
         state_timer = 0;
@@ -886,9 +886,9 @@ void TObjEneDellBiter::update_wait_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_timer == 2) {
-            transition_enemy_state(5);
+            transition_enemy_state(DELBITER_STATE_WALK);
         } else if (state_timer == 3) {
-            transition_enemy_state(1);
+            transition_enemy_state(DELBITER_STATE_HIDDEN);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -927,18 +927,18 @@ void TObjEneDellBiter::update_walk_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
-        this->set_next_mode(5);
+        this->set_next_mode(DELBITER_STATE_WALK);
         this->clear_intangible();
         flags &= 0xFFFFFFF8;
         state_timer = 0;
         return;
     case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
-            transition_enemy_state(4);
+            transition_enemy_state(DELBITER_STATE_WAIT);
         } else if ((destination_distance >= dell_biter_movement_params->rush_start_distance) && (rush_count < 2)) {
-            transition_enemy_state(6);
+            transition_enemy_state(DELBITER_STATE_RUSH);
         } else if (state_timer == 1) {
-            transition_enemy_state(7);
+            transition_enemy_state(DELBITER_STATE_ATTACK);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -980,7 +980,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 7;
-        this->set_next_mode(5);
+        this->set_next_mode(DELBITER_STATE_WALK);
         flags &= ~3;
         flags |= 4;
         state_timer = 0;
@@ -996,7 +996,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
             rush_count++;
             flags &= ~8;
             if (this->try_howl() == 0 && this->try_laser() == 0) {
-                transition_enemy_state(5);
+                transition_enemy_state(DELBITER_STATE_WALK);
             }
         }
         break;
@@ -1060,7 +1060,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
             if (hit != 0 || rush_traveled >= dell_biter_movement_params->rush_distance) {
                 state_timer = 2;
                 step = 0;
-                this->set_next_mode(5);
+                this->set_next_mode(DELBITER_STATE_WALK);
                 play_sound_effect(this->remap_sound_for_area(0x40039B14), &position, 0, 0);
             }
             break;
@@ -1094,7 +1094,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 4;
-        this->set_next_mode(5);
+        this->set_next_mode(DELBITER_STATE_WALK);
         flags &= 0xFFFFFFFC;
         flags |= 4;
         fill_value_array(attack_history);
@@ -1111,7 +1111,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
                 flags &= 0xFFFFFFF7;
             }
             if (this->try_laser() == 0) {
-                transition_enemy_state(5);
+                transition_enemy_state(DELBITER_STATE_WALK);
             }
         }
         break;
@@ -1157,14 +1157,14 @@ void TObjEneDellBiter::update_howl_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 8;
-        this->set_next_mode(5);
+        this->set_next_mode(DELBITER_STATE_WALK);
         flags &= 0xFFFFFFFC;
         flags |= 4;
         state_timer = 0;
         return;
     case ENEMY_STATE_DECIDE:
         if (state_timer == 1) {
-            transition_enemy_state(5);
+            transition_enemy_state(DELBITER_STATE_WALK);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1211,14 +1211,14 @@ void TObjEneDellBiter::update_change_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 8;
-        this->set_next_mode(5);
+        this->set_next_mode(DELBITER_STATE_WALK);
         flags &= 0xFFFFFFFC;
         flags |= 4;
         state_timer = 0;
         return;
     case ENEMY_STATE_DECIDE:
         if (state_timer == 1) {
-            transition_enemy_state(5);
+            transition_enemy_state(DELBITER_STATE_WALK);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1256,7 +1256,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
-        this->set_next_mode(5);
+        this->set_next_mode(DELBITER_STATE_WALK);
         flags &= 0xFFFFFFFC;
         flags |= 4;
         state_timer = 0;
@@ -1266,7 +1266,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_timer == 4) {
-            transition_enemy_state(5);
+            transition_enemy_state(DELBITER_STATE_WALK);
         }
         return;
     case ENEMY_STATE_UPDATE:

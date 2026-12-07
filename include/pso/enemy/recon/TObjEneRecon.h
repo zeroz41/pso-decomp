@@ -21,6 +21,20 @@ struct ReconParams {
     s32 strike_delay; // frames it hovers in range before a strike
 };
 
+// The states (TObjEneRecon::mode), named after their handlers in dispatch_action. DESTROY leaves its Recobox and
+// queues its destruction.
+enum TObjEneRecon_state {
+    RECON_STATE_LAUNCH = 0,
+    RECON_STATE_SEARCH = 1,
+    RECON_STATE_ATTACK = 2,
+    RECON_STATE_BOMB_ATTACK = 3,
+    RECON_STATE_ORBIT = 4,
+    RECON_STATE_FADE_OUT = 5,
+    RECON_STATE_DAMAGE = 6,
+    RECON_STATE_DEATH = 7,
+    RECON_STATE_DESTROY = 8,
+};
+
 struct TObjEneRecon : public TObjEneDD_ST {
     TObjEneRecon(TObject *parent, TObjEneRecobox *owner, u16 id, s32 index, Vec *pos, Vec *dir);
     virtual ~TObjEneRecon();

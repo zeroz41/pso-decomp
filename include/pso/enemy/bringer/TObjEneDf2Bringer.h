@@ -29,6 +29,22 @@ struct BringerParameters {
     s32 rush_distance;   // farther than this it charges
 };
 
+// The states (TObjEneDf2Bringer::mode), named after their handlers in dispatch_action. START is the constructor's
+// state and moves on to HIDDEN at once.
+enum TObjEneDf2Bringer_state {
+    CHAOS_BRINGER_STATE_START = 0,
+    CHAOS_BRINGER_STATE_HIDDEN = 1,
+    CHAOS_BRINGER_STATE_EMERGE = 2,
+    CHAOS_BRINGER_STATE_FADE_OUT = 3,
+    CHAOS_BRINGER_STATE_WALK = 4,
+    CHAOS_BRINGER_STATE_RUSH = 5,
+    CHAOS_BRINGER_STATE_SLASH = 6,
+    CHAOS_BRINGER_STATE_STAGGER = 7,
+    CHAOS_BRINGER_STATE_SHOT = 8,
+    CHAOS_BRINGER_STATE_DAMAGE = 9,
+    CHAOS_BRINGER_STATE_DEATH = 10,
+};
+
 struct TObjEneDf2Bringer : public TObjEneDD_ST {
     TObjEneDf2Bringer(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneDf2Bringer();

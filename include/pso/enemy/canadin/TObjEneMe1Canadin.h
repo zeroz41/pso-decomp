@@ -25,6 +25,27 @@ struct TObjEneMe1CanadinParams {
     s32 group_size;       // members per attack group (spawn_members, remove_member)
 };
 
+// The states (TObjEneMe1Canadin::mode), named after their handlers in dispatch_action.
+enum TObjEneMe1Canadin_state {
+    CANADINE_STATE_SPAWN = 0,
+    CANADINE_STATE_APPEAR = 1,
+    CANADINE_STATE_HOVER = 2,
+    CANADINE_STATE_ACTIVATE = 3,
+    CANADINE_STATE_RISE = 4,
+    CANADINE_STATE_FORMATION = 5,
+    CANADINE_STATE_RANGED_ATTACK = 6,
+    CANADINE_STATE_MELEE_ATTACK = 7,
+    CANADINE_STATE_ORBIT = 8,
+    CANADINE_STATE_REGROUP = 9,
+    CANADINE_STATE_SELF_DESTRUCT = 10,
+    CANADINE_STATE_VANISH = 11,
+    CANADINE_STATE_HURT = 12,
+    CANADINE_STATE_DEAD = 13,
+    CANADINE_STATE_RETURN_HOME = 14,
+    CANADINE_STATE_MOTION_TEST = 16,
+    CANADINE_STATE_MOVE_FORWARD = 17,
+};
+
 struct TObjEneMe1Canadin : public TObjEneDD_ST {
     TObjEneMe1Canadin(TObject *parent, EnemyPlacement *set_data, s32 kind);
     TObjEneMe1Canadin(TObject *parent, TObjEneMe1Canadin *leader, Vec *pos, s32 id, s32 sub_id);
