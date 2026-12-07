@@ -604,18 +604,9 @@ s32 MDMATCommand(char *cmd) {
 }
 
 void MDMHangUp(void) {
-    s32 e;
     memset(&modem_connection_info, 0, sizeof(modem_connection_info));
     modem_line_state = 1;
-    e = OSDisableInterrupts();
-    for (;;) {
-        if (EXILock(0, 2, wake_load_thread) == 1) {
-            OSRestoreInterrupts(e);
-            break;
-        }
-        OSSleepThread(&modem_exi_queue);
-        OSRestoreInterrupts(e);
-    }
+    ModemLockExi();
     modem_write_string("ATH0\r");
     EXIUnlock(0);
 }
