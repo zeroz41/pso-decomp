@@ -13,8 +13,6 @@ TPlyCharData::~TPlyCharData() {}
 
 TPlyDispConfig::~TPlyDispConfig() {}
 
-TPlyDispConfigSmth::~TPlyDispConfigSmth() {}
-
 gc_tag::~gc_tag() {}
 
 TPlyDispConfig::TPlyDispConfig() {}
@@ -39,6 +37,8 @@ void PlayerGuildCardTag::copy_from(PlayerGuildCardTag *src) {
     tag2 = src->tag2;
     guildcard_number = src->guildcard_number;
 }
+
+#pragma inline_depth(1)
 
 disp_data_part2 *copy_player_visual_record(disp_data_part2 *dst, disp_data_part2 *src) {
     *dst = *src;
