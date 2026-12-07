@@ -21,14 +21,6 @@ const u32 chr_move_effect_color_table[2] = { 0x257668FF, 0x257630FF };
 const f32 chr_move_effect_size[2] = { 180.0f, 38.0f };
 const char *TAdChrMoveEffectGC::class_name = "TAdChrMoveEffectGC";
 
-struct ChrMoveEffectParamsWords {
-    u32 w[8];
-};
-
-extern "C" {
-void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest, ChrMoveEffectParamsWords *source);
-}
-
 TAdChrMoveEffectGC *chr_move_effect_instance;
 
 TAdChrMoveEffectGC *TAdMultiPlyChrSelectGC::get_move_effect(TObject *ad_chr_move_effect_gc) {
@@ -105,22 +97,24 @@ void TAdChrMoveEffectGC::run_task() {
 #pragma push
 #pragma optimization_level 1
 
-void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest, ChrMoveEffectParamsWords *source) {
+void TAdChrMoveEffectGC::copy_effect_data(void *dest, void *source) {
+    u32 *to = static_cast<u32 *>(dest);
+    u32 *from = static_cast<u32 *>(source);
     u32 b, a;
-    a = source->w[0];
-    b = source->w[1];
-    dest->w[0] = a;
-    dest->w[1] = b;
-    a = source->w[2];
-    b = source->w[3];
-    dest->w[2] = a;
-    dest->w[3] = b;
-    dest->w[4] = source->w[4];
-    dest->w[5] = source->w[5];
-    a = source->w[6];
-    b = source->w[7];
-    dest->w[6] = a;
-    dest->w[7] = b;
+    a = from[0];
+    b = from[1];
+    to[0] = a;
+    to[1] = b;
+    a = from[2];
+    b = from[3];
+    to[2] = a;
+    to[3] = b;
+    to[4] = from[4];
+    to[5] = from[5];
+    a = from[6];
+    b = from[7];
+    to[6] = a;
+    to[7] = b;
 }
 
 #pragma pop
@@ -128,8 +122,7 @@ void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest,
 void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(entries); i++) {
-        copy_effect_data__18TAdChrMoveEffectGCFPvPv((ChrMoveEffectParamsWords *)(&entries[i]),
-                                                    (ChrMoveEffectParamsWords *)(params));
+        copy_effect_data(&entries[i], params);
     }
     reset_effect_entries();
     active = 1;
