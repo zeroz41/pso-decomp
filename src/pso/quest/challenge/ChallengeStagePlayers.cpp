@@ -14,8 +14,6 @@
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
 
-extern "C" {
-
 void TObjPlayer::rebuild_players_for_stage(s32 stage) {
     Vec pos;
     disp_data_part2 chr;
@@ -78,7 +76,6 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
             p->base_stats.meseta = 0;
         }
     }
-}
 }
 
 s32 client_cleared_stages(s32 client, s32 slot) {

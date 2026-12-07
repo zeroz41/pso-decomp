@@ -22,8 +22,6 @@ TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, TItemData *ite
     set_weapon_flags(0x22);
 }
 
-extern "C" {
-
 void TItemWeaponMagicalPiece::emit_marker_effects() {
     Vec pos;
     CapturedTargetList *st;
@@ -47,5 +45,4 @@ void TItemWeaponMagicalPiece::emit_marker_effects() {
     } else {
         update_active_game_effect();
     }
-}
 }

@@ -131,8 +131,6 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
     entry->flags = entry->flags | (flags & 0x2C1);
 }
 
-extern "C" {
-
 void WindowTextEntry::measure_text(f32 max_width) {
     s32 sjis;
     f32 adv;
@@ -225,5 +223,4 @@ void WindowTextEntry::measure_text(f32 max_width) {
 
 void WindowTextEntry::reveal_all() {
     reveal_pos = 900000.0f;
-}
 }

@@ -57,8 +57,6 @@ TEffStarLight2D *spawn_star_light_2d(const Vec *position, const StarLightParamet
     return NULL;
 }
 
-extern "C" {
-
 void TItemMenuCtrl::set_menu_flags(u32 mask) {
     menu_flags.set(mask);
 }
@@ -74,7 +72,6 @@ void TItemMenuCtrl::open_menu(u32 menu) {
         }
         TItemMenuCtrl::instance->set_menu_flags(1U << menu);
     }
-}
 }
 
 TItemMenuCtrl::TItemMenuCtrl(TObject *parent) : TObject(parent) {

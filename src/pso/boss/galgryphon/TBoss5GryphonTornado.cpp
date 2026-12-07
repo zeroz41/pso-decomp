@@ -90,8 +90,6 @@ TBoss5GryphonTornado::~TBoss5GryphonTornado() {
     }
 }
 
-extern "C" {
-
 void TBoss5GryphonTornado::run_task() {
     Vec v;
     CsnHit *r;
@@ -178,7 +176,6 @@ void TBoss5GryphonTornado::run_task() {
 }
 
 void TBoss5GryphonTornado::render() {}
-}
 
 void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
     TObjPlayer *player;

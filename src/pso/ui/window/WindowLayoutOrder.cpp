@@ -94,8 +94,6 @@ const NJS_POINT2 *get_window_layout_position(s32 idx) {
     return &window_layout_rect_table[idx];
 }
 
-extern "C" {
 const NJS_POINT2 *TWindowOptionCtrl::get_option_entry(int a0) {
     return &window_layout_rect_table[a0];
-}
 }

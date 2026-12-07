@@ -309,8 +309,6 @@ void TPlyDispConfigSmth::bswap() {
     }
 }
 
-extern "C" {
-
 void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *player) {
     s32 i;
     gc_tag *tag;
@@ -327,7 +325,6 @@ void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *p
         }
         i += 1;
     } while (i < 4);
-}
 }
 
 int TPlyDispConfigSmth::is_bank_empty(s32 bank) {

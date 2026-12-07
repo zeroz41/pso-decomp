@@ -3,7 +3,6 @@
 #include <cri/adx/AdxLock.h>
 #include <string.h>
 #include <cri/adx/AdxAmp.h>
-extern "C" {
 
 void AdxAmp::set_packet_flags(s32 sfreq) {
     this->sfreq = sfreq;
@@ -15,6 +14,4 @@ void AdxAmp::clear_entry() {
         memset(this, 0, sizeof(AdxAmp));
         adx_unlock();
     }
-}
-
 }

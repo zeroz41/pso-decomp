@@ -29,8 +29,6 @@ TBoss8DragonEffBreath::~TBoss8DragonEffBreath() {
     attack_history = 0;
 }
 
-extern "C" {
-
 void TBoss8DragonEffBreath::run_task() {
     f32 y;
     TBoss8Dragon *ent;
@@ -47,4 +45,3 @@ void TBoss8DragonEffBreath::run_task() {
 }
 
 void TBoss8DragonEffBreath::render() {}
-}

@@ -21,7 +21,6 @@ TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, TItemData *item)
 
 TItemWeaponDragonsClaw::~TItemWeaponDragonsClaw() {}
 
-extern "C" {
 void TItemWeaponDragonsClaw::on_equipped() {
     this->roll_technique();
     this->roll_technique();
@@ -47,5 +46,4 @@ void TItemWeaponDragonsClaw::emit_marker_effects() {
     } else {
         update_active_game_effect();
     }
-}
 }

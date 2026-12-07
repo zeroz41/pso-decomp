@@ -63,9 +63,6 @@ int dispatch_message_window_text(TWindowMessageQuest *window, const char *text, 
     }
 }
 
-extern "C" {
-
 void TWindowMessageQuest::set_frame_mode(s32 mode) {
     frame_mode = mode;
-}
 }

@@ -6,8 +6,6 @@
 #include "pso/player/PlayerCharDataEntry.h"
 #include "ArrayCount.h"
 
-extern "C" {
-
 void TPlyDispConfig::init() {
     m_primary_palette.init();
     m_secondary_palette.init();
@@ -44,5 +42,4 @@ void PlayerCharDataEntry::clear() {
     lobby_header.clear();
     flags.reset();
     char_data.initialize_player_data();
-}
 }

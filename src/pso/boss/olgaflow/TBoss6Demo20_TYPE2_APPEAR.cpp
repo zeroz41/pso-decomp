@@ -190,8 +190,6 @@ void TBoss6Demo20_TYPE2_APPEAR::render() {
     draw_fading_model_1_pair();
 }
 
-extern "C" {
-
 void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
     f32 fade;
     s32 t;
@@ -306,7 +304,6 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_model_12() {
     draw_model_motion(model12.model, model12.motion, frame);
     clear_motion_packed_rotation();
     pop_matrix();
-}
 }
 
 // The particle origin, 50 above the appearance origin.

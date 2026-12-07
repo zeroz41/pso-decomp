@@ -177,8 +177,6 @@ s32 draw_small_font_string_clipped(f32 *pos, const char *s, u32 color, f32 width
     return ok;
 }
 
-extern "C" {
 void TWindowKeyBoardBase::set_input_mode(s32 mode) {
     m_input_mode = mode;
-}
 }

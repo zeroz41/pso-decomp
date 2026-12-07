@@ -135,8 +135,6 @@ TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(paren
 
 TPlyPhotonChair::~TPlyPhotonChair() {}
 
-extern "C" {
-
 s32 TPlyPhotonChair::load_resources() {
     BmlResource *resource = new BmlResource(5, &photon_chair_resource_descriptor, 0, 0, NULL);
     shared_model_resource = resource;
@@ -217,7 +215,6 @@ void TPlyPhotonChair::render() {
             restore_model_draw_state(&marker);
         }
     }
-}
 }
 
 BmlResource *TPlyPhotonChair::shared_model_resource;

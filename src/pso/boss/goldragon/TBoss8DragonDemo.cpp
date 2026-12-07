@@ -11,8 +11,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-extern "C" {
-
 void TBoss8DragonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(objects); i++) {
@@ -52,6 +50,5 @@ void TBoss8DragonDemo::run_task() {
 }
 
 void TBoss8DragonDemo::render() {}
-}
 
 const char *TBoss8DragonDemo::name = "TBoss8DragonDemo";

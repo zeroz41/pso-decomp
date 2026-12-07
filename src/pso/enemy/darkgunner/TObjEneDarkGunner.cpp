@@ -374,8 +374,6 @@ void *TObjEneDarkGunner::create(EnemyPlacement *set_data) {
     return new TObjEneDarkGunner(tl_04, set_data);
 }
 
-extern "C" {
-
 void TObjEneDarkGunner::run_task() {
     if (dark_gunner_polygon_update_tick != actor_frame_tick) {
         dark_gunner_polygon_update_tick = actor_frame_tick;
@@ -470,9 +468,6 @@ void TObjEneDarkGunner::return_home_or_wait() {
     }
     update_if_active(next_mode);
 }
-}
-
-extern "C" {
 
 void TObjEneDarkGunner::update_wait() {
     switch (state) {
@@ -501,9 +496,6 @@ void TObjEneDarkGunner::start_move() {
         behavior_flags |= 0x20000;
     }
 }
-}
-
-extern "C" {
 
 void TObjEneDarkGunner::update_move() {
     clear_actor_flags(0x40000);
@@ -613,9 +605,6 @@ void TObjEneDarkGunner::update_move() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
-}
-
-extern "C" {
 
 void TObjEneDarkGunner::update_attack() {
     switch ((s32)state) {
@@ -721,9 +710,6 @@ void TObjEneDarkGunner::update_attack() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
-}
-
-extern "C" {
 
 void TObjEneDarkGunner::run_hit_reaction() {
     s16 cur_mode;
@@ -918,9 +904,6 @@ void TObjEneDarkGunner::render_shadow() {
         pop_matrix();
     }
 }
-}
-
-extern "C" {
 
 void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
     Vec p;
@@ -933,9 +916,7 @@ void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
         new TEneEffHamon(&p, type, variant, scale);
     }
 }
-}
 
-extern "C" {
 int TObjEneDarkGunner::is_on_ground() {
     return (actorFlags >> 23) & 0x1;
 }
@@ -1092,9 +1073,6 @@ void TObjEneDarkGunner::update_return_home() {
 void TObjEneDarkGunner::load_params() {
     dark_gunner_shot_speed = get_float_parameter(3);
 }
-}
-
-extern "C" {
 
 void TObjEneDarkGunner::step_along_ground() {
     Vec pos;
@@ -1144,9 +1122,6 @@ void TObjEneDarkGunner::step_along_ground() {
         }
     }
 }
-}
-
-extern "C" {
 
 s32 TObjEneDarkGunner::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
@@ -1174,5 +1149,4 @@ void TObjEneDarkGunner::become_death_gunner() {
 void TObjEneDarkGunner::become_dark_gunner() {
     behavior_flags &= ~0x04000000;
     set_param(RT_INDEX_DARK_GUNNER);
-}
 }

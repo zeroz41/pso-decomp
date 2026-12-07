@@ -130,8 +130,6 @@ void TBoss4DarkFalz::init_timer() {
     refresh_player_equipment();
 }
 
-extern "C" {
-
 void TBoss4DarkFalz::update_demo_warp1() {
     f32 ratio;
     s32 timer;
@@ -555,7 +553,6 @@ TBoss4Type2 *TBoss4DarkFalz::get_type2_instance() {
 
 TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
     return TBoss4DarkFalz::type3_instance;
-}
 }
 
 // clang-format off

@@ -77,8 +77,6 @@ void TItemWeaponSRankPunch::draw_held_model() {
     item_model = saved_model;
 }
 
-extern "C" {
-
 void TItemWeaponSRankPunch::transform_model_node() {
     NJS_OBJECT *p;
     switch (get_model_node_counter()) {
@@ -123,7 +121,6 @@ void TItemWeaponSRankPunch::emit_marker_effects() {
         this->flags.clear(4);
         launch_shot(&shot_origins[1], 0, 0, 1);
     }
-}
 }
 
 TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *end, f32 frames) {

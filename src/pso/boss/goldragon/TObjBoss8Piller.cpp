@@ -30,8 +30,6 @@ const char *TObjBoss8Piller::class_name = "TObjBoss8Piller";
 
 BmlResource *TObjBoss8Piller::shared_resource;
 
-extern "C" {
-
 void TObjBoss8Piller::load_resource_descriptor() {
     TObjBoss8Piller::shared_resource = new BmlResource(5, &bm_obj_boss8_piller_resource_descriptor, 0, 0, NULL);
 }
@@ -41,7 +39,6 @@ void TObjBoss8Piller::free_held_object() {
         delete TObjBoss8Piller::shared_resource;
         TObjBoss8Piller::shared_resource = NULL;
     }
-}
 }
 
 TObjBoss8Piller::TObjBoss8Piller(TObject *parent, Vec *pos, f32, u16 dragon_id) : TObject(parent) {
@@ -55,8 +52,6 @@ TObjBoss8Piller::TObjBoss8Piller(TObject *parent, Vec *pos, f32, u16 dragon_id) 
 }
 
 TObjBoss8Piller::~TObjBoss8Piller() {}
-
-extern "C" {
 
 void TObjBoss8Piller::run_task() {
     TBoss8Dragon *dragon;
@@ -90,5 +85,4 @@ void TObjBoss8Piller::render() {
         pop_matrix();
         set_default_alpha_blend();
     }
-}
 }

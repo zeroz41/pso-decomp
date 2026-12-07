@@ -49,8 +49,6 @@ void TAttackCollider::set_position_from(const Vec *pos) {
     VecCopy(&this->position, pos);
 }
 
-extern "C" {
-
 s32 TAttackCollider::call_vt13_with_default(const AreaAttackContact *contact, DirectAttackPayload *attack,
                                             AreaAttackHistory *history) {
     return area_attack_deliver_direct(contact, attack, history, 100.0f);
@@ -184,5 +182,4 @@ void TAttackCollider::apply_hit_if_active(TObjChara *target, const f32 *recoil) 
     if (!target->obj_isState2_324()) {
         this->area_attack_apply_recoil(target, *recoil);
     }
-}
 }
