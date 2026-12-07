@@ -2141,7 +2141,7 @@ s32 TPlyDispConfigSmth::is_channel_active(s32 index) {
 }
 
 void TPlyDispConfigSmth::set_tag(s32 row, s32 index, s32 mode, u16 slot) {
-    ActionPaletteTag *tag = get_row(row) + index;
+    gc_tag *tag = get_row(row) + index;
     set_action_palette_tag_mode(tag, static_cast<u8>(mode));
     set_action_palette_tag_slot(tag, static_cast<u8>(slot));
 }

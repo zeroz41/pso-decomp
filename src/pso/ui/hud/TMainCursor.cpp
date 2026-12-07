@@ -1005,7 +1005,7 @@ s32 is_active_channel_matching(LockOnActionSlot *slot, u8 type, u8 enabled) {
     return 0;
 }
 
-int check_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) {
+int check_type_and_enabled(const gc_tag *tag, u8 type, u8 enabled) {
     return matches_type_and_enabled(tag, type, enabled);
 }
 
@@ -1421,23 +1421,23 @@ s32 TMainCursor::check_visible(TPlyDispConfigSmth *palette, TObjPlayer *player, 
     return palette->find_action_slot_for_target(player, type, enabled);
 }
 
-u8 get_action_palette_tag_slot(const ActionPaletteTag *tag) {
+u8 get_action_palette_tag_slot(const gc_tag *tag) {
     return tag->tag1;
 }
 
-u8 get_action_palette_tag_mode(const ActionPaletteTag *tag) {
+u8 get_action_palette_tag_mode(const gc_tag *tag) {
     return tag->tag0;
 }
 
-void set_action_palette_tag_slot(ActionPaletteTag *tag, u8 slot) {
+void set_action_palette_tag_slot(gc_tag *tag, u8 slot) {
     tag->tag1 = slot;
 }
 
-void set_action_palette_tag_mode(ActionPaletteTag *tag, u8 mode) {
+void set_action_palette_tag_mode(gc_tag *tag, u8 mode) {
     tag->tag0 = mode;
 }
 
-int matches_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) {
+int matches_type_and_enabled(const gc_tag *tag, u8 type, u8 enabled) {
     s32 matched;
     matched = 0;
     if ((type == get_action_palette_tag_mode(tag)) && (enabled == get_action_palette_tag_slot(tag))) {
@@ -1589,11 +1589,11 @@ void TMainCursor::hide() {
     state_flags.set(2);
 }
 
-u8 get_target_palette_slot(ActionPaletteTag *p) {
+u8 get_target_palette_slot(gc_tag *p) {
     return get_action_palette_tag_slot(p);
 }
 
-u8 get_target_palette_mode(ActionPaletteTag *p) {
+u8 get_target_palette_mode(gc_tag *p) {
     return get_action_palette_tag_mode(p);
 }
 
@@ -1681,7 +1681,7 @@ void TMainCursor::set_palette_slot(u8 slot) {
     set_cursor_palette_slot(&target.palette_tag, slot);
 }
 
-void set_cursor_palette_slot(ActionPaletteTag *tag, u8 slot) {
+void set_cursor_palette_slot(gc_tag *tag, u8 slot) {
     set_action_palette_tag_slot(tag, slot);
 }
 
@@ -1689,7 +1689,7 @@ void set_cursor_action_palette_mode(TMainCursor *cursor, u8 mode) {
     set_cursor_palette_mode(&cursor->target.palette_tag, mode);
 }
 
-void set_cursor_palette_mode(ActionPaletteTag *tag, u8 mode) {
+void set_cursor_palette_mode(gc_tag *tag, u8 mode) {
     set_action_palette_tag_mode(tag, mode);
 }
 

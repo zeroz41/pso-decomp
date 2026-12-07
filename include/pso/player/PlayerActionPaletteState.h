@@ -7,7 +7,7 @@
 // the tag's mode/slot pick the palette entry the player last used.
 struct PlayerActionPaletteState {
     u32 disabled_slots; // bit n blocks palette slot n
-    ActionPaletteTag tag;
+    gc_tag tag;
 
     PlayerActionPaletteState();
     virtual ~PlayerActionPaletteState();

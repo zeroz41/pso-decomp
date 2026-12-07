@@ -332,7 +332,7 @@ void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *p
 
 int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
     s32 i;
-    ActionPaletteTag *tag;
+    gc_tag *tag;
     if (bank == 0) {
         tag = m_tags;
     } else {
@@ -349,7 +349,7 @@ int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
 s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabled, s32 row) {
     LockOnPaletteOverride *forced;
     s32 slot;
-    ActionPaletteTag *tag;
+    gc_tag *tag;
 
     if (player != NULL && player->lock_on_cursor != NULL) {
         forced = &player->lock_on_cursor->palette_override;

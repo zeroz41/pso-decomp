@@ -305,7 +305,7 @@ void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
             icon->color = 0xFF404040;
         }
         static_cast<TWindowLayoutNumber *>(get_array_entry(5))->hide();
-        ActionPaletteTag *cur = &resources[idx];
+        gc_tag *cur = &resources[idx];
         if (mode != get_action_palette_tag_mode(cur) || get_action_palette_tag_slot(cur) != slot) {
             set_action_palette_tag_mode(cur, mode);
             set_action_palette_tag_slot(cur, slot);

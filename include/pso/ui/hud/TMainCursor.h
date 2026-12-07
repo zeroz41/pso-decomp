@@ -30,7 +30,7 @@ public:
 // TMainCursor +0x60; LockOnSelection holds two.
 class CursorTarget {
 public:
-    ActionPaletteTag palette_tag;
+    gc_tag palette_tag;
     u16 entity_id; // NO_ENTITY_ID when there is no target
     s16 target_id;
 
@@ -107,8 +107,8 @@ s32 target_in_vertical_cone(Vec *p, Vec *q, s32 yaw, f32 range, f32 dist);
 s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist);
 
 void set_cursor_action_palette_mode(TMainCursor *cursor, u8 mode);
-void set_cursor_palette_slot(ActionPaletteTag *tag, u8 slot);
-void set_cursor_palette_mode(ActionPaletteTag *tag, u8 mode);
+void set_cursor_palette_slot(gc_tag *tag, u8 slot);
+void set_cursor_palette_mode(gc_tag *tag, u8 mode);
 u8 get_cursor_palette_mode(LockOnActionSlot *slot);
 void set_target_part(class LockOnTargetPart *target, u16 part, s32 index, s32 flag);
 void set_cursor_slot(LockOnActionSlot *slot, u8 v);
@@ -122,8 +122,8 @@ s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8
 void set_action_channel_inactive(gc_tag *tag);
 void set_action_channel_active(gc_tag *tag);
 NJS_OBJECT *get_lock_on_cursor_model(void);
-u8 get_target_palette_slot(ActionPaletteTag *p);
-u8 get_target_palette_mode(ActionPaletteTag *p);
+u8 get_target_palette_slot(gc_tag *p);
+u8 get_target_palette_mode(gc_tag *p);
 void deactivate_action_channel(LockOnActionSlot *slot);
 void activate_action_channel(LockOnActionSlot *slot);
 void clear_marker_color(MarkerColor *marker);
