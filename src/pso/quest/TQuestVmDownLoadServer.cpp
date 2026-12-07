@@ -33,7 +33,6 @@
 // window_size, "TMCFormatSequence", window_size, "%s%02d". The positions interleave with the class names,
 // so they are function statics (emitted while parsing, like the class-name strings) rather than aggregate
 // literals (emitted with the code, after them). The short strings "." "" "dat" "bin" "pvr" "gba" go to .sdata2.
-#pragma dont_reuse_strings off
 
 char quest_card_file_name[12] = "\xB8\xB4\xBD\xC4\xCC\xA7\xB2\xD9";
 void reset_state_on_format_done(TMCFormatSequence *);

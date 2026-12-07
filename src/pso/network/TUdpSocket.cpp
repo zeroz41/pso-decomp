@@ -138,8 +138,6 @@ s16 TUdpSocket::handle_socket_event(s16 received, NetworkReceivePrefix *event) {
 
 #pragma push
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 extern "C" {
 
 UdpSocketEventRecord *copy_udp_socket_event_record(UdpSocketEventRecord *dst, UdpSocketEventRecord *src) {

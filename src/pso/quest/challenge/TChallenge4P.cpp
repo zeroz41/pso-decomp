@@ -847,10 +847,6 @@ void TChallenge4P::run_task() {
 // The constructor and destructor address the vtable from the unit's data block,
 // so they are compiled after it.
 #pragma defer_codegen on
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_max_size(16)
 
 TChallenge4P::TChallenge4P(TObject *parent) : TObject(parent) {
     m_name = challenge4p_class_name;

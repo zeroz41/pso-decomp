@@ -34,8 +34,6 @@
 
 PartnerRemark npc_partner_dialogue_state[25] = { 0 };
 
-#pragma opt_pointer_analysis on
-
 PartnerDialogueSet partner_dialogue_table[4];
 int partner_chatter_flags;
 

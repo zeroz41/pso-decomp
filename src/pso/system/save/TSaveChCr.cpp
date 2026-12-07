@@ -27,10 +27,6 @@
 #include "pso/system/ControllerInputState.h"
 #include "pso/system/TextGroup.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 extern TSaveChCrStateActions save_chcr_state_actions[];
 
 const char *TSaveChCr::class_name = "TSaveChCr";
@@ -62,9 +58,6 @@ TSaveChCr::~TSaveChCr() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TSaveChCr::run_task() {
     TSaveChCrStateActions *entry;
     TChCrCharSelect::reset_proportions();
@@ -82,8 +75,6 @@ void TSaveChCr::run_task() {
         timer = 0;
     }
 }
-
-#pragma pop
 
 void TSaveChCr::set_state(s32 next_state) {
     if (state_index != next_state) {

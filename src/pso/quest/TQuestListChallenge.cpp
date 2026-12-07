@@ -128,8 +128,6 @@ static inline TWindowMessage *create_quest_detail_window(const NJS_POINT2 *posit
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma auto_inline off
 #pragma inline_depth(1)
 
 void TQuestListChallenge::update_selection() {

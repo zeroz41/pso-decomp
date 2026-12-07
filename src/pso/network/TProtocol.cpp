@@ -1292,9 +1292,6 @@ void TProtocol::recv_room_info(packet &pkt) {
     }
 };
 
-#pragma push
-#pragma scheduling off
-
 LobbyListEntry &LobbyListEntry::operator=(const LobbyListEntry &other) {
 #ifdef __MWERKS__
     __memcpy(&tag, &other.tag, sizeof(tag));
@@ -1304,8 +1301,6 @@ LobbyListEntry &LobbyListEntry::operator=(const LobbyListEntry &other) {
     smth = other.smth;
     return *this;
 }
-
-#pragma pop
 
 void TProtocol::recv_generate_id(packet &pkt) {
     TRecvGenerateID tmp = as(TRecvGenerateID &, pkt);
@@ -1523,9 +1518,6 @@ void TProtocol::recv_text_list(packet &pkt) {
     }
 };
 
-#pragma push
-#pragma scheduling off
-
 GameListEntry &GameListEntry::operator=(const GameListEntry &other) {
 #ifdef __MWERKS__
     __memcpy(&tag, &other.tag, sizeof(tag));
@@ -1543,8 +1535,6 @@ GameListEntry &GameListEntry::operator=(const GameListEntry &other) {
     flags = other.flags;
     return *this;
 }
-
-#pragma pop
 
 void TProtocol::recv_game_list(packet &pkt) {
     typedef TMenuList<GameListEntry, 64, 1> game_list;

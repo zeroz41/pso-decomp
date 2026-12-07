@@ -63,9 +63,6 @@ TScreenFadeOut::TScreenFadeOut(TObject *parent, void (*callback)(TObject *)) : T
 
 TScreenFadeOut::~TScreenFadeOut() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TScreenFadeOut::run_task() {
     this->alpha += 8.0f;
     if (this->alpha >= 255.0f) {
@@ -77,8 +74,6 @@ void TScreenFadeOut::run_task() {
     }
 }
 
-#pragma pop
-
 TScreenFadeIn::TScreenFadeIn(TObject *parent, void (*callback)(TObject *)) : TScreenFade(tl_fade) {
     this->callback = callback;
     alpha = 255.0f;
@@ -88,9 +83,6 @@ TScreenFadeIn::TScreenFadeIn(TObject *parent, void (*callback)(TObject *)) : TSc
 }
 
 TScreenFadeIn::~TScreenFadeIn() {}
-
-#pragma push
-#pragma opt_common_subs off
 
 void TScreenFadeIn::run_task() {
     this->alpha = (f32)(this->alpha - 8.0f);
@@ -102,8 +94,6 @@ void TScreenFadeIn::run_task() {
         this->suspend_update();
     }
 }
-
-#pragma pop
 
 TDeathTintFade::TDeathTintFade(TObject *parent, void (*callback)(TDeathTintFade *fade), s32 viewport_index)
     : TScreenFade(parent) {

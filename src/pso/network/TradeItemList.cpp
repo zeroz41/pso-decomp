@@ -379,17 +379,12 @@ void update_trade_proposal_state() {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 const char *build_trade_partner_status_text(void) {
     text_builder_reset();
     refresh_player_status(trade_partner_client_id);
     text_builder_append(TWindowSubStatusDisp::get_message_10(246));
     return get_shared_text_buffer();
 }
-
-#pragma pop
 
 const char *check_trade_items_and_show_error() {
     s32 code;

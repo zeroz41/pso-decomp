@@ -845,11 +845,6 @@ void TScene::reset_root_flags() {
     }
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TScene::render() {
     static void (TScene::*tbl[4])() = {
         &TScene::cull_sections_within_map_radius,
@@ -870,8 +865,6 @@ void TScene::render() {
         set_material_alpha_compare_reference(0xBF);
     }
 }
-
-#pragma pop
 
 s32 TScene::get_cull_mode() {
     if (floor_bin_buffer != NULL) {
@@ -1433,7 +1426,6 @@ void TScene::cull_sections() {
 }
 
 #pragma push
-#pragma opt_propagation off
 #pragma opt_lifetimes off
 
 void TScene::update_room_visibility_from_camera() {

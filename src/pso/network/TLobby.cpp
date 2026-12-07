@@ -2287,9 +2287,6 @@ void TLobby::make_players() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, int leader, int lobby, int block,
                                 int block_high, int event_theme) {
     s32 v4;
@@ -2334,8 +2331,6 @@ void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, 
     activate_keyboard();
     protocol_instance->m_recv_handlers.handle_1A_D5_recv_text = handle_lobby_text;
 }
-
-#pragma pop
 
 void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id, s32 unused) {
     s32 j;

@@ -17,8 +17,6 @@
 #include "ArrayCount.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const u32 input_button_mask_table[14] = {
     BUTTON_UP,          BUTTON_DOWN,         BUTTON_LEFT,        BUTTON_RIGHT,     BUTTON_STICK_UP,

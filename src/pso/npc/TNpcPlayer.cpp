@@ -1421,9 +1421,6 @@ s32 TNpcPlayer::select_recovery_action(s32 check_leader) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TNpcPlayer::deliver_partner_action() {
     Vec d;
     f32 len;
@@ -1489,8 +1486,6 @@ void TNpcPlayer::deliver_partner_action() {
         partner_counters.reset(4);
     }
 }
-
-#pragma pop
 
 void TNpcPlayer::send_walk_request() {
     G_WalkToPosition_6x40 m;
@@ -1829,10 +1824,6 @@ void TNpcPlayer::select_path_waypoint() {
     detour_frames = 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 s32 TNpcPlayer::needs_movement() {
     f32 distance_sq;
     f32 range;
@@ -1851,8 +1842,6 @@ s32 TNpcPlayer::needs_movement() {
     ai_flags = ai_flags & ~NPC_AI_RETURNING_TO_LEADER;
     return 0;
 }
-
-#pragma pop
 
 void TNpcPlayer::init_follow_target() {
     TObjPlayer *t = leader_view->player;
@@ -2722,9 +2711,6 @@ void TNpcPlayer::dispatch_action(s32 action) {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void TNpcPlayer::partner_request_physical_attack() {
     u32 prev_target;
     u32 target;
@@ -2736,8 +2722,6 @@ void TNpcPlayer::partner_request_physical_attack() {
     partner_counters.reset_if_reached(1, 3);
     send_partner_attack_stage_request();
 }
-
-#pragma pop
 
 void TNpcPlayer::send_partner_attack_stage_request() {
     G_Attack_6x43 cmd43;

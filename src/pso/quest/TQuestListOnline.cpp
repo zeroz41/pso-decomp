@@ -300,7 +300,6 @@ void TQuestListOnline::request_download_buffer() {
 
 #pragma push
 #pragma optimization_level 2
-#pragma dont_inline on
 
 void TQuestListOnline::decompress_quest_list_buffers() {
     quest_bin_decompressed_size =

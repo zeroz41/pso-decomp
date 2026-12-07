@@ -85,7 +85,6 @@ void find_and_load_com_card(u32 serial) {
 
 #pragma push
 #pragma inline_depth(1)
-#pragma dont_inline off
 
 GuildCardRecord *GuildCardRecord::copy_com_card_entry(GuildCardRecord *src) {
     *this = *src;

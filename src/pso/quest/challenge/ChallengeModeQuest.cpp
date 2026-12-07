@@ -22,10 +22,6 @@
 #include "IntLimits.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 // The shortest clear time any challenge allows, less one: below every valid time.
 s32 challenge_time_limit_sentinel;
 s8 challenge_time_limit_initialized;

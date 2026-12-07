@@ -112,8 +112,6 @@ s32 challenge_set_stage_count(s32 slot) {
     return CHALLENGE_EP2_STAGE_COUNT;
 }
 
-#pragma optimize_for_size off
-
 s32 *challenge_set_stage_times(ChallengeRecord *record, s32 slot) {
     s32 idx = resolve_challenge_record_set(slot);
     if (idx < ARRAY_COUNT(challenge_record_time_offsets)) {
@@ -159,8 +157,6 @@ s32 is_challenge_retry_menu_disabled() {
     }
     return 0;
 }
-
-#pragma optimize_for_size reset
 
 s32 challenge_min_clear_time() {
     s32 time;

@@ -74,11 +74,6 @@ s32 launch_switcher_dol(const char *url) {
     return 1;
 }
 
-#pragma push
-// O2 preserves the retail argument setup with the shared declarations.
-#pragma optimization_level 2
-#pragma dont_inline on
-
 void init_disc_error_messages(void) {
     s32 z = 0;
     lbl_805D4EB8 = z;
@@ -95,8 +90,6 @@ void init_disc_error_messages(void) {
     set_disc_error_message(2, disc_error_wrong_disc_text);
     set_disc_error_message(3, disc_error_read_failed_text);
 }
-
-#pragma pop
 
 void select_dial_image(s32, s32 x) {
     launch_switcher_dol(dial_image_urls[x ? 1 : 0]);

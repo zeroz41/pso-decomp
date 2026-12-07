@@ -125,9 +125,6 @@ void Lzss::delete_node(s32 p) {
     dad[p] = NIL;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 s32 Lzss::encode(void *src, s32 size, u8 *dst) {
     u8 code_buf[17];
     char msg[256];
@@ -286,5 +283,4 @@ s32 Lzss::decode(u8 *src, s32 size, void *dst) {
     return out - (u8 *)dst;
 }
 
-#pragma pop
 #pragma pop

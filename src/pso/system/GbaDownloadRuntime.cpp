@@ -49,7 +49,6 @@ void gba_clear_identifiers(void) {
 
 #pragma push
 #pragma optimization_level 1
-#pragma dont_inline on
 
 void gba_joyboot_set_send_buffer(u8 *buffer, s32 length) {
     gba_joyboot_send_buffer = buffer;
