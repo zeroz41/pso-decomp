@@ -5156,7 +5156,7 @@ void qst_op_stop_animation(u8 reg) {
 }
 
 void qst_op_run_to_coord(u8 regs, u8) {
-    RunToCoordMove m;
+    G_MoveToPosition_6x41_6x42 m;
     f32 x;
     f32 z;
     u16 id;
@@ -5168,11 +5168,11 @@ void qst_op_run_to_coord(u8 regs, u8) {
     z = qst_registers[i++].i;
     id = qst_registers[i].i;
     if (get_player_by_client_id(id) != 0) {
-        ((G_MoveToPosition_6x41_6x42 *)&m)->init();
-        m.id = id;
-        m.x = x;
-        m.z = z;
-        ((G_MoveToPosition_6x41_6x42 *)&m)->send();
+        m.init();
+        m.header.client_id = id;
+        m.pos.x = x;
+        m.pos.z = z;
+        m.send();
     }
 }
 

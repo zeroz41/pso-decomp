@@ -147,16 +147,16 @@ void send_challenge_retry_cmd(s32 choice) {
 }
 
 void send_challenge_dead_flag(s32 index) {
-    ChallengeDeadFlagStack stack;
+    G_SetChallengeDeadFlag_6x9D packet;
     if (!is_challenge_mode()) {
         return;
     }
     if (index < 0 || index >= 4) {
         return;
     }
-    build_6x9D_packet((u8 *)&stack);
-    stack.client_id = index;
-    send_challenge_dead_flag_packet((G_SetChallengeDeadFlag_6x9D *)&stack);
+    build_6x9D_packet((u8 *)&packet);
+    packet.client_id = index;
+    send_challenge_dead_flag_packet(&packet);
 }
 
 void handle_6x9D_set_challenge_dead_flag(game_subcommand *subcommand) {
