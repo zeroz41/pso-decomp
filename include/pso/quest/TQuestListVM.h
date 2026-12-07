@@ -55,6 +55,9 @@ extern u8 *quest_data_output_cursor;
 extern u32 quest_decrypt_result_size;
 extern TQuestListVM *quest_list_vm_instance;
 
+// The size of card_buffer, which holds one quest file read from the memory card.
+enum { QUEST_CARD_BUFFER_SIZE = 0x20000 };
+
 // Lists the downloaded quests on the memory cards and loads the chosen one.
 class TQuestListVM : public TShopWindowBase {
 public:
