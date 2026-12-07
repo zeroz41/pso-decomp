@@ -119,6 +119,11 @@ CATALOG: tuple[Pattern, ...] = (
        _NEVER, "linkage", sources_only=True,
        fix='drop the extern "C" around the function (its other declarations and the header\'s prototype give it '
            "C++ linkage); if its symbol is C, give the header's prototype extern \"C\" instead"),
+    # a library header the game's code includes that brings in the SDK's types.h and with it the SDK's libc headers
+    _p("sdk_types", "Game includes that reach the SDK's types.h", "#include <dolphin/gx/GXLighting.h>",
+       _NEVER, "linkage",
+       fix='in the library header named, write #include "types.h" for <dolphin/types.h> (as dolphin/pad.h does: the '
+           "game's flags find include/types.h, the SDK's its own); check the includers' objects with check_pr"),
     _p("static_init", "Hand-written static initializers",
        '__declspec(section ".ctors") static void *const init = (void *)__sinit_TWidget_cpp;', _NEVER, "linkage",
        sources_only=True, needle=r"ctors"),
@@ -2178,7 +2183,7 @@ PARSED = {
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
-               "decl_mismatch", "fn_cast"}
+               "decl_mismatch", "fn_cast", "sdk_types"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -3162,11 +3167,11 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
 def text_relations(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
                    scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
     """Cross-file findings read again from the revision's texts, for the files in scans: misowned_members(),
-    overlay_types() and extern_c_after_cxx()."""
+    overlay_types(), extern_c_after_cxx() and sdk_types_includes()."""
     out = collections.defaultdict(list)
     includes = Includes(texts)
     for found in (misowned_members(texts, pairs, scans), overlay_types(texts, scans),
-                  extern_c_after_cxx(texts, scans, includes)):
+                  extern_c_after_cxx(texts, scans, includes), sdk_types_includes(scans, includes)):
         for rel, items in found.items():
             out[rel] += items
     return dict(out)
@@ -3188,6 +3193,8 @@ def misowned_members(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
 GAME_INCLUDE_DIRS = ("include", "include/clib", "src",
                      *(f"middleware/{folder}/include" for folder in MIDDLEWARE_FOLDERS),
                      "libs/dolphin/include", "libs/dolphin/include/dolphin")
+SDK_TYPES = "libs/dolphin/include/dolphin/types.h"   # includes the SDK's libc headers (math.h's inline sqrtf)
+GAME_ROOTS = ("src/pso/", "include/pso/")
 _INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^">\n]+)[">]', re.M)
 
 
@@ -3199,6 +3206,7 @@ class Includes:
     def __init__(self, texts: dict[str, str]):
         self.texts = texts
         self._direct: dict[str, list[tuple[int, str, str | None, bool | None]]] = {}
+        self._types: dict[tuple[str, bool], str | None] = {}
 
     def direct(self, rel: str, cxx: bool) -> list[tuple[int, str, str | None]]:
         """(line, spelled name, file or None) of each #include of rel a C++ (cxx) or C unit takes."""
@@ -3239,6 +3247,18 @@ class Includes:
                         out[inner] = line
                         todo.append(inner)
         return out
+
+    def sdk_types(self, rel: str, cxx: bool = True) -> str | None:
+        """The library header that includes SDK_TYPES on the way from library header rel, or None."""
+        if (rel, cxx) not in self._types:
+            self._types[rel, cxx] = None   # include guards make cycles harmless; this ends them
+            for _, _, found in self.direct(rel, cxx):
+                via = rel if found == SDK_TYPES else self.sdk_types(found, cxx) \
+                    if found and found.startswith("libs/") else None
+                if via:
+                    self._types[rel, cxx] = via
+                    break
+        return self._types[rel, cxx]
 
 
 def extern_c_after_cxx(texts: dict[str, str], scans: dict[str, FileScan],
@@ -3283,6 +3303,22 @@ def extern_c_after_cxx(texts: dict[str, str], scans: dict[str, FileScan],
         out[rel] += [Finding("extern_c_cxx", f'extern "C" {key[0]}', line) for key, line in c_side
                      if first[key][0] < line and not first[key][1]]
     return dict(out)
+
+
+def sdk_types_includes(scans: dict[str, FileScan], includes: Includes) -> dict[str, list[Finding]]:
+    """sdk_types findings: each #include in game code of a library header that includes the SDK's types.h, itself or
+    through other library headers. That types.h brings in the SDK's libc headers, which game code takes from
+    include/clib; their inline functions' statics then land in the game unit's object."""
+    out: dict[str, list[Finding]] = {}
+    for rel in scans:
+        if rel.startswith(GAME_ROOTS):
+            cxx = Path(rel).suffix.lower() not in (".c",)   # game headers are C++'s
+            found = [Finding("sdk_types", f"<{name}> reaches <dolphin/types.h> through {via}", line)
+                     for line, name, target in includes.direct(rel, cxx) if target and target.startswith("libs/")
+                     for via in (target if target == SDK_TYPES else includes.sdk_types(target, cxx),) if via]
+            if found:
+                out[rel] = found
+    return out
 
 
 # --- reading revisions -------------------------------------------------------------------------------------------
