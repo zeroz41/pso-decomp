@@ -31,7 +31,8 @@ struct TOMine : public TObjChara {
     virtual void play_effect_sound();
     virtual void spawn_blast_particle();
     virtual void spawn_disp_objects();
-    virtual void vfunc_84();
+    // The demo-mode counterpart of run_task, which no longer calls it.
+    virtual void run_demo_task();
     virtual void vfunc_85();
     virtual void set_armed();
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);

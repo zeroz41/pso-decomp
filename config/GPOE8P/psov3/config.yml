@@ -16674,7 +16674,7 @@ force_active:
   - beast_update_appear__14TObjEneDolmOlmFv
   - beast_update_appear__15TObjEneDimedianFv
   - beast_update_appear__16TObjEneMerillLiaFv
-  - vfunc_84__12TOMineIcon04Fv
+  - run_demo_task__12TOMineIcon04Fv
   - update_effects__14TOTrapSeabed01Fv
   - update_body_colliders__12TBoss1DragonFv
   - update_body_colliders__13TBoss5GryphonFv

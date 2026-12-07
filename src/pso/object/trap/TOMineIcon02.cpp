@@ -71,4 +71,4 @@ void TOMineIcon02::spawn_blast_particle() {
     spawn_particle_effect(&body_center, 142);
 }
 
-void TOMineIcon02::vfunc_84() {}
+void TOMineIcon02::run_demo_task() {}

@@ -139,7 +139,7 @@ s32 TOMineTrap::select_melee_contact_body(TObjChara *attacker, f32) {
     return 0;
 }
 
-void TOMine::vfunc_84() {}
+void TOMine::run_demo_task() {}
 
 int TOMineTrap::set_trap_count(int trap_count) {
     mine_trap_count = trap_count;

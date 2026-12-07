@@ -7,7 +7,7 @@
 struct TOMineIcon02 : public TOMine {
     TOMineIcon02(TObject *parent, ObjectSetData *set_data);
     virtual ~TOMineIcon02();
-    virtual void vfunc_84();
+    virtual void run_demo_task();
     virtual void spawn_blast_particle();
     static TObjBase *create(ObjectSetData *set_data);
 };
