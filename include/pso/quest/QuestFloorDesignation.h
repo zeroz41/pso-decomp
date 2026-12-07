@@ -3,6 +3,7 @@
 
 #include "types.h"
 
+struct EnemySetRecord;
 struct FloorObjectSetRow;
 
 // One entry per quest object (ObjectSetData::set_index): the state flags the
@@ -39,5 +40,6 @@ void setup_quest_list();
 void refresh_quest_list(const char *path);
 void open_session(const char *path);
 void convert_quest_object_rows(FloorObjectSetRow *rows, u32 byte_size);
+void bswap_enemy_set_rows(EnemySetRecord *rows, u32 byte_size);
 
 #endif

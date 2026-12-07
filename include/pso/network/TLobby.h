@@ -192,7 +192,6 @@ struct TLobby : public TObject {
     static int get_lobby_count();
     static void set_lobby_id(int a0);
     static void set_area_total(int a0);
-    void bswap_enemy_set_rows(u32 size);
     static void init_floor_encounter_sections();
     static void handle_msg_type1_for_idle_slots();
     static s32 handle_msg_type2(s32 floor);

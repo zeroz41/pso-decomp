@@ -8,6 +8,7 @@
 struct SubtractiveRng;
 struct TItemData;
 class LoadUnloadSet;
+class LobbyRuleSettings;
 
 // A {lo, hi} range of a drop table: meseta amounts and technique levels.
 // 0xFF in either end, or hi below lo, is no range.
@@ -119,7 +120,6 @@ struct TItemDrop : public TObject {
     void apply_item_data(TItemData *item);
     void apply_drop_restrictions(TItemData *item);
     void clear_item_if_player_picked_up(TItemData *item);
-    s8 get_max_tech_level();
 
     // create_load_unload_set(item_drop_load_unload_table).
     LoadUnloadSet *load_unload_set;
@@ -148,6 +148,9 @@ void unload_item_drop_globals();
 
 // A random value below count from rng.
 s32 item_drop_rng_below(SubtractiveRng *rng, u32 count);
+
+// The rules' highest technique disk level, read as a signed byte.
+s8 get_max_tech_level(LobbyRuleSettings *rules);
 
 u8 default_rule_value_stub(void *lobby);
 

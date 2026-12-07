@@ -163,7 +163,7 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
                 it->init();
                 break;
             default:
-                m = ((TItemDrop *)p)->get_max_tech_level();
+                m = get_max_tech_level(p);
                 if (m != 0) {
                     it->data1.data_u8[2] = it->data1.data_u8[2] % m;
                 } else {
@@ -911,8 +911,8 @@ TItemDrop *TItemDrop::create_drop(TObject *parent) {
     return NULL;
 }
 
-s8 TItemDrop::get_max_tech_level() {
-    return (s8)((LobbyRuleSettings *)this)->get_max_tech_level();
+s8 get_max_tech_level(LobbyRuleSettings *rules) {
+    return (s8)rules->get_max_tech_level();
 }
 
 u8 default_rule_value_stub(void *) {

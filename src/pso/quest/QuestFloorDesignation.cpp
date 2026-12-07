@@ -144,7 +144,7 @@ s32 TLobby::handle_msg_type2(s32 floor) {
     s32 next_offset;
     s32 record_floor;
     s32 size;
-    u8 *lobby;
+    EnemySetRecord *rows;
     QuestDatRecord *record;
 
     if ((record = (QuestDatRecord *)quest_dat_buffer) != NULL) {
@@ -158,10 +158,10 @@ s32 TLobby::handle_msg_type2(s32 floor) {
             bswap_32((u32 *)&record_floor);
             bswap_32((u32 *)&size);
             if ((type == 2) && (record_floor == floor)) {
-                lobby = (u8 *)(record + 1);
-                ((TLobby *)lobby)->bswap_enemy_set_rows(size);
-                reserve_enemy_set_actor_ids(lobby, size / sizeof(EnemySetRecord), get_floor_area(record_floor));
-                TLobby::init_floor_enemy_count(record_floor, lobby, size);
+                rows = (EnemySetRecord *)(record + 1);
+                bswap_enemy_set_rows(rows, size);
+                reserve_enemy_set_actor_ids((u8 *)rows, size / sizeof(EnemySetRecord), get_floor_area(record_floor));
+                TLobby::init_floor_enemy_count(record_floor, (u8 *)rows, size);
                 return 1;
             }
             if (type == 0) {
@@ -344,11 +344,11 @@ void convert_quest_object_rows(FloorObjectSetRow *rows, u32 byte_size) {
     }
 }
 
-void TLobby::bswap_enemy_set_rows(u32 size) {
-    EnemySetRecord *p = (EnemySetRecord *)this;
-    u32 n = size / sizeof(EnemySetRecord);
+void bswap_enemy_set_rows(EnemySetRecord *rows, u32 byte_size) {
+    EnemySetRecord *p = rows;
+    u32 count = byte_size / sizeof(EnemySetRecord);
     u32 i;
-    for (i = 0; i < n; i++, p++) {
+    for (i = 0; i < count; i++, p++) {
         bswap_enemy_set_row(p);
         p->flags = 0;
     }
