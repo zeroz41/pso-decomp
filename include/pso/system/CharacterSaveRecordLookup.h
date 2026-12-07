@@ -35,8 +35,6 @@ struct CharacterSaveRecord {
     s32 find_bank_item(TItemData *item);
     // Puts item in the first free bank row; 0 when the bank is full.
     s32 register_in_free_room_slot(TItemData *item);
-    // Marks the record as holding a character and empties its bank; 0 for a NULL record.
-    s32 init_char_slot_record();
     // Fills symbol_chat_presets from symbolchat.dat: six named presets, the rest cleared.
     void load_symbol_chat_data();
 
@@ -82,6 +80,9 @@ LAYOUT_ASSERT(CharacterSaveRecord_symbol_chat_presets, offsetof(CharacterSaveRec
 LAYOUT_ASSERT(CharacterSaveRecord_chat_shortcuts, offsetof(CharacterSaveRecord, chat_shortcuts) == 0x19C0);
 LAYOUT_ASSERT(CharacterSaveRecord_split_screen_battle, offsetof(CharacterSaveRecord, split_screen_battle) == 0x2354);
 LAYOUT_ASSERT(CharacterSaveRecord_size, sizeof(CharacterSaveRecord) == 0x2370);
+
+// Marks record as holding a character and empties its bank; 0 for a NULL record.
+s32 init_char_slot_record(CharacterSaveRecord *record);
 
 // In split screen the record of player `client` (0xFFFF: the first player), otherwise the active
 // character's record.

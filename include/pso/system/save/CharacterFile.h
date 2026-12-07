@@ -27,8 +27,6 @@ struct CharacterFileSlot {
 struct CharacterFile {
     CharacterFile();
     ~CharacterFile();
-    // 1 if a slot's record carries a magic that is neither empty nor a character's.
-    s32 has_valid_slot();
     // The seed of the cipher over the file, kept in cipher_seed.
     void set_cipher_seed(s32 value);
     s32 get_cipher_seed();
@@ -57,5 +55,9 @@ LAYOUT_ASSERT(CharacterFileSlot_record_offset, offsetof(CharacterFileSlot, recor
 LAYOUT_ASSERT(CharacterFileSlot_size, sizeof(CharacterFileSlot) == 0x2798);
 LAYOUT_ASSERT(CharacterFile_serial_number_offset, offsetof(CharacterFile, serial_number) == 0x1152C);
 LAYOUT_ASSERT(CharacterFile_size, sizeof(CharacterFile) == 0x1156C);
+
+// 1 if a slot of file holds a record whose magic is neither empty nor a character's; 0 for a NULL
+// file.
+s32 has_valid_slot(CharacterFile *file);
 
 #endif

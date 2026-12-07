@@ -328,16 +328,16 @@ s32 TAdSinglePlyChrSelectGC::load_system_file(s32 chan, s32 *out_value) {
     return ok;
 }
 
-s32 CharacterSaveRecord::init_char_slot_record() {
+s32 init_char_slot_record(CharacterSaveRecord *record) {
     s32 i;
-    if (this == NULL) {
+    if (record == NULL) {
         return 0;
     }
-    magic = 0xA205B064;
-    bank_item_count = 0;
-    bank_meseta = 0;
-    for (i = 0; i < ARRAY_COUNT(bank_items); i++) {
-        bank_items[i].init();
+    record->magic = 0xA205B064;
+    record->bank_item_count = 0;
+    record->bank_meseta = 0;
+    for (i = 0; i < ARRAY_COUNT(record->bank_items); i++) {
+        record->bank_items[i].init();
     }
     return 1;
 }
@@ -651,11 +651,11 @@ s32 TAdSinglePlyChrSelectGC::poll_memcard_status() {
     return verify_system_file();
 }
 
-s32 CharacterFile::has_valid_slot() {
+s32 has_valid_slot(CharacterFile *file) {
     s32 i;
-    if (this != NULL) {
-        for (i = 0; i < ARRAY_COUNT(slots); i++) {
-            u32 m = slots[i].record.magic;
+    if (file != NULL) {
+        for (i = 0; i < ARRAY_COUNT(file->slots); i++) {
+            u32 m = file->slots[i].record.magic;
             if (m != 0 && m != 0xA205B064) {
                 return 1;
             }
@@ -1031,7 +1031,7 @@ void TAdSinglePlyChrSelectGC::refresh_char_slots() {
             if (card_character_save_buffer->slots[i].copy_stamp.copied == 0) {
                 init_fresh_character_slot(i);
             } else {
-                card_character_save_buffer->slots[i].record.init_char_slot_record();
+                init_char_slot_record(&card_character_save_buffer->slots[i].record);
             }
         }
     }
@@ -1039,7 +1039,7 @@ void TAdSinglePlyChrSelectGC::refresh_char_slots() {
 
 void init_fresh_character_slot(s32 slot) {
     init_new_character_data(&card_character_save_buffer->slots[slot].chardata);
-    card_character_save_buffer->slots[slot].record.init_char_slot_record();
+    init_char_slot_record(&card_character_save_buffer->slots[slot].record);
 }
 
 s32 check_slot_a_card_save(void) {
@@ -1060,7 +1060,7 @@ s32 check_slot_a_card_save(void) {
         if (a != b)
             return 1;
     }
-    if (card_character_save_buffer->has_valid_slot())
+    if (has_valid_slot(card_character_save_buffer))
         return 5;
     return 7;
 }
@@ -1084,7 +1084,7 @@ s32 check_slot_b_card_save(void) {
         if (a != b)
             return 1;
     }
-    if (secondary_card_character_save_buffer->has_valid_slot())
+    if (has_valid_slot(secondary_card_character_save_buffer))
         return 5;
     return 7;
 }
