@@ -766,7 +766,7 @@ TWindowMenu *TWindowSubSymbolChat::create_symbol_list_card() {
                                                                       TWindowSubStatusDisp::get_message_10(49));
     for (i = 0; i < 12; i++) {
         sym = get_symbol_chat_preset(i);
-        data = (const char *)sym->get_symbol_chat_data();
+        data = sym->get_symbol_chat_data();
         if (is_symbol_chat_preset_in_use(sym)) {
             card->add_text_entry(data, 0x66, i);
         } else {
