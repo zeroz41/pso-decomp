@@ -186,7 +186,8 @@ TMovie::~TMovie() {
 
 void MovieState::init(const char *filename) {
     reset_movie_state();
-    memset(&handle, 0, 200);
+    // Everything from the handle up to the movie mode, which the constructor has already set.
+    memset(&handle, 0, offsetof(MovieState, movie_mode) - offsetof(MovieState, handle));
     buffer = xmalloc(MOVIE_WORK_BUFFER_SIZE);
     handle = NULL;
     pad_C8 = 1;

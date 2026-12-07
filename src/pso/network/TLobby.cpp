@@ -2598,7 +2598,7 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
         reset_controller_input_state();
         getDateStamp(&date);
         DateToSeconds(&date, (int *)&date_seconds);
-        p = TObject::operator new(44);
+        p = TObject::operator new(sizeof(TLobbyIdleTimer));
         if (p != NULL) {
             init_idle_timeout_timer((u8 *)p, parent);
         }
