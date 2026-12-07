@@ -1285,7 +1285,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
             break;
         case 1:
             rotation.y = approach_angle_limited(rotation.y, target_angle, 0x300);
-            if ((s32)(u16)rotation.y == (s32)target_angle) {
+            if ((u16)rotation.y == target_angle) {
                 state_timer = 2;
                 this->requested_action = 5;
             }

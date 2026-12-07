@@ -75,7 +75,7 @@ void TWindowSubSymbolChatFaceType::run_task() {
             window_sub_symbol_chat_face_type->close_when_chat_closed();
         }
     }
-    if ((f32)(s32)window_sub_symbol_chat_face_type->open_tick >= 7.5f) {
+    if ((f32)window_sub_symbol_chat_face_type->open_tick >= 7.5f) {
         status_disp->update();
     }
     window_sub_symbol_chat_face_type->update_window();

@@ -2006,7 +2006,7 @@ void TObjEneMe3ShinowaMirage::activate_mirage(s32 index) {
         behavior_flags &= ~0x200;
         requested_action = 10;
         advance_animation();
-        frame = (f32)(u32)(current_motion->nbFrame - 1);
+        frame = (f32)(current_motion->nbFrame - 1);
         transition_enemy_state(8);
         clear_mirage();
     }

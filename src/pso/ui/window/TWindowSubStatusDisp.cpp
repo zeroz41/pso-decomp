@@ -548,7 +548,7 @@ const char *challenge_rank_letters[4] = { "", "B", "A", "S" };
 void TWindowSubStatusDisp::vt4() {
     enum { RecordEntryHidden = 2 };
 
-    if ((f32)(s32)open_tick > 7.5f) {
+    if ((f32)open_tick > 7.5f) {
         open_tick = 7;
     }
     init_window_layout_entries(&entry_list, &TWindowSubStatusDisp::rank_time_records_layout, client_index);

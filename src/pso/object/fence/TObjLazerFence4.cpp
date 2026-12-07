@@ -114,7 +114,7 @@ void TObjLazerFence4::render() {
 
 void TObjLazerFence4::wait_for_switch() {
     animation_frame += 0.9f;
-    if (animation_frame > (f32)(u32)(motion->nbFrame - 1)) {
+    if (animation_frame > (f32)(motion->nbFrame - 1)) {
         animation_frame = 0.0f;
     }
     if (is_current_floor_switch_set(id) == 1) {

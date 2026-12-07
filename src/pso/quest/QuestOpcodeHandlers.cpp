@@ -2338,11 +2338,11 @@ void qst_op_npc_crp_id(u8 first) {
 }
 
 void qst_op_npc_stop(void) {
-    send_npc_stop_6x69((s32)(u16)qst_args[0].i);
+    send_npc_stop_6x69((u16)qst_args[0].i);
 }
 
 void qst_op_npc_play(void) {
-    send_npc_control_6x69((s32)(u16)qst_args[0].i);
+    send_npc_control_6x69((u16)qst_args[0].i);
 }
 
 void qst_op_cam_quake(void) {
@@ -6192,7 +6192,7 @@ void qst_op_get_guildcard_num(void) {
     u8 dest_reg;
     TObjPlayer *player;
     dest_reg = (u8)qst_args[1].i;
-    player = get_player_by_client_id((s32)(u16)qst_args[0].i);
+    player = get_player_by_client_id((u16)qst_args[0].i);
     if (player != NULL) {
         qst_registers[dest_reg].i = player->guild_card_tag.guildcard_number;
         return;

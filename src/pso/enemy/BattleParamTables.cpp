@@ -185,7 +185,7 @@ f32 calc_result_offset() {
     offset = 0.0f;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         TLobby::close_result_windows();
-        offset -= (f32)(u32)get_name_text_width(get_shared_text_buffer());
+        offset -= (f32)get_name_text_width(get_shared_text_buffer());
     }
     return offset;
 }

@@ -472,7 +472,7 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
         VecCopy(&target, &player->position);
     } else {
         target_client = NO_ENTITY_ID;
-        angle = (s32)__fmadds(6144.0f, __fnmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), (f32)(s32)rotation.y);
+        angle = (s32)__fmadds(6144.0f, __fnmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), (f32)rotation.y);
         VecCopy(&target, &position);
         target.x = __fmadds(150.0f, sin_table_lookup(angle), target.x);
         target.z = __fmadds(150.0f, cos_table_lookup(angle), target.z);

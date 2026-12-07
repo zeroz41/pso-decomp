@@ -4668,7 +4668,7 @@ Vec *PhotonBlastAim::set_position(const Vec *src) {
 }
 
 void TObjPlayer::set_float_param(s16 value) {
-    this->photon_blast_gauge.set_charge((f32)(s32)value);
+    this->photon_blast_gauge.set_charge((f32)value);
 }
 
 void update_player_action_palette(TObjPlayer *player, u8 slot) {

@@ -126,7 +126,7 @@ void TODoorJungleMain::run_task() {
         flag = 0;
         animation_end_frame += this->animation_step;
         t = animation_end_frame;
-        if ((f32)(u32)(motion->nbFrame - 1) - 70.0f < t && t < (f32)(u32)(motion->nbFrame - 1)) {
+        if ((f32)(motion->nbFrame - 1) - 70.0f < t && t < (f32)(motion->nbFrame - 1)) {
             set_indexed_flags(0, 8);
             if (map_csn != NULL) {
                 map_csn->queue_destruction();
@@ -135,9 +135,9 @@ void TODoorJungleMain::run_task() {
         } else {
             flag = 1;
         }
-        if (animation_end_frame > (f32)(u32)(motion->nbFrame - 1)) {
+        if (animation_end_frame > (f32)(motion->nbFrame - 1)) {
             flag = 0;
-            animation_end_frame = (f32)(u32)(motion->nbFrame - 1);
+            animation_end_frame = (f32)(motion->nbFrame - 1);
         } else {
             play_persistent_sound(0x43220, this, &this->position, 0, 0);
         }

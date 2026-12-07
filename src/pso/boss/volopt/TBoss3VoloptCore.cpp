@@ -447,7 +447,7 @@ void TBoss3VoloptCore::update_state_spin() {
 }
 
 s32 TBoss3VoloptCore::calc_spin_value() {
-    return (s32)(DEGREES_TO_ANGLE * (f32)((((s32)(u16)orbit_angle / ANGLE_DEGREES(60)) * 60) + 120));
+    return (s32)(DEGREES_TO_ANGLE * (f32)((((u16)orbit_angle / ANGLE_DEGREES(60)) * 60) + 120));
 }
 
 void TBoss3VoloptCore::update_orbit_position() {

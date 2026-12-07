@@ -463,7 +463,7 @@ TObjMapWarpForest::TObjMapWarpForest(TObject *parent, ObjectSetData *set_data) :
 
 void TObjMapWarpForest::run_task() {
     this->frame += 4.0f;
-    if ((f32)(u32)(this->motion->nbFrame - 1) < this->frame)
+    if ((f32)(this->motion->nbFrame - 1) < this->frame)
         this->frame = 0.0f;
     process_player_warps();
 }

@@ -898,7 +898,7 @@ void TObjLobbyPigeon::update() {
         this->path_frame = 0.0f;
     }
     this->motion_frame += lobby_pigeon_path_profiles[this->profile].motion_speed;
-    if (this->motion_frame > (f32)(u32)(this->motion->nbFrame - 1)) {
+    if (this->motion_frame > (f32)(this->motion->nbFrame - 1)) {
         this->motion_frame = 0.0f;
     }
     if (--this->random_delay < 0) {
