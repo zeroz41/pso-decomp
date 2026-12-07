@@ -544,6 +544,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/boss/derolle/TObjBoss2CeilJunk.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # Each string is reached by its own lis/addi: -pool off.
     "pso/player/TPlayerBattleCtrl.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    # -inline on: copy_player_visual_record inlines the compiler-made disp_data_part2 operator=.
+    "pso/player/TPlyCharData.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # -inline on: its 17 per-level pad_12 updates read the global after the inner clamp only through the inlined
     # lowered_pad_12 (auto would also inline calc_technique_boost into it). -pool off: create_technique_charge_light
     # loads each case's colour and direction templates by their own lis/addi; pooled data would share one .rodata

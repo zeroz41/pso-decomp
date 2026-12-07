@@ -11,6 +11,7 @@ class TObjPlayer;
 class TPlyDispConfigSmth {
 public:
     TPlyDispConfigSmth();
+    ~TPlyDispConfigSmth();
     // Shows bank 0 and clears every tag.
     void init();
     void bswap();
