@@ -341,15 +341,10 @@ char *TAdEnterSerialAccessGC::convert_serial_hex_to_decimal(const char *serial) 
     return serial_decimal_buffer;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TAdEnterSerialAccessGC::set_raw_serial(const char *serial) {
     memset(raw_serial_buffer, 0, sizeof(raw_serial_buffer) - 1);
     strncpy(raw_serial_buffer, serial, sizeof(raw_serial_buffer) - 1);
 }
-
-#pragma pop
 
 void TAdEnterSerialAccessGC::set_access_key(const char *key) {
     memset(access_key_input_buffer, 0, ACCESS_KEY_LENGTH + 1);

@@ -18,15 +18,6 @@
 #endif
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TItemData::is_unit() {
     bool result = false;

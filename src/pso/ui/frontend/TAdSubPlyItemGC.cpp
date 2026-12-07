@@ -14,9 +14,6 @@ const char *TAdSubPlyItemGC::name = "TAdSubPlyItemGC";
 
 u8 level_text_buffer[64];
 
-#pragma push
-#pragma opt_common_subs off
-
 TAdSubPlyItemGC::TAdSubPlyItemGC(TObject *parent) : TObject(parent) {
     u32 i;
     m_name = TAdSubPlyItemGC::name;
@@ -27,8 +24,6 @@ TAdSubPlyItemGC::TAdSubPlyItemGC(TObject *parent) : TObject(parent) {
         levels[i] = 0;
     }
 }
-
-#pragma pop
 
 TAdSubPlyItemGC::~TAdSubPlyItemGC() {}
 

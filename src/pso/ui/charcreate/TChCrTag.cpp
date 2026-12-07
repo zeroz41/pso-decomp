@@ -19,9 +19,6 @@ TChCrTag::TChCrTag(TObject *object, s32 index) : TObject(object) {
 
 TChCrTag::~TChCrTag() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TChCrTag::run_task() {
     f32 value;
     f32 highlight;
@@ -66,8 +63,6 @@ void TChCrTag::run_task() {
         break;
     }
 }
-
-#pragma pop
 
 void TChCrTag::render() {}
 

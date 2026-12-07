@@ -197,10 +197,6 @@ void handle_flag2_request() {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-
-#pragma push
 #pragma fp_contract on
 
 void draw_loading_compass(void) {
@@ -232,5 +228,4 @@ void draw_loading_compass(void) {
     }
 }
 
-#pragma pop
 #pragma pop

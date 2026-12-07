@@ -20,10 +20,6 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 static const f32 cursor_end_cap_width = 16.0f;
 static const f32 cursor_end_caps_width = 32.0f;
 

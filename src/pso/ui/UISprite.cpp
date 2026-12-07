@@ -24,7 +24,6 @@
 #include "pso/render/psoLoadTexture.h"
 #include "ArrayCount.h"
 
-#pragma const_strings off
 NJS_TEXNAME creation_chara_sprite_entries[20] = {
     { "b256_cm_chara01", 0, 0 },  { "b256_cm_chara02", 0, 0 },  { "b256_cm_chara03", 0, 0 },
     { "b256_cm_chara04", 0, 0 },  { "b256_cm_chara05", 0, 0 },  { "b256_cm_chara06", 0, 0 },
@@ -169,7 +168,6 @@ NJS_TEXANIM creation_sprite_cells_other_language[49] = {
 };
 
 const char *ccconsole_pvm_file_name_table[2] = { "ccconsole_j.pvm", "ccconsole_e.pvm" };
-#pragma const_strings reset
 
 const NJS_POINT3 creation_ruler_line_vertices[32] = {
     { -8.0f, 0.0f, 0.0f },  { 8.0f, 0.0f, 0.0f },  { -8.0f, 10.0f, 0.0f }, { 8.0f, 10.0f, 0.0f },

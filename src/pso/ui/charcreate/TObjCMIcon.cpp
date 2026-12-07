@@ -9,10 +9,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma common off
 CreationIconState creation_icon_states[7];
 f32 TObjCMIcon::horizontal_scroll_offset;
-#pragma common reset
 
 extern const char TObjCMIcon_class_name_string[11] = "TObjCMIcon";
 __declspec(section ".rodata") CreationIconState creation_initial_icon_state = { 0x1 };

@@ -227,9 +227,6 @@ TAdRicoRingCtrl::~TAdRicoRingCtrl() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TAdRicoRingCtrl::run_task() {
     f32 value;
     fade += fade_step;
@@ -242,8 +239,6 @@ void TAdRicoRingCtrl::run_task() {
         fade = 1.0f;
     }
 }
-
-#pragma pop
 
 // inferred: the ring's base position the fade corners are laid out from
 const f32 rico_ring_base_pos[3] = { 1.8f, 0.3f, -5.0f };

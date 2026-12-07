@@ -1,7 +1,4 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -106,9 +103,6 @@ void TShopDeleteItemWindow::update_state() {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TShopDeleteItemWindow::open_item_list() {
     s32 base;
     s32 cursor;
@@ -177,7 +171,6 @@ void TShopDeleteItemWindow::open_item_list() {
     set_state(1);
 }
 
-#pragma pop
 #pragma push
 #pragma opt_common_subs off
 

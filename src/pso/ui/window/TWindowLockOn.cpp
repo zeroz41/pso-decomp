@@ -226,9 +226,6 @@ void TWindowLockOn::update_for_item(TItem *item) {
     tween_ticks = 0;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     static const char *type_names[5] = { "Native", "A.Beast", "Machine", "Dark", "\tCG???" };
     static u32 type_colors[5] = { 0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF };
@@ -288,8 +285,6 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     p->maximum = (f32)enemy->get_tpmax();
     p->target = (f32)enemy->tp;
 }
-
-#pragma pop
 
 void TWindowLockOn::update_photon_blast_marker() {
     update_photon_blast_player_marker(static_cast<WindowSpritePart *>(get_array_entry(0)), target_id);

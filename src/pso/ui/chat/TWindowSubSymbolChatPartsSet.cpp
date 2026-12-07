@@ -287,7 +287,6 @@ void TWindowSubSymbolChatPartsSet::set_selection_and_refresh(s8 *selection) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_loop_invariants off
 
 s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *result) {
     SymbolChatPayload *data_ptr;

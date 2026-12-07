@@ -253,7 +253,6 @@ TAdMultiPlyChrSelectGC::~TAdMultiPlyChrSelectGC() {
 #pragma push
 #pragma optimization_level 2
 #pragma opt_propagation off
-#pragma dont_inline on
 
 void TAdMultiPlyChrSelectGC::initialize_selection_state(s32 mode) {
     s32 v;

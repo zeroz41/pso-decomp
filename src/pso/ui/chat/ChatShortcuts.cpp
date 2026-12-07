@@ -64,8 +64,6 @@ void send_chat_shortcut(s32 index) {
 }
 
 #pragma inline_depth(1)
-#pragma auto_inline on
-#pragma dont_inline off
 
 void clear_chat_shortcut(s32 i) {
     void **p = ((void **)get_chat_shortcut(i));

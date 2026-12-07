@@ -24,8 +24,6 @@
 #include "dolphin/os/OSTime.h"
 #include <dolphin/vi.h>
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 u32 card_slot_state_flags;
 s32 lbl_805D5E34;
@@ -1001,9 +999,6 @@ u8 calc_day_of_week(u16 year, u8 month, u8 day) {
     return (year + (year >> 2) - 15 + (13 * month + 8) / 5 + day) % 7;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void DateToSeconds(DateStamp *ds, int *out) {
     s32 tbl[12];
     *(MonthStartDays *)tbl = *date_month_start_days;
@@ -1017,8 +1012,6 @@ void DateToSeconds(DateStamp *ds, int *out) {
     d += ds->day - 1;
     *out = ds->second + ((ds->minute + ((ds->hour + d * 24) * 60))) * 60;
 }
-
-#pragma pop
 
 int getDateStamp(DateStamp *out) {
     OSCalendarTime cal;

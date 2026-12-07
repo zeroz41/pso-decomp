@@ -25,8 +25,6 @@ const char *multi_confirm_name = "TAdMultiConfirmGC";
 extern "C" {
 extern const char multi_confirm_empty_line[] = "";
 }
-#pragma push
-#pragma opt_common_subs off
 
 TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     TAdMultiOkSetup arg;
@@ -68,8 +66,6 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     guide->set_line(1, multi_confirm_empty_line);
     set_preview_camera();
 }
-
-#pragma pop
 
 TAdMultiConfirmGC::~TAdMultiConfirmGC() {
     restore_default_camera();

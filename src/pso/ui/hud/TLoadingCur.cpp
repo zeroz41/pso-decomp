@@ -54,9 +54,6 @@ TLoadingCur::~TLoadingCur() {
 }
 
 #pragma push
-#pragma opt_propagation off
-
-#pragma push
 #pragma fp_contract on
 
 void TLoadingCur::run_task() {
@@ -117,7 +114,6 @@ void TLoadingCur::run_task() {
     }
 }
 
-#pragma pop
 #pragma pop
 
 void TLoadingCur::render() {

@@ -30,8 +30,6 @@
 #include "pso/system/TextGroup.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 TAdPlyStatusGC *ply_status_gc_instance;
 CharacterPreview *ply_status_preview;

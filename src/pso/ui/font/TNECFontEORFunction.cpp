@@ -25,7 +25,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/MallocLoadFilePrc.h"
 
-#pragma dont_inline off
 #pragma inline_depth(4)
 
 /* Colours of the "\tC0".."\tC9" text control codes (parse_text_control_codes), ARGB. */

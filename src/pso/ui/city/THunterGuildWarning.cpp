@@ -157,9 +157,6 @@ int get_selected_quest_id() {
     return TQuestListOnline::get_selected_quest_id();
 }
 
-#pragma push
-#pragma optimization_level 3
-
 s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
     TObjPlayer *self;
     s32 result;
@@ -197,8 +194,6 @@ s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
     }
     return result;
 }
-
-#pragma pop
 
 THunterGuildWarning::THunterGuildWarning(TObject *object, s32 initial_mode) : TObject(object) {
     m_name = hunter_guild_warning_name;

@@ -21,9 +21,6 @@ const ChrSelSlotTexlists chr_sel_slot_texlist_table = { { &chr_sel_slot_texlist,
                                                           &chr_sel_slot_texlist_eng, &chr_sel_slot_texlist_eng,
                                                           &chr_sel_slot_texlist_eng } };
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 #include <stddef.h>
 #include "pso/ui/frontend/TAdMcSelectGC.h"
 #include "pso/system/task/TMainTask.h"

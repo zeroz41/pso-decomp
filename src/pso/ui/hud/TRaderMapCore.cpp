@@ -598,9 +598,6 @@ void TRaderMapCore::render_region_records(s32 mode) {
     model_render_flags = saved_model_render_flags;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TRaderMapCore::begin_map_view(int mode) {
     RadarViewportParameters viewport;
     TCameraCtrl::restore_full_screen_view();
@@ -619,8 +616,6 @@ void TRaderMapCore::begin_map_view(int mode) {
     set_light(&dir, &color, 1.0f);
     begin_effect_render();
 }
-
-#pragma pop
 
 void TRaderMapCore::setup_view(s32 mode) {
     GXSetScissorBoxOffset(0, 0);

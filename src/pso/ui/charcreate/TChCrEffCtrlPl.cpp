@@ -55,9 +55,6 @@ void TChCrEffCtrlPl::run_task() {
 
 #pragma fp_contract reset
 
-#pragma push
-#pragma opt_common_subs off
-
 void TChCrEffCtrlPl::render() {
     f32 alpha;
     set_depth_buffer_settings_1();
@@ -69,5 +66,3 @@ void TChCrEffCtrlPl::render() {
     draw_ui_sprite(overlay_sprite_id, &pos, -1.8125f, overlay_alpha);
     restore_saved_depth_alpha_state();
 }
-
-#pragma pop

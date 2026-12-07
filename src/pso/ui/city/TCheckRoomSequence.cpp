@@ -92,17 +92,11 @@ int TWindowInputNumber::is_cancelled() {
 
 #pragma pop
 
-#pragma push
-#pragma optimization_level 1
-
 void TShopWindowBase::display_shop_message(s32 id, s32 flags) {}
 
 BankItemRecord::BankItemRecord() {
     init();
 }
-
-#pragma push
-#pragma optimization_level 1
 
 void BankItemRecord::init() {
     item.init();
@@ -110,14 +104,9 @@ void BankItemRecord::init() {
     used = 0;
 }
 
-#pragma pop
-
 s32 BankItemRecord::is_empty() {
     return (u8)(used == 0);
 }
-
-#pragma push
-#pragma optimization_level 1
 
 void TCheckRoomSequence::copy_item_to_bank_entry(BankItemRecord *entry, TItemData *item) {
     entry->item.data1.data_u8[0] = item->data1.data_u8[0];
@@ -135,8 +124,6 @@ void TCheckRoomSequence::copy_item_to_bank_entry(BankItemRecord *entry, TItemDat
     entry->used = 1;
 }
 
-#pragma pop
-
 void TCheckRoomSequence::copy_data(BankItemRecord *record, TItemData *dst) {
     dst->data1.data_u8[0] = record->item.data1.data_u8[0];
     dst->data1.data_u8[1] = record->item.data1.data_u8[1];
@@ -151,20 +138,11 @@ void TCheckRoomSequence::copy_data(BankItemRecord *record, TItemData *dst) {
     dst->data2.data_u32 = record->item.data2.data_u32;
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void TCheckRoomSequence::init_item_entry(BankItemRecord *record) {
     record->item.init();
     record->amount = 0;
     record->used = 0;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
 
 void TCheckRoomSequence::alloc_item_buffers() {
     s32 i;
@@ -184,13 +162,6 @@ void TCheckRoomSequence::alloc_item_buffers() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 void TCheckRoomSequence::free_bank_item_records() {
     s32 i;
     for (i = ARRAY_COUNT(bank_item_records_by_slot) - 1; i >= 0; i--) {
@@ -203,11 +174,6 @@ void TCheckRoomSequence::free_bank_item_records() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 void copy_bank_from_card_window(s32 slot) {
     CharacterSaveRecord *w = get_character_save_record(slot);
     if (w != 0) {
@@ -216,11 +182,6 @@ void copy_bank_from_card_window(s32 slot) {
         move_data(bank_item_records_by_slot[slot], w->bank_items, sizeof(w->bank_items));
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 void copy_bank_to_card_window(s32 slot) {
     CharacterSaveRecord *w;
@@ -233,11 +194,6 @@ void copy_bank_to_card_window(s32 slot) {
         }
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 s32 store_item_in_bank(TItemData *item, s32 amount, s32 slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
@@ -259,11 +215,6 @@ s32 store_item_in_bank(TItemData *item, s32 amount, s32 slot) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 TCheckRoomSequence::copy_item_record(int idx, TItemData *data, int slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
     if (idx > 199) {
@@ -275,8 +226,6 @@ s32 TCheckRoomSequence::copy_item_record(int idx, TItemData *data, int slot) {
     TCheckRoomSequence::copy_data(&recs[idx], data);
     return 1;
 }
-
-#pragma pop
 
 s32 copy_bank_item_with_stack_limit(s32 idx, TItemData *data, s32 *out, s32 slot) {
     BankItemRecord *records = bank_item_records_by_slot[slot];
@@ -296,11 +245,6 @@ s32 copy_bank_item_with_stack_limit(s32 idx, TItemData *data, s32 *out, s32 slot
     }
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
@@ -346,20 +290,10 @@ s32 delete_bank_item(u8 *item, s32 slot) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 bank_credit_meseta(s32 v, s32 i) {
     bank_meseta_by_slot[i] += v;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 s32 bank_debit_meseta(s32 v, s32 i) {
     if (bank_meseta_by_slot[i] < v) {
@@ -368,11 +302,6 @@ s32 bank_debit_meseta(s32 v, s32 i) {
     bank_meseta_by_slot[i] -= v;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
@@ -405,11 +334,6 @@ s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 get_bank_deposit_capacity_for_item(TItemData *item, s32 slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
     s32 i;
@@ -433,15 +357,10 @@ s32 get_bank_deposit_capacity_for_item(TItemData *item, s32 slot) {
     return item->get_max_stack_size();
 }
 
-#pragma pop
-
 void sort_bank_items(s32 slot) {
     TCheckRoomSequence::compact_items(0);
     bank_item_records_by_slot[slot]->sort_records(bank_item_count_by_slot[slot], 2);
 }
-
-#pragma push
-#pragma optimization_level 1
 
 void TCheckRoomSequence::compact_items(int slot) {
     BankItemRecord *a;
@@ -461,28 +380,13 @@ void TCheckRoomSequence::compact_items(int slot) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 get_bank_meseta_capacity(s32 i) {
     return MESETA_MAX - bank_meseta_by_slot[i];
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 s32 bank_has_free_row(s32 slot) {
     return bank_item_count_by_slot[slot] <= 199;
 }
-
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
 
 void TCheckRoomSequence::reset_slots() {
     lbl_805D6160 = 0;
@@ -494,11 +398,6 @@ void TCheckRoomSequence::reset_slots() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma optimization_level 1
-
 void TCheckRoomSequence::reset_slot_state() {
     lbl_805D6160 = 0;
     TCheckRoomSequence::error_return_text_id = 0;
@@ -508,8 +407,6 @@ void TCheckRoomSequence::reset_slot_state() {
         TCheckRoomSequence::slot_active_flags[i] = 0;
     }
 }
-
-#pragma pop
 
 TCheckRoomSequence::TCheckRoomSequence(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
     m_name = check_room_sequence_name;
@@ -526,9 +423,6 @@ TCheckRoomSequence::TCheckRoomSequence(TObject *parent, TObjPlayer *player) : TS
     scratch_buffer = NULL;
     TCheckRoomSequence::slot_active_flags[get_split_screen_slot()] = 1;
 }
-
-#pragma push
-#pragma optimization_level 1
 
 TCheckRoomSequence::~TCheckRoomSequence() {
     if (counter_camera != NULL) {
@@ -559,8 +453,6 @@ TCheckRoomSequence::~TCheckRoomSequence() {
         scratch_buffer = NULL;
     }
 }
-
-#pragma pop
 
 void TCheckRoomSequence::update_state() {
     static StateHandler fns[20] = {

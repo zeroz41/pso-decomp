@@ -13,7 +13,6 @@
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 #include "fused.h"
 
-#pragma dont_inline off
 #pragma inline_depth(4)
 
 // Screen positions and scales of the word-select quad sets (word_select_quad_points), set up by

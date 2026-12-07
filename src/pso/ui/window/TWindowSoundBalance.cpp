@@ -94,9 +94,6 @@ void TWindowSoundBalance::run_task() {
     update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>(&entry_list));
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowSoundBalance::render() {
     WindowDrawContext *entry = draw_default_entry();
     draw_window_frame(entry);
@@ -105,8 +102,6 @@ void TWindowSoundBalance::render() {
     entry->inner_w -= 348.0f;
     apply_balance(entry);
 }
-
-#pragma pop
 
 void TWindowSoundBalance::handle_lr_input() {
     ControllerInputContext *input;

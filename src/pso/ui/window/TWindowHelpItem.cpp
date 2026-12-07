@@ -52,8 +52,6 @@
 #include "pso/player/PlayerClassFlags.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const char *TWindowHelpItem::class_name = "TWindowHelpItem";
 

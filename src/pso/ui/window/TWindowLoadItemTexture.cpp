@@ -92,9 +92,6 @@ TWindowLoadItemTexture *TWindowLoadItemTexture::create(const NJS_POINT2 *positio
     return window;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *position, const f32 *extent, s32 client) {
     TWindowLoadItemTexture *window;
     WindowSpritePart *sprite;
@@ -109,8 +106,6 @@ TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *positi
     sprite->set_sprite_uv_bounds(0.0f, 0.0f, 1.0f, 1.0f);
     return window;
 }
-
-#pragma pop
 
 void bind_item_texture(TWindowLoadItemTexture *window) {
     WindowSpritePart *sprite = static_cast<WindowSpritePart *>(window->get_array_entry(0));

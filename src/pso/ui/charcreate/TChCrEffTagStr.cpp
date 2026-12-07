@@ -24,9 +24,6 @@ TChCrEffTagStr::TChCrEffTagStr(TObject *parent, s32 sprite_id, vec2f *pos) : TOb
 
 TChCrEffTagStr::~TChCrEffTagStr() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TChCrEffTagStr::run_task() {
     f32 grown;
     f32 shrunk;
@@ -55,8 +52,6 @@ void TChCrEffTagStr::run_task() {
         break;
     }
 }
-
-#pragma pop
 
 void TChCrEffTagStr::render() {
     vec2f scale;

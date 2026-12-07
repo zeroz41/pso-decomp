@@ -223,9 +223,6 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
 
 #pragma pop
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowMessage::update_scroll() {
     f32 distance;
     f32 target;
@@ -242,8 +239,6 @@ void TWindowMessage::update_scroll() {
     }
     scroll_offset[1] += step;
 }
-
-#pragma pop
 
 void TWindowMessage::retire_scrolled_lines() {
     WindowTextEntry *e;

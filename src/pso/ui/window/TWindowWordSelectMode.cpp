@@ -42,9 +42,6 @@ void TWindowWordSelectMode::hide_selection() {
     highlight_hidden = 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowWordSelectMode::handle_input() {
     s32 previous_row = selected_row;
     if (TWindowDD::apply_both_choices(&highlight_hidden, 0x10) != 0) {
@@ -67,8 +64,6 @@ void TWindowWordSelectMode::handle_input() {
         TWindowDD::spawn_window();
     }
 }
-
-#pragma pop
 
 s32 TWindowWordSelectMode::get_selected_row() {
     return selected_row;

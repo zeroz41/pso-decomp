@@ -44,7 +44,6 @@ NJS_OBJECT *chara_select_hair_node_b;
 NJS_OBJECT *chara_select_head_node;
 void ***char_creation_data_block;
 BmlResource *chara_select_preview_resource;
-#pragma common off
 CreationHeadModelStates creation_head_shape_destination;
 CreationHeadModelStates creation_head_shape_samples[7];
 CreationBodyModelStates creation_body_shape_destination;
@@ -55,7 +54,6 @@ CreationModelPart creation_hair_model_parts[10];
 CreationModelPart creation_cap_model_parts[10];
 CreationModelPart creation_head_model_parts[5];
 __declspec(section ".data") u32 creation_models_ready;
-#pragma common reset
 s32 creation_resource_ready_state;
 
 // empty motion name lists of the character-making BmlResourceDescriptors (inferred)
@@ -363,10 +361,6 @@ void reset_creation_shape_set(CreationModelNodeState *node) {
     copy_creation_model_node(node, &creation_empty_model_node);
 }
 
-#pragma push
-#pragma opt_common_subs on
-#pragma scheduling on
-
 void reset_creation_head_shapes() {
     CreationModelNodeState *p = creation_head_shape_destination.nodes;
     s32 i = 0;
@@ -388,12 +382,6 @@ void reset_creation_head_shapes() {
     } while (group < ARRAY_COUNT(creation_head_shape_samples));
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs on
-#pragma scheduling on
-
 void reset_creation_body_shapes() {
     CreationModelNodeState *p = creation_body_shape_destination.nodes;
     s32 i = 0;
@@ -414,8 +402,6 @@ void reset_creation_body_shapes() {
         ++group;
     } while (group < ARRAY_COUNT(creation_body_shape_samples));
 }
-
-#pragma pop
 
 void bind_body_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *model) {
     reset_creation_body_shapes();

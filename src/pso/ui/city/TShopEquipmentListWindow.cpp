@@ -37,10 +37,6 @@
 
 #pragma inline_depth(1)
 
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 const char *shop_equipment_list_window_class_name = "TShopEquipmentListWindow";
 
 extern "C" {

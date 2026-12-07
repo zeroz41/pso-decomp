@@ -37,8 +37,6 @@ u8 keyboard_accent_composed_chars[7][7] = {
 #include "pso/system/NinjaTypes.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayout.h"

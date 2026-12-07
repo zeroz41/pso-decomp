@@ -18,8 +18,6 @@ extern const char TAdFadeGC_class_name_string[] = "TAdFadeGC";
 const char *TAdFadeGC::name = TAdFadeGC_class_name_string;
 
 #pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
 #pragma opt_dead_assignments off
 
 s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {

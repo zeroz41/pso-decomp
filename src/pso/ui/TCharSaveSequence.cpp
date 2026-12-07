@@ -16,7 +16,6 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/map/area/AreaScene.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
-#pragma push
 
 #include "types.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
@@ -441,8 +440,6 @@ void TCharSaveSequence::init_warps() {
     menu->add_text_entry(get_message_text(14), 6, 1);
     menu->update_layout_height(289.0f);
 }
-
-#pragma pop
 
 typedef void (TCharSaveSequence::*Handler)();
 

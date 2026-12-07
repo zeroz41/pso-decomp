@@ -29,9 +29,7 @@ const char *TAdEnterPasswordGC::class_name = "TAdEnterPasswordGC";
 
 typedef void (TAdEnterPasswordGC::*StateHandler)();
 
-#pragma explicit_zero_data on
 char TAdEnterPasswordGC::input_buffer[9] = { 0 };
-#pragma explicit_zero_data off
 
 TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent) {
     m_name = TAdEnterPasswordGC::class_name;

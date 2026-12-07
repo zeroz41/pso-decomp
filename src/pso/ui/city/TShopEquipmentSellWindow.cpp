@@ -32,12 +32,6 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/ItemType.h"
 
-#pragma inline_depth(1)
-
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 const char *TShopEquipmentSellWindow::class_name = "TShopEquipmentSellWindow";
 
 TShopEquipmentSellWindow::TShopEquipmentSellWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player,

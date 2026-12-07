@@ -38,9 +38,6 @@ void KeyboardKeyState::reset_input() {
     set_si_polling_callback(KeyboardKeyState::append_next_char_global);
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void KeyboardKeyState::reset_state() {
     s32 i;
     port = 4;
@@ -51,8 +48,6 @@ void KeyboardKeyState::reset_state() {
         reset_port_if_connected(i);
     }
 }
-
-#pragma pop
 
 void KeyboardKeyState::reset_port_if_connected(u8 chan) {
     s32 key_buf;

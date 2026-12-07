@@ -26,8 +26,6 @@
 #include "pso/system/ControllerInputState.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const char *level_select_class_name = "TLevelSelect";
 

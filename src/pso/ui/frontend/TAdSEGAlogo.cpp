@@ -15,8 +15,6 @@
 #include "pso/ui/TLogo.h"
 #include "pso/ui/TCharSaveSequence.h"
 
-#pragma push
-#pragma const_strings off
 // The logo textures: eight ADX, eight SEGA and eight Sonic Team frames.
 NJS_TEXNAME texture_logo_e_texnames[24] = {
     { "gc_adx01", 0, 0 },      { "gc_adx02", 0, 0 },      { "gc_adx03", 0, 0 },      { "gc_adx04", 0, 0 },
@@ -28,7 +26,6 @@ NJS_TEXNAME texture_logo_e_texnames[24] = {
 };
 __declspec(section ".data") NJS_TEXLIST texture_logo_e_descriptor = { texture_logo_e_texnames, 24 };
 const char *TAdSEGAlogo::class_name = "TAdSEGAlogo";
-#pragma pop
 
 NJS_TEXLIST *logo_texture_e_handle;
 int TAdSEGAlogo::state;

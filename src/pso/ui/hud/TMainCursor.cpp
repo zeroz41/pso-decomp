@@ -278,9 +278,6 @@ void TLockOnCursor::run_task() {
     palette_override.clear_active();
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TLockOnCursor::render() {
     s32 i;
     s32 j;
@@ -314,8 +311,6 @@ void TLockOnCursor::render() {
         }
     }
 }
-
-#pragma pop
 
 void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 action) {
     f32 offset[3];

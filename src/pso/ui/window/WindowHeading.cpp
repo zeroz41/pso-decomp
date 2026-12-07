@@ -26,9 +26,6 @@ NJS_TEXNAME f256_hyouji_texname[13] = {
 
 NJS_TEXLIST f256_hyouji_texlist = { f256_hyouji_texname, 13 };
 
-#pragma push
-#pragma scheduling off
-
 void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
     WindowTextEntry **parts;
     WindowTextEntry *entry_1;
@@ -77,8 +74,6 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
     }
     entry_8->hide();
 }
-
-#pragma pop
 
 WindowHeading::WindowHeading(const char *title, s32 client_id)
     : HeadingEntry((f32 *)heading_title_offset, title, 1, client_id) {}

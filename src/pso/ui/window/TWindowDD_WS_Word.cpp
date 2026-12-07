@@ -187,9 +187,6 @@ void TWindowDD_WS_Word::init_and_mark_text_refresh() {
     needs_text_refresh = 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowDD_WS_Word::run_task() {
     s32 count;
     s32 first_visible;
@@ -279,8 +276,6 @@ void TWindowDD_WS_Word::run_task() {
     update_fade();
     update_window_entry_list(&entry_list);
 }
-
-#pragma pop
 
 void TWindowDD_WS_Word::use_active_strips() {
     strip_point_index = 0;

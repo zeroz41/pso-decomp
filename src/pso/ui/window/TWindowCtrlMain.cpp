@@ -146,9 +146,6 @@ void TWindowCtrlPlayer::run_task() {
 
 void TWindowCtrlPlayer::render() {}
 
-#pragma push
-#pragma scheduling off
-
 void TWindowCtrlPlayer::update_open_sequence() {
     switch (open_timer) {
     case 18:
@@ -169,8 +166,6 @@ void TWindowCtrlPlayer::update_open_sequence() {
     }
     open_timer++;
 }
-
-#pragma pop
 
 void TWindowCtrlPlayer::run_all_updates() {
     update_trade_window_visibility();

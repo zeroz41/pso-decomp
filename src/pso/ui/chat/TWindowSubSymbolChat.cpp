@@ -115,20 +115,11 @@ void SymbolChatPreset::set_flag_bit2() {
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const char *TWindowSubSymbolChat::class_name = "TWindowSubSymbolChat";
 static const NJS_POINT2 symbol_chat_window_size = { 203.0f, 78.0f };
 __declspec(section ".data") f32 symbol_chat_check_box_size[2] = { 193.0f, 128.0f };
 
-#pragma pop
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 void *TWindowSubSymbolChat::instance;
 s8 symbol_chat_color;
 s32 symbol_chat_flip_u;
@@ -137,12 +128,6 @@ s32 symbol_chat_mirror_mode;
 extern "C" {
 void draw_second_window_arrow(TWindowSubSymbolChat *window);
 }
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 SymbolChatPreset *SymbolChatPreset::commit(const SymbolChatPreset *src) {
     *this = *src;
@@ -838,12 +823,6 @@ TWindowMenu *TWindowSubSymbolChat::open_edit_menu() {
     return list;
 }
 
-#pragma pop
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 TWindowMenu *TWindowSubSymbolChat::create_new_parts_menu() {
     TWindowMenu *r = create_titled_window_menu_default(get_window_layout_position(121), 6,
                                                        TWindowSubStatusDisp::get_message_10(169));
@@ -1099,5 +1078,3 @@ void TWindowSubSymbolChat::close_child(void *, void *) {
         draw_second_window_arrow(chat);
     }
 }
-
-#pragma pop

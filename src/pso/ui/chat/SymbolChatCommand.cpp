@@ -15,8 +15,6 @@
 
 SymbolChatPreset symbol_chat_receive_buffer;
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 SymbolChatPayload *TLobby::copy_symbol_chat_entry(SymbolChatPayload *dst, SymbolChatPayload *src) {
     *dst = *src;

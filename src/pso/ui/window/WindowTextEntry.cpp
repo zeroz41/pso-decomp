@@ -54,9 +54,6 @@ WindowTextEntry::~WindowTextEntry() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void WindowTextEntry::update() {
     if (!(flags & 8)) {
         reveal_pos = reveal_pos + reveal_step;
@@ -65,8 +62,6 @@ void WindowTextEntry::update() {
         }
     }
 }
-
-#pragma pop
 
 void WindowTextEntry::render(WindowDrawContext *context) {
     f32 t;

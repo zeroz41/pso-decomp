@@ -133,9 +133,6 @@ void TWindowSubCustomSelect::draw_cursor(WindowDrawContext *context) {
 
 #pragma fp_contract reset
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
     u32 i;
     TObjPlayer *p;
@@ -182,8 +179,6 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
         draw_visible_window_entries(this, &entry_list, ctx);
     }
 }
-
-#pragma pop
 
 void TWindowSubCustomSelect::render() {
     TWindowSubCustomSelect *window_sub_custom_select = this;

@@ -30,9 +30,6 @@ TChCrTagInformationStr::TChCrTagInformationStr(TObject *parent, s32 tag_index) :
 
 TChCrTagInformationStr::~TChCrTagInformationStr() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TChCrTagInformationStr::run_task() {
     s32 remaining;
     frame = frame + 1;
@@ -69,8 +66,6 @@ void TChCrTagInformationStr::run_task() {
         break;
     }
 }
-
-#pragma pop
 
 // Seven lines of text; while fading in, each line also gets rings of faint copies that close in on it.
 void TChCrTagInformationStr::render() {

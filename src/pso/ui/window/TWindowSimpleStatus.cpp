@@ -151,9 +151,6 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext *ctx, const NJS_POINT2 *pos,
                                   f32 charge, f32 radius) {
     NJS_POINT2 p;
@@ -171,8 +168,6 @@ void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext
                               __fnmsubs(0.01f, 55040.0f * charge, 55040.0f), 0xD700, radius);
     }
 }
-
-#pragma pop
 
 void update_status_help_item(TWindowSimpleStatus *window) {
     s32 client_id;

@@ -1147,9 +1147,6 @@ void TWindowKeyBoardBase::export_text(char *out) {
     *out = 0;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TWindowKeyBoardBase::commit_composition_text() {
     s32 n;
     s32 nx;
@@ -1202,8 +1199,6 @@ void TWindowKeyBoardBase::commit_composition_text() {
     }
     init();
 }
-
-#pragma pop
 
 void TWindowKeyBoardBase::init() {
     m_text2.reset_state();

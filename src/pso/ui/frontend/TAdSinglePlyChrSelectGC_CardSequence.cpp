@@ -1159,12 +1159,6 @@ s32 begin_character_card_save(void) {
     return result;
 }
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline on
 s32 copy_character_between_files(CharacterFile *src_file, s32 src_slot, CharacterFile *dst_file, s32 dst_slot);
 
 void TAdSinglePlyChrSelectGC::open_confirm_window() {
@@ -1372,8 +1366,6 @@ CardSlotSummary *get_secondary_slot_summary(u32 i) {
 }
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 TPlyCharData *TAdSinglePlyChrSelectGC::get_entry(int i) {
     if (secondary_card_character_save_buffer->is_entry_valid(i)) {
@@ -1894,9 +1886,7 @@ s32 TAdSinglePlyChrSelectGC::load_player_and_wait() {
     return load_and_verify_data(1) == 0;
 }
 
-#pragma inline_depth(1)
 #pragma auto_inline on
-#pragma dont_inline off
 
 s32 TAdSinglePlyChrSelectGC::init(void) {
     stop_pad_rumble();
@@ -2172,9 +2162,7 @@ GuildCardTags::GuildCardTags() {}
 
 GuildCardList::GuildCardList() {}
 
-#pragma inline_depth(1)
 #pragma auto_inline off
-#pragma dont_inline off
 
 s32 TAdSinglePlyChrSelectGC::verify_save_checksum(int keep_on_mismatch) {
     u32 stored_sum;
@@ -2240,9 +2228,6 @@ void decrypt_guild_card_payload(GuildCardSaveData *data) {
     chr_select_rng_state.xor_buffer(data, 0xE288);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void encrypt_guild_card_payload(GuildCardSaveData *data, void *) {
     GuildCardSaveData *a;
     GuildCardSaveData *b;
@@ -2264,8 +2249,6 @@ void encrypt_guild_card_payload(GuildCardSaveData *data, void *) {
     ::operator delete(b);
     ::operator delete(a);
 }
-
-#pragma pop
 
 void game_state_load(void) {
     memcpy(selected_character_data, card_character_save_buffer->get_selected_slot(), sizeof(*selected_character_data));

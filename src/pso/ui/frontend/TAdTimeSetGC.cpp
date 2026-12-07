@@ -43,10 +43,6 @@
 #pragma push
 #pragma defer_codegen off
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 NJS_OBJECT *CharacterPreview::get_hair_model() {
     return part_models[0];
 }

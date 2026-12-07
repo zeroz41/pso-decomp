@@ -73,9 +73,6 @@ f32 TWindowBase::get_close_progress() {
     return 1.0f;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 f32 TWindowBase::get_normalized_progress() {
     s32 progress_ticks;
     if (window_flags & 0x2000) {
@@ -87,8 +84,6 @@ f32 TWindowBase::get_normalized_progress() {
     }
     return (f32)progress_ticks / 7.5f;
 }
-
-#pragma pop
 
 void TWindowBase::reparent_to_main_ctrl() {
     set_parent(reinterpret_cast<TObject *>(get_main_window_root()));

@@ -28,10 +28,6 @@
 const char *TWindowMenuInfomation::class_name = "TWindowMenuInfomation";
 static const NJS_POINT2 choice_setting_popup_extent = { 425.0f, 188.0f };
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 ChoiceSettingPopupLayout choice_setting_popup_layout_entries = { 1, 0, { 9 } };
 WindowDescriptor choice_setting_popup_window_descriptor = {
     { 0.0f, 0.0f },

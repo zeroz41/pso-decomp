@@ -16,11 +16,6 @@
 #include "pso/render/render_util.h"
 #include "pso/effect/sprite/TQuadSprite.h"
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 GlyphMetrics status_alphabet_metrics_table[95] = {
     { 6.0f, 0.0f },  // ' '
     { 6.0f, 0.0f },  // '!'

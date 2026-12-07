@@ -1,7 +1,5 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/TWindowQuantity.h"

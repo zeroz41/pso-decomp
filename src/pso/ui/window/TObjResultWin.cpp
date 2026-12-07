@@ -22,8 +22,6 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 extern "C" {
 __declspec(section ".rodata") extern const char TObjResultWin_class_name[];

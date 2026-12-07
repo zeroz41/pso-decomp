@@ -1245,9 +1245,6 @@ TWindowMenu *TWindowSubComCard::create_result_list_menu() {
     return r;
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TWindowSubComCard::rebuild_com_card_list(TWindowMenu *list_window) {
     s32 n;
     u32 cur;
@@ -1279,15 +1276,10 @@ void TWindowSubComCard::rebuild_com_card_list(TWindowMenu *list_window) {
     }
 }
 
-#pragma pop
-
 TWindowMessage *TWindowSubComCard::open_layout_window() {
     return TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(128)), com_card_layout_message_size,
                                   1);
 }
-
-#pragma push
-#pragma opt_loop_invariants off
 
 TWindowChoiceSetting *TWindowSubComCard::create_choice_search_window() {
     s32 i;
@@ -1313,8 +1305,6 @@ TWindowChoiceSetting *TWindowSubComCard::create_choice_search_window() {
     w->set_flag_10();
     return w;
 }
-
-#pragma pop
 
 TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
     s32 i;
@@ -1351,9 +1341,6 @@ TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
     w->set_flag_10();
     return w;
 }
-
-#pragma push
-#pragma opt_loop_invariants off
 
 TWindowMenu *TWindowSubComCard::create_option_list_window(ChoiceSearchSelection *selections, s32 key) {
     s32 i;
@@ -1395,8 +1382,6 @@ TWindowMenu *TWindowSubComCard::create_option_list_window(ChoiceSearchSelection 
     win->align_menu_entry_positions();
     return win;
 }
-
-#pragma pop
 
 TWindowMenu *TWindowSubComCard::create_choice_search_result_menu() {
     s32 i;
@@ -1467,10 +1452,6 @@ TWindowMenu *TWindowSubComCard::create_card_action_window() {
     return menu;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
-
 TWindowMenu *TWindowSubComCard::create_player_select_window() {
     s32 i;
     TObjPlayer *p;
@@ -1492,8 +1473,6 @@ TWindowMenu *TWindowSubComCard::create_player_select_window() {
     w->set_scroll_target(223.0f, 184.0f);
     return w;
 }
-
-#pragma pop
 
 TWindowMenu *TWindowSubComCard::create_short_mail_list_menu() {
     s32 n;
