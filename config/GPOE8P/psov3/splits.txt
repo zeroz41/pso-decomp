@@ -6958,7 +6958,7 @@ pso/ui/frontend/TAdChrSelSlotGC.cpp:
 	.sdata2     start:0x805DE5C8 end:0x805DE5E8
 
 pso/ui/frontend/TAdFadeGC.cpp:
-	.text       start:0x802C79C8 end:0x802C7F78
+	.text       start:0x802C79C8 end:0x802C7ECC
 	.rodata     start:0x80471D70 end:0x80471D88
 	.data       start:0x804E0B80 end:0x804E0B98
 	.sdata      start:0x805D3EF0 end:0x805D3EF4
@@ -6966,7 +6966,7 @@ pso/ui/frontend/TAdFadeGC.cpp:
 	.sdata2     start:0x805DE5E8 end:0x805DE614
 
 pso/object/collision/TObjTradeCollision.cpp:
-	.text       start:0x802C7F78 end:0x802C80F0
+	.text       start:0x802C7ECC end:0x802C80F0
 	.rodata     start:0x80471D88 end:0x80471DA0
 	.data       start:0x804E0B98 end:0x804E0BD0
 	.sdata      start:0x805D3EF8 end:0x805D3F00
