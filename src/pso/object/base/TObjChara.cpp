@@ -3055,7 +3055,7 @@ int TObjPlayer::get_hp_material_points() {
     raw_bonus = this->hp_bonus;
     bonus = raw_bonus;
     if (bonus < 0) {
-        return 0U;
+        return 0;
     }
     if (bonus <= 250) {
         return (u8)bonus;
@@ -3103,7 +3103,7 @@ int TObjPlayer::get_tp_materials_clamped() {
     raw_bonus = this->tp_bonus;
     bonus = raw_bonus;
     if (bonus < 0) {
-        return 0U;
+        return 0;
     }
     if (bonus <= 250) {
         return (u8)bonus;

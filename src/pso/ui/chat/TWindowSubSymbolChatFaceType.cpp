@@ -181,7 +181,7 @@ void TWindowSubSymbolChatFaceType::handle_input() {
     if (test_buttons_press_or_repeat(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,
                                      BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
-        play_sound_effect(0x54100, 0U, 0, 0);
+        play_sound_effect(0x54100, NULL, 0, 0);
         if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->cursor_row = (this->cursor_row - 1);
@@ -199,13 +199,13 @@ void TWindowSubSymbolChatFaceType::handle_input() {
             this->cursor_col = (this->cursor_col - 1);
         }
         if ((s8)this->cursor_col < 0) {
-            this->cursor_col = 0U;
+            this->cursor_col = 0;
         }
         if ((s8)this->cursor_col >= 2) {
             this->cursor_col = 1U;
         }
         if ((s8)this->cursor_row < 0) {
-            this->cursor_row = 0U;
+            this->cursor_row = 0;
         }
         if ((s8)this->cursor_row >= 2) {
             this->cursor_row = 1U;

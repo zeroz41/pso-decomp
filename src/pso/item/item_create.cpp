@@ -1323,7 +1323,7 @@ void mark_selected() {
 }
 
 void forward_message(char *buf, TItemData *item) {
-    if (item != 0U) {
+    if (item != NULL) {
         item->format_item_name(buf);
     }
 }

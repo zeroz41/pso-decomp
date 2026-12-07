@@ -200,7 +200,7 @@ void TWindowMenuIconLine::build_item_shortcut_list() {
 void TWindowMenuIconLine::build_battle_stat_list() {
     u32 stat;
 
-    stat = 0U;
+    stat = 0;
     do {
         add_battle_stat_entry(stat, get_battle_item_id(stat), 1);
         stat += 1;
