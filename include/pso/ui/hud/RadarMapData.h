@@ -29,13 +29,6 @@ struct RadarRegionMap {
     s32 count;
 };
 
-struct RadarDot {
-    f32 x, z, w;
-    s16 c;
-    s16 type;
-    s32 color;
-};
-
 struct RadarBackdropColor {
     f32 r, g, b, a;
 };
