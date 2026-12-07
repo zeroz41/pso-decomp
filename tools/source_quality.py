@@ -221,6 +221,11 @@ CATALOG: tuple[Pattern, ...] = (
        + r"\s*\)\s*[\w.\->]+(?:\s*\([^()]*\))?\s*\)?\s*[-+]", "types"),
     _p("repeat_cast", "Values cast to one type again and again", "((TWidget *)p)->x = ((TWidget *)p)->y;", _NEVER,
        "types"),
+    _p("paren_cast_ident", "Casts of parenthesized names", "(s32)(count), (u8 *)(p->buf), (u32)(0xFF000000)",
+       _NEVER, "types", fix="drop the parentheses, `(s32)count`, and the cast too where the value has that type"),
+    _p("zero_u", "Unsigned zeros as whole values", "if (flags != 0U), x = 0U;, return 0U;", _NEVER, "types",
+       fix="plain `0`; a `0U` that makes a signed compare unsigned (`cmplwi`) means the compared value is "
+           "unsigned: declare it so"),
     # casts judged by the declared type of what they cast (typed_casts()): a local, parameter or file-scope variable
     _p("redundant_cast", "Casts to the type a value already has", "TWidget w; f((TWidget *)&w);", _NEVER, "types",
        fix="drop the cast: the value has that type already (u16 id; return id;)"),
@@ -292,6 +297,12 @@ CATALOG: tuple[Pattern, ...] = (
        fix="the value alone, `obj = &request;`; a statement the comma sequenced goes on its own line before it; "
            "a condition `(x = y, x OP k)` is `(x = y) OP k` (if the operands come out swapped, nest the ifs); a "
            "comma that only delays an operation is often an in-place compound, `t *= t`"),
+    _p("self_cast_assign", "Casts of a variable combined with itself", "this->flags = (s32)(this->flags | 0xC00);",
+       _NEVER, "decompiler", fix="the compound assignment, `this->flags |= 0xC00;`: a 32-bit cast of a 32-bit "
+                                 "result changes nothing"),
+    _p("zero_multiply", "Multiplications by zero", "u8 *lo = &p[(page == other) * 0];", _NEVER, "decompiler",
+       fix="the value it is, `p` or `0`; if bytes change, the other operand is code the original runs: write the "
+           "call or statement it belongs to (often an inline whose result goes unused)"),
     _p("cntlzw_bool", "Leading-zero counts as tests", "(u32)__cntlzw(flags & 4) >> 5", _NEVER, "decompiler",
        fix="the test it computes, `(flags & 4) == 0`, `!(a < b)`; CW emits the same cntlzw/srwi for it (if a "
            "returned bool comes out as rlwinm, the value was an int: `x == 0 ? 1 : 0`, `a == b ? 1 : 0` with the "
@@ -2219,6 +2230,118 @@ def cast_chains(blanked: "_Blanked") -> list[tuple[int, str]]:
     return [(blanked.line(m.start()), _normal(m[0])) for m in _CAST_CHAIN.finditer(code)]
 
 
+# 0U, 0u, 0UL: an unsigned zero
+_ZERO_U = re.compile(r"(?<![\w.])0(?:[uU][lL]{0,2}|[lL]{1,2}[uU])(?![\w.])")
+_ZERO_U_LEAD = re.compile(r"(?:[!=<>]=|[<>]|(?<![!=<>+\-*/%&|^])=|\breturn|\bcase|[(,])\s*$")
+
+
+def zero_us(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, use) of each unsigned zero, `0U`, that is a whole value: assigned, returned, passed, a case label or
+    one side of a compare. As an operand of arithmetic or of a ?: it can set the expression's type, and is not
+    counted."""
+    code, out = blanked(), []
+    for m in _ZERO_U.finditer(code):
+        before = code[max(0, m.start() - 24):m.start()]
+        lead = _ZERO_U_LEAD.search(before)
+        if not lead or _ARITH_AFTER.match(code, m.end()) or re.match(r"\s*[?:](?!:)", code[m.end():]) \
+                and not lead[0].lstrip().startswith("case"):
+            continue
+        out.append((blanked.line(m.start()), _normal(lead[0] + " " + m[0])))
+    return out
+
+
+# x = (T)(x op y);: the assignment of a cast of the variable combined with something
+_SELF_CAST_ASSIGN = re.compile(r"(?<=[;{}])\s*(" + _LVALUE + r")\s*=\s*\(\s*(" + _ARITH_TYPE + r")\s*\)\s*\(\s*("
+                               + _LVALUE + r")\s*(<<|>>|[-+*/%&|^])(?![=&|])")
+_INT32 = {"s32", "u32", "int", "unsigned", "unsigned int", "signed", "signed int", "long", "unsigned long",
+          "signed long", "int32_t", "uint32_t"}
+# binding strength of the binary operators: a tighter operator in the rest keeps `x op= rest` the same value
+_BINDING = {"*": 10, "/": 10, "%": 10, "+": 9, "-": 9, "<<": 8, ">>": 8, "<": 7, ">": 7, "<=": 7, ">=": 7,
+            "==": 6, "!=": 6, "&": 5, "^": 4, "|": 3, "&&": 2, "||": 1, "?": 0}
+_BINARY = re.compile(r"(?<=[\w)\]])\s*(<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%&|^<>?])(?![=&|>])")
+
+
+def self_cast_assigns(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, statement) of each `x = (T)(x op rest);` where the cast is a 32-bit integer type (a value of 32 bits
+    or fewer comes back unchanged), every operator at the top of `rest` binds tighter than `op`, and `x` is an
+    integer: `op` is a bit operator or a shift, or `x` is declared in the file as an integer of 32 bits or fewer.
+    A cast to a narrower type is a real truncation, and a 16-bit one is left out (CW lays out
+    `rotation.y = (u16)(rotation.y + 0x400)` differently from `+=`)."""
+    code, out = blanked(), []
+    known = None
+    for m in _SELF_CAST_ASSIGN.finditer(code):
+        if _normal(m[1]) != _normal(m[3]) or " ".join(m[2].split()) not in _INT32:
+            continue
+        close = _parenthesis(code, code.index("(", code.index(")", m.end(2)) + 1))
+        if close is None or not re.match(r"\s*;", code[close + 1:]):
+            continue
+        rest = code[m.end():close]
+        level = 0
+        tops = []
+        index = 0
+        while index < len(rest):
+            c = rest[index]
+            if c in "([":
+                level += 1
+            elif c in ")]":
+                level -= 1
+            elif level == 0:
+                op = _BINARY.match(rest, index)
+                if op:
+                    tops.append(op[1])
+                    index = op.end()
+                    continue
+            index += 1
+        if level or any(_BINDING[t] <= _BINDING[m[4]] for t in tops):
+            continue
+        if m[4] not in ("<<", ">>", "&", "|", "^"):
+            if known is None:
+                known = {}
+                for d in blanked.defs():
+                    if d.end > d.open and d.params[1] > d.params[0]:
+                        for name, found in _declarations(code, d.params[0], d.end, (d.params,)).items():
+                            known.setdefault((d.params[0], d.end), {})[name] = found
+                known["*"] = _global_decls(code)
+            scope = next((v for k, v in known.items() if k != "*" and k[0] <= m.start() < k[1]), {})
+            name = m[1].strip()
+            found = scope.get(name) or known["*"].get(name)
+            kind = found and " ".join(found[0].split())
+            if not found or found[1] or found[3] or kind not in _INT_RANGE:
+                continue
+        out.append((blanked.line(m.start(1)), f"{_normal(m[1])} = ({_normal(m[2])})({_normal(m[3])} {m[4]} ...)"))
+    return out
+
+
+# (T)(x), (T *)(p->q), (T)(3): a cast whose operand is a parenthesized name, member chain or number
+_PAREN_CAST = re.compile(r"(?<![\w)\]])\(\s*(?:const\s+)?(?:" + _ARITH_TYPE + r"|bool|(?:(?:struct|class|union)\s+)?"
+                         r"[A-Za-z_][\w:]*\s*\*+)\s*\)\s*\(\s*(?:-\s*)?(?:&\s*)?(?:" + _LVALUE + _LVALUE_END
+                         + r"|(?:0[xX][0-9A-Fa-f]+|\d+(?:\.\d*)?(?:[eE][-+]?\d+)?)[fFuUlL]*)\s*\)(?!\s*[\w(~!])")
+
+
+def paren_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each cast whose operand is a parenthesized name, member chain, address or number: `(T)(x)`,
+    `(int)(voice->token)`, `(u32)(0xFF000000)`. The parentheses group nothing. An all-caps name is left out (a
+    macro's body may need them), and so is a second cast, `(f32)(s32)x`."""
+    code = blanked()
+    return [(blanked.line(m.start()), _normal(m[0])) for m in _PAREN_CAST.finditer(code)
+            if not re.search(r"\(\s*-?\s*[A-Z][A-Z0-9_]+\s*\)$", m[0])]
+
+
+# a multiplication by zero: `[i * 0]`, `0 * x`
+_ZERO_TIMES = re.compile(r"(?<![\w.])0[uUlL]*\s*\*(?!=)\s*(?=[\w(])|(?<=[\w)\]])\s*\*\s*0[uUlL]*(?![\w.])")
+
+
+def zero_multiplies(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, expression) of each multiplication by zero, `&p[(page == other) * 0]`: a value that is always 0,
+    kept to make the compiler evaluate the other operand."""
+    code, out = blanked(), []
+    for m in _ZERO_TIMES.finditer(code):
+        line_start = code.rfind("\n", 0, m.start()) + 1
+        line_end = code.find("\n", m.end())
+        out.append((blanked.line(m.start()), _normal(code[line_start:line_end if line_end >= 0 else None])[:80]))
+    return out
+
+
 # this compared with a null pointer: `this == NULL`, `NULL != this`, `!this`, `(u8 *)this != NULL`
 _THIS_NULL = re.compile(r"\bthis\s*[!=]=\s*(?:NULL|nullptr|0)\b|\b(?:NULL|nullptr|0)\s*[!=]=\s*(?:\([^()]*\)\s*)?"
                         r"this\b|!\s*this\b(?!\s*(?:->|\.|\[))")
@@ -2914,6 +3037,11 @@ PARSED = {
     "byte_view": lambda rel, text, blanked: byte_views(blanked) if "*)" in text or "_cast" in text else [],
     "byte_arg": lambda rel, text, blanked: byte_args(blanked) if "&" in text else [],
     "cast_chain": lambda rel, text, blanked: cast_chains(blanked) if "*)" in text or "_cast" in text else [],
+    "zero_u": lambda rel, text, blanked: zero_us(blanked) if "0u" in text or "0U" in text or "0L" in text
+    or "0l" in text else [],
+    "self_cast_assign": lambda rel, text, blanked: self_cast_assigns(blanked) if "= (" in text else [],
+    "paren_cast_ident": lambda rel, text, blanked: paren_casts(blanked) if ")(" in text or ") (" in text else [],
+    "zero_multiply": lambda rel, text, blanked: zero_multiplies(blanked) if "0" in text else [],
     "this_null": lambda rel, text, blanked: this_nulls(blanked) if "this" in text and not rel.endswith(".c")
     else [],
     "extern_c_member_def": lambda rel, text, blanked: extern_c_member_defs(text, blanked)
