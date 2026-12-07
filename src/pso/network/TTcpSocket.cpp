@@ -20,15 +20,11 @@
 #include "pso/network/TUdpSocket.h"
 #include "pso/network/TLobby.h"
 #include <ginja/gjSystem.h>
-#include "pso/network/TTcpSocketTypes.h"
 #include "libc/ctype.h"
 #include "ArrayCount.h"
 
 // Game code; structure adapted from pso-gc-reference, verified against PsoV3.dol.
 
-extern "C" {
-short tcp_connect(short nh, struct at_ip_addr *addr, u16 port, struct at_ip_option *option);
-}
 char *get_sock_status_name(short code);
 
 TTcpSocket::~TTcpSocket() {
@@ -207,8 +203,8 @@ int TTcpSocket::open() {
         log(get_sock_status_name(m_sock_fd));
         return -1;
     } else {
-        struct at_ip_option connect_option;
-        struct at_ip_addr connect_addr;
+        NetIpOption connect_option;
+        NetworkAddress connect_addr;
         NetworkAddress bind_addr;
 
         u32 opt = 1;
@@ -220,13 +216,13 @@ int TTcpSocket::open() {
 
         tcp_bind(m_sock_fd, &bind_addr, m_src_port);
 
-        connect_addr.type = 4;
-        connect_addr.ip46.ip4 = m_dst_addr.addr;
+        connect_addr.family = 4;
+        connect_addr.ipv4 = m_dst_addr.addr;
 
-        connect_option.type = 4;
-        connect_option.ip46.ip4.ttl = 120;
-        connect_option.ip46.ip4.svctype = 0;
-        connect_option.ip46.ip4.df_flag = 0;
+        connect_option.family = 4;
+        connect_option.opts.ip4.ttl = 120;
+        connect_option.opts.ip4.tos = 0;
+        connect_option.opts.ip4.df_flag = 0;
 
         if (tcp_connect(m_sock_fd, &connect_addr, m_dst_port, &connect_option)) {
             log(get_sock_status_name(m_sock_fd));
