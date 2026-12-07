@@ -322,7 +322,7 @@ void update_music_fade(void) {
     }
 }
 
-void play_area_music(char *name) {
+void play_area_music(const char *name) {
     s32 flag;
     update_all_zones(name);
     release_bgm_resource();

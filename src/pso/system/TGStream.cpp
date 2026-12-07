@@ -224,7 +224,7 @@ void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
     gstream_read_offset += sector_count << 11;
 }
 
-void open_gsl_archive(char *name) {
+void open_gsl_archive(const char *name) {
     GslArchiveEntry *e;
     s32 i;
     strncpy(gsl_archive_filename, name, sizeof(gsl_archive_filename));
@@ -386,15 +386,15 @@ void load_area_gsl(void) {
     s32 current_floor_area_type = get_current_floor_area();
     if (current_floor_area_type < ARRAY_COUNT(ultimate_area_gsl_filename_table)) {
         if (TObjEneDD::check_v2_mode()) {
-            open_gsl_archive((char *)ultimate_area_gsl_filename_table[current_floor_area_type]);
+            open_gsl_archive(ultimate_area_gsl_filename_table[current_floor_area_type]);
         } else {
-            open_gsl_archive((char *)area_gsl_filename_table[current_floor_area_type]);
+            open_gsl_archive(area_gsl_filename_table[current_floor_area_type]);
         }
     } else {
         if (is_split_screen()) {
-            open_gsl_archive((char *)ep2_multi_area_gsl_filename_table[current_floor_area_type - 23]);
+            open_gsl_archive(ep2_multi_area_gsl_filename_table[current_floor_area_type - 23]);
         } else {
-            open_gsl_archive((char *)ep2_area_gsl_filename_table[current_floor_area_type - 23]);
+            open_gsl_archive(ep2_area_gsl_filename_table[current_floor_area_type - 23]);
         }
     }
 }

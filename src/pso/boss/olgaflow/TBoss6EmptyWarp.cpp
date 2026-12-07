@@ -46,9 +46,9 @@ void TBoss6EmptyWarp::run_task() {
         TBoss6EmptyWarp::init_warp();
         if (TBoss6Thanks::is_ship_door_ready()) {
             TBoss6Thanks::create();
-            play_area_music((char *)("T2.adx"));
+            play_area_music("T2.adx");
         } else {
-            play_area_music((char *)("HALL.adx"));
+            play_area_music("HALL.adx");
         }
         queue_destruction();
     }

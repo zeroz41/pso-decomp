@@ -58,7 +58,7 @@ void TQuestBgmCtrl::run_task() {
     if ((quest_bgm_ctrl_bgm_issued_flag == 0) &&
         ((TQuestThread::get_register(quest_mission_manager, 0xFF) != 0) || (quest_bgm_ctrl_bgm_forced_flag != 0)) &&
         (quest_bgm_ctrl_area_bgm_index > QUEST_BGM_NONE) && (quest_bgm_ctrl_area_bgm_index <= QUEST_BGM_COUNT)) {
-        play_area_music((char *)quest_bgm_area_filename_table[quest_bgm_ctrl_area_bgm_index - 1]);
+        play_area_music(quest_bgm_area_filename_table[quest_bgm_ctrl_area_bgm_index - 1]);
         quest_bgm_ctrl_bgm_issued_flag = 1;
     }
 }

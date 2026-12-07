@@ -31,7 +31,7 @@ void TBoss4CheckEmpty::run_task() {
     if ((s32)this->m_wait_frames > 90) {
         if (TBoss4Thanks::is_door_open_and_ready()) {
             TBoss4Thanks::create();
-            play_area_music((char *)("T1.adx"));
+            play_area_music("T1.adx");
         } else {
             init_music_sequencer(MUSIC_PROGRAM_DARK);
         }

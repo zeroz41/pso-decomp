@@ -783,8 +783,8 @@ void TProtocol::recv_burst_game(packet &pkt) {
     }
 }
 
-void TProtocol::send_create_game(char *name, char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode,
-                                 s32 episode) {
+void TProtocol::send_create_game(const char *name, const char *password, u8 difficulty, u8 battle_mode,
+                                 u8 challenge_mode, s32 episode) {
     if (m_connected) {
         TCreateGame tmp;
         tmp.header.command = CMD_C1_CREATE_GAME;
@@ -1000,7 +1000,7 @@ void TProtocol::send_info(TPlyGuildCardTag &tag) {
     }
 }
 
-void TProtocol::send_action(GameListEntry &selection, u8 flags, char *action_name, char *password) {
+void TProtocol::send_action(GameListEntry &selection, u8 flags, const char *action_name, const char *password) {
     if (m_connected) {
         switch (selection.flags & 3) {
         case 0: {
@@ -1059,7 +1059,7 @@ void TProtocol::send_action(GameListEntry &selection, u8 flags, char *action_nam
     }
 }
 
-void TProtocol::send_action(GameListEntry &selection, char *action_name, char *password) {
+void TProtocol::send_action(GameListEntry &selection, const char *action_name, const char *password) {
     if (m_connected) {
         switch (selection.flags & 3) {
         case 0: {

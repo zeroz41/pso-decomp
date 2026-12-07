@@ -209,11 +209,11 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     restore_player_cameras();
     switch (ending_variant) {
     case 0:
-        play_area_music((char *)"ENDING_LOOP.adx");
+        play_area_music("ENDING_LOOP.adx");
         break;
     default:
     case 1:
-        play_area_music((char *)"CUBE_ENDING_LOOP.adx");
+        play_area_music("CUBE_ENDING_LOOP.adx");
         break;
     }
     reset_hex_line_params();

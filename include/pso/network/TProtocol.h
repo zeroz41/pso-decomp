@@ -536,8 +536,8 @@ public:
     int send_login3();
     void send_logout();
     void send_chat(TPlyGuildCardTag &tag, char *mesg);
-    void send_action(GameListEntry &selection, char *action_name, char *password);
-    void send_action(GameListEntry &selection, u8 flags, char *action_name, char *password);
+    void send_action(GameListEntry &selection, const char *action_name, const char *password);
+    void send_action(GameListEntry &selection, u8 flags, const char *action_name, const char *password);
     void send_info(TPlyGuildCardTag &tag);
     void send_game_list();
     void send_text_list();
@@ -552,7 +552,8 @@ public:
     void send_pso_data_long2(u32 flags, long_game_command &packet, size_t size);
     void send_room_change(int idx);
     void send_find_user(TPlyGuildCardTag tag, u32 gc_num);
-    void send_create_game(char *name, char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode, s32 episode);
+    void send_create_game(const char *name, const char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode,
+                          s32 episode);
 };
 
 extern s32 lobby_state_flags;

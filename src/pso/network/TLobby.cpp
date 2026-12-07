@@ -938,8 +938,7 @@ void TLobby::handle_team_select() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = 0U;
-            protocol_instance->send_action(protocol_instance->m_game_entries[idx],
-                                           (char *)lobby_window_title_taisen_team, "");
+            protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_taisen_team, "");
             TLobby::close_and_set_state_12();
             return;
         }
@@ -1082,8 +1081,7 @@ void TLobby::update_ship_select_window() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = 0U;
-            protocol_instance->send_action(protocol_instance->m_game_entries[idx], (char *)lobby_window_title_ship_jump,
-                                           "");
+            protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_ship_jump, "");
             TLobby::close_and_set_state_12();
             return;
         }
@@ -1101,8 +1099,7 @@ void TLobby::update_block_jump_list() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = 0U;
-            protocol_instance->send_action(protocol_instance->m_game_entries[idx],
-                                           (char *)lobby_window_title_block_jump, "");
+            protocol_instance->send_action(protocol_instance->m_game_entries[idx], lobby_window_title_block_jump, "");
             TLobby::close_and_set_state_12();
             return;
         }
@@ -1157,8 +1154,7 @@ void TLobby::handle_create_game_window() {
                 difficulty = lobby_make_team_window->is_enabled();
                 challenge_mode = (s8)lobby_make_team_window->get_mode() == GAME_PLAY_MODE_CHALLENGE;
                 episode = lobby_make_team_window->get_kind();
-                protocol_instance->send_create_game((char *)name, (char *)password, difficulty, battle_mode,
-                                                    challenge_mode, episode);
+                protocol_instance->send_create_game(name, password, difficulty, battle_mode, challenge_mode, episode);
                 TLobby::destroy_lobby_ui();
                 return;
             }

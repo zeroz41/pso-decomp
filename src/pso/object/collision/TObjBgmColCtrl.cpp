@@ -82,7 +82,7 @@ void TObjBgmCol::run_task() {
                 if (this->category == BGM_ZONE_CITY) {
                     TObjBgmColCtrl::play_lobby_theme_music();
                 } else {
-                    play_area_music((char *)area_music_filename_table[this->category]);
+                    play_area_music(area_music_filename_table[this->category]);
                 }
                 bgm_zone_category = this->category;
             }
@@ -151,7 +151,7 @@ void create_bgm_col_zones(void) {
 void TObjPlayer::set_camera_mode(s32 zone) {
     if ((get_quest_bgm_issued_flag() == 0) && (is_split_screen_active() != 1) && (zone != bgm_zone_category)) {
         bgm_zone_category = zone;
-        play_area_music((char *)area_music_filename_table[zone]);
+        play_area_music(area_music_filename_table[zone]);
     }
 }
 
@@ -245,7 +245,7 @@ void TObjBgmColCtrl::play_lobby_theme_music() {
         play_area_music("WEDDING.adx");
         break;
     default:
-        play_area_music((char *)name);
+        play_area_music(name);
         break;
     }
 }
