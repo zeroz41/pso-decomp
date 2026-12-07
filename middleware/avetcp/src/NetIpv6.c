@@ -572,13 +572,13 @@ s16 ipv6_transmit(NetPacket *packet, NetIPv6SendParameters *params, s16 iface, u
   }
   if (params->traffic_class_bits)
   {
-    *((u16 *) slot) |= (params->traffic_class_bits) & 0xFF0;
+    slot->version_class |= (params->traffic_class_bits) & 0xFF0;
   }
   else
   {
-    *((u16 *) slot) |= base->traffic_class;
+    slot->version_class |= base->traffic_class;
   }
-  *((u8 *) slot) = 0x60;
+  slot->version = 0x60;
   slot->payload_length = used;
   slot->next_header = params->next_header;
   if (params->hop_limit)
