@@ -62,7 +62,6 @@ extern const ModelNodeSpec boss4_type3_model_node_specs[2] = { { 12, 74, 1 }, { 
 extern const s32 boss4_type3_effect_ids[8] = { 326, 326, 326, 326, 328, 327, 327, 323 };
 const char *TObjBs4CutAtk_name = TObjBs4CutAtk_type_name;
 const char *TBoss4Type3_name = TBoss4Type3_type_name;
-typedef TBoss4Type3Handler Type3Handler;
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -319,7 +318,7 @@ void TBoss4Type3::run_death_reaction() {
 
 void TBoss4Type3::run_task() {
     Vec v[2];
-    Type3Handler fn;
+    TBoss4Type3Handler fn;
     SampledMotionPoints *p;
     f32 lim;
     Vec *e;
@@ -539,7 +538,7 @@ void TBoss4Type3::draw_faded_models() {
 }
 
 void TBoss4Type3::set_action_from_table(s32 action) {
-    Type3Handler m;
+    TBoss4Type3Handler m;
     release_state_effects();
     state = action;
     set_anim_state(boss4_type3_states[state].animation);

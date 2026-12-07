@@ -13,7 +13,6 @@ class ModelNodePositionCapture;
 class TBoss6PlotFalz;
 struct NJS_MOTION;
 class TParticleCtrl;
-typedef Vec Boss6EffectPoint;
 
 // One of the two part-motion players at 0x444 (render blends prev_motion/prev_frame into
 // motion/frame by blend; the TBoss6Type2MotionTrack twin).
@@ -392,7 +391,6 @@ extern s32 boss6_type1_part_model_ids[];
 // Defined in TBoss6Type1.cpp's .rodata; init_effect_slot_1 reads it too.
 extern const Vec boss6_type1_base_position;
 
-LAYOUT_ASSERT(Boss6EffectPoint_size, (sizeof(Boss6EffectPoint) == 0xC));
 LAYOUT_ASSERT(TBoss6Type1_receiver_offset, (offsetof(TBoss6Type1, effect_point_receiver) == 0x404));
 LAYOUT_ASSERT(TBoss6Type1_points_offset, (offsetof(TBoss6Type1, arm_node_positions) + 5 * sizeof(Vec) == 0x638));
 LAYOUT_ASSERT(TBoss6Type1_trail_receiver_offset, (offsetof(TBoss6Type1, trail_point_receiver) == 0x400));

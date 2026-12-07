@@ -17,11 +17,11 @@
 
 const char *TItemEffectWeapon::class_name = "TItemEffectWeapon";
 
-TItemEffectWeapon::TrailVertex *item_weapon_trail_vertex_buffer;
+TrailStripVertex *item_weapon_trail_vertex_buffer;
 s32 *weapon_trail_slot_bitmap;
 
 void TItemEffectWeapon::initialize_static_effects() {
-    item_weapon_trail_vertex_buffer = new TrailVertex[16 * 32];
+    item_weapon_trail_vertex_buffer = new TrailStripVertex[16 * 32];
     weapon_trail_slot_bitmap = new s32[16];
     for (s32 i = 0; i < 16; i++) {
         weapon_trail_slot_bitmap[i] = 0;
@@ -35,7 +35,7 @@ void TItemEffectWeapon::free_static_effects() {
     item_weapon_trail_vertex_buffer = NULL;
 }
 
-TItemEffectWeapon::TrailVertex *TItemEffectWeapon::allocate_trail_buffer() {
+TrailStripVertex *TItemEffectWeapon::allocate_trail_buffer() {
     s32 *allocated = weapon_trail_slot_bitmap;
     for (s32 i = 0; i < 16; i++) {
         if (allocated[i] == 0) {
@@ -95,8 +95,8 @@ void TItemEffectWeapon::push_trail_entry(const f32 *first, const f32 *second) {
         }
         s32 count = vertex_count;
         if (count != 0) {
-            TrailVertex *buffer = vertices;
-            memcpy(buffer + 2, buffer, count * sizeof(TrailVertex));
+            TrailStripVertex *buffer = vertices;
+            memcpy(buffer + 2, buffer, count * sizeof(TrailStripVertex));
         }
         vertices[0].x = second[0];
         vertices[0].y = second[1];
@@ -113,7 +113,7 @@ void TItemEffectWeapon::push_trail_entry(const f32 *first, const f32 *second) {
 void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *second) {
     if (vertices != NULL && first != NULL && second != NULL) {
         if (vertex_count != 0) {
-            TrailVertex *prev = vertices;
+            TrailStripVertex *prev = vertices;
             f32 base[3];
             f32 tip[3];
             f32 dir[3];
@@ -157,21 +157,21 @@ void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *sec
 
 void TItemEffectWeapon::run_task() {
     s32 offset;
-    TrailVertex *segment;
+    TrailStripVertex *segment;
     s32 i;
     i = 0;
     offset = 0;
     while (i != vertex_count / 2) {
-        segment = (TrailVertex *)((u8 *)vertices + offset);
+        segment = (TrailStripVertex *)((u8 *)vertices + offset);
         decrement_timer(&segment[0].color, 0x3F);
         if ((segment[0].color & 0xFF000000) == 0) {
             vertex_count = i << 1;
             return;
         }
-        segment = (TrailVertex *)((u8 *)vertices + offset);
+        segment = (TrailStripVertex *)((u8 *)vertices + offset);
         decrement_timer(&segment[1].color, 0x3F);
         i++;
-        offset += 2 * sizeof(TrailVertex);
+        offset += 2 * sizeof(TrailStripVertex);
     }
 }
 
