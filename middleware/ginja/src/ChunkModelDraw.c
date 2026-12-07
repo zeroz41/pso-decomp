@@ -651,6 +651,11 @@ void dispatch_chunk_polygon_list(s16 *list, ChunkCachedVertex *vertex_buffer) {
 }
 #pragma pop
 
+// The current matrix after push_reordered_matrix_ps, in paired-single order.
+static inline ChunkPairedMatrix *current_paired_matrix(void) {
+    return (ChunkPairedMatrix *)current_matrix;
+}
+
 s32 dispatch_chunk_vertex_list(u32 *list, ChunkCachedVertex *buffer) {
     u32 info;
     u32 length;
@@ -669,9 +674,9 @@ s32 dispatch_chunk_vertex_list(u32 *list, ChunkCachedVertex *buffer) {
         job.dst = (u8 *)(buffer + (info & 0xFFFF));
         total += job.count;
         if ((type & 0xFF) == 0x29) {
-            transform_chunk_vertices_pos_normal(&job, (ChunkPairedMatrix *)current_matrix);
+            transform_chunk_vertices_pos_normal(&job, current_paired_matrix());
         } else if ((type & 0xFF) == 0x2C) {
-            transform_chunk_vertices_weighted(&job, (ChunkPairedMatrix *)current_matrix, ((type & ~0x8000) >> 8) & 0xFF);
+            transform_chunk_vertices_weighted(&job, current_paired_matrix(), ((type & ~0x8000) >> 8) & 0xFF);
         } else if ((type & 0xFF) == 0x2A) {
             transform_chunk_vertices_pos_normal_color(&job, current_matrix);
         } else if ((type & 0xFF) == 0x23) {
