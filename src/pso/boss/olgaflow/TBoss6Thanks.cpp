@@ -68,15 +68,14 @@ static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
 };
 
 void TItemWeaponRubyBullet::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    NJS_ARGB color;
     desc->flags |= 0x1C;
-    // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
+    // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
-    get_weapon_color__11TItemWeaponFv(&color, this);
+    copy_argb(&desc->color, &get_weapon_color());
 #else
-    color = get_weapon_color();
-#endif
+    NJS_ARGB color = get_weapon_color();
     copy_argb(&desc->color, &color);
+#endif
     desc->model = second_model;
     desc->wall_effect = spawn_wall_hit_particles;
 }
