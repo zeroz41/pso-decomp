@@ -13,6 +13,21 @@ struct TObjEneBm3Fly;
 
 struct EnemyPlacement;
 
+// The states (TObjEneBm3FlyNest::mode) after their handlers in dispatch_action; NORMAL, FALLEN and DEAD are the
+// names render_with_state_debug prints. The nest falls (FALL) once a hit takes it to half its HP.
+enum TObjEneBm3FlyNest_state {
+    MONEST_STATE_APPEAR = 0,
+    MONEST_STATE_INITIAL_EMIT = 1,
+    MONEST_STATE_NORMAL = 2,
+    MONEST_STATE_SPAWN = 3,
+    MONEST_STATE_FALL = 4,
+    MONEST_STATE_FALLEN = 5,
+    MONEST_STATE_FALLEN_SPAWN = 6,
+    MONEST_STATE_DAMAGE = 7,
+    MONEST_STATE_DYING = 8,
+    MONEST_STATE_DEAD = 9,
+};
+
 // The nest of the Bm3 flies: it keeps up to six TObjEneBm3Fly children alive (start_num at
 // first, total_num in all, both from its set parameters) and sends TObjEneBm3FlyNest_CarryFly
 // effects out when it is hit.
@@ -60,7 +75,7 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     static void load_resources();
     static void init_vertex_table();
 
-    s32 state;     // 0x38C "STATE : NORMAL/DEAD/FALLEN" (2/9/5) in render_with_state_debug
+    s32 state;     // 0x38C the TObjEneBm3FlyNest_state state_initial_emit moves on to: NORMAL, FALLEN or DEAD
     s32 start_num; // 0x390 "START NUM"
     s32 total_num; // 0x394 "TOTAL NUM", capped by the set entry
     s32 pad_398[4];

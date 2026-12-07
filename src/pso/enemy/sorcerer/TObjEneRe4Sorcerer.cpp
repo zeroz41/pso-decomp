@@ -245,7 +245,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
     set_active();
-    mode = 0;
+    mode = CHAOS_SORCERER_STATE_START;
     dispatch_action(mode, ENEMY_STATE_ENTER);
     strip_scroll = 0;
     texture_scroll = 0.0f;
@@ -319,15 +319,15 @@ void TObjEneRe4Sorcerer::run_task() {
 void TObjEneRe4Sorcerer::refresh_target() {}
 
 void TObjEneRe4Sorcerer::run_death_reaction() {
-    if (mode != 9) {
-        transition_enemy_state(9);
+    if (mode != CHAOS_SORCERER_STATE_DEATH) {
+        transition_enemy_state(CHAOS_SORCERER_STATE_DEATH);
     }
 }
 
 void TObjEneRe4Sorcerer::run_hit_reaction() {
-    if (mode != 8) {
+    if (mode != CHAOS_SORCERER_STATE_DAMAGE) {
         if (!(behavior_flags & 8)) {
-            transition_enemy_state(8);
+            transition_enemy_state(CHAOS_SORCERER_STATE_DAMAGE);
             return;
         }
         clear_attack_receipts();
@@ -487,18 +487,18 @@ void TObjEneRe4Sorcerer::warp_around_target(f32 speed) {
 
 void TObjEneRe4Sorcerer::set_motion_by_state() {
     if (this->attack_cycle != 2) {
-        this->transition_enemy_state(5);
+        this->transition_enemy_state(CHAOS_SORCERER_STATE_ATTACK);
         return;
     }
-    this->transition_enemy_state(7);
+    this->transition_enemy_state(CHAOS_SORCERER_STATE_CURE);
 }
 
 void TObjEneRe4Sorcerer::request_death_effect() {
     if (attack_cycle != 2) {
-        transition_enemy_state(4);
+        transition_enemy_state(CHAOS_SORCERER_STATE_WAIT);
         return;
     }
-    transition_enemy_state(6);
+    transition_enemy_state(CHAOS_SORCERER_STATE_WARP);
 }
 
 void TObjEneRe4Sorcerer::advance_anim_frame() {
@@ -663,34 +663,34 @@ void TObjEneRe4Sorcerer::play_idle_sound() {
 
 void TObjEneRe4Sorcerer::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case CHAOS_SORCERER_STATE_START:
         handle_state(reason);
         return;
-    case 1:
+    case CHAOS_SORCERER_STATE_HIDDEN:
         update_hidden_state(reason);
         return;
-    case 2:
+    case CHAOS_SORCERER_STATE_ENTER:
         update_enter_state(reason);
         return;
-    case 3:
+    case CHAOS_SORCERER_STATE_FADE_OUT:
         update_fade_out_state(reason);
         return;
-    case 4:
+    case CHAOS_SORCERER_STATE_WAIT:
         state_wait(reason);
         return;
-    case 5:
+    case CHAOS_SORCERER_STATE_ATTACK:
         update_attack_state(reason);
         return;
-    case 6:
+    case CHAOS_SORCERER_STATE_WARP:
         update_state_machine(reason);
         return;
-    case 7:
+    case CHAOS_SORCERER_STATE_CURE:
         update_cure_state(reason);
         return;
-    case 8:
+    case CHAOS_SORCERER_STATE_DAMAGE:
         update_damage_state(reason);
         return;
-    case 9:
+    case CHAOS_SORCERER_STATE_DEATH:
         handle_death_state(reason);
     default:
         return;
@@ -704,7 +704,7 @@ void TObjEneRe4Sorcerer::handle_state(s32 mode) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_timer >= 2) {
-            transition_enemy_state(1);
+            transition_enemy_state(CHAOS_SORCERER_STATE_HIDDEN);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -718,7 +718,7 @@ void TObjEneRe4Sorcerer::handle_state(s32 mode) {
 void TObjEneRe4Sorcerer::update_hidden_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(1);
+        set_next_mode(CHAOS_SORCERER_STATE_HIDDEN);
         VecCopy(&this->position, &this->home_position);
         VecCopy(&this->prev_position, &this->home_position);
         VecCopy(&this->body_center, &this->home_position);
@@ -731,7 +731,7 @@ void TObjEneRe4Sorcerer::update_hidden_state(s32 reason) {
             this->warp_angle =
                 (s32)(RADIANS_TO_ANGLE * atan2_float(-this->destination_direction.x, -this->destination_direction.z));
             warp_around_target(50.0f);
-            this->transition_enemy_state(2);
+            this->transition_enemy_state(CHAOS_SORCERER_STATE_ENTER);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -748,7 +748,7 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 7;
-        set_next_mode(3);
+        set_next_mode(CHAOS_SORCERER_STATE_FADE_OUT);
         this->behavior_flags |= 0xE;
         this->clear_intangible();
         disable_hits();
@@ -806,7 +806,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
     s32 i;
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(3);
+        set_next_mode(CHAOS_SORCERER_STATE_FADE_OUT);
         this->clear_intangible();
         disable_hits();
         this->behavior_flags |= 2;
@@ -863,7 +863,7 @@ void TObjEneRe4Sorcerer::state_wait(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         state_timer = 0;
-        set_next_mode(4);
+        set_next_mode(CHAOS_SORCERER_STATE_WAIT);
         behavior_flags &= 0xFFFFFFFD;
         set_intangible();
         enemy_clear_target();
@@ -875,11 +875,11 @@ void TObjEneRe4Sorcerer::state_wait(s32 mode) {
             } else {
                 warp_around_target(30.0f);
             }
-            transition_enemy_state(2);
+            transition_enemy_state(CHAOS_SORCERER_STATE_ENTER);
             return;
         }
         if (state_timer > 90) {
-            transition_enemy_state(1);
+            transition_enemy_state(CHAOS_SORCERER_STATE_HIDDEN);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -897,7 +897,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(3);
+        set_next_mode(CHAOS_SORCERER_STATE_FADE_OUT);
         this->behavior_flags |= 0xA;
         this->state_timer = 0;
         this->state_step = 0;
@@ -906,7 +906,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
         if (this->state_step == 5) {
             this->advance_anim_frame();
             this->warp_count = this->warp_count + 1;
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(CHAOS_SORCERER_STATE_FADE_OUT);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1004,7 +1004,7 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
     s32 j;
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(6);
+        set_next_mode(CHAOS_SORCERER_STATE_WARP);
         set_intangible();
         behavior_flags &= ~2;
         enemy_clear_target();
@@ -1019,7 +1019,7 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_timer == 4) {
-            transition_enemy_state(2);
+            transition_enemy_state(CHAOS_SORCERER_STATE_ENTER);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -1090,7 +1090,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        set_next_mode(3);
+        set_next_mode(CHAOS_SORCERER_STATE_FADE_OUT);
         this->behavior_flags |= 0xA;
         this->state_timer = 0;
         this->state_step = 0;
@@ -1098,7 +1098,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 5) {
             this->advance_anim_frame();
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(CHAOS_SORCERER_STATE_FADE_OUT);
         }
         return;
     case ENEMY_STATE_UPDATE:

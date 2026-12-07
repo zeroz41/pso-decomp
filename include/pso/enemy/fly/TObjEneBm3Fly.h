@@ -31,6 +31,21 @@ enum {
     BM3_FLY_SHADOW = 0x2  // render draws the ground shadow (ground found under it)
 };
 
+// The states (TObjEneBm3Fly::mode), named after their handlers in dispatch_action. run_death_reaction picks
+// BREAKUP after a ranged hit and DEATH_FALL otherwise.
+enum TObjEneBm3Fly_state {
+    MOTHMANT_STATE_LAUNCH = 0,
+    MOTHMANT_STATE_ORBIT = 1,
+    MOTHMANT_STATE_CHASE = 2,
+    MOTHMANT_STATE_ATTACK = 3,
+    MOTHMANT_STATE_CIRCLE_TARGET = 4,
+    MOTHMANT_STATE_RETURN = 5,
+    MOTHMANT_STATE_RECOIL = 6,
+    MOTHMANT_STATE_BREAKUP = 7,
+    MOTHMANT_STATE_DEATH_FALL = 8,
+    MOTHMANT_STATE_DESTROY = 9,
+};
+
 struct TObjEneBm3Fly : public TObjEneDD_ST {
     TObjEneBm3Fly(TObject *parent, TObjEneBm3FlyNest *nest, s32 entity_id, s32 set_index, const Vec *position,
                   const Vec *velocity);

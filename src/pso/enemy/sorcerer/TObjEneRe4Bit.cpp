@@ -131,7 +131,7 @@ void TObjEneRe4Bit::init() {
     pad_40c = 0;
     hide();
     call_vt_90_91();
-    mode = 0;
+    mode = BEE_STATE_START;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -161,21 +161,21 @@ void TObjEneRe4Bit::run_death_reaction() {
     s16 m = mode;
     if (m != 6) {
         if (m == 2) {
-            transition_enemy_state(6);
+            transition_enemy_state(BEE_STATE_DEATH);
             cast_state = 3;
             return;
         }
-        transition_enemy_state(6);
+        transition_enemy_state(BEE_STATE_DEATH);
     }
 }
 
 void TObjEneRe4Bit::run_hit_reaction() {
-    if (mode != 5) {
+    if (mode != BEE_STATE_DAMAGE) {
         if (behavior_flags & 0x1000) {
             clear_attack_receipts();
             return;
         }
-        transition_enemy_state(5);
+        transition_enemy_state(BEE_STATE_DAMAGE);
     }
 }
 
@@ -326,22 +326,22 @@ void TObjEneRe4Bit::clear_state_flags_when_done() {
 
 void TObjEneRe4Bit::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case BEE_STATE_START:
         handle_state_message(reason);
         return;
-    case 1:
+    case BEE_STATE_FOLLOW:
         handle_event(reason);
         return;
-    case 2:
+    case BEE_STATE_RAISE:
         update_raise_state(reason);
         return;
-    case 3:
+    case BEE_STATE_LOWER:
         update_lower_state(reason);
         return;
-    case 5:
+    case BEE_STATE_DAMAGE:
         update_damage_state(reason);
         return;
-    case 6:
+    case BEE_STATE_DEATH:
         update_death_state(reason);
     default:
         return;
@@ -353,7 +353,7 @@ void TObjEneRe4Bit::handle_state_message(s32 msg) {
     case ENEMY_STATE_UPDATE:
         return;
     case ENEMY_STATE_DECIDE:
-        transition_enemy_state(1);
+        transition_enemy_state(BEE_STATE_FOLLOW);
         return;
     }
 }
@@ -363,19 +363,19 @@ void TObjEneRe4Bit::handle_event(s32 mode) {
 
     switch (mode) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(1);
+        set_next_mode(BEE_STATE_FOLLOW);
         behavior_flags &= ~0x1000;
         break;
     case ENEMY_STATE_DECIDE:
         flags = behavior_flags;
         if (flags & 0x1) {
             behavior_flags = flags & ~0x1;
-            transition_enemy_state(2);
+            transition_enemy_state(BEE_STATE_RAISE);
             break;
         }
         if (flags & 0x2) {
             behavior_flags = flags & ~0x2;
-            transition_enemy_state(3);
+            transition_enemy_state(BEE_STATE_LOWER);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -391,7 +391,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
     u32 flags;
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(3);
+        this->set_next_mode(BEE_STATE_LOWER);
         this->behavior_flags |= 0x1000;
         this->state_step = 0;
         this->cast_state = 1;
@@ -401,7 +401,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         flags = this->behavior_flags;
         if (flags & 0x2) {
             this->behavior_flags = flags & ~0x2;
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(BEE_STATE_LOWER);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -430,13 +430,13 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
 void TObjEneRe4Bit::update_lower_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(3);
+        this->set_next_mode(BEE_STATE_LOWER);
         this->behavior_flags &= ~0x1000;
         this->texture_index = 3;
         break;
     case ENEMY_STATE_DECIDE:
         if (this->lift_height <= 0.0f) {
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(BEE_STATE_FOLLOW);
             break;
         }
     case ENEMY_STATE_LEAVE:
@@ -460,7 +460,7 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step > 15) {
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(BEE_STATE_FOLLOW);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -489,7 +489,7 @@ void TObjEneRe4Bit::update_death_state(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (this->behavior_flags & 0x8) {
             play_sound_effect(this->remap_sound_for_area(0x4003AD16), &this->position, 0, 0);
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(BEE_STATE_FOLLOW);
         }
         break;
     case ENEMY_STATE_UPDATE:

@@ -172,7 +172,7 @@ void TObjEneBm3Fly::init_child_params() {
     this->weave_offset.x = 0.0f;
     this->weave_offset.y = 0.0f;
     this->weave_offset.z = 0.0f;
-    this->mode = 0;
+    this->mode = MOTHMANT_STATE_LAUNCH;
     this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
 }
 
@@ -208,7 +208,8 @@ void TObjEneBm3Fly::run_task() {
             if (effect != NULL) {
                 effect->enable();
             }
-        } else if (this->mode == 9 || this->mode == 8 || this->mode == 7) {
+        } else if (this->mode == MOTHMANT_STATE_DESTROY || this->mode == MOTHMANT_STATE_DEATH_FALL ||
+                   this->mode == MOTHMANT_STATE_BREAKUP) {
             effect->enable();
         } else {
             if (this->alternate_phase == 0) {
@@ -240,34 +241,34 @@ void TObjEneBm3Fly::run_task() {
 
 void TObjEneBm3Fly::dispatch_action(u32 state, s32 msg) {
     switch (state) {
-    case 0:
+    case MOTHMANT_STATE_LAUNCH:
         update_launch_state(msg);
         return;
-    case 1:
+    case MOTHMANT_STATE_ORBIT:
         update_orbit_state(msg);
         return;
-    case 2:
+    case MOTHMANT_STATE_CHASE:
         update_chase_state(msg);
         return;
-    case 3:
+    case MOTHMANT_STATE_ATTACK:
         execute_action(msg);
         return;
-    case 4:
+    case MOTHMANT_STATE_CIRCLE_TARGET:
         state_circle_target(msg);
         return;
-    case 6:
+    case MOTHMANT_STATE_RECOIL:
         update_recoil_state(msg);
         return;
-    case 8:
+    case MOTHMANT_STATE_DEATH_FALL:
         state_death_fall(msg);
         return;
-    case 5:
+    case MOTHMANT_STATE_RETURN:
         update_return_state(msg);
         return;
-    case 7:
+    case MOTHMANT_STATE_BREAKUP:
         action(msg);
         return;
-    case 9:
+    case MOTHMANT_STATE_DESTROY:
         handle_message(msg);
     default:
         return;
@@ -279,18 +280,19 @@ void TObjEneBm3Fly::refresh_target() {}
 void TObjEneBm3Fly::run_death_reaction() {
     s16 state;
     state = this->mode;
-    if ((state != 8) && (state != 9) && (state != 7)) {
+    if ((state != MOTHMANT_STATE_DEATH_FALL) && (state != MOTHMANT_STATE_DESTROY) &&
+        (state != MOTHMANT_STATE_BREAKUP)) {
         if (this->was_hit_by_ranged()) {
-            this->transition_enemy_state(7);
+            this->transition_enemy_state(MOTHMANT_STATE_BREAKUP);
             return;
         }
-        this->transition_enemy_state(8);
+        this->transition_enemy_state(MOTHMANT_STATE_DEATH_FALL);
     }
 }
 
 void TObjEneBm3Fly::run_hit_reaction() {
-    if (this->mode != 6) {
-        this->transition_enemy_state(6);
+    if (this->mode != MOTHMANT_STATE_RECOIL) {
+        this->transition_enemy_state(MOTHMANT_STATE_RECOIL);
     }
 }
 
@@ -404,11 +406,11 @@ void TObjEneBm3Fly::choose_attack() {
     s32 i;
     nest = (TObjEneBm3FlyNest *)find_entity_by_id(this->owner_id);
     if (nest == NULL) {
-        this->transition_enemy_state(4);
+        this->transition_enemy_state(MOTHMANT_STATE_CIRCLE_TARGET);
         this->attacking = 0;
     }
     if (nest->has_free_attack_slot(this->target_id)) {
-        this->transition_enemy_state(3);
+        this->transition_enemy_state(MOTHMANT_STATE_ATTACK);
         return;
     }
     count = collect_enemy_target_candidates(players, 10000.0f);
@@ -416,11 +418,11 @@ void TObjEneBm3Fly::choose_attack() {
         id = players[i].id;
         if (id != this->target_id && nest->has_free_attack_slot(id)) {
             enemy_set_target_id(id);
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(MOTHMANT_STATE_ATTACK);
             return;
         }
     }
-    this->transition_enemy_state(4);
+    this->transition_enemy_state(MOTHMANT_STATE_CIRCLE_TARGET);
     this->attacking = 0;
 }
 
@@ -473,7 +475,7 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->counter == 2) {
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(MOTHMANT_STATE_ORBIT);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -550,7 +552,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
-            this->transition_enemy_state(2);
+            this->transition_enemy_state(MOTHMANT_STATE_CHASE);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -623,7 +625,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->destination_distance > 450.0f || this->current_target == NULL) {
-            this->transition_enemy_state(5);
+            this->transition_enemy_state(MOTHMANT_STATE_RETURN);
         } else if (this->destination_distance < 100.0f) {
             this->choose_attack();
         }
@@ -716,19 +718,19 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->destination_distance > 450.0f) {
-            this->transition_enemy_state(5);
+            this->transition_enemy_state(MOTHMANT_STATE_RETURN);
             return;
         }
         switch (this->step) {
         case 0:
         case 1:
             if (this->current_target == NULL) {
-                this->transition_enemy_state(5);
+                this->transition_enemy_state(MOTHMANT_STATE_RETURN);
             }
         case 2:
             return;
         case 3:
-            this->transition_enemy_state(4);
+            this->transition_enemy_state(MOTHMANT_STATE_CIRCLE_TARGET);
             return;
         }
         break;
@@ -807,7 +809,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
         this->status_flags &= ~BM3_FLY_HIDDEN;
         this->status_flags |= BM3_FLY_SHADOW;
         this->actorFlags |= 0x01000000;
-        if (this->mode == 4) {
+        if (this->mode == MOTHMANT_STATE_CIRCLE_TARGET) {
             this->step = 2;
             this->swept_angle = 0;
         } else {
@@ -820,7 +822,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL) {
-            this->transition_enemy_state(5);
+            this->transition_enemy_state(MOTHMANT_STATE_RETURN);
         } else if (this->swept_angle > ANGLE_DEGREES(180) || this->swept_angle < -ANGLE_DEGREES(180)) {
             choose_attack();
         }
@@ -901,9 +903,9 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
-            this->transition_enemy_state(2);
+            this->transition_enemy_state(MOTHMANT_STATE_CHASE);
         } else if (this->destination_distance < this->arrive_distance) {
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(MOTHMANT_STATE_ORBIT);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -940,7 +942,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
             if (this->is_confused()) {
                 this->acquire_target(200.0f);
             }
-            if (this->next_mode == 3) {
+            if (this->next_mode == MOTHMANT_STATE_ATTACK) {
                 choose_attack();
             } else {
                 this->transition_enemy_state(this->next_mode);
@@ -989,7 +991,7 @@ void TObjEneBm3Fly::action(s32 msg) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->step >= 2) {
-            this->transition_enemy_state(9);
+            this->transition_enemy_state(MOTHMANT_STATE_DESTROY);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1025,7 +1027,7 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
         return;
     case ENEMY_STATE_DECIDE:
         if ((this->flightY - this->position.y) < (-20.0f)) {
-            this->transition_enemy_state(9);
+            this->transition_enemy_state(MOTHMANT_STATE_DESTROY);
         }
         break;
     case ENEMY_STATE_UPDATE:

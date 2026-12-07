@@ -24,6 +24,17 @@ struct TObjEneEpsilonGuardParams {
     s32 attack_hold_frames; // frames update_effect_attack holds the full-size effect
 };
 
+// The states (TObjEneEpsilonGuard::mode), named after their handlers in dispatch_action. WAIT stays intangible
+// until the body releases the guard.
+enum TObjEneEpsilonGuard_state {
+    EPSILON_GUARD_STATE_WAIT = 0,
+    EPSILON_GUARD_STATE_MOVE_OUT = 1,
+    EPSILON_GUARD_STATE_ORBIT = 2,
+    EPSILON_GUARD_STATE_FADE_OUT = 3,
+    EPSILON_GUARD_STATE_BREAK = 4,
+    EPSILON_GUARD_STATE_DESTROY = 5,
+};
+
 struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     TObjEneEpsilonGuard(TObject *parent, TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,
                         s32 angle);

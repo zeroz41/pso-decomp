@@ -153,7 +153,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
         VecCopy(&guard_position[i], &position);
         guard_rotation_y[i] = rotation.y;
     }
-    mode = 0;
+    mode = EPSILON_STATE_WAIT;
     dispatch_action(mode, ENEMY_STATE_ENTER);
     for (s32 j = 0; j < ARRAY_COUNT(fades); j++) {
         fades[j].activate_and_dispatch();
@@ -196,10 +196,10 @@ void TObjEneEpsilonBody::run_task() {
     if (update_status_effects() != 4) {
         update_guard_flag();
         update_action_state();
-    } else if (mode == 1) {
-        transition_enemy_state(0);
+    } else if (mode == EPSILON_STATE_FADE_IN) {
+        transition_enemy_state(EPSILON_STATE_WAIT);
     }
-    if (mode != 9) {
+    if (mode != EPSILON_STATE_DESTROY) {
         play_persistent_sound(0x4003AD43, this, &position, 0, 0);
     }
     update_body_colliders();
@@ -210,34 +210,34 @@ void TObjEneEpsilonBody::run_task() {
 
 void TObjEneEpsilonBody::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case EPSILON_STATE_WAIT:
         handle_wait_state(reason);
         return;
-    case 1:
+    case EPSILON_STATE_FADE_IN:
         handle_fade_in_state(reason);
         return;
-    case 2:
+    case EPSILON_STATE_FIRE:
         handle_fire_state(reason);
         return;
-    case 3:
+    case EPSILON_STATE_GUARD_ACTION:
         handle_guard_action_state(reason);
         return;
-    case 4:
+    case EPSILON_STATE_GUARD_ATTACK:
         action(reason);
         return;
-    case 5:
+    case EPSILON_STATE_PRE_WARP:
         handle_pre_warp_state(reason);
         return;
-    case 6:
+    case EPSILON_STATE_WARP:
         handle_warp_state(reason);
         return;
-    case 7:
+    case EPSILON_STATE_RETURN_HOME:
         handle_return_home_state(reason);
         return;
-    case 8:
+    case EPSILON_STATE_DAMAGE:
         update_fade(reason);
         return;
-    case 9:
+    case EPSILON_STATE_DESTROY:
         action_destroy(reason);
     default:
         return;
@@ -247,15 +247,15 @@ void TObjEneEpsilonBody::dispatch_action(u32 state, s32 reason) {
 void TObjEneEpsilonBody::refresh_target() {}
 
 void TObjEneEpsilonBody::run_death_reaction() {
-    if (this->mode != 9) {
-        transition_enemy_state(9);
+    if (this->mode != EPSILON_STATE_DESTROY) {
+        transition_enemy_state(EPSILON_STATE_DESTROY);
     }
 }
 
 void TObjEneEpsilonBody::run_hit_reaction() {
-    if (this->mode != 8) {
+    if (this->mode != EPSILON_STATE_DAMAGE) {
         if (!(flags & 2) && !(flags & 0x40)) {
-            transition_enemy_state(8);
+            transition_enemy_state(EPSILON_STATE_DAMAGE);
         }
     }
 }
@@ -310,7 +310,7 @@ void TObjEneEpsilonBody::run_demo_task() {}
 void TObjEneEpsilonBody::handle_wait_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(0);
+        set_next_mode(EPSILON_STATE_WAIT);
         set_intangible();
         flags |= 0x43;
         flags &= ~0x200;
@@ -323,7 +323,7 @@ void TObjEneEpsilonBody::handle_wait_state(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (!(flags & 0x80)) {
-            transition_enemy_state(1);
+            transition_enemy_state(EPSILON_STATE_FADE_IN);
         }
     case ENEMY_STATE_LEAVE:
     case ENEMY_STATE_UPDATE:
@@ -334,7 +334,7 @@ void TObjEneEpsilonBody::handle_wait_state(s32 reason) {
 void TObjEneEpsilonBody::handle_fade_in_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(0);
+        set_next_mode(EPSILON_STATE_WAIT);
         clear_intangible();
         flags |= 0x42;
         flags &= ~0x201;
@@ -343,7 +343,7 @@ void TObjEneEpsilonBody::handle_fade_in_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (fade.advance_toward_max() != 0) {
-            transition_enemy_state(2);
+            transition_enemy_state(EPSILON_STATE_FIRE);
             break;
         }
     case ENEMY_STATE_LEAVE:
@@ -362,7 +362,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
     tgt = &target_position;
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(2);
+        set_next_mode(EPSILON_STATE_FIRE);
         clear_intangible();
         flags |= 0x42;
         flags &= ~0x309;
@@ -375,10 +375,10 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (flags & 0x80) {
-            transition_enemy_state(7);
+            transition_enemy_state(EPSILON_STATE_RETURN_HOME);
         } else if (action_step == 1) {
             fire_phase_timer = fire_phase_frames;
-            transition_enemy_state(3);
+            transition_enemy_state(EPSILON_STATE_GUARD_ACTION);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -506,7 +506,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
 void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(3);
+        set_next_mode(EPSILON_STATE_GUARD_ACTION);
         clear_intangible();
         flags |= 0x42;
         flags &= ~0x201;
@@ -519,9 +519,9 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
         if (action_step == 3) {
             set_guards_flag_2();
             flags &= ~0x10;
-            transition_enemy_state(4);
+            transition_enemy_state(EPSILON_STATE_GUARD_ATTACK);
         } else if (action_step == 2) {
-            transition_enemy_state(2);
+            transition_enemy_state(EPSILON_STATE_FIRE);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -558,7 +558,7 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
 void TObjEneEpsilonBody::action(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(4);
+        set_next_mode(EPSILON_STATE_GUARD_ATTACK);
         clear_intangible();
         flags |= 0x400;
         flags &= ~0x247;
@@ -567,7 +567,7 @@ void TObjEneEpsilonBody::action(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (action_step == 2) {
-            transition_enemy_state(5);
+            transition_enemy_state(EPSILON_STATE_PRE_WARP);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -605,7 +605,7 @@ void TObjEneEpsilonBody::action(s32 reason) {
 void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(4);
+        set_next_mode(EPSILON_STATE_GUARD_ATTACK);
         clear_intangible();
         flags &= ~0x253;
         set_guard_state();
@@ -619,9 +619,9 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (action_step == 5) {
-            transition_enemy_state(6);
+            transition_enemy_state(EPSILON_STATE_WARP);
         } else if (action_step == 4) {
-            transition_enemy_state(4);
+            transition_enemy_state(EPSILON_STATE_GUARD_ATTACK);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -630,7 +630,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
         case 0:
             action_timer--;
             if (notify_guards_if_ready() == 1) {
-                set_next_mode(5);
+                set_next_mode(EPSILON_STATE_PRE_WARP);
                 flags |= 0x40;
                 action_step = 1;
                 action_timer = 60;
@@ -688,7 +688,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
 void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(4);
+        set_next_mode(EPSILON_STATE_GUARD_ATTACK);
         clear_intangible();
         flags |= 0x242;
         flags &= ~1;
@@ -700,7 +700,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (action_step == 3) {
-            transition_enemy_state(2);
+            transition_enemy_state(EPSILON_STATE_FIRE);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -760,7 +760,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
 void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(4);
+        set_next_mode(EPSILON_STATE_GUARD_ATTACK);
         clear_intangible();
         flags |= 0x42;
         flags &= ~0x201;
@@ -772,7 +772,7 @@ void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (action_step == 3) {
-            transition_enemy_state(0);
+            transition_enemy_state(EPSILON_STATE_WAIT);
             set_intangible();
         }
         break;
@@ -786,7 +786,7 @@ void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
                 action_timer--;
                 if (action_step <= 0) {
                     flags |= 0x40;
-                    set_next_mode(4);
+                    set_next_mode(EPSILON_STATE_GUARD_ATTACK);
                     action_step = 1;
                     fade.reset_color();
                 }
@@ -808,7 +808,7 @@ void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
 void TObjEneEpsilonBody::update_fade(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(2);
+        set_next_mode(EPSILON_STATE_FIRE);
         clear_intangible();
         flags |= 0x10;
         flags &= ~0x243;
@@ -818,7 +818,7 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (action_step == 2) {
-            transition_enemy_state(4);
+            transition_enemy_state(EPSILON_STATE_GUARD_ATTACK);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -854,7 +854,7 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
 void TObjEneEpsilonBody::action_destroy(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(9);
+        set_next_mode(EPSILON_STATE_DESTROY);
         clear_intangible();
         flags |= 0x800;
         flags &= ~0x243;
@@ -912,7 +912,7 @@ void TObjEneEpsilonBody::render() {
             draw_ground_shadow(0, 0);
             this->defer_render();
             draw_with_fade(detail);
-            if (this->mode == 6) {
+            if (this->mode == EPSILON_STATE_WARP) {
                 if (this->flags & 0x200) {
                     this->render_body_effect();
                 }
@@ -924,7 +924,7 @@ void TObjEneEpsilonBody::render() {
                 i += 1;
             } while (i < 4);
         }
-        if (this->mode == 2) {
+        if (this->mode == EPSILON_STATE_FIRE) {
             if (this->flags & 0x100) {
                 draw_debug_line();
             }
@@ -1026,7 +1026,7 @@ void TObjEneEpsilonBody::draw_with_fade(s32 detail) {
     epsilon_guard_camera_sample_read_ptr = guard_position;
     epsilon_guard_angle_sample_write_ptr = guard_rotation_y;
     epsilon_guard_camera_sample_end_ptr = &position;
-    if (mode == 8) {
+    if (mode == EPSILON_STATE_DAMAGE) {
         s32 c = (flash_level & 0xFF) << 16;
         epsilon_guard_camera_sample_phase = -1;
         draw_with_alt_model(c | 0xFF000000);

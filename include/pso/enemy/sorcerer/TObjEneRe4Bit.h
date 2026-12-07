@@ -8,6 +8,17 @@
 
 struct TObjEneRe4Sorcerer;
 
+// The states (TObjEneRe4Bit::mode) of Bee R and Bee L, named after their handlers in dispatch_action. FOLLOW moves
+// to RAISE after set_state_flag_and_mode and to LOWER after set_attack_flag.
+enum TObjEneRe4Bit_state {
+    BEE_STATE_START = 0,
+    BEE_STATE_FOLLOW = 1,
+    BEE_STATE_RAISE = 2,
+    BEE_STATE_LOWER = 3,
+    BEE_STATE_DAMAGE = 5,
+    BEE_STATE_DEATH = 6,
+};
+
 struct TObjEneRe4Bit : public TObjEneDD_ST {
     TObjEneRe4Bit(TObject *parent, TObjEneRe4Sorcerer *owner, Vec *anchor, s32 enabled, u16 id, s32 set_index);
     virtual ~TObjEneRe4Bit();

@@ -34,6 +34,21 @@ struct EpsilonBodySharedParams {
     s32 rest_frames;           // frames of rest after an attack pattern (action 4)
 };
 
+// The states (TObjEneEpsilonBody::mode), named after their handlers in dispatch_action. GUARD_ATTACK lets
+// update_attack_pattern send the guards; DAMAGE is entered from run_hit_reaction and DESTROY from run_death_reaction.
+enum TObjEneEpsilonBody_state {
+    EPSILON_STATE_WAIT = 0,
+    EPSILON_STATE_FADE_IN = 1,
+    EPSILON_STATE_FIRE = 2,
+    EPSILON_STATE_GUARD_ACTION = 3,
+    EPSILON_STATE_GUARD_ATTACK = 4,
+    EPSILON_STATE_PRE_WARP = 5,
+    EPSILON_STATE_WARP = 6,
+    EPSILON_STATE_RETURN_HOME = 7,
+    EPSILON_STATE_DAMAGE = 8,
+    EPSILON_STATE_DESTROY = 9,
+};
+
 class TObjEneEpsilonBody : public TObjEneEpsilon {
 public:
     TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data);

@@ -10,6 +10,21 @@ struct NJS_OBJECT;
 #include "pso/render/MaterialShadeFade.h"
 #include <stddef.h>
 
+// The states (TObjEneRe4Sorcerer::mode), named after their handlers in dispatch_action. START waits two frames;
+// WARP picks the farthest player as target and warps next to it.
+enum TObjEneRe4Sorcerer_state {
+    CHAOS_SORCERER_STATE_START = 0,
+    CHAOS_SORCERER_STATE_HIDDEN = 1,
+    CHAOS_SORCERER_STATE_ENTER = 2,
+    CHAOS_SORCERER_STATE_FADE_OUT = 3,
+    CHAOS_SORCERER_STATE_WAIT = 4,
+    CHAOS_SORCERER_STATE_ATTACK = 5,
+    CHAOS_SORCERER_STATE_WARP = 6,
+    CHAOS_SORCERER_STATE_CURE = 7,
+    CHAOS_SORCERER_STATE_DAMAGE = 8,
+    CHAOS_SORCERER_STATE_DEATH = 9,
+};
+
 struct TObjEneRe4Sorcerer : public TObjEneDD_ST {
     TObjEneRe4Sorcerer(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneRe4Sorcerer();

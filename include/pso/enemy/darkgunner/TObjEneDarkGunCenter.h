@@ -6,6 +6,19 @@
 
 class TObject;
 
+// The states of run_task's switch. FIND_PLAYER turns the gunners to face the nearest visible player, PRE_MOVE waits
+// 90 frames before the first move_gunners and LANDING waits for all_gunners_landed (210 frames at most). After
+// LANDING, ATTACK and HIDE, SELECT_DEATH_GUNNER moves the gunners again and picks the next death gunner.
+enum TObjEneDarkGunCenter_state {
+    DARK_GUN_CENTER_STATE_FIND_PLAYER = 0,
+    DARK_GUN_CENTER_STATE_PRE_MOVE = 1,
+    DARK_GUN_CENTER_STATE_LANDING = 2,
+    DARK_GUN_CENTER_STATE_SELECT_DEATH_GUNNER = 3,
+    DARK_GUN_CENTER_STATE_MOVE = 4,   // move_gunners, 120 frames
+    DARK_GUN_CENTER_STATE_ATTACK = 5, // start_gunners_attack, 420 frames
+    DARK_GUN_CENTER_STATE_HIDE = 6,   // hide_gunners, 120 frames
+};
+
 // Groups the TObjEneDarkGunner of its room that share its parameters[0] and drives them.
 struct TObjEneDarkGunCenter : public TObjEnemy {
     TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_data);
@@ -23,7 +36,7 @@ struct TObjEneDarkGunCenter : public TObjEnemy {
     s32 select_death_gunner();
     void gather_gunners();
     void run_demo_task();
-    s32 state;           // run_task's switch
+    TObjEneDarkGunCenter_state state;
     s32 state_timer;     // counts the current state down
     s32 gunner_count;    // linked gunners, gathered each frame by gather_gunners
     s32 selected_gunner; // the one select_death_gunner picks in turn
