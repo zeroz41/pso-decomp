@@ -773,7 +773,7 @@ void TObjEneBalClawBody::set_form(s32 form) {
         this->set_model(0);
         this->clear_all_status_effects();
         if (!(this->behavior_flags & 0x40000)) {
-            this->hp = this->hp / (this->child_count + 1);
+            this->hp /= this->child_count + 1;
             if (this->hp <= 0) {
                 this->hp = 1;
             }
@@ -798,7 +798,7 @@ void TObjEneBalClawBody::set_form(s32 form) {
                 }
             }
             if (n > 0) {
-                this->hp = this->hp / (n + 1);
+                this->hp /= n + 1;
                 for (j = 0; j < this->child_count; j++) {
                     if ((ent = get_enemy_entity(this->child_ids[j])) != NULL) {
                         ent->set_hp_clamped(this->hp);

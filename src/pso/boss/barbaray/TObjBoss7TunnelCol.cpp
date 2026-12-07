@@ -414,7 +414,7 @@ TObjBoss7TunnelSegment::~TObjBoss7TunnelSegment() {}
 
 void TObjBoss7TunnelSegment::run_task() {
     position.x = controller->get_segment_x();
-    position.z = position.z - controller->get_scroll_speed();
+    position.z -= controller->get_scroll_speed();
     if (kind == 4) {
         controller->copy_position(&position);
     }

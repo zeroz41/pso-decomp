@@ -42,7 +42,7 @@ void TItemWeaponPartisan::update_weapon() {
 
     if (get_item_index() == 6) {
         speed = owner->get_actor_meseta() / 100000;
-        speed = speed * ANGLE_DEGREES(3);
+        speed *= ANGLE_DEGREES(3);
         if (speed > ANGLE_DEGREES(30)) {
             speed = ANGLE_DEGREES(30);
         }

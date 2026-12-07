@@ -201,7 +201,7 @@ s32 TItemWeapon::is_identified() {
 
 void TItemWeapon::refresh_special() {
     if (!is_identified()) {
-        special_selector = special_selector & 0x7F;
+        special_selector &= 0x7F;
     }
     apply_model_params();
 }
@@ -890,7 +890,7 @@ void TItemWeapon::write_item_data(TItemData *data) {
         data->data1.data_u8[4] = 0;
     }
     if (ok == 0) {
-        data->data1.data_u8[4] = data->data1.data_u8[4] | weapon_unidentified_flag;
+        data->data1.data_u8[4] |= weapon_unidentified_flag;
     }
 }
 

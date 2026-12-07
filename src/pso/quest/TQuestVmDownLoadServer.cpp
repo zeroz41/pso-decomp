@@ -1051,7 +1051,7 @@ void TQuestVmDownLoadServer::check_client_connections() {
             this->card_mask = 0;
             do {
                 if (TAdPlayerLoadGC::probe_card_slot(chan) != 0) {
-                    this->card_mask = this->card_mask | (1 << chan);
+                    this->card_mask |= 1 << chan;
                 }
                 chan += 1;
             } while (chan < 8);

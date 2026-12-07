@@ -95,14 +95,14 @@ void MagNodeOscillationState::update() {
                 value = minimum;
             }
         } else if (flags & 8) {
-            value = value + speed;
+            value += speed;
             limit = maximum;
             if (limit < value) {
                 value = limit;
                 flags &= ~8;
             }
         } else {
-            value = value - speed;
+            value -= speed;
             if (value < (limit = minimum)) {
                 value = limit;
                 flags |= 8;
@@ -188,7 +188,7 @@ void MagStats::add_def(s16 amount) {
     if (amount > 0 || (amount < 0 && -amount < progress)) {
         level = get_level();
         if (level < 200) {
-            def = def + amount;
+            def += amount;
             return;
         }
         if (level == 200) {
@@ -196,7 +196,7 @@ void MagStats::add_def(s16 amount) {
             if (room < amount) {
                 amount = room;
             }
-            def = def + amount;
+            def += amount;
         }
     }
 }
@@ -210,7 +210,7 @@ void MagStats::add_pow(s16 amount) {
     if (amount > 0 || (amount < 0 && -amount < progress)) {
         level = get_level();
         if (level < 200) {
-            pow = pow + amount;
+            pow += amount;
             return;
         }
         if (level == 200) {
@@ -218,7 +218,7 @@ void MagStats::add_pow(s16 amount) {
             if (room < amount) {
                 amount = room;
             }
-            pow = pow + amount;
+            pow += amount;
         }
     }
 }
@@ -232,7 +232,7 @@ void MagStats::add_dex(s16 amount) {
     if (amount > 0 || (amount < 0 && -amount < progress)) {
         level = get_level();
         if (level < 200) {
-            dex = dex + amount;
+            dex += amount;
             return;
         }
         if (level == 200) {
@@ -240,7 +240,7 @@ void MagStats::add_dex(s16 amount) {
             if (room < amount) {
                 amount = room;
             }
-            dex = dex + amount;
+            dex += amount;
         }
     }
 }
@@ -254,7 +254,7 @@ void MagStats::add_mind(s16 amount) {
     if (amount > 0 || (amount < 0 && -amount < progress)) {
         level = get_level();
         if (level < 200) {
-            mind = mind + amount;
+            mind += amount;
             return;
         }
         if (level == 200) {
@@ -262,7 +262,7 @@ void MagStats::add_mind(s16 amount) {
             if (room < amount) {
                 amount = room;
             }
-            mind = mind + amount;
+            mind += amount;
         }
     }
 }
@@ -278,7 +278,7 @@ void MagStats::add_iq(s32 amount) {
 }
 
 void MagStats::add_synchro(s32 amount) {
-    synchro = synchro + amount;
+    synchro += amount;
     if (synchro < 0) {
         synchro = 0;
     }

@@ -427,7 +427,7 @@ void TWindowFukidasi::init_flags(s32 flags) {
     this->display_age = 0.0f;
     this->set_depth(60000.0f);
     if (this->is_closed()) {
-        this->window_flags = this->window_flags | 1;
+        this->window_flags |= 1;
     }
     this->balloon_flags = (u8)(this->balloon_flags & ~0x50);
     if (flags & 2) {
@@ -1008,7 +1008,7 @@ s32 TWindowFukidasi::approach(f32 target) {
         this->tail_scale = target;
         return 1;
     }
-    this->tail_scale = this->tail_scale + x;
+    this->tail_scale += x;
     return 0;
 }
 

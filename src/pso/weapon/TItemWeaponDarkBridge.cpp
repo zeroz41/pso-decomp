@@ -66,5 +66,5 @@ void TItemWeaponDarkBridge::update_weapon() {
             add_actor_tp(owner, half);
         }
     }
-    update_count = update_count + 1;
+    update_count += 1;
 }

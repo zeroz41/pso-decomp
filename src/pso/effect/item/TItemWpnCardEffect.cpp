@@ -235,7 +235,7 @@ void TItemWpnCardModelEffect::update_fade() {
             color.a = 0.0f;
         }
     } else {
-        color.a = color.a - 0.25f;
+        color.a -= 0.25f;
         if (color.a < -1.0f) {
             color.a = -1.0f;
         }

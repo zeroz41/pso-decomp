@@ -1146,7 +1146,7 @@ void TObjCMAssignMenu::draw_assign_sprites() {
         idx = 0;
         pos.y = 152.0f;
         bit = 1;
-        a = a * a;
+        a *= a;
         for (i = 0; i < item_count; bit <<= 1, idx++, i++, pos.x += step) {
             while (!(bit & item_mask)) {
                 bit <<= 1;
@@ -1172,7 +1172,7 @@ void TObjCMAssignMenu::draw_assign_icons() {
         idx = 0;
         pos.y = 152.0f;
         bit = 1;
-        a = a * a;
+        a *= a;
         for (i = 0; i < item_count; i++, pos.x += step) {
             while (!(bit & item_mask)) {
                 bit <<= 1;

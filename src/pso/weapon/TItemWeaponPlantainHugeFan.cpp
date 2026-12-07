@@ -49,7 +49,7 @@ TItemShootPlantainHugeFan::TItemShootPlantainHugeFan(TItemWeapon *owner, const V
 }
 
 void TItemShootPlantainHugeFan::hook() {
-    rot.z = rot.z + ANGLE_DEGREES(72);
+    rot.z += ANGLE_DEGREES(72);
 }
 
 void TItemShootPlantainHugeFan::render() {

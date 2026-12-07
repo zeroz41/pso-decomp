@@ -306,8 +306,8 @@ void TObjNpcBase::update_wandering() {
         rotate_matrix_y(0, angle);
         rotate_vector_by_matrix(0, &v, &v);
         pop_matrix();
-        v.x = v.x * parameters[0];
-        v.z = v.z * parameters[0];
+        v.x *= parameters[0];
+        v.z *= parameters[0];
         vec3_add_to(&v, &home_position);
         if (100.0f < horizontal_distance_squared(&v, &position)) {
             select_enemy_destination(this, v, 0);

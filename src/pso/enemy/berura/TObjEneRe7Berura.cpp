@@ -359,7 +359,7 @@ void TObjEneRe7Berura::run_task() {
     }
     if (update_status_effects() != 4) {
         update_action_state();
-        texture_scroll = texture_scroll + texture_scroll_speed;
+        texture_scroll += texture_scroll_speed;
         texture_scroll = (u8)texture_scroll;
     }
     update_collision_center();
@@ -681,7 +681,7 @@ void TObjEneRe7Berura::state_attack(s32 reason) {
         set_intangible();
         flags = status_flags;
         status_flags = flags & ~(BERURA_HIDDEN | BERURA_NO_FLINCH);
-        status_flags = status_flags | BERURA_BODY_FADE;
+        status_flags |= BERURA_BODY_FADE;
         this->set_next_mode(3);
         body_fade.start_fade_in();
         play_area_se_with_particle(&position);
@@ -749,7 +749,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
                 accum += 0.5f;
                 texture_scroll_speed = floor_to_float(accum);
                 if (texture_scroll_speed >= 12) {
-                    counter = counter | 2;
+                    counter |= 2;
                     texture_scroll_speed = 12;
                 }
             }
@@ -836,7 +836,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
                 update_velocity();
                 step = 2;
             } else {
-                counter = counter + 1;
+                counter += 1;
                 if (counter > 60) {
                     counter = 0;
                     step = 1;
@@ -931,7 +931,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
                 accum += 0.28f;
                 if (accum >= 20.0f) {
                     accum = 0.0f;
-                    step = step + 1;
+                    step += 1;
                     if ((step >= 2) && (destination_distance > 80.0f) && is_arm_ready() &&
                         (acquire_target_in_view() != 0)) {
                         step = 0;
@@ -1144,7 +1144,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
             }
             break;
         case 2:
-            counter = counter + 1;
+            counter += 1;
             if (counter >= 50) {
                 step = 0;
                 requested_action = 1;
@@ -1178,7 +1178,7 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        step = step + 1;
+        step += 1;
         if (target_angle > 0) {
             target_angle -= 0xB;
             v = (target_angle > 0x100) ? 0x100 : target_angle;
@@ -1200,7 +1200,7 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         status_flags &= ~BERURA_NO_FLINCH;
-        dizzy_level = dizzy_level + 1;
+        dizzy_level += 1;
         node1_color = -1;
         texture_scroll_speed = 12;
         reset_turn_total();
@@ -1213,8 +1213,8 @@ void TObjEneRe7Berura::state_patrol(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        status_flags = status_flags & ~(BERURA_HIDDEN | BERURA_BODY_FADE);
-        status_flags = status_flags | BERURA_NO_FLINCH;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE);
+        status_flags |= BERURA_NO_FLINCH;
         set_next_mode(9);
         step = 0;
         target_angle = rotation.y + 0x3800;
@@ -1229,12 +1229,12 @@ void TObjEneRe7Berura::state_patrol(s32 reason) {
         if (!is_motion_blending()) {
             play_speed = 1.6f;
         }
-        rotation.y = rotation.y + 0x280;
+        rotation.y += 0x280;
         update_ground_contact();
         check_collisions();
         break;
     case ENEMY_STATE_LEAVE:
-        status_flags = status_flags & ~BERURA_NO_FLINCH;
+        status_flags &= ~BERURA_NO_FLINCH;
         break;
     }
 }

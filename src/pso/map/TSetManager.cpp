@@ -2149,9 +2149,9 @@ void apply_room_transform(Vec *position, s32 *angles, SceneMaterialSection *room
     rotate_matrix_y(0, room->angles[1]);
     matrix_mult_vec(NULL, position, position);
     pop_matrix();
-    angles[0] = angles[0] + room->angles[0];
-    angles[1] = angles[1] + room->angles[1];
-    angles[2] = angles[2] + room->angles[2];
+    angles[0] += room->angles[0];
+    angles[1] += room->angles[1];
+    angles[2] += room->angles[2];
 }
 
 void apply_room_transform_to_enemy_rows(EnemySetRecord *rows, s32 count) {
