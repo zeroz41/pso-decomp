@@ -1512,7 +1512,7 @@ void TBoss8Dragon::apply_pillar_attack(Vec *pos, f32 radius) {
     this->setup_instance(pos, &s, this->attack_history);
 }
 
-void TBoss8Dragon::emit_effect(const Vec *pos, const DragonAttackParams *params, AreaAttackHistory *history) {
+void TBoss8Dragon::emit_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *history) {
     emit_enemy_effect(pos, params, history);
 }
 

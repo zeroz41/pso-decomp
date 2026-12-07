@@ -222,7 +222,7 @@ public:
         Vec *pos,
         u32 kind); // fireball impact attack at pos (boss8_dragon_fireball_impact_params); TBoss8DragonEffBullet::run_task
     void setup_breath_instance(Vec *pos, u32 kind, AreaAttackHistory *history);
-    void emit_effect(const Vec *pos, const DragonAttackParams *params, AreaAttackHistory *history);
+    void emit_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *history);
     void get_state_flags(const DragonAttackParams *params);
     void apply_ground_impact_attack();
     // As TBoss1Dragon::apply_foot_step_attack: the step attack at foot nodes 5/6 (side 0) or 3/4 (side 1).

@@ -777,27 +777,25 @@ void setup_attack_at_owner(TObjBase *owner, DragonAttackParams *params) {
     TObjEneDD::setup_instance(owner, &owner->position, params, NULL);
 }
 
-void TObjEneDD::emit_enemy_effect(const Vec *pos, const DragonAttackParams *params, AreaAttackHistory *attack_history) {
+void TObjEneDD::emit_enemy_effect(const Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history) {
     obj_ene_dd_instance->set_owner(this);
     obj_ene_dd_instance->set_position_from(pos);
     obj_ene_dd_instance->bodies->radius = params->radius;
-    // Store the hitbox flags before rereading the radius for dispatch.
-    static_cast<volatile CollisionBody *>(obj_ene_dd_instance->bodies)->flags = 0x9D03;
-    f32 radius = static_cast<const volatile DragonAttackParams *>(params)->radius;
+    obj_ene_dd_instance->bodies->flags = 0x9D03;
+    f32 radius = params->radius;
     if (radius > 100.0f) {
-        obj_ene_dd_instance->area_attack_deliver_physical(const_cast<AreaAttackContact *>(&params->contact),
-                                                          attack_history, radius);
+        obj_ene_dd_instance->area_attack_deliver_physical(&params->contact, attack_history, radius);
         return;
     }
-    obj_ene_dd_instance->call_vt16_with_default(const_cast<AreaAttackContact *>(&params->contact), attack_history);
+    obj_ene_dd_instance->call_vt16_with_default(&params->contact, attack_history);
 }
 
 void TObjEneDD::emit_effect(const Vec *pos, const DragonAttackParams *params) {
-    emit_enemy_effect(pos, params, NULL);
+    emit_enemy_effect(pos, const_cast<DragonAttackParams *>(params), NULL);
 }
 
 void TObjEneDD::emit_effect_at_position(const DragonAttackParams *params) {
-    emit_enemy_effect(&position, params, NULL);
+    emit_enemy_effect(&position, const_cast<DragonAttackParams *>(params), NULL);
 }
 
 void TObjEneDD::inflict_confusion(TObjChara *attacker, TObjChara *target) {
