@@ -20,10 +20,10 @@ public:
     virtual void render();
 
     s32 phase;
-    u8 unresolved_20[4];
+    u8 pad_20[4];
     s32 timing_rate;
     s32 elapsed_ticks;
-    u8 unresolved_2c[0x6E0];
+    u8 pad_2c[0x6E0];
     TAdRicoRingCtrl *ring_controller;
 
 public:
