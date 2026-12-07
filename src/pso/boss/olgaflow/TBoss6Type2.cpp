@@ -199,7 +199,6 @@ void copy_move_target(s32 *dest, s32 *boss6_type2_zero_vec) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 // The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
 #pragma push
 #pragma pool_data off
@@ -710,9 +709,6 @@ void TBoss6Type2::get_flow_soul_origin(Vec *out) {
     VecCopy(out, &node_positions[11]);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Type2::run_task() {
     TBoss6Type2BattleHandler handler;
     update_lower_contact_delta();
@@ -751,8 +747,6 @@ void TBoss6Type2::run_task() {
     update_part_positions();
     this->prev_hp = (s32)this->hp;
 }
-
-#pragma pop
 
 void TBoss6Type2::set_action_state(s32 action) {
     s32 i;

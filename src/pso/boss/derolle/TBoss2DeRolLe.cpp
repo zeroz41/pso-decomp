@@ -625,10 +625,6 @@ void TBoss2DeRolLe::reset_parts() {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_loop_invariants off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent), part_group(NULL) {
     u16 id;
@@ -1069,17 +1065,12 @@ void TBoss2DeRolLe::set_position_index(s32 index) {
     rotation.z = 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss2DeRolLe::set_move_target_point(s32 index) {
     VecCopy(&destination, &TBoss2DeRolLe::position_point_table[index]);
     VecCopy(&destination_direction, &destination);
     subtract_vector(&destination_direction, &position);
     destination_distance = normalize_vector_xz(&destination_direction);
 }
-
-#pragma pop
 
 // Puts the body at the side of position_index it swims out from (the TBoss7DeRolLeC twin is
 // set_swim_direction); the callers pass position_index, which it reads itself.
@@ -1143,9 +1134,6 @@ void TBoss2DeRolLe::init_head_params() {
     motion_z.init_params(5.0f, fabs_float(500.0f - position.z), 0.08f);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TBoss2DeRolLe::update_phase_is_done() {
     motion_z.advance();
     switch (travel_step_zx) {
@@ -1166,8 +1154,6 @@ s32 TBoss2DeRolLe::update_phase_is_done() {
     }
     return travel_step_zx == 2;
 }
-
-#pragma pop
 
 void TBoss2DeRolLe::init_movement() {
     travel_step_xz = 0;
@@ -1637,9 +1623,6 @@ s32 TBoss2DeRolLe::spawn_trap(s32 id, void *owner, Vec *pos) {
     return play_persistent_sound(id, owner, pos, 0, 0);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss2DeRolLe::advance_phase_wrap() {
     f32 phase;
     pulse_phase = pulse_phase + pulse_speed;
@@ -1648,8 +1631,6 @@ void TBoss2DeRolLe::advance_phase_wrap() {
         pulse_phase = phase - 2.0f;
     }
 }
-
-#pragma pop
 
 #define SWAP_COLOR_HALVES(x) ((((x) & 0xFF00) << 16) | ((x) >> 16) | (((x) & 0xFF) << 16))
 

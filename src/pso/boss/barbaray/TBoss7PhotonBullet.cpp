@@ -84,9 +84,6 @@ TBoss7PhotonBullet::~TBoss7PhotonBullet() {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TBoss7PhotonBullet::run_task() {
     s32 i;
     if (travel.y > 18.7f) {
@@ -129,8 +126,6 @@ void TBoss7PhotonBullet::run_task() {
         queue_destruction();
     }
 }
-
-#pragma pop
 
 void TBoss7PhotonBullet::render() {
     if (grounded & 1) {

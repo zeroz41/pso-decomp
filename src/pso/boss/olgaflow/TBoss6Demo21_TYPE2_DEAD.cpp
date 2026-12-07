@@ -120,9 +120,6 @@ TBoss6Demo21_TYPE2_DEAD::~TBoss6Demo21_TYPE2_DEAD() {
     }
 }
 
-#pragma push
-#pragma pool_data off
-
 void TBoss6Demo21_TYPE2_DEAD::run_task() {
     Vec points[3];
     if ((frame += 0.7f) > 499.0f) {
@@ -237,8 +234,6 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         queue_destruction();
     }
 }
-
-#pragma pop
 
 void TBoss6Demo21_TYPE2_DEAD::render() {
     draw_fading_model_4();

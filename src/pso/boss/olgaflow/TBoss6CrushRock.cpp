@@ -84,9 +84,6 @@ TBoss6CrushRock::TBoss6CrushRock(TObject *parent, const Vec *point, s32 model_in
 
 TBoss6CrushRock::~TBoss6CrushRock() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6CrushRock::run_task() {
     if (!is_falz_alive()) {
         queue_destruction();
@@ -107,8 +104,6 @@ void TBoss6CrushRock::run_task() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss6CrushRock::render() {
     if (is_falz_alive()) {

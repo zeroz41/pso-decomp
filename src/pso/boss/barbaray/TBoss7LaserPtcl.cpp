@@ -70,10 +70,6 @@ TBoss7LaserPtcl::~TBoss7LaserPtcl() {
     this->destroy_particles();
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 void TBoss7LaserPtcl::run_task() {
     Vec step;
     Vec point;
@@ -110,8 +106,6 @@ void TBoss7LaserPtcl::run_task() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss7LaserPtcl::render() {}
 

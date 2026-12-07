@@ -372,9 +372,6 @@ void TBoss4DarkFalz::run_task() {
 
 void TBoss4DarkFalz::render() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4DarkFalz::update_roar_sound_timer() {
     s32 state;
     s32 timer;
@@ -398,8 +395,6 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss4DarkFalz::freeze_all_players() {
     s32 i;
@@ -550,9 +545,6 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
 
 #pragma push
 #pragma cplusplus off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void copy_set_entry(void *arg0p, void *arg1p) {
 #define o ((struct SetEntryCopy *)arg0p)

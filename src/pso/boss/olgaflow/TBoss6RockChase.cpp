@@ -66,9 +66,6 @@ TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_
 
 TBoss6RockChase::~TBoss6RockChase() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6RockChase::run_task() {
     s32 delay;
     if (TObjEneDD::query_teammate_state() == 0) {
@@ -97,8 +94,6 @@ void TBoss6RockChase::run_task() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss6RockChase::render() {
     push_matrix();

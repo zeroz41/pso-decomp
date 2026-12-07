@@ -223,9 +223,6 @@ Boss6Point *copy_boss6_type1_vec(Boss6Point *dest, Boss6Point *source) {
     return dest;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEnemy(parent) {
     EnemyStateRecord record;
     s32 i;
@@ -292,8 +289,6 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     VecCopy(&last_beam_point, &position);
     set_action_state(BOSS6_TYPE1_ACTION_APPEAR);
 }
-
-#pragma pop
 
 TBoss6Type1::~TBoss6Type1() {
     s32 i;
@@ -499,7 +494,6 @@ void TBoss6Type1::choose_attack() {
 }
 
 #pragma push
-#pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 

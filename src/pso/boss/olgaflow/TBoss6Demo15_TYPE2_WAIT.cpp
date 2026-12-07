@@ -48,7 +48,6 @@ TBoss6Demo15_TYPE2_WAIT *TBoss6Demo15_TYPE2_WAIT::alloc(TBoss6PlotFalz *plot) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_propagation off
 
 TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject(plot) {

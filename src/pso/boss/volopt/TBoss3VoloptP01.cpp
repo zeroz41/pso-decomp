@@ -653,9 +653,6 @@ s32 TBoss3VoloptP01::update_rise() {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TBoss3VoloptP01::update_sink() {
     y_offset -= 2.9333334f;
     if (y_offset <= -40.0f) {
@@ -666,8 +663,6 @@ s32 TBoss3VoloptP01::update_sink() {
     }
     return 0;
 }
-
-#pragma pop
 
 void TBoss3VoloptP01::enter_state_machine() {
     if (!test_actor_flags(0x04000800)) {

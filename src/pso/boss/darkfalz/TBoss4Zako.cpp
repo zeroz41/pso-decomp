@@ -219,9 +219,6 @@ void TBoss4Zako::update_rise_state() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Zako::update_move_to_target_state() {
     Vec d;
     f32 limit;
@@ -266,8 +263,6 @@ void TBoss4Zako::update_move_to_target_state() {
     velocity.z *= speed;
     vec3_add_to(&position, &velocity);
 }
-
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -330,11 +325,6 @@ void TBoss4Zako::set_state3() {
     state = BOSS4_ZAKO_STATE_SINK;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma auto_inline off
-#pragma inline_depth(2)
-
 void TBoss4Zako::apply_contact_damage() {
     DirectAttackPayload hit;
     s32 lim;
@@ -360,8 +350,6 @@ void TBoss4Zako::apply_contact_damage() {
     hit.power = atp;
     p->receive_direct_attack(this, hit, 0, -1, -1);
 }
-
-#pragma pop
 
 TBoss4Uro *TBoss4Uro::create(TBoss4ZakoSetData *set_data) {
     return new TBoss4Uro(new TObjControl(tl_04), set_data);
@@ -507,9 +495,6 @@ void TBoss4Uro::update_target_position() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Uro::update_orbit_velocity() {
     f32 tx;
     f32 tz;
@@ -544,8 +529,6 @@ void TBoss4Uro::update_orbit_velocity() {
         velocity.z *= speed;
     }
 }
-
-#pragma pop
 
 void TBoss4Uro::update_sink_state() {
     f32 y;

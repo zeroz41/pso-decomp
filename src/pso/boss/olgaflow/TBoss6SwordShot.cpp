@@ -120,9 +120,6 @@ TBoss6SwordWave::TBoss6SwordWave(TBoss6Type2 *owner, const Vec *position, s32 st
 
 TBoss6SwordWave::~TBoss6SwordWave() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6SwordWave::run_task() {
     f32 timer;
     if (TObjEneDD::query_teammate_state() == 0) {
@@ -143,8 +140,6 @@ void TBoss6SwordWave::run_task() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss6SwordWave::render() {}
 

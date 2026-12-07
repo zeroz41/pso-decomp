@@ -393,9 +393,6 @@ void TBoss4Type1::run_death_reaction() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Type1::run_task() {
     void (TBoss4Type1::*act)();
     if (owner->is_floor_leader()) {
@@ -422,8 +419,6 @@ void TBoss4Type1::run_task() {
     hp_ratio = (f32)hp / (f32)referenceHp;
 }
 
-#pragma pop
-
 void TBoss4Type1::render() {
     push_players_out_of_colliders();
     render_effects();
@@ -444,9 +439,6 @@ void TBoss4Type1::render_effects() {
     pop_matrix();
     end_effect_render();
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TBoss4Type1::update_boss4_phase_timer() {
     f32 frame;
@@ -481,8 +473,6 @@ void TBoss4Type1::update_boss4_phase_timer() {
     }
 }
 
-#pragma pop
-
 void TBoss4Type1::set_motion_index(s32 index) {
     if (index != -1) {
         anim = index;
@@ -490,9 +480,6 @@ void TBoss4Type1::set_motion_index(s32 index) {
         anim_mode = boss4_type1_motion_states[index].kind;
     }
 }
-
-#pragma push
-#pragma opt_propagation off
 
 // Body parts 2..4 are the three heads (boss4_type1_model_ids models 5, 4, 6), each with a node capture.
 void TBoss4Type1::draw_parts() {
@@ -530,8 +517,6 @@ void TBoss4Type1::draw_parts() {
     clear_motion_packed_rotation();
     hit = 0;
 }
-
-#pragma pop
 
 s32 TBoss4Type1::calc_slot_angle(s32 slot, s32 turn) {
     return boss4_type1_slot_angles[slot] + (turn - 1) * ANGLE_DEGREES(90);

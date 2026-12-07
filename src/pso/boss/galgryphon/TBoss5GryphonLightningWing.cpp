@@ -16,8 +16,6 @@
 
 const char *TBoss5GryphonLightningWing::name = "TBoss5GryphonLightningWing";
 
-#pragma opt_lifetimes off
-
 TBoss5GryphonLightningWing *TBoss5GryphonLightningWing::spawn_corner(TObject *parent, Vec *start, Vec *target,
                                                                      s32 grow_frames, s32 hold_frames) {
     Vec corner;
@@ -71,9 +69,6 @@ TBoss5GryphonLightningWing::TBoss5GryphonLightningWing(TObject *parent, Vec *sta
 
 TBoss5GryphonLightningWing::~TBoss5GryphonLightningWing() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss5GryphonLightningWing::run_task() {
     Vec pos;
     this->life_progress = (f32)this->age / (f32)this->life_frames;
@@ -95,8 +90,6 @@ void TBoss5GryphonLightningWing::run_task() {
         this->queue_destruction();
     }
 }
-
-#pragma pop
 
 void TBoss5GryphonLightningWing::render() {}
 

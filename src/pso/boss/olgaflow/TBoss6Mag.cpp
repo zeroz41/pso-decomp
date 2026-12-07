@@ -53,8 +53,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const char *boss6_mag_name = "TBoss6Mag";
 const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { { 555, -1 }, { 556, -1 }, { 537, -1 }, { 542, 0 } };
@@ -415,9 +413,6 @@ void TBoss6Mag::sync_hp_apply_damage() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Mag::decay_glow_and_calc_hp_ratio() {
     hit_flash += -0.06666667f;
     if (hit_flash < 0.0f) {
@@ -425,8 +420,6 @@ void TBoss6Mag::decay_glow_and_calc_hp_ratio() {
     }
     hp_ratio = (f32)hp / (f32)referenceHp;
 }
-
-#pragma pop
 
 void TBoss6Mag::init_segment_angle_range() {
     ActorParamBlock *params = param_block;

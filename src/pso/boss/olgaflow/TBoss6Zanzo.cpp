@@ -11,8 +11,6 @@
 #include "pso/boss/olgaflow/TBoss6Zanzo.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 const char *TBoss6Zanzo::name = "TBoss6Zanzo";
 
 TBoss6Zanzo *TBoss6Zanzo::create(TObject *parent, s32 points, s32 frames) {

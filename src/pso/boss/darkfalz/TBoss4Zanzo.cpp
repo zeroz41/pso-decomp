@@ -15,7 +15,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/object/base/TObjBase.h"
 #pragma inline_depth(1)
-#pragma dont_inline off
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
@@ -301,9 +300,6 @@ void TBoss4Type2::init_hanger() {
     end_effect_render();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Type2::update_phase_timer() {
     f32 frame;
     anim_looped = 0;
@@ -336,8 +332,6 @@ void TBoss4Type2::update_phase_timer() {
         anim_frame = 0.0f;
     }
 }
-
-#pragma pop
 
 void TBoss4Type2::set_attack_pattern_by_index(s32 index) {
     if (index != -1) {

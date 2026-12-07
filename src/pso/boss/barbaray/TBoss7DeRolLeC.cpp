@@ -731,15 +731,11 @@ f32 boss7_derolle_c_particle_limits[3] = { 32.0f, 30.0f, 30.0f };
 
 extern "C" {
 
-#pragma push
-
 static inline void add_crawfish_slot_base(CrawfishSlotOffset &offset) {
     offset.value += 11;
     offset.value = (s16)offset.value;
 }
 }
-
-#pragma pop
 
 NJS_OBJECT boss7_derolle_light_pool[11];
 
@@ -1130,8 +1126,6 @@ void TBoss7DeRolLeC::update_or_dispatch() {
 }
 
 #pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
 
 void TBoss7DeRolLeC::refresh_target() {}
 
@@ -1306,9 +1300,6 @@ s32 TBoss7DeRolLeC::is_all_parts_done() {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 u32 TBoss7DeRolLeC::update_anim_state() {
     u8 done;
     motion_z.advance();
@@ -1337,11 +1328,6 @@ u32 TBoss7DeRolLeC::update_anim_state() {
     }
     return done;
 }
-
-#pragma pop
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 u32 TBoss7DeRolLeC::update_phase_settling() {
     u8 done;
@@ -1378,8 +1364,6 @@ u32 TBoss7DeRolLeC::update_phase_settling() {
     return done;
 }
 
-#pragma pop
-
 u32 TBoss7DeRolLeC::update_tail_anim_state() {
     u8 done;
     motion_z.advance();
@@ -1408,9 +1392,6 @@ u32 TBoss7DeRolLeC::update_tail_anim_state() {
     }
     return done;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 u32 TBoss7DeRolLeC::update_phase_rising() {
     f32 speed;
@@ -1449,8 +1430,6 @@ u32 TBoss7DeRolLeC::update_phase_rising() {
     }
     return done;
 }
-
-#pragma pop
 
 void TBoss7DeRolLeC::spawn_photon_pad(s32 joint, s32 shot_level) {
     s32 angle;
@@ -2089,9 +2068,6 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
     u32 b;
     switch (event) {
@@ -2194,8 +2170,6 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
         return;
     }
 }
-
-#pragma pop
 
 // Moves the body from point position_slot of boss7_derolle_c_position_points to point next_position_slot (every
 // BARBA_RAY_MODE_TRAVEL_* mode, BARBA_RAY_MODE_SUBMERGE and BARBA_RAY_MODE_EMERGE): one TBoss2MotionProfile profile per
@@ -3100,9 +3074,6 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -3189,8 +3160,6 @@ void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index) {
     s32 joint;
@@ -4106,7 +4075,6 @@ void TBoss7DeRolLeC::save_joint_polygons() {
 }
 
 #pragma push
-#pragma inline_depth(4)
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 

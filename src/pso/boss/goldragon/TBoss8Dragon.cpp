@@ -1594,8 +1594,6 @@ void TBoss8Dragon::select_freeze_target() {
     this->target_client_id = client_id;
 }
 
-#pragma push
-
 void TBoss8Dragon::freeze_player_at_self() {
     TObjPlayer *player = get_player_by_client_id(this->target_client_id);
     if (player != NULL) {
@@ -1611,8 +1609,6 @@ void TBoss8Dragon::freeze_player_at_self() {
     }
     TBoss8Dragon::clear_player_control();
 }
-
-#pragma pop
 
 void TBoss8Dragon::release_grabbed_player() {
     s32 pick_next;
@@ -4012,9 +4008,6 @@ void TBoss8Dragon::update_controlled_burrow_state(s32 event) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss8Dragon::handle_walk_state(s32 event) {
     f32 dir_z;
     f32 dir_x;
@@ -4084,8 +4077,6 @@ void TBoss8Dragon::handle_walk_state(s32 event) {
     }
 }
 
-#pragma pop
-
 void TBoss8Dragon::state_circle_flight(s32 event) {
     s32 step;
     switch (event) {
@@ -4134,9 +4125,6 @@ void TBoss8Dragon::state_circle_flight(s32 event) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss8Dragon::handle_fall_state(s32 event) {
     f32 speed;
     f32 dir_z;
@@ -4184,8 +4172,6 @@ void TBoss8Dragon::handle_fall_state(s32 event) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss8Dragon::update_vanish_walk_state(s32 event) {
     f32 speed_param;

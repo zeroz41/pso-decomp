@@ -74,9 +74,6 @@ TObjBoss2DustCtrl::TObjBoss2DustCtrl(TObject *parent) : TObject(parent) {
 
 TObjBoss2DustCtrl::~TObjBoss2DustCtrl() {}
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjBoss2DustCtrl::run_task() {
     s32 *ang;
     TrailStripVertex *out;
@@ -107,8 +104,6 @@ void TObjBoss2DustCtrl::run_task() {
     }
     pop_matrix();
 }
-
-#pragma pop
 
 s32 TObjBoss2DustCtrl::next_strip_slot() {
     s32 slot = TObjBoss2DustCtrl_dust_counter;

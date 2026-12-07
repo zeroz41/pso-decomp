@@ -89,9 +89,6 @@ Mtx34 df_captured_matrix_pair[2];
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjDFUsoTower *TObjDFUsoTower::create(TObject *parent) {
     return new TObjDFUsoTower(parent);
 }
@@ -138,8 +135,6 @@ void TObjDFUsoTower::run_task() {
         break;
     }
 }
-
-#pragma pop
 
 void TObjDFUsoTower::render() {
     f32 alpha;
@@ -831,9 +826,6 @@ TObjDFYutai::TObjDFYutai(TObject *parent, s32 kind, u16 player_id) : TObject(par
 
 TObjDFYutai::~TObjDFYutai() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjDFYutai::run_task() {
     f32 progress;
     if (!is_player_in_boss_area(player_id)) {
@@ -853,9 +845,6 @@ void TObjDFYutai::run_task() {
     }
 }
 
-#pragma pop
-
-#pragma dont_inline off
 #pragma inline_depth(1)
 #pragma fp_contract on
 

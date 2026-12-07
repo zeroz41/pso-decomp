@@ -30,7 +30,6 @@ static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 // Returns 1 on the frame the piece falls past the deck into the sea.
 s32 BarbaRayBreakupPiece::update() {

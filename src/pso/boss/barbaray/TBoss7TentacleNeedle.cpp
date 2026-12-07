@@ -425,9 +425,6 @@ void TBoss7Tentacle::switch_state() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss7Tentacle::update_extend_amount() {
     if (flags & HIDDEN) {
         scale.z = scale.z - 0.1f;
@@ -441,8 +438,6 @@ void TBoss7Tentacle::update_extend_amount() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss7Tentacle::render() {
     s32 i;

@@ -207,10 +207,6 @@ void TBoss6MagMine::state_0() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TBoss6MagMine::state_1() {
     position.x = destination.x;
     position.z = destination.z;
@@ -221,11 +217,6 @@ void TBoss6MagMine::state_1() {
         state = 2;
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
 
 void TBoss6MagMine::state_2() {
     f32 frame;
@@ -242,8 +233,6 @@ void TBoss6MagMine::state_2() {
         state = 3;
     }
 }
-
-#pragma pop
 
 void TBoss6MagMine::state_3() {
     explode();

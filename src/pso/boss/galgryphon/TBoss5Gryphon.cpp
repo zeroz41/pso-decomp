@@ -85,8 +85,6 @@
 #include "pso/boss/galgryphon/TBoss5GryphonLightningHorn.h"
 #include "pso/boss/galgryphon/TBoss5GryphonLightningWing.h"
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 #include "pso/audio/SoundRequests.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/ActorCollision.h"
@@ -230,8 +228,6 @@ extern Vec gryphon_particle_position_vec;
 typedef void (TBoss5Gryphon::*StateAction)(s32 event); // dispatch_action passes on its event
 }
 const f32 gryphon_max_floor_height = 6.0f;
-#pragma push
-#pragma inline on
 extern "C" {
 static inline StateAction *dispatch_state_actions() {
     static StateAction actions[GAL_GRYPHON_MODE_COUNT] = {
@@ -274,7 +270,6 @@ static inline StateAction *dispatch_state_actions() {
     return actions;
 }
 }
-#pragma pop
 extern "C" {
 CurvePathPoint boss5_gryphon_landing_bezier_points[4] = {
     { { 0.0f, 67.0f, 0.0f }, 0.0f },
@@ -292,8 +287,6 @@ Vec gryphon_left_horn_lightning_offset = { -25.0f, 0.0f, 69.0f };
 Vec gryphon_right_horn_lightning_offset = { 19.0f, 0.0f, 69.0f };
 typedef void (TBoss5Gryphon::*ScriptAction)(Boss5GryphonMotionEntry *, Boss5GryphonActionStep *);
 }
-#pragma push
-#pragma inline on
 extern "C" {
 static inline ScriptAction *script_step_actions() {
     static ScriptAction actions[GAL_GRYPHON_MODE_COUNT] = {
@@ -336,7 +329,6 @@ static inline ScriptAction *script_step_actions() {
     return actions;
 }
 }
-#pragma pop
 extern "C" {
 Vec gryphon_particle_enable_pos = { 0.0f, -10000.0f, 0.0f };
 Vec gryphon_particle_position_vec = { 0.0f, -10000.0f, 0.0f };
@@ -3424,14 +3416,9 @@ void TBoss5Gryphon::set_random_param(Boss5GryphonMotionEntry *motion, Boss5Gryph
     motion->args.seed = (s32)(gryphon_u32_range * (gryphon_random_unit_scale * (f32)rand()));
 }
 
-#pragma push
-#pragma scheduling off
-
 f32 TBoss5Gryphon::random_float_in_table_range(Boss5GryphonActionStep *step, s32 i) {
     return random_in_range(step->floats[i].min, step->floats[i].range);
 }
-
-#pragma pop
 
 f32 TBoss5Gryphon::random_in_range(f32 min, f32 range) {
     return __fmadds(range, gryphon_random_unit_scale * (f32)rand(), min);

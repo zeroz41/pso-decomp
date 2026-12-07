@@ -433,9 +433,6 @@ void TBoss4Type3::draw() {
     end_effect_render();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Type3::update_phase_timer() {
     f32 frame;
     anim_looped = 0;
@@ -469,8 +466,6 @@ void TBoss4Type3::update_phase_timer() {
     }
 }
 
-#pragma pop
-
 void TBoss4Type3::set_anim_state(s32 index) {
     if (index != -1) {
         anim = index;
@@ -478,9 +473,6 @@ void TBoss4Type3::set_anim_state(s32 index) {
         anim_mode = TBoss4Type3::anim_state_table[index].kind;
     }
 }
-
-#pragma push
-#pragma opt_propagation off
 
 void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     f32 c;
@@ -523,8 +515,6 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
         TBoss6PlotFalz::update_camera_target();
     }
 }
-
-#pragma pop
 
 void ModelFadeEntry::copy_pair(ModelFadeEntry *from) {
     p = from->p;
@@ -610,9 +600,6 @@ void TBoss4Type3::release_state_effects() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Type3::update_scale_sound() {
     f32 prev;
     s32 s;
@@ -650,8 +637,6 @@ void TBoss4Type3::update_scale_sound() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss4Type3::send_action(s32 action) {
     if (owner != 0) {

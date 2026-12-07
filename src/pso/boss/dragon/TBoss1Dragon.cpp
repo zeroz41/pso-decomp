@@ -93,9 +93,7 @@ struct NJS_OBJECT;
 #include "pso/camera/CameraPlayback.h"
 #include "pso/system/PadRumble.h"
 #include "pso/object/base/TObjBase.h"
-#pragma inline_depth(1)
 #pragma auto_inline off
-#pragma dont_inline off
 #include <dolphin/mtx.h>
 #include <math.h>
 #include <stddef.h>
@@ -729,7 +727,6 @@ void TBoss1Dragon::clearControlOverride() {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
 #pragma opt_common_subs off
 
 TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
@@ -4545,9 +4542,6 @@ void TBoss1Dragon::handle_state(u32 reason) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss1Dragon::handle_walk_state(u32 reason) {
     f32 factor;
     f32 dx;
@@ -4623,8 +4617,6 @@ void TBoss1Dragon::handle_walk_state(u32 reason) {
     }
 }
 
-#pragma pop
-
 void TBoss1Dragon::state_circle_flight(u32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
@@ -4677,9 +4669,6 @@ void TBoss1Dragon::state_circle_flight(u32 reason) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss1Dragon::handle_fall_state(u32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
@@ -4729,8 +4718,6 @@ void TBoss1Dragon::handle_fall_state(u32 reason) {
         return;
     }
 }
-
-#pragma pop
 
 void TBoss1Dragon::update_wander_state(s32 reason) {
     switch (reason) {
@@ -5115,9 +5102,6 @@ void TBoss1Dragon::draw() {
     this->model = saved_model;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss1Dragon::render() {
     s32 view;
     NJS_OBJECT *saved_model;
@@ -5268,8 +5252,6 @@ void TBoss1Dragon::render() {
     this->sub_tasks.render_nodes();
     model_render_flags = saved_model_render_flags;
 }
-
-#pragma pop
 
 void TBoss1Dragon::render_shadows() {
     NJS_OBJECT *body_model;

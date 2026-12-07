@@ -840,9 +840,6 @@ void TBoss3VoloptP02::check_and_notify() {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TBoss3VoloptP02::update_back_attack() {
     s32 n;
     s32 i;
@@ -929,8 +926,6 @@ void TBoss3VoloptP02::update_back_attack() {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss3VoloptP02::update_pillar_heal_state() {
     if (behavior_flags & 0x40000) {
@@ -1166,11 +1161,6 @@ void TBoss3VoloptP02::reset_visual_state() {
     node_3f_color[7] = 0xff;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void TBoss3VoloptP02::spawn_breakup_models() {
     Vec pos;
     u32 flags = behavior_flags;
@@ -1184,13 +1174,6 @@ void TBoss3VoloptP02::spawn_breakup_models() {
         hide_model_nodes(breakup_flags_a);
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
 
 void TBoss3VoloptP02::break_off_part_b() {
     Vec pos;
@@ -1206,13 +1189,6 @@ void TBoss3VoloptP02::break_off_part_b() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void TBoss3VoloptP02::break_off_part_c() {
     Vec pos;
     u32 flags = behavior_flags;
@@ -1226,8 +1202,6 @@ void TBoss3VoloptP02::break_off_part_c() {
         play_sound_effect(0x4003A80F, &position, 0, 1);
     }
 }
-
-#pragma pop
 
 void TBoss3VoloptP02::trigger_breakup() {
     Vec pos;

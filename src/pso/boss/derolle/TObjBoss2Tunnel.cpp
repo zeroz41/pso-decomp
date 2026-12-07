@@ -80,9 +80,6 @@ TObjBoss2TunnelSlide::TObjBoss2TunnelSlide(TObject *parent) : TObject(parent) {
 
 TObjBoss2TunnelSlide::~TObjBoss2TunnelSlide() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjBoss2TunnelSlide::run_task() {
     f32 offset;
     frame = frame + 1;
@@ -98,8 +95,6 @@ void TObjBoss2TunnelSlide::run_task() {
         boss2_tunnel_slide_node_a->pos[0] = slide;
     }
 }
-
-#pragma pop
 
 void TObjBoss2Tunnel::clear_target_flags() {
     NJS_OBJECT *first;

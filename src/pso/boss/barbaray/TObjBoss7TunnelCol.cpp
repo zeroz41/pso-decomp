@@ -87,7 +87,6 @@ void TObjBoss7Tunnel::free_state() {}
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_loop_invariants off
 
 TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     s32 i;
@@ -222,9 +221,6 @@ void TObjBoss7Tunnel::double_scroll_speed() {
     scroll_speed *= 2.0f;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_last) {
     Vec position;
     scroll_offset += scroll_speed;
@@ -244,8 +240,6 @@ void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_l
         spawn(table[spawn_index], &position);
     }
 }
-
-#pragma pop
 
 #pragma fp_contract on
 

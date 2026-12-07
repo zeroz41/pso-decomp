@@ -79,9 +79,6 @@ TObjBoss7DustCtrl::TObjBoss7DustCtrl(TObject *parent) : TObject(parent) {
 
 TObjBoss7DustCtrl::~TObjBoss7DustCtrl() {}
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjBoss7DustCtrl::run_task() {
     s32 *ang;
     TrailStripVertex *out;
@@ -112,8 +109,6 @@ void TObjBoss7DustCtrl::run_task() {
     }
     pop_matrix();
 }
-
-#pragma pop
 
 s32 TObjBoss7DustCtrl::next_strip_slot() {
     s32 index = TObjBoss7DustCtrl_dust_counter;

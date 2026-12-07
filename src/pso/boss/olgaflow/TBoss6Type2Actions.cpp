@@ -539,9 +539,6 @@ void TBoss6Type2::start_flow_soul_effect() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Type2::update_charge_timer() {
     f32 progress;
     state_progress = (f32)state_timer / (f32)state_duration;
@@ -560,8 +557,6 @@ void TBoss6Type2::update_charge_timer() {
         set_action_state(BOSS6_TYPE2_ACTION_WAIT);
     }
 }
-
-#pragma pop
 
 void TBoss6Type2::init_speed_from_ratio() {
     static s32 speed_from_ratio = (s32)(30.0f / boss6_type2_b_wait_speed);

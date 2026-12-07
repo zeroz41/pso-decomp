@@ -13,8 +13,6 @@ const char *TBoss5GryphonLightning::class_name = "TBoss5GryphonLightning";
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
 
 TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 scale) : TObject(parent) {
     s32 i;

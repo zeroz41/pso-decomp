@@ -1130,7 +1130,6 @@ void TBoss3Volopt::update_phase2() {
 }
 
 #pragma push
-#pragma opt_lifetimes off
 #pragma fp_contract on
 
 void TBoss3Volopt::spawn_parts() {

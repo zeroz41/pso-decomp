@@ -177,9 +177,6 @@ const Vec boss6_plot_falz_type2_default_target = { -10000.0f, 0.0f, 0.0f };
 
 extern "C" {
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6PlotFalz::update_random_shake() {
     if (shake_active != 0) {
         s32 n = shake_timer - 1;
@@ -190,8 +187,6 @@ void TBoss6PlotFalz::update_random_shake() {
         }
     }
 }
-
-#pragma pop
 
 s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
     u32 v;
@@ -946,9 +941,6 @@ TBoss6PlotFalz::~TBoss6PlotFalz() {
     TBoss6PlotFalz::fade_amount = -1.0f;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
     player_stats *base_params;
@@ -995,8 +987,6 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     state_index = -1;
     set_state(BOSS6_PLOT_STATE_FALL_ELEV);
 }
-
-#pragma pop
 
 void TBoss6PlotFalz::free_all() {
     TBoss4DarkFalz::free_global_instance();

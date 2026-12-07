@@ -18,8 +18,6 @@
 #include "pso/player/TObjPlayer.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 #include <stddef.h>
 #include "pso/boss/volopt/TBoss3Volopt.h"

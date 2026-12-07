@@ -75,9 +75,6 @@ TObjDFDemoF::~TObjDFDemoF() {
 
 #pragma pop
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjDFDemoF::run_task() {
     s32 count;
     if ((frame += 1.0f) >= 120.0f) {
@@ -89,8 +86,6 @@ void TObjDFDemoF::run_task() {
         queue_destruction();
     }
 }
-
-#pragma pop
 
 void TObjDFDemoF::render() {
     push_matrix();

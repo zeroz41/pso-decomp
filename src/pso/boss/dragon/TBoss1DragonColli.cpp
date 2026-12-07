@@ -36,10 +36,6 @@ const char *TBoss1DragonColli::name = "TBoss1DragonColli";
 
 #pragma inline_depth(1)
 
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 CollisionBody TBoss1DragonColli_sphere_chain_desc = {
     { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003,
 };

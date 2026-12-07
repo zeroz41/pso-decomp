@@ -28,9 +28,6 @@ const char *TBoss7Joint::name = "TBoss7Joint";
 
 EnemyMoveParams boss7_joint_params = { 225.0f, 0.0f, 0x600 };
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss7Joint::clear_harmful_statuses() {}
 
 void TBoss7Joint::apply_shock_status() {}
@@ -82,8 +79,6 @@ s32 TBoss7Joint::init_params() {
     part_flags = 0;
     return shell_hp = TBoss7Joint_get_shell_max_hp();
 }
-
-#pragma pop
 
 TBoss7Joint::~TBoss7Joint() {
     clear_collision_bodies();
