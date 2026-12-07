@@ -761,18 +761,14 @@ void TObjEneRecobox::update_floor_probe() {
 }
 
 s32 TObjEneRecobox::alloc_child_id() {
-    s32 slot;
     s32 i;
-    s32 v;
     for (i = 0; i < recon_total; i++) {
         if (recon_id_slots[i] == NO_ENTITY_ID) {
-            v = (0, entity_id + i);
-            slot = i;
-            recon_id_slots[slot] = v + 1;
-            return (u16)recon_id_slots[slot];
+            recon_id_slots[i] = entity_id + 1 + i;
+            return recon_id_slots[i];
         }
     }
-    return (u16)0xFFFF;
+    return NO_ENTITY_ID;
 }
 
 void TObjEneRecobox::remove_tracked_id(s32 id) {
