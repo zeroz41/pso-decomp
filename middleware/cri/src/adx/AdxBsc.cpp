@@ -346,13 +346,6 @@ void adxb_destroy(AdxbDecoder *adxb) {
     }
 }
 
-inline void free_decoder(AdxbDecoder *r) {
-    if (r != NULL) {
-        adx_decoder_channel_destroy(r->channel);
-        memset(r, 0, sizeof(AdxbDecoder));
-        r->used = 0;
-    }
-}
 AdxbDecoder *AdxbDecoder::alloc_record(s32 channels, u8 *buffer, s32 size, s32 wrap_offset) {
     s32 i;
     AdxbDecoder *r;
@@ -369,7 +362,7 @@ AdxbDecoder *AdxbDecoder::alloc_record(s32 channels, u8 *buffer, s32 size, s32 w
     r->used = 1;
     r->channel = adx_allocate_decoder_channel();
     if (r->channel == NULL) {
-        free_decoder(r);
+        adxb_destroy(r);
         return NULL;
     }
     r->buffer_channels = channels;
