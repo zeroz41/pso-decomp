@@ -35,7 +35,8 @@ s32 is_keyboard_control_held(void);
 // inferred: keys 0x54/0x55 held, the shift test get_ascii_key uses.
 s32 is_keyboard_shift_held(void);
 s32 is_keyboard_key_pressed(u8 key);
-void copy_controller_input(ControllerInputContext *destination, ControllerInputContext *source);
+// Copies all of source into destination; returns destination.
+ControllerInputContext *copy_controller_input(ControllerInputContext *destination, ControllerInputContext *source);
 void set_stick_button_bits(ControllerInputContext *pad, u32 mask, u32 previous);
 void map_c_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous);
 void map_main_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous);
@@ -57,9 +58,5 @@ s32 check_packed_flag_match(ControllerInputContext *pad, u32 mask, s32 delay, s3
 s32 input_press_or_repeat(ControllerInputContext *pad, u32 mask, s32 delay, s32 period);
 
 s32 poll_reset_request(void);
-
-struct ControllerHoldFrameBlock {
-    u32 words[7];
-};
 
 #endif

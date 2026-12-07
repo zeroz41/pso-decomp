@@ -258,31 +258,9 @@ void init_pad_state() {
     controller_polling_enabled = 1;
 }
 
-void copy_controller_input(ControllerInputContext *destination, ControllerInputContext *source) {
-    ControllerInputContext *new_var;
-    ControllerInputContext *new_var2;
-    ControllerHoldFrameBlock *s;
-    ControllerHoldFrameBlock *d;
-    destination->buttons = source->buttons;
-    destination->not_held = source->not_held;
-    destination->pressed_buttons = source->pressed_buttons;
-    destination->released = source->released;
-    destination->trigger_r = source->trigger_r;
-    destination->trigger_l = source->trigger_l;
-    destination->stick_x = source->stick_x;
-    new_var = (new_var2 = destination);
-    new_var2->stick_y = source->stick_y;
-    destination->cstick_x = source->cstick_x;
-    new_var2->cstick_y = source->cstick_y;
-    new_var->stick_angle = source->stick_angle;
-    new_var2->cstick_angle = source->cstick_angle;
-    destination->stick_magnitude = source->stick_magnitude;
-    destination->cstick_magnitude = source->cstick_magnitude;
-    s = reinterpret_cast<ControllerHoldFrameBlock *>(source->hold_frames);
-    d = reinterpret_cast<ControllerHoldFrameBlock *>((new_var = new_var2)->hold_frames);
-    *d = *s;
-    destination->held_with_sticks = source->held_with_sticks;
-    new_var->pressed_with_sticks = source->pressed_with_sticks;
+ControllerInputContext *copy_controller_input(ControllerInputContext *destination, ControllerInputContext *source) {
+    *destination = *source;
+    return destination;
 }
 
 void reset_controller_input_state(void) {
