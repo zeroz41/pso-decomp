@@ -17,15 +17,16 @@ s32 lbl_805D5D00;
 s32 deferred_packet_buffer_state;
 }
 
-void append_command_to_batch_buffer(TPacket *batch, u8 *cmd) {
+void append_command_to_batch_buffer(TPacket *batch, const void *cmd) {
+    const u8 *src = (const u8 *)cmd;
     s32 n;
     s32 i;
-    if (batch->m_send_size + cmd[1] * 4 > 1460) {
+    if (batch->m_send_size + src[1] * 4 > 1460) {
         return;
     }
-    n = cmd[1] * 4;
+    n = src[1] * 4;
     for (i = 0; i < n; i++) {
-        batch->m_send_buffer[batch->m_send_size++] = *cmd++;
+        batch->m_send_buffer[batch->m_send_size++] = *src++;
     }
 }
 

@@ -92,7 +92,7 @@ void TWindowSubShortCutList::refresh_entries() {
             break;
         case 3: {
             SymbolChatPreset *preset = TWindowChat::open_symbol_chat(chat_shortcut + 1);
-            const char *d = (const char *)preset->get_symbol_chat_data();
+            const char *d = preset->get_symbol_chat_data();
             draw_entry(index, 17, d, index);
             break;
         }

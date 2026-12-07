@@ -168,7 +168,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     }
     case 3: {
         SymbolChatPreset *preset = TWindowChat::open_symbol_chat(shortcut + 1);
-        set_text_entry_string(preview, (const char *)preset->get_symbol_chat_data(), 0);
+        set_text_entry_string(preview, preset->get_symbol_chat_data(), 0);
         f32 height;
         f32 width;
         width = 203.0f;

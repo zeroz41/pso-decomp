@@ -270,7 +270,7 @@ void broadcast_subcommand(void *cmd) {
     if (game_protocol_instance != NULL) {
         client = game_protocol_instance->m_down;
         while (client != NULL) {
-            append_command_to_batch_buffer((TPacket *)client, (u8 *)cmd);
+            append_command_to_batch_buffer((TPacket *)client, cmd);
             client = client->m_next;
         }
     }

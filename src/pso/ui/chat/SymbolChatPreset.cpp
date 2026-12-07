@@ -140,14 +140,14 @@ s32 is_symbol_chat_preset_in_use(const SymbolChatPreset *preset) {
     return (flags & 2) ? 1 : 0;
 }
 
-u8 *SymbolChatPreset::get_symbol_chat_data() {
+const char *SymbolChatPreset::get_symbol_chat_data() {
     if (!is_symbol_chat_preset_in_use(this)) {
-        return (u8 *)(TWindowSubStatusDisp::get_message_10(204));
+        return TWindowSubStatusDisp::get_message_10(204);
     }
     if (name[0] == 0) {
-        return (u8 *)(TWindowSubStatusDisp::get_message_10(205));
+        return TWindowSubStatusDisp::get_message_10(205);
     }
-    return reinterpret_cast<u8 *>(name);
+    return name;
 }
 
 void TWindowSubSymbolChat::play_symbol_sound(s32 sound_index) {

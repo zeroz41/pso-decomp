@@ -23,7 +23,7 @@ struct SymbolChatPreset {
     void set_entry_bits(s32 v, s32 a, s32 idx, s32 b, s32 c);
     void set_symbol_flags(s32 low_bits, s32 mode);
     void update_selected_symbol();
-    u8 *get_symbol_chat_data();
+    const char *get_symbol_chat_data();
     SymbolChatPayload *get_data_ptr();
     int is_initialized();
     void set_flag_bit1();

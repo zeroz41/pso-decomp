@@ -11,7 +11,7 @@ union packet;
 s32 test_card_flag(s32 client, s32 mask);
 void set_card_window_flags(s32 client_id, s32 bits, s32 keep_mask);
 void flush_packet_send_buffer(TPacket *packet);
-void append_command_to_batch_buffer(TPacket *batch, u8 *cmd);
+void append_command_to_batch_buffer(TPacket *batch, const void *cmd);
 void alloc_work_buffer(void);
 // The card window flags a new character starts with.
 void set_default_card_window_flags(CharacterSaveRecord *record);
