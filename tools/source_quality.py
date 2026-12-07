@@ -311,6 +311,9 @@ CATALOG: tuple[Pattern, ...] = (
        "placement"),
     _p("duplicate_decl", "Functions declared in more than one header", "void heap_free(void *); (two headers)",
        _NEVER, "placement"),
+    _p("undefined_member", "Members declared but never defined", "static void set_mode(void *, int); (no body)",
+       _NEVER, "placement", fix="drop the declaration: no source defines it and the game has no symbol for it; "
+                                "if a caller needs it, it is another member's name or another overload"),
     _p("misowned_member", "Members that belong to another class", "TWidget::set_sound_volume(int)", _NEVER,
        "placement"),
     _p("misplaced_unit", "Units filed in the wrong folder", "unk/TWidgetTimer.cpp, enemy/wolf/TWidget.cpp", _NEVER,
@@ -1052,6 +1055,74 @@ def class_bodies(code: str) -> list[tuple[int, str, str]]:
         if name:
             out.append((match.start(), match[2], name))
     return out
+
+
+_TEMPLATE_CLASS = re.compile(r"\btemplate\s*<[^{};]*>\s*(?:class|struct|union)\s+([A-Za-z_]\w*)")
+_MEMBER_NOT_COUNTED = re.compile(r"\b(?:virtual|friend|operator|template|typedef|using)\b")
+_STATIC_DATA = re.compile(r"^static\s+(?!_assert\b)([^=(){}]*?)([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*$")
+_QUALIFIED_NAME = re.compile(r"\b([A-Za-z_]\w*)\s*(?:<[^<>(){};]*>)?\s*::\s*([A-Za-z_]\w*)\b")
+
+
+def member_facts(blanked: "_Blanked") -> tuple[list, set]:
+    """(declared, defined): declared is (class, name, static, line) of each member function a class body declares
+    without a body, `static void f(int);`, `void g() const;`, and of each static data member, `static u8 t[4];`;
+    defined is the (class, name) pairs the file defines or names as Class::name. Constructors, destructors,
+    operators, virtuals, friends, templates' members and in-class-initialized constants are left out."""
+    code = blanked()
+    if not _HAS_CLASS.search(code) and "::" not in code:
+        return [], set()
+    templates = set(_TEMPLATE_CLASS.findall(code))
+    declared, defined = [], set()
+    for d in blanked.defs():
+        owner, name = d.owner, d.name.split("::")[-1]
+        if d.in_class and d.scope:
+            defined.add((d.scope.split("::")[-1], name))
+        elif owner:
+            defined.add((owner, name))
+    defined.update(_QUALIFIED_NAME.findall(code))
+    for d in blanked.prototypes():
+        if not d.in_class or not d.scope:
+            continue
+        owner, name = d.scope.split("::")[-1], d.name.split("::")[-1]
+        if owner in templates or name.lstrip("~") == owner or "::" in d.name or name.startswith("~"):
+            continue
+        if code[d.params[0] + 1:d.params[1]].lstrip()[:1] in ("*", "&") or \
+                code[d.params[1] + 1:d.params[1] + 64].lstrip()[:1] in ("(", "["):
+            continue   # a pointer declarator, `f32 (*joint)[4];`, `const f32 (*matrix())[4];`
+        start = max(code.rfind(mark, 0, d.params[0]) for mark in ";{}") + 1
+        head = code[start:d.params[0]]
+        access = _ACCESS.match(head)
+        head = head[access.end():] if access else head
+        if _MEMBER_NOT_COUNTED.search(head) or not head.strip() or head.strip() == d.name:
+            continue   # a macro call (no return type)
+        declared.append((owner, name, bool(re.match(r"\s*static\b", head)), blanked.line(d.params[0])))
+    if "static" in code:
+        for offset, _, owner in blanked.bodies():
+            if owner in templates:
+                continue
+            brace = code.find("{", offset)
+            close = _matching(code, brace)
+            at, start = brace + 1, brace + 1
+            while True:
+                mark = re.compile(r"[{};]").search(code, at, close)
+                if mark is None:
+                    break
+                if mark[0] == "{":   # an inline body or a nested type, with its declarators up to the ;
+                    at = _matching(code, mark.start()) + 1
+                    if re.search(r"\b(?:class|struct|union|enum)\b|=", code[start:mark.start()]):
+                        semi = code.find(";", at, close)
+                        at = semi + 1 if semi >= 0 else close
+                    start = at
+                    continue
+                if mark[0] == ";":
+                    statement = code[start:mark.start()]
+                    access = _ACCESS.match(statement)
+                    statement = " ".join((statement[access.end():] if access else statement).split())
+                    found = _STATIC_DATA.match(statement)
+                    if found and not _MEMBER_NOT_COUNTED.search(statement) and "," not in statement:
+                        declared.append((owner, found[2], True, blanked.line(mark.start())))
+                at = start = mark.end()
+    return declared, defined
 
 
 def local_classes(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
@@ -2430,7 +2501,7 @@ PARSED = {
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
-               "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast"}
+               "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast", "undefined_member"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -3024,6 +3095,7 @@ class FileScan:
     c_definitions: list = dataclasses.field(default_factory=list)   # C++ source: see extern_c_defined()
     typing: dict = dataclasses.field(default_factory=dict)          # see typing_facts()
     this_members: list = dataclasses.field(default_factory=list)    # (owner, cast type, line): ((T *)this)->x
+    members: tuple = ((), frozenset())   # member_facts(): (declared members, defined (class, name) pairs)
 
 
 class _Blanked:
@@ -3196,7 +3268,8 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                     void_fields=void_fields, typed_fields=typed_fields,
                     prototypes=free_prototypes(blanked) if header else [],
                     c_definitions=extern_c_defined(text, blanked) if suffix in CPP_SUFFIXES and "extern" in text
-                    else [], typing=typing_facts(rel, blanked), this_members=this_members)
+                    else [], typing=typing_facts(rel, blanked), this_members=this_members,
+                    members=member_facts(blanked))
 
 
 class ClassMap:
@@ -3252,6 +3325,47 @@ def base_this_casts(scan: FileScan, classes: ClassMap) -> list[Finding]:
             for owner, target, line in scan.this_members
             if classes.resolve(target) != classes.resolve(owner)
             and classes.resolve(target) in classes.ancestors(classes.resolve(owner))]
+
+
+def _member_symbols(pairs: Iterable[tuple[str, str]]) -> set[tuple[str, str]]:
+    """(class, name) of every member symbol in the symbols.txt texts: CW's name__<length><class>... and
+    name__Q<n>_<length><outer><length><class>... (the innermost class)."""
+    out = set()
+    for symbols_text, _ in pairs:
+        for line in symbols_text.splitlines():
+            symbol = line.split("=", 1)[0].strip()
+            at = symbol.find("__", 1)
+            while at > 0 and not re.match(r"\d|Q\d_", symbol[at + 2:at + 4]):
+                at = symbol.find("__", at + 1)
+            if at <= 0:
+                continue
+            rest, count = symbol[at + 2:], 1
+            if rest.startswith("Q"):
+                count, rest = int(rest[1]), rest[3:]
+            owner = None
+            for _ in range(count):
+                length = re.match(r"\d+", rest)
+                if not length:
+                    owner = None
+                    break
+                size = int(length[0])
+                owner, rest = rest[length.end():length.end() + size], rest[length.end() + size:]
+            if owner:
+                out.add((owner, symbol[:at]))
+    return out
+
+
+def undefined_members(scans: dict[str, FileScan], config: "Config") -> dict[str, list[Finding]]:
+    """Member functions and static data members a class declares that nothing defines: no file has a body for
+    Class::name (in the class or out of it) or names it, and no symbols.txt has a symbol for it. The declaration
+    describes a function or variable the game does not have."""
+    defined = set().union(*(scan.members[1] for scan in scans.values()), _member_symbols(config.pairs))
+    out = collections.defaultdict(list)
+    for rel, scan in scans.items():
+        for owner, name, static, line in scan.members[0]:
+            if (owner, name) not in defined:
+                out[rel].append(Finding("undefined_member", f"{'static ' if static else ''}{owner}::{name}", line))
+    return out
 
 
 def duplicates(scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
@@ -3417,6 +3531,9 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
         out[rel] += found
     for rel, found in misplaced_units(scans).items():
         out[rel] += found
+    if config is not None:
+        for rel, found in undefined_members(scans, config).items():
+            out[rel] += found
     for rel, found in typing_relations({**{rel: facts for rel, (*_, facts) in library.items()},
                                         **{rel: s.typing for rel, s in scans.items()}}, scans).items():
         out[rel] += found
