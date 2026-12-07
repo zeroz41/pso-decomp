@@ -786,8 +786,6 @@ void voiceResetLastStarted(SynthVoice *svoice) {
 }
 
 #pragma pop
-#pragma push
-#pragma opt_common_subs on
 
 void voiceInitLastStarted(void) {
     u32 i;
@@ -803,7 +801,5 @@ void voiceInitLastStarted(void) {
         synth_last_fxstarted[j] = 0xFF;
     }
 }
-
-#pragma pop
 
 }

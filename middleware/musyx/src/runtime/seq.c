@@ -318,8 +318,6 @@ void seqFreeKeyOffNote(SynthSeqNote *note) {
     seqNoteFree = note;
 }
 
-#pragma push
-#pragma opt_common_subs on
 u32 GetPublicId(u32 seqId) {
     u32 pub_id;
     SynthSeqInstance *si;
@@ -345,7 +343,6 @@ u32 GetPublicId(u32 seqId) {
     seqInstance[seqId].publicId = pub_id;
     return pub_id;
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs on
@@ -1611,7 +1608,6 @@ void seqHandle(u32 deltaTime) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma opt_common_subs on
 static inline void ClearNotes(void) {
     SynthSeqNote *ln = NULL;
     s32 i;

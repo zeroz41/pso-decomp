@@ -118,8 +118,6 @@ asm void do_src2(register _SND_CHORUS_SRCINFO *src) {
 #include "orig_asm/runtime/Chorus/chorus_fx/do_src2.inc"
 }
 
-#pragma push
-#pragma peephole off
 void sndAuxCallbackChorus(u8 reason, SND_AUX_INFO *info, void *user) {
     SND_AUX_CHORUS *c = (SND_AUX_CHORUS *)user;
     s32 *leftD;
@@ -187,10 +185,6 @@ void sndAuxCallbackChorus(u8 reason, SND_AUX_INFO *info, void *user) {
         break;
     }
 }
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
 
 static inline u32 sndAuxCallbackUpdateSettingsChorus(SND_AUX_CHORUS *ch) {
     ch->work.currentPosHi = 0x140 - ((ch->baseDelay - 5) << 5);
@@ -239,6 +233,5 @@ u32 sndAuxCallbackPrepareChorus(SND_AUX_CHORUS *chorus) {
     }
     return 0;
 }
-#pragma pop
 
 }

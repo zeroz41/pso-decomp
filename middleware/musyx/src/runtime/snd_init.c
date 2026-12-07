@@ -5,7 +5,6 @@ extern "C" {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
-#pragma auto_inline on
 #pragma opt_common_subs on
 static inline s32 DoInit(u32 mixFrq, u32 aramSize, u32 numVoices, u32 flags) {
     u32 ret;

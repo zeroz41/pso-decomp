@@ -1,4 +1,3 @@
-#pragma dont_inline on
 #include <dolphin/ar.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSInterrupt.h>
@@ -68,11 +67,6 @@ void aramSyncTransferQueue(void) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs on
-#pragma bool off
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline void aramQueueInit(void) {
     aramQueueLo.write = aramQueueLo.valid = 0;
     aramQueueHi.write = aramQueueHi.valid = 0;
@@ -110,7 +104,6 @@ void aramInit(u32 length) {
     aramUploadCallback = 0;
     InitStreamBuffers();
 }
-#pragma pop
 
 u32 aramGetZeroBuffer(void) {
     return ARGetBaseAddress();

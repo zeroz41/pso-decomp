@@ -819,7 +819,6 @@ void HandleFaderTermination(SynthMasterFader *smf) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 #pragma opt_common_subs on
-#pragma bool off
 
 static inline void HandleVoices(void) {
     SynthJobTab *jTab = &synthJobTable[synthJobTableIndex];

@@ -27,7 +27,6 @@ SND_MESSAGE_CALLBACK salMessageCallback;
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 
 u32 salInitDspCtrl(u8 numVoices, u8 numStudios, u32 defaultStudioDPL2) {
     u32 i;
@@ -122,7 +121,6 @@ void salInitHRTFBuffer(void) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 
 void salActivateStudio(u8 studio, u32 isMaster, SND_STUDIO_TYPE type) {
     memset(dspStudio[studio].main[0], 0, 8 * DSP_STUDIO_BUFFER_SIZE);
@@ -156,7 +154,6 @@ void salDeactivateStudio(u8 i) {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 
 u32 salCheckVolErrorAndResetDelta(u16 *dsp_vol, u16 *dsp_delta, u16 *last_vol, u16 targetVol,
                          u16 *resetFlags, u16 resetMask) {
@@ -199,7 +196,6 @@ u32 salCheckVolErrorAndResetDelta(u16 *dsp_vol, u16 *dsp_delta, u16 *last_vol, u
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 #pragma dont_inline off
 #pragma inline_depth(4)
 
@@ -291,7 +287,6 @@ u16 dspSRCCycles[3][3] = {
 
 #pragma push
 #pragma opt_common_subs on
-#pragma bool off
 #pragma dont_inline off
 #pragma inline_depth(4)
 

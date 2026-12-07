@@ -19,7 +19,6 @@ void macMakeActive(SynthVoice *svoice);
 /* The DLS ADSR tables in the sound data hold their 32-bit fields little-endian. */
 #define READ_LE32(bytes) ((bytes)[0] | (bytes)[1] << 8 | (bytes)[2] << 16 | (bytes)[3] << 24)
 
-#pragma push
 s32 mcmdWait(SynthVoice *svoice, SynthMacroStep *op) {
     u32 v;
     u32 ms;
@@ -85,7 +84,6 @@ s32 mcmdWait(SynthVoice *svoice, SynthMacroStep *op) {
 end:
     return 0;
 }
-#pragma pop
 
 void mcmdLoop(SynthVoice *svoice, SynthMacroStep *op) {
     u32 w;
@@ -2002,8 +2000,6 @@ u32 macStart(u16 macid, u8 priority, u8 maxVoices, u16 allocId, u8 key, u8 vol, 
     return -1;
 }
 
-#pragma push
-#pragma opt_common_subs on
 void macInit(void) {
     u32 i;
     macActiveList = NULL;
@@ -2015,7 +2011,6 @@ void macInit(void) {
         synthVoice[i].loop = 0;
     }
 }
-#pragma pop
 
 u8 DebugMacroSteps;
 SynthVoice *macActiveList;

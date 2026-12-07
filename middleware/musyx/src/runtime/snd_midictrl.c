@@ -42,9 +42,6 @@ void inpSetGlobalMIDIDirtyFlag(u8 chan, u8 midiSet, u32 flag) {
 
 #pragma push
 #pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
-#pragma opt_common_subs on
 static inline void inpSetRPNHi(u8 set, u8 channel, u8 value) {
     u16 rpn;
     u32 i;
@@ -573,9 +570,6 @@ u16 inpGetTremolo(SynthVoice *svoice) {
 #pragma push
 #pragma bool off
 #pragma dont_inline off
-#pragma inline_depth(4)
-#pragma auto_inline on
-#pragma opt_common_subs on
 static inline u32 inpResetGlobalMIDIDirtyFlag(u8 chan, u8 midiSet, u32 flag) {
     u32 ret;
     if ((ret = (flag & inpGlobalMIDIDirtyFlags[midiSet][chan]) != 0) != 0) {
@@ -604,7 +598,6 @@ u16 inpGetAuxB(u8 studio, u8 index, u8 midi, u8 midiSet) {
 
 #pragma push
 #pragma dont_inline off
-#pragma inline_depth(4)
 static inline void inpResetGlobalMIDIDirtyFlags(void) {
     u32 i, j;
     for (i = 0; i < 8; ++i) {
@@ -682,8 +675,6 @@ void inpInit(SynthVoice *svoice) {
 
 #pragma pop
 
-#pragma push
-#pragma scheduling off
 u8 inpTranslateExCtrl(u8 ctrl) {
     switch (ctrl) {
     case 0x80:
@@ -708,7 +699,6 @@ u8 inpTranslateExCtrl(u8 ctrl) {
         return ctrl;
     }
 }
-#pragma pop
 
 u16 inpGetExCtrl(SynthVoice *svoice, u8 ctrl) {
     switch (inpTranslateExCtrl(ctrl)) {

@@ -5,8 +5,6 @@
 
 extern "C" {
 
-#pragma push
-#pragma dont_inline off
 static inline void DLsetdelay(SoundReverbDelay * dl, s32 lag) {
     dl->readOffset = dl->writeOffset - (lag * 4);
     while (dl->readOffset < 0) {
@@ -77,8 +75,6 @@ s32 ReverbHICreate(SoundReverbWork * rv, float coloration, float time, float mix
     return 1;
 }
 
-#pragma pop
-
 static const float value0_3 = 0.3f;
 static const float value0_6 = 0.6f;
 static const double i2fMagic = 4.503601774854144E15;
@@ -91,8 +87,6 @@ asm void HandleReverb(s32 *sptr, SoundReverbWork *rv, s32 k) {
 #include "orig_asm/runtime/StdReverb/reverb/HandleReverb.inc"
 }
 
-#pragma push
-#pragma peephole off
 void ReverbHICallback(s32 *left, s32 *right, s32 *surround, SoundReverbWork *rv) {
     u8 i;
     for (i = 0; i < 3; i++) {
