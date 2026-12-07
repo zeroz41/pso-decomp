@@ -1107,7 +1107,7 @@ void TObjEneBalClawBody::update_return_home() {
         }
         this->requested_action = mode;
         this->state = 1;
-        VecCopy(&this->move_destination, (const Vec *)&this->home_position);
+        VecCopy(&this->move_destination, &this->home_position);
         break;
     case 1: {
         this->velocity.y = 0.0f;

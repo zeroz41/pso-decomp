@@ -110,7 +110,7 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     kind4_position.z = 0.0f;
     dust_timer = 30;
     for (i = 0; i < 2; i++) {
-        new TObjBoss7RaftSplash((TObject *)this, (const Vec *)&boss7_tunnel_raft_splash_positions[i],
+        new TObjBoss7RaftSplash((TObject *)this, &boss7_tunnel_raft_splash_positions[i],
                                 &TObjBoss2Tunnel::raft_splash_offset_table[i], &scroll_speed);
     }
     new TObjBoss7TunnelNode(render_nodes, 0);
