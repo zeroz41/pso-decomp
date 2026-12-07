@@ -339,8 +339,7 @@ s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt) {
             ret = call_handler_by_index(e->handler, e->socket, 0, p->haddr, pkt);
         } else {
             if (p->hold != NULL) {
-                release_hold(p);
-                p->hold = NULL;
+                detach_hold(p);
             }
             arp_hold_packet(p, pkt);
             send_arp_request(e, name);
