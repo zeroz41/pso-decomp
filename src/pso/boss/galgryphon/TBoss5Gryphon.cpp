@@ -3239,10 +3239,7 @@ void TBoss5Gryphon::play_animation_index(s32 index) {
 }
 
 void TBoss5Gryphon::update_target_from_state() {
-    s32 flight_mode;
-
-    flight_mode = this->flight_mode;
-    switch (flight_mode) {
+    switch (this->flight_mode) {
     default:
     case GAL_GRYPHON_FLIGHT_MODE_GROUND:
         this->script_entry = this->action_scripts[16];

@@ -17,7 +17,6 @@ class TWindowWordSelectMode;
 struct TWindowInputNumber;
 struct NJS_TEXLIST;
 
-// TWindowDD::dialog_state.
 enum word_select_dialog_state {
     WORD_SELECT_CHOOSING = 0,   // picking words
     WORD_SELECT_CONFIRMING = 1, // the confirm rows (mode_window) are active
@@ -74,7 +73,7 @@ struct TWindowDD : public TObject {
     s32 last_selected_id;
     s32 enemies_active;
     s32 selection_confirmed;
-    s32 dialog_state;       // word_select_dialog_state
+    word_select_dialog_state dialog_state;
     s32 pending_transition; // 0 none, 1 open the next level, 2 close this one
     s32 state;              // run_state's switch
     s32 next_state;
