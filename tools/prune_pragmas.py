@@ -38,9 +38,15 @@ first function, every such occurrence of the kind goes (with a `push`/`pop`
 left scoping nothing) and the setting is written once after the includes (or
 else at the top of the file); it is kept only when the object is identical.
 All of a file's settings are tried together first, then each on its own.
-Headers are left alone under `--hoist`.
+Headers are left alone under `--hoist` and `--labels`.
 
-    prune_pragmas.py [paths ...] --work DIR [--apply] [--hoist] [-j N]
+With `--labels`, only those scoped settings are tried (each alone, with its
+`reset` partner and a `push`/`pop` left scoping nothing), and an object that
+differs only in the compiler's local label numbers (`@N`, `$N`: the names of
+anonymous constants and strings, which no linked output carries) counts as
+identical: code, data, relocation targets and every other symbol must agree.
+
+    prune_pragmas.py [paths ...] --work DIR [--apply] [--hoist | --labels] [-j N]
 
 `paths` default to src/pso; middleware/ and libs/ paths work the same way
 (each unit with its own command). `--work` (or $PRUNE_PRAGMAS_WORK) is a
@@ -150,6 +156,38 @@ def same_object(a: Path, b: Path) -> str:
         if sa.get(key) != sb.get(key):
             return f"{key[0]} #{key[1]}"
     return ""
+
+
+_LABEL_NUM = re.compile(r"([@$])\d+")
+
+
+def _label_digest(path: Path):
+    """The object with its local label numbers (`@N`, `$N`) taken out: section
+    bytes, relocations by target name and the symbol table."""
+    from elftools.elf.relocation import RelocationSection
+    with path.open("rb") as fh:
+        elf = ELFFile(fh)
+        syms = list(elf.get_section_by_name(".symtab").iter_symbols())
+        norm = lambda n: _LABEL_NUM.sub(r"\1N", n)
+        secs, rels = [], []
+        for i, s in enumerate(elf.iter_sections()):
+            if s.name in LINE_SECTIONS or s.name.startswith((".debug", ".rela.debug")) \
+                    or s.name in (".strtab", ".symtab", ".shstrtab"):
+                continue
+            if isinstance(s, RelocationSection):
+                rels.append((s.name, i, tuple((r["r_offset"], r["r_info_type"], r["r_addend"],
+                                              norm(syms[r["r_info_sym"]].name)) for r in s.iter_relocations())))
+                continue
+            secs.append((s.name, i, s["sh_type"], s["sh_flags"], s["sh_addralign"], s["sh_size"],
+                         b"" if s["sh_type"] == "SHT_NOBITS" else s.data()))
+        table = sorted((norm(x.name), x["st_value"], x["st_size"], x["st_info"]["type"], x["st_info"]["bind"],
+                        str(x["st_shndx"])) for x in syms)
+        return secs, rels, table
+
+
+def same_but_labels(a: Path, b: Path) -> str:
+    """'' when `a` and `b` agree but for local label numbers, else 'differs'."""
+    return "" if _label_digest(a) == _label_digest(b) else "differs"
 
 
 # --- compiling ---------------------------------------------------------------
@@ -448,10 +486,11 @@ def is_header(src: str) -> bool:
     return Path(src).suffix in HEADERS
 
 
-def prune_file(src: str, work: str, apply: bool, hoist: bool = False, jobs: int = 1) -> dict:
+def prune_file(src: str, work: str, apply: bool, hoist: bool = False, labels: bool = False,
+               jobs: int = 1) -> dict:
     """Prune one file: a source against its own unit, a header against every
-    unit that includes it (compiled `jobs` at a time). With `hoist`, try a
-    source's scoped settings as file-wide ones instead (headers are left)."""
+    unit that includes it (compiled `jobs` at a time). With `hoist` or
+    `labels`, try a source's scoped settings only (headers are left)."""
     res = {"src": src, "pragmas": 0, "removed": 0, "kept": 0, "compiles": 0, "units": 0,
            "recipe": "", "error": "", "comments": [], "kinds_removed": {}, "hoisted": []}
     header = is_header(src)
@@ -467,9 +506,14 @@ def prune_file(src: str, work: str, apply: bool, hoist: bool = False, jobs: int 
     res["pragmas"] = len(pragma_lines)
     if not pragma_lines:
         return res
-    if hoist:
-        if header:
+    if (hoist or labels) and header:
+        return res
+    if labels:
+        scoped, _, _ = scoped_settings(lines)
+        res["pragmas"] = sum(len(v) for v in scoped.values())
+        if not scoped:
             return res
+    if hoist:
         scoped, filewide, first_fn = scoped_settings(lines)
         # kinds set only in scopes (a kind also set file-wide is left as it is)
         kinds = [k for k in scoped if k not in filewide]
@@ -530,6 +574,51 @@ def prune_file(src: str, work: str, apply: bool, hoist: bool = False, jobs: int 
 
         def same(drop: set[int]) -> bool:
             return same_text(render(lines, drop)[0])
+
+        if labels:
+            argv, ref = units[0][1], refs[0]     # a source: its own unit only
+
+            def same_labels(drop: set[int]) -> bool:
+                path.write_text(render(lines, drop)[0], errors="surrogateescape")
+                got, _ = compile_into(argv, out_dir, src)
+                res["compiles"] += 1
+                return bool(got) and not same_but_labels(ref, got)
+
+            # each scoped setting with its `reset` partner (the next one of its kind)
+            groups: list[set[int]] = []
+            setting_lines = sorted(i for v in scoped.values() for i in v)
+            taken: set[int] = set()
+            for i in setting_lines:
+                if i in taken:
+                    continue
+                kind, val = _SETTING.match(lines[i]).group(1), _value(lines[i])
+                unit = {i}
+                if val != "reset":
+                    later = [j for j in scoped[kind] if j > i]
+                    if later and _value(lines[later[0]]) == "reset":
+                        unit.add(later[0])
+                taken |= unit
+                groups.append(unit)
+            drop: set[int] = set()
+            for unit in groups:
+                trial = drop | unit
+                trial |= emptied_blocks(tree, trial)
+                if same_labels(trial):
+                    drop = trial
+            if drop and not same_labels(drop):
+                res["error"] = "kept removals do not verify together"
+                drop = set()
+            if drop:
+                final, res["comments"] = render(lines, drop)
+                for i in drop:
+                    m = _SETTING.match(lines[i])
+                    if m.group(1) in ("push", "pop"):
+                        continue
+                    kv = f"{m.group(1)} {_value(lines[i])}".strip()
+                    res["kinds_removed"][kv] = res["kinds_removed"].get(kv, 0) + 1
+            res["removed"] = sum(res["kinds_removed"].values())
+            res["kept"] = res["pragmas"] - res["removed"]
+            return res
 
         if hoist:
             def values(kind):
@@ -640,6 +729,8 @@ def main(argv=None) -> int:
     ap.add_argument("--apply", action="store_true", help="write the kept removals")
     ap.add_argument("--hoist", action="store_true",
                     help="try each scoped code generation setting as one file-wide setting instead")
+    ap.add_argument("--labels", action="store_true",
+                    help="drop scoped code generation settings whose removal changes only local label numbers")
     ap.add_argument("-j", "--jobs", type=int, default=MAX_JOBS)
     ap.add_argument("--json", help="write the per-file results here")
     args = ap.parse_args(argv)
@@ -668,7 +759,8 @@ def main(argv=None) -> int:
         if r.get("hoisted"):
             print("    hoisted: " + ", ".join(r["hoisted"]))
     with cf.ProcessPoolExecutor(jobs, initializer=_init_worker) as ex:
-        futs = {ex.submit(prune_file, f, str(work), args.apply, args.hoist): f for f in files if not is_header(f)}
+        futs = {ex.submit(prune_file, f, str(work), args.apply, args.hoist, args.labels): f
+                for f in files if not is_header(f)}
         try:
             for fut in cf.as_completed(futs):
                 report(fut.result())
@@ -677,13 +769,14 @@ def main(argv=None) -> int:
                 f.cancel()
             raise
     for f in files:             # one header at a time, its includers `jobs` at a time
-        if is_header(f) and not args.hoist:
-            report(prune_file(f, str(work), args.apply, False, jobs))
+        if is_header(f) and not (args.hoist or args.labels):
+            report(prune_file(f, str(work), args.apply, False, False, jobs))
     total = sum(r["pragmas"] for r in results)
     removed = sum(r["removed"] for r in results)
     changed = sum(1 for r in results if r["removed"])
     stale = [r["src"] for r in results if r["recipe"].startswith("differs")]
-    what = "scoped settings hoisted" if args.hoist else "pragma lines removable"
+    what = ("scoped settings hoisted" if args.hoist else
+            "scoped settings removable (label numbers aside)" if args.labels else "pragma lines removable")
     print(f"{len(results)} files with pragmas: {removed} of {total} {what} in {changed} files"
           + ("" if args.apply else " (not applied)"))
     if stale:
