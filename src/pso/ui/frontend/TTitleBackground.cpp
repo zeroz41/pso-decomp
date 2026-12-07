@@ -85,16 +85,16 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     q.uw = 0.83984375f;
     q.vh = 0.83984375f;
     q.z = -1.0f / depth;
-    rotate_title_background_quad((u8 *)&q, (u8 *)ring_center, -angle, 430.0f);
-    draw_rotated_quad((f32 *)&q);
+    rotate_title_background_quad(&q, const_cast<f32 *>(ring_center), -angle, 430.0f);
+    draw_rotated_quad(&q.x);
     set_draw_texture_and_color(12, color);
     q.u = 0.0f;
     q.v = 0.0f;
     q.uw = 0.34765625f;
     q.vh = 0.34765625f;
     q.z = -1.0f / (1.0f + depth);
-    rotate_title_background_quad((u8 *)&q, (u8 *)ring_center, angle, 178.0f);
-    draw_rotated_quad((f32 *)&q);
+    rotate_title_background_quad(&q, const_cast<f32 *>(ring_center), angle, 178.0f);
+    draw_rotated_quad(&q.x);
     q.u = 0.349609375f;
     q.v = 0.0f;
     q.uw = 0.203125f;
@@ -105,22 +105,20 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
         pos[1] = __fmadds(ring_offsets[i][1], cos_table_lookup(angle),
                           __fmadds(ring_offsets[i][0], sin_table_lookup(angle), ring_center[1]));
         q.z = -1.0f / (2.0f + depth);
-        rotate_title_background_quad((u8 *)&q, (u8 *)pos, -angle * 2, 104.0f);
-        draw_rotated_quad((f32 *)&q);
+        rotate_title_background_quad(&q, pos, -angle * 2, 104.0f);
+        draw_rotated_quad(&q.x);
     }
     end_screen_draw();
     set_default_alpha_blend();
 }
 
-void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, s32 angle, f32 radius) {
-    TitleQuad *q = (TitleQuad *)quad;
-    const f32 *c = (const f32 *)center;
+void TTitleBackground::rotate_title_background_quad(TitleQuad *q, f32 *center, s32 angle, f32 radius) {
     f32 sin_r;
     f32 cos_r;
     sin_r = radius * sin_table_lookup(angle);
     cos_r = radius * cos_table_lookup(angle);
-    q->x = __fmadds(0.5f, sin_r - cos_r, c[0]);
-    q->y = __fnmsubs(0.5f, sin_r + cos_r, c[1]);
+    q->x = __fmadds(0.5f, sin_r - cos_r, center[0]);
+    q->y = __fnmsubs(0.5f, sin_r + cos_r, center[1]);
     q->bx = cos_r;
     q->by = sin_r;
     q->cx = -sin_r;

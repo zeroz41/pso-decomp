@@ -137,7 +137,7 @@ s32 ipcp_configure_all_options(s16 vj_disabled, s32 addr_local, s32 addr_peer, s
     return 0;
 }
 
-s16 chap_connect(u8 *chap_name, u8 *chap_secret, s32 timeout) {
+s16 chap_connect(char *chap_name, char *chap_secret, s32 timeout) {
     PppProtoBlocks *g = &ppp_proto_blocks;
     PppFsm *chap = &ppp_proto_blocks.chap;
     s16 r;
@@ -158,7 +158,7 @@ s16 chap_connect(u8 *chap_name, u8 *chap_secret, s32 timeout) {
     return 0;
 }
 
-s16 pap_connect(u8 *peer_id, u8 *pap_password, s32 timeout) {
+s16 pap_connect(char *peer_id, char *pap_password, s32 timeout) {
     PppProtoBlocks *g = &ppp_proto_blocks;
     PppFsm *c = &g->pap;
     s16 r;

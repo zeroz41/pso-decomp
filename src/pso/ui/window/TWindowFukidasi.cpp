@@ -90,7 +90,7 @@ TWindowFukidasi::TWindowFukidasi(u16 speaker, const char *text, s32 client, f32 
 TWindowFukidasi::~TWindowFukidasi() {
     if (this->is_flag_set()) {
         this->clear_visible_flag();
-        TWindowCtrl::release_slot((s8 *)&this->slot);
+        TWindowCtrl::release_slot(&this->slot);
     }
     if (this->name != NULL) {
         delete[] this->name;

@@ -125,7 +125,7 @@ s32 adx_parse_header_cutoff(u8 *hdr, s32 size, u16 *cutoff) {
     return 0;
 }
 
-s32 adx_parse_header_info(u8 *hdr, s32 size, s16 *len, u8 *encoding, s8 *bits, s8 *block_bytes, u8 *channels, s32 *rate, s32 *samples, s32 *block_samples) {
+s32 adx_parse_header_info(u8 *hdr, s32 size, s16 *len, s8 *encoding, s8 *bits, s8 *block_bytes, s8 *channels, s32 *rate, s32 *samples, s32 *block_samples) {
     if (size < 16) {
         return -1;
     }

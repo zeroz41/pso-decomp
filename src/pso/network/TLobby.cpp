@@ -2581,11 +2581,11 @@ void TLobby::send_logout() {
 
 #define CONNECT_TO_LOBBY_SERVER(res, s)                                                                                \
     if (get_video_standard() == 0) {                                                                                   \
-        res = TLobby::protocol_instance->set_server_info(                                                              \
-            "", "", TLobby::init_serial_access(), (const char *)get_access_key_input_buffer(), s[0].host, s[0].port);  \
+        res = TLobby::protocol_instance->set_server_info("", "", TLobby::init_serial_access(),                         \
+                                                         get_access_key_input_buffer(), s[0].host, s[0].port);         \
     } else {                                                                                                           \
-        res = TLobby::protocol_instance->set_server_info(                                                              \
-            "", "", TLobby::init_serial_access(), (const char *)get_access_key_input_buffer(), s[1].host, s[1].port);  \
+        res = TLobby::protocol_instance->set_server_info("", "", TLobby::init_serial_access(),                         \
+                                                         get_access_key_input_buffer(), s[1].host, s[1].port);         \
     }
 
 void TLobby::run_join_lobby_connect(TObject *parent) {
@@ -2679,8 +2679,8 @@ TLobby::TLobby(TObject *parent) : TObject(parent) {
     memset(lobby_room_title, 0, sizeof(lobby_room_title));
     memset(lobby_player_names, 0, sizeof(lobby_player_names));
     memset(lobby_player_status_records, 0, sizeof(lobby_player_status_records));
-    protocol = new TProtocol(this, 0x36, current_language, TLobby::init_serial_access(),
-                             (char *)get_access_key_input_buffer(), (char *)get_password_input_buffer());
+    protocol = new TProtocol(this, 0x36, current_language, TLobby::init_serial_access(), get_access_key_input_buffer(),
+                             get_password_input_buffer());
     protocol_instance = protocol;
     protocol->m_recv_handlers.handle_unused_login = TLobby::handle_regist_check;
     protocol_instance->m_recv_handlers.handle_03_recv_regist = TLobby::handle_register_name_result;

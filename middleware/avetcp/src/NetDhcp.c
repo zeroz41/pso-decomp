@@ -28,7 +28,7 @@ typedef struct Ipv4IfConfig {
 s16 if_config(s16 iface, void *req);
 DhcpClientBuffers dhcp_buffers;
 extern u8 dhcp_domain_name[256];   /* defined at the end of the file */
-extern u8 dhcp_hostname[44];   /* defined at the end of the file */
+extern char dhcp_hostname[44];   /* defined at the end of the file */
 volatile s32 dhcp_error;
 s32 dhcp_release_retries_left;
 u32 dhcp_release_send_time;
@@ -230,7 +230,7 @@ s32 build_dhcp_release(DhcpMessage *packet) {
     *p++ = 4;
     NetMemcpy(p, dhcp_server_id, 4);
     p += 4;
-    len = NetStringLength((const char*)dhcp_hostname);
+    len = NetStringLength(dhcp_hostname);
     if (len != 0) {
         *p++ = 12;
         m = len + 1;
@@ -295,7 +295,7 @@ s32 dhcp_build_packet(DhcpMessage *packet) {
         NetMemcpy(p, &dhcp_client_addr, 4);
         p += 4;
     }
-    len = NetStringLength((const char*)&dhcp_hostname);
+    len = NetStringLength(dhcp_hostname);
     if (len != 0) {
         *p++ = 12;
         m = len + 1;
@@ -347,7 +347,7 @@ s32 build_dhcp_discover_packet(DhcpMessage *packet) {
         NetMemcpy(p, &source, 4);
         p += 4;
     }
-    len = NetStringLength((const char*)dhcp_hostname);
+    len = NetStringLength(dhcp_hostname);
     if (len != 0) {
         *p++ = 12;
         n = len + 1;
@@ -1115,5 +1115,5 @@ s32 dhcp_set_option(s16 id, s16 len, void *value) {
 }
 
 
-u8 dhcp_hostname[44];
+char dhcp_hostname[44];
 u8 dhcp_domain_name[256];

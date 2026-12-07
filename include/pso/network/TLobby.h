@@ -391,15 +391,15 @@ struct LobbyPlayerEntry {
 
 void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id, s32 unused);
 
-u8 *get_password_input_buffer(void);
+char *get_password_input_buffer(void);
 
 extern TPlyChallenge lobby_player_status_records[];
 
 u8 *copy_join_lobby_entry(u8 *dst, u8 *src);
 
 const char *get_connection_message_text(s32 id);
-u8 *get_access_key_input_buffer(void);
-u8 *get_raw_serial_input_buffer(void);
+char *get_access_key_input_buffer(void);
+char *get_raw_serial_input_buffer(void);
 void set_quest_list_online_state(s32 state);
 
 extern TObject *lobby_player_construction_window;

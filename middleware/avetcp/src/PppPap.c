@@ -213,20 +213,20 @@ void PP_pap_proc(PppFsm *self, PppFrame *source) {
 
 #pragma pop
 
-s32 pap_set_secret(u8 *source, u8 *pap_password, PppFsm *ppp_fsm) {
+s32 pap_set_secret(char *source, char *pap_password, PppFsm *ppp_fsm) {
     PppPapAuthenticationState *g;
     PapOptions *opts;
     u32 n;
     u32 m;
     opts = ppp_fsm->pap;
     g = &ppp_pap_authentication_state;
-    n = NetStringLength((const char *)(source));
+    n = NetStringLength(source);
     if (n >= ARRAY_COUNT(g->peer_id)) {
         n = ARRAY_COUNT(g->peer_id) - 1;
     }
     NetMemcpy(g->peer_id, source, n);
     g->peer_id[n] = 0;
-    m = NetStringLength((const char *)(pap_password));
+    m = NetStringLength(pap_password);
     if (m >= ARRAY_COUNT(g->password)) {
         m = ARRAY_COUNT(g->password) - 1;
     }

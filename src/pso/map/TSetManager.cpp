@@ -693,7 +693,7 @@ s32 load_enemy_set_file(s32 idx, const char *filename) {
     s32 n;
     s32 i;
     s32 floor;
-    replace_file_extension((char *)&name, (char *)filename, "e.dat");
+    replace_file_extension(name.s, (char *)filename, "e.dat");
     size = read_disc_file(name.s, map_set_file_buffer);
     if (size < 0) {
         return 0;

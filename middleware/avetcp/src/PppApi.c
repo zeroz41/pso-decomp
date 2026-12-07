@@ -489,7 +489,7 @@ await_link:
         ok = 1;
         break;
     case 0:
-        rc = pap_connect((u8 *)g->user, (u8 *)g->password, 0x80);
+        rc = pap_connect(g->user, g->password, 0x80);
         if (rc != 0) {
             LOBBY_NOTIFY();
             return 0;
@@ -497,7 +497,7 @@ await_link:
         ok = 1;
         break;
     case 2:
-        rc = chap_connect((u8 *)g->user, (u8 *)g->password, 0x82);
+        rc = chap_connect(g->user, g->password, 0x82);
         if (rc != 0) {
             LOBBY_NOTIFY();
             return 0;
@@ -512,7 +512,7 @@ await_link:
         for (attempt = 0; attempt < 2; attempt++) {
             u16 st = ppp_auth_protocol;
             if (st == 0x80) {
-                rc = pap_connect((u8 *)g->user, (u8 *)g->password, st);
+                rc = pap_connect(g->user, g->password, st);
                 if (rc == 0) {
                     ok = 1;
                     break;
@@ -522,7 +522,7 @@ await_link:
                     return 0;
                 }
             } else if (st == 0x82) {
-                rc = chap_connect((u8 *)g->user, (u8 *)g->password, st);
+                rc = chap_connect(g->user, g->password, st);
                 if (rc == 0) {
                     ok = 1;
                     break;

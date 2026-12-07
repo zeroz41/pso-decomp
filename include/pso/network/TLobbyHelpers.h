@@ -309,16 +309,16 @@ inline int TWindowMakeTeam::test_flag_1d_bit0() {
     return flags & 1;
 }
 
-u8 *get_access_key_input_buffer(void) {
-    return (u8 *)TAdEnterSerialAccessGC::access_key_input_buffer;
+char *get_access_key_input_buffer(void) {
+    return TAdEnterSerialAccessGC::access_key_input_buffer;
 }
 
 inline char *TLobby::init_serial_access() {
-    return TAdEnterSerialAccessGC::hex_to_decimal_string((const char *)get_raw_serial_input_buffer());
+    return TAdEnterSerialAccessGC::hex_to_decimal_string(get_raw_serial_input_buffer());
 }
 
-u8 *get_raw_serial_input_buffer(void) {
-    return (u8 *)TAdEnterSerialAccessGC::raw_serial_buffer;
+char *get_raw_serial_input_buffer(void) {
+    return TAdEnterSerialAccessGC::raw_serial_buffer;
 }
 
 const char *get_connection_message_text(s32 id) {
@@ -329,8 +329,8 @@ inline const char *get_online_message_text(s32 id) {
     return text_language_group_table[TEXT_GROUP_ONLINE_MESSAGES][id];
 }
 
-u8 *get_password_input_buffer(void) {
-    return ((u8 *)&TAdEnterPasswordGC::input_buffer);
+char *get_password_input_buffer(void) {
+    return TAdEnterPasswordGC::input_buffer;
 }
 
 inline void *TProtocol::operator new(size_t size) {

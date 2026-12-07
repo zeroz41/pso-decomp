@@ -94,7 +94,7 @@ extern s32 ppp_opened_count; /* PppFsm.c */
 extern u16 chap_challenge_length;
 extern u8 chap_read_byte_buffer;
 s16 PP_chap_monitor(PppFsm *c, s32 timeout);
-s32 chap_set_secret(u8 *source, u8 *chap_secret, PppFsm *fsm);
+s32 chap_set_secret(char *source, char *chap_secret, PppFsm *fsm);
 void chap_request_timeout(PppFsm *c);
 s16 chap_recv_response(PppFsm *fsm, PppHeader *header, PppFrame *source);
 void chap_recv_challenge(PppFsm *connection, PppHeader *header, PppFrame *source);

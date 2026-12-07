@@ -77,10 +77,10 @@ s32 adx_get_data_start_offset(u16 *hdr, s32 size, s32 *out_data_start) {
     s32 a8;
     s32 a9;
     s16 len;
-    u8 b3;
+    s8 b3;
     s8 b4;
     s8 b5;
-    u8 b6;
+    s8 b6;
     if (size < 2) {
         return 0;
     }

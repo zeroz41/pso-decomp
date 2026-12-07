@@ -534,7 +534,7 @@ void streamHandle(void);
 void streamCorrectLoops(void);
 void streamKill(s32 voice);
 s32 GetPrivateIndex(u32 publicID);
-void CheckOutputMode(s8 *pan, s8 *span);
+void CheckOutputMode(u8 *pan, u8 *span);
 
 s32 synthFXSetCtrl(u32 vid, u8 ctrl, u8 value);
 s32 synthFXSetCtrl14(u32 vid, u8 ctrl, u16 value);

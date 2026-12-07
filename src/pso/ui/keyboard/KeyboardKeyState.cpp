@@ -50,8 +50,8 @@ void KeyboardKeyState::reset_state() {
 }
 
 void KeyboardKeyState::reset_port_if_connected(u8 chan) {
-    s32 key_buf;
-    if (poll_keyboard_port(chan, (u8 *)&key_buf) == 0) {
+    u8 key_buf[4];
+    if (poll_keyboard_port(chan, key_buf) == 0) {
         reset_keyboard_port(chan, NULL);
     }
 }
@@ -257,12 +257,12 @@ s32 KeyboardKeyState::check_input_ready() {
 }
 
 void KeyboardKeyState::disable_disconnected_ports() {
-    s32 unused_buf;
+    u8 unused_buf[4];
     s32 status;
     s32 chan;
     chan = 0;
     do {
-        status = poll_keyboard_port(chan, (u8 *)&unused_buf);
+        status = poll_keyboard_port(chan, unused_buf);
         if ((status == -1) || (status == -0x80)) {
             reset_keyboard_port(chan, NULL);
         }
@@ -292,7 +292,7 @@ s32 KeyboardKeyState::append_char(s8 port_index) {
     if (raw_count >= 124) {
         return 1;
     }
-    err = poll_keyboard_port(port_index, (u8 *)(s32 *)&raw[raw_count]);
+    err = poll_keyboard_port(port_index, &raw[raw_count]);
     if (err == -1) {
         return 0;
     }

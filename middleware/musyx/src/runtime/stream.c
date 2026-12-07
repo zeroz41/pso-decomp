@@ -310,7 +310,7 @@ void sndStreamARAMUpdate(u32 stid, u32 off1, u32 len1, u32 off2, u32 len2) {
 }
 #pragma pop
 
-void CheckOutputMode(s8 *pan, s8 *span) {
+void CheckOutputMode(u8 *pan, u8 *span) {
     if (synthFlags & 1) {
         *pan = 0x40;
         *span = 0;
@@ -465,7 +465,7 @@ u32 sndStreamAllocLength(u32 samples, u32 flags) {
 static inline void SetupVolumeAndPan2(STREAM_INFO *si, u8 vol, u8 pan, u8 span, u8 auxa, u8 auxb) {
     si->orgPan = pan;
     si->orgSPan = span;
-    CheckOutputMode((s8 *)&pan, (s8 *)&span);
+    CheckOutputMode(&pan, &span);
     si->vol = vol;
     si->pan = pan;
     si->span = span;

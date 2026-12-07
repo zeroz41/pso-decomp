@@ -517,7 +517,7 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 23),
                                 TWindowOptionCtrl::text_or_default(format_entered_access_key()), 0);
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 24),
-                                TWindowOptionCtrl::text_or_default((const char *)get_password_input_buffer()), 0);
+                                TWindowOptionCtrl::text_or_default(get_password_input_buffer()), 0);
         break;
     case 1:
         w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 22),

@@ -13836,7 +13836,7 @@ force_active:
   - roll_shop_weapon_second_bonus__FP9TItemData
   - roll_shop_weapon_special__FP9TItemData
   - roll_trigger__8TItemMagFl
-  - rotate_title_background_quad__16TTitleBackgroundFPUcPUclf
+  - rotate_title_background_quad__16TTitleBackgroundFP9TitleQuadPflf
   - route_around_object__10TNpcPlayerFP3Vec
   - run_active_state__18TObjEneBalClawClawFv
   - __ct__21EquippedItemDrawQueueFv

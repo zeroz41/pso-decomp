@@ -259,12 +259,14 @@ void gvm_stream_seek(s32 offset, s32 whence) {
         return;
     }
 }
-void copy_u16_bytes(s8 *dst, s8 *src) {
-    s32 hi = src[0];
+void copy_u16_bytes(void *dst, const void *src) {
+    s8 *d = (s8 *)dst;
+    const s8 *s = (const s8 *)src;
+    s32 hi = s[0];
     s32 lo;
-    dst[0] = hi;
-    lo = src[1];
-    dst[1] = lo;
+    d[0] = hi;
+    lo = s[1];
+    d[1] = lo;
 }
 
 void copy_4word_struct(void *dst, void *src) {
@@ -308,7 +310,7 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
     while (index < count) {
         record = (u8*)gvm_stream_read(stride);
         texture = (NJS_TEXNAME*)((u8*)list->textures + off);
-        copy_u16_bytes((s8 *)&image, (s8 *)record);
+        copy_u16_bytes(&image, record);
         texture->attr = (texture->attr & 0xFFFF0000) | image;
         record += 2;
         if (names) {

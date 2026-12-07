@@ -35,7 +35,7 @@ s32 load_texture_list(NJS_TEXLIST *list);
 void gvm_stream_begin(void *buf);
 void *gvm_stream_read(s32 stride);
 void gvm_stream_seek(s32 offset, s32 whence);
-void copy_u16_bytes(s8 *dst, s8 *src);
+void copy_u16_bytes(void *dst, const void *src);
 void replace_gvm_texture_directory(NJS_TEXLIST *list, s32 stride, const GvmTextureHeader *header);
 void *load_nj_chunk_model_resource(u8 *base, u32 *off, u32 *out);
 // GVR files are little-endian: these swap a word's byte order.
