@@ -288,7 +288,7 @@ void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec
     s32 id;
     vec2f pos;
     NJS_TEXANIM *cell;
-    copy_vec2(&pos, (void *)position);
+    copy_vec2(&pos, const_cast<vec2f *>(position));
     id = sprite_id;
     resolve_creation_sprite_table(&cells, &id);
     cell = &cells[id];

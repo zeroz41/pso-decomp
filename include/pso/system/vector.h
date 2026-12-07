@@ -8,7 +8,8 @@ Vec *VecCopy(Vec *dst, const Vec *src);
 Vec *copy_position(Vec *dst, const Vec *src);
 // Copies three words: a Vec, or an x/y/z angle triple.
 void copy_xyz(void *dst, void *src);
-// Copies two words: an NJS_POINT2.
+// Copies two words: an NJS_POINT2. src is not const: x is loaded and stored before y is loaded, so callers
+// copying a constant table const_cast it to the table's own type.
 void copy_vec2(void *dst, void *src);
 
 f32 normalize_vector_safe(Vec *vector);
