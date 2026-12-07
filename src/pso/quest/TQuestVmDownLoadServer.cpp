@@ -665,17 +665,10 @@ void TQuestVmDownLoadServer::handle_confirm_input() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TQuestVmDownLoadServer::check_memcard_slot() {
-    s32 slot;
+    int slot = TAdMcSelectGC::get_selected_slot_index();
     s32 cap;
     TMCFormatSequence *seq;
-    {
-        s32 t = TAdMcSelectGC::get_selected_slot_index();
-        slot = t;
-    }
     if (TAdPlayerLoadGC::probe_card_slot(slot) != 0 && TAdPlayerLoadGC::probe_and_check_card(slot) != 0) {
         cap = TAdPlayerLoadGC::query_memcard_capacity(slot, 0);
         switch (cap) {
@@ -715,8 +708,6 @@ void TQuestVmDownLoadServer::check_memcard_slot() {
         this->state = 4;
     }
 }
-
-#pragma pop
 
 void TQuestVmDownLoadServer::handle_confirm_window() {
     s32 selected_menu_value;
