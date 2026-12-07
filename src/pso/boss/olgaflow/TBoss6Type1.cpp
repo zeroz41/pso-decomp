@@ -684,35 +684,27 @@ void TBoss6Type1::advance_animations() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TBoss6Type1::set_motion_set(s32 set) {
-    f32 z;
-    s32 n;
     Boss6Type1MotionSet *t;
     s32 i;
     Boss6PartMotion *a;
 
     if (set != -1 && set != motion_state.motion_set) {
         motion_state.motion_set = set;
-        z = 0.0f;
-        n = anim_count();
         t = &TBoss6Type1::motion_set_table[set];
         this->motion_state.motion_mode = t->mode;
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < anim_count(); i++) {
             a = &motion_state.part_motions[i];
             NJS_MOTION *motion = get_bml_motion(this->bml_resource, t->ids[i]);
             a->blend = a->blend_step;
             a->prev_motion = a->motion;
             a->prev_frame = a->frame;
             a->motion = motion;
-            a->frame = z;
+            a->frame = 0.0f;
         }
     }
 }
 
-#pragma pop
 #pragma push
 #pragma opt_propagation off
 
