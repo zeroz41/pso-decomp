@@ -59,16 +59,14 @@ TWindowDD_WS_String::TWindowDD_WS_String(NJS_POINT2 *pos, NJS_POINT2 *size, cons
 TWindowDD_WS_String::~TWindowDD_WS_String() {}
 
 void TWindowDD_WS_String::set_first_entry_text(const char *str) {
-    WindowTextEntry *entry;
-    entry = (WindowTextEntry *)get_array_entry(0);
+    WindowTextEntry *entry = (WindowTextEntry *)get_array_entry(0);
     if (entry != NULL) {
         set_text_entry_string(entry, str, 0x80);
     }
 }
 
 void TWindowDD_WS_String::fit_width_to_text() {
-    WindowTextEntry *entry;
-    entry = (WindowTextEntry *)get_array_entry(0);
+    WindowTextEntry *entry = (WindowTextEntry *)get_array_entry(0);
     if (entry != NULL) {
         measure_message_text_width_default(entry);
         target_size[0] = __fmadds(2.0f, window_dd_frame_margin, entry->width);

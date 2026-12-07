@@ -22,8 +22,7 @@ TItemToolRandomItem::TItemToolRandomItem(TObject *parent, TItemData *item) : TIt
 TItemToolRandomItem::~TItemToolRandomItem() {}
 
 void TItemToolRandomItem::apply_use_effect() {
-    ItemChoiceList *list;
-    list = get_item_pmt_entry(this->get_item_index());
+    ItemChoiceList *list = get_item_pmt_entry(this->get_item_index());
     if (list != NULL) {
         s32 r = (s32)(100.0f * ((1.0f / 32768.0f) * (f32)rand()));
         ItemChoice *choice = list->choices;

@@ -27,8 +27,7 @@ TAdPlyPltAnimCtrlGC *TAdPlyPltAnimCtrlGC::get_instance(TObject *parent) {
 }
 
 TAdPlyPltAnimCtrlGC::TAdPlyPltAnimCtrlGC(TObject *parent) : TObject(parent) {
-    s32 index;
-    index = 0;
+    s32 index = 0;
     m_name = class_name;
     state = 0;
     frame = -1;
@@ -110,8 +109,7 @@ void TAdPlyPltAnimCtrlGC::init(void *a1) {
 }
 
 void reset_plate_animations(TAdPlyPltAnimCtrlGC *ctrl) {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     ctrl->state = 0;
     ctrl->frame = -1;
     do {

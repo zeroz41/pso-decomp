@@ -65,8 +65,7 @@ TChCrLoadGmNjReq::~TChCrLoadGmNjReq() {
 }
 
 void TChCrLoadGmNjReq::run_task() {
-    s32 timer;
-    timer = lifetime_remaining - 1;
+    s32 timer = lifetime_remaining - 1;
     lifetime_remaining = timer;
     if (timer < 0) {
         queue_destruction();

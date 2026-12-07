@@ -50,8 +50,7 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
     f32 z;
     s32 state;
     s32 spin;
-    s32 sank;
-    sank = 0;
+    s32 sank = 0;
     state = piece->state;
     spin = piece->spin;
     switch (state) {

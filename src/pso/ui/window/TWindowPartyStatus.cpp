@@ -60,16 +60,14 @@ void TWindowPartyStatus::run_task() {
 }
 
 void TWindowPartyStatus::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_background(ctx);
     draw_visible_window_entries(this, &this->entry_list, ctx);
 }
 
 void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     TexturedQuad quad;
-    f32 depth;
-    depth = -1.0f / this->draw_depth;
+    f32 depth = -1.0f / this->draw_depth;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(11, context->color);

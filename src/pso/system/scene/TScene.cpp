@@ -372,8 +372,7 @@ void TScene::load_file_to_buffer(const char *name) {
 }
 
 void TScene::free_scene_resources() {
-    void *buffer;
-    buffer = material_info_buffer;
+    void *buffer = material_info_buffer;
     if (buffer != NULL) {
         safe_free(buffer);
         material_info_buffer = NULL;

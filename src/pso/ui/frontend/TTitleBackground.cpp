@@ -132,8 +132,7 @@ void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
     TitlePulseQuad q;
     f32 t;
     u8 c;
-    s32 n;
-    n = frame % 300;
+    s32 n = frame % 300;
     if (n >= 150 && n <= 170) {
         t = (n - 150) / 20.0f;
         set_additive_blend();

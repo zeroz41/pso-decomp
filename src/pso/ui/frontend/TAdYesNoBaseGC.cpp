@@ -20,8 +20,7 @@
 const char *TAdYesNoBaseGC::class_name = "TAdYesNoBaseGC";
 
 TWindowMessage *TAdYesNoBaseGC::create_message_window() {
-    TWindowMessage *window;
-    window = create_message_window_for_size(&this->message_position, &this->message_size);
+    TWindowMessage *window = create_message_window_for_size(&this->message_position, &this->message_size);
     window->append_line(get_message_text(), 1);
     return window;
 }

@@ -80,8 +80,7 @@ TCameraController *TCameraFixed::create() {
 
 TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObject(parent) {
     Vec d;
-    f32 dist;
-    dist = xyz_distance(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
+    f32 dist = xyz_distance(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
     VecCopy(&look_goal, goal);
     VecCopy(&look_at, &camera_ctrl_instance->tgt);
     if (frames == 0) {

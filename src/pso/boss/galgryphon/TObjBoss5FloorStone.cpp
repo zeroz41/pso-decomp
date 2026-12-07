@@ -39,8 +39,7 @@ void TObjBoss5FloorStone::trigger_switches_in_range(const Vec *pos, const Dragon
     f32 range_squared;
     NJS_OBJECT *root;
     NJS_OBJECT *node;
-    BmlModelEntry *models;
-    models = boss5_common_bml_resource->models;
+    BmlModelEntry *models = boss5_common_bml_resource->models;
     root = models[5].model;
     range_squared = calc_sq_offset(params, 50.0f);
     for (node = root->child; node != NULL; node = node->sibling) {

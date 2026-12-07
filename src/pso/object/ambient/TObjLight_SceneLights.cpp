@@ -494,8 +494,7 @@ void TSceneAmbientLight::update_stub() {}
 
 PointLight *TObjLight::alloc_light_slot() {
     s32 i;
-    PointLight **slot;
-    slot = light_slots;
+    PointLight **slot = light_slots;
     for (i = 0; i < ARRAY_COUNT(light_slots); slot++, i++) {
         if (*slot == NULL) {
             *slot = new PointLight(i);

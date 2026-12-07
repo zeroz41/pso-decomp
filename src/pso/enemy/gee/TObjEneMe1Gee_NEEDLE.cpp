@@ -94,8 +94,7 @@ void TObjEneMe1Gee_NEEDLE::on_wall_hit() {
 }
 
 void TObjEneMe1Gee_NEEDLE::queue_destruction() {
-    s32 remaining;
-    remaining = linger_frames - 1;
+    s32 remaining = linger_frames - 1;
     linger_frames = remaining;
     if (remaining <= 0) {
         TObject::queue_destruction();

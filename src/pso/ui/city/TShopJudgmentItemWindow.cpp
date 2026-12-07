@@ -235,8 +235,7 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
 }
 
 void TShopJudgmentItemWindow::create_result_windows() {
-    s32 frames;
-    frames = this->timer - 1;
+    s32 frames = this->timer - 1;
     this->timer = frames;
     if (frames <= 0) {
         if (this->item_list == NULL) {

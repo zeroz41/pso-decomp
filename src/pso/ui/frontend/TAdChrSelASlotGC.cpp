@@ -665,8 +665,7 @@ TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
 }
 
 TWindowMessageYesNo *TAdChrSelASlotGC::open_create_character_prompt(const NJS_POINT2 *pos) {
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
     w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 26), pos, 196.0f);
     w->set_menu_selected_index(1);
     w->reparent_to_main_ctrl();
@@ -685,16 +684,14 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_yes_no_window(const NJS_POINT2 *pos,
 }
 
 TWindowMessageYesNo *TAdChrSelASlotGC::open_replace_character_prompt(const NJS_POINT2 *pos, s32 client_id) {
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, client_id, 0, 0);
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 29), pos, 193.0f);
     w->set_menu_selected_index(1);
     return w;
 }
 
 TWindowMessageYesNo *TAdChrSelASlotGC::create_format_message_window(const NJS_POINT2 *pos, s32 client_id) {
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, client_id, 0, 0);
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     memset(char_select_format_message_buffer, 0, sizeof(char_select_format_message_buffer));
     sprintf(char_select_format_message_buffer, get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 30), 10000);
     w->open_yes_no_prompt_with_text(char_select_format_message_buffer, pos, 193.0f);
@@ -704,8 +701,7 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_format_message_window(const NJS_PO
 
 TWindowMessageYesNo *TAdChrSelASlotGC::create_message_window(s32 kind, s32 client_id) {
     NJS_POINT2 pos;
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, client_id, 0, 0);
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     switch (kind) {
     case 0:
         copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == 2 ? &chr_sel_a_slot_left_message_pos
@@ -723,8 +719,7 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_message_window(s32 kind, s32 clien
 
 TWindowMessageYesNo *TAdChrSelASlotGC::open_confirm_message(s32 kind, s32 client_id) {
     NJS_POINT2 pos;
-    TWindowMessageYesNo *w;
-    w = TWindowMessageYesNo::create(this, client_id, 0, 0);
+    TWindowMessageYesNo *w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     switch (kind) {
     case 0:
         copy_vec2(&pos, const_cast<CharacterSlotPosition *>(this->mode == 2 ? &chr_sel_a_slot_left_message_pos

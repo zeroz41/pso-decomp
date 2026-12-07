@@ -159,8 +159,7 @@ int init_sound_mode() {
 
 void set_sound_output_mode(s32 mode) {
     s32 mode_id;
-    SystemSaveData *global_state;
-    global_state = TAdSinglePlyChrSelectGC::get_global_state();
+    SystemSaveData *global_state = TAdSinglePlyChrSelectGC::get_global_state();
     if (global_state != NULL) {
         global_state->surround_sound = 0;
     }

@@ -116,8 +116,7 @@ void TItemEffOrgaFlowShot::render() {
 }
 
 void TItemEffOrgaFlowShot::update_position_from_velocity() {
-    f32 radius;
-    radius = 0.5f * length;
+    f32 radius = 0.5f * length;
     body.radius = radius;
     body.half_width = 4.0f + spread;
     body_set.position.x = __fmadds(forward.x, radius, trail[5].x);

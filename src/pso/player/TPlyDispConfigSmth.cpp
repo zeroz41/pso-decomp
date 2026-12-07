@@ -289,8 +289,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
 }
 
 void TPlyDispConfigSmth::init() {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     bank = 0;
     do {
         m_tags[i].init();

@@ -456,8 +456,7 @@ void init_technique_levels(s32 flags, u8 *counts) {
 
 void TPlyCharData::reset_technique_levels() {
     s32 i;
-    u8 *p;
-    p = get_technique_levels();
+    u8 *p = get_technique_levels();
     for (i = 0; i < 20; i++) {
         *p = get_item_count_max();
         p++;

@@ -22,8 +22,7 @@ TWindowMessageQuest::TWindowMessageQuest(const NJS_POINT2 *position) : TWindowMe
 TWindowMessageQuest::~TWindowMessageQuest() {}
 
 void TWindowMessageQuest::render() {
-    WindowDrawContext *c;
-    c = get_draw_context();
+    WindowDrawContext *c = get_draw_context();
     switch (frame_mode) {
     case 0:
         if (c->open_tick < 0) {

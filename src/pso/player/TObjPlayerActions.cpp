@@ -2329,8 +2329,7 @@ void release_photon_blast_player_holds(u16 *p) {
 void freeze_players_for_photon_blast(s16 room, u16 *frozen_ids) {
     s32 i;
     TObjPlayer *obj;
-    TObjPlayer **tbl;
-    tbl = player_slot_table;
+    TObjPlayer **tbl = player_slot_table;
     i = 0;
     do {
         obj = *tbl;
@@ -3097,8 +3096,7 @@ void TObjPlayer::send_attack_stage3_request() {
     Vec *position;
     s32 angle;
     TObjChara *target;
-    TLockOnCursor *lock_on_cursor;
-    lock_on_cursor = this->lock_on_cursor;
+    TLockOnCursor *lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
         target = resolve_hittable_target(lock_on_cursor->target_part.actor_id, lock_on_cursor->target_part.collider);
         if (target != NULL) {
@@ -3227,8 +3225,7 @@ void TObjPlayer::send_attack_stage2_request() {
     Vec *position;
     s32 angle;
     TObjChara *target;
-    TLockOnCursor *lock_on_cursor;
-    lock_on_cursor = this->lock_on_cursor;
+    TLockOnCursor *lock_on_cursor = this->lock_on_cursor;
     if (lock_on_cursor != NULL) {
         target = resolve_hittable_target(lock_on_cursor->target_part.actor_id, lock_on_cursor->target_part.collider);
         if (target != NULL) {

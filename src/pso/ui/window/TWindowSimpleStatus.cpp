@@ -105,8 +105,7 @@ void TWindowSimpleStatus::run_task() {
 }
 
 void TWindowSimpleStatus::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_background(ctx);
     draw_visible_window_entries(this, &this->entry_list, ctx);
 }
@@ -229,8 +228,7 @@ void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
 }
 
 void update_lockon_window(TWindowSimpleStatus *window) {
-    WindowTextEntry *name;
-    name = (WindowTextEntry *)window->get_array_entry(1);
+    WindowTextEntry *name = (WindowTextEntry *)window->get_array_entry(1);
     name->show_player_name(window->get_width());
 }
 
@@ -336,8 +334,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     s32 j;
     s32 help_mode;
     TWindowComCardFollower *window;
-    TObjPlayer *player;
-    player = get_player_by_client_id(this->client_index);
+    TObjPlayer *player = get_player_by_client_id(this->client_index);
     if (player == NULL || !is_open_and_unblocked()) {
         for (i = 0; i < ARRAY_COUNT(this->w); i++) {
             if (this->w[i] != NULL) {
@@ -399,8 +396,7 @@ s32 TWindowSimpleStatus::update_hp_entry() {
     s32 color;
     s32 rgb;
     TWindowStatusGaugeFeedback *gauge;
-    TObjPlayer *player;
-    player = get_player_by_client_id(get_width());
+    TObjPlayer *player = get_player_by_client_id(get_width());
     if (player == NULL) {
         this->init_gauge_entry();
         return 0xFF00FF15;

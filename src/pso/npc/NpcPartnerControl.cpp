@@ -356,8 +356,7 @@ void notify_partner_room_cleared(s32 room) {
 }
 
 void quest_remove_npc_player(u16 client) {
-    TObjPlayer *player;
-    player = get_player_by_client_id(client);
+    TObjPlayer *player = get_player_by_client_id(client);
     if (player != NULL) {
         TObjPlayer::send_disable_pk_mode(player);
         delete player;
@@ -622,8 +621,7 @@ TNpcPartnerSpawner::~TNpcPartnerSpawner() {
 void TNpcPartnerSpawner::run_task() {}
 
 void apply_player_slot_status(s32 client, u32 status) {
-    TObjPlayer *player;
-    player = get_player_by_client_id(client);
+    TObjPlayer *player = get_player_by_client_id(client);
     if (player == NULL) {
         return;
     }

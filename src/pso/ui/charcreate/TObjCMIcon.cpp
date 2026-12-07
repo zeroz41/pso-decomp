@@ -147,8 +147,7 @@ void TObjCMIcon::copy_icon_state(CreationIconState *dst, CreationIconState *src)
 
 void TObjCMIcon::init_icon_table() {
     CreationIconState *entry;
-    s32 i;
-    i = 0;
+    s32 i = 0;
     entry = creation_icon_states;
     do {
         copy_icon_state(entry, &creation_initial_icon_state);

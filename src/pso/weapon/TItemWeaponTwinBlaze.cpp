@@ -35,8 +35,7 @@ TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, TItemData *item) : T
 TItemWeaponTwinBlaze::~TItemWeaponTwinBlaze() {}
 
 void TItemWeaponTwinBlaze::update_weapon() {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     if ((area != floor_area) && this->is_model_shown()) {
         floor_area = area;
         if (is_item_area_enabled(area)) {

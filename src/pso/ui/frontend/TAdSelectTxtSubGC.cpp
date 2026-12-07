@@ -52,8 +52,7 @@ TAdSelectTxtSubGC::~TAdSelectTxtSubGC() {}
 
 void TAdSelectTxtSubGC::run_task() {
     f32 center;
-    s32 frame;
-    frame = m_frame;
+    s32 frame = m_frame;
     if (frame < 5) {
         m_frame = frame + 1;
     }

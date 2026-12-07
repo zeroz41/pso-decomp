@@ -535,8 +535,7 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
         s32 k;
         const char *s1;
         const char *s2;
-        s32 id4;
-        id4 = src->ids[0];
+        s32 id4 = src->ids[0];
         s1 = 0;
         k = 0;
         if (id4 == 0x2C4) {
@@ -949,8 +948,7 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
     s32 b;
     s32 n;
     s32 i;
-    s32 pos;
-    pos = 0;
+    s32 pos = 0;
     n = src->count;
     if (n == 0) {
         buf[0] = 0;
@@ -1038,8 +1036,7 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
     }
     case 5: {
         s32 kind;
-        s32 id;
-        id = src->ids[0];
+        s32 id = src->ids[0];
         append_word_select_word(src, id, buf, &pos);
         if (id == 0x2C4) {
             kind = 0;
@@ -1645,8 +1642,7 @@ void WordSelectMessage::remember_selected_id() {
 }
 
 s32 TWindowDD::is_rememberable_word(s16 id) {
-    u8 in_range;
-    in_range = 0;
+    u8 in_range = 0;
     if ((id >= 0x7F) && (id <= 0x138)) {
         in_range = 1;
     }
@@ -1726,8 +1722,7 @@ s32 TWindowDD::is_levelled_technique_word(s16 id) {
 
 // 0x300-0x395 are the weapon names (SABER .. RABBIT WAND).
 s32 TWindowDD::is_weapon_word(s16 id) {
-    u8 in_range;
-    in_range = 0;
+    u8 in_range = 0;
     if ((id >= 0x300) && (id <= 0x395)) {
         in_range = 1;
     }
@@ -1896,8 +1891,7 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
 // variant word (0x5AC-0x5F9), type 5 with the same words otherwise.
 void TWindowDD::convert_type3_message(WordSelectMessage *src, WordSelectMessage *dst) {
     s16 id;
-    s16 n;
-    n = src->count;
+    s16 n = src->count;
     if (n > 1) {
         id = src->ids[1];
         if (is_verb_word(id)) {
@@ -1983,8 +1977,7 @@ TWindowDD_WS_Word *TWindowDD::commit_word_select_level() {
 
 TWindowDD_WS_Word *TWindowDD::init_last_child() {
     s32 level;
-    TWindowDD_WS_Word *child;
-    child = NULL;
+    TWindowDD_WS_Word *child = NULL;
     level = depth;
     if (level > 0) {
         child = word_windows[level - 1];
@@ -1998,8 +1991,7 @@ TWindowDD_WS_Word *TWindowDD::init_last_child() {
 }
 
 void TWindowDD::take_word_select_word(TWindowDD_WS_Word *word_window) {
-    s16 id;
-    id = word_window->get_selected_id();
+    s16 id = word_window->get_selected_id();
     if (is_non_topic_word(id)) {
         message.push_token(id);
         refresh_word_select_message(&message);
@@ -2030,8 +2022,7 @@ TWindowDD_WS_Word *TWindowDD::get_or_create_word_select_child(s32 offset, s32 id
 }
 
 void TWindowDD::update_selection_state() {
-    s16 v;
-    v = word_windows[depth]->get_selected_id();
+    s16 v = word_windows[depth]->get_selected_id();
     if (v != last_selected_id) {
         switch (token_pushed) {
         case 0:
@@ -2139,8 +2130,7 @@ void TWindowDD::create_word_select_cursor_label(s32 slot) {
 }
 
 s16 TWindowDD::get_current_child_index() {
-    TWindowDD_WS_Word *word_window;
-    word_window = word_windows[depth];
+    TWindowDD_WS_Word *word_window = word_windows[depth];
     if (word_window != NULL) {
         return word_window->get_selected_id();
     }
@@ -2152,8 +2142,7 @@ TWindowDDStateEntry *TWindowDD::get_state_entry(s32 state) {
 }
 
 void TWindowDD::move_next_label_after_wide_page() {
-    TWindowDD_WS_String *label;
-    label = labels[1];
+    TWindowDD_WS_String *label = labels[1];
     if (label != NULL) {
         label->target_position[0] = wide_next_word_page_x;
         label->tween_ticks = window_dd_tween_ticks;
@@ -2161,16 +2150,14 @@ void TWindowDD::move_next_label_after_wide_page() {
 }
 
 void TWindowDD::move_label_to_start(s32 index) {
-    TWindowDD_WS_String *label;
-    label = labels[index];
+    TWindowDD_WS_String *label = labels[index];
     if (label != NULL) {
         label->move_to_start(window_dd_tween_ticks);
     }
 }
 
 void TWindowDD::update_word_select_child_position(s32 index) {
-    TWindowDD_WS_String *label;
-    label = labels[index];
+    TWindowDD_WS_String *label = labels[index];
     if (label != NULL) {
         label->update_position(window_dd_tween_ticks);
     }
@@ -2249,8 +2236,7 @@ void TWindowDD::play_sound() {
 }
 
 s32 TWindowDD::is_word_select_cancel_input() {
-    u8 cancel;
-    cancel = 0;
+    u8 cancel = 0;
     if (TWindowDD_check_input_mask(&menu_index, 2) || (result_flags & 2)) {
         cancel = 1;
     }
@@ -2277,8 +2263,7 @@ s32 dispatch_by_window_mode(TWindowDD *window, u32 window_mode, s32 entry_id, s3
 }
 
 s32 TWindowDD::get_word_select_context() {
-    floor_area area;
-    area = get_current_floor_area();
+    floor_area area = get_current_floor_area();
     if (area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
         return 1;
     }

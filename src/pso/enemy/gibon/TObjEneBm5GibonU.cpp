@@ -453,8 +453,7 @@ void TObjEneBm5GibonU::select_subtype() {
 }
 
 void TObjEneBm5GibonU::turn_toward_angle(s32 angle) {
-    s32 d;
-    d = angle_diff_s16(this->rotation.y, angle);
+    s32 d = angle_diff_s16(this->rotation.y, angle);
     if (d > 0x3000) {
         d = 0x3000;
     } else if (d < -0x3000) {

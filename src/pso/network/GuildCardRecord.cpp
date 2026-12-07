@@ -209,8 +209,7 @@ void add_found_user_com_card(TUserAns &response) {
 
 s32 remove_com_card_by_id(u32 id) {
     s32 i;
-    s32 n;
-    n = TLobby::get_com_card_data();
+    s32 n = TLobby::get_com_card_data();
     for (i = 0; i < n; i++) {
         if (id == ((u32)TLobby::get_com_card_entry(i)->get_id())) {
             remove_com_card_entry(i);

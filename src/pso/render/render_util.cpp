@@ -252,8 +252,7 @@ void restore_saved_depth_alpha_state(void) {
 
 u32 calc_pulse_flash_color(u8 r, u8 g, u8 b, s32 frame, s32 period, s32 start, s32 peak, s32 end) {
     f32 t;
-    s32 phase;
-    phase = frame % period;
+    s32 phase = frame % period;
     if (phase < start || phase > end) {
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }

@@ -17,8 +17,7 @@
 s32 TBoss4Type2::pick_weighted_random(s32 n, f32 *w, s32 *values) {
     s32 i;
     f32 acc;
-    f32 r;
-    r = (1.0f / 32768.0f) * (f32)rand();
+    f32 r = (1.0f / 32768.0f) * (f32)rand();
     acc = w[0];
     for (i = 0; i < n - 1; i++) {
         if (r < acc) {
@@ -75,8 +74,7 @@ u32 drain_player_hp(u16 client, u32 damage) {
 }
 
 f32 ease_out_pow6(f32 t) {
-    f32 rest;
-    rest = 1.0f - t;
+    f32 rest = 1.0f - t;
     return __fnmsubs(rest, rest * (rest * (rest * (rest * rest))), 1.0f);
 }
 

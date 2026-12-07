@@ -23,8 +23,7 @@ char *get_chat_shortcut_text(s32 *text) {
 }
 
 void submit_chat_text(char *text) {
-    TObjBase *player;
-    player = (TObjBase *)get_player_by_client_id(local_client_id);
+    TObjBase *player = (TObjBase *)get_player_by_client_id(local_client_id);
     if (player != NULL && *text != 0) {
         capture_chat_sensor(text);
         if (get_main_phase() == MAIN_PHASE_ONLINE) {

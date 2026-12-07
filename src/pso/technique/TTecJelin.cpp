@@ -127,8 +127,7 @@ void TTecJelin::apply_to_target(TObjChara *target) {
 }
 
 void TTecJelin::init_tech_params() {
-    TechniqueParams *res;
-    res = calc_technique_parameters(TECHNIQUE_JELLEN, this->level, NO_ENTITY_ID);
+    TechniqueParams *res = calc_technique_parameters(TECHNIQUE_JELLEN, this->level, NO_ENTITY_ID);
     this->params.copy(res);
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }

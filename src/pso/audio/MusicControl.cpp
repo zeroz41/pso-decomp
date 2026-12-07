@@ -550,8 +550,7 @@ void release_bgm_resource() {
 }
 
 void set_music_streams_volume(s32 total) {
-    s32 value;
-    value = total;
+    s32 value = total;
     if (value <= -320) {
         value = -999;
     }
@@ -562,8 +561,7 @@ void set_music_streams_volume(s32 total) {
 }
 
 void set_cue_stream_gain(s32 gain) {
-    s32 value;
-    value = gain;
+    s32 value = gain;
     if (value <= -320) {
         value = -999;
     }

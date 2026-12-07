@@ -40,8 +40,7 @@ s32 lbl_805D4EC4;
 
 void launch_browser(s32 use_modem_url) {
     s32 url_index;
-    s32 modem_ready;
-    modem_ready = 0;
+    s32 modem_ready = 0;
     init_modem_check_params();
     if (has_broadband_adapter() != 0) {
         modem_ready = 1;

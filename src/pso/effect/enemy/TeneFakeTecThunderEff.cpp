@@ -256,8 +256,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
         inv = 1.0f / delta.y;
         e1 = delta.z;
         e2 = delta.x;
-        f32 k;
-        k = 5.0f;
+        f32 k = 5.0f;
         for (i = 0; i < point_count; i++) {
             u = k * rand_signed_unit();
             v = k * rand_signed_unit();
@@ -278,8 +277,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
         inv = 1.0f / delta.z;
         e1 = delta.x;
         e2 = delta.y;
-        f32 k;
-        k = 5.0f;
+        f32 k = 5.0f;
         for (i = 0; i < point_count; i++) {
             u = k * rand_signed_unit();
             v = k * rand_signed_unit();

@@ -760,8 +760,7 @@ void TBoss8Dragon::run_task() {
 }
 
 void TBoss8Dragon::select_next_action() {
-    s32 state_flags;
-    state_flags = this->flags;
+    s32 state_flags = this->flags;
     if (state_flags & 0x40) {
         if (!(state_flags & 0x20) && (this->hp <= 0)) {
             this->send_action_packet(GOL_DRAGON_MODE_FADE);
@@ -940,8 +939,7 @@ s32 TBoss8Dragon::select_air_fire_target(Vec *out) {
     s32 i2;
     s32 j;
     s32 k;
-    f32 lim;
-    lim = 6400.0f;
+    f32 lim = 6400.0f;
     n = 0;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);

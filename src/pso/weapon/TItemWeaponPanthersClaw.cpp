@@ -21,8 +21,7 @@ TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, TItemData *ite
 TItemWeaponPanthersClaw::~TItemWeaponPanthersClaw() {}
 
 void TItemWeaponPanthersClaw::draw_held_model() {
-    NJS_OBJECT *saved_model;
-    saved_model = item_model;
+    NJS_OBJECT *saved_model = item_model;
     draw_weapon_at_joint(47);
     update_trail_slot(0);
     update_trail_slot(1);

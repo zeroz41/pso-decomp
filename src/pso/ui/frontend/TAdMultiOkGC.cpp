@@ -70,8 +70,7 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
         m_entries[i].x = 32.0f + x;
         m_entries[i].y = 16.0f + y;
         f32 x1;
-        f32 y1;
-        y1 = 32.0f + y;
+        f32 y1 = 32.0f + y;
         x1 = 64.0f + x;
         for (k = 0; k < ARRAY_COUNT(m_entries[0].colors); k++) {
             m_entries[i].colors[k] = a | (colors[m_players[i]] & 0xFFFFFF);

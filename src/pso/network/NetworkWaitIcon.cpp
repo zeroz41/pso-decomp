@@ -42,8 +42,7 @@ void advance_network_wait_icon(void) {
 void draw_network_wait_icon(void) {
     f32 pos[2];
     f32 scale[2];
-    s32 uv_angle;
-    uv_angle = (-network_wait_icon_frame << 16) / 30;
+    s32 uv_angle = (-network_wait_icon_frame << 16) / 30;
     set_additive_blend();
     begin_effect_render();
     TCameraCtrl::restore_full_screen_view();

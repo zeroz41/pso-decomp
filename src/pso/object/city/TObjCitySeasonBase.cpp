@@ -248,8 +248,7 @@ TObjBase *TObjCity_Season_XmasWreath::create(ObjectSetData *set) {
 }
 
 void TObjCity_Season_XmasWreath::render() {
-    BmlResource *resource;
-    resource = city_season_resources[2];
+    BmlResource *resource = city_season_resources[2];
     if ((resource != NULL) && (update_object_view_visibility(400.0f, 20.0f) != 0)) {
         set_texture_list(city_season_texlists[2]);
         push_matrix();
@@ -279,8 +278,7 @@ void TObjCity_Season_HalloweenPumpkin::run_task() {
 }
 
 void TObjCity_Season_HalloweenPumpkin::render() {
-    BmlResource *resource;
-    resource = city_season_resources[3];
+    BmlResource *resource = city_season_resources[3];
     if ((resource != NULL) && (update_object_view_visibility(800.0f, 80.0f) != 0)) {
         set_texture_list(city_season_texlists[3]);
         push_matrix();

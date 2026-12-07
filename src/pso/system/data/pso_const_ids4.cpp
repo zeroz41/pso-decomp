@@ -18,8 +18,7 @@ void assign_photon_blast_palette_slot(TPlyDispConfig *palettes, s32 slot) {
 
 void assign_default_photon_blast_palette_slots(TPlyDispConfig *palettes) {
     s32 tbl[3] = { 1, 3, 2 };
-    s32 i;
-    i = 0;
+    s32 i = 0;
     do {
         palettes->m_secondary_palette.set_tag_mode(1, tbl[i], 0);
         i++;

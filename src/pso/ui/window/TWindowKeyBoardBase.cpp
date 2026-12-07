@@ -1282,8 +1282,7 @@ void TWindowKeyBoardBase::key_enter() {
 
 void TWindowKeyBoardBase::key_space() {
     s32 mode_flags;
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
         if ((s32)composition_flags & 0x20) {
             update();
@@ -1320,8 +1319,7 @@ void TWindowKeyBoardBase::update_input_state2() {
 }
 
 void TWindowKeyBoardBase::key_escape() {
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
         state_flags = (u16)(flags & 0xFFFFFFFB);
         return;
@@ -1338,8 +1336,7 @@ void TWindowKeyBoardBase::key_escape() {
 }
 
 void TWindowKeyBoardBase::key_backspace() {
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
         if (request_flags & 1) {
             update();
@@ -1358,8 +1355,7 @@ void TWindowKeyBoardBase::key_backspace() {
 }
 
 void TWindowKeyBoardBase::handle_backspace() {
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
         if (request_flags & 1) {
             this->update();
@@ -1380,8 +1376,7 @@ void TWindowKeyBoardBase::handle_backspace() {
 }
 
 void TWindowKeyBoardBase::key_delete() {
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 4) {
         state_flags = (u16)(flags & 0xFFFFFFFB);
         return;
@@ -1621,8 +1616,7 @@ void TWindowKeyBoardBase::convert_composition() {
     char text[256];
     char name[256];
     s32 count;
-    u16 flags;
-    flags = state_flags;
+    u16 flags = state_flags;
     if (flags & 2) {
         if (!(flags & 4)) {
             convert_input_text();

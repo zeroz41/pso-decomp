@@ -116,8 +116,7 @@ void TTecDeband::apply_to_player(TObjPlayer *player) {
 }
 
 void TTecDeband::update_effect_params() {
-    TechniqueParams *res;
-    res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
+    TechniqueParams *res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
     params.copy(res);
     this->params.power = (f32)(this->params.power_per_level * this->level);
 }

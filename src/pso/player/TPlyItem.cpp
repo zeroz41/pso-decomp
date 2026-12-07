@@ -1089,8 +1089,7 @@ void TPlacementSearch::finish(PlacementQueue *queue) {
 }
 
 void PlacementQueue::decrement_count() {
-    s32 value;
-    value = count - 1;
+    s32 value = count - 1;
     count = value;
     if (value < 0) {
         count = 0;

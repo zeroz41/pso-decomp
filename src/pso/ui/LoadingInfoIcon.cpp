@@ -148,8 +148,7 @@ void draw_loading_overlay(void) {
 }
 
 void render_info_icon_overlay(void) {
-    s32 instance;
-    instance = get_card_load_sequence_state();
+    s32 instance = get_card_load_sequence_state();
     switch (instance) {
     case 5:
     case 6:

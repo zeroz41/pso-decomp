@@ -254,8 +254,7 @@ s32 TLobby::check_disconnect_conditions() {
 
 s32 TLobby::run_lobby_load_tables() {
     s32 second_result;
-    s32 first_result;
-    first_result = run_load_callback_table(session_resource_callbacks, sizeof(session_resource_callbacks));
+    s32 first_result = run_load_callback_table(session_resource_callbacks, sizeof(session_resource_callbacks));
     if (first_result == 0) {
         return first_result;
     }

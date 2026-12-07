@@ -187,8 +187,7 @@ void TBoss6Demo20_TYPE2_APPEAR::render() {
 
 void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
     f32 fade;
-    s32 t;
-    t = timer;
+    s32 t = timer;
     if (t < 114) {
         fade = 1.0f;
     } else if (t >= 142) {
@@ -261,8 +260,7 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_1_pair() {
         u32 w[2];
     } cvt;
 
-    s32 t;
-    t = timer;
+    s32 t = timer;
     if (t < 385) {
         fade = 0.0f;
     } else if (t >= 400) {

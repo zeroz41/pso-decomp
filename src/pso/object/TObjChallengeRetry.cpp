@@ -210,8 +210,7 @@ s32 TObjChallengeRetry::is_designated_client() {
 }
 
 void TObjChallengeRetry::play_player_default_effect() {
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->check_player_flag1()) {
         send_impose_hold(player, -1);
     }
@@ -228,8 +227,7 @@ void TObjChallengeRetry::show_ctrl_and_play_effect() {
 }
 
 void TObjChallengeRetry::send_45_and_close_windows() {
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && player->check_player_flag1()) {
         send_release_hold(player);
     }

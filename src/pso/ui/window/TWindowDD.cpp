@@ -683,8 +683,7 @@ s32 TWindowDD::update_close_flag() {
 
 s32 TWindowDD::update_numeric_parameter_input() {
     s32 kind;
-    s32 result;
-    result = 0;
+    s32 result = 0;
     if (number_window == NULL) {
         kind = classify_id(get_current_child_index());
         if (kind != 7) {
@@ -754,8 +753,7 @@ void TWindowDD::update() {
 }
 
 void TWindowDD::handle_state_3() {
-    s32 done;
-    done = 0;
+    s32 done = 0;
     message.type = 1;
     switch (dialog_locked) {
     case 0:
@@ -881,8 +879,7 @@ void TWindowDD::enter_state_9() {
 }
 
 void TWindowDD::handle_state_9() {
-    s32 done;
-    done = 0;
+    s32 done = 0;
     switch (dialog_locked) {
     case 0:
         update_selection_state();

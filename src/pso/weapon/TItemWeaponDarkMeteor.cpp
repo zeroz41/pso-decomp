@@ -34,8 +34,7 @@ void TItemWeaponDarkMeteor::update_idle() {
 }
 
 void TItemWeaponDarkMeteor::transform_model_node() {
-    u32 player_list;
-    player_list = get_model_node_counter();
+    u32 player_list = get_model_node_counter();
     switch (player_list) {
     case 2:
     case 5:

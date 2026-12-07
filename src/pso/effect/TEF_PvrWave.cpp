@@ -25,8 +25,7 @@ TEF_PvrWave::TEF_PvrWave(TObject *parent, u8 *image, u8 *displacement_map, s32 i
 }
 
 TEF_PvrWave::~TEF_PvrWave() {
-    NJS_TEXLIST *list;
-    list = get_scene_material_root()->texlist;
+    NJS_TEXLIST *list = get_scene_material_root()->texlist;
     list->textures[texture_index].texture = saved_entry.texture;
     list->textures[texture_index].attr = saved_entry.attr;
     list->textures[texture_index].filename = saved_entry.filename;

@@ -37,8 +37,7 @@ TWindowMessageYesNo::~TWindowMessageYesNo() {
 
 TWindowMessageYesNo *TWindowMessageYesNo::create(TObject *parent, s32 client_id, const char *yes_label,
                                                  const char *no_label) {
-    TWindowMessageYesNo *o;
-    o = new TWindowMessageYesNo(parent, client_id, yes_label, no_label);
+    TWindowMessageYesNo *o = new TWindowMessageYesNo(parent, client_id, yes_label, no_label);
     return o;
 }
 

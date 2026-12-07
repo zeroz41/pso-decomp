@@ -1108,8 +1108,7 @@ void TBoss5Gryphon::emit_run_body_attack() {
 
 void TBoss5Gryphon::emit_ground_contact_attack() {
     DragonAttackParams desc = gryphon_ground_contact_attack_params;
-    Vec *pos;
-    pos = &bone_positions[14];
+    Vec *pos = &bone_positions[14];
     if (!(bone_positions[14].y > gryphon_fifteen)) {
         fill_value_array(attack_history);
         reset_hp(NULL, boss5_gryphon_attack_params[1], NULL);

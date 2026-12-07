@@ -584,8 +584,7 @@ void TAdChrSelBSlotGC::update_slot_state() {
 
 void TAdChrSelBSlotGC::check_cancel_and_close() {
     TWindowBase *window;
-    s32 port;
-    port = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
+    s32 port = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_A) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X) ||

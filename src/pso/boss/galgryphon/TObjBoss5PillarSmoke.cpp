@@ -124,8 +124,7 @@ void pillar_smoke_node_callback(NJS_OBJECT *node) {
 
 void place_pillar_smoke_at_node(TObjBoss5PillarSmoke *smoke, NJS_OBJECT *node) {
     Vec position;
-    s32 idx;
-    idx = boss5_pillar_demo_index - 1;
+    s32 idx = boss5_pillar_demo_index - 1;
     boss5_pillar_demo_index += 1;
     if (idx >= 0 && idx < smoke->count) {
         TCameraCtrl::transform_to_view(&pillar_smoke_node_origin, &position);

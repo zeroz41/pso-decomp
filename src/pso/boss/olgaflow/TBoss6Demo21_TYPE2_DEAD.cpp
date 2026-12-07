@@ -239,8 +239,7 @@ void TBoss6Demo21_TYPE2_DEAD::render() {
 
 void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
     f32 fade;
-    s32 t;
-    t = timer;
+    s32 t = timer;
     if (t < 257) {
         fade = 1.0f;
     } else if (t >= 271) {

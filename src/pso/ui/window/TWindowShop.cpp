@@ -64,8 +64,7 @@ TWindowShop *open_default(const char *title) {
 }
 
 TWindowShop *create_item_list_window(const char *title, s32 count, s32 client) {
-    s32 camera_id;
-    camera_id = TCameraCtrl::get_camera_id();
+    s32 camera_id = TCameraCtrl::get_camera_id();
     switch (camera_id) {
     case 1:
         set_menu_icon_line_params(&shop_judgment_item_list_rect_table[0], count);
