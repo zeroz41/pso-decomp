@@ -4,12 +4,11 @@
 #include "pso/system/task/TObject.h"
 #include <stddef.h>
 #include "types.h"
+#include "pso/quest/OnlineQuestInfo.h"
 
 struct game_subcommand;
 class TRecvDownload;
 class TRecvDownloadHead;
-template <size_t size> struct TPlyText;
-typedef TPlyText<288> OnlineQuestInfo;
 
 class THunterGuildSeqOnlineTask : public TObject {
 public:

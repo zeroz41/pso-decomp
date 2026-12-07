@@ -4,13 +4,12 @@
 #include "types.h"
 #include "pso/ui/city/TShopWindowBase.h"
 #include "pso/network/protocol/packet_classes.h"
+#include "pso/quest/OnlineQuestInfo.h"
 
 class TWindowMenuIconLine;
 struct TWindowMenu;
 struct TWindowMessage;
 class TRecvDownloadHead;
-template <size_t size> struct TPlyText;
-typedef TPlyText<288> OnlineQuestInfo;
 class QuestListEntry;
 template <typename T, int entries, int pad_entries> class TMenuList;
 typedef TMenuList<QuestListEntry, 30, 0> OnlineQuestMenu;
