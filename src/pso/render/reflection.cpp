@@ -304,7 +304,7 @@ void setup_projection_texture(Vec *, Angle3 *, u32 flags) {
             push_matrix();
             fov_y = (f32)(reflection_angle_to_degrees * calc_camera_vertical_fov());
             if (TCameraCtrl::is_view_offset()) {
-                C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32)(0.5f - x), (f32)(0.5f - y));
+                C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f - x, 0.5f - y);
             } else {
                 C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f, 0.5f);
             }

@@ -1563,7 +1563,7 @@ void TObjCMAutoMkData::run_task() {
         sel = &appearance->costume;
         for (i = 0; i <= 4; i++, lim++, sel++) {
             if ((*lim) >= 2) {
-                v = (s16)((0.99f * ((f32)*lim)) * ((1.0f / 32768.0f) * ((f32)(int)rand())));
+                v = (s16)((0.99f * ((f32)*lim)) * ((1.0f / 32768.0f) * (f32)rand()));
                 while (v == (*sel)) {
                     v++;
                     if (v >= (*lim)) {
@@ -1573,13 +1573,13 @@ void TObjCMAutoMkData::run_task() {
                 *sel = v;
             }
         }
-        red = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * ((f32)(int)rand()), red + 64));
-        green = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * ((f32)(int)rand()), green + 64));
-        blue = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * ((f32)(int)rand()), blue + 64));
-        if ((width += __fmadds(0.5f, (1.0f / 32768.0f) * ((f32)(int)rand()), 0.25f)) >= 1.0f) {
+        red = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), red + 64));
+        green = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), green + 64));
+        blue = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), blue + 64));
+        if ((width += __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.25f)) >= 1.0f) {
             width -= 1.0f;
         }
-        if ((height += __fmadds(0.5f, (1.0f / 32768.0f) * ((f32)(int)rand()), 0.25f)) >= 1.0f) {
+        if ((height += __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.25f)) >= 1.0f) {
             height -= 1.0f;
         }
         play_sound_effect(0x52D01, 0, 0, 0);
