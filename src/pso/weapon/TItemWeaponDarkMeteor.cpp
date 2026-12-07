@@ -40,7 +40,7 @@ void TItemWeaponDarkMeteor::transform_model_node() {
     case 2:
     case 5:
     case 8:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     case 1:
         rotate_matrix_z(0, rotation_z);

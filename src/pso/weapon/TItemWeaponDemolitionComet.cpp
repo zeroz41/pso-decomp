@@ -34,7 +34,7 @@ void TItemWeaponDemolitionComet::transform_model_node() {
     switch (get_model_node_counter()) {
     case 2: {
         NJS_ARGB color = { alpha_offset, 0.0f, 0.0f, 0.0f };
-        TItem::begin_offset_material_color(&color);
+        begin_offset_material_color(&color);
         break;
     }
     case 3:

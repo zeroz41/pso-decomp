@@ -32,11 +32,11 @@ void TItemWeaponTwinkleStar::update_weapon() {
 void TItemWeaponTwinkleStar::transform_model_node() {
     switch (get_model_node_counter()) {
     case 1:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_y(0, star_angle);
         return;
     case 3:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_y(0, -star_angle);
     case 2:
         return;

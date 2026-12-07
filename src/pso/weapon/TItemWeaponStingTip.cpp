@@ -27,15 +27,15 @@ void TItemWeaponStingTip::update_weapon() {
 void TItemWeaponStingTip::transform_model_node() {
     switch (get_model_node_counter()) {
     case 1:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_z(NULL, rotation_z);
         return;
     case 2:
-        TItem::begin_effect_render();
+        begin_effect_render();
         rotate_matrix_z(NULL, -rotation_z);
         return;
     case 3:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     }
 }

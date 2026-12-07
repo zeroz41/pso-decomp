@@ -1471,7 +1471,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
                         this->current_target->receive_physical_attack(this, 1.0f);
                         this->current_target->apply_knockback_from_attacker(this, 7.0f);
                         this->near_target = 1;
-                        if (TObjEneDD::check_v2_mode() && (this->random_ratio() <= 0.1f)) {
+                        if (check_v2_mode() && (this->random_ratio() <= 0.1f)) {
                             if ((s32)this->is_leader != 0) {
                                 TObjEneDD::inflict_paralysis(this, this->current_target);
                             } else {
@@ -2145,7 +2145,7 @@ void TObjEneBm5GibonU::render() {
             bm5_gibon_u_render_node_index = 0;
             bm5_gibon_u_render_joint_y_rotation = -(turn_offset / 2);
             set_chunk_model_node_callback(TObjEneBm5GibonU::advance_anim_frame);
-            TObjEneDD::enable_model_depth_write();
+            enable_model_depth_write();
             toggle_particle_effect();
             if (fade != 0) {
                 if (defer_render() == 0) {

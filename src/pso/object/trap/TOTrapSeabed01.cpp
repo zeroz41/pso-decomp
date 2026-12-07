@@ -360,7 +360,7 @@ int TOTrapSeabed01::deliver_attack_hits(f32) {
     TObjChara *chara;
     for (i = 0; i < 16; i++) {
         chara = TObjPlayer::get_battle_param(i);
-        if (TObjCollidable::is_valid_and_active(chara) && chara->check_value_equals(TObjPlayer_name)) {
+        if (is_valid_and_active(chara) && chara->check_value_equals(TObjPlayer_name)) {
             chara->receive_direct_attack(this, payload, NULL, -1, -1);
             if (payload.kind < ATTACK_KIND_DARK) {
                 chara->apply_knockback_from_attacker(this, 0.0f);

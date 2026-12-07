@@ -604,8 +604,7 @@ void TObjEneMe3Stelth::init_variant() {
 }
 
 void TObjEneMe3Stelth::create_resta_effect() {
-    s32 f =
-        TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
+    s32 f = clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
     TTecResta::create(this, &this->position, f);
 }
 
@@ -687,7 +686,7 @@ void TObjEneMe3Stelth::state_reset(s32 reason) {
         set_intangible();
         behavior_flags |= 2;
         behavior_flags &= ~1;
-        if (TObjEneDD::check_v2_mode()) {
+        if (check_v2_mode()) {
             behavior_flags &= ~0x10000;
         }
         state_step = 0;
@@ -1317,7 +1316,7 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         case 0:
             if (test_motion_held()) {
                 create_resta_effect();
-                if (TObjEneDD::check_v2_mode()) {
+                if (check_v2_mode()) {
                     state_step = 2;
                 } else {
                     state_step = 1;
@@ -1331,13 +1330,13 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         case 2:
             state_timer++;
             if (state_timer == 5) {
-                TTecSifta::create(this, &position,
-                                  TObjEneDD::clamp_frame_index(
-                                      me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level));
+                TTecSifta::create(
+                    this, &position,
+                    clamp_frame_index(me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level));
             } else if (state_timer == 10) {
-                TTecDeband::create(this, &position,
-                                   (s32)(TObjEneDD::clamp_frame_index(
-                                       me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level)));
+                TTecDeband::create(
+                    this, &position,
+                    (s32)(clamp_frame_index(me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level)));
                 state_step = 1;
                 state_timer = 0;
             }
@@ -1634,7 +1633,7 @@ void TObjEneMe3Stelth::render() {
         update_player_state_default();
         update_secondary_light();
         saved_model_render_flags = model_render_flags;
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         toggle_particle_effect();
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
@@ -2039,12 +2038,12 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         TTecRaFoie::create(
                             this, &out, &this->destination,
-                            TObjEneDD::clamp_frame_index(
+                            clamp_frame_index(
                                 me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
                     } else {
                         TTecGiFoie::create(
                             this, &out,
-                            TObjEneDD::clamp_frame_index(
+                            clamp_frame_index(
                                 me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
                     }
                 } else {

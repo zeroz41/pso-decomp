@@ -74,7 +74,7 @@ void TItemWeaponPsychoWand::transform_model_node() {
     case 3:
     case 4:
     case 6:
-        TItem::begin_effect_render();
+        begin_effect_render();
         return;
     }
 }

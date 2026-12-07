@@ -137,7 +137,7 @@ void TItemShootWindmill::hook() {
 }
 
 void TItemShootWindmill::render() {
-    if (TItemShootModel::is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
+    if (is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {
         push_matrix();
         set_texlist(this->texture_list);
         post_translate_matrix(&this->m_pos.x);

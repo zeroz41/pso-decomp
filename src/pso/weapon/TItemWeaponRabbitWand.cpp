@@ -22,6 +22,6 @@ void TItemWeaponRabbitWand::transform_model_node() {
     player_list = get_model_node_counter();
     get_current_matrix(&owner->item_node_matrices[player_list]);
     if (player_list == 9) {
-        TItem::begin_effect_render();
+        begin_effect_render();
     }
 }

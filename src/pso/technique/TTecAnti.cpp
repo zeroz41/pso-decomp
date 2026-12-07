@@ -99,7 +99,7 @@ void TTecAnti::run_task() {
             if (targets.count != 0) {
                 for (i = 0; i < targets.count; i++) {
                     member = find_entity_by_id(targets.records[i].id);
-                    if (TObject::is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
+                    if (is_parents_unqueued(member) && TObjCollidable::is_valid_and_active(member)) {
                         apply_to_player((TObjPlayer *)member);
                     }
                 }

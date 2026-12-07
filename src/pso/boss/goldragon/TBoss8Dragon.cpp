@@ -678,7 +678,7 @@ void TBoss8Dragon::run_task() {
             this->lobby_state = 1;
         }
     }
-    teammate_state = TObjEneDD::query_teammate_state();
+    teammate_state = query_teammate_state();
     this->update_attack_stat_status();
     this->update_defense_stat_status();
     if (teammate_state == 0) {
@@ -3602,7 +3602,7 @@ void TBoss8Dragon::update_fade_state(s32 event) {
         if ((s32)this->player_controlled != 0) {
             release_grabbed_player();
         }
-        TObject::queue_destruction();
+        queue_destruction();
         break;
     }
 }
@@ -3624,7 +3624,7 @@ void TBoss8Dragon::update_fade_out_state(s32 event) {
         this->advance_animation();
         for (i = 0; i < ARRAY_COUNT(this->renderFadeStates); i++) {
             if (this->renderFadeStates[i].decay_value_toward_floor() != 0) {
-                TObject::queue_destruction();
+                queue_destruction();
                 return;
             }
         }
@@ -4723,7 +4723,7 @@ void TBoss8Dragon::draw_with_fade(Vec *pos, s32 view) {
     RenderFadeState *fade;
     if (!(this->position.y <= -400.0f)) {
         set_texture_list(this->texlist);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         saved_model_render_flags = model_render_flags;
         set_material_alpha_compare_reference(0);
         if (this->is_hiding_camera_target() != 0) {

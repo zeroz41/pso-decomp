@@ -589,9 +589,9 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         if (is_passing_frame(12.0f)) {
             VecCopy(&pos, &node_points[0]);
             pos.y = 12.0f + position.y;
-            if (is_tower_variant() || TObjEneDD::check_v2_mode()) {
+            if (is_tower_variant() || check_v2_mode()) {
                 TTecMegid::create_ex(this, &pos, rotation.y,
-                                     TObjEneDD::clamp_frame_index(re2_flower_movement_params->values.integers[0]));
+                                     clamp_frame_index(re2_flower_movement_params->values.integers[0]));
             } else {
                 new TObjEneRe2Flower_Bomb(this, &pos, rotation.y);
             }

@@ -103,7 +103,7 @@ void TObjNanoDragoSingleBeam::run_task() {
     if (shooter != NULL) {
         for (i = 0; i < registered_player_count + registered_enemy_count; i++) {
             player = TObjPlayer::get_player_data(i);
-            if (player != NULL && TObjCollidable::is_valid_and_active(player)) {
+            if (player != NULL && is_valid_and_active(player)) {
                 hit_object_in_radius(player, shooter);
             }
         }

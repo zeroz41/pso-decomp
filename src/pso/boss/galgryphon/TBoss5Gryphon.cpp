@@ -687,7 +687,7 @@ void TBoss5Gryphon::run_task() {
             this->run_mode = 1;
         }
     }
-    teammate_state = TObjEneDD::query_teammate_state();
+    teammate_state = query_teammate_state();
     update_attack_stat_status();
     update_defense_stat_status();
     if (teammate_state == 0) {
@@ -1122,27 +1122,27 @@ void TBoss5Gryphon::apply_shockwave_hit(TBoss5Gryphon *owner, Vec *pos) {
     DragonAttackParams desc = gryphon_shockwave_hit_params;
     desc.attack.power = boss5_gryphon_behavior_params[2]->attack.shockwave_power;
     boss5_attack_floor_in_range(pos, &desc);
-    TObjEneDD::setup_instance(owner, pos, &desc, NULL);
+    setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_tornado_hit(TBoss5Gryphon *owner, Vec *pos) {
     DragonAttackParams desc = gryphon_tornado_hit_params;
     desc.attack.power = boss5_gryphon_behavior_params[2]->attack.tornado_power;
-    TObjEneDD::setup_instance(owner, pos, &desc, NULL);
+    setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_snarl_hit(TBoss5Gryphon *owner, Vec *pos, f32 inner, f32 scale) {
     DragonAttackParams desc = gryphon_snarl_hit_params;
     desc.attack.power = boss5_gryphon_behavior_params[2]->attack.snarl_power * scale;
     desc.radius = inner;
-    TObjEneDD::setup_instance(owner, pos, &desc, NULL);
+    setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::apply_lightning_hit(TBoss5Gryphon *owner, Vec *pos, f32 inner) {
     DragonAttackParams desc = gryphon_lightning_hit_params;
     desc.attack.power = boss5_gryphon_behavior_params[2]->attack.lightning_power;
     desc.radius = inner;
-    TObjEneDD::setup_instance(owner, pos, &desc, NULL);
+    setup_instance(owner, pos, &desc, NULL);
 }
 
 void TBoss5Gryphon::spawn_ground_splash() {
@@ -3701,7 +3701,7 @@ void TBoss5Gryphon::render_model() {
     scale_matrix(0, 2.0f, 2.0f, 2.0f);
     body_model = this->model;
     this->model = boss5_gryphon_body_bml_resource->models[1].model;
-    TObjMotion::draw();
+    draw();
     this->model = body_model;
     pop_matrix();
 }
@@ -3709,7 +3709,7 @@ void TBoss5Gryphon::render_model() {
 void TBoss5Gryphon::render_with_fade(s32 fade_index) {
     RenderFadeState *fade;
     set_texture_list(this->texlist);
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     saved_model_render_flags = model_render_flags;
     set_material_alpha_compare_reference(0);
     if (blocks_camera_view() != 0) {

@@ -33,7 +33,7 @@ void TItemWeaponPartisanOfLightning::transform_model_node() {
     case 1:
     case 2:
         scale_matrix(NULL, 1.0f, effect_thickness, effect_thickness);
-        TItem::begin_effect_render();
+        begin_effect_render();
         break;
     }
 }

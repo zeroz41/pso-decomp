@@ -103,7 +103,7 @@ void TTecJelin::run_task() {
     if (has_targets != 0) {
         for (i = 0; i < targets.count; i++) {
             target = find_entity_by_id(targets.records[i].id);
-            if (TObject::is_parents_unqueued(target)) {
+            if (is_parents_unqueued(target)) {
                 apply_to_target((TObjChara *)target);
             }
         }
