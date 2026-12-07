@@ -858,7 +858,7 @@ void TObjWarpBossMulti::run_task() {
 }
 
 void TObjWarpBossMulti::render() {
-    if ((s32)dest_floor == 14) {
+    if (dest_floor == 14) {
         if (xz_distance_squared(&camera_ctrl_instance->pos, &position) > 160000.0f) {
             return;
         }

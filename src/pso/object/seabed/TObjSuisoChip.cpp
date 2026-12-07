@@ -447,7 +447,7 @@ TObjSeabedSuisoBrakable::TObjSeabedSuisoBrakable(ObjectSetData *set_data) {
     }
     init_model();
     switch_id = set_params[0];
-    if ((s32)switch_id < 0 || (s32)switch_id >= 256) {
+    if (switch_id < 0 || switch_id >= 256) {
         switch_id = -1;
     }
     init_collision_body_parts(this, &seabed_suiso_brakable_collision_bodies[kind], 1);

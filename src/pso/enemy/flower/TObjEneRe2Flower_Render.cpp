@@ -165,7 +165,7 @@ void TObjEneRe2Flower::render() {
 }
 
 void update_effect_sequence(NJS_OBJECT *) {
-    switch ((s32)re2_flower_node_index) {
+    switch (re2_flower_node_index) {
     case 1:
         rotate_matrix_y(0, re2_flower_node_yaw);
         break;

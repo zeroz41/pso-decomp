@@ -109,7 +109,7 @@ void TBoss7Joint::run_hit_reaction() {
             init_boss_stats();
         }
     }
-    hp = (s16)hpmax;
+    hp = hpmax;
     static_cast<TBoss7DeRolLeC *>(m_up)->mark_hit_received();
     clear_attack_receipts();
 }

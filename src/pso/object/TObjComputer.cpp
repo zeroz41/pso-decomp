@@ -138,7 +138,7 @@ TObjBase *create_stage_computer(ObjectSetData *placement) {
 
 void TObjComputer::update_idle() {
     TObjMesBase::update_idle();
-    if ((s32)this->messageLabel != 0) {
+    if (this->messageLabel != 0) {
         submit_cursor_candidate(this, -1);
     }
     this->uv_scroll_time += 0.2f;
@@ -213,7 +213,7 @@ TObjGbAdvance::~TObjGbAdvance() {
 
 void TObjGbAdvance::update_idle() {
     TObjMesBase::update_idle();
-    if ((s32)this->messageLabel != 0) {
+    if (this->messageLabel != 0) {
         submit_cursor_candidate(this, -1);
     }
 }

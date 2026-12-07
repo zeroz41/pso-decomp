@@ -58,7 +58,7 @@ void TObjRain::init_drops() {
     for (i = 0; i < count; i++, d++) {
         radius = 150.0f * ((1.0f / 32768.0f) * (f32)rand());
         angle = (s32)(DEGREES_TO_ANGLE * __fnmsubs(150.0f, (1.0f / 32768.0f) * (f32)rand(), -15.0f));
-        angle -= (s32)camera_ctrl_instance->yaw;
+        angle -= camera_ctrl_instance->yaw;
         x = radius * cos_table_lookup(angle);
         z = radius * sin_table_lookup(angle);
         d->position.x = camera_ctrl_instance->pos.x + x;

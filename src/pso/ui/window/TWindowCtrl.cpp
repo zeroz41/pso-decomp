@@ -157,21 +157,21 @@ s32 TWindowCtrl::get_display_flag() {
     if (instance == NULL) {
         return 0;
     }
-    return ((u16)instance->flags >> 1U) & 1;
+    return (instance->flags >> 1U) & 1;
 }
 
 s32 TWindowCtrl::get_flag_bit5() {
     if (instance == NULL) {
         return 0;
     }
-    return ((u16)instance->flags >> 5U) & 1;
+    return (instance->flags >> 5U) & 1;
 }
 
 s32 TWindowCtrl::get_flag_bit4() {
     if (instance == NULL) {
         return 0;
     }
-    return ((u16)instance->flags >> 4U) & 1;
+    return (instance->flags >> 4U) & 1;
 }
 
 TWindowCtrlPlayer *TWindowCtrl::get_window(s32 client_id) {

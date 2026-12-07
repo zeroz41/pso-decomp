@@ -733,9 +733,9 @@ void TObjEneMoja::update_appearance_drop() {
 }
 
 void TObjEneMoja::run_move_action() {
-    if ((s16)mode != 3) {
+    if (mode != 3) {
         mode = 3;
-        switch ((s32)roar) {
+        switch (roar) {
         case 1:
             phase = 0;
             this->requested_action = 1;
@@ -1210,7 +1210,7 @@ void TObjEneMoja::run_miss_reaction() {
     case 4:
         (this->actorFlags) &= 0xFFFFFEFF;
         ((this->bodies))->flags |= moja_hittable_body_flags;
-        referenceHp = (s16)hp;
+        referenceHp = hp;
         roar = 0;
         break;
     default:
@@ -1247,7 +1247,7 @@ void TObjEneMoja::run_hit_reaction() {
     case 4:
         (this->actorFlags) = (s32)((this->actorFlags) & 0xF9FFF9FF);
         bodies->flags &= 0xFBFFFFFF;
-        referenceHp = (s16)hp;
+        referenceHp = hp;
         roar = 0;
         break;
     default:
@@ -1279,7 +1279,7 @@ void TObjEneMoja::update_ground_effect() {
 }
 
 void TObjEneMoja::run_death_reaction() {
-    if ((s16)this->mode != 9) {
+    if (this->mode != 9) {
         this->mode = 9;
         this->requested_action = 7;
         bodies->flags &= 0xFFFF7FFE;

@@ -228,13 +228,13 @@ void TODoorFourLightRuins::apply_saved_state(QuestObjectEntry *state, s32) {
 s32 TODoorFourLightRuins::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32)this->set_params[0];
+    this->switch_id = this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
         this->lock_mode = LOCK_UNLOCKED;
-    } else if ((s32)this->set_params[2] < 0) {
+    } else if (this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = LOCK_SWITCH_LATCH;
         } else {
@@ -436,13 +436,13 @@ void TODoorFourLightSpace::apply_saved_state(QuestObjectEntry *state, s32) {
 s32 TODoorFourLightSpace::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32)this->set_params[0];
+    this->switch_id = this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
         this->lock_mode = LOCK_UNLOCKED;
-    } else if ((s32)this->set_params[2] < 0) {
+    } else if (this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = LOCK_SWITCH_LATCH;
         } else {

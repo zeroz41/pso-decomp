@@ -213,7 +213,7 @@ void TGStream::align_read_offset(s32 alignment) {
 
 void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
     ADXF_ReadNw(handle, sector_count, destination);
-    set_read_params(&handle, (int)sector_count, destination);
+    set_read_params(&handle, sector_count, destination);
     for (;;) {
         if (ADXF_GetStat(handle) == 3) {
             break;
@@ -307,7 +307,7 @@ void TGStream::reset() {
 
 void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
     ADXF_ReadNw(adxf_handle, sector_count, destination);
-    set_read_params(&adxf_handle, (int)sector_count, destination);
+    set_read_params(&adxf_handle, sector_count, destination);
     for (;;) {
         if (ADXF_GetStat(adxf_handle) == 3) {
             break;

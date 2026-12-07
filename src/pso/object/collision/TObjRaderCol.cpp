@@ -26,7 +26,7 @@ TObjRaderCol::TObjRaderCol(TObject *parent, ObjectSetData *set_data) : TObjBase(
     m_name = rader_col_name;
     apply_object_set_data(set_data);
     radius = scale.x;
-    id = (s32)set_params[0];
+    id = set_params[0];
     state = 0;
     delay = 3;
     disallow_rendering();
@@ -142,14 +142,14 @@ void TObjRaderIcon::initialize_from_placement() {
     first_switch = 0;
     size = 1.0f;
     color = 0;
-    color_mode = (s32)this->set_params[0];
+    color_mode = this->set_params[0];
     if (color_mode < 0) {
         color_mode = 0;
     }
     if (color_mode > 1) {
         color_mode = 1;
     }
-    size = (f32)this->scale.x;
+    size = this->scale.x;
     if (size < 0.0f) {
         size = 0.0f;
     }

@@ -291,7 +291,7 @@ void TObjEneMe3SinowZoaReal::init_enemy() {
     this->body_offset_y = 0.0f;
     material_color = 0;
     this->attack_count = 0;
-    this->saved_evp = (s16)this->evp;
+    this->saved_evp = this->evp;
     fade.reset_obstruction_fade();
     this->state_step = 0;
     this->state_timer = 0;
@@ -360,7 +360,7 @@ void TObjEneMe3SinowZoa::update_stealth_fade() {
                 clear_player_status_flag(0, 0x08000000);
             }
         }
-        if ((s16)this->mode == 17) {
+        if (this->mode == 17) {
             transition_enemy_state(18);
         }
     } else {
@@ -393,7 +393,7 @@ void TObjEneMe3SinowZoa::run_hit_reaction() {
         if ((this->stealthed == 1) && (random_ratio() <= this->stealth_off_chance)) {
             transition_enemy_state(18);
         }
-    } else if ((s16)this->mode != 14) {
+    } else if (this->mode != 14) {
         transition_enemy_state(14);
     }
 }
@@ -436,7 +436,7 @@ void TObjEneMe3SinowZoa::setup_move_bounds() {
     this->stealth_on_chance = 0.3f + this->parameters[1];
     this->stealth_off_chance = 0.1f + this->parameters[4];
     this->warp_chance = 0.5f + this->parameters[3];
-    this->texture_variant = (s32)this->variant;
+    this->texture_variant = this->variant;
 }
 
 f32 TObjEneMe3SinowZoa::get_node_height() {
@@ -999,7 +999,7 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->destination_distance = 300.0f;
-        this->move_speed = (f32)me3_sinow_zoa_kind_param_tbls[this->kind_index]->walk_speed;
+        this->move_speed = me3_sinow_zoa_kind_param_tbls[this->kind_index]->walk_speed;
         this->state_values[0] = 0.0f;
         return;
     case ENEMY_STATE_DECIDE:

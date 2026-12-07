@@ -116,7 +116,7 @@ void ItemListRow::render(WindowDrawContext *context) {
                 pos.x += 18.0f;
             }
             if (this->flags & 0x1000) {
-                set_text_draw_params(win, 1, 0, depth, (f32)win->clip_x1);
+                set_text_draw_params(win, 1, 0, depth, win->clip_x1);
             } else {
                 set_text_draw_params(win, 1, 1, depth, 100000.0f);
             }
@@ -269,7 +269,7 @@ void ItemListRow::init_item_row(TItem *item, s32 index) {
         update_stat_line_if_positive(v);
     }
     update_item_icon_colors(item);
-    this->suffix_style = (s32)this->style;
+    this->suffix_style = this->style;
     this->item = index;
     this->flags |= 0x45;
 }
@@ -302,7 +302,7 @@ void ItemListRow::set_inventory_item(TItem *item, s32 count, s32 sid) {
         update_stat_line_if_positive(count);
     }
     update_item_icon_colors(item);
-    this->suffix_style = (s32)this->style;
+    this->suffix_style = this->style;
     this->item = sid;
     this->flags |= 0x45;
 }
@@ -374,7 +374,7 @@ void ItemListRow::setup_stat_line(const char *src, s32 stat, s32 item) {
         this->category_style = -1;
         this->flags |= 0x45;
     }
-    this->suffix_style = (s32)this->style;
+    this->suffix_style = this->style;
 }
 
 void ItemListRow::init_meseta(s32 meseta, s32 item) {
@@ -504,7 +504,7 @@ void ItemListRow::update_item_colors(TItemData *item) {
     if (player != NULL) {
         equip_requirements = check_equip_requirements(player, item, &requirement);
         item_flags = item->check_item_flags();
-        if ((u8)this->status_icon == 51) {
+        if (this->status_icon == 51) {
             if ((item_flags == 0) && item->is_rare_item()) {
                 this->status_icon = 25U;
             } else if (requirement & 1) {
@@ -661,13 +661,13 @@ void ItemListRow::reset() {
 }
 
 void ItemListRow::finalize_state() {
-    if ((u8)this->category_icon == 21) {
+    if (this->category_icon == 21) {
         this->category_icon = 20U;
     }
 }
 
 void ItemListRow::advance_state() {
-    if ((u8)this->category_icon == 20) {
+    if (this->category_icon == 20) {
         this->category_icon = 21U;
     }
 }

@@ -118,7 +118,7 @@ void FloorTransition::set_next_floor(s32 floor, s32) {
 
 s32 select_area_entrance(FloorTransition *transition) {
     s32 floor_delta;
-    if ((s32)transition->previous_floor > FLOOR_COUNT - 1) {
+    if (transition->previous_floor > FLOOR_COUNT - 1) {
         return 4;
     }
     if (transition->state_flags & 1) {
@@ -221,9 +221,9 @@ void promote_area_floor(FloorTransition *transition) {
     } else {
         area_initializer_dispatch_table[trans->current_floor].cleanup();
     }
-    trans->previous_floor = (s32)trans->current_floor;
-    trans->current_floor = (s32)trans->next_floor;
-    trans->current_map = (s32)trans->next_map;
+    trans->previous_floor = trans->current_floor;
+    trans->current_floor = trans->next_floor;
+    trans->current_map = trans->next_map;
     apply_pending_story_episode();
 }
 

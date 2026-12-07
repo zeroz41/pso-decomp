@@ -218,7 +218,7 @@ void TTecRaBarta::run_task() {
     }
     this->age = this->age + 1;
     apply_technique_to_area_targets();
-    if ((s32)this->age > (s16)this->params.duration) {
+    if (this->age > this->params.duration) {
         queue_destruction();
     }
 }

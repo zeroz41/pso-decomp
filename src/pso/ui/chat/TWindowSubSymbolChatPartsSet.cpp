@@ -316,7 +316,7 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
         cursor_x = (s16)part->x;
         cursor_y = (s16)part->y;
         *first_flag_out = part->flags & 1;
-        *second_flag_out = ((u8)part->flags >> 1U) & 1;
+        *second_flag_out = (part->flags >> 1U) & 1;
         do {
             part_flags = get_part_sprite(i);
             second_entry = get_parts_entry(i);

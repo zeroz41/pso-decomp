@@ -276,7 +276,7 @@ void THunterGuildSeqOnline_Server::handle_judgment_choice() {
             choice_menu = NULL;
             display_guild_message(9, 1);
             exit_action = 1;
-            if ((s32)quest_result_callbacks[2] != -1) {
+            if (quest_result_callbacks[2] != -1) {
                 quest_thread = TQuestThread::create_in_root(quest_result_callbacks[2]);
             }
             set_state(12);

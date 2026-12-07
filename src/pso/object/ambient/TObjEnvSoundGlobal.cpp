@@ -163,7 +163,7 @@ void TObjEnvSound::run_task() {
             play_persistent_sound(this->sound.cue, this, &position, 0, 0);
             return;
         case 2:
-            play_persistent_sound(this->sound.cue, this, &position, (s32)this->attenuation, 2);
+            play_persistent_sound(this->sound.cue, this, &position, this->attenuation, 2);
             break;
         }
     }

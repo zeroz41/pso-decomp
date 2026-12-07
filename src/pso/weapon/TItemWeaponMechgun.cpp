@@ -46,7 +46,7 @@ void TItemWeaponMechgun::draw_held_model() {
 
 void TItemWeaponMechgun::update_weapon() {
     s32 effectFrame;
-    if ((s32)this->effectScaleJoint != -1) {
+    if (this->effectScaleJoint != -1) {
         effectFrame = this->effectFrame;
         if (0.0f < (f32)effectFrame) {
             this->effectFrame = (s32)((f32)effectFrame - 0.4f);
@@ -68,7 +68,7 @@ void TItemWeaponMechgun::emit_marker_effects() {
 }
 
 void TItemWeaponMechgun::transform_model_node() {
-    if ((s32)this->effectJoint == get_model_node_counter()) {
+    if (this->effectJoint == get_model_node_counter()) {
         rotate_matrix_y(0, this->effectAngle);
     }
 }

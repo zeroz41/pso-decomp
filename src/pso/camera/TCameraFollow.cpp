@@ -59,7 +59,7 @@ s32 TWindowCtrl::get_flag_bit3() {
     if (instance == NULL) {
         return 0;
     }
-    return ((u16)instance->flags >> 3U) & 1;
+    return (instance->flags >> 3U) & 1;
 }
 
 s32 get_camera_reset_button(s32 client_id) {

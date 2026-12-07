@@ -388,7 +388,7 @@ void TObjEneBm9Mericarol::run_death_reaction() {
 }
 
 void TObjEneBm9Mericarol::run_hit_reaction() {
-    if ((s16)this->mode != 10) {
+    if (this->mode != 10) {
         if (this->flags & 0x20) {
             clear_attack_receipts();
             return;

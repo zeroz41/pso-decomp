@@ -132,8 +132,8 @@ void TObjResultWin::run_task() {
         if (countdown < 0) {
             m_countdown = 0;
         }
-        if ((s32)m_close_requested != 0) {
-            if ((s32)m_countdown == 0) {
+        if (m_close_requested != 0) {
+            if (m_countdown == 0) {
                 m_window->close();
                 queue_destruction();
             }

@@ -380,7 +380,7 @@ s32 level_to_reward(s32 shop_weapon_stock_level) {
 }
 
 s32 get_level_tier(s32 level) {
-    if ((s32)shop_difficulty_tier != DIFFICULTY_ULTIMATE) {
+    if (shop_difficulty_tier != DIFFICULTY_ULTIMATE) {
         if ((level >= 1) && (level <= 10)) {
             return 0;
         }

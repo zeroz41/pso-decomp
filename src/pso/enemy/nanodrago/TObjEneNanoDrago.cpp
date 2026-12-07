@@ -263,7 +263,7 @@ void TObjEneNanoDrago::run_task() {
     target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
     release_destroyed_target();
     update_proximity_state();
-    if ((s16)mode != next_action) {
+    if (mode != next_action) {
         if ((s32)state != -1) {
             state = -1;
             dispatch_action_state();
@@ -868,7 +868,7 @@ void TObjEneNanoDrago::update_knockback_state() {
         }
         apply_actor_gravity(this, 0, 0.0f);
         update_collisions();
-        if ((u32)action_flags != 8U) {
+        if (action_flags != 8U) {
             state = -1;
         }
         break;
@@ -889,7 +889,7 @@ void TObjEneNanoDrago::update_knockback_state() {
             }
         }
         if (retaliate == 1) {
-            targetId = (u16)attacker_id;
+            targetId = attacker_id;
             next_action = 10;
         } else if (actorFlags & 0x01000000) {
             this->update_if_active(11);
@@ -897,7 +897,7 @@ void TObjEneNanoDrago::update_knockback_state() {
         } else {
             this->update_if_active(0);
         }
-        referenceHp = (s16)hp;
+        referenceHp = hp;
         break;
     }
 }
@@ -1052,7 +1052,7 @@ void TObjEneNanoDrago::begin_hidden_flight() {
 }
 
 void TObjEneNanoDrago::trigger_hit_camera_shake(TObjChara *victim) {
-    if ((victim == get_player_by_client_id(0)) && ((s32)cameraShakeCooldown <= 0)) {
+    if ((victim == get_player_by_client_id(0)) && (cameraShakeCooldown <= 0)) {
         cameraShakeCooldown = 30;
         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }

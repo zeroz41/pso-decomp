@@ -83,7 +83,7 @@ void TMemberCheck::update_member_proximity() {
         designated_player = get_player_by_client_id(designated_client_id);
         i = 0;
         do {
-            if (i != (s32)designated_client_id) {
+            if (i != designated_client_id) {
                 player = get_player_by_client_id(i);
                 if (player != 0) {
                     if (xz_distance_squared(&designated_player->position, &player->position) <= 625.0f) {
@@ -145,7 +145,7 @@ s32 is_near_designated_player(void) {
     TObjPlayer *player;
     TObjPlayer *designated_player;
     s32 area;
-    if ((s32)designated_client_id == (s32)local_client_id) {
+    if (designated_client_id == local_client_id) {
         return 0;
     }
     player = get_player_by_client_id(local_client_id);

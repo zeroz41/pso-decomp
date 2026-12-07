@@ -952,7 +952,7 @@ const char *TObjMapForceWarp::class_name = "TObjMapForceWarp";
 
 TObjMapForceWarp::TObjMapForceWarp(TObject *parent, ObjectSetData *set_data) : TObjMapWarp(parent, set_data) {
     m_name = class_name;
-    if ((s32)set_params[2] > 0) {
+    if (set_params[2] > 0) {
         display_number = 0;
     } else {
         display_number = 1;
@@ -973,7 +973,7 @@ void TObjMapForceWarp::render() {}
 
 void TObjMapForceWarp::draw_debug_destinations() {
     TObjMapWarp::draw_debug_destinations();
-    if ((s32)set_params[2] > 0) {
+    if (set_params[2] > 0) {
         display_number = 0;
     } else {
         display_number = 1;

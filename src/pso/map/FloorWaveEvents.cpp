@@ -507,18 +507,18 @@ s32 get_drop_item_mode() {
     main_phase = get_main_phase();
     switch (main_phase) {
     case MAIN_PHASE_ONLINE:
-        if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
+        if ((get_episode() == EPISODE_1) && (game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
             return 3;
         }
         return 2;
     case MAIN_PHASE_OFFLINE_GAME:
         if (is_split_screen() == 1) {
-            if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
+            if ((get_episode() == EPISODE_1) && (game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
                 return 3;
             }
             return 2;
         }
-        if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
+        if ((get_episode() == EPISODE_1) && (game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
             return 1;
         }
         return 0;

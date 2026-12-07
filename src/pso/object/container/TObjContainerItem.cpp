@@ -290,7 +290,7 @@ f32 TObjContainerBase::receive_direct_attack(TObjBase *attacker, DirectAttackPay
 
 f32 TObjContainerBase::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if (((u16)this->entity_id >= 0x1000U) && (set_entry != NULL) &&
+    if ((this->entity_id >= 0x1000U) && (set_entry != NULL) &&
         (this->access_object_saved_state(&saved_state, 1) != 0)) {
         saved_state.flags = 1;
         this->access_object_saved_state(&saved_state, 0);
@@ -431,7 +431,7 @@ TObjBase *TObjContainerItem::create(ObjectSetData *set_data) {
 void TObjContainerItem::update_state() {
     switch (this->mode) {
     case 0:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -519,7 +519,7 @@ TObjBase *TObjContainerEnemy::create(ObjectSetData *set_data) {
 void TObjContainerEnemy::update_state() {
     switch (this->mode) {
     case 0:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -632,7 +632,7 @@ TObjBase *TObjContainerNoItem::create(ObjectSetData *set_data) {
 void TObjContainerNoItem::update_state() {
     switch (this->mode) {
     case 0:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -660,7 +660,7 @@ void TObjContainerNoItem::draw_model() {
 
 f32 TObjContainerNoItem::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if (((u16)this->entity_id >= 0x1000U) && (set_entry != NULL) &&
+    if ((this->entity_id >= 0x1000U) && (set_entry != NULL) &&
         (this->access_object_saved_state(&saved_state, 1) != 0)) {
         saved_state.flags = 1;
         this->access_object_saved_state(&saved_state, 0);
@@ -726,7 +726,7 @@ TObjContainerAbeItem::~TObjContainerAbeItem() {
 void TObjContainerAbeItem::update_state() {
     switch (this->mode) {
     case 0:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -813,7 +813,7 @@ TObjContainerAbeEnemy::~TObjContainerAbeEnemy() {
 void TObjContainerAbeEnemy::update_state() {
     switch (this->mode) {
     case 0:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:

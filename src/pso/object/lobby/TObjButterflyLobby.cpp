@@ -262,7 +262,7 @@ void TObjButterflyLobby::update_fade() {
 }
 
 void TObjButterflyLobby::render() {
-    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && ((s32)this->appear_state != 0)) {
+    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && (this->appear_state != 0)) {
         set_texture_list(this->model_textures);
         draw_butterfly();
     }
@@ -288,7 +288,7 @@ void TObjButterflyLobby::draw_butterfly() {
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
     rotate_matrix_x(0, -ANGLE_DEGREES(45));
-    if ((s32)appear_state != 3) {
+    if (appear_state != 3) {
         size = appear_scale;
         scale_matrix(0, size, size, size);
     }

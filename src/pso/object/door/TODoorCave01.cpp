@@ -123,7 +123,7 @@ void TODoorCave01::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if ((s32)object_state == DOOR_CLOSED) {
+        if (object_state == DOOR_CLOSED) {
             i = 0;
             node = model->child;
             do {

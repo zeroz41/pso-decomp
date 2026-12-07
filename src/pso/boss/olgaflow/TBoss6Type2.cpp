@@ -590,13 +590,13 @@ void TBoss6Type2::run_hit_reaction() {
             add_damage(diff);
         }
     }
-    if ((s32)berserk != 0) {
+    if (berserk != 0) {
         play_sound_effect(0x68A24, &position, 0, 1);
     }
 }
 
 void TBoss6Type2::run_death_reaction() {
-    if ((s32)action_state != BOSS6_TYPE2_ACTION_DEAD) {
+    if (action_state != BOSS6_TYPE2_ACTION_DEAD) {
         set_action_state(BOSS6_TYPE2_ACTION_DEAD);
     }
 }
@@ -642,14 +642,14 @@ f32 TBoss6Type2::receive_physical_attack(TObjChara *att, f32 scale) {
 
 f32 TBoss6Type2::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *collision, s32 tech,
                                        s32 flags) {
-    while ((s32)berserk != 0) {
+    while (berserk != 0) {
         if (msg.kind == ATTACK_KIND_ACTION_HOLD) {
             break;
         }
         if (TObjEneDD::query_teammate_state() != 0) {
             break;
         }
-        if (msg.kind == (s32)variant) {
+        if (msg.kind == variant) {
             break;
         }
         damage_possessed_player();
@@ -678,7 +678,7 @@ void TBoss6Type2::get_shoulder_point(s32 index, Vec *pos, s32 *rotation_y) {
 }
 
 void TBoss6Type2::apply_damage(s32 diff) {
-    if ((diff > 0) && ((s32)this->berserk == 0)) {
+    if ((diff > 0) && (this->berserk == 0)) {
         add_damage(diff);
     }
 }
@@ -726,7 +726,7 @@ void TBoss6Type2::run_task() {
     scroll_chunk_plist_uvs(scroll_model->polygon_list, 8, 0, 0);
     update_head_aim();
     copy_vec_array();
-    if ((s32)this->berserk != 0) {
+    if (this->berserk != 0) {
         play_persistent_sound(0x4006B00C, this, &position, 0, 0);
     }
     update_countdown();
@@ -984,7 +984,7 @@ void TBoss6Type2::set_screen_pos() {
     f32 walk_speed;
     f32 turn_speed;
 
-    if ((s32)this->low_hp != 0) {
+    if (this->low_hp != 0) {
         walk_speed = 0.28f * this->low_hp_walk_speed;
         turn_speed = 0.28f * this->low_hp_turn_speed;
     } else {
@@ -1118,7 +1118,7 @@ void TBoss6Type2::update_attack_switch() {
 }
 
 s32 TBoss6Type2::is_target_valid() {
-    if ((s32)this->berserk == 0) {
+    if (this->berserk == 0) {
         return 0;
     }
     if (possessed_client == NO_ENTITY_ID) {
@@ -1229,7 +1229,7 @@ void TBoss6Type2::update_segments() {
     params_copy.values[3] = max;
     params_copy.values[2] = max;
     params_copy.values[1] = max;
-    switch ((s32)variant) {
+    switch (variant) {
     case 1:
         params_copy.values[1] = segment_min;
         break;
@@ -1504,7 +1504,7 @@ u16 TBoss6Type2::pick_target_client() {
     if (count < 1) {
         return id;
     }
-    if ((s32)berserk == 0) {
+    if (berserk == 0) {
         s32 i;
         for (i = 0; i < count; i++) {
             id = TBoss6PlotFalz::get_sorted_player(i);
@@ -1537,7 +1537,7 @@ void TBoss6Type2::pick_action_clients(u16 *first, u16 *second) {
     if (count < 1) {
         return;
     }
-    if ((s32)berserk == 0) {
+    if (berserk == 0) {
         u16 id0 = TBoss6PlotFalz::get_sorted_player(0);
         u16 id1 = TBoss6PlotFalz::get_sorted_player(1);
         if (random_factor & 1) {
@@ -1563,7 +1563,7 @@ void TBoss6Type2::pick_action_clients(u16 *first, u16 *second) {
 }
 
 void TBoss6Type2::update_head_aim() {
-    switch ((s32)action_state) {
+    switch (action_state) {
     case BOSS6_TYPE2_ACTION_NIRAMU:
     case BOSS6_TYPE2_ACTION_WALK_CMN_X1:
     case BOSS6_TYPE2_ACTION_WALK_CMN_X2:
@@ -1600,7 +1600,7 @@ void TBoss6Type2::clear_head_aim() {
 }
 
 void TBoss6Type2::update_camera() {
-    switch ((s32)action_state) {
+    switch (action_state) {
     case BOSS6_TYPE2_ACTION_DPB:
     case BOSS6_TYPE2_ACTION_B_BJ_WAIT:
         TBoss6Type2::request_default_follow_camera();
@@ -1891,7 +1891,7 @@ s32 TBoss6Type2::should_use_dpb() {
 }
 
 s32 TBoss6Type2::is_phase_complete() {
-    if ((s32)this->berserk == 0) {
+    if (this->berserk == 0) {
         return 0;
     }
     if (calc_field4f0_delta() >= release_damage) {
@@ -1905,7 +1905,7 @@ s32 TBoss6Type2::is_phase_complete() {
 
 s32 TBoss6Type2::is_ready_to_attack() {
     s32 temp;
-    if ((s32)this->berserk != 0) {
+    if (this->berserk != 0) {
         return 0;
     }
     if (is_normal_difficulty()) {
@@ -2211,7 +2211,7 @@ void TBoss6Type2::update_footstep_effects() {
                 foot_grounded[i] = 1;
                 play_sound_effect(0x4006A300, foot, 0, 0);
                 spawn_particle_effect_with_flags(foot, 544, 0x40);
-                if ((s32)berserk == 0) {
+                if (berserk == 0) {
                     spawn_particle_effect(foot, 546);
                 } else {
                     spawn_particle_effect_with_flags(foot, 553, 0x2000);

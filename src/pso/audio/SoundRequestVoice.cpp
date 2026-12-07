@@ -887,7 +887,7 @@ void SoundRequestVoice::update() {
     if ((u32)(pitchDuration + 0x77780000) == 0x8888U) {
         pitchRemaining = 0;
         pitchDuration = 0;
-        pitchSlide = (s32)pitchTarget;
+        pitchSlide = pitchTarget;
     }
     duration = pitchDuration;
     if (duration > 0) {
@@ -895,7 +895,7 @@ void SoundRequestVoice::update() {
         if (remaining <= 0) {
             pitchRemaining = 0;
             pitchDuration = 0;
-            pitchSlide = (s32)pitchTarget;
+            pitchSlide = pitchTarget;
         } else {
             pitchSlide = pitchTarget * (duration - remaining) / duration;
             pitchRemaining -= owner->get_ms();
@@ -903,10 +903,10 @@ void SoundRequestVoice::update() {
     }
     pitch = (s32)(pitchStatic + pitchMoving + pitchSlide);
     pitch += 0x2000;
-    if ((s32)pitch < 0) {
+    if (pitch < 0) {
         pitch = 0;
     }
-    if ((s32)pitch > 0x3FFF) {
+    if (pitch > 0x3FFF) {
         pitch = 0x3FFF;
     }
 }

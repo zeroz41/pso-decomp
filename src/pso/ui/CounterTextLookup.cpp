@@ -32,7 +32,7 @@ u16 get_client_split_screen_slot(u16 client) {
 }
 
 void create_named_lobby_object() {
-    if (((s32)shop_section_id < 0) || ((s32)shop_section_id > SECTION_ID_COUNT - 1)) {
+    if ((shop_section_id < 0) || (shop_section_id > SECTION_ID_COUNT - 1)) {
         shop_section_id = 0;
     }
     shop_text_groups = static_cast<const char ****>(create_named_object(text_shop_rel_name_table[current_language]));

@@ -160,7 +160,7 @@ s32 TSaveChCr::poll_memcard_status() {
         this->status_checked = 0;
         return 4;
     }
-    if ((s32)this->status_checked != 0) {
+    if (this->status_checked != 0) {
         return this->card_status;
     }
     status = 0;
@@ -224,10 +224,10 @@ void TSaveChCr::close_and_advance_step2() {
 void TSaveChCr::update_save_status() {
     s32 result;
 
-    if ((s32)this->timer <= 0) {
+    if (this->timer <= 0) {
         this->status_checked = 0;
         this->card_status = poll_memcard_status();
-        if ((s32)this->card_status != 0) {
+        if (this->card_status != 0) {
             set_state(1);
             return;
         }

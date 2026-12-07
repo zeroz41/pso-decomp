@@ -66,10 +66,10 @@ TObjWarpLobby::TObjWarpLobby(TObject *parent, ObjectSetData *set_data) : TObjAre
     pad_D4 = 0;
     beam_motion = lobby_warp_bml_resource->motions[0].motion;
     pad_DC = 0;
-    if ((s32)set_params[1] < 0) {
+    if (set_params[1] < 0) {
         set_params[1] = 0;
     }
-    if ((s32)set_params[1] > 1) {
+    if (set_params[1] > 1) {
         set_params[1] = 1;
     }
     switch (set_params[1]) {
@@ -146,10 +146,10 @@ void TObjWarpLobby::open_lobby_menu() {
 void TObjWarpLobby::debug_print_area_num() {
     s32 base;
     TObjAreaWarp::debug_print_area_num();
-    if ((s32)this->set_params[1] < 0) {
+    if (this->set_params[1] < 0) {
         this->set_params[1] = 0;
     }
-    if ((s32)this->set_params[1] > 1) {
+    if (this->set_params[1] > 1) {
         this->set_params[1] = 1;
     }
     switch (this->set_params[1]) {

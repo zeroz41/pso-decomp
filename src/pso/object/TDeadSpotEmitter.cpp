@@ -30,7 +30,7 @@ void TDeadSpotEmitter::place_emitter() {
     x = radius * sin_table_lookup((int)(angle & 0xFFFFFFFFu));
     stack.y = 0.0f;
     stack.x = x;
-    stack.z = radius * cos_table_lookup((int)angle);
+    stack.z = radius * cos_table_lookup(angle);
     vec3_add_to(&stack, &position);
     emitter->set_position(&stack);
 }

@@ -76,7 +76,7 @@ void TAdGameStartShineGC::run_task() {
 #pragma pop
 
 void TAdGameStartShineGC::render() {
-    if ((TMainTask::get_render_pass() != 1) && ((s32)m_visible != 0)) {
+    if ((TMainTask::get_render_pass() != 1) && (m_visible != 0)) {
         set_color_blending_mode(0, 8);
         set_color_blending_mode(1, 10);
         render_status_box();

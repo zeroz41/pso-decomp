@@ -407,7 +407,7 @@ void TOMine::set_armed() {
 
 void TOMine::update_trigger() {
     QuestObjectEntry saved;
-    if (((u16)this->entity_id >= 0x4000U) && (this->set_entry != NULL) && (access_object_saved_state(&saved, 1) != 0)) {
+    if ((this->entity_id >= 0x4000U) && (this->set_entry != NULL) && (access_object_saved_state(&saved, 1) != 0)) {
         this->mode = 3;
         saved.flags = this->mode;
         send_object_state_update(&saved);
@@ -455,7 +455,7 @@ f32 TOMine::receive_weapon_special_attack(TObjChara *player, CollisionBody *) {
 
 f32 TOMine::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved;
-    if (((u16)this->entity_id >= 0x4000U) && (this->set_entry != NULL) && (access_object_saved_state(&saved, 1) != 0)) {
+    if ((this->entity_id >= 0x4000U) && (this->set_entry != NULL) && (access_object_saved_state(&saved, 1) != 0)) {
         this->mode = 5;
         saved.flags = this->mode;
         send_object_state_update(&saved);
@@ -577,7 +577,7 @@ s32 TOMine::select_melee_contact_body(TObjChara *attacker, f32) {
     if (is_target_in_list(attacker) == 1) {
         return 0;
     }
-    if (((s32)this->behavior == 2) && (attacker == this->target)) {
+    if ((this->behavior == 2) && (attacker == this->target)) {
         return 0;
     }
     if (attacker->is_locally_controlled()) {
@@ -590,7 +590,7 @@ int TOMine::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *,
     if (is_target_in_list(attacker) == 1) {
         return 0;
     }
-    if (((s32)this->behavior == 2) && (attacker == this->target)) {
+    if ((this->behavior == 2) && (attacker == this->target)) {
         return 0;
     }
     if (attacker->is_locally_controlled()) {

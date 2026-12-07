@@ -12,7 +12,7 @@ TObjPlayerSet::TObjPlayerSet(TObject *parent, ObjectSetData *set_data) : TObjBas
     if (scale.x < 0.0f) {
         scale.x = 0.0f;
     }
-    if ((s32)set_params[0] < 0) {
+    if (set_params[0] < 0) {
         set_params[0] = 0;
     }
     disallow_rendering();

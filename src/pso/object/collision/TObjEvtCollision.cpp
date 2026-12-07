@@ -20,7 +20,7 @@ TObjEvtCollision::TObjEvtCollision(TObject *parent, ObjectSetData *set_data) : T
     m_name = evt_collision_class_name;
     apply_object_set_data(set_data);
     trigger_radius = scale.x;
-    event_id = (s32)set_params[0];
+    event_id = set_params[0];
     countdown = 3;
     disallow_rendering();
 }

@@ -195,7 +195,7 @@ void TOVS2Wall01::release_model() {
 
 void TOVS2::render() {
     this->visible = this->update_object_view_visibility(this->view_range, this->model_radius);
-    if ((s32)this->visible == 1) {
+    if (this->visible == 1) {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);

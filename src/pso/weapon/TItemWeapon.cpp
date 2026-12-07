@@ -1028,7 +1028,7 @@ void TItemWeapon::draw_weapon_model() {
                     }
                 } else {
                     set_motion_packed_rotation();
-                    draw_model_motion(this->item_model, this->model_motion, (f32)this->motion_frame);
+                    draw_model_motion(this->item_model, this->model_motion, this->motion_frame);
                     clear_motion_packed_rotation();
                 }
                 model_render_flags &= 0xFFFF7FEE;
@@ -1042,7 +1042,7 @@ void TItemWeapon::draw_weapon_model() {
                 }
             } else {
                 set_motion_packed_rotation();
-                draw_model_motion(this->item_model, this->model_motion, (f32)this->motion_frame);
+                draw_model_motion(this->item_model, this->model_motion, this->motion_frame);
                 clear_motion_packed_rotation();
             }
             TItem::end_material_color();

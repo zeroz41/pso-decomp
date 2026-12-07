@@ -167,7 +167,7 @@ void TObjCityMainWarpChallenge::render() {
     draw_ginja_object(city_common_model_archive->models[12].model);
     begin_effect_render();
     draw_ginja_model_with_motion(city_common_model_archive->models[0].model,
-                                 city_common_model_archive->motions[5].motion, (f32)frame);
+                                 city_common_model_archive->motions[5].motion, frame);
     end_effect_render();
     pop_matrix();
 }

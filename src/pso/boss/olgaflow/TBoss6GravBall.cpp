@@ -157,7 +157,7 @@ void TBoss6GravBall::update_charge_effects() {
     case BOSS6_TYPE1_ACTION_WAITNEXT:
         return;
     case BOSS6_TYPE1_ACTION_BOMB_CENTOP:
-        if ((s32)burst_played == 0) {
+        if (burst_played == 0) {
             spawn_particle_effect((&ball_position), 540);
             spawn_particle_effect((&ball_position), 541);
             burst_played = 1;

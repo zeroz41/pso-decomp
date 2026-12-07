@@ -337,8 +337,7 @@ TOContainerAncientItemCommon::TOContainerAncientItemCommon(ObjectSetData *set_da
 TOContainerAncientItemCommon::~TOContainerAncientItemCommon() {}
 
 TObjBase *TOContainerAncientItemCommon::create(ObjectSetData *set_data) {
-    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) &&
-        (is_quest_active() == 1)) {
+    if ((enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (is_quest_active() == 1)) {
         return new TOContainerAncientItemCommon(set_data);
     }
     return new TOContainerAncientItemCommon(set_data);
@@ -529,8 +528,7 @@ TOContainerAncientEnemyCommon::TOContainerAncientEnemyCommon(ObjectSetData *set_
 TOContainerAncientEnemyCommon::~TOContainerAncientEnemyCommon() {}
 
 TObjBase *TOContainerAncientEnemyCommon::create(ObjectSetData *set_data) {
-    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) &&
-        (is_quest_active() == 1)) {
+    if ((enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (is_quest_active() == 1)) {
         return new TOContainerAncientEnemyCommon(set_data);
     }
     return new TOContainerAncientEnemyCommon(set_data);

@@ -160,7 +160,7 @@ TObjContainerJung::~TObjContainerJung() {
 void TObjContainerJung::update_state() {
     switch (this->mode) {
     case 0:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -278,7 +278,7 @@ TObjContainerJungEx::~TObjContainerJungEx() {
 void TObjContainerJungEx::update_state() {
     switch (this->mode) {
     case 0:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -401,7 +401,7 @@ void TObjContainerJungEnemy::load_models() {
 void TObjContainerJungEnemy::update_state() {
     switch (this->mode) {
     case 0:
-        if ((s32)this->in_view != 0) {
+        if (this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:

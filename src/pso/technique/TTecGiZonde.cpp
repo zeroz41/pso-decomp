@@ -68,7 +68,7 @@ void TTecGiZonde::run_task() {
         queue_destruction();
         return;
     }
-    if ((s32)this->targetList.count == 0) {
+    if (this->targetList.count == 0) {
         queue_destruction();
         return;
     }

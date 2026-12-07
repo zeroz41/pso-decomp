@@ -1128,7 +1128,7 @@ void TObjEneRecon::update_ground_probe() {
 void TObjEneRecon::run_demo_task() {}
 
 void TObjEneRecon::advance_intro_stage(NJS_OBJECT *) {
-    switch ((s32)recon_intro_stage) {
+    switch (recon_intro_stage) {
     case 0:
         push_matrix();
         forward_split_screen_view_matrix();
@@ -1163,7 +1163,7 @@ void TObjEneRecon::render() {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                if (((s16)mode == 5) && fade.has_visible_opacity()) {
+                if ((mode == 5) && fade.has_visible_opacity()) {
                     fade.set_flags_and_apply_damage_color();
                     if (defer_render() != 0) {
                         draw_now = 0;
@@ -1199,7 +1199,7 @@ void TObjEneRecon::render() {
                     pop_matrix();
                     update_primary_light();
                 }
-                if (((s16)mode == 5) && fade.has_visible_opacity()) {
+                if ((mode == 5) && fade.has_visible_opacity()) {
                     fade.clear_flag_and_notify();
                 }
                 model_render_flags = saved_model_render_flags;

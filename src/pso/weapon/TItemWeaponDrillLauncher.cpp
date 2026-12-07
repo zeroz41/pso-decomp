@@ -75,19 +75,19 @@ void TItemWeaponDrillLauncher::update_weapon() {
     if (second != NULL) {
         angled = second->child;
         angled->evalflags &= ~NJD_EVAL_UNIT_ANG;
-        angled->ang[1] = (s32)projectile_spin;
+        angled->ang[1] = projectile_spin;
     }
     switch (recoil_phase) {
     case 1:
         recoil_angle += ANGLE_DEGREES(20);
-        if ((s32)recoil_angle >= 0) {
+        if (recoil_angle >= 0) {
             recoil_angle = 0;
             recoil_phase = 0;
         }
         return;
     case 2:
         recoil_angle -= ANGLE_DEGREES(20);
-        if ((s32)recoil_angle <= -ANGLE_DEGREES(70)) {
+        if (recoil_angle <= -ANGLE_DEGREES(70)) {
             recoil_angle = -ANGLE_DEGREES(70);
             recoil_phase = 3;
             return;
@@ -108,7 +108,7 @@ void TItemWeaponDrillLauncher::transform_model_node() {
     }
     if (player_list == 4) {
         if (second_model != NULL) {
-            if ((s32)projectile_visible == 1) {
+            if (projectile_visible == 1) {
                 draw_ginja_object(second_model);
             }
         }

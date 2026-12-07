@@ -279,7 +279,7 @@ void TPlayerBattleCtrl4P::begin_ready_wait() {
 
 void TPlayerBattleCtrl4P::update_ready_wait() {
     ready_timer = (ready_timer - 1);
-    if (check_all_players_flag() || ((s32)ready_timer >= 0)) {
+    if (check_all_players_flag() || (ready_timer >= 0)) {
         if (this->intro_window != NULL) {
             this->intro_window->close();
             this->intro_window = NULL;
@@ -466,7 +466,7 @@ void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
 void TPlayerBattleCtrl4P::record_battle_results_after_delay() {
     update_all_players();
     ready_timer--;
-    if ((set_state() != 0) || ((s32)ready_timer <= 0)) {
+    if ((set_state() != 0) || (ready_timer <= 0)) {
         reset_score_counters();
         calculate_rankings();
         record_results();

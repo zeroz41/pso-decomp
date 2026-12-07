@@ -107,7 +107,7 @@ void TObjWeddingLobby::render() {
         }
         draw_ginja_object(get_bml_model(resource_bundle, 0));
         draw_ginja_model_with_motion(get_bml_model(resource_bundle, 1), get_bml_motion(resource_bundle, 0),
-                                     (f32)animation_frame);
+                                     animation_frame);
         pop_matrix();
         end_effect_render();
     }

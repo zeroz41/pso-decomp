@@ -47,7 +47,7 @@ void TOTrap::update_holding() {
 
     calc_attach_pos();
     refresh_collision_body_centers();
-    if ((s32)this->set_params[0] < 0) {
+    if (this->set_params[0] < 0) {
         TObjChara *p;
         this->receive_physical_attack(this->target, 1.0f);
         p = this->target;

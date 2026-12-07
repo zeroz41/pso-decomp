@@ -308,7 +308,7 @@ void respawn_missing_floor_items(s32 floor) {
 }
 
 s32 is_entry_valid(s32 floor) {
-    if (((s32)floor_item_counts_by_floor[floor] < 192) && (floor < FLOOR_COUNT)) {
+    if ((floor_item_counts_by_floor[floor] < 192) && (floor < FLOOR_COUNT)) {
         return 1;
     }
     return 0;
@@ -410,7 +410,7 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
 }
 
 s32 is_stat_over_limit(s32 floor) {
-    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32)floor_item_counts_by_floor[floor] < 50)) {
+    if ((floor >= 0) && (floor < FLOOR_COUNT) && (floor_item_counts_by_floor[floor] < 50)) {
         return 0;
     }
     return 1;

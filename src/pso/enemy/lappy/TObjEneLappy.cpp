@@ -460,7 +460,7 @@ void TObjEneLappy::run_death_reaction() {
             query_lobby_state();
             this->requested_action = 8;
         }
-    } else if ((s16)this->mode != 5) {
+    } else if (this->mode != 5) {
         this->mode = 5;
         this->requested_action = 7;
         if (!(this->lappy_flags & LAPPY_NO_EXPERIENCE)) {
@@ -503,7 +503,7 @@ void TObjEneLappy::run_hit_reaction() {
         this->clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_STATUS_AILMENT_MASK);
         return;
     }
-    if ((s16)this->mode != 4) {
+    if (this->mode != 4) {
         this->mode = 4;
         this->requested_action = 6;
         attacker = get_player_by_client_id(this->attacker_id);
@@ -523,13 +523,13 @@ void TObjEneLappy::update_invuln_timer() {
     update_collisions();
     if (this->timer-- < 0) {
         this->actorFlags &= 0xFFFFFEFF;
-        this->timer = (s16)this->resetTimer;
-        this->referenceHp = (s16)this->hp;
+        this->timer = this->resetTimer;
+        this->referenceHp = this->hp;
     }
 }
 
 void TObjEneLappy::run_miss_reaction() {
-    if ((s16)this->mode != 3) {
+    if (this->mode != 3) {
         this->mode = 3;
         this->requested_action = 1;
         this->actorFlags &= 0xFF9FFFFF;
@@ -593,12 +593,12 @@ void TObjEneLappy::update_attacking() {
 void TObjEneLappy::run_attack_action() {
     u16 id;
     if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) &&
-        !test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_HIT | ACTOR_STATUS_PARALYSIS) && ((s16)this->mode != 2)) {
+        !test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_HIT | ACTOR_STATUS_PARALYSIS) && (this->mode != 2)) {
         this->mode = 2;
         this->requested_action = 5;
         this->phase = 0;
         this->actorFlags |= 0x200000;
-        if ((s16)this->last_attack_target != (s32)(id = this->targetId)) {
+        if (this->last_attack_target != (s32)(id = this->targetId)) {
             this->last_attack_target = (s16)id;
             this->attack_streak = 0;
         } else {
@@ -721,7 +721,7 @@ void TObjEneLappy::run_move_action() {
     TObjChara *chased;
     if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) &&
         !(this->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD))) {
-        if ((s16)this->mode != 1) {
+        if (this->mode != 1) {
             chased = this->target;
             if (chased != NULL) {
                 if (select_enemy_destination(this, chased->body_center, 1) == 1) {

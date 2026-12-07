@@ -498,7 +498,7 @@ void TObjEneDubchik::update_proximity_state() {
             if (xz_distance_squared(&position, &target->position) <
                 (this->attack_params->get_attack_range() * this->attack_params->get_attack_range())) {
                 this->attack_count = (this->attack_count + 1);
-                if ((s16)this->attack_count > 3) {
+                if (this->attack_count > 3) {
                     this->attack_count = 0;
                     this->target_nearest_player(40.0f);
                 }
@@ -666,7 +666,7 @@ void TObjEneDubchik::update_fall_apart() {
         render_model_and_set_attach_points();
         for (i = 0; i < ARRAY_COUNT(part_offsets); i++) {
             if (parts[i] == NULL && random_ratio() >= 0.5f) {
-                parts[i] = new TDubchikPart(i, this, (s32)variant != 0 ? dubchik_variant_texlist : dubchik_texlist,
+                parts[i] = new TDubchikPart(i, this, variant != 0 ? dubchik_variant_texlist : dubchik_texlist,
                                             &part_offsets[i]);
                 behavior_flags |= 0x20000 << i;
             }
@@ -688,7 +688,7 @@ void TObjEneDubchik::update_fall_apart() {
         velocity.x *= 0.75f;
         velocity.z *= 0.75f;
         if (requested_action == 14) {
-            if ((s32)variant != 0 || reassemble_count >= 5) {
+            if (variant != 0 || reassemble_count >= 5) {
                 start_dying();
             } else {
                 velocity.x = velocity.z = 0.0f;
@@ -820,8 +820,8 @@ void TObjEneDubchik::update_scratch() {
         }
         check_object_collisions();
         check_enemy_body_collisions(this);
-        h0 = dubchik_scratch_trail0_points[collapsed]->lookup((f32)frame);
-        h1 = dubchik_scratch_trail1_points[collapsed]->lookup((f32)frame);
+        h0 = dubchik_scratch_trail0_points[collapsed]->lookup(frame);
+        h1 = dubchik_scratch_trail1_points[collapsed]->lookup(frame);
         push_matrix();
         set_matrix_identity(0);
         post_translate_matrix(&position.x);

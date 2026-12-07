@@ -309,12 +309,12 @@ void TOAttackableCol::init_params() {
     } else if (hits > 256) {
         this->hits_left = 256;
     }
-    this->script_kind = (s32)this->set_params[1];
-    if ((s32)this->script_kind < 0) {
+    this->script_kind = this->set_params[1];
+    if (this->script_kind < 0) {
         this->script_kind = 0;
     }
-    this->label = (s32)this->set_params[2];
-    if ((s32)this->label < 0) {
+    this->label = this->set_params[2];
+    if (this->label < 0) {
         this->label = 0;
     }
     this->required_switch = (s32)this->scale.x;
@@ -327,7 +327,7 @@ void TOAttackableCol::init_params() {
     } else {
         clear_player_status_flag(0, 0x08000000);
     }
-    if ((s32)this->label == 0) {
+    if (this->label == 0) {
         this->done_switch = (s32)this->scale.z;
         done_value = this->done_switch;
         if ((done_value < 0) || (done_value >= 256)) {

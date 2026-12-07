@@ -338,8 +338,8 @@ void TObjEneBm3Fly::update_state_flag() {
 }
 
 void TObjEneBm3Fly::store_position() {
-    this->body_center.x = (f32)this->position.x;
-    this->body_center.z = (f32)this->position.z;
+    this->body_center.x = this->position.x;
+    this->body_center.z = this->position.z;
     VecCopy(&this->center, &this->body_center);
 }
 
@@ -755,7 +755,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             break;
         case 1:
             this->counter++;
-            if ((s32)this->counter >= bm3_fly_lobby_params->attack_wind_up_frames) {
+            if (this->counter >= bm3_fly_lobby_params->attack_wind_up_frames) {
                 this->counter = 0;
                 this->step = 2;
                 this->requested_action = 2;
@@ -893,7 +893,7 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         this->actorFlags |= 0x01000000;
         this->pick_hover_point();
         this->destination.x = (f32)__fmadds(30.0f, sin_table_lookup(this->hover_angle), this->nest_position.x);
-        this->destination.y = (f32)this->hover_height;
+        this->destination.y = this->hover_height;
         this->destination.z = (f32)__fmadds(30.0f, cos_table_lookup(this->hover_angle), this->nest_position.z);
         params = this->movementParameters;
         this->arrive_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(params->turn_speed, params->move_speed);
@@ -1017,8 +1017,8 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
         this->step = 0;
         this->counter = 0;
         this->vertical_speed = 0.0f;
-        this->moveDir.x = (f32)this->velocity.x;
-        this->moveDir.z = (f32)this->velocity.z;
+        this->moveDir.x = this->velocity.x;
+        this->moveDir.z = this->velocity.z;
         this->slide_speed = normalize_vector_xz(&this->moveDir);
         sound = this->remap_sound_for_area(0x4003E425);
         play_sound_effect(sound, &this->position, 0, 0);

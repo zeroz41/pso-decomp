@@ -121,7 +121,7 @@ void *handle_main_phase(TObjPlayer *player) {
         return THunterGuildSeqOffline::create(player);
     }
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        if ((s32)local_client_id == (s32)designated_client_id) {
+        if (local_client_id == designated_client_id) {
             return TLobby::create_tl05_object(player);
         }
         return create_lobby_object_05(player);

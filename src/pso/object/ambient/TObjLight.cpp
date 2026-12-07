@@ -50,9 +50,9 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     (light)->apply_object_set_data(set_data);
     light->light_room = (s32)set_data->room;
     light->actor_color.a = 0.5f;
-    light->actor_color.r = (f32)light->scale.x;
-    light->actor_color.g = (f32)light->scale.y;
-    light->actor_color.b = (f32)light->scale.z;
+    light->actor_color.r = light->scale.x;
+    light->actor_color.g = light->scale.y;
+    light->actor_color.b = light->scale.z;
     light->actor_direction.x = 0.0f;
     light->actor_direction.y = 0.0f;
     light->actor_direction.z = 0.0f;

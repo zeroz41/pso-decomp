@@ -333,9 +333,9 @@ void TObjEneMe1Canadin::run_hit_reaction() {
 void TObjEneMe1Canadin::run_miss_reaction() {}
 
 void TObjEneMe1Canadin::copy_pos() {
-    body_center.x = (f32)position.x;
-    body_center.y = (f32)hover_y;
-    body_center.z = (f32)position.z;
+    body_center.x = position.x;
+    body_center.y = hover_y;
+    body_center.z = position.z;
     VecCopy(&center, &body_center);
 }
 
@@ -1709,7 +1709,7 @@ void TObjEneMe1Canadin::state_motion_test(s32 msg) {
         if (stage > 90) {
             stage = 0;
             requested_action = (requested_action + 1);
-            if ((s16)requested_action >= 7) {
+            if (requested_action >= 7) {
                 requested_action = 0;
             }
         }
@@ -1731,7 +1731,7 @@ void TObjEneMe1Canadin::state_move_forward(s32 msg) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         hover_y = (f32)(position.y + hover_height);
-        body_center.y = (f32)hover_y;
+        body_center.y = hover_y;
         move_with_wall_slide_commit(work_speed, orbit_radius, 0.2f);
     case ENEMY_STATE_DECIDE:
     case ENEMY_STATE_LEAVE:
@@ -1804,7 +1804,7 @@ void TObjEneMe1Canadin::render() {
             }
         }
         if (draw_now != 0) {
-            if ((s16)mode != 10) {
+            if (mode != 10) {
                 me1_canadin_render_node_index = 0;
                 me1_canadin_render_point_cursor = node_points;
                 VecCopy(&node_points[3], &canadin_node3_axis);

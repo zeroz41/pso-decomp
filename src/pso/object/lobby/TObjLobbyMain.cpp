@@ -205,7 +205,7 @@ void TObjLobbyMain::render() {
         motion = lobby_main_model_motions[index];
         if (motion != 5) {
             draw_ginja_model_with_motion(get_bml_model(model_resource, model_index),
-                                         get_bml_motion(model_resource, motion), (f32)animation_frame);
+                                         get_bml_motion(model_resource, motion), animation_frame);
         } else {
             draw_ginja_object(get_bml_model(model_resource, index));
         }

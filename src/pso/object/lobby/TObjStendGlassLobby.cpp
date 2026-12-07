@@ -51,7 +51,7 @@ TObjBase *TObjStendGlassLobby::create(ObjectSetData *set_data) {
 }
 
 void TObjStendGlassLobby::update_state() {
-    if ((s32)set_params[0] < 1) {
+    if (set_params[0] < 1) {
         event_theme = LOBBY_EVENT_NONE;
     } else {
         event_theme = LOBBY_EVENT_CHRISTMAS;

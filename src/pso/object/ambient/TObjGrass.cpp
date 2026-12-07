@@ -624,7 +624,7 @@ void TObjGrass::run_move_action() {
     mode = this->mode;
     if ((mode >= 3) || (mode < 1)) {
         this->requested_action = 1;
-        if ((s16)this->move_mode == 2) {
+        if (this->move_mode == 2) {
             this->mode = 1;
         } else {
             this->mode = 2;
@@ -1180,7 +1180,7 @@ void TObjGrass::update_web_attack() {
 }
 
 void TObjGrass::run_miss_reaction() {
-    if ((s16)this->mode != 6) {
+    if (this->mode != 6) {
         this->mode = 6;
         this->requested_action = 0;
     }
@@ -1202,14 +1202,14 @@ void TObjGrass::update() {
     this->timer = (timer - 1);
     if (timer < 0) {
         this->actorFlags &= 0xFFFFFEFF;
-        this->timer = (s16)this->resetTimer;
-        this->referenceHp = (s16)this->hp;
+        this->timer = this->resetTimer;
+        this->referenceHp = this->hp;
     }
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
 void TObjGrass::run_hit_reaction() {
-    if ((s16)this->mode != 7) {
+    if (this->mode != 7) {
         this->mode = 7;
         this->requested_action = 5;
         this->actorFlags &= 0xFFFBFFFF;

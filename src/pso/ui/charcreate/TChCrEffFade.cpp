@@ -56,7 +56,7 @@ TChCrEffFade::TChCrEffFade(s32 new_step, s32 new_length, s32 unused) : TObject(t
     if (direction == 1) {
         frame = 0;
     } else if (direction == -1) {
-        frame = (s32)length;
+        frame = length;
     } else {
         step = 1;
         frame = 0;
@@ -73,7 +73,7 @@ void TChCrEffFade::run_task() {
     frame += step;
     update_fade();
     current = frame;
-    if ((current <= 0) || (current >= (s32)length)) {
+    if ((current <= 0) || (current >= length)) {
         queue_destruction();
     }
 }

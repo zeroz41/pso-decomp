@@ -58,7 +58,7 @@ void TAdGameStartSubGC::run_task() {
     } else if (frame > 28) {
         m_scale_x = (f32)FUSED_SUB_MUL(1.0f, -0.6666667f, frame - 29);
         m_scale_y = (f32)__fnmsubs(-0.6666667f, m_frame - 29, 1.0f);
-        if ((s32)m_frame > 29) {
+        if (m_frame > 29) {
             m_alpha = (m_alpha - 0x55);
         }
         alpha = m_alpha;

@@ -320,7 +320,7 @@ void TWindowMessageLog::clamp_scroll_offset() {
     range.x = 0.0f;
     range.y = this->frame_size[1] - 20.0f;
     if (scroll_bar->clamp_offset(scroll_offset, &range) != 0) {
-        this->target_scroll_y = (f32)this->scroll_offset[1];
+        this->target_scroll_y = this->scroll_offset[1];
     }
 }
 

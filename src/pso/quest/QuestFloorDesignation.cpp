@@ -80,7 +80,7 @@ void setup_quest_list() {
     next_enemy_set_actor_id = 0;
     map_object_id_counter = 0;
     map_set_enemy_id_counter = 0;
-    switch ((s32)evt2_random_enemies_mode) {
+    switch (evt2_random_enemies_mode) {
     case 1:
         open_session(get_offline_quest_filename_buffer_b());
         break;

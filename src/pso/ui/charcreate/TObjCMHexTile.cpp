@@ -109,7 +109,7 @@ void TObjCMHexTile::run_task() {
     cur_state = state;
     if (next_frame >= state_end_frame[cur_state]) {
         state = (cur_state + 1);
-        if ((s32)state == 3) {
+        if (state == 3) {
             queue_destruction();
         }
     }

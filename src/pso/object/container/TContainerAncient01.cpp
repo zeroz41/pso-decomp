@@ -212,7 +212,7 @@ void TContainerAncient01::run_task() {
     f32 frame_timer;
     f32 y;
     if (!check_demo_mode()) {
-        if ((s32)this->opened == 0) {
+        if (this->opened == 0) {
             switch (this->mode) {
             case 0:
                 this->update_wait_for_player();
@@ -225,7 +225,7 @@ void TContainerAncient01::run_task() {
                 break;
             default:
                 this->mode = 0;
-                this->requested_action = (s16)this->mode;
+                this->requested_action = this->mode;
                 this->frame_timer = (f32)(-1.0f);
                 this->update_wait_for_player();
                 break;
@@ -260,7 +260,7 @@ void TContainerAncient01::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        if ((s32)this->opened != 0) {
+        if (this->opened != 0) {
             scale_current_matrix(&this->open_scale.x);
         }
         if (check_demo_mode() == 1) {
@@ -293,7 +293,7 @@ f32 TContainerAncient01::receive_direct_attack(TObjBase *, DirectAttackPayload p
 f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
 
-    if ((u16)this->entity_id >= 0x1000U) {
+    if (this->entity_id >= 0x1000U) {
         reset_state();
         if ((this->set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
             saved_state.flags = 1;
@@ -305,7 +305,7 @@ f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
 }
 
 void TContainerAncient01::open_container() {
-    if ((s32)opened == 0) {
+    if (opened == 0) {
         opened = 1;
         clear_player_status_flag(0, 1);
         spawn_effect(&this->position, container_ancient01_effect_id_table[0]);
@@ -340,9 +340,9 @@ void TContainerAncient01::init_state_vectors() {
     this->upper_effect_position.y =
         (f32)__fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
-    this->open_scale.x = (f32)ancient01_one[0];
-    this->open_scale.y = (f32)ancient01_one[0];
-    this->open_scale.z = (f32)ancient01_one[0];
+    this->open_scale.x = ancient01_one[0];
+    this->open_scale.y = ancient01_one[0];
+    this->open_scale.z = ancient01_one[0];
 }
 
 void TContainerAncient01::update_wait_for_player() {
@@ -498,7 +498,7 @@ void TContainerAncient01R::run_task() {
     f32 frame_timer;
     f32 y;
     if (!check_demo_mode()) {
-        if ((s32)this->opened == 0) {
+        if (this->opened == 0) {
             switch (this->mode) {
             case 0:
                 this->check_open_trigger();
@@ -511,7 +511,7 @@ void TContainerAncient01R::run_task() {
                 break;
             default:
                 this->mode = 0;
-                this->requested_action = (s16)this->mode;
+                this->requested_action = this->mode;
                 this->frame_timer = (f32)(-1.0f);
                 this->check_open_trigger();
                 break;
@@ -546,7 +546,7 @@ void TContainerAncient01R::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        if ((s32)this->opened != 0) {
+        if (this->opened != 0) {
             scale_current_matrix(&this->open_scale.x);
         }
         if (check_demo_mode() == 1) {
@@ -578,7 +578,7 @@ f32 TContainerAncient01R::receive_direct_attack(TObjBase *, DirectAttackPayload 
 
 f32 TContainerAncient01R::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if ((u16)this->entity_id >= 0x1000U) {
+    if (this->entity_id >= 0x1000U) {
         this->hit_count = (this->hit_count + 1);
         if ((this->set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
             saved_state.flags = this->hit_count;
@@ -627,11 +627,11 @@ void TContainerAncient01R::init_positions() {
     this->upper_effect_position.y =
         (f32)__fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
-    this->open_scale.x = (f32)ancient01_one[0];
-    this->open_scale.y = (f32)ancient01_one[0];
-    this->open_scale.z = (f32)ancient01_one[0];
+    this->open_scale.x = ancient01_one[0];
+    this->open_scale.y = ancient01_one[0];
+    this->open_scale.z = ancient01_one[0];
     this->hp = (s16)this->rotation.z;
-    if ((s16)this->hp < 1) {
+    if (this->hp < 1) {
         this->hp = 1;
     }
     this->hit_count = 0;

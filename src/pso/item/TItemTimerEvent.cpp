@@ -117,7 +117,7 @@ TItemTimerEvent::TItemTimerEvent(TItemHeapObject *parent, u16 client, s32 period
 TItemTimerEvent::~TItemTimerEvent() {}
 
 void TItemTimerEvent::run_task() {
-    this->player = get_player_by_client_id((u16)this->client_id);
+    this->player = get_player_by_client_id(this->client_id);
     if (this->player == NULL) {
         queue_destruction();
         return;

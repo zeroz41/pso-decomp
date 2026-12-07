@@ -1151,7 +1151,7 @@ s32 TNpcPlayer::update_follow_target() {
         select_path_waypoint();
         if (check_movement_progress() != 0) {
             VecCopy(&move_target, &steer_point);
-            if ((u32)ai_state != 2U) {
+            if (ai_state != 2U) {
                 change_ai_state(1);
             }
         } else {
@@ -1159,7 +1159,7 @@ s32 TNpcPlayer::update_follow_target() {
         }
         return 1;
     }
-    if ((ai_flags & NPC_AI_MOVE_STATE) && ((u32)ai_state != 8U)) {
+    if ((ai_flags & NPC_AI_MOVE_STATE) && (ai_state != 8U)) {
         change_ai_state(0);
     }
     return 0;

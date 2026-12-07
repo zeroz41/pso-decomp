@@ -700,7 +700,7 @@ void TObjEneDolmOlm::update_special_attack() {
 void TObjEneDolmOlm::run_idle_action() {
     switch (this->mode) {
     case 1:
-        if ((s32)this->appearing != 0) {
+        if (this->appearing != 0) {
             this->mode = 0;
             this->phase = 0;
         }
@@ -708,16 +708,16 @@ void TObjEneDolmOlm::run_idle_action() {
     case 10:
         break;
     case 0:
-        switch ((s16)this->phase) {
+        switch (this->phase) {
         case 2:
-            if ((s32)this->appearing != 0) {
+            if (this->appearing != 0) {
                 this->phase = 0;
             }
             break;
         }
         break;
     default:
-        if ((s32)this->appearing != 0) {
+        if (this->appearing != 0) {
             this->mode = 0;
         } else {
             this->mode = 1;

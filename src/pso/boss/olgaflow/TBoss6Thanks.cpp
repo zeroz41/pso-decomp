@@ -89,7 +89,7 @@ s32 any_player_has_listed_equipment(void) {
 }
 
 s32 TBoss6Thanks::try_dispatch_darkfalz_phase() {
-    if (((s32)game_difficulty_selection == DIFFICULTY_NORMAL) ||
+    if ((game_difficulty_selection == DIFFICULTY_NORMAL) ||
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_equipment()) {
         return 0;
     }
@@ -175,14 +175,14 @@ void TBoss6Thanks::mark_done() {
 }
 
 void TBoss6Thanks::advance_thanks_state() {
-    if ((s32)this->current_motion == 1) {
+    if (this->current_motion == 1) {
         this->next_motion = 0;
         this->state = 2;
     }
 }
 
 void TBoss6Thanks::update_fade_out() {
-    if ((s32)this->current_motion != 1) {
+    if (this->current_motion != 1) {
         if (this->fade_frame == 0) {
             play_sound_effect(0x40033231, 0, 0, 0);
         }

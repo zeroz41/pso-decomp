@@ -276,7 +276,7 @@ s16 TObjBase::get_room() {
     if ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2)) {
         return 0;
     }
-    if ((u16)this->entity_id < 0x1000U) {
+    if (this->entity_id < 0x1000U) {
         area = get_current_floor_area();
         if (((area - 1) <= 1U) || TContainerAncient01::is_global_state_in_table() || (area == AREA_DE_ROL_LE) ||
             (area == AREA_BARBA_RAY)) {

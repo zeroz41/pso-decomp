@@ -253,7 +253,7 @@ void TObjEneEpsilonBody::run_death_reaction() {
 }
 
 void TObjEneEpsilonBody::run_hit_reaction() {
-    if ((s16)this->mode != 8) {
+    if (this->mode != 8) {
         if (!(flags & 2) && !(flags & 0x40)) {
             transition_enemy_state(8);
         }
@@ -912,7 +912,7 @@ void TObjEneEpsilonBody::render() {
             TObjEneDD::draw_ground_shadow(0, 0);
             this->defer_render();
             draw_with_fade(detail);
-            if ((s16)this->mode == 6) {
+            if (this->mode == 6) {
                 if (this->flags & 0x200) {
                     this->render_body_effect();
                 }
@@ -924,7 +924,7 @@ void TObjEneEpsilonBody::render() {
                 i += 1;
             } while (i < 4);
         }
-        if ((s16)this->mode == 2) {
+        if (this->mode == 2) {
             if (this->flags & 0x100) {
                 draw_debug_line();
             }

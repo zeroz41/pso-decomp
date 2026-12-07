@@ -255,18 +255,18 @@ void TAdDialingGC::update_dialing_display(int id) {
 void TAdDialingGC::update() {
     switch (this->dial_mode) {
     case 0:
-        if ((s32)this->dial_step != 0) {
+        if (this->dial_step != 0) {
             update_state_display();
         }
         break;
     case 1:
-        if ((s32)this->dial_step == 2) {
+        if (this->dial_step == 2) {
             update_status_message();
             return;
         }
         break;
     case 2:
-        if ((s32)this->dial_step == 2) {
+        if (this->dial_step == 2) {
             handle_state();
         }
         break;
@@ -363,12 +363,12 @@ void TAdDialingGC::update_state_display() {
 
 void TAdDialingGC::update_selection() {
     this->prev_selection = this->link_status.state;
-    if ((s32)net_session_mode != 0) {
+    if (net_session_mode != 0) {
         this->link_status.state = 0;
         return;
     }
     ppp_stat(&this->link_status);
-    if ((s16)this->prev_selection != this->link_status.state) {
+    if (this->prev_selection != this->link_status.state) {
         this->frame = 0;
     }
 }

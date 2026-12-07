@@ -284,7 +284,7 @@ void TObjFreezeShell::freeze_shell_done() {
 f32 TObjFreezeShell::receive_physical_attack(TObjChara *attacker, f32) {
     if (attacker != NULL) {
         this->hit_count = (this->hit_count + 1);
-        if ((s32)this->hit_count >= 3) {
+        if (this->hit_count >= 3) {
             this->state = 2;
         }
     }

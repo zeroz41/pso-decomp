@@ -117,7 +117,7 @@ void TAdMcCheckGC::run_task() {
         break;
     case 3:
         if (TAdPlayerLoadGC::probe_and_check_card(this->card_slot) != 0) {
-            if ((s32)this->card_slot == 1) {
+            if (this->card_slot == 1) {
                 this->check_step = 5;
             } else {
                 this->check_step = 4;

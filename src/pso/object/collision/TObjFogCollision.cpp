@@ -247,7 +247,7 @@ void TObjFogCollisionPoison::init_params() {
     f32 multiplier;
 
     this->poison_damage = (s32)floor_to_float(this->scale.y);
-    switch ((s32)game_difficulty_selection) {
+    switch (game_difficulty_selection) {
     default:
     case DIFFICULTY_NORMAL:
         multiplier = 1.0f;

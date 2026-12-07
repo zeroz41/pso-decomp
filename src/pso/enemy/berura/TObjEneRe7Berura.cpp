@@ -376,11 +376,11 @@ void TObjEneRe7Berura::run_death_reaction() {
 }
 
 void TObjEneRe7Berura::run_hit_reaction() {
-    if ((status_flags & BERURA_NO_FLINCH) || ((s32)(referenceHp - hp) < (s32)((s16)hpmax / 5))) {
+    if ((status_flags & BERURA_NO_FLINCH) || ((s32)(referenceHp - hp) < (s32)(hpmax / 5))) {
         clear_attack_receipts();
         return;
     }
-    if ((s16)mode != 10) {
+    if (mode != 10) {
         transition_enemy_state(10);
     }
 }

@@ -343,7 +343,7 @@ void set_battle_param_difficulty(s32 difficulty) {
     clamped = difficulty;
     if (clamped < 0) {
         clamped = 0;
-    } else if ((s32)enable_v2_features != 0) {
+    } else if (enable_v2_features != 0) {
         if (clamped >= 4) {
             clamped = 3;
         }

@@ -31,7 +31,7 @@ const char *grass_jungle_class_name = "TOGrassJungle";
 TOGrassJungle::TOGrassJungle(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = grass_jungle_class_name;
     apply_object_set_data(set_data);
-    model_index = (s32)set_params[0];
+    model_index = set_params[0];
     if (model_index < 0) {
         model_index = 0;
     }
