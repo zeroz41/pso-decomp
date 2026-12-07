@@ -1108,7 +1108,7 @@ TItemWeapon::TItemWeapon(TObject *parent, TItemData *item) : TItemEquipBase(pare
     if (identified == 0) {
         special_selector = (u8)(special_selector | weapon_unidentified_flag);
     }
-    memcpy(attributes, &item->data1.data_u8[6], sizeof(attributes));
+    memcpy(attributes, item->data1.weapon.attributes, sizeof(attributes));
     impact_callback = 0;
     hit_callback = 0;
     shot_callback = create_gun_shot;
