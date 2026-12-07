@@ -243,9 +243,6 @@ void TAdRicoRingCtrl::run_task() {
 // inferred: the ring's base position the fade corners are laid out from
 const f32 rico_ring_base_pos[3] = { 1.8f, 0.3f, -5.0f };
 
-#pragma push
-#pragma opt_common_subs off
-
 void TAdRicoRingCtrl::render() {
     f32 t = fade;
     if (t >= 1.0f) {
@@ -276,25 +273,18 @@ void TAdRicoRingCtrl::render() {
         rico_ring_quad_z_far = 50.0f + rico_ring_base_pos[2];
     }
     if (rico_ring_quad_vertices_ready == 0) {
-        f32 b = rico_ring_quad_y_top;
-        f32 c = rico_ring_quad_z_near;
-        f32 d = rico_ring_quad_x_max;
-        f32 a = rico_ring_quad_x_min;
-        f32 e = rico_ring_quad_y_bottom;
-        f32 g = rico_ring_quad_z_far;
-        f32 *v = (f32 *)rico_ring_quad_vertices;
-        v[0] = a;
-        v[1] = b;
-        v[2] = c;
-        v[3] = d;
-        v[4] = b;
-        v[5] = c;
-        v[6] = d;
-        v[7] = e;
-        v[8] = g;
-        v[9] = a;
-        v[10] = e;
-        v[11] = g;
+        rico_ring_quad_vertices[0].x = rico_ring_quad_x_min;
+        rico_ring_quad_vertices[0].y = rico_ring_quad_y_top;
+        rico_ring_quad_vertices[0].z = rico_ring_quad_z_near;
+        rico_ring_quad_vertices[1].x = rico_ring_quad_x_max;
+        rico_ring_quad_vertices[1].y = rico_ring_quad_y_top;
+        rico_ring_quad_vertices[1].z = rico_ring_quad_z_near;
+        rico_ring_quad_vertices[2].x = rico_ring_quad_x_max;
+        rico_ring_quad_vertices[2].y = rico_ring_quad_y_bottom;
+        rico_ring_quad_vertices[2].z = rico_ring_quad_z_far;
+        rico_ring_quad_vertices[3].x = rico_ring_quad_x_min;
+        rico_ring_quad_vertices[3].y = rico_ring_quad_y_bottom;
+        rico_ring_quad_vertices[3].z = rico_ring_quad_z_far;
         rico_ring_quad_vertices_ready = 1;
     }
     draw_tri_fan_3d(&rico_ring_quad, 4, 6);
@@ -309,8 +299,6 @@ void TAdRicoRingCtrl::render() {
         draw_polygon_2d(&args, 4, 6, -2.0f);
     }
 }
-
-#pragma pop
 
 void TAdRicoRingCtrl::start_fade_all(f32 duration) {
     s32 i;
