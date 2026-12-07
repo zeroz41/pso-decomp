@@ -531,7 +531,7 @@ void start_bgm_stream(s32 index) {
     if (bgm_stream_active == 0) {
         void *buf;
         TLoadCtrl::step();
-        /* the original marks the stream busy while evaluating the call's arguments */
+        /* the stream is marked busy before the read starts */
         read_disc_file_sectors(bgm_stream_files[index], (bgm_stream_active = 1, buf = bgm_stream_buffers[0]));
         ADXT_StartMemIdx(adxt_players[1], (u8 *)buf, 0);
         adxt_set_output_vol(adxt_players[1], get_music_base_gain());
