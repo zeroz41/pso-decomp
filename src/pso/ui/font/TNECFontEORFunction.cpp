@@ -448,7 +448,7 @@ u32 calc_text_width(const char *s) {
             w += 9;
         } else {
             if ((c & 0xE0) == 0x80) {
-                lo = (u8)(*(s++));
+                lo = *(s++);
             } else {
                 lo = c;
                 hi = 0;

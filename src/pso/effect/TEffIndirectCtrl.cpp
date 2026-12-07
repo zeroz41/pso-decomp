@@ -219,7 +219,7 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
     off16 = offset;
     for (axis = 0; axis < count; axis++) {
         first = flags & 1;
-        start = (u32)((first) ? (pxm) : (pym));
+        start = first ? pxm : pym;
         for (line = 0; line < 64; line++) {
             off16++;
             off16--;

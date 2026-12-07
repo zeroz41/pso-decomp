@@ -168,7 +168,7 @@ void TWindowBase::request_show() {
 
     state_flags = window_flags;
     if (state_flags & 1) {
-        window_flags = (s32)(state_flags & ~0x4);
+        window_flags = state_flags & ~0x4;
         return;
     }
     if (state_flags & 2) {
@@ -778,7 +778,7 @@ void TWindowBase::update_open_close() {
                 window_flags &= ~5;
                 return;
             }
-            window_flags = (s32)(state_flags & ~0x2);
+            window_flags = state_flags & ~0x2;
         }
     } else {
         closing_tick += 1;
@@ -798,7 +798,7 @@ void TWindowBase::update_open_close() {
                 open_tick = 0;
                 return;
             }
-            window_flags = (s32)(card_window_flags & ~0x2);
+            window_flags = card_window_flags & ~0x2;
             this->disallow_rendering();
         }
     }

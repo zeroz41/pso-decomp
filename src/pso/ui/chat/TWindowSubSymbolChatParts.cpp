@@ -342,7 +342,7 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
         row_now = cursor_row;
         rows = row_count;
         if ((s8)row_now >= rows) {
-            cursor_row = (u8)(row_now - rows);
+            cursor_row = row_now - rows;
         }
     }
 }

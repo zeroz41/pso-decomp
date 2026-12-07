@@ -894,7 +894,7 @@ void TObjEneBm5GibonU::alerted_state(s32 msg) {
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
-        this->substate = (s32)((this->substate) - 1);
+        this->substate -= 1;
         this->play_sound_variant();
         this->advance_animation();
         (this->update_ground_contact());
@@ -919,7 +919,7 @@ void TObjEneBm5GibonU::standing_state(s32 msg) {
         return;
         return;
     case ENEMY_STATE_UPDATE:
-        this->substate = (s32)((this->substate) + 1);
+        this->substate += 1;
         this->advance_animation();
         if (this->is_passing_frame(20.0f)) {
             play_sound_effect(this->remap_sound_for_area(0x3A523), &this->position, 0, 0);

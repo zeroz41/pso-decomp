@@ -111,12 +111,12 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
         }
         row_now = this->row;
         if ((s8)row_now < 0) {
-            this->row = (u8)(row_now + this->row_count);
+            this->row = row_now + this->row_count;
         }
         row_wrapped = this->row;
         rows = this->row_count;
         if ((s8)row_wrapped >= (s8)rows) {
-            this->row = (u8)(row_wrapped - rows);
+            this->row = row_wrapped - rows;
         }
     }
 }

@@ -758,8 +758,8 @@ void TBoss4Type3::turn_toward_player(s32 id) {
 }
 
 void TBoss4Type3::calc_grid_index() {
-    prev_heading = (s32)(((u32) - (rotation.y + 0x800) >> 12) & 0xF);
-    heading = (s32)(((u32) - (rotation.y + 0x800) >> 12) & 0xF);
+    prev_heading = ((u32) - (rotation.y + 0x800) >> 12) & 0xF;
+    heading = ((u32) - (rotation.y + 0x800) >> 12) & 0xF;
 }
 
 void TBoss4Type3::send_random_action(s32 lo, s32 hi) {

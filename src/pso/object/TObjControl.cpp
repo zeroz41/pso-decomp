@@ -151,14 +151,14 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     if (base_stats != NULL) {
         stat_block = base_stats;
         bound_stats_for_hp = stat_block;
-        this->hpmax = (s16)(bound_stats_for_hp->stats.hp + bound_stats_for_hp->level);
+        this->hpmax = bound_stats_for_hp->stats.hp + bound_stats_for_hp->level;
         this->hp = this->hpmax;
         if (has_target_attribute(4U)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
             bound_stats_for_tp = stat_block;
-            this->tpmax = (s16)(bound_stats_for_tp->stats.mst + bound_stats_for_tp->level);
+            this->tpmax = bound_stats_for_tp->stats.mst + bound_stats_for_tp->level;
             this->tp = this->tpmax;
         }
     } else if (stat_block == NULL) {
@@ -187,7 +187,7 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     dfp = stat_block->stats.dfp + param_block->value_1c;
     this->dfp = dfp;
     this->base_dfp = dfp;
-    this->ata = (s16)(stat_block->stats.ata + attack_params->get_ata());
+    this->ata = stat_block->stats.ata + attack_params->get_ata();
     this->lck = stat_block->stats.lck;
     this->element_resist[ELEMENT_FIRE] = param_block->values[1];
     this->element_resist[ELEMENT_THUNDER] = param_block->values[3];

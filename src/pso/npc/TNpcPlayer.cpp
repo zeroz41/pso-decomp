@@ -1991,7 +1991,7 @@ s32 NpcPlayerView::update_hp_change() {
         return 0;
     }
     prev_hp = last_hp;
-    damage = (s16)(prev_hp - actor_hp);
+    damage = prev_hp - actor_hp;
     if (prev_hp >= (actor_hp - 1)) {
         if ((f32)damage > (0.3f * (f32)hpmax)) {
             condition |= NPC_CONDITION_BIG_DAMAGE;

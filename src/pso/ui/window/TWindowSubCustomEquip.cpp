@@ -171,7 +171,7 @@ void TWindowSubCustomEquip::handle_cursor_input() {
                                      BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
         if (test_pressed_buttons_packed(window_choice_setting, get_control_button_mask((int)this->client_index))) {
-            this->bank = (u8)(1 - this->bank);
+            this->bank = 1 - this->bank;
             this->bank_swap_timer = 3U;
         }
         if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||

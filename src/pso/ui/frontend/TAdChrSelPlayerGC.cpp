@@ -285,7 +285,7 @@ void TAdChrSelPlayerGC::init_model_animation() {
 void TAdChrSelPlayerGC::set_cursor_index(s32 index) {
     s16 requested_action;
 
-    this->requested_action = (s16)(index * 3);
+    this->requested_action = index * 3;
     requested_action = this->requested_action;
     if ((requested_action < 0) || (requested_action > 8)) {
         this->requested_action = 0;

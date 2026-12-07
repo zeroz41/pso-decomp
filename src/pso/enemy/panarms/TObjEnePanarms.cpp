@@ -1010,7 +1010,7 @@ void TObjEnePanarms::enter_separated() {
 
 void TObjEnePanarms::update_separated() {
     s32 timer;
-    this->hp = (s16)(this->halves[0]->hp + this->halves[1]->hp);
+    this->hp = this->halves[0]->hp + this->halves[1]->hp;
     if (this->halves[0]->is_dead() && this->halves[1]->is_dead()) {
         this->send_entity_set_flags();
         queue_destruction();
@@ -1057,7 +1057,7 @@ void TObjEnePanarms::enter_merge() {
     clear_actor_flags(0x40000U);
     set_actor_flags(0x04000000);
     spawn_split_effect(45, 37);
-    this->hp = (s16)(this->halves[0]->hp + this->halves[1]->hp);
+    this->hp = this->halves[0]->hp + this->halves[1]->hp;
     this->halves[0]->start_merge();
     this->halves[1]->start_merge();
     this->state_timer = 64;

@@ -339,8 +339,8 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
                 facial = data_ptr->facial_parts[i];
                 first_part_index = i;
                 second_part_index = i;
-                cursor_x = (s16)(((i & 1) ^ sign) - sign);
-                cursor_y = (s16)(i / 2);
+                cursor_x = ((i & 1) ^ sign) - sign;
+                cursor_y = i / 2;
                 part_id = (s16)(u8)facial;
                 *selection_out = (facial >> 8U) & 7;
                 *first_flag_out = (facial >> 11U) & 1;

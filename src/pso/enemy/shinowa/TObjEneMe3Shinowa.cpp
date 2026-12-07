@@ -516,7 +516,7 @@ void TObjEneMe3Shinowa::select_next_attack_state() {}
 
 void TObjEneMe3Shinowa::halve_evp() {
     this->behavior_flags |= 0x10;
-    this->evp = (s16)(this->normal_evp / 2);
+    this->evp = this->normal_evp / 2;
 }
 
 void TObjEneMe3ShinowaReal::consume_spawn_request() {

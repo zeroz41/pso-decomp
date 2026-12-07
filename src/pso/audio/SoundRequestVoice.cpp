@@ -764,7 +764,7 @@ void SoundRequestVoice::update_random_flip_flag() {
         break;
     }
     if (flags & 0x100) {
-        delay = (s16)(owner->advance_rng() & 1);
+        delay = owner->advance_rng() & 1;
     }
 }
 

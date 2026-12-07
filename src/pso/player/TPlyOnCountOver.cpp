@@ -91,7 +91,7 @@ s32 TObjPlayer::interpolate_angle(s32 from_angle, s32 to_angle, s32 *step) {
     u16 to = to_angle;
     s16 diff;
     s32 turn;
-    diff = (s16)(to - from);
+    diff = to - from;
     if (diff > -0x3000 && diff < 0x3000) {
         turn = (diff >> 4) - (diff >> 5);
     } else {

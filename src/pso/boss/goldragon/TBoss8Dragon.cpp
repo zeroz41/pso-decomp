@@ -4100,9 +4100,9 @@ void TBoss8Dragon::state_circle_flight(s32 event) {
     case ENEMY_STATE_UPDATE:
         this->facingAngle = (s32)(this->facingAngle + this->action_angle);
         if ((s32)this->action_angle >= 0) {
-            this->rotation.y = (s32)(this->facingAngle + 0x9800);
+            this->rotation.y = this->facingAngle + 0x9800;
         } else {
-            this->rotation.y = (s32)(this->facingAngle + 0xFFFF6800);
+            this->rotation.y = this->facingAngle + 0xFFFF6800;
         }
         this->calc_velocity_from_angle();
         step = this->stateStep;

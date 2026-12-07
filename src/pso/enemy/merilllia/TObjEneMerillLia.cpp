@@ -335,7 +335,7 @@ void TObjEneMerillLia::select_hurt_action() {
 }
 
 void TObjEneMerillLia::init_behavior_params() {
-    retreat_frames = (s16)((s32)parameters[3] + 300);
+    retreat_frames = (s32)parameters[3] + 300;
     retreat_chance = parameters[0] - 0.2f;
     if (retreat_chance < 0.0f) {
         retreat_chance = 0.0f;

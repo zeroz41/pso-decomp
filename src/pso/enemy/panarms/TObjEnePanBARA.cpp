@@ -613,7 +613,7 @@ void TObjEnePanBARA::init_split() {
     collision_body_parts->flags &= ~1;
     this->visible = 1;
     this->collision_enabled = 0;
-    this->hp = (s16)((this->body->hp + 1) / 2);
+    this->hp = (this->body->hp + 1) / 2;
     this->split_hp = (s32)this->hp;
     this->heal_called = 0;
     clear_motion_flags(MOTION_HELD);

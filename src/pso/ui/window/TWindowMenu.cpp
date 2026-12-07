@@ -308,7 +308,7 @@ void TWindowMenu::open() {
 
     open_flags = menu_flags;
     if (!(open_flags & 0x20)) {
-        menu_flags = (u16)(open_flags | 0x20);
+        menu_flags = open_flags | 0x20;
         selected_entry = static_cast<WindowTextEntry *>(get_selected_entry());
         target_size[1] = 20.0f + selected_entry->height;
         if (window_flags & 0x40) {

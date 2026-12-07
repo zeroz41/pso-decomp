@@ -90,7 +90,7 @@ void TWindowMenuMainMenu::run_task() {
     update_fade();
     flags_after = state_flags;
     if (flags_after & 8) {
-        state_flags = (u8)(flags_after & ~0xC);
+        state_flags = flags_after & ~0xC;
     }
 }
 

@@ -897,7 +897,7 @@ void TObjEneSlimeOne::enter_scan() {
     this->turn_speed = 1024;
     next_state = 1;
     if (this->random_ratio() > 0.5f) {
-        this->turn_speed = (s32)((this->turn_speed) * (-next_state));
+        this->turn_speed *= -next_state;
     }
     animation->set_state(next_state);
     set_display_mode(2);
