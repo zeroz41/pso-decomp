@@ -328,6 +328,30 @@ CATALOG: tuple[Pattern, ...] = (
            "operands in the subtraction's order; float and flag tests take the if-form)"),
     _p("pragma_balance", "Unbalanced pragma push and pop", "#pragma push with no #pragma pop", _NEVER, "decompiler",
        fix="close each `#pragma push` with a `#pragma pop` in the same file, around the code that needs it"),
+    _p("complement_mask", "Masks spelled as the bits they keep", "flags &= 0xFFFFFEFF;", _NEVER, "decompiler",
+       fix="the complement of what is cleared, `flags &= ~0x100;`, by its name where the bit has one "
+           "(`&= ~STATE_ACTIVE`); `(size + 0x1F) & ~0x1F` for an alignment"),
+    _p("yoda_float_cmp", "Float literals on the left of an equality", "0.0f == get_health()", _NEVER, "decompiler",
+       fix="the value first, `get_health() == 0.0f`; CW compares the same either way for == and !=, while an "
+           "ordered compare keeps the order written (fcmpo), so `0.0f < x` is left as it is"),
+    _p("ternary_bool", "Truth values chosen with ?:", "return x == 4 ? 1 : 0;", _NEVER, "decompiler",
+       fix="the test itself, `return x == 4;`, `!c` for `c ? 0 : 1`; where bytes change (CW branches over a ?: "
+           "and sets a plain test) the ?: is the original's: list the line in KEPT_FORMS with the reason"),
+    _p("flag_var_bool", "Truth values built in a local", "r = 0; if (c) { r = 1; } return r;", _NEVER,
+       "decompiler", fix="return the test, `return c;` (`!c` for 1 then 0); in a function that returns an int CW "
+                         "turns a returned test into a bool (`clrlwi`), so there the local can be the original's"),
+    _p("empty_then", "Empty then branches", "if (c) { } else { f(); }", _NEVER, "decompiler",
+       fix="the opposite test, `if (!c) { f(); }`, or the inverted compare on integers (`a > b` for `a <= b`)"),
+    _p("bare_block_body", "Function bodies inside a bare block", "void f() { { g(); } }", _NEVER, "decompiler",
+       fix="drop the inner braces; a local the block declared goes to the top of the body"),
+    _p("dest_cast_assign", "Casts to the type being assigned", "s16 n; n = (s16)(a + b);", _NEVER, "decompiler",
+       sources_only=True, fix="the value alone, `n = a + b;`: the assignment converts to n's type; a float or "
+                              "pointer operand keeps its explicit conversion"),
+    _p("shift_mask_test", "Single-bit tests spelled as a shift", "return (flags >> 8) & 1;", _NEVER, "decompiler",
+       fix="the bit's mask, `return (flags & 0x100) != 0;`, `if (flags & 0x100)`, by its name where the bit has one"),
+    _p("two_step_build", "Values built in two statements", "x = base; x += offset;", _NEVER, "decompiler",
+       fix="one assignment, `x = base + offset;`; where bytes change (CW keeps a pointer's two adds, or the "
+           "first value in its own register) the two statements are the original's: list them in KEPT_FORMS"),
     _p("decomp_temp", "m2c temporaries", "temp_r3, var_f31", r"\b(?:temp|var)_[rfa]\d+(?:_\d+)?\b", "decompiler"),
     _p("stack_local", "Stack-slot locals", "sp1C", r"\bsp[0-9A-F]{1,3}\b", "decompiler"),
     _p("arg_name", "Numbered parameters", "arg0, farg1, arg2_, param1",
@@ -3193,6 +3217,389 @@ def _in_context(found: Iterable[Finding], text: str) -> list[Finding]:
 
 
 # Checks a parser judges in one file: key -> (path, text, blanked: _Blanked) -> [(line, finding text)].
+
+
+# --- expression shapes the decompiler leaves ------------------------------------------------------------------------
+# m2c spells a mask, a test or a value the way the instructions compute it, not the way the source states it. Where
+# the direct form compiles differently, the original's form is the shape, and KEPT_FORMS lists its line and why.
+
+_COMPLEMENT_MASK = re.compile(r"(?<!&)&=?\s*0[xX](FF[0-9A-Fa-f]{6})[uU]?\b")
+
+
+def complement_masks(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, mask) of each `& 0xFFFFFEFF` and `&= 0xFFFFFFE0`: a 32-bit mask whose top byte is all ones, spelled as
+    the bits it keeps instead of the bits it clears. A mask whose cleared bits are whole bytes (`& 0xFFFF00FF`, a
+    colour channel or a byte field) and all-ones are not counted."""
+    out = []
+    for match in _COMPLEMENT_MASK.finditer(blanked()):
+        cleared = ~int(match[1], 16) & 0xFFFFFFFF
+        if any(((cleared >> shift) & 0xFF) not in (0, 0xFF) for shift in (0, 8, 16, 24)):
+            out.append((blanked.line(match.start()), _normal(match[0])))
+    return out
+
+
+_YODA_FLOAT = re.compile(r"(?:[(,?:;{]|&&|\|\||(?<![=!<>+\-*/%&|^])=|\breturn)\s*(-?\d+\.\d*(?:[eE][-+]?\d+)?[fF]?)"
+                         r"\s*([=!]=)\s*(?=[A-Za-z_(*&!~]|-\s*[A-Za-z_(])")
+
+
+def yoda_float_cmps(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, test) of each float literal on the left of `==` or `!=` with a value on the right: `0.0f == x`,
+    `(1.0f != get_scale())`. An ordered compare, `0.0f < x`, is not counted: CW's fcmpo takes its operands in the
+    order written, so the literal-first form is the original's where it stands."""
+    return [(blanked.line(m.start(1)), f"{m[1]} {m[2]}") for m in _YODA_FLOAT.finditer(blanked())]
+
+
+_TERNARY_BOOL = re.compile(r"\?\s*(?:(?:1|true)\s*:\s*(?:0|false)|(?:0|false)\s*:\s*(?:1|true))(?![\w.])")
+_ARITHMETIC_NEXT = re.compile(r"\s*(?:<<|>>|[-+*/%^<>]|&(?!&)|\|(?!\|))")
+
+
+def ternary_bools(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, choice) of each `c ? 1 : 0`, `c ? 0 : 1` or `c ? true : false` whose value is used whole: a statement's
+    value, an argument or a condition. One used in arithmetic (`(c ? 1 : 0) + n`) or as a case label is a number and
+    is not counted."""
+    code, out = blanked(), []
+    for match in _TERNARY_BOOL.finditer(code):
+        after = code[match.end():].lstrip()[:1]
+        if after not in (";", ")", ","):
+            continue
+        if after == ")":
+            close = code.index(")", match.end())
+            depth, at = 0, match.start()
+            while at > 0:   # the ( that closes here, and what stands before it
+                at -= 1
+                if code[at] == ")":
+                    depth += 1
+                elif code[at] == "(":
+                    if not depth:
+                        break
+                    depth -= 1
+                elif code[at] in ";{}" and not depth:
+                    break
+            head = code[max(0, at - 16):at].rstrip()
+            call = re.search(r"[\w\]]$", head) and not re.search(r"\b(?:if|while|return|switch)$", head)
+            if not call and _ARITHMETIC_NEXT.match(code, close + 1):
+                continue
+        start = max(code.rfind(";", 0, match.start()), code.rfind("{", 0, match.start()),
+                    code.rfind("}", 0, match.start()))
+        if re.match(r"\s*case\b(?:[^:]|::)*$", code[start + 1:match.start()]):
+            continue
+        out.append((blanked.line(match.start()), _normal(match[0])))
+    return out
+
+
+_FLAG_VAR_BOOL = re.compile(r"(?<![\w.>])(\w+)\s*=\s*(0|1|false|true)\s*;\s*if\s*\(([^;{}]*)\)\s*(\{)?\s*"
+                            r"\1\s*=\s*(0|1|false|true)\s*;\s*(?(4)\}\s*)return\s+\1\s*;")
+
+
+def flag_var_bools(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, statement) of each truth value built in a local and returned: `r = 0; if (c) { r = 1; } return r;`
+    (or 1 then 0). The function returns the test."""
+    out = []
+    for match in _FLAG_VAR_BOOL.finditer(blanked()):
+        if {match[2], match[5]} in ({"0", "1"}, {"false", "true"}):
+            out.append((blanked.line(match.start()), f"{match[1]} = {match[2]}; if (...) {match[1]} = {match[5]};"))
+    return out
+
+
+_EMPTY_THEN = re.compile(r"\bif\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\s*\{\s*\}\s*else\b")
+
+
+def empty_thens(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, head) of each `if (c) { } else`: an empty branch taken so the other runs under the opposite test."""
+    return [(blanked.line(m.start()), "if (...) { } else") for m in _EMPTY_THEN.finditer(blanked())]
+
+
+def bare_block_bodies(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, function) of each function body that opens with a bare block, `void f() { { ... } }`: the braces
+    group nothing."""
+    code = blanked()
+    return [(blanked.line(d.open), d.name) for d in blanked.defs()
+            if d.end > d.open and re.match(r"\s*\{", code[d.open + 1:d.end])]
+
+
+_DEST_CAST = re.compile(r"(?:^|(?<=[;{}:]))\s*([A-Za-z_]\w*)\s*=\s*\(\s*((?:unsigned|signed)\s+\w+|\w+)\s*\)\s*\(",
+                        re.M)
+_FLOAT_TERM = re.compile(r"\d\.\d*|\d[eE][-+]?\d|\b(?:f32|f64|float|double)\b|\bsqrt|\bsin|\bcos|\batan|\bfabs"
+                         r"|RADIANS|ANGLE|ratio|frand|lerp")
+
+
+def dest_cast_assigns(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, statement) of each `x = (T)(e);` where x is a local, parameter or file-scope integer declared as T in
+    the file and e is integer arithmetic: the assignment converts to T anyway. Operands with a float term, or with a
+    name the function declares as a pointer, an array or a float, are not counted (that conversion stays explicit)."""
+    code, out, known = blanked(), [], None
+    for match in _DEST_CAST.finditer(code):
+        kind = " ".join(match[2].split())
+        if kind not in _INT_RANGE:
+            continue
+        close = _parenthesis(code, match.end() - 1)
+        if close is None or not re.match(r"\s*;", code[close + 1:]):
+            continue
+        operand = code[match.end():close]
+        if _FLOAT_TERM.search(operand) or "=" in operand.replace("==", "").replace("!=", "").replace(
+                "<=", "").replace(">=", ""):
+            continue
+        if known is None:
+            known = {}
+            for d in blanked.defs():
+                if d.end > d.open and d.params[1] > d.params[0]:
+                    known[(d.params[0], d.end)] = _declarations(code, d.params[0], d.end, (d.params,))
+            known["*"] = _global_decls(code)
+        scope = next((v for k, v in known.items() if k != "*" and k[0] <= match.start() < k[1]), {})
+        found = scope.get(match[1]) or known["*"].get(match[1])
+        if not found or found[1] or found[3] or " ".join(found[0].split()) != kind:
+            continue
+        names = set(re.findall(r"(?<![.>\w])[A-Za-z_]\w*", operand))
+        typed = [scope.get(n) or known["*"].get(n) for n in names]
+        if any(t and (t[1] or t[3] or " ".join(t[0].split()) not in _INT_RANGE) for t in typed):
+            continue
+        out.append((blanked.line(match.start(1)), _normal(code[match.start(1):close + 1])))
+    return out
+
+
+_SHIFT_MASK = r"\(\s*[\w>.\-]+\s*>>\s*(?:0x[0-9a-fA-F]+|\d+)\s*\)\s*&\s*(?:0x)?1\b"
+_SHIFT_MASK_TESTS = (re.compile(r"\breturn\s+(" + _SHIFT_MASK + r")\s*;"),
+                     re.compile(r"(?<![=!<>+\-*/%&|^])=\s*(" + _SHIFT_MASK + r")\s*;"),
+                     re.compile(r"\b(?:if|while)\s*\(\s*(" + _SHIFT_MASK + r")\s*\)"),
+                     re.compile(r"\(\s*(" + _SHIFT_MASK + r")\s*\)\s*\?"))
+
+
+def shift_mask_tests(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, test) of each single-bit test spelled as a shift and a mask, `(flags >> 8) & 1`, where the value is a
+    truth value: returned, assigned, tested by if or while, or the condition of `?:`. One used as a number (an
+    argument, an index, a term of a sum) is not counted."""
+    code, out = blanked(), set()
+    for pattern in _SHIFT_MASK_TESTS:
+        out.update((blanked.line(m.start(1)), _normal(m[1])) for m in pattern.finditer(code))
+    return sorted(out)
+
+
+_TWO_STEP_BUILD = re.compile(r"(?<=[;{}:])[ \t]*\n(?:[ \t]*\n)*[ \t]*([A-Za-z_][\w>.\-\[\]]*)\s*=\s*"
+                             r"([^;=\n{}]+);[ \t]*\n[ \t]*\1\s*(\|=|&=|\+=|<<=|\^=)\s*([^;\n]+);", re.M)
+
+
+def two_step_builds(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, statement) of each value built in two statements on consecutive lines, `x = a;` then `x |= b;` (or
+    `&=`, `+=`, `<<=`, `^=`): `size = count; size <<= 2;`, `p = base; p += offset;`. The value is `x = a | b;`. A
+    second step that reads x again is not counted."""
+    out = []
+    for match in _TWO_STEP_BUILD.finditer(blanked()):
+        name = re.escape(match[1])
+        if re.search(r"(?<![\w.>])" + name + r"(?!\w)", match[4]):
+            continue
+        out.append((blanked.line(match.start(1)), _normal(f"{match[1]} = {match[2]}; {match[1]} {match[3]} ...")))
+    return out
+
+
+# Lines where a shape's direct form compiles to other bytes, so the form written there is the original's and not
+# debt: check -> reason -> file -> its lines. Re-key a file's lines when they move.
+KEPT_FORMS: dict[str, dict[str, dict[str, str]]] = {
+    "ternary_bool": {
+        "the plain test compiles to other bytes: CW branches over li 1/li 0 for the ?:, and a returned test goes through bool (clrlwi)": {
+            "middleware/avetcp/src/NetDhcp.c": "1024",
+            "middleware/avetcp/src/PppFsm.c": "66 118 126 142 175 191 239 293 328 363 389 410 417 440 492",
+            "middleware/avetcp/src/PppVj.c": "112",
+            "middleware/ginja/src/MotionContext.c": "300 311 325 350",
+            "middleware/musyx/src/runtime/hw_aramdma.c": "44",
+            "middleware/musyx/src/runtime/hw_dspctrl.c": "646 653",
+            "middleware/musyx/src/runtime/synthmacros.c": "1323 1324 1903 1959",
+            "src/pso/boss/BossPhaseQuery.cpp": "16 18",
+            "src/pso/boss/dragon/TBoss1Dragon.cpp": "5290",
+            "src/pso/boss/galgryphon/TBoss5Gryphon.cpp": "2688",
+            "src/pso/boss/goldragon/TBoss8DragonLeaderPart.cpp": "173",
+            "src/pso/boss/goldragon/TObjBoss8DemoRoom.cpp": "27",
+            "src/pso/boss/olgaflow/TBoss6CrushRock.cpp": "122",
+            "src/pso/boss/olgaflow/TBoss6PlotFalz.cpp": "90",
+            "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1596 1616",
+            "src/pso/boss/olgaflow/TBoss6Type2.cpp": "1122 1882 1907",
+            "src/pso/boss/volopt/TBoss3VoloptMonitor.cpp": "164",
+            "src/pso/camera/TCameraCtrl.cpp": "1304",
+            "src/pso/camera/TCameraFollow.cpp": "578",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "187",
+            "src/pso/enemy/gibon/TObjEneBm5GibonU.cpp": "298",
+            "src/pso/enemy/lappy/TObjEneLappy.cpp": "1139",
+            "src/pso/enemy/morfos/TObjEneMorfos.cpp": "444",
+            "src/pso/enemy/sorcerer/TObjEneRe4Bit.cpp": "111",
+            "src/pso/item/TItemData.cpp": "158 548",
+            "src/pso/item/item_create.cpp": "1141",
+            "src/pso/item/shop/ShopWeaponStock.cpp": "360",
+            "src/pso/network/TLobby.cpp": "362 2028",
+            "src/pso/network/TLobbyAutoReply.cpp": "25",
+            "src/pso/network/TradeItemList.cpp": "432 1088",
+            "src/pso/network/protocol/subcommand_validation_actions.cpp": "8 36 40 44 48 52 67 77 84 88 114 118 122 126",
+            "src/pso/network/protocol/subcommand_validation_movement.cpp": "29 33 37 44 60 64 68 72 98",
+            "src/pso/network/protocol/subcommand_validation_photon_blast.cpp": "11 18 38",
+            "src/pso/network/protocol/subcommand_validation_player.cpp": "37 41 48 76 80 84 112 116 133 137 189 193 218 222 226 254 270 286",
+            "src/pso/network/protocol/subcommand_validation_technique.cpp": "10 14",
+            "src/pso/npc/TNpcPlayer.cpp": "2007",
+            "src/pso/npc/TObjNpcEnemy.cpp": "182",
+            "src/pso/object/TObjControl.cpp": "214",
+            "src/pso/object/TObjWaitEntryHairMoveSim.cpp": "504",
+            "src/pso/object/cave/TORainbowCave01.cpp": "61",
+            "src/pso/object/collision/TObjCollision.cpp": "27",
+            "src/pso/object/door/TODoorCave01.cpp": "130",
+            "src/pso/object/warp/TObjWarpBossMulti.cpp": "733",
+            "src/pso/player/PhotonBlastResults.cpp": "431 432",
+            "src/pso/player/PlayerTrapCounts.cpp": "139",
+            "src/pso/player/TObjPlayer.cpp": "1207 1589 2117 4030 4479 4507 6223 6233",
+            "src/pso/player/TObjPlayerActions.cpp": "4297 4313",
+            "src/pso/player/TObjPlayerTechniqueLevels.cpp": "124",
+            "src/pso/player/TPlayerBattleCtrl.cpp": "278 910",
+            "src/pso/player/TPlayerBattleCtrl4P.cpp": "256 851",
+            "src/pso/player/TPlyDispConfigSmth.cpp": "207",
+            "src/pso/player/TPlyOnCountOver.cpp": "669",
+            "src/pso/quest/TQuestListVM.cpp": "768",
+            "src/pso/quest/challenge/TChallenge4P.cpp": "812",
+            "src/pso/render/AltModel.cpp": "22",
+            "src/pso/system/MallocLoadFilePrc.cpp": "127 679",
+            "src/pso/system/save/TSaveChCr.cpp": "139",
+            "src/pso/ui/charcreate/TChCrLoadReq.cpp": "331",
+            "src/pso/ui/chat/SymbolChatPreset.cpp": "210",
+            "src/pso/ui/chat/TWindowChat.cpp": "469",
+            "src/pso/ui/chat/TWindowSubSymbolChat.cpp": "1041",
+            "src/pso/ui/city/THunterGuildWarning.cpp": "114",
+            "src/pso/ui/city/TShopWindowBase.cpp": "47",
+            "src/pso/ui/font/TNECFontEORFunction.cpp": "378",
+            "src/pso/ui/frontend/TAdChrSelASlotGC.cpp": "825",
+            "src/pso/ui/frontend/TAdChrSelBSlotGC.cpp": "859",
+            "src/pso/ui/frontend/TAdEnterBaseGC.cpp": "253",
+            "src/pso/ui/frontend/TAdEnterSerialAccessGC.cpp": "479",
+            "src/pso/ui/frontend/TAdMultiSelGameModeGC.cpp": "75 80",
+            "src/pso/ui/frontend/TAdPlyChrSelPlateGC.cpp": "107",
+            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "718",
+            "src/pso/ui/hud/TRaderMapCore.cpp": "507",
+            "src/pso/ui/keyboard/KeyboardKeyState.cpp": "182",
+            "src/pso/ui/window/DeferredPackets.cpp": "116",
+            "src/pso/ui/window/KeyboardTextBuffer.cpp": "143 335",
+            "src/pso/ui/window/TObjBagWarnWin.cpp": "226",
+            "src/pso/ui/window/TObjSoloPlayWin.cpp": "100",
+            "src/pso/ui/window/TWindowCtrl.cpp": "100 1160 1191",
+            "src/pso/ui/window/TWindowCtrlMain.cpp": "409 688",
+            "src/pso/ui/window/TWindowFukidasi.cpp": "746 936 981 996 1095",
+            "src/pso/ui/window/TWindowKeyBoardHard.cpp": "635 645",
+            "src/pso/ui/window/TWindowMessagePage.cpp": "74",
+            "src/pso/ui/window/TWindowSubItem.cpp": "669",
+            "src/pso/weapon/shoot/TItemShoot.cpp": "149",
+        },
+        "int-valued ?: in an int function: CW emits cntlzw; srwi 5 for it, a returned test goes through bool (rlwinm)": {
+            "src/pso/network/NetworkSettings.cpp": "45 123",
+            "src/pso/network/protocol/subcommand_validation_actions.cpp": "20 32",
+            "src/pso/network/protocol/subcommand_validation_movement.cpp": "22",
+            "src/pso/network/protocol/subcommand_validation_player.cpp": "152 200 214 293 300",
+            "src/pso/npc/TNpcPlayer.cpp": "2057",
+            "src/pso/object/TOHealGeneral.cpp": "272",
+            "src/pso/object/collision/TOSymbolchatColli.cpp": "147",
+            "src/pso/player/TObjPlayer.cpp": "6231",
+            "src/pso/quest/TQuestVmDownLoadServer.cpp": "382",
+            "src/pso/ui/charcreate/TCharaMaking.cpp": "118",
+            "src/pso/ui/city/TCheckRoomSequence.cpp": "890",
+            "src/pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": "403 611 1256 1282",
+            "src/pso/ui/hud/SplitScreenQuery.cpp": "6",
+            "src/pso/ui/hud/TMainCursor.cpp": "669",
+            "src/pso/ui/window/TWindowDD_WordSelect.cpp": "1924",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1268",
+            "src/pso/ui/window/TWindowMenuMainMenu.cpp": "330",
+            "src/pso/ui/window/WindowTextEntry.cpp": "157",
+        },
+    },
+    "flag_var_bool": {
+        "int function: returning the test adds a clrlwi to the int local": {
+            "src/pso/item/mag/TItemMag.cpp": "1772",
+        },
+    },
+    "shift_mask_test": {
+        "the mask test compiles to other bytes (another rlwinm sequence or size)": {
+            "src/pso/boss/olgaflow/TBoss6Type1.cpp": "1855 1856",
+            "src/pso/ui/window/TWindowHelpItem.cpp": "1109",
+            "src/pso/ui/window/TWindowLayoutNumber.cpp": "45",
+            "src/pso/ui/window/WindowTextEntry.cpp": "158",
+        },
+    },
+    "two_step_build": {
+        "the one-statement form compiles to other bytes: CW keeps the first value in its own register or adds in another order": {
+            "middleware/ask/src/AskNameCache.cpp": "75",
+            "middleware/avetcp/src/NetApi.c": "452 547 841",
+            "middleware/avetcp/src/NetBufferPool.c": "91",
+            "middleware/avetcp/src/NetConfig.c": "158 452",
+            "middleware/avetcp/src/NetEthernet.c": "222 293 351 358 396 430 439 457 487 505 514 575",
+            "middleware/avetcp/src/NetHandlerTable.c": "138 156 175 194 216 238 260 316 334",
+            "middleware/avetcp/src/NetIpv4.c": "406 527 682",
+            "middleware/avetcp/src/NetIpv4Route.c": "69 179 690",
+            "middleware/avetcp/src/NetIpv6.c": "639 721",
+            "middleware/avetcp/src/NetIpv6Route.c": "224 532 693 1151 1175 1221 1277 1343 1411 1581",
+            "middleware/avetcp/src/NetTcp.c": "85 775 1710 1948 1988 2029 2123 2197 2221 2246 2332 2426",
+            "middleware/avetcp/src/NetUdp.c": "132 263",
+            "middleware/avetcp/src/PppFraming.c": "1222 1249 1303 1330",
+            "middleware/eth/src/eth.c": "513 517 561 585 691",
+            "middleware/ginja/src/BoxSphereContact.c": "106 108",
+            "middleware/ginja/src/ChunkModelDraw.c": "597 603",
+            "middleware/modem/src/mdm.c": "260 285 668 851",
+            "middleware/musyx/src/runtime/seq.c": "1050 1056",
+            "middleware/musyx/src/runtime/snd_synthapi.c": "72 77 82",
+            "middleware/musyx/src/runtime/synth.c": "182 251",
+            "middleware/musyx/src/runtime/synthmacros.c": "509 516 1088 1149 1168",
+            "src/pso/audio/SoundRequestVoice.cpp": "903",
+            "src/pso/boss/barbaray/TBoss7DeRolLeC.cpp": "1036",
+            "src/pso/boss/barbaray/TBoss7LaserLight.cpp": "77",
+            "src/pso/boss/darkfalz/TBoss4Type3.cpp": "159 163",
+            "src/pso/boss/derolle/TBoss2DeRolLe.cpp": "845 1626 1630 1645",
+            "src/pso/boss/derolle/TBoss2LaserLight.cpp": "70",
+            "src/pso/boss/galgryphon/TBoss5GryphonLightningEff.cpp": "109",
+            "src/pso/boss/galgryphon/TBoss5GryphonSnarl.cpp": "90",
+            "src/pso/boss/goldragon/TBoss8Dragon.cpp": "2746 2835 2875 3144 3963 4012 4075 4124",
+            "src/pso/boss/olgaflow/TBoss6Rock.cpp": "338",
+            "src/pso/effect/TEffIndirectCtrl.cpp": "278 344",
+            "src/pso/enemy/AreaSoundRemap.cpp": "93",
+            "src/pso/enemy/BattleParamTables.cpp": "232",
+            "src/pso/enemy/berura/TObjEneRe7Berura.cpp": "682 739 757",
+            "src/pso/enemy/bringer/TObjEneDf2Bringer.cpp": "273",
+            "src/pso/enemy/bringer/TObjEneDf2Bringer_Eff_TpAbsorb1.cpp": "111",
+            "src/pso/enemy/dubchik/TObjEneDubchik.cpp": "1137",
+            "src/pso/enemy/epsilon/TObjEneEpsilonBody.cpp": "116",
+            "src/pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": "119",
+            "src/pso/enemy/gibbles/TObjEneGibbles.cpp": "284",
+            "src/pso/enemy/panarms/TObjEnePanBARA.cpp": "493",
+            "src/pso/enemy/recon/TObjEneRecobox.cpp": "275",
+            "src/pso/enemy/saver/TObjEneSaver.cpp": "160",
+            "src/pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": "888",
+            "src/pso/enemy/sorcerer/TObjEneRe4Sorcerer.cpp": "252",
+            "src/pso/enemy/stelth/TObjEneMe3Stelth.cpp": "862",
+            "src/pso/item/mag/TItemMag.cpp": "1569",
+            "src/pso/network/GuildCardRecord.cpp": "202",
+            "src/pso/network/TLobby_Session.cpp": "207",
+            "src/pso/object/TObjControl.cpp": "678",
+            "src/pso/object/TObjLiveMonitor.cpp": "387 392",
+            "src/pso/object/switch/TOChatSensor.cpp": "119",
+            "src/pso/player/PlayerActionProvider.cpp": "39",
+            "src/pso/player/TObjPlayerActions.cpp": "833",
+            "src/pso/player/TPlayerBattleCtrl.cpp": "1051",
+            "src/pso/player/TPlyOnCountOver.cpp": "748",
+            "src/pso/quest/QuestOpcodeHandlers.cpp": "5505 5514",
+            "src/pso/render/psoLoadTexture.cpp": "60",
+            "src/pso/system/movie/MovieFramePack.cpp": "161 205",
+            "src/pso/ui/chat/SymbolChatPreset.cpp": "205",
+            "src/pso/ui/chat/TWindowSubSymbolChatFaceType.cpp": "124",
+            "src/pso/ui/chat/TWindowSubSymbolChatParts.cpp": "170 214",
+            "src/pso/ui/font/TFontSmallHelp.cpp": "115",
+            "src/pso/ui/font/TNECFontEORFunction.cpp": "195 329 331 418 456 490",
+            "src/pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp": "388",
+            "src/pso/ui/window/DeferredPackets.cpp": "41",
+            "src/pso/ui/window/TWindowBase.cpp": "763",
+            "src/pso/ui/window/TWindowFukidasi.cpp": "382",
+            "src/pso/ui/window/TWindowKeyBoardBase.cpp": "1144",
+            "src/pso/ui/window/TWindowLockOn.cpp": "271",
+            "src/pso/ui/window/WindowLayoutEntries.cpp": "137",
+            "src/pso/weapon/TItemWeaponFist.cpp": "56",
+        },
+    },
+}
+
+
+def _kept_lines(key: str, rel: str) -> set[int]:
+    """The lines of rel that KEPT_FORMS lists for a check."""
+    return {int(n) for files in KEPT_FORMS.get(key, {}).values() for n in files.get(rel, "").split()}
+
+
 PARSED = {
     "extern_c": lambda rel, text, blanked: [] if "extern" not in text else
     [(where, f'extern "C" {name}') for where, name in extern_c_debt(text, blanked(), blanked.defs())],
@@ -3250,6 +3657,15 @@ PARSED = {
     if "extern" in text and "::" in text and Path(rel).suffix.lower() in CPP_SUFFIXES else [],
     "number_name": lambda rel, text, blanked: number_names(blanked),
     "vague_name": lambda rel, text, blanked: vague_names(blanked),
+    "complement_mask": lambda rel, text, blanked: complement_masks(blanked) if "&" in text else [],
+    "yoda_float_cmp": lambda rel, text, blanked: yoda_float_cmps(blanked) if "." in text else [],
+    "ternary_bool": lambda rel, text, blanked: ternary_bools(blanked) if "?" in text else [],
+    "flag_var_bool": lambda rel, text, blanked: flag_var_bools(blanked) if "return" in text else [],
+    "empty_then": lambda rel, text, blanked: empty_thens(blanked) if "else" in text else [],
+    "bare_block_body": lambda rel, text, blanked: bare_block_bodies(blanked) if "{" in text else [],
+    "dest_cast_assign": lambda rel, text, blanked: dest_cast_assigns(blanked) if "= (" in text else [],
+    "shift_mask_test": lambda rel, text, blanked: shift_mask_tests(blanked) if ">>" in text else [],
+    "two_step_build": lambda rel, text, blanked: two_step_builds(blanked) if "=" in text else [],
 }
 # Checks judged over the whole tree (see relations()): they depend on more than one file, or on the config. A
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
@@ -3993,7 +4409,9 @@ def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> li
         if header and pattern.sources_only:
             continue
         if pattern.key in PARSED:
-            out += [Finding(pattern.key, found, where) for where, found in PARSED[pattern.key](rel, text, blanked)]
+            kept_lines = _kept_lines(pattern.key, rel)
+            out += [Finding(pattern.key, found, where) for where, found in PARSED[pattern.key](rel, text, blanked)
+                    if where not in kept_lines]
             continue
         if pattern.key in TREE_CHECKS:
             continue
