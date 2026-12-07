@@ -232,6 +232,9 @@ CATALOG: tuple[Pattern, ...] = (
     _p("static_this", "Own members called with this", "TWidget::update(this, dt)", _NEVER, "types",
        needle=r"this"),
     # decompiler output
+    _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
+       fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
+           "the size of a type that is wrong; then drop the array"),
     _p("decomp_temp", "m2c temporaries", "temp_r3, var_f31", r"\b(?:temp|var)_[rfa]\d+(?:_\d+)?\b", "decompiler"),
     _p("stack_local", "Stack-slot locals", "sp1C", r"\bsp[0-9A-F]{1,3}\b", "decompiler"),
     _p("arg_name", "Numbered parameters", "arg0, farg1, arg2_, param1",
@@ -1177,6 +1180,40 @@ _VAR_DECL = re.compile(r"(?:(?<=[;{}(,])|^)\s*(?:(?:const|volatile|static|regist
 _NOT_TYPE = {"return", "goto", "delete", "case", "else", "new", "throw", "typedef", "using", "namespace", "sizeof",
              "do", "if", "while", "for", "switch", "operator", "public", "private", "protected", "virtual", "inline",
              "friend", "template", "typename", "explicit", "default", "extern", "enum", "const", "volatile"}
+# a block-scope array with no initializer: [volatile|register] type [*] name[N]...;
+_LOCAL_ARRAY = re.compile(r"(?<=[;{}])\s*((?:(?:volatile|register|const)\s+)*(?:(?:struct|class|union)\s+)?("
+                          + _TYPE_WORDS + r"))(?:\s+|\s*\*[\s*]*)([A-Za-z_]\w*)\s*(?:\[[^\]\[;={}]+\]\s*)+;")
+
+
+def dummy_locals(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, name) of each local array a function body declares and never names again: stack space that only
+    moves the other locals' offsets (a matching artefact). The space usually belongs to a real local: a struct the
+    code passes by address, or a buffer of a type whose size is wrong. Members of a class defined in the body are
+    not locals."""
+    code = blanked()
+    out = []
+    for start, stop in _outermost((d.open, d.end) for d in blanked.defs() if d.end > d.open):
+        for match in _LOCAL_ARRAY.finditer(code, start, stop):
+            if re.sub(r"\s+", " ", match[2]).split()[-1] in _NOT_TYPE:
+                continue
+            depth, at = 0, match.start()
+            while at > start:   # the brace that opens the declaration's block: a class body is not a block
+                at -= 1
+                if code[at] == "}":
+                    depth += 1
+                elif code[at] == "{":
+                    if depth == 0:
+                        break
+                    depth -= 1
+            if re.search(r"\b(?:struct|class|union|enum)\b[^;{}()]*$", code[max(start, at - 200):at]):
+                continue
+            name = match[3]
+            uses = re.findall(r"(?<![\w.>])" + re.escape(name) + r"\b", code[start:stop])
+            if len(uses) == 1:
+                out.append((blanked.line(match.start(3)), name))
+    return out
+
+
 # (T *)x, (T *)&x, (T)(x), (T *)&a->b.c: a cast whose whole operand is a name, its address, or a member's address
 _VAR_CAST = re.compile(r"(?<![\w)\]])\(\s*(?:(?:const|volatile)\s+)*(?:(?:struct|class|union)\s+)?(" + _TYPE_WORDS
                        + r")\s*((?:\*\s*(?:const\b\s*)?)*)\)\s*(\()?\s*(&\s*)?(this|[A-Za-z_]\w*)"
@@ -2186,6 +2223,7 @@ PARSED = {
     "address_unit": lambda rel, text, blanked: [] if Path(rel).suffix.lower() in HEADER_SUFFIXES else
     address_unit(rel),
     "local_class": lambda rel, text, blanked: local_classes(rel, blanked),
+    "dummy_local": lambda rel, text, blanked: dummy_locals(blanked) if "[" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
     "void_value": lambda rel, text, blanked: void_values(blanked) if "void" in text else [],
