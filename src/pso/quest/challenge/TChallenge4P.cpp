@@ -740,7 +740,7 @@ extern "C++" void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObj
 void spawn_player_tombstones2() {
     s32 i;
     ChallengeClientRecords *r;
-    const TObjTombstoneSpot *t;
+    TObjTombstoneSpot *t;
     reset_tombstone_values();
     for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_records); i++) {
         r = &challenge4p_mode_state.client_records[i];

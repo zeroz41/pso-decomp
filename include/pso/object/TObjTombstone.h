@@ -21,7 +21,7 @@ void set_tombstone_drop_rates(TObjTombstoneDropRates *rates);
 void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source);
 
 struct TObjTombstone : public TObjCollidable {
-    TObjTombstone(TObject *parent, s32 client, const TObjTombstoneSpot *spot);
+    TObjTombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot);
     TObjTombstone(TObject *parent, s32 client, const TObjTombstoneRecord *src);
     virtual ~TObjTombstone();
     s32 client_id;      // the player it stands for (get_player_by_client_id)
@@ -61,7 +61,7 @@ struct TObjTombstone : public TObjCollidable {
     static void destroy();
     static void load_resources();
     static TObjTombstone *create(TObject *parent, s32 client, const TObjTombstoneRecord *record);
-    static TObjTombstone *create_tombstone(TObject *parent, s32 client, const TObjTombstoneSpot *spot);
+    static TObjTombstone *create_tombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot);
 };
 
 LAYOUT_ASSERT(TObjTombstone_size, sizeof(TObjTombstone) == 0x238);

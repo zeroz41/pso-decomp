@@ -83,7 +83,7 @@ TObjTombstone *TObjTombstone::create(TObject *parent, s32 client, const TObjTomb
     return new TObjTombstone(parent, client, record);
 }
 
-TObjTombstone *TObjTombstone::create_tombstone(TObject *parent, s32 client, const TObjTombstoneSpot *spot) {
+TObjTombstone *TObjTombstone::create_tombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot) {
     return new TObjTombstone(parent, client, spot);
 }
 
@@ -118,17 +118,15 @@ TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneRec
 }
 
 // Spawns the tombstone from a short spot record (TObjTombstone::create_tombstone).
-TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneSpot *spot) : TObjCollidable(parent) {
+TObjTombstone::TObjTombstone(TObject *parent, s32 client, TObjTombstoneSpot *spot) : TObjCollidable(parent) {
     TObjTombstoneRecord record;
     this->m_name = tombstone_class_name;
     if (tombstone_shared_resource_object == NULL) {
         return;
     }
-    volatile TObjTombstoneRecord &output = record;
-    const volatile TObjTombstoneSpot *input = spot;
-    output.phase = input->phase;
-    output.layout = input->layout;
-    output.floor = input->floor;
+    record.phase = spot->phase;
+    record.layout = spot->layout;
+    record.floor = spot->floor;
     VecCopy(&record.position, &spot->position);
     setup(client, &record);
     reset_entries_and_format_name();

@@ -1822,7 +1822,7 @@ force_active:
   - __ct__13TObjLobbyMainFP7TObjectP13ObjectSetData
   - __ct__13TObjResultWinFP7TObjectPC21ChallengeResultRecord
   - __ct__13TObjSuisoChipFP8TObjBaseP14TObjChipParams
-  - __ct__13TObjTombstoneFP7TObjectlPC17TObjTombstoneSpot
+  - __ct__13TObjTombstoneFP7TObjectlP17TObjTombstoneSpot
   - __ct__13TObjTombstoneFP7TObjectlPC19TObjTombstoneRecord
   - __ct__13TObjTreeLobbyFP7TObjectP13ObjectSetData
   - __ct__13TObjWarnChimeFP7TObject
