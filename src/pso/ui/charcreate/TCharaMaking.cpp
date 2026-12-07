@@ -541,8 +541,8 @@ void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearance
         for (; index < source->count; ++index, ++entry, ++slot) {
             name = names[index];
             strlen(*entry);
-            strncpy(name, *entry, 31);
-            name[31] = 0;
+            strncpy(name, *entry, sizeof(names[0]) - 1);
+            name[sizeof(names[0]) - 1] = 0;
             if (definition->counts[0] > 0) {
                 char *digit = &name[6];
                 if (*digit++ != '0' || *digit != '0') {

@@ -185,7 +185,7 @@ void init_game_systems(void) {
     set_model_render_flags(0x100000);
     resource_decompress_buffer = (u8 *)xmalloc(0x80000);
     motion_blend_buffer = (void *)xmalloc(0x6000);
-    anim_model_matrix_array = (Mtx34 *)xmalloc(0x14A0);
+    anim_model_matrix_array = (Mtx34 *)xmalloc(110 * sizeof(Mtx34));
     init_chunk_draw((ChunkCachedVertex *)resource_decompress_buffer, 0x2000);
     set_frame_update_callback(poll_input_devices_frame);
     player_matrix_stack_buffer = xmalloc(32 * sizeof(Mtx34));

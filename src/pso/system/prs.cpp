@@ -17,10 +17,10 @@ PrsDecoder::PrsDecoder() {
 PrsDecoder::~PrsDecoder() {}
 
 u8 *PrsDecoder::prs_next_output_byte() {
-    if (window_len >= 0x17FF) {
+    if (window_len >= sizeof(prs_output_window)) {
         window_len = 0;
-        memmove(dst + flushed, window, 0x17FF);
-        flushed += 0x17FF;
+        memmove(dst + flushed, window, sizeof(prs_output_window));
+        flushed += sizeof(prs_output_window);
     }
     u8 *p = window + window_len;
     window_len++;
