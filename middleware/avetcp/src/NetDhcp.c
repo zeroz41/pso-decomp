@@ -363,15 +363,29 @@ s32 dhcp_set_interface_mode(s32);
 s32 ensure_dhcp_reply_socket(void);
 
 
+static inline s32 imax(s32 a, s32 b) { return a > b ? a : b; }
+
+/* Sends the outgoing DHCP message to server port 67 at address to, padded to the 300-byte BOOTP minimum. */
+static inline s32 dhcp_send_packet(s32 len, u32 to) {
+    NetworkAddress src;
+    NetworkAddress dst;
+    send_buffs buf;
+    s16 sock;
+    src.family = 4;
+    dst.family = 4;
+    src.ipv4 = 0;
+    dst.ipv4 = to;
+    sock = dhcp_socket;
+    len = imax(len, 300);
+    buf.len = len;
+    buf.buff = (u8 *)&dhcp_buffers.outgoing;
+    return udp_send(sock, &src, &dst, 67, NULL, 1, &buf);
+}
+
 s32 dhcp_release_step(void) {
     s32 now;
     IfConfigRequest opt;
-    send_buffs buf;
-    NetworkAddress dst;
-    NetworkAddress src;
     s32 len;
-    u32 pad[3];
-    s16 sock;
     get_time_ms(&now);
     switch (dhcp_step) {
     case 0:
@@ -402,15 +416,7 @@ s32 dhcp_release_step(void) {
             break;
         }
         len = build_dhcp_release(&dhcp_buffers.outgoing);
-        src.family = 4;
-        dst.family = 4;
-        src.ipv4 = 0;
-        dst.ipv4 = 0xFFFFFFFF;
-        sock = dhcp_socket;
-        len = len > 300 ? len : 300;
-        buf.len = len;
-        buf.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 67, NULL, 1, &buf) < 0) {
+        if (dhcp_send_packet(len, 0xFFFFFFFF) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
@@ -443,12 +449,7 @@ s32 dhcp_release_step(void) {
 s32 dhcp_request_step(void) {
     s32 now;
     s32 x;
-    send_buffs buf;
-    NetworkAddress dst;
-    NetworkAddress src;
-    u32 pad[3];
     s32 len;
-    s16 sock;
     u32 d;
     s32 id;
     u32 t;
@@ -471,15 +472,7 @@ s32 dhcp_request_step(void) {
         } else {
             id = -1;
         }
-        sock = dhcp_socket;
-        dst.family = 4;
-        src.family = 4;
-        src.ipv4 = 0;
-        dst.ipv4 = id;
-        len = len > 300 ? len : 300;
-        buf.len = len;
-        buf.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 67, NULL, 1, &buf) < 0) {
+        if (dhcp_send_packet(len, id) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
