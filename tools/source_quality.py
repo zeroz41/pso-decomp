@@ -231,6 +231,9 @@ CATALOG: tuple[Pattern, ...] = (
        "types", needle=r"define"),
     _p("static_this", "Own members called with this", "TWidget::update(this, dt)", _NEVER, "types",
        needle=r"this"),
+    _p("base_this_cast", "Casts of this to its own base class", "((TItemWeapon *)this)->get_tp()", _NEVER,
+       "types", fix="the member as it is, `get_tp()`, or `TItemWeapon::get_tp()` where the class hides a "
+                    "non-virtual one; a cast of this to a class it derives from changes nothing"),
     _p("int_double_cast", "Widening casts under another cast", "(f32)(s32)adv for u8 adv", _NEVER, "types",
        fix="convert the value as it is declared, `(f32)adv`; if the bytes need the widening, the declaration is "
            "the wrong type (a parameter declared s32 that is an s16)"),
@@ -2427,7 +2430,7 @@ PARSED = {
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
-               "decl_mismatch", "fn_cast", "sdk_types"}
+               "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -2984,6 +2987,7 @@ class Finding:
 
 
 _CAST_TYPE = r"\(\s*(?:const\s+)?([A-Za-z_]\w*)\s*\*\s*\)\s*"
+_MEMBER_AFTER = re.compile(r"\s*\)\s*->")   # ((T *)this)->
 _THIS_CAST = re.compile(_CAST_TYPE + r"(?:\(\s*this\s*\)|this\b(?!\s*(?:->|\.|\[)))"
                         r"|\b(?:static|reinterpret)_cast\s*<\s*(?:const\s+)?([A-Za-z_]\w*)\s*\*\s*>\s*\(\s*this\s*\)")
 _BYTE_THIS = (r"\(\s*\(?\s*(?:const\s+)?(?:u8|s8|char|unsigned\s+char|signed\s+char)\s*\*\s*\)\s*\(?\s*this\s*\)?"
@@ -3019,6 +3023,7 @@ class FileScan:
     prototypes: list = dataclasses.field(default_factory=list)   # header: see free_prototypes()
     c_definitions: list = dataclasses.field(default_factory=list)   # C++ source: see extern_c_defined()
     typing: dict = dataclasses.field(default_factory=dict)          # see typing_facts()
+    this_members: list = dataclasses.field(default_factory=list)    # (owner, cast type, line): ((T *)this)->x
 
 
 class _Blanked:
@@ -3135,7 +3140,7 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
     counts = collections.Counter(f.key for f in found)
     code = blanked.code
 
-    this_casts, subobject_calls = [], []
+    this_casts, subobject_calls, this_members = [], [], []
     classes: dict[str, set[str]] = collections.defaultdict(set)
     aliases: dict[str, str] = {}
     if any(word in text for word in ("class", "struct", "union", "typedef", "using")):
@@ -3167,6 +3172,8 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                 body = code[definition.open:definition.end]
                 for match in _THIS_CAST.finditer(body):
                     this_casts.append((owner, match[1] or match[2], line(definition.open + match.start())))
+                    if _MEMBER_AFTER.match(body, match.end()) and body[:match.start()].rstrip().endswith("("):
+                        this_members.append(this_casts[-1])
                 for kind, regex in _SUB_CALLS:
                     for match in regex.finditer(body):
                         target = match[2][:int(match[1])] if kind == "mangled" else match[1]
@@ -3189,7 +3196,7 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                     void_fields=void_fields, typed_fields=typed_fields,
                     prototypes=free_prototypes(blanked) if header else [],
                     c_definitions=extern_c_defined(text, blanked) if suffix in CPP_SUFFIXES and "extern" in text
-                    else [], typing=typing_facts(rel, blanked))
+                    else [], typing=typing_facts(rel, blanked), this_members=this_members)
 
 
 class ClassMap:
@@ -3236,6 +3243,15 @@ def ownership(scan: FileScan, classes: ClassMap) -> list[Finding]:
            for owner, target, line in scan.this_casts if classes.unrelated(owner, target)]
     out += [Finding("subobject_call", text[:120], line) for text, line in scan.subobject_calls]
     return out
+
+
+def base_this_casts(scan: FileScan, classes: ClassMap) -> list[Finding]:
+    """`((Base *)this)->member` in a member function of a class that derives from Base: the member is in scope as
+    it is (or as Base::member when the class hides it), so the cast only repeats what the class declares."""
+    return [Finding("base_this_cast", f"{owner}: (({target} *)this)->", line)
+            for owner, target, line in scan.this_members
+            if classes.resolve(target) != classes.resolve(owner)
+            and classes.resolve(target) in classes.ancestors(classes.resolve(owner))]
 
 
 def duplicates(scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
@@ -3406,7 +3422,7 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
         out[rel] += found
     units = {Path(rel).stem for rel in scans if Path(rel).suffix.lower() not in HEADER_SUFFIXES}
     for rel, scan in scans.items():
-        found = ownership(scan, classes)
+        found = ownership(scan, classes) + base_this_casts(scan, classes)
         found += [Finding("cross_cast", text, line) for declared, cast, text, line in scan.var_casts
                   if classes.unrelated(declared, cast)]
         if config is not None:
