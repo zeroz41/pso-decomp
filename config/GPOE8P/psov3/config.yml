@@ -4955,7 +4955,7 @@ force_active:
   - close__22TQuestVmDownLoadServerFv
   - close__23TShopJudgmentItemWindowFv
   - close__24TShopEquipmentSellWindowFv
-  - close_all_windows__6TLobbyFPv
+  - close_all_windows__Fv
   - close_all_windows__6TLobbyFv
   - close_and_advance__9TSaveChCrFl
   - close_and_advance_step2__9TSaveChCrFv

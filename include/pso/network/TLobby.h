@@ -232,7 +232,6 @@ struct TLobby : public TObject {
     static void bswap_and_handle_packet(void *packet, int size);
     static void bswap_header_fields(extended_game_command_header *header);
     static void bswap_player_data(PlayerSyncRecord *record);
-    static void close_all_windows(void *);
     static void close_all_windows();
     static void close_and_send_text_list();
     static void close_and_set_state_12();
@@ -349,6 +348,9 @@ struct TLobby : public TObject {
     static s32 lobby_entered_flag;
     static s32 lobby_block_high; // high byte of the 0x67 lobby join packet's block number; never read
 };
+
+// The com card menu's third choice: closes every lobby window.
+void close_all_windows();
 
 void send_6x75_quest_flag(u16 flag, s16 action, s32 difficulty);
 void send_6x75_quest_flag_cur_difficulty(u16 flag, s16 action);

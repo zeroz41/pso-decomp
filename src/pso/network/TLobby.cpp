@@ -1017,8 +1017,7 @@ void TLobby::update_menu_window() {
                 TLobby::open_menu_window();
                 return;
             case 2:
-                // The callee is called with no argument here; the (void *) in its symbol is a guess
-                ((void (*)())(void (*)(void *))TLobby::close_all_windows)();
+                ::close_all_windows();
                 return;
             }
         } else if (lobby_com_card_window->is_cancelled()) {
@@ -1597,7 +1596,7 @@ void TLobby::open_make_team_window(int mode) {
     lobby_state = LOBBY_STATE_MAKE_TEAM_WINDOW;
 }
 
-void TLobby::close_all_windows(void *) {
+void close_all_windows() {
     TLobby::close_all_windows();
 }
 
