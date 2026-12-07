@@ -34,9 +34,9 @@ s16 arp_add_alias(s16, u8 *);
 s16 register_arp_interface(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen, u8 *haddr, s16 plen, u8 *paddr);
 
 void age_arp_cache(void);
-s32 arp_term(void) {
+/* Unhooks ARP from the link layer and the timer and clears its tables. */
+static inline s16 arp_shutdown(void) {
     ArpState *g = &arp_state;
-    s32 tmp[2];
     release_slot_by_id(0x806);
     NetUnregisterTimer(age_arp_cache);
     term_arp_config(g);
@@ -45,6 +45,10 @@ s32 arp_term(void) {
     g->nholds = 0;
     g->naliases = 0;
     return 0;
+}
+
+s32 arp_term(void) {
+    return arp_shutdown();
 }
 
 void arp_start(void) {
