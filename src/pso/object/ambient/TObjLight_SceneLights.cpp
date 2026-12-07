@@ -34,10 +34,11 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
+// The SDK light-object setup calls; spot_func and dist_func carry GXSpotFn / GXDistAttnFn values.
 extern "C" {
-void GXInitLightDir(void *light, f32 nx, f32 ny, f32 nz);
-void GXInitLightSpot(void *light, f32 cutoff, s32 spot_func);
-void GXInitLightDistAttn(void *light, f32 ref_distance, f32 ref_brightness, s32 dist_func);
+void GXInitLightDir(struct _GXLightObj *light, f32 nx, f32 ny, f32 nz);
+void GXInitLightSpot(struct _GXLightObj *light, f32 cutoff, s32 spot_func);
+void GXInitLightDistAttn(struct _GXLightObj *light, f32 ref_distance, f32 ref_brightness, s32 dist_func);
 }
 
 // The GX light id of each point light slot.
