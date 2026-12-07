@@ -900,9 +900,7 @@ s16 pppoe_open(PppoeNames *names) {
     e->retries = 0;
     e->timeout = 0;
     e->state = 0;
-    get_time_ms(&e->last);
-    e->timeout = 200;
-    e->retries = 50;
+    restart_timer(e, 50, 200);
     return slot;
 }
 
