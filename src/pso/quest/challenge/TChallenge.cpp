@@ -681,29 +681,23 @@ void TChallenge::run_task() {
     frame_count++;
 }
 
-void *challenge_mode_label_table[22] = {
-    (void *)0x6368616c,
-    (void *)0x6c656e67,
-    (void *)0x65000000,
-    (void *)0x53004300,
-    (void *)0x51000000,
-    (void *)&challenge_label_N,
-    (void *)&challenge_label_C,
-    (void *)&challenge_label_0,
-    (void *)&challenge_label_1,
-    (void *)&challenge_label_2,
-    (void *)&challenge_label_3,
-    (void *)&challenge_label_4,
-    (void *)&challenge_label_5,
-    (void *)&challenge_label_6,
-    (void *)&challenge_label_7,
-    (void *)&challenge_label_8,
-    (void *)&challenge_label_E,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
+ChallengeModeLabels challenge_mode_label_table = {
+    "challenge",
+    { "S", "C", "Q" },
+    {
+        challenge_label_N,
+        challenge_label_C,
+        challenge_label_0,
+        challenge_label_1,
+        challenge_label_2,
+        challenge_label_3,
+        challenge_label_4,
+        challenge_label_5,
+        challenge_label_6,
+        challenge_label_7,
+        challenge_label_8,
+        challenge_label_E,
+    },
 };
 
 void TChallenge::initialize_windows() {
