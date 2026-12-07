@@ -43,7 +43,6 @@ struct NJS_TEXNAME {
   char *filename;
   u32 attr;
   union {
-    uaddr texaddr;
     GinjaTextureState *texture;
     u32 global_index;
   };

@@ -275,7 +275,7 @@ void TAdPlyStatusGC::draw_status_window(void *window, void *context) {
 
     ((TWindowBase *)window)->draw_window_frame(draw_context);
     if (ply_status_preview != NULL && ply_status_preview->is_unloaded() && is_shown != 0 &&
-        ply_status_preview->get_status_sub()->textures->texaddr != 0) {
+        ply_status_preview->get_status_sub()->textures->texture != NULL) {
         quad = ply_status_portrait_quad;
         quad.values[0] = ply_status_portrait_quad.values[0] + ply_status_window_offset_table[window_offset_index].x;
         quad.values[2] = ply_status_portrait_quad.values[2] + ply_status_window_offset_table[window_offset_index].x;

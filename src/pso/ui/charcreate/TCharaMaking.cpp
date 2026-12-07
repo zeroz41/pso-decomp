@@ -579,7 +579,7 @@ void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearance
                     name[8] = appearance->section + 'a';
             }
             slot->filename = name;
-            slot->texaddr = 0;
+            slot->texture = NULL;
             slot->attr = 0;
         }
     }

@@ -46,7 +46,7 @@ u8 *soft_keyboard_layouts;
 
 void TLanguage::free_alphabet_textures() {
     if (localized_alphabet_list != NULL) {
-        if (localized_alphabet_list->textures->texaddr != 0) {
+        if (localized_alphabet_list->textures->texture != NULL) {
             release_texture_list(localized_alphabet_list);
         }
         safe_free(localized_alphabet_list);

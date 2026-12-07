@@ -159,7 +159,7 @@ void TItemReverseTech::load_textures() {
     for (i = 0; i < 17; i++, e++) {
         e->filename = name_buffer;
         e->attr = 0;
-        e->texaddr = 0;
+        e->texture = NULL;
     }
     list = new NJS_TEXLIST;
     texture_list = list;

@@ -1646,7 +1646,7 @@ void TObjEneMe3Shinowa::render_demo() {
                 saved_texaddr[i] = textures[i + 3].texture;
             }
             for (i = 0; i < 3; i++) {
-                textures[i + 3].texaddr = textures[i].texaddr;
+                textures[i + 3].texture = textures[i].texture;
             }
         }
         push_matrix();
