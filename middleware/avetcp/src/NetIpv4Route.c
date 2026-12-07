@@ -167,11 +167,11 @@ typedef struct Ipv4IfaceAddrRecord {
     u8 pad10[0xC];
 } Ipv4IfaceAddrRecord;
 LAYOUT_ASSERT(Ipv4IfaceAddrRecord_size_check, sizeof(Ipv4IfaceAddrRecord) == 0x1C);
-extern s32 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s16 len, void *buf) {
+extern s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, void *buf) {
     Ipv4RoutingState *g = &ipv4_address_routing_state;
     Ipv4Iface *ifc;
     s16 n;
-    s32 count;
+    s16 count;
     Ipv4Alias *alias;
     Ipv4IfaceAddrRecord rec;
     NetBufferRef ref;
@@ -184,7 +184,7 @@ extern s32 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s16 len, vo
     if (ifc->state != 1) {
         return -2;
     }
-    if ((u32)len < sizeof(rec)) {
+    if ((u32)(s16)len < sizeof(rec)) {
         return -2;
     }
     rec.kind = 4;
@@ -198,7 +198,7 @@ extern s32 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s16 len, vo
     count = 1;
     n = 0;
     len -= sizeof(rec);
-    while (len >= sizeof(rec) && alias != NULL && n < g->max_aliases) {
+    while ((u32)(s16)len >= sizeof(rec) && alias != NULL && n < g->max_aliases) {
         rec.kind = 4;
         rec.addr = alias->addr;
         rec.mask = alias->mask;

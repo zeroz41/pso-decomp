@@ -73,8 +73,7 @@ s16 AT_TCP_Connect(s32 nh, NetworkAddress *addr, s16 port);
 s32 tcp_pcbbind(s32 nh, NetworkAddress *addr, u16 port);
 s16 AT_UDP_Send(s32 nh, NetPacket *pkt, NetworkAddress *src, NetworkAddress *dst, u16 port, UdpSendOptions *opt);
 s32 NetIPv4AddRoute(u32 dst, u32 mask, u32 gateway, s16 origin, u8 type, u16 flags);
-s16 copy_ipv4_interface_addresses(s16 iface, NetBufferRef *out, s32 len, void *buf);
-s16 copy_ipv6_interface_addresses(s16 iface, NetBufferRef *out, s32 len, void *buf);
+
 s32 avetcp_term(void) {
     dispatcher_term();
     handler_table_term();

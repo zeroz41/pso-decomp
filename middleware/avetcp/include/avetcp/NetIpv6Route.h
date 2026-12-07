@@ -236,6 +236,7 @@ s16 NetIPv6IsPreferredAddress(void *addr, s16 idx);
 s16 NetIPv6IsOwnLinkLocalAddress(u8 *addr, s16 idx);
 s16 bring_down_ipv6_interface(s16 idx);
 s16 bring_up_ipv6_interface(u8 *addr, s16 plen, s16 flags, s16 idx, Ipv6EventCallback callback);
+s16 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8 *out);
 
 #ifdef __cplusplus
 }

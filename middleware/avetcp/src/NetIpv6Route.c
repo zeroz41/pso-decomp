@@ -509,7 +509,7 @@ s16 NetIPv6SelectSourceAddress(u8 *out, u8 *dst, s16 idx) {
     return 0;
 }
 
-extern s32 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8 *out) {
+extern s16 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8 *out) {
     struct Ipv6IfaceAddrRecord { /* as Ipv4IfaceAddrRecord, kind 6 */
         u32 kind;
         u8 addr[16];
@@ -518,7 +518,7 @@ extern s32 copy_ipv6_interface_addresses(s16 id, NetBufferRef *self, s32 len, u8
         Ipv6EventCallback callback;
     };
     s16 n;
-    s32 i;
+    s16 i;
     struct Ipv6IfaceAddrRecord rec;
     Ipv6Iface *ent;
     NetBufferRef ref;
