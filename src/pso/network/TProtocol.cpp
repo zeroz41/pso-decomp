@@ -378,7 +378,7 @@ void TProtocol::handle_cmd_9B(packet &pkt) {
         strncpy(tmp2.access_key2, m_access_key, sizeof(tmp2.access_key2));
         strncpy(tmp2.password, m_password, sizeof(tmp2.password));
         tmp2.bswap();
-        send(as(u8 *, &tmp2), sizeof(tmp2));
+        send(&tmp2, sizeof(tmp2));
     } else {
         close();
     }
@@ -741,7 +741,7 @@ void TProtocol::recv_pso_regist_connect(packet &pkt) {
         strncpy(tmp2.serial_number, m_serial_number_v1, sizeof(tmp2.serial_number) - 1);
         strncpy(tmp2.access_key, m_access_key_v1, sizeof(tmp2.access_key) - 1);
         tmp2.bswap();
-        send(as(u8 *, &tmp2), sizeof(tmp2));
+        send(&tmp2, sizeof(tmp2));
     } else {
         close();
     }
@@ -798,7 +798,7 @@ void TProtocol::send_create_game(char *name, char *password, u8 difficulty, u8 b
         strncpy(tmp.name, name, sizeof(tmp.name));
         strncpy(tmp.password, password, sizeof(tmp.password));
         tmp.bswap();
-        send(as(u8 *, &tmp), sizeof(tmp));
+        send(&tmp, sizeof(tmp));
     }
 }
 
@@ -811,7 +811,7 @@ void TProtocol::send_find_user(TPlyGuildCardTag tag, u32 gc_num) {
         tmp.tag = tag;
         tmp.target_gc = gc_num;
         tmp.bswap();
-        send(as(u8 *, &tmp), sizeof(tmp));
+        send(&tmp, sizeof(tmp));
     }
 }
 
@@ -823,7 +823,7 @@ void TProtocol::send_room_change(int idx) {
         tmp.header.size = sizeof(tmp);
         tmp.tag = m_lobby_entries[idx].tag;
         tmp.bswap();
-        send(as(u8 *, &tmp), sizeof(tmp));
+        send(&tmp, sizeof(tmp));
     }
 }
 
@@ -969,7 +969,7 @@ void TProtocol::send_text_list() {
         tmp.size = sizeof(tmp);
 
         tmp.bswap();
-        send(as(u8 *, &tmp), sizeof(tmp));
+        send(&tmp, sizeof(tmp));
     }
 }
 
@@ -982,7 +982,7 @@ void TProtocol::send_game_list() {
         tmp.size = sizeof(tmp);
 
         tmp.bswap();
-        send(as(u8 *, &tmp), sizeof(tmp));
+        send(&tmp, sizeof(tmp));
     }
 }
 
@@ -996,7 +996,7 @@ void TProtocol::send_info(TPlyGuildCardTag &tag) {
         tmp.tag = tag;
 
         tmp.bswap();
-        send(as(u8 *, &tmp), sizeof(tmp));
+        send(&tmp, sizeof(tmp));
     }
 }
 
@@ -1012,7 +1012,7 @@ void TProtocol::send_action(GameListEntry &selection, u8 flags, char *action_nam
             action.tag = selection.tag;
 
             action.bswap();
-            send(as(u8 *, &action), sizeof(action));
+            send(&action, sizeof(action));
             break;
         }
         case 1: {
@@ -1025,7 +1025,7 @@ void TProtocol::send_action(GameListEntry &selection, u8 flags, char *action_nam
             strncpy(action.name, action_name, sizeof(action.name));
 
             action.bswap();
-            send(as(u8 *, &action), sizeof(action));
+            send(&action, sizeof(action));
             break;
         }
         case 2: {
@@ -1038,7 +1038,7 @@ void TProtocol::send_action(GameListEntry &selection, u8 flags, char *action_nam
             strncpy(action.password, password, sizeof(action.password));
 
             action.bswap();
-            send(as(u8 *, &action), sizeof(action));
+            send(&action, sizeof(action));
             break;
         }
         case 3: {
@@ -1052,7 +1052,7 @@ void TProtocol::send_action(GameListEntry &selection, u8 flags, char *action_nam
             strncpy(action.password, password, sizeof(action.password));
 
             action.bswap();
-            send(as(u8 *, &action), sizeof(action));
+            send(&action, sizeof(action));
             break;
         }
         }
@@ -1071,7 +1071,7 @@ void TProtocol::send_action(GameListEntry &selection, char *action_name, char *p
             action.tag = selection.tag;
 
             action.bswap();
-            send(as(u8 *, &action), sizeof(action));
+            send(&action, sizeof(action));
             break;
         }
         case 1: {
@@ -1084,7 +1084,7 @@ void TProtocol::send_action(GameListEntry &selection, char *action_name, char *p
             strncpy(action.name, action_name, sizeof(action.name));
 
             action.bswap();
-            send(as(u8 *, &action), sizeof(action));
+            send(&action, sizeof(action));
             break;
         }
         case 2: {
@@ -1097,7 +1097,7 @@ void TProtocol::send_action(GameListEntry &selection, char *action_name, char *p
             strncpy(action.password, password, sizeof(action.password));
 
             action.bswap();
-            send(as(u8 *, &action), sizeof(action));
+            send(&action, sizeof(action));
             break;
         }
         case 3: {
@@ -1111,7 +1111,7 @@ void TProtocol::send_action(GameListEntry &selection, char *action_name, char *p
             strncpy(action.password, password, sizeof(action.password));
 
             action.bswap();
-            send(as(u8 *, &action), sizeof(action));
+            send(&action, sizeof(action));
             break;
         }
         }
@@ -1132,7 +1132,7 @@ void TProtocol::send_chat(TPlyGuildCardTag &tag, char *mesg) {
 
         tmp.bswap();
 
-        send(as(u8 *, &tmp), size);
+        send(&tmp, size);
     }
 }
 
@@ -1143,7 +1143,7 @@ void TProtocol::send_logout() {
     tmp.size = sizeof(tmp);
     tmp.bswap();
 
-    send(as(u8 *, &tmp), sizeof(tmp));
+    send(&tmp, sizeof(tmp));
     m_connected = 0;
 }
 
@@ -1175,7 +1175,7 @@ int TProtocol::send_login2(int disable_udp) {
     strncpy(tmp.access_key, m_access_key, sizeof(tmp.access_key));
 
     tmp.bswap();
-    send(as(u8 *, &tmp), sizeof(tmp));
+    send(&tmp, sizeof(tmp));
     return 0;
 }
 
@@ -1192,7 +1192,7 @@ void TProtocol::send_regist() {
     strncpy(tmp.access_key, m_access_key, sizeof(tmp.access_key));
 
     tmp.bswap();
-    send(as(u8 *, &tmp), sizeof(tmp));
+    send(&tmp, sizeof(tmp));
 }
 
 void TProtocol::recv_emergency_call(packet &pkt) {
@@ -1263,7 +1263,7 @@ void TProtocol::recv_ping(packet &pkt) {
     tmp.size = sizeof(tmp);
     tmp.bswap();
 
-    send(as(u8 *, &tmp), sizeof(tmp));
+    send(&tmp, sizeof(tmp));
 };
 
 void TProtocol::recv_user_ans(packet &pkt) {

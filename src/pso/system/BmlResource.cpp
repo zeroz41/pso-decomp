@@ -440,7 +440,7 @@ void LoadBinModelCallBack(void *context) {
     NJS_TEXLIST **slot;
     i = 0;
     while (i < request->size) {
-        data = request->resource->allocate_bml_chunk((u8 *)lobby_download_buffer, &i, &tag);
+        data = request->resource->allocate_bml_chunk(lobby_download_buffer, &i, &tag);
         switch (tag) {
         case FOURCC('N', 'J', 'T', 'L'):
             slot = request->texture;
@@ -474,8 +474,7 @@ void LoadBinMotionCallBack(void *context) {
     u32 kind;
     *request->motion = NULL;
     position = 0;
-    NJS_MOTION *data =
-        (NJS_MOTION *)request->resource->allocate_bml_chunk((u8 *)lobby_download_buffer, &position, &kind);
+    NJS_MOTION *data = (NJS_MOTION *)request->resource->allocate_bml_chunk(lobby_download_buffer, &position, &kind);
     if (data == 0) {
         file_debug_printf("LoadBinMotionCallBack: Illegal format.");
     }
