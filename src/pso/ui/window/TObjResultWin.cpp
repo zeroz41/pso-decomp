@@ -73,12 +73,12 @@ void TObjResultWin::build_result_text() {
     for (i = 0; i < ARRAY_COUNT(m_text); i++) {
         m_text[i] = 0;
     }
-    c = m_result.summary.stage_index + '1';
+    c = m_result.stage_index + '1';
     split_challenge_time(m_result.current.time, &h, &m, &sec);
     sprintf(tmp, challenge_result_time_format, get_message_text(84), get_message_text(83), c, h, m, sec);
     strncat(m_text, tmp, 48);
-    if (m_result.summary.total_time != 0) {
-        split_challenge_time(m_result.summary.total_time, &h2, &m2, &s2);
+    if (m_result.total_time != 0) {
+        split_challenge_time(m_result.total_time, &h2, &m2, &s2);
         sprintf(tmp, challenge_result_total_time_format, get_message_text(85), h2, m2, s2);
         strncat(m_text, tmp, 48);
     }
@@ -171,11 +171,7 @@ TObjResultWin::TObjResultWin(TObject *parent, const ChallengeResultRecord *resul
 
 ChallengeResultRecord *copy_challenge_result_record(ChallengeResultRecord *destination,
                                                     const ChallengeResultRecord *source) {
-    ResultCopyRecord *d = (ResultCopyRecord *)destination;
-    const ResultCopyRecord *s = (const ResultCopyRecord *)source;
-    d->summary = s->summary;
-    d->previous = s->previous;
-    d->current = s->current;
+    *destination = *source;
     return destination;
 }
 

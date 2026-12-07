@@ -5,12 +5,6 @@
 
 struct TWindowMessage;
 
-struct ChallengeResultSummary {
-    s32 stage_index;
-    s32 reserved;
-    s32 total_time;
-};
-
 struct ChallengeResultEntry {
     s32 time;
     char award_name[12];
@@ -18,7 +12,9 @@ struct ChallengeResultEntry {
 };
 
 struct ChallengeResultRecord {
-    ChallengeResultSummary summary;
+    s32 stage_index;
+    s32 reserved;
+    s32 total_time;
     ChallengeResultEntry previous;
     ChallengeResultEntry current;
 };
@@ -41,7 +37,6 @@ public:
 };
 
 #include <stddef.h>
-LAYOUT_ASSERT(ResultSummarySize, sizeof(ChallengeResultSummary) == 12);
 LAYOUT_ASSERT(ResultEntrySize, sizeof(ChallengeResultEntry) == 20);
 LAYOUT_ASSERT(ResultRecordSize, sizeof(ChallengeResultRecord) == 52);
 LAYOUT_ASSERT(ResultBaseSize, sizeof(TObject) == 0x1C);
@@ -55,18 +50,5 @@ LAYOUT_ASSERT(ResultRecordField, offsetof(TObjResultWin, m_result) == 0x128);
 int get_current_lobby_id(void);
 ChallengeResultRecord *copy_challenge_result_record(ChallengeResultRecord *destination,
                                                     const ChallengeResultRecord *source);
-
-struct ResultCopySummary {
-    s32 stage_index, reserved, total_time;
-};
-
-struct ResultCopyEntry {
-    s32 words[5];
-};
-
-struct ResultCopyRecord {
-    ResultCopySummary summary;
-    ResultCopyEntry previous, current;
-};
 
 #endif

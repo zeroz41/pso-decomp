@@ -333,9 +333,9 @@ s32 show_challenge_result(s32 clear_time) {
             stage_rank->rank = encode_challenge_value(next_rank);
         }
     }
-    rec.summary.stage_index = challenge_mode_state.stage;
-    rec.summary.reserved = 0;
-    rec.summary.total_time = total;
+    rec.stage_index = challenge_mode_state.stage;
+    rec.reserved = 0;
+    rec.total_time = total;
     client = &challenge_mode_state.client_records[local_client_id].records;
     best_time = &challenge_set_stage_times(client, RECORD_SET_CURRENT)[challenge_mode_state.stage];
     stage_rank = challenge_set_rank(client, RECORD_SET_CURRENT);
