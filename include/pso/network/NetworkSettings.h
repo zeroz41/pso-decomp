@@ -3,7 +3,8 @@
 
 #include "types.h"
 
-// The account settings init_work reads from the network configuration.
+// The account settings init_work reads from the network configuration. init_work clears the whole record
+// first.
 struct AccountConfigRecord {
     s32 f0;
     char login_user[128];
@@ -16,8 +17,10 @@ struct AccountConfigRecord {
     char pop_server[64];
     char pop_user[32];
     char pop_password[32];
-    u8 pad[0x274 - 0x24C];
+    u8 pad[0x270 - 0x24C];
 };
+
+LAYOUT_ASSERT(AccountConfigRecordSize, sizeof(AccountConfigRecord) == 0x270);
 
 // The broadband adapter settings init_struct reads from the network configuration.
 struct LanConfigRecord {

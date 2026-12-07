@@ -49,7 +49,7 @@ s32 init_work(s32 unused, AccountConfigRecord *info) {
     u8 scratch[64];
     u8 dst[32];
 
-    memset(info, 0, 624);
+    memset(info, 0, sizeof(*info));
     if (!(network_info_flags & 1)) {
         return 0;
     }
