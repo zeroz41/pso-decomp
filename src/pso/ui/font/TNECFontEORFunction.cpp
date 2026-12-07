@@ -335,7 +335,7 @@ void pack_ci4_texels(u8 *dst, u32 pixel) {
 
 u16 map_char_to_font_code(u16 c) {
     if (c & 0x80) {
-        c = c - 1;
+        c--;
     }
     if (c < 0x9F) {
     } else if (c < 0x8140) {
