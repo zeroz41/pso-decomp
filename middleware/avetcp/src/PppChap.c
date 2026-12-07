@@ -127,6 +127,10 @@ s32 PP_chap_local(PppProtoBlocks *blocks) {
     return 0;
 }
 
+static inline void chap_session_down(PppProtoBlocks *blocks) {
+    update_connection_state(&blocks->chap);
+    update_connection_state(&blocks->lcp);
+}
 
 void chap_input(PppFsm *self, PppFrame *source) {
     PppHeader hdr;
@@ -182,9 +186,7 @@ void chap_input(PppFsm *self, PppFrame *source) {
             return;
         case 4:
             lobby_timer_stop(&self->timer);
-            blocks = self->blocks;
-            update_connection_state(&blocks->chap);
-            update_connection_state(&blocks->lcp);
+            chap_session_down(self->blocks);
             self->abort = 1;
             ppp_auth_failed = 1;
             break;
@@ -211,7 +213,6 @@ s32 chap_set_secret(char *source, char *chap_secret, PppFsm *fsm) {
 void chap_request_timeout(PppFsm *c) {
     PppFrame *buf;
     PppChap *chap = c->chap;
-    PppProtoBlocks *sub;
 
     if (chap->active != 0) {
         if (c->retries != 0) {
@@ -220,9 +221,7 @@ void chap_request_timeout(PppFsm *c) {
             return;
         }
         chap->msg = "Request retry exceeded";
-        sub = c->blocks;
-        update_connection_state(&sub->chap);
-        update_connection_state(&sub->lcp);
+        chap_session_down(c->blocks);
         c->abort = 1;
         return;
     }
@@ -233,9 +232,7 @@ void chap_request_timeout(PppFsm *c) {
         c->retries--;
         return;
     }
-    sub = c->blocks;
-    update_connection_state(&sub->chap);
-    update_connection_state(&sub->lcp);
+    chap_session_down(c->blocks);
     c->abort = 1;
 }
 
@@ -357,10 +354,6 @@ s16 chap_recv_response(PppFsm *fsm, PppHeader *header, PppFrame *source) {
 #pragma opt_common_subs on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-static inline void chap_session_down(PppProtoBlocks *blocks) {
-    update_connection_state(&blocks->chap);
-    update_connection_state(&blocks->lcp);
-}
 static inline PppChap *chap_options(PppFsm *connection) {
     return connection->chap;
 }
