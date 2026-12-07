@@ -91,9 +91,6 @@ void TEffStarLightChild::run_task() {
 
 void TEffStarLightChild::render() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 TEffStarLight2D::TEffStarLight2D(Vec *start, StarLightParameters *source, TObject *parent) : TObject(parent) {
     NJS_POINT2 screen;
     m_name = class_name;
@@ -105,8 +102,6 @@ TEffStarLight2D::TEffStarLight2D(Vec *start, StarLightParameters *source, TObjec
     screen_position.x = previous_screen_position.x;
     screen_position.y = previous_screen_position.y;
 }
-
-#pragma pop
 
 TEffStarLight2D::~TEffStarLight2D() {}
 
@@ -172,9 +167,6 @@ void TEffStarLight2D::render() {
     set_default_alpha_blend();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TEffStarLight2D::draw_segment(NJS_POINT2 *a, NJS_POINT2 *b, NJS_POINT2 *c, NJS_POINT2 *d, s32 index) {
     NJS_POINT2 vertices[4];
     NJS_POINT2COL polygon;
@@ -219,8 +211,6 @@ void TEffStarLight2D::draw_segment(NJS_POINT2 *a, NJS_POINT2 *b, NJS_POINT2 *c, 
     polygon.col[3].color = end_color.packed;
     draw_strip_swap_color(&polygon, 4, 7, -15.0f);
 }
-
-#pragma pop
 
 void TEffStarLight2D::copy_position(const Vec *source) {
     VecCopy(&position, source);

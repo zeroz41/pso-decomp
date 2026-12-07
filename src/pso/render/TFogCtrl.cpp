@@ -143,9 +143,6 @@ void TFogCtrl::release_fog_entries() {
 
 void TFogCtrl::on_entries_released() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     s32 i;
     f32 zero;
@@ -177,8 +174,6 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     dirty = 0;
     apply_slot_params(0);
 }
-
-#pragma pop
 
 TFogCtrl::~TFogCtrl() {
     reset_scene_fog();

@@ -1162,9 +1162,6 @@ void TObjEneIllGill::update_shadow_attack() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneIllGill::update_charge_attack() {
     if (this->targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(this->targetId);
@@ -1382,8 +1379,6 @@ void TObjEneIllGill::update_charge_attack() {
     this->refresh_collision_body_centers();
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
-
-#pragma pop
 
 TObjIllGillKage::TObjIllGillKage(TObject *parent, TObjBase *target) : TObjBase(parent) {
     m_name = ill_gill_kage_class_name;

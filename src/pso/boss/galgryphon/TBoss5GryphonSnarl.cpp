@@ -45,9 +45,6 @@ void TBoss5GryphonSnarl::select_effect_table() {
 
 void TBoss5GryphonSnarl::release_effect_table() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss5GryphonSnarl::TBoss5GryphonSnarl(TObject *parent, Vec *origin) : TObject(parent) {
     s32 i;
     m_name = TBoss5GryphonSnarl::name;
@@ -62,8 +59,6 @@ TBoss5GryphonSnarl::TBoss5GryphonSnarl(TObject *parent, Vec *origin) : TObject(p
         children_a0[i] = NULL;
     }
 }
-
-#pragma pop
 
 TBoss5GryphonSnarl::~TBoss5GryphonSnarl() {
     for (s32 index = ARRAY_COUNT(children_a0) - 1; index >= 0; --index) {

@@ -856,9 +856,6 @@ void TObjEneMorfos::state_beam(s32 ev) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
     s32 old;
     s32 n;
@@ -973,8 +970,6 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneMorfos::state_attack(s32 ev) {
     switch (ev) {

@@ -49,9 +49,6 @@ TBoss6Demo21_TYPE2_DEAD *TBoss6Demo21_TYPE2_DEAD::create(TBoss6PlotFalz *plot, c
     return new TBoss6Demo21_TYPE2_DEAD(plot, target);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec *target) : TObject(plot) {
     Vec delta;
     s32 i;
@@ -93,8 +90,6 @@ TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec
     frame = 0.0f;
     timer = 0;
 }
-
-#pragma pop
 
 TBoss6Demo21_TYPE2_DEAD::~TBoss6Demo21_TYPE2_DEAD() {
     s32 i;

@@ -2585,7 +2585,6 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
 
 #pragma fp_contract reset
 #pragma push
-#pragma opt_common_subs off
 #pragma fp_contract on
 
 void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {

@@ -36,9 +36,6 @@ TBoss6Kakusan *TBoss6Type1::create_kakusan(Vec *pos, Vec *dir, u16 target_client
     return new TBoss6Kakusan(this, pos, dir, target_client, speed);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_client, f32 radius) : TObject(parent) {
     m_name = TBoss6Kakusan::name;
     this->target_client = target_client;
@@ -67,8 +64,6 @@ TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_cli
     }
     frame = 0;
 }
-
-#pragma pop
 
 TBoss6Kakusan::~TBoss6Kakusan() {
     if (particle != NULL) {

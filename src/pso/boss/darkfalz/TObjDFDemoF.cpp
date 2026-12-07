@@ -36,9 +36,6 @@ TObjDFDemoF *TObjDFDemoF::create(TObject *parent) {
     return new TObjDFDemoF(parent);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
     s32 texture_index;
     s32 *motion_indices;
@@ -73,8 +70,6 @@ TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
 TObjDFDemoF::~TObjDFDemoF() {
     restore_player_cameras();
 }
-
-#pragma pop
 
 void TObjDFDemoF::run_task() {
     s32 count;

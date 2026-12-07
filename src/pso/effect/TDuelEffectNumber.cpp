@@ -50,9 +50,6 @@ void TDuelEffectNumber::render() {
     set_default_alpha_blend();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TDuelEffectNumber::calc_digit_uv(QuadSpriteRect *quad, s32 index) {
     quad->u0 = duel_number_uv_table[index][0];
     quad->v0 = duel_number_uv_table[index][1];
@@ -63,11 +60,6 @@ void TDuelEffectNumber::calc_digit_uv(QuadSpriteRect *quad, s32 index) {
     quad->u1 *= 0.00390625f;
     quad->v1 *= 0.00390625f;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
 
 void TDuelEffectNumber::draw_digit(QuadSpriteRect *quad) {
     f32 depth;
@@ -87,8 +79,6 @@ void TDuelEffectNumber::draw_digit(QuadSpriteRect *quad) {
     }
     draw_digit_quad(quad, pos, depth, scale, alpha);
 }
-
-#pragma pop
 
 #pragma push
 #pragma fp_contract on

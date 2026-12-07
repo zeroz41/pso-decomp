@@ -266,9 +266,6 @@ void TOChatSensorCapture::create_instance(TObject *parent) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
     m_name = chat_sensor_capture_class_name;
     s32 i = 0;
@@ -280,8 +277,6 @@ TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
     } while (i != ARRAY_COUNT(messages));
     chat_sensor_capture_instance = this;
 }
-
-#pragma pop
 
 TOChatSensorCapture::~TOChatSensorCapture() {
     for (int i = 0; i != ARRAY_COUNT(messages); i++)

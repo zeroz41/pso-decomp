@@ -54,9 +54,6 @@ void free_title_midashi_texture() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
     s32 off;
     s32 i;
@@ -77,8 +74,6 @@ TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
 }
 
 TAdTitleGC::~TAdTitleGC() {}
-
-#pragma pop
 
 void TAdTitleGC::run_task() {
     if (frames < 10) {

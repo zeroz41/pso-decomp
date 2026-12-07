@@ -1232,7 +1232,6 @@ void TBoss4Type3::advance_dark_magic() {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
 #pragma fp_contract on
 
 void TBoss4Type3::update_dark_magic() {

@@ -199,8 +199,6 @@ TItemReverseTech::~TItemReverseTech() {
     request_queued_main_phase();
 }
 
-#pragma opt_common_subs off
-
 void TItemReverseTech::run_task() {
     Vec eye = { 0.0f, 0.0f, 0.0f };
     Vec at = { 0.0f, 0.0f, -100.0f };
@@ -216,8 +214,6 @@ void TItemReverseTech::run_task() {
         queue_destruction();
     }
 }
-
-#pragma opt_common_subs reset
 
 const char *TItemReverseTechPart1::name = "TItemReverseTechPart1";
 

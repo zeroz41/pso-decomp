@@ -77,9 +77,6 @@ TBoss6MagMine *TBoss6MagMine::create(Boss6MagMineSetData *set_data) {
     return new TBoss6MagMine(new TObjControl(tl_04), set_data);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
     f32 *params;
@@ -133,8 +130,6 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
         particle_emitter->set_flags(0x40);
     }
 }
-
-#pragma pop
 
 TBoss6MagMine::~TBoss6MagMine() {
     if (particle_emitter != NULL) {

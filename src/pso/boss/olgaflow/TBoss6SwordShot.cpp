@@ -274,9 +274,6 @@ TBoss6SwordShot *TBoss6SwordShot::create(TObject *owner, const Vec *position, s3
     return new TBoss6SwordShot(owner, position, with_particles, radius);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_particles, f32 radius) : TObject(owner) {
     f32 scale;
     f32 v;
@@ -304,8 +301,6 @@ TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_p
         }
     }
 }
-
-#pragma pop
 
 TBoss6SwordShot::~TBoss6SwordShot() {}
 

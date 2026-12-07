@@ -59,7 +59,6 @@ TObjDFDemo0 *TObjDFDemo0::create(TObject *parent) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_propagation off
 
 TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {

@@ -171,9 +171,6 @@ void TShopDeleteItemWindow::open_item_list() {
     set_state(1);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TShopDeleteItemWindow::update_item_select() {
     TItemData item;
     s32 count;
@@ -212,8 +209,6 @@ void TShopDeleteItemWindow::update_item_select() {
         }
     }
 }
-
-#pragma pop
 
 void TShopDeleteItemWindow::handle_number_input() {
     if (number_input != NULL && number_input->is_confirmed()) {

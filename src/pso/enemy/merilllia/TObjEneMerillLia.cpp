@@ -581,9 +581,6 @@ void TObjEneMerillLia::beast_update_group_chase() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMerillLia::beast_idle_update() {
     update_target_near_flag();
     select_move_speed();
@@ -696,8 +693,6 @@ void TObjEneMerillLia::beast_idle_update() {
     clear_actor_flags(0x04240000);
     clear_player_status_flag(0, 0x0A000000);
 }
-
-#pragma pop
 
 void TObjEneMerillLia::beast_update_hurt() {
     Vec pos;

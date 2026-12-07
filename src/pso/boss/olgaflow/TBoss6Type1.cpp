@@ -494,7 +494,6 @@ void TBoss6Type1::choose_attack() {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_lifetimes off
 
 void TBoss6Type1::send_chal_ud() {

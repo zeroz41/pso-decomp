@@ -455,9 +455,6 @@ void TBoss6Type2::update_attack_target() {
     send_action_packet_if_idle(action, &grid);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
     s8 grid_x;
     s8 grid_z;
@@ -503,8 +500,6 @@ void TBoss6Type2::pick_walk_target(Boss6GridBytes *grid) {
     grid->grid_x = grid_x;
     grid->grid_z = grid_z;
 }
-
-#pragma pop
 
 void handle_6xA5_olga_flow_boss_actions(game_subcommand *subcommand) {
     OlgaFlowType2ActionMsg *packet = static_cast<OlgaFlowType2ActionMsg *>(subcommand);
@@ -2134,9 +2129,6 @@ void TBoss6Type2::reset_fish_fields() {
     saved_look.attachment_model = NULL;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Type2::damage_possessed_player() {
     TObjPlayer *p;
     if (possessed_client != NO_ENTITY_ID) {
@@ -2157,8 +2149,6 @@ void TBoss6Type2::damage_possessed_player() {
         }
     }
 }
-
-#pragma pop
 
 void TBoss6Type2::init_collected_entries() {
     s32 i;
@@ -2207,9 +2197,6 @@ void TBoss6Type2::set_feet_grounded() {
     foot_grounded[1] = 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Type2::update_footstep_effects() {
     Vec *feet[2];
     Vec *foot;
@@ -2241,8 +2228,6 @@ void TBoss6Type2::update_footstep_effects() {
         i++;
     } while (i < 2);
 }
-
-#pragma pop
 
 void TBoss6Type2::clear_particle_emitters() {
     s32 i;

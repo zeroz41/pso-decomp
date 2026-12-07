@@ -560,9 +560,6 @@ void begin_conversation_camera() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TCameraFollow::is_side_obstructed(s32 heading) {
     Vec eye;
     Vec candidate;
@@ -587,8 +584,6 @@ s32 TCameraFollow::is_side_obstructed(s32 heading) {
         return 1;
     return csnVector(&candidate, &camera_ctrl_instance->tgt, 0x100) ? 1 : 0;
 }
-
-#pragma pop
 
 void end_conversation_camera() {
     TCameraFollow *camera;

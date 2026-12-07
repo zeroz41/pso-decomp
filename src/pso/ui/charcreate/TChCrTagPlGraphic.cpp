@@ -115,9 +115,6 @@ void TChCrTagPlGraphic::render() {
     restore_saved_depth_alpha_state();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TChCrTagPlGraphic::draw_class_illustration() {
     vec2f position;
     vec2f size;
@@ -136,5 +133,3 @@ void TChCrTagPlGraphic::draw_class_illustration() {
         draw_ui_sprite_shaded(id + 1, &position, &size, m_depth, alpha, alpha);
     }
 }
-
-#pragma pop

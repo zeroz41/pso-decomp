@@ -247,9 +247,6 @@ s32 calc_section_id_from_name(s8 *name) {
     return sum;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 f32 calc_character_height(CharacterAppearanceFields *appearance) {
     f32 a;
     f32 b;
@@ -262,8 +259,6 @@ f32 calc_character_height(CharacterAppearanceFields *appearance) {
     }
     return __fmadds(v, a - b, b);
 }
-
-#pragma pop
 
 // Render flags OR'ed into model_render_flags for the hair pass. The original
 // loads them from .sdata2 (lwz) between the pool's 1.0 and 1/255, so they are

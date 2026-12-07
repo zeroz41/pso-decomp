@@ -62,9 +62,6 @@ TWindowDDValueList *TWindowDD::ws_data_table;
 s16 *ws_word_string_index;
 const char *TWindowDD::class_name = "TWindowDD";
 
-#pragma push
-#pragma opt_common_subs off
-
 void load_word_select_data(void) {
     s32 i;
     s16 *list;
@@ -329,8 +326,6 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
     selection_confirmed = 0;
     pad_104 = 0;
 }
-
-#pragma pop
 
 TWindowDD::~TWindowDD() {
     close_all_windows();

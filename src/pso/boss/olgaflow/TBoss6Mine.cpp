@@ -261,9 +261,6 @@ void TBoss6Mine::state_4() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Mine::state_5() {
     Vec step;
     Vec ground;
@@ -290,8 +287,6 @@ void TBoss6Mine::state_5() {
         this->state = 6;
     }
 }
-
-#pragma pop
 
 void TBoss6Mine::state_6() {
     explode_damage_players();

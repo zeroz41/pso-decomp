@@ -623,9 +623,6 @@ void TBoss2DeRolLe::reset_parts() {
 }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent), part_group(NULL) {
     u16 id;
     s32 set;
@@ -776,8 +773,6 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
         dispatch_action(mode, ENEMY_STATE_ENTER);
     }
 }
-
-#pragma pop
 
 TBoss2DeRolLe::~TBoss2DeRolLe() {
     s32 i;

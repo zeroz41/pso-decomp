@@ -381,10 +381,6 @@ void TTecLuker::apply_to_target(TObjChara *target) {
     target->receive_direct_attack(source, hit, 0, -1, -1);
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
-
 TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(parent) {
     Vec v;
     Vec v2;
@@ -428,8 +424,6 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
         marker = 0;
     }
 }
-
-#pragma pop
 
 TTelepipeEffect::~TTelepipeEffect() {
     s32 i;

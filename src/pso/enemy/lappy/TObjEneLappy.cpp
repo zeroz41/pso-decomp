@@ -608,9 +608,6 @@ void TObjEneLappy::run_attack_action() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneLappy::update_moving() {
     Vec probe;
     f32 dist;
@@ -748,9 +745,6 @@ void TObjEneLappy::run_move_action() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs on
-
 void TObjEneLappy::update_idle_state() {
     f32 range;
 
@@ -821,8 +815,6 @@ void TObjEneLappy::update_idle_state() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEneLappy::run_idle_action() {
     s16 flags;
@@ -970,8 +962,6 @@ void TObjEneLappy::run_task() {
         }
     }
 }
-
-#pragma pop
 
 void *TObjEneLappy::create(EnemyPlacement *set) {
     TObjControl *control = new TObjControl(tl_04);

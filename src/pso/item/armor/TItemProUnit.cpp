@@ -120,11 +120,6 @@ void TItemProUnit::on_equip() {
     }
 }
 
-// Built without common subexpression elimination: the owner is reloaded for
-// every technique.
-#pragma push
-#pragma opt_common_subs off
-
 void TItemProUnit::apply_owner_bonuses() {
     u8 level;
     s16 i;
@@ -152,8 +147,6 @@ void TItemProUnit::apply_owner_bonuses() {
         }
     }
 }
-
-#pragma pop
 
 void TItemProUnit::update_equipped() {
     if (effect_type == UNIT_EFFECT_EVP_SCALE) {

@@ -224,9 +224,6 @@ TFireExplosion::TFireExplosion(Vec *pos, s16 band, s16 level, TObject *parent, f
 
 TFireExplosion::~TFireExplosion() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TFireExplosion::run_task() {
     Vec target;
     f32 s;
@@ -316,8 +313,6 @@ void TTecRaFoie::calc_area_parameters() {
         params.power = params.power * technique_scale_table[TECHNIQUE_RAFOIE].power;
     }
 }
-
-#pragma pop
 
 void TTecRaFoie::spawn_effects(Vec *) {
     TParticleCtrl *emitter;

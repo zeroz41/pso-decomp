@@ -728,9 +728,6 @@ void TBoss1Dragon::clearControlOverride() {
     boss1_dragon_player_control = 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
     EnemyStateRecord state;
     s32 i;
@@ -875,8 +872,6 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     }
     this->lobby_state_changed = 0;
 }
-
-#pragma pop
 
 TBoss1Dragon::~TBoss1Dragon() {
     if (this->attack_collider != 0) {
@@ -1825,8 +1820,6 @@ void copy_dragon_attack_params(DragonAttackParams *destination, const DragonAtta
 }
 
 #pragma pop
-#pragma push
-#pragma opt_common_subs off
 
 void TBoss1Dragon::sweep_death_body_attack() {
     Vec *pts[8];
@@ -1877,8 +1870,6 @@ void TBoss1Dragon::sweep_death_body_attack() {
     }
     reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
 }
-
-#pragma pop
 
 void TBoss1Dragon::apply_trail_attack() {
     TObjBoss1MokoHill_SoloM *moko_hill = this->moko_hill;
@@ -2439,9 +2430,6 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss1Dragon::update_breath_attack_state(u32 reason) {
     Angle3 rotation;
 
@@ -2584,8 +2572,6 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
         return;
     }
 }
-
-#pragma pop
 
 void TBoss1Dragon::update_tail_attack_state(u32 reason) {
     switch (reason) {
@@ -2941,9 +2927,6 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
@@ -3102,8 +3085,6 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss1Dragon::handleFallState(u32 reason) {
     f32 root_height;

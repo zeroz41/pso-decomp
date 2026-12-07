@@ -356,8 +356,6 @@ void copy_table_entries(u32 *src, u32 size) {
 
 // The floor accessors from here to get_floor_area check only the upper bound: a negative floor indexes before
 // floor_map_registry.
-#pragma push
-#pragma opt_common_subs off
 
 s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
     if (floor > FLOOR_COUNT - 1) {
@@ -368,11 +366,6 @@ s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
     selection->entities = floor_map_registry[floor].entities;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
 
 s32 set_floor_map_selection(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (floor > FLOOR_COUNT - 1) {
@@ -390,8 +383,6 @@ s32 get_floor_map_terrain(s32 floor) {
     }
     return floor_map_registry[floor].terrain;
 }
-
-#pragma pop
 
 void set_floor_map_variant(s32 floor, s32 terrain) {
     if (floor <= FLOOR_COUNT - 1) {

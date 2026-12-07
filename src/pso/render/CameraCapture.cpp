@@ -496,9 +496,6 @@ f32 calc_camera_vertical_fov() {
     return vertical;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
     GC_Mtx mtx;
     f32 top;
@@ -525,8 +522,6 @@ void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
         set_ginja_post_texgen_count(1);
     }
 }
-
-#pragma pop
 
 void TScene::apply_single_screen_state() {
     if (!is_split_screen() && is_shadow_pass_active()) {

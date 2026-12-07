@@ -52,9 +52,6 @@ void TBoss6Demo10_TYPE1_APPEAR::render() {
     draw_parts();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss6Demo10_TYPE1_APPEAR::run_task() {
     Vec *origin;
     if ((frame += 0.7f) > 349.0f) {
@@ -120,8 +117,6 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         queue_destruction();
     }
 }
-
-#pragma pop
 
 TBoss6Demo10_TYPE1_APPEAR::~TBoss6Demo10_TYPE1_APPEAR() {
     restore_player_cameras();

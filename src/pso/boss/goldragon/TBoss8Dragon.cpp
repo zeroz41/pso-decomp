@@ -4330,9 +4330,6 @@ void TBoss8Dragon::update_wander_state(s32 event) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss8Dragon::update_appearance_state(s32 event) {
     s32 *flag = &this->demo_flag;
 
@@ -4441,8 +4438,6 @@ void TBoss8Dragon::update_appearance_state(s32 event) {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss8Dragon::wait_for_players(s32 event) {
     switch (event) {

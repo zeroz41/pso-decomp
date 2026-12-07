@@ -90,9 +90,6 @@ TObjDFDemo3::~TObjDFDemo3() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjDFDemo3::run_task() {
     s32 current_timer;
     s32 next_timer;
@@ -132,8 +129,6 @@ void TObjDFDemo3::run_task() {
         queue_destruction();
     }
 }
-
-#pragma pop
 
 void TObjDFDemo3::render() {
     f32 a = 1.0f;

@@ -505,9 +505,6 @@ void TObjGrass::run_idle_action() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjGrass::update_ai() {
     advance_animation();
     switch (phase) {
@@ -620,8 +617,6 @@ void TObjGrass::update_ai() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
-
-#pragma pop
 
 void TObjGrass::run_move_action() {
     s16 mode;

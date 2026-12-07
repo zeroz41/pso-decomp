@@ -508,9 +508,6 @@ TItem *TItemMag::create(u8 *item) {
     return NULL;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     s32 i;
     stats.init();
@@ -529,8 +526,6 @@ TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     }
     load_param_record();
 }
-
-#pragma pop
 
 TItemMag::~TItemMag() {}
 

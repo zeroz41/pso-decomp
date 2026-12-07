@@ -243,10 +243,6 @@ inline const char *dubchik_bml_filename();
 inline const char *dubchik_v2_gvm_filename();
 inline const char *dubchik_gvm_filename();
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjEneDubchik::load_resources() {
     SampledMotionPoints **t;
     NJS_OBJECT *nodes[3];
@@ -312,8 +308,6 @@ void TObjEneDubchik::load_resources() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEneDubchik::free_resources() {
     if (breakup_model_ptr != NULL) {

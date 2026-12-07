@@ -486,9 +486,6 @@ void TObjEnePanarms::turn_toward_target(s32 max_step) {
     rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z)), max_step);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TObjEnePanarms::find_combine_position() {
     Vec probe;
     Vec step;
@@ -529,8 +526,6 @@ s32 TObjEnePanarms::find_combine_position() {
     }
     return 0;
 }
-
-#pragma pop
 
 s32 TObjEnePanarms::check_ground_along_path(Vec *from, Vec *to, f32 step, f32 rise) {
     Vec p = *from;

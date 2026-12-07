@@ -1099,7 +1099,6 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma pool_data off
 
 void TObjEneMe1Gee::state_ranged_attack(s32 mode) {

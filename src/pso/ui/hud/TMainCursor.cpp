@@ -1134,9 +1134,6 @@ void TMainCursor::render() {
     render_marker(this);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TMainCursor::validate_target() {
     TObjPlayer *t;
     state_flags.clear(0xB);
@@ -1229,8 +1226,6 @@ void TMainCursor::validate_target() {
         return;
     }
 }
-
-#pragma pop
 
 s32 TMainCursor::is_unpickable_item_target() {
     TObjCollidable *entity;

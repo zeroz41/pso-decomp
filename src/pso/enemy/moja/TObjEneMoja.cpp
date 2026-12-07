@@ -974,9 +974,6 @@ void TObjEneMoja::update_punch_attack() {
     update_collisions();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMoja::update_technique_state() {
     Vec dir;
     Vec pos;
@@ -1133,8 +1130,6 @@ void TObjEneMoja::update_technique_state() {
     apply_actor_gravity(this, (s32 *)(0), 0.0f);
     update_collisions();
 }
-
-#pragma pop
 
 void TObjEneMoja::update_attack_jump() {
     Vec delta;

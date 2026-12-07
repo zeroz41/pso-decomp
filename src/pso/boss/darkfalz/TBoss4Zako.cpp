@@ -264,9 +264,6 @@ void TBoss4Zako::update_move_to_target_state() {
     vec3_add_to(&position, &velocity);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss4Zako::update_surround_player_state() {
     TObjPlayer *pl;
     s32 ang;
@@ -303,8 +300,6 @@ void TBoss4Zako::update_surround_player_state() {
         state = BOSS4_ZAKO_STATE_MOVE_TO_TARGET;
     }
 }
-
-#pragma pop
 
 void TBoss4Zako::update_sink_state() {
     f32 y;
@@ -558,9 +553,6 @@ TBoss4Bishi *TBoss4Bishi::create(TBoss4ZakoSetData *set_data) {
     return new TBoss4Bishi(new TObjControl(tl_04), set_data);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(parent, set_data) {
     s32 id;
     TObjPlayer *pl;
@@ -590,8 +582,6 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     state = BOSS4_ZAKO_STATE_RISE;
     collision->flags |= 1;
 }
-
-#pragma pop
 
 TBoss4Bishi::~TBoss4Bishi() {}
 

@@ -452,10 +452,6 @@ TObjEneSlimeOne *TObjEneSlimeOne::create(TObjEneSlime *owner, EnemyPlacement *se
     return new TObjEneSlimeOne(new TObjControl(tl_04), owner, set_data, velocity);
 }
 
-#pragma push
-
-#pragma opt_common_subs off
-
 TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlacement *set_data) : TObjEnemy(parent) {
     EnemyStateRecord state;
     m_name = TObjEneSlimeOne_class_name;
@@ -471,8 +467,6 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
     project_actor_to_ground(this, &position, 0);
     set_state(0);
 }
-
-#pragma pop
 
 TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlacement *set_data, const Vec *velocity)
     : TObjEnemy(parent) {
@@ -1313,9 +1307,6 @@ void TObjEneSlimeOne::render_trail() {
     TObjPlayer::init_render_globals();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjEneSlimeWaterBomb::TObjEneSlimeWaterBomb(TObjEneSlimeOne *parent, TObjEneSlimeOne *owner) : TObjEnemy(parent) {
     f32 s;
     f32 c;
@@ -1339,8 +1330,6 @@ TObjEneSlimeWaterBomb::TObjEneSlimeWaterBomb(TObjEneSlimeOne *parent, TObjEneSli
     }
     elapsed_frames = 0;
 }
-
-#pragma pop
 
 TObjEneSlimeWaterBomb::~TObjEneSlimeWaterBomb() {
     if (particle != NULL) {

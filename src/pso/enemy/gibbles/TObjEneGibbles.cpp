@@ -1024,9 +1024,6 @@ void TObjEneGibbles::slam_damage_players(s32 node) {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 s32 TObjEneGibbles::landing_damage_players() {
     s32 i;
     TObjPlayer *pl;
@@ -1447,8 +1444,6 @@ void TObjEneGibbles::state_jump_attack() {
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
-
-#pragma pop
 
 int TObjEneGibbles::test_flag_256() {
     Vec v;

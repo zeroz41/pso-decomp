@@ -2252,9 +2252,6 @@ s32 TNpcPlayer::partner_find_wall_segment(Vec *from, Vec *to, Vec *point, Vec *n
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, Vec *out2) {
     Line line;
     Vec dir;
@@ -2309,8 +2306,6 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     out2->y = 0.0f;
     return 1;
 }
-
-#pragma pop
 
 void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec *out) {
     Vec dir;

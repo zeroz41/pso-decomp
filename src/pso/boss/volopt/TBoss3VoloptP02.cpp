@@ -517,9 +517,6 @@ void TBoss3VoloptP02::update_idle() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss3VoloptP02::update_attack() {
     Vec pos;
     Vec out;
@@ -669,8 +666,6 @@ void TBoss3VoloptP02::update_attack() {
         break;
     }
 }
-
-#pragma pop
 
 void TBoss3VoloptP02::update_front_attack() {
     s32 duration;

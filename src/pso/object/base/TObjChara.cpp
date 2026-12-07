@@ -492,9 +492,6 @@ void TObjChara::get_pos(Vec *out) {
     VecCopy(out, &this->body_center);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     s32 i;
     s32 j;
@@ -554,8 +551,6 @@ TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     obj_setField96_1(this);
     clear_immunity_flags();
 }
-
-#pragma pop
 
 TObjChara::~TObjChara() {}
 
@@ -888,9 +883,6 @@ void enemy_set_heading_velocity(f32 speed, TObjEnemy *enemy, s32 heading) {
     enemy->velocity.z = stack.z;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void move_with_wall_slide(TObjChara *actor) {
     Vec next;
     Vec direction;
@@ -942,8 +934,6 @@ void move_with_wall_slide(TObjChara *actor) {
         VecCopy(&actor->position, &next);
     }
 }
-
-#pragma pop
 
 f32 update_enemy_wander_move(TObjEnemy *enemy, Vec dest, s32 flags, f32 speed) {
     if (enemy->is_actor_cadence_frame(30)) {

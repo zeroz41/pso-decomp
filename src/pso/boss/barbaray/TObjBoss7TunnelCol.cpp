@@ -85,9 +85,6 @@ void TObjBoss7Tunnel::create() {
 
 void TObjBoss7Tunnel::free_state() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     s32 i;
     render_nodes = new TObject(this);
@@ -134,8 +131,6 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
         boss2_tunnel_state_flags |= 0x8000;
     }
 }
-
-#pragma pop
 
 TObjBoss7Tunnel::~TObjBoss7Tunnel() {
     if (tunnel_col != NULL) {

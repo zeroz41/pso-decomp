@@ -816,9 +816,6 @@ s32 SoundControlState::is_ready() {
     return (u8)(load_state == 1);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index) {
     u8 *t = (u8 *)&sound_bank_file_sizes;
     s32 result = -1;
@@ -869,8 +866,6 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
     }
     return result;
 }
-
-#pragma pop
 
 s32 alloc_one_shot_sound_slot(u32 id, const Vec *position, s32 base, s32 flags) {
     s32 i;

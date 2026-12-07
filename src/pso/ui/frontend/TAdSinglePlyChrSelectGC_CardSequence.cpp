@@ -1894,8 +1894,6 @@ s32 TAdSinglePlyChrSelectGC::load_player_and_wait() {
     return load_and_verify_data(1) == 0;
 }
 
-#pragma auto_inline on
-
 s32 TAdSinglePlyChrSelectGC::init(void) {
     stop_pad_rumble();
     if ((selected_character_data != NULL) && (active_character_save_record != NULL) &&
@@ -2168,8 +2166,6 @@ GuildCardSaveData::GuildCardSaveData() {}
 GuildCardTags::GuildCardTags() {}
 
 GuildCardList::GuildCardList() {}
-
-#pragma auto_inline off
 
 s32 TAdSinglePlyChrSelectGC::verify_save_checksum(int keep_on_mismatch) {
     u32 stored_sum;

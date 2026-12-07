@@ -105,9 +105,6 @@ void TWindowDuelResult::set_default_status(WindowTextEntry *entry, const char *t
     set_text_entry_string(entry, text, 0);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
     s32 num;
     u16 old_flags;
@@ -133,8 +130,6 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
     entry->flags = entry->flags & ~0x2D1;
     entry->flags = entry->flags | (flags & 0x2C1);
 }
-
-#pragma pop
 
 extern "C" {
 

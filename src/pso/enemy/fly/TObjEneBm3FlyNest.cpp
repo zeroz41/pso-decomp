@@ -696,9 +696,6 @@ void TObjEneBm3FlyNest::handle_event(s32 reason) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneBm3FlyNest::update_down_state(s32 reason) {
     Vec pos;
     s32 angle;
@@ -741,8 +738,6 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneBm3FlyNest::update_state(s32 reason) {
     switch (reason) {

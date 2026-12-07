@@ -261,9 +261,6 @@ void TRaderMapCore::create() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     NJS_CAMERA *g;
     s32 i;
@@ -323,8 +320,6 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
         return;
     }
 }
-
-#pragma pop
 
 TRaderMapCore::~TRaderMapCore() {
     TRaderMapCore::instance = 0;

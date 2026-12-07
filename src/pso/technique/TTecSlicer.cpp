@@ -66,9 +66,6 @@ NJS_OBJECT *TTecSlicer::get_model() {
 
 TSlicerHistory::~TSlicerHistory() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *position, int angle) : TObjBase(tl_05) {
     s8 part;
     CapturedTargetList *captured;
@@ -121,16 +118,11 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     targetPart = 0;
 }
 
-#pragma pop
-
 TTecSlicer::~TTecSlicer() {
     if (star != NULL) {
         star->queue_destruction();
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TTecSlicer::run_task() {
     NJS_ARGB *color;
@@ -163,8 +155,6 @@ void TTecSlicer::run_task() {
     currentWeapon = NULL;
     currentPlayer = NULL;
 }
-
-#pragma pop
 
 void TTecSlicer::render() {
     if (!all_parents_unqueued_for_destruction() || update_object_view_visibility(400.0f, 20.0f) == 0 ||

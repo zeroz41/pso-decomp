@@ -86,9 +86,6 @@ BmlResource *lazer_fence_switch_bml_resource;
 NJS_TEXLIST *lazer_fence_sw_texture_list;
 u8 *lazer_fence_switch_scroll_node;
 
-#pragma push
-#pragma opt_common_subs off
-
 void TLazerFenceSw::draw_laser_beam() {
     s32 i;
 
@@ -153,8 +150,6 @@ void TLazerFenceSw::render() {
         }
     }
 }
-
-#pragma pop
 
 __declspec(section ".rodata") char debug_select_color_label[16] = "<- SELECT COLOR";
 
@@ -277,9 +272,6 @@ TLazerFenceSw::~TLazerFenceSw() {
     free_collision_body_parts(this);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(parent) {
     m_name = class_name;
     init_key(set_entry);
@@ -297,5 +289,3 @@ TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(
     uv_scroll = 0.0f;
     last_scroll_tick = 0;
 }
-
-#pragma pop

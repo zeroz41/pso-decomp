@@ -78,9 +78,6 @@ TCameraController *TCameraFixed::create() {
     return new TCameraFixed();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObject(parent) {
     Vec d;
     f32 dist;
@@ -106,8 +103,6 @@ TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObje
     frame = 0;
     set_fixed_camera_override(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
 }
-
-#pragma pop
 
 TCameraPan::~TCameraPan() {
     reset_camera_to_local_player();

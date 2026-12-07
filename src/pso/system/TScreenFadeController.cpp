@@ -200,9 +200,6 @@ void TLobby::set_fade_params(void (*callback)()) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TScreenFadeController::step_fade_opacity_decrease() {
     alpha = (f32)(alpha - 8.0f);
     if (alpha <= 0.0f) {
@@ -213,8 +210,6 @@ void TScreenFadeController::step_fade_opacity_decrease() {
         mode = 0;
     }
 }
-
-#pragma pop
 
 void init_fadeout_state(void (*callback)()) {
     if (screen_fade_controller != NULL) {
@@ -227,9 +222,6 @@ void init_fadeout_state(void (*callback)()) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TScreenFadeController::step_fade_opacity_increase() {
     alpha += 8.0f;
     if (alpha >= 255.0f) {
@@ -241,11 +233,6 @@ void TScreenFadeController::step_fade_opacity_increase() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-
 void TScreenFadeController::tick_fade_counter() {
     alpha += 1.0f;
     if (alpha >= 128.0f) {
@@ -256,8 +243,6 @@ void TScreenFadeController::tick_fade_counter() {
         mode = 0;
     }
 }
-
-#pragma pop
 
 void TScreenFadeController::run_task() {
     switch (mode) {

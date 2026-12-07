@@ -72,9 +72,6 @@ void TTecResta::play_launch_sound() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
     s32 ang;
     s32 i;
@@ -158,8 +155,6 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         sourceId = this->source->get_entity_id();
     }
 }
-
-#pragma pop
 
 void TTecRaZonde::run_task() {
     s32 i;

@@ -34,9 +34,6 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluen
     play_state_sound();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
@@ -56,8 +53,6 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list,
         play_state_sound();
     }
 }
-
-#pragma pop
 
 void TTecDeband::run_task() {
     TObjCollidable *member;

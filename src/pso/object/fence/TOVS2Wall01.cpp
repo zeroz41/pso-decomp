@@ -264,9 +264,6 @@ TObjBase *TOVS2Wreck06::create(ObjectSetData *set_data) {
     return new TOVS2Wreck06(set_data);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) {
     s32 initial_hits;
     m_name = vs2_wall01_class_name;
@@ -286,8 +283,6 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) 
     fade.activate_and_dispatch();
     in_view = 1;
 }
-
-#pragma pop
 
 TOVS2Wall01::~TOVS2Wall01() {
     unregister_object_by_id();

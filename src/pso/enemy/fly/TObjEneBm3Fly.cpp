@@ -345,17 +345,12 @@ void TObjEneBm3Fly::store_position() {
     VecCopy(&this->center, &this->body_center);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneBm3Fly::clamp_flight_height() {
     if ((this->flightY - this->position.y) < 1.2f) {
         this->flightY = 1.2f + this->position.y;
     }
     this->body_center.y = this->flightY;
 }
-
-#pragma pop
 
 void TObjEneBm3Fly::check_collisions() {
     TObjEneDD::check_collisions();

@@ -171,9 +171,6 @@ void TItemMagSub::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TItemMagSub::update_follow() {
     Vec target;
     s32 i;
@@ -214,8 +211,6 @@ void TItemMagSub::update_follow() {
         oscillations[i].update();
     }
 }
-
-#pragma pop
 
 void TItemMagSub::update_transition() {
     transition_frame += 1.0f;

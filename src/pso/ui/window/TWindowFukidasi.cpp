@@ -320,9 +320,6 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
     f32 pos[2];
     TexturedQuad q;
@@ -399,8 +396,6 @@ void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
         draw_small_font_string_clipped(pos, name, alphaBits, 1000000.0f);
     }
 }
-
-#pragma pop
 
 void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32 scale) {
     u32 len;

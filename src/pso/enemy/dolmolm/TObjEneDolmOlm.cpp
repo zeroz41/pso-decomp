@@ -515,9 +515,6 @@ void TObjEneDolmOlm::select_post_attack_mode() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 // Mode 10: backs away from the target (heading turned 180 degrees) at four times its speed until it has gone 50 units or
 // is out of the target's reach, then goes back to mode 3.
 void TObjEneDolmOlm::update_retreat() {
@@ -590,10 +587,6 @@ void TObjEneDolmOlm::update_retreat() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
-
-#pragma pop
-#pragma push
-#pragma opt_common_subs off
 
 // Mode 11: turns to the player, plays action 12 (the odori motion) and hits a player in front of it and in range
 // with TObjPlayer::play_effect(kind 2).
@@ -703,8 +696,6 @@ void TObjEneDolmOlm::update_special_attack() {
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
-
-#pragma pop
 
 void TObjEneDolmOlm::run_idle_action() {
     switch (this->mode) {

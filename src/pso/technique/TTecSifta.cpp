@@ -39,9 +39,6 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence
     play_sifta_cast_sound();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
@@ -61,8 +58,6 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
         play_sifta_cast_sound();
     }
 }
-
-#pragma pop
 
 void TTecSifta::run_task() {
     TObjCollidable *member;

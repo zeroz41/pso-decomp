@@ -155,9 +155,6 @@ TObjOnlineEnding *TObjOnlineEnding::create(TObject *parent) {
     return new TObjOnlineEnding(parent);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     s32 i;
     TObjPlayer *player;
@@ -225,8 +222,6 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     elapsed_frames = 0;
     scene_state = 0;
 }
-
-#pragma pop
 
 TObjOnlineEnding::~TObjOnlineEnding() {
     close_window();

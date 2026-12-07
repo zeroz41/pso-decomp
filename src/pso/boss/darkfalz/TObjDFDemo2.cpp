@@ -38,9 +38,6 @@ TObjDFDemo2 *TObjDFDemo2::create(TObject *parent, const Vec *position, s32 angle
     return new TObjDFDemo2(parent, position, angle, variant);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 variant) : TObjBase(parent) {
     s32 k;
     BmlResource *archive;
@@ -69,8 +66,6 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
     play_sound_effect(0x4003A325, &this->camera_position, 0, 1);
     this->timer = 0;
 }
-
-#pragma pop
 
 TObjDFDemo2::~TObjDFDemo2() {}
 

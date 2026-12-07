@@ -216,9 +216,6 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneRe7BeruraPunch::update_flight() {
     Vec target;
     s32 blocked;
@@ -252,8 +249,6 @@ void TObjEneRe7BeruraPunch::update_flight() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEneRe7BeruraPunch::update_velocity_and_snap() {
     if (this->fade.decay_value_toward_floor() != 0) {
