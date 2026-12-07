@@ -614,7 +614,7 @@ u32 sndSeqPlayEx(u16 sgid, u16 sid, void *arrfile, SynthPlayPara *para, s32 stud
 
 void *sndBSearch(void *key, void *base, s32 num, s32 len, s32 (*cmp)(void *, void *));
 void sndConvertMs(u32 *time);
-s32 sndPitchUpOne(s32 current);
+s32 sndPitchUpOne(u16 current);
 u32 sndGetPitch(u8 note, u32 r);
 s16 sndSin(u16 angle);
 u16 sndRand(void);
