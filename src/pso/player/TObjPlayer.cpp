@@ -2153,7 +2153,7 @@ TItemList *TObjPlayer::pickup_item(TItem *item) {
     if (this->can_pickup_item_by_id(item) == 0) {
         return NULL;
     }
-    ((void (*)(void *))on_inventory_item_added)(item);
+    on_inventory_item_added(item);
     list = 0;
     switch (item->get_item_type()) {
     case ITEM_TYPE_WEAPON:
@@ -2185,7 +2185,8 @@ TItemList *TObjPlayer::pickup_item(TItem *item) {
     }
     if (list != NULL) {
         list->set_owner(item);
-        on_inventory_item_added(item, this->inventory_objects->item_count++);
+        this->inventory_objects->item_count++;
+        on_inventory_item_added(item);
         item->set_mode(ITEM_MODE_OWNED);
         ((TObject *)item)->set_parent(this->inventory_objects->item_root);
         item->set_owner_client(this->get_entity_id());

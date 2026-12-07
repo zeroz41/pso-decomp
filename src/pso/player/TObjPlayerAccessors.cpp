@@ -2116,7 +2116,7 @@ s32 TItem::is_stackable() {
     return is_item_stackable(get_item_type(), get_item_group());
 }
 
-void on_inventory_item_added(TItem *item, s32 slot) {}
+void on_inventory_item_added(TItem *item) {}
 
 void TLockOnCursor::set_flags_bit2() {
     flags.set(2);

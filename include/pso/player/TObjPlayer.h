@@ -1239,8 +1239,8 @@ s32 try_buy_item(TObjPlayer *player, TItemData *item);
 // Clears the player's control-lock flag (0x200); run on every player slot.
 void release_control_lock(TObjPlayer *player);
 
-// Empty; pickup_item calls it as an item joins the inventory, with the slot it takes.
-void on_inventory_item_added(TItem *item, s32 slot);
+// Empty; pickup_item calls it when an item can be picked up and again as it joins the inventory.
+void on_inventory_item_added(TItem *item);
 
 // The tag mode of palette entry `index`, and the tag setter of the primary or secondary palette.
 u16 get_action_palette_mode(TObjPlayer *player, s32 index);
