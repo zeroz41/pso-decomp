@@ -208,17 +208,6 @@ static inline void bba_challenge(void) {
     bba_cmd_outs(0x09, &response, 4);
 }
 
-/* The same write as bba_out8 (0xC0000000 | reg << 8) with the command word passed in. */
-static inline void exi8_w32_8(u32 cmd, u8 val) {
-    u8 v = val;
-    u32 c = cmd;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &c, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &v, 1, 1);
-    EXIDeselect(0);
-}
-
 static inline void bba_out16(u32 reg, u16 val) {
     u16 le;
     le = bba_swap16(val);
@@ -697,74 +686,35 @@ u32 bba_multicast_hash(void *addr) {
 }
 
 void enable_network_multicast_address(void *address) {
-  u8 val0;
-  u8 val1;
-  u8 val2;
-  u8 val3;
-  u32 cmd0;
-  u32 cmd1;
-  u32 cmd2;
-  u32 cmd3;
-  u32 addr;
-  u16 bit;
-  int read_command;
-  s32 enabled;
-  s32 isDefault;
-  int filter_bits;
-  isDefault = 0;
-  if (memcmp(address, ethernet_broadcast_address, 6) == 0)
-  {
-    isDefault = 1;
-  }
-  enabled = OSDisableInterrupts();
-  while (1)
-  {
-    if (EXILock(0, 2, wake_network_thread) == 1)
-    {
-      OSRestoreInterrupts(enabled);
-      break;
+    u16 bit;
+    u16 reg;
+    u8 val;
+    s32 enabled;
+    s32 isDefault;
+    isDefault = 0;
+    if (memcmp(address, ethernet_broadcast_address, 6) == 0) {
+        isDefault = 1;
     }
-    OSSleepThread(&network_thread_queue);
-    OSRestoreInterrupts(enabled);
-  }
-  if (isDefault != 0)
-  {
-    cmd0 = 0x80000100;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd0, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val0, 1, 0);
-    EXIDeselect(0);
-    val1 = val0 | 4;
-    cmd1 = 0xC0000100;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd1, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val1, 1, 1);
-    EXIDeselect(0);
-  }
-  else
-  {
-    bit = (u16)bba_multicast_hash(address);
-    addr = ((u32) ((u16) (((u8) (bit / 8)) + 0x26))) << 8;
-    read_command = addr | 0x80000000;
-    cmd2 = read_command;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd2, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val2, 1, 0);
-    EXIDeselect(0);
-    filter_bits = val2;
-    filter_bits = filter_bits | (1 << ((u8) (bit % 8)));
-    val3 = filter_bits;
-    cmd3 = addr | 0xC0000000;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd3, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val3, 1, 1);
-    EXIDeselect(0);
-  }
-  EXIUnlock(0);
+    enabled = OSDisableInterrupts();
+    while (1) {
+        if (EXILock(0, 2, wake_network_thread) == 1) {
+            OSRestoreInterrupts(enabled);
+            break;
+        }
+        OSSleepThread(&network_thread_queue);
+        OSRestoreInterrupts(enabled);
+    }
+    if (isDefault != 0) {
+        val = bba_in8(0x01);
+        bba_out8(0x01, val | 4);
+    } else {
+        bit = bba_multicast_hash(address);
+        reg = (u8)(bit / 8) + 0x26;
+        val = bba_in8(reg);
+        val |= 1 << (u8)(bit % 8);
+        bba_out8(reg, val);
+    }
+    EXIUnlock(0);
 }
 
 u32 exi_read_status_byte(void) {
