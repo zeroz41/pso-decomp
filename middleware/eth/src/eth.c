@@ -208,29 +208,7 @@ static inline void bba_challenge(void) {
     bba_cmd_outs(0x09, &response, 4);
 }
 
-/* The same writes as bba_outs/bba_out8 (0xC0000000 | reg << 8) and bba_cmd_out8 (0x4000 | reg << 8), with the
-   command word passed in: bba_receive_next_frame's frame has these locals, not the bba_* ones. */
-static inline void exi8_w32_16(u32 cmd, u16 val) {
-    u16 v = val;
-    u32 c = cmd;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &c, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &v, 2, 1);
-    EXIDeselect(0);
-}
-
-static inline void exi8_w16_8(u16 cmd, u8 val) {
-    u8 v = val;
-    u16 c = cmd;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &c, 2, 1, 0);
-    EXISync(0);
-    EXIImm(0, &v, 1, 1, 0);
-    EXISync(0);
-    EXIDeselect(0);
-}
-
+/* The same write as bba_out8 (0xC0000000 | reg << 8) with the command word passed in. */
 static inline void exi8_w32_8(u32 cmd, u8 val) {
     u8 v = val;
     u32 c = cmd;
