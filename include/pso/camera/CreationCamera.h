@@ -42,9 +42,8 @@ public:
     f32 distance;
     s32 pitch;
     s32 yaw;
-    // The CreationCameraShot in use and how long the selected entry has asked
-    // for another one.
-    s32 shot;
+    // The shot in use and how long the selected entry has asked for another one.
+    CreationCameraShot shot;
     s32 shot_timer;
     f32 review_start_distance;
     s32 timer;

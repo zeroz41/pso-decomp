@@ -137,7 +137,7 @@ void CreationCamera::update_auto() {
 }
 
 void CreationCamera::frame_menu_selection() {
-    s32 wanted;
+    CreationCameraShot wanted;
     switch (get_character_creation_selected_entry_id()) {
     case 0:
     case 1:
