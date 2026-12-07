@@ -14,13 +14,13 @@
 
 // The z and alpha-compare state every draw list starts from.
 struct DepthAlphaState {
-    s32 alpha_compare;  // GXCompare for the first alpha test
-    u8 z_before_tex;    // GXSetZCompLoc
-    u8 z_compare;       // GXSetZMode compare enable
-    s32 z_func;         // GXSetZMode GXCompare
-    u8 z_update;        // GXSetZMode update enable
-    u8 alpha_ref;       // reference for the material alpha compare
-    u32 draw_list_mask; // Ginja draw-list mask
+    GXCompare alpha_compare; // the first alpha test
+    u8 z_before_tex;         // GXSetZCompLoc
+    u8 z_compare;            // GXSetZMode compare enable
+    GXCompare z_func;        // GXSetZMode compare function
+    u8 z_update;             // GXSetZMode update enable
+    u8 alpha_ref;            // reference for the material alpha compare
+    u32 draw_list_mask;      // Ginja draw-list mask
 
     void copy(DepthAlphaState *src);
 };

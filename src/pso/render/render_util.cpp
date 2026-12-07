@@ -244,10 +244,9 @@ void set_depth_buffer_settings_3() {
 
 void restore_saved_depth_alpha_state(void) {
     depth_buffer_settings.copy(&saved_depth_alpha_scene_state);
-    GXSetAlphaCompare((GXCompare)depth_buffer_settings.alpha_compare, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetAlphaCompare(depth_buffer_settings.alpha_compare, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(depth_buffer_settings.z_before_tex);
-    GXSetZMode(depth_buffer_settings.z_compare, (GXCompare)depth_buffer_settings.z_func,
-               depth_buffer_settings.z_update);
+    GXSetZMode(depth_buffer_settings.z_compare, depth_buffer_settings.z_func, depth_buffer_settings.z_update);
     set_material_alpha_compare_reference(depth_buffer_settings.alpha_ref);
 }
 
