@@ -1809,7 +1809,7 @@ void TObjCMName::run_task() {
             fade = 1.0f;
         }
         if ((keyboard)->is_confirmed()) {
-            buf = (char *)keyboard->realloc_buffer();
+            buf = keyboard->realloc_buffer();
             sound = 0x53704;
             strncpy(name, buf, CHARACTER_NAME_LENGTH);
             name[CHARACTER_NAME_LENGTH] = 0;

@@ -96,7 +96,7 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
     s32 i;
     m_name = balclaw_body_class_name;
     apply_set_data(set_data);
-    VecCopy(&move_origin, VecCopy(&move_destination, (const Vec *)(&position)));
+    VecCopy(&move_origin, VecCopy(&move_destination, &position));
     motion_list = balclaw_bml_resource->motions;
     action_table = balclaw_body_actions;
     set_action_table(action_table);
