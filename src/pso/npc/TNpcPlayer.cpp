@@ -2580,7 +2580,7 @@ void TNpcPlayer::request_chatter(u32 id) {
 
 void TNpcPlayer::deliver_partner_chatter() {
     u32 id;
-    char *text;
+    const char *text;
     if (chatter_id >= 25) {
         ai_flags &= ~NPC_AI_CHATTER_PENDING;
         chatter_id = 25;
@@ -2591,7 +2591,7 @@ void TNpcPlayer::deliver_partner_chatter() {
     }
     id = self_view->player->get_entity_id();
     if (id != NO_ENTITY_ID) {
-        text = (char *)get_partner_custom_text(chatter_id, id);
+        text = get_partner_custom_text(chatter_id, id);
         if (text != 0) {
             TWindowCtrl::open(id, text, 0x1B);
         } else {
