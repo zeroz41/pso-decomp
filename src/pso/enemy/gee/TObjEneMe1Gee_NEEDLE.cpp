@@ -100,7 +100,3 @@ void TObjEneMe1Gee_NEEDLE::queue_destruction() {
         TObject::queue_destruction();
     }
 }
-
-Vec *TNeedleShoot::get_shoot_data() {
-    return &prev_pos;
-}

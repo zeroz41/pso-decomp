@@ -348,3 +348,7 @@ void TNeedleShoot::queue_destruction() {
 }
 
 void TNeedleShoot::on_target_hit(TObjCollidable *) {}
+
+Vec *TNeedleShoot::get_shoot_data() {
+    return &prev_pos;
+}
