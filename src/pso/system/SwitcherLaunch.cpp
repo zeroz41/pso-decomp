@@ -69,7 +69,7 @@ s32 launch_switcher_dol(const char *url) {
     GXDrawDone();
     memset(buf, 0, sizeof(buf) - 1);
     strcpy(buf, url);
-    set_shared_memory_data((u8 *)buf, strlen(buf) + 1);
+    set_shared_memory_data(buf, strlen(buf) + 1);
     launch_iwanaga_dol((DolHeader *)v, r);
     return 1;
 }

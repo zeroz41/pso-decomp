@@ -29,7 +29,7 @@ void set_lobby_state_byte_flag(void);
 // The GSL archive close hook: hands the archive's entries to gsl_archive_close_stub.
 void on_gsl_archive_close(char *filename, GslArchiveEntry *entries, s32 count);
 // Reads and decrypts an encrypted archive; size receives its decompressed size.
-void *load_encrypted_text_archive(char *name, s32 *size);
+void *load_encrypted_text_archive(const char *name, s32 *size);
 // Loads name.pr2 and its relocations name.pr3 as one named resource file; returns its root.
 void **load_text_resource_pair(const char *name);
 // The named resource files: load, relocate and register under resource_load_task_root.

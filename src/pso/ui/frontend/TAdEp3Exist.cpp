@@ -33,7 +33,7 @@ const NJS_POINT2 serial_access_window_size = { 470.0f, 32.0f };
 
 TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     char flag[16];
-    u8 save[16];
+    char save[16];
     s32 res;
     bool ok;
     bool go;
@@ -45,7 +45,7 @@ TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     state = 0;
     next_state = 0;
     flag[0] = 0;
-    res = load_and_verify_character_save(flag, (char *)save);
+    res = load_and_verify_character_save(flag, save);
     ok = false;
     if (res != 0) {
         if (flag[0] != 0) {

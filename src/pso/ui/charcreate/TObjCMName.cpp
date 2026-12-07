@@ -1793,7 +1793,7 @@ void TObjCMName::run_task() {
         if (ticks > 1) {
             kb = new TKeyBoardControl(this, CHARACTER_NAME_LENGTH, 0, 0, TChCrEffCtrlPl::get_clamped_player_index());
             keyboard = kb;
-            (keyboard)->set_text((char *)appearance->name);
+            (keyboard)->set_text(appearance->name);
             scale = TObjCMMainMenu::get_scale();
             pos.x = 148.0f;
             pos.y = 137.0f * scale;

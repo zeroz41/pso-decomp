@@ -427,8 +427,8 @@ void TWindowSubShortMail::run_task() {
             state = 24;
         } else if (confirm_window->is_child_visible()) {
             if (confirm_window->get_selected_value() == 0) {
-                void *b = keyboard->realloc_buffer();
-                set_short_mail_text((char *)b);
+                char *b = keyboard->realloc_buffer();
+                set_short_mail_text(b);
                 ::operator delete[](b);
                 state = 1;
             } else {

@@ -527,7 +527,7 @@ void *QuestDownloadFile::alloc_download_quest(s32 size, s32 *out_size) {
     return ret;
 }
 
-void *load_encrypted_text_archive(char *name, s32 *out_size) {
+void *load_encrypted_text_archive(const char *name, s32 *out_size) {
     s32 size;
     s32 h;
     QuestDownloadFile *buf;
@@ -583,7 +583,7 @@ void **load_text_resource_pair(const char *name) {
 
 void *load_encrypted_archive_data(const char *name) {
     s32 size;
-    u8 *data = (u8 *)load_encrypted_text_archive((char *)name, &size);
+    u8 *data = (u8 *)load_encrypted_text_archive(name, &size);
 
     return load_rel_data_file(name, data, size);
 }

@@ -1777,10 +1777,10 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
         } else {
             debug_printf_at(pack_debug_text_position(15, 2), stelth_debug_appear_roof);
         }
-        queue_debug_text(pack_debug_text_position(0, 4), (char *)stelth_debug_tecniq_attack);
-        queue_debug_text(pack_debug_text_position(0, 3), (char *)stelth_debug_stelth_on);
-        queue_debug_text(pack_debug_text_position(0, 6), (char *)stelth_debug_stelth_off);
-        queue_debug_text(pack_debug_text_position(0, 5), (char *)stelth_debug_warp);
+        queue_debug_text(pack_debug_text_position(0, 4), stelth_debug_tecniq_attack);
+        queue_debug_text(pack_debug_text_position(0, 3), stelth_debug_stelth_on);
+        queue_debug_text(pack_debug_text_position(0, 6), stelth_debug_stelth_off);
+        queue_debug_text(pack_debug_text_position(0, 5), stelth_debug_warp);
         if (is_alternate_variant()) {
             debug_printf_at(pack_debug_text_position(0, 9), stelth_debug_tex_spigell);
         } else {

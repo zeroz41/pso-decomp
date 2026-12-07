@@ -59,7 +59,7 @@ TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
                   get_window_layout_position(89)) {
     s32 title_len;
     WindowHeading *display;
-    u8 *str;
+    const char *str;
 
     this->m_name = TWindowSubAreaMapDisp::class_name;
     if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
@@ -67,13 +67,13 @@ TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
         text_builder_append((const char *)(get_message_text(103)));
         append_text_space();
         append_padded_number((get_window_count_ratio_value()), (2U));
-        str = (u8 *)get_shared_text_buffer();
+        str = get_shared_text_buffer();
     } else {
-        str = (u8 *)(get_floor_destination_name(get_current_floor_area()));
+        str = get_floor_destination_name(get_current_floor_area());
     }
-    title_len = (s32)measure_string_len((const char *)str);
+    title_len = (s32)measure_string_len(str);
     title = new char[title_len + 1];
-    strncpy(title, (const char *)str, (u32)title_len + 1);
+    strncpy(title, str, (u32)title_len + 1);
     display = new WindowHeading(title, client_index);
     heading = display;
     this->manual_scroll = 0;

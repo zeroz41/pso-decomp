@@ -69,7 +69,8 @@ void get_isao_trial_params(const char **number, const char **domain, const char 
     pages[11] = "file:/isao/case11/menu.htm";
 }
 
-s32 set_shared_memory_data(u8 *src, u32 size) {
+s32 set_shared_memory_data(const void *data, u32 size) {
+    const u8 *src = (const u8 *)data;
     u8 *dst;
     u32 i;
     if ((s32) shared_memory_ready == 0) {
