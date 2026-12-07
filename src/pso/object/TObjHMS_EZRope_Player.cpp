@@ -196,7 +196,7 @@ void TObjHMS_EZRope_Player::draw_rope() {
     for (; rec->count >= 2; rec++, ang++) {
         for (n = rec->count - 1; n > 0; n--, pt++) {
             push_matrix();
-            translate_matrix_vec3((u8 *)(0), (u8 *)pt);
+            translate_matrix_vec3(0, pt);
             VecCopy(&d, &pt[1]);
             subtract_vector(&d, pt);
             if (0.0f == vector_length(&d)) {
@@ -234,7 +234,7 @@ void TObjHMS_EZRope_Player::draw_rope() {
         for (b = colliders; b->radius >= 0.0f; b++) {
             f32 s;
             push_matrix();
-            translate_matrix_vec3((u8 *)(0), (u8 *)&b->center);
+            translate_matrix_vec3(0, &b->center);
             s = 0.2f * b->radius;
             scale_matrix(0, s, s, s);
             draw_chunk_object(&debug_chunk_b_object);

@@ -307,7 +307,7 @@ void TObjEneDelDepth::render() {
     v.y += this->drawOffsetY;
     post_translate_matrix(&v.x);
     rotate_matrix_y(0, this->rotation.y);
-    scale_matrix_vec3(0, (u8 *)&this->drawScale);
+    scale_matrix_vec3(0, &this->drawScale);
     this->motionController->draw_model_part();
     pop_matrix();
     end_effect_render();
@@ -328,7 +328,7 @@ s32 TObjEneDelDepth::draw_if_visible() {
             v.y += this->drawOffsetY;
             post_translate_matrix(&v.x);
             rotate_matrix_y(0, this->rotation.y);
-            scale_matrix_vec3(0, (u8 *)&this->drawScale);
+            scale_matrix_vec3(0, &this->drawScale);
             this->motionController->draw_model_part();
             pop_matrix();
             restore_render_scissor(1);
@@ -1150,7 +1150,7 @@ void TObjEneDelDepthBomb::render() {
     pop_matrix();
     push_matrix();
     translate_matrix(0, position.x, 0.1f + groundHeight, position.z);
-    direction_to_rotation_xz((u8 *)&ground_normal, &rotationX, &rotationZ);
+    direction_to_rotation_xz(&ground_normal, &rotationX, &rotationZ);
     rotate_matrix_z(0, rotationZ);
     rotate_matrix_x(0, rotationX + ANGLE_DEGREES(90));
     f32 height = position.y - groundHeight;

@@ -675,7 +675,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     }
     tentacle_matrices = new GC_Mtx[4];
     for (i = 0; i < ARRAY_COUNT(tentacles); i++) {
-        set_matrix_identity((u8 *)tentacle_matrices[i]);
+        set_matrix_identity(tentacle_matrices[i]);
         tentacles[i] = new TBoss2Tentacle(&part_group, tentacle_matrices[i], i);
     }
     Vec v = { 10000.0f, 10000.0f, 10000.0f };
@@ -725,7 +725,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     body_color.b = 1.0f;
     node_matrices = new GC_Mtx[12];
     for (i = 0; i < 12; i++) {
-        set_matrix_identity((u8 *)node_matrices[i]);
+        set_matrix_identity(node_matrices[i]);
     }
     for (m = 0; m < ARRAY_COUNT(splash_ctrls); m++) {
         splash_ctrls[m] = NULL;

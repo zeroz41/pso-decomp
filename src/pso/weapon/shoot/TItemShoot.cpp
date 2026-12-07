@@ -113,7 +113,7 @@ TItemShoot::TItemShoot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 l
     m_dir.y *= scale;
     m_dir.z *= scale;
     rot.y = (s32)(RADIANS_TO_ANGLE * atan2_float(m_dir.x, m_dir.z));
-    direction_to_rotation_xz((u8 *)&m_dir, &rot.x, &rot.z);
+    direction_to_rotation_xz(&m_dir, &rot.x, &rot.z);
     star_light = NULL;
     m_owner_item_id = owner->get_item_id();
     disallow_rendering();

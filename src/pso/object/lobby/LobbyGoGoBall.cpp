@@ -371,7 +371,7 @@ void TObjGoGoBall::render() {
     }
     rotation.x += (s32)(DEGREES_TO_ANGLE * (7.0f * len));
     push_matrix_from(0);
-    translate_matrix_vec3((u8 *)(0), (u8 *)&pos);
+    translate_matrix_vec3(0, &pos);
     rate = 0.15f * gogo_ball_configuration.radius;
     scale_matrix(0, rate, rate, rate);
     set_constant_material((const NJS_ARGB *)((&color)));
@@ -542,7 +542,7 @@ void TObjGoGoBall::draw_shadow_quads(Vec *pos, Vec *dir, s32 angle, Vec *scale, 
     if (blob_shadow_texture_list == NULL) {
         return;
     }
-    direction_to_rotation_xz((u8 *)dir, &rot.x, &rot.z);
+    direction_to_rotation_xz(dir, &rot.x, &rot.z);
     push_matrix();
     post_translate_matrix(&pos->x);
     translate_matrix(0, 0.0f, 0.3f, 0.0f);

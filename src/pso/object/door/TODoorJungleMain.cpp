@@ -145,8 +145,8 @@ void TODoorJungleMain::run_task() {
             if (++smoke_timer % 30 == 0) {
                 Vec a = { 40.0f, 0.0f, 0.0f };
                 Vec b = { -40.0f, 0.0f, 0.0f };
-                set_matrix_identity((u8 *)&mtx);
-                translate_matrix_vec3((u8 *)&mtx, (u8 *)&this->position);
+                set_matrix_identity(mtx);
+                translate_matrix_vec3(mtx, &this->position);
                 rotate_matrix_y(mtx, this->rotation.y);
                 matrix_mult_vec(mtx, &a, &a);
                 matrix_mult_vec(mtx, &b, &b);

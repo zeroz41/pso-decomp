@@ -1368,7 +1368,7 @@ void TObjPlayer::draw_body(s32 detail) {
     push_matrix();
     VecCopy(&pos, &position);
     pos.y += death_sink.offset;
-    translate_matrix_vec3((u8 *)(0), (u8 *)&pos);
+    translate_matrix_vec3(0, &pos);
     rotate_matrix_y(0, rotation.y);
     if (scale_state.is_scaled()) {
         scale = scale_state.get_scale();
@@ -1450,7 +1450,7 @@ void TObjPlayer::draw_projected_shadow(Vec *scale, s32 force_draw) {
     s32 b;
     get_anim_node_position(1, &v);
     push_matrix();
-    direction_to_rotation_xz((u8 *)&this->TObjChara::ground_normal, &a, &b);
+    direction_to_rotation_xz(&this->TObjChara::ground_normal, &a, &b);
     translate_matrix(0, v.x, player_shadow_lift + position.y, v.z);
     rotate_matrix_z(0, b);
     rotate_matrix_x(0, a);
@@ -5399,7 +5399,7 @@ s32 TObjPlayer::try_pickup_item() {
 
 void TObjPlayer::draw() {
     push_matrix();
-    translate_matrix_vec3((u8 *)(0), (u8 *)(this->get_position_ptr()));
+    translate_matrix_vec3(0, this->get_position_ptr());
     rotate_matrix_y(0, this->rotation.y);
     calc_joint_matrices(current_motion, player_zero, joint_matrices);
     pop_matrix();
@@ -5407,7 +5407,7 @@ void TObjPlayer::draw() {
 
 void TObjPlayer::draw(f32 at_frame) {
     push_matrix();
-    translate_matrix_vec3(NULL, (u8 *)get_position_ptr());
+    translate_matrix_vec3(NULL, get_position_ptr());
     rotate_matrix_y(NULL, rotation.y);
     calc_joint_matrices(current_motion, at_frame, joint_matrices);
     pop_matrix();

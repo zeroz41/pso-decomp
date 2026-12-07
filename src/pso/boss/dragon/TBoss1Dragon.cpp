@@ -2496,7 +2496,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
             }
             if (!(this->motion_flags & MOTION_BLENDING)) {
                 this->spawn_trap(0x4003AD0D);
-                direction_to_rotation_xz((u8 *)&this->breath_direction, &rotation.x, &rotation.z);
+                direction_to_rotation_xz(&this->breath_direction, &rotation.x, &rotation.z);
                 this->impactAge = (this->impactAge + 1);
                 if ((s32)this->impactAge >= 2) {
                     new TBoss1DragonEffBreath(&this->sub_tasks, &this->breath_origin, &this->breath_direction);
@@ -3997,7 +3997,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                 start_pad_rumble_all(0xA0, 15);
             }
             if (this->frame >= 25.0f && this->frame < 40.0f) {
-                direction_to_rotation_xz((u8 *)&this->breath_direction, &rot.x, &rot.z);
+                direction_to_rotation_xz(&this->breath_direction, &rot.x, &rot.z);
                 if (this->breath_particles[0] == 0) {
                     this->breath_particles[0] = spawn_particle_effect_with_rotation(
                         &this->breath_origin, &rot, this->effectResource->particle_ids[5], 0x40);
@@ -4803,7 +4803,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             case 5:
                 if (this->frame < 150.0f) {
                     Angle3 rot;
-                    direction_to_rotation_xz((u8 *)&this->breath_direction, &rot.x, &rot.z);
+                    direction_to_rotation_xz(&this->breath_direction, &rot.x, &rot.z);
                     if (this->breath_particles[0] == 0) {
                         this->breath_particles[0] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
                             &this->breath_origin, &rot, this->effectResource->particle_ids[5], 0x40);
@@ -4870,7 +4870,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             case 4:
                 if (this->frame < 155.0f) {
                     Angle3 rot;
-                    direction_to_rotation_xz((u8 *)&this->breath_direction, &rot.x, &rot.z);
+                    direction_to_rotation_xz(&this->breath_direction, &rot.x, &rot.z);
                     if (this->breath_particles[0] == 0) {
                         this->breath_particles[0] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
                             &this->breath_origin, &rot, this->effectResource->particle_ids[5], 0x40);
@@ -4934,7 +4934,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
             case 5:
                 if (this->frame < 150.0f) {
                     Angle3 rot;
-                    direction_to_rotation_xz((u8 *)&this->breath_direction, &rot.x, &rot.z);
+                    direction_to_rotation_xz(&this->breath_direction, &rot.x, &rot.z);
                     if (this->breath_particles[0] == 0) {
                         this->breath_particles[0] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
                             &this->breath_origin, &rot, this->effectResource->particle_ids[5], 0x40);

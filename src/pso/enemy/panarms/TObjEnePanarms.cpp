@@ -367,7 +367,7 @@ void TObjEnePanarms::draw_shadow() {
         push_matrix();
         translate_matrix(0, __fmadds(0.25f, this->position.x, 0.75f * draw_positions[0].x), 0.2f + this->ground_y,
                          __fmadds(0.25f, this->position.z, 0.75f * draw_positions[0].z));
-        direction_to_rotation_xz((u8 *)&ground_normal, &angle_x, &angle_z);
+        direction_to_rotation_xz(&ground_normal, &angle_x, &angle_z);
         rotate_matrix_z(0, angle_z);
         rotate_matrix_y(NULL, rotation.y);
         rotate_matrix_x(0, angle_x + ANGLE_DEGREES(90));

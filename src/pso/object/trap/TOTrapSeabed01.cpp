@@ -385,8 +385,8 @@ void TOTrapSeabed01::play_sounds() {
         new TObjSuisoChip(this, &params);
         Vec v = params.chip.pos;
         v.y = 0.0f;
-        set_matrix_identity((u8 *)m);
-        translate_matrix_vec3((u8 *)m, (u8 *)&position);
+        set_matrix_identity(m);
+        translate_matrix_vec3(m, &position);
         rotate_matrix_y(m, rotation.y);
         matrix_mult_vec(m, &v, &v);
         TParticleCtrl *particle = spawn_particle_effect(&v, 139);

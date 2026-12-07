@@ -165,7 +165,7 @@ void TObjCGrass::render() {
     for (i = 0; i < fragment_count; i++) {
         if (!(fragments[i].flags & 1)) {
             push_matrix_from(0);
-            translate_matrix_vec3((u8 *)(0), (u8 *)&fragments[i].position);
+            translate_matrix_vec3(0, &fragments[i].position);
             rotate_matrix_y(0, fragments[i].yaw);
             draw_model_motion(model, current_motion, this->frame);
             set_default_alpha_blend();

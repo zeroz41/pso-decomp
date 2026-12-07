@@ -357,7 +357,7 @@ void TObjEnePanBARA::update_linked_effect() {
         push_matrix();
         shadow_position.y += 0.2f;
         post_translate_matrix(&shadow_position.x);
-        direction_to_rotation_xz((u8 *)&ground_normal, &tilt_x, &tilt_z);
+        direction_to_rotation_xz(&ground_normal, &tilt_x, &tilt_z);
         rotate_matrix_z(NULL, tilt_z);
         rotate_matrix_y(NULL, rotation.y);
         rotate_matrix_x(NULL, tilt_x + ANGLE_DEGREES(90));

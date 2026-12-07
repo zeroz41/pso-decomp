@@ -162,7 +162,7 @@ void TOCtrlDubchik::render() {
         pop_matrix();
     }
     push_matrix();
-    direction_to_rotation_xz((u8 *)&ground_normal, &rot_x, &rot_z);
+    direction_to_rotation_xz(&ground_normal, &rot_x, &rot_z);
     translate_matrix(0, shadow_pos.x, 0.3f + shadow_pos.y, shadow_pos.z);
     rotate_matrix_z(NULL, rot_z);
     rotate_matrix_x(NULL, rot_x);

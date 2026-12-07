@@ -941,7 +941,7 @@ void TObjEneDD::update_primary_light() {
 
 void TObjEneDD::draw_oriented_shadow(const Vec *position, const Vec *normal, s32 angle, const Vec *scale) {
     s32 rot[3];
-    direction_to_rotation_xz((u8 *)normal, &rot[0], &rot[2]);
+    direction_to_rotation_xz(normal, &rot[0], &rot[2]);
     push_matrix();
     post_translate_matrix(&position->x);
     translate_matrix(0, 0.0f, 0.3f, 0.0f);

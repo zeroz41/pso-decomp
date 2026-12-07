@@ -432,10 +432,9 @@ void direction_to_rotation_yx(Vec *dir, s32 *rot_a, s32 *rot_b) {
     *rot_b = RADIANS_TO_ANGLE * atan2_float(dir->y, newton_sqrtf(dir->z * dir->z + dir->x * dir->x));
 }
 
-void direction_to_rotation_xz(u8 *dir, s32 *rot_a, s32 *rot_b) {
-    Vec *v = (Vec *)dir;
-    *rot_b = -(s32)(RADIANS_TO_ANGLE * atan2_float(v->x, v->y));
-    *rot_a = RADIANS_TO_ANGLE * atan2_float(v->z, newton_sqrtf(v->x * v->x + v->y * v->y));
+void direction_to_rotation_xz(const Vec *dir, s32 *rot_a, s32 *rot_b) {
+    *rot_b = -(s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->y));
+    *rot_a = RADIANS_TO_ANGLE * atan2_float(dir->z, newton_sqrtf(dir->x * dir->x + dir->y * dir->y));
 }
 
 void direction_to_rotation_xy(Vec *dir, s32 *rot_a, s32 *rot_b) {

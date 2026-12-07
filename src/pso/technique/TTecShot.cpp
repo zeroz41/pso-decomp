@@ -55,7 +55,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect()
     if (0.0f != vector_length(&this->direction)) {
         normalize_vector(&this->direction);
     }
-    direction_to_rotation_xz((u8 *)&this->direction, &this->angles[0], &this->angles[2]);
+    direction_to_rotation_xz(&this->direction, &this->angles[0], &this->angles[2]);
     this->collisionBody.offset.x = 0.0f;
     this->collisionBody.offset.y = 0.0f;
     this->collisionBody.offset.z = 0.0f;
@@ -124,7 +124,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     if (0.0f != vector_length(&this->direction)) {
         normalize_vector(&this->direction);
     }
-    direction_to_rotation_xz((u8 *)&this->direction, &this->angles[0], &this->angles[2]);
+    direction_to_rotation_xz(&this->direction, &this->angles[0], &this->angles[2]);
     this->collisionBody.offset.x = 0.0f;
     this->collisionBody.offset.y = 0.0f;
     this->collisionBody.offset.z = 0.0f;

@@ -3176,7 +3176,7 @@ void TObjEnemy::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
 
     (void)&subtractive_rng_ratio_divisor;
     push_matrix();
-    direction_to_rotation_xz((u8 *)&ground_normal, &rotationX, &rotationZ);
+    direction_to_rotation_xz(&ground_normal, &rotationX, &rotationZ);
     translate_matrix(0, position.x, 0.3f + position.y, position.z);
     rotate_matrix_z(0, rotationZ);
     rotate_matrix_x(0, rotationX);

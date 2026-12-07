@@ -389,7 +389,7 @@ void TObjFish::render() {
         f = fish;
         n = (s32)fish_count;
         push_matrix();
-        translate_matrix_vec3(0, (u8 *)&position);
+        translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, rotation.y);
         if (camera_ctrl_instance != NULL) {
             d.x = camera_ctrl_instance->pos.x - position.x;

@@ -63,7 +63,7 @@ void TObjNpcEnemy::render() {
         }
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(this->texlist));
         push_matrix_from(0);
-        translate_matrix_vec3(0, ((u8 *)&this->position));
+        translate_matrix_vec3(0, &this->position);
         entry = this->entry;
         translate_matrix(0, 0.0f, entry->y_offset, 0.0f);
         rotate_matrix_y(0, this->rotation.y);

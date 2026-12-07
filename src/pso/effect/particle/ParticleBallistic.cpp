@@ -237,7 +237,7 @@ void TParticleBallistic::render() {
         at.y = sprite.pos.y + sprite.offset.y;
         at.z = sprite.pos.z + sprite.offset.z;
         Angle3 angles = ballistic_zero_angles;
-        direction_to_rotation_xz((u8 *)&velocity, &angles.x, &angles.z);
+        direction_to_rotation_xz(&velocity, &angles.x, &angles.z);
         push_matrix();
         post_translate_matrix(&at.x);
         scale_matrix(0, sprite.scale_x, sprite.scale_x, sprite.scale_x);

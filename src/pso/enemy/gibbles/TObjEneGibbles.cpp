@@ -375,9 +375,9 @@ void TObjEneGibbles::render() {
             v.y += this->jump_height;
             break;
         }
-        translate_matrix_vec3(NULL, (u8 *)&v);
+        translate_matrix_vec3(NULL, &v);
         rotate_matrix_y(NULL, this->rotation.y);
-        scale_matrix_vec3(NULL, (u8 *)&scale);
+        scale_matrix_vec3(NULL, &scale);
         gibbles_render_node_index = 0;
         gibbles_render_rotation_x = this->head_angle;
         set_chunk_model_node_callback(gibbles_render_node_callback);
@@ -1721,7 +1721,7 @@ void TObjEneGibbles::render_and_get_joint_pos(Vec *out, s32 node) {
     push_matrix_from(identity_matrix);
     post_translate_matrix(&position.x);
     rotate_matrix_y(NULL, rotation.y);
-    scale_matrix_vec3(NULL, (u8 *)&scale);
+    scale_matrix_vec3(NULL, &scale);
     set_motion_packed_rotation();
     calc_joint_matrices(frame);
     clear_motion_packed_rotation();

@@ -582,7 +582,7 @@ void TObjEneSlimeOne::render() {
             post_translate_matrix(&v.x);
         }
         rotate_matrix_y(0, this->rotation.y);
-        scale_matrix_vec3(0, (u8 *)&this->draw_scale);
+        scale_matrix_vec3(0, &this->draw_scale);
         this->animation->draw(deferred);
         pop_matrix();
         end_effect_render();
@@ -1299,7 +1299,7 @@ void TObjEneSlimeOne::render_trail() {
     push_matrix();
     post_translate_matrix(&c.x);
     rotate_matrix_y(0, ang);
-    scale_matrix_vec3((u8 *)(0), (u8 *)&b);
+    scale_matrix_vec3(0, &b);
     t = slime_tail_attack_id_pair[this->variant];
     set_texture_list(get_bml_texlist(this->model_archive, t));
     draw_chunk_object(get_bml_model(this->model_archive, t));
@@ -1385,7 +1385,7 @@ void TObjEneSlimeWaterBomb::render() {
     f32 width;
     push_matrix();
     translate_matrix(0, position.x, 0.1f + ground_height, position.z);
-    direction_to_rotation_xz((u8 *)&ground_normal, &angle_x, &angle_z);
+    direction_to_rotation_xz(&ground_normal, &angle_x, &angle_z);
     rotate_matrix_z(0, angle_z);
     rotate_matrix_x(0, angle_x + ANGLE_DEGREES(90));
     height = position.y - ground_height;
@@ -1579,7 +1579,7 @@ void TObjEneSlimeTailAttack::draw_body() {
         VecCopy(&body_center, &pose.attachment);
     } else {
         push_material_fade((f32)fade);
-        scale_matrix_vec3(0, (u8 *)&stretch_scale);
+        scale_matrix_vec3(0, &stretch_scale);
         reset_slime_tail_node_index();
         set_chunk_model_node_callback(capture_slime_tail_node);
         this->draw();
@@ -1640,7 +1640,7 @@ void TObjEneSlimeTailAttack::draw_blob_shadows() {
         if (project_actor_to_ground(this, &v, &normal) != 0) {
             push_matrix();
             translate_matrix(0, v.x, 0.1f + v.y, v.z);
-            direction_to_rotation_xz((u8 *)&normal, &angle_x, &angle_z);
+            direction_to_rotation_xz(&normal, &angle_x, &angle_z);
             rotate_matrix_z(0, angle_z);
             rotate_matrix_x(0, angle_x + ANGLE_DEGREES(90));
             scale_matrix(0, 0.75f, 0.75f, 0.75f);

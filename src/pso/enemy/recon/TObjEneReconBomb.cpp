@@ -167,7 +167,7 @@ void TObjEneReconBomb::render() {
     pop_matrix();
     push_matrix();
     translate_matrix(0, position.x, 0.1f + ground_y, position.z);
-    direction_to_rotation_xz((u8 *)&ground_normal, &rot_a, &rot_b);
+    direction_to_rotation_xz(&ground_normal, &rot_a, &rot_b);
     rotate_matrix_z(0, rot_b);
     rotate_matrix_x(0, rot_a + ANGLE_DEGREES(90));
     height = position.y - ground_y;

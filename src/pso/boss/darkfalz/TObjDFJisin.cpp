@@ -738,7 +738,7 @@ void TObjDFHorming::run_task() {
             if (i == 1) {
                 VecCopy(&d, &body_center);
                 subtract_vector(&d, &prev_position);
-                direction_to_rotation_xz((u8 *)&d, &rotation.x, &rotation.z);
+                direction_to_rotation_xz(&d, &rotation.x, &rotation.z);
                 rotation.y = 0;
                 effects[i]->set_direction(&rotation);
             }

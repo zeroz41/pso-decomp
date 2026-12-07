@@ -1837,7 +1837,7 @@ void TObjEneBm5Wolf::render() {
         }
         if (detail != 0) {
             if ((s16)this->mode != 16) {
-                direction_to_rotation_xz((u8 *)&this->ground_normal, &rot[0], &rot[2]);
+                direction_to_rotation_xz(&this->ground_normal, &rot[0], &rot[2]);
                 push_matrix();
                 post_translate_matrix(&this->position.x);
                 translate_matrix(0, 0.0f, 0.3f, 0.0f);

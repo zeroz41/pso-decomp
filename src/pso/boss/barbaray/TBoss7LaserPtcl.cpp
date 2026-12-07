@@ -94,7 +94,7 @@ void TBoss7LaserPtcl::run_task() {
         step.y *= 8.0f;
         step.z *= 8.0f;
         angles.y = (s32)(RADIANS_TO_ANGLE * atan2_float(step.x, step.z));
-        direction_to_rotation_xz((u8 *)&step, &angles.x, &angles.z);
+        direction_to_rotation_xz(&step, &angles.x, &angles.z);
         for (n = (s32)travel_distance / 8; n != 0; n--) {
             create_oneshot_particle_emitter(&point, &angles, 518, 0x40);
             create_oneshot_particle_emitter(&point, &angles, 519, 0x40);
@@ -123,12 +123,10 @@ void TBoss7LaserPtcl::destroy_particles() {
     } while (n != 0);
 }
 
-void TBoss7LaserPtcl::calc_position(u8 *origin, u8 *direction) {
-    const Vec *from = (const Vec *)origin;
-    const Vec *dir = (const Vec *)direction;
-    position.x = __fmadds(2.0f, 5.0f * dir->x, from->x);
-    position.y = __fmadds(5.0f, dir->y, from->y);
-    position.z = __fmadds(5.0f, dir->z, from->z);
+void TBoss7LaserPtcl::calc_position(Vec *origin, Vec *direction) {
+    position.x = __fmadds(2.0f, 5.0f * direction->x, origin->x);
+    position.y = __fmadds(5.0f, direction->y, origin->y);
+    position.z = __fmadds(5.0f, direction->z, origin->z);
 }
 
 void TBoss7LaserPtcl::init_laser() {

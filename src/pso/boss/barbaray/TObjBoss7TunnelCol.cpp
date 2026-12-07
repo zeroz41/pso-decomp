@@ -475,8 +475,8 @@ s32 TObjBoss7TunnelSegment::is_in_camera_range() {
 }
 
 void TObjBoss7TunnelSegment::update_collision() {
-    set_matrix_identity((u8 *)matrix);
-    translate_matrix_vec3((u8 *)matrix, (u8 *)&position);
+    set_matrix_identity(matrix);
+    translate_matrix_vec3(matrix, &position);
     rotate_matrix_yxz(matrix, rotation_x, rotation_y, rotation_z);
 }
 

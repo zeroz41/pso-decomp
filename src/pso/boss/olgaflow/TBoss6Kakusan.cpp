@@ -124,7 +124,7 @@ void TBoss6Kakusan::run_task() {
         particle->set_position(&position);
         VecCopy(&step, &position);
         subtract_vector(&step, &prev_position);
-        direction_to_rotation_xz((u8 *)&step, &rot.x, &rot.z);
+        direction_to_rotation_xz(&step, &rot.x, &rot.z);
         rot.y = 0;
         particle->set_direction(&rot);
     }

@@ -313,7 +313,7 @@ void TLockOnCursor::render() {
 }
 
 void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 action) {
-    f32 offset[3];
+    Vec offset;
     f32 y;
     s32 color_index;
     TObjPlayer *player;
@@ -325,8 +325,8 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 act
                 set_texture_list(&shared_effect_texture_list);
                 y = body->radius;
                 push_matrix();
-                offset_point_toward_camera(&body->center, (Vec *)&offset, y);
-                translate_matrix_vec3((u8 *)(0), (u8 *)&offset);
+                offset_point_toward_camera(&body->center, &offset, y);
+                translate_matrix_vec3(0, &offset);
                 rotate_matrix_y(0, camera_ctrl_instance->yaw);
                 begin_effect_render();
                 push_matrix();
@@ -1247,7 +1247,7 @@ void render_marker(TMainCursor *main_cursor) {
     y = main_cursor->height;
     push_matrix();
     offset_point_toward_camera(&main_cursor->position, &offset, main_cursor->size);
-    translate_matrix_vec3((u8 *)(0), (u8 *)&offset);
+    translate_matrix_vec3(0, &offset);
     rotate_matrix_y(0, camera_ctrl_instance->yaw);
     push_matrix();
     rotate_matrix_z(0, ANGLE_DEGREES(60));

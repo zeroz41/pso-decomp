@@ -301,7 +301,7 @@ void TTecGiFoieFlame::run_task() {
         rot.x = 0;
         rot.y = 0;
         rot.z = 0;
-        direction_to_rotation_xz((u8 *)&dir, &rot.x, &rot.z);
+        direction_to_rotation_xz(&dir, &rot.x, &rot.z);
         particles[0]->set_position(&pos);
         particles[0]->set_direction(&rot);
     } else {

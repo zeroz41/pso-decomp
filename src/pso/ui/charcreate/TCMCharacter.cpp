@@ -552,7 +552,7 @@ void TCMCharacter::draw_creation_figure() {
     {
         char_creation_figure_draw_flag = 1;
         push_matrix();
-        translate_matrix_vec3(0, (u8 *)&position);
+        translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, creation_figure_rotation_y);
         set_texture_list(&char_select_current_entry->body_textures.textures.list);
         this->draw_player_model();

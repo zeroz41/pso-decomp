@@ -272,7 +272,7 @@ void TPhotonBlastSummon::spawn_photon_blast_attachment_effects(s32 kind) {
                 rotate_matrix_y(0, rotation.y);
                 matrix_mult_vec(0, &dir, &dir);
                 pop_matrices(1);
-                direction_to_rotation_xz((u8 *)&dir, &rot.x, &rot.z);
+                direction_to_rotation_xz(&dir, &rot.x, &rot.z);
                 rot.y = 0;
             } else {
                 rot.x = 0;

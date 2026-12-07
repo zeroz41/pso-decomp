@@ -154,7 +154,7 @@ void TParticleRadial::render() {
         if ((!is_split_screen() || !(flags & 0x400)) && (texlist != NULL) && (model != NULL)) {
             Angle3 angles = radial_particle_zero_angles;
             Vec at;
-            direction_to_rotation_xz((u8 *)&step, &angles.x, &angles.z);
+            direction_to_rotation_xz(&step, &angles.x, &angles.z);
             if (param->flags & 4) {
                 at.x = sprite.pos.x + sprite.offset.x;
                 at.y = sprite.pos.y + sprite.offset.y;

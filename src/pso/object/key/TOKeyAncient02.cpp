@@ -146,7 +146,7 @@ void TOKeyAncient02::render() {
         object = object->child;
         push_matrix();
         post_translate_matrix(object->pos);
-        scale_matrix_vec3(NULL, (u8 *)&scale);
+        scale_matrix_vec3(NULL, &scale);
         begin_effect_render();
         draw_ginja_model(object->model);
         end_effect_render();

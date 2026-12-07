@@ -100,7 +100,7 @@ void TBoss2Fin::render() {
     for (; seg->count >= 2; pt++, seg++, end++) {
         for (j = seg->count - 1; j > 0; j--, pt++) {
             push_matrix();
-            translate_matrix_vec3(NULL, (u8 *)pt);
+            translate_matrix_vec3(NULL, pt);
             VecCopy(&v, pt + 1);
             subtract_vector(&v, pt);
             if (0.0f == vector_length(&v)) {

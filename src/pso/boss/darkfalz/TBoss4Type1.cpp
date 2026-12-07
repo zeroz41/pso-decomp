@@ -571,7 +571,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
 
     push_matrix();
     set_matrix_identity(0);
-    translate_matrix_vec3(0, (u8 *)&position);
+    translate_matrix_vec3(0, &position);
     rotate_matrix_y(0, rotation.y);
     for (i = 0; i < collider_count; i++) {
         in.x = boss4_type1_xz_offset_table[i].x;
@@ -892,7 +892,7 @@ void TBoss4Type1::update_follow_camera_offsets() {
     best = 0.0f;
     push_matrix();
     set_matrix_identity(0);
-    translate_matrix_vec3(0, (u8 *)&position);
+    translate_matrix_vec3(0, &position);
     rotate_matrix_y(0, rotation.y);
     for (i = 0; i < collider_count; i++) {
         in.x = boss4_type1_xz_offset_table[i].x;

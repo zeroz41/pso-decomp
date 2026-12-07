@@ -877,7 +877,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     tentacle_matrices = new GC_Mtx[4];
     for (s32 i = 0; i < ARRAY_COUNT(tentacles); i++) {
-        set_matrix_identity((u8 *)tentacle_matrices[i]);
+        set_matrix_identity(tentacle_matrices[i]);
         tentacles[i] = new TBoss7Tentacle(&part_group, tentacle_matrices[i], i);
     }
     Vec v = boss7_derolle_c_joint_start_position;
@@ -916,7 +916,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     loop_sound_frames = 0;
     node_matrices = new GC_Mtx[12];
     for (s32 i = 0; i < 12; i++) {
-        set_matrix_identity((u8 *)node_matrices[i]);
+        set_matrix_identity(node_matrices[i]);
     }
     for (s32 i = 0; i < ARRAY_COUNT(splash_ctrls); i++) {
         splash_ctrls[i] = NULL;
@@ -3327,7 +3327,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
             break;
         case 1:
             if (laser_ptcl != NULL) {
-                laser_ptcl->calc_position((u8 *)&part_points[0], (u8 *)&part_points[1]);
+                laser_ptcl->calc_position(&part_points[0], &part_points[1]);
             }
             if (12.0f < frame && laser_ptcl != NULL) {
                 laser_ptcl->destroy_particles();
@@ -3347,7 +3347,7 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
             beam_end = &state_vectors[1];
             frame = 13.0f;
             if (laser_ptcl != NULL) {
-                laser_ptcl->calc_position((u8 *)&part_points[0], (u8 *)&part_points[1]);
+                laser_ptcl->calc_position(&part_points[0], &part_points[1]);
                 laser_ptcl->calc_world_position(beam_end);
                 calc_laser_ray_hit_point(laser_ptcl, &from);
             }

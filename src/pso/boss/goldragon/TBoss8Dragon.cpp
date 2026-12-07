@@ -2016,7 +2016,7 @@ void TBoss8Dragon::state_breath_attack(s32 event) {
                 this->impactAge = 0;
             } else if (!(this->motion_flags & MOTION_BLENDING)) {
                 this->spawn_trap(0x4003AD0D);
-                direction_to_rotation_xz((u8 *)&breath_direction, &rot.x, &rot.z);
+                direction_to_rotation_xz(&breath_direction, &rot.x, &rot.z);
                 this->impactAge++;
                 if (this->impactAge >= 2) {
                     new TBoss8DragonEffBreath(&sub_tasks, &breath_origin, &breath_direction, attack_kind,
@@ -3491,7 +3491,7 @@ void TBoss8Dragon::update_death_state(s32 event) {
                 start_pad_rumble_all(0xA0, 15);
             }
             if (this->frame >= 25.0f && this->frame < 40.0f) {
-                direction_to_rotation_xz((u8 *)&breath_direction, &r.x, &r.z);
+                direction_to_rotation_xz(&breath_direction, &r.x, &r.z);
                 if (this->breath_particles[0] == 0) {
                     this->breath_particles[0] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
                         &breath_origin, &r, this->particle_ids[7], 0x40);
@@ -4413,7 +4413,7 @@ void TBoss8Dragon::update_appearance_state(s32 event) {
             case 5:
                 if (this->frame < 150.0f) {
                     s32 rot[3];
-                    direction_to_rotation_xz((u8 *)&this->breath_direction, &rot[0], &rot[2]);
+                    direction_to_rotation_xz(&this->breath_direction, &rot[0], &rot[2]);
                 } else {
                     this->action_frames = step + 1;
                 }

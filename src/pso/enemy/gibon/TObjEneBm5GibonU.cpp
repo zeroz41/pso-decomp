@@ -2117,7 +2117,7 @@ void TObjEneBm5GibonU::render() {
         }
         if (vis != 0) {
             if (this->mode != 17) {
-                direction_to_rotation_xz((u8 *)&ground_normal, &rot[0], &rot[2]);
+                direction_to_rotation_xz(&ground_normal, &rot[0], &rot[2]);
                 push_matrix();
                 post_translate_matrix(&position.x);
                 translate_matrix(0, 0.0f, 0.3f, 0.0f);

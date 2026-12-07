@@ -260,7 +260,7 @@ s32 TObjSeabedDolphin::initialize_path() {
                                      seabed_dolphin_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &this->path_pitch, &tmp);
+    direction_to_rotation_xz(&d, &this->path_pitch, &tmp);
     this->path_yaw = (s32)(path_angle_units_per_radian[0] * atan2_float(b.x - a.x, b.z - a.z));
     return r;
 }
@@ -280,7 +280,7 @@ s32 TObjSeabedDolphin::update_path_steering() {
                                      this->path_frame + seabed_dolphin_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &tmp, &tmp2);
+    direction_to_rotation_xz(&d, &tmp, &tmp2);
     this->path_pitch =
         approach_angle_limited(this->path_pitch, tmp, seabed_dolphin_path_profiles[this->profile].turn_step);
     old = this->path_yaw;
@@ -416,7 +416,7 @@ s32 TObjJungleEbi::initialize_path() {
     r = sample_clamped_path_position(this->model, this->path, &b, jungle_ebi_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &this->path_pitch, &tmp);
+    direction_to_rotation_xz(&d, &this->path_pitch, &tmp);
     this->path_yaw = (s32)(path_angle_units_per_radian[0] * atan2_float(b.x - a.x, b.z - a.z));
     return r;
 }
@@ -451,7 +451,7 @@ s32 TObjJungleEbi::update_path_follow_rotation(const EbiPathProfile *, f32) {
         Vec d;
         VecCopy(&d, &b);
         subtract_vector(&d, &a);
-        direction_to_rotation_xz((u8 *)(&d), &tmp, &tmp2);
+        direction_to_rotation_xz(&d, &tmp, &tmp2);
     }
     this->path_pitch = approach_angle_limited(this->path_pitch, tmp, e->turn_step);
     old = this->path_yaw;
@@ -585,7 +585,7 @@ s32 TObjJungleBird::initialize_path() {
                                      lobby_pigeon_path_parameters[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &this->path_pitch, &tmp);
+    direction_to_rotation_xz(&d, &this->path_pitch, &tmp);
     this->path_yaw = (s32)(path_angle_units_per_radian[0] * atan2_float(b.x - a.x, b.z - a.z));
     return r;
 }
@@ -605,7 +605,7 @@ s32 TObjJungleBird::update_path_steering() {
                                      this->path_frame + lobby_pigeon_path_parameters[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &tmp, &tmp2);
+    direction_to_rotation_xz(&d, &tmp, &tmp2);
     this->path_pitch =
         approach_angle_limited(this->path_pitch, tmp, lobby_pigeon_path_parameters[this->profile].turn_step);
     old = this->path_yaw;
@@ -705,10 +705,10 @@ void TObjJungleKamome::update() {
     this->cry_delay = cry_delay_left;
     if (cry_delay_left < 0) {
         Vec v = path_zero_vec;
-        set_matrix_identity((u8 *)m);
-        translate_matrix_vec3((u8 *)m, (u8 *)&this->position);
+        set_matrix_identity(m);
+        translate_matrix_vec3(m, &this->position);
         rotate_matrix_y(m, this->rotation.y);
-        translate_matrix_vec3((u8 *)m, (u8 *)&this->path_position);
+        translate_matrix_vec3(m, &this->path_position);
         matrix_mult_vec(m, &v, &v);
         play_sound_effect(0x4BC04, &this->position, 127, 0);
         this->cry_delay = (s32)__fmadds(30.0f, 4.0f * ((1.0f / 32768.0f) * (f32)rand()), 150.0f);
@@ -746,7 +746,7 @@ s32 TObjJungleKamome::initialize_path() {
                                      jungle_seagull_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &this->path_pitch, &tmp);
+    direction_to_rotation_xz(&d, &this->path_pitch, &tmp);
     this->path_yaw = (s32)(path_angle_units_per_radian[0] * atan2_float(b.x - a.x, b.z - a.z));
     return r;
 }
@@ -766,7 +766,7 @@ s32 TObjJungleKamome::update_path_steering() {
                                      this->path_frame + jungle_seagull_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &tmp, &tmp2);
+    direction_to_rotation_xz(&d, &tmp, &tmp2);
     this->path_pitch =
         approach_angle_limited(this->path_pitch, tmp, jungle_seagull_path_profiles[this->profile].turn_step);
     old = this->path_yaw;
@@ -904,10 +904,10 @@ void TObjLobbyPigeon::update() {
     if (--this->random_delay < 0) {
         Mtx34 m;
         Vec v = lobby_pigeon_zero_vec;
-        set_matrix_identity((u8 *)m);
-        translate_matrix_vec3((u8 *)m, (u8 *)&this->position);
+        set_matrix_identity(m);
+        translate_matrix_vec3(m, &this->position);
         rotate_matrix_y(m, this->rotation.y);
-        translate_matrix_vec3((u8 *)m, (u8 *)&this->path_position);
+        translate_matrix_vec3(m, &this->path_position);
         matrix_mult_vec(m, &v, &v);
         this->random_delay = (s32)FUSED_MUL_ADD(30.0f, (4.0f * ((1.0f / 32768.0f) * (f32)rand())), 150.0f);
     }
@@ -975,7 +975,7 @@ s32 TObjLobbyPigeon::initialize_lobby_pigeon_path() {
     r = sample_clamped_path_position(this->model, this->path, &b, lobby_pigeon_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &this->path_pitch, &tmp);
+    direction_to_rotation_xz(&d, &this->path_pitch, &tmp);
     this->path_yaw = (s32)(path_angle_units_per_radian[0] * atan2_float(b.x - a.x, b.z - a.z));
     return r;
 }
@@ -995,7 +995,7 @@ s32 TObjLobbyPigeon::advance_lobby_pigeon_path() {
                                      this->path_frame + lobby_pigeon_path_profiles[this->profile].look_ahead);
     VecCopy(&d, &b);
     subtract_vector(&d, &a);
-    direction_to_rotation_xz((u8 *)&d, &tmp, &tmp2);
+    direction_to_rotation_xz(&d, &tmp, &tmp2);
     this->path_pitch =
         approach_angle_limited(this->path_pitch, tmp, lobby_pigeon_path_profiles[this->profile].turn_step);
     old = this->path_yaw;

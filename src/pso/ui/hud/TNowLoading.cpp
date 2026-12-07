@@ -28,7 +28,7 @@ TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
     dir.x = -ninja_camera.vx;
     dir.y = -ninja_camera.vy;
     dir.z = -ninja_camera.vz;
-    direction_to_rotation_xz((u8 *)&dir, &out[0], &out[2]);
+    direction_to_rotation_xz(&dir, &out[0], &out[2]);
     this->m_position.x = __fmadds(65.0f, ninja_camera.vx, ninja_camera.px);
     this->m_position.y = __fmadds(65.0f, ninja_camera.vy, ninja_camera.py);
     this->m_position.z = __fmadds(65.0f, ninja_camera.vz, ninja_camera.pz);

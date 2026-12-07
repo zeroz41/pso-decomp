@@ -63,7 +63,7 @@ TObjEndingPlayer::TObjEndingPlayer(TObject *parent, EndingPlayerRecord *src) : T
     frame = src->motion.frame;
     pause_motion();
     push_matrix();
-    translate_matrix_vec3(0, (u8 *)&position);
+    translate_matrix_vec3(0, &position);
     rotate_matrix_y(0, rotation.y);
     calc_joint_matrices(current_motion, 0.0f, joint_matrices);
     pop_matrix();
@@ -88,7 +88,7 @@ void TObjEndingPlayer::render() {
     if (!test_actor_flags(0x02000000) && ((s32)model_load_flags == 0)) {
         select_actor_lighting(this);
         push_matrix();
-        translate_matrix_vec3(0, (u8 *)&position);
+        translate_matrix_vec3(0, &position);
         rotate_matrix_y(0, rotation.y);
         render_material_state.save();
         apply_material_color_override();
@@ -104,7 +104,7 @@ void TObjEndingPlayer::render() {
         return;
     }
     push_matrix();
-    translate_matrix_vec3(0, (u8 *)&position);
+    translate_matrix_vec3(0, &position);
     rotate_matrix_y(0, rotation.y);
     calc_joint_matrices(current_motion, frame, joint_matrices);
     pop_matrix();
