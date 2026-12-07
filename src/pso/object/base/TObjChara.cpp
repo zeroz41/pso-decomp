@@ -3309,7 +3309,8 @@ void TObjChara::send_update_entity_stat(u16 target, s32 which, s32 amount) {
     pkt.send();
 }
 
-void handle_6x9A_update_entity_stat(G_UpdateEntityStat_6x9A *command) {
+void handle_6x9A_update_entity_stat(game_subcommand *subcommand) {
+    G_UpdateEntityStat_6x9A *command = static_cast<G_UpdateEntityStat_6x9A *>(subcommand);
     s16 v;
     TObjPlayer *player;
     s32 amount;

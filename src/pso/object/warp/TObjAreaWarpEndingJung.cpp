@@ -599,8 +599,8 @@ void TObjAreaWarp::confirm_area_transfer(TObjPlayer *player) {
     play_sound_effect(0x40003205, 0U, 0, 0);
 }
 
-void handle_6x94_inter_level_warp(game_command_header *command) {
-    G_InterLevelWarp_6x94 *packet = reinterpret_cast<G_InterLevelWarp_6x94 *>(command);
+void handle_6x94_inter_level_warp(game_subcommand *subcommand) {
+    G_InterLevelWarp_6x94 *packet = static_cast<G_InterLevelWarp_6x94 *>(subcommand);
     bswap_6x94_inter_level_warp(packet);
     if (packet->floor != get_current_floor()) {
         floor_transition_state.set_next_floor(packet->floor, get_floor_map_terrain(packet->floor));

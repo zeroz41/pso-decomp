@@ -325,7 +325,8 @@ void PlayerScaleState::shrink(f32 scalar) {
     this->scalar = scalar;
 }
 
-void handle_6x87_shrink_player(const PlayerShrinkPacket *input) {
+void handle_6x87_shrink_player(game_subcommand *subcommand) {
+    const PlayerShrinkPacket *input = static_cast<const PlayerShrinkPacket *>(subcommand);
     PlayerShrinkPacket packet;
     packet.initialize();
     packet.copy_from(*input);
@@ -351,7 +352,8 @@ void PlayerScaleState::clear_shrink_flag() {
     flags.clear(1);
 }
 
-void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket *input) {
+void handle_6x88_restore_shrunken_player(game_subcommand *subcommand) {
+    const PlayerRestoreSizePacket *input = static_cast<const PlayerRestoreSizePacket *>(subcommand);
     PlayerRestoreSizePacket packet;
     packet.initialize();
     packet.copy_from(*input);

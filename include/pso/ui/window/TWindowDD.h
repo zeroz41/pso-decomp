@@ -8,6 +8,7 @@
 
 s32 is_verb_word(s16 value);
 
+struct game_subcommand;
 class WindowTextEntry;
 class TWindowDD_WS_Word;
 class TWindowDD_WS_String;
@@ -273,7 +274,7 @@ void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices
 void set_frame_column_vertices_x(WindowDrawContext *context, WindowVertex *vertices);
 f32 word_select_inverse_depth(f32 depth, f32 offset);
 const char *get_word_select_token_text(s16 id);
-void handle_6x74_word_select(G_WordSelect_6x74 *cmd);
+void handle_6x74_word_select(game_subcommand *subcommand);
 
 // Recent word-select ids (push_recent_id) and the two ws data tables init_ws_data_tables checked.
 struct WsRecentState {

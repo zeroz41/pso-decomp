@@ -4,6 +4,7 @@
 #include "pso/player/PlayerHoldPacket.h"
 #include "pso/player/PlayerSlots.h"
 
+struct game_subcommand;
 struct Vec;
 struct TItem;
 class TObject;
@@ -30,11 +31,11 @@ void queue_player_kill(TObjPlayer *player);
 // Deletes every player and creates them again from the lobby character slots.
 void recreate_all_players(void);
 
-void handle_6x32_medical_center_revive_all_players(void);
-void handle_6x34(void);
-void handle_6x8E(void);
-void handle_6x98(void);
-void handle_6x99(void);
+void handle_6x32_medical_center_revive_all_players(game_subcommand *subcommand);
+void handle_6x34(game_subcommand *subcommand);
+void handle_6x8E(game_subcommand *subcommand);
+void handle_6x98(game_subcommand *subcommand);
+void handle_6x99(game_subcommand *subcommand);
 
 // An equipped item and the slot it sits in, kept while apply_battle_level_reset rebuilds the stats.
 struct EquippedItemSlot {

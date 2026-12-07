@@ -893,7 +893,8 @@ void TBoss5Gryphon::reload_stats_for_phase(void *) {
                                   boss5_gryphon_resistance_params[boss5_gryphon_resistance_stat_indices[2]]);
 }
 
-void handle_6x9F_gal_gryphon_boss_actions(G_GalGryphonBossActions_6x9F *cmd) {
+void handle_6x9F_gal_gryphon_boss_actions(game_subcommand *subcommand) {
+    G_GalGryphonBossActions_6x9F *cmd = static_cast<G_GalGryphonBossActions_6x9F *>(subcommand);
     TBoss5Gryphon *boss;
     cmd->bswap();
     boss = (TBoss5Gryphon *)get_enemy_entity(cmd->header.client_id);
@@ -908,7 +909,8 @@ void TBoss5Gryphon::set_target_from_action(G_GalGryphonBossActions_6x9F *packet)
     this->destination.z = packet->z;
 }
 
-void handle_6xA0_gal_gryphon_boss_actions(G_GalGryphonBossActions_6xA0 *cmd) {
+void handle_6xA0_gal_gryphon_boss_actions(game_subcommand *subcommand) {
+    G_GalGryphonBossActions_6xA0 *cmd = static_cast<G_GalGryphonBossActions_6xA0 *>(subcommand);
     TBoss5Gryphon *boss;
     cmd->bswap();
     boss = (TBoss5Gryphon *)get_enemy_entity(cmd->header.client_id);

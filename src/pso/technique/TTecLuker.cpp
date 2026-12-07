@@ -510,7 +510,8 @@ void TTelepipeEffect::run_task() {
     }
 }
 
-void handle_6x68_set_telepipe_state(G_SetTelepipeState_6x68 *command) {
+void handle_6x68_set_telepipe_state(game_subcommand *subcommand) {
+    G_SetTelepipeState_6x68 *command = static_cast<G_SetTelepipeState_6x68 *>(subcommand);
     TObjPlayer *player;
     TelepipeState *rec;
     TObjPlayer *other;

@@ -90,7 +90,8 @@ void set_handle_6x78_entry(u16 index, s32 value) {
     }
 }
 
-void handle_6x78(G_Unknown_6x78 *cmd) {
+void handle_6x78(game_subcommand *subcommand) {
+    G_Unknown_6x78 *cmd = static_cast<G_Unknown_6x78 *>(subcommand);
     cmd->bswap();
     if (get_handle_6x78_entry(cmd->client_id) != 0) {
         set_handle_6x78_entry(cmd->client_id, 0);

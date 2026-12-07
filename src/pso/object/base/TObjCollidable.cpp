@@ -956,7 +956,8 @@ void TObjCollidable::send_object_state_update(QuestObjectEntry *source) {
     }
 }
 
-void handle_6x0B_update_object_state(G_UpdateObjectState_6x0B *packet) {
+void handle_6x0B_update_object_state(game_subcommand *subcommand) {
+    G_UpdateObjectState_6x0B *packet = static_cast<G_UpdateObjectState_6x0B *>(subcommand);
     QuestObjectEntry state;
     TObjCollidable *object;
     bswap_object_state(packet);

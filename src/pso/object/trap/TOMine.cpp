@@ -8,7 +8,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/weapon/WeaponSpecialKind.h"
 #include "pso/object/base/AttackKind.h"
-struct game_command_header;
 
 #include "types.h"
 #include "pso/object/trap/TOMineTrap.h"
@@ -976,8 +975,8 @@ void TOMineTrap::send_state_packet(u16 idx) {
     }
 }
 
-void handle_6x80_trigger_trap(game_command_header *command) {
-    G_TriggerTrap_6x80 *packet = (G_TriggerTrap_6x80 *)command;
+void handle_6x80_trigger_trap(game_subcommand *subcommand) {
+    G_TriggerTrap_6x80 *packet = static_cast<G_TriggerTrap_6x80 *>(subcommand);
     TOMineTrap *p;
     s32 i;
     if (packet == NULL) {

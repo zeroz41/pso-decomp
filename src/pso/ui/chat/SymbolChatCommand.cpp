@@ -23,7 +23,8 @@ SymbolChatPayload *TLobby::copy_symbol_chat_entry(SymbolChatPayload *dst, Symbol
     return dst;
 }
 
-void handle_6x07_symbol_chat(G_SymbolChat_6x07 *command) {
+void handle_6x07_symbol_chat(game_subcommand *subcommand) {
+    G_SymbolChat_6x07 *command = static_cast<G_SymbolChat_6x07 *>(subcommand);
     SymbolChatPayload *p;
     TObjPlayer *player;
     command->bswap();

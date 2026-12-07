@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
 
+struct game_subcommand;
 struct NJS_OBJECT;
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/system/task/TObject.h"
@@ -306,8 +307,8 @@ void boss7_run_task_stub(void);
 // Functions defined in TBoss7DeRolLeC.cpp.
 struct TObjEneDD;
 s32 TBoss7Joint_get_shell_max_hp(void);
-void handle_6xA9_barba_ray_boss_actions(G_BarbaRayBossActions_6xA9 *packet);
-void handle_6xAA_barba_ray_boss_actions(G_BarbaRayBossActions_6xAA *packet);
+void handle_6xA9_barba_ray_boss_actions(game_subcommand *subcommand);
+void handle_6xAA_barba_ray_boss_actions(game_subcommand *subcommand);
 NJS_MOTION *get_boss7_motion(s32 kind);
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.

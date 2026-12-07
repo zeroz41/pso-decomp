@@ -28,14 +28,14 @@ class AreaAttackHistory;
 extern BmlResource *boss2_derolle_resource;
 
 // The 6x13 subcommand: the boss's new action state (handle_6x13_de_rol_le_boss_actions).
-struct DeRolLeActionPacket {
+struct DeRolLeActionPacket : game_subcommand {
     G_ClientIDHeader header;
     s16 state;
     s16 sequence_index;
 };
 
 // The 6x14 subcommand: 6x13 plus the target (handle_6x14_de_rol_le_boss_actions_with_target).
-struct DeRolLeActionTargetPacket {
+struct DeRolLeActionTargetPacket : game_subcommand {
     G_ClientIDHeader header;
     s16 state;
     s16 sequence_index;
@@ -271,8 +271,8 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
 LAYOUT_ASSERT(TBoss2DeRolLe_size, sizeof(TBoss2DeRolLe) == 0x75C);
 void derolle_capture_node_points(NJS_OBJECT *);
 void derolle_begin_node_capture(TBoss2DeRolLe *boss);
-void handle_6x13_de_rol_le_boss_actions(DeRolLeActionPacket *packet);
-void handle_6x14_de_rol_le_boss_actions_with_target(DeRolLeActionTargetPacket *packet);
+void handle_6x13_de_rol_le_boss_actions(game_subcommand *subcommand);
+void handle_6x14_de_rol_le_boss_actions_with_target(game_subcommand *subcommand);
 s32 play_sound(s32 id, Vec *position);
 
 #endif

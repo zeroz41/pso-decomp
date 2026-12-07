@@ -1563,7 +1563,8 @@ void TBoss7DeRolLeC::start_death_sequence() {
     }
 }
 
-void handle_6xA9_barba_ray_boss_actions(G_BarbaRayBossActions_6xA9 *cmd) {
+void handle_6xA9_barba_ray_boss_actions(game_subcommand *subcommand) {
+    G_BarbaRayBossActions_6xA9 *cmd = static_cast<G_BarbaRayBossActions_6xA9 *>(subcommand);
     TBoss7DeRolLeC *boss;
     cmd->bswap();
     boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->header.client_id);
@@ -1572,7 +1573,8 @@ void handle_6xA9_barba_ray_boss_actions(G_BarbaRayBossActions_6xA9 *cmd) {
     }
 }
 
-void handle_6xAA_barba_ray_boss_actions(G_BarbaRayBossActions_6xAA *cmd) {
+void handle_6xAA_barba_ray_boss_actions(game_subcommand *subcommand) {
+    G_BarbaRayBossActions_6xAA *cmd = static_cast<G_BarbaRayBossActions_6xAA *>(subcommand);
     TBoss7DeRolLeC *boss;
     cmd->bswap();
     boss = (TBoss7DeRolLeC *)get_enemy_entity(cmd->header.client_id);

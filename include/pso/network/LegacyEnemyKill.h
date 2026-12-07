@@ -10,7 +10,7 @@ void restore_cameras_if_overridden();
 void init_override_params();
 void reset_camera_override();
 
-void handle_6x09_legacy_kill_enemy(G_LegacyKillEnemy_6x09 *cmd);
+void handle_6x09_legacy_kill_enemy(game_subcommand *subcommand);
 
 // Game-mode callbacks: clear_legacy_enemy_kill_flags on init,
 // release_legacy_enemy_kill_flags on release.

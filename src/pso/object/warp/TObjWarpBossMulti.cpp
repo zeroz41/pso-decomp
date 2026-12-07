@@ -668,7 +668,8 @@ void TObjWarpBoss::send_cmd_6A(u16 value) {
     pkt.send();
 }
 
-void handle_6x6A_set_boss_warp_state(G_SetBossWarpState_6x6A *packet) {
+void handle_6x6A_set_boss_warp_state(game_subcommand *subcommand) {
+    G_SetBossWarpState_6x6A *packet = static_cast<G_SetBossWarpState_6x6A *>(subcommand);
     TObjCollidable *entity;
 
     packet->bswap();

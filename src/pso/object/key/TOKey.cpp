@@ -383,7 +383,8 @@ void TOKey::interact(u16 client) {
     }
 }
 
-void handle_6x05_write_switch_flag(G_SwitchStateChanged_6x05 *cmd) {
+void handle_6x05_write_switch_flag(game_subcommand *subcommand) {
+    G_SwitchStateChanged_6x05 *cmd = static_cast<G_SwitchStateChanged_6x05 *>(subcommand);
     TObjCollidable *entity;
 
     cmd->bswap();

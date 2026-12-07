@@ -346,7 +346,7 @@ void close_windows_and_reset() {
     }
 }
 
-void handle_6x73_exit_quest(void) {
+void handle_6x73_exit_quest(game_subcommand *) {
     new TScreenFadeOut(tl_00, reset_random_enemies_mode);
 }
 

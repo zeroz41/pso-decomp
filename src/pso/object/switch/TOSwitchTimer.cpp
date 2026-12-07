@@ -160,7 +160,8 @@ void TOSwitchTimer::send_switch_states() {
 
 #pragma pop
 
-void handle_6x93_set_switch_flag_from_timer(G_SetSwitchFlagFromTimer_6x93 *command) {
+void handle_6x93_set_switch_flag_from_timer(game_subcommand *subcommand) {
+    G_SetSwitchFlagFromTimer_6x93 *command = static_cast<G_SetSwitchFlagFromTimer_6x93 *>(subcommand);
     command->bswap();
     if (command->should_set == 1) {
         set_floor_switch_flag(command->switch_flag_num, command->switch_flag_floor);

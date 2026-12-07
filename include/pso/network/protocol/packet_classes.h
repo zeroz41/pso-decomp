@@ -14,9 +14,9 @@
 #include "pso/player/TPlySmth.h"
 #include "pso/network/TPlyMeetUserExtension.h"
 
-// The header of a game subcommand (6x) inside a 60, 62, 6C or 6D command. The handlers of
-// pso_command_dispatch_table take it.
-struct game_command_header {
+// The header of a game subcommand (6x) inside a 60, 62, 6C or 6D command. The dispatchers pass it
+// to the handlers of pso_command_dispatch_table.
+struct game_command_header : game_subcommand {
     char command;
     u8 size; // in 4-byte words; 0 for an extended command (size in the extended header)
     u16 id;
@@ -465,7 +465,7 @@ public:
 
 LAYOUT_ASSERT(TRoomChangeSize, sizeof(TRoomChange) == 0xC);
 
-typedef void (*PsoCommandFn)(game_command_header *);
+typedef void (*PsoCommandFn)(game_subcommand *);
 
 // One entry of pso_command_dispatch_table (TGameProtocol.cpp): a 6x subcommand, the floor
 // areas it runs in (subcommand_area_masks) and its handler.

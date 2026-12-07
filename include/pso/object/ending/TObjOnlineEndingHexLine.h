@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "types.h"
 
+struct game_subcommand;
 struct NJS_POINT2;
 
 struct EndingHexPoint {
@@ -53,6 +54,6 @@ extern NJS_TEXLIST *multiplay_texture_f512_handle;
 // Returns multiplay_texture_f512_handle.
 NJS_TEXLIST *get_multiplay_texture_list();
 
-void handle_6x92(u8 *packet);
+void handle_6x92(game_subcommand *subcommand);
 
 #endif

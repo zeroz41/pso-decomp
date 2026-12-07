@@ -12,7 +12,6 @@ struct BreakUpParamRow;
 struct GinjaTextureList;
 class TBoss3VoloptCore;
 struct TObjPlayer;
-struct VoloptPhase2Message;
 
 // The 6x15 actions, named after what handle_6x15_vol_opt_boss_actions starts
 // (for the P02 ones, the mode the called member requests).
@@ -29,7 +28,7 @@ enum volopt_boss_action {
 
 // The 6x15 Vol Opt boss action message: action selects what the part with the
 // matching id does (see handle_6x15_vol_opt_boss_actions).
-struct TBoss3VoloptActionPacket {
+struct TBoss3VoloptActionPacket : game_subcommand {
     G_EntityIDHeader header;
     s16 action;
     u16 target_id;
@@ -42,7 +41,7 @@ struct TBoss3VoloptActionPacket {
 };
 
 // The 6x16 message: the shuffled P01 order and how many of them to make primary.
-struct TBoss3VoloptTargetsPacket {
+struct TBoss3VoloptTargetsPacket : game_subcommand {
     G_EntityIDHeader header;
     s8 order[6];
     s16 count;
@@ -53,7 +52,7 @@ struct TBoss3VoloptTargetsPacket {
 };
 
 // The 6x84 message: the 6x16 targets plus the technique the primary P01s cast.
-struct TBoss3VoloptAttackPacket {
+struct TBoss3VoloptAttackPacket : game_subcommand {
     G_EntityIDHeader header;
     s8 order[6];
     s16 count;
@@ -66,7 +65,7 @@ struct TBoss3VoloptAttackPacket {
 };
 
 // The 6x17 message: moves the entity id to pos facing rotation_y.
-struct TBoss3VoloptPositionPacket {
+struct TBoss3VoloptPositionPacket : game_subcommand {
     G_EntityIDHeader header;
     Vec pos;
     s32 rotation_y;
@@ -157,11 +156,11 @@ struct TBoss3Volopt : public TObjEnemyCustom {
 
 LAYOUT_ASSERT(TBoss3Volopt_size, sizeof(TBoss3Volopt) == 0x408);
 
-void handle_6x85_vol_opt_phase2_boss_actions(VoloptPhase2Message *message);
-void handle_6x84_vol_opt_boss_actions(TBoss3VoloptAttackPacket *packet);
-void handle_6x17_set_entity_position_and_angle(TBoss3VoloptPositionPacket *packet);
-void handle_6x16_vol_opt_boss_actions(TBoss3VoloptTargetsPacket *packet);
-void handle_6x15_vol_opt_boss_actions(TBoss3VoloptActionPacket *packet);
+void handle_6x85_vol_opt_phase2_boss_actions(game_subcommand *subcommand);
+void handle_6x84_vol_opt_boss_actions(game_subcommand *subcommand);
+void handle_6x17_set_entity_position_and_angle(game_subcommand *subcommand);
+void handle_6x16_vol_opt_boss_actions(game_subcommand *subcommand);
+void handle_6x15_vol_opt_boss_actions(game_subcommand *subcommand);
 void clear_volopt_cage_flag();
 
 extern u16 volopt_cage_id;

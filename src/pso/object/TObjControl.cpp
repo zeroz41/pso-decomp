@@ -688,7 +688,8 @@ void TObjEnemy::send_6x0A_enemy_state(EnemyStateRecord *state_in) {
     msg.send();
 }
 
-void handle_6x0A_update_enemy_state(G_UpdateEnemyState_6x0A *command) {
+void handle_6x0A_update_enemy_state(game_subcommand *subcommand) {
+    G_UpdateEnemyState_6x0A *command = static_cast<G_UpdateEnemyState_6x0A *>(subcommand);
     EnemyStateRecord sp;
     u16 idx;
     TObjEnemy *e;
@@ -717,7 +718,8 @@ void TObjEnemy::send_6x9C_enemy_low_game_flags(s32 arg) {
     msg.send();
 }
 
-void handle_6x9C_set_enemy_low_game_flags_ultimate(G_SetEnemyLowGameFlagsUltimate_6x9C *command) {
+void handle_6x9C_set_enemy_low_game_flags_ultimate(game_subcommand *subcommand) {
+    G_SetEnemyLowGameFlagsUltimate_6x9C *command = static_cast<G_SetEnemyLowGameFlagsUltimate_6x9C *>(subcommand);
     TObjChara *e;
     s32 flags;
     if (command == NULL) {

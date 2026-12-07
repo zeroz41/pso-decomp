@@ -52,7 +52,7 @@ LAYOUT_ASSERT(PlayerScaleFlagsOffset, offsetof(PlayerScaleState, flags) == 4);
 LAYOUT_ASSERT(PlayerScaleCameraOffset, offsetof(PlayerScaleState, camera) == 0x18);
 
 // 6x87: shrink a player (client_id) to scalar times its size.
-struct PlayerShrinkPacket {
+struct PlayerShrinkPacket : game_subcommand {
     void initialize();
     PlayerShrinkPacket *copy_from(const PlayerShrinkPacket &source);
     void byte_swap();
@@ -63,7 +63,7 @@ struct PlayerShrinkPacket {
 };
 
 // 6x88: restore a shrunken player (client_id) to its size.
-struct PlayerRestoreSizePacket {
+struct PlayerRestoreSizePacket : game_subcommand {
     void initialize();
     PlayerRestoreSizePacket *copy_from(const PlayerRestoreSizePacket &source);
     void send();

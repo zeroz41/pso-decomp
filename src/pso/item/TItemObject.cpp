@@ -196,7 +196,8 @@ void TObjPlayer::send_nearby_player_ids(f32 range) {
     }
 }
 
-void handle_6x66_use_star_atomizer(G_UseStarAtomizer_6x66 *packet) {
+void handle_6x66_use_star_atomizer(game_subcommand *subcommand) {
+    G_UseStarAtomizer_6x66 *packet = static_cast<G_UseStarAtomizer_6x66 *>(subcommand);
     TObjPlayer *user;
     s32 i;
     TObjPlayer *target;

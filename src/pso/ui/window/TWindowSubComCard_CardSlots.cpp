@@ -275,7 +275,8 @@ void send_guild_card_to_client(s32 client_id) {
     cmd.send_to(client_id);
 }
 
-void handle_6x06_send_guild_card(G_SendGuildCard_6x06 *cmd) {
+void handle_6x06_send_guild_card(game_subcommand *subcommand) {
+    G_SendGuildCard_6x06 *cmd = static_cast<G_SendGuildCard_6x06 *>(subcommand);
     GuildCardSlotBase *card;
     cmd->bswap();
     card = static_cast<GuildCardSlotBase *>(&cmd->card);

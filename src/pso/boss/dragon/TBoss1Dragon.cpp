@@ -360,15 +360,15 @@ void G_DragonBossActions_6x10_6x11::bswap_6x11() {
 }
 
 void G_DragonBossActions_6x12::init() {
-    action.header.subcommand = SUBCMD_6x12_DRAGON_BOSS_ACTIONS;
-    action.header.size = 5;
+    header.subcommand = SUBCMD_6x12_DRAGON_BOSS_ACTIONS;
+    header.size = 5;
 }
 
 void G_DragonBossActions_6x12::bswap() {
-    ((G_ClientIDHeader *)&action.header)->bswap();
-    bswap_16((u16 *)&action.state);
-    bswap_16((u16 *)&action.action_index);
-    bswap_32(&action.target_id);
+    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_16((u16 *)&state);
+    bswap_16((u16 *)&action_index);
+    bswap_32(&target_id);
 }
 
 void G_DragonBossActions_6x12::send() {
@@ -1457,7 +1457,8 @@ void TBoss1Dragon::reload_impact_stats() {
                                   boss1_dragon_resistance_params[boss1_dragon_resistance_stat_indices[3]]);
 }
 
-void handle_6x10_dragon_boss_actions(G_DragonBossActions_6x10_6x11 *packet) {
+void handle_6x10_dragon_boss_actions(game_subcommand *subcommand) {
+    G_DragonBossActions_6x10_6x11 *packet = static_cast<G_DragonBossActions_6x10_6x11 *>(subcommand);
     TBoss1Dragon *x;
     packet->bswap_6x10();
     x = (TBoss1Dragon *)get_enemy_entity(packet->header.entity_id);
@@ -1472,7 +1473,8 @@ void TBoss1Dragon::copy_params(G_DragonBossActions_6x10_6x11 *action) {
     transition_enemy_state(action->state);
 }
 
-void handle_6x11_dragon_boss_actions(G_DragonBossActions_6x10_6x11 *packet) {
+void handle_6x11_dragon_boss_actions(game_subcommand *subcommand) {
+    G_DragonBossActions_6x10_6x11 *packet = static_cast<G_DragonBossActions_6x10_6x11 *>(subcommand);
     TBoss1Dragon *x;
     packet->bswap_6x11();
     x = (TBoss1Dragon *)get_enemy_entity(packet->header.entity_id);
@@ -1489,17 +1491,18 @@ void TBoss1Dragon::set_params(G_DragonBossActions_6x10_6x11 *action) {
     }
 }
 
-void handle_6x12_dragon_boss_actions(G_DragonBossActions_6x12 *packet) {
+void handle_6x12_dragon_boss_actions(game_subcommand *subcommand) {
+    G_DragonBossActions_6x12 *packet = static_cast<G_DragonBossActions_6x12 *>(subcommand);
     TBoss1Dragon *x;
     packet->bswap();
-    x = (TBoss1Dragon *)get_enemy_entity(packet->action.header.entity_id);
+    x = (TBoss1Dragon *)get_enemy_entity(packet->header.entity_id);
     if (x != NULL) {
         x->receive_state_request(packet);
     }
 }
 
 void TBoss1Dragon::receive_state_request(G_DragonBossActions_6x12 *sync) {
-    const G_DragonBossActions_6x10_6x11 *action = &sync->action;
+    const G_DragonBossActions_6x10_6x11 *action = sync;
     s32 state;
     enemy_set_target_id((u16)action->target_id);
     this->sequenceCursor = action->action_index;
@@ -1515,10 +1518,10 @@ void TBoss1Dragon::receive_state_request(G_DragonBossActions_6x12 *sync) {
 void TBoss1Dragon::send_state_sync() {
     G_DragonBossActions_6x12 pkt;
     pkt.init();
-    pkt.action.header.entity_id = this->entity_id;
-    pkt.action.state = this->mode;
-    pkt.action.action_index = (s16)this->sequenceCursor;
-    pkt.action.target_id = this->target_id;
+    pkt.header.entity_id = this->entity_id;
+    pkt.state = this->mode;
+    pkt.action_index = (s16)this->sequenceCursor;
+    pkt.target_id = this->target_id;
     pkt.x = this->destinationX;
     pkt.z = this->destinationZ;
     pkt.send();
@@ -1529,10 +1532,10 @@ void TBoss1Dragon::request_state_change(u32 state32) {
 
     dispatch_action(state32, ENEMY_STATE_SEND_REQUEST);
     pkt.init();
-    pkt.action.header.entity_id = entity_id;
-    pkt.action.state = state32;
-    pkt.action.action_index = sequenceCursor;
-    pkt.action.target_id = target_id;
+    pkt.header.entity_id = entity_id;
+    pkt.state = state32;
+    pkt.action_index = sequenceCursor;
+    pkt.target_id = target_id;
     pkt.x = destinationX;
     pkt.z = destinationZ;
     pkt.send();

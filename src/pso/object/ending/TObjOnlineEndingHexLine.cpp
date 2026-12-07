@@ -236,13 +236,13 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     return 1;
 }
 
-void handle_6x92(u8 *packet) {
+void handle_6x92(game_subcommand *subcommand) {
     G_SetEndingHexLineParam_6x92 *cmd;
     f32 v;
     f32 d;
     s32 idx;
 
-    cmd = reinterpret_cast<G_SetEndingHexLineParam_6x92 *>(packet);
+    cmd = static_cast<G_SetEndingHexLineParam_6x92 *>(subcommand);
     TAdGameStartGC::bswap_6x92(cmd);
     idx = static_cast<s32>(cmd->client_id);
     v = cmd->value;

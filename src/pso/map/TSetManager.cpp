@@ -1266,7 +1266,8 @@ void send_6x76_set_entity_set_flags(TObjBase *object, s16 flags) {
     pkt.send();
 }
 
-void handle_6x76_set_entity_set_flags(G_SetEntitySetFlags_6x76 *command) {
+void handle_6x76_set_entity_set_flags(game_subcommand *subcommand) {
+    G_SetEntitySetFlags_6x76 *command = static_cast<G_SetEntitySetFlags_6x76 *>(subcommand);
     FloorSavedSetRow *e;
     LobbyFloorRows *a;
     FloorSavedSetRow *e2;

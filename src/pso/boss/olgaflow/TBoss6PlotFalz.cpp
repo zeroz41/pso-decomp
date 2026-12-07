@@ -886,8 +886,8 @@ void TBoss6PlotFalz::run_task() {
 
 void TBoss6PlotFalz::run_death_reaction() {}
 
-void handle_6xA3_olga_flow_boss_actions(game_command_header *command) {
-    OlgaFlowPlotActionMsg *message = reinterpret_cast<OlgaFlowPlotActionMsg *>(command);
+void handle_6xA3_olga_flow_boss_actions(game_subcommand *subcommand) {
+    OlgaFlowPlotActionMsg *message = static_cast<OlgaFlowPlotActionMsg *>(subcommand);
     TBoss6PlotFalz *boss;
     s8 phase;
     s8 mode;

@@ -223,8 +223,8 @@ s32 is_camera_state_active() {
     return 0;
 }
 
-void handle_6xB2_play_sound_from_player(game_command_header *header) {
-    G_PlaySound_6xB2 *command = reinterpret_cast<G_PlaySound_6xB2 *>(header);
+void handle_6xB2_play_sound_from_player(game_subcommand *subcommand) {
+    G_PlaySound_6xB2 *command = static_cast<G_PlaySound_6xB2 *>(subcommand);
     bswap_6xB2_play_sound(command);
     if (command->area == get_current_floor_area()) {
         if (reinterpret_cast<const s16 &>(command->client_id) == 0xFFFF) {

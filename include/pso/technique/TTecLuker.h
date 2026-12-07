@@ -44,9 +44,9 @@ LAYOUT_ASSERT(TTecLuker_size, sizeof(TTecLuker) == 0x110);
 
 void create_quest_telepipe_for_client(u16 client);
 void restore_floor_telepipes();
-struct G_SetTelepipeState_6x68;
+struct game_subcommand;
 
-void handle_6x68_set_telepipe_state(G_SetTelepipeState_6x68 *command);
+void handle_6x68_set_telepipe_state(game_subcommand *subcommand);
 
 void reset_telepipe_visit_counts(void);
 

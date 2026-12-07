@@ -6,7 +6,7 @@
 #include "pso/item/TItem.h"
 #include "pso/item/item_pmt.h"
 
-struct G_UseStarAtomizer_6x66;
+struct game_subcommand;
 struct TItemData;
 
 // A tool: a stackable item used from the inventory. Each kind of tool is a
@@ -49,7 +49,7 @@ LAYOUT_ASSERT(ItemObjectSize, sizeof(TItemObject) == 0x104);
 // The action palette slot a usable tool goes to (0..12), -1 for none.
 s32 get_tool_palette_index(TItem *item);
 
-void handle_6x66_use_star_atomizer(G_UseStarAtomizer_6x66 *packet);
+void handle_6x66_use_star_atomizer(game_subcommand *subcommand);
 
 struct TObjPlayer;
 

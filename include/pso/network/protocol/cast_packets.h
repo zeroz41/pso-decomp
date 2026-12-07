@@ -19,7 +19,7 @@ struct G_CastTechniqueParams_6x47 {
 LAYOUT_ASSERT(G_CastTechniqueParams_6x47Size, sizeof(G_CastTechniqueParams_6x47) == 0x4);
 
 // 6x47: a player casts a technique on up to ten targets.
-struct G_CastTechnique_6x47 {
+struct G_CastTechnique_6x47 : game_subcommand {
     G_CastTechnique_6x47();
     G_CastTechnique_6x47 &operator=(const G_CastTechnique_6x47 &src);
 
@@ -52,7 +52,7 @@ struct G_ExecutePhotonBlastParams_6x49 {
 LAYOUT_ASSERT(G_ExecutePhotonBlastParams_6x49Size, sizeof(G_ExecutePhotonBlastParams_6x49) == 0x8);
 
 // 6x49: a player fires a photon blast at up to ten targets.
-struct G_ExecutePhotonBlast_6x49 {
+struct G_ExecutePhotonBlast_6x49 : game_subcommand {
     G_ExecutePhotonBlast_6x49();
     G_ExecutePhotonBlast_6x49 &operator=(G_ExecutePhotonBlast_6x49 &src);
     // The receive-side swap: the parameters first, so target_count is native for the loop.

@@ -465,7 +465,7 @@ void TLobby::open_udp_socket_for_player(s32 client) {
     }
 }
 
-void handle_6x71_unblock_game_join(void) {
+void handle_6x71_unblock_game_join(game_subcommand *) {
     TPlyJoinLobbyEntry *e;
     s32 *pend;
     TObjPlayer *p;
@@ -510,7 +510,8 @@ void TLobby::send_6x71_to_player(s32 client_id) {
     ((game_command *)&packet)->send_to_client(client_id);
 }
 
-void handle_6x70_sync_player_disp_and_inventory(PlayerSyncPacket *pkt) {
+void handle_6x70_sync_player_disp_and_inventory(game_subcommand *subcommand) {
+    PlayerSyncPacket *pkt = static_cast<PlayerSyncPacket *>(subcommand);
     TObjPlayer *plr;
     PlayerSyncRecord *disp;
     TObjPlayer *p;
@@ -549,7 +550,8 @@ void TLobby::send_6x70_player_data(int client_id) {
 #pragma push
 #pragma peephole off
 
-void handle_6x6F_set_quest_flags_v2(G_SetQuestFlags_V2_V3_6x6F *pkt) {
+void handle_6x6F_set_quest_flags_v2(game_subcommand *subcommand) {
+    G_SetQuestFlags_V2_V3_6x6F *pkt = static_cast<G_SetQuestFlags_V2_V3_6x6F *>(subcommand);
     if (((s16)lobby_floor_reload_pending == 0) && (((s32)TLobby::lobby_state == LOBBY_STATE_UI_DESTROYED) ||
                                                    ((s32)TLobby::lobby_state == LOBBY_STATE_BURST_DONE))) {
         memcpy(quest_story_flags_by_difficulty, pkt->quest_flags, sizeof(quest_story_flags_by_difficulty));
@@ -558,7 +560,8 @@ void handle_6x6F_set_quest_flags_v2(G_SetQuestFlags_V2_V3_6x6F *pkt) {
 
 #pragma pop
 
-void handle_6x6E_sync_game_state(CompressedSyncPacket *pkt) {
+void handle_6x6E_sync_game_state(game_subcommand *subcommand) {
+    CompressedSyncPacket *pkt = static_cast<CompressedSyncPacket *>(subcommand);
     Lzss *lz;
     GameStateSyncScratch *buf;
     s32 n;
@@ -588,7 +591,8 @@ void handle_6x6E_sync_game_state(CompressedSyncPacket *pkt) {
     }
 }
 
-void handle_6x6D_sync_game_state(CompressedSyncPacket *pkt) {
+void handle_6x6D_sync_game_state(game_subcommand *subcommand) {
+    CompressedSyncPacket *pkt = static_cast<CompressedSyncPacket *>(subcommand);
     s32 len;
     G_SyncItemState_6x6D_Decompressed *buf;
     Lzss *lz;
@@ -609,7 +613,8 @@ void handle_6x6D_sync_game_state(CompressedSyncPacket *pkt) {
     }
 }
 
-void handle_6x6C_sync_game_state(CompressedSyncPacket *pkt) {
+void handle_6x6C_sync_game_state(game_subcommand *subcommand) {
+    CompressedSyncPacket *pkt = static_cast<CompressedSyncPacket *>(subcommand);
     u32 r;
     QuestObjectEntry *p;
     Lzss *lz;
@@ -633,7 +638,8 @@ void handle_6x6C_sync_game_state(CompressedSyncPacket *pkt) {
     }
 }
 
-void handle_6x6B_sync_game_state(CompressedSyncPacket *pkt) {
+void handle_6x6B_sync_game_state(game_subcommand *subcommand) {
+    CompressedSyncPacket *pkt = static_cast<CompressedSyncPacket *>(subcommand);
     u32 r;
     EnemyStateRecord *p;
     Lzss *lz;
@@ -696,7 +702,7 @@ void TLobby::send_6x6E_sync_game_state(int client_id) {
         buf->header.unused = 0;
         buf->total_size = ((len + 3) & ~3) + 8;
         bswap_and_send_extended_subcommand(buf, client_id);
-        delete[] buf;
+        ::operator delete[](buf);
     }
 }
 
@@ -725,7 +731,7 @@ void TLobby::send_6x6D_item_state(s32 client) {
         buf->header.unused = 0;
         buf->total_size = ((len + 3) & ~3) + 8;
         bswap_and_send_extended_subcommand(buf, client);
-        delete[] buf;
+        ::operator delete[](buf);
     }
 }
 
@@ -760,7 +766,7 @@ void TLobby::send_compressed_packet_6c(s32 client) {
             buf->total_size = ((len + 3) & ~3) + 8;
             bswap_and_send_extended_subcommand(buf, client);
         }
-        delete[] buf;
+        ::operator delete[](buf);
     }
 }
 
@@ -795,7 +801,7 @@ void TLobby::send_cmd_6B(s32 client) {
             buf->total_size = ((len + 3) & ~3) + 8;
             bswap_and_send_extended_subcommand(buf, client);
         }
-        delete[] buf;
+        ::operator delete[](buf);
     }
 }
 
@@ -2457,7 +2463,7 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     ((TPlyJoinLobbyEntry *)&e)->~TPlyJoinLobbyEntry();
 }
 
-void handle_6x72_resume_game(void) {
+void handle_6x72_resume_game(game_subcommand *) {
     if (TLobby::current_dialog_window != NULL) {
         TLobby::current_dialog_window->close();
         TLobby::current_dialog_window = NULL;

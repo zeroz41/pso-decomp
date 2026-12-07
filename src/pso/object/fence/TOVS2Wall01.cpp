@@ -451,8 +451,8 @@ void TOVS2Wall01::save_and_send_state(u16 update_reason) {
     }
 }
 
-void handle_6x86_hit_destructible_object(game_command_header *command) {
-    WallHitPacket *wall_hit_packet = reinterpret_cast<WallHitPacket *>(command);
+void handle_6x86_hit_destructible_object(game_subcommand *subcommand) {
+    WallHitPacket *wall_hit_packet = static_cast<WallHitPacket *>(subcommand);
     QuestObjectEntry saved_state;
     TOVS2Wall01 *o;
     u16 id;

@@ -528,8 +528,8 @@ void TBoss6Type1::send_chal_ud() {
 
 #pragma pop
 
-void handle_6xA4_olga_flow_boss_actions(game_command_header *command) {
-    OlgaFlowActionMsg *msg = reinterpret_cast<OlgaFlowActionMsg *>(command);
+void handle_6xA4_olga_flow_boss_actions(game_subcommand *subcommand) {
+    OlgaFlowActionMsg *msg = static_cast<OlgaFlowActionMsg *>(subcommand);
     TBoss6Type1 *boss;
     s32 action;
 

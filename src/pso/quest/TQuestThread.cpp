@@ -586,7 +586,8 @@ const char *TQuestThread::get_quest_name() {
     return no_quest_name;
 }
 
-void handle_6x77_sync_quest_register(G_SyncQuestRegister_6x77 *cmd) {
+void handle_6x77_sync_quest_register(game_subcommand *subcommand) {
+    G_SyncQuestRegister_6x77 *cmd = static_cast<G_SyncQuestRegister_6x77 *>(subcommand);
     TQuestManager *root;
     QuestValue *registers;
     u16 index;

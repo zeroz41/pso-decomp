@@ -2,6 +2,7 @@
 #define PSO_BOSS_DRAGON_TBOSS1DRAGON_H
 
 #include "types.h"
+struct game_subcommand;
 struct G_DragonBossActions_6x10_6x11;
 struct G_DragonBossActions_6x12;
 
@@ -308,9 +309,9 @@ void get_dragon_follow_camera_offsets(Vec *target_offset, Vec *eye_offset);
 // The movement ailment (kind 0) the Dragon's hit boxes, tail and craters give a target not in state 2.
 void apply_dragon_hit_ailment(TObjChara *target);
 
-void handle_6x10_dragon_boss_actions(G_DragonBossActions_6x10_6x11 *packet);
-void handle_6x11_dragon_boss_actions(G_DragonBossActions_6x10_6x11 *packet);
-void handle_6x12_dragon_boss_actions(G_DragonBossActions_6x12 *packet);
+void handle_6x10_dragon_boss_actions(game_subcommand *subcommand);
+void handle_6x11_dragon_boss_actions(game_subcommand *subcommand);
+void handle_6x12_dragon_boss_actions(game_subcommand *subcommand);
 
 #include <stddef.h>
 #include "pso/system/ByteBlocks.h"

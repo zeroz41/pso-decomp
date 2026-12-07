@@ -10,7 +10,7 @@ struct TWindowMenu;
 class TQuestManager;
 struct TKeyBoardControl;
 struct TWindowMenu;
-struct G_SyncQuestRegister_6x77;
+struct game_subcommand;
 
 class TQuestThread : public TObject {
 public:
@@ -73,7 +73,7 @@ public:
     s32 process_keyboard_input();
 };
 
-void handle_6x77_sync_quest_register(G_SyncQuestRegister_6x77 *cmd);
+void handle_6x77_sync_quest_register(game_subcommand *subcommand);
 char *get_offline_quest_filename();
 void load_area_dialogue_script();
 

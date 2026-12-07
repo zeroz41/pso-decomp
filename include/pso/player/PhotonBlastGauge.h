@@ -124,13 +124,10 @@ LAYOUT_ASSERT(PhotonBlastGaugeSize, sizeof(PhotonBlastGauge) == 0x54);
 
 void add_photon_blast_chain_charge(PhotonBlastGauge *gauge, f32 amount);
 
-struct G_DonateToPhotonBlast_6x38;
-struct G_SetPhotonBlastReadyFlag_6x39;
-struct G_ClearPhotonBlastReadyFlag_6x3A;
-struct G_ClearTemporaryPhotonBlastStateFlags_6x3B;
-void handle_6x38_donate_to_photon_blast(G_DonateToPhotonBlast_6x38 *src);
-void handle_6x39_set_photon_blast_ready_flag(G_SetPhotonBlastReadyFlag_6x39 *src);
-void handle_6x3A_clear_photon_blast_ready_flag(G_ClearPhotonBlastReadyFlag_6x3A *src);
-void handle_6x3B_clear_temporary_photon_blast_state_flags(G_ClearTemporaryPhotonBlastStateFlags_6x3B *src);
+struct game_subcommand;
+void handle_6x38_donate_to_photon_blast(game_subcommand *subcommand);
+void handle_6x39_set_photon_blast_ready_flag(game_subcommand *subcommand);
+void handle_6x3A_clear_photon_blast_ready_flag(game_subcommand *subcommand);
+void handle_6x3B_clear_temporary_photon_blast_state_flags(game_subcommand *subcommand);
 
 #endif

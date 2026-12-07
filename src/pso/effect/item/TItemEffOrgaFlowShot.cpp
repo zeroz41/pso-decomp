@@ -173,7 +173,8 @@ void disable_olga_flow_subordinate_actions(void) {
     olga_flow_subordinate_actions_enabled = 0;
 }
 
-void handle_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *command) {
+void handle_6xAD_olga_flow_subordinate_boss_actions(game_subcommand *subcommand) {
+    G_OlgaFlowSubordinateBossActions_6xAD *command = static_cast<G_OlgaFlowSubordinateBossActions_6xAD *>(subcommand);
     Vec v[3];
     s8 boss;
     s32 n;

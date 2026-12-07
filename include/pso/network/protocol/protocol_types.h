@@ -36,6 +36,10 @@ struct FloorItem {
     void clear();
 };
 
+// What every game subcommand (6x) is: pso_command_dispatch_table's handlers take one and read it as
+// their own packet.
+struct game_subcommand {};
+
 // The header of most game subcommands: the subcommand, its size in 4-byte words and the client it
 // is about. Used by our code.
 struct G_ClientIDHeader {
@@ -54,7 +58,7 @@ void assign_subcommand_header(void *dst, void *src);
 void *copy_subcommand_header(void *dst, const void *src);
 
 // 6x05: a floor switch was set or cleared (TOKey's TU sends and handles it).
-struct G_SwitchStateChanged_6x05 {
+struct G_SwitchStateChanged_6x05 : game_subcommand {
     G_ClientIDHeader header; // client_id: the object that changed it
     u16 client_id;           // the sender's client id, or 0; never read, and bswap leaves it big-endian
     u16 unused2;

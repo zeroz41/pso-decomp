@@ -7,8 +7,8 @@ extern "C" {
 const char *get_technique_name(s32 id);
 }
 
-struct G_SymbolChat_6x07;
+struct game_subcommand;
 
-void handle_6x07_symbol_chat(G_SymbolChat_6x07 *command);
+void handle_6x07_symbol_chat(game_subcommand *subcommand);
 
 #endif

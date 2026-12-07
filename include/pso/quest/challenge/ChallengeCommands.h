@@ -3,13 +3,14 @@
 
 #include "types.h"
 
+struct game_subcommand;
 struct G_SelectChallengeModeFailureOption_6x97;
 
 void send_challenge_dead_flag(s32 index);
 void send_own_challenge_records(void);
 
 struct G_SelectChallengeModeFailureOption_6x97;
-void handle_6x97_select_challenge_mode_failure_option(G_SelectChallengeModeFailureOption_6x97 *packet);
+void handle_6x97_select_challenge_mode_failure_option(game_subcommand *subcommand);
 
 struct ChallengeDeadFlagStack {
     s32 header;

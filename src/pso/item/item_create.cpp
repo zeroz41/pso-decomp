@@ -442,16 +442,15 @@ void item_class_slot7_load(void) {
 }
 
 G_SpecializableItemDropRequest_6xA2 *G_SpecializableItemDropRequest_6xA2::init() {
-    __base_G_StandardDropItemRequest_PC_V3_BB_6x60.init();
-    G_UnusedHeader &header =
-        __base_G_StandardDropItemRequest_PC_V3_BB_6x60.__base_G_StandardDropItemRequest_DC_6x60.header;
+    G_StandardDropItemRequest_PC_V3_BB_6x60::init();
+    G_UnusedHeader &header = __base_G_StandardDropItemRequest_DC_6x60.header;
     header.subcommand = SUBCMD_6xA2_SPECIALIZABLE_ITEM_DROP_REQUEST;
     header.size = 10;
     return this;
 }
 
 void G_SpecializableItemDropRequest_6xA2::bswap() {
-    __base_G_StandardDropItemRequest_PC_V3_BB_6x60.__base_G_StandardDropItemRequest_DC_6x60.bswap();
+    __base_G_StandardDropItemRequest_DC_6x60.bswap();
     bswap_32(reinterpret_cast<u32 *>(&scale_z));
     bswap_32(reinterpret_cast<u32 *>(&set_params[0]));
     bswap_32(reinterpret_cast<u32 *>(&set_params[1]));
@@ -591,8 +590,7 @@ void TObjChara::request_box_item_drop(const Vec *, s32 random_item) {
                 QuestObjectEntry e = quest_object_entries[this->set_index];
                 if (e.drop_id_base != 0xFFFF) {
                     G_SpecializableItemDropRequest_6xA2 packet;
-                    G_StandardDropItemRequest_PC_V3_BB_6x60 &extended =
-                        packet.__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
+                    G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = packet;
                     G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
                     packet.init();
                     drop.floor = get_current_floor();

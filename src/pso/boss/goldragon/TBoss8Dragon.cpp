@@ -1205,7 +1205,8 @@ void TBoss8Dragon::reload_impact_stats() {
                                   register_object(18));
 }
 
-void handle_6xA8_gol_dragon_boss_actions(G_GolDragonBossActions_6xA8 *cmd) {
+void handle_6xA8_gol_dragon_boss_actions(game_subcommand *subcommand) {
+    G_GolDragonBossActions_6xA8 *cmd = static_cast<G_GolDragonBossActions_6xA8 *>(subcommand);
     TBoss8Dragon *boss;
     cmd->bswap();
     boss = (TBoss8Dragon *)get_enemy_entity(cmd->header.client_id);

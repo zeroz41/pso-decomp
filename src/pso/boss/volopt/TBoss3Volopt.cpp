@@ -1306,7 +1306,8 @@ void TBoss3Volopt::push_actors_out(s32 phase2) {
     }
 }
 
-void handle_6x15_vol_opt_boss_actions(TBoss3VoloptActionPacket *packet) {
+void handle_6x15_vol_opt_boss_actions(game_subcommand *subcommand) {
+    TBoss3VoloptActionPacket *packet = static_cast<TBoss3VoloptActionPacket *>(subcommand);
     s32 i;
 
     packet->swap();
@@ -1372,7 +1373,8 @@ void handle_6x15_vol_opt_boss_actions(TBoss3VoloptActionPacket *packet) {
     }
 }
 
-void handle_6x16_vol_opt_boss_actions(TBoss3VoloptTargetsPacket *packet) {
+void handle_6x16_vol_opt_boss_actions(game_subcommand *subcommand) {
+    TBoss3VoloptTargetsPacket *packet = static_cast<TBoss3VoloptTargetsPacket *>(subcommand);
     packet->swap();
     move_data(volopt_p01_order, packet->order, sizeof(volopt_p01_order));
     TBoss3Volopt::set_primary_p01s(packet->count);
@@ -1390,7 +1392,8 @@ void TBoss3Volopt::send_position(TObjPlayer *player, Vec *pos, s32 rotation_y) {
     }
 }
 
-void handle_6x17_set_entity_position_and_angle(TBoss3VoloptPositionPacket *packet) {
+void handle_6x17_set_entity_position_and_angle(game_subcommand *subcommand) {
+    TBoss3VoloptPositionPacket *packet = static_cast<TBoss3VoloptPositionPacket *>(subcommand);
     TObjCollidable *actor;
 
     packet->swap();
@@ -1437,14 +1440,16 @@ void TBoss3Volopt::update_phase() {
     TBoss3VoloptCtrl::dispatch_state(1);
 }
 
-void handle_6x84_vol_opt_boss_actions(TBoss3VoloptAttackPacket *packet) {
+void handle_6x84_vol_opt_boss_actions(game_subcommand *subcommand) {
+    TBoss3VoloptAttackPacket *packet = static_cast<TBoss3VoloptAttackPacket *>(subcommand);
     packet->swap();
     move_data(volopt_p01_order, packet->order, sizeof(volopt_p01_order));
     volopt_p01_tech = packet->tech;
     TBoss3Volopt::set_primary_p01s(packet->count);
 }
 
-void handle_6x85_vol_opt_phase2_boss_actions(VoloptPhase2Message *message) {
+void handle_6x85_vol_opt_phase2_boss_actions(game_subcommand *subcommand) {
+    VoloptPhase2Message *message = static_cast<VoloptPhase2Message *>(subcommand);
     if (TBoss3Volopt::is_v2_mode()) {
         message->swap();
         switch (message->mode) {

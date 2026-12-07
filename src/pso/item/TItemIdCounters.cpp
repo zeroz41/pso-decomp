@@ -110,7 +110,7 @@ u32 advance_item_id_counter(u16 client) {
     return reinterpret_cast<u32 *>(item_sync_counter_table)[client]++;
 }
 
-void handle_6x62(void) {}
+void handle_6x62(game_subcommand *) {}
 
 void add_item_condition(s16 floor, f32 x, f32 z, s16 room, TItemData *item) {
     FloorItem entry;
@@ -123,7 +123,8 @@ void add_item_condition(s16 floor, f32 x, f32 z, s16 room, TItemData *item) {
     insert_item_condition(&entry);
 }
 
-void handle_6x5F_drop_item(G_DropItem_DC_6x5F *pkt) {
+void handle_6x5F_drop_item(game_subcommand *subcommand) {
+    G_DropItem_DC_6x5F *pkt = static_cast<G_DropItem_DC_6x5F *>(subcommand);
     bswap_item_packet(pkt);
     if ((u32)pkt->header.size * 4 == sizeof(G_DropItem_DC_6x5F)) {
         pkt->item.item.convert_from_version(0);
@@ -144,7 +145,8 @@ void handle_6x5F_drop_item(G_DropItem_DC_6x5F *pkt) {
     spawn_dropped_item_from_msg(&pkt->item, 0);
 }
 
-void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6x60 *req) {
+void handle_6x60_standard_drop_item_request(game_subcommand *subcommand) {
+    G_StandardDropItemRequest_PC_V3_BB_6x60 *req = static_cast<G_StandardDropItemRequest_PC_V3_BB_6x60 *>(subcommand);
     const G_StandardDropItemRequest_DC_6x60 &drop = req->__base_G_StandardDropItemRequest_DC_6x60;
     s32 client;
     s32 slot;
@@ -171,8 +173,9 @@ void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6
 
 void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request);
 
-void handle_6xA2_specializable_item_drop_request(G_SpecializableItemDropRequest_6xA2 *request) {
-    const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = request->__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
+void handle_6xA2_specializable_item_drop_request(game_subcommand *subcommand) {
+    G_SpecializableItemDropRequest_6xA2 *request = static_cast<G_SpecializableItemDropRequest_6xA2 *>(subcommand);
+    const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = *request;
     const G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
     s8 rt_index;
     request->bswap();
@@ -252,7 +255,8 @@ void remove_item_condition_at(s16 floor, s32 item_id) {
     remove_item_condition(floor, item_id);
 }
 
-void handle_6x5A_pick_up_item_request(G_PickUpItemRequest_6x5A *command) {
+void handle_6x5A_pick_up_item_request(game_subcommand *subcommand) {
+    G_PickUpItemRequest_6x5A *command = static_cast<G_PickUpItemRequest_6x5A *>(subcommand);
     command->bswap();
     if (find_item_condition(command->floor, command->item_id) != 0) {
         G_PickUpItem_6x59 cmd;
@@ -264,13 +268,14 @@ void handle_6x5A_pick_up_item_request(G_PickUpItemRequest_6x5A *command) {
     }
 }
 
-void handle_6x5C_destroy_floor_item(G_DestroyFloorItem_6x5C *destroy) {
+void handle_6x5C_destroy_floor_item(game_subcommand *subcommand) {
+    G_DestroyFloorItem_6x5C *destroy = static_cast<G_DestroyFloorItem_6x5C *>(subcommand);
     destroy->bswap();
     remove_item_condition(destroy->floor, destroy->item_id);
 }
 
 void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request) {
-    const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = request->__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
+    const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = *request;
     const G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
     ObjectSetData set;
     TItemData item;

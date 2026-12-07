@@ -232,7 +232,8 @@ void TBoss4DarkFalz::cleanup_global() {
     darkfalz_dat_resource = NULL;
 }
 
-void handle_6x19_dark_falz_actions(G_DarkFalzActions_6x19 *cmd) {
+void handle_6x19_dark_falz_actions(game_subcommand *subcommand) {
+    G_DarkFalzActions_6x19 *cmd = static_cast<G_DarkFalzActions_6x19 *>(subcommand);
     TBoss4DarkFalz *boss;
     s32 arg;
     cmd->bswap();
