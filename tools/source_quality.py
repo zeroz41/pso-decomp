@@ -167,8 +167,12 @@ CATALOG: tuple[Pattern, ...] = (
        fix="read the field the bytes belong to, or shift and mask the value; " + _FIX_TYPE),
     _p("byte_arg", "Objects passed to functions as bytes", "copy_join_lobby_entry((u8 *)&e, (u8 *)entries)",
        _NEVER, "layout",
-       fix="give the parameter the object's type, `const TPlyJoinLobbyEntry *`, and pass `&e`; a copy of a whole "
-           "object is an assignment or the class's copy constructor"),
+       fix="give the parameter the object's type, `const TPlyJoinLobbyEntry *`, and pass `&e` (a call through a "
+           "function pointer: the typedef's parameter); a copy of a whole object is an assignment or the class's "
+           "copy constructor"),
+    _p("byte_param_view", "Byte parameters the body reads as a record", "TItem(u8 *item) { ((TItemData *)item)->",
+       _NEVER, "layout", fix="declare the parameter as the record, `TItemData *item`, and pass the record; a raw "
+                             "file or packet becomes records where it is read, with one cast there"),
     _p("cast_chain", "Pointer casts of byte or void casts", "(TWidget *)(u8 *)&w, (T *)((void *)p)", _NEVER,
        "layout", fix="one cast to the type wanted, `(TWidget *)p`, or none: the inner cast changes nothing the "
                      "outer one does not"),
@@ -2253,6 +2257,44 @@ def zero_us(blanked: "_Blanked") -> list[tuple[int, str]]:
     return out
 
 
+# a cast of a name to a pointer to a type: (TItemData *)item, (const Vec *)p
+_NAME_PTR_CAST = re.compile(r"\(\s*(?:const\s+)?(?:(?:struct|class|union)\s+)?([A-Za-z_]\w*)\s*\*\s*\)\s*(\(\s*)?"
+                            r"([A-Za-z_]\w*)\b(?!\s*(?:\[|->|\.(?!\.)|\(|::))")
+_NOT_RECORD = _BYTE_TYPES | set(_INT_RANGE) | {"f32", "f64", "float", "double", "long", "short", "int", "unsigned",
+                                               "signed", "bool", "BOOL", "uaddr", "saddr"}
+
+
+def byte_param_views(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, function: cast) of each byte pointer parameter, `u8 *item`, its function's body casts whole to a pointer
+    to a record type: `(TItemData *)item`, `reinterpret_cast<TItemData *>(item)`. The parameter is that record. A
+    parameter the body also walks or indexes as bytes (`item[4]`, `item + 8`, `item++`) is a buffer and is not
+    counted; the first cast in a function is the one shown."""
+    code, out = blanked(), []
+    for d in blanked.defs():
+        if d.end <= d.open or d.params[1] <= d.params[0] + 1:
+            continue
+        params = _declarations(code, d.params[0], d.params[1] + 1, (d.params,))
+        bytes_ = {name for name, (kind, depth, _, array) in params.items()
+                  if depth == 1 and not array and re.sub(r"\bconst\s*", "", kind).strip() in _BYTE_TYPES - {"void"}}
+        if not bytes_:
+            continue
+        body = code[d.open:d.end]
+        seen = set()
+        for m in _NAME_PTR_CAST.finditer(body):
+            name = m[3]
+            if name not in bytes_ or name in seen or m[1] in _NOT_RECORD:
+                continue
+            if m[2] and not re.match(r"\s*\)", body[m.end():]):
+                continue   # (T *)(item + 4): arithmetic inside the parentheses
+            if re.search(r"(?<![\w.>])" + name + r"\s*(?:\[|[-+](?!>)|\+\+|--)|(?:\+\+|--|[-+]\s*)" + name + r"\b"
+                         r"|\*\s*" + name + r"\b(?!\s*\))", body):
+                seen.add(name)
+                continue   # walked or indexed as bytes: a buffer
+            seen.add(name)
+            out.append((blanked.line(d.open + m.start()), f"{d.name}: ({m[1]} *){name}"))
+    return out
+
+
 # x = (T)(x op y);: the assignment of a cast of the variable combined with something
 _SELF_CAST_ASSIGN = re.compile(r"(?<=[;{}])\s*(" + _LVALUE + r")\s*=\s*\(\s*(" + _ARITH_TYPE + r")\s*\)\s*\(\s*("
                                + _LVALUE + r")\s*(<<|>>|[-+*/%&|^])(?![=&|])")
@@ -3045,6 +3087,8 @@ PARSED = {
     "self_cast_assign": lambda rel, text, blanked: self_cast_assigns(blanked) if "= (" in text else [],
     "paren_cast_ident": lambda rel, text, blanked: paren_casts(blanked) if ")(" in text or ") (" in text else [],
     "zero_multiply": lambda rel, text, blanked: zero_multiplies(blanked) if "0" in text else [],
+    "byte_param_view": lambda rel, text, blanked: byte_param_views(blanked) if "*)" in text or "_cast" in text
+    else [],
     "this_null": lambda rel, text, blanked: this_nulls(blanked) if "this" in text and not rel.endswith(".c")
     else [],
     "extern_c_member_def": lambda rel, text, blanked: extern_c_member_defs(text, blanked)
