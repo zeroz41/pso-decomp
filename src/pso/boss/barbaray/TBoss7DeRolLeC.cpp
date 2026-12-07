@@ -815,7 +815,7 @@ void TBoss7DeRolLeC::load_resources() {
     TWindowCtrl::suppress_all_slots();
 }
 
-void *TBoss7DeRolLeC::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss7DeRolLeC::create(EnemyPlacement *set_data) {
     return new TBoss7DeRolLeC(tl_04, set_data);
 }
 

@@ -43,7 +43,7 @@ TObjNpcBringer::TObjNpcBringer(TObject *parent, EnemyPlacement *set_data) : TObj
 
 TObjNpcBringer::~TObjNpcBringer() {}
 
-void *TObjNpcBringer::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcBringer::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcBringer(control, set_data);
 }

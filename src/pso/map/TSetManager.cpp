@@ -1976,7 +1976,7 @@ void copy_enemy_factory_entry(EnemyFactoryEntry *out, EnemyFactoryEntry *entry) 
 TObjEnemy *construct_enemy_from_set_row(EnemySetRecord *row) {
     EnemyFactoryEntry entry;
     if (find_enemy_factory_entry(row, &entry) >= 0) {
-        return static_cast<TObjEnemy *>(entry.create(&row->placement));
+        return entry.create(&row->placement);
     }
     return NULL;
 }

@@ -11,7 +11,7 @@ struct TObjNpcConnoisseur : public TObjNpcMale {
     virtual ~TObjNpcConnoisseur();
     static void destroy_instance();
     static void load_section_motion();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static s32 section_id;
     static BmlResource *instance;

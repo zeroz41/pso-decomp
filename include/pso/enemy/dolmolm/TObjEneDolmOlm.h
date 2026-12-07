@@ -11,7 +11,7 @@ class TAttackTraceStrip;
 
 struct TObjEneDolmOlm : public TObjEneBeastBase {
     TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data);
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     virtual ~TObjEneDolmOlm();
     virtual void run_task();
     virtual void render();

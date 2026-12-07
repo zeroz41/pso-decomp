@@ -5,8 +5,9 @@
 
 struct EnemySetRecord;
 struct EnemyPlacement;
+struct TObjEnemy;
 
-typedef void *(*EnemyFactoryFunction)(EnemyPlacement *placement);
+typedef TObjEnemy *(*EnemyFactoryFunction)(EnemyPlacement *placement);
 
 // EnemyFactoryEntry::type: the enemy type of a set-file row, named after what the factory table builds for it: the
 // enemy's name (the rt index its class gives itself), otherwise the class or NPC create function. 0xC0 (Dragon on

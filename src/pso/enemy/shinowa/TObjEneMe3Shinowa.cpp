@@ -274,7 +274,7 @@ void load_shinowa_mirage_resources() {
     }
 }
 
-void *TObjEneMe3ShinowaMirage::create_real(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe3ShinowaMirage::create_real(EnemyPlacement *set_data) {
     return TObjEneMe3ShinowaReal::create(set_data);
 }
 

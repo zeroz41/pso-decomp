@@ -186,7 +186,7 @@ void TObjEneDellBiter::load_resources() {
     }
 }
 
-void *TObjEneDellBiter::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDellBiter::create(EnemyPlacement *set_data) {
     return new TObjEneDellBiter(tl_04, set_data);
 }
 

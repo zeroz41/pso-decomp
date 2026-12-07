@@ -42,7 +42,7 @@ void TObjNpcHHM00::free_resources() {
     }
 }
 
-void *TObjNpcHHM00::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcHHM00::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcHHM00(control, set_data);
 }

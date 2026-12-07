@@ -177,7 +177,7 @@ void TBoss3VoloptMonitor::init_params() {
     clear_lobby_object_state();
 }
 
-void *TBoss3VoloptMonitor::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptMonitor::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptMonitor(tl_04, set_data);
 }
 

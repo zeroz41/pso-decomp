@@ -256,7 +256,7 @@ void TObjEneBm3FlyNest::load_resources() {
     }
 }
 
-void *TObjEneBm3FlyNest::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBm3FlyNest::create(EnemyPlacement *set_data) {
     return new TObjEneBm3FlyNest(tl_04, set_data);
 }
 

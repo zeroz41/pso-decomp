@@ -56,7 +56,7 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     static void release_static_instance();
     static void load_resources();
     Vec *get_position_ptr();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static BmlResource *get_bml_resource();
     static EnemyMoveParams movement;
     f32 get_recon_rotate_rad();

@@ -604,7 +604,7 @@ void TBoss2DeRolLe::load_resources() {
     TWindowCtrl::suppress_all_slots();
 }
 
-void *TBoss2DeRolLe::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss2DeRolLe::create(EnemyPlacement *set_data) {
     return new TBoss2DeRolLe(tl_04, set_data);
 }
 

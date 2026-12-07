@@ -45,7 +45,7 @@ void TObjNpcHosa::destroy_static_instance() {
     }
 }
 
-void *TObjNpcHosa::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcHosa::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcHosa(control, set_data);
 }

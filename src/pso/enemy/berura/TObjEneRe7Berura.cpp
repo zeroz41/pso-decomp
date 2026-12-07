@@ -246,7 +246,7 @@ void TObjEneRe7Berura::load_static_resources() {
     }
 }
 
-void *TObjEneRe7Berura::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneRe7Berura::create(EnemyPlacement *set_data) {
     return new TObjEneRe7Berura(tl_04, set_data);
 }
 

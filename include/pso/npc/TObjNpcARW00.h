@@ -10,7 +10,7 @@ struct TObjNpcARW00 : public TObjNpcFemale {
     virtual void play_voice();
     static void free_resources();
     static void load_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static NJS_OBJECT **static_model;
     static NJS_TEXLIST *gvm_texture_handle;

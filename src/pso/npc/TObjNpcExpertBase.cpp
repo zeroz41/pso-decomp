@@ -41,7 +41,7 @@ void TObjNpcExpertBase::free_shared_data() {
     }
 }
 
-void *TObjNpcExpertBase::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcExpertBase::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcExpertBase(control, set_data);
 }

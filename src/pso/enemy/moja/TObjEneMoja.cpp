@@ -262,7 +262,7 @@ void TObjEneMoja::free_resources() {
     }
 }
 
-void *TObjEneMoja::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneMoja::create(EnemyPlacement *setData) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneMoja(parent, setData);
 }

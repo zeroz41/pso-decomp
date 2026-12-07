@@ -216,7 +216,7 @@ static f32 actor_rand_float(TObjChara *actor, s32 range) {
     return (f32)range * actor->random_ratio();
 }
 
-void *TObjEneBm5Wolf::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBm5Wolf::create(EnemyPlacement *set_data) {
     return new TObjEneBm5Wolf(tl_04, set_data);
 }
 

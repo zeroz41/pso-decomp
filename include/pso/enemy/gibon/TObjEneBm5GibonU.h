@@ -124,7 +124,7 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     void remove_from_pack_member_list();
     void add_to_pack_member_list();
     static void release_static_resource();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     s32 get_clamped_level();
     s32 check_hit_sphere(int angle, f32 scale);

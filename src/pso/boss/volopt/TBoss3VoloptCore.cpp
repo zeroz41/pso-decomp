@@ -146,7 +146,7 @@ TBoss3VoloptCore::~TBoss3VoloptCore() {
     TBoss3Volopt::set_camera_focus(NULL);
 }
 
-void *TBoss3VoloptCore::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptCore::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptCore(tl_04, set_data);
 }
 

@@ -50,7 +50,7 @@ TObjNpcMoja::TObjNpcMoja(TObject *parent, EnemyPlacement *set_data) : TObjNpcBas
 
 TObjNpcMoja::~TObjNpcMoja() {}
 
-void *TObjNpcMoja::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcMoja::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcMoja(control, set_data);
 }

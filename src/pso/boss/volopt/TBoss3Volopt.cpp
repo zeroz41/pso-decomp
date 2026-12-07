@@ -411,7 +411,7 @@ void TBoss3Volopt::free_parts() {
     TBoss3VoloptMonitor::release();
 }
 
-void *TBoss3Volopt::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3Volopt::create(EnemyPlacement *set_data) {
     return new TBoss3Volopt(set_data);
 }
 

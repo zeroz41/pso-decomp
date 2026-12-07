@@ -184,7 +184,7 @@ TObjEneEpsilonBody::~TObjEneEpsilonBody() {
     }
 }
 
-void *create_TObjEneEpsilonBody(EnemyPlacement *set_data) {
+TObjEnemy *create_TObjEneEpsilonBody(EnemyPlacement *set_data) {
     return new TObjEneEpsilonBody(tl_04, set_data);
 }
 

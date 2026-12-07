@@ -115,7 +115,7 @@ void TOCtrlDubchik::destroy_instance() {
     }
 }
 
-void *TOCtrlDubchik::create(EnemyPlacement *set_data) {
+TObjEnemy *TOCtrlDubchik::create(EnemyPlacement *set_data) {
     return new TOCtrlDubchik(tl_05, set_data);
 }
 

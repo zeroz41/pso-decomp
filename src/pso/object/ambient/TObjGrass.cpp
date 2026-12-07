@@ -242,7 +242,7 @@ void TObjGrass::destroy_all() {
     }
 }
 
-void *TObjGrass::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjGrass::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjGrass(parent, set_data);
 }

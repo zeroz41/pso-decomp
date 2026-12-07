@@ -351,7 +351,7 @@ void TObjEneDarkGunner::cleanup_effects() {
     TEneEffHamon::free_fish_effects();
 }
 
-void *TObjEneDarkGunner::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDarkGunner::create(EnemyPlacement *set_data) {
     return new TObjEneDarkGunner(tl_04, set_data);
 }
 

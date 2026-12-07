@@ -165,7 +165,7 @@ void TObjEneMorfos::load_static_data() {
     }
 }
 
-void *TObjEneMorfos::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMorfos::create(EnemyPlacement *set_data) {
     return new TObjEneMorfos(tl_04, set_data);
 }
 

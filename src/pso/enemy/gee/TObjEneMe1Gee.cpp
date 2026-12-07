@@ -163,7 +163,7 @@ void TObjEneMe1Gee::load_resources() {
     }
 }
 
-void *TObjEneMe1Gee::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe1Gee::create(EnemyPlacement *set_data) {
     return new TObjEneMe1Gee(tl_04, set_data, 0);
 }
 

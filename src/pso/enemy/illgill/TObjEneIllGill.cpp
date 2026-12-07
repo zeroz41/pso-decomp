@@ -218,7 +218,7 @@ TObjEneIllGill::~TObjEneIllGill() {
     free_collision_body_parts(this);
 }
 
-void *TObjEneIllGill::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneIllGill::create(EnemyPlacement *setData) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneIllGill(parent, setData);
 }

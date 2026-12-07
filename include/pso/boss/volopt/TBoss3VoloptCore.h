@@ -30,7 +30,7 @@ public:
     virtual void render();
     virtual s32 is_target_in_attack_range();
 
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static TBoss3VoloptCore *create(TBoss3Volopt *parent, u16 id, s32 group);
     static void load_resources();
     static void release();

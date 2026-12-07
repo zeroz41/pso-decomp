@@ -163,7 +163,7 @@ void TObjNpcNgcBase::free_shared_resources() {
     }
 }
 
-void *TObjNpcNgcBase::create_michel_t(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_michel_t(EnemyPlacement *set_data) {
     if (body_resources[0] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[0]);
@@ -171,7 +171,7 @@ void *TObjNpcNgcBase::create_michel_t(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_karen_t(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_karen_t(EnemyPlacement *set_data) {
     if (body_resources[1] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[1]);
@@ -179,7 +179,7 @@ void *TObjNpcNgcBase::create_karen_t(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_leo_w(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_leo_w(EnemyPlacement *set_data) {
     if (body_resources[2] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[2]);
@@ -187,7 +187,7 @@ void *TObjNpcNgcBase::create_leo_w(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_paganini_t(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_paganini_t(EnemyPlacement *set_data) {
     if (body_resources[3] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[3]);
@@ -195,7 +195,7 @@ void *TObjNpcNgcBase::create_paganini_t(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_delta_w(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_delta_w(EnemyPlacement *set_data) {
     if (body_resources[4] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[4]);
@@ -203,7 +203,7 @@ void *TObjNpcNgcBase::create_delta_w(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_nol_t(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_nol_t(EnemyPlacement *set_data) {
     if (body_resources[5] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[5]);
@@ -211,7 +211,7 @@ void *TObjNpcNgcBase::create_nol_t(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_elly_t(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_elly_t(EnemyPlacement *set_data) {
     if (body_resources[6] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[6]);
@@ -219,7 +219,7 @@ void *TObjNpcNgcBase::create_elly_t(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_ncchild(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_ncchild(EnemyPlacement *set_data) {
     if (body_resources[7] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[7]);
@@ -227,7 +227,7 @@ void *TObjNpcNgcBase::create_ncchild(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_ncwoman(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_ncwoman(EnemyPlacement *set_data) {
     if (body_resources[8] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[8]);
@@ -235,7 +235,7 @@ void *TObjNpcNgcBase::create_ncwoman(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_ncman(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_ncman(EnemyPlacement *set_data) {
     if (body_resources[9] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[9]);
@@ -243,7 +243,7 @@ void *TObjNpcNgcBase::create_ncman(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_gunsinei(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_gunsinei(EnemyPlacement *set_data) {
     if (body_resources[10] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[10]);
@@ -251,7 +251,7 @@ void *TObjNpcNgcBase::create_gunsinei(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_nctrunk(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_nctrunk(EnemyPlacement *set_data) {
     if (body_resources[11] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[11]);
@@ -259,7 +259,7 @@ void *TObjNpcNgcBase::create_nctrunk(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_nctrunk2(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_nctrunk2(EnemyPlacement *set_data) {
     if (body_resources[12] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[12]);
@@ -267,7 +267,7 @@ void *TObjNpcNgcBase::create_nctrunk2(EnemyPlacement *set_data) {
     return NULL;
 }
 
-void *TObjNpcNgcBase::create_kenkyuw2(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcNgcBase::create_kenkyuw2(EnemyPlacement *set_data) {
     if (body_resources[13] != NULL) {
         TObjControl *control = new TObjControl(tl_04);
         return new TObjNpcNgcBase(control, set_data, body_resources[13]);

@@ -91,7 +91,7 @@ struct TBoss3Volopt : public TObjEnemyCustom {
     virtual void render();
     virtual void run_task();
 
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void free_parts();
     static void load_resources();
 

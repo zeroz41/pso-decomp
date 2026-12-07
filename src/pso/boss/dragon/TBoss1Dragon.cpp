@@ -686,7 +686,7 @@ void TBoss1Dragon::load_resources() {
 
 #pragma pop
 
-void *TBoss1Dragon::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss1Dragon::create(EnemyPlacement *set_data) {
     set_story_flag_or_send_quest_flag(0x16);
     return new TBoss1Dragon(tl_04, set_data);
 }

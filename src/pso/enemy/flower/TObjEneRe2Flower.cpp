@@ -121,7 +121,7 @@ void load_re2_flower_resources(void) {
                                           re2_flower_zero);
 }
 
-void *TObjEneRe2Flower::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneRe2Flower::create(EnemyPlacement *setData) {
     return new TObjEneRe2Flower(tl_04, setData);
 }
 

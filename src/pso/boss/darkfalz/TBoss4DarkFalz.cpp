@@ -212,7 +212,7 @@ s32 TBoss4DarkFalz::get_phase() {
     return state_index;
 }
 
-void *TBoss4DarkFalz::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss4DarkFalz::create(EnemyPlacement *set_data) {
     return new TBoss4DarkFalz(new TObjControl(tl_04), set_data);
 }
 

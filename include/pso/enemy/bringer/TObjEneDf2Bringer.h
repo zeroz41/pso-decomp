@@ -83,7 +83,7 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     void init_enemy();
     static void set_entry_value_clamped(s32 index, f32 speed);
     static void free_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static BmlResource *resource_bundle;
     void spawn_offset_particle();

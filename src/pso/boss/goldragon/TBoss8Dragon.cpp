@@ -477,7 +477,7 @@ void TBoss8Dragon::load_resources() {
     TBoss8DragonEffTail::load_resources();
 }
 
-void *TBoss8Dragon::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss8Dragon::create(EnemyPlacement *set_data) {
     return new TBoss8Dragon(tl_04, set_data);
 }
 

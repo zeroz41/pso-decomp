@@ -242,7 +242,7 @@ TBoss3VoloptP02::~TBoss3VoloptP02() {
     destroy_sub_objects();
 }
 
-void *TBoss3VoloptP02::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptP02::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptP02(tl_04, set_data);
 }
 

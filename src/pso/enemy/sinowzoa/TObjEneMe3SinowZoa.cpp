@@ -235,7 +235,7 @@ void TObjEneMe3SinowZoa::load_resources() {
     }
 }
 
-void *TObjEneMe3SinowZoa::create_real(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe3SinowZoa::create_real(EnemyPlacement *set_data) {
     return TObjEneMe3SinowZoaReal::create_instance(set_data);
 }
 
@@ -2125,7 +2125,7 @@ f32 TObjEneMe3SinowZoa::receive_direct_attack(TObjBase *source, DirectAttackPayl
     return damage;
 }
 
-void *TObjEneMe3SinowZoaReal::create_instance(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe3SinowZoaReal::create_instance(EnemyPlacement *set_data) {
     return new TObjEneMe3SinowZoaReal(tl_04, set_data);
 }
 

@@ -197,7 +197,7 @@ void TObjEneRe4Sorcerer::load_resources() {
                                           re4_sorcerer_collision_body_part_table[0].radius, 15.0f);
 }
 
-void *TObjEneRe4Sorcerer::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneRe4Sorcerer::create(EnemyPlacement *set_data) {
     return new TObjEneRe4Sorcerer((TObject *)tl_04, set_data);
 }
 

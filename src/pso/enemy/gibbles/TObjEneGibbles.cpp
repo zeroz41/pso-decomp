@@ -264,7 +264,7 @@ void TObjEneGibbles::free_static() {
     }
 }
 
-void *TObjEneGibbles::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneGibbles::create(EnemyPlacement *setData) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneGibbles(parent, setData);
 }

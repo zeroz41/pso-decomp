@@ -240,7 +240,7 @@ void TObjEneBm5GibonU::load_resources() {
                                           gibon_collision_body_templates[1].radius, 0.0f);
 }
 
-void *TObjEneBm5GibonU::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBm5GibonU::create(EnemyPlacement *set_data) {
     return new TObjEneBm5GibonU(tl_04, set_data);
 }
 

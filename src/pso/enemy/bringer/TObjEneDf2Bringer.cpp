@@ -216,8 +216,8 @@ void TObjEneDf2Bringer::load_resources() {
     }
 }
 
-void *TObjEneDf2Bringer::create(EnemyPlacement *set_data) {
-    void *o = new TObjEneDf2Bringer(tl_04, set_data);
+TObjEnemy *TObjEneDf2Bringer::create(EnemyPlacement *set_data) {
+    TObjEneDf2Bringer *o = new TObjEneDf2Bringer(tl_04, set_data);
     return o;
 }
 

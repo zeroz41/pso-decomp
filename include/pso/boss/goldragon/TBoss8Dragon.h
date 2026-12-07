@@ -280,7 +280,7 @@ public:
     // Hands the dragon back from the debug player control (boss8_dragon_player_control).
     static void clear_player_control();
     static NJS_OBJECT *clone_node_tree(NJS_OBJECT *src, NJS_OBJECT *dst, NJS_CNK_MODEL *model);
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void place_parts_in_ring(s32 n, s32 hp, s32 seed);
     static s32 find_target_enemy();
     static s32 is_any_part_alive();

@@ -68,7 +68,7 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     void sync_center_position();
     static void load_resources();
     static void free_shared_instances();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void update_particle_effect(NJS_OBJECT *);
     // inferred: footstep sound plus splash or dust on frames 5, 15 and 25 of a rush step (Dell Biter's
     // play_step_effect shape).

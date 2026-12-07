@@ -150,7 +150,7 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void approach_upper_hover_height();
     static void free_globals();
     static TObjEneMe1Gee *create(TObjEneMe1Gee *leader, Vec *pos, u16 id, s32 index);
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     void order_attack();
     void order_activation(TObjChara *target, s32 delay);
     void update();

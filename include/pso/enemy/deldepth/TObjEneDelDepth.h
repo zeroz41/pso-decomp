@@ -55,7 +55,7 @@ LAYOUT_ASSERT(DelDepthMotionSecondTextureOffset, offsetof(DelDepthMotion, second
 
 struct TObjEneDelDepth : public TObjEnemy {
     TObjEneDelDepth(TObject *, EnemyPlacement *);
-    static void *create(EnemyPlacement *setData);
+    static TObjEnemy *create(EnemyPlacement *setData);
     virtual ~TObjEneDelDepth();
     typedef void (TObjEneDelDepth::*Action)();
 

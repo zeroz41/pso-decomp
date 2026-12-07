@@ -271,7 +271,7 @@ void TObjEneSaver::free_resources() {
     }
 }
 
-void *create_ene_saver(EnemyPlacement *set_data) {
+TObjEnemy *create_ene_saver(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneSaver(control, set_data);
 }

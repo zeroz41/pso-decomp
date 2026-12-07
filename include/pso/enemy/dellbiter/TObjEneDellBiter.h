@@ -50,7 +50,7 @@ enum TObjEneDellBiter_state {
 struct TObjEneDellBiter : public TObjEneDD_ST {
     TObjEneDellBiter(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneDellBiter();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     void retarget_attacker();
     s32 render_model_if_visible();
     virtual void update_body_colliders();

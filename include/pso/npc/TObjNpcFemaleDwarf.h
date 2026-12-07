@@ -11,7 +11,7 @@ struct TObjNpcFemaleDwarf : public TObjNpcFemale {
     virtual ~TObjNpcFemaleDwarf();
     static void unload_static_data();
     static void load_static_resource();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static BmlResource *static_data;
 };

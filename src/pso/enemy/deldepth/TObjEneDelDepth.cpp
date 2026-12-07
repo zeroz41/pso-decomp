@@ -173,7 +173,7 @@ void TObjEneDelDepth::reset_globals() {
     model_render_flags = saved_model_render_flags;
 }
 
-void *TObjEneDelDepth::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneDelDepth::create(EnemyPlacement *setData) {
     return new TObjEneDelDepth(new TObjControl(tl_04), setData);
 }
 

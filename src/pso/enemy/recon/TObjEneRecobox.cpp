@@ -202,7 +202,7 @@ void TObjEneRecobox::load_resources() {
     }
 }
 
-void *TObjEneRecobox::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneRecobox::create(EnemyPlacement *set_data) {
     return new TObjEneRecobox(tl_04, set_data);
 }
 

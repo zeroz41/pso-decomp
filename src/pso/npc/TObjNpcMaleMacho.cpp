@@ -36,7 +36,7 @@ void TObjNpcMaleMacho::close_dialog_window() {
     }
 }
 
-void *TObjNpcMaleMacho::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcMaleMacho::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcMaleMacho(control, set_data);
 }

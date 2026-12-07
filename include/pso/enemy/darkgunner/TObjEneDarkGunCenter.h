@@ -25,7 +25,7 @@ struct TObjEneDarkGunCenter : public TObjEnemy {
     virtual ~TObjEneDarkGunCenter();
     virtual void run_task();
     virtual void render();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void free_resources();
     static void load_resources();
     void send_gunners_home();

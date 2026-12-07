@@ -997,7 +997,7 @@ void TBoss6PlotFalz::load_resources() {
     }
 }
 
-void *TBoss6PlotFalz::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss6PlotFalz::create(EnemyPlacement *set_data) {
     return new TBoss6PlotFalz(new TObjControl(tl_04), set_data);
 }
 

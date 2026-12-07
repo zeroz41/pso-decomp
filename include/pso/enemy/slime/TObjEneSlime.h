@@ -35,7 +35,7 @@ struct TObjEneSlime : public TObjEnemy {
     virtual void run_task();
     static void free_instance();
     static void spawn_pair();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     void init_slots();
     s32 spawn_slime_in_slot(s32 index, Vec *position, Vec *velocity);
 };

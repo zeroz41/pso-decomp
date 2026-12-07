@@ -192,7 +192,7 @@ void TObjEneBm9Mericarol::load_resources() {
     }
 }
 
-void *TObjEneBm9Mericarol::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBm9Mericarol::create(EnemyPlacement *set_data) {
     return new TObjEneBm9Mericarol(tl_04, set_data);
 }
 

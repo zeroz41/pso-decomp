@@ -264,7 +264,7 @@ void TObjEneMerillLia::free_resources() {
     }
 }
 
-void *TObjEneMerillLia::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneMerillLia::create(EnemyPlacement *setData) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneMerillLia(parent, setData);
 }

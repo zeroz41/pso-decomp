@@ -171,7 +171,7 @@ ModelNodePositionEntry panarms_model_node_desc[6] = {
     { 53 }, { 34 }, { 56 }, { 70 }, { 59 }, { -1 },
 };
 
-void *TObjEnePanarms::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEnePanarms::create(EnemyPlacement *setData) {
     return new TObjEnePanarms(new TObjControl(tl_04), setData);
 }
 

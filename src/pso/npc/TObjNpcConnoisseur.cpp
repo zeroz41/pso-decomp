@@ -99,7 +99,7 @@ void TObjNpcConnoisseur::destroy_instance() {
     }
 }
 
-void *TObjNpcConnoisseur::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcConnoisseur::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcConnoisseur(control, set_data);
 }

@@ -158,7 +158,7 @@ TObjEneBalClawBody::~TObjEneBalClawBody() {
     }
 }
 
-void *TObjEneBalClawBody::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBalClawBody::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneBalClawBody(control, set_data);
 }

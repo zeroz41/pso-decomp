@@ -66,7 +66,7 @@ struct TObjEneLappy : public TObjEnemy {
     void update_moving();
     void update_idle_state();
     void run_task_stub();
-    static void *create(EnemyPlacement *set);
+    static TObjEnemy *create(EnemyPlacement *set);
     static void load_resources();
     static void free_resources();
     s32 pad_398;

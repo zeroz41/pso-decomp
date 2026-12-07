@@ -132,7 +132,7 @@ struct TBoss2DeRolLe : public TObjEneDD_ST {
     virtual int run_demo_task();
     virtual void render_body();
     static TBoss2DeRolLe *get_instance();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void load_resources();
     static void reset_parts();
     void advance_phase_wrap();

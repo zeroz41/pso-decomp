@@ -25,7 +25,7 @@ struct TObjEneMe1CanadinLeader : public TObjEneMe1Canadin {
     TObjEneMe1Canadin *members[8];
     s32 formation_state;
     void update_formation_state();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static TObjEneMe1Canadin *create_canadin(TObjEneMe1Canadin *leader, Vec *position, s32 id, s32 index);
 };
 

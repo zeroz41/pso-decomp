@@ -50,7 +50,7 @@ struct TOCtrlDubchik : public TObjEnemy {
     void decay_timer_and_clear_flag();
     void decay_timer_and_finish();
     virtual void run_task();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static void destroy_instance();
     static void load_shared_resource();
     static TFontSmallTask *create_font(Vec *pos, s32 color, s32 life, const char *text);

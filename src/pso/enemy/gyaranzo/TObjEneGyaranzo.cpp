@@ -246,7 +246,7 @@ void TObjEneGyaranzo::free_static_instances() {
     }
 }
 
-void *TObjEneGyaranzo::create(EnemyPlacement *set) {
+TObjEnemy *TObjEneGyaranzo::create(EnemyPlacement *set) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneGyaranzo(control, set);
 }

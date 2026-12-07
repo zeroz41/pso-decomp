@@ -165,7 +165,7 @@ TBoss3VoloptP01::~TBoss3VoloptP01() {
     free_collision_body_parts(this);
 }
 
-void *TBoss3VoloptP01::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptP01::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptP01(tl_04, set_data);
 }
 

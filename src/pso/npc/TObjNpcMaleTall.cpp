@@ -36,7 +36,7 @@ void TObjNpcMaleTall::destroy_instance() {
     }
 }
 
-void *TObjNpcMaleTall::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcMaleTall::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcMaleTall(control, set_data);
 }

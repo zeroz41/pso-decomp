@@ -47,7 +47,7 @@ void TObjEneDarkGunCenter::load_resources() {}
 
 void TObjEneDarkGunCenter::free_resources() {}
 
-void *TObjEneDarkGunCenter::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDarkGunCenter::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneDarkGunCenter(control, set_data);
 }

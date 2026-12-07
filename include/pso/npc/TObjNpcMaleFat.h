@@ -11,7 +11,7 @@ struct TObjNpcMaleFat : public TObjNpcMale {
     virtual ~TObjNpcMaleFat();
     static void free_static_model();
     static void load_static_resource();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static const char *name;
     static BmlResource *static_model_resource;
 };

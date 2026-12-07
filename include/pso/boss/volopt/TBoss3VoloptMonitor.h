@@ -34,7 +34,7 @@ struct TBoss3VoloptMonitor : public TObjEnemyCustom {
     void dispatch_state();
     static void release();
     static void load_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     void init_params();
     void set_model(s32 index);
 

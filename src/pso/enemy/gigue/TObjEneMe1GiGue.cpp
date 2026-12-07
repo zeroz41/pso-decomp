@@ -259,7 +259,7 @@ void TObjEneMe1GiGue::delete_barrier() {
     }
 }
 
-void *TObjEneMe1GiGue::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe1GiGue::create(EnemyPlacement *set_data) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneMe1GiGue(parent, set_data);
 }

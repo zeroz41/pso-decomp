@@ -341,7 +341,7 @@ void TObjEneDubchik::free_resources() {
     }
 }
 
-void *TObjEneDubchik::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDubchik::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneDubchik(control, set_data);
 }

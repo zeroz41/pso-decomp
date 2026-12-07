@@ -269,7 +269,7 @@ void TObjEneMe3Stelth::load_shared_resources() {
     }
 }
 
-void *TObjEneMe3Stelth::create_real(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe3Stelth::create_real(EnemyPlacement *set_data) {
     return TObjEneMe3StelthReal::create(set_data);
 }
 
@@ -2104,7 +2104,7 @@ f32 TObjEneMe3Stelth::receive_direct_attack(TObjBase *source, DirectAttackPayloa
     return TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
 }
 
-void *TObjEneMe3StelthReal::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe3StelthReal::create(EnemyPlacement *set_data) {
     return new TObjEneMe3StelthReal(tl_04, set_data);
 }
 

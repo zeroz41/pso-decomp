@@ -391,7 +391,7 @@ CollisionBody shark_collision_body_table[3] = {
     { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
-void *TObjEneShark::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneShark::create(EnemyPlacement *setData) {
     TObjControl *parent = new TObjControl(tl_04);
     return new TObjEneShark(parent, setData);
 }

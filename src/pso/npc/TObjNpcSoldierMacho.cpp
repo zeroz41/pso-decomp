@@ -36,7 +36,7 @@ void TObjNpcSoldierMacho::unload_static_data() {
     }
 }
 
-void *TObjNpcSoldierMacho::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcSoldierMacho::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcSoldierMacho(control, set_data);
 }

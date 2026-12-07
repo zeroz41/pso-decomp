@@ -380,7 +380,7 @@ CollisionBody dimedian_collision_body_table[3] = {
     { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
-void *TObjEneDimedian::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneDimedian::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneDimedian(control, set_data);
 }

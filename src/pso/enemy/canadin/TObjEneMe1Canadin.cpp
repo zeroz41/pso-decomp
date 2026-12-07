@@ -166,7 +166,7 @@ void TObjEneMe1Canadin::load_resources() {
     }
 }
 
-void *TObjEneMe1Canadin::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe1Canadin::create(EnemyPlacement *set_data) {
     return new TObjEneMe1Canadin(tl_04, set_data, 0);
 }
 
@@ -1879,7 +1879,7 @@ void TObjEneMe1Canadin::render_demo() {
 
 #pragma pool_data reset
 
-void *TObjEneMe1CanadinLeader::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneMe1CanadinLeader::create(EnemyPlacement *set_data) {
     return new TObjEneMe1CanadinLeader(tl_04, set_data);
 }
 

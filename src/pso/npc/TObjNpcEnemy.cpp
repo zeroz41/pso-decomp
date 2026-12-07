@@ -31,7 +31,7 @@ CollisionBody TObjNpcEnemy::collision_body_parts = { { 0.0f, 7.5f, 0.0f }, 7.0f,
                                                      { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *TObjNpcEnemy::name = "TObjNpcEnemy";
 
-void *TObjNpcEnemy::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcEnemy::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcEnemy(control, set_data);
 }

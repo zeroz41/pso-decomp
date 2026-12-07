@@ -246,7 +246,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void check_death();
     void choose_next_action();
     static void free_resources();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static TBoss1Dragon *get_instance();
     static void select_fireball_particle_table();
     void draw();

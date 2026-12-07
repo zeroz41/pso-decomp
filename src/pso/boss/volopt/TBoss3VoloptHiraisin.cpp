@@ -113,7 +113,7 @@ TBoss3VoloptHiraisin::~TBoss3VoloptHiraisin() {
     free_collision_body_parts(this);
 }
 
-void *TBoss3VoloptHiraisin::create(EnemyPlacement *set_data) {
+TObjEnemy *TBoss3VoloptHiraisin::create(EnemyPlacement *set_data) {
     return new TBoss3VoloptHiraisin(tl_04, set_data);
 }
 

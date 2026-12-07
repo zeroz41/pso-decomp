@@ -19,20 +19,20 @@ struct TObjNpcNgcBase : public TObjNpcMale {
     virtual ~TObjNpcNgcBase();
     static void free_shared_resources();
     static void load_resources();
-    static void *create_kenkyuw2(EnemyPlacement *set_data);
-    static void *create_nctrunk2(EnemyPlacement *set_data);
-    static void *create_nctrunk(EnemyPlacement *set_data);
-    static void *create_gunsinei(EnemyPlacement *set_data);
-    static void *create_ncman(EnemyPlacement *set_data);
-    static void *create_ncwoman(EnemyPlacement *set_data);
-    static void *create_ncchild(EnemyPlacement *set_data);
-    static void *create_elly_t(EnemyPlacement *set_data);
-    static void *create_nol_t(EnemyPlacement *set_data);
-    static void *create_delta_w(EnemyPlacement *set_data);
-    static void *create_paganini_t(EnemyPlacement *set_data);
-    static void *create_leo_w(EnemyPlacement *set_data);
-    static void *create_karen_t(EnemyPlacement *set_data);
-    static void *create_michel_t(EnemyPlacement *set_data);
+    static TObjEnemy *create_kenkyuw2(EnemyPlacement *set_data);
+    static TObjEnemy *create_nctrunk2(EnemyPlacement *set_data);
+    static TObjEnemy *create_nctrunk(EnemyPlacement *set_data);
+    static TObjEnemy *create_gunsinei(EnemyPlacement *set_data);
+    static TObjEnemy *create_ncman(EnemyPlacement *set_data);
+    static TObjEnemy *create_ncwoman(EnemyPlacement *set_data);
+    static TObjEnemy *create_ncchild(EnemyPlacement *set_data);
+    static TObjEnemy *create_elly_t(EnemyPlacement *set_data);
+    static TObjEnemy *create_nol_t(EnemyPlacement *set_data);
+    static TObjEnemy *create_delta_w(EnemyPlacement *set_data);
+    static TObjEnemy *create_paganini_t(EnemyPlacement *set_data);
+    static TObjEnemy *create_leo_w(EnemyPlacement *set_data);
+    static TObjEnemy *create_karen_t(EnemyPlacement *set_data);
+    static TObjEnemy *create_michel_t(EnemyPlacement *set_data);
 
     static const char *class_name;
 

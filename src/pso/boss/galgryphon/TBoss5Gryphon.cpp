@@ -506,7 +506,7 @@ void load_boss5_gryphon_resources(void) {
     TBoss5GryphonLightningEff::load_texture();
 }
 
-void *TBoss5Gryphon::create(EnemyPlacement *data) {
+TObjEnemy *TBoss5Gryphon::create(EnemyPlacement *data) {
     return new TBoss5Gryphon(tl_04, data);
 }
 

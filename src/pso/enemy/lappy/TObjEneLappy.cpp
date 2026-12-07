@@ -961,7 +961,7 @@ void TObjEneLappy::run_task() {
     }
 }
 
-void *TObjEneLappy::create(EnemyPlacement *set) {
+TObjEnemy *TObjEneLappy::create(EnemyPlacement *set) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneLappy(control, set);
 }

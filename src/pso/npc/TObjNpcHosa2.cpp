@@ -43,7 +43,7 @@ void TObjNpcHosa2::close_dialog_window() {
     }
 }
 
-void *TObjNpcHosa2::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcHosa2::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcHosa2(control, set_data);
 }

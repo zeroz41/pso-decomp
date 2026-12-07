@@ -36,7 +36,7 @@ void TObjNpcFemaleDwarf::unload_static_data() {
     }
 }
 
-void *TObjNpcFemaleDwarf::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjNpcFemaleDwarf::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcFemaleDwarf(control, set_data);
 }

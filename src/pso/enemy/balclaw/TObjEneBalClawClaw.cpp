@@ -124,7 +124,7 @@ TObjEneBalClawClaw::~TObjEneBalClawClaw() {
     free_collision_body_parts(this);
 }
 
-void *TObjEneBalClawClaw::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneBalClawClaw::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneBalClawClaw(control, set_data);
 }

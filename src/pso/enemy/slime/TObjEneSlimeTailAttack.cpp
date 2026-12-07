@@ -247,7 +247,7 @@ void TObjPlayer::init_render_globals() {
     model_render_flags = saved_model_render_flags;
 }
 
-void *TObjEneSlime::create(EnemyPlacement *set_data) {
+TObjEnemy *TObjEneSlime::create(EnemyPlacement *set_data) {
     return new TObjEneSlime(new TObjControl(tl_04), set_data);
 }
 

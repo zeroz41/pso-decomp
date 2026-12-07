@@ -12,7 +12,7 @@ struct TObjNpcKenkyu2 : public TObjNpcMale {
     virtual ~TObjNpcKenkyu2();
     static void free_static_model();
     static void load_shared_resource();
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
     static BmlResourceDescriptor resource_descriptor;
     static const char *name;
     static BmlResource *shared_model_resource;

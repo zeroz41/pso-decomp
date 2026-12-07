@@ -13,7 +13,7 @@ struct TObjNpcKenkyuW : public TObjNpcMale {
     static void load_resource_instance();
     static const char *class_name;
     static BmlResource *model_resource;
-    static void *create(EnemyPlacement *set_data);
+    static TObjEnemy *create(EnemyPlacement *set_data);
 };
 
 LAYOUT_ASSERT(TObjNpcKenkyuW_size, sizeof(TObjNpcKenkyuW) == 0x3B8);

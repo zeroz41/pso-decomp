@@ -246,7 +246,7 @@ void TObjEneNanoDrago::free_resources() {
     }
 }
 
-void *TObjEneNanoDrago::create(EnemyPlacement *setData) {
+TObjEnemy *TObjEneNanoDrago::create(EnemyPlacement *setData) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneNanoDrago(control, setData);
 }
