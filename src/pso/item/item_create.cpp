@@ -964,15 +964,15 @@ ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData 
 
 s32 TItemData::is_item_usable(TObjPlayer *player, TItemData *item) {
     if (item->is_wrapped()) {
-        return (u8)(1U);
+        return 1;
     }
-    if ((u8)item->data1.data_u8[0] == ITEM_TYPE_TOOL) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_TOOL) {
         if (((ItemToolPmt *)lookup_item_pmt_record(item->data1.data_u8))->flags & 1) {
-            return (u8)(1U);
+            return 1;
         }
-        return (u8)((u8)(find_eligible_combination_recipe(player, item) != 0));
+        return (u8)(find_eligible_combination_recipe(player, item) != 0);
     }
-    return (u8)((u8)(find_eligible_combination_recipe(player, item) != 0));
+    return (u8)(find_eligible_combination_recipe(player, item) != 0);
 }
 
 void cleanup_game_objects() {
@@ -1178,10 +1178,9 @@ void handle_player_event(s32 client, s32 slot) {
     TObjPlayer *player;
     TItem *item;
     player = get_player_by_client_id((u16)client);
-    if ((player != NULL) &&
-        ((player->is_locally_controlled() == 1) ||
-         ((player->obj_isState3_324() == 1) && ((s32)local_client_id == (s32)designated_client_id)) ||
-         ((player->is_script_controlled() == 1) && ((s32)local_client_id == (s32)designated_client_id)))) {
+    if ((player != NULL) && ((player->is_locally_controlled() == 1) ||
+                             ((player->obj_isState3_324() == 1) && (local_client_id == designated_client_id)) ||
+                             ((player->is_script_controlled() == 1) && (local_client_id == designated_client_id)))) {
         item = NULL;
         switch (slot) {
         case 0:
@@ -1217,8 +1216,8 @@ void forward_to_player(int id, TItemData *item) {
         player = get_player_by_client_id((u16)id);
         if ((player != NULL) &&
             ((player->is_locally_controlled() == 1) ||
-             ((player->obj_isState3_324() == 1) && ((s32)local_client_id == (s32)designated_client_id)) ||
-             ((player->is_script_controlled() == 1) && ((s32)local_client_id == (s32)designated_client_id)))) {
+             ((player->obj_isState3_324() == 1) && (local_client_id == designated_client_id)) ||
+             ((player->is_script_controlled() == 1) && (local_client_id == designated_client_id)))) {
             player->request_inventory_item(item);
             send_6x25_equip_item(player, item->id, 0);
         }
@@ -1290,7 +1289,7 @@ void handle_select_confirm() {
 
     if ((quest_hack_check_a_stub() == 1) || (quest_hack_check_b_stub() == 1)) {
         mark_selected();
-        chr = (TPlyCharData *)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
+        chr = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF);
         if (chr != NULL) {
             set_first_inventory_item_flag(chr);
         }

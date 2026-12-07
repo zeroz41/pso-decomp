@@ -527,7 +527,7 @@ void TBoss2DeRolLe::load_resources() {
     if (TObjEneDD::check_v2_mode()) {
         res = (BmlResource *)load_enemy_bml_resource_named(&boss2_derolle_bml_descriptor, "bm_boss2_de_rol_le_a.bml");
     } else {
-        res = (BmlResource *)load_enemy_bml_resource(&boss2_derolle_bml_descriptor);
+        res = load_enemy_bml_resource(&boss2_derolle_bml_descriptor);
     }
     boss2_derolle_resource = res;
     derolle_capture_node_index = 0;

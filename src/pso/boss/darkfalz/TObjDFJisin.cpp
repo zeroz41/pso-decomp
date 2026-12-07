@@ -458,7 +458,7 @@ void TObjDFRecover::run_task() {
         if (countdown <= 0) {
             TParticleCtrl::release(effect);
             effect = NULL;
-            start_pad_rumble_client(0xC0, 15, (int)((s16)target_id));
+            start_pad_rumble_client(0xC0, 15, (int)(s16)target_id);
             countdown = 11;
             phase = 2;
             return;

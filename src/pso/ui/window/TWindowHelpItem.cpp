@@ -251,14 +251,14 @@ void TWindowHelpItem::render() {
 
 void TWindowHelpItem::update_cursor_selection() {
     this->help_flags |= 1;
-    if ((s32)this->primary_id != -1) {
+    if (this->primary_id != -1) {
         active_item = primary_item;
-        this->active_id = (s32)this->primary_id;
+        this->active_id = this->primary_id;
         return;
     }
-    if ((s32)this->secondary_id != -1) {
+    if (this->secondary_id != -1) {
         active_item = secondary_item;
-        this->active_id = (s32)this->secondary_id;
+        this->active_id = this->secondary_id;
         return;
     }
     this->help_flags &= 0xFE;
@@ -371,14 +371,14 @@ void TWindowHelpItem::dispatch_item_help() {
     help_flags |= 2;
     unlock_page_flip();
     if (active_item == NULL) {
-        if ((s32)primary_id == -0xFF) {
+        if (primary_id == -0xFF) {
             help_flags &= ~2;
             lock_page_flip();
             init_text(TWindowSubStatusDisp::get_message_10(269));
         } else {
             help_flags &= ~2;
             lock_page_flip();
-            init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, ((s32)primary_id & 0xF) + 24));
+            init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, (primary_id & 0xF) + 24));
         }
     } else if (active_item->is_wrapped()) {
         help_flags &= ~2;

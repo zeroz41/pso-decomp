@@ -401,7 +401,7 @@ void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
 void TBoss6Type1::do_attack() {
     Boss6Type1AttackTarget atk;
 
-    if ((s32)this->target_mode == 0) {
+    if (this->target_mode == 0) {
         init_attack_params(&atk);
     } else {
         randomize_attack(&atk);
@@ -762,23 +762,23 @@ void TBoss6Type1::load_params_from_table() {
         this->float_time = (s32)TBoss6Type1::param_table[10];
     }
     this->scream_threshold = rec->values.integers[0];
-    if ((s32)this->scream_threshold <= 0) {
+    if (this->scream_threshold <= 0) {
         this->scream_threshold = (s32)TBoss6Type1::param_table[4];
     }
     this->chal_ud_threshold = rec->values.integers[1];
-    if ((s32)this->chal_ud_threshold <= 0) {
+    if (this->chal_ud_threshold <= 0) {
         this->chal_ud_threshold = (s32)TBoss6Type1::param_table[5];
     }
     this->damage_step = rec->values.integers[2];
-    if ((s32)this->damage_step <= 0) {
+    if (this->damage_step <= 0) {
         this->damage_step = (s32)TBoss6Type1::param_table[6];
     }
     this->delta_threshold = rec->values.integers[3];
-    if ((s32)this->delta_threshold <= 0) {
+    if (this->delta_threshold <= 0) {
         this->delta_threshold = (s32)TBoss6Type1::param_table[7];
     }
     this->laser_charge_time = rec->values.integers[4];
-    if ((s32)this->laser_charge_time <= 0) {
+    if (this->laser_charge_time <= 0) {
         this->laser_charge_time = (s32)TBoss6Type1::param_table[8];
     }
     this->laser_fire_time = rec->values.integers[5];
@@ -874,7 +874,7 @@ void TBoss6Type1::update_sway() {
 
 void TBoss6Type1::update_position() {
     VecCopy(&body_center, &this->position);
-    if ((s32)this->is_upside_down != 0) {
+    if (this->is_upside_down != 0) {
         body_center.y -= 75.0f;
         return;
     }
@@ -1593,16 +1593,16 @@ s32 TBoss6Type1::is_low() {
 }
 
 void TBoss6Type1::set_flag_on_threshold() {
-    if (((s32)this->low_hp_flag == 0) && (this->hp_ratio < 0.33333334f)) {
+    if ((this->low_hp_flag == 0) && (this->hp_ratio < 0.33333334f)) {
         this->low_hp_flag = 1;
     }
 }
 
 int TBoss6Type1::is_chal_ud_threshold_reached() {
-    if ((s32)this->target_mode == 0) {
+    if (this->target_mode == 0) {
         return 0;
     }
-    return get_hp_drop_since_latch() >= (s32)this->chal_ud_threshold ? 1 : 0;
+    return get_hp_drop_since_latch() >= this->chal_ud_threshold ? 1 : 0;
 }
 
 s32 TBoss6Type1::check_damage_step_threshold() {
@@ -1615,7 +1615,7 @@ s32 TBoss6Type1::check_damage_step_threshold() {
 }
 
 s32 TBoss6Type1::is_scream_threshold_reached() {
-    if (((s32)this->target_mode == 0) && (get_hp_drop_since_latch() >= (s32)this->scream_threshold)) {
+    if ((this->target_mode == 0) && (get_hp_drop_since_latch() >= this->scream_threshold)) {
         return 1;
     }
     return 0;

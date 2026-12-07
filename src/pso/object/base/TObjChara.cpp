@@ -608,9 +608,9 @@ CsnHit *TObjChara::update_actor_ground_y_at(Vec *pos) {
 
 void TObjChara::calc_attach_pos() {
     if (this->stat_block != NULL) {
-        this->body_center.x = (f32)this->position.x;
-        this->body_center.y = (f32)__fmadds(0.5f, this->stat_block->proportions, this->position.y);
-        this->body_center.z = (f32)this->position.z;
+        this->body_center.x = this->position.x;
+        this->body_center.y = __fmadds(0.5f, this->stat_block->proportions, this->position.y);
+        this->body_center.z = this->position.z;
         return;
     }
     VecCopy(&this->body_center, &this->position);
@@ -907,7 +907,7 @@ void move_with_wall_slide(TObjChara *actor) {
         velocity_x_squared = actor->velocity.x * actor->velocity.x;
         velocity_z_squared = actor->velocity.z * actor->velocity.z;
         speed = newton_sqrtf(velocity_x_squared + velocity_z_squared);
-        if (__fmadds(actor->velocity.x, (tangent_x = tangent.x), actor->velocity.z * tangent.z) >= 0.0f) {
+        if (__fmadds(actor->velocity.x, tangent_x = tangent.x, actor->velocity.z * tangent.z) >= 0.0f) {
             actor->velocity.x = tangent_x * speed;
             actor->velocity.z = tangent.z * speed;
         } else {
@@ -1146,7 +1146,7 @@ s32 TObjChara::update_action_hold_status() {
     f32 evp_scale;
     s32 timer_left;
 
-    if (this->test_actor_flags(0x4000) && ((u16)this->entity_id >= 0x1000U)) {
+    if (this->test_actor_flags(0x4000) && (this->entity_id >= 0x1000U)) {
         if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
             this->status_effects[STATUS_SLOT_ACTION_HOLD].clear();
             this->clear_actor_flags(0x4000);
@@ -1155,7 +1155,7 @@ s32 TObjChara::update_action_hold_status() {
     }
     if (this->test_actor_flags(ACTOR_STATUS_PARALYSIS)) {
         timer_left = this->add_status_effect_timer(STATUS_SLOT_AILMENT_A, -1);
-        if ((u16)this->entity_id < 0x1000U) {
+        if (this->entity_id < 0x1000U) {
             if (timer_left <= 0) {
                 this->spawn_paralysis_feedback_effect(1);
                 this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 45);
@@ -1186,7 +1186,7 @@ s32 TObjChara::update_action_hold_status() {
 s32 TObjChara::update_slow_status() {
     s32 remaining;
 
-    if (this->test_actor_flags(ACTOR_STATUS_SLOW) && ((u16)this->entity_id < 0x1000U)) {
+    if (this->test_actor_flags(ACTOR_STATUS_SLOW) && (this->entity_id < 0x1000U)) {
         remaining = this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, -1);
         if (remaining > 0) {
             if ((remaining % 45) == 0) {
@@ -1262,7 +1262,7 @@ s32 TObjChara::update_shock_clock() {
         }
         this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
         low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
-        if ((u16)this->entity_id >= 0x1000U) {
+        if (this->entity_id >= 0x1000U) {
             evp_scale = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B);
             fv = (f32)this->get_base_evp();
             this->adjust_evp((s32)(fv * evp_scale));
@@ -1444,7 +1444,7 @@ void TObjChara::show_miss_popup(Vec *pos) {
 
 void TObjChara::try_apply_damage(const Vec *pos, s32 damage) {
     if (!this->test_actor_flags(0x02000000) && !this->is_locally_controlled() && (pos != NULL) && ((s16)damage >= 0) &&
-        ((TObjPlayer::get_player_count() == 0) || ((u16)this->entity_id >= 0x1000U))) {
+        ((TObjPlayer::get_player_count() == 0) || (this->entity_id >= 0x1000U))) {
         // CodeWarrior: the original moves pos into place before extending damage; a plain (s16) cast reverses that.
 #ifdef __MWERKS__
         TObjEneEpsilonGuard::create_damage_font(pos, -1, 20, (s16)(s64)damage);
@@ -1561,7 +1561,7 @@ void TObjPlayer::spawn_recovery_effect() {
 void TObjChara::apply_poison_status() {
     f32 evp_scale;
 
-    if (!this->has_target_attribute(4) && ((u16)this->entity_id < 0x1000U) &&
+    if (!this->has_target_attribute(4) && (this->entity_id < 0x1000U) &&
         !this->test_immunity_flags(ACTOR_STATUS_POISON)) {
         this->spawn_poison_effect(0);
         if (this->get_status_effect_type(STATUS_SLOT_AILMENT_A) == ATTACK_KIND_PARALYSIS) {
@@ -1586,7 +1586,7 @@ void TObjChara::apply_paralysis() {
             adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A)));
         }
         this->set_status_effect_type(STATUS_SLOT_AILMENT_A, ATTACK_KIND_PARALYSIS);
-        if ((u16)this->entity_id >= 0x1000U) {
+        if (this->entity_id >= 0x1000U) {
             this->set_status_effect_amount(STATUS_SLOT_AILMENT_A, -0.15f);
             adjust_evp((s32)(-0.15f * (f32)this->get_base_evp()));
             this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 210);
@@ -1600,7 +1600,7 @@ void TObjChara::apply_paralysis() {
 }
 
 void TObjChara::apply_slow_status() {
-    if (((u16)this->entity_id <= 0x1000U) && !this->test_immunity_flags(ACTOR_STATUS_SLOW)) {
+    if ((this->entity_id <= 0x1000U) && !this->test_immunity_flags(ACTOR_STATUS_SLOW)) {
         this->spawn_slow_effect(0);
         switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
         case ATTACK_KIND_ICE:
@@ -1645,7 +1645,7 @@ void TObjChara::apply_movement_ailment(CollisionBody *body) {
             break;
         }
         this->set_status_effect_type(STATUS_SLOT_AILMENT_B, ATTACK_KIND_ICE);
-        this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, (f32)(-0.3f));
+        this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, -0.3f);
         this->set_status_effect_timer(STATUS_SLOT_AILMENT_B, 150);
         actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
         actorFlags |= ACTOR_STATUS_FREEZE;
@@ -1732,7 +1732,7 @@ void TObjChara::apply_attack_stat_status(DirectAttackPayload *receipt) {
     f32 scale;
     f32 status_effect_amount;
 
-    if ((s32)receipt->kind != ATTACK_KIND_JELLEN) {
+    if (receipt->kind != ATTACK_KIND_JELLEN) {
         new_amount = 0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     } else {
         new_amount = -0.01f * __fmadds(1.3f, receipt->power, 10.0f);
@@ -1837,7 +1837,7 @@ void TObjChara::clear_all_status_effects() {
     this->status_effects[STATUS_SLOT_ATTACK].clear();
     this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
     this->status_effects[STATUS_SLOT_DEFENSE].clear();
-    clear_actor_flags((u32)0x4000U);
+    clear_actor_flags(0x4000);
     this->status_effects[STATUS_SLOT_ACTION_HOLD].clear();
 }
 
@@ -3119,7 +3119,7 @@ s32 TObjChara::add_actor_exp(s32 amount) {
     first_stats->exp = first_stats->exp + amount;
     stats = this->stat_block;
     max_exp = 99999999;
-    if (max_exp < (s32)stats->exp) {
+    if (max_exp < stats->exp) {
         stats->exp = max_exp;
         return 0;
     }
@@ -3153,7 +3153,7 @@ s32 TObjPlayer::add_meseta(s32 amount) {
     int maximum;
     this->stat_block->meseta += amount;
     maximum = limit;
-    if (maximum < (s32)this->stat_block->meseta) {
+    if (maximum < this->stat_block->meseta) {
         this->stat_block->meseta = maximum;
         return 0;
     }
@@ -3520,11 +3520,11 @@ s32 calc_shock_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f3
     f32 chance;
 
     if ((attacker->get_entity_id() >= 0x1000U) && (target->get_entity_id() < 0x1000U)) {
-        chance = 0.75f - ((f32)(actor)->get_eth() / 100.0f);
+        chance = 0.75f - ((f32)actor->get_eth() / 100.0f);
         if (chance < 0.0f) {
             chance = 0.0f;
         }
-    } else if ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+    } else if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         chance = 0.025f;
     } else {
         chance = 0.06666667f;
@@ -3538,11 +3538,11 @@ s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f
     chance = base_chance;
     if ((attacker->get_entity_id() >= 0x1000U) && (attacker->get_entity_id() < 0x4000U) &&
         (target->get_entity_id() < 0x1000U)) {
-        chance = 0.75f - ((f32)(actor)->get_eic() / 100.0f);
+        chance = 0.75f - ((f32)actor->get_eic() / 100.0f);
         if (chance < 0.0f) {
             chance = 0.0f;
         }
-    } else if (((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) && (0.2f < chance)) {
+    } else if ((game_difficulty_selection == DIFFICULTY_ULTIMATE) && (0.2f < chance)) {
         chance = 0.2f;
     } else if (0.4f < chance) {
         chance = 0.4f;

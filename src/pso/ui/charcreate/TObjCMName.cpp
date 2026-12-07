@@ -1573,9 +1573,9 @@ void TObjCMAutoMkData::run_task() {
                 *sel = v;
             }
         }
-        red = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), red + 64));
-        green = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), green + 64));
-        blue = (u8)((s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), blue + 64));
+        red = (u8)(s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), red + 64);
+        green = (u8)(s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), green + 64);
+        blue = (u8)(s32)__fmadds(128.0f, (1.0f / 32768.0f) * (f32)rand(), blue + 64);
         if ((width += __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.25f)) >= 1.0f) {
             width -= 1.0f;
         }

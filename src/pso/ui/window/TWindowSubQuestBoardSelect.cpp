@@ -53,7 +53,7 @@ WindowDescriptor TWindowSubQuestBoardSelect::window_parameters = {
 #pragma fp_contract on
 
 TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
-    : TWindowBase(&TWindowSubQuestBoardSelect::window_parameters, (s16)(4), get_window_layout_position(112)) {
+    : TWindowBase(&TWindowSubQuestBoardSelect::window_parameters, 4, get_window_layout_position(112)) {
     f32 title_width;
     WindowTextEntry *entry_0;
     WindowHeading *heading;
@@ -62,7 +62,7 @@ TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
     this->status_disp = heading;
     state_flags = 0;
     entry_0 = static_cast<WindowTextEntry *>(this->get_array_entry(0));
-    set_text_entry_string(entry_0, (TQuestThread::get_quest_name()), 0);
+    set_text_entry_string(entry_0, TQuestThread::get_quest_name(), 0);
     title_width = (f32)calc_text_width(entry_0->get_text());
     entry_0->x = FUSED_SUB_MUL(210.0f, 0.5f, title_width);
     slot = -1;
@@ -111,7 +111,7 @@ void TWindowSubQuestBoardSelect::handle_page_input() {
     ControllerInputContext *p;
     s8 d;
     if (!this->is_shortcut_active() &&
-        (test_buttons_press_or_repeat((p = &controller_input_state.controllers[0]), BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+        (test_buttons_press_or_repeat(p = &controller_input_state.controllers[0], BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
          test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT | BUTTON_RIGHT, 6, 1))) {
         play_sound_effect(0x54100, 0, 0, 0);
         d = 0;
@@ -256,11 +256,11 @@ s32 TWindowSubQuestBoardSelect::get_slot_flag(s8 slot) {
 void TWindowSubQuestBoardSelect::update_slot_title() {
     char *str;
     WindowTextEntry *entry_1;
-    str = quest_board_handlers[(s8)this->slot].title;
+    str = quest_board_handlers[this->slot].title;
     entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
     set_text_entry_string(entry_1, str, 0);
     entry_1->measure_text(100000.0f);
-    entry_1->x = (f32)(385.0f - entry_1->width);
+    entry_1->x = 385.0f - entry_1->width;
 }
 
 void TWindowCtrl::set_quest_board_open() {
