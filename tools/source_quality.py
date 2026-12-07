@@ -239,6 +239,9 @@ CATALOG: tuple[Pattern, ...] = (
     _p("fn_cast", "Functions cast to another function type", "(PsoCommandFn)handle_6x48", _NEVER, "types",
        fix="give the function, or the table or parameter holding it, the signature it is called with; "
            + _FIX_TYPE),
+    _p("call_cast", "Calls cast to the type they return", "(const char *)get_guild_text(index)", _NEVER, "types",
+       fix="drop the cast: the function returns that type; where the cast drops a const, `(char *)f()`, the value "
+           "is read only: declare what holds it `const char *`"),
     _p("cross_cast", "Pointers cast to an unrelated class", "TPlayer *p; ((TWidget *)p)->f()", _NEVER, "types"),
     _p("void_arg", "void * casts on arguments", "f((void *)widget)", _NEVER, "types", needle=r"void",
        fix="pass the pointer itself, it converts to void * by itself; for const data, a const parameter where the "
@@ -3053,7 +3056,8 @@ PARSED = {
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
-               "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast", "undefined_member", "duplicate_type"}
+               "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast", "undefined_member", "duplicate_type",
+               "call_cast"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -3182,7 +3186,7 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
     """The facts typing_relations() reads from one file (see the section comment)."""
     text, code = blanked.text, blanked()
     facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "block_functions": [], "variables": [],
-                   "casts": [], "spelled": [], "members": [], "c_functions": []}
+                   "casts": [], "spelled": [], "members": [], "c_functions": [], "call_casts": []}
     conditions = c_heads = None
     c_file = Path(rel).suffix.lower() == ".c"
     if "typedef" in text:
@@ -3287,6 +3291,14 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
             facts["casts"].append((name, f"({name}){what}", blanked.line(match.start()),
                                    operand[2] if operand and not operand[2][:1].isdigit() else "",
                                    _element_of(arrays, match.start())))
+        for match in _CALL_CAST.finditer(code):
+            before = code[max(0, match.start() - 40):match.start()].rstrip()
+            word = re.search(r"[A-Za-z_]\w*$", before)
+            if before.endswith((")", "]")) or word and word[0] not in _CAST_LEAD or match[2] in _CALL_WORDS \
+                    or re.sub(r"\W+$", "", match[1]).split()[-1] in _CALL_WORDS:
+                continue
+            facts["call_casts"].append((_type_text(match[1]), re.sub(r"\s+", "", match[2]),
+                                        blanked.line(match.start())))
         for match in _SPELLED_FN_CAST.finditer(code):
             if _ADDRESS_OPERAND.match(code, match.end()):
                 continue   # an address the code calls, `(void (*)(void))(uaddr)module->prolog`: not a function
@@ -3302,6 +3314,9 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
 
 
 _ADDRESS_OPERAND = re.compile(r"\s*\(\s*(?:uaddr|uintptr_t|u32)\s*\)")
+# a cast of a call of a free function, `(const char *)get_guild_text(index)`: the type and the function's name
+_CALL_CAST = re.compile(r"\(\s*((?:const\s+)?(?:(?:unsigned|signed)\s+)?[A-Za-z_]\w*(?:\s+(?:int|long|char|short))?"
+                        r"(?:\s*\*\s*(?:const\b\s*)?)*)\s*\)\s*([A-Za-z_]\w*(?:\s*::\s*[A-Za-z_]\w*)*)\s*\(")
 
 
 def _block_prototypes(text: str, blanked: "_Blanked") -> list[tuple[str, str, tuple[str, ...], int, bool]]:
@@ -3545,6 +3560,28 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
         for text, line, kind, operand in f["spelled"]:
             if not kind or not same({signature(*kind)}, operand):
                 out[rel].append(Finding("fn_cast", text, line))
+
+    # call_cast: a cast of a function's result to the type it returns, or to that type with const added or dropped.
+    # Every declaration of the name must give it that one return type (pow may be the C library's or a unit's own).
+    def unconst(kind: str) -> str:
+        return re.sub(r"\bconst\s*", "", kind)
+
+    returns = collections.defaultdict(set)
+    for rel, f in facts.items():
+        for name, _, _, ret, *_ in f["functions"] + f["block_functions"]:
+            returns[name].add(types.value(ret))
+        for owner, name, ret, _ in f["members"]:
+            returns[f"{owner}::{name}"].add(types.value(ret))
+    for rel, f in facts.items():
+        if rel not in counted:
+            continue
+        for cast, name, line in f["call_casts"]:
+            found = returns.get(name if "::" not in name else "::".join(name.split("::")[-2:]))
+            if not found or len(found) != 1:
+                continue
+            kind, ret = types.value(cast), next(iter(found))
+            if kind == ret or kind.endswith("*") and ret.endswith("*") and unconst(kind) == unconst(ret):
+                out[rel].append(Finding("call_cast", f"({cast}){name}(...)", line))
 
     # decl_mismatch
     functions = collections.defaultdict(list)
