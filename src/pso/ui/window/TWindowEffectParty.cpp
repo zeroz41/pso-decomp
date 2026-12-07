@@ -86,7 +86,7 @@ void TWindowEffectParty::render() {}
 
 const char *TWindowEffectParty::class_name = "TWindowEffectParty";
 
-void *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {
+TWindowEffectParty *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {
     s32 id;
     u16 b;
     u16 a;

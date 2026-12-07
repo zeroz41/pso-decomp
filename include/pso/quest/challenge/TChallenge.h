@@ -20,7 +20,7 @@ struct TChallenge : public TObject {
     void update_active();
     void wait_for_quest();
     void initialize_windows();
-    static void *create();
+    static TChallenge *create();
     static const char *class_name;
     void set_challenge_record_page(s32 mode);
     void show_challenge_record_window(s32 mode);

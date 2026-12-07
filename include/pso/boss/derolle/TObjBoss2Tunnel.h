@@ -97,7 +97,7 @@ struct TObjBoss2Tunnel : public TObject {
     static void stop_sway();
     static void request_fog_restore();
     static void request_fog_on();
-    static void *create();
+    static TObjBoss2Tunnel *create();
     static s32 is_active();
     static void clear_target_flags();
     static s32 run_confirm_message_loop();

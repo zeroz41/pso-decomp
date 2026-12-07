@@ -109,7 +109,7 @@ void TObjBoss2Tunnel::clear_target_flags() {
     boss2_tunnel_slide_node_a->evalflags &= ~NJD_EVAL_UNIT_POS;
 }
 
-void *TObjBoss2Tunnel::create() {
+TObjBoss2Tunnel *TObjBoss2Tunnel::create() {
     return new TObjBoss2Tunnel(tl_02);
 }
 

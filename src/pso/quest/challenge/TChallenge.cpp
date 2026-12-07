@@ -627,7 +627,7 @@ void start_challenge_mode() {
         }
         start_lobby_name_request();
         if (lobby_challenge_mode != 0) {
-            challenge_task = static_cast<TChallenge *>(TChallenge::create());
+            challenge_task = TChallenge::create();
             challenge_task_created = 1;
             TObjTombstone::load_resources();
             set_area_title(challenge_start_area_title);
@@ -635,7 +635,7 @@ void start_challenge_mode() {
     }
 }
 
-void *TChallenge::create() {
+TChallenge *TChallenge::create() {
     return new TChallenge(tl_su);
 }
 
