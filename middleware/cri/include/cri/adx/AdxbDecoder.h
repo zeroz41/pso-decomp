@@ -121,6 +121,9 @@ void adxb_exec_one_spsd(AdxbDecoder *adxb);
 void adxb_exec_one_aiff(AdxbDecoder *adxb);
 void adxb_exec_one_au(AdxbDecoder *adxb);
 void adxb_exec_one_wav(AdxbDecoder *adxb);
+void adxb_exec_wav_split16(AdxbDecoder *adxb);
+void adxb_exec_wav_pcm8(AdxbDecoder *adxb);
+void adxb_exec_wav_pcm16(AdxbDecoder *adxb);
 void adxb_decode_au_pcm8(AdxbDecoder *o);
 
 // Decodes the ADX, SPSD, WAVE, AIFF or AU header at hdr into the handle; returns the

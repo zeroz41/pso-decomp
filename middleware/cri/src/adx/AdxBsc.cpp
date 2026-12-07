@@ -9,7 +9,6 @@
 #include <cri/adx/AdxHeader.h>
 #include "ArrayCount.h"
 
-extern "C" {
 AdxbDecoder adx_channel_record_pool[16];
 
 void adxb_exec_handle(AdxbDecoder *adxb) {
@@ -400,6 +399,4 @@ s16 *adxb_default_read(void *obj, s32 *pos, s32 *avail, s32 *remaining) {
 void AdxbDecoder::clear_pool() {
     AdxDecoderChannel::clear_pool();
     memset(adx_channel_record_pool, 0, sizeof(adx_channel_record_pool));
-}
-
 }

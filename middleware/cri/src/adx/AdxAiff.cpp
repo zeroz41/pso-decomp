@@ -20,12 +20,6 @@ const char *wav_data_chunk_id = "data";
 
 AudioStreamInputState audio_stream_input_pool[16];
 
-extern "C" {
-void adxb_exec_wav_pcm16(AdxbDecoder *adxb);
-void adxb_exec_wav_split16(AdxbDecoder *adxb);
-void adxb_exec_wav_pcm8(AdxbDecoder *adxb);
-
-void decode_audio_stream_step(AudioStreamInputState *st);
 u8 *AudioStreamInputState::get_header() {
     return header;
 }
@@ -512,8 +506,6 @@ s32 adxb_decode_header_wav(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->format = 1;
     memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return n;
-}
-
 }
 
 typedef void (*RecoveredCallback_1268626c296b)(void *);
