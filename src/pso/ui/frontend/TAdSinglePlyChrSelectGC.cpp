@@ -340,23 +340,23 @@ void TAdSinglePlyChrSelectGC::run_state_4() {
 void TAdSinglePlyChrSelectGC::handle_slot_selection() {
     s32 flag_notice_shown;
     if (this->chr_menu != NULL) {
-        ((TWindowBase *)(*(void **)&this->chr_menu))->close();
+        this->chr_menu->close();
         this->chr_menu = NULL;
     }
     if (this->create_character_prompt != NULL) {
-        ((TWindowMessageYesNo *)(*(void **)&this->create_character_prompt))->close();
+        this->create_character_prompt->close();
         this->create_character_prompt = NULL;
     }
     if (this->yes_no_prompt != NULL) {
-        ((TWindowMessageYesNo *)(*(void **)&this->yes_no_prompt))->close();
+        this->yes_no_prompt->close();
         this->yes_no_prompt = NULL;
     }
     if (this->replace_prompt != NULL) {
-        ((TWindowMessageYesNo *)(*(void **)&this->replace_prompt))->close();
+        this->replace_prompt->close();
         this->replace_prompt = NULL;
     }
     if (this->meseta_prompt != NULL) {
-        ((TWindowMessageYesNo *)(*(void **)&this->meseta_prompt))->close();
+        this->meseta_prompt->close();
         this->meseta_prompt = NULL;
     }
     if (this->fade_task != NULL) {

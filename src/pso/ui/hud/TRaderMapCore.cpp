@@ -88,7 +88,7 @@ s32 radar_marker_count;
 s8 lbl_805D5F34;
 s32 lbl_805D5F38;
 s32 TRaderMapCore::view_mode;
-void *TRaderMapCore::instance;
+TRaderMapCore *TRaderMapCore::instance;
 s32 TRaderMapCore::render_mode;
 BmlResource *radar_frame_model_resource;
 NJS_TEXLIST *radar_frame_texlist;
@@ -1179,7 +1179,7 @@ void TRaderMapCore::open_free_map_view() {
     NJS_CAMERA *camera = &radar_map_view_state[1].camera;
     TRaderMapCore::view_mode = 1;
     {
-        NJS_POINT2 p = get_follow_marker_position((TRaderMapCore *)TRaderMapCore::instance);
+        NJS_POINT2 p = get_follow_marker_position(TRaderMapCore::instance);
         camera->px = p.x;
         camera->pz = p.y;
     }
@@ -1332,16 +1332,16 @@ void TRaderMapCore::configure_viewport(const RadarViewportParameters *view) {
 }
 
 void TRaderMapCore::show_radar() {
-    if ((void *)(*(u8 **)&TRaderMapCore::instance) != NULL) {
-        ((TRaderMapCore *)(*(u8 **)&TRaderMapCore::instance))->reset_counter();
-        ((TObject *)(*(u8 **)&TRaderMapCore::instance))->allow_rendering();
+    if (TRaderMapCore::instance != NULL) {
+        TRaderMapCore::instance->reset_counter();
+        TRaderMapCore::instance->allow_rendering();
     }
 }
 
 void TRaderMapCore::hide_radar() {
-    if ((void *)(*(u8 **)&TRaderMapCore::instance) != NULL) {
-        ((TRaderMapCore *)(*(u8 **)&TRaderMapCore::instance))->reset_counter();
-        ((TObject *)(*(u8 **)&TRaderMapCore::instance))->disallow_rendering();
+    if (TRaderMapCore::instance != NULL) {
+        TRaderMapCore::instance->reset_counter();
+        TRaderMapCore::instance->disallow_rendering();
     }
 }
 
@@ -1357,11 +1357,11 @@ s32 TRaderMapCore::should_show_map(void) {
 }
 
 s32 TRaderMapCore::is_active() {
-    if ((void *)TRaderMapCore::instance != NULL) {
-        if (((TRaderMapCore *)TRaderMapCore::instance)->m_flags & DISALLOW_RENDER) {
+    if (TRaderMapCore::instance != NULL) {
+        if (TRaderMapCore::instance->m_flags & DISALLOW_RENDER) {
             return 0;
         }
-        return ((TRaderMapCore *)TRaderMapCore::instance)->is_render_admitted_default();
+        return TRaderMapCore::instance->is_render_admitted_default();
     }
     return 0;
 }
