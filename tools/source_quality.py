@@ -242,6 +242,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
        fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
            "the size of a type that is wrong; then drop the array"),
+    _p("fake_array", "Local arrays only used at element 0", "s16 buf[8]; buf[0] = 1; f(&buf[0]);", _NEVER,
+       "decompiler",
+       fix="a scalar of the element type, `s16 type;` and `&type`; where `&buf[0]` is cast to another type, a "
+           "local of that type; the rest of the array's space belongs to another local or to an inline's locals"),
     _p("goto", "goto in game code", "goto busy;", _NEVER, "decompiler",
        fix="write the flow the branches make: if/else, a loop with break or continue, an early return; CW lays out "
            "a while as `b test; body; test: ...; bne body`"),
@@ -1311,6 +1315,41 @@ def dummy_locals(blanked: "_Blanked") -> list[tuple[int, str]]:
             if len(uses) == 1:
                 out.append((blanked.line(match.start(3)), name))
     return out
+
+
+# a block-scope one-dimensional array with no initializer: type name[N];
+_ONE_ARRAY = re.compile(r"(?<=[;{}])\s*(?:(?:volatile|register|const)\s+)*(?:(?:struct|class|union)\s+)?("
+                        + _TYPE_WORDS + r")\s+([A-Za-z_]\w*)\s*\[\s*([^\]\[;={}]+?)\s*\]\s*;")
+
+
+_ELEMENT_0 = re.compile(r"\s*\[\s*0\s*\]")
+
+
+def fake_arrays(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, `name[N]`) of each local array of more than one element whose every use is element 0, `buf[0]` or
+    `&buf[0]`: the decompiler sized a scalar local by the stack space after it. The array is the scalar; the space
+    belongs to another local (dummy_local's case) or to an inline's locals."""
+    code = blanked()
+    out = []
+    for start, stop in _outermost((d.open, d.end) for d in blanked.defs() if d.end > d.open):
+        for match in _ONE_ARRAY.finditer(code, start, stop):
+            if match[1].split()[-1] in _NOT_TYPE:
+                continue
+            size = _integer(match[3])
+            if size is not None and size <= 1:
+                continue
+            name = match[2]
+            uses = [m.end() for m in re.finditer(r"(?<![\w.>])" + re.escape(name) + r"\b", code[match.end():stop])]
+            if uses and all(_ELEMENT_0.match(code, match.end() + at) for at in uses):
+                out.append((blanked.line(match.start(2)), f"{name}[{' '.join(match[3].split())}]"))
+    return out
+
+
+def _integer(text: str) -> int | None:
+    """The value of an integer literal (decimal, hex or octal, with any suffix), or None."""
+    literal = re.fullmatch(r"\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*", text)
+    return int(literal[1], 0) if literal and not re.fullmatch(r"0\d+", literal[1]) else \
+        int(literal[1], 8) if literal else None
 
 
 _GOTO = re.compile(r"\bgoto\s+([A-Za-z_]\w*)\s*;")
@@ -2485,6 +2524,7 @@ PARSED = {
     address_unit(rel),
     "local_class": lambda rel, text, blanked: local_classes(rel, blanked),
     "dummy_local": lambda rel, text, blanked: dummy_locals(blanked) if "[" in text else [],
+    "fake_array": lambda rel, text, blanked: fake_arrays(blanked) if "[" in text else [],
     "goto": lambda rel, text, blanked: gotos(rel, blanked) if "goto" in text else [],
     "once_loop": lambda rel, text, blanked: once_loops(blanked) if "while" in text or "for" in text else [],
     "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
