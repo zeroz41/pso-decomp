@@ -15,12 +15,11 @@
 
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 
-TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayout *layout) : TObject(parent) {
+TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, ChrSelPlateLayout *layout) : TObject(parent) {
     SelectionPlateInit *state = reinterpret_cast<SelectionPlateInit *>(this);
     s32 i;
-    // Keep the initial name store before the settings read in the retail instruction order.
-    reinterpret_cast<volatile SelectionPlateInit *>(this)->name = TAdPlyChrSelPlateGC::name;
-    state->settings = reinterpret_cast<const volatile ChrSelPlateLayout *>(layout)->settings;
+    state->name = TAdPlyChrSelPlateGC::name;
+    state->settings = layout->settings;
     state->frame = -1;
     state->count = 0;
     for (i = 0; i < ARRAY_COUNT(state->shown); ++i) {
@@ -31,7 +30,7 @@ TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayou
         state->color[i][2] = 0;
         state->color[i][3] = 0;
     }
-    copy_vec2(&plate_size, const_cast<ChrSelPlateLayout *>(layout));
+    copy_vec2(&plate_size, layout);
     copy4(&active_color, layout->color);
 }
 

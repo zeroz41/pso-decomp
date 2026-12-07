@@ -165,21 +165,21 @@ void TAdChrSelASlotGC::create_children(s32 new_mode) {
     switch (new_mode) {
     case 0:
         this->player_load = new TAdPlayerLoadGC(this, 0);
-        plate_a = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout);
+        plate_a = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_a_slot_plate_layout));
         this->player_items = new TAdSubPlyItemGC(this);
         this->move_plate = new TAdChrSelMovePlateGC(this);
         return;
     case 1:
         this->player_load = new TAdPlayerLoadGC(this, 1);
-        plate_a = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout);
-        plate_b = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout_b);
+        plate_a = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_a_slot_plate_layout));
+        plate_b = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_a_slot_plate_layout_b));
         this->player_items = new TAdSubPlyItemGC(this);
         this->player_items_b = new TAdSubPlyItemGC(this);
         this->move_plate = new TAdChrSelMovePlateGC(this);
         return;
     case 2:
         this->player_load = new TAdPlayerLoadGC(this, 1);
-        plate_b = new TAdPlyChrSelPlateGC(this, &chr_sel_a_slot_plate_layout_b);
+        plate_b = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_a_slot_plate_layout_b));
         this->player_items_b = new TAdSubPlyItemGC(this);
         return;
     }

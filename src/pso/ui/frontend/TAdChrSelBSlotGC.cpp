@@ -165,7 +165,7 @@ void TAdChrSelBSlotGC::clear_all_fields() {
 
 void TAdChrSelBSlotGC::create_children() {
     slot_gc = new TAdChrSelSlotGC(this);
-    plate = new TAdPlyChrSelPlateGC(this, &chr_sel_b_slot_plate_layout);
+    plate = new TAdPlyChrSelPlateGC(this, const_cast<ChrSelPlateLayout *>(&chr_sel_b_slot_plate_layout));
     player_items = new TAdSubPlyItemGC(this);
     move_plate = new TAdChrSelMovePlateGC(this);
 }
