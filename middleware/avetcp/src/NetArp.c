@@ -355,23 +355,11 @@ s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt) {
 
 s16 arp_remove_alias(s16 id, u8 *key) {
     ArpState *tbl = &arp_state;
-    ArpIface *base = tbl->ifaces;
-    s16 ok;
     ArpIface *e;
     ArpAlias *p;
     ArpAlias *prev;
     s16 i;
-    u8 pad[8];
-    if (id >= 0 && id < tbl->nifaces) {
-        ok = 1;
-    } else {
-        ok = -1;
-    }
-    if (ok >= 0) {
-        e = base + id;
-    } else {
-        e = NULL;
-    }
+    e = arp_iface_at(tbl, id);
     if (e == NULL) {
         return -1;
     }

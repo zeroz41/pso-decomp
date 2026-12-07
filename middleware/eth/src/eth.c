@@ -599,31 +599,15 @@ void exi_start_send_dma(s32 chan, OSContext *ctx) {
 }
 
 void bba_send_dma_done(s32 chan, OSContext *ctx) {
-    u8 val;
-    u8 out;
-    s32 cmd0;
-    s32 cmd1;
-    u8 pad[4];
-    s32 bits;
+    u8 ncra;
     if (exi_send_tail_length != 0) {
         EXIImmEx(0, exi_send_data + exi_send_dma_length, exi_send_tail_length, 1);
     }
     EXIDeselect(0);
-    cmd0 = 0x80000000;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd0, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &val, 1, 0);
-    EXIDeselect(0);
-    bits = val;
-    bits |= 4;
-    out = bits;
-    cmd1 = 0xC0000000;
-    EXISelect(0, 2, 5);
-    EXIImm(0, &cmd1, 4, 1, 0);
-    EXISync(0);
-    EXIImmEx(0, &out, 1, 1);
-    EXIDeselect(0);
+    /* NCRA bit 2 (ST1) starts sending the frame now in the transmit buffer. */
+    ncra = bba_in8(0x00);
+    ncra |= 4;
+    bba_out8(0x00, ncra);
     EXIUnlock(0);
 }
 
