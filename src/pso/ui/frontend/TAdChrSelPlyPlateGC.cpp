@@ -654,7 +654,7 @@ void TAdMultiPlyChrSelectGC::reset_slot_selection_table() {
 
 void TAdChrSelPlyPlateGC::add_slot_position(const NJS_POINT2 *src, s32 col) {
     if ((u32)slot_count[col] < 4) {
-        copy_vec2(&home[slot_count[col]][col], (void *)src);
+        copy_vec2(&home[slot_count[col]][col], const_cast<NJS_POINT2 *>(src));
         quad[slot_count[col]][col].x = home[slot_count[col]][col].x;
         quad[slot_count[col]][col].y = home[slot_count[col]][col].y;
         quad[slot_count[col]][col].z = home[slot_count[col]][col].x + pos.x;
@@ -676,7 +676,7 @@ void TAdChrSelPlyPlateGC::clear_slot_entries(s32 column) {
 }
 
 void TAdChrSelPlyPlateGC::init_slot_position(const NJS_POINT2 *position, s32 row, s32 column) {
-    copy_vec2(&home[row][column], (void *)position);
+    copy_vec2(&home[row][column], const_cast<NJS_POINT2 *>(position));
     quad[row][column].x = home[row][column].x;
     quad[row][column].y = home[row][column].y;
     quad[row][column].x = home[row][column].x + pos.x;

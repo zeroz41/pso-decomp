@@ -24,7 +24,7 @@ TAdGameStartShineGC::TAdGameStartShineGC(TObject *parent) : TObject(parent) {
     m_name = TAdGameStartShineGC_class_name;
     m_scale_x = 1.0f;
     m_scale_y = 1.0f;
-    copy_vec2(&m_origin, (void *)&game_start_shine_origin);
+    copy_vec2(&m_origin, const_cast<vec2f *>(&game_start_shine_origin));
     m_rest_x0 = m_origin.x;
     m_rest_y0 = m_origin.y;
     m_rest_x1 = m_origin.x + game_start_shine_extent.x;
