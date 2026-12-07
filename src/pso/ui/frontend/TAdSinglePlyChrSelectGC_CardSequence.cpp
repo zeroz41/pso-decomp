@@ -1300,13 +1300,13 @@ s32 TAdSinglePlyChrSelectGC::check_page_cross(CharacterFile *src_file, int src_s
 
 s32 TAdSinglePlyChrSelectGC::copy_character_to_slot(CharacterFile *src_file, int src_slot, CharacterFile *dst_file,
                                                     int dst_slot) {
-    s32 secs;
+    int secs;
     DateStamp ds;
     CharacterFileSlot *slot;
     s32 i;
     s32 j;
     getDateStamp(&ds);
-    DateToSeconds(&ds, (int *)&secs);
+    DateToSeconds(&ds, &secs);
     dst_file->slots[dst_slot].copy_stamp.copy_time = secs;
     slot = &dst_file->slots[dst_slot];
     src_file->slots[src_slot] = *slot;
@@ -2633,13 +2633,13 @@ s32 TAdSinglePlyChrSelectGC::get_player_count() {
 
 s32 TAdSinglePlyChrSelectGC::update_elapsed_time(CharacterSaveRecord *record) {
     DateStamp date;
-    s32 start_seconds;
-    s32 end_seconds;
+    int start_seconds;
+    int end_seconds;
 
     if (record != NULL) {
-        DateToSeconds(&char_select_date_stamp.stamp, (int *)&start_seconds);
+        DateToSeconds(&char_select_date_stamp.stamp, &start_seconds);
         getDateStamp(&date);
-        DateToSeconds(&date, (int *)&end_seconds);
+        DateToSeconds(&date, &end_seconds);
         record->play_time += end_seconds - start_seconds;
         return record->play_time;
     }
@@ -2647,12 +2647,12 @@ s32 TAdSinglePlyChrSelectGC::update_elapsed_time(CharacterSaveRecord *record) {
 }
 
 s32 TAdSinglePlyChrSelectGC::update_play_time() {
-    s32 start_seconds;
-    s32 end_seconds;
+    int start_seconds;
+    int end_seconds;
     if (active_character_save_record != NULL) {
-        DateToSeconds(&char_select_date_stamp.stamp, (int *)&start_seconds);
+        DateToSeconds(&char_select_date_stamp.stamp, &start_seconds);
         getDateStamp(&char_select_date_stamp.stamp);
-        DateToSeconds(&char_select_date_stamp.stamp, (int *)&end_seconds);
+        DateToSeconds(&char_select_date_stamp.stamp, &end_seconds);
         active_character_save_record->play_time += end_seconds - start_seconds;
         return active_character_save_record->play_time;
     }
