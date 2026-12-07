@@ -873,7 +873,7 @@ void TWindowKeyBoardBase::add_conversion_candidate(char *text) {
             ch <<= 8;
             ch |= *p++ & 0xFF;
         }
-        if ((s32)(u16)ch == 0x5C) {
+        if (ch == '\\') {
             return;
         }
         if (ch >= 0xA0 && ch <= 0xFF) {
