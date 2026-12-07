@@ -42,8 +42,7 @@ void TWindowMessageQuest::render() {
 }
 
 TWindowMessageQuest *create_quest_message_window() {
-    return create_quest_message_window_at(reinterpret_cast<const NJS_POINT2 *>(get_window_layout_position(173)),
-                                          &default_quest_message_extent.size);
+    return create_quest_message_window_at(get_window_layout_position(173), &default_quest_message_extent.size);
 }
 
 TWindowMessageQuest *create_quest_message_window_at(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
