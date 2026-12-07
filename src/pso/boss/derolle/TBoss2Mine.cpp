@@ -55,9 +55,9 @@ CollisionBody boss2_mine_collision_body = {
 };
 }
 
-void TBoss2Mine::apply_defense_stat_status(StatStatusReceipt *) {}
+void TBoss2Mine::apply_defense_stat_status(DirectAttackPayload *) {}
 
-void TBoss2Mine::apply_attack_stat_status(StatStatusReceipt *) {}
+void TBoss2Mine::apply_attack_stat_status(DirectAttackPayload *) {}
 
 void TBoss2Mine::clear_harmful_statuses() {}
 

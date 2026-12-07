@@ -647,22 +647,22 @@ void apply_player_slot_status(s32 client, u32 status) {
         player->set_actor_flags(ACTOR_STATUS_CONFUSE);
         break;
     case 6: {
-        StatStatusReceipt shifta = { ATTACK_KIND_SHIFTA, 20.0f };
+        DirectAttackPayload shifta = { ATTACK_KIND_SHIFTA, 20.0f };
         player->apply_attack_stat_status(&shifta);
         break;
     }
     case 7: {
-        StatStatusReceipt deband = { ATTACK_KIND_DEBAND, 20.0f };
+        DirectAttackPayload deband = { ATTACK_KIND_DEBAND, 20.0f };
         player->apply_defense_stat_status(&deband);
         break;
     }
     case 8: {
-        StatStatusReceipt jellen = { ATTACK_KIND_JELLEN, 20.0f };
+        DirectAttackPayload jellen = { ATTACK_KIND_JELLEN, 20.0f };
         player->apply_attack_stat_status(&jellen);
         break;
     }
     case 9: {
-        StatStatusReceipt zalure = { ATTACK_KIND_ZALURE, 20.0f };
+        DirectAttackPayload zalure = { ATTACK_KIND_ZALURE, 20.0f };
         player->apply_defense_stat_status(&zalure);
         break;
     }

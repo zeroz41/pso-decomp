@@ -363,7 +363,7 @@ s16 TObjChara::get_actor_attack_params_atp_min() {
     return this->attack_params->get_atp_min();
 }
 
-void obj_copyVec2_0(StatStatusReceipt *d, StatStatusReceipt *s) {
+void obj_copyVec2_0(DirectAttackPayload *d, DirectAttackPayload *s) {
     d->kind = s->kind;
     d->power = s->power;
 }
@@ -1727,7 +1727,7 @@ void TObjChara::clear_harmful_statuses() {
     }
 }
 
-void TObjChara::apply_attack_stat_status(StatStatusReceipt *receipt) {
+void TObjChara::apply_attack_stat_status(DirectAttackPayload *receipt) {
     f32 new_amount;
     f32 scale;
     f32 status_effect_amount;
@@ -1764,7 +1764,7 @@ void TObjChara::apply_attack_stat_status(StatStatusReceipt *receipt) {
     }
 }
 
-void TObjChara::apply_defense_stat_status(StatStatusReceipt *receipt) {
+void TObjChara::apply_defense_stat_status(DirectAttackPayload *receipt) {
     f32 scale;
     f32 new_amount;
     f32 status_effect_amount;
@@ -2032,7 +2032,7 @@ void TObjChara::apply_knockback_from_attacker(TObjBase *attacker, f32) {
 
 f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload, CollisionBody *coll, s32 tech,
                                      s32 anti_level) {
-    StatStatusReceipt info;
+    DirectAttackPayload info;
     Vec pos;
     s32 immune;
     u16 aid;
@@ -2041,7 +2041,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     f32 f;
     f32 heal;
     TObjChara *attacker;
-    obj_copyVec2_0(&info, (StatStatusReceipt *)&payload);
+    obj_copyVec2_0(&info, &payload);
     if (info.power < 0.0f) {
         info.power = 0.0f;
     }
@@ -2252,7 +2252,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->apply_switch_attack();
         }
         {
-            StatStatusReceipt copy = info;
+            DirectAttackPayload copy = info;
             apply_attack_stat_status(&copy);
         }
         // Never true: no id is both at most FIRST_ENEMY_ID and above FIRST_OBJECT_ID.
@@ -2266,7 +2266,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->trigger_switch_attack();
         }
         {
-            StatStatusReceipt copy = info;
+            DirectAttackPayload copy = info;
             apply_defense_stat_status(&copy);
         }
         // Never true: no id is both at most FIRST_ENEMY_ID and above FIRST_OBJECT_ID.
@@ -2280,7 +2280,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->enemy_spawn_jellen_effect();
         }
         {
-            StatStatusReceipt copy = info;
+            DirectAttackPayload copy = info;
             apply_attack_stat_status(&copy);
         }
         // Never true: no id is both at most FIRST_ENEMY_ID and above FIRST_OBJECT_ID.
@@ -2294,7 +2294,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->enemy_spawn_zalure_effect();
         }
         {
-            StatStatusReceipt copy = info;
+            DirectAttackPayload copy = info;
             apply_defense_stat_status(&copy);
         }
         // Never true: no id is both at most FIRST_ENEMY_ID and above FIRST_OBJECT_ID.
@@ -3245,7 +3245,7 @@ void TObjChara::spend_photon_blast_charge(f32) {}
 
 void TObjChara::gain_photon_blast_chain_charge(f32) {}
 
-void TObjChara::send_status_effect_add(StatStatusReceipt) {}
+void TObjChara::send_status_effect_add(DirectAttackPayload) {}
 
 void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, s32 damage) {
     if ((((lobby_rule_settings.get_rules_active() == 1) && victim->is_locally_controlled()) && (damage > 0)) &&

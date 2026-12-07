@@ -21,7 +21,7 @@
 
 #include "types.h"
 #include "pso/system/vector.h"
-#include "pso/object/base/StatStatusReceipt.h"
+#include "pso/object/base/DirectAttackPayload.h"
 #include <stddef.h>
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/system/data/FlagWord.h"
@@ -62,7 +62,7 @@ LAYOUT_ASSERT(G_AddBattleDamageScores_6x8FSize, sizeof(G_AddBattleDamageScores_6
 
 // Body of 6x0C/6x0D: the status effect the sender added or removed.
 // Used by our code; size not checked against a sender yet.
-struct StatusEffectChange : StatStatusReceipt {
+struct StatusEffectChange : DirectAttackPayload {
     void bswap();
 };
 

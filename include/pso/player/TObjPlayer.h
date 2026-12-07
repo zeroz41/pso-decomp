@@ -187,7 +187,7 @@ struct TObjPlayer : public TObjChara {
     virtual s32 update_flag30_timer();
     virtual s32 update_movement_status();
     virtual s32 update_shock_clock();
-    virtual void send_status_effect_add(StatStatusReceipt effect);
+    virtual void send_status_effect_add(DirectAttackPayload effect);
     virtual s32 vfunc_79();
     void set_floor(s32);
     void set_input_mode(s32);
@@ -1008,9 +1008,9 @@ struct TObjPlayer : public TObjChara {
     void recover_full();
     void apply_speed_scale(f32 speed);
     s32 test_ordered_anim_markers(f32 first_frame, f32 second_frame);
-    void remove_status_effect(StatStatusReceipt effect);
-    void send_status_effect_remove(StatStatusReceipt effect);
-    void dispatch_status_effect_msg(StatStatusReceipt effect);
+    void remove_status_effect(DirectAttackPayload effect);
+    void send_status_effect_remove(DirectAttackPayload effect);
+    void dispatch_status_effect_msg(DirectAttackPayload effect);
     s32 query_state_if_present(void *);
 
     // Placeholder-named members defined in the player units.

@@ -587,7 +587,7 @@ void TObjEnemy::apply_enemy_state(EnemyStateRecord *state) {
 
 void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     s32 flags;
-    StatStatusReceipt p;
+    DirectAttackPayload p;
     this->hp = this->hpmax - record->damage;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         flags = record->flags & ~ACTOR_STATUS_AILMENT_MASK;
@@ -614,7 +614,7 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     switch (p.kind) {
     case ATTACK_KIND_SHIFTA:
     case ATTACK_KIND_JELLEN: {
-        StatStatusReceipt status = p;
+        DirectAttackPayload status = p;
         apply_attack_stat_status(&status);
         break;
     }
@@ -626,7 +626,7 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     switch (p.kind) {
     case ATTACK_KIND_DEBAND:
     case ATTACK_KIND_ZALURE: {
-        StatStatusReceipt status = p;
+        DirectAttackPayload status = p;
         apply_defense_stat_status(&status);
         break;
     }

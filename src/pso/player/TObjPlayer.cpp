@@ -4705,7 +4705,7 @@ s32 TObjPlayer::get_next_level_exp() {
     return TObjPlayer::get_current_state_field(get_class_index(), actor_level_index + 1);
 }
 
-void TObjPlayer::send_status_effect_add(StatStatusReceipt effect) {
+void TObjPlayer::send_status_effect_add(DirectAttackPayload effect) {
     G_AddStatusEffect_6x0C pkt;
 
     if ((this == 0) || !obj_isState2_324()) {
@@ -4750,7 +4750,7 @@ void handle_6x0E_clear_negative_status_effects(game_subcommand *subcommand) {
     }
 }
 
-void TObjPlayer::send_status_effect_remove(StatStatusReceipt effect) {
+void TObjPlayer::send_status_effect_remove(DirectAttackPayload effect) {
     G_RemoveStatusEffect_6x0D pkt;
 
     if ((this == 0) || !obj_isState2_324()) {
@@ -4775,7 +4775,7 @@ void handle_6x0D_remove_status_effect(game_subcommand *subcommand) {
     }
 }
 
-void TObjPlayer::dispatch_status_effect_msg(StatStatusReceipt effect) {
+void TObjPlayer::dispatch_status_effect_msg(DirectAttackPayload effect) {
     switch (effect.kind) {
     case ATTACK_KIND_POISON:
         this->apply_poison_status();
@@ -4800,18 +4800,18 @@ void TObjPlayer::dispatch_status_effect_msg(StatStatusReceipt effect) {
         break;
     case ATTACK_KIND_SHIFTA:
     case ATTACK_KIND_JELLEN: {
-        StatStatusReceipt tmp = effect;
+        DirectAttackPayload tmp = effect;
         this->apply_attack_stat_status(&tmp);
     } break;
     case ATTACK_KIND_DEBAND:
     case ATTACK_KIND_ZALURE: {
-        StatStatusReceipt tmp2 = effect;
+        DirectAttackPayload tmp2 = effect;
         this->apply_defense_stat_status(&tmp2);
     } break;
     }
 }
 
-void TObjPlayer::remove_status_effect(StatStatusReceipt effect) {
+void TObjPlayer::remove_status_effect(DirectAttackPayload effect) {
     TObjChara *chara = this;
     f32 amount;
     f32 base;
@@ -4958,7 +4958,7 @@ s32 TObjPlayer::update_defense_stat_status() {
 }
 
 void TObjPlayer::sync_status_effect_flags() {
-    StatStatusReceipt item;
+    DirectAttackPayload item;
     u32 diff;
     item.power = player_zero;
     diff = (this->sent_status_flags ^ this->actorFlags) & ACTOR_STATUS_AILMENT_MASK;
@@ -5006,7 +5006,7 @@ void TObjPlayer::sync_status_effect_flags() {
 }
 
 void TObjPlayer::resend_status_effects() {
-    StatStatusReceipt item;
+    DirectAttackPayload item;
     item.power = player_zero;
     if (this->test_actor_flags(ACTOR_STATUS_POISON)) {
         item.kind = ATTACK_KIND_POISON;
