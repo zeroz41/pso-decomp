@@ -1827,10 +1827,9 @@ void TBoss1Dragon::apply_ground_impact_attack() {
 #pragma scheduling off
 
 void copy_dragon_attack_params(DragonAttackParams *destination, const DragonAttackParams *source) {
-    __memcpy(destination, source, 8);
+    __memcpy(&destination->attack, &source->attack, sizeof(DirectAttackPayload));
     destination->radius = source->radius;
-    // Character views start at the complete objects, not a smaller member.
-    __memcpy(reinterpret_cast<u8 *>(destination) + 12, reinterpret_cast<const u8 *>(source) + 12, 8);
+    __memcpy(&destination->contact, &source->contact, sizeof(AreaAttackContact));
 }
 
 #pragma pop
