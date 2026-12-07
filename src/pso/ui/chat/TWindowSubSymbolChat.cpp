@@ -1070,7 +1070,7 @@ void draw_second_window_arrow(TWindowSubSymbolChat *window) {
     }
 }
 
-void TWindowSubSymbolChat::close_child(void *, void *) {
+void TWindowSubSymbolChat::close_child(TWindowCallBack *, WindowDrawContext *) {
     TWindowSubSymbolChat *chat;
     chat = (TWindowSubSymbolChat *)instance;
     if (chat != NULL) {

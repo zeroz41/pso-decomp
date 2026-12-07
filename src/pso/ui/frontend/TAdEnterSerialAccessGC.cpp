@@ -490,9 +490,8 @@ void TAdEnterSerialAccessGC::draw_serial_chars(WindowDrawContext *context) {
     }
 }
 
-void TAdEnterSerialAccessGC::draw_screen(void *window, void *context) {
-    WindowDrawContext *draw_context = static_cast<WindowDrawContext *>(context);
-    static_cast<TWindowBase *>(window)->draw_window_frame(draw_context);
+void TAdEnterSerialAccessGC::draw_screen(TWindowCallBack *window, WindowDrawContext *draw_context) {
+    window->draw_window_frame(draw_context);
     draw_menu_text_scaled(serial_entry_status_line_position.x, serial_entry_status_line_position.y, 0.8f,
                           get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4), -1);
     draw_serial_plates();

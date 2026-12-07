@@ -15,6 +15,7 @@ struct TWindowSubSymbolChatFaceType;
 struct TWindowSubSymbolChatParts;
 struct TWindowSubSymbolChatPartsSet;
 struct TWindowCallBack;
+struct WindowDrawContext;
 struct TWindowSubSymbolChatHelp;
 
 struct TWindowSubSymbolChat : public TObject {
@@ -51,7 +52,7 @@ struct TWindowSubSymbolChat : public TObject {
     static void update_symbol_chat_result(s32 index);
     static void play_symbol_sound(s32 sound_index);
     static SymbolChatPreset *get_instance();
-    static void close_child(void *window, void *frame_context);
+    static void close_child(TWindowCallBack *window, WindowDrawContext *frame_context);
     s32 is_card_confirmed();
     void update_sub_window();
     void update_state();

@@ -263,15 +263,14 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
     }
 }
 
-void TAdPlyStatusGC::draw_status_window(void *window, void *context) {
-    WindowDrawContext *draw_context = (WindowDrawContext *)context;
+void TAdPlyStatusGC::draw_status_window(TWindowCallBack *window, WindowDrawContext *draw_context) {
     char text[3][16];
     StatusPortraitQuad quad;
     NJS_POINT2 labels[3];
     NJS_POINT2 values[3];
     s32 i;
 
-    ((TWindowBase *)window)->draw_window_frame(draw_context);
+    window->draw_window_frame(draw_context);
     if (ply_status_preview != NULL && ply_status_preview->is_unloaded() && is_shown != 0 &&
         ply_status_preview->get_status_sub()->textures->texture != NULL) {
         quad = ply_status_portrait_quad;

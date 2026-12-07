@@ -4,6 +4,7 @@
 #include "types.h"
 
 struct TWindowCallBack;
+struct WindowDrawContext;
 #include "pso/system/task/TObject.h"
 
 class TAdSelectCurGC;
@@ -25,7 +26,7 @@ struct TAdAgreementBaseGC : public TObject {
     TWindowCallBack *callback_window; // 0x2C: create_agreement_callback's text window
     TAdSelectCurGC *cursor;           // 0x30: the two-entry agree/decline cursor
     u32 m_34;
-    static void draw_agreement_text(void *window, void *frame_context);
+    static void draw_agreement_text(TWindowCallBack *window, WindowDrawContext *frame_context);
 };
 
 LAYOUT_ASSERT(TAdAgreementBaseGC_size, sizeof(TAdAgreementBaseGC) == 0x38);

@@ -4966,7 +4966,7 @@ force_active:
   - close_and_send_text_list__6TLobbyFv
   - close_and_set_state_12__6TLobbyFv
   - close_and_set_state_13__6TLobbyFi
-  - close_child__20TWindowSubSymbolChatFPvPv
+  - close_child__20TWindowSubSymbolChatFP15TWindowCallBackP17WindowDrawContext
   - close_com_card_window__6TLobbyFv
   - close_download__22TQuestVmDownLoadServerFv
   - close_giveup_window__20TObjChallenge4PRetryFv
@@ -5514,7 +5514,7 @@ force_active:
   - draw__18TWindowPartyStatusFv
   - draw_active_beam__11TObjDoorKeyFv
   - render__15TObjEneDimedianFv
-  - draw_agreement_text__18TAdAgreementBaseGCFPvPv
+  - draw_agreement_text__18TAdAgreementBaseGCFP15TWindowCallBackP17WindowDrawContext
   - draw_animated_beam__18TObjLazerFenceNormFv
   - draw_area_chunk_objects__Fv
   - draw_arrows__18TWindowInputNumberFP17WindowDrawContextP19TWindowLayoutNumberi
@@ -5580,7 +5580,7 @@ force_active:
   - draw_locked__8TObjDoorFv
   - draw_menu_backdrop_gradients__Fl
   - draw_message_frame_row__11TWindowBaseFP12TexturedQuadP17WindowDrawContext
-  - draw_message_window__11TAdEp3ExistFPvPv
+  - draw_message_window__11TAdEp3ExistFP15TWindowCallBackP17WindowDrawContext
   - draw_model_12__25TBoss6Demo20_TYPE2_APPEARFv
   - draw_model_13__23TBoss6Demo21_TYPE2_DEADFv
   - draw_model__10TBoss6RockFv
@@ -5610,7 +5610,7 @@ force_active:
   - draw_quad__16TAdGuideButtonGCFi
   - draw_queued_models
   - draw_ray_quads__8TAdRayGCFlll
-  - draw_screen__22TAdEnterSerialAccessGCFPvPv
+  - draw_screen__22TAdEnterSerialAccessGCFP15TWindowCallBackP17WindowDrawContext
   - draw_segment__15TEffStarLight2DFP10NJS_POINT2P10NJS_POINT2P10NJS_POINT2P10NJS_POINT2l
   - draw_selected_bar__11TWindowMenuFP17WindowDrawContext
   - draw_selected_entry__20TWindowSubSymbolChatFv
@@ -5624,7 +5624,7 @@ force_active:
   - draw_snapshot_capture_overlay__Fv
   - draw_split_screen_dividers__Fv
   - draw_status_text__19TWindowKeyBoardHardFP17WindowDrawContext
-  - draw_status_window__14TAdPlyStatusGCFPvPv
+  - draw_status_window__14TAdPlyStatusGCFP15TWindowCallBackP17WindowDrawContext
   - draw_status_window__15TAdMcSelectMcGCFv
   - draw_stretched_segment__22TObjEneSlimeTailAttackFP3VecP3Vecf
   - draw_switch_light__12TODoorCave01FP10NJS_OBJECTl
