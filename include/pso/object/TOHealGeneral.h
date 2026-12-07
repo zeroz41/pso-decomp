@@ -10,6 +10,13 @@ class TParticleCtrl;
 // The healing ring: a player standing in it is held while the ring drops and
 // gets 9 HP and 9 TP a frame until it is back up.
 struct TOHealGeneral : public TObjMapObject {
+    // object_state, named after the handler run_task calls in each.
+    enum state_id {
+        STATE_FIND_HEAL_TARGET = 0,
+        STATE_OPENING = 1,
+        STATE_CLOSING = 2,
+    };
+
     // The object factories' create() passes its own r3, the set entry, on.
     TOHealGeneral(ObjectSetData *set_data);
     virtual ~TOHealGeneral();

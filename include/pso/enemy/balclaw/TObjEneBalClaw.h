@@ -6,6 +6,26 @@
 #include "pso/render/MaterialShadeFade.h"
 
 struct TObjEneBalClaw : public TObjEnemyCustom {
+    // The mode numbers the body and the claws share, named after the handlers their update_state calls (9..11:
+    // TObjEneBalClawBody::mode_id and TObjEneBalClawClaw::mode_id).
+    enum mode_id {
+        MODE_WAIT = 0,
+        MODE_CHASE = 1,
+        MODE_ATTACK = 2,
+        MODE_DAMAGE = 4,
+        MODE_DEATH = 5,
+        MODE_APPEAR = 7,
+        MODE_RETURN_HOME = 8,
+        MODE_RETREAT = 12,
+    };
+
+    // Values of range_band.
+    enum range_band_id {
+        RANGE_BAND_NEAR = 0,
+        RANGE_BAND_MID = 1,
+        RANGE_BAND_FAR = 2,
+    };
+
     TObjEneBalClaw(TObject *parent);
     virtual ~TObjEneBalClaw();
     void set_attack_distance_flag();
@@ -16,7 +36,7 @@ struct TObjEneBalClaw : public TObjEnemyCustom {
     virtual s32 update_movement_status();
     virtual s32 update_action_hold_status();
     virtual s32 is_target_in_attack_range();
-    s32 range_band; // 0 near, 1 mid, 2 far: the target's xz distance band, with hysteresis
+    range_band_id range_band; // the target's xz distance band, with hysteresis
     MaterialShadeFade fade;
     f32 hover_height_min;      // hover_height sinks to this (25 body, 15 claw)
     f32 hover_height_max;      // and rises to this while behavior_flags bit 0x10000 is set (40)

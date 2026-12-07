@@ -2,6 +2,7 @@
 #define PSO_BOSS_VOLOPT_TBOSS3VOLOPT_H
 
 #include "types.h"
+#include "pso/boss/volopt/VoloptWalls.h"
 #include "pso/network/protocol/protocol_types.h"
 #include <dolphin/mtx.h>
 #include "pso/enemy/TObjEnemyCustom.h"
@@ -43,7 +44,7 @@ struct TBoss3VoloptActionPacket : game_subcommand {
 // The 6x16 message: the shuffled P01 order and how many of them to make primary.
 struct TBoss3VoloptTargetsPacket : game_subcommand {
     G_EntityIDHeader header;
-    s8 order[6];
+    s8 order[VOLOPT_WALL_COUNT];
     s16 count;
 
     void init();
@@ -54,7 +55,7 @@ struct TBoss3VoloptTargetsPacket : game_subcommand {
 // The 6x84 message: the 6x16 targets plus the technique the primary P01s cast.
 struct TBoss3VoloptAttackPacket : game_subcommand {
     G_EntityIDHeader header;
-    s8 order[6];
+    s8 order[VOLOPT_WALL_COUNT];
     s16 count;
     s16 tech;
     s16 reserved;
@@ -75,17 +76,72 @@ struct TBoss3VoloptPositionPacket : game_subcommand {
     void send();
 };
 
-// The modes, named after their handlers in dispatch_mode.
-enum TBoss3Volopt_mode {
-    VOLOPT_MODE_SPAWN_PARTS = 0,
-    VOLOPT_MODE_INTRO_CUTSCENE = 1,
-    VOLOPT_MODE_PHASE1 = 2,
-    VOLOPT_MODE_PHASE2_INTRO = 3,
-    VOLOPT_MODE_PHASE2 = 4,
-    VOLOPT_MODE_DEAD = 5,
+// The steps of each mode's handler in TObjEnemyCustom::state, after TObjEnemyCustom::STATE_ENTER.
+
+// volopt_p01_tech: the technique the primary P01s cast (TBoss3VoloptP01::cast_tech_on_players). The 6x84 message
+// sets it; the 6x16 message (ver.1) has none.
+enum volopt_p01_tech_id {
+    VOLOPT_P01_TECH_NONE = -1,
+    VOLOPT_P01_TECH_GIZONDE = 0,
+    VOLOPT_P01_TECH_FOIE = 1,
+    VOLOPT_P01_TECH_GIBARTA = 2,
+    VOLOPT_P01_TECH_COUNT = 3,
 };
 
 struct TBoss3Volopt : public TObjEnemyCustom {
+    // The modes, named after their handlers in dispatch_mode.
+    enum mode_id {
+        MODE_SPAWN_PARTS = 0,
+        MODE_INTRO_CUTSCENE = 1,
+        MODE_PHASE1 = 2,
+        MODE_PHASE2_INTRO = 3,
+        MODE_PHASE2 = 4,
+        MODE_DEAD = 5,
+    };
+
+    // update_intro_cutscene.
+    enum intro_cutscene_step_id {
+        INTRO_CUTSCENE_STEP_HOLD_CAMERA = 1, // 210 frames on the scripted camera's first frame
+        INTRO_CUTSCENE_STEP_PLAY_CAMERA = 2, // until the scripted camera is done, then the core appears
+        INTRO_CUTSCENE_STEP_WAIT_CORE = 3,   // 90 frames
+    };
+
+    // update_phase1.
+    enum phase1_step_id {
+        PHASE1_STEP_FIGHT = 1,          // select_phase1_attack until every P01 is broken
+        PHASE1_STEP_START_SHAKE = 2,    // camera shake and rumble; the P01s stop and the core dies
+        PHASE1_STEP_SHAKE = 3,          // 150 frames of particles around the room
+        PHASE1_STEP_START_FADE_OUT = 4, // creates the TBoss3VoloptFadeOut
+        PHASE1_STEP_WAIT_FADE_OUT = 5,
+    };
+
+    // update_phase2_intro.
+    enum phase2_intro_step_id {
+        PHASE2_INTRO_STEP_WAIT_FADE_IN = 1,
+        PHASE2_INTRO_STEP_HOLD_CAMERA = 2,  // 150 frames on the fixed camera pose
+        PHASE2_INTRO_STEP_START_CAMERA = 3, // starts the scripted camera
+        PHASE2_INTRO_STEP_PLAY_CAMERA = 4,  // until it is done
+    };
+
+    // attack_step in phase 1 (select_phase1_attack): the core moves to a wall, then the P01s attack until
+    // a primary one is hit or broken or two rounds have gone, and the core is released.
+    enum phase1_attack_step_id {
+        PHASE1_ATTACK_STEP_MOVE_CORE = 0,
+        PHASE1_ATTACK_STEP_WAIT_CORE = 1,
+        PHASE1_ATTACK_STEP_RESET_TRIES = 2,
+        PHASE1_ATTACK_STEP_P01_ATTACK = 3,
+    };
+
+    // attack_step in phase 2 (select_phase2_attack), named after the P02 action each step sends.
+    enum phase2_attack_step_id {
+        PHASE2_ATTACK_STEP_NONE = -1, // select_phase2_attack before its roll picks one
+        PHASE2_ATTACK_STEP_BACK_ATTACK = 0,
+        PHASE2_ATTACK_STEP_ATTACK = 1,
+        PHASE2_ATTACK_STEP_PILLAR_HEAL = 2,
+        PHASE2_ATTACK_STEP_FRONT_ATTACK = 3,
+        PHASE2_ATTACK_STEP_RING_ATTACK = 4,
+    };
+
     TBoss3Volopt(EnemyPlacement *set_data);
     virtual ~TBoss3Volopt();
     virtual void render();

@@ -43,11 +43,31 @@ s32 get_item_star_count(s32 id);
 u8 get_weapon_class_motion_type(u8 group);
 u8 roll_weapon_special_for_stars(u8 stars);
 
+// ItemStatBoost::stat: what a weapon's or an armor's stat boost does, named
+// after what TItemData::apply_bonuses adds (1-8) or subtracts (9-16).
+enum item_stat_boost_id {
+    ITEM_STAT_BOOST_ATP = 1,
+    ITEM_STAT_BOOST_ATA = 2,
+    ITEM_STAT_BOOST_EVP = 3,
+    ITEM_STAT_BOOST_DFP = 4,
+    ITEM_STAT_BOOST_MST = 5,
+    ITEM_STAT_BOOST_HP = 6,
+    ITEM_STAT_BOOST_LCK = 7,
+    ITEM_STAT_BOOST_ALL = 8,
+    ITEM_STAT_LOWER_ATP = 9,
+    ITEM_STAT_LOWER_ATA = 10,
+    ITEM_STAT_LOWER_EVP = 11,
+    ITEM_STAT_LOWER_DFP = 12,
+    ITEM_STAT_LOWER_MST = 13,
+    ITEM_STAT_LOWER_HP = 14,
+    ITEM_STAT_LOWER_LCK = 15,
+    ITEM_STAT_LOWER_ALL = 16,
+};
+
 // A weapon's or armor's stat boost (ItemPmt::stat_boosts): the stat it
-// changes (1 ATP, 2 ATA, 3 EVP, 4 DFP, 5 MST, 6 HP, 7 LCK, 8 all of them,
-// 9-16 the same taken away) and by how much.
+// changes and by how much.
 struct ItemStatBoost {
-    u8 stat;
+    u8 stat; // item_stat_boost_id
     u8 pad_1;
     s16 amount;
     u8 pad_4[2];
@@ -83,10 +103,18 @@ struct ItemPmtHeader {
     s16 texture;
 };
 
+// WeaponParams::flags.
+enum weapon_param_flag {
+    WEAPON_PARAM_ATTACK_ITEM_EFFECT = 0x1, // sets EQUIP_EFFECT_ATTACK_ITEM_EFFECT
+    WEAPON_PARAM_RUMBLE = 0x2,             // sets WEAPON_FLAG_RUMBLE
+    WEAPON_PARAM_SPECIAL_RUMBLE = 0x4,     // sets WEAPON_FLAG_SPECIAL_RUMBLE
+    WEAPON_PARAM_NO_ATTRIBUTES = 0x8,      // update_owned drops the attributes; apply_owner_bonuses applies none
+};
+
 // A weapon's item parameter record (lookup_item_pmt_record).
 struct WeaponParams {
     ItemPmtHeader header;
-    u16 class_flags; // the classes that can equip it (check_class_equip_permission)
+    u16 class_flags; // equip_class_flag bits: the classes that can equip it
     u16 atp_min;
     u16 atp_max;
     u16 atp_required; // the ATP, MST and ATA a player needs to equip it
@@ -104,7 +132,15 @@ struct WeaponParams {
     u8 effect_nodes[3]; // model nodes apply_weapon_node_material draws with the effect render
     u8 pad_24[0x26 - 0x24];
     u8 technique_boost; // get_shield_pmt_entry index of the technique boosts
-    u8 flags;           // 1, 2, 4: effect flag 0x20, weapon flags 0x40000, 0x80000
+    u8 flags;           // weapon_param_flag bits
+};
+
+// ArmorPmtEntry::model_type, named after what TItemProArmor::create and
+// apply_armor_effect_flags do with it.
+enum armor_model_type {
+    ARMOR_MODEL_PLAIN = 0,
+    ARMOR_MODEL_REFRESH_STATS = 1, // ARMOR_FLAG_REFRESH_STATS
+    ARMOR_MODEL_PARTICLE = 2,      // a TItemProArmorParticle
 };
 
 // An armor's ItemPMT record (lookup_item_pmt_record), the fields
@@ -115,7 +151,7 @@ struct ArmorPmtEntry {
     s16 evp;
     u8 block_particle;
     s8 block_effect;
-    u16 class_flags;   // the classes that can equip it (check_class_equip_permission)
+    u16 class_flags;   // equip_class_flag bits: the classes that can equip it
     u8 required_level; // calc_price: (required_level + 1) * slots price
     s8 efr;            // the resistances the armor adds
     s8 eth;
@@ -126,7 +162,7 @@ struct ArmorPmtEntry {
     u8 evp_range;  // the largest EVP bonus the item keeps
     u8 stat_boost; // get_item_stat_boost_record's index
     u8 pad_19;
-    u8 model_type; // 1 refreshes the owner's stats, 2 is a TItemProArmorParticle
+    u8 model_type; // armor_model_type
 };
 
 // A shield's ItemPMT record (lookup_item_pmt_record), the fields
@@ -163,7 +199,7 @@ struct UnitPmtEntry {
     u32 id;
     u16 type;
     u16 skin;
-    s16 stat;
+    s16 stat; // unit_effect_id
     s16 stat_amount;
     s16 modifier_amount;
 };
@@ -187,7 +223,7 @@ struct MagPmtRecord {
     u8 activation_rate;
     u8 trigger_actions[4]; // TItemMag::trigger_actions
     u8 trigger_modes[4];
-    u16 class_flags; // the classes that can equip it (check_class_equip_permission)
+    u16 class_flags; // equip_class_flag bits: the classes that can equip it
 };
 
 LAYOUT_ASSERT(WeaponParams_size, sizeof(WeaponParams) == 0x28);
@@ -256,7 +292,7 @@ struct WeaponRangeTable {
 };
 
 // Picks the special range record for a weapon group and index (0xFF: any)
-// in a mode (1: always, 0: only for mode 2 when the weapon asks for it).
+// in a mode (1: always, 0: only for PLAYER_ATTACK_KIND_SPECIAL when the weapon asks for it).
 struct WeaponRangeRule {
     u8 group;
     u8 index;
@@ -346,7 +382,7 @@ struct ItemPmt {
 
 extern ItemPmt *item_pmt_tbl;
 
-WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode);
+WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 attack_kind);
 ItemChoiceList *get_item_pmt_entry(u8 index);
 TechniqueBoostParam *get_shield_pmt_entry(u8 index);
 f32 get_drop_random_float(u32 channel);

@@ -36,7 +36,7 @@
 #include "AngleUnits.h"
 
 BmlResource *fish_area_bml_resource;
-s32 fish_area_event_stage;
+fish_area_stage fish_area_event_stage;
 
 extern const char fish_model_name_lobby_suisou_sakana01_yellow_gj[] = "lobby_suisou_sakana01_yellow.gj";
 extern const char fish_model_name_lobby_suisou_sakana02_red_gj[] = "lobby_suisou_sakana02_red.gj";
@@ -75,14 +75,14 @@ extern const char fish_motion_name_sakana06_obj1_njm[] = "sakana06_obj1.njm";
 extern const char bm_sakana_obj_seabed2_bml_filename[] = "bm_sakana_obj_seabed2.bml";
 
 // Per area stage and fish kind: animation frame step, then the motion's frame count.
-extern const f32 fish_frame_step_table[5][3] = {
+extern const f32 fish_frame_step_table[FISH_AREA_COUNT][3] = {
     { 1.0f, 1.0f, 1.0f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.0f, 0.0f, 0.0f }
 };
-extern const f32 fish_frame_count_table[5][3] = { { 30.0f, 30.0f, 30.0f },
-                                                  { 5.0f, 20.0f, 30.0f },
-                                                  { 5.0f, 5.0f, 5.0f },
-                                                  { 30.0f, 30.0f, 30.0f },
-                                                  { 30.0f, 30.0f, 30.0f } };
+extern const f32 fish_frame_count_table[FISH_AREA_COUNT][3] = { { 30.0f, 30.0f, 30.0f },
+                                                                { 5.0f, 20.0f, 30.0f },
+                                                                { 5.0f, 5.0f, 5.0f },
+                                                                { 30.0f, 30.0f, 30.0f },
+                                                                { 30.0f, 30.0f, 30.0f } };
 extern const char fish_class_name_string[] = "TObjFish";
 
 const char *fish_class_name = fish_class_name_string;
@@ -90,22 +90,22 @@ const char *fish_class_name = fish_class_name_string;
 extern "C" {
 
 // clang-format off
-TObjFishAreaResource fish_resource_name_table[5] = {
+TObjFishAreaResource fish_resource_name_table[FISH_AREA_COUNT] = {
     { { fish_model_name_lobby_suisou_sakana01_yellow_gj, fish_model_name_lobby_suisou_sakana02_red_gj, fish_model_name_lobby_suisou_sakana03_bule_gj, NULL },
       { fish_motion_name_lobby_suisou_sakana01_yellow_njm, fish_motion_name_lobby_suisou_sakana02_red_njm, fish_motion_name_lobby_suisou_sakana03_bule_njm, NULL },
-      { bm_sakana_obj_lobby_bml_filename, fish_resource_name_table[0].models, fish_resource_name_table[0].motions, 3, 3 } },
+      { bm_sakana_obj_lobby_bml_filename, fish_resource_name_table[FISH_AREA_LOBBY].models, fish_resource_name_table[FISH_AREA_LOBBY].motions, 3, 3 } },
     { { fish_model_name_sakana_jungle21_gj, fish_model_name_sakana_jungle22_gj, fish_model_name_sakana_jungle23_gj, NULL },
       { fish_motion_name_sakana_jungle21_njm, fish_motion_name_sakana_jungle22_njm, fish_motion_name_sakana_jungle23_njm, NULL },
-      { bm_sakana_obj_jungle2_bml_filename, fish_resource_name_table[1].models, fish_resource_name_table[1].motions, 3, 3 } },
+      { bm_sakana_obj_jungle2_bml_filename, fish_resource_name_table[FISH_AREA_JUNGLE2].models, fish_resource_name_table[FISH_AREA_JUNGLE2].motions, 3, 3 } },
     { { fish_model_name_sakana_jungle51_gj, fish_model_name_sakana_jungle52_gj, fish_model_name_sakana_jungle53_gj, NULL },
       { fish_motion_name_sakana_jungle51_njm, fish_motion_name_sakana_jungle52_njm, fish_motion_name_sakana_jungle53_njm, NULL },
-      { bm_sakana_obj_jungle5_bml_filename, fish_resource_name_table[2].models, fish_resource_name_table[2].motions, 3, 3 } },
+      { bm_sakana_obj_jungle5_bml_filename, fish_resource_name_table[FISH_AREA_JUNGLE5].models, fish_resource_name_table[FISH_AREA_JUNGLE5].motions, 3, 3 } },
     { { fish_model_name_sakana01_obj1_gj, fish_model_name_sakana02_obj1_gj, fish_model_name_sakana03_obj1_gj, NULL },
       { fish_motion_name_sakana01_obj1_njm, fish_motion_name_sakana02_obj1_njm, fish_motion_name_sakana03_obj1_njm, NULL },
-      { bm_sakana_obj_seabed1_bml_filename, fish_resource_name_table[3].models, fish_resource_name_table[3].motions, 3, 3 } },
+      { bm_sakana_obj_seabed1_bml_filename, fish_resource_name_table[FISH_AREA_SEABED1].models, fish_resource_name_table[FISH_AREA_SEABED1].motions, 3, 3 } },
     { { fish_model_name_sakana04_obj1_gj, fish_model_name_sakana05_obj1_gj, fish_model_name_sakana06_obj1_gj, NULL },
       { fish_motion_name_sakana04_obj1_njm, fish_motion_name_sakana05_obj1_njm, fish_motion_name_sakana06_obj1_njm, NULL },
-      { bm_sakana_obj_seabed2_bml_filename, fish_resource_name_table[4].models, fish_resource_name_table[4].motions, 3, 3 } },
+      { bm_sakana_obj_seabed2_bml_filename, fish_resource_name_table[FISH_AREA_SEABED2].models, fish_resource_name_table[FISH_AREA_SEABED2].motions, 3, 3 } },
 };
 // clang-format on
 
@@ -115,30 +115,30 @@ void TObjFish::load_area_resource() {
     BmlResource *p;
     switch (get_current_floor_area()) {
     case AREA_JUNGLE_NORTH:
-        fish_area_event_stage = 1;
-        p = new BmlResource(1, &base[1].descriptor, 0, 0, NULL);
+        fish_area_event_stage = FISH_AREA_JUNGLE2;
+        p = new BmlResource(1, &base[FISH_AREA_JUNGLE2].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     case AREA_SEASIDE:
     case AREA_SEASIDE_NIGHT:
-        fish_area_event_stage = 2;
-        p = new BmlResource(1, &base[2].descriptor, 0, 0, NULL);
+        fish_area_event_stage = FISH_AREA_JUNGLE5;
+        p = new BmlResource(1, &base[FISH_AREA_JUNGLE5].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     case AREA_SEABED_UPPER:
-        fish_area_event_stage = 3;
-        p = new BmlResource(1, &base[3].descriptor, 0, 0, NULL);
+        fish_area_event_stage = FISH_AREA_SEABED1;
+        p = new BmlResource(1, &base[FISH_AREA_SEABED1].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     case AREA_SEABED_LOWER:
-        fish_area_event_stage = 4;
-        p = new BmlResource(1, &base[4].descriptor, 0, 0, NULL);
+        fish_area_event_stage = FISH_AREA_SEABED2;
+        p = new BmlResource(1, &base[FISH_AREA_SEABED2].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     case AREA_LOBBY:
     default:
-        fish_area_event_stage = 0;
-        p = new BmlResource(1, &base[0].descriptor, 0, 0, NULL);
+        fish_area_event_stage = FISH_AREA_LOBBY;
+        p = new BmlResource(1, &base[FISH_AREA_LOBBY].descriptor, 0, 0, NULL);
         fish_area_bml_resource = p;
         break;
     }
@@ -199,10 +199,10 @@ s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
     TObjFishEntry *p;
     s32 i;
 
-    if (fish_area_event_stage == 0 && is_lobby_event_active()) {
-        school_state = 0;
+    if (fish_area_event_stage == FISH_AREA_LOBBY && is_lobby_event_active()) {
+        school_state = SCHOOL_HIDDEN;
     } else {
-        school_state = 3;
+        school_state = SCHOOL_SHOWN;
     }
     this->state_timer = 0;
     if ((s32)fish_count < 1) {
@@ -232,7 +232,7 @@ s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
         p->frame = (1.0f / 32768.0f) * (f32)rand();
         p->angle = 0;
         p->target_angle = 0;
-        p->mode = 0;
+        p->mode = TObjFishEntry::MODE_WANDER;
         p->seen = 0;
         p->target.x = 0.0f;
         p->target.y = 0.0f;
@@ -280,7 +280,7 @@ void TObjFish::run_task() {
         f->velocity.y = 0.85f * (1e-05f + f->velocity.y);
         f->velocity.x *= 0.98f;
         f->velocity.z *= 0.98f;
-        if (f->mode == 1) {
+        if (f->mode == TObjFishEntry::MODE_RETURN_TO_TARGET) {
             f32 ex;
             f32 ez;
             f32 ey;
@@ -288,7 +288,7 @@ void TObjFish::run_task() {
             ey = f->target.y - f->pos.y;
             ez = f->target.z - f->pos.z;
             if (__fmadds(ez, ez, __fmadds(ex, ex, ey * ey)) < 10000.0f) {
-                f->mode = 0;
+                f->mode = TObjFishEntry::MODE_WANDER;
             } else if (k & 7) {
                 k >>= 3;
             } else {
@@ -335,7 +335,7 @@ void TObjFish::run_task() {
                     dy = f->pos.y - f->target.y;
                     dz = f->pos.z - f->target.z;
                     if (__fmadds(dz, dz, __fmadds(dx, dx, dy * dy)) > 10000.0f) {
-                        f->mode = 1;
+                        f->mode = TObjFishEntry::MODE_RETURN_TO_TARGET;
                     }
                 }
             }
@@ -476,28 +476,28 @@ void TObjFish::render() {
 }
 
 s32 TObjFish::update_state() {
-    if (fish_area_event_stage == 0) {
+    if (fish_area_event_stage == FISH_AREA_LOBBY) {
         switch (school_state) {
-        case 0:
+        case SCHOOL_HIDDEN:
             if (!is_lobby_event_active()) {
-                school_state = 2;
+                school_state = SCHOOL_APPEARING;
                 this->state_timer = 40;
             }
             goto Lend;
-        case 2:
+        case SCHOOL_APPEARING:
             this->state_timer = (this->state_timer - 1);
             if (this->state_timer <= 0) {
-                school_state = 3;
+                school_state = SCHOOL_SHOWN;
             }
             goto Lend;
-        case 3:
+        case SCHOOL_SHOWN:
         default:
             if (is_lobby_event_active()) {
-                school_state = 0;
+                school_state = SCHOOL_HIDDEN;
             }
         }
     Lend:
-        return (u8)(school_state == 3);
+        return (u8)(school_state == SCHOOL_SHOWN);
     }
     return 1U;
 }

@@ -11,6 +11,7 @@
 #include "pso/system/ModelNodePositionCapture.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/network/TLobby.h"
+#include "pso/boss/olgaflow/Boss6MotionMode.h"
 #include "pso/boss/olgaflow/TBoss6Mag.h"
 #include "pso/boss/olgaflow/TBoss6MagMine.h"
 #include "pso/object/base/TObjMotion.h"
@@ -68,7 +69,9 @@ CollisionBody TBoss6Mag::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x807B, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 TBoss6MagMotionEntry boss6_type2_motion_table[5] = {
-    { 0, 0, 54, 0.8f }, { 0, 1, 49, 0.8f }, { 2, 3, 3, 0.4f }, { 0, 3, 50, 0.4f }, { 2, 0, 12, 0.5f },
+    { BOSS6_MOTION_MODE_LOOP, 0, 54, 0.8f },  { BOSS6_MOTION_MODE_LOOP, 1, 49, 0.8f },
+    { BOSS6_MOTION_MODE_CHAIN, 3, 3, 0.4f },  { BOSS6_MOTION_MODE_LOOP, 3, 50, 0.4f },
+    { BOSS6_MOTION_MODE_CHAIN, 0, 12, 0.5f },
 };
 __declspec(section ".data") TBoss6Mag *TBoss6Mag::instance_slots[2] = {
     NULL,
@@ -105,7 +108,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     texlist = 0;
     model = NULL;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Mag::collision_body_parts, 1);
+    init_collision_body_parts(this, TBoss6Mag::collision_body_parts, ARRAY_COUNT(TBoss6Mag::collision_body_parts));
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -141,7 +144,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     fade = 0.0f;
     sync_hp();
     clear_particle_emitters();
-    set_action(BOSS6_MAG_ACTION_START);
+    set_action(ACTION_START);
 }
 
 TBoss6Mag::~TBoss6Mag() {
@@ -251,14 +254,14 @@ void TBoss6Mag::run_hit_reaction() {
 
 void TBoss6Mag::run_death_reaction() {
     switch (action) {
-    case BOSS6_MAG_ACTION_SHOOT:
-    case BOSS6_MAG_ACTION_DEAD:
-    case BOSS6_MAG_ACTION_REVIVAL:
+    case ACTION_SHOOT:
+    case ACTION_DEAD:
+    case ACTION_REVIVAL:
         return;
     default:
         owner->on_mag_dead();
         hit_flash = 1.0f;
-        set_action(BOSS6_MAG_ACTION_DEAD);
+        set_action(ACTION_DEAD);
         play_sound_effect(0x69E17, &position, 0, 0);
         break;
     }
@@ -331,14 +334,14 @@ void TBoss6Mag::update_motion_playback() {
     n = (f32)motion_state.track.motion->nbFrame;
     motion_state.track.frame += motion_state.track.speed;
     switch (motion_state.mode) {
-    case 0:
+    case BOSS6_MOTION_MODE_LOOP:
         if (motion_state.track.frame >= n) {
             motion_state.track.frame -= n;
         }
         break;
     case 1:
         break;
-    case 2:
+    case BOSS6_MOTION_MODE_CHAIN:
         lim = n - 1.0f;
         if (motion_state.track.frame >= lim) {
             motion_state.track.frame = lim;
@@ -474,19 +477,19 @@ void TBoss6Mag::update_segment_angles() {
     param_copy.values[2] = value;
     param_copy.values[1] = value;
     switch (segment_variant) {
-    case 1:
+    case ATTACK_KIND_FIRE:
         param_copy.values[1] = value_min;
         break;
-    case 2:
+    case ATTACK_KIND_ICE:
         param_copy.values[2] = value_min;
         break;
-    case 3:
+    case ATTACK_KIND_THUNDER:
         param_copy.values[3] = value_min;
         break;
-    case 4:
+    case ATTACK_KIND_LIGHT:
         param_copy.values[4] = value_min;
         break;
-    case 5:
+    case ATTACK_KIND_DARK:
         param_copy.values[5] = value_min;
         break;
     }
@@ -624,7 +627,7 @@ void TBoss6Mag::turn_toward_target() {
     }
     subtract_vector(&v, &position);
     turn = 0x1B4;
-    if (owner->get_state() == BOSS6_TYPE2_ACTION_DPB) {
+    if (owner->get_state() == TBoss6Type2::ACTION_DPB) {
         turn = 0x6D0;
     }
     calc_dir_angles(&yaw, &pitch, &v);
@@ -639,7 +642,7 @@ void TBoss6Mag::apply_random_drift() {
     f32 k;
     compute_random_dir_vec(&v, rotation.y, rotation.x);
     k = 1.3333334f;
-    if (owner->get_state() == BOSS6_TYPE2_ACTION_DPB) {
+    if (owner->get_state() == TBoss6Type2::ACTION_DPB) {
         k *= chase_speed_scale;
     }
     v.x = v.x * k;
@@ -696,7 +699,7 @@ void TBoss6Mag::set_mine_targets(Vec *points, s32 count) {
         VecCopy(&mine_targets[i], &points[i]);
     }
     mine_count = n;
-    set_action(BOSS6_MAG_ACTION_SHOOT);
+    set_action(ACTION_SHOOT);
 }
 
 void TBoss6Mag::spawn_mag_mines() {
@@ -749,7 +752,7 @@ void TBoss6Mag::update_rotation_ramp() {
 }
 
 s32 TBoss6Mag::is_action_ready() {
-    if (action == BOSS6_MAG_ACTION_CHASE_PL && chase_target.client_id != NO_ENTITY_ID && position.y <= 75.0f) {
+    if (action == ACTION_CHASE_PL && chase_target.client_id != NO_ENTITY_ID && position.y <= 75.0f) {
         return 1;
     }
     return 0;
@@ -967,10 +970,10 @@ void TBoss6Mag::update_all_parts() {
 
 void TBoss6Mag::update_state_effects() {
     switch (owner->get_state()) {
-    case 14:
-    case 24:
-    case 25:
-    case 26:
+    case TBoss6Type2::ACTION_DPB:
+    case TBoss6Type2::ACTION_CHG_TO_BSK:
+    case TBoss6Type2::ACTION_BSK_AGAIN:
+    case TBoss6Type2::ACTION_CHG_TO_CMN:
         if (is_phase_active()) {
             ensure_particle_emitter(1);
         } else {
@@ -978,10 +981,10 @@ void TBoss6Mag::update_state_effects() {
         }
         destroy_part_object(2);
         break;
-    case 5:
-    case 9:
-    case 10:
-    case 11:
+    case TBoss6Type2::ACTION_WALK_DEF:
+    case TBoss6Type2::ACTION_WALK_DEF_X1:
+    case TBoss6Type2::ACTION_WALK_DEF_X2:
+    case TBoss6Type2::ACTION_WALK_DEF_X3:
         destroy_part_object(1);
         ensure_particle_emitter(2);
         break;
@@ -991,7 +994,7 @@ void TBoss6Mag::update_state_effects() {
         break;
     }
     if (!(frame_counter & 0x1F) && owner->is_active()) {
-        spawn_particle_effect_with_flags(&position, 548, 0x2040);
+        spawn_particle_effect_with_flags(&position, 548, PARTICLE_FLAG_REFRACTION | PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -1015,7 +1018,7 @@ void TBoss6Mag::ensure_particle_emitter(s32 index) {
         Vec pos = position;
         emitters[index] = create_particle_emitter(&pos, TBoss6Mag::effect_emitter_id_table[index].effect_id);
         if (emitters[index] != NULL) {
-            emitters[index]->set_flags(0x40);
+            emitters[index]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }
@@ -1029,8 +1032,8 @@ void TBoss6Mag::destroy_part_object(s32 index) {
 
 s32 TBoss6Mag::is_phase_active() {
     switch (action) {
-    case BOSS6_MAG_ACTION_DEAD:
-    case BOSS6_MAG_ACTION_REVIVAL:
+    case ACTION_DEAD:
+    case ACTION_REVIVAL:
         return 0;
     }
     return 1;

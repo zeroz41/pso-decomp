@@ -44,10 +44,10 @@ static void collect_visible_subtree(NJS_OBJECT *node);
 
 TObjEnemyCustom::TObjEnemyCustom(TObject *parent) : TObjEnemy(parent) {
     m_name = TObjEnemyCustom_name;
-    next_action = 0;
-    resume_action = 0;
-    state = 0;
-    previous_action = 0;
+    next_action = MODE_IDLE;
+    resume_action = MODE_IDLE;
+    state = STATE_ENTER;
+    previous_action = MODE_IDLE;
     resetTimer = 15;
     timer = resetTimer;
     behavior_flags = 0;
@@ -61,19 +61,19 @@ void TObjEnemyCustom::run_task() {
         return;
     }
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != STATE_LEAVE) {
+            state = STATE_LEAVE;
             dispatch_state();
         }
         mode = next_action;
-        state = 0;
+        state = STATE_ENTER;
     }
     dispatch_state();
-    if ((s32)state == -1) {
-        state = -1;
+    if ((s32)state == STATE_LEAVE) {
+        state = STATE_LEAVE;
         dispatch_state();
         mode = next_action;
-        state = 0;
+        state = STATE_ENTER;
     }
     update_prev_position();
     VecCopy(&center, &body_center);
@@ -81,22 +81,22 @@ void TObjEnemyCustom::run_task() {
 
 void TObjEnemyCustom::dispatch_state() {
     switch (mode) {
-    case 0:
+    case MODE_IDLE:
         update_state();
         return;
-    case 1:
+    case MODE_MOVE:
         update_wander_state();
         return;
-    case 2:
+    case MODE_ATTACK:
         update();
         return;
-    case 3:
+    case MODE_MISS:
         update_state_machine();
         return;
-    case 4:
+    case MODE_HIT:
         update_knockback_state();
         return;
-    case 5:
+    case MODE_DEATH:
         update_dying_state();
         return;
     case 6:
@@ -107,38 +107,38 @@ void TObjEnemyCustom::dispatch_state() {
 void TObjEnemyCustom::refresh_target() {}
 
 void TObjEnemyCustom::run_idle_action() {
-    this->update_if_active(0);
+    this->update_if_active(MODE_IDLE);
 }
 
 void TObjEnemyCustom::update_state() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         this->requested_action = 0;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
-        if (!(actorFlags & 0x800000)) {
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         break;
-    case -1:
-        actorFlags &= ~0x40000;
+    case STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         break;
     }
 }
 
 void TObjEnemyCustom::run_move_action() {
-    this->update_if_active(1);
+    this->update_if_active(MODE_MOVE);
 }
 
 void TObjEnemyCustom::update_wander_state() {
     switch (state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         this->requested_action = 1;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
         if (target != NULL) {
             f32 distance = update_enemy_wander_move(this, target->body_center, 1, movementParameters->move_speed);
@@ -155,16 +155,16 @@ void TObjEnemyCustom::update_wander_state() {
 }
 
 void TObjEnemyCustom::run_attack_action() {
-    this->update_if_active(2);
+    this->update_if_active(MODE_ATTACK);
 }
 
 void TObjEnemyCustom::update() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         this->requested_action = 2;
         actorFlags |= 0x200000;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         enemy_turn_toward_dest(movementParameters->turn_speed);
         advance_animation();
         if (is_passing_frame(10.0f)) {
@@ -175,11 +175,11 @@ void TObjEnemyCustom::update() {
         }
         update_collisions();
         if (this->action_flags != 4) {
-            state = -1;
+            state = STATE_LEAVE;
         }
         return;
-    case -1:
-        next_action = 1;
+    case STATE_LEAVE:
+        next_action = MODE_MOVE;
         actorFlags &= ~0x200000;
         break;
     }
@@ -190,43 +190,43 @@ void TObjEnemyCustom::run_miss_reaction() {}
 void TObjEnemyCustom::update_state_machine() {
     s16 remaining;
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         this->requested_action = 0;
         actorFlags &= ~0x600000;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
-        if (!(actorFlags & 0x800000)) {
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         update_collisions();
         remaining = timer;
         timer = remaining - 1;
         if (remaining < 0) {
-            state = -1;
+            state = STATE_LEAVE;
         }
         break;
-    case -1:
-        actorFlags &= ~0x100;
+    case STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
         timer = resetTimer;
         referenceHp = hp;
-        next_action = 1;
+        next_action = MODE_MOVE;
         break;
     }
 }
 
 void TObjEnemyCustom::run_hit_reaction() {
-    this->set_state(4);
+    this->set_state(MODE_HIT);
     behavior_flags |= 1;
 }
 
 void TObjEnemyCustom::update_knockback_state() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         actorFlags &= ~0x200000;
         this->requested_action = 3;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
         move_with_wall_slide(this);
         velocity.x *= 0.5f;
@@ -234,36 +234,36 @@ void TObjEnemyCustom::update_knockback_state() {
         apply_actor_gravity(this, NULL, 0.0f);
         update_collisions();
         if (this->action_flags != 8) {
-            state = -1;
+            state = STATE_LEAVE;
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         actorFlags &= ~ACTOR_FLAG_HIT;
         behavior_flags &= ~1;
         referenceHp = hp;
-        next_action = 1;
+        next_action = MODE_MOVE;
         break;
     }
 }
 
 void TObjEnemyCustom::run_death_reaction() {
-    this->set_state(5);
+    this->set_state(MODE_DEATH);
     behavior_flags |= 1;
 }
 
 void TObjEnemyCustom::start_appear() {
-    this->set_state(7);
+    this->set_state(MODE_APPEAR);
     behavior_flags |= 1;
 }
 
 void TObjEnemyCustom::update_dying_state() {
     switch ((s32)state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         this->requested_action = 4;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         update_collisions();
@@ -369,7 +369,7 @@ s32 TObjEnemyCustom::turn_toward_point(Vec *point, s32 max_step, s32 angle_offse
 
 void TObjEneBalClawBody::return_home_or_idle() {
     if (xz_distance_squared(&position, &home_position) > 100.0f) {
-        this->update_if_active(8);
+        this->update_if_active(MODE_RETURN_HOME);
         return;
     }
     run_idle_action();
@@ -482,7 +482,7 @@ u16 TObjEnemyCustom::find_nearest_enemy(Vec *out, f32 radius) {
         if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
             continue;
         }
-        if (entity->actorFlags & 0x2000800) {
+        if (entity->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) {
             continue;
         }
         distance = calc_xz_distance_sq(this, entity, &offset);

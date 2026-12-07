@@ -1,6 +1,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/object/lobby/TObjWeddingLobby.h"
+#include "pso/object/lobby/LobbyThemeFade.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/NinjaTypes.h"
@@ -30,9 +31,9 @@ TObjWeddingLobby::TObjWeddingLobby(TObject *parent, ObjectSetData *set_data) : T
     m_name = obj_wedding_lobby_class_name;
     apply_object_set_data(set_data);
     if (TLobby::get_filtered_event_theme() == LOBBY_EVENT_WEDDING) {
-        fade_state = 3;
+        fade_state = LOBBY_FADE_SHOWN;
     } else {
-        fade_state = 0;
+        fade_state = LOBBY_FADE_HIDDEN;
     }
     fade_scale = 1.0f;
     animation_frame = 0.0f;
@@ -62,29 +63,29 @@ void TObjWeddingLobby::run_task() {
         demo_step();
     }
     switch (fade_state) {
-    case 0:
+    case LOBBY_FADE_HIDDEN:
         if (TLobby::get_filtered_event_theme() == LOBBY_EVENT_WEDDING) {
-            fade_state = 2;
+            fade_state = LOBBY_FADE_IN;
         }
         break;
-    case 2:
+    case LOBBY_FADE_IN:
         fade_scale += 0.1f;
         if (fade_scale >= 1.0f) {
             fade_scale = 1.0f;
-            fade_state = 3;
+            fade_state = LOBBY_FADE_SHOWN;
         }
         break;
-    case 1:
+    case LOBBY_FADE_OUT:
         fade_scale -= 0.1f;
         if (fade_scale <= 0.0f) {
             fade_scale = 0.0f;
-            fade_state = 0;
+            fade_state = LOBBY_FADE_HIDDEN;
         }
         break;
-    case 3:
+    case LOBBY_FADE_SHOWN:
     default:
         if (TLobby::get_filtered_event_theme() != LOBBY_EVENT_WEDDING) {
-            fade_state = 1;
+            fade_state = LOBBY_FADE_OUT;
         }
         break;
     }
@@ -96,13 +97,13 @@ void TObjWeddingLobby::run_task() {
 }
 
 void TObjWeddingLobby::render() {
-    if (fade_state != 0 && lobby_texlist != 0) {
+    if (fade_state != LOBBY_FADE_HIDDEN && lobby_texlist != 0) {
         begin_effect_render();
         set_texture_list(lobby_texlist);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if (fade_state != 3) {
+        if (fade_state != LOBBY_FADE_SHOWN) {
             scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
         }
         draw_ginja_object(get_bml_model(resource_bundle, 0));

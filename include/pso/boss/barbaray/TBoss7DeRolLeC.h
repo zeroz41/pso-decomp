@@ -36,89 +36,258 @@ struct TBoss7DeRolLeCParams {
     s32 shell_hp;     // TBoss7DeRolLeC::shell_hp's start
 };
 
-// The mode numbers, named after their handlers in dispatch_action. The numbers in the names are position slots
-// (boss7_derolle_c_position_points: 0-4 at the surface, 5-9 the same points under water). SUBMERGE and EMERGE share
-// one handler that moves between a point and the one under it; in all four action sequences they strictly alternate,
-// SUBMERGE first. The crawfish spawns are named after their boss7_derolle_c_crawfish_position_sets row.
-// SURFACE_1 runs SURFACE's handler with an argument of 1 that the handler ignores (De Rol Le's twin sets its tunnel
-// flag by it); no action sequence uses it.
-enum TBoss7DeRolLeC_mode {
-    BARBA_RAY_MODE_OPENING = 0,
-    BARBA_RAY_MODE_INTRO_CAMERA = 1,
-    BARBA_RAY_MODE_DEBUG_PAD_INPUT = 2,
-    BARBA_RAY_MODE_TRAVEL_0_TO_1 = 3,
-    BARBA_RAY_MODE_SIDE_JUMP_0_TO_2 = 4,
-    BARBA_RAY_MODE_TRAVEL_0_TO_3 = 5,
-    BARBA_RAY_MODE_TRAVEL_1_TO_2 = 6,
-    BARBA_RAY_MODE_TRAVEL_1_TO_0 = 8,
-    BARBA_RAY_MODE_TRAVEL_2_TO_3 = 9,
-    BARBA_RAY_MODE_SIDE_JUMP_2_TO_0 = 10,
-    BARBA_RAY_MODE_TRAVEL_2_TO_1 = 11,
-    BARBA_RAY_MODE_TRAVEL_3_TO_0 = 12,
-    BARBA_RAY_MODE_FORWARD_JUMP = 13,
-    BARBA_RAY_MODE_TRAVEL_3_TO_2 = 14,
-    BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0 = 15,
-    BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2 = 16,
-    BARBA_RAY_MODE_BITE_AT_0 = 17,
-    BARBA_RAY_MODE_BITE_AT_2 = 18,
-    BARBA_RAY_MODE_TENTACLE_ATTACK_AT_0 = 19,
-    BARBA_RAY_MODE_TENTACLE_ATTACK_AT_2 = 20,
-    BARBA_RAY_MODE_ROLL_DIVE_AT_0 = 21,
-    BARBA_RAY_MODE_ROLL_DIVE_AT_2 = 22,
-    BARBA_RAY_MODE_CEILING_ATTACK = 23,
-    BARBA_RAY_MODE_LASER_ATTACK = 24,
-    BARBA_RAY_MODE_SURFACE = 25,
-    BARBA_RAY_MODE_SURFACE_1 = 26,
-    BARBA_RAY_MODE_DEEP_SINK = 27,
-    BARBA_RAY_MODE_DEATH = 28,
-    BARBA_RAY_MODE_DESPAWN = 29,
-    BARBA_RAY_MODE_SUBMERGE = 40,
-    BARBA_RAY_MODE_EMERGE = 41,
-    BARBA_RAY_MODE_TRAVEL_6_TO_7 = 42,
-    BARBA_RAY_MODE_TRAVEL_7_TO_8 = 43,
-    BARBA_RAY_MODE_TRAVEL_8_TO_5 = 44,
-    BARBA_RAY_MODE_TRAVEL_5_TO_6 = 45,
-    BARBA_RAY_MODE_TRAVEL_6_TO_5 = 46,
-    BARBA_RAY_MODE_TRAVEL_5_TO_8 = 47,
-    BARBA_RAY_MODE_TRAVEL_8_TO_7 = 48,
-    BARBA_RAY_MODE_TRAVEL_7_TO_6 = 49,
-    BARBA_RAY_MODE_TRAVEL_6_TO_9 = 50,
-    BARBA_RAY_MODE_TRAVEL_9_TO_8 = 51,
-    BARBA_RAY_MODE_TRAVEL_8_TO_9 = 52,
-    BARBA_RAY_MODE_TRAVEL_9_TO_6 = 53,
-    BARBA_RAY_MODE_TRAVEL_5_TO_9 = 54,
-    BARBA_RAY_MODE_TRAVEL_9_TO_7 = 55,
-    BARBA_RAY_MODE_TRAVEL_7_TO_9 = 56,
-    BARBA_RAY_MODE_TRAVEL_9_TO_5 = 57,
-    BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X = 58,
-    BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X = 59,
-    BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z = 60,
-    BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z = 61,
-    BARBA_RAY_MODE_CRAWFISH_DRAIN = 62,
-    BARBA_RAY_MODE_WAIT = 63,
-    BARBA_RAY_MODE_TENTACLE_VOLLEY_AT_0 = 64,
-    BARBA_RAY_MODE_TENTACLE_VOLLEY_AT_2 = 65,
-    BARBA_RAY_MODE_RETRACT_TENTACLES = 66,
-    BARBA_RAY_MODE_EXTEND_TENTACLES = 67,
-    BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE = 68,
-};
-
-// Entries of the action sequences that advance_action_sequence turns into a mode: by a random pick, or by the side
-// (position slot 0 or 2) the boss is at.
-enum TBoss7DeRolLeC_sequence_step {
-    BARBA_RAY_STEP_TRAVEL_1_TO_SIDE = 30,
-    BARBA_RAY_STEP_TRAVEL_SIDE_TO_3 = 31,
-    BARBA_RAY_STEP_TRAVEL_3_TO_SIDE = 32,
-    BARBA_RAY_STEP_TRAVEL_SIDE_TO_1 = 33,
-    BARBA_RAY_STEP_SIDE_JUMP = 35,
-    BARBA_RAY_STEP_PHOTON_PAD_SPAWN = 36,
-    BARBA_RAY_STEP_BITE = 37,
-    BARBA_RAY_STEP_TENTACLE_ATTACK = 38,
-    BARBA_RAY_STEP_ROLL_DIVE = 39,
-    BARBA_RAY_STEP_RESTART = 69,
-};
+// The steps of the mode handlers, in state_step (each handler's ENTER event starts it). One enum per handler.
 
 struct TBoss7DeRolLeC : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action. The numbers in the names are position slots
+    // (boss7_derolle_c_position_points: 0-4 at the surface, 5-9 the same points under water). SUBMERGE and EMERGE share
+    // one handler that moves between a point and the one under it; in all four action sequences they strictly alternate,
+    // SUBMERGE first. The crawfish spawns are named after their boss7_derolle_c_crawfish_position_sets row.
+    // SURFACE_1 runs SURFACE's handler with an argument of 1 that the handler ignores (De Rol Le's twin sets its tunnel
+    // flag by it); no action sequence uses it.
+    enum mode_id {
+        MODE_OPENING = 0,
+        MODE_INTRO_CAMERA = 1,
+        MODE_DEBUG_PAD_INPUT = 2,
+        MODE_TRAVEL_0_TO_1 = 3,
+        MODE_SIDE_JUMP_0_TO_2 = 4,
+        MODE_TRAVEL_0_TO_3 = 5,
+        MODE_TRAVEL_1_TO_2 = 6,
+        MODE_TRAVEL_1_TO_0 = 8,
+        MODE_TRAVEL_2_TO_3 = 9,
+        MODE_SIDE_JUMP_2_TO_0 = 10,
+        MODE_TRAVEL_2_TO_1 = 11,
+        MODE_TRAVEL_3_TO_0 = 12,
+        MODE_FORWARD_JUMP = 13,
+        MODE_TRAVEL_3_TO_2 = 14,
+        MODE_PHOTON_PAD_SPAWN_AT_0 = 15,
+        MODE_PHOTON_PAD_SPAWN_AT_2 = 16,
+        MODE_BITE_AT_0 = 17,
+        MODE_BITE_AT_2 = 18,
+        MODE_TENTACLE_ATTACK_AT_0 = 19,
+        MODE_TENTACLE_ATTACK_AT_2 = 20,
+        MODE_ROLL_DIVE_AT_0 = 21,
+        MODE_ROLL_DIVE_AT_2 = 22,
+        MODE_CEILING_ATTACK = 23,
+        MODE_LASER_ATTACK = 24,
+        MODE_SURFACE = 25,
+        MODE_SURFACE_1 = 26,
+        MODE_DEEP_SINK = 27,
+        MODE_DEATH = 28,
+        MODE_DESPAWN = 29,
+        MODE_SUBMERGE = 40,
+        MODE_EMERGE = 41,
+        MODE_TRAVEL_6_TO_7 = 42,
+        MODE_TRAVEL_7_TO_8 = 43,
+        MODE_TRAVEL_8_TO_5 = 44,
+        MODE_TRAVEL_5_TO_6 = 45,
+        MODE_TRAVEL_6_TO_5 = 46,
+        MODE_TRAVEL_5_TO_8 = 47,
+        MODE_TRAVEL_8_TO_7 = 48,
+        MODE_TRAVEL_7_TO_6 = 49,
+        MODE_TRAVEL_6_TO_9 = 50,
+        MODE_TRAVEL_9_TO_8 = 51,
+        MODE_TRAVEL_8_TO_9 = 52,
+        MODE_TRAVEL_9_TO_6 = 53,
+        MODE_TRAVEL_5_TO_9 = 54,
+        MODE_TRAVEL_9_TO_7 = 55,
+        MODE_TRAVEL_7_TO_9 = 56,
+        MODE_TRAVEL_9_TO_5 = 57,
+        MODE_CRAWFISH_SPAWN_POS_X = 58,
+        MODE_CRAWFISH_SPAWN_NEG_X = 59,
+        MODE_CRAWFISH_SPAWN_POS_Z = 60,
+        MODE_CRAWFISH_SPAWN_NEG_Z = 61,
+        MODE_CRAWFISH_DRAIN = 62,
+        MODE_WAIT = 63,
+        MODE_TENTACLE_VOLLEY_AT_0 = 64,
+        MODE_TENTACLE_VOLLEY_AT_2 = 65,
+        MODE_RETRACT_TENTACLES = 66,
+        MODE_EXTEND_TENTACLES = 67,
+        MODE_TENTACLE_NEEDLE_BARRAGE = 68,
+    };
+
+    // Entries of the action sequences that advance_action_sequence turns into a mode: by a random pick, or by the side
+    // (position slot 0 or 2) the boss is at.
+    enum sequence_step_id {
+        SEQUENCE_STEP_TRAVEL_1_TO_SIDE = 30,
+        SEQUENCE_STEP_TRAVEL_SIDE_TO_3 = 31,
+        SEQUENCE_STEP_TRAVEL_3_TO_SIDE = 32,
+        SEQUENCE_STEP_TRAVEL_SIDE_TO_1 = 33,
+        SEQUENCE_STEP_SIDE_JUMP = 35,
+        SEQUENCE_STEP_PHOTON_PAD_SPAWN = 36,
+        SEQUENCE_STEP_BITE = 37,
+        SEQUENCE_STEP_TENTACLE_ATTACK = 38,
+        SEQUENCE_STEP_ROLL_DIVE = 39,
+        SEQUENCE_STEP_RESTART = 69,
+    };
+
+    // handle_intro_camera_state.
+    enum intro_camera_step_id {
+        INTRO_CAMERA_STEP_WAIT_CAMERA = 0, // the opening motion, until the scripted camera is done
+        INTRO_CAMERA_STEP_DONE = 1,
+    };
+
+    // handle_position_travel_state.
+    enum travel_step_id {
+        TRAVEL_STEP_MOVE = 0, // until the route's update says it arrived
+        TRAVEL_STEP_DONE = 1,
+    };
+
+    // handle_side_jump_state.
+    enum side_jump_step_id {
+        SIDE_JUMP_STEP_WAIT_BLEND = 0, // until the jump motion has blended in
+        SIDE_JUMP_STEP_JUMP = 1,       // runs the side_jump_phase_id values
+        SIDE_JUMP_STEP_DONE = 2,
+    };
+
+    // handle_forward_jump_state.
+    enum forward_jump_step_id {
+        FORWARD_JUMP_STEP_FALL_BACK = 0,  // drifts back for 20 frames, then starts the jump motion
+        FORWARD_JUMP_STEP_WAIT_BLEND = 1, // until the jump motion has blended in
+        FORWARD_JUMP_STEP_JUMP = 2,       // runs the forward_jump_phase_id values
+        FORWARD_JUMP_STEP_DONE = 3,
+    };
+
+    // handle_bite_state. The bite motion chains into its loop motion, which is what ends the mode.
+    enum bite_step_id {
+        BITE_STEP_WAIT = 0,       // 10 frames, then starts the bite motion
+        BITE_STEP_WAIT_BLEND = 1, // until the bite motion has blended in
+        BITE_STEP_FALL_BACK = 2,  // to motion frame 6: keeps drifting back
+        BITE_STEP_CLOSE_IN = 3,   // to frame 13: moves in to x 100 on its side
+        BITE_STEP_RISE = 4,       // to frame 20: back out to x 135, lifting the body
+        BITE_STEP_ROLL = 5,       // to frame 25: in to x 100 again while rolling; ends in the shake and tunnel sway
+        BITE_STEP_HOLD = 6,       // stays there with the tentacles raised
+    };
+
+    // handle_tentacle_attack_state.
+    enum tentacle_attack_step_id {
+        TENTACLE_ATTACK_STEP_WAIT = 0,      // 40 frames
+        TENTACLE_ATTACK_STEP_ATTACK = 1,    // one tentacle attacks per interval
+        TENTACLE_ATTACK_STEP_WAIT_REST = 2, // until every tentacle's attack is finished, or 600 frames
+        TENTACLE_ATTACK_STEP_DONE = 3,
+    };
+
+    // handle_roll_dive_state.
+    enum roll_dive_step_id {
+        ROLL_DIVE_STEP_SINK = 0, // rolls over and sinks out of sight
+        ROLL_DIVE_STEP_RISE = 1, // comes back up at its position, upright
+        ROLL_DIVE_STEP_DONE = 2,
+    };
+
+    // handle_laser_attack_state.
+    enum laser_attack_step_id {
+        LASER_ATTACK_STEP_WAIT = 0,    // 20 frames, then starts the beam motion, the charge and the laser light
+        LASER_ATTACK_STEP_CHARGE = 1,  // the charge particles at the muzzle, to motion frame 13
+        LASER_ATTACK_STEP_FIRE = 2,    // the beam, hitting what it reaches, until the laser particle is done
+        LASER_ATTACK_STEP_RECOVER = 3, // until the motion holds
+        LASER_ATTACK_STEP_DONE = 4,
+    };
+
+    // handle_death_state.
+    enum death_step_id {
+        DEATH_STEP_WAIT_CAMERA = 0, // the death motion, until the scripted camera is done
+        DEATH_STEP_DONE = 1,
+    };
+
+    // handle_tentacle_volley_state.
+    enum tentacle_volley_step_id {
+        TENTACLE_VOLLEY_STEP_WAIT = 0,      // 30 frames times the sequence entry's param
+        TENTACLE_VOLLEY_STEP_ATTACK = 1,    // after an interval, all four tentacles attack one spot
+        TENTACLE_VOLLEY_STEP_WAIT_REST = 2, // until every tentacle's attack is finished, or 600 frames
+        TENTACLE_VOLLEY_STEP_DONE = 3,
+    };
+
+    // The parts of the side jump (handle_side_jump_state's state_ints[1]), each starting at a frame of the jump motion.
+    enum side_jump_phase_id {
+        SIDE_JUMP_PHASE_FALL_BACK = 0,    // to frame 10: drifts back
+        SIDE_JUMP_PHASE_SWING_OUT = 1,    // to frame 20: also moves sideways, away from the far side
+        SIDE_JUMP_PHASE_CLOSE_IN = 2,     // to frame 28: turns towards the far side and catches up with the raft
+        SIDE_JUMP_PHASE_LEAP = 3,         // to frame 45: the arc over the raft, with the motion slowed down
+        SIDE_JUMP_PHASE_LAND = 4,         // to frame 46: comes down, starting the move back to its distance
+        SIDE_JUMP_PHASE_MOVE_TO_SIDE = 5, // to frame 64: slides out to the far side's x
+        SIDE_JUMP_PHASE_SETTLE = 6,       // until the move back arrives
+    };
+
+    // The parts of the forward jump (handle_forward_jump_state's state_ints[0]), each starting at a frame of the jump
+    // motion.
+    enum forward_jump_phase_id {
+        FORWARD_JUMP_PHASE_FALL_BACK = 0, // to frame 10.5: keeps drifting back
+        FORWARD_JUMP_PHASE_CLOSE_IN = 1,  // to frame 16: catches up with the raft
+        FORWARD_JUMP_PHASE_LEAP = 2,      // to frame 22: the arc over the raft, with the motion slowed down
+        FORWARD_JUMP_PHASE_LAND = 3,      // to frame 29: slows down, then moves ahead to position 1
+        FORWARD_JUMP_PHASE_SETTLE = 4,    // as LAND, until the move arrives
+    };
+
+    // handle_photon_pad_spawn_state's step (its state_ints[0]; state_step holds the joint that spawns the next pad).
+    enum photon_pad_spawn_step_id {
+        PHOTON_PAD_SPAWN_STEP_WAIT_BLEND = 0, // until the beam motion has blended in, then the first pad
+        PHOTON_PAD_SPAWN_STEP_SPAWN = 1,      // the next joint spawns a pad as it comes up
+        PHOTON_PAD_SPAWN_STEP_DONE = 2,
+    };
+
+    // The path handle_position_travel_state takes (its state_ints[0]), from the position slots it travels between. A
+    // side is slot 0 or 2; the slots under water (5-9) take the route of the slot above them.
+    enum travel_route_id {
+        TRAVEL_ROUTE_3_TO_SIDE = 0, // update_phase_rising
+        TRAVEL_ROUTE_SIDE_TO_1 = 1, // update_anim_state
+        TRAVEL_ROUTE_1_TO_SIDE = 2, // update_phase_settling
+        TRAVEL_ROUTE_SIDE_TO_3 = 3, // update_tail_anim_state; also any move that ends at neither slot 1 nor 3
+        TRAVEL_ROUTE_VERTICAL = 4,  // between a slot and the one under it (SUBMERGE, EMERGE): is_all_parts_done
+    };
+
+    // Values of travel_step_zx.
+    enum travel_zx_step_id {
+        TRAVEL_ZX_STEP_Z = 0,       // motion_z alone, for a set distance
+        TRAVEL_ZX_STEP_Z_AND_X = 1, // motion_x too, until it arrives
+        TRAVEL_ZX_STEP_DONE = 2,
+    };
+
+    // Values of travel_step_xz.
+    enum travel_xz_step_id {
+        TRAVEL_XZ_STEP_X = 0,            // motion_x alone, for a set distance
+        TRAVEL_XZ_STEP_X_BACKING_UP = 1, // motion_x while motion_z runs backwards, for a set distance
+        TRAVEL_XZ_STEP_SLOW_DOWN = 2,    // slows the swim motion
+        TRAVEL_XZ_STEP_X_AND_Z = 3,      // motion_z too, until it arrives
+        TRAVEL_XZ_STEP_DONE = 4,
+    };
+
+    // Values of state_flags.
+    enum state_flag_id {
+        FLAG_HOLD_DEATH = 0x4,              // is_ready stays false while set
+        FLAG_SHELL_BROKEN = 0x8,            // hits drain body_hp
+        FLAG_LASER_LIGHT_ON = 0x10,         // turn_on_laser_light / turn_off_laser_light
+        FLAG_BODY_BREAKUP_SPAWNED = 0x40,   // the shell flew off as a TBoss7BodyBreakUp: render hides its nodes
+        FLAG_BODY_BREAKUP_REQUESTED = 0x80, // the shell broke: run_task spawns the TBoss7BodyBreakUp
+        FLAG_LOOP_SOUND_CUES = 0x100,       // the looping sound restarts on motion frames 3 and 20
+        FLAG_BITE_SOUND = 0x200,            // the bite landed: its sound plays on until the roll dive or death
+        FLAG_SUBMERGED = 0x400,             // set by a travel downwards, cleared by one upwards
+        FLAG_HIT_RECEIVED = 0x800,          // a joint was hit: the next travel to a side ends in photon pads
+        FLAG_ALREADY_BEATEN = 0x8000,       // set from the stored object state: run_task removes the boss
+    };
+
+    // The rows of de_rol_le_c_action_table (TObjMotion::requested_action), named after the motion file each one
+    // plays.
+    enum motion_id {
+        MOTION_OP = 0,
+        MOTION_FORWARD = 1,
+        MOTION_FD02 = 2,
+        MOTION_BEAM02 = 3,
+        MOTION_FJUMP = 4,
+        MOTION_RLJUMP = 5,
+        MOTION_LRJUMP = 6,
+        MOTION_R_BITE = 7,
+        MOTION_L_BITE = 8,
+        MOTION_BITE_RLOOP = 9,
+        MOTION_BITE_LLOOP = 10,
+        MOTION_SCATTER = 11,
+        MOTION_BEAM_A = 12,
+        MOTION_BEAM_B = 13,
+        MOTION_BEAM_C = 14,
+        MOTION_BEAMWAIT = 15,
+        MOTION_ED = 16,
+        MOTION_COUNT = 17,
+    };
+
     TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss7DeRolLeC();
     void update_projectile_spawns();
@@ -137,7 +306,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void emit_hit_effect(const Vec *position);
     s32 is_ready();              // name from the TBoss2DeRolLe twin
     void start_death_sequence(); // once is_ready: the death or deep-sink state, unless one runs (inferred name)
-    void handle_position_travel_state(u32 event, s32 mode, s32 next_mode);
+    void handle_position_travel_state(u32 event, s32 slot, s32 next_slot);
     void advance_action_sequence();
     // Resets the node-walk state that record_node_transforms advances during a draw.
     void reset_node_transforms();
@@ -235,7 +404,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     TBoss7Joint *joints[10];
     TBoss7DeRolLeCParams *boss_params; // dispatch_shared_handler_a(15)
     ControllerInputContext *debug_pad; // controller_input_state.controllers[1], read by handle_debug_pad_input
-    s32 state_flags;                   // 0x4, 0x8 shell broken, 0x40/0x80 breakup pieces, 0x8000 already beaten
+    s32 state_flags;                   // state_flag_id
     s32 stat_phase;                    // the stat phase reload_stats_for_phase restores after a hit
     TBoss2MotionProfile motion_x;      // drives position.x (handle_position_travel_state)
     TBoss2MotionProfile motion_y;      // drives position.y
@@ -244,15 +413,17 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     s32 debug_pad_active; // run_task steps run_mode from debug_pad when set
     s32 pad_6B0;
     s32 action_index; // step in boss7_derolle_c_difficulty_actions[difficulty][], advanced by advance_action_sequence
-    s32 run_mode;     // 0 runs the action sequence, 1 holds it (lobby not ready), 2 checks is_ready only
-    s32 loop_sound_frames;     // frames the body's looping sound has played (update_projectile_spawns)
-    s32 position_slot;         // the boss7_derolle_c_position_points point the body is at or leaves (inferred name)
-    s32 next_position_slot;    // the boss7_derolle_c_position_points point it moves to (handle_position_travel_state)
-    s32 travel_step_zx;        // step of the moves that run motion_z, then motion_x (update_anim_state)
-    s32 motion_y_done;         // set once motion_y finishes the running move
-    s32 travel_step_xz;        // step of the moves that run motion_x, then motion_z (update_phase_settling)
-    GC_Mtx *node_matrices;     // 12 matrices, allocated by the ctor (freed by the destructor)
-    GC_Mtx *tentacle_matrices; // 4 matrices, one per tentacle root (freed by the destructor)
+    boss_run_mode run_mode;
+    s32 loop_sound_frames;  // frames the body's looping sound has played (update_projectile_spawns)
+    s32 position_slot;      // the boss7_derolle_c_position_points point the body is at or leaves (inferred name)
+    s32 next_position_slot; // the boss7_derolle_c_position_points point it moves to (handle_position_travel_state)
+    // step of the moves that run motion_z, then motion_x (update_anim_state)
+    travel_zx_step_id travel_step_zx;
+    s32 motion_y_done; // set once motion_y finishes the running move
+    // step of the moves that run motion_x, then motion_z (update_phase_settling)
+    travel_xz_step_id travel_step_xz;
+    GC_Mtx *node_matrices;        // 12 matrices, allocated by the ctor (freed by the destructor)
+    GC_Mtx *tentacle_matrices;    // 4 matrices, one per tentacle root (freed by the destructor)
     TBoss7Tentacle *tentacles[4]; // released by the destructor
     Vec body_offset;              // added to position for the body's model matrix (run_task)
     s32 body_max_hp;              // boss_params->body_hp
@@ -299,7 +470,7 @@ LAYOUT_ASSERT(TBoss7DeRolLeC_size, sizeof(TBoss7DeRolLeC) == 0x7D4);
 
 // Globals of the De Rol Le C translation unit.
 // 11 empty nodes chained through child (evalflags 0xF, the last 0x1F); render hangs
-// them under model node 0x4D in place of its own child while state_flags & 0x40.
+// them under model node 0x4D in place of its own child while TBoss7DeRolLeC::FLAG_BODY_BREAKUP_SPAWNED.
 extern NJS_OBJECT boss7_derolle_light_pool[11];
 
 void boss7_run_task_stub(void);

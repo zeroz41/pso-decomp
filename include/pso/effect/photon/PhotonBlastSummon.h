@@ -71,6 +71,20 @@ struct PhotonBlastEffectSet {
     s32 opening_effect_count;
 };
 
+// TPhotonBlastSummon::summon_flags.
+enum photon_summon_flag {
+    // Another summon follows: update_if_active leaves the scene state alone.
+    PHOTON_SUMMON_ANOTHER_FOLLOWS = 1,
+};
+
+// TPhotonBlastSummon::camera_state.
+enum photon_blast_summon_camera_state {
+    // update_camera_pose eases the camera in.
+    PHOTON_BLAST_SUMMON_CAMERA_EASE_IN,
+    // begin_photon_summon_camera has started the summon's camera script.
+    PHOTON_BLAST_SUMMON_CAMERA_SCRIPT,
+};
+
 // Base of the creatures a photon blast summons (TPhotonFarlla, TPhotonGolla, ...):
 // the summon camera, the attachment effects and the scene state while it plays.
 class TPhotonBlastSummon : public TObjMotion {
@@ -96,9 +110,7 @@ public:
     void restore_camera();
     void setup_photon_blast_camera();
 
-    // 0 while update_camera_pose eases the camera in; 1 once
-    // begin_photon_summon_camera has started the summon's camera script.
-    s32 camera_state;
+    s32 camera_state; // photon_blast_summon_camera_state
     u32 attachment_count;
     // setup_photon_blast_camera places these behind the local player.
     Vec camera_target;
@@ -112,7 +124,7 @@ public:
     s16 uv_scroll; // scrolls the model's strip UVs, advanced 15 a frame
     u8 pad_14E[2];
     f32 power;        // the summon's level; scales the hits it queues
-    u32 summon_flags; // bit 0: another summon follows, leave the scene state alone
+    u32 summon_flags; // photon_summon_flag
 };
 
 LAYOUT_ASSERT(TPhotonBlastSummon_camera_state, offsetof(TPhotonBlastSummon, camera_state) == 0xFC);

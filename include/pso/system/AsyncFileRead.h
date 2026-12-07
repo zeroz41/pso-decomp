@@ -11,8 +11,26 @@ struct NJS_TEXLIST;
 
 typedef void (*AsyncFileReadCallback)(void *);
 
+// AsyncFileReadRequest::flags.
+enum async_file_read_flag {
+    ASYNC_FILE_READ_FLAG_FILE = 0x1,      // request_file_read / create_named_entry: sectors into dst
+    ASYNC_FILE_READ_FLAG_TEXTURE = 0x2,   // create_file_load_entry: a texture archive into tex
+    ASYNC_FILE_READ_FLAG_BML = 0x4,       // add_named_entry: a BML archive loaded by LoadBmlExec
+    ASYNC_FILE_READ_FLAG_STARTED = 0x100, // process_async_file_reads has taken the request
+    ASYNC_FILE_READ_FLAG_CANCELLED = 0x200,
+};
+
+// process_async_file_reads' state.
+enum async_file_read_state_id {
+    ASYNC_FILE_READ_STATE_IDLE = 0,
+    ASYNC_FILE_READ_STATE_READ_SECTORS = 1,     // all sectors but the last into dst
+    ASYNC_FILE_READ_STATE_READ_LAST_SECTOR = 2, // the last sector into the sector buffer, then copied
+    ASYNC_FILE_READ_STATE_READ_TEXTURE = 3,
+    ASYNC_FILE_READ_STATE_LOAD_BML = 4,
+};
+
 struct AsyncFileReadRequest {
-    u32 flags;
+    u32 flags; // async_file_read_flag bits
     s32 id;
     char name[32];
     u8 *dst;
@@ -38,7 +56,7 @@ LAYOUT_ASSERT(AsyncFileReadRequest_mode_offset, offsetof(AsyncFileReadRequest, m
 extern AsyncFileReadRequest *async_file_read_current_request;
 extern AsyncFileReadRequest *lobby_stack_entry_list_tail;
 extern s32 lobby_list_entry_count;
-extern s32 async_file_read_state;
+extern async_file_read_state_id async_file_read_state;
 extern u8 *async_file_read_sector_buffer;
 extern AdxfHandle *lobby_download_state_ptr;
 extern s32 lobby_list_next_id;

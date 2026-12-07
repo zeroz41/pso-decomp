@@ -126,7 +126,7 @@ MagPmtRecord *get_pmt_record(int i) {
     return &c->records[c->count];
 }
 
-WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode) {
+WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 attack_kind) {
     if (item != 0) {
         u8 id = item->get_item_group();
         if (id < WEAPON_GROUP_COUNT) {
@@ -136,7 +136,7 @@ WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode) {
             s32 i;
             for (i = 0; i != item_pmt_tbl->weapon_range_rules->count; i++) {
                 if (r->group == id && (r->index == 0xFF || r->index == slots) &&
-                    (r->mode == 1 || (r->mode == 0 && mode == 2 && v == 1))) {
+                    (r->mode == 1 || (r->mode == 0 && attack_kind == PLAYER_ATTACK_KIND_SPECIAL && v == 1))) {
                     return &item_pmt_tbl->weapon_ranges->specials[r->record];
                 }
                 r++;

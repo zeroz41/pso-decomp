@@ -6,12 +6,47 @@ enum actor_flag_id {
     // Set and cleared by add_status_cleanse/remove_status_cleanse: while it is
     // set, TObjChara::update_evp_status clears the harmful statuses.
     ACTOR_FLAG_STATUS_CLEANSE = 0x40,
+    // An attack on it missed: set where the accuracy roll fails
+    // (TObjChara::roll_physical_accuracy, calc_distance_accuracy_penalty). An
+    // enemy answers with run_miss_reaction, a player guards (TObjPlayer::can_guard).
+    ACTOR_FLAG_ATTACK_MISSED = 0x100,
     // Set by every damage path; TObjChara::was_hit reads it and the actor's
     // own state code clears it once it has reacted.
     ACTOR_FLAG_HIT = 0x200,
+    // Set with HIT when the damage is heavy (TObjChara::check_heavy_damage_flag:
+    // over a quarter of the maximum HP) and by the attacks that always knock
+    // down: a hit player is knocked down instead of hurt.
+    ACTOR_FLAG_HEAVY_DAMAGE = 0x400,
     // Set when damage takes the HP to zero, cleared by TObjChara::resurrect;
     // TObjChara::is_actor_dead reads it.
     ACTOR_FLAG_DEAD = 0x800,
+    // Set by TObjChara::apply_action_hold_status; update_action_hold_status
+    // clears it when the STATUS_SLOT_ACTION_HOLD timer runs out.
+    ACTOR_FLAG_ACTION_HOLD = 0x4000,
+    // TObjPlayer::is_action_available is false and the action palette entries
+    // are disabled while it is set. The Olga Flow gravity ball, the Vol Opt
+    // cage and the battle mode controllers set it on players.
+    ACTOR_FLAG_ACTIONS_DISABLED = 0x20000,
+    // In the lock-on cursor's actor exclude masks for enemy and object targets
+    // (TMainCursor); resolve_hittable_target and TObjBase::is_active refuse it.
+    // Enemies set it together with INVULNERABLE (TObjEnemyCustom::set_flags_30),
+    // traps keep it until they start holding a player.
+    ACTOR_FLAG_UNTARGETABLE = 0x40000,
+    // The actor's target is near. TObjPlayer::update_target_lock sets it while
+    // the lock-on cursor's nearest target is in lock range and in the facing
+    // cone; TObjEneBeastBase::update_target_near_flag by the distance to its
+    // target (it picks the near move speed).
+    ACTOR_FLAG_TARGET_NEAR = 0x100000,
+    // Set and cleared by the ground snap of the enemies (the actor rests on the
+    // ground).
+    ACTOR_FLAG_ON_GROUND = 0x800000,
+    // The actor is not drawn (TObjPlayer::render, TObjGrass::render), shows no
+    // damage numbers or status effects and is skipped by the nearest-target
+    // searches. TObjPlayer::deactivate_body_collision sets it.
+    ACTOR_FLAG_HIDDEN = 0x02000000,
+    // Attacks pass it by: TAttackCollider::is_target_eligible and the accuracy
+    // rolls refuse it. Players have it while their protection frames last.
+    ACTOR_FLAG_INVULNERABLE = 0x04000000,
     // The kind of actor. TObjBase::get_or_assign_entity_id picks the entity id
     // pool by these; the lock-on cursor's include masks pick targets by them.
     // TObjPlayer sets PLAYER, the TObjControl constructor ENEMY, map objects
@@ -19,6 +54,9 @@ enum actor_flag_id {
     ACTOR_FLAG_PLAYER = 0x10000000,
     ACTOR_FLAG_ENEMY = 0x20000000,
     ACTOR_FLAG_OBJECT = 0x40000000,
+    // Set by the TItem constructor: the lock-on window and cursor treat the
+    // actor as an item.
+    ACTOR_FLAG_ITEM = 0x80000000,
 };
 
 #endif

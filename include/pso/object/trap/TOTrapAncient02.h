@@ -6,6 +6,17 @@
 #include "pso/system/BmlResourceDescriptor.h"
 
 struct TOTrapAncient02 : public TOTrap {
+    // TObjChara::phase values of update_springing and update_holding: h344 is the vertical offset of the model's root
+    // node, h348 that of its child (drawn on top of the root). RAISED looks for a player to hold (update_springing) or
+    // holds one (update_holding).
+    enum phase_id {
+        PHASE_RAISE_ROOT = 0,  // h344 up to 7
+        PHASE_RAISE_CHILD = 1, // h348 up to 10.15
+        PHASE_RAISED = 2,
+        PHASE_LOWER_CHILD = 3, // h348 down to 0
+        PHASE_LOWER_ROOT = 4,  // h344 down to 0, then back to MODE_FIND_TARGET
+    };
+
     TOTrapAncient02(TObject *parent, ObjectSetData *set_data);
     virtual ~TOTrapAncient02();
     virtual void update_springing();

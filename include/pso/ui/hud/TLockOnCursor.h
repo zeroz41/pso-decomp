@@ -81,7 +81,7 @@ struct LockOnTargetRecord : public TargetCursorRecord {
     int is_primary();
     void set_primary();
     void clear_primary();
-    // Bit 2: shown in the list but not lockable (inactive cursor, button test, body flag 0x08000000).
+    // Bit 2: shown in the list but not lockable (inactive cursor, button test, COLLISION_BODY_NO_LOCK_ON).
     int is_excluded();
     void set_excluded();
     void clear_excluded();
@@ -204,6 +204,13 @@ public:
 };
 
 struct TLockOnCursor : public TObject {
+    // What publish_target_list does with one target of an action slot.
+    enum publish_mode_id {
+        PUBLISH_SKIP,      // not published
+        PUBLISH_SECONDARY, // published without the primary mark
+        PUBLISH_PRIMARY,   // published as the slot's primary target, which gets the cursor
+    };
+
     static NJS_OBJECT *target_cursor_model;
     FlagWord flags;
     u16 target_id; // read by get_target_id()

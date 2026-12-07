@@ -37,17 +37,20 @@
 const char *TTecGiFoie::name = "TTecGiFoie";
 
 // emitter_rows_N: the N particle parts an entry of gifoie_emitter_bands spawns.
-static const TechniqueEmitterSourceRow emitter_rows_1[1] = { { 34, 2, 0.0f } };
-static const TechniqueEmitterSourceRow emitter_rows_2[2] = { { 34, 2, 0.0f }, { 172, 1, 0.0f } };
-static const TechniqueEmitterSourceRow emitter_rows_3[3] = { { 34, 2, 0.0f }, { 172, 1, 0.0f }, { 414, 0x1000, 1.0f } };
+static const TechniqueEmitterSourceRow emitter_rows_1[1] = { { 34, TECHNIQUE_EMITTER_FORWARD, 0.0f } };
+static const TechniqueEmitterSourceRow emitter_rows_2[2] = { { 34, TECHNIQUE_EMITTER_FORWARD, 0.0f },
+                                                             { 172, TECHNIQUE_EMITTER_BACKWARD, 0.0f } };
+static const TechniqueEmitterSourceRow emitter_rows_3[3] = { { 34, TECHNIQUE_EMITTER_FORWARD, 0.0f },
+                                                             { 172, TECHNIQUE_EMITTER_BACKWARD, 0.0f },
+                                                             { 414, TECHNIQUE_EMITTER_REFRACTION, 1.0f } };
 
-static const TechniqueEmitterSourceTable gifoie_emitter_bands[6] = {
+static const TechniqueEmitterSourceTable gifoie_emitter_bands[TECHNIQUE_LEVEL_TIER_COUNT] = {
     { emitter_rows_1, 1 }, { emitter_rows_1, 1 }, { emitter_rows_1, 1 },
     { emitter_rows_2, 2 }, { emitter_rows_2, 2 }, { emitter_rows_3, 3 },
 };
 
 // orbit_counts: per band, how many orbits TTecGiFoie__ct spaces evenly (360 / count degrees) around the caster.
-static const u8 orbit_counts[6] = { 1, 1, 1, 2, 2, 3 };
+static const u8 orbit_counts[TECHNIQUE_LEVEL_TIER_COUNT] = { 1, 1, 1, 2, 2, 3 };
 
 void TTecGiFoie::render() {}
 
@@ -218,7 +221,8 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
             r.z = ANGLE_DEGREES(90);
             p = &gifoie_emitter_bands[this->band].rows[i];
             this->particles[i] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                &this->center, &r, p->entry, (p->flags & 0x1000) ? (u16)0x2000 : (u16)0);
+                &this->center, &r, p->entry,
+                (p->flags & TECHNIQUE_EMITTER_REFRACTION) ? (u16)PARTICLE_FLAG_REFRACTION : (u16)0);
             if (this->band == 2) {
                 if (level >= 15 && level < 25) {
                     if (i <= 1 && this->particles[i] != NULL) {

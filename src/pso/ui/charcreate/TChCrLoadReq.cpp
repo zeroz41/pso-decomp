@@ -102,7 +102,7 @@ void TChCrLoadReq::reset_request() {
     }
     holds_load_slot = 0;
     timer = 0x1518;
-    state = 0;
+    state = STATE_WAIT_LOAD_SLOT;
 }
 
 TChCrLoadReq::~TChCrLoadReq() {
@@ -114,8 +114,9 @@ void TChCrLoadReq::run_task() {
         queue_destruction();
         return;
     }
-    static void (TChCrLoadReq::*tbl[3])() = { &TChCrLoadReq::update_load_progress, &TChCrLoadReq::try_advance_state,
-                                              &TChCrLoadReq::close_and_destroy };
+    static void (TChCrLoadReq::*tbl[STATE_COUNT])() = { &TChCrLoadReq::update_load_progress,
+                                                        &TChCrLoadReq::try_advance_state,
+                                                        &TChCrLoadReq::close_and_destroy };
     (this->*tbl[state])();
 }
 
@@ -130,7 +131,7 @@ void TChCrLoadReq::update_load_progress() {
         if (try_claim_load_slot() != 0) {
             request_model_loads();
             request_texture_loads();
-            state = 1;
+            state = STATE_WAIT_REQUESTED_LOADS;
         }
     }
 }
@@ -138,7 +139,7 @@ void TChCrLoadReq::update_load_progress() {
 void TChCrLoadReq::try_advance_state() {
     if (are_preview_load_flags_clear()) {
         start_preview_loads();
-        state = 2;
+        state = STATE_WAIT_PREVIEW_LOADS;
     }
 }
 

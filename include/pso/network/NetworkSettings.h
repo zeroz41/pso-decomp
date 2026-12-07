@@ -52,7 +52,19 @@ extern void *network_info_work;
 extern u16 network_config_open;
 extern int network_lease_time; /* the DHCP lease time NetworkConnect keeps */
 BOOL read_dial_prefix(char *dst);
+
+// The adapter has_network_adapter(mode) asks for: 1 when a modem (adapter type 2) or, for any other mode, a
+// broadband adapter (types 4 and 5) is connected.
+enum network_adapter_mode {
+    NETWORK_ADAPTER_MODE_MODEM = 1,
+    NETWORK_ADAPTER_MODE_BROADBAND = 4,
+};
+
 s32 has_network_adapter(s32 mode);
+
+// network_info_flags: set once load_network_info has read a network settings file (is_network_info_loaded).
+enum network_info_flag { NETWORK_INFO_FLAG_LOADED = 0x1 };
+
 int is_network_info_loaded(void);
 
 // 1 when the broadband configuration's connection type is 1 (PPPoE).

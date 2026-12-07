@@ -5,18 +5,18 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/object/base/TObjChara.h"
 
-// The modes, named after their handlers in update_state; run_hit_reaction requests VOLOPT_CAGE_MODE_HIT.
-enum TObjVoloptCage_mode {
-    VOLOPT_CAGE_MODE_CAPTURE = 1,
-    VOLOPT_CAGE_MODE_HIT = 4,
-    VOLOPT_CAGE_MODE_BREAKUP = 5,
-    VOLOPT_CAGE_MODE_RISE = 7,
-};
-
 // The cage Vol Opt traps a player in: it rises out of the floor (RISE), holds the
 // player (CAPTURE), can be hit (HIT) and breaks apart (BREAKUP).
 class TObjVoloptCage : public TObjEnemyCustom {
 public:
+    // The modes, named after their handlers in update_state; run_hit_reaction requests MODE_HIT.
+    enum mode_id {
+        MODE_CAPTURE = 1,
+        MODE_HIT = 4,
+        MODE_BREAKUP = 5,
+        MODE_RISE = 7,
+    };
+
     s32 countdown;
     s32 status;
 

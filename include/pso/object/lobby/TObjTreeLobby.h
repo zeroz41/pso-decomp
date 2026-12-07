@@ -11,7 +11,7 @@ struct BmlResource;
 struct TObjTreeLobby : public TObjMapObject {
     TObjTreeLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjTreeLobby();
-    s32 fade_state; // 0 hidden, 2 fading in, 3 shown, 1 fading out
+    s32 fade_state; // lobby_theme_fade_state
     virtual void render();
     virtual void run_task();
     static TObjBase *create(ObjectSetData *set_data);

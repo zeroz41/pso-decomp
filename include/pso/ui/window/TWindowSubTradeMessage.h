@@ -7,6 +7,13 @@ class TWindowMessage;
 
 class TWindowSubTradeMessage : public TObject {
 public:
+    // The states of run_task.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_MESSAGE = 1,
+        STATE_CLOSED = 2,
+    };
+
     TWindowSubTradeMessage(TWindowMainMenu *parent, s32 playerIndex);
     virtual ~TWindowSubTradeMessage();
     virtual void run_task();

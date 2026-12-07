@@ -61,14 +61,20 @@ __declspec(section ".rodata") extern HangCeilingCaveDamageScale hang_ceiling_cav
 extern const char hangceiling_cave01_normal_class_name_string[] = "TOHangceilingCave01Normal";
 extern const char hangceiling_cave01_key_class_name_string[] = "TOHangceilingCave01Key";
 extern const char hangceiling_cave01_key_quick_class_name_string[] = "TOHangceilingCave01KeyQuick";
-CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f }, 17.0f, 17.0f, 0, 0x10003,
-                                                          { 0.0f, 0.0f, 0.0f },  0.0f };
+CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f },
+                                                          17.0f,
+                                                          17.0f,
+                                                          COLLISION_SHAPE_SPHERE,
+                                                          COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                              COLLISION_BODY_OBJECT,
+                                                          { 0.0f, 0.0f, 0.0f },
+                                                          0.0f };
 
 const char *hangceiling_cave01_normal_class_name = hangceiling_cave01_normal_class_name_string;
 const char *hangceiling_cave01_key_class_name = hangceiling_cave01_key_class_name_string;
 const char *hangceiling_cave01_key_quick_class_name = hangceiling_cave01_key_quick_class_name_string;
 
-static const s32 hang_flag_8 = 8;
+static const s32 hang_flag_8 = COLLISION_BODY_IGNORE_PLAYER;
 
 void TOHangceilingCaveBase::set_damage(f32 v) {
     damage = v;
@@ -92,7 +98,7 @@ TOHangceilingCaveBase::TOHangceilingCaveBase(TObject *parent, ObjectSetData *set
     refresh_collision_body_centers();
     register_object_by_id();
     clear_hit_players();
-    bodies->flags |= 0x1080;
+    bodies->flags |= COLLISION_BODY_IGNORE_ATTACK | COLLISION_BODY_NO_RESPONSE_ATTACK;
 }
 
 TOHangceilingCaveBase::~TOHangceilingCaveBase() {
@@ -151,11 +157,11 @@ void TOHangceilingCave01::destroy_instance() {
 TObjBase *TOHangceilingCave01::create(ObjectSetData *set_data) {
     if (set_data != NULL) {
         switch (set_data->set_params[2]) {
-        case 0:
+        case TOHangceilingCaveBase::KIND_NORMAL:
             return new TOHangceilingCave01Normal(tl_05, set_data);
-        case 1:
+        case TOHangceilingCaveBase::KIND_KEY:
             return new TOHangceilingCave01Key(tl_05, set_data);
-        case 2:
+        case TOHangceilingCaveBase::KIND_KEY_QUICK:
             return new TOHangceilingCave01KeyQuick(tl_05, set_data);
         }
     }
@@ -183,7 +189,7 @@ void TOHangceilingCaveBase::run_task() {
     if (!check_demo_mode()) {
         update_state();
         play_mode_sound();
-        if (is_in_view() != 0 && mode != 3 && is_passing_frame(8.0f)) {
+        if (is_in_view() != 0 && mode != MODE_WAIT_FOR_SWITCH && is_passing_frame(8.0f)) {
             spawn_particle_effect(&position, 100);
         }
     }
@@ -206,7 +212,7 @@ void TOHangceilingCaveBase::render() {
         }
         if (hangceiling_cave01_model_root != NULL) {
             begin_effect_render();
-            if (display_mode == 0) {
+            if (display_mode == KIND_NORMAL) {
                 level = wait_timer;
                 step = wait_interval;
                 lit0 = level <= step;
@@ -267,8 +273,8 @@ void TOHangceilingCaveBase::init_geometry() {
 
     switch_id = set_params[0];
     display_mode = set_params[2];
-    if (display_mode >= 3) {
-        display_mode = 2;
+    if (display_mode >= KIND_COUNT) {
+        display_mode = KIND_COUNT - 1;
     }
     size = 30.0f + scale.x;
     wait_interval = size - 1.0f;
@@ -289,7 +295,7 @@ void TOHangceilingCaveBase::hit_touching_players() {
                 attack.kind = ATTACK_KIND_PHYSICAL;
                 attack.power = calc_damage(damage);
                 player->receive_direct_attack(this, attack, NULL, -1, -1);
-                player->set_actor_flags(0x400);
+                player->set_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE);
                 add_hit_player(player);
             }
         }
@@ -302,7 +308,7 @@ void TOHangceilingCaveBase::play_mode_sound() {
     s32 id = 0;
 
     switch (mode) {
-    case 2:
+    case MODE_RISE:
         switch (area) {
         case AREA_VR_TEMPLE_ALPHA:
         case AREA_VR_TEMPLE_BETA:
@@ -317,7 +323,7 @@ void TOHangceilingCaveBase::play_mode_sound() {
             break;
         }
         break;
-    case 1:
+    case MODE_DROP:
         switch (area) {
         case AREA_VR_TEMPLE_ALPHA:
         case AREA_VR_TEMPLE_BETA:
@@ -347,10 +353,10 @@ void TOHangceilingCaveBase::set_mode(s32 new_mode) {
             saved.flags = mode;
         }
         switch (mode) {
-        case 0:
-        case 1:
+        case MODE_WAIT:
+        case MODE_DROP:
             break;
-        case 2:
+        case MODE_RISE:
             current_motion = get_bml_motion(hangceiling_cave01_model_archive, hanging_ceiling_motion_index);
             frame = 22.0f;
             play_speed = 1.0f;
@@ -404,26 +410,26 @@ TOHangceilingCave01Normal::~TOHangceilingCave01Normal() {}
 
 void TOHangceilingCave01Normal::update_state() {
     switch (mode) {
-    case 0:
+    case MODE_WAIT:
         if (0.0f < wait_timer) {
             wait_timer = wait_timer - 1.0f;
             return;
         }
-        set_mode(1);
+        set_mode(MODE_DROP);
         clear_hit_players();
         return;
-    case 1:
+    case MODE_DROP:
         advance_frame();
         hit_touching_players();
         if (4.0f == frame) {
-            bodies->flags &= ~8;
+            bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
             return;
         }
         if (23.0f == frame) {
-            set_mode(2);
+            set_mode(MODE_RISE);
         }
         return;
-    case 2:
+    case MODE_RISE:
         advance_frame();
         if (50.0f == frame) {
             bodies->flags |= hang_flag_8;
@@ -440,7 +446,7 @@ void TOHangceilingCave01Normal::begin_wait() {
     current_motion = get_bml_motion(hangceiling_cave01_model_archive, hanging_ceiling_motion_index);
     texlist = turiten_singo_texture_lists[0];
     wait_timer = 4.0f * wait_interval;
-    set_mode(0);
+    set_mode(MODE_WAIT);
     bodies->flags |= hang_flag_8;
     frame = 0.0f;
     play_speed = 1.0f;
@@ -457,28 +463,28 @@ TOHangceilingCave01Key::~TOHangceilingCave01Key() {}
 
 void TOHangceilingCave01Key::update_state() {
     switch (mode) {
-    case 3:
+    case MODE_WAIT_FOR_SWITCH:
         if (is_current_floor_switch_set((u16)switch_id) == 1 && frame <= frame_count) {
-            set_mode(2);
+            set_mode(MODE_RISE);
         }
         advance_frame();
         break;
-    case 1:
+    case MODE_DROP:
         advance_frame();
         hit_touching_players();
         if (4.0f == frame) {
-            bodies->flags &= ~8;
+            bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
         } else if (23.0f == frame) {
             begin_wait();
             clear_current_floor_switch((u16)switch_id);
         }
         break;
-    case 2:
+    case MODE_RISE:
         advance_frame();
         if (50.0f == frame) {
             bodies->flags |= hang_flag_8;
         } else if (frame == frame_count) {
-            set_mode(1);
+            set_mode(MODE_DROP);
         }
         break;
     }
@@ -488,8 +494,8 @@ void TOHangceilingCave01Key::begin_wait() {
     texlist = turiten_singo_texture_lists[1];
     current_motion = get_bml_motion(hangceiling_cave01_model_archive, 1);
     wait_timer = 0.0f;
-    set_mode(3);
-    bodies->flags &= ~8;
+    set_mode(MODE_WAIT_FOR_SWITCH);
+    bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
     frame = 0.0f;
     play_speed = 1.0f;
     frame_count = (f32)current_motion->nbFrame - 1.0f;
@@ -507,23 +513,23 @@ TOHangceilingCave01KeyQuick::~TOHangceilingCave01KeyQuick() {}
 
 void TOHangceilingCave01KeyQuick::update_state() {
     switch (mode) {
-    case 3:
+    case MODE_WAIT_FOR_SWITCH:
         if (is_current_floor_switch_set((u16)switch_id) == 1 && frame <= frame_count) {
-            set_mode(2);
+            set_mode(MODE_RISE);
         }
         advance_frame();
         return;
-    case 1:
+    case MODE_DROP:
         advance_frame();
         hit_touching_players();
         if (4.0f < frame) {
-            bodies->flags &= ~8;
+            bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
         }
         if (23.0f == frame) {
             begin_wait();
         }
         break;
-    case 2:
+    case MODE_RISE:
         if (is_current_floor_switch_set((u16)switch_id) == 1) {
             if (0.0f != frame) {
                 advance_frame();
@@ -546,7 +552,7 @@ void TOHangceilingCave01KeyQuick::update_state() {
             } else {
                 frame = 5.0f;
             }
-            set_mode(1);
+            set_mode(MODE_DROP);
         }
         break;
     }
@@ -556,8 +562,8 @@ void TOHangceilingCave01KeyQuick::begin_wait() {
     texlist = turiten_singo_texture_lists[1];
     current_motion = get_bml_motion(hangceiling_cave01_model_archive, 1);
     wait_timer = 0.0f;
-    set_mode(3);
-    bodies->flags &= ~8;
+    set_mode(MODE_WAIT_FOR_SWITCH);
+    bodies->flags &= ~COLLISION_BODY_IGNORE_PLAYER;
     frame = 0.0f;
     play_speed = 1.0f;
     frame_count = (f32)current_motion->nbFrame - 1.0f;

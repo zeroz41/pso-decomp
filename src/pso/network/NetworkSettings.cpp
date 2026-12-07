@@ -50,7 +50,7 @@ s32 init_work(s32 unused, AccountConfigRecord *info) {
     u8 dst[32];
 
     memset(info, 0, 624);
-    if (!(network_info_flags & 1)) {
+    if (!(network_info_flags & NETWORK_INFO_FLAG_LOADED)) {
         return 0;
     }
     get_network_config_login_user(info->login_user, sizeof(info->login_user));
@@ -74,7 +74,7 @@ s32 init_work(s32 unused, AccountConfigRecord *info) {
 s32 init_struct(LanConfigRecord *info) {
     u8 state;
 
-    if (!(network_info_flags & 1)) {
+    if (!(network_info_flags & NETWORK_INFO_FLAG_LOADED)) {
         return 0;
     }
     memset(info, 0, sizeof(*info));
@@ -133,7 +133,7 @@ s32 is_tone_dialing() {
 }
 
 int is_network_info_loaded(void) {
-    return (network_info_flags & 0x1);
+    return (network_info_flags & NETWORK_INFO_FLAG_LOADED);
 }
 
 s32 has_network_adapter(s32 mode) {
@@ -144,13 +144,13 @@ s32 has_network_adapter(s32 mode) {
     case 1:
         return 0;
     case 2:
-        if (mode == 1) {
+        if (mode == NETWORK_ADAPTER_MODE_MODEM) {
             return 1;
         }
         break;
     case 4:
     case 5:
-        if (mode != 1) {
+        if (mode != NETWORK_ADAPTER_MODE_MODEM) {
             return 1;
         }
         break;
@@ -271,7 +271,7 @@ s32 load_network_info(void) {
                         state = 0;
                         sub = 0;
                         found = 1;
-                        network_info_flags |= 1;
+                        network_info_flags |= NETWORK_INFO_FLAG_LOADED;
                         break;
                     default:
                         xfree(mem);

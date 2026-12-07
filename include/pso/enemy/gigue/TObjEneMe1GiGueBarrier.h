@@ -7,12 +7,19 @@
 struct TObjEneMe1GiGue;
 
 struct TObjEneMe1GiGueBarrier : public TObjMotion {
+    // Each phase plays the motion of the same number.
+    enum phase_id {
+        PHASE_OPEN = 0,
+        PHASE_HOLD = 1,
+        PHASE_CLOSE = 2,
+    };
+
     TObjEneMe1GiGueBarrier(TObject *parent, TObjEneMe1GiGue *owner);
     virtual ~TObjEneMe1GiGueBarrier();
     TObjEneMe1GiGue *owner;
     u16 owner_id;
     u8 _pad102[0x2];
-    u32 phase;
+    phase_id phase;
     s32 timer;
     virtual void render();
     virtual void run_task();

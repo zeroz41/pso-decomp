@@ -94,7 +94,13 @@ void TObjNpcBase::draw_debug_info() {
 
 player_stats npc_default_battle_stats = { { 0 }, 0, 20.0f, 0.0f, 0, 0, 0 };
 EnemyMoveParams npc_movement_parameters = { 100.0f, 0.5f, 0x400 };
-CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f }, 5.0f, 0.0f, 0, 0x30203 };
+CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f },
+                                               5.0f,
+                                               0.0f,
+                                               COLLISION_SHAPE_SPHERE,
+                                               COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                   COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_OBJECT |
+                                                   COLLISION_BODY_INTERACT };
 
 void TObjNpcBase::setup_common() {
     set_motion_params(&npc_default_battle_stats);
@@ -112,16 +118,16 @@ void TObjNpcBase::interact(u16 client) {
     if (message_label > 0) {
         if (client == local_client_id) {
             player = get_player_by_client_id(client);
-            if ((player != NULL) && (mode != 3)) {
-                mode = 3;
-                phase = 0;
+            if ((player != NULL) && (mode != MODE_CONVERSATION)) {
+                mode = MODE_CONVERSATION;
+                phase = CONVERSATION_FACE_PLAYER;
                 interactor = client;
                 targetId = client;
                 target = player;
                 if ((s32)targetId == local_client_id) {
                     send_impose_hold(player, -1);
                 }
-                request_action(1);
+                request_action(MOTION_WALK);
                 move_timer = 0;
             }
         } else {
@@ -173,10 +179,10 @@ void TObjNpcBase::update_conversation() {
     s32 ang;
     TObjPlayer *player;
     if (interactor != local_client_id || target == 0 || message_label <= 0) {
-        phase = 3;
+        phase = CONVERSATION_END;
     }
     switch (phase) {
-    case 0:
+    case CONVERSATION_FACE_PLAYER:
         VecCopy(&d, &target->position);
         subtract_vector(&d, &position);
         ang = RADIANS_TO_ANGLE * atan2_float(d.x, d.z);
@@ -187,8 +193,8 @@ void TObjNpcBase::update_conversation() {
         case 0x41A:
         case 0x41B:
         case 0x41F:
-            phase = 1;
-            request_action(0);
+            phase = CONVERSATION_BEGIN;
+            request_action(MOTION_STAND);
             pkt1.init();
             pkt1.header.client_id = target->get_entity_id();
             VecCopy(&pkt1.pos, &target->position);
@@ -197,9 +203,9 @@ void TObjNpcBase::update_conversation() {
             break;
         default:
             if (angle_difference_abs(rotation.y, ang) < movementParameters->turn_speed) {
-                phase = 1;
+                phase = CONVERSATION_BEGIN;
                 rotation.y = ang;
-                request_action(0);
+                request_action(MOTION_STAND);
                 pkt2.init();
                 pkt2.header.client_id = target->get_entity_id();
                 VecCopy(&pkt2.pos, &target->position);
@@ -211,8 +217,8 @@ void TObjNpcBase::update_conversation() {
             break;
         }
         break;
-    case 1:
-        phase = 2;
+    case CONVERSATION_BEGIN:
+        phase = CONVERSATION_WAIT_QUEST_THREAD;
         if (!is_split_screen_active()) {
             switch (object_number) {
             case 0x3E9:
@@ -252,9 +258,9 @@ void TObjNpcBase::update_conversation() {
             quest_thread = new TQuestThread(quest_area_manager, message_label);
         }
         break;
-    case 2:
+    case CONVERSATION_WAIT_QUEST_THREAD:
         if ((quest_thread != 0 && !quest_thread->all_parents_unqueued_for_destruction()) || quest_thread == 0) {
-            phase = 3;
+            phase = CONVERSATION_END;
             move_timer = 0;
             switch (object_number) {
             case 0x3E9:
@@ -281,8 +287,8 @@ void TObjNpcBase::update_conversation() {
             }
         }
         break;
-    case 3:
-        mode = 0;
+    case CONVERSATION_END:
+        mode = MODE_IDLE;
         phase = 0;
         targetId = NO_ENTITY_ID;
         interactor = NO_ENTITY_ID;
@@ -295,7 +301,7 @@ void TObjNpcBase::update_conversation() {
 
 void TObjNpcBase::update_wandering() {
     switch (phase) {
-    case 0: {
+    case WANDERING_PICK_DESTINATION: {
         Vec v;
         s32 angle;
         f32 s;
@@ -313,12 +319,12 @@ void TObjNpcBase::update_wandering() {
         if (100.0f < horizontal_distance_squared(&v, &position)) {
             select_enemy_destination(this, v, 0);
             velocity.x = velocity.z = 0.0f;
-            phase = 1;
-            request_action(1);
+            phase = WANDERING_WALK;
+            request_action(MOTION_WALK);
         }
         break;
     }
-    case 1: {
+    case WANDERING_WALK: {
         f32 r;
         enemy_turn_toward_dest(movementParameters->turn_speed);
         enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
@@ -329,19 +335,20 @@ void TObjNpcBase::update_wandering() {
         {
             f32 dist = horizontal_distance_squared(&move_destination, &body_center);
             r = movementParameters->move_speed + bodies->radius;
-            if (dist < r * r || (bodies->flags & 0x380000)) {
-                phase = 3;
-                request_action(0);
+            if (dist < r * r || (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY |
+                                                  COLLISION_BODY_TOUCHES_OBJECT))) {
+                phase = WANDERING_PAUSE;
+                request_action(MOTION_STAND);
             }
         }
         break;
     }
     case 2:
         break;
-    case 3:
+    case WANDERING_PAUSE:
         move_timer++;
         if (120.0f < (f32)move_timer) {
-            phase = 0;
+            phase = WANDERING_PICK_DESTINATION;
             move_timer = 0;
         }
         break;
@@ -351,23 +358,23 @@ void TObjNpcBase::update_wandering() {
 
 void TObjNpcBase::update_standing() {
     switch (phase) {
-    case 0:
+    case STANDING_START:
         if (rotation.y != home_rotation_y) {
-            phase = 2;
-            request_action(1);
+            phase = STANDING_TURN_HOME;
+            request_action(MOTION_WALK);
         } else {
-            phase = 1;
-            request_action(0);
+            phase = STANDING_STILL;
+            request_action(MOTION_STAND);
         }
         break;
-    case 1:
+    case STANDING_STILL:
         break;
-    case 2:
+    case STANDING_TURN_HOME:
         if (rotation.y != home_rotation_y) {
             rotation.y = approach_angle_limited(rotation.y, home_rotation_y, movementParameters->turn_speed);
         } else {
-            phase = 1;
-            request_action(0);
+            phase = STANDING_STILL;
+            request_action(MOTION_STAND);
         }
         break;
     }
@@ -375,31 +382,31 @@ void TObjNpcBase::update_standing() {
 
 void TObjNpcBase::run_move_action() {
     s16 current = mode;
-    if ((current >= 4) || (current < 1)) {
+    if ((current >= MODE_COUNT) || (current < MODE_STANDING)) {
         if (variant != 1) {
-            mode = 1;
-            phase = 0;
-            request_action(0);
+            mode = MODE_STANDING;
+            phase = STANDING_START;
+            request_action(MOTION_STAND);
             return;
         }
-        mode = 2;
-        phase = 0;
-        request_action(0);
+        mode = MODE_WANDERING;
+        phase = WANDERING_PICK_DESTINATION;
+        request_action(MOTION_STAND);
     }
 }
 
 void TObjNpcBase::update_idle() {}
 
 void TObjNpcBase::run_idle_action() {
-    if (mode != 0) {
-        mode = 0;
+    if (mode != MODE_IDLE) {
+        mode = MODE_IDLE;
         phase = 0;
-        request_action(0);
+        request_action(MOTION_STAND);
     }
 }
 
 void TObjNpcBase::refresh_target() {
-    if (mode != 3) {
+    if (mode != MODE_CONVERSATION) {
         if (is_actor_cadence_frame(30)) {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
             {
@@ -442,7 +449,7 @@ void TObjNpcBase::run_task() {
     TQuestManager *root;
     if (disp_on_flag <= 0 && disp_off_flag <= 0) {
         visible = 1;
-        set_indexed_flags(0, 1);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
     } else {
         if (uses_area_flags == 0) {
             root = quest_mission_manager;
@@ -453,29 +460,29 @@ void TObjNpcBase::run_task() {
         if (on_flag > 0) {
             if (TQuestThread::get_register(root, on_flag) != 0) {
                 visible = 1;
-                set_indexed_flags(0, 1);
+                set_indexed_flags(0, COLLISION_BODY_ENABLED);
             } else {
                 visible = 0;
-                clear_player_status_flag(0, 1U);
+                clear_player_status_flag(0, (u32)COLLISION_BODY_ENABLED);
             }
         }
         off_flag = disp_off_flag;
         if ((off_flag > 0) && (TQuestThread::get_register(root, off_flag) != 0)) {
             visible = 0;
-            clear_player_status_flag(0, 1U);
+            clear_player_status_flag(0, (u32)COLLISION_BODY_ENABLED);
         }
     }
     switch (mode) {
-    case 0:
+    case MODE_IDLE:
         update_idle();
         break;
-    case 1:
+    case MODE_STANDING:
         update_standing();
         break;
-    case 2:
+    case MODE_WANDERING:
         update_wandering();
         break;
-    case 3:
+    case MODE_CONVERSATION:
         update_conversation();
         break;
     }
@@ -517,8 +524,8 @@ TObjNpcBase::TObjNpcBase(TObject *parent) : TObjEnemy(parent) {
         draws_chunk_model = 0;
         break;
     }
-    mode = 0;
-    actorFlags = 0x44000000;
+    mode = MODE_IDLE;
+    actorFlags = ACTOR_FLAG_INVULNERABLE | ACTOR_FLAG_OBJECT;
     uses_area_flags = 0;
     if (1000.0f <= parameters[1]) {
         uses_area_flags = 1;
@@ -588,9 +595,9 @@ void G_StopAtPosition_6x3E::init() {
 }
 
 void TObjNpcBringer::request_action(s32) {
-    if ((s16)this->mode != 2) {
-        this->requested_action = 0;
+    if ((s16)this->mode != MODE_WANDERING) {
+        this->requested_action = MOTION_STAND;
         return;
     }
-    this->requested_action = 1;
+    this->requested_action = MOTION_WALK;
 }

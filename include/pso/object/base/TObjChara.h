@@ -17,6 +17,16 @@ struct ControllerInputContext;
 struct CsnGroup;
 struct CsnHit;
 
+// What a 6x9A (TObjChara::send_update_entity_stat) does to the player, named after the calls
+// handle_6x9A_update_entity_stat makes for each.
+enum entity_stat_change {
+    ENTITY_STAT_SUBTRACT_HP = 0,
+    ENTITY_STAT_SUBTRACT_TP = 1,
+    ENTITY_STAT_SPEND_MESETA = 2,
+    ENTITY_STAT_ADD_HP = 3,
+    ENTITY_STAT_ADD_TP = 4,
+};
+
 // One row of a character's status effects (status_effect_slot).
 struct StatusEffect {
     StatusEffect();
@@ -31,6 +41,25 @@ struct StatusEffect {
 struct DirectAttackPayload {
     s32 kind; // an attack_kind_id (AttackKind.h), not a technique id
     f32 power;
+};
+
+// TObjChara::target_attribute_mask bits: the kind of target a weapon's attribute bonus (WeaponAttribute::area) hits.
+enum target_attribute {
+    TARGET_ATTRIBUTE_NATIVE = 0x1,
+    TARGET_ATTRIBUTE_A_BEAST = 0x2,
+    TARGET_ATTRIBUTE_MACHINE = 0x4, // also androids
+    TARGET_ATTRIBUTE_DARK = 0x8,
+};
+
+// TObjChara::control_state: what drives the actor. TObjPlayer::setup_control_role picks it from the player's
+// control role; other actors keep NONE.
+enum chara_control_state {
+    CONTROL_STATE_NONE = 0,
+    CONTROL_STATE_LOCAL = 1,      // this machine's pad (is_locally_controlled)
+    CONTROL_STATE_REMOTE = 2,     // another machine: its packets
+    CONTROL_STATE_LOCAL_NPC = 3,  // an NPC partner this machine's TNpcPlayer drives
+    CONTROL_STATE_SCRIPT = 6,     // a script (TObjPlayer::is_script_controlled)
+    CONTROL_STATE_FIXED_POSE = 7, // none: it holds a fixed pose (is_in_fixed_pose)
 };
 
 class TObjChara : public TObjMotion {
@@ -49,9 +78,9 @@ public:
     s32 try_spend_actor_meseta(s32 amount);
     s32 obj_isState3_324();
     s32 obj_isState2_324();
-    // control_state 1: this machine drives it.
+    // CONTROL_STATE_LOCAL: this machine drives it.
     s32 is_locally_controlled();
-    // control_state 7: the owner holds a fixed pose its mag aligns to.
+    // CONTROL_STATE_FIXED_POSE: the owner holds a fixed pose its mag aligns to.
     s32 is_in_fixed_pose();
     void calc_attach_pos();
     // move_destination = position, then move_origin and prev_position follow it.
@@ -100,7 +129,7 @@ public:
     // Spends dmg of its TP (subtract_actor_tp) unless it is in state 2; 0 when it cannot act.
     s32 check_can_act(s32 dmg);
     // Tells the other clients (6x9A) that `target` changed this one's HP,
-    // TP or meseta (`which` 0-4) by `amount`.
+    // TP or meseta (`which`: an entity_stat_change) by `amount`.
     void send_update_entity_stat(u16 target, s32 which, s32 amount);
     // Sets attacker_id; a local player's id also becomes local_attacker_id
     // (single screen) or goes to TObjPlayer::add_id_to_slots (split screen).
@@ -111,7 +140,7 @@ public:
     void assign_slots_from_list(TObjChara *source);
     // Subtracts `amount` HP unless it is in state 2.
     s32 damage_hp(s32 amount);
-    // Hit sparks at `pos` and its switch attack, unless actor flag 0x02000000 is set.
+    // Hit sparks at `pos` and its switch attack, unless it is hidden (ACTOR_FLAG_HIDDEN).
     void activate_switch_attacks(const Vec *pos);
     void clear_velocity();
     // Records a non-null attacker's entity id as the attack source.
@@ -265,8 +294,8 @@ public:
     // Bit 1: hit by a ranged attack (calc_distance_accuracy_penalty); bit 2: a
     // Recon whose Recobox died. Cleared with the attack receipts.
     u32 hit_flags;
-    s32 unused;                // the constructor clears it; nothing in the game reads or writes it again
-    u32 target_attribute_mask; // 1 native, 2 A.Beast, 4 machine (androids), 8 dark: what a weapon's attribute bonus targets
+    s32 unused;                        // the constructor clears it; nothing in the game reads or writes it again
+    u32 target_attribute_mask;         // target_attribute bits: what a weapon's attribute bonus targets
     s16 element_attack[ELEMENT_COUNT]; // added to a physical hit, each scaled by the target's element_resist
     s16 element_resist[ELEMENT_COUNT]; // percent of the attacker's element_attack taken away
     Vec body_center;                   // position raised to mid-body; effects spawn and distances are measured here
@@ -277,7 +306,7 @@ public:
     AttackParams *attack_params;
     ActorParamBlock *param_block; // get_actor_param_block
     s32 mode_mask;                // 1 << mode, kept by set_action_state
-    s16 control_state;            // who drives it: 6 a script, 7 a fixed pose
+    s16 control_state;            // chara_control_state: who drives it
     s16 mode;
     s16 phase;
     s16 prev_mode; // the mode before the last set_action_state

@@ -52,23 +52,23 @@ s32 item_code_greater(BankItemRecord *a, BankItemRecord *b) {
     return 0;
 }
 
-void BankItemRecord::sort_records(s32 count, s32 key) {
+void BankItemRecord::sort_records(s32 count, bank_sort_key key) {
     s32 i;
     s32 j;
     for (i = 0; i < count - 1; i++) {
         for (j = i + 1; j < count; j++) {
             switch (key) {
-            case 0:
+            case BANK_SORT_KEY_ITEM_CLASS:
                 if (item_class_greater(&this[i], &this[j])) {
                     this[i].swap_item_data(&this[j]);
                 }
                 break;
-            case 1:
+            case BANK_SORT_KEY_ITEM_TYPE:
                 if (item_type_greater(&this[i], &this[j])) {
                     this[i].swap_item_data(&this[j]);
                 }
                 break;
-            case 2:
+            case BANK_SORT_KEY_ITEM_CODE:
                 if (item_code_greater(&this[i], &this[j])) {
                     this[i].swap_item_data(&this[j]);
                 }

@@ -60,7 +60,7 @@ extern const Vec fukidasi_forward_vec = { 0.0f, 0.0f, -1.0f };
 WindowFukidasiLayoutEntries window_fukidasi_layout_entries = {
     1,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 WindowDescriptor window_fukidasi_addition_params = { { 0.0f, 0.0f }, 60000.0f, NULL, 0x7023 };
 const char *TWindowFukidasi::class_name = window_fukidasi_class_name_string;
@@ -99,57 +99,57 @@ TWindowFukidasi::~TWindowFukidasi() {
 
 void TWindowFukidasi::run_task() {
     switch (state) {
-    case 1:
+    case STATE_OPEN:
         calc_text_size(&target_size[0]);
         tween_ticks = 6;
         this->clear_flag();
         this->set_flag2c_bit100();
-        state = 2U;
-    case 2:
+        state = STATE_OPENING;
+    case STATE_OPENING:
         if (this->approach(1.0f) != 0) {
-            state = 3U;
+            state = STATE_SHOW;
         }
         this->sync_display_pos();
         break;
-    case 3:
+    case STATE_SHOW:
         set_active();
         this->set_flag2c_bit100();
-        state = 4U;
-    case 4:
+        state = STATE_SHOWN;
+    case STATE_SHOWN:
         if (balloon_flags & 8) {
             hide_ticks = (s16)((hide_ticks)-1);
             display_age += 0.1f;
             this->sort_depth += 0.1f;
             if ((hide_ticks) < 0) {
-                state = 7U;
+                state = STATE_CLOSE;
             }
         }
         break;
-    case 5:
+    case STATE_RESTART:
         this->clamp_text_size(target_size);
         tween_ticks = 6;
         this->clear_flag();
         this->set_flag2c_bit100();
-        state = 6U;
-    case 6:
+        state = STATE_RESTARTING;
+    case STATE_RESTARTING:
         if (this->approach(0.5f) != 0) {
-            state = 1U;
+            state = STATE_OPEN;
         }
         this->sync_display_pos();
         break;
-    case 7:
+    case STATE_CLOSE:
         this->clear_flag();
         this->clear_flag2c_bit100();
         this->window_flags = (s32)((this->window_flags) & 0xFFFFFFFE);
         balloon_flags = (u8)(balloon_flags | 0x10);
-        state = 8U;
-    case 8:
+        state = STATE_CLOSING;
+    case STATE_CLOSING:
         if (this->approach(0.0f) != 0) {
-            state = 9U;
+            state = STATE_DESTROY;
         }
         this->sync_display_pos();
         break;
-    case 9:
+    case STATE_DESTROY:
         this->queue_destruction();
         break;
     }
@@ -163,26 +163,26 @@ void TWindowFukidasi::render() {
     f32 off[2];
     WindowDrawContext *v;
     switch (state) {
-    case 0:
+    case STATE_PLACE:
         project_anchor(NULL, head_position);
         this->place_rect_at_head_or_slot();
         balloon_center[0] = __fmadds(0.5f, target_size[0], target_position[0]);
         balloon_center[1] = __fmadds(0.5f, target_size[1], target_position[1]);
-        state = 1;
+        state = STATE_OPEN;
         break;
-    case 2:
+    case STATE_OPENING:
         this->refresh_rect_placement();
         break;
-    case 4:
+    case STATE_SHOWN:
         this->refresh_rect_placement();
         break;
-    case 6:
+    case STATE_RESTARTING:
         this->refresh_rect_placement();
         break;
-    case 8:
+    case STATE_CLOSING:
         this->place_rect_at_head_or_slot();
         break;
-    case 9:
+    case STATE_DESTROY:
         break;
     }
     follow_anchor();
@@ -405,9 +405,9 @@ void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32
     u32 len;
 
     m_name = class_name;
-    this->state = 0;
+    this->state = STATE_PLACE;
     this->balloon_flags = 0;
-    this->content_kind = 2;
+    this->content_kind = CONTENT_NONE;
     this->slot = -1;
     this->speaker_id = speaker;
     this->client_index = client;
@@ -462,8 +462,8 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     WindowTextEntry *entry;
     init_flags(flags);
     clear_flag();
-    if (content_kind != 0) {
-        content_kind = 0U;
+    if (content_kind != CONTENT_TEXT) {
+        content_kind = CONTENT_TEXT;
         entry_list.destroy_all_items();
         init_window_layout_entries(&entry_list, &window_fukidasi_layout_entries, client_index);
     }
@@ -491,8 +491,8 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
         open_tick = 0;
     }
     play_sound_effect(0x53705, 0, 0, 0);
-    if (state != 0) {
-        state = 5U;
+    if (state != STATE_PLACE) {
+        state = STATE_RESTART;
     }
 }
 
@@ -502,21 +502,21 @@ void TWindowFukidasi::open(u32 *symbol, s32 flags) {
 
     restart = 0;
     init_flags(flags);
-    if (content_kind != 1) {
-        content_kind = 1U;
+    if (content_kind != CONTENT_SYMBOL_CHAT) {
+        content_kind = CONTENT_SYMBOL_CHAT;
         entry_list.destroy_all_items();
         init_symbol_chat_layout_entries(&entry_list, client_index);
-        if (state != 0) {
+        if (state != STATE_PLACE) {
             restart = 1;
         }
     } else {
         current = state;
-        if ((current != 0) && (current != 4)) {
+        if ((current != STATE_PLACE) && (current != STATE_SHOWN)) {
             restart = 1;
         }
     }
     if (restart != 0) {
-        state = 5U;
+        state = STATE_RESTART;
         clear_flag();
         if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
             open_tick = 0;
@@ -1000,7 +1000,7 @@ s32 TWindowFukidasi::calc_name_plate_angle(Vec *world, f32 *scr, f32 *rect, f32 
 
 void TWindowFukidasi::request_balloon_hide() {
     if (!(this->balloon_flags & 0x10)) {
-        this->state = 7;
+        this->state = STATE_CLOSE;
     }
 }
 
@@ -1024,15 +1024,15 @@ void TWindowFukidasi::sync_display_pos() {
 void TWindowFukidasi::calc_text_size(f32 *out) {
     WindowTextEntry *e;
     switch (content_kind) {
-    case 0:
+    case CONTENT_TEXT:
         e = (WindowTextEntry *)get_array_entry(0);
         out[0] = 0.1f + (8.0f + e->width);
         out[1] = 0.1f + (20.0f + e->height);
         break;
-    case 1:
+    case CONTENT_SYMBOL_CHAT:
         get_symbol_chat_frame_size(&entry_list, out);
         break;
-    case 2:
+    case CONTENT_NONE:
         break;
     }
 }
@@ -1053,7 +1053,7 @@ void TWindowFukidasi::clamp_text_size(f32 *out) {
 }
 
 s32 TWindowFukidasi::check_card_match_enabled(const char *text) {
-    if (content_kind != 0) {
+    if (content_kind != CONTENT_TEXT) {
         return 0;
     }
     return (u32)__cntlzw(strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text)) >> 5;
@@ -1065,18 +1065,18 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
     u32 n;
 
     if (is_closed()) {
-        state = 5;
+        state = STATE_RESTART;
     }
     init_flags(flags);
     switch (content_kind) {
-    case 0:
+    case CONTENT_TEXT:
         n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)256);
         hide_ticks = (s16)FUSED_MUL_ADD(3.3f, (f32)n, 55.5f);
         break;
-    case 1:
+    case CONTENT_SYMBOL_CHAT:
         hide_ticks = 90;
         break;
-    case 2:
+    case CONTENT_NONE:
         break;
     }
 }
@@ -1086,10 +1086,10 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
 s32 TWindowFukidasi::is_speech_balloon_ready() {
     s32 t = content_kind;
     switch (t) {
-    case 0:
+    case CONTENT_TEXT:
         return static_cast<WindowTextEntry *>(get_array_entry(0))->is_fully_shown();
-    case 1:
-    case 2:
+    case CONTENT_SYMBOL_CHAT:
+    case CONTENT_NONE:
         break;
     }
     return 0;
@@ -1097,7 +1097,7 @@ s32 TWindowFukidasi::is_speech_balloon_ready() {
 
 void TWindowFukidasi::show_immediately() {
     s32 t;
-    state = 4;
+    state = STATE_SHOWN;
     balloon_flags |= 0x40;
     calc_text_size(target_size);
     refresh_rect_placement();
@@ -1109,11 +1109,11 @@ void TWindowFukidasi::show_immediately() {
     open_tick = 100000;
     t = content_kind;
     switch (t) {
-    case 0:
+    case CONTENT_TEXT:
         ((WindowTextEntry *)get_array_entry(0))->reveal_all();
         break;
-    case 1:
-    case 2:
+    case CONTENT_SYMBOL_CHAT:
+    case CONTENT_NONE:
         break;
     }
 }

@@ -50,7 +50,7 @@ TItem *TItemWeaponSorcerersCane::create(u8 *item) {
 }
 
 TItemWeaponSorcerersCane::TItemWeaponSorcerersCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    scale_state = 3;
+    scale_state = SCALE_AT_FIRST_STEP;
     scale_step = 0;
     cached_tp = -1;
 }
@@ -61,8 +61,8 @@ void TItemWeaponSorcerersCane::update_attack() {
     s16 scale_state;
 
     scale_state = this->scale_state;
-    if ((scale_state == 2) || (scale_state == 3)) {
-        this->scale_state = 1;
+    if ((scale_state == SCALE_STEPPING_DOWN) || (scale_state == SCALE_AT_FIRST_STEP)) {
+        this->scale_state = SCALE_STEPPING_UP;
     }
 }
 
@@ -70,8 +70,8 @@ void TItemWeaponSorcerersCane::update_idle() {
     s16 scale_state;
 
     scale_state = this->scale_state;
-    if ((scale_state == 1) || (scale_state == 0)) {
-        this->scale_state = 2;
+    if ((scale_state == SCALE_STEPPING_UP) || (scale_state == SCALE_AT_LAST_STEP)) {
+        this->scale_state = SCALE_STEPPING_DOWN;
     }
 }
 
@@ -80,18 +80,18 @@ void TItemWeaponSorcerersCane::update_weapon() {
     s16 tp;
     s32 scale_step;
     s32 step;
-    if (this->scale_state == 1) {
+    if (this->scale_state == SCALE_STEPPING_UP) {
         scale_step = this->scale_step;
         if (scale_step == 7) {
-            this->scale_state = 0;
+            this->scale_state = SCALE_AT_LAST_STEP;
         } else {
             this->scale_step = (scale_step + 1);
         }
     }
-    if (this->scale_state == 2) {
+    if (this->scale_state == SCALE_STEPPING_DOWN) {
         step = this->scale_step;
         if (step == 0) {
-            this->scale_state = 3;
+            this->scale_state = SCALE_AT_FIRST_STEP;
         } else {
             this->scale_step = (step - 1);
         }

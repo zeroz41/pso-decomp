@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "pso/system/data/FlagWord.h"
 #include "pso/player/CapturedTargetList.h"
+#include "pso/player/PlayerAttackKind.h"
 #include <dolphin/mtx.h>
 struct game_subcommand;
 struct TObjPlayer;
@@ -12,7 +13,7 @@ struct TObjPlayer;
 struct PlayerAttackController {
     s16 attack_kind;
     s16 queued_kind;
-    // Scales the attack animation: evp_scale, a quarter faster for kinds 1 and 2.
+    // Scales the attack animation: evp_scale, a quarter faster for heavy and special attacks.
     f32 attack_speed;
     // Raised to an equipped unit's TItemProUnit::evp_scale, reset to 1.0
     // when it is removed.
@@ -93,8 +94,8 @@ LAYOUT_ASSERT(AttackControllerStage, offsetof(PlayerAttackController, pending_st
 LAYOUT_ASSERT(AttackControllerTargets, offsetof(PlayerAttackController, lockon_targets) == 0x30);
 LAYOUT_ASSERT(AttackControllerSize, sizeof(PlayerAttackController) == 0x5C);
 // Indexed by PlayerAttackController::attack_kind.
-extern f32 attack_damage_scale_table[3];
-extern f32 attack_type_accuracy_scales[3];
+extern f32 attack_damage_scale_table[PLAYER_ATTACK_KIND_COUNT];
+extern f32 attack_type_accuracy_scales[PLAYER_ATTACK_KIND_COUNT];
 // Indexed by the validated attack stage.
 extern f32 attack_combo_accuracy_multipliers[4];
 

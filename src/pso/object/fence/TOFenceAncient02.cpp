@@ -15,11 +15,13 @@ BmlResourceDescriptor bm_fd_obj_n_saku_6x2_resource_descriptor = { "bm_fd_obj_n_
                                                                    bm_fd_obj_n_saku_6x2_model_names,
                                                                    bm_fd_obj_n_saku_6x2_motion_names, 1, 1 };
 // The fence's 60-wide box and the two posts at its ends.
+// clang-format off
 CollisionBody fence_ancient02_collision_bodies[3] = {
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 35.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { -30.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 30.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 5.0f, 35.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { -30.0f, 0.0f, 0.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 30.0f, 0.0f, 0.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *TOFenceAncient02::class_name = "TOFenceAncient02";
 BmlResource *TOFenceAncient02::model_resource;
 NJS_TEXLIST **TOFenceAncient02::texlists;
@@ -27,15 +29,15 @@ NJS_TEXLIST **TOFenceAncient02::texlists;
 void TOFenceAncient02::update_demo() {}
 
 void TOFenceAncient02::close() {
-    object_state = 0;
+    object_state = STATE_CLOSED;
     is_open = 0;
-    clear_player_status_flag(0, 8);
+    clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 void TOFenceAncient02::open() {
-    object_state = 1;
+    object_state = STATE_OPEN;
     is_open = 1;
-    set_indexed_flags(0, 8);
+    set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
 }
 
 TObjBase *TOFenceAncient02::create(ObjectSetData *set_data) {

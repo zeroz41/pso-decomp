@@ -10,6 +10,16 @@ class TAdSelectCurGC;
 class TAdScrollWinGC;
 
 struct TAdEp3Exist : public TObject {
+    // The run_task states, named after the code each case runs.
+    enum state_id {
+        STATE_OPEN = 0,                     // create_callback_window
+        STATE_SELECT = 1,                   // waits for the cursor's choice or B
+        STATE_CLOSING = 2,                  // closes the windows, then enters next_state
+        STATE_OPEN_PPP_PASS_SCENE = 3,      // request_ppp_pass_scene
+        STATE_OPEN_TIME_SET_SCENE = 4,      // request_scene_change
+        STATE_OPEN_LIC_AGREEMENT_SCENE = 5, // request_game_mode_transition
+    };
+
     static const char *name;
     TAdEp3Exist(TObject *parent);
     virtual ~TAdEp3Exist();

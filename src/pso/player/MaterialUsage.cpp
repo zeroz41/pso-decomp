@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/player/MaterialUsage.h"
 #include "ArrayCount.h"
+#include "pso/player/PlayerClassFlags.h"
 
 u8 MaterialUsage::get_count(s32 index) {
     return counts[index];
@@ -19,20 +20,20 @@ MaterialUsage::MaterialUsage() {
 
 u8 get_material_limit_for_class(s8 class_index) {
     switch (class_index) {
-    case 0:
-    case 3:
-    case 6:
-    case 10:
-    case 11:
+    case CHAR_CLASS_HUMAR:
+    case CHAR_CLASS_RAMAR:
+    case CHAR_CLASS_FOMARL:
+    case CHAR_CLASS_FOMAR:
+    case CHAR_CLASS_RAMARL:
         return 250;
-    case 1:
-    case 7:
-    case 8:
+    case CHAR_CLASS_HUNEWEARL:
+    case CHAR_CLASS_FONEWM:
+    case CHAR_CLASS_FONEWEARL:
         return 150;
-    case 2:
-    case 4:
-    case 5:
-    case 9:
+    case CHAR_CLASS_HUCAST:
+    case CHAR_CLASS_RACAST:
+    case CHAR_CLASS_RACASEAL:
+    case CHAR_CLASS_HUCASEAL:
         return 150;
     }
     return 250;

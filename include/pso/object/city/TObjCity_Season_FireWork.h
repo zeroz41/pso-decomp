@@ -8,12 +8,21 @@ class TParticleCtrl;
 
 class TObjCity_Season_FireWork : public TObject {
 public:
+    // Values of state.
+    enum state_id {
+        STATE_RISE = 0,           // the trail climbs to limit
+        STATE_BURST = 1,          // the burst, then a random choice of sparks
+        STATE_SPARK_EFFECTS = 2,  // three burstEffectId effects while falling
+        STATE_SPARK_EMITTERS = 3, // three randomly aimed emitters while falling
+        STATE_DONE = 4,           // queue_destruction
+    };
+
     static const char *class_name;
     TObjCity_Season_FireWork(TObject *parent, const Vec *position, f32 riseHeight);
     virtual ~TObjCity_Season_FireWork();
     virtual void run_task();
     Vec pos;
-    s32 state;
+    state_id state;
     TParticleCtrl *handle;
     f32 limit;
     s32 timer;

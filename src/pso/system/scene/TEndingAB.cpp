@@ -149,51 +149,51 @@ EndingWallTextureSet ending_wall_texture_sets[4] = {
       { ending_wall_texture_sets[3].names, 14 } },
 };
 
-s32 TEndingAB::fade_sequence_state;
+ending_picture_state TEndingAB::fade_sequence_state;
 NJS_TEXLIST *ending_ab_wall_texture_list;
 
 void TEndingAB::advance_fade_sequence() {
     switch (TEndingAB::fade_sequence_state) {
-    case 1: {
+    case ENDING_PICTURE_STATE_WAIT_FIRST: {
         s32 ticks = ++elapsed_ticks;
         s32 rate = timing_rate;
         if (ticks > rate * 3 - rate) {
-            TEndingAB::fade_sequence_state = 2;
+            TEndingAB::fade_sequence_state = ENDING_PICTURE_STATE_SHOW_FIRST;
             TEndingPicStage::set_picture(picture_index);
             ++picture_index;
             return;
         }
         break;
     }
-    case 2:
+    case ENDING_PICTURE_STATE_SHOW_FIRST:
         if (++elapsed_ticks > timing_rate * 13) {
-            TEndingAB::fade_sequence_state = 3;
+            TEndingAB::fade_sequence_state = ENDING_PICTURE_STATE_WAIT_SECOND;
             return;
         }
         break;
-    case 3: {
+    case ENDING_PICTURE_STATE_WAIT_SECOND: {
         s32 ticks = ++elapsed_ticks;
         s32 rate = timing_rate;
         if (ticks > rate * 14 - rate) {
-            TEndingAB::fade_sequence_state = 4;
+            TEndingAB::fade_sequence_state = ENDING_PICTURE_STATE_SHOW_SECOND;
             TEndingPicStage::set_picture(picture_index);
             ++picture_index;
             return;
         }
         break;
     }
-    case 4:
+    case ENDING_PICTURE_STATE_SHOW_SECOND:
         if (++elapsed_ticks > timing_rate * 24) {
             elapsed_ticks = 0;
-            TEndingAB::fade_sequence_state = 1;
+            TEndingAB::fade_sequence_state = ENDING_PICTURE_STATE_WAIT_FIRST;
             if (++wall_index > 5) {
                 wall_index = 5;
-                TEndingAB::fade_sequence_state = 5;
+                TEndingAB::fade_sequence_state = ENDING_PICTURE_STATE_LAST;
                 return;
             }
         }
         break;
-    case 5:
+    case ENDING_PICTURE_STATE_LAST:
         wall_index = 5;
         break;
     }
@@ -201,10 +201,10 @@ void TEndingAB::advance_fade_sequence() {
 
 void TEndingAB::draw_overlay() {
     switch (TEndingAB::fade_sequence_state) {
-    case 1:
-    case 3:
+    case ENDING_PICTURE_STATE_WAIT_FIRST:
+    case ENDING_PICTURE_STATE_WAIT_SECOND:
         break;
-    case 2:
+    case ENDING_PICTURE_STATE_SHOW_FIRST:
         begin_screen_draw(1);
         set_draw_texture_and_color(wall_index * 2 + 2, -1);
         end_screen_draw();
@@ -216,8 +216,8 @@ void TEndingAB::draw_overlay() {
         end_screen_draw();
         restore_saved_depth_alpha_state();
         break;
-    case 4:
-    case 5:
+    case ENDING_PICTURE_STATE_SHOW_SECOND:
+    case ENDING_PICTURE_STATE_LAST:
         begin_screen_draw(1);
         set_draw_texture_and_color(wall_index * 2 + 3, -1);
         end_screen_draw();
@@ -301,7 +301,7 @@ void TEndingAB::init_float_table() {
 }
 
 void TEndingAB::render() {
-    if (TEndingAB::fade_sequence_state != 0) {
+    if (TEndingAB::fade_sequence_state != ENDING_PICTURE_STATE_OFF) {
         set_fish_global_param();
         draw_overlay();
         render_ending_ab_stub(this);
@@ -317,7 +317,7 @@ TEndingAB::~TEndingAB() {}
 TEndingAB::TEndingAB(TObject *parent) : TObject(parent) {
     m_name = ending_ab_class_name;
     elapsed_ticks = -1;
-    TEndingAB::fade_sequence_state = 0;
+    TEndingAB::fade_sequence_state = ENDING_PICTURE_STATE_OFF;
     pad_20 = 255;
     wall_index = 0;
     picture_index = 0;

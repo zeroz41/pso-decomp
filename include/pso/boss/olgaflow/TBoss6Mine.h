@@ -23,6 +23,19 @@ struct TBoss6MineSetData {
 };
 
 struct TBoss6Mine : public TObjEnemy {
+    // state: the index of run_task's handler (state_0 .. state_7).
+    enum state_id {
+        STATE_TRAVEL = 0,        // arcs travel_distance along heading, for 30 frames
+        STATE_RISE_DELAY = 1,    // waits rise_delay frames
+        STATE_RISE = 2,          // rises to y 75; the only state it collides and can be targeted in
+        STATE_SPREAD = 3,        // moves out to radius 120 over spread_frames
+        STATE_ARM_DELAY = 4,     // waits arm_delay frames
+        STATE_FLY_TO_TARGET = 5, // flies at target_pos until it reaches it or the ground
+        STATE_EXPLODE = 6,       // explode_damage_players, then destroyed
+        STATE_DEAD = 7,          // set by run_death_reaction: destroyed without the blast
+        STATE_COUNT = 8,
+    };
+
     static const char *class_name;
     TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data);
     virtual ~TBoss6Mine();
@@ -34,7 +47,7 @@ struct TBoss6Mine : public TObjEnemy {
     BmlResource *scene_archive;
     TBoss6Type1 *owner;
     s32 heading;
-    s32 state;
+    state_id state;
     s32 damage; // boss parameter 0x2D, each player in the blast takes about this much
     s32 seed;   // state of next_random_float's sequence
     s32 state_frames;

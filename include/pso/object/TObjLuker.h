@@ -5,6 +5,13 @@
 #include "pso/object/base/TObjMotion.h"
 
 struct TObjLuker : public TObjBase {
+    // Values of state.
+    enum state_id {
+        STATE_WAIT_FOR_CONFIRMATION = 0,
+        STATE_CONFIRMED = 1,
+        STATE_WARPING = 2, // transfer_to_town
+    };
+
     TObjLuker(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjLuker();
     TObject *windows[4]; // one per player, indexed by entity id
@@ -12,9 +19,9 @@ struct TObjLuker : public TObjBase {
     TObject *effect;     // the telepipe effect, made when the warp is active
     u16 owner_id;        // client id of the player who opened it
     u16 partner_id;      // client id of the player who confirmed (split screen)
-    s16 hold_frames;     // frames spent in state 1
+    s16 hold_frames;     // frames spent in STATE_CONFIRMED
     u16 warp_active;     // 1 while the owner's telepipe is open
-    s16 state;           // 0 waiting for confirmation, 1 confirmed, 2 warping
+    s16 state;           // state_id
     u8 _padB2[0x2];
     s32 effect_pending; // 1 when the effect is to be made again
     s32 slots_locked;   // 1 while TWindowCtrl's slots are locked for the confirmation

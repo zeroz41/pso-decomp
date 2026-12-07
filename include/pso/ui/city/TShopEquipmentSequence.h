@@ -9,6 +9,20 @@ struct TObjPlayer;
 class TWindowBase;
 struct TWindowMenu;
 
+// TShopEquipmentSequence::state (the Arms Shop), named after update_state's handlers.
+enum arms_shop_state_id {
+    ARMS_SHOP_RESTORE_PLAYER_STATE = 0,
+    ARMS_SHOP_OPEN_GREETING = 1,
+    ARMS_SHOP_BUY_SELL_CHOICE = 2,
+    ARMS_SHOP_OPEN_BUY_WINDOW = 3,
+    ARMS_SHOP_OPEN_SELL_WINDOW = 4,
+    ARMS_SHOP_CLOSE_5_UNUSED = 5, // goes on to ARMS_SHOP_CLOSE
+    ARMS_SHOP_CLOSE_6_UNUSED = 6, // goes on to ARMS_SHOP_CLOSE
+    ARMS_SHOP_WINDOW_OPEN = 7,    // a no-op while the buy or sell window runs
+    ARMS_SHOP_MESSAGE_ACK = 8,    // then the pending message and state
+    ARMS_SHOP_CLOSE = 9,
+};
+
 struct TShopEquipmentSequence : public TShopSequence {
     static s32 slot_active_flags[4];
     TShopEquipmentSequence(TObject *parent, TObjPlayer *player);

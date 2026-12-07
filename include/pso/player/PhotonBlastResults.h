@@ -12,13 +12,19 @@ struct BmlResource;
 // The models, textures and motions every photon blast summon draws from.
 extern BmlResource *photon_blast_shared_resource;
 
+// The state of a PhotonBlastChain, as get_photon_blast_chain returns it.
+enum photon_blast_chain_state {
+    PHOTON_BLAST_CHAIN_NONE = 0,
+    PHOTON_BLAST_CHAIN_PENDING = 1,
+    PHOTON_BLAST_CHAIN_RUNNING = 2,
+};
+
 // One player's photon blast chain (photon_blast_sequence_table, one per
-// client): the chained kinds and participants and its state (0 none,
-// 1 pending, 2 running; see get_photon_blast_chain).
+// client): the chained kinds and participants and its state.
 struct PhotonBlastChain {
     s32 kinds[4];
     u32 participants[4];
-    s32 state;
+    photon_blast_chain_state state;
 };
 
 extern PhotonBlastChain photon_blast_sequence_table[4];
@@ -112,7 +118,7 @@ void load_photon_blast_resources(void);
 void release_photon_blast_resources(void);
 
 // Copies player's chain into output while it is pending or running; returns its state.
-s32 get_photon_blast_chain(PhotonBlastChainCopy *output, s32 player);
+photon_blast_chain_state get_photon_blast_chain(PhotonBlastChainCopy *output, s32 player);
 s32 is_any_teammate_in_state();
 
 #endif

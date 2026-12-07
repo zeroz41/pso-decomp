@@ -14,8 +14,14 @@ struct DuelEffectQuad {
     f32 v;
 };
 
-// The text banner of a duel: kind 0 when the start countdown runs out, kind 1
-// when the duel ends. It shrinks into place, fades, and lives for 30 frames.
+// TDuelEffectString::kind.
+enum duel_banner_kind {
+    DUEL_BANNER_START, // render_start_banner
+    DUEL_BANNER_END,   // render_end_banner
+};
+
+// The text banner of a duel: DUEL_BANNER_START when the start countdown runs out,
+// DUEL_BANNER_END when the duel ends. It shrinks into place, fades, and lives for 30 frames.
 class TDuelEffectString : public TObject {
 public:
     static const char *class_name;
@@ -28,8 +34,8 @@ public:
     virtual void run_task();
     virtual void render();
     f32 pos[2]; // screen position
-    s32 kind;
-    s32 timer; // frames since the banner appeared
+    s32 kind;   // duel_banner_kind
+    s32 timer;  // frames since the banner appeared
 };
 
 f32 pow(f32 x, f32 y);

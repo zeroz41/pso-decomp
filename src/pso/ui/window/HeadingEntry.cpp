@@ -65,15 +65,15 @@ void HeadingEntry::set_state(s8 entry_state) {
 
 void HeadingEntry::update_color() {
     switch (state) {
-    case 0:
+    case HEADING_STATE_INACTIVE:
         if (is_enabled()) {
             color = 0xFFFFFFFF;
         } else {
             color = 0xFF909090;
         }
         break;
-    case 1:
-    case 2:
+    case HEADING_STATE_ACTIVE:
+    case HEADING_STATE_DECIDED:
         color = 0xFF000000;
         break;
     }

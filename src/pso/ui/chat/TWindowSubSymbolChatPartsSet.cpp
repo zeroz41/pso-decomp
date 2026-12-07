@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/system/SoundEffect.h"
@@ -35,7 +36,8 @@ TWindowSubSymbolChatPartsSet::TWindowSubSymbolChatPartsSet(const NJS_POINT2 *pos
     selection_out = NULL;
     first_flag_out = first;
     second_flag_out = second;
-    WindowHeading *heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(52), client_index);
+    WindowHeading *heading =
+        new WindowHeading(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PARTS_SET_TITLE), client_index);
     heading_display = heading;
     offset_x = 21.0f;
     offset_y = 49.0f;
@@ -122,8 +124,8 @@ void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
             this->cursor_y = (s16)(this->cursor_y + 1);
         }
         switch (selection_mode) {
-        case 0:
-        case 2:
+        case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
+        case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
             if (cursor_x < 0) {
                 cursor_x = 0;
             }
@@ -137,8 +139,8 @@ void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
                 cursor_y = 63;
             }
             break;
-        case 1:
-        case 3:
+        case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
+        case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
             if (cursor_x < 0) {
                 cursor_x = 0;
             }
@@ -161,8 +163,8 @@ void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
 
 void TWindowSubSymbolChatPartsSet::toggle_selected_part() {
     switch (selection_mode) {
-    case 0:
-    case 2:
+    case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
+    case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
         if ((u32)second_part_index < 12 &&
             test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X)) {
             if (*result_out != 0) {
@@ -172,9 +174,9 @@ void TWindowSubSymbolChatPartsSet::toggle_selected_part() {
             }
         }
         break;
-    case 1:
+    case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
         break;
-    case 3:
+    case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
         break;
     }
 }
@@ -188,8 +190,8 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
     WindowSpritePart *e;
     WindowSpritePart *c;
     switch (selection_mode) {
-    case 0:
-    case 2:
+    case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
+    case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
         e = get_entry_offset_d(first_part_index);
         set_pos(e, cursor_x, cursor_y);
         set_part_sprite(e, part_id, *first_flag_out, *second_flag_out);
@@ -202,12 +204,12 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
             get_entry_offset_d((u32)second_part_index)->flags |= 2;
         }
         break;
-    case 3:
+    case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
         a3 = get_parts_entry(this, (u32)second_part_index);
         b3 = get_parts_entry(second_part_index);
         c = get_shortcut_icon_entry(this, second_part_index);
         setup_part_sprites(a3, b3, c, 0xFF, 0, 0, 0, 0);
-    case 1:
+    case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
         a1 = get_parts_entry(this, first_part_index);
         b1 = get_parts_entry(first_part_index);
         c = get_shortcut_icon_entry(this, first_part_index);
@@ -219,7 +221,7 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
 void TWindowSubSymbolChatPartsSet::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
     this->result_flags = (u8)(this->result_flags | 1);
-    this->heading_display->set_state(2);
+    this->heading_display->set_state(HEADING_STATE_DECIDED);
 }
 
 void TWindowSubSymbolChatPartsSet::handle_cancel() {
@@ -233,15 +235,15 @@ void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *
     NJS_POINT2 corner;
     WindowSpritePart *e;
     switch (selection_mode) {
-    case 1:
-    case 3:
+    case SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART:
+    case SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART:
         e = TWindowSubSymbolChatPartsSet::get_parts_entry(this, first_part_index);
         corner.x = e->x - 3.0f;
         corner.y = e->y - 3.0f;
         draw_selection_corners(ctx, &corner.x, 38.0f, 0.1f);
         break;
-    case 0:
-    case 2:
+    case SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART:
+    case SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART:
         return;
     }
 }
@@ -274,14 +276,14 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
     instance = TWindowSubSymbolChat::get_instance();
     first_part_index = instance->find_free_entry(0);
     second_part_index = instance->find_free_entry((first_part_index) + 1);
-    selection_mode = 0;
+    selection_mode = SYMBOL_CHAT_PARTS_SET_ADD_FACE_PART;
     update_part_sprites();
 }
 
 void TWindowSubSymbolChatPartsSet::set_selection_and_refresh(s8 *selection) {
     first_part_index = 0;
     selection_out = selection;
-    selection_mode = 1;
+    selection_mode = SYMBOL_CHAT_PARTS_SET_ADD_OBJECT_PART;
     update_part_sprites();
 }
 
@@ -328,12 +330,12 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
             second_entry->flags |= 2;
             third_entry->flags |= 2;
         } while (i < 4);
-        selection_mode = 2;
+        selection_mode = SYMBOL_CHAT_PARTS_SET_MOVE_FACE_PART;
         return 0;
     }
     selection_out = selection;
     i = 0;
-    selection_mode = 3;
+    selection_mode = SYMBOL_CHAT_PARTS_SET_MOVE_OBJECT_PART;
     skip = part_id - free_slots;
     for (; i < ARRAY_COUNT(data_ptr->facial_parts); i++) {
         if (is_facial_part_set(instance, i)) {

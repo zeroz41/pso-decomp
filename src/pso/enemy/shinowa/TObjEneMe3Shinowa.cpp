@@ -95,9 +95,11 @@ EnemyMoveParams TObjEneMe3ShinowaMirage::init_params = {
     0x600,
 };
 
+// clang-format off
 CollisionBody shinowa_mirage_model_init_data[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 extern "C" {
 
 __declspec(section ".data") const char *bm_ene_me3_shinowa_model_names[2] = {
@@ -394,8 +396,8 @@ void TObjEneMe3Shinowa::run_task() {
 void TObjEneMe3Shinowa::refresh_target() {}
 
 void TObjEneMe3Shinowa::run_death_reaction() {
-    if (mode != 13) {
-        transition_enemy_state(13);
+    if (mode != MODE_BREAK_APART) {
+        transition_enemy_state(MODE_BREAK_APART);
     }
 }
 
@@ -408,8 +410,8 @@ void TObjEneMe3Shinowa::run_hit_reaction() {
         clear_attack_receipts();
         return;
     }
-    if ((s16)mode != 12) {
-        transition_enemy_state(12);
+    if ((s16)mode != MODE_DAMAGE) {
+        transition_enemy_state(MODE_DAMAGE);
     }
 }
 
@@ -451,11 +453,13 @@ s32 TObjEneMe3Shinowa::check_body_collision_at(s32 angle, f32 length) {
     body->offset.z = length;
     body->radius = length;
     body->half_width = 8.0f;
-    body->shape = 1;
-    body->flags = 0x9D01;
+    body->shape = COLLISION_SHAPE_BOX;
+    body->flags = COLLISION_BODY_ENABLED | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                  COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     rotation.y = angle;
     check_enemy_body_collisions(this);
-    res = (body->flags & 0x380000) != 0;
+    res = (body->flags &
+           (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     copy_collision_body(body, shinowa_mirage_model_init_data);
     body->flags = b;
     rotation.y = a;
@@ -533,7 +537,7 @@ s32 TObjEneMe3Shinowa::update_effect() {
     s16 cur_mode;
 
     cur_mode = mode;
-    if ((cur_mode == 1) || (cur_mode == 9) || (behavior_flags & 0x80000)) {
+    if (cur_mode == MODE_FADE_APPEAR || cur_mode == MODE_VANISH || (behavior_flags & 0x80000)) {
         fade.set_flags_and_apply_damage_color();
     }
     return 0;
@@ -543,7 +547,7 @@ void TObjEneMe3Shinowa::dispatch_if_active() {
     s16 cur_mode;
 
     cur_mode = mode;
-    if ((cur_mode == 1) || (cur_mode == 9) || (behavior_flags & 0x80000)) {
+    if (cur_mode == MODE_FADE_APPEAR || cur_mode == MODE_VANISH || (behavior_flags & 0x80000)) {
         fade.clear_flag_and_notify();
     }
 }
@@ -619,55 +623,55 @@ void TObjEneMe3Shinowa::cast_resta() {
 
 void TObjEneMe3Shinowa::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case MODE_RESET:
         action(reason);
         return;
-    case 1:
+    case MODE_FADE_APPEAR:
         state_fade_appear(reason);
         return;
-    case 2:
+    case MODE_T_WAIT:
         state_t_wait(reason);
         return;
-    case 3:
+    case MODE_DROP_APPEAR:
         state_drop_appear(reason);
         return;
-    case 4:
+    case MODE_CHASE_TARGET:
         state_chase_target(reason);
         return;
-    case 5:
+    case MODE_F_ATTACK:
         state_f_attack(reason);
         return;
-    case 6:
+    case MODE_SWORD_ATTACK:
         state_sword_attack(reason);
         return;
-    case 7:
+    case MODE_BACKSTEP:
         state_backstep(reason);
         return;
-    case 8:
+    case MODE_SCATTER:
         state_scatter(reason);
         return;
-    case 11:
+    case MODE_WAIT:
         state_wait(reason);
         return;
-    case 9:
+    case MODE_VANISH:
         state_vanish(reason);
         return;
-    case 10:
+    case MODE_CAST_SUPPORT:
         state_cast_support(reason);
         return;
-    case 12:
+    case MODE_DAMAGE:
         state_damage(reason);
         return;
-    case 13:
+    case MODE_BREAK_APART:
         state_break_apart(reason);
         return;
-    case 14:
+    case MODE_SPLIT_MIRAGES:
         state_split_mirages(reason);
         return;
-    case 15:
+    case MODE_FADE_OUT:
         state_fade_out(reason);
         return;
-    case 16:
+    case MODE_TOGGLE_CLOAK:
         state_toggle_cloak(reason);
     default:
         return;
@@ -678,7 +682,7 @@ void TObjEneMe3Shinowa::action(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
-        set_next_mode(1);
+        set_next_mode(MODE_FADE_APPEAR);
         set_intangible();
         behavior_flags |= 2;
         behavior_flags &= 0xFFFFFFFE;
@@ -697,7 +701,7 @@ void TObjEneMe3Shinowa::action(s32 mode) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_step > 5) {
-            transition_enemy_state(1);
+            transition_enemy_state(MODE_FADE_APPEAR);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -718,7 +722,7 @@ void TObjEneMe3Shinowa::state_fade_appear(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
-        set_next_mode(0);
+        set_next_mode(MODE_RESET);
         set_intangible();
         behavior_flags &= 0xFFFFFFFC;
         fade.start_fade_in();
@@ -729,7 +733,7 @@ void TObjEneMe3Shinowa::state_fade_appear(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (fade.advance_toward_max() != 0) {
-            transition_enemy_state(2);
+            transition_enemy_state(MODE_T_WAIT);
         }
     case ENEMY_STATE_LEAVE:
     case ENEMY_STATE_UPDATE:
@@ -743,7 +747,7 @@ void TObjEneMe3Shinowa::state_t_wait(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(3);
+        this->set_next_mode(MODE_DROP_APPEAR);
         this->set_intangible();
         this->behavior_flags &= 0xFFFFFFFC;
         this->state_step = 0;
@@ -751,7 +755,7 @@ void TObjEneMe3Shinowa::state_t_wait(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step > 30) {
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(MODE_DROP_APPEAR);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -803,11 +807,11 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
-        this->set_next_mode(11);
+        this->set_next_mode(MODE_WAIT);
         this->clear_intangible();
         this->behavior_flags &= 0xFFFFFFFD;
         this->behavior_flags |= 1;
-        this->state_step = 0;
+        this->state_step = DROP_APPEAR_STEP_START;
         this->move_speed = 0.0f;
         if (this->enemy_has_live_target() != 0) {
             this->enemy_copy_target_destination();
@@ -819,22 +823,22 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
         this->target_angle = (s32)this->rotation.y;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 3) {
-            this->transition_enemy_state(11);
+        if (this->state_step == DROP_APPEAR_STEP_DONE) {
+            this->transition_enemy_state(MODE_WAIT);
         }
         return;
     case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
-        case 0:
+        case DROP_APPEAR_STEP_START:
             node_world_y = this->get_node_world_y();
             this->advance_animation();
             this->state_value = this->get_node_world_y();
             this->body_y = this->body_y + (node_world_y - this->state_value);
             this->rotation.y += ANGLE_DEGREES(180);
-            this->state_step = 1;
+            this->state_step = DROP_APPEAR_STEP_FALL;
             this->body_offset_y = this->body_y - this->position.y;
             break;
-        case 1:
+        case DROP_APPEAR_STEP_FALL:
             this->advance_animation();
             if (this->frame > 29.0f) {
                 this->frame = 29.0f;
@@ -850,15 +854,15 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
             this->state_value = new_node_y;
             if (this->body_y < this->position.y) {
                 this->body_y = this->position.y;
-                this->state_step = 2;
+                this->state_step = DROP_APPEAR_STEP_LAND;
                 play_sound_effect(this->remap_sound_for_area(0x4003AD12), &this->position, 0, 0);
                 spawn_particle_effect(&this->position, 243);
             }
             break;
-        case 2:
+        case DROP_APPEAR_STEP_LAND:
             if (this->test_motion_held()) {
                 this->requested_action = 8;
-                this->state_step = 3;
+                this->state_step = DROP_APPEAR_STEP_DONE;
                 this->body_y = this->position.y;
                 this->body_offset_y = 0.0f;
             }
@@ -881,7 +885,7 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 9;
-        set_next_mode(4);
+        set_next_mode(MODE_CHASE_TARGET);
         clear_intangible();
         behavior_flags &= 0xFFFFFFFC;
         destination_distance = 300.0f;
@@ -895,11 +899,11 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
             on_target_lost();
-            transition_enemy_state(11);
+            transition_enemy_state(MODE_WAIT);
         } else if (check_in_range(state_value)) {
-            transition_enemy_state(6);
+            transition_enemy_state(MODE_SWORD_ATTACK);
         } else if (can_hit_same_target() != 0) {
-            transition_enemy_state(5);
+            transition_enemy_state(MODE_F_ATTACK);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -932,35 +936,35 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 5;
-        this->set_next_mode(4);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= ~3;
         this->behavior_flags |= 0x10000;
-        this->state_step = 0;
+        this->state_step = F_ATTACK_STEP_BLEND_IN;
         this->move_speed = 0.0f;
         this->attack_traces[0]->clear_segments();
         this->set_active();
         break;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 5 || this->test_motion_held()) {
+        if (this->state_step == F_ATTACK_STEP_CANCEL || this->test_motion_held()) {
             if (this->update_ground_contact() == 0U) {
-                this->transition_enemy_state(9);
+                this->transition_enemy_state(MODE_VANISH);
             } else {
-                this->transition_enemy_state(4);
+                this->transition_enemy_state(MODE_CHASE_TARGET);
             }
         }
         break;
     case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
-        case 0:
+        case F_ATTACK_STEP_BLEND_IN:
             this->advance_animation();
             if (this->motion_flags & MOTION_BLEND_DONE) {
-                this->state_step = 1;
+                this->state_step = F_ATTACK_STEP_TURN;
             }
             this->update_ground_contact();
             this->check_collisions();
             break;
-        case 1:
+        case F_ATTACK_STEP_TURN:
             this->advance_animation();
             if (validate_target() != 0) {
                 this->enemy_copy_target_destination();
@@ -972,12 +976,12 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
             }
             this->rotation.y = approach_angle_limited(this->rotation.y, angle, 0x1000);
             if (this->is_passing_frame(10.0f)) {
-                this->state_step = 2;
+                this->state_step = F_ATTACK_STEP_CHECK_PATH;
             }
             this->update_ground_contact();
             this->check_collisions();
             break;
-        case 2:
+        case F_ATTACK_STEP_CHECK_PATH:
             this->advance_animation();
             if (validate_target() != 0) {
                 this->enemy_copy_target_destination();
@@ -985,7 +989,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
             }
             if (this->frame + this->play_speed >= 14.0f) {
                 if (this->check_body_collision_at(this->rotation.y, this->destination_distance - 20.0f) != 0) {
-                    this->state_step = 5;
+                    this->state_step = F_ATTACK_STEP_CANCEL;
                 } else {
                     d = this->destination_distance - 20.0f;
                     VecCopy(&v, &this->position);
@@ -993,22 +997,22 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
                     v.y += 20.0f;
                     v.z = __fmadds(this->destination_direction.z, d, v.z);
                     if (csnVecterUnder(&v, 0x15) != 0U) {
-                        this->state_step = 3;
+                        this->state_step = F_ATTACK_STEP_LEAP;
                         this->state_value = (this->destination_distance - 20.0f) / 12.857143f;
                         this->set_invulnerable();
                         play_sound_effect(this->remap_sound_for_area(0x4003AD11), &this->position, 0, 0);
                     } else {
-                        this->state_step = 5;
+                        this->state_step = F_ATTACK_STEP_CANCEL;
                     }
                 }
             }
             this->update_ground_contact();
             this->check_collisions();
             break;
-        case 3:
+        case F_ATTACK_STEP_LEAP:
             this->advance_animation();
             if (this->frame + this->play_speed >= 23.0f) {
-                this->state_step = 4;
+                this->state_step = F_ATTACK_STEP_LAND;
                 this->clear_invulnerable();
                 play_sound_effect(this->remap_sound_for_area(0x4003AD12), &this->position, 0, 0);
                 spawn_particle_effect(&this->position, 243);
@@ -1017,7 +1021,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
                                               this->state_value);
             this->update_body_colliders();
             break;
-        case 4:
+        case F_ATTACK_STEP_LAND:
             this->advance_animation();
             if (this->is_passing_frame(25.0f)) {
                 if (this->enemy_check_target_valid() != 0) {
@@ -1034,7 +1038,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
             this->check_collisions();
             break;
         }
-        if (this->state_step != 0) {
+        if (this->state_step != F_ATTACK_STEP_BLEND_IN) {
             entry = TObjEneMe3ShinowaMirage::attack_trail->lookup(this->frame);
             if (entry != NULL) {
                 push_matrix();
@@ -1062,11 +1066,11 @@ void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 6;
-        this->set_next_mode(6);
+        this->set_next_mode(MODE_SWORD_ATTACK);
         this->clear_intangible();
         this->behavior_flags &= ~3;
         this->behavior_flags |= 0x10000;
-        this->state_step = 0;
+        this->state_step = SWORD_ATTACK_STEP_SWING;
         this->state_timer = 0;
         this->attack_traces[0]->clear_segments();
         this->attack_traces[1]->clear_segments();
@@ -1081,7 +1085,7 @@ void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->state_step) {
-        case 0:
+        case SWORD_ATTACK_STEP_SWING:
             this->apply_sword_hits();
             if (this->frame < 20.0f) {
                 if (validate_target() != 0) {
@@ -1105,10 +1109,10 @@ void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
             }
             if (this->frame >= 25.0f) {
                 this->frame = 25.0f;
-                this->state_step = 1;
+                this->state_step = SWORD_ATTACK_STEP_HOLD;
             }
             break;
-        case 1:
+        case SWORD_ATTACK_STEP_HOLD:
             this->state_timer++;
             if (this->state_timer <= TObjEneMe3ShinowaMirage::mirage_info_table[this->kind_index]->sword_hold_frames) {
                 this->frame = 25.0f;
@@ -1125,11 +1129,11 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 2;
-        this->set_next_mode(7);
+        this->set_next_mode(MODE_BACKSTEP);
         this->clear_intangible();
         this->behavior_flags &= ~3;
         this->attack_count = 0;
-        this->state_step = 3;
+        this->state_step = BACKSTEP_STEP_DONE;
         if (this->acquire_target(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
@@ -1138,45 +1142,45 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
             if (this->check_body_collision_at(this->target_angle + ANGLE_DEGREES(180), 80.0f) == 0) {
                 this->destination_direction.x *= -1.0f;
                 this->destination_direction.z *= -1.0f;
-                this->state_step = 0;
+                this->state_step = BACKSTEP_STEP_TURN;
                 this->move_speed = 7.111111f;
             }
         }
         this->set_active();
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 3) {
+        if (this->state_step == BACKSTEP_STEP_DONE) {
             if (this->is_gold_enabled()) {
-                this->transition_enemy_state(10);
+                this->transition_enemy_state(MODE_CAST_SUPPORT);
             } else if ((this->behavior_flags & 0x20000) || !this->is_mirage_enabled()) {
                 this->behavior_flags &= ~0x30000;
                 if (TObjEneDD::check_v2_mode() && !this->is_mirage_enabled()) {
-                    this->transition_enemy_state(16);
+                    this->transition_enemy_state(MODE_TOGGLE_CLOAK);
                 } else {
-                    this->transition_enemy_state(4);
+                    this->transition_enemy_state(MODE_CHASE_TARGET);
                 }
             } else {
                 this->behavior_flags |= 0x20000;
-                this->transition_enemy_state(14);
+                this->transition_enemy_state(MODE_SPLIT_MIRAGES);
             }
         }
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->state_step) {
-        case 0:
+        case BACKSTEP_STEP_TURN:
             this->rotation.y = approach_angle_limited(this->rotation.y, this->target_angle, ANGLE_DEGREES(70));
             if (this->frame + this->play_speed >= 15.0f) {
-                this->state_step = 1;
+                this->state_step = BACKSTEP_STEP_JUMP;
                 this->set_invulnerable();
                 play_sound_effect(this->remap_sound_for_area(0x4003AD11), &this->position, 0, 0);
             }
             this->update_ground_contact();
             this->check_collisions();
             return;
-        case 1:
+        case BACKSTEP_STEP_JUMP:
             if (this->frame + this->play_speed >= 24.0f) {
-                this->state_step = 2;
+                this->state_step = BACKSTEP_STEP_LAND;
                 this->clear_invulnerable();
                 play_sound_effect(this->remap_sound_for_area(0x4003AD12), &this->position, 0, 0);
                 spawn_particle_effect(&this->position, 243);
@@ -1185,9 +1189,9 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
                                          this->move_speed);
             this->update_body_colliders();
             return;
-        case 2:
+        case BACKSTEP_STEP_LAND:
             if (this->test_motion_held()) {
-                this->state_step = 3;
+                this->state_step = BACKSTEP_STEP_DONE;
             }
             this->update_ground_contact();
             this->check_collisions();
@@ -1231,9 +1235,9 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
             s32 r = TObjEneDD::collect_target_candidates(this, 40000.0f);
             if (r > 0) {
                 enemy_set_target_id(enemy_target_candidate_table[r - 1].id);
-                this->transition_enemy_state(4);
+                this->transition_enemy_state(MODE_CHASE_TARGET);
             } else {
-                this->transition_enemy_state(11);
+                this->transition_enemy_state(MODE_WAIT);
             }
         }
         break;
@@ -1332,15 +1336,15 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
-        set_next_mode(10);
+        set_next_mode(MODE_CAST_SUPPORT);
         clear_intangible();
         behavior_flags &= ~3;
-        state_step = 0;
+        state_step = CAST_SUPPORT_STEP_CAST;
         state_timer = 0;
         break;
     case ENEMY_STATE_DECIDE:
         if (state_timer > TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->cast_duration) {
-            transition_enemy_state(4);
+            transition_enemy_state(MODE_CHASE_TARGET);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -1348,21 +1352,21 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
     case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
-        case 0:
+        case CAST_SUPPORT_STEP_CAST:
             if (test_motion_held()) {
                 cast_resta();
                 if (TObjEneDD::check_v2_mode()) {
-                    state_step = 2;
+                    state_step = CAST_SUPPORT_STEP_SUPPORT;
                 } else {
-                    state_step = 1;
+                    state_step = CAST_SUPPORT_STEP_WAIT;
                 }
                 state_timer = 0;
             }
             break;
-        case 1:
+        case CAST_SUPPORT_STEP_WAIT:
             state_timer++;
             break;
-        case 2:
+        case CAST_SUPPORT_STEP_SUPPORT:
             state_timer++;
             if (state_timer == 5) {
                 TTecSifta::create(this, &position,
@@ -1372,7 +1376,7 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
                 TTecDeband::create(this, &position,
                                    (s32)(TObjEneDD::clamp_frame_index(
                                        TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->support_tech_level)));
-                state_step = 1;
+                state_step = CAST_SUPPORT_STEP_WAIT;
                 state_timer = 0;
             }
             break;
@@ -1386,7 +1390,7 @@ void TObjEneMe3Shinowa::state_wait(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 8;
-        this->set_next_mode(11);
+        this->set_next_mode(MODE_WAIT);
         this->behavior_flags &= ~3;
         this->set_intangible();
         this->attack_count = 0;
@@ -1394,9 +1398,9 @@ void TObjEneMe3Shinowa::state_wait(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
-            this->transition_enemy_state(4);
+            this->transition_enemy_state(MODE_CHASE_TARGET);
         } else if (this->state_step >= 90) {
-            this->transition_enemy_state(9);
+            this->transition_enemy_state(MODE_VANISH);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1414,35 +1418,35 @@ void TObjEneMe3Shinowa::state_vanish(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 7;
-        this->set_next_mode(4);
+        this->set_next_mode(MODE_CHASE_TARGET);
         this->set_intangible();
         this->behavior_flags &= ~3;
         flags = this->behavior_flags;
         if (flags & 0x80000) {
             this->behavior_flags = flags & ~0x80000;
-            this->state_step = 2;
+            this->state_step = VANISH_STEP_DONE;
             return;
         }
         this->fade.reset_color();
-        this->state_step = 1;
+        this->state_step = VANISH_STEP_FADE_OUT;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->state_step == 2) {
-            this->transition_enemy_state(0);
+        if (this->state_step == VANISH_STEP_DONE) {
+            this->transition_enemy_state(MODE_RESET);
         }
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->state_step) {
-        case 0:
+        case VANISH_STEP_MOTION_UNUSED:
             if (this->test_motion_held()) {
-                this->state_step = 1;
+                this->state_step = VANISH_STEP_FADE_OUT;
             }
             break;
-        case 1:
+        case VANISH_STEP_FADE_OUT:
             if (this->fade.decay_value_toward_floor() != 0) {
-                this->state_step = 2;
+                this->state_step = VANISH_STEP_DONE;
             }
             break;
         }
@@ -1490,20 +1494,20 @@ void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
         refresh_and_send_entity_flags();
         disable_body_collision();
         behavior_flags &= ~3;
-        state_step = 0;
+        state_step = BREAK_APART_STEP_FALL_DOWN;
         break;
     case ENEMY_STATE_DECIDE:
     case ENEMY_STATE_LEAVE:
         break;
     case ENEMY_STATE_UPDATE:
         switch (state_step) {
-        case 0:
+        case BREAK_APART_STEP_FALL_DOWN:
             advance_animation();
             if (is_passing_frame(13.0f) || is_passing_frame(25.0f)) {
                 play_sound_effect(remap_sound_for_area(0x4003AD12), &position, 0, 0);
             }
             if (test_motion_held()) {
-                state_step = 1;
+                state_step = BREAK_APART_STEP_DELAY;
                 state_timer = 0;
                 effect_pos.x = 0.0f;
                 effect_pos.y = 10.0f;
@@ -1512,10 +1516,10 @@ void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
                 spawn_effect_f8(&effect_pos, 20);
             }
             break;
-        case 1:
+        case BREAK_APART_STEP_DELAY:
             state_timer++;
             if (state_timer >= 20) {
-                state_step = 2;
+                state_step = BREAK_APART_STEP_DESTROY;
                 behavior_flags |= 2;
                 create_breakup_mdl(TObjEneMe3ShinowaMirage::breakup_model, &shinowa_mirage_breakup_params, texlist,
                                    &position, rotation.y);
@@ -1527,7 +1531,7 @@ void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
             }
             update_ground_contact();
             break;
-        case 2:
+        case BREAK_APART_STEP_DESTROY:
             queue_destruction();
             break;
         }
@@ -1658,7 +1662,7 @@ void TObjEneMe3Shinowa::render_demo() {
                 *TObjEneMe3ShinowaMirage::material_color_pointers[i] = 0xB000FFB0;
             }
         }
-        if (mode == 0) {
+        if (mode == MODE_RESET) {
             s32 action = (s32)parameters[2];
             NJS_MOTION *motion;
             f32 at_frame;
@@ -1712,7 +1716,7 @@ TObjEneMe3ShinowaReal::TObjEneMe3ShinowaReal(TObject *parent, EnemyPlacement *se
     for (i = 0; i < ARRAY_COUNT(mirage_ids); i++) {
         mirage_ids[i] = NO_ENTITY_ID;
     }
-    mode = 0;
+    mode = MODE_RESET;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -1756,10 +1760,10 @@ void TObjEneMe3ShinowaReal::select_next_attack_state() {
     attack_count++;
     if (attack_count >= 2) {
         try_spawn_mirages();
-        transition_enemy_state(7);
+        transition_enemy_state(MODE_BACKSTEP);
         return;
     }
-    transition_enemy_state(4);
+    transition_enemy_state(MODE_CHASE_TARGET);
 }
 
 void TObjEneMe3ShinowaReal::on_target_lost() {
@@ -1780,7 +1784,7 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
-        set_next_mode(14);
+        set_next_mode(MODE_SPLIT_MIRAGES);
         clear_intangible();
         behavior_flags &= ~3;
         particle_emitters[0] = NULL;
@@ -1806,11 +1810,11 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
                         get_or_create_mirage(n++)->activate_mirage(i);
                     }
                 }
-                transition_enemy_state(8);
+                transition_enemy_state(MODE_SCATTER);
                 play_sound_effect(remap_sound_for_area(0x4003AD15), &position, 0, 0);
             } else {
                 try_spawn_mirages();
-                transition_enemy_state(4);
+                transition_enemy_state(MODE_CHASE_TARGET);
             }
         }
         break;
@@ -1849,32 +1853,32 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
-        set_next_mode(16);
+        set_next_mode(MODE_TOGGLE_CLOAK);
         clear_intangible();
         behavior_flags &= ~2;
         behavior_flags |= 1;
-        state_step = 0;
+        state_step = TOGGLE_CLOAK_STEP_MOTION;
         particle_emitters[0] = NULL;
         return;
     case ENEMY_STATE_DECIDE:
-        if (state_step == 3) {
+        if (state_step == TOGGLE_CLOAK_STEP_DONE) {
             try_spawn_mirages();
-            transition_enemy_state(4);
+            transition_enemy_state(MODE_CHASE_TARGET);
         }
         return;
     case ENEMY_STATE_UPDATE:
         switch (state_step) {
-        case 0:
+        case TOGGLE_CLOAK_STEP_MOTION:
             advance_animation();
             if (test_motion_held()) {
                 flags = behavior_flags;
                 if (flags & 0x80000) {
                     fade.reset_obstruction_fade();
-                    state_step = 1;
+                    state_step = TOGGLE_CLOAK_STEP_FADE_IN;
                 } else {
                     behavior_flags = flags | 0x80000;
                     fade.reset_color();
-                    state_step = 2;
+                    state_step = TOGGLE_CLOAK_STEP_FADE_OUT;
                 }
             }
             if (frame >= 12.0f) {
@@ -1893,15 +1897,15 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
                 }
             }
             break;
-        case 1:
+        case TOGGLE_CLOAK_STEP_FADE_IN:
             if (fade.advance_toward_max() != 0) {
-                state_step = 3;
+                state_step = TOGGLE_CLOAK_STEP_DONE;
                 behavior_flags &= ~0x80000;
             }
             break;
-        case 2:
+        case TOGGLE_CLOAK_STEP_FADE_OUT:
             if (fade.decay_value_toward_floor() != 0) {
-                state_step = 3;
+                state_step = TOGGLE_CLOAK_STEP_DONE;
             }
             break;
         }
@@ -1950,7 +1954,7 @@ TObjEneMe3ShinowaMirage::TObjEneMe3ShinowaMirage(TObject *parent, TObjEneMe3Shin
     fade_color.b = 0.0f;
     fade.set_rate_from_divisor(0);
     fade.reset_color();
-    mode = 8;
+    mode = MODE_SCATTER;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -1969,14 +1973,14 @@ void TObjEneMe3ShinowaMirage::run_task() {
 }
 
 void TObjEneMe3ShinowaMirage::run_death_reaction() {
-    if (mode != 15) {
-        transition_enemy_state(15);
+    if (mode != MODE_FADE_OUT) {
+        transition_enemy_state(MODE_FADE_OUT);
     }
 }
 
 void TObjEneMe3ShinowaMirage::run_hit_reaction() {
-    if (mode != 15) {
-        transition_enemy_state(15);
+    if (mode != MODE_FADE_OUT) {
+        transition_enemy_state(MODE_FADE_OUT);
     }
     clear_attack_receipts();
 }
@@ -1988,7 +1992,7 @@ s32 TObjEneMe3ShinowaMirage::can_hit_same_target() {
 }
 
 void TObjEneMe3ShinowaMirage::select_next_attack_state() {
-    transition_enemy_state(4);
+    transition_enemy_state(MODE_CHASE_TARGET);
 }
 
 void TObjEneMe3ShinowaMirage::update_player_state_default() {}
@@ -2012,13 +2016,13 @@ void TObjEneMe3ShinowaMirage::activate_mirage(s32 index) {
         requested_action = 10;
         advance_animation();
         frame = (f32)(u32)(current_motion->nbFrame - 1);
-        transition_enemy_state(8);
+        transition_enemy_state(MODE_SCATTER);
         clear_mirage();
     }
 }
 
 void TObjEneMe3ShinowaMirage::init_mirage() {
-    transition_enemy_state(15);
+    transition_enemy_state(MODE_FADE_OUT);
 }
 
 void TObjEneMe3ShinowaMirage::set_mirage() {

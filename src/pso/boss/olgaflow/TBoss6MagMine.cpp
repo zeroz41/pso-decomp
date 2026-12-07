@@ -41,6 +41,7 @@
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/AttackKind.h"
+#include "ArrayCount.h"
 
 CollisionBody TBoss6MagMine::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x803B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -60,7 +61,7 @@ void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination)
     Boss6MagMineSetData set_data;
     TBoss6PlotFalz *boss;
     boss = TBoss6PlotFalz::get_instance();
-    if (boss == NULL || boss->get_scene_state() != BOSS6_PLOT_STATE_VS_TYPE2) {
+    if (boss == NULL || boss->get_scene_state() != TBoss6PlotFalz::STATE_VS_TYPE2) {
         return;
     }
     copy_set_entry(&set_data.placement, boss->get_set_entry());
@@ -86,7 +87,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     m_name = TBoss6MagMine::class_name;
     VecCopy(&position, &set_data->origin);
     VecCopy(&destination, &set_data->destination);
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     apply_set_data(&set_data->placement);
     if (exchange_object_state(&record, 1) != 0) {
         record.flags = 0;
@@ -97,7 +98,8 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6MagMine::collision_body_parts, 1);
+    init_collision_body_parts(this, TBoss6MagMine::collision_body_parts,
+                              ARRAY_COUNT(TBoss6MagMine::collision_body_parts));
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
@@ -118,7 +120,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     hit_flash = 0.0f;
     motion_frame = 1.0f;
     state_timer = 0;
-    state = 0;
+    state = STATE_DROP;
     VecCopy(&flight_velocity, &destination);
     subtract_vector(&flight_velocity, &position);
     flight_velocity.y = 0.0f;
@@ -130,7 +132,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     flight_velocity.z *= 4.166667f;
     particle_emitter = create_particle_emitter(&position, 326);
     if (particle_emitter != NULL) {
-        particle_emitter->set_flags(0x40);
+        particle_emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
 }
 
@@ -150,13 +152,13 @@ void TBoss6MagMine::run_task() {
         return;
     }
     if (!TBoss6PlotFalz::is_boss_active()) {
-        state = 4;
+        state = STATE_DEAD;
     }
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
     VecCopy(&prev_position, &position);
-    static void (TBoss6MagMine::*const handlers[5])() = {
+    static void (TBoss6MagMine::*const handlers[STATE_COUNT])() = {
         &TBoss6MagMine::state_0, &TBoss6MagMine::state_1, &TBoss6MagMine::state_2,
         &TBoss6MagMine::state_3, &TBoss6MagMine::state_4,
     };
@@ -165,13 +167,13 @@ void TBoss6MagMine::run_task() {
         (this->*handler)();
     }
     copy_pos();
-    if (state == 2) {
+    if (state == STATE_ARMED) {
         update_collisions();
         submit_cursor_candidate(this, -1);
     }
-    if (state != 0) {
+    if (state != STATE_DROP) {
         color = 0xFF7F5126;
-        if (state == 2) {
+        if (state == STATE_ARMED) {
             color = RADAR_ENEMY_COLOR;
         }
         add_radar_scaled_marker(&position, color, 1, 1, 1.0f);
@@ -181,11 +183,11 @@ void TBoss6MagMine::run_task() {
         hit_flash = 0.0f;
     }
     switch (state) {
-    case 0:
+    case STATE_DROP:
         angle_y += ANGLE_DEGREES(24);
         break;
-    case 1:
-    case 2:
+    case STATE_RISE:
+    case STATE_ARMED:
         angle_y += ANGLE_DEGREES(12);
         break;
     }
@@ -203,7 +205,7 @@ void TBoss6MagMine::state_0() {
     if (position.y < -20.0f) {
         position.x = destination.x;
         position.z = destination.z;
-        state = 1;
+        state = STATE_RISE;
     }
 }
 
@@ -218,7 +220,7 @@ void TBoss6MagMine::state_1() {
     if (position.y >= 10.0f) {
         position.y = 10.0f;
         state_timer = 0;
-        state = 2;
+        state = STATE_ARMED;
     }
 }
 
@@ -239,7 +241,7 @@ void TBoss6MagMine::state_2() {
     }
     state_timer = state_timer + 1;
     if (state_timer >= 150) {
-        state = 3;
+        state = STATE_EXPLODE;
     }
 }
 
@@ -247,14 +249,14 @@ void TBoss6MagMine::state_2() {
 
 void TBoss6MagMine::state_3() {
     explode();
-    spawn_particle_effect_with_flags(&position, 251, 0x40);
-    spawn_particle_effect_with_flags(&position, 252, 0x40);
+    spawn_particle_effect_with_flags(&position, 251, PARTICLE_FLAG_ANY_DISTANCE);
+    spawn_particle_effect_with_flags(&position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
     queue_destruction();
 }
 
 void TBoss6MagMine::state_4() {
-    spawn_particle_effect_with_flags(&position, 252, 0x40);
+    spawn_particle_effect_with_flags(&position, 252, PARTICLE_FLAG_ANY_DISTANCE);
     queue_destruction();
 }
 
@@ -306,23 +308,23 @@ void TBoss6MagMine::damage_player(TObjPlayer *player) {
         ((type2 = TBoss6PlotFalz::get_type2()) != NULL)) {
         variant = type2->get_variant();
         switch (variant) {
-        case 2:
-        case 3:
+        case ATTACK_KIND_ICE:
+        case ATTACK_KIND_THUNDER:
             status = variant;
             break;
-        case 4:
-            status = 18;
+        case ATTACK_KIND_LIGHT:
+            status = ATTACK_KIND_CONFUSE;
             break;
         }
     }
     switch (status) {
-    case 2:
+    case ATTACK_KIND_ICE:
         player->apply_movement_ailment(0);
         return;
-    case 3:
+    case ATTACK_KIND_THUNDER:
         player->apply_shock_status();
         return;
-    case 18:
+    case ATTACK_KIND_CONFUSE:
         player->apply_confusion_status();
         return;
     default:
@@ -368,7 +370,7 @@ void TBoss6MagMine::run_hit_reaction() {
 }
 
 void TBoss6MagMine::run_death_reaction() {
-    if (state != 4) {
-        state = 4;
+    if (state != STATE_DEAD) {
+        state = STATE_DEAD;
     }
 }

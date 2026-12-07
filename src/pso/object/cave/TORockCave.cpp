@@ -92,11 +92,13 @@ const char *rock_cave_bl02_name = "TORockCaveBL02";
 const char *rock_cave_bl03_name = "TORockCaveBL03";
 
 // One sphere each for the small, middle and large rocks (S, M and L models).
+// clang-format off
 CollisionBody cave_rock_collision_body_templates[3] = {
-    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 BmlResource *cave_rock_resource_bundle; // the floor's rock models
 BmlResource *rock_cave_model_resource;  // the floor's debris pieces
@@ -186,7 +188,7 @@ void TORockCaveSimple::render() {
 
 TORockCaveBrakable::TORockCaveBrakable() {
     m_name = rock_cave_brakable_name;
-    state = 0;
+    state = STATE_INTACT;
     switch_id = -1;
 }
 
@@ -199,15 +201,15 @@ void TORockCaveBrakable::run_task() {
     }
     switch (state) {
     default:
-        state = 0;
-    case 0:
+        state = STATE_INTACT;
+    case STATE_INTACT:
         if (switch_id >= 0 && switch_id < 256 && is_current_floor_switch_set((u16)switch_id) == 1) {
-            state = 1;
+            state = STATE_BROKEN;
             spawn_break_effect();
             throw_debris();
         }
         break;
-    case 1:
+    case STATE_BROKEN:
         set_flag8();
         queue_destruction();
         break;

@@ -185,18 +185,18 @@ s32 TColorOverlayFade::lerp_color(f32 t) {
 
 TScreenFadeController::TScreenFadeController(TObject *parent) : TObject(parent) {
     screen_fade_controller = this;
-    mode = 0;
+    mode = MODE_IDLE;
 }
 
 TScreenFadeController::~TScreenFadeController() {
     screen_fade_controller = NULL;
 }
 
-s32 get_quest_thread_state() {
+TScreenFadeController::mode_id get_quest_thread_state() {
     if (screen_fade_controller != NULL) {
         return screen_fade_controller->mode;
     }
-    return 0;
+    return TScreenFadeController::MODE_IDLE;
 }
 
 void TLobby::set_fade_params(void (*callback)()) {
@@ -206,7 +206,7 @@ void TLobby::set_fade_params(void (*callback)()) {
         screen_fade_controller->color.r = 0;
         screen_fade_controller->color.g = 0;
         screen_fade_controller->color.b = 0;
-        screen_fade_controller->mode = 1;
+        screen_fade_controller->mode = TScreenFadeController::MODE_FADE_IN;
     }
 }
 
@@ -220,7 +220,7 @@ void TScreenFadeController::step_fade_opacity_decrease() {
         if (callback != NULL) {
             callback();
         }
-        mode = 0;
+        mode = MODE_IDLE;
     }
 }
 
@@ -233,7 +233,7 @@ void init_fadeout_state(void (*callback)()) {
         screen_fade_controller->color.r = 0;
         screen_fade_controller->color.g = 0;
         screen_fade_controller->color.b = 0;
-        screen_fade_controller->mode = 2;
+        screen_fade_controller->mode = TScreenFadeController::MODE_FADE_OUT;
     }
 }
 
@@ -247,7 +247,7 @@ void TScreenFadeController::step_fade_opacity_increase() {
         if (callback != NULL) {
             callback();
         }
-        mode = 0;
+        mode = MODE_IDLE;
     }
 }
 
@@ -263,7 +263,7 @@ void TScreenFadeController::tick_fade_counter() {
         if (callback != NULL) {
             callback();
         }
-        mode = 0;
+        mode = MODE_IDLE;
     }
 }
 
@@ -271,15 +271,15 @@ void TScreenFadeController::tick_fade_counter() {
 
 void TScreenFadeController::run_task() {
     switch (mode) {
-    case 1:
+    case MODE_FADE_IN:
         step_fade_opacity_decrease();
         return;
-    case 2:
+    case MODE_FADE_OUT:
         step_fade_opacity_increase();
         return;
-    case 3:
+    case MODE_HALF_FADE_UNUSED:
         tick_fade_counter();
-    case 0:
+    case MODE_IDLE:
         return;
     }
 }

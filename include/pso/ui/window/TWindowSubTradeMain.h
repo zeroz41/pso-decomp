@@ -20,6 +20,45 @@ class TWindowChat;
 struct NJS_POINT2;
 
 struct TWindowSubTradeMain : public TObject {
+    // The states of run_task, named after the menu texts of the entries that start them (build_trade_menu,
+    // create_trade_menu: the entry values are states).
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_OPEN_MENU = 1,
+        STATE_MENU = 2,
+        STATE_ADD_ITEM = 3,
+        STATE_ADD_ITEM_LIST = 4,
+        STATE_CLOSE_ADD_ITEM_LIST = 5,
+        STATE_ADD_ITEM_DECIDED = 6,
+        STATE_ADD_ITEM_AMOUNT = 7,
+        STATE_ADD_ITEM_AMOUNT_CANCELLED = 8,
+        STATE_ADD_ITEM_DONE = 9,
+        STATE_CANCEL_CANDIDATE = 10,
+        STATE_CANCEL_CANDIDATE_LIST = 11,
+        STATE_CLOSE_CANCEL_CANDIDATE_LIST = 12,
+        STATE_CANCEL_CANDIDATE_DECIDED = 13,
+        STATE_CANCEL_CANDIDATE_AMOUNT = 14,
+        STATE_CANCEL_CANDIDATE_AMOUNT_CANCELLED = 15,
+        STATE_CANCEL_CANDIDATE_DONE = 16,
+        STATE_VERIFY_ITEMS = 17,
+        STATE_VERIFY_ITEMS_LIST = 18,
+        STATE_CLOSE_VERIFY_ITEMS_LIST = 19,
+        STATE_CONFIRMED = 20,
+        STATE_CONFIRMED_MENU = 21,
+        STATE_CANCEL_CONFIRMATION = 22,
+        STATE_CANCEL_TRADE = 23,
+        STATE_CANCEL_TRADE_PROMPT = 24,
+        STATE_CLOSE_CANCEL_TRADE_PROMPT = 25,
+        STATE_FINAL_CONFIRMATION = 26,
+        STATE_FINAL_CONFIRMATION_PROMPT = 27,
+        STATE_WAIT_FOR_FINAL_CONFIRMATION = 28,
+        STATE_CLOSE_FINAL_CONFIRMATION_DIALOG = 29,
+        STATE_OPEN_TRADE_STATUS = 30,
+        STATE_TRADE_STATUS = 31,
+        STATE_RESET_TRADE_SESSION = 32,
+        STATE_CLOSED = 34,
+    };
+
     TWindowSubTradeMain(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubTradeMain();
     static const char *class_name;

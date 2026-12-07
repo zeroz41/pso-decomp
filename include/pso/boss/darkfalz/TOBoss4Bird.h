@@ -7,6 +7,12 @@
 
 // A flock of birds circling its set position, bobbing up and down.
 struct TOBoss4Bird : public TOBoss4 {
+    // Values of state.
+    enum state_id {
+        STATE_PICK_TARGET = 0,
+        STATE_FLY_TO_TARGET = 1,
+    };
+
     TOBoss4Bird(ObjectSetData *set_data);
     virtual ~TOBoss4Bird();
     virtual void run_task();
@@ -20,8 +26,8 @@ struct TOBoss4Bird : public TOBoss4 {
     f32 speed;
     f32 wander_height;
     f32 wander_radius; // also the squared arrival distance
-    s32 state;         // 0 pick a new target, 1 fly towards it
-    s32 count;         // 1-6, set param 4 + 3
+    state_id state;
+    s32 count; // 1-6, set param 4 + 3
     Vec *offsets;
     s32 *angles;
     Vec target;

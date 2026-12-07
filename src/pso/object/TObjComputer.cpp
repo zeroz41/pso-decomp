@@ -62,8 +62,14 @@ NJS_TEXLIST *computer_texture_gvm_handle;
 u16 computer_uv_scroll_phase;
 BmlResource *TObjGbAdvance::resource;
 
-CollisionBody obj_computer_collision_body_parts = { { 0.0f, 7.0f, 0.0f }, 7.0f, 7.0f, 1, 0x30003,
-                                                    { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody obj_computer_collision_body_parts = { { 0.0f, 7.0f, 0.0f },
+                                                    7.0f,
+                                                    7.0f,
+                                                    COLLISION_SHAPE_BOX,
+                                                    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW |
+                                                        COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT,
+                                                    { 0.0f, 0.0f, 0.0f },
+                                                    0.0f };
 CollisionBody gb_advance_collision_body_parts = { { 0.0f, 20.0f, -10.0f }, 5.0f, 5.0f, 1, 0x30003,
                                                   { 0.0f, 0.0f, 0.0f },    0.0f };
 

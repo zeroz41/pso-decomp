@@ -18,10 +18,10 @@ TItem *create_photon_field_weapon(u8 *item) {
 }
 
 TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     if (get_item_group() == WEAPON_GROUP_BERDYSH) {
         effect_radius = 70.0f;
-        set_weapon_flags(0x100000);
+        set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_NORMAL);
     } else {
         effect_radius = 100.0f;
     }

@@ -68,10 +68,12 @@ Vec *re2_flower_node_points;
 EnemyMoveParams re2_flower_setup_data = { 225.0f, 0.0f, 0x200, { 0, 0, 0, 0 } };
 // The two collision part lists the constructor chooses between: the common
 // kinds, then the one is_tower_variant() selects.
+// clang-format off
 CollisionBody re2_flower_collision_bodies[2] = {
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 CollisionBody re2_flower_tower_collision_bodies[2] = {
     { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -207,7 +209,7 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : T
     sync_center_offset();
     update_body_colliders();
     transform_part_positions();
-    mode = 0;
+    mode = STATE_HIDDEN;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -229,9 +231,9 @@ void TObjEneRe2Flower::run_task() {
         this->update_action_state();
     } else {
         mode = this->mode;
-        if ((mode == 0) || (mode == 1)) {
+        if ((mode == STATE_HIDDEN) || (mode == STATE_FADE_IN)) {
             appear_fade.reset_color();
-            transition_enemy_state(2);
+            transition_enemy_state(STATE_WAIT);
         }
     }
     this->sync_center_offset();
@@ -241,40 +243,40 @@ void TObjEneRe2Flower::run_task() {
 
 void TObjEneRe2Flower::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case STATE_HIDDEN:
         state_hidden(reason);
         return;
-    case 1:
+    case STATE_FADE_IN:
         state_fade_in(reason);
         return;
-    case 2:
+    case STATE_WAIT:
         state_wait(reason);
         return;
-    case 3:
+    case STATE_CHASE_TARGET:
         state_chase_target(reason);
         return;
-    case 4:
+    case STATE_SHOOT:
         state_shoot(reason);
         return;
-    case 5:
+    case STATE_ATTACK:
         state_attack(reason);
         return;
-    case 9:
+    case STATE_DAMAGED:
         state_damaged(reason);
         return;
-    case 10:
+    case STATE_DIE:
         state_die(reason);
         return;
-    case 6:
+    case STATE_CURSE:
         state_curse(reason);
         return;
-    case 7:
+    case STATE_LAUGH:
         state_laugh(reason);
         return;
-    case 8:
+    case STATE_SELF_DESTRUCT:
         state_self_destruct(reason);
         return;
-    case 11:
+    case STATE_DESTROY:
         state_destroy(reason);
     default:
         return;
@@ -287,8 +289,8 @@ void TObjEneRe2Flower::run_death_reaction() {
     s16 mode;
 
     mode = this->mode;
-    if ((mode != 10) && (mode != 11)) {
-        transition_enemy_state(10);
+    if ((mode != STATE_DIE) && (mode != STATE_DESTROY)) {
+        transition_enemy_state(STATE_DIE);
     }
 }
 
@@ -296,13 +298,13 @@ void TObjEneRe2Flower::run_hit_reaction() {
     s16 mode;
 
     mode = this->mode;
-    if (mode != 9) {
-        if (mode == 8) {
+    if (mode != STATE_DAMAGED) {
+        if (mode == STATE_SELF_DESTRUCT) {
             start_hit_cooldown();
             clear_attack_receipts();
             return;
         }
-        transition_enemy_state(9);
+        transition_enemy_state(STATE_DAMAGED);
     }
 }
 
@@ -321,23 +323,23 @@ void TObjEneRe2Flower::update_body_colliders() {
 
 void TObjEneRe2Flower::set_child_flags() {
     if (is_tower_variant()) {
-        bodies[0].flags |= 1;
+        bodies[0].flags |= COLLISION_BODY_ENABLED;
         return;
     }
-    bodies[1].flags |= 1;
+    bodies[1].flags |= COLLISION_BODY_ENABLED;
 }
 
 void TObjEneRe2Flower::clear_child_flags() {
     if (is_tower_variant()) {
-        bodies[0].flags &= ~1;
+        bodies[0].flags &= ~COLLISION_BODY_ENABLED;
         return;
     }
-    bodies[1].flags &= ~1;
+    bodies[1].flags &= ~COLLISION_BODY_ENABLED;
 }
 
 s32 TObjEneRe2Flower::check_hit_flag() {
     if (flags & 2) {
-        transition_enemy_state(7);
+        transition_enemy_state(STATE_LAUGH);
         return 1;
     }
     return 0;
@@ -418,7 +420,7 @@ void TObjEneRe2Flower::state_hidden(s32 reason) {
         this->set_intangible();
         return;
     case ENEMY_STATE_DECIDE:
-        transition_enemy_state(1);
+        transition_enemy_state(STATE_FADE_IN);
     case ENEMY_STATE_LEAVE:
     case ENEMY_STATE_UPDATE:
         return;
@@ -432,7 +434,7 @@ void TObjEneRe2Flower::state_fade_in(s32 reason) {
         set_intangible();
         clear_child_flags();
         flags |= 8;
-        set_next_mode(2);
+        set_next_mode(STATE_WAIT);
         enemy_clear_target();
         appear_fade.start_fade_in();
         if (is_tower_variant()) {
@@ -443,7 +445,7 @@ void TObjEneRe2Flower::state_fade_in(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (appear_fade.advance_toward_max() != 0) {
-            transition_enemy_state(2);
+            transition_enemy_state(STATE_WAIT);
         }
     case 1:
         return;
@@ -465,12 +467,12 @@ void TObjEneRe2Flower::state_wait(s32 reason) {
         clear_intangible();
         clear_child_flags();
         flags &= ~8;
-        set_next_mode(2);
+        set_next_mode(STATE_WAIT);
         enemy_clear_target();
         return;
     case ENEMY_STATE_DECIDE:
         if (check_hit_flag() == 0 && update_linked_position(250.0f) != 0) {
-            transition_enemy_state(3);
+            transition_enemy_state(STATE_CHASE_TARGET);
         }
     case ENEMY_STATE_LEAVE:
     case 1:
@@ -492,7 +494,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
     case ENEMY_STATE_LEAVE:
         break;
     case ENEMY_STATE_ENTER:
-        if (mode == 2) {
+        if (mode == STATE_WAIT) {
             requested_action = 3;
         } else {
             requested_action = 2;
@@ -500,7 +502,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
         clear_intangible();
         set_child_flags();
         flags &= ~8;
-        set_next_mode(3);
+        set_next_mode(STATE_CHASE_TARGET);
         state_timer = 0;
         target_angle = 0;
         if (is_tower_variant()) {
@@ -511,14 +513,14 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
         if (check_hit_flag() == 0) {
             d = destination_distance;
             if (d > 300.0f || current_target == NULL) {
-                transition_enemy_state(2);
+                transition_enemy_state(STATE_WAIT);
             } else if (d < 50.0f) {
                 t = angle_difference_abs(rotation.y, target_angle);
                 if (t < attack_params->get_attack_angle()) {
-                    transition_enemy_state(5);
+                    transition_enemy_state(STATE_ATTACK);
                 }
             } else if ((f32)state_timer > 100.0f) {
-                transition_enemy_state(4);
+                transition_enemy_state(STATE_SHOOT);
             }
         }
         break;
@@ -561,12 +563,12 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         clear_intangible();
         set_child_flags();
         flags &= ~8;
-        set_next_mode(3);
+        set_next_mode(STATE_CHASE_TARGET);
         charge_effect = NULL;
         break;
     case ENEMY_STATE_DECIDE:
         if (check_hit_flag() == 0 && test_motion_held()) {
-            transition_enemy_state(3);
+            transition_enemy_state(STATE_CHASE_TARGET);
             break;
         }
     case 1:
@@ -617,14 +619,14 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
         clear_intangible();
         set_child_flags();
         flags &= ~8;
-        set_next_mode(3);
+        set_next_mode(STATE_CHASE_TARGET);
         state_step = 0;
         state_timer = 0;
         swing_count = 0;
         return;
     case ENEMY_STATE_DECIDE:
         if (state_step >= 20) {
-            transition_enemy_state(3);
+            transition_enemy_state(STATE_CHASE_TARGET);
         }
     case 1:
         return;

@@ -21,7 +21,7 @@ TItem *TItemWeaponPhotonLauncher::create(u8 *item) {
 }
 
 TItemWeaponPhotonLauncher::TItemWeaponPhotonLauncher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+    set_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK);
     muzzle_offset = 0.0f;
 }
 
@@ -43,7 +43,8 @@ void TItemWeaponPhotonLauncher::emit_marker_effects() {
 }
 
 void TItemWeaponPhotonLauncher::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->flags |= 0x11C;
+    desc->flags |= ATTACK_COL_FLAG_DAMAGE_FALLOFF | ATTACK_COL_FLAG_REFRACTION_PARTICLE |
+                   ATTACK_COL_FLAG_EXTRA_NODE_TRANSFORM | ATTACK_COL_FLAG_ROLL;
     // copy_argb reads the color get_weapon_color returns, with no named copy.
 #ifdef __MWERKS__
     copy_argb(&desc->color, &get_weapon_color());

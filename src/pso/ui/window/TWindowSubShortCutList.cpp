@@ -1,5 +1,6 @@
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -14,8 +15,10 @@
 #include "pso/system/task/TObject.h"
 #include "pso/network/client_id.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/ui/chat/ChatShortcut.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/ui/window/ItemListRow.h"
 
 const char *TWindowSubShortCutList::class_name = "TWindowSubShortCutList";
 // Size argument of the shortcut list window.
@@ -29,7 +32,7 @@ TWindowSubShortCutList::TWindowSubShortCutList(u8 *parent, s32 index)
     m_name = TWindowSubShortCutList::class_name;
     row = index / 4;
     col = index % 4;
-    ensure_status_display(TWindowSubStatusDisp::get_message_10(45));
+    ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_LIST_TITLE));
     storage = new PageIndicator((s8)row, 5, local_client_id);
     set_flag70_bit10();
     refresh_entries();
@@ -78,19 +81,19 @@ void TWindowSubShortCutList::refresh_entries() {
     do {
         chat_shortcut = (s32 *)get_chat_shortcut(index);
         switch (*chat_shortcut) {
-        case 0:
-            draw_entry(index, 51, 0, index);
+        case CHAT_SHORTCUT_KIND_NONE:
+            draw_entry(index, ITEM_LIST_ICON_NONE, 0, index);
             break;
-        case 1:
+        case CHAT_SHORTCUT_KIND_TEXT:
             text = get_chat_shortcut_text(chat_shortcut + 1);
             draw_entry(index, 18, text, index);
             break;
-        case 2:
+        case CHAT_SHORTCUT_KIND_WORD_SELECT:
             TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(chat_shortcut + 1),
                                       reinterpret_cast<char *>(get_shared_text_buffer()), (u16)local_client_id);
             draw_entry(index, 16, get_shared_text_buffer(), index);
             break;
-        case 3: {
+        case CHAT_SHORTCUT_KIND_SYMBOL_CHAT: {
             SymbolChatPreset *preset = TWindowChat::open_symbol_chat(chat_shortcut + 1);
             const char *d = (const char *)preset->get_symbol_chat_data();
             draw_entry(index, 17, d, index);

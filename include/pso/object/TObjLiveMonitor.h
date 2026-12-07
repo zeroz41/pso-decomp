@@ -5,11 +5,20 @@
 #include "pso/system/NinjaTypes.h"
 #include "types.h"
 
-// The big monitor of the Gol Dragon arena. Every few seconds it picks
-// another screen: 0 the live camera's picture (TObjLiveCameraCtrl), 1-3
-// animated pictures of its texture list, 4 the player's view.
+// The big monitor of the Gol Dragon arena: every few seconds it picks another screen.
 class TObjLiveMonitor : public TObject {
 public:
+    // screen. choose_next_screen picks one at random (PICTURE_1 to _3 in split screen); NONE until the
+    // first pick draws nothing.
+    enum screen_id {
+        SCREEN_LIVE_CAMERA = 0, // the live camera's picture (TObjLiveCameraCtrl)
+        SCREEN_PICTURE_1 = 1,   // texture slots 0-2, a slot every 3 frames
+        SCREEN_PICTURE_2 = 2,   // texture slots 3-5, a slot every 90 frames
+        SCREEN_PICTURE_3 = 3,   // texture slots 6-10, a slot every 3 frames
+        SCREEN_PLAYER_VIEW = 4, // the captured player's view
+        SCREEN_NONE = 5,
+    };
+
     static void free_resources();
     static void load_resources();
     TObjLiveMonitor(TObject *parent);
@@ -22,7 +31,7 @@ public:
 
     NJS_OBJECT *model;
     NJS_TEXLIST *texlist; // set_texlist before drawing a picture
-    s32 screen;
+    screen_id screen;
     s32 screen_timer; // frames until choose_next_screen picks another screen
 };
 

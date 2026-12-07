@@ -19,7 +19,7 @@ TItem *TItemWeaponMagicalPiece::create(u8 *item) {
 }
 
 TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
 }
 
 extern "C" {
@@ -32,7 +32,7 @@ void TItemWeaponMagicalPiece::emit_marker_effects() {
     get_joint_position(3, &pos);
     spawn_particle_effect(&pos, 446);
     get_joint_position(0, &pos);
-    if (owner->is_status_subsystem_ready() == 2) {
+    if (owner->is_status_subsystem_ready() == PLAYER_ATTACK_KIND_SPECIAL) {
         if (is_identified() == 1) {
             st = owner->get_extended_state();
             if (st->get_captured_target_count() != 0) {

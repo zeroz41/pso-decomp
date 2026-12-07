@@ -8,6 +8,13 @@ struct TWindowMenu;
 
 class TObjNewFloorWin : public TObject {
 public:
+    // state, named after what run_task does in each.
+    enum state_id {
+        STATE_WAIT_OPEN = 0, // waits for the window task root, then open_window
+        STATE_OPEN = 1,
+        STATE_CLOSED = 2, // window closed, destroyed when close_timer runs out
+    };
+
     TObjNewFloorWin(TObject *object, s32 client_id);
     virtual ~TObjNewFloorWin();
     static const char *class_name;

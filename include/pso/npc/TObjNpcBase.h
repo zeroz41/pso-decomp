@@ -9,6 +9,46 @@ struct BmlMotionEntry;
 class TQuestThread;
 
 struct TObjNpcBase : public TObjEnemy {
+    // TObjNpcBase's mode (TObjChara::mode), named after the handlers run_task calls for it.
+    enum mode_id {
+        MODE_IDLE = 0,
+        MODE_STANDING = 1,
+        MODE_WANDERING = 2,
+        MODE_CONVERSATION = 3,
+        MODE_COUNT = 4,
+    };
+
+    // update_standing's phases: turn back to home_rotation_y if needed, then stand still.
+    enum standing_phase_id {
+        STANDING_START = 0,
+        STANDING_STILL = 1,
+        STANDING_TURN_HOME = 2,
+    };
+
+    // update_wandering's phases: pick a point around home_position, walk there, wait 120 frames. Phase 2 has a
+    // case but nothing enters it.
+    enum wandering_phase_id {
+        WANDERING_PICK_DESTINATION = 0,
+        WANDERING_WALK = 1,
+        WANDERING_PAUSE = 3,
+    };
+
+    // update_conversation's phases: turn to the player, start the conversation camera and the quest thread,
+    // wait for the thread to end, then go back to MODE_IDLE.
+    enum conversation_phase_id {
+        CONVERSATION_FACE_PLAYER = 0,
+        CONVERSATION_BEGIN = 1,
+        CONVERSATION_WAIT_QUEST_THREAD = 2,
+        CONVERSATION_END = 3,
+    };
+
+    // The town NPCs' motion rows (request_action, requested_action): standing, and walking (also while turning to the
+    // player or back to home_rotation_y).
+    enum motion_id {
+        MOTION_STAND = 0,
+        MOTION_WALK = 1,
+    };
+
     TObjNpcBase(TObject *parent);
     virtual ~TObjNpcBase();
     virtual void run_task();

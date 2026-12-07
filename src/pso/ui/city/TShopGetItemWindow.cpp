@@ -148,7 +148,7 @@ const char *shop_get_item_window_class_name = "TShopGetItemWindow";
 TShopGetItemWindow::TShopGetItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player)
     : TShopWindowBase(parent) {
     m_name = shop_get_item_window_class_name;
-    state = 0;
+    state = SHOP_GET_ITEM_BUILD_LIST;
     this->player = player;
     withdraw_count = 1;
     unused_4C = 0;
@@ -186,29 +186,29 @@ void TShopGetItemWindow::update_state() {
     void (*empty_callback)(TShopWindowBase *);
     void (*callback)(TShopWindowBase *);
     switch (state) {
-    case 0:
+    case SHOP_GET_ITEM_BUILD_LIST:
         rebuild_item_list();
         return;
-    case 1:
+    case SHOP_GET_ITEM_SELECT:
         handle_withdraw_list_input();
         return;
-    case 2:
+    case SHOP_GET_ITEM_NUMBER_INPUT:
         update_input_number();
         return;
-    case 3:
+    case SHOP_GET_ITEM_CONFIRM:
         handle_withdraw_confirm();
         return;
-    case 4:
+    case SHOP_GET_ITEM_RETURN_TO_LIST:
         close();
         return;
-    case 6:
+    case SHOP_GET_ITEM_CLOSE_EMPTY:
         empty_callback = on_empty;
         if (empty_callback != NULL) {
             empty_callback(sequence);
         }
         queue_destruction();
         return;
-    case 7:
+    case SHOP_GET_ITEM_CLOSE:
         callback = on_close;
         if (callback != NULL) {
             callback(sequence);
@@ -226,8 +226,8 @@ void TShopGetItemWindow::rebuild_item_list() {
     withdraw_count = 1;
     room_table_entry = TCheckRoomSequence::get_room_table_entry(x = get_split_screen_slot());
     if (room_table_entry == 0) {
-        display_shop_message(62, 1);
-        set_state(6);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_NO_ITEMS_STORED, 1);
+        set_state(SHOP_GET_ITEM_CLOSE_EMPTY);
         if (item_list != NULL) {
             item_list->reset_list();
         }
@@ -281,7 +281,7 @@ void TShopGetItemWindow::rebuild_item_list() {
             help_window->set_displayed_item_colored(&displayed_item_colored);
             last_cursor = sel;
         }
-        set_state(1);
+        set_state(SHOP_GET_ITEM_SELECT);
     }
 }
 
@@ -302,7 +302,7 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
         }
     }
     if (is_cancel_pressed()) {
-        set_state(7);
+        set_state(SHOP_GET_ITEM_CLOSE);
         return;
     }
     if (is_decide_pressed()) {
@@ -313,14 +313,14 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
                 if (number_input != NULL && get_active_view_count() > 2) {
                     number_input->set_scale(0.75f, 0.75f);
                 }
-                set_state(2);
+                set_state(SHOP_GET_ITEM_NUMBER_INPUT);
                 return;
             }
             confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
             confirm_menu->set_ready_flag();
             scale = get_scale();
             ((TWindowAddition *)confirm_menu)->set_position_xy(get_scale(), scale);
-            set_state(3);
+            set_state(SHOP_GET_ITEM_CONFIRM);
         }
     }
 }
@@ -337,14 +337,14 @@ void TShopGetItemWindow::update_input_number() {
         withdraw_count = number_input->get_value();
         number_input->close();
         number_input = NULL;
-        set_state(3);
+        set_state(SHOP_GET_ITEM_CONFIRM);
         return;
     }
     w = number_input;
     if (w != NULL && w->is_cancelled()) {
         number_input->close();
         number_input = NULL;
-        set_state(4);
+        set_state(SHOP_GET_ITEM_RETURN_TO_LIST);
     }
 }
 
@@ -367,14 +367,14 @@ void TShopGetItemWindow::handle_withdraw_confirm() {
                     record.set_stack_count(withdraw_count);
                 }
                 if (player->can_inventory_accept_item(&record) == 0) {
-                    display_shop_message(75, 1);
-                    set_state(6);
+                    display_shop_message(SHOP_TEXT_CHECK_ROOM_INVENTORY_FULL, 1);
+                    set_state(SHOP_GET_ITEM_CLOSE_EMPTY);
                 } else {
                     player->request_inventory_item(&record);
                     TCheckRoomSequence::remove_bank_item_amount(idx, withdraw_count, slot);
                     TCheckRoomSequence::compact_items(slot);
                     copy_bank_to_card_window(slot);
-                    set_state(0);
+                    set_state(SHOP_GET_ITEM_BUILD_LIST);
                 }
             }
             confirm_menu->close();
@@ -384,7 +384,7 @@ void TShopGetItemWindow::handle_withdraw_confirm() {
         if (sel == 1) {
             confirm_menu->close();
             confirm_menu = NULL;
-            set_state(4);
+            set_state(SHOP_GET_ITEM_RETURN_TO_LIST);
             return;
         }
     }
@@ -392,7 +392,7 @@ void TShopGetItemWindow::handle_withdraw_confirm() {
     if (menu2 != NULL && menu2->is_cancelled()) {
         confirm_menu->close();
         confirm_menu = NULL;
-        set_state(4);
+        set_state(SHOP_GET_ITEM_RETURN_TO_LIST);
     }
 }
 
@@ -400,7 +400,7 @@ void TShopGetItemWindow::close() {
     if (item_list != NULL) {
         item_list->clear_decided();
     }
-    set_state(1);
+    set_state(SHOP_GET_ITEM_SELECT);
 }
 
 void TShopGetItemWindow::display_shop_message(s32 id, s32 flags) {

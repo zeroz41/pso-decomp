@@ -17,6 +17,28 @@ struct Boss7CrawfishParams {
 };
 
 struct TBoss7Crawfish : public TObjEnemy {
+    // The rows of crawfish_action_table (TObjMotion::requested_action), named after the motion file each one
+    // plays.
+    enum motion_id {
+        MOTION_BEGIN = 0,
+        MOTION_DAMAGE = 1,
+        MOTION_RIDE = 2,
+        MOTION_WALK = 3,
+        MOTION_DIVE = 4,
+        MOTION_WAIT = 5,
+        MOTION_COUNT = 6,
+    };
+
+    // mode, named after run_task's handlers and the motion change_state starts for the mode.
+    enum mode_id {
+        MODE_ATTACK = 0,  // update_attack_state
+        MODE_AIM = 1,     // aim_at_nearest_player
+        MODE_WALK = 2,    // update_motion_and_release: begin, then walk
+        MODE_DIVE = 3,    // update
+        MODE_DAMAGE = 4,  // advance_to_band_check: entered when the crawfish is dead
+        MODE_DESTROY = 5, // check_band_and_destroy
+    };
+
     TBoss7Crawfish(TObject *parent, EnemyPlacement *set);
     virtual ~TBoss7Crawfish();
     s32 is_small_variant();
@@ -49,7 +71,7 @@ struct TBoss7Crawfish : public TObjEnemy {
     void aim_at_nearest_player();
     void update_attack_state();
     s32 try_move_by_delta(const Vec *delta);
-    void change_state(s32 state);
+    void change_state(mode_id state);
     virtual void run_task();
     static void destroy_instance();
     static void load_static_resource();

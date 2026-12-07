@@ -8,6 +8,13 @@ class TParticleCtrl;
 
 struct Vec;
 
+// TBoss1DragonEffBullet::state.
+enum dragon_bullet_state {
+    DRAGON_BULLET_STATE_FLIGHT = 0,
+    DRAGON_BULLET_STATE_IMPACT = 1,
+    DRAGON_BULLET_STATE_DELAYED_DESTRUCTION = 2,
+};
+
 struct TBoss1DragonEffBullet : public TObject {
     TBoss1DragonEffBullet(TObject *parent, const Vec *start, const Vec *target);
     virtual ~TBoss1DragonEffBullet();
@@ -17,7 +24,7 @@ struct TBoss1DragonEffBullet : public TObject {
     Vec position;
     Vec direction;
     s32 lifetime;
-    s32 state; // 0: flight, 1: impact, 2: delayed destruction.
+    dragon_bullet_state state;
     f32 traveled_distance;
     f32 target_distance;
     TParticleCtrl *trail;

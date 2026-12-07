@@ -33,21 +33,21 @@ struct Boss6BodySpawnParams {
 LAYOUT_ASSERT(Boss6BodySpawnParamsSetEntryOffset, offsetof(Boss6BodySpawnParams, set_entry) == 0x4);
 LAYOUT_ASSERT(Boss6BodySpawnParamsVariantOffset, offsetof(Boss6BodySpawnParams, variant) == 0x44);
 
-// The fight's plot states: the rows of boss6_plot_falz_script_states, named as the table names them.
-enum TBoss6PlotFalz_state {
-    BOSS6_PLOT_STATE_FALL_ELEV = 0,
-    BOSS6_PLOT_STATE_DEMO_START = 1,
-    BOSS6_PLOT_STATE_VS_TYPE1 = 2,
-    BOSS6_PLOT_STATE_DEMO_DED_T1 = 3,
-    BOSS6_PLOT_STATE_DEMO_WAIT_T2 = 4,
-    BOSS6_PLOT_STATE_DEMO_APP_T2 = 5,
-    BOSS6_PLOT_STATE_VS_TYPE2 = 6,
-    BOSS6_PLOT_STATE_DEMO_END = 7,
-    BOSS6_PLOT_STATE_OL_ENDING = 8,
-    BOSS6_PLOT_STATE_COUNT = 9,
-};
-
 struct TBoss6PlotFalz : public TObjEnemy {
+    // The fight's plot states: the rows of boss6_plot_falz_script_states, named as the table names them.
+    enum state_id {
+        STATE_FALL_ELEV = 0,
+        STATE_DEMO_START = 1,
+        STATE_VS_TYPE1 = 2,
+        STATE_DEMO_DED_T1 = 3,
+        STATE_DEMO_WAIT_T2 = 4,
+        STATE_DEMO_APP_T2 = 5,
+        STATE_VS_TYPE2 = 6,
+        STATE_DEMO_END = 7,
+        STATE_OL_ENDING = 8,
+        STATE_COUNT = 9,
+    };
+
     TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss6PlotFalz();
     void ensure_tube();

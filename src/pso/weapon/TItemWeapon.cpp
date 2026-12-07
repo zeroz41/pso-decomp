@@ -66,6 +66,7 @@ struct NJS_OBJECT;
 #include <ginja/GinjaTextureMatrices.h>
 #include <ginja/GinjaDrawUtil.h>
 #include "fused.h"
+#include "pso/weapon/WeaponSpecialId.h"
 
 // The weapon attack code calls this with an s32 uid at one site (clrlwi at the call) and
 // as ActorCollision.h's (u16, s16) at three; no single prototype gives both.
@@ -75,9 +76,9 @@ TObjChara *resolve_hittable_target(s32, s32);
 
 void TItemWeapon::set_weapon_category_flags() {
     s32 r = this->get_attack_flags();
-    u32 flags = 0x10000;
-    if (r & 1) {
-        flags = 0x20000;
+    u32 flags = WEAPON_FLAG_RANGED;
+    if (r & WEAPON_ATTACK_MELEE) {
+        flags = WEAPON_FLAG_MELEE;
     }
     set_weapon_flags(flags);
 }
@@ -89,7 +90,7 @@ void TItemWeapon::drain_owner_hp_fraction(f32 fraction) {
 }
 
 s32 TItemWeapon::is_mode_two_and_ready() {
-    if ((owner->is_status_subsystem_ready() == 2) && (is_identified() == 1)) {
+    if ((owner->is_status_subsystem_ready() == PLAYER_ATTACK_KIND_SPECIAL) && (is_identified() == 1)) {
         return 1;
     }
     return 0;
@@ -102,20 +103,21 @@ void TItemWeapon::spawn_light_task() {
 }
 
 void TItemWeapon::restore_action_type() {
-    if (test_weapon_flags(0x04000000) != 0U) {
-        owner->attack_state.set_attack_kind(2);
-        clear_weapon_flags(0x04000000);
+    if (test_weapon_flags(WEAPON_FLAG_ATTACK_KIND_REMAPPED) != 0U) {
+        owner->attack_state.set_attack_kind(PLAYER_ATTACK_KIND_SPECIAL);
+        clear_weapon_flags(WEAPON_FLAG_ATTACK_KIND_REMAPPED);
     }
 }
 
 void TItemWeapon::remap_extra_attack_type() {
-    if ((this->test_weapon_flags(0x20) != 0U) && (owner->attack_state.get_validated_attack_kind() == 2)) {
-        if (this->test_weapon_flags(0x100000) != 0U) {
-            owner->attack_state.set_attack_kind(0);
+    if ((this->test_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY) != 0U) &&
+        (owner->attack_state.get_validated_attack_kind() == PLAYER_ATTACK_KIND_SPECIAL)) {
+        if (this->test_weapon_flags(WEAPON_FLAG_SPECIAL_AS_NORMAL) != 0U) {
+            owner->attack_state.set_attack_kind(PLAYER_ATTACK_KIND_NORMAL);
         } else {
-            owner->attack_state.set_attack_kind(1);
+            owner->attack_state.set_attack_kind(PLAYER_ATTACK_KIND_HEAVY);
         }
-        set_weapon_flags(0x04000000);
+        set_weapon_flags(WEAPON_FLAG_ATTACK_KIND_REMAPPED);
     }
 }
 
@@ -287,7 +289,7 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
         hit = trace_from_owner(origin);
         if (hit != NULL) {
             VecCopy(&atk.position, &hit->contact->point);
-            atk.flags |= 0x800;
+            atk.flags |= ATTACK_COL_FLAG_INSTANT;
         } else if ((state = owner->get_extended_state()) != 0 && state->get_captured_target_count() > 0) {
             if ((item = state->get_captured_target_entry(0)) != 0) {
                 if ((ph = (TObjCollidable *)find_entity_by_id(item->get_uid())) != NULL && ph->bodies != NULL) {
@@ -296,12 +298,12 @@ void TItemWeapon::fire_shot_at_target(Vec *origin, NJS_OBJECT *model, s32 angle)
                     push_matrix_from(identity_matrix);
                     rotate_matrix_y(0, angle);
                     transform_point_by_current_matrix(&v.x, &atk.direction);
-                    atk.flags |= 1;
+                    atk.flags |= ATTACK_COL_FLAG_AIMED;
                     pop_matrix();
                 }
             }
         }
-        if (atk.attack_kind == 2 && !this->is_identified()) {
+        if (atk.attack_kind == PLAYER_ATTACK_KIND_SPECIAL && !this->is_identified()) {
             atk.accuracy *= 0.1f;
         }
         TItemAttackCol::create(tl_05, &atk);
@@ -315,7 +317,7 @@ void TItemWeapon::fill_status_info(AttackColParams *params) {
     params->room = owner->get_room();
     params->item_id = ((TItem *)this)->get_item_id();
     params->accuracy = owner->attack_state.get_attack_accuracy_scale();
-    params->attack_kind = (s32)owner->is_status_subsystem_ready();
+    params->attack_kind = (player_attack_kind)owner->is_status_subsystem_ready();
     params->damage_scale = owner->query_extended_state();
     restore_action_type();
 }
@@ -351,7 +353,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
         Vec v;
         WeaponRangeRecord *range;
         push_matrix_from(identity_matrix);
-        range = get_weapon_range_record(this, 2);
+        range = get_weapon_range_record(this, PLAYER_ATTACK_KIND_SPECIAL);
         v.x = v.y = 0.0f;
         v.z = range->reach;
         rotate_matrix_y(0, owner->rotation.y);
@@ -377,7 +379,7 @@ void TItemWeapon::launch_rare_weapon_special(Vec *origin, s32 enable, f32 scale)
                 CapturedTarget *e2 = ext->get_captured_target_entry(i);
                 DelayedWeaponHit sp;
                 sp.reserved = 0;
-                sp.kind = 1;
+                sp.kind = PLAYER_ATTACK_KIND_HEAVY;
                 sp.source = owner->get_entity_id();
                 sp.target = t->get_entity_id();
                 sp.weapon = ((TItem *)this)->get_item_id();
@@ -456,7 +458,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
                     if (apply != 0) {
                         remap_extra_attack_type();
                         hit.reserved = 0;
-                        hit.kind = (s32)owner->is_status_subsystem_ready();
+                        hit.kind = (player_attack_kind)owner->is_status_subsystem_ready();
                         hit.source = owner->get_entity_id();
                         hit.target = aim_target->get_entity_id();
                         hit.weapon = this->get_item_id();
@@ -492,7 +494,7 @@ void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
     s32 i;
     CapturedTarget *entry;
     s32 body;
-    s32 attack_kind;
+    player_attack_kind attack_kind;
     if (is_active_in_game()) {
         remap_extra_attack_type();
         state = owner->get_extended_state();
@@ -503,7 +505,7 @@ void TItemWeaponWindmill::for_each_target_in_range(f32 range) {
                 body = entry->get_captured_target_collider_index();
                 target = resolve_hittable_target(uid, body);
                 if (target != NULL && horizontal_distance_squared(&owner->position, &target->position) < range) {
-                    attack_kind = owner->is_status_subsystem_ready();
+                    attack_kind = (player_attack_kind)owner->is_status_subsystem_ready();
                     deliver_hit(owner, target, attack_kind, owner->query_extended_state(), body);
                 }
             }
@@ -565,18 +567,19 @@ u32 TItemWeapon::get_attack_flags() {
     u32 flags = 0;
     WeaponRangeRecord *range;
     if (this->get_icon_index() == 3) {
-        flags |= 2;
+        flags |= WEAPON_ATTACK_RANGED;
     } else {
-        flags |= 1;
+        flags |= WEAPON_ATTACK_MELEE;
     }
-    range = get_weapon_range_record(this, 0);
+    range = get_weapon_range_record(this, PLAYER_ATTACK_KIND_NORMAL);
     if (range != 0 && range->max_targets > 1) {
-        flags |= 4;
+        flags |= WEAPON_ATTACK_MULTI_TARGET;
     }
     return flags;
 }
 
-void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attack_kind, f32 scale, s32 body) {
+void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, player_attack_kind attack_kind, f32 scale,
+                              s32 body) {
     ItemSoundRequest sound;
     f32 accuracy;
     f32 damage_dealt;
@@ -586,20 +589,20 @@ void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attac
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             accuracy = player->attack_state.get_attack_accuracy_scale();
-            if ((attack_kind == 2) && !is_identified()) {
+            if ((attack_kind == PLAYER_ATTACK_KIND_SPECIAL) && !is_identified()) {
                 accuracy *= 0.1f;
             }
             if (target->calc_distance_accuracy_penalty(owner, &target->bodies[body], NULL, accuracy) != 0) {
                 damage_dealt = 0.0f;
                 switch (attack_kind) {
-                case 0:
+                case PLAYER_ATTACK_KIND_NORMAL:
                     damage_dealt = target->receive_physical_attack(owner, scale);
                     break;
-                case 1:
+                case PLAYER_ATTACK_KIND_HEAVY:
                     damage_dealt = target->receive_physical_attack(owner, scale);
                     target->apply_knockback_from_attacker(owner, 0.1f * damage_dealt);
                     break;
-                case 2:
+                case PLAYER_ATTACK_KIND_SPECIAL:
                     target->receive_weapon_special_attack(owner, &target->bodies[body]);
                     break;
                 }
@@ -633,20 +636,20 @@ void TItemWeapon::perform_action() {
         sound.index = get_item_index();
         sound.player = owner;
         play_weapon_owner_sounds(&sound);
-        if (test_weapon_flags(0x40000)) {
+        if (test_weapon_flags(WEAPON_FLAG_RUMBLE)) {
             start_pad_rumble_client(0x80, 5, (s16)owner->get_entity_id());
-        } else if (test_weapon_flags(0x80000) && is_mode_two_and_ready()) {
+        } else if (test_weapon_flags(WEAPON_FLAG_SPECIAL_RUMBLE) && is_mode_two_and_ready()) {
             start_pad_rumble_client(0x80, 5, (s16)owner->get_entity_id());
         }
         emit_marker_effects();
-        set_weapon_flags(0x1000000);
-        if (!test_weapon_flags(2)) {
-            if (test_weapon_flags(0x8000)) {
+        set_weapon_flags(WEAPON_FLAG_ACTION_DONE);
+        if (!test_weapon_flags(WEAPON_FLAG_NO_DEFAULT_ATTACK)) {
+            if (test_weapon_flags(WEAPON_FLAG_SHOT_MODEL)) {
                 get_gun_point(&gun_point);
                 fire_shot_at_target(&gun_point, second_model, 0);
                 return;
             }
-            if (test_weapon_flags(0x20000)) {
+            if (test_weapon_flags(WEAPON_FLAG_MELEE)) {
                 update_active_game_effect();
                 return;
             }
@@ -664,14 +667,14 @@ void TItemWeapon::sample_dual_muzzles(Vec *primary, Vec *secondary) {
 }
 
 void TItemWeapon::update_trails() {
-    if (test_weapon_flags(0x400U) != 0U) {
+    if (test_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS) != 0U) {
         draw_weapon_at_joint(48);
         update_trail_slot(0);
         draw_weapon_at_joint(35);
         update_trail_slot(1);
         return;
     }
-    if (test_weapon_flags(1U) == 0U) {
+    if (test_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW) == 0U) {
         draw_weapon_model();
         update_trail_slot(0);
         update_trail_slot(1);
@@ -679,22 +682,27 @@ void TItemWeapon::update_trails() {
 }
 
 void TItemWeapon::render_equipped_deferred() {
-    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U)) {
+    if ((this->owner != NULL) &&
+        (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) ==
+         (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) &&
+        (test_weapon_flags(WEAPON_FLAG_HIDDEN) == 0U)) {
         this->draw_held_model();
         update_trails();
     }
 }
 
 void TItemWeapon::render_equipped_shadow() {
-    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U) &&
-        (test_weapon_flags(0x1000U) == 0U)) {
+    if ((this->owner != NULL) &&
+        (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) ==
+         (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) &&
+        (test_weapon_flags(WEAPON_FLAG_HIDDEN) == 0U) && (test_weapon_flags(WEAPON_FLAG_NO_SHADOW) == 0U)) {
         this->draw_held_model();
-        if (test_weapon_flags(0x400U) != 0U) {
+        if (test_weapon_flags(WEAPON_FLAG_MODEL_IN_BOTH_HANDS) != 0U) {
             draw_weapon_at_joint(48);
             draw_weapon_at_joint(35);
             return;
         }
-        if (test_weapon_flags(1U) == 0U) {
+        if (test_weapon_flags(WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW) == 0U) {
             draw_weapon_model();
         }
     }
@@ -702,8 +710,11 @@ void TItemWeapon::render_equipped_shadow() {
 
 void TItemWeapon::render_equipped() {
     s32 count;
-    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U)) {
-        if (test_weapon_flags(0x800U) != 0U) {
+    if ((this->owner != NULL) &&
+        (test_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED) ==
+         (WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED)) &&
+        (test_weapon_flags(WEAPON_FLAG_HIDDEN) == 0U)) {
+        if (test_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW) != 0U) {
             TEquippedWeaponDrawTask::queue_weapon(get_item_id());
             return;
         }
@@ -725,19 +736,19 @@ void TItemWeapon::update_equipped() {
     u32 frames;
     s32 count;
     s32 idle_count;
-    if (!this->test_weapon_flags(0x100)) {
-        if (this->test_weapon_flags(0x4000))
+    if (!this->test_weapon_flags(WEAPON_FLAG_NO_MODEL)) {
+        if (this->test_weapon_flags(WEAPON_FLAG_INDIRECT_EFFECT))
             this->request_particle_indirect_effect();
         ((TItemEquipBase *)this)->bind_loaded_resources();
         stage = this->get_attack_stage();
         if (stage != this->stage) {
-            this->clear_weapon_flags(0x1000000);
+            this->clear_weapon_flags(WEAPON_FLAG_ACTION_DONE);
             this->stage = stage;
         }
         if (stage >= 0)
-            this->set_weapon_flags(0x10);
+            this->set_weapon_flags(WEAPON_FLAG_ATTACKING);
         else
-            clear_weapon_flags(0x10);
+            clear_weapon_flags(WEAPON_FLAG_ATTACKING);
         if (stage >= 0 || this->owner->is_lock_on_flag_set())
             this->update_attack();
         else
@@ -778,7 +789,7 @@ void TItemWeapon::update_owned() {
     if (this->parameters->max_grind < this->grind) {
         this->grind = 0;
     }
-    if (this->parameters->flags & 8) {
+    if (this->parameters->flags & WEAPON_PARAM_NO_ATTRIBUTES) {
         p = this->attributes;
         for (i = 0; i < 3; i++) {
             u8 a = p[0];
@@ -793,7 +804,7 @@ void TItemWeapon::update_owned() {
 }
 
 void TItemWeapon::on_model_loaded() {
-    set_weapon_flags(4);
+    set_weapon_flags(WEAPON_FLAG_MODEL_LOADED);
 }
 
 s16 weapon_node_material_index;
@@ -822,18 +833,18 @@ void apply_weapon_node_material(NJS_OBJECT *) {
 }
 
 void TItemWeapon::advance_weapon_photon_phase() {
-    if (test_weapon_flags(0x02000000U) == 0U) {
+    if (test_weapon_flags(WEAPON_FLAG_PHOTON_FADING) == 0U) {
         photon_phase += 0.03f;
     } else {
         photon_phase -= 0.03f;
     }
     if (1.0f <= photon_phase) {
         photon_phase = 1.0f;
-        set_weapon_flags(0x02000000U);
+        set_weapon_flags(WEAPON_FLAG_PHOTON_FADING);
     }
     if (photon_phase <= 0.0f) {
         photon_phase = 0.0f;
-        clear_weapon_flags(0x02000000U);
+        clear_weapon_flags(WEAPON_FLAG_PHOTON_FADING);
     }
 }
 
@@ -884,7 +895,7 @@ void TItemWeapon::write_item_data(TItemData *data) {
     if (t & 0x80) {
         ok = 0;
     }
-    if (parameters->special == 0) {
+    if (parameters->special == WEAPON_SPECIAL_ID_NONE) {
         data->data1.data_u8[4] = t;
     } else {
         data->data1.data_u8[4] = 0;
@@ -903,7 +914,7 @@ void TItemWeapon::remove_owner_bonuses() {
     i = 0;
     do {
         attribute_entry = ((TObjPlayer *)(this->owner))->get_attribute_entry(i);
-        attribute_entry->area = 0;
+        attribute_entry->area = WEAPON_ATTRIBUTE_NONE;
         i += 1;
         attribute_entry->percent = 0;
     } while (i != 3);
@@ -915,13 +926,13 @@ void TItemWeapon::on_unequip() {
     }
     on_unequipped();
     clear_technique_boosts();
-    clear_weapon_flags(0x03000000);
+    clear_weapon_flags(WEAPON_FLAG_PHOTON_FADING | WEAPON_FLAG_ACTION_DONE);
 }
 
 void TItemWeapon::apply_owner_bonuses() {
     s32 i;
     apply_model_params();
-    if (!(this->parameters->flags & 8)) {
+    if (!(this->parameters->flags & WEAPON_PARAM_NO_ATTRIBUTES)) {
         for (i = 0; i != 3; i++) {
             owner->set_attribute_entry(i, (WeaponAttribute *)&this->attributes[i * 2]);
         }
@@ -929,28 +940,28 @@ void TItemWeapon::apply_owner_bonuses() {
 }
 
 void TItemWeapon::on_equip() {
-    if (effect_flags.test_flags_any(1)) {
+    if (effect_flags.test_flags_any(EQUIP_EFFECT_MODEL_REQUESTED)) {
         if (!(get_item_flags() & 0x20) && is_current_area_item_enabled()) {
             owner->set_action_provider_variant(get_motion_type());
         }
-        clear_weapon_flags(0x100);
+        clear_weapon_flags(WEAPON_FLAG_NO_MODEL);
         if (is_hidden() || owner->is_in_fixed_pose()) {
-            set_weapon_flags(8);
+            set_weapon_flags(WEAPON_FLAG_EQUIP_DONE);
         } else {
             TItemAttacker::spawn_item_timer(this, set_flag_8_unless_on_ground, 20);
             TItemEffEquip::create(tl_05, owner->get_entity_id(), 48, 157, 158);
-            if (test_weapon_flags(0x200) != 0U) {
+            if (test_weapon_flags(WEAPON_FLAG_BOTH_HANDS) != 0U) {
                 TItemEffEquip::create(tl_05, owner->get_entity_id(), 35, 157, 158);
             }
             set_sound_pitch_request(play_sound_effect(0x4000B20A, &owner->position, 0, 0), 0x300, 0);
         }
     } else {
         owner->set_action_provider_variant(0);
-        set_weapon_flags(0x100);
-        set_weapon_flags(8);
+        set_weapon_flags(WEAPON_FLAG_NO_MODEL);
+        set_weapon_flags(WEAPON_FLAG_EQUIP_DONE);
     }
     on_equipped();
-    clear_weapon_flags(0x03000000);
+    clear_weapon_flags(WEAPON_FLAG_PHOTON_FADING | WEAPON_FLAG_ACTION_DONE);
 }
 
 s32 TItemWeapon::get_joint_position(s32 joint, Vec *out) {
@@ -1021,7 +1032,7 @@ void TItemWeapon::draw_weapon_model() {
                 set_color_blend_mode(1, 4, 5, 0);
                 set_shadow_material_state();
                 if (this->model_motion == NULL) {
-                    if (this->test_weapon_flags(0x800000) != 0U) {
+                    if (this->test_weapon_flags(WEAPON_FLAG_WHOLE_MODEL) != 0U) {
                         draw_chunk_object(this->item_model);
                     } else {
                         this->draw_model_nodes(NULL);
@@ -1035,7 +1046,7 @@ void TItemWeapon::draw_weapon_model() {
             } else if (this->model_motion == NULL) {
                 if (this->test_weapon_flags(0x40) != 0U) {
                     this->apply_sign_effect(this->owner->item_node_matrices);
-                } else if (this->test_weapon_flags(0x800000) != 0U) {
+                } else if (this->test_weapon_flags(WEAPON_FLAG_WHOLE_MODEL) != 0U) {
                     draw_chunk_object(this->item_model);
                 } else {
                     this->draw_model_nodes(this->owner->item_node_matrices);
@@ -1074,7 +1085,7 @@ void TItemWeapon::draw_weapon_at_joint(s8 joint) {
 
 void TItemWeapon::release_model() {
     memset(trails, 0, sizeof(trails));
-    clear_weapon_flags(0xCU);
+    clear_weapon_flags(WEAPON_FLAG_EQUIP_DONE | WEAPON_FLAG_MODEL_LOADED);
     TItemEquipBase::release_model();
 }
 
@@ -1093,14 +1104,14 @@ TItemWeapon::~TItemWeapon() {}
 TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     s32 identified;
     u8 special;
-    set_attach_slot(6);
+    set_attach_slot(EQUIP_SLOT_WEAPON);
     parameters = (WeaponParams *)lookup_item_pmt_record(item);
     technique_boosts = get_shield_pmt_entry(parameters->technique_boost);
     photon_color_id = (s16)(s8)parameters->photon_color;
     grind = item[3];
     identified = ((TItemData *)item)->check_item_flags();
     special = parameters->special;
-    if (special == 0) {
+    if (special == WEAPON_SPECIAL_ID_NONE) {
         special_selector = (u8)(item[4] & 0xFFFFFFBF);
     } else {
         special_selector = special;
@@ -1144,14 +1155,14 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
         photon_phase = 0.0f;
     }
     set_weapon_category_flags();
-    if (parameters->flags & 1) {
-        effect_flags.set(0x20);
+    if (parameters->flags & WEAPON_PARAM_ATTACK_ITEM_EFFECT) {
+        effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     }
-    if (parameters->flags & 2) {
-        this->set_weapon_flags(0x40000);
+    if (parameters->flags & WEAPON_PARAM_RUMBLE) {
+        this->set_weapon_flags(WEAPON_FLAG_RUMBLE);
     }
-    if (parameters->flags & 4) {
-        this->set_weapon_flags(0x80000);
+    if (parameters->flags & WEAPON_PARAM_SPECIAL_RUMBLE) {
+        this->set_weapon_flags(WEAPON_FLAG_SPECIAL_RUMBLE);
     }
 }
 
@@ -1185,7 +1196,7 @@ void TItemWeapon::clear_weapon_flags(u32 mask) {
 }
 
 void TItemWeapon::set_flag_8() {
-    set_weapon_flags(8);
+    set_weapon_flags(WEAPON_FLAG_EQUIP_DONE);
 }
 
 void set_weapon_trail_joints(TItemWeapon *weapon, s32 trail, s32 start_joint, s32 end_joint) {
@@ -1214,7 +1225,7 @@ f32 TObjPlayer::query_extended_state() {
 }
 
 int TObjPlayer::is_lock_on_flag_set() {
-    return test_actor_flags(0x100000);
+    return test_actor_flags(ACTOR_FLAG_TARGET_NEAR);
 }
 
 MtxP get_model_joint_matrix(TObjPlayer *player, int joint) {

@@ -20,9 +20,14 @@ const char *bm_obj_labo_infocapsule_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_obj_labo_infocapsule_resource_descriptor = { "bm_obj_labo_infocapsule.bml",
                                                                       bm_obj_labo_infocapsule_model_names,
                                                                       bm_obj_labo_infocapsule_motion_names, 1, 0 };
-CollisionBody capsule_labo_collision_body = {
-    { 0.0f, 10.0f, 0.0f }, 3.0f, 0.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f
-};
+CollisionBody capsule_labo_collision_body = { { 0.0f, 10.0f, 0.0f },
+                                              3.0f,
+                                              0.0f,
+                                              COLLISION_SHAPE_SPHERE,
+                                              COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT |
+                                                  COLLISION_BODY_INTERACT,
+                                              { 0.0f, 0.0f, 0.0f },
+                                              0.0f };
 const char *TOCapsuleLabo::class_name = "TOCapsuleLabo";
 BmlResource *TOCapsuleLabo::model_resource;
 NJS_OBJECT *TOCapsuleLabo::light_node;
@@ -34,7 +39,8 @@ TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOQuest
     model = get_bml_model(model_resource, 0);
     texlist = get_bml_texlist(model_resource, 0);
     init_collision_body_parts(this, &capsule_labo_collision_body, 1);
-    set_indexed_flags(0, 0x1288);
+    set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ATTACK | COLLISION_BODY_NO_RESPONSE_NPC |
+                             COLLISION_BODY_NO_RESPONSE_ATTACK);
     refresh_collision_body_centers();
     register_object_by_id();
     read_set_params();

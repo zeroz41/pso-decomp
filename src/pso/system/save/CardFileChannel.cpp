@@ -10,9 +10,9 @@ s32 find_card_file_channel(const char *name) {
     s32 i;
     for (i = 0; i < 2; i++, p++) {
         switch (TAdPlayerLoadGC::find_card_file(*p, name)) {
-        case 0:
+        case MEMCARD_RESULT_OK:
             return *p;
-        case -1:
+        case MEMCARD_RESULT_BUSY:
             return -2;
         }
     }

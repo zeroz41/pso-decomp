@@ -7,13 +7,22 @@
 
 class TAdRicoRingCtrl;
 
+// TItemReverseTechPart1::state.
+enum reverse_tech_part1_state {
+    REVERSE_TECH_PART1_WAIT = 0, // until TItemReverseTechPart2::destroy_and_flag
+    REVERSE_TECH_PART1_FADE_IN = 1,
+    REVERSE_TECH_PART1_HOLD = 2,
+    REVERSE_TECH_PART1_FADE_OUT = 3,
+    REVERSE_TECH_PART1_DONE = 4,
+};
+
 class TItemReverseTechPart1 : public TObject {
 public:
     TItemReverseTechPart1(TObject *parent, NJS_TEXLIST *texlist);
     virtual ~TItemReverseTechPart1();
     virtual void run_task();
 
-    s32 state; // 0 waiting, 1 ring fading in, 2 shown, 3 fading out, 4 done
+    reverse_tech_part1_state state;
     s32 timer;
     s32 fade_in_time;
     s32 hold_time;

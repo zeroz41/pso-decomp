@@ -10,6 +10,12 @@ struct QuestObjectEntry;
 // emits its vtable).
 class TObjContainerBase : public TObjChara {
 public:
+    // The containers' mode, also kept in their saved object state's flags.
+    enum mode_id {
+        MODE_INTACT = 0,
+        MODE_BROKEN = 1,
+    };
+
     TObjContainerBase(TObject *parent, ObjectSetData *set_data);
     virtual void render();
     virtual void run_task();

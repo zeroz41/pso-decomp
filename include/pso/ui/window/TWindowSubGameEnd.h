@@ -10,6 +10,13 @@ struct TWindowMessageYesNo;
 // Main-menu "end the game" prompt: a yes/no window; yes logs out and returns to
 // character select.
 struct TWindowSubGameEnd : public TObject {
+    // The states of run_task.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_PROMPT = 1,
+        STATE_LOGGING_OUT = 2,
+    };
+
     TWindowSubGameEnd(TWindowMainMenu *parent, s32 client);
     virtual ~TWindowSubGameEnd();
     u32 state;

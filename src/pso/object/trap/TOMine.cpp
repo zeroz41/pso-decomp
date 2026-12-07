@@ -78,9 +78,11 @@ const char *bm_o_mine_model_names[9] = {
 const char *bm_o_mine_motion_names[1] = { NULL };
 BmlResourceDescriptor mine_resource_desc = { "bm_o_mine.bml", bm_o_mine_model_names, bm_o_mine_motion_names, 8, 0 };
 // TOMineTrap and the four TOMineIcon constructors install this one sphere.
+// clang-format off
 CollisionBody mine_collision_body_parts[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x18005 },
+    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_HIGH | COLLISION_BODY_ENEMY | COLLISION_BODY_OBJECT },
 };
+// clang-format on
 const char *mine_name = "TOMine";
 int mine_trap_instance_id = 1;
 f32 mine_trap_attack_power = 700.0f; // the attack power a TOMineTrap is built with
@@ -198,7 +200,7 @@ TOMine::TOMine(TObject *parent) : TObjChara(parent) {
     float_flags = 0;
     facing = 0;
     set_actor_flags(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
-    actorFlags &= ~0x40000;
+    actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 
 TOMine::~TOMine() {}
@@ -216,7 +218,7 @@ void TOMine::free_instance() {
 
 void TOMine::render() {
     s32 t;
-    if (mode == 3 && update_object_view_visibility(400.0f, 20.0f) != 0) {
+    if (mode == MODE_TRIGGERED && update_object_view_visibility(400.0f, 20.0f) != 0) {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, facing);
@@ -251,32 +253,32 @@ void TOMine::run_task() {
         this->vfunc_79();
         update_float_height();
         switch (this->mode) {
-        case 2:
-        case 0:
+        case MODE_ARMED:
+        case MODE_WAIT:
             find_target_player();
             VecCopy(&body_center, &float_position);
             VecCopy(&bodies->center, &float_position);
             return;
-        case 3:
+        case MODE_TRIGGERED:
             countdown = this->set_params[2];
             this->set_params[2] = (countdown - 1);
             if (countdown < 0) {
-                this->mode = 4;
+                this->mode = MODE_DETONATE;
             }
             switch (this->behavior) {
             default:
                 apply_float_position();
                 break;
-            case 1:
+            case BEHAVIOR_GROUP:
                 trigger_group();
                 break;
-            case 2:
+            case BEHAVIOR_FOLLOW:
                 follow_target();
                 break;
             }
             submit_cursor_candidate(this, -1);
             return;
-        case 4:
+        case MODE_DETONATE:
             detonate();
             break;
         }
@@ -303,7 +305,7 @@ void TOMine::submit_cursor_target(s32 client) {
 void TOMine::detonate() {
     s32 i;
     TObjChara *obj;
-    set_indexed_flags(0, 2);
+    set_indexed_flags(0, COLLISION_BODY_LOW);
     bodies->radius = this->trigger_radius;
     clear_battle_param_slots();
     this->check_object_collisions();
@@ -318,8 +320,8 @@ void TOMine::detonate() {
             }
         }
     }
-    this->mode = 6;
-    this->clear_player_status_flag(0, 1);
+    this->mode = MODE_DETONATED;
+    this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
     this->receive_physical_attack(0, 1.0f);
 }
 
@@ -360,7 +362,7 @@ void TOMine::trigger_group() {
             if (mine != NULL && mine != this &&
                 (mine->check_value_equals(mine_icon01_name) || mine->check_value_equals(mine_icon02_name) ||
                  mine->check_value_equals(mine_icon03_name) || mine->check_value_equals(mine_icon04_name)) &&
-                mine->behavior == 1 && mine->group_id == group_id) {
+                mine->behavior == BEHAVIOR_GROUP && mine->group_id == group_id) {
                 mine->update_trigger();
             }
         }
@@ -375,7 +377,7 @@ void TOMine::follow_target() {
     f32 prev_y;
     none_id = -1U;
     if (((this->target_id) == none_id) || ((this->target) == 0)) {
-        this->mode = 2;
+        this->mode = MODE_ARMED;
         return;
     }
     VecCopy(&prev_position, &position);
@@ -397,9 +399,9 @@ void TOMine::follow_target() {
 }
 
 void TOMine::set_armed() {
-    this->mode = 2;
-    set_indexed_flags(0, 1);
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+    this->mode = MODE_ARMED;
+    set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_UNTARGETABLE);
     calc_attach_pos();
     refresh_collision_body_centers();
     play_effect_sound();
@@ -407,8 +409,9 @@ void TOMine::set_armed() {
 
 void TOMine::update_trigger() {
     QuestObjectEntry saved;
-    if (((u16)this->entity_id >= 0x4000U) && (this->set_entry != NULL) && (access_object_saved_state(&saved, 1) != 0)) {
-        this->mode = 3;
+    if (((u16)this->entity_id >= (u32)FIRST_OBJECT_ID) && (this->set_entry != NULL) &&
+        (access_object_saved_state(&saved, 1) != 0)) {
+        this->mode = MODE_TRIGGERED;
         saved.flags = this->mode;
         send_object_state_update(&saved);
     }
@@ -455,8 +458,9 @@ f32 TOMine::receive_weapon_special_attack(TObjChara *player, CollisionBody *) {
 
 f32 TOMine::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved;
-    if (((u16)this->entity_id >= 0x4000U) && (this->set_entry != NULL) && (access_object_saved_state(&saved, 1) != 0)) {
-        this->mode = 5;
+    if (((u16)this->entity_id >= (u32)FIRST_OBJECT_ID) && (this->set_entry != NULL) &&
+        (access_object_saved_state(&saved, 1) != 0)) {
+        this->mode = MODE_DESTROYED;
         saved.flags = this->mode;
         send_object_state_update(&saved);
     }
@@ -466,7 +470,7 @@ f32 TOMine::receive_physical_attack(TObjChara *, f32) {
 void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
     s16 mode;
     mode = state->flags;
-    if (mode == 5) {
+    if (mode == MODE_DESTROYED) {
         if (live == 1) {
             play_trigger_effects();
         }
@@ -475,10 +479,10 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
         access_object_saved_state(state, 0);
         return;
     }
-    if (mode == 3) {
+    if (mode == MODE_TRIGGERED) {
         this->mode = mode;
-        set_indexed_flags(0, 1);
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_UNTARGETABLE);
         this->calc_attach_pos();
         refresh_collision_body_centers();
         this->play_effect_sound();
@@ -526,19 +530,19 @@ void TOMine::update_state() {
     group_id = (s32)this->scale.z;
     group = group_id;
     if (group < 0) {
-        this->behavior = 0;
+        this->behavior = BEHAVIOR_STAY;
         return;
     }
     if (group > 0) {
-        this->behavior = 1;
+        this->behavior = BEHAVIOR_GROUP;
         return;
     }
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-        this->behavior = 0;
+        this->behavior = BEHAVIOR_STAY;
         this->set_params[2] = 30;
         return;
     }
-    this->behavior = 2;
+    this->behavior = BEHAVIOR_FOLLOW;
 }
 
 const char *TOMine::get_name() {
@@ -577,7 +581,7 @@ s32 TOMine::select_melee_contact_body(TObjChara *attacker, f32) {
     if (is_target_in_list(attacker) == 1) {
         return 0;
     }
-    if (((s32)this->behavior == 2) && (attacker == this->target)) {
+    if (((s32)this->behavior == BEHAVIOR_FOLLOW) && (attacker == this->target)) {
         return 0;
     }
     if (attacker->is_locally_controlled()) {
@@ -590,7 +594,7 @@ int TOMine::calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *,
     if (is_target_in_list(attacker) == 1) {
         return 0;
     }
-    if (((s32)this->behavior == 2) && (attacker == this->target)) {
+    if (((s32)this->behavior == BEHAVIOR_FOLLOW) && (attacker == this->target)) {
         return 0;
     }
     if (attacker->is_locally_controlled()) {
@@ -641,7 +645,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         owner_entity_id = NO_ENTITY_ID;
     }
     player = NULL;
-    if (get_owner_entity_id() != 0xFFFF && get_owner_entity_id() < 0x1000) {
+    if (get_owner_entity_id() != NO_ENTITY_ID && get_owner_entity_id() < FIRST_ENEMY_ID) {
         player = get_player_by_client_id(get_owner_entity_id());
     }
     get_current_floor_area();
@@ -650,8 +654,8 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         is_current_area_item_enabled() == 1 && !is_boss_area()) {
         switch (kind) {
         default:
-            kind = 0;
-        case 0:
+            kind = TRAP_KIND_FIRE;
+        case TRAP_KIND_FIRE:
             attack.kind = ATTACK_KIND_FIRE;
             if (lobby_rule_settings.get_rules_active() == 1) {
                 attack.power = mine_trap_attack_power;
@@ -664,15 +668,15 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
                 attack.power = 0.0f;
             }
             break;
-        case 1:
+        case TRAP_KIND_FREEZE:
             attack.kind = ATTACK_KIND_ICE;
             attack.power = 0.0f;
             break;
-        case 2:
+        case TRAP_KIND_SLOW:
             attack.kind = ATTACK_KIND_SLOW;
             attack.power = 0.0f;
             break;
-        case 3:
+        case TRAP_KIND_CONFUSE:
             attack.kind = ATTACK_KIND_CONFUSE;
             attack.power = 0.0f;
             break;
@@ -710,7 +714,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
             light_textures = get_bml_texlist(mine_model_archive, 0);
             break;
         }
-        mode = 0;
+        mode = MODE_WAIT;
         detect_radius = 50.0f;
         trigger_radius = 50.0f;
         set_params[0] = 150;
@@ -721,7 +725,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
             set_trap_count(0);
             set_instance(1);
         }
-        behavior = 0;
+        behavior = BEHAVIOR_STAY;
         target_id = NO_ENTITY_ID;
         actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
         init_collision_body_parts(this, mine_collision_body_parts, 1);
@@ -747,7 +751,7 @@ TOMineTrap *TOMineTrap::create_placed_trap(TObjBase *owner, s16 kind, s16 slot) 
     TObjPlayer *player;
     if (enable_v2_features != 1 || owner == NULL || (id = owner->get_entity_id()) == NO_ENTITY_ID ||
         id >= FIRST_ENEMY_ID || (player = get_player_by_client_id(id)) == NULL ||
-        player->get_floor() != get_current_floor() || kind < 0 || kind >= 4 || slot < 0 || slot > 20) {
+        player->get_floor() != get_current_floor() || kind < 0 || kind >= TRAP_KIND_COUNT || slot < 0 || slot > 20) {
         return NULL;
     }
     if (is_boss_area() == 1 || !is_current_area_item_enabled()) {
@@ -775,30 +779,30 @@ void TOMineTrap::run_task() {
 
     update_float_height();
     switch (mode) {
-    case 0:
-    case 2:
+    case MODE_WAIT:
+    case MODE_ARMED:
         if (find_target_in_range() == 1) {
             set_triggered();
         }
         VecCopy(&body_center, &float_position);
         VecCopy(&bodies->center, &float_position);
         break;
-    case 3:
+    case MODE_TRIGGERED:
         if (set_params[1]-- < 0) {
             set_state();
-            send_state_packet(2);
+            send_state_packet(COMMAND_DETONATE);
         }
         apply_float_position();
         submit_cursor_candidate(this, -1);
         break;
-    case 4:
+    case MODE_DETONATE:
         attacker = get_player_by_client_id(get_owner_entity_id());
         if (attacker == NULL) {
             attacker = this;
         }
         for (i = 0; i < entity_table_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p == NULL || p == (TObjChara *)this || p->test_actor_flags(0x4000800)) {
+            if (p == NULL || p == (TObjChara *)this || p->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE)) {
                 continue;
             }
             if (p->alt_room != alt_room && p->room != room && p->room != alt_room) {
@@ -852,8 +856,8 @@ void TOMineTrap::run_task() {
                 }
             }
         }
-        mode = 5;
-        clear_player_status_flag(0, 1);
+        mode = MODE_DESTROYED;
+        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         play_trigger_effects();
         queue_destruction();
         break;
@@ -861,15 +865,15 @@ void TOMineTrap::run_task() {
 }
 
 void TOMineTrap::set_armed() {
-    this->mode = 2;
-    this->set_indexed_flags(0, 1);
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+    this->mode = MODE_ARMED;
+    this->set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_UNTARGETABLE);
 }
 
 void TOMineTrap::set_triggered() {
-    this->mode = 3;
-    this->set_indexed_flags(0, 1);
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFBFFFF);
+    this->mode = MODE_TRIGGERED;
+    this->set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_UNTARGETABLE);
 }
 
 s32 TOMineTrap::find_target_in_range() {
@@ -917,7 +921,7 @@ s32 TOMineTrap::find_target_in_range() {
 }
 
 void TOMineTrap::set_state() {
-    this->mode = 4;
+    this->mode = MODE_DETONATE;
 }
 
 void TOMineTrap::spawn_blast_particle() {
@@ -946,9 +950,9 @@ void TOMineTrap::spawn_blast_particle() {
 
 f32 TOMineTrap::receive_physical_attack(TObjChara *attacker, f32) {
     switch (mode) {
-    case 0:
-    case 1:
-    case 2:
+    case MODE_WAIT:
+    case MODE_UNUSED:
+    case MODE_ARMED:
         if ((attacker != NULL) && attacker->check_value_equals(TOMineTrap::class_name)) {
             set_triggered();
             if (set_params[1] > 15) {
@@ -956,16 +960,16 @@ f32 TOMineTrap::receive_physical_attack(TObjChara *attacker, f32) {
             }
             break;
         }
-    case 3:
+    case MODE_TRIGGERED:
         set_state();
-        send_state_packet(2);
+        send_state_packet(COMMAND_DETONATE);
         break;
     }
     return 0.0f;
 }
 
 void TOMineTrap::send_state_packet(u16 idx) {
-    if (idx < 3) {
+    if (idx < COMMAND_COUNT) {
         G_TriggerTrap_6x80 packet;
         packet.init();
         packet.header.client_id = this->entity_id;
@@ -995,29 +999,29 @@ void handle_6x80_trigger_trap(game_subcommand *subcommand) {
             continue;
         }
         switch (packet->what) {
-        case 0:
+        case TOMineTrap::COMMAND_ARM_UNUSED:
             switch (p->get_mode()) {
-            case 0:
-            case 1:
+            case TOMine::MODE_WAIT:
+            case TOMine::MODE_UNUSED:
                 p->set_armed();
                 break;
             }
             break;
-        case 1:
+        case TOMineTrap::COMMAND_TRIGGER_UNUSED:
             switch (p->get_mode()) {
-            case 0:
-            case 1:
-            case 2:
+            case TOMine::MODE_WAIT:
+            case TOMine::MODE_UNUSED:
+            case TOMine::MODE_ARMED:
                 p->set_triggered();
                 break;
             }
             break;
-        case 2:
+        case TOMineTrap::COMMAND_DETONATE:
             switch (p->get_mode()) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
+            case TOMine::MODE_WAIT:
+            case TOMine::MODE_UNUSED:
+            case TOMine::MODE_ARMED:
+            case TOMine::MODE_TRIGGERED:
                 p->set_state();
                 break;
             }
@@ -1088,7 +1092,7 @@ TOMineDisp::TOMineDisp(TObject *parent, u16 client) : TObjBase(parent) {
     color.r = 0.0f;
     color.g = 0.0f;
     color.b = 0.0f;
-    state = 0;
+    state = STATE_HIDDEN;
     pad_90 = 0;
 }
 
@@ -1098,18 +1102,18 @@ void TOMineDisp::run_task() {
     TOMine *mine = static_cast<TOMine *>(this->m_up);
     TObjPlayer *player;
     switch (this->state) {
-    case 0:
+    case STATE_HIDDEN:
         player = get_player_by_client_id(this->client_id);
         if (player != NULL && player->is_locally_controlled() && can_see_traps(player)) {
             if (horizontal_distance_squared(&position, &player->position) <= 40000.0f ||
                 player->get_room() == this->get_room()) {
-                this->state = 2;
+                this->state = STATE_VISIBLE;
             }
         }
         break;
     case 3:
         break;
-    case 2:
+    case STATE_VISIBLE:
         mine->submit_cursor_target(this->client_id);
         VecCopy(&this->position, (const Vec *)(((TOMineTrap *)mine)->get_mine_data_ptr()));
         break;
@@ -1123,7 +1127,7 @@ void TOMineDisp::render() {
     if (id != this->client_id) {
         return;
     }
-    if (this->state != 2) {
+    if (this->state != STATE_VISIBLE) {
         return;
     }
     if (this->update_object_view_visibility(400.0f, 20.0f) == 0) {
@@ -1161,7 +1165,7 @@ void TOMineTrapDisp::run_task() {
 
     d = static_cast<TOMine *>(m_up);
     switch (state) {
-    case 0:
+    case STATE_HIDDEN:
         hit = 0;
         if (TOMineTrap::get_instance() == 1) {
             for (i = 0; i < 4; i++) {
@@ -1181,12 +1185,12 @@ void TOMineTrapDisp::run_task() {
             }
         }
         if (hit != 0) {
-            state = 2;
+            state = STATE_VISIBLE;
         }
         return;
     case 1:
         break;
-    case 2:
+    case STATE_VISIBLE:
         d->submit_cursor_target(client_id);
         VecCopy(&position, (const Vec *)(((TOMineTrap *)d)->get_mine_data_ptr()));
         break;
@@ -1196,7 +1200,7 @@ void TOMineTrapDisp::run_task() {
 }
 
 s32 TOMineDisp::matches_id(u16 id) {
-    if (id == client_id && state != 2) {
+    if (id == client_id && state != STATE_VISIBLE) {
         return 1;
     }
     return 0;

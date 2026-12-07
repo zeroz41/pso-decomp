@@ -25,6 +25,31 @@ struct TObjEneEpsilonGuardParams {
 };
 
 struct TObjEneEpsilonGuard : public TObjEneEpsilon {
+    // The mode numbers, by what their handler in dispatch_action does.
+    enum state_id {
+        STATE_FOLLOW_BODY = 0, // handle_event: intangible, keeps the follows-the-body flag set
+        STATE_MOVE_OUT = 1,    // state_move_out
+        STATE_ORBIT = 2,       // state_orbit
+        STATE_FADE_OUT = 3,    // state_fade_out
+        STATE_BREAK = 4,       // handle_break_state
+        STATE_DESTROY = 5,     // handle_message: queue_destruction
+    };
+
+    // The steps (state_step) of state_orbit.
+    enum orbit_step_id {
+        ORBIT_STEP_START = 0,  // picks the orbit direction
+        ORBIT_STEP_ORBIT = 1,  // circles the body
+        ORBIT_STEP_PAUSED = 2, // while the body pauses the orbit
+    };
+
+    // effect_step: update_effect_attack's steps.
+    enum effect_step_id {
+        EFFECT_STEP_START = 0,  // creates the emitter
+        EFFECT_STEP_GROW = 1,   // the effect grows to full size
+        EFFECT_STEP_HOLD = 2,   // attack_hold_frames
+        EFFECT_STEP_SHRINK = 3, // the effect shrinks away
+    };
+
     TObjEneEpsilonGuard(TObject *parent, TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,
                         s32 angle);
     virtual ~TObjEneEpsilonGuard();
@@ -50,21 +75,22 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     virtual void render();
     virtual void run_task();
     virtual void dispatch_action(u32 state, s32 msg);
-    s32 state_step;            // sub-step of the current state (orbit 0/1/2; 1 once the break is done)
-    s32 break_timer;           // frames counted in the break state
-    s32 orbit_angle;           // angle around the body handed to set_orbit_destination
-    s32 orbit_angle_step;      // added to orbit_angle each frame (state_orbit)
-    TParticleCtrl *emitter;    // queued for destruction with the guard
-    NJS_OBJECT *effect_model;  // BML model 3, drawn by render_guard_effect
-    NJS_MOTION *effect_motion; // BML motion 3
-    s32 effect_step;           // sub-step of update_effect_attack (grow, hold, shrink)
-    s32 effect_timer;          // frames the effect is held (update_effect_attack)
-    f32 effect_frame;          // motion frame of effect_motion
-    f32 effect_scale;          // 0..1 scale of the effect model and of model_desc[1]
-    TObjCollidable *collider;  // the second collision body (model_desc[1]), built in init_model_and_state
-    Vec effect_anchor;         // filled by the camera-ctrl callback; the effects spawn there
-    s32 flags;                 // state bits; bit 4 while it follows the body
-    u16 body_id;               // entity id of the TObjEneEpsilonBody that spawned it
+    // sub-step of the current state (orbit_step_id in the orbit; 1 once the break is done)
+    s32 state_step;
+    s32 break_timer;            // frames counted in the break state
+    s32 orbit_angle;            // angle around the body handed to set_orbit_destination
+    s32 orbit_angle_step;       // added to orbit_angle each frame (state_orbit)
+    TParticleCtrl *emitter;     // queued for destruction with the guard
+    NJS_OBJECT *effect_model;   // BML model 3, drawn by render_guard_effect
+    NJS_MOTION *effect_motion;  // BML motion 3
+    effect_step_id effect_step; // sub-step of update_effect_attack (grow, hold, shrink)
+    s32 effect_timer;           // frames the effect is held (update_effect_attack)
+    f32 effect_frame;           // motion frame of effect_motion
+    f32 effect_scale;           // 0..1 scale of the effect model and of model_desc[1]
+    TObjCollidable *collider;   // the second collision body (model_desc[1]), built in init_model_and_state
+    Vec effect_anchor;          // filled by the camera-ctrl callback; the effects spawn there
+    s32 flags;                  // state bits; bit 4 while it follows the body
+    u16 body_id;                // entity id of the TObjEneEpsilonBody that spawned it
     u8 pad_472[0x4A];
     TObjEnemyColorFade fade;
     static TObjEneEpsilonGuard *create(TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,

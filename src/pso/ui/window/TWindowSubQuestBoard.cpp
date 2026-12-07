@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
 #include "pso/ui/window/TWindowBase.h"
@@ -49,7 +50,7 @@ TWindowSubQuestBoard::TWindowSubQuestBoard(TObject *object, s32 client) : TObjec
     this->client = client;
     select_window = new TWindowSubQuestBoardSelect();
     this->quest_thread_board = NULL;
-    this->state = 0;
+    this->state = STATE_INIT;
     TWindowCtrl::set_quest_board_open();
 }
 
@@ -63,31 +64,31 @@ TWindowSubQuestBoard::~TWindowSubQuestBoard() {
 
 void TWindowSubQuestBoard::run_task() {
     switch (this->state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_OPEN_SELECT:
         select_window->clear_decided();
-        this->state = 2;
-    case 2:
+        this->state = STATE_SELECT;
+    case STATE_SELECT:
         if (select_window->is_cancelled()) {
             parent_menu->on_submenu_closed();
-            this->state = 5;
+            this->state = STATE_CLOSED;
             break;
         }
         if (select_window->is_open()) {
-            this->state = 3;
+            this->state = STATE_OPEN_THREAD_BOARD;
         }
         break;
-    case 3:
+    case STATE_OPEN_THREAD_BOARD:
         this->quest_thread_board =
             TQuestThreadBoard::create_instance(quest_board_handlers[(s8)select_window->get_page_index()].label);
-        this->state = 4;
-    case 4:
+        this->state = STATE_THREAD_BOARD;
+    case STATE_THREAD_BOARD:
         if (!this->quest_thread_board->all_parents_unqueued_for_destruction()) {
             this->quest_thread_board = NULL;
-            this->state = 1;
+            this->state = STATE_OPEN_SELECT;
         }
         break;
-    case 5:
+    case STATE_CLOSED:
         break;
     }
 }
@@ -123,7 +124,7 @@ TWindowSubOption::TWindowSubOption(TWindowMainMenu *parent, s32 client) : TObjec
     client_id = client;
     menu = create_option_menu_window();
     value_window = 0;
-    state = 0;
+    state = STATE_INIT;
 }
 
 TWindowSubOption::~TWindowSubOption() {
@@ -140,33 +141,33 @@ TWindowSubOption::~TWindowSubOption() {
 void TWindowSubOption::run_task() {
     s32 t;
     switch (state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_OPEN_MENU:
         if (value_window != 0U) {
             value_window->close();
             value_window = 0U;
         }
         menu->clear_flag_and_release();
-        state = 2;
-    case 2:
+        state = STATE_MENU;
+    case STATE_MENU:
         if (menu->is_cancelled()) {
             parent->on_submenu_closed();
-            state = 5;
+            state = STATE_CLOSED;
             break;
         }
         if (menu->is_decided()) {
-            state = 3;
+            state = STATE_OPEN_VALUE_WINDOW;
         }
         break;
-    case 3:
+    case STATE_OPEN_VALUE_WINDOW:
         t = menu->get_selected_value();
         value_window = create_option_value_window(t);
-        state = 4;
-    case 4:
+        state = STATE_VALUE_WINDOW;
+    case STATE_VALUE_WINDOW:
         this->update_photon_selection();
         update_quest_board_card_flags();
         if (value_window->is_cancelled()) {
-            state = 1;
+            state = STATE_OPEN_MENU;
         }
         break;
     }
@@ -177,17 +178,22 @@ void TWindowSubOption::render() {}
 TWindowMenu *TWindowSubOption::create_option_menu_window() {
     TWindowMenu *titled_window_menu;
 
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(21), 6,
-                                                   TWindowSubStatusDisp::get_message_10(42), client_id);
+    titled_window_menu = create_titled_window_menu(
+        get_window_layout_position(21), 6, TWindowSubStatusDisp::get_message_10(TEXT_MENU_OPTIONS_TITLE), client_id);
     if (!is_split_screen()) {
-        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(102)), 6, 0);
+        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION)), 6,
+                                           GAME_OPTION_MAP_DIRECTION);
     }
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(103)), 6, 1);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(104)), 6, 2);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(105)), 6, 3);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(106)), 6, 4);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG)), 6,
+                                       GAME_OPTION_BUTTON_CONFIG);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION)), 6,
+                                       GAME_OPTION_CURSOR_POSITION);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED)), 6,
+                                       GAME_OPTION_MESSAGE_SPEED);
+    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_RUMBLE)), 6, GAME_OPTION_RUMBLE);
     if (!is_split_screen()) {
-        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(110)), 6, 5);
+        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT)), 6,
+                                           GAME_OPTION_AUTO_DISCONNECT);
     }
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(195.0f);
@@ -202,46 +208,46 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
     s32 flag;
     window = TWindowCheckBox::create(get_window_layout_position(22), &option_value_window_size, (s32)client_id);
     switch (option) {
-    case 0:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(102));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(111), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(112), 1);
+    case GAME_OPTION_MAP_DIRECTION:
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION_FIXED), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAP_DIRECTION_NON_FIXED), 1);
         value = is_card_flag_set(client_id);
         break;
-    case 1:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(103));
-        window->draw_status(TWindowSubStatusDisp::get_message_10(113), 0);
-        window->draw_status(TWindowSubStatusDisp::get_message_10(114), 1);
+    case GAME_OPTION_BUTTON_CONFIG:
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG));
+        window->draw_status(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG_L_CAMERA), 0);
+        window->draw_status(TWindowSubStatusDisp::get_message_10(TEXT_MENU_BUTTON_CONFIG_R_CAMERA), 1);
         value = TWindowKeyBoardHard::test_card_flag_2(client_id);
         break;
-    case 2:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(104));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(115), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(116), 1);
+    case GAME_OPTION_CURSOR_POSITION:
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION_SAVED), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION_NON_SAVED), 1);
         value = test_keyboard_card_flag4(client_id);
         break;
-    case 4:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(106));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(166), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(167), 1);
+    case GAME_OPTION_RUMBLE:
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RUMBLE));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ON), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_OFF), 1);
         flag = TWindowKeyBoardHard::test_card_flag_8(client_id);
         vibration = flag;
         value = (s16)flag;
         break;
-    case 3:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(105));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(117), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(118), 1);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(119), 2);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(120), 3);
+    case GAME_OPTION_MESSAGE_SPEED:
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_SLOW), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_NORMAL), 1);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_FAST), 2);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_VERY_FAST), 3);
         value = TWindowSubStatusDisp::get_card_window_flags(client_id);
         break;
-    case 5:
-        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(110));
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(121), 0);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(122), 1);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(123), 2);
-        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(124), 3);
+    case GAME_OPTION_AUTO_DISCONNECT:
+        window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT));
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_15_MINUTES), 0);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_30_MINUTES), 1);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_45_MINUTES), 2);
+        window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_60_MINUTES), 3);
         value = get_idle_timeout_setting(client_id);
         break;
     }
@@ -258,22 +264,22 @@ void TWindowSubOption::update_quest_board_card_flags() {
     selected_menu_value = menu->get_selected_value();
     value = value_window->update_selected_item();
     switch (selected_menu_value) {
-    case 0:
+    case GAME_OPTION_MAP_DIRECTION:
         set_card_flags_direct(client_id, value);
         return;
-    case 1:
+    case GAME_OPTION_BUTTON_CONFIG:
         set_card_flags_scaled(client_id, value);
         return;
-    case 2:
+    case GAME_OPTION_CURSOR_POSITION:
         set_card_flag_4(client_id, value);
         return;
-    case 4:
+    case GAME_OPTION_RUMBLE:
         clear_card_window_flags(client_id, value);
         return;
-    case 3:
+    case GAME_OPTION_MESSAGE_SPEED:
         set_card_window_flags(client_id, value);
         return;
-    case 5:
+    case GAME_OPTION_AUTO_DISCONNECT:
         set_board_flags(client_id, value);
         return;
     }
@@ -285,7 +291,7 @@ void TWindowSubOption::update_photon_selection() {
 
     selected_menu_value = menu->get_selected_value();
     value = value_window->update_selected_item();
-    if ((selected_menu_value == 4) && ((s8)vibration != value)) {
+    if ((selected_menu_value == GAME_OPTION_RUMBLE) && ((s8)vibration != value)) {
         (vibration) = (u8)value;
         if ((s8)vibration == 0) {
             start_pad_rumble_client(0xC0, 15, (s16)client_id);

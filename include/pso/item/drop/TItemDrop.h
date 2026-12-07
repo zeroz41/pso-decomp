@@ -21,6 +21,19 @@ struct ItemDropLevelRange {
     u8 hi;
 };
 
+// The kinds in ItemDropTable::enemy_drop_kind and box_kind_weights, named
+// after the item type (and armor group) select_enemy_drop and
+// select_box_item give each one. box_kind_weights has a 7th kind (6) with no
+// case: select_box_item drops nothing for it.
+enum drop_kind_id {
+    DROP_KIND_WEAPON = 0,
+    DROP_KIND_FRAME = 1,
+    DROP_KIND_SHIELD = 2,
+    DROP_KIND_UNIT = 3,
+    DROP_KIND_TOOL = 4,
+    DROP_KIND_MESETA = 5,
+};
+
 // The common drop table of the current section ID and difficulty
 // (ItemPT<mode><difficulty><section>.rel from ItemPT.gsl). Most tables have
 // one column per area group (10) and one row per choice; a weight of 0 is

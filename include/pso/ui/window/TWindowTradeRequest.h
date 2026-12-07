@@ -8,6 +8,14 @@
 struct TWindowMessageYesNo;
 
 struct TWindowTradeRequest : public TObject {
+    // The states of run_task.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_PROMPT = 1,
+        STATE_ACCEPTED = 2,
+        STATE_DECLINED = 3,
+    };
+
     TWindowTradeRequest(TObject *parent);
     virtual ~TWindowTradeRequest();
     static const char *class_name;

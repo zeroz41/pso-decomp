@@ -70,7 +70,7 @@ TBoss6Tube::TBoss6Tube(TObject *parent) : TObject(parent) {
     scroll_phase = 0;
     TBoss6Tube::reset_state();
     timer = 0;
-    state = BOSS6_TUBE_STATE_COUNTDOWN;
+    state = STATE_COUNTDOWN;
 }
 
 TBoss6Tube::~TBoss6Tube() {
@@ -80,14 +80,14 @@ TBoss6Tube::~TBoss6Tube() {
 void TBoss6Tube::run_task() {
     if ((run_task_check_stub() == 0) && (TObjEneDD::query_teammate_state() == 0)) {
         switch (state) {
-        case BOSS6_TUBE_STATE_COUNTDOWN:
+        case STATE_COUNTDOWN:
             update_timer();
             return;
-        case BOSS6_TUBE_STATE_WARP:
+        case STATE_WARP:
             spawn_trap();
             update_scroll_delta();
             return;
-        case BOSS6_TUBE_STATE_WOBBLE:
+        case STATE_WOBBLE:
             update_wobble();
             break;
         }
@@ -98,7 +98,7 @@ void TBoss6Tube::update_timer() {
     timer = timer + 1;
     if ((s32)timer >= 270) {
         timer = 0;
-        state = BOSS6_TUBE_STATE_WARP;
+        state = STATE_WARP;
         play_sound_effect(0x4003351F, 0, 0, 0);
         TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
     }
@@ -162,41 +162,41 @@ f32 TBoss6Tube::scale_by_const(f32 value) {
 void TBoss6Tube::render() {
     f32 lo = -1600.0f;
     f32 hi = 2400.0f;
-    s32 mode;
+    render_mode_id mode;
     f32 start;
     f32 y;
     s32 i;
     if (TObjEneDD::query_teammate_state() != 0) {
         return;
     }
-    mode = 0;
+    mode = RENDER_MODE_DEFAULT;
     switch (plot_falz->get_scene_state()) {
-    case BOSS6_PLOT_STATE_VS_TYPE1: {
+    case TBoss6PlotFalz::STATE_VS_TYPE1: {
         f32 v = TBoss6PlotFalz::get_value();
         if (v < (-10.0f)) {
-            mode = 1;
+            mode = RENDER_MODE_LOWER;
         } else if (v > 100.0f) {
-            mode = 2;
+            mode = RENDER_MODE_UPPER;
         }
         break;
     }
-    case BOSS6_PLOT_STATE_DEMO_START:
-    case BOSS6_PLOT_STATE_DEMO_DED_T1:
-        mode = 3;
+    case TBoss6PlotFalz::STATE_DEMO_START:
+    case TBoss6PlotFalz::STATE_DEMO_DED_T1:
+        mode = RENDER_MODE_FULL;
         break;
     }
     switch (mode) {
-    case 0:
+    case RENDER_MODE_DEFAULT:
         break;
-    case 1:
+    case RENDER_MODE_LOWER:
         lo = -4800.0f;
         hi = 1600.0f;
         break;
-    case 2:
+    case RENDER_MODE_UPPER:
         lo = -800.0f;
         hi = 5600.0f;
         break;
-    case 3:
+    case RENDER_MODE_FULL:
         lo = -4800.0f;
         hi = 5600.0f;
         break;
@@ -221,11 +221,11 @@ s32 TBoss6Tube::run_task_check_stub() {
 
 void TBoss6Tube::start_wobble() {
     timer = 0;
-    state = BOSS6_TUBE_STATE_WOBBLE;
+    state = STATE_WOBBLE;
 }
 
-// BOSS6_TUBE_STATE_WARP: spawn the trap and run update_scroll_delta.
+// TBoss6Tube::STATE_WARP: spawn the trap and run update_scroll_delta.
 void TBoss6Tube::activate_warp() {
-    state = BOSS6_TUBE_STATE_WARP;
+    state = STATE_WARP;
     play_sound_effect(0x4003351F, 0, 0, 0);
 }

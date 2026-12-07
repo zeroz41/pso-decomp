@@ -18,7 +18,8 @@ class HelpItemStatCompareRow;
 // Layout tables of the help item window (cols, rows, then the records read by
 // init_window_layout_entries).
 
-// item_layout_entries: six type-11 points, the item icon sprite and a row of text and value entries.
+// item_layout_entries: six LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW points, the item icon sprite and a row of
+// text and value entries.
 struct HelpItemLayout {
     u32 cols;
     u32 rows;

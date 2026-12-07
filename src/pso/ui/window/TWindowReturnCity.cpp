@@ -3,6 +3,7 @@
 #include "pso/npc/TNpcPlayer.h"
 #include "pso/player/LocalClientId.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowReturnCity.h"
 #include "pso/ui/window/TWindowMessageYesNo.h"
 
@@ -47,13 +48,14 @@ TWindowReturnCity::TWindowReturnCity(TObject *parent, s32 client) : TObject(pare
     m_name = class_name;
     this->client = client;
     yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
-    yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(67),
-                                                get_window_layout_position(35), 206.0f);
+    yes_no_window->open_yes_no_prompt_with_text(
+        TWindowSubStatusDisp::get_message_10(TEXT_MENU_RETURN_TO_PIONEER_2_PROMPT), get_window_layout_position(35),
+        206.0f);
     yes_no_window->set_menu_selected_index(1);
     TWindowCtrl::hide_client_lock_on_window(this->client);
     TWindowCtrl::set_close_flag();
     TWindowCtrl::set_return_city_open();
-    state = 0;
+    state = STATE_INIT;
 }
 
 TWindowReturnCity::~TWindowReturnCity() {
@@ -69,17 +71,17 @@ void TWindowReturnCity::run_task() {
     s32 selected_value;
     if (TLobby::connection_lost != 1) {
         switch (state) {
-        case 2:
+        case STATE_DONE:
             break;
-        case 0:
-            state = 1;
-        case 1:
+        case STATE_INIT:
+            state = STATE_PROMPT;
+        case STATE_PROMPT:
             if ((query_battle_state() == 0) || ((s32)TWindowReturnCity::client_scan_index != 4)) {
                 TWindowCtrl::clear_return_city_open();
                 TWindowCtrl::show_client_lock_on_window(client);
                 TWindowCtrl::clear_flag_2();
                 queue_destruction();
-                state = 2;
+                state = STATE_DONE;
                 return;
             }
             if (yes_no_window->is_cancelled()) {
@@ -87,7 +89,7 @@ void TWindowReturnCity::run_task() {
                 TWindowCtrl::show_client_lock_on_window(client);
                 TWindowCtrl::clear_flag_2();
                 queue_destruction();
-                state = 2;
+                state = STATE_DONE;
                 return;
             }
             if (yes_no_window->is_child_visible()) {
@@ -95,14 +97,14 @@ void TWindowReturnCity::run_task() {
                 if (selected_value == 0) {
                     TWindowReturnCity::client_scan_index = client;
                     new TScreenFadeOut(tl_00, return_to_city_after_defeat);
-                    state = 2;
+                    state = STATE_DONE;
                 }
                 if (selected_value == 1) {
                     TWindowCtrl::clear_return_city_open();
                     TWindowCtrl::show_client_lock_on_window(client);
                     TWindowCtrl::clear_flag_2();
                     queue_destruction();
-                    state = 2;
+                    state = STATE_DONE;
                 }
             }
             break;

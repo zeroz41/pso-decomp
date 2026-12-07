@@ -78,8 +78,8 @@ void copy_texlist(NJS_TEXLIST *dst, NJS_TEXLIST *src);
 
 struct Boss6BodySpawnParams;
 
-// One row per body motion. update_motion_tracks loops a mode 0 row, holds a
-// mode 2 row on its last frame and goes on to row `next`.
+// One row per body motion. update_motion_tracks loops a BOSS6_MOTION_MODE_LOOP row, holds a
+// BOSS6_MOTION_MODE_CHAIN row on its last frame and goes on to row `next`.
 struct TBoss6Type2Motion {
     s32 mode;
     s32 next;
@@ -87,48 +87,48 @@ struct TBoss6Type2Motion {
     f32 speed;     // frames per update
 };
 
-// The second form's actions: the rows of boss6_type2_battle_actions, named as the table names them.
-enum TBoss6Type2_action {
-    BOSS6_TYPE2_ACTION_WAIT = 0,
-    BOSS6_TYPE2_ACTION_INFO_STAT = 1,
-    BOSS6_TYPE2_ACTION_SEARCH = 2,
-    BOSS6_TYPE2_ACTION_NIRAMU = 3,
-    BOSS6_TYPE2_ACTION_WALK_CMN = 4,
-    BOSS6_TYPE2_ACTION_WALK_DEF = 5,
-    BOSS6_TYPE2_ACTION_WALK_CMN_X1 = 6,
-    BOSS6_TYPE2_ACTION_WALK_CMN_X2 = 7,
-    BOSS6_TYPE2_ACTION_WALK_CMN_X3 = 8,
-    BOSS6_TYPE2_ACTION_WALK_DEF_X1 = 9,
-    BOSS6_TYPE2_ACTION_WALK_DEF_X2 = 10,
-    BOSS6_TYPE2_ACTION_WALK_DEF_X3 = 11,
-    BOSS6_TYPE2_ACTION_KAMAE = 12,
-    BOSS6_TYPE2_ACTION_BKJUMP = 13,
-    BOSS6_TYPE2_ACTION_DPB = 14,
-    BOSS6_TYPE2_ACTION_IAI_L = 15,
-    BOSS6_TYPE2_ACTION_IAI_R = 16,
-    BOSS6_TYPE2_ACTION_IAI_F = 17,
-    BOSS6_TYPE2_ACTION_IAI_L2 = 18,
-    BOSS6_TYPE2_ACTION_IAI_R2 = 19,
-    BOSS6_TYPE2_ACTION_IAI_F2 = 20,
-    BOSS6_TYPE2_ACTION_IAI_L3 = 21,
-    BOSS6_TYPE2_ACTION_IAI_R3 = 22,
-    BOSS6_TYPE2_ACTION_IAI_F3 = 23,
-    BOSS6_TYPE2_ACTION_CHG_TO_BSK = 24,
-    BOSS6_TYPE2_ACTION_BSK_AGAIN = 25,
-    BOSS6_TYPE2_ACTION_CHG_TO_CMN = 26,
-    BOSS6_TYPE2_ACTION_B_WAIT = 27,
-    BOSS6_TYPE2_ACTION_B_BJ_WAIT = 28,
-    BOSS6_TYPE2_ACTION_B_WALK_X1 = 29,
-    BOSS6_TYPE2_ACTION_B_WALK_X2 = 30,
-    BOSS6_TYPE2_ACTION_B_WALK_X3 = 31,
-    BOSS6_TYPE2_ACTION_B_WALK_X4 = 32,
-    BOSS6_TYPE2_ACTION_B_WALK_X5 = 33,
-    BOSS6_TYPE2_ACTION_WAITNEXT = 34,
-    BOSS6_TYPE2_ACTION_DEAD = 35,
-    BOSS6_TYPE2_ACTION_COUNT = 36,
-};
-
 struct TBoss6Type2 : public TObjEnemy {
+    // The second form's actions: the rows of boss6_type2_battle_actions, named as the table names them.
+    enum action_id {
+        ACTION_WAIT = 0,
+        ACTION_INFO_STAT = 1,
+        ACTION_SEARCH = 2,
+        ACTION_NIRAMU = 3,
+        ACTION_WALK_CMN = 4,
+        ACTION_WALK_DEF = 5,
+        ACTION_WALK_CMN_X1 = 6,
+        ACTION_WALK_CMN_X2 = 7,
+        ACTION_WALK_CMN_X3 = 8,
+        ACTION_WALK_DEF_X1 = 9,
+        ACTION_WALK_DEF_X2 = 10,
+        ACTION_WALK_DEF_X3 = 11,
+        ACTION_KAMAE = 12,
+        ACTION_BKJUMP = 13,
+        ACTION_DPB = 14,
+        ACTION_IAI_L = 15,
+        ACTION_IAI_R = 16,
+        ACTION_IAI_F = 17,
+        ACTION_IAI_L2 = 18,
+        ACTION_IAI_R2 = 19,
+        ACTION_IAI_F2 = 20,
+        ACTION_IAI_L3 = 21,
+        ACTION_IAI_R3 = 22,
+        ACTION_IAI_F3 = 23,
+        ACTION_CHG_TO_BSK = 24,
+        ACTION_BSK_AGAIN = 25,
+        ACTION_CHG_TO_CMN = 26,
+        ACTION_B_WAIT = 27,
+        ACTION_B_BJ_WAIT = 28,
+        ACTION_B_WALK_X1 = 29,
+        ACTION_B_WALK_X2 = 30,
+        ACTION_B_WALK_X3 = 31,
+        ACTION_B_WALK_X4 = 32,
+        ACTION_B_WALK_X5 = 33,
+        ACTION_WAITNEXT = 34,
+        ACTION_DEAD = 35,
+        ACTION_COUNT = 36,
+    };
+
     void update_collision_bodies();
     TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params);
     virtual ~TBoss6Type2();
@@ -167,8 +167,10 @@ struct TBoss6Type2 : public TObjEnemy {
     u32 berserk_wait_count; // B_WAIT / B_BJ_WAIT entries since CHG_TO_BSK
     s32 low_hp;             // set once hp_ratio drops below 1/3 (trigger_screen_pos)
     u32 target_mode;        // OlgaFlowType2ActionMsg::target_mode
-    s32 variant;            // boss6_type2_variant_id_table; set_target_state's second value
-    u32 target_state;       // OlgaFlowType2ActionMsg::target_state
+    // An attack_kind_id (ATTACK_KIND_FIRE .. ATTACK_KIND_LIGHT) from boss6_type2_variant_id_table; set_target_state's
+    // second value. The element with the lowest resistance, and the only technique kind that hurts while berserk.
+    s32 variant;
+    u32 target_state; // OlgaFlowType2ActionMsg::target_state
     // init_segment_range copies param_block here and points param_block at it.
     ActorParamBlock params_copy;
     s16 segment_max; // the largest of the set entry's five segment values

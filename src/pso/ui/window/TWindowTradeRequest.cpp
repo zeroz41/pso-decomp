@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/ui/window/TWindowMessageYesNo.h"
 #include "pso/ui/window/TWindowTradeRequest.h"
@@ -26,7 +27,7 @@ TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
     if (player != NULL) {
         text_builder_append(player->get_name());
     }
-    text_builder_append(TWindowSubStatusDisp::get_message_10(217));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_PROPOSAL_RECEIVED_PROMPT));
     dialog = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
     const NJS_POINT2 *position = get_window_layout_position(178);
     dialog->open_yes_no_prompt_with_text(get_shared_text_buffer(), position, 260.0f);
@@ -37,7 +38,7 @@ TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
     }
     TWindowCtrl::disable_client_main_menu(local_client_id);
     TWindowCtrl::hide_client_lock_on_window(local_client_id);
-    state = 0;
+    state = STATE_INIT;
 }
 
 TWindowTradeRequest::~TWindowTradeRequest() {
@@ -51,7 +52,7 @@ TWindowTradeRequest::~TWindowTradeRequest() {
     if (player != NULL) {
         player->init_parts();
     }
-    if (state == 2U) {
+    if (state == (u32)STATE_ACCEPTED) {
         TWindowCtrl::try_open_battle_menu(local_client_id, 0x1D);
     }
 }
@@ -59,12 +60,12 @@ TWindowTradeRequest::~TWindowTradeRequest() {
 void TWindowTradeRequest::run_task() {
     s32 slot;
     switch (state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_PROMPT:
         if (dialog->is_cancelled()) {
             TWindowTradeRequest::reset_trade();
             TWindowTradeRequest::close_request_window();
-            state = 3;
+            state = STATE_DECLINED;
             break;
         }
         if (dialog->is_child_visible()) {
@@ -72,17 +73,17 @@ void TWindowTradeRequest::run_task() {
             if (slot == 0) {
                 send_trade_proposal_modify();
                 TWindowTradeRequest::close_request_window();
-                state = 2;
+                state = STATE_ACCEPTED;
             }
             if (slot == 1) {
                 TWindowTradeRequest::reset_trade();
                 TWindowTradeRequest::close_request_window();
-                state = 3;
+                state = STATE_DECLINED;
             }
         }
         break;
-    case 2:
-    case 3:
+    case STATE_ACCEPTED:
+    case STATE_DECLINED:
     default:
         break;
     }

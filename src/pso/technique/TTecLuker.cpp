@@ -56,8 +56,17 @@
 #include "pso/object/base/AttackKind.h"
 
 // The collision body every telepipe field collider starts from: a 0.01 sphere.
-CollisionBody telepipe_field_collision_body_template = { { 0.0f, 0.0f, 0.0f }, 0.01f, 0.0f, 0, 0x8031F0B,
-                                                         { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody telepipe_field_collision_body_template = {
+    { 0.0f, 0.0f, 0.0f },
+    0.01f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_NO_RESPONSE_PLAYER |
+        COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+        COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT | COLLISION_BODY_NO_LOCK_ON,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f
+};
 u8 TTecLuker::visit_counts[4] = { 0, 0, 0, 0 };
 void reset_telepipe_visit_counts(void);
 extern "C" {
@@ -104,7 +113,7 @@ void TTelepipeMarker::show() {
 
 G_SetTelepipeState_6x68::G_SetTelepipeState_6x68() {
     header.subcommand = SUBCMD_6x68_SET_TELEPIPE_STATE;
-    header.size = 7;
+    header.size = sizeof(*this) / 4;
 }
 
 void G_SetTelepipeState_6x68::bswap() {
@@ -162,7 +171,7 @@ void TTecLuker::reset_visit_counts_on_floor_free() {
 
 TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
     m_name = TTecLuker::name;
-    phase = 0;
+    phase = PHASE_PLACING;
     warp_frames = 0;
     field = NULL;
     visual = NULL;
@@ -176,7 +185,7 @@ TTecLuker::TTecLuker(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecC
         VecCopy(&pipe_pos, &((TObjPlayer *)this->source)->telepipe.state.pos);
     } else {
         traveller = sourceId;
-        if (level == 10) {
+        if (level == LEVEL_PLACED) {
             VecCopy(&pipe_pos, target);
         } else {
             placement = new PositionPlacementQueue;
@@ -233,12 +242,12 @@ void TTecLuker::run_task() {
         return;
     }
     switch (phase) {
-    case 0:
+    case PHASE_PLACING:
         entity_id = owner->get_entity_id();
         if (entity_id != NO_ENTITY_ID) {
             // Off by one: an entity id of CLIENT_SLOT_COUNT still counts as a player here.
             if (entity_id > (u32)CLIENT_SLOT_COUNT) {
-                phase = 4;
+                phase = PHASE_DONE;
                 return;
             }
             queue = placement;
@@ -257,7 +266,7 @@ void TTecLuker::run_task() {
             }
         }
         break;
-    case 1:
+    case PHASE_OPEN:
         visit_slot = sourceId;
         if (visit_slot < 4U) {
             TTecLuker::visit_counts[visit_slot] = TTecLuker::visit_counts[visit_slot] + 1;
@@ -281,23 +290,23 @@ void TTecLuker::run_task() {
                 play_sound_effect(0x40022D1A, &player->position, 0, 0);
             }
             TWindowCtrl::suppress_all_slots();
-            phase = 2;
+            phase = PHASE_WARPING;
             return;
         }
         break;
-    case 2:
+    case PHASE_WARPING:
         warp_frames = warp_frames + 1;
         if (warp_frames > 10) {
-            phase = 3;
+            phase = PHASE_WARP;
             return;
         }
         break;
-    case 3:
+    case PHASE_WARP:
         owner_id = owner->get_entity_id();
         traveller_player = get_player_by_client_id(traveller);
         if (!is_split_screen() && (traveller_player != NULL)) {
             if (traveller_player->actorFlags & ACTOR_FLAG_DEAD) {
-                phase = 1;
+                phase = PHASE_OPEN;
                 TWindowCtrl::unsuppress_all_slots();
                 if (field == NULL) {
                     queue_destruction();
@@ -346,7 +355,7 @@ void TTecLuker::run_task() {
         floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
         mark_area_change_pending();
         return;
-    case 4:
+    case PHASE_DONE:
         queue_destruction();
         break;
     }
@@ -355,7 +364,7 @@ void TTecLuker::run_task() {
 void TTecLuker::setup_telepipe_field() {
     s32 id = source->get_entity_id();
     visual = new TTelepipeEffect(&pipe_pos, id, tl_07);
-    phase = 1;
+    phase = PHASE_OPEN;
     if (field != NULL) {
         field->set_position_from(&pipe_pos);
     } else {
@@ -407,13 +416,13 @@ TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(par
         case 2:
             VecCopy(&v, &ground_pos);
             v.y += 1.8f;
-            particles[i] = spawn_continuous_particle_effect_with_flags(&v, row[i], 0x40);
+            particles[i] = spawn_continuous_particle_effect_with_flags(&v, row[i], PARTICLE_FLAG_ANY_DISTANCE);
             if ((particles[i] != 0) && (id != 3)) {
                 particles[i]->set_tint_color(*((s32 *)(pt + off)));
             }
             break;
         default:
-            particles[i] = spawn_continuous_particle_effect_with_flags(&ground_pos, row[i], 0x40);
+            particles[i] = spawn_continuous_particle_effect_with_flags(&ground_pos, row[i], PARTICLE_FLAG_ANY_DISTANCE);
             if ((particles[i] != 0) && (id != 3)) {
                 particles[i]->set_tint_color(*((s32 *)(pt + off)));
             }
@@ -615,7 +624,7 @@ void restore_floor_telepipes(void) {
         TObjPlayer *p = get_player_by_client_id(i);
         if (p != 0) {
             if (p->telepipe.state.get_floor() == get_current_floor()) {
-                TTecLuker::create(p, &p->position, &p->telepipe.state.pos, 10);
+                TTecLuker::create(p, &p->position, &p->telepipe.state.pos, TTecLuker::LEVEL_PLACED);
             }
         }
     }
@@ -663,7 +672,7 @@ void create_quest_telepipe_for_client(u16 client) {
 void TTecLuker::create_for_player(int client, Vec *pos) {
     TObjPlayer *player = get_player_by_client_id((s32)((u16)client));
     if (player != NULL) {
-        TTecLuker::create(player, pos, pos, 10);
+        TTecLuker::create(player, pos, pos, LEVEL_PLACED);
     }
 }
 

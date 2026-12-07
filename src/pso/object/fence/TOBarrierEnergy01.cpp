@@ -33,9 +33,11 @@ __declspec(section ".data") const char *bm_fs_obj_lazerguard_motion_names[2] = {
 BmlResourceDescriptor bm_fs_obj_lazerguard_resource_descriptor = {
     "bm_fs_obj_lazerguard.bml", bm_fs_obj_lazerguard_model_names, bm_fs_obj_lazerguard_motion_names, 2, 1,
 };
+// clang-format off
 CollisionBody barrier_energy01_collision_body_parts[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 5.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 const char *TOBarrierEnergy01_name = "TOBarrierEnergy01";
 
@@ -115,7 +117,7 @@ void TOBarrierEnergy01::update_closed() {
     play_ambient_loop_sound();
     if (door_flags & DOOR_FLAG_UNLOCKED) {
         object_state = DOOR_OPENING;
-        set_indexed_flags(0, 8);
+        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         texlist = barrier_energy_texlists[1];
     }
 }
@@ -131,7 +133,7 @@ void TOBarrierEnergy01::update_open() {
     play_ambient_loop_sound();
     if (!(door_flags & DOOR_FLAG_UNLOCKED)) {
         object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, 8);
+        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
         texlist = barrier_energy_texlists[0];
     }
 }

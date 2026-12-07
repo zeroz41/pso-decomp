@@ -2,6 +2,7 @@
 #define PSO_OBJECT_FENCE_TOBJLAZERFENCENORM_H
 
 #include "types.h"
+#include "pso/object/fence/LazerFenceState.h"
 #include "pso/object/base/TObjMotion.h"
 
 struct BmlResource;
@@ -18,7 +19,7 @@ struct TObjLazerFenceNorm : public TObjCollidable {
     u32 scale_level; // scale.x clamped to 0..3
     s16 switch_id;   // the floor switch that opens the fence (set_params[0])
     u8 _padB2[0x2];
-    u32 state; // 0 closed (beam drawn), 1 open (switch set)
+    u32 state; // lazer_fence_state
     virtual void run_task();
     static void free_resources();
     void draw_model();

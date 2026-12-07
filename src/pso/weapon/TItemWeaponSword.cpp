@@ -19,7 +19,7 @@ TItemWeaponSword::TItemWeaponSword(TObject *parent, u8 *item) : TItemWeapon(pare
         glows = 0;
     }
     if (glows != 0) {
-        set_weapon_flags(0x800);
+        set_weapon_flags(WEAPON_FLAG_DEFERRED_DRAW);
     }
     if (item[2] > 5U) {
         set_color_node(-1);

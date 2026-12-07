@@ -28,7 +28,11 @@ const char *TBoss8DragonEffTail::name = "TBoss8DragonEffTail";
 // As TBoss1DragonEffTail's: what run_task hands its attack history.
 extern const AreaAttackContact boss8_dragon_tail_attack_params = { 3.0f, 1 };
 // The 17 collision bodies the constructor sets up: the first a radius-10 sphere, the rest copies of it.
-CollisionBody boss8_dragon_eff_tail_init_data[17] = { { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003 } };
+// clang-format off
+CollisionBody boss8_dragon_eff_tail_init_data[17] = {
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY },
+};
+// clang-format on
 BmlResource *boss8_eff_tail_bml_resource;
 NJS_TEXLIST *dragon_tail_gvm_texture_handle;
 

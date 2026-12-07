@@ -30,6 +30,12 @@ struct OnlineEndingPlayer {
 LAYOUT_ASSERT(OnlineEndingPlayerSize, sizeof(OnlineEndingPlayer) == 0x28);
 
 struct TObjOnlineEnding : public TObjBase {
+    enum scene_state_id {
+        SCENE_STATE_START = 0,      // waits one frame
+        SCENE_STATE_SET_CAMERA = 1, // fixes the camera on the scene
+        SCENE_STATE_PLAY = 2,       // plays the scene motion, then ends after 450 frames
+    };
+
     TObjOnlineEnding(TObject *parent);
     virtual ~TObjOnlineEnding();
     virtual void render();
@@ -39,7 +45,7 @@ struct TObjOnlineEnding : public TObjBase {
     NJS_MOTION *scene_motion;
     s32 ending_variant;
     s32 ending_area;
-    s32 scene_state;
+    s32 scene_state; // scene_state_id
     OnlineEndingPlayer players[4];
     s32 player_count;
     s32 elapsed_frames;

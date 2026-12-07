@@ -13,28 +13,28 @@ struct TBoss4Type3;
 struct TObjDFUsoTower;
 struct BmlResource;
 
-// The rows of dark_falz_state_table, named after their name strings.
-enum TBoss4DarkFalz_state {
-    DARK_FALZ_STATE_EDITOR = 0,
-    DARK_FALZ_STATE_WAIT_CASKET = 1,
-    DARK_FALZ_STATE_DEMO_WARP0 = 2,
-    DARK_FALZ_STATE_DEMO_WARP1 = 3,
-    DARK_FALZ_STATE_ZAKO = 4,
-    DARK_FALZ_STATE_APP_TYPE1 = 5,
-    DARK_FALZ_STATE_TYPE1 = 6,
-    DARK_FALZ_STATE_APP_TYPE2 = 7,
-    DARK_FALZ_STATE_TYPE2 = 8,
-    DARK_FALZ_STATE_DIE_TYPE2 = 9,
-    DARK_FALZ_STATE_GET_RING = 10,
-    DARK_FALZ_STATE_DEMO_WARP2 = 11,
-    DARK_FALZ_STATE_DEMO_WARP3 = 12,
-    DARK_FALZ_STATE_TYPE3 = 13,
-    DARK_FALZ_STATE_DIE_TYPE3 = 14,
-    DARK_FALZ_STATE_OL_ENDING = 15,
-    DARK_FALZ_STATE_COUNT = 16,
-};
-
 struct TBoss4DarkFalz : public TObjEnemy {
+    // The rows of dark_falz_state_table, named after their name strings.
+    enum state_id {
+        STATE_EDITOR = 0,
+        STATE_WAIT_CASKET = 1,
+        STATE_DEMO_WARP0 = 2,
+        STATE_DEMO_WARP1 = 3,
+        STATE_ZAKO = 4,
+        STATE_APP_TYPE1 = 5,
+        STATE_TYPE1 = 6,
+        STATE_APP_TYPE2 = 7,
+        STATE_TYPE2 = 8,
+        STATE_DIE_TYPE2 = 9,
+        STATE_GET_RING = 10,
+        STATE_DEMO_WARP2 = 11,
+        STATE_DEMO_WARP3 = 12,
+        STATE_TYPE3 = 13,
+        STATE_DIE_TYPE3 = 14,
+        STATE_OL_ENDING = 15,
+        STATE_COUNT = 16,
+    };
+
     TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss4DarkFalz();
     void run_state_leader_update();

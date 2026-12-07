@@ -38,7 +38,7 @@ TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *
     : TItemAttackColBase(parent, params) {
     m_name = class_name;
     hits_objects = 0;
-    body.shape = 1;
+    body.shape = COLLISION_SHAPE_BOX;
     body.half_width = 10.0f;
     rotation_y = params->rotation_y;
     angle = params->rotation_y;

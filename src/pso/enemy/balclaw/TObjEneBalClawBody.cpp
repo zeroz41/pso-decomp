@@ -65,7 +65,13 @@ EnemyMoveParams balclaw_body_movement[2] = {
 };
 
 // The body's one collision sphere (init_collision_body_parts in the ctor).
-CollisionBody balclaw_body_collision = { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody balclaw_body_collision = { { 0.0f, 18.0f, 0.0f },
+                                         5.0f,
+                                         0.0f,
+                                         COLLISION_SHAPE_SPHERE,
+                                         COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
+                                         { 0.0f, 0.0f, 0.0f },
+                                         0.0f };
 
 player_stats *balclaw_body_base_params[2];
 AttackParams *balclaw_body_attack_params[2];
@@ -171,17 +177,17 @@ void TObjEneBalClawBody::run_task() {
         return;
     }
     if ((behavior_flags & 0x02000000) && !is_form_1()) {
-        update_if_active(2);
+        update_if_active(MODE_ATTACK);
     } else {
         update_attack_distance_state();
     }
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != STATE_LEAVE) {
+            state = STATE_LEAVE;
             update_state();
         }
         mode = next_action;
-        state = 0;
+        state = STATE_ENTER;
     }
     update_state();
     update_wobble();
@@ -195,37 +201,37 @@ void TObjEneBalClawBody::run_task() {
 
 void TObjEneBalClawBody::update_state() {
     switch (mode) {
-    case 0:
+    case MODE_WAIT:
         update_wait();
         return;
-    case 1:
+    case MODE_CHASE:
         this->update_chase();
         return;
-    case 2:
+    case MODE_ATTACK:
         this->update_attack();
         return;
-    case 9:
+    case MODE_COMBINED_ATTACK:
         this->update_combined_attack();
         return;
-    case 4:
+    case MODE_DAMAGE:
         this->update_damage();
         return;
-    case 5:
+    case MODE_DEATH:
         this->run_death_sequence();
         return;
-    case 7:
+    case MODE_APPEAR:
         this->update_appear();
         return;
-    case 10:
+    case MODE_COMBINE:
         this->update_combine();
         return;
-    case 11:
+    case MODE_SPLIT:
         this->update_split();
         return;
-    case 12:
+    case MODE_RETREAT:
         this->update_retreat();
         return;
-    case 8:
+    case MODE_RETURN_HOME:
         this->update_return_home();
         break;
     }
@@ -234,15 +240,15 @@ void TObjEneBalClawBody::update_state() {
 void TObjEneBalClawBody::update_attack_distance_state() {
     f32 d;
     s32 old;
-    if (mode != 0 && mode != 8) {
+    if (mode != MODE_WAIT && mode != MODE_RETURN_HOME) {
         form_timer++;
     }
     if (is_form_1()) {
         switch (mode) {
-        case 0:
-        case 1:
+        case MODE_WAIT:
+        case MODE_CHASE:
             if (form_timer > 1800 || melee_hit_count >= 2) {
-                update_if_active(11);
+                update_if_active(MODE_SPLIT);
                 return;
             }
             break;
@@ -251,87 +257,87 @@ void TObjEneBalClawBody::update_attack_distance_state() {
             find_target_in_range(250.0f);
         }
         switch (mode) {
-        case 0:
-        case 8:
+        case MODE_WAIT:
+        case MODE_RETURN_HOME:
             if (target != NULL) {
-                update_if_active(1);
-                range_band = 2;
+                update_if_active(MODE_CHASE);
+                range_band = RANGE_BAND_FAR;
             } else {
                 return_home_or_idle();
             }
             break;
-        case 1:
+        case MODE_CHASE:
             if (target != NULL) {
                 d = xz_distance_squared(&((TObjChara *)target)->position, &position);
                 old = range_band;
                 switch (old) {
-                case 0:
+                case RANGE_BAND_NEAR:
                     if (d > 3600.0f) {
-                        range_band = 1;
+                        range_band = RANGE_BAND_MID;
                     }
                     break;
-                case 1:
+                case RANGE_BAND_MID:
                     if (d < 1600.0f) {
-                        range_band = 0;
+                        range_band = RANGE_BAND_NEAR;
                     } else if (d > 14400.0f) {
-                        range_band = 2;
+                        range_band = RANGE_BAND_FAR;
                     }
                     break;
-                case 2:
+                case RANGE_BAND_FAR:
                     if (d < 10000.0f) {
-                        range_band = 1;
+                        range_band = RANGE_BAND_MID;
                     }
                     break;
                 }
                 if (old != range_band) {
                     switch (range_band) {
-                    case 0:
-                        update_if_active(9);
+                    case RANGE_BAND_NEAR:
+                        update_if_active(MODE_COMBINED_ATTACK);
                         break;
-                    case 1:
+                    case RANGE_BAND_MID:
                         clear_attack_flag();
                         break;
-                    case 2:
+                    case RANGE_BAND_FAR:
                         set_attack_distance_flag();
                         break;
                     }
                 }
             } else {
-                update_if_active(8);
+                update_if_active(MODE_RETURN_HOME);
             }
             break;
         }
     } else {
-        if (is_actor_cadence_frame(30) && mode != 2) {
+        if (is_actor_cadence_frame(30) && mode != MODE_ATTACK) {
             find_target_in_range(250.0f);
         }
         switch (mode) {
-        case 0:
+        case MODE_WAIT:
             if (is_actor_cadence_frame(30) && target == NULL) {
-                update_if_active(10);
+                update_if_active(MODE_COMBINE);
                 return;
             }
             break;
-        case 1:
-        case 12:
+        case MODE_CHASE:
+        case MODE_RETREAT:
             if (form_timer > 1800) {
-                update_if_active(10);
+                update_if_active(MODE_COMBINE);
                 return;
             }
             break;
         }
         switch (mode) {
-        case 0:
-        case 8:
+        case MODE_WAIT:
+        case MODE_RETURN_HOME:
             if (target != NULL) {
-                update_if_active(12);
+                update_if_active(MODE_RETREAT);
             } else {
                 return_home_or_idle();
             }
             break;
-        case 1:
+        case MODE_CHASE:
             if (target == NULL) {
-                update_if_active(8);
+                update_if_active(MODE_RETURN_HOME);
             }
             break;
         }
@@ -343,20 +349,20 @@ void TObjEneBalClawBody::run_demo_task() {}
 void TObjEneBalClawBody::update_chase() {
     s16 v;
     switch (this->state) {
-    case 0:
-        this->actorFlags &= 0xFBFFFEFF;
+    case STATE_ENTER:
+        this->actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_INVULNERABLE);
         this->clear_flags_30();
         v = 6;
         if (this->behavior_flags & 0x01000000) {
             v = 1;
         }
         this->requested_action = v;
-        this->state = 1;
+        this->state = STATE_RUN;
         if (this->target != NULL) {
             VecCopy(&this->move_destination, &((TObjChara *)this->target)->body_center);
         }
         break;
-    case 1:
+    case STATE_RUN:
         if (this->target == NULL) {
             this->reset_enemy_state();
             break;
@@ -372,7 +378,7 @@ void TObjEneBalClawBody::update_chase() {
         apply_actor_gravity(this, NULL, 0.0f);
         this->update_collisions();
         break;
-    case -1:
+    case STATE_LEAVE:
         break;
     }
 }
@@ -381,13 +387,13 @@ void TObjEneBalClawBody::update_damage() {
     s32 next_mode;
     s32 percent;
     switch (this->state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         this->actorFlags &= ~0x200000;
         this->requested_action = this->is_form_1() ? 3 : 8;
-        this->state = 1;
-    case 1: {
+        this->state = STATE_RUN;
+    case STATE_RUN: {
         this->advance_animation();
         this->velocity.y = 0.0f;
         Vec v = this->body_center;
@@ -403,7 +409,7 @@ void TObjEneBalClawBody::update_damage() {
         apply_actor_gravity(this, NULL, 0.0f);
         this->update_collisions();
         if (this->action_flags != 8U) {
-            next_mode = 0;
+            next_mode = MODE_WAIT;
             this->referenceHp = this->hp;
             this->actorFlags &= ~ACTOR_FLAG_HIT;
             this->behavior_flags &= ~1;
@@ -417,7 +423,7 @@ void TObjEneBalClawBody::update_damage() {
                         this->targetId = this->attacker_id;
                         this->behavior_flags |= 0x02000000;
                     }
-                    next_mode = 2;
+                    next_mode = MODE_ATTACK;
                 }
             }
             this->update_if_active(next_mode);
@@ -431,12 +437,12 @@ void TObjEneBalClawBody::run_death_sequence() {
     s32 i;
     TObjEnemy *claw;
     switch (this->state) {
-    case 0:
+    case STATE_ENTER:
         refresh_lobby_state();
         this->behavior_flags &= ~0x20000;
         if (this->is_form_1()) {
             this->requested_action = 4;
-            this->state = 1;
+            this->state = DEATH_SEQUENCE_STEP_FALL_DOWN;
             for (i = 0; i < this->child_count; i++) {
                 claw = (TObjEnemy *)find_entity_by_id(this->child_ids[i]);
                 if (claw != NULL) {
@@ -447,32 +453,32 @@ void TObjEneBalClawBody::run_death_sequence() {
         } else {
             this->requested_action = 9;
             this->velocity.y = this->hover_height / 11.666666f;
-            this->state = 2;
+            this->state = DEATH_SEQUENCE_STEP_DESCEND;
         }
         play_sound_effect(0x4003AD37, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
         break;
-    case 1:
+    case DEATH_SEQUENCE_STEP_FALL_DOWN:
         this->advance_animation();
         if (this->frame >= 20.0f) {
-            this->state = 3;
+            this->state = DEATH_SEQUENCE_STEP_START_FADE;
         }
         break;
-    case 2:
+    case DEATH_SEQUENCE_STEP_DESCEND:
         this->advance_animation();
         if (this->frame >= 10.0f) {
             this->hover_height -= this->velocity.y;
             if (this->hover_height <= 0.0f) {
                 this->hover_height = 0.0f;
-                this->state = 3;
+                this->state = DEATH_SEQUENCE_STEP_START_FADE;
             }
         }
         break;
-    case 3:
+    case DEATH_SEQUENCE_STEP_START_FADE:
         this->fade.start_fade_out();
         create_particle_emitter_pair(&this->body_center);
         this->behavior_flags |= 4;
-        this->state = 4;
-    case 4:
+        this->state = DEATH_SEQUENCE_STEP_FADE_OUT;
+    case DEATH_SEQUENCE_STEP_FADE_OUT:
         this->advance_animation();
         if ((&this->fade)->decay_value_toward_floor() == 1) {
             spawn_dead_spot_kind0_scale7_5(&this->position, 0);
@@ -485,7 +491,7 @@ void TObjEneBalClawBody::run_death_sequence() {
 
 void TObjEneBalClawBody::update_attack() {
     switch (this->state) {
-    case 0:
+    case STATE_ENTER:
         if (this->is_form_1()) {
             this->reset_enemy_state();
             return;
@@ -493,7 +499,8 @@ void TObjEneBalClawBody::update_attack() {
         if (this->attacker_id < FIRST_ENEMY_ID) {
             this->targetId = this->attacker_id;
             this->target = static_cast<TObjChara *>(find_active_entity_by_id(this->targetId));
-            if (this->target != NULL && (((TObjChara *)this->target)->actorFlags & 0x04000800)) {
+            if (this->target != NULL &&
+                (((TObjChara *)this->target)->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_INVULNERABLE))) {
                 this->targetId = NO_ENTITY_ID;
                 this->target = NULL;
             }
@@ -503,12 +510,12 @@ void TObjEneBalClawBody::update_attack() {
         if (this->targetId != NO_ENTITY_ID) {
             this->behavior_flags &= ~0x20000;
             this->requested_action = 6;
-            this->state = 1;
+            this->state = ATTACK_STEP_APPROACH;
         } else {
             this->run_idle_action();
         }
         break;
-    case 1:
+    case ATTACK_STEP_APPROACH:
         if (this->target == NULL) {
             this->reset_enemy_state();
         } else {
@@ -528,7 +535,7 @@ void TObjEneBalClawBody::update_attack() {
             if (this->target_distance_sq <=
                 this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
                 this->requested_action = 7;
-                this->state = 2;
+                this->state = ATTACK_STEP_STRIKE;
                 this->effects[2] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
                     &this->body_center, &this->attack_effect_angle, 299, 2);
                 this->effects[2]->enable();
@@ -538,7 +545,7 @@ void TObjEneBalClawBody::update_attack() {
             }
         }
         break;
-    case 2:
+    case ATTACK_STEP_STRIKE:
         push_matrix_from(identity_matrix);
         post_translate_matrix(&this->body_center.x);
         rotate_matrix_y(0, this->rotation.y);
@@ -586,7 +593,7 @@ void TObjEneBalClawBody::update_attack() {
             this->set_actor_flags(ACTOR_FLAG_DEAD);
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         if (this->effects[2] != NULL) {
             this->effects[2]->queue_destruction();
             this->effects[2] = NULL;
@@ -606,7 +613,7 @@ void TObjEneBalClawBody::update_attack() {
 
 void TObjEneBalClawBody::update_combined_attack() {
     switch (this->state) {
-    case 0:
+    case STATE_ENTER:
         if (!this->is_form_1()) {
             this->reset_enemy_state();
             return;
@@ -614,7 +621,7 @@ void TObjEneBalClawBody::update_combined_attack() {
         this->find_target_in_range(250.0f);
         if (this->targetId != NO_ENTITY_ID) {
             this->requested_action = 1;
-            this->state = 1;
+            this->state = COMBINED_ATTACK_STEP_APPROACH;
             if (select_enemy_destination(this, this->body_center, 1) != 0) {
                 copy_position_if_valid(this, this->body_center);
             }
@@ -622,7 +629,7 @@ void TObjEneBalClawBody::update_combined_attack() {
             this->reset_enemy_state();
         }
         break;
-    case 1:
+    case COMBINED_ATTACK_STEP_APPROACH:
         if (this->target == NULL) {
             this->reset_enemy_state();
         } else {
@@ -642,12 +649,12 @@ void TObjEneBalClawBody::update_combined_attack() {
             if (this->target_distance_sq <=
                 this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
                 this->requested_action = 2;
-                this->state = 2;
+                this->state = COMBINED_ATTACK_STEP_STRIKE;
                 play_sound_effect(0x4003B033, &this->position, 0, 0);
             }
         }
         break;
-    case 2:
+    case COMBINED_ATTACK_STEP_STRIKE:
         if (this->target == NULL) {
             this->reset_enemy_state();
         } else {
@@ -678,7 +685,7 @@ void TObjEneBalClawBody::update_combined_attack() {
             }
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         break;
     }
     this->advance_animation();
@@ -707,43 +714,43 @@ void TObjEneBalClawBody::update_appear() {
     s32 cleared;
     s32 flags;
     switch (this->state) {
-    case 0:
+    case STATE_ENTER:
         this->behavior_flags |= 4;
-        this->actorFlags |= 0x04000000;
+        this->actorFlags |= ACTOR_FLAG_INVULNERABLE;
         this->requested_action = (this->behavior_flags & 0x01000000) ? 0 : 5;
         play_area_se_with_particle(&this->position);
         this->fade.start_fade_in();
-        this->state = 1;
-    case 1:
+        this->state = STATE_RUN;
+    case STATE_RUN:
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         if ((&this->fade)->advance_toward_max() == 1) {
             flags = this->behavior_flags;
             cleared = flags & ~5;
             this->behavior_flags = cleared;
-            this->state = -1;
+            this->state = STATE_LEAVE;
             this->reset_enemy_state();
         }
         return;
-    case -1:
+    case STATE_LEAVE:
         this->behavior_flags &= ~5;
-        this->actorFlags &= 0xFBFFFFFF;
+        this->actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
         break;
     }
 }
 
 void TObjEneBalClawBody::update_wait() {
     switch (state) {
-    case 0:
-        actorFlags |= 0x40000;
+    case STATE_ENTER:
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE;
         requested_action = (behavior_flags & 0x01000000) ? 0 : 5;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         return;
-    case -1:
-        actorFlags &= ~0x40000;
+    case STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         return;
     }
 }
@@ -828,7 +835,7 @@ void TObjEneBalClawBody::render() {
     s32 detail;
     s32 visible;
 
-    if (!(actorFlags & 0x02000000)) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN)) {
         saved_model_render_flags = model_render_flags;
         detail = classify_actor_view_detail(150.0f, 400.0f, 30.0f);
         if (detail != 0) {
@@ -884,7 +891,7 @@ void TObjEneBalClawBody::render() {
 }
 
 void TObjEneBalClawBody::run_attack_action() {
-    update_if_active(is_form_1() ? 9 : 2);
+    update_if_active(is_form_1() ? MODE_COMBINED_ATTACK : MODE_ATTACK);
 }
 
 void TObjEneBalClawBody::update_combine() {
@@ -893,7 +900,7 @@ void TObjEneBalClawBody::update_combine() {
     TObjEneBalClawClaw *claw;
     f32 lim;
     switch (this->state) {
-    case 0:
+    case STATE_ENTER:
         if (this->is_form_1()) {
             this->reset_enemy_state();
             return;
@@ -906,11 +913,11 @@ void TObjEneBalClawBody::update_combine() {
         this->behavior_flags |= 1;
         this->behavior_flags &= ~0x04020000;
         this->state_timer = 600;
-        this->state = 1;
+        this->state = COMBINE_STEP_GATHER;
         this->requested_action = 5;
         this->effects[0] = create_particle_emitter(&this->body_center, 296);
         break;
-    case 1:
+    case COMBINE_STEP_GATHER:
         this->effects[0]->set_position(&this->body_center);
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
@@ -945,10 +952,10 @@ void TObjEneBalClawBody::update_combine() {
             this->effects[1]->enable();
             this->requested_action = 11;
             this->behavior_flags |= 0x04000000;
-            this->state = 2;
+            this->state = COMBINE_STEP_MERGE;
         }
         break;
-    case 2:
+    case COMBINE_STEP_MERGE:
         this->effects[0]->set_position(&this->body_center);
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
@@ -966,11 +973,11 @@ void TObjEneBalClawBody::update_combine() {
             this->advance_animation();
             this->behavior_flags &= ~0x04000000;
             this->timer = 30;
-            this->state = 3;
+            this->state = COMBINE_STEP_REST;
             play_sound_effect(0x4003AD30, &this->position, 0, 0);
         }
         break;
-    case 3:
+    case COMBINE_STEP_REST:
         this->effects[1]->set_position(&this->body_center);
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
@@ -979,7 +986,7 @@ void TObjEneBalClawBody::update_combine() {
             this->reset_enemy_state();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         if (this->behavior_flags & 0x04000000) {
             this->set_form(1);
             this->advance_animation();
@@ -1007,9 +1014,9 @@ void TObjEneBalClawBody::update_combine() {
 
 void TObjEneBalClawBody::update_split() {
     switch (this->state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         if (!this->is_form_1()) {
             this->reset_enemy_state();
             return;
@@ -1017,9 +1024,9 @@ void TObjEneBalClawBody::update_split() {
         this->form_timer = 0;
         this->set_form(0);
         this->timer = 30;
-        this->state = 1;
+        this->state = STATE_RUN;
         return;
-    case 1:
+    case STATE_RUN:
         this->advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         this->timer--;
@@ -1068,18 +1075,18 @@ s32 TObjEneBalClawBody::summon_claws() {
 
 void TObjEneBalClawBody::update_retreat() {
     switch (this->state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0: {
-        this->actorFlags &= ~0x100;
+    case STATE_ENTER: {
+        this->actorFlags &= ~ACTOR_FLAG_ATTACK_MISSED;
         this->requested_action = this->is_form_1() ? 1 : 6;
         Vec d = this->body_center;
         subtract_vector(&d, &((TObjChara *)this->target)->body_center);
         this->pick_open_direction((f32 *)&d, 60.0f, 30.0f);
-        this->state = 1;
+        this->state = STATE_RUN;
         break;
     }
-    case 1: {
+    case STATE_RUN: {
         if (this->target == NULL) {
             reset_enemy_state();
             break;
@@ -1110,17 +1117,17 @@ void TObjEneBalClawBody::update_retreat() {
 void TObjEneBalClawBody::update_return_home() {
     s16 mode;
     switch (this->state) {
-    case 0:
-        this->actorFlags &= 0xFFFBFEFF;
+    case STATE_ENTER:
+        this->actorFlags &= ~(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_UNTARGETABLE);
         mode = 6;
         if (this->behavior_flags & 0x01000000) {
             mode = 1;
         }
         this->requested_action = mode;
-        this->state = 1;
+        this->state = STATE_RUN;
         VecCopy(&this->move_destination, (const Vec *)&this->home_position);
         break;
-    case 1: {
+    case STATE_RUN: {
         this->velocity.y = 0.0f;
         VecCopy(&this->move_origin, &this->body_center);
         calc_velocity_toward_destination(this, this->move_origin, this->move_destination,
@@ -1139,21 +1146,21 @@ void TObjEneBalClawBody::update_return_home() {
         apply_actor_gravity(this, NULL, 0.0f);
         break;
     }
-    case -1:
+    case STATE_LEAVE:
         break;
     }
 }
 
 void TObjEneBalClawBody::reset_enemy_state() {
-    update_if_active(0);
+    update_if_active(MODE_WAIT);
 }
 
 void TObjEneBalClawBody::run_idle_action() {
     if (xz_distance_squared(&position, &home_position) > 100.0f) {
-        update_if_active(8);
+        update_if_active(MODE_RETURN_HOME);
         return;
     }
-    update_if_active(0);
+    update_if_active(MODE_WAIT);
 }
 
 void TObjEneBalClawBody::load_params() {}

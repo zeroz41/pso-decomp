@@ -9,6 +9,16 @@ struct TWindowMainMenu;
 struct TWindowSubQuestBoardSelect;
 
 struct TWindowSubQuestBoard : public TObject {
+    // The states of run_task.
+    enum state_id {
+        STATE_INIT = 0,
+        STATE_OPEN_SELECT = 1,
+        STATE_SELECT = 2,
+        STATE_OPEN_THREAD_BOARD = 3,
+        STATE_THREAD_BOARD = 4,
+        STATE_CLOSED = 5,
+    };
+
     TWindowSubQuestBoard(TObject *object, s32 client);
     virtual ~TWindowSubQuestBoard();
     u8 state;

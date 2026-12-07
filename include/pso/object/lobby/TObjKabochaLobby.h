@@ -11,7 +11,7 @@ struct BmlResource;
 struct TObjKabochaLobby : public TObjMapObject {
     TObjKabochaLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjKabochaLobby();
-    s32 state; // 0 hidden, 2 growing, 3 shown, 1 shrinking
+    s32 state; // lobby_theme_fade_state
     virtual void render();
     virtual void run_task();
     static TObjBase *create(ObjectSetData *set_data);

@@ -30,7 +30,7 @@ TAdMcCheckGC *TAdMcCheckGC::get_instance(TObject *parent, s32 slot) {
 TAdMcCheckGC::TAdMcCheckGC(TObject *object, s32 slot) : TObject(object) {
     this->m_name = TAdMcCheckGC::name;
     card_slot = slot;
-    this->check_step = 0;
+    this->check_step = CHECK_STEP_NO_CARD;
     previous_step = check_step;
     this->step_frames = 0;
     this->warning_windows[0] = 0;
@@ -63,7 +63,7 @@ TAdMcCheckGC::~TAdMcCheckGC() {
 
 void TAdMcCheckGC::run_task() {
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
-        this->check_step = 0;
+        this->check_step = CHECK_STEP_NO_CARD;
         if (this->warning_windows[0] != NULL) {
             this->warning_windows[0]->queue_destruction();
             this->warning_windows[0] = NULL;
@@ -82,45 +82,47 @@ void TAdMcCheckGC::run_task() {
         }
     }
     switch (this->check_step) {
-    case 0:
+    case CHECK_STEP_NO_CARD:
         if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) != 0) {
-            this->check_step = 1;
+            this->check_step = CHECK_STEP_UNSUPPORTED_DEVICE;
         }
         break;
-    case 1:
+    case CHECK_STEP_UNSUPPORTED_DEVICE:
         if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) &&
-            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF83U)) {
+            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) ==
+             (u32)(MEMCARD_RESULT_UNSUPPORTED_DEVICE + 0x10000))) {
             if (((s32)this->step_frames > 10) && (this->warning_windows[0] == NULL)) {
                 this->warning_windows[0] = create(this->card_slot + 2);
             }
         } else {
-            this->check_step = 2;
+            this->check_step = CHECK_STEP_INCOMPATIBLE;
             if (this->warning_windows[0] != NULL) {
                 this->warning_windows[0]->queue_destruction();
                 this->warning_windows[0] = NULL;
             }
         }
         break;
-    case 2:
+    case CHECK_STEP_INCOMPATIBLE:
         if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) &&
-            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF21U)) {
+            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) ==
+             (u32)(MEMCARD_RESULT_INCOMPATIBLE + 0x10000))) {
             if (((s32)this->step_frames > 10) && (this->warning_windows[1] == NULL)) {
                 this->warning_windows[1] = create(this->card_slot + 4);
             }
         } else {
-            this->check_step = 3;
+            this->check_step = CHECK_STEP_DAMAGED;
             if (this->warning_windows[1] != NULL) {
                 this->warning_windows[1]->queue_destruction();
                 this->warning_windows[1] = NULL;
             }
         }
         break;
-    case 3:
+    case CHECK_STEP_DAMAGED:
         if (TAdPlayerLoadGC::probe_and_check_card(this->card_slot) != 0) {
             if ((s32)this->card_slot == 1) {
-                this->check_step = 5;
+                this->check_step = CHECK_STEP_DONE;
             } else {
-                this->check_step = 4;
+                this->check_step = CHECK_STEP_CORRUPT;
             }
             if (this->warning_windows[2] != NULL) {
                 this->warning_windows[2]->queue_destruction();
@@ -130,9 +132,9 @@ void TAdMcCheckGC::run_task() {
             this->warning_windows[2] = create(this->card_slot + 6);
         }
         break;
-    case 4:
-        if (TAdPlayerLoadGC::check_memcard_status(this->card_slot) == 0) {
-            this->check_step = 5;
+    case CHECK_STEP_CORRUPT:
+        if (TAdPlayerLoadGC::check_memcard_status(this->card_slot) == MEMCARD_RESULT_OK) {
+            this->check_step = CHECK_STEP_DONE;
             if (this->warning_windows[3] != NULL) {
                 this->warning_windows[3]->queue_destruction();
                 this->warning_windows[3] = NULL;
@@ -141,7 +143,7 @@ void TAdMcCheckGC::run_task() {
             this->warning_windows[3] = create(this->card_slot + 8);
         }
         break;
-    case 5:
+    case CHECK_STEP_DONE:
         break;
     }
     if ((s32)this->previous_step != (s32)this->check_step) {

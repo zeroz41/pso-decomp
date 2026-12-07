@@ -32,7 +32,7 @@ TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texli
     s32 node;
     part_index = index;
     parent_id = parent->get_entity_id();
-    state = 0;
+    state = STATE_SLIDE;
     node = part_model_nodes[index];
     part_texlist = texlist;
     part_model = find_model_node(dubchik_resource->models[1].model, node);
@@ -73,7 +73,7 @@ void TDubchikPart::run_task() {
     f32 step;
     f32 dist_sq;
     switch (state) {
-    case 0: {
+    case STATE_SLIDE: {
         Vec v = pos;
         v.x += velocity.x;
         v.z += velocity.z;
@@ -86,16 +86,16 @@ void TDubchikPart::run_task() {
                 velocity.y = 0.6f * fabs_float(velocity.y);
             }
             if ((v.y - floor_y) > 2.0f) {
-                state = 1;
+                state = STATE_FALL;
             } else {
                 floor_y = v.y;
             }
         }
         if (xz_distance_squared(&pos, &origin) >= range * range) {
-            state = 1;
+            state = STATE_FALL;
         }
     }
-    case 1:
+    case STATE_FALL:
         pos.y += velocity.y;
         velocity.y += -0.10888889f;
         if (pos.y < floor_y) {
@@ -103,7 +103,7 @@ void TDubchikPart::run_task() {
             velocity.y = 0.0f;
         }
         break;
-    case 2:
+    case STATE_HOMING:
         VecCopy(&velocity, target);
         subtract_vector(&velocity, &pos);
         dist_sq = velocity.x * velocity.x + velocity.z * velocity.z;
@@ -119,10 +119,10 @@ void TDubchikPart::run_task() {
             }
             pos.y += step;
         } else {
-            state = 3;
+            state = STATE_SETTLED;
         }
         break;
-    case 3:
+    case STATE_SETTLED:
         VecCopy(&pos, target);
         break;
     }
@@ -141,7 +141,7 @@ void TDubchikPart::render() {
 }
 
 s32 TDubchikPart::get_action_priority() {
-    if (state == 3) {
+    if (state == STATE_SETTLED) {
         return 1;
     }
     return 0;
@@ -152,6 +152,6 @@ void TDubchikPart::cancel_action() {
         if (thunder_effect != NULL) {
             thunder_effect->set_cancel_flag();
         }
-        state = 2;
+        state = STATE_HOMING;
     }
 }

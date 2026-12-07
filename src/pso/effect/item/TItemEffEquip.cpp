@@ -13,8 +13,17 @@
 #include "pso/object/base/EntityId.h"
 
 // The anchor's collision body: a sphere of radius 3.
-extern const CollisionBody equip_anchor_body = { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x31F0B,
-                                                 { 0.0f, 0.0f, 0.0f }, 0.0f };
+extern const CollisionBody equip_anchor_body = {
+    { 0.0f, 0.0f, 0.0f },
+    3.0f,
+    0.0f,
+    COLLISION_SHAPE_SPHERE,
+    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_NO_RESPONSE_PLAYER |
+        COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+        COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT,
+    { 0.0f, 0.0f, 0.0f },
+    0.0f
+};
 const char *TItemEffEquip::class_name = "TItemEffEquip";
 
 TItemEffEquipAnchor::TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 node) : TObjCollidable(parent) {

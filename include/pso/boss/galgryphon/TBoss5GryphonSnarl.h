@@ -6,13 +6,19 @@
 
 class TBoss5GryphonSnarl : public TObject {
 public:
+    // Values of state.
+    enum state_id {
+        STATE_EXPANDING = 0, // the ring of particles grows and hits, for 30 frames
+        STATE_ENDING = 1,    // 30 more frames, then queue_destruction
+    };
+
     TBoss5GryphonSnarl(TObject *parent, Vec *origin);
     virtual ~TBoss5GryphonSnarl();
     virtual void run_task();
     virtual void render();
     static void release_effect_table(); // TBoss5Gryphon::cleanup's counterpart, empty
     static void select_effect_table();  // load_boss5_gryphon_resources picks the effect ids
-    s32 state;
+    state_id state;
     TObject *children_20[32];
     TObject *children_a0[32];
     Vec position;

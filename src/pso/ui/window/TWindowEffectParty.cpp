@@ -16,6 +16,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/system/NinjaTypes.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 
 extern "C" {
 extern const f64 party_marker_angle_scale;
@@ -36,7 +37,7 @@ TWindowEffectParty::TWindowEffectParty(TObject *object, u16 source, u16 target, 
     set_slot_position(this->target_slot, &this->target_x);
     this->calc_effect_position(&position);
     this->m_particle = spawn_continuous_particle_effect_with_flags(&position, effect_id, 0xC0);
-    this->state = 0;
+    this->state = STATE_START;
 }
 
 TWindowEffectParty::~TWindowEffectParty() {
@@ -55,24 +56,24 @@ void TWindowEffectParty::run_task() {
         return;
     }
     switch (this->state) {
-    case 0:
-        this->state = 1;
-    case 1:
+    case STATE_START:
+        this->state = STATE_MOVE_TO_PARTY_COLUMN;
+    case STATE_MOVE_TO_PARTY_COLUMN:
         if (step_toward_target(296.0f, this->pos_y) != 0) {
-            this->state = 2;
+            this->state = STATE_MOVE_TO_TARGET_Y;
         }
         break;
-    case 2:
+    case STATE_MOVE_TO_TARGET_Y:
         if (step_toward_target(296.0f, this->target_y) != 0) {
-            this->state = 3;
+            this->state = STATE_MOVE_TO_TARGET;
         }
         break;
-    case 3:
+    case STATE_MOVE_TO_TARGET:
         if (step_toward_target(this->target_x, this->target_y) != 0) {
-            this->state = 4;
+            this->state = STATE_ARRIVED;
         }
         break;
-    case 4:
+    case STATE_ARRIVED:
         queue_destruction();
         break;
     }
@@ -86,6 +87,7 @@ void TWindowEffectParty::render() {}
 
 const char *TWindowEffectParty::class_name = "TWindowEffectParty";
 
+// kind: the attack_kind_id of the technique cast on a party member.
 void *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {
     s32 id;
     u16 b;
@@ -100,20 +102,20 @@ void *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {
         return 0;
     }
     switch (kind) {
-    case 6:
-    case 8:
+    case ATTACK_KIND_HEAL:
+    case ATTACK_KIND_REVIVE:
         id = 0x99;
         break;
-    case 7:
+    case ATTACK_KIND_ANTI:
         id = 0x98;
         break;
-    case 9:
+    case ATTACK_KIND_SHIFTA:
         id = 0x96;
         break;
-    case 10:
+    case ATTACK_KIND_DEBAND:
         id = 0x95;
         break;
-    case 0:
+    case 0: // TWindowCtrl::create_party_effect: a photon blast
         id = 0x97;
         break;
     default:

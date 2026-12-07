@@ -29,7 +29,7 @@ TItem *TItemWeaponFist::create(u8 *item) {
 }
 
 TItemWeaponFist::TItemWeaponFist(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x241);
+    set_weapon_flags(WEAPON_FLAG_BOTH_HANDS | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW | 0x40);
 }
 
 void TItemWeaponFist::draw_held_model() {

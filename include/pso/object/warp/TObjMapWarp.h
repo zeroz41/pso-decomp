@@ -5,6 +5,14 @@
 #include "pso/object/warp/TObjWarpBase.h"
 class TWindowMenu;
 
+// The destinations of the city and lab map warps (their set_params[2]), as the debug name tables spell them.
+enum map_warp_destination {
+    MAP_WARP_DEST_GOVERNOR = 0,
+    MAP_WARP_DEST_CITY = 1,
+    MAP_WARP_DEST_LABO = 2,
+    MAP_WARP_DEST_COUNT = 3,
+};
+
 struct TObjMapWarp : public TObjWarpBase {
     static const char *class_name;
     TObjMapWarp(TObject *parent, ObjectSetData *set_data);

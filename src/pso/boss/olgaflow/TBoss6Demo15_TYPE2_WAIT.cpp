@@ -73,7 +73,7 @@ TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject
     VecCopy(&prev_position, &position);
     emitter = create_particle_emitter(&position, 549);
     if (emitter != NULL) {
-        emitter->set_flags(0x40);
+        emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
     }
     player_near = 0;
 }
@@ -98,7 +98,7 @@ void TBoss6Demo15_TYPE2_WAIT::run_task() {
         }
         check_any_player_near();
         play_persistent_sound(0x4003A126, this, &position, 0, 0);
-        if (plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_WAIT_T2) {
+        if (plot->get_scene_state() != TBoss6PlotFalz::STATE_DEMO_WAIT_T2) {
             queue_destruction();
         }
     }

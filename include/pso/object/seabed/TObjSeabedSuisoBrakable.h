@@ -14,6 +14,13 @@ struct NJS_MOTION;
 // into TObjSuisoChip debris. Its statics hold the seabed tank resources
 // that TObjSeabedSuiso_CH draws from too.
 struct TObjSeabedSuisoBrakable : public TORockCaveBrakable {
+    // kind, named after the whole model of each break set.
+    enum kind_id {
+        KIND_TANK_L2 = 0, // suisou_l2_obj1.gj
+        KIND_TANK_C2 = 1, // suisou_c2koware_obj1.gj
+        KIND_MONITOR = 2, // kowaremoni_obj.gj
+    };
+
     TObjSeabedSuisoBrakable(ObjectSetData *set_data);
     virtual ~TObjSeabedSuisoBrakable();
     virtual void render();
@@ -22,7 +29,7 @@ struct TObjSeabedSuisoBrakable : public TORockCaveBrakable {
     virtual void spawn_break_effect();
     virtual void run_demo_task();
     void init_model();
-    s32 kind; // abs(set_params[1]) clamped to 2: the model and chip set
+    s32 kind; // kind_id: abs(set_params[1]) clamped, the model and chip set
 
     static TObjBase *create_instance(ObjectSetData *set_data);
     static void free_static_resources();

@@ -42,8 +42,8 @@ TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     cursor = NULL;
     callback_window = NULL;
     frames = 0;
-    state = 0;
-    next_state = 0;
+    state = STATE_OPEN;
+    next_state = STATE_OPEN;
     flag[0] = 0;
     res = load_and_verify_character_save(flag, (char *)save);
     ok = false;
@@ -65,7 +65,9 @@ TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     }
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
-    scroll_window = new TAdScrollWinGC(this, 3, get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, 9));
+    scroll_window = new TAdScrollWinGC(
+        this, TAdScrollWinGC::MODE_TEXT,
+        get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, TEXT_PLUS_SAVE_NOTICE_SAME_SERIAL_NUMBER_NOTICE));
     cursor = new TAdSelectCurGC(tl_clipout, (const NJS_POINT2 *)ep3_exist_cursor_pos,
                                 (const NJS_POINT2 *)ep3_exist_cursor_size);
     cursor->append_entry(ep3_exist_cursor_pos);
@@ -87,29 +89,29 @@ TAdEp3Exist::~TAdEp3Exist() {
 void TAdEp3Exist::run_task() {
     prev_state = state;
     switch (state) {
-    case 0:
+    case STATE_OPEN:
         callback_window = create_callback_window();
-        state = 1;
+        state = STATE_SELECT;
         break;
-    case 1:
+    case STATE_SELECT:
         if (cursor->confirmation_result() == 1) {
             switch (cursor->selection_index()) {
             case 0:
-                state = 2;
-                next_state = 3;
+                state = STATE_CLOSING;
+                next_state = STATE_OPEN_PPP_PASS_SCENE;
                 break;
             case 1:
-                state = 2;
-                next_state = 4;
+                state = STATE_CLOSING;
+                next_state = STATE_OPEN_TIME_SET_SCENE;
                 break;
             }
         } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
                    test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
-            state = 2;
-            next_state = 5;
+            state = STATE_CLOSING;
+            next_state = STATE_OPEN_LIC_AGREEMENT_SCENE;
         }
         break;
-    case 2:
+    case STATE_CLOSING:
         if (callback_window != NULL) {
             callback_window->close();
             callback_window = NULL;
@@ -119,13 +121,13 @@ void TAdEp3Exist::run_task() {
             state = next_state;
         }
         break;
-    case 3:
+    case STATE_OPEN_PPP_PASS_SCENE:
         request_ppp_pass_scene();
         break;
-    case 4:
+    case STATE_OPEN_TIME_SET_SCENE:
         request_scene_change();
         break;
-    case 5:
+    case STATE_OPEN_LIC_AGREEMENT_SCENE:
         request_game_mode_transition();
         break;
     }
@@ -161,8 +163,11 @@ void TAdEp3Exist::render() {
 
 void TAdEp3Exist::draw_message_window(void *window, void *frame_context) {
     ((TWindowBase *)window)->draw_window_frame((WindowDrawContext *)frame_context);
-    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, 10)) >> 1U);
-    draw_menu_text_scaled(x, 394.0f, 0.8f, get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, 10), -1);
+    f32 x =
+        320.0f -
+        (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, TEXT_PLUS_SAVE_NOTICE_NEXT)) >> 1U);
+    draw_menu_text_scaled(x, 394.0f, 0.8f,
+                          get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, TEXT_PLUS_SAVE_NOTICE_NEXT), -1);
 }
 
 TWindowCallBack *TAdEp3Exist::create_callback_window() {

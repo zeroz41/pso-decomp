@@ -74,7 +74,7 @@ TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, cons
     navigation_locked = 0;
     wait_directions_released = 0;
     confirmation_disabled = 0;
-    pending_command = 0;
+    pending_command = COMMAND_NONE;
     set_draw_depth(0.5555556f);
     for (i = 0; i < ARRAY_COUNT(entry_alpha); i++) {
         entry_alpha[i] = 0;
@@ -131,23 +131,23 @@ void TAdSelectCurGC::run_task() {
     }
     entry_alpha[selected_index] = 0xFF;
     switch (pending_command) {
-    case 0:
+    case COMMAND_NONE:
         break;
-    case 1:
+    case COMMAND_CLEAR_CONFIRMATION:
         confirmation = 0;
-        pending_command = 0;
+        pending_command = COMMAND_NONE;
         break;
-    case 2:
+    case COMMAND_CONFIRM:
         confirmation = 1;
-        pending_command = 0;
+        pending_command = COMMAND_NONE;
         break;
-    case 3:
+    case COMMAND_UNLOCK_NAVIGATION:
         navigation_locked = 0;
-        pending_command = 0;
+        pending_command = COMMAND_NONE;
         break;
-    case 4:
+    case COMMAND_LOCK_NAVIGATION:
         navigation_locked = 1;
-        pending_command = 0;
+        pending_command = COMMAND_NONE;
         break;
     }
 }
@@ -182,7 +182,7 @@ void TAdSelectCurGC::reset_entries() {
     entry_count = 0;
     confirmation = 0;
     frame = -1;
-    pending_command = 0;
+    pending_command = COMMAND_NONE;
     for (i = 0; i < ARRAY_COUNT(entry_alpha); i++) {
         entry_alpha[i] = 0;
     }

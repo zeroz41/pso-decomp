@@ -12,6 +12,37 @@ struct BmlResource;
 class TParticleCtrl;
 
 struct TObjEneSlimeOne : public TObjEnemy {
+    // States named after their {enter, update} pairs in slime_one_state_table (EMERGE: the state before the scan,
+    // DIVE: update_dive_timer, MISS: run_miss_reaction).
+    enum state_id {
+        STATE_WAIT_SEARCH = 0,
+        STATE_GROW = 1,
+        STATE_SHRINK = 2,
+        STATE_SLIDE = 3,
+        STATE_EMERGE = 4,
+        STATE_DIVE = 5,
+        STATE_SCAN = 6,
+        STATE_AIM_AT_ENEMY = 7,
+        STATE_APPROACH = 8,
+        STATE_WATER_BOMB = 9,
+        STATE_TAIL_ATTACK = 10,
+        STATE_MISS = 11,
+        STATE_DAMAGE = 12,
+        STATE_DEATH = 13,
+        STATE_LAUNCHED = 14,
+        STATE_COUNT = 15,
+    };
+
+    // What set_display_mode sets up: the collision body flags and targetable.
+    enum display_mode_id {
+        // Ignores players and enemies and does not respond to them; invulnerable, no lock-on.
+        DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE = 0,
+        // Ignores players and enemies; invulnerable, no lock-on.
+        DISPLAY_MODE_UNTARGETABLE = 1,
+        // Full collision; a lock-on candidate.
+        DISPLAY_MODE_TARGETABLE = 2,
+    };
+
     TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlacement *set_data);
     TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlacement *set_data, const Vec *velocity);
     virtual ~TObjEneSlimeOne();
@@ -43,7 +74,9 @@ struct TObjEneSlimeOne : public TObjEnemy {
     Vec attack_position;
     Vec launch_velocity;     // the ctor's start vector; falls by 0.075 per frame, added to position
     TParticleCtrl *particle; // TParticleCtrl, released in the dtor
-    u32 targetable; // 1 only in set_display_mode 2 (fully out): run_task submits it as a lock-on candidate; while 0, clear_child_flag drops collision flag bit 0
+    // 1 only in DISPLAY_MODE_TARGETABLE (fully out): run_task submits it as a lock-on candidate; while 0,
+    // clear_child_flag clears COLLISION_BODY_ENABLED.
+    u32 targetable;
     TObjEneSlime *parent_slime; // the ctor's spawner; try_spawn_child is called on it when this one is hit
     s32 variant;
     s32 get_attack_target();
@@ -55,7 +88,7 @@ struct TObjEneSlimeOne : public TObjEnemy {
     void clear_parent_slime();
     void set_random_timer_15();
     void set_random_timer(s32 minimum, s32 range);
-    void set_display_mode(s32 mode);
+    void set_display_mode(display_mode_id mode);
     s32 project_to_ground();
     void clear_child_flag();
     void set_target_flag_bit0();
@@ -63,15 +96,13 @@ struct TObjEneSlimeOne : public TObjEnemy {
     static TObjEneSlimeOne *create(TObjEneSlime *owner, EnemyPlacement *set_data);
     void set_state(s32 new_state);
     void update_trail_position();
-    // The {enter, update} pairs of the state table, by state: 0 init_state/update_wait_search,
-    // 1 reset_display/update_grow (out of the puddle; 3 if a player is near, else 2),
-    // 2 init_slime_display/update_shrink (back into the puddle, then 0), 3 enter_slide/update_slide
-    // (towards the player, 50..70 units), 6 enter_scan/update_scan (pulsed turns until a player is in
-    // front, then 8, else 5), 7 init_slime_state/update_aim_at_enemy (turns to the nearest flagged
-    // enemy, then the water bomb 9), 8 enter_approach/update_approach (creeps to the target, then 9
-    // or the tail attack 10), 12 init_split_effect/update_damage (until the motion ends, then 5),
-    // 13 enter_death/update_effect_fade_lifetime, 14 enter_launched/update_launched (falls along
-    // launch_velocity, splashes on landing, then 1). render ends with render_trail.
+    // The {enter, update} pairs of the state table (state_id): WAIT_SEARCH,
+    // GROW (out of the puddle; SLIDE if a player is near, else SHRINK), SHRINK (back into the
+    // puddle, then WAIT_SEARCH), SLIDE (towards the player, 50..70 units), SCAN (pulsed turns until
+    // a player is in front, then APPROACH, else DIVE), AIM_AT_ENEMY (turns to the nearest flagged enemy,
+    // then WATER_BOMB), APPROACH (creeps to the target, then WATER_BOMB or TAIL_ATTACK), DAMAGE
+    // (until the motion ends, then DIVE), DEATH, LAUNCHED (falls along launch_velocity, splashes on
+    // landing, then GROW). render ends with render_trail.
     void update_launched();
     void enter_launched();
     void update_effect_fade_lifetime();

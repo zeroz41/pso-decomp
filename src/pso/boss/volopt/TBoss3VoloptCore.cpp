@@ -58,9 +58,11 @@ static EnemyMoveParams core_movement = {
     0x400,
     { 0x1E0000, 0, 1, 0 },
 };
+// clang-format off
 static CollisionBody core_body_parts[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 0.001f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 0.001f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 void TObjEnemyCustom::set_state(s32 action) {
     s16 current = mode;
@@ -128,9 +130,9 @@ void TBoss3VoloptCore::init_params() {
     load_entry_params_volopt(24);
     behavior_flags |= 0x10000;
     orbit_angle = 0;
-    bodies->flags |= 0xC00;
+    bodies->flags |= COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT;
     run_idle_action();
-    add_target_attributes(4);
+    add_target_attributes(TARGET_ATTRIBUTE_MACHINE);
     hit_cooldown = 0;
     set_actor_flags(0x8000);
     if (TBoss3Volopt::is_v2_mode()) {
@@ -179,19 +181,19 @@ void TBoss3VoloptCore::run_task() {
             run_hit_reaction();
         }
     }
-    if (test_actor_flags(0x4000)) {
+    if (test_actor_flags(ACTOR_FLAG_ACTION_HOLD)) {
         if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
             status_effects[STATUS_SLOT_ACTION_HOLD].clear();
-            clear_actor_flags(0x4000);
+            clear_actor_flags(ACTOR_FLAG_ACTION_HOLD);
         }
     } else {
         if (mode != next_action) {
-            if ((s32)state != -1) {
-                state = -1;
+            if ((s32)state != STATE_LEAVE) {
+                state = STATE_LEAVE;
                 dispatch_reaction_state();
             }
             mode = next_action;
-            state = 0;
+            state = STATE_ENTER;
         }
         dispatch_reaction_state();
         position.y = (position.y > 7.0f) ? position.y : 7.0f;
@@ -203,28 +205,28 @@ void TBoss3VoloptCore::run_task() {
 
 void TBoss3VoloptCore::dispatch_reaction_state() {
     switch (mode) {
-    case VOLOPT_CORE_MODE_FREEZE:
+    case MODE_FREEZE:
         run_freeze_state();
         return;
-    case VOLOPT_CORE_MODE_ORBIT:
+    case MODE_ORBIT:
         update_orbit_state();
         return;
-    case VOLOPT_CORE_MODE_CHARGE:
+    case MODE_CHARGE:
         update_charge_state();
         return;
-    case VOLOPT_CORE_MODE_GRABBED:
+    case MODE_GRABBED:
         update_grabbed_state();
         return;
-    case VOLOPT_CORE_MODE_DEATH:
+    case MODE_DEATH:
         update_reaction_animation();
         return;
-    case VOLOPT_CORE_MODE_SPIN:
+    case MODE_SPIN:
         update_state_spin();
         return;
-    case VOLOPT_CORE_MODE_ORBIT_END:
+    case MODE_ORBIT_END:
         update_orbit_end_state();
         return;
-    case VOLOPT_CORE_MODE_TOPPLE:
+    case MODE_TOPPLE:
         update_topple_state();
         break;
     }
@@ -233,7 +235,7 @@ void TBoss3VoloptCore::dispatch_reaction_state() {
 void TBoss3VoloptCore::run_demo_task() {}
 
 void TBoss3VoloptCore::render() {
-    if (!(actorFlags & 0x02000000) && update_object_view_visibility(400.0f, 40.0f) != 0) {
+    if (!(actorFlags & ACTOR_FLAG_HIDDEN) && update_object_view_visibility(400.0f, 40.0f) != 0) {
         set_texture_list(texlist);
         push_matrix();
         model_render_flags &= ~0x400;
@@ -261,38 +263,38 @@ void TBoss3VoloptCore::update_charge_state() {
     TObjPlayer *player;
     target = get_player_by_client_id(targetId);
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         behavior_flags &= ~0x10000;
         this->requested_action = 0;
         rotation.x = 0;
-        if ((s32)previous_action == 4) {
+        if ((s32)previous_action == MODE_GRABBED) {
             state = charge_step;
         } else {
             VecCopy(&home_pos, &position);
-            charge_step = 1;
-            state = 1;
+            charge_step = CHARGE_STEP_AIM;
+            state = CHARGE_STEP_AIM;
             charge_timer = 30;
         }
         break;
-    case 1:
+    case CHARGE_STEP_AIM:
         VecCopy(&velocity, &target->position);
         subtract_vector(&velocity, &position);
         turn_toward_direction(0x800, &velocity);
         if (--charge_timer <= 0) {
             charge_timer = 150;
-            charge_step = 2;
-            state = 2;
+            charge_step = CHARGE_STEP_CHASE;
+            state = CHARGE_STEP_CHASE;
             angles[1] = facing_angle;
             angles[0] = 0;
             angles[2] = ANGLE_DEGREES(90);
             new TBoss3VoloptParticleSpray(&volopt_slot_positions[slot_index], 283, 8, angles, 0.5f, 0.0f);
         }
         break;
-    case 2:
+    case CHARGE_STEP_CHASE:
         player = (TObjPlayer *)target;
         if (player == NULL) {
-            charge_step = 4;
-            state = 4;
+            charge_step = CHARGE_STEP_RETURN;
+            state = CHARGE_STEP_RETURN;
             return;
         }
         VecCopy(&velocity, &player->body_center);
@@ -301,15 +303,15 @@ void TBoss3VoloptCore::update_charge_state() {
         turn_toward_direction(0x800, &velocity);
         vec3_add_to(&position, &velocity);
         if (check_target_collision() != 0) {
-            charge_step = 4;
-            state = 4;
+            charge_step = CHARGE_STEP_RETURN;
+            state = CHARGE_STEP_RETURN;
         }
         if (--charge_timer <= 0) {
-            charge_step = 4;
-            state = 4;
+            charge_step = CHARGE_STEP_RETURN;
+            state = CHARGE_STEP_RETURN;
         }
         break;
-    case 4:
+    case CHARGE_STEP_RETURN:
         VecCopy(&velocity, &home_pos);
         subtract_vector(&velocity, &position);
         distance = vec_set_length(&velocity, 5.0f);
@@ -328,8 +330,8 @@ void TBoss3VoloptCore::update_charge_state() {
 
 void TBoss3VoloptCore::update_grabbed_state() {
     switch (state) {
-    case 0:
-        if (test_actor_flags(0x02000000)) {
+    case STATE_ENTER:
+        if (test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             behavior_flags |= 0x40000;
         }
         clear_actor_flags(0x02200200);
@@ -341,8 +343,8 @@ void TBoss3VoloptCore::update_grabbed_state() {
             start_camera_shake(30, 0.08f);
         }
         hit_cooldown = 20;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
         if (this->action_flags != 8) {
             behavior_flags &= ~1;
@@ -353,7 +355,7 @@ void TBoss3VoloptCore::update_grabbed_state() {
             }
         }
         return;
-    case -1:
+    case STATE_LEAVE:
         behavior_flags &= ~0x40000;
         break;
     }
@@ -361,28 +363,28 @@ void TBoss3VoloptCore::update_grabbed_state() {
 
 void TBoss3VoloptCore::update_reaction_animation() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         this->requested_action = 4;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
         break;
-    case -1:
+    case STATE_LEAVE:
         return;
     }
 }
 
 void TBoss3VoloptCore::run_freeze_state() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         boss3_volopt_core_active_flag = 1;
-        actorFlags |= 0x02040000;
-        state = 1;
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN;
+        state = STATE_RUN;
         break;
-    case 1:
+    case STATE_RUN:
         break;
-    case -1:
-        actorFlags &= ~0x02040000;
+    case STATE_LEAVE:
+        actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_HIDDEN);
         break;
     }
 }
@@ -397,7 +399,7 @@ s32 TBoss3VoloptCore::check_target_collision() {
     found = 0;
     clear_battle_param_slots();
     this->check_object_collisions();
-    if (bodies->flags & 0x80000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
             object = TObjPlayer::get_battle_param(i);
             if (object == NULL) {
@@ -419,8 +421,8 @@ s32 TBoss3VoloptCore::check_target_collision() {
 
 void TBoss3VoloptCore::update_state_spin() {
     switch (state) {
-    case 0:
-        actorFlags |= 0x40000;
+    case STATE_ENTER:
+        actorFlags |= ACTOR_FLAG_UNTARGETABLE;
         behavior_flags |= 0x20000;
         orbit_angle = ANGLE_DEGREES(90);
         sweep_angle = -ANGLE_DEGREES(30);
@@ -432,16 +434,16 @@ void TBoss3VoloptCore::update_state_spin() {
         facing_angle = calc_spin_value();
         rotation.y = facing_angle;
         timer = 90;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
         if (--timer <= 0) {
-            actorFlags &= ~0x40000;
+            actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
             behavior_flags &= ~1;
             run_idle_action();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         break;
     }
 }
@@ -475,7 +477,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
     s32 offset;
     s32 angle;
     TObjEnemyCustom *monitor;
-    if (mode == VOLOPT_CORE_MODE_FREEZE) {
+    if (mode == MODE_FREEZE) {
         return -1;
     }
     angle = orbit_angle;
@@ -495,7 +497,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
         }
     }
     if (zone >= 0) {
-        zone += ((u16)(angle - ANGLE_DEGREES(60)) / ANGLE_DEGREES(60)) * 4;
+        zone += ((u16)(angle - ANGLE_DEGREES(60)) / ANGLE_DEGREES(60)) * VOLOPT_WALL_MONITOR_COUNT;
         monitor = (TObjEnemyCustom *)find_entity_by_id(boss3_volopt_monitor_base_actor_id + zone);
         if (monitor == NULL || (monitor->actorFlags & ACTOR_FLAG_DEAD)) {
             zone = -1;
@@ -519,13 +521,13 @@ void TBoss3VoloptCore::set_boss_target_pos(s32 slot, s32 moves, s32 delay_frames
 
 void TBoss3VoloptCore::update_orbit_state() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         behavior_flags |= 0x10000;
         this->requested_action = 0;
         rotation.x = 0;
-        state = 1;
+        state = STATE_RUN;
         break;
-    case 1:
+    case STATE_RUN:
         advance_animation();
         orbit_angle -= get_orbit_speed(0);
         sweep_angle -= get_orbit_speed(0);
@@ -536,20 +538,20 @@ void TBoss3VoloptCore::update_orbit_state() {
             if (sweep_angle <= -ANGLE_DEGREES(50)) {
                 moves_left--;
                 if (--target_slot < 0) {
-                    target_slot = 5;
+                    target_slot = VOLOPT_WALL_COUNT - 1;
                 }
                 if (alloc_boss_target_slot() == 1) {
-                    state = 0;
+                    state = STATE_ENTER;
                 }
                 break;
             }
         } else if (sweep_angle < -ANGLE_DEGREES(30)) {
             drop_angle = orbit_angle;
-            this->update_if_active(VOLOPT_CORE_MODE_ORBIT_END);
+            this->update_if_active(MODE_ORBIT_END);
         }
         play_persistent_sound(0x4003BC05, this, &position, 0, 0);
         break;
-    case -1:
+    case STATE_LEAVE:
         break;
     }
     if (vol_opt_active_hit_zone >= 0) {
@@ -559,35 +561,35 @@ void TBoss3VoloptCore::update_orbit_state() {
 
 void TBoss3VoloptCore::update_orbit_end_state() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         behavior_flags |= 0x10000;
         this->requested_action = 0;
         timer = 5;
         effect = NULL;
-        state = 1;
-    case 1:
+        state = ORBIT_END_STEP_TURN;
+    case ORBIT_END_STEP_TURN:
         rotation.y = approach_angle_limited(rotation.y, facing_angle - ANGLE_DEGREES(180), core_turn_angle_limit);
         if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(180)) <= core_turn_angle_limit) {
             timer = TBoss3Volopt::is_v2_mode() ? 5 : 0x1E;
-            state = 2;
+            state = ORBIT_END_STEP_WAIT;
         }
         break;
-    case 2:
+    case ORBIT_END_STEP_WAIT:
         if (--timer <= 0) {
             Vec pos = *&position;
             pos.y -= 20.0f;
             effect = create_particle_emitter(&pos, 49);
             play_sound_effect(0x4003AD1E, reinterpret_cast<const Vec *>(&position.x), 0, 0);
-            state = 3;
+            state = ORBIT_END_STEP_DONE;
         }
         break;
-    case 3:
+    case ORBIT_END_STEP_DONE:
         if (--timer < 0) {
             boss3_volopt_core_active_flag = 1;
             run_idle_action();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         if (effect != NULL) {
             effect->queue_destruction();
             effect = NULL;
@@ -603,14 +605,14 @@ void TBoss3VoloptCore::update_orbit_end_state() {
 s32 TBoss3VoloptCore::alloc_boss_target_slot() {
     s32 i;
     s32 slot;
-    for (i = 0; i < 6; i++) {
-        slot = (target_slot + 6 - i) % 6;
-        if (volopt_target_slot_used[slot * 4] == 0) {
+    for (i = 0; i < VOLOPT_WALL_COUNT; i++) {
+        slot = (target_slot + VOLOPT_WALL_COUNT - i) % VOLOPT_WALL_COUNT;
+        if (volopt_target_slot_used[slot * VOLOPT_WALL_MONITOR_COUNT] == 0) {
             target_slot = slot;
             break;
         }
     }
-    if (i == 6) {
+    if (i == VOLOPT_WALL_COUNT) {
         boss3_volopt_core_active_flag = 1;
         run_idle_action();
         return 0;
@@ -625,7 +627,7 @@ void TBoss3VoloptCore::link_photon(u16 id, s32) {
     if (core != NULL && core->hit_cooldown <= 0) {
         TObjChara *source = (TObjChara *)find_entity_by_id(id);
         if (source != NULL) {
-            core->bodies->flags |= 0x04000000;
+            core->bodies->flags |= COLLISION_BODY_HIT;
             core->receive_physical_attack(source, 1.0f);
         }
     }
@@ -633,29 +635,29 @@ void TBoss3VoloptCore::link_photon(u16 id, s32) {
 
 void TBoss3VoloptCore::update_topple_state() {
     switch (state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         behavior_flags |= 0x10000;
         this->requested_action = 0;
         if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(90)) <= core_turn_angle_limit) {
-            state = 3;
+            state = TOPPLE_STEP_MOVE;
         } else {
-            state = 1;
+            state = TOPPLE_STEP_WAIT;
         }
         break;
-    case 1:
+    case TOPPLE_STEP_WAIT:
         if (--delay <= 0) {
-            state = 2;
+            state = TOPPLE_STEP_TURN;
         }
         break;
-    case 2:
+    case TOPPLE_STEP_TURN:
         rotation.y = approach_angle_limited(rotation.y, facing_angle - ANGLE_DEGREES(90), core_turn_angle_limit);
         if (angle_difference_abs(rotation.y, facing_angle - ANGLE_DEGREES(90)) <= core_turn_angle_limit) {
-            state = 3;
+            state = TOPPLE_STEP_MOVE;
         }
         break;
-    case 3:
+    case TOPPLE_STEP_MOVE:
         play_persistent_sound(0x4003BC05, this, &position, 0, 0);
         advance_animation();
         orbit_angle -= get_orbit_speed(0);
@@ -675,8 +677,8 @@ void TBoss3VoloptCore::update_topple_state() {
 
 void TBoss3VoloptCore::set_grabbed_state(s32 delay) {
     TBoss3VoloptCore *core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id);
-    if (core != NULL && core->mode != VOLOPT_CORE_MODE_TOPPLE) {
-        core->update_if_active(VOLOPT_CORE_MODE_TOPPLE);
+    if (core != NULL && core->mode != MODE_TOPPLE) {
+        core->update_if_active(MODE_TOPPLE);
         core->delay = delay;
     }
 }

@@ -87,7 +87,7 @@ s32 TBoss6PlotFalz::is_phase_reached() {
     if (!p) {
         return 0;
     }
-    return TBoss6PlotFalz::instance->get_scene_state() >= BOSS6_PLOT_STATE_DEMO_END ? 1 : 0;
+    return TBoss6PlotFalz::instance->get_scene_state() >= STATE_DEMO_END ? 1 : 0;
 }
 
 s32 TBoss6PlotFalz::is_flag_set() {
@@ -279,7 +279,7 @@ u16 TBoss6PlotFalz::pick_random_active_player() {
 }
 
 s32 TBoss6PlotFalz::is_active(TObjPlayer *player) {
-    if (is_in_olga_flow_area(player) && !(player->actorFlags & 0x02000800)) {
+    if (is_in_olga_flow_area(player) && !(player->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
         return 1;
     }
     return 0;
@@ -346,10 +346,10 @@ void TBoss6PlotFalz::set_state(s32 state) {
 
 void TBoss6PlotFalz::set_visible_flag() {
     if (is_local_client_floor_leader()) {
-        not_floor_leader = 0;
+        not_floor_leader = FALSE;
         return;
     }
-    not_floor_leader = 1;
+    not_floor_leader = TRUE;
 }
 
 void TBoss6PlotFalz::spawn_player_hit_effects() {
@@ -519,7 +519,7 @@ f32 TBoss6PlotFalz::get_value() {
 
 s32 TBoss6PlotFalz::is_boss_active() {
     if ((TBoss6PlotFalz::type2_instance == NULL) ||
-        (TBoss6PlotFalz::type2_instance->get_state() == BOSS6_TYPE2_ACTION_DEAD)) {
+        (TBoss6PlotFalz::type2_instance->get_state() == TBoss6Type2::ACTION_DEAD)) {
         return 0;
     }
     return 1;
@@ -527,7 +527,7 @@ s32 TBoss6PlotFalz::is_boss_active() {
 
 s32 TBoss6PlotFalz::is_type1_active() {
     if ((TBoss6PlotFalz::type1_instance == NULL) ||
-        (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == BOSS6_TYPE1_ACTION_DEAD)) {
+        (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == TBoss6Type1::ACTION_DEAD)) {
         return 0;
     }
     return 1;
@@ -772,7 +772,7 @@ void TBoss6PlotFalz::warp_nearby_players() {
     TObjPlayer *p;
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && p->bodies != NULL && (p->bodies->flags & 0x20000) &&
+        if (p != NULL && p->bodies != NULL && (p->bodies->flags & COLLISION_BODY_INTERACT) &&
             !(xyz_distance(&boss6_plot_falz_warp_origin, &p->position) > 150.0f) &&
             !(xyz_distance(&boss6_plot_falz_arena_center, &p->position) <= 300.0f)) {
             VecCopy(&v, &p->position);
@@ -865,7 +865,7 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     }
     player->set_position_from(pos);
     player->save_previous_position();
-    player->set_indexed_flags(0, 0x900000);
+    player->set_indexed_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
     player->actorFlags &= ~ACTOR_STATUS_FREEZE;
 }
 }
@@ -895,7 +895,7 @@ void handle_6xA3_olga_flow_boss_actions(game_subcommand *subcommand) {
     boss = (TBoss6PlotFalz *)get_enemy_entity(message->header.client_id);
     if (boss != NULL && boss == TBoss6PlotFalz::instance) {
         phase = message->phase;
-        if (phase >= 0 && phase < BOSS6_PLOT_STATE_COUNT && phase != boss->get_scene_state()) {
+        if (phase >= 0 && phase < TBoss6PlotFalz::STATE_COUNT && phase != boss->get_scene_state()) {
             boss->set_state(phase);
         }
         mode = message->mode;
@@ -922,14 +922,14 @@ void TBoss6PlotFalz::send_6xA3_action(s8 phase) {
 
 TBoss6PlotFalz::~TBoss6PlotFalz() {
     switch (state_index) {
-    case BOSS6_PLOT_STATE_DEMO_END:
-    case BOSS6_PLOT_STATE_OL_ENDING:
+    case STATE_DEMO_END:
+    case STATE_OL_ENDING:
         send_entity_set_flags();
         break;
     }
     if (!this->is_online_or_split_screen()) {
         stop_audio_streams();
-        if (state_index == BOSS6_PLOT_STATE_DEMO_END) {
+        if (state_index == STATE_DEMO_END) {
             play_area_music("HALL.adx");
         }
     }
@@ -977,7 +977,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     resistance_params = register_object(44);
     bind_enemy_combat_stats(base_params, attack_params, resistance_params);
     register_entity_by_id(this);
-    actorFlags = (s32)(actorFlags | 0x02000000);
+    actorFlags = (s32)(actorFlags | ACTOR_FLAG_HIDDEN);
     set_visible_flag();
     TBoss6PlotFalz::update_active_flag();
     state_timer = 0;
@@ -993,7 +993,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     TBoss6PlotFalz::fade_amount = -1.0f;
     spawn_variant = 0;
     state_index = -1;
-    set_state(BOSS6_PLOT_STATE_FALL_ELEV);
+    set_state(STATE_FALL_ELEV);
 }
 
 #pragma pop

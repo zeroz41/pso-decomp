@@ -20,9 +20,11 @@ const char *bm_fd_obj_n_switch_motion_names[] = { "fd_obj_n_switch.njm", NULL };
 BmlResourceDescriptor bm_fd_obj_n_switch_resource_descriptor = {
     "bm_fd_obj_n_switch.bml", bm_fd_obj_n_switch_model_names, bm_fd_obj_n_switch_motion_names, 1, 1,
 };
+// clang-format off
 CollisionBody key_ancient01_collision_body[] = {
-    { { 0.0f, 10.0f, 0.0f }, 3.0f, 5.0f, 1, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 10.0f, 0.0f }, 3.0f, 5.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *key_ancient01_class_name = "TOKeyAncient01";
 BmlResource *key_ancient01_shared_resource_object;
 // The model's own texture list, then the b, g and p variants.

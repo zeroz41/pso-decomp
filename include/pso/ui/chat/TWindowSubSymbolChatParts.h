@@ -14,6 +14,13 @@ struct TWindowSubStatusDisp;
 struct WindowScrollBar;
 struct WindowDrawContext;
 
+// TWindowSubSymbolChatParts::view_mode: which list of parts the window shows.
+enum symbol_chat_parts_view_mode_id {
+    SYMBOL_CHAT_PARTS_VIEW_FACE_PARTS = 0,   // init_help: the face parts to add
+    SYMBOL_CHAT_PARTS_VIEW_OBJECT_PARTS = 1, // open: the object parts to add
+    SYMBOL_CHAT_PARTS_VIEW_PRESET_PARTS = 2, // update_height: the parts the symbol already has
+};
+
 struct TWindowSubSymbolChatParts : public TWindowAddition {
     TWindowSubSymbolChatParts(const NJS_POINT2 *position, s32 *flip_u_flag, s32 *flip_v_flag);
     virtual ~TWindowSubSymbolChatParts();

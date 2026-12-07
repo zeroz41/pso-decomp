@@ -4,8 +4,16 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 
+// How an environment sound plays (EnvSoundRow::mode), named after the play_persistent_sound call each makes.
+enum env_sound_mode {
+    ENV_SOUND_NO_ROW = -1,       // the area has no table
+    ENV_SOUND_OFF = 0,           // plays nothing
+    ENV_SOUND_POSITIONAL = 1,    // at the object's position, no volume
+    ENV_SOUND_VOLUME_DRIVEN = 2, // with the object's volume (flags 2)
+};
+
 // A row of an area's environment sound table (environment_sound_tables_by_area), picked by set
-// parameter 0: the sound cue and how it plays (1 at the object's position, 2 with a volume).
+// parameter 0: the sound cue and how it plays (env_sound_mode).
 struct EnvSoundRow {
     s32 cue;
     s32 mode;
@@ -16,7 +24,7 @@ struct TObjEnvSound : public TObjBase {
     virtual ~TObjEnvSound();
     f32 radius;        // scale.z, or 200 when that is not positive
     s32 attenuation;   // set_params[1] clamped to -127..127
-    EnvSoundRow sound; // the area's table row; mode 1 plays once in range, 2 keeps playing with the attenuation
+    EnvSoundRow sound; // the area's table row (cue and env_sound_mode)
     virtual void render();
     virtual void run_task();
     // Whether the camera is within the given squared distance of the object.

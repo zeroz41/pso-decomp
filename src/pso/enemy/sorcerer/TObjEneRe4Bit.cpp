@@ -36,7 +36,11 @@ NJS_TEXLIST *re4_bit_texture_list;
 const char *re4_bit_name = re4_bit_class_name_string;
 
 EnemyMoveParams re4_bit_init_params = { 225.0f, 0.0f, 0x600 };
-CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f }, 2.0f, 0.0f, 0, 0x8003 };
+CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f },
+                                          2.0f,
+                                          0.0f,
+                                          COLLISION_SHAPE_SPHERE,
+                                          COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY };
 
 __declspec(section ".data") player_stats *TObjEneRe4Bit_boss_handles[2];
 __declspec(section ".data") AttackParams *TObjEneRe4Bit_attack_handles[2];
@@ -131,7 +135,7 @@ void TObjEneRe4Bit::init() {
     pad_40c = 0;
     hide();
     call_vt_90_91();
-    mode = 0;
+    mode = MODE_INIT;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -159,23 +163,23 @@ void TObjEneRe4Bit::refresh_target() {}
 
 void TObjEneRe4Bit::run_death_reaction() {
     s16 m = mode;
-    if (m != 6) {
-        if (m == 2) {
-            transition_enemy_state(6);
+    if (m != MODE_DEATH) {
+        if (m == MODE_RAISE) {
+            transition_enemy_state(MODE_DEATH);
             cast_state = 3;
             return;
         }
-        transition_enemy_state(6);
+        transition_enemy_state(MODE_DEATH);
     }
 }
 
 void TObjEneRe4Bit::run_hit_reaction() {
-    if (mode != 5) {
+    if (mode != MODE_DAMAGE) {
         if (behavior_flags & 0x1000) {
             clear_attack_receipts();
             return;
         }
-        transition_enemy_state(5);
+        transition_enemy_state(MODE_DAMAGE);
     }
 }
 
@@ -220,7 +224,7 @@ s32 TObjEneRe4Bit::can_cast() {
     u8 result;
     m = mode;
     result = 0;
-    if ((m != 5) && (m != 6)) {
+    if ((m != MODE_DAMAGE) && (m != MODE_DEATH)) {
         result = 1;
     }
     return result;
@@ -326,22 +330,22 @@ void TObjEneRe4Bit::clear_state_flags_when_done() {
 
 void TObjEneRe4Bit::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case MODE_INIT:
         handle_state_message(reason);
         return;
-    case 1:
+    case MODE_WAIT:
         handle_event(reason);
         return;
-    case 2:
+    case MODE_RAISE:
         update_raise_state(reason);
         return;
-    case 3:
+    case MODE_LOWER:
         update_lower_state(reason);
         return;
-    case 5:
+    case MODE_DAMAGE:
         update_damage_state(reason);
         return;
-    case 6:
+    case MODE_DEATH:
         update_death_state(reason);
     default:
         return;
@@ -353,7 +357,7 @@ void TObjEneRe4Bit::handle_state_message(s32 msg) {
     case ENEMY_STATE_UPDATE:
         return;
     case ENEMY_STATE_DECIDE:
-        transition_enemy_state(1);
+        transition_enemy_state(MODE_WAIT);
         return;
     }
 }
@@ -363,19 +367,19 @@ void TObjEneRe4Bit::handle_event(s32 mode) {
 
     switch (mode) {
     case ENEMY_STATE_ENTER:
-        set_next_mode(1);
+        set_next_mode(MODE_WAIT);
         behavior_flags &= ~0x1000;
         break;
     case ENEMY_STATE_DECIDE:
         flags = behavior_flags;
         if (flags & 0x1) {
             behavior_flags = flags & ~0x1;
-            transition_enemy_state(2);
+            transition_enemy_state(MODE_RAISE);
             break;
         }
         if (flags & 0x2) {
             behavior_flags = flags & ~0x2;
-            transition_enemy_state(3);
+            transition_enemy_state(MODE_LOWER);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -395,9 +399,9 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
     u32 flags;
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(3);
+        this->set_next_mode(MODE_LOWER);
         this->behavior_flags |= 0x1000;
-        this->state_step = 0;
+        this->state_step = RAISE_STEP_RISE;
         this->cast_state = 1;
         this->texture_index = this->technique_texture;
         return;
@@ -405,18 +409,18 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         flags = this->behavior_flags;
         if (flags & 0x2) {
             this->behavior_flags = flags & ~0x2;
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(MODE_LOWER);
         }
         return;
     case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
-        case 1:
+        case RAISE_STEP_HOLD:
             break;
-        case 0:
+        case RAISE_STEP_RISE:
             this->lift_height += 0.8f;
             if (this->lift_height > 20.0f) {
                 this->lift_height = 20.0f;
-                this->state_step = 1;
+                this->state_step = RAISE_STEP_HOLD;
                 this->cast_state = 2;
             }
             this->rotation.y = this->rotation.y + 0x1800;
@@ -439,13 +443,13 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
 void TObjEneRe4Bit::update_lower_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(3);
+        this->set_next_mode(MODE_LOWER);
         this->behavior_flags &= ~0x1000;
         this->texture_index = 3;
         break;
     case ENEMY_STATE_DECIDE:
         if (this->lift_height <= 0.0f) {
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(MODE_WAIT);
             break;
         }
     case ENEMY_STATE_LEAVE:
@@ -471,7 +475,7 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step > 15) {
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(MODE_WAIT);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -500,7 +504,7 @@ void TObjEneRe4Bit::update_death_state(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (this->behavior_flags & 0x8) {
             play_sound_effect(this->remap_sound_for_area(0x4003AD16), &this->position, 0, 0);
-            this->transition_enemy_state(1);
+            this->transition_enemy_state(MODE_WAIT);
         }
         break;
     case ENEMY_STATE_UPDATE:

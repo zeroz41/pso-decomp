@@ -43,7 +43,7 @@ TItem *TItemProUnit::create(u8 *item) {
 TItemProUnit::TItemProUnit(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     UnitPmtEntry *pmt;
     m_name = item_pro_unit_class_name;
-    set_attach_slot(item[4] + 9);
+    set_attach_slot(item[4] + EQUIP_SLOT_UNIT_1);
     technique_bonus = 0;
     evp_scale = 1.0f;
     pmt = (UnitPmtEntry *)lookup_item_pmt_record(item);
@@ -69,32 +69,32 @@ void TItemProUnit::apply_unit_effect_flags() {
     case UNIT_EFFECT_TECHNIQUE_LEVELS:
         technique_bonus = effect_amount;
         return;
-    case 20:
-        effect_flags.set(0x8);
+    case UNIT_EFFECT_STATUS_CLEANSE:
+        effect_flags.set(EQUIP_EFFECT_STATUS_CLEANSE);
         return;
-    case 21:
-        effect_flags.set(0x2);
+    case UNIT_EFFECT_TIMER_EVENT:
+        effect_flags.set(EQUIP_EFFECT_TIMER_EVENT);
         return;
     case UNIT_EFFECT_EVP_SCALE:
         evp_scale = 1.0f + (f32)effect_amount / 100.0f;
         return;
-    case 22:
-        effect_flags.set(0x80);
+    case UNIT_EFFECT_POISON_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_POISON_IMMUNITY);
         return;
-    case 23:
-        effect_flags.set(0x200);
+    case UNIT_EFFECT_PARALYSIS_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_PARALYSIS_IMMUNITY);
         return;
-    case 24:
-        effect_flags.set(0x800);
+    case UNIT_EFFECT_SHOCK_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_SHOCK_IMMUNITY);
         return;
-    case 25:
-        effect_flags.set(0x2000);
+    case UNIT_EFFECT_SLOW_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_SLOW_IMMUNITY);
         return;
-    case 26:
-        effect_flags.set(0x8000);
+    case UNIT_EFFECT_CONFUSION_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_CONFUSION_IMMUNITY);
         return;
-    case 27:
-        effect_flags.set(0x20000);
+    case UNIT_EFFECT_FREEZE_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_FREEZE_IMMUNITY);
     default:
         return;
     }
@@ -102,17 +102,17 @@ void TItemProUnit::apply_unit_effect_flags() {
 
 void TItemProUnit::on_equip() {
     switch (effect_type) {
-    case 15:
+    case UNIT_EFFECT_HP_REGEN:
         if (effect_objects != NULL) {
             new TItemTimerEventHpRegen(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
         break;
-    case 16:
+    case UNIT_EFFECT_TP_REGEN:
         if (effect_objects != NULL) {
             new TItemTimerEventTpRegen(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
         break;
-    case 17:
+    case UNIT_EFFECT_PB_CHARGE:
         if (effect_objects != NULL) {
             new TItemTimerEventPbCharge(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
@@ -133,7 +133,7 @@ void TItemProUnit::apply_owner_bonuses() {
     u8 total;
     if (technique_bonus != 0) {
         for (i = 0; i != TECHNIQUE_COUNT; i++) {
-            if (i == 14 || i == 17) {
+            if (i == TECHNIQUE_RYUKER || i == TECHNIQUE_REVERSER) {
                 continue;
             }
             level = owner->technique_state.get_cast_technique_level(i);
@@ -164,7 +164,7 @@ void TItemProUnit::update_equipped() {
 }
 
 void TItemProUnit::on_unequip() {
-    set_attach_slot(9);
+    set_attach_slot(EQUIP_SLOT_UNIT_1);
 }
 
 void TItemProUnit::remove_owner_bonuses() {
@@ -182,7 +182,7 @@ void TItemProUnit::remove_owner_bonuses() {
 }
 
 void TItemProUnit::write_item_data(TItemData *data) {
-    data->data1.data_u8[4] = (s8)get_attach_slot() - 9;
+    data->data1.data_u8[4] = (s8)get_attach_slot() - EQUIP_SLOT_UNIT_1;
     data->set_unit_modifier(modifier);
 }
 

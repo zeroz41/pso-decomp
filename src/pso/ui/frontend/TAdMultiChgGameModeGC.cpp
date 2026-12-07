@@ -35,7 +35,7 @@ static const MultiChgGameModePositions multi_chg_game_mode_position_table = {
 TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) {
     m_name = TAdMultiChgGameModeGC::class_name;
     pad_1C = 0;
-    selection = 2;
+    selection = MENU_END_GAME;
     prev_selection = -1;
     guide_text = 0;
     select_cursor = 0;
@@ -77,17 +77,17 @@ void TAdMultiChgGameModeGC::run_task() {
         open_time_set_scene();
     } else if (select_cursor->confirmation_result() == 1) {
         switch (select_cursor->selection_index()) {
-        case 0:
-            set_mode_state_0d();
+        case MENU_GAME_SET_UP:
+            open_multi_sel_game_mode_change_scene();
             break;
-        case 1:
+        case MENU_CHARACTER_SELECT:
             TAdMultiPlyChrSelectGC::reset_slot_selections();
             multi_chr_select_state = 1;
-            set_mode_18();
+            open_multi_ply_chr_change_scene();
             break;
-        case 2:
+        case MENU_END_GAME:
             if (check_players_ready(this)) {
-                set_mode_state_0e();
+                open_multi_ply_chr_save_scene();
             } else {
                 open_time_set_scene();
             }

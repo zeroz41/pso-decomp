@@ -8,9 +8,16 @@
 class TParticleCtrl;
 
 struct TBoss7LaserPtcl : public TObject {
+    // Values of state.
+    enum state_id {
+        STATE_INITIAL = 0,   // from the constructor until init_laser
+        STATE_EXTENDING = 1, // run_task adds to travel_distance
+        STATE_FINISHED = 2,  // travel_distance reached its limit: is_state_2
+    };
+
     TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target);
     virtual ~TBoss7LaserPtcl();
-    s32 state;
+    state_id state;
     Vec position;
     Vec direction;
     Vec displacement;

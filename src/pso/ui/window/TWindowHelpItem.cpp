@@ -60,90 +60,118 @@ const char *TWindowHelpItem::class_name = "TWindowHelpItem";
 HelpItemLayout TWindowHelpItem::item_layout_entries = {
     12,
     1,
-    { { 11, { 0.0f, 0.0f } },
-      { 11, { 0.0f, 20.0f } },
-      { 11, { 0.0f, 40.0f } },
-      { 11, { 0.0f, 60.0f } },
-      { 11, { 0.0f, 80.0f } },
-      { 11, { 0.0f, 100.0f } } },
-    { 6, { 0.0f, 123.0f }, { 127.0f, 20.0f }, 0.0f, 132.0f, 0.5f, -1, &localized_alphabet_list, 1, 4 },
-    { 3, { 103.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 151.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 151.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 208.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 208.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 0.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 20.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 40.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 60.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 80.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 100.0f } } },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 0.0f, 123.0f },
+      { 127.0f, 20.0f },
+      0.0f,
+      132.0f,
+      0.5f,
+      -1,
+      &localized_alphabet_list,
+      1,
+      4 },
+    { LAYOUT_RECORD_TEXT, { 103.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 151.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 151.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 208.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 208.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
 };
 HelpItemLinesLayout help_item_lines_layout = {
     5,
     1,
-    { { 11, { 0.0f, 0.0f } },
-      { 11, { 0.0f, 20.0f } },
-      { 11, { 0.0f, 40.0f } },
-      { 11, { 0.0f, 60.0f } },
-      { 11, { 0.0f, 80.0f } } },
+    { { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 0.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 20.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 40.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 60.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 80.0f } } },
 };
 HelpItemResistanceLayout TWindowHelpItem::resistance_layout_entries = {
     7,
     1,
-    { { 11, { 0.0f, 0.0f } },
-      { 11, { 0.0f, 20.0f } },
-      { 11, { 0.0f, 40.0f } },
-      { 11, { 0.0f, 60.0f } },
-      { 11, { 0.0f, 80.0f } } },
-    { 3, { 55.0f, 123.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 4, { 211.0f, 123.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 0.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 20.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 40.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 60.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 80.0f } } },
+    { LAYOUT_RECORD_TEXT, { 55.0f, 123.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_NUMBER, { 211.0f, 123.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
 };
 HelpItemStatsLayout help_item_stats_layout = {
     16,
     1,
-    { { 11, { 0.0f, 0.0f } }, { 11, { 0.0f, 20.0f } }, { 11, { 0.0f, 40.0f } } },
+    { { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 0.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 20.0f } },
+      { LAYOUT_RECORD_HELP_ITEM_STAT_COMPARE_ROW, { 0.0f, 40.0f } } },
     {
-        { { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "DEF" },
-          { 4, { 86.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-          { { 2, { 98.0f, 65.0f }, 0.5f, 0xFF0034FF, 0x18, 100.0f, 100.0f, 0.0f }, 0xFF00CA9E, 0xFFFF2924 } },
-        { { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "POW" },
-          { 4, { 86.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-          { { 2, { 98.0f, 85.0f }, 0.5f, 0xFFE1000D, 0x18, 100.0f, 100.0f, 0.0f }, 0xFF00CA9E, 0xFFFF2924 } },
-        { { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, "DEX" },
-          { 4, { 86.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-          { { 2, { 98.0f, 105.0f }, 0.5f, 0xFFFFE000, 0x18, 100.0f, 100.0f, 0.0f }, 0xFF00CA9E, 0xFFFF2924 } },
-        { { 3, { 0.0f, 120.0f }, 0.5f, 0xFFFFFFFF, 0, "MIND" },
-          { 4, { 86.0f, 120.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-          { { 2, { 98.0f, 125.0f }, 0.5f, 0xFF00FF14, 0x18, 100.0f, 100.0f, 0.0f }, 0xFF00CA9E, 0xFFFF2924 } },
+        { { LAYOUT_RECORD_TEXT, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "DEF" },
+          { LAYOUT_RECORD_NUMBER, { 86.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+          { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 98.0f, 65.0f }, 0.5f, 0xFF0034FF, 0x18, 100.0f, 100.0f, 0.0f },
+            0xFF00CA9E,
+            0xFFFF2924 } },
+        { { LAYOUT_RECORD_TEXT, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "POW" },
+          { LAYOUT_RECORD_NUMBER, { 86.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+          { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 98.0f, 85.0f }, 0.5f, 0xFFE1000D, 0x18, 100.0f, 100.0f, 0.0f },
+            0xFF00CA9E,
+            0xFFFF2924 } },
+        { { LAYOUT_RECORD_TEXT, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, "DEX" },
+          { LAYOUT_RECORD_NUMBER, { 86.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+          { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 98.0f, 105.0f }, 0.5f, 0xFFFFE000, 0x18, 100.0f, 100.0f, 0.0f },
+            0xFF00CA9E,
+            0xFFFF2924 } },
+        { { LAYOUT_RECORD_TEXT, { 0.0f, 120.0f }, 0.5f, 0xFFFFFFFF, 0, "MIND" },
+          { LAYOUT_RECORD_NUMBER, { 86.0f, 120.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+          { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 98.0f, 125.0f }, 0.5f, 0xFF00FF14, 0x18, 100.0f, 100.0f, 0.0f },
+            0xFF00CA9E,
+            0xFFFF2924 } },
     },
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFF00, 0, "Level Up!" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFF00, 0, "Level Up!" },
 };
 HelpItemSpritesLayout help_item_sprites_layout = {
     4,
     1,
     {
-        { 6, { 35.0f, 18.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 2, 4 },
-        { 6, { 85.0f, 50.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
-        { 6, { 129.0f, 24.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
-        { 6, { 41.0f, 76.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 35.0f, 18.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 2, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 85.0f, 50.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 129.0f, 24.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+        { LAYOUT_RECORD_SPRITE_PART, { 41.0f, 76.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
     },
 };
 HelpItemTextLayout window_help_item_layout_entries = {
     2,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 10, { 0.0f, 128.0f } },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW, { 0.0f, 128.0f } },
 };
 HelpItemTechDiskLayout help_item_tech_disk_window_layout_table = {
     7,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 6, { 0.0f, 123.0f }, { 127.0f, 20.0f }, 0.0f, 132.0f, 0.5f, -1, &localized_alphabet_list, 1, 4 },
-    { 3, { 103.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
-    { 4, { 151.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 151.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
-    { 4, { 208.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
-    { 3, { 208.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_SPRITE_PART,
+      { 0.0f, 123.0f },
+      { 127.0f, 20.0f },
+      0.0f,
+      132.0f,
+      0.5f,
+      -1,
+      &localized_alphabet_list,
+      1,
+      4 },
+    { LAYOUT_RECORD_TEXT, { 103.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { LAYOUT_RECORD_NUMBER, { 151.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 151.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { LAYOUT_RECORD_NUMBER, { 208.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { LAYOUT_RECORD_TEXT, { 208.0f, 124.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
 };
 HelpItemDescriptionLayout TWindowHelpItem::description_text_layout = {
     1,
     1,
-    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 WindowDescriptor window_help_item_layout = {
     { 228.0f, 184.0f },
@@ -376,11 +404,12 @@ void TWindowHelpItem::dispatch_item_help() {
         if ((s32)primary_id == -0xFF) {
             help_flags &= ~2;
             lock_page_flip();
-            init_text(TWindowSubStatusDisp::get_message_10(269));
+            init_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESETA_DESCRIPTION));
         } else {
             help_flags &= ~2;
             lock_page_flip();
-            init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, ((s32)primary_id & 0xF) + 24));
+            init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE,
+                                               ((s32)primary_id & 0xF) + TEXT_BATTLE_MODE_FIRE_TRAP_DESCRIPTION));
         }
     } else if (active_item->is_wrapped()) {
         help_flags &= ~2;
@@ -580,12 +609,12 @@ void TWindowHelpItem::init_help_texts() {
     ata_row = (HelpItemStatCompareRow *)(this->get_array_entry(3));
     evp_row = (HelpItemStatCompareRow *)(this->get_array_entry(4));
     lck_row = (HelpItemStatCompareRow *)(this->get_array_entry(5));
-    atp_row->set_help_text(TWindowSubStatusDisp::get_message_10(131));
-    dfp_row->set_help_text(TWindowSubStatusDisp::get_message_10(132));
-    mst_row->set_help_text(TWindowSubStatusDisp::get_message_10(133));
-    ata_row->set_help_text(TWindowSubStatusDisp::get_message_10(134));
-    evp_row->set_help_text(TWindowSubStatusDisp::get_message_10(135));
-    lck_row->set_help_text(TWindowSubStatusDisp::get_message_10(136));
+    atp_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATP));
+    dfp_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_DFP));
+    mst_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MST));
+    ata_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATA));
+    evp_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EVP));
+    lck_row->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_LCK));
 }
 
 void TWindowHelpItem::update_requirements() {
@@ -795,19 +824,19 @@ void TWindowHelpItem::set_percentage_rows(WeaponAttribute *attributes, void (Hel
     if (attributes != NULL) {
         for (i = 0; i < 3; i++, attributes++) {
             switch (attributes->area) {
-            case 1:
+            case WEAPON_ATTRIBUTE_NATIVE:
                 (e0->*set)(attributes->percent);
                 break;
-            case 2:
+            case WEAPON_ATTRIBUTE_A_BEAST:
                 (e1->*set)(attributes->percent);
                 break;
-            case 3:
+            case WEAPON_ATTRIBUTE_MACHINE:
                 (e2->*set)(attributes->percent);
                 break;
-            case 4:
+            case WEAPON_ATTRIBUTE_DARK:
                 (e3->*set)(attributes->percent);
                 break;
-            case 5:
+            case WEAPON_ATTRIBUTE_HIT:
                 (e4->*set)(attributes->percent);
                 break;
             }
@@ -821,7 +850,7 @@ void TWindowHelpItem::show_armor_resistances() {
     update_resistance_rows();
     label = (WindowTextEntry *)get_array_entry(5);
     value_entry = (TWindowLayoutNumber *)get_array_entry(6);
-    TWindowDuelResult::set_default_status(label, TWindowSubStatusDisp::get_message_10(161));
+    TWindowDuelResult::set_default_status(label, TWindowSubStatusDisp::get_message_10(TEXT_MENU_SLOT));
     label->reveal_all();
     value_entry->value = active_item->data1.data_u8[5];
 }
@@ -854,11 +883,11 @@ void TWindowHelpItem::update_resistance_rows() {
         c = (HelpItemStatCompareRow *)(get_array_entry(2));
         d = (HelpItemStatCompareRow *)(get_array_entry(3));
         e = (HelpItemStatCompareRow *)(get_array_entry(4));
-        a->set_help_text(TWindowSubStatusDisp::get_message_10(137));
-        b->set_help_text(TWindowSubStatusDisp::get_message_10(138));
-        c->set_help_text(TWindowSubStatusDisp::get_message_10(139));
-        d->set_help_text(TWindowSubStatusDisp::get_message_10(140));
-        e->set_help_text(TWindowSubStatusDisp::get_message_10(141));
+        a->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EFR));
+        b->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EIC));
+        c->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ETH));
+        d->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_EDK));
+        e->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ELT));
         a->set_value(pl->get_efr());
         b->set_value(pl->get_eic());
         c->set_value(pl->get_eth());
@@ -932,9 +961,9 @@ void TWindowHelpItem::show_mag_growth() {
     sy = (HelpItemStatCompareRow *)get_array_entry(1);
     iq = (HelpItemStatCompareRow *)get_array_entry(2);
     up = (WindowTextEntry *)get_array_entry(15);
-    lv->set_help_text(TWindowSubStatusDisp::get_message_10(162));
-    sy->set_help_text(TWindowSubStatusDisp::get_message_10(163));
-    iq->set_help_text(TWindowSubStatusDisp::get_message_10(164));
+    lv->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_LEVEL));
+    sy->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_SYNCHRO));
+    iq->set_help_text(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_IQ));
     sy->set_flag0_bit20();
     lv->set_value(mag.get_level());
     sy->set_value(mag.get_synchro());
@@ -1146,9 +1175,10 @@ void TWindowHelpItem::show_mag_photon_blasts() {
     for (slot = 0; slot < 3; slot++) {
         blast = mag.get_photon_blast(slot);
         if (blast != -1) {
-            draw_action_palette_icon((WindowSpritePart *)get_array_entry(slot + 1), 5, blast);
+            draw_action_palette_icon((WindowSpritePart *)get_array_entry(slot + 1), ACTION_PALETTE_MODE_PHOTON_BLAST,
+                                     blast);
         } else {
-            draw_action_palette_icon((WindowSpritePart *)get_array_entry(slot + 1), 0, 0);
+            draw_action_palette_icon((WindowSpritePart *)get_array_entry(slot + 1), ACTION_PALETTE_MODE_NONE, 0);
         }
     }
 }

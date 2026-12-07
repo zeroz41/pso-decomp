@@ -191,7 +191,7 @@ void TShopGenerator::run_task() {
     if (poll_memcard_result((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
         return;
     }
-    if (get_card_load_sequence_state() != 0) {
+    if (get_card_load_sequence_state() != CARD_LOAD_SEQUENCE_IDLE) {
         return;
     }
     if (is_split_screen_active() == 1) {

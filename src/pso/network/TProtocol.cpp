@@ -383,14 +383,14 @@ void TProtocol::handle_cmd_9B(packet &pkt) {
     }
 }
 
-s32 TProtocol::set_server_info(const char *serial_v1, const char *access_key_v1, const char *serial,
-                               const char *access_key, const char *host, u16 port) {
+server_connect_result TProtocol::set_server_info(const char *serial_v1, const char *access_key_v1, const char *serial,
+                                                 const char *access_key, const char *host, u16 port) {
     s32 error;
 
     error = resolve_domain(host);
     set_port(port);
     if (error != 0) {
-        return 2;
+        return SERVER_CONNECT_RESOLVE_FAILED;
     }
     memset(m_serial_number_v1, 0, sizeof(m_serial_number_v1));
     memset(m_access_key_v1, 0, sizeof(m_access_key_v1));
@@ -401,10 +401,10 @@ s32 TProtocol::set_server_info(const char *serial_v1, const char *access_key_v1,
     strncpy(m_serial_number2, serial, 8);
     strncpy(m_access_key2, access_key, 12);
     if (open() < 0) {
-        return 1;
+        return SERVER_CONNECT_OPEN_FAILED;
     }
     recv();
-    return 0;
+    return SERVER_CONNECT_OK;
 }
 
 void TProtocol::send_lobby_name_request() {

@@ -9,6 +9,14 @@ struct BmlResource;
 class TObjEneRecon;
 
 struct TObjEneReconBomb : public TObjChara {
+    // The bomb's states (run_task).
+    enum state_id {
+        STATE_FALLING = 0,
+        STATE_BOUNCING = 1,
+        STATE_RESTING = 2,
+        STATE_BLAST = 3,
+    };
+
     TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const Vec *pos);
     virtual ~TObjEneReconBomb();
     virtual void render();
@@ -26,9 +34,9 @@ struct TObjEneReconBomb : public TObjChara {
     f32 blast_radius; // players within it (xz) take the blast
     f32 blast_power;  // DirectAttackPayload power of the blast
     f32 launch_speed;
-    s32 lifetime; // frames before it goes off by itself
-    s32 state;    // 0 falling, 1 bouncing, 2 resting until a player comes near, 3 blast
-    s32 age;      // frames since the drop
+    s32 lifetime;   // frames before it goes off by itself
+    state_id state; // RESTING lasts until a player comes near
+    s32 age;        // frames since the drop
 };
 
 LAYOUT_ASSERT(TObjEneReconBomb_size, sizeof(TObjEneReconBomb) == 0x364);

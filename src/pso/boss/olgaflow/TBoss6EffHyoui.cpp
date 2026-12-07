@@ -30,7 +30,7 @@ TBoss6EffHyoui::TBoss6EffHyoui(TObject *parent, u16 client, s32 effect, s32 dura
             boss6_eff_hyoui_scale = 0.2f;
         }
         if ((emitter = create_particle_emitter(&player->position, boss6_eff_hyoui_effect_ids[effect])) != NULL) {
-            emitter->set_flags(0x40);
+            emitter->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             emitter->set_scale(boss6_eff_hyoui_scale, boss6_eff_hyoui_scale);
         }
     }

@@ -54,8 +54,8 @@ struct Boss6BodySpawnParams;
 
 // A row of TBoss6Type1__motion_set_table: how the main part motion ends and the two motions.
 struct Boss6Type1MotionSet {
-    s32 mode;     // TBoss6Type1::motion_mode
-    s32 next_set; // the set mode 2 goes on to
+    s32 mode;     // TBoss6Type1::motion_mode, a boss6_motion_mode
+    s32 next_set; // the set a BOSS6_MOTION_MODE_CHAIN row goes on to
     s32 ids[2];   // BML motion indices of the two part motions
 };
 
@@ -65,59 +65,82 @@ struct Boss6EffectSlotDesc {
     s32 node;
 };
 
-// A row of TBoss6Type1__part_position_sources: kind 1 reads node_points, 0 arm_node_positions, at idx.
+// A row of TBoss6Type1__part_position_sources: the array (kind) and the index in it (idx) of the body's position.
 struct Boss6PartPositionSource {
-    s32 kind;
+    // kind: the position array a collision body follows.
+    enum kind_id {
+        KIND_ARM_NODE_POSITIONS = 0, // TBoss6Type1::arm_node_positions
+        KIND_NODE_POINTS = 1,        // TBoss6Type1::node_points
+    };
+
+    kind_id kind;
     s32 idx;
 };
 
-// The first form's actions: the rows of boss6_type1_action_table, named as the table names them.
-enum TBoss6Type1_action {
-    BOSS6_TYPE1_ACTION_APPEAR = 0,
-    BOSS6_TYPE1_ACTION_RND_FLOAT = 1,
-    BOSS6_TYPE1_ACTION_RND_MOVE = 2,
-    BOSS6_TYPE1_ACTION_KAKUSAN = 3,
-    BOSS6_TYPE1_ACTION_KAKUSAN_MV = 4,
-    BOSS6_TYPE1_ACTION_SWORD = 5,
-    BOSS6_TYPE1_ACTION_SWORD2 = 6,
-    BOSS6_TYPE1_ACTION_SWORD3 = 7,
-    BOSS6_TYPE1_ACTION_SWORD_MV = 8,
-    BOSS6_TYPE1_ACTION_SWORD_MV2 = 9,
-    BOSS6_TYPE1_ACTION_SWORD_MV3 = 10,
-    BOSS6_TYPE1_ACTION_SWORD_U = 11,
-    BOSS6_TYPE1_ACTION_SWORD_U2 = 12,
-    BOSS6_TYPE1_ACTION_SWORD_U3 = 13,
-    BOSS6_TYPE1_ACTION_SWORD_U4 = 14,
-    BOSS6_TYPE1_ACTION_SWORD_U5 = 15,
-    BOSS6_TYPE1_ACTION_SWORD_D = 16,
-    BOSS6_TYPE1_ACTION_SWORD_D2 = 17,
-    BOSS6_TYPE1_ACTION_SWORD_D3 = 18,
-    BOSS6_TYPE1_ACTION_SWORD_D4 = 19,
-    BOSS6_TYPE1_ACTION_SWORD_D5 = 20,
-    BOSS6_TYPE1_ACTION_TAILATK_MV = 21,
-    BOSS6_TYPE1_ACTION_FLLSR_MV = 22,
-    BOSS6_TYPE1_ACTION_SCREAM = 23,
-    BOSS6_TYPE1_ACTION_CHAL_UD = 24,
-    BOSS6_TYPE1_ACTION_CHAL_FLOAT = 25,
-    BOSS6_TYPE1_ACTION_GOTO_CENTOP = 26,
-    BOSS6_TYPE1_ACTION_CENTOP_D = 27,
-    BOSS6_TYPE1_ACTION_CENTOP_U = 28,
-    BOSS6_TYPE1_ACTION_DOWN_CENTOP = 29,
-    BOSS6_TYPE1_ACTION_LAND_CENTOP = 30,
-    BOSS6_TYPE1_ACTION_BOMB_CENTOP = 31,
-    BOSS6_TYPE1_ACTION_TKOF_CENTOP = 32,
-    BOSS6_TYPE1_ACTION_RET_RND_UD = 33,
-    BOSS6_TYPE1_ACTION_GOTO_CENBTM = 34,
-    BOSS6_TYPE1_ACTION_CENBTM_D = 35,
-    BOSS6_TYPE1_ACTION_CENBTM_U = 36,
-    BOSS6_TYPE1_ACTION_PUT_MINE = 37,
-    BOSS6_TYPE1_ACTION_RET_RND_DU = 38,
-    BOSS6_TYPE1_ACTION_WAITNEXT = 39,
-    BOSS6_TYPE1_ACTION_DEAD = 40,
-    BOSS6_TYPE1_ACTION_COUNT = 41,
-};
-
 struct TBoss6Type1 : public TObjEnemy {
+    // The first form's actions: the rows of boss6_type1_action_table, named as the table names them.
+    enum action_id {
+        ACTION_APPEAR = 0,
+        ACTION_RND_FLOAT = 1,
+        ACTION_RND_MOVE = 2,
+        ACTION_KAKUSAN = 3,
+        ACTION_KAKUSAN_MV = 4,
+        ACTION_SWORD = 5,
+        ACTION_SWORD2 = 6,
+        ACTION_SWORD3 = 7,
+        ACTION_SWORD_MV = 8,
+        ACTION_SWORD_MV2 = 9,
+        ACTION_SWORD_MV3 = 10,
+        ACTION_SWORD_U = 11,
+        ACTION_SWORD_U2 = 12,
+        ACTION_SWORD_U3 = 13,
+        ACTION_SWORD_U4 = 14,
+        ACTION_SWORD_U5 = 15,
+        ACTION_SWORD_D = 16,
+        ACTION_SWORD_D2 = 17,
+        ACTION_SWORD_D3 = 18,
+        ACTION_SWORD_D4 = 19,
+        ACTION_SWORD_D5 = 20,
+        ACTION_TAILATK_MV = 21,
+        ACTION_FLLSR_MV = 22,
+        ACTION_SCREAM = 23,
+        ACTION_CHAL_UD = 24,
+        ACTION_CHAL_FLOAT = 25,
+        ACTION_GOTO_CENTOP = 26,
+        ACTION_CENTOP_D = 27,
+        ACTION_CENTOP_U = 28,
+        ACTION_DOWN_CENTOP = 29,
+        ACTION_LAND_CENTOP = 30,
+        ACTION_BOMB_CENTOP = 31,
+        ACTION_TKOF_CENTOP = 32,
+        ACTION_RET_RND_UD = 33,
+        ACTION_GOTO_CENBTM = 34,
+        ACTION_CENBTM_D = 35,
+        ACTION_CENBTM_U = 36,
+        ACTION_PUT_MINE = 37,
+        ACTION_RET_RND_DU = 38,
+        ACTION_WAITNEXT = 39,
+        ACTION_DEAD = 40,
+        ACTION_COUNT = 41,
+    };
+
+    // active_parts bits (the param column of boss6_type1_action_table): the collision bodies
+    // update_parts_flags enables during the action.
+    enum active_parts_id {
+        ACTIVE_PARTS_NODE_POINT_BODIES = 0x1, // bodies 0 and 1, which follow node_points (set_child_flags)
+        ACTIVE_PARTS_ARM_NODE_BODIES = 0x2,   // bodies 2 to 6, which follow arm_node_positions (enable_parts)
+    };
+
+    // target_mode: which of the two damage thresholds the first form is working towards.
+    enum target_mode_id {
+        // From the start and after RET_RND_UD / RET_RND_DU: RND_FLOAT lasts 90 frames and picks SWORD, SWORD2, KAKUSAN
+        // or RND_MOVE; scream_threshold sends SCREAM.
+        TARGET_MODE_BEFORE_SCREAM = 0,
+        // After SCREAM: RND_FLOAT lasts float_time (low_hp_float_time once low_hp_flag is set) and picks TAILATK_MV or
+        // one of the random actions; chal_ud_threshold sends CHAL_UD.
+        TARGET_MODE_AFTER_SCREAM = 1,
+    };
+
     TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params);
     virtual ~TBoss6Type1();
     void render_laser();
@@ -146,9 +169,9 @@ struct TBoss6Type1 : public TObjEnemy {
     u32 frame_counter;   // run_task adds one every update
     s32 action_duration; // what action_timer runs to (interpolate_pos_to_target's total)
     s32 action_timer;
-    s32 target_mode;  // OlgaFlowActionMsg::target_mode
-    s32 active_parts; // the action row's param: 1 turns the first two bodies on, 2 the other five
-    s8 random_factor; // OlgaFlowActionMsg::random_factor
+    target_mode_id target_mode; // OlgaFlowActionMsg::target_mode
+    s32 active_parts;           // the action row's param: active_parts_id bits
+    s8 random_factor;           // OlgaFlowActionMsg::random_factor
     u8 pad_41D[0x3];
     Boss6Point target_position; // OlgaFlowActionMsg's decoded target
     Boss6Point pad_42C;         // set to boss6_type1_origin by the constructor
@@ -158,7 +181,7 @@ struct TBoss6Type1 : public TObjEnemy {
     s32 sweep_damage;      // base damage of the swept-arm hit test
     s32 laser_damage;      // base damage of check_laser_hits (FLLSR_MV)
     s32 center_damage;     // base damage of damage_players_in_range
-    s32 scream_threshold;  // is_scream_threshold_reached: damage since the latch that sends SCREAM (target_mode 0)
+    s32 scream_threshold;  // is_scream_threshold_reached: damage since the latch that sends SCREAM (BEFORE_SCREAM)
     s32 chal_ud_threshold; // is_chal_ud_threshold_reached: damage since the latch that sends CHAL_UD (send_chal_ud)
     s32 damage_step;       // check_damage_step_threshold's step (times damage_step_scale)
     s32 delta_threshold;   // is_delta_threshold_reached compares get_hp_drop_since_latch() with it
@@ -318,7 +341,7 @@ struct TBoss6Type1 : public TObjEnemy {
     void randomize_attack(Boss6Type1AttackTarget *atk);
     // Sends RET_RND_UD, or RET_RND_DU below y -20.
     void send_ret_rnd();
-    // RND_FLOAT's next attack: SWORD/SWORD2/KAKUSAN (target_mode 0) or TAILATK_MV and the random actions.
+    // RND_FLOAT's next attack: SWORD/SWORD2/KAKUSAN (BEFORE_SCREAM) or TAILATK_MV and the random actions.
     void choose_attack();
     // Sends CHAL_UD, height weighted by the GOTO_CENTOP/GOTO_CENBTM counts.
     void send_chal_ud();
@@ -378,13 +401,13 @@ struct TBoss6Type1 : public TObjEnemy {
 struct TBoss6Type1Action {
     const char *name;
     s32 anim;  // the motion set (set_motion_set)
-    s32 param; // TBoss6Type1::active_parts
+    s32 param; // TBoss6Type1::active_parts: TBoss6Type1::active_parts_id bits
     void (TBoss6Type1::*act)();
     void (TBoss6Type1::*idle)();
     void (TBoss6Type1::*update)();
 };
 
-extern TBoss6Type1Action boss6_type1_action_table[BOSS6_TYPE1_ACTION_COUNT];
+extern TBoss6Type1Action boss6_type1_action_table[TBoss6Type1::ACTION_COUNT];
 
 // Scene archive ids of the two Olga Flow body part models.
 extern s32 boss6_type1_part_model_ids[];

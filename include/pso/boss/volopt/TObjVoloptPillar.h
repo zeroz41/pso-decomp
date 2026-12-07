@@ -11,7 +11,16 @@
 // pushes away every actor it hits, then rises out of sight.
 class TObjVoloptPillar : public TObjCollidable {
 public:
-    s32 state;
+    // Values of state.
+    enum state_id {
+        STATE_START = 0,
+        STATE_WAIT = 1,
+        STATE_FALL = 2,
+        STATE_LANDED = 3,
+        STATE_RISE = 4,
+    };
+
+    state_id state;
     u8 pad_b0[0x4];
     s32 timer;
     f32 start_y;

@@ -32,7 +32,7 @@ TObjDeadListWin::TObjDeadListWin(TObject *parent) : TObject(parent) {
     m_countdown = 300;
     for (i = 0; i < ARRAY_COUNT(m_names); i++)
         m_names[i].text[0] = 0;
-    m_phase = 0;
+    m_phase = PHASE_REFRESH_NAMES;
 }
 
 TObjDeadListWin::~TObjDeadListWin() {}
@@ -43,10 +43,10 @@ void TObjDeadListWin::run_task() {
         return;
     }
     switch (m_phase) {
-    case 0:
+    case PHASE_REFRESH_NAMES:
         refresh_names();
         return;
-    case 1:
+    case PHASE_UPDATE_COUNTDOWN:
         update_countdown();
         return;
     }
@@ -65,9 +65,9 @@ void TObjDeadListWin::refresh_names() {
     }
     me = get_player_by_client_id(local_client_id);
     if ((get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) &&
-        has_window_task_root() && me != NULL && !me->test_actor_flags(0x02000000)) {
+        has_window_task_root() && me != NULL && !me->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         build_dead_list_window();
-        m_phase = 1;
+        m_phase = PHASE_UPDATE_COUNTDOWN;
     }
 }
 
@@ -75,7 +75,7 @@ void TObjDeadListWin::update_countdown() {
     s32 countdown;
     TObjPlayer *player;
     player = get_player_by_client_id(local_client_id);
-    if ((player == NULL) || player->test_actor_flags(0x02000000)) {
+    if ((player == NULL) || player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         queue_destruction();
         return;
     }

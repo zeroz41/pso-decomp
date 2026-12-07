@@ -238,9 +238,11 @@ EnemyMoveParams lappy_movement_params[2] = {
     { 150.0f, 0.537037f, 0x400, { 0x1E0000, 0, 1, 0 } },
     { 150.0f, 0.537037f, 0x400, { 0x1E0000, 0, 1, 0 } },
 };
+// clang-format off
 CollisionBody lappy_collision_bodies[1] = {
-    { { 0.0f, 7.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 7.5f, 0.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 const char *lappy_class_name = "TObjEneLappy";
 
@@ -260,7 +262,7 @@ extern "C" __declspec(section ".data") f32 *lappy_variant_speed_ptr_table[2];
 #include "pso/render/model_render_state.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 extern "C" {
-s32 lappy_variant_id;
+lappy_variant_id_value lappy_variant_id;
 }
 BmlResource *rappy_bml_resource;
 extern "C" {
@@ -275,7 +277,7 @@ void TObjEneLappy::clear_flags_60() {
     if (flags & (LAPPY_DROP_IN | LAPPY_FALLING)) {
         lappy_flags = flags & ~(LAPPY_DROP_IN | LAPPY_FALLING);
         project_actor_to_ground(this, &position, 0);
-        set_actor_flags(0x800000);
+        set_actor_flags(ACTOR_FLAG_ON_GROUND);
     }
 }
 
@@ -374,7 +376,7 @@ void TObjEneLappy::run_task_stub() {}
 
 void TObjEneLappy::render() {
     s32 detail;
-    if (!test_actor_flags(0x02000000)) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         if (this->lappy_flags & LAPPY_NODE_VISIBLE) {
             rappy_visibility_node->evalflags &= ~NJD_EVAL_HIDE;
         } else {
@@ -413,7 +415,7 @@ void TObjEneLappy::render() {
             pop_matrix();
             restore_scene_lighting();
             end_effect_render();
-            if (!(this->actorFlags & ACTOR_FLAG_DEAD) && test_actor_flags(0x800000)) {
+            if (!(this->actorFlags & ACTOR_FLAG_DEAD) && test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
                 this->TObjEnemy::draw_ground_shadow(0, 0);
             }
         }
@@ -428,8 +430,8 @@ void TObjEneLappy::start_fleeing() {
         flee_turn_timer = 0;
         this->flee_heading = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     }
-    this->mode = 1;
-    this->move_phase = 3;
+    this->mode = MODE_MOVING;
+    this->move_phase = MOVE_PHASE_TURN_TO_FLEE;
     clear_harmful_statuses();
     this->hp = 1;
     this->actorFlags = (s32)(this->actorFlags & ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD));
@@ -438,7 +440,7 @@ void TObjEneLappy::start_fleeing() {
 void TObjEneLappy::update_dying() {
     clear_flag_1();
     advance_animation();
-    if (!(this->actorFlags & 0x800000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, 0, 0.0f);
     }
     refresh_collision_body_centers();
@@ -460,8 +462,8 @@ void TObjEneLappy::run_death_reaction() {
             query_lobby_state();
             this->requested_action = 8;
         }
-    } else if ((s16)this->mode != 5) {
-        this->mode = 5;
+    } else if ((s16)this->mode != MODE_DYING) {
+        this->mode = MODE_DYING;
         this->requested_action = 7;
         if (!(this->lappy_flags & LAPPY_NO_EXPERIENCE)) {
             play_sound_effect(remap_area_sound_id(0x3AE10, RT_INDEX_RAG_RAPPY), &position, 0, 0);
@@ -503,8 +505,8 @@ void TObjEneLappy::run_hit_reaction() {
         this->clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_STATUS_AILMENT_MASK);
         return;
     }
-    if ((s16)this->mode != 4) {
-        this->mode = 4;
+    if ((s16)this->mode != MODE_HURT) {
+        this->mode = MODE_HURT;
         this->requested_action = 6;
         attacker = get_player_by_client_id(this->attacker_id);
         if ((attacker != NULL) && !(xyz_distance_squared(&position, &attacker->position) < 10000.0f)) {
@@ -517,20 +519,20 @@ void TObjEneLappy::run_hit_reaction() {
 
 void TObjEneLappy::update_invuln_timer() {
     advance_animation();
-    if (!(this->actorFlags & 0x800000)) {
+    if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }
     update_collisions();
     if (this->timer-- < 0) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFEFF);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_ATTACK_MISSED);
         this->timer = (s16)this->resetTimer;
         this->referenceHp = (s16)this->hp;
     }
 }
 
 void TObjEneLappy::run_miss_reaction() {
-    if ((s16)this->mode != 3) {
-        this->mode = 3;
+    if ((s16)this->mode != MODE_MISS) {
+        this->mode = MODE_MISS;
         this->requested_action = 1;
         this->actorFlags = (s32)(this->actorFlags & 0xFF9FFFFF);
     }
@@ -540,16 +542,16 @@ void TObjEneLappy::update_attacking() {
     TObjChara *hit;
     advance_animation();
     switch (phase) {
-    case 0:
+    case ATTACKING_PHASE_TURN:
         enemy_turn_toward_dest(movementParameters->turn_speed);
         apply_actor_gravity(this, NULL, 0.0f);
         if (is_passing_frame(11.0f)) {
             enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
             velocity.y = 0.0f;
-            phase = 1;
+            phase = ATTACKING_PHASE_STRIKE;
         }
         break;
-    case 1:
+    case ATTACKING_PHASE_STRIKE:
         VecCopy(&prev_position, &position);
         position.x += velocity.x;
         velocity.x *= 0.95f;
@@ -563,18 +565,18 @@ void TObjEneLappy::update_attacking() {
                 target->apply_knockback_from_attacker(this, 3.0f);
             }
             play_sound_effect(remap_area_sound_id(0x3BC0D, RT_INDEX_RAG_RAPPY), &position, 0, 0);
-            phase = 2;
+            phase = ATTACKING_PHASE_REST;
             timer = 30;
         }
         break;
-    case 2:
+    case ATTACKING_PHASE_REST:
         apply_actor_gravity(this, NULL, 0.0f);
         timer--;
         if (timer < 0) {
-            phase = 3;
+            phase = ATTACKING_PHASE_FINISH;
         }
         break;
-    case 3:
+    case ATTACKING_PHASE_FINISH:
         VecCopy(&prev_position, &position);
         position.x += velocity.x;
         position.z += velocity.z;
@@ -593,10 +595,11 @@ void TObjEneLappy::update_attacking() {
 void TObjEneLappy::run_attack_action() {
     u16 id;
     if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) &&
-        !test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_HIT | ACTOR_STATUS_PARALYSIS) && ((s16)this->mode != 2)) {
-        this->mode = 2;
+        !test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_FLAG_HIT | ACTOR_STATUS_PARALYSIS) &&
+        ((s16)this->mode != MODE_ATTACKING)) {
+        this->mode = MODE_ATTACKING;
         this->requested_action = 5;
-        this->phase = 0;
+        this->phase = ATTACKING_PHASE_TURN;
         this->actorFlags |= 0x200000;
         if ((s16)this->last_attack_target != (s32)(id = this->targetId)) {
             this->last_attack_target = (s16)id;
@@ -632,12 +635,12 @@ void TObjEneLappy::update_moving() {
     flags = action_flags;
     if (flags == 1U) {
         switch (move_phase) {
-        case 0:
+        case MOVE_PHASE_CHASE:
             chased = target;
             if (chased != NULL) {
                 dist = update_enemy_wander_move(this, (chased)->body_center, 1, movementParameters->move_speed);
                 if (!test_actor_flags(ACTOR_STATUS_PARALYSIS) && (dist < 10000.0f)) {
-                    move_phase = 1;
+                    move_phase = MOVE_PHASE_CLOSE_CHASE;
                     pad_398 = 0;
                     random_ratio();
                     pad_39c = 0.0f;
@@ -654,12 +657,12 @@ void TObjEneLappy::update_moving() {
             turn_toward_direction(movementParameters->turn_speed, &velocity);
             play_walk_sound();
             break;
-        case 1:
+        case MOVE_PHASE_CLOSE_CHASE:
             chased = target;
             if (chased != NULL) {
                 dist = update_enemy_wander_move(this, (chased)->body_center, 1, movementParameters->move_speed);
                 if (dist > 22500.0f) {
-                    move_phase = 0;
+                    move_phase = MOVE_PHASE_CHASE;
                 }
                 turn_toward_direction(movementParameters->turn_speed, &velocity);
                 params = movementParameters;
@@ -668,24 +671,24 @@ void TObjEneLappy::update_moving() {
                     target = NULL;
                 }
             } else {
-                move_phase = 0;
+                move_phase = MOVE_PHASE_CHASE;
             }
             play_walk_sound();
             break;
         case 2:
             break;
-        case 3:
+        case MOVE_PHASE_TURN_TO_FLEE:
             rotation.y = lerp_angle_half(rotation.y, flee_heading);
             if (action_flags == 1U) {
-                actorFlags &= 0xFBFFFFFF;
-                move_phase = 4;
+                actorFlags &= ~ACTOR_FLAG_INVULNERABLE;
+                move_phase = MOVE_PHASE_FLEE;
                 play_sound_effect(remap_area_sound_id(0x3AF12, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             }
             if (is_passing_frame(30.0f)) {
                 play_sound_effect(remap_area_sound_id(0x3AA11, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             }
             break;
-        case 4:
+        case MOVE_PHASE_FLEE:
             if (flags == 1U) {
                 enemy_set_heading_velocity(3.5f * movementParameters->move_speed, this, rotation.y);
                 flee_turn_timer++;
@@ -724,27 +727,27 @@ void TObjEneLappy::run_move_action() {
     TObjChara *chased;
     if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) &&
         !(this->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD))) {
-        if ((s16)this->mode != 1) {
+        if ((s16)this->mode != MODE_MOVING) {
             chased = this->target;
             if (chased != NULL) {
                 if (select_enemy_destination(this, chased->body_center, 1) == 1) {
                     switch ((s8)this->idle_mode) {
-                    case 0:
+                    case IDLE_WANDER:
                         this->requested_action = 3;
                         break;
-                    case 1:
+                    case IDLE_STAND:
                         this->requested_action = 2;
                         break;
                     }
-                    this->move_phase = 0;
+                    this->move_phase = MOVE_PHASE_CHASE;
                     this->down_timer = 0;
-                    this->idle_mode = 0U;
-                    this->mode = 1;
+                    this->idle_mode = IDLE_WANDER;
+                    this->mode = MODE_MOVING;
                     this->actorFlags = (s32)(this->actorFlags & 0xFFDBFFFF);
                 }
             }
         }
-        this->bodies->flags |= 1;
+        this->bodies->flags |= COLLISION_BODY_ENABLED;
     }
 }
 
@@ -755,13 +758,13 @@ void TObjEneLappy::update_idle_state() {
     f32 range;
 
     if (is_actor_cadence_frame(30)) {
-        if ((s8)home_idle_mode != 0) {
+        if ((s8)home_idle_mode != IDLE_WANDER) {
             range = 10.0f;
         } else {
             range = 100.0f;
         }
         if (xz_distance_squared(&position, &home_position) > range * range) {
-            idle_mode = 2;
+            idle_mode = IDLE_RETURN_HOME;
             requested_action = 3;
         } else if ((s8)idle_mode != (s8)home_idle_mode) {
             idle_mode = home_idle_mode;
@@ -769,7 +772,7 @@ void TObjEneLappy::update_idle_state() {
         }
     }
     switch ((s8)idle_mode) {
-    case 0:
+    case IDLE_WANDER:
         switch (phase) {
         case 0:
             idle_timer = 45.0f * (1.0f + random_ratio());
@@ -794,7 +797,7 @@ void TObjEneLappy::update_idle_state() {
         }
         advance_animation();
         break;
-    case 1:
+    case IDLE_STAND:
         requested_action = 0;
         advance_animation();
         idle_timer--;
@@ -803,7 +806,7 @@ void TObjEneLappy::update_idle_state() {
             idle_timer = 30.0f * (6.0f * (1.0f + random_ratio()));
         }
         break;
-    case 2: {
+    case IDLE_RETURN_HOME: {
         advance_animation();
         update_enemy_wander_move(this, home_position, 7, movementParameters->move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
@@ -811,12 +814,12 @@ void TObjEneLappy::update_idle_state() {
     }
     }
     refresh_collision_body_centers();
-    if (!(actorFlags & 0x800000)) {
+    if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
         apply_actor_gravity(this, NULL, 0.0f);
     }
-    if (actorFlags & 0x40000) {
+    if (actorFlags & ACTOR_FLAG_UNTARGETABLE) {
         if (timer-- < 0) {
-            actorFlags &= ~0x40000;
+            actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
             timer = resetTimer;
         }
     }
@@ -830,20 +833,20 @@ void TObjEneLappy::run_idle_action() {
     if (!(flags & LAPPY_FLEEING) && !(this->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD))) {
         if (flags & LAPPY_DROP_IN) {
             this->lappy_flags = flags & ~LAPPY_DROP_IN;
-            this->clear_actor_flags(0x02000000);
+            this->clear_actor_flags(ACTOR_FLAG_HIDDEN);
             Vec v = position;
             if (project_actor_to_ground(this, &v, 0) == 1) {
                 position.y = 300.0f + v.y;
             }
         }
-        if (this->mode != 0) {
-            this->mode = 0;
+        if (this->mode != MODE_IDLE) {
+            this->mode = MODE_IDLE;
             this->phase = 0;
             switch ((s8)this->idle_mode) {
-            case 0:
+            case IDLE_WANDER:
                 this->requested_action = 3;
                 break;
-            case 1:
+            case IDLE_STAND:
                 this->requested_action = 0;
                 break;
             }
@@ -924,41 +927,41 @@ void TObjEneLappy::run_task() {
         targetId = NO_ENTITY_ID;
     }
     switch (mode) {
-    case 0:
+    case MODE_IDLE:
         update_idle_state();
         break;
-    case 1:
+    case MODE_MOVING:
         update_moving();
         break;
-    case 2:
+    case MODE_ATTACKING:
         update_attacking();
         break;
-    case 3:
+    case MODE_MISS:
         update_invuln_timer();
         break;
-    case 4:
+    case MODE_HURT:
         update_hurt();
         break;
-    case 5:
+    case MODE_DYING:
         update_dying();
         break;
     }
     update_prev_position();
     VecCopy(&center, &body_center);
-    if (!test_actor_flags(0x06000000) && !(lappy_flags & LAPPY_FLEE_KILLED)) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN | ACTOR_FLAG_INVULNERABLE) && !(lappy_flags & LAPPY_FLEE_KILLED)) {
         submit_cursor_candidate(this, -1);
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     if (lappy_flags & LAPPY_FALLING) {
         velocity.y = (velocity.y > -6.0f) ? velocity.y : -6.0f;
-        if (actorFlags & 0x800000) {
+        if (actorFlags & ACTOR_FLAG_ON_GROUND) {
             lappy_flags = (s16)(lappy_flags & ~LAPPY_FALLING);
             if (get_episode() == EPISODE_2) {
                 play_sound_effect(0x3AB44, &position, 0, 0);
             } else {
                 play_sound_effect(0x4003AB33, &position, 0, 0);
             }
-            bodies->flags |= 1;
+            bodies->flags |= COLLISION_BODY_ENABLED;
         }
     }
     if (test_actor_flags(ACTOR_FLAG_DEAD) && !(lappy_flags & LAPPY_FLEEING)) {
@@ -1019,7 +1022,7 @@ void TObjEneLappy::load_resources() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         switch (TLobby::event_theme_id) {
         case LOBBY_EVENT_CHRISTMAS:
-            lappy_variant_id = 1;
+            lappy_variant_id = LAPPY_VARIANT_CHRISTMAS;
             if (rare) {
                 rappy_bml_resource = new BmlResource(1, &lappy_ap_xs_bml_descriptor, 0, 0, NULL);
             } else {
@@ -1027,7 +1030,7 @@ void TObjEneLappy::load_resources() {
             }
             break;
         case LOBBY_EVENT_EASTER:
-            lappy_variant_id = 2;
+            lappy_variant_id = LAPPY_VARIANT_EASTER;
             if (rare) {
                 rappy_bml_resource = new BmlResource(1, &lappy_ap_es_bml_descriptor, 0, 0, NULL);
             } else {
@@ -1035,7 +1038,7 @@ void TObjEneLappy::load_resources() {
             }
             break;
         case LOBBY_EVENT_HALLOWEEN:
-            lappy_variant_id = 3;
+            lappy_variant_id = LAPPY_VARIANT_HALLOWEEN;
             if (rare) {
                 rappy_bml_resource = new BmlResource(1, &lappy_ap_hw_bml_descriptor, 0, 0, NULL);
             } else {
@@ -1043,7 +1046,7 @@ void TObjEneLappy::load_resources() {
             }
             break;
         default:
-            lappy_variant_id = 0;
+            lappy_variant_id = LAPPY_VARIANT_NORMAL;
             if (rare) {
                 rappy_bml_resource = new BmlResource(1, &lappy_ap_bml_descriptor, 0, 0, NULL);
             } else {
@@ -1052,7 +1055,7 @@ void TObjEneLappy::load_resources() {
             break;
         }
     } else {
-        lappy_variant_id = 0;
+        lappy_variant_id = LAPPY_VARIANT_NORMAL;
         if (rare) {
             rappy_bml_resource = new BmlResource(1, &lappy_ap_bml_descriptor, 0, 0, NULL);
         } else {
@@ -1159,13 +1162,13 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
         set_param(RT_INDEX_RAG_RAPPY);
     } else if (get_episode() == EPISODE_2) {
         switch (lappy_variant_id) {
-        case 1:
+        case LAPPY_VARIANT_CHRISTMAS:
             set_param(RT_INDEX_ST_RAPPY);
             break;
-        case 2:
+        case LAPPY_VARIANT_EASTER:
             set_param(RT_INDEX_EGG_RAPPY);
             break;
-        case 3:
+        case LAPPY_VARIANT_HALLOWEEN:
             set_param(RT_INDEX_HALLO_RAPPY);
             break;
         default:
@@ -1188,14 +1191,14 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     attack_streak = 0;
     down_timer = 0;
     idle_mode = CLAMP((s16)parameters[0], 0, 1);
-    move_phase = 0;
+    move_phase = MOVE_PHASE_CHASE;
     movementParameters = lappy_movement_params;
     init_collision_body_parts(this, lappy_collision_bodies, 1);
     if (set->wave > 0) {
         lappy_flags |= LAPPY_DROP_IN | LAPPY_FALLING;
-        idle_mode = 1;
-        actorFlags &= ~0x800000;
-        bodies->flags &= ~1;
+        idle_mode = IDLE_STAND;
+        actorFlags &= ~ACTOR_FLAG_ON_GROUND;
+        bodies->flags &= ~COLLISION_BODY_ENABLED;
     }
     bind_enemy_combat_stats(lappy_boss_stats_handles[variant], lappy_boss_stats_ptrs_b[variant],
                             lappy_object_handles[variant]);
@@ -1208,8 +1211,8 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     register_object_by_id();
     scale = 6.0f * (1.0f + random_ratio());
     idle_timer = 30.0f * scale;
-    add_target_attributes(1);
-    actorFlags |= 0x40000;
+    add_target_attributes(TARGET_ATTRIBUTE_NATIVE);
+    actorFlags |= ACTOR_FLAG_UNTARGETABLE;
     action_table = lappy_motion_actions;
     set_action_table(action_table);
     requested_action = 0;

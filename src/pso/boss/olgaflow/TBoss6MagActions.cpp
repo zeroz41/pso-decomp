@@ -11,7 +11,7 @@ void TBoss6Mag::update_start() {
     snap_to_shoulder();
     action_timer = (action_timer + 1);
     if (action_timer >= 4) {
-        set_action(BOSS6_MAG_ACTION_SET_SHOULDER);
+        set_action(ACTION_SET_SHOULDER);
     }
 }
 
@@ -22,7 +22,7 @@ void TBoss6Mag::update_set_shoulder() {
     push_out_from_target();
     enforce_min_distance();
     if (chase_target.on_shoulder == 0) {
-        set_action(BOSS6_MAG_ACTION_CHASE_PL);
+        set_action(ACTION_CHASE_PL);
     }
 }
 
@@ -35,7 +35,7 @@ void TBoss6Mag::update_chase_pl() {
     push_out_from_points();
     enforce_min_distance();
     if (chase_target.on_shoulder != 0) {
-        set_action(BOSS6_MAG_ACTION_SET_SHOULDER);
+        set_action(ACTION_SET_SHOULDER);
     }
 }
 
@@ -56,10 +56,10 @@ void TBoss6Mag::update_shoot() {
     if (action_timer < 0) {
         destroy_part_object(3);
         if (chase_target.on_shoulder != 0) {
-            set_action(BOSS6_MAG_ACTION_SET_SHOULDER);
+            set_action(ACTION_SET_SHOULDER);
             return;
         }
-        set_action(BOSS6_MAG_ACTION_CHASE_PL);
+        set_action(ACTION_CHASE_PL);
     }
 }
 
@@ -75,7 +75,7 @@ void TBoss6Mag::update_dead() {
     }
     action_timer = (action_timer + 1);
     if (action_timer >= dead_duration) {
-        set_action(BOSS6_MAG_ACTION_REVIVAL);
+        set_action(ACTION_REVIVAL);
     }
 }
 
@@ -94,14 +94,14 @@ void TBoss6Mag::update_revival() {
     if (action_timer >= 90) {
         revive();
         if (chase_target.on_shoulder != 0) {
-            set_action(BOSS6_MAG_ACTION_SET_SHOULDER);
+            set_action(ACTION_SET_SHOULDER);
             return;
         }
-        set_action(BOSS6_MAG_ACTION_CHASE_PL);
+        set_action(ACTION_CHASE_PL);
     }
 }
 
-TBoss6MagAction boss6_type2_action_table[BOSS6_MAG_ACTION_COUNT] = {
+TBoss6MagAction boss6_type2_action_table[TBoss6Mag::ACTION_COUNT] = {
     { "START", 0, 1, &TBoss6Mag::act_start, &TBoss6Mag::update_start },
     { "SET_SHOLDER", 0, 0, &TBoss6Mag::act_set_shoulder, &TBoss6Mag::update_set_shoulder },
     { "CHASE_PL", 0, 1, &TBoss6Mag::act_chase_pl, &TBoss6Mag::update_chase_pl },

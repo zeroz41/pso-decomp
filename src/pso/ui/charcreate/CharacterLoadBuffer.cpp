@@ -139,5 +139,5 @@ u8 *TChCrLoadAfs::get_load_buffer() {
 }
 
 s32 TChCrLoadAfs::is_load_complete() {
-    return load_state == 2;
+    return load_state == LOAD_STATE_DONE;
 }

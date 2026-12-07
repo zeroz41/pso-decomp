@@ -55,25 +55,25 @@ void TWindowEffectLight::render() {
         set_texture_list(hud_texlist);
         {
             switch (this->effect_kind) {
-            case 0:
+            case KIND_GREEN_OUTLINE:
                 draw_outline_quad(0xAA0E);
                 break;
-            case 1:
+            case KIND_RED_OUTLINE:
                 draw_outline_quad(0xFF2417);
                 break;
-            case 2:
+            case KIND_WHITE_OUTLINE:
                 draw_outline_quad(0xFFFFFF);
                 break;
-            case 3:
+            case KIND_KEY_1_COLUMN:
                 draw_capped_bar(20.0f);
                 break;
-            case 4:
+            case KIND_KEY_2_COLUMNS:
                 draw_capped_bar(39.0f);
                 break;
-            case 5:
+            case KIND_KEY_4_COLUMNS:
                 draw_capped_bar(77.0f);
                 break;
-            case 6:
+            case KIND_KEY_10_COLUMNS:
                 draw_capped_bar(191.0f);
                 break;
             }

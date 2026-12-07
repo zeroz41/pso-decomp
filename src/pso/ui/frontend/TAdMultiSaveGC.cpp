@@ -25,7 +25,7 @@ static const NJS_POINT2 save_menu_pos = { 324.0f, 374.0f };
 
 TAdMultiSaveGC::TAdMultiSaveGC(TObject *parent) : TObject(parent) {
     m_name = TAdMultiSaveGC::class_name;
-    m_state = 0;
+    m_state = STATE_NO_CARD;
     no_card_window = NULL;
     card_status_window = NULL;
     saving_window = NULL;
@@ -63,10 +63,10 @@ void TAdMultiSaveGC::run_task() {
     s32 selected_menu_value;
     s32 save_ok;
     if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
-        m_state = 0U;
+        m_state = STATE_NO_CARD;
     }
     switch (m_state) {
-    case 0:
+    case STATE_NO_CARD:
         if (card_status_window != NULL) {
             card_status_window->close();
             card_status_window = NULL;
@@ -84,20 +84,20 @@ void TAdMultiSaveGC::run_task() {
             retry_menu = NULL;
         }
         if (TAdPlayerLoadGC::probe_card_slot(0) != 0) {
-            m_state = 1U;
+            m_state = STATE_CHECK_CARD;
             return;
         }
         if (no_card_window == NULL) {
             no_card_window = create_no_card_message();
         }
         break;
-    case 1:
+    case STATE_CHECK_CARD:
         if (no_card_window != NULL) {
             no_card_window->close();
             no_card_window = NULL;
         }
-        if (TAdPlayerLoadGC::check_memcard_status(0) == 0) {
-            m_state = 2U;
+        if (TAdPlayerLoadGC::check_memcard_status(0) == MEMCARD_RESULT_OK) {
+            m_state = STATE_LOAD_SAVE;
             return;
         }
         if (card_status_window == NULL) {
@@ -105,7 +105,7 @@ void TAdMultiSaveGC::run_task() {
             return;
         }
         break;
-    case 2:
+    case STATE_LOAD_SAVE:
         save_ok = 1;
         if (TAdSinglePlyChrSelectGC::verify_system_file() == 0) {
             save_ok = 0;
@@ -114,52 +114,52 @@ void TAdMultiSaveGC::run_task() {
             save_ok = 0;
         }
         if (save_ok != 0) {
-            m_state = 4U;
+            m_state = STATE_WRITE_SAVE;
             return;
         }
         load_error_window = create_load_error_message();
         retry_menu = create_save_or_exit_menu();
-        m_state = 3U;
+        m_state = STATE_LOAD_ERROR;
         return;
-    case 3:
+    case STATE_LOAD_ERROR:
         if (retry_menu->is_decided()) {
             selected_menu_value = retry_menu->get_selected_value();
             switch (selected_menu_value) {
             case 1:
-                m_state = 8U;
+                m_state = STATE_FADE_OUT;
                 return;
             case 0:
-                m_state = 0U;
+                m_state = STATE_NO_CARD;
                 return;
             }
         }
         break;
-    case 4:
+    case STATE_WRITE_SAVE:
         TAdSinglePlyChrSelectGC::write_encrypted_save();
         saving_window = create_saving_message();
-        m_state = 5U;
+        m_state = STATE_WAIT_WRITE_SAVE;
         return;
-    case 5:
-        if (get_card_load_sequence_state() == 0) {
-            m_state = 6U;
+    case STATE_WAIT_WRITE_SAVE:
+        if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
+            m_state = STATE_SAVE_CHARACTER;
             return;
         }
         break;
-    case 6:
+    case STATE_SAVE_CHARACTER:
         begin_character_card_save();
-        m_state = 7U;
+        m_state = STATE_WAIT_SAVE_CHARACTER;
         return;
-    case 7:
-        if (get_card_load_sequence_state() == 0) {
+    case STATE_WAIT_SAVE_CHARACTER:
+        if (get_card_load_sequence_state() == CARD_LOAD_SEQUENCE_IDLE) {
             if (saving_window != NULL) {
                 saving_window->close();
                 saving_window = NULL;
             }
-            m_state = 8U;
+            m_state = STATE_FADE_OUT;
             return;
         }
         break;
-    case 8: {
+    case STATE_FADE_OUT: {
         new TScreenFadeOut(tl_fade, TAdMultiSaveGC::queue_destruction);
     } break;
     case 9:
@@ -170,35 +170,35 @@ void TAdMultiSaveGC::run_task() {
 TWindowMessage *TAdMultiSaveGC::create_no_card_message() {
     TWindowMessage *msg =
         create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 0), 1);
+    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, TEXT_MULTI_SAVE_NO_CARD_IN_SLOT_A), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_load_error_message() {
     TWindowMessage *msg =
         create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 3), 1);
+    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, TEXT_MULTI_SAVE_SAVE_FILE_MISSING), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_card_status_message() {
     TWindowMessage *msg =
         create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 3), 1);
+    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, TEXT_MULTI_SAVE_SAVE_FILE_MISSING), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_saving_message() {
     TWindowMessage *msg =
         create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 2), 1);
+    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, TEXT_MULTI_SAVE_SAVING), 1);
     return msg;
 }
 
 TWindowSubComCardList *TAdMultiSaveGC::create_save_or_exit_menu() {
     TWindowSubComCardList *menu = (TWindowSubComCardList *)create_window_menu_default(&save_menu_pos, 2);
-    menu->add_text_entry(get_message_text(13), 6, 0);
-    menu->add_text_entry(get_message_text(14), 6, 1);
+    menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_SAVE), 6, 0);
+    menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_EXIT_WITHOUT_SAVING), 6, 1);
     menu->update_layout_height(289.0f);
     return menu;
 }

@@ -13,6 +13,34 @@ class TWindowBase;
 
 class TQuestVmDownLoadServer : public TObject, public TMessageWindowController {
 public:
+    // state, named after the function run_task calls in each state.
+    enum state_id {
+        STATE_TALLY_FILE_BLOCKS = 0,
+        STATE_CLOSE_WINDOW = 1,
+        STATE_OPEN = 2,
+        STATE_UPDATE_MC_SELECT_UNUSED = 3,
+        STATE_HANDLE_CONFIRM_INPUT = 4,
+        STATE_CHECK_MEMCARD_SLOT = 5,
+        STATE_HANDLE_CONFIRM_WINDOW = 6,
+        STATE_FIND_FREE_FILE_NAMES = 7,
+        STATE_BUILD_FILE_SLOT_IMAGE = 8,
+        STATE_LOAD_QUEST_DATA = 9,
+        STATE_ABORT_DOWNLOAD = 10,
+        STATE_WRITE_MEMCARD_FILE = 11,
+        STATE_WRITE_QUEST_DATA_NAMED = 12,
+        STATE_FINISH_DOWNLOAD = 13,
+        STATE_BUILD_FILE_INFO_IMAGE = 14,
+        STATE_WRITE_QUEST_DATA = 15,
+        STATE_CLOSE_DOWNLOAD = 16,
+        STATE_CLOSE = 17,
+        STATE_HANDLE_STATUS_MESSAGE_INPUT = 18,
+        STATE_HANDLE_DOWNLOAD_DONE_INPUT = 19,
+        STATE_CHECK_CANCEL_INPUT = 20,
+        STATE_DESTROY = 21,
+        STATE_CLOSE_MESSAGE = 22,
+        STATE_CHECK_DISMISS_TO_CLOSE_INPUT = 23,
+    };
+
     // Field names are inferred from their uses in TQuestVmDownLoadServer.cpp.
     s32 pad_22c;
     s32 total_blocks; // sum of the files' memory card block counts, checked against the free blocks
@@ -31,7 +59,7 @@ public:
     TWindowMessagePage *message_window; // create_window's window, closed by close_message
     s32 file_count;                     // files to save, checked against get_memcard_free_files
     TObject *mc_select;                 // TAdMcSelectGC::create
-    s32 state;
+    state_id state;
     s32 status_message_index; // picks the status message update_mc_select shows (0-5)
 
     TQuestVmDownLoadServer(TObject *parent);

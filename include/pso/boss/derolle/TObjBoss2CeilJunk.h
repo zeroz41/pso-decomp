@@ -7,18 +7,18 @@
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 
-// TObjBoss2CeilJunk::state.
-enum TObjBoss2CeilJunk_state {
-    DE_ROL_LE_CEIL_JUNK_FALLING_INTO_WATER = 0,
-    DE_ROL_LE_CEIL_JUNK_SINKING = 1,
-    DE_ROL_LE_CEIL_JUNK_FALLING_ONTO_GROUND = 2,
-    DE_ROL_LE_CEIL_JUNK_BOUNCING_AWAY = 3,
-};
-
 // A piece of the ceiling that drops during the De Rol Le fight: it falls onto the ground
 // spawn_effect finds under it (hitting players on the way) and bounces and fades, or into
 // the water when there is none.
 struct TObjBoss2CeilJunk : public TObjBase {
+    // Values of state.
+    enum state_id {
+        STATE_FALLING_INTO_WATER = 0,
+        STATE_SINKING = 1,
+        STATE_FALLING_ONTO_GROUND = 2,
+        STATE_BOUNCING_AWAY = 3,
+    };
+
     TObjBoss2CeilJunk(TObject *parent, const Vec *position);
     virtual ~TObjBoss2CeilJunk();
     virtual void run_task();
@@ -29,9 +29,9 @@ struct TObjBoss2CeilJunk : public TObjBase {
     // prev_position holds the ground point under it and home_position.y its resting height.
     Vec velocity;
     Vec ground_normal; // spawn_effect's surface normal, the shadow's orientation
-    s32 state;         // 0 falling into the water, 1 sinking, 2 falling onto ground, 3 bouncing away
-    s32 kind;          // index into the model, height and radius tables
-    s32 fade_timer;    // frames since the bounce; it fades out after 10
+    state_id state;
+    s32 kind;       // index into the model, height and radius tables
+    s32 fade_timer; // frames since the bounce; it fades out after 10
     f32 alpha;
     static const char *name;
     static const f32 radius_table[6];

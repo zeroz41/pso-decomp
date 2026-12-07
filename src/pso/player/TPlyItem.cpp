@@ -45,8 +45,13 @@
 const char *TItemList::class_name = "TItemList";
 const char *TPlyItem::class_name = "TPlyItem";
 
-CollisionBody placement_search_collision_body = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x10003,
-                                                  { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody placement_search_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                                  0.0f,
+                                                  0.0f,
+                                                  COLLISION_SHAPE_SPHERE,
+                                                  COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+                                                  { 0.0f, 0.0f, 0.0f },
+                                                  0.0f };
 CollisionBodySet placement_search_collision_probe = { &placement_search_collision_body, 1, { 0.0f, 0.0f, 0.0f }, 0 };
 
 TObjPlayer *item_reduce_target_player;
@@ -851,8 +856,11 @@ s32 TPlacementSearch::step_placement_search() {
     }
     this->candidate.y = 6.0f + g->contact->point.y;
     placement_search_collision_body.radius = 3.0f;
-    placement_search_collision_body.shape = 0;
-    placement_search_collision_body.flags = 0x31F03;
+    placement_search_collision_body.shape = COLLISION_SHAPE_SPHERE;
+    placement_search_collision_body.flags =
+        COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER |
+        COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+        COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT;
     VecCopy(&placement_search_collision_probe.position, &this->candidate);
     if (find_obstruction(&placement_search_collision_probe) != NULL) {
         this->angle += this->step;

@@ -47,33 +47,33 @@ void TAdYesNoBaseGC::run_dialog() {
 
     this->prev_state = (s32)this->state;
     switch (this->state) {
-    case 0:
+    case STATE_OPEN:
         this->message_window = create_message_window();
         this->menu_window = this->create_menu_window();
-        this->state = 1;
+        this->state = STATE_SELECT;
         break;
-    case 1:
+    case STATE_SELECT:
         if (this->menu_window->is_decided()) {
             selected_menu_value = this->menu_window->get_selected_value();
             switch (selected_menu_value) {
             case 0:
                 this->on_yes_chosen();
-                this->state = 2;
-                this->exit_state = 3;
+                this->state = STATE_CLOSING;
+                this->exit_state = STATE_ACCEPT;
                 break;
             case 1:
                 this->on_no_chosen();
-                this->state = 2;
-                this->exit_state = 4;
+                this->state = STATE_CLOSING;
+                this->exit_state = STATE_CANCEL;
                 break;
             }
         } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
                    test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
-            this->state = 2;
-            this->exit_state = 4;
+            this->state = STATE_CLOSING;
+            this->exit_state = STATE_CANCEL;
         }
         break;
-    case 2:
+    case STATE_CLOSING:
         if (this->message_window != NULL) {
             this->message_window->close();
             this->message_window = NULL;
@@ -88,10 +88,10 @@ void TAdYesNoBaseGC::run_dialog() {
             this->state = (s32)this->exit_state;
         }
         break;
-    case 3:
+    case STATE_ACCEPT:
         on_accept();
         break;
-    case 4:
+    case STATE_CANCEL:
         on_cancel();
         break;
     }
@@ -120,8 +120,8 @@ TAdYesNoBaseGC::TAdYesNoBaseGC(TObject *parent) : TObject(parent) {
     message_position.y = 131.0f;
     message_size.x = 548.0f;
     message_size.y = 220.0f;
-    state = 0;
-    exit_state = 0;
+    state = STATE_OPEN;
+    exit_state = STATE_OPEN;
     default_selection = 1;
     message_window = 0;
     menu_window = 0;

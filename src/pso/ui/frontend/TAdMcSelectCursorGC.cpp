@@ -32,7 +32,7 @@ TAdMcCheckGC *TAdMcSelectCursorGC::get_cursor_type(int slot) {
     return memcard_cursor_instance_table[slot];
 }
 
-s32 TAdMcCheckGC::get_check_step() {
+TAdMcCheckGC::check_step_id TAdMcCheckGC::get_check_step() {
     return check_step;
 }
 
@@ -93,7 +93,7 @@ void TAdMcSelectCursorGC::run_task() {
         t = TAdMcSelectCursorGC::get_cursor_type(1 - selected_slot);
         if (test_buttons_press_or_repeat_color(&controller_physical_port_bank.controllers[0], BUTTON_RIGHT, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
-            if (t->get_check_step() >= 4) {
+            if (t->get_check_step() >= TAdMcCheckGC::CHECK_STEP_CORRUPT) {
                 selected_slot++;
                 if (selected_slot > 1) {
                     selected_slot = 1;
@@ -102,7 +102,7 @@ void TAdMcSelectCursorGC::run_task() {
         } else if ((test_buttons_press_or_repeat_color(&controller_physical_port_bank.controllers[0], BUTTON_LEFT, 6,
                                                        1) ||
                     test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) &&
-                   t->get_check_step() >= 4) {
+                   t->get_check_step() >= TAdMcCheckGC::CHECK_STEP_CORRUPT) {
             selected_slot--;
             if (selected_slot < 0) {
                 selected_slot = 0;
@@ -111,8 +111,8 @@ void TAdMcSelectCursorGC::run_task() {
     }
     t1 = TAdMcSelectCursorGC::get_cursor_type(selected_slot);
     t2 = TAdMcSelectCursorGC::get_cursor_type(1 - selected_slot);
-    if (t1 != 0 && t1->get_check_step() == 0) {
-        if (t2 != 0 && t2->get_check_step() == 0) {
+    if (t1 != 0 && t1->get_check_step() == TAdMcCheckGC::CHECK_STEP_NO_CARD) {
+        if (t2 != 0 && t2->get_check_step() == TAdMcCheckGC::CHECK_STEP_NO_CARD) {
             cursor_alpha = 0;
         } else {
             selected_slot = 1 - selected_slot;

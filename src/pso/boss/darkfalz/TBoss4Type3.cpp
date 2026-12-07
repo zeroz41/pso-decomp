@@ -9,6 +9,7 @@
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/boss/darkfalz/TObjDFYutai.h"
 #include "pso/system/PadRumble.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjChara.h"
@@ -119,14 +120,19 @@ TBoss4Type3State boss4_type3_states[17] = {
     { boss4_type3_state_name_libera, 0x0, &TBoss4Type3::enter_libera, &TBoss4Type3::advance_libera, &TBoss4Type3::update_libera },
 };
 // clang-format on
+// clang-format off
 CollisionBody boss4_type3_collision_body_desc[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 45.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 45.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 s32 boss4_type3_model_ids[3] = { 0xc, 0xd, 0xd };
 s32 boss4_type3_index_table[3] = { 0xe, 0xf, 0xf };
 Type3MotionView TBoss4Type3::anim_state_table[10] = {
-    { 0, 0, 83, 84, 85 }, { 0, 0, 52, 53, 54 }, { 0, 0, 55, 56, 57 }, { 2, 0, 64, 65, 66 }, { 2, 0, 72, 73, 74 },
-    { 2, 0, 89, 84, 85 }, { 2, 0, 58, 59, 60 }, { 2, 0, 37, 84, 85 }, { 2, 0, 14, 15, 16 }, { 1, 0, 19, 84, 85 },
+    { DARK_FALZ_MOTION_LOOP, 0, 83, 84, 85 },  { DARK_FALZ_MOTION_LOOP, 0, 52, 53, 54 },
+    { DARK_FALZ_MOTION_LOOP, 0, 55, 56, 57 },  { DARK_FALZ_MOTION_CHAIN, 0, 64, 65, 66 },
+    { DARK_FALZ_MOTION_CHAIN, 0, 72, 73, 74 }, { DARK_FALZ_MOTION_CHAIN, 0, 89, 84, 85 },
+    { DARK_FALZ_MOTION_CHAIN, 0, 58, 59, 60 }, { DARK_FALZ_MOTION_CHAIN, 0, 37, 84, 85 },
+    { DARK_FALZ_MOTION_CHAIN, 0, 14, 15, 16 }, { DARK_FALZ_MOTION_HOLD, 0, 19, 84, 85 },
 };
 ModelNodePositionEntry boss4_type3_body_node_captures[7] = {
     { 56, { 0.0f, 0.0f, 0.0f } }, { 52, { 0.0f, 0.0f, 0.0f } }, { 53, { 0.0f, 0.0f, 0.0f } },
@@ -215,7 +221,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     NJS_OBJECT *body;
 
     m_name = TBoss4Type3_name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
     archive = TBoss4DarkFalz::get_dat_resource();
@@ -251,14 +257,14 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     trails[1] = TAttackTraceStrip::create(0xA0303030, 0xFFFF0088);
     clear_motion_packed_rotation();
     create_particle_emitters();
-    node_tables.init(boss4_type3_model_node_specs, 2);
+    node_tables.init(boss4_type3_model_node_specs, ARRAY_COUNT(boss4_type3_model_node_specs));
     prev_hp = hp;
     radius_shown = 0;
     radius_hidden = dispatch_shared_handler_a(56)->values.integers[3];
     fade = 1.0f;
     fade_timer = 0;
-    prev_node = 16;
-    node = 16;
+    prev_node = NODE_CENTER;
+    node = NODE_CENTER;
     prev_heading = 0;
     heading = 0;
     capture_target = NO_ENTITY_ID;
@@ -271,8 +277,8 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     capture_hp = hp / 2;
     hit_flash = 0.0f;
     hp_ratio = 1.0f;
-    camera_mode = 0;
-    set_action_from_table(BOSS4_TYPE3_STATE_APPEAR);
+    camera_mode = CAMERA_DEFAULT;
+    set_action_from_table(STATE_APPEAR);
 }
 
 TBoss4Type3::~TBoss4Type3() {
@@ -310,10 +316,10 @@ void TBoss4Type3::run_hit_reaction() {
 }
 
 void TBoss4Type3::run_death_reaction() {
-    if (state != BOSS4_TYPE3_STATE_DEAD && state != BOSS4_TYPE3_STATE_WAITKILL) {
+    if (state != STATE_DEAD && state != STATE_WAITKILL) {
         capture_target = NO_ENTITY_ID;
         captured_player = NO_ENTITY_ID;
-        set_action_from_table(BOSS4_TYPE3_STATE_DEAD);
+        set_action_from_table(STATE_DEAD);
     }
 }
 
@@ -342,18 +348,18 @@ void TBoss4Type3::run_task() {
     }
     update_phase_timer();
     advance_afterimage();
-    if (node != 17) {
-        collision->flags |= 1;
+    if (node != NODE_ABOVE) {
+        collision->flags |= COLLISION_BODY_ENABLED;
         update_collisions();
         submit_cursor_candidate(this, -1);
     } else {
-        collision->flags &= ~1;
+        collision->flags &= ~COLLISION_BODY_ENABLED;
     }
     update_radar_markers();
     update_scale_sound();
     collision->defense = __fmadds(fade, (f32)(radius_shown - radius_hidden), (f32)radius_hidden);
     handle_damage_taken();
-    if (state != BOSS4_TYPE3_STATE_WAITKILL) {
+    if (state != STATE_WAITKILL) {
         copy_positions_to_parts();
         node_tables.scroll_strips();
     }
@@ -441,20 +447,20 @@ void TBoss4Type3::update_phase_timer() {
     anim_looped = 0;
     anim_frame = anim_frame + anim_speed;
     switch (anim_mode) {
-    case 0:
+    case DARK_FALZ_MOTION_LOOP:
         frame = anim_frame;
         if (frame >= 30.0f) {
             anim_frame = frame - 30.0f;
             anim_looped = 1;
         }
         break;
-    case 1:
+    case DARK_FALZ_MOTION_HOLD:
         if (anim_frame >= 29.0f) {
             anim_frame = 29.0f;
             anim_looped = 1;
         }
         break;
-    case 2:
+    case DARK_FALZ_MOTION_CHAIN:
         if (anim_frame >= 29.0f) {
             anim = TBoss4Type3::anim_state_table[anim].next;
             anim_mode = TBoss4Type3::anim_state_table[anim].kind;
@@ -564,7 +570,7 @@ void TBoss4Type3::create_particle_emitters() {
     for (i = 0; i < ARRAY_COUNT(boss4_type3_effect_ids); i++) {
         effect_parts[i] = create_particle_emitter(&position, boss4_type3_effect_ids[i]);
         if (effect_parts[i] != 0) {
-            effect_parts[i]->set_flags(0x40);
+            effect_parts[i]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     for (; i < ARRAY_COUNT(effect_parts); i++) {
@@ -587,7 +593,7 @@ void TBoss4Type3::copy_positions_to_parts() {
                     &node_positions[0][0], &node_positions[0][1], &node_positions[0][2], 0 };
     Vec **p = pos;
     s32 i;
-    for (i = 0; i < 8; i++, p++) {
+    for (i = 0; i < ARRAY_COUNT(pos); i++, p++) {
         if (effect_parts[i] != 0 && *p != 0) {
             effect_parts[i]->set_position(*p);
         }
@@ -619,7 +625,7 @@ void TBoss4Type3::update_scale_sound() {
     s32 t;
     s = state;
     prev = fade;
-    if (s == BOSS4_TYPE3_STATE_WAITKILL || s == BOSS4_TYPE3_STATE_DEAD) {
+    if (s == STATE_WAITKILL || s == STATE_DEAD) {
         if ((fade += 0.1f) > 1.0f) {
             fade = 1.0f;
         }
@@ -680,7 +686,7 @@ void TBoss4Type3::spawn_random_effect() {
     s32 sector;
 
     sector = (s32)(15.99f * random_ratio());
-    send_packed_action(BOSS4_TYPE3_STATE_BURA, sector, sector);
+    send_packed_action(STATE_BURA, sector, sector);
 }
 
 // Unpacks an action sent by send_action, send_attack_code or send_packed_action.
@@ -702,7 +708,7 @@ void TBoss4Type3::apply_packed_state(u32 packed) {
         captured_player = NO_ENTITY_ID;
     }
     action = packed & 0x1F;
-    if (action < 0 || action >= 17) {
+    if (action < 0 || action >= ARRAY_COUNT(boss4_type3_states)) {
         return;
     }
     set_action_from_table(action);
@@ -721,13 +727,13 @@ void TBoss4Type3::interp_position_between_nodes() {
                                         ANGLE_DEGREES(12));
     ids[0] = prev_node;
     ids[1] = node;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(ids); i++) {
         id = ids[i];
         switch (id) {
-        case 16:
+        case NODE_CENTER:
             VecCopy(&pts[i], &boss4_type3_default_position);
             break;
-        case 17:
+        case NODE_ABOVE:
             VecCopy(&pts[i], &boss4_type3_interp_origin_vec);
             break;
         default:
@@ -787,7 +793,7 @@ void TBoss4Type3::send_random_action(s32 lo, s32 hi) {
     s32 sector = choose_attack_heading_sector();
     s32 n = (s64)(s32)(0.99f * (f32)(hi - lo + 1) * random_ratio());
     n += lo;
-    send_packed_action(n + BOSS4_TYPE3_STATE_CUT, sector, sector);
+    send_packed_action(n + STATE_CUT, sector, sector);
 }
 
 void TBoss4Type3::update_radar_markers() {
@@ -860,14 +866,14 @@ void TBoss4Type3::handle_damage_taken() {
     TObjPlayer *p;
     s32 i;
     TParticleCtrl *e;
-    if (captured_player == NO_ENTITY_ID || state == BOSS4_TYPE3_STATE_WAITKILL || state == BOSS4_TYPE3_STATE_DEAD ||
-        hp >= drained_hp || (p = get_player_by_client_id(captured_player)) == NULL) {
+    if (captured_player == NO_ENTITY_ID || state == STATE_WAITKILL || state == STATE_DEAD || hp >= drained_hp ||
+        (p = get_player_by_client_id(captured_player)) == NULL) {
         drained_hp = hp;
         return;
     }
     drain_player_hp(captured_player, drained_hp - hp);
     drained_hp = hp;
-    create_yutai(this, 2, captured_player);
+    create_yutai(this, TObjDFYutai::FADE_OUT_FAST, captured_player);
     Vec pos = p->body_center;
     Vec tgt = node_positions[0][5];
     Vec dir;
@@ -883,7 +889,7 @@ void TBoss4Type3::handle_damage_taken() {
     for (i = 0; i < 8; i++) {
         e = spawn_particle_effect(&pos, 56);
         if (e != 0) {
-            e->set_flags(0x40);
+            e->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         vec3_add_to(&pos, &dir);
         if (xyz_distance(&pos, &tgt) <= 12.75f) {
@@ -897,7 +903,7 @@ void TBoss4Type3::update_target_effect_timer() {
     s32 active;
 
     active = 1;
-    if (state == BOSS4_TYPE3_STATE_LIBERA) {
+    if (state == STATE_LIBERA) {
         active = 0;
     }
     if (is_split_screen()) {
@@ -926,7 +932,7 @@ void TBoss4Type3::update_target_effect_timer() {
 #pragma pool_data off
 
 void TBoss4Type3::request_follow_camera_default_offsets() {
-    if (camera_mode == 1) {
+    if (camera_mode == CAMERA_CLOSE) {
         Vec target = { 0.0f, 3.0f, 32.0f };
         Vec position = { 0.0f, 28.8f, -5.0f };
         request_follow_camera_offsets(&position, &target, CAMERA_ALL_VIEWS);
@@ -951,17 +957,17 @@ void TBoss4Type3::advance_appear() {
 
 void TBoss4Type3::update_appear() {
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type3::advance_wait_next() {
     if (actorFlags & ACTOR_FLAG_DEAD) {
-        send_action(BOSS4_TYPE3_STATE_WAITKILL);
+        send_action(STATE_WAITKILL);
     } else {
         capture_target = NO_ENTITY_ID;
         captured_player = NO_ENTITY_ID;
-        send_action(BOSS4_TYPE3_STATE_GODOWN);
+        send_action(STATE_GODOWN);
     }
 }
 
@@ -974,22 +980,22 @@ void TBoss4Type3::advance_dead() {}
 
 void TBoss4Type3::update_dead() {
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITKILL);
+        set_action_from_table(STATE_WAITKILL);
     }
 }
 
 void TBoss4Type3::enter_cut() {
     trails[0]->clear_segments();
     trails[1]->clear_segments();
-    set_anim_state(((state - BOSS4_TYPE3_STATE_CUT) & 1) + 3);
-    camera_mode = 0;
+    set_anim_state(((state - STATE_CUT) & 1) + 3);
+    camera_mode = CAMERA_DEFAULT;
     state_timer = 49;
 }
 
 void TBoss4Type3::advance_cut() {
     s32 sector;
     if (state_timer == 0) {
-        if (state == BOSS4_TYPE3_STATE_CUT) {
+        if (state == STATE_CUT) {
             move_count = 0;
             spawn_random_effect();
             return;
@@ -1010,11 +1016,11 @@ void TBoss4Type3::update_cut() {
     }
     interp_position_between_nodes();
     if (state_timer == 40) {
-        TObjBs4CutAtk::create(this, heading, (state - BOSS4_TYPE3_STATE_CUT) & 1);
+        TObjBs4CutAtk::create(this, heading, (state - STATE_CUT) & 1);
         play_sound_effect(0x4003B228, &position, 0, 1);
     }
     if (anim_frame >= 3.0f && anim_frame <= 9.0f) {
-        side = (state - BOSS4_TYPE3_STATE_CUT) & 1;
+        side = (state - STATE_CUT) & 1;
         e = trail_samples[side]->lookup(anim_frame);
         if (e != 0) {
             push_matrix();
@@ -1028,16 +1034,16 @@ void TBoss4Type3::update_cut() {
         }
     }
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type3::enter_go_up() {
     prev_node = node;
-    node = 17;
+    node = NODE_ABOVE;
     prev_heading = heading;
     play_sound_effect(0x4003B031, &position, 0, 1);
-    camera_mode = 1;
+    camera_mode = CAMERA_CLOSE;
     state_timer = 49;
 }
 
@@ -1045,13 +1051,13 @@ void TBoss4Type3::advance_go_up() {
     u16 id;
     if (state_timer == 0) {
         if (captured_player != NO_ENTITY_ID) {
-            send_action(BOSS4_TYPE3_STATE_DMAGIC);
+            send_action(STATE_DMAGIC);
         } else {
             id = pick_random_target_player();
             if (id != NO_ENTITY_ID) {
-                send_attack_code(BOSS4_TYPE3_STATE_HORMING, id);
+                send_attack_code(STATE_HORMING, id);
             } else {
-                send_action(BOSS4_TYPE3_STATE_LMAGIC);
+                send_action(STATE_LMAGIC);
             }
         }
     }
@@ -1062,19 +1068,19 @@ void TBoss4Type3::update_go_up() {
     move_ratio = ease_out_pow6(move_ratio);
     interp_position_between_nodes();
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type3::enter_go_down() {
-    prev_node = 17;
-    node = 16;
+    prev_node = NODE_ABOVE;
+    node = NODE_CENTER;
     prev_heading = heading;
     play_sound_effect(0x4003B032, &position, 0, 1);
     if (captured_player == NO_ENTITY_ID) {
         play_sound_effect(0x4003C62D, 0, 0, 0);
     }
-    camera_mode = 0;
+    camera_mode = CAMERA_DEFAULT;
     state_timer = 49;
 }
 
@@ -1082,12 +1088,12 @@ void TBoss4Type3::advance_go_down() {
     u16 id;
     if (state_timer == 0) {
         if (captured_player != NO_ENTITY_ID) {
-            send_action(BOSS4_TYPE3_STATE_LIBERA);
+            send_action(STATE_LIBERA);
             return;
         }
         id = pick_random_target_player();
         if (hp <= capture_hp && id != NO_ENTITY_ID) {
-            send_attack_code(BOSS4_TYPE3_STATE_CAPTURE, id);
+            send_attack_code(STATE_CAPTURE, id);
             return;
         }
         send_random_action(0, 2);
@@ -1099,22 +1105,22 @@ void TBoss4Type3::update_go_down() {
     move_ratio = ease_out_pow6(move_ratio);
     interp_position_between_nodes();
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type3::enter_homing() {
-    node = 17;
-    prev_node = 17;
+    node = NODE_ABOVE;
+    prev_node = NODE_ABOVE;
     prev_heading = heading;
-    camera_mode = 1;
+    camera_mode = CAMERA_CLOSE;
     state_timer = 196;
 }
 
 void TBoss4Type3::advance_homing() {
     if (state_timer == 0) {
         capture_target = NO_ENTITY_ID;
-        send_action(BOSS4_TYPE3_STATE_LMAGIC);
+        send_action(STATE_LMAGIC);
     }
 }
 
@@ -1130,17 +1136,17 @@ void TBoss4Type3::update_homing() {
     b = &node_positions[0][2];
     id = capture_target;
     if (id == NO_ENTITY_ID) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
         return;
     }
     if (state_timer > 147) {
         turn_toward_player(id);
     } else if (state_timer == 147) {
         if ((effect_parts[8] = create_particle_emitter(a, 247)) != 0) {
-            effect_parts[8]->set_flags(0x40);
+            effect_parts[8]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         if ((effect_parts[9] = create_particle_emitter(b, 247)) != 0) {
-            effect_parts[9]->set_flags(0x40);
+            effect_parts[9]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
         set_anim_state(6);
     } else if (state_timer == 117) {
@@ -1152,7 +1158,7 @@ void TBoss4Type3::update_homing() {
             TParticleCtrl::release(effect_parts[9]);
             effect_parts[9] = 0;
         }
-        camera_mode = 0;
+        camera_mode = CAMERA_DEFAULT;
     }
     n = dispatch_shared_handler_a(56)->values.integers[2];
     if (n < 1 || n > 8) {
@@ -1179,21 +1185,21 @@ void TBoss4Type3::update_homing() {
         effect_parts[9]->set_position(b);
     }
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type3::enter_light_magic() {
-    node = 17;
-    prev_node = 17;
+    node = NODE_ABOVE;
+    prev_node = NODE_ABOVE;
     prev_heading = heading;
-    camera_mode = 1;
+    camera_mode = CAMERA_CLOSE;
     state_timer = 147;
 }
 
 void TBoss4Type3::advance_light_magic() {
     if (state_timer == 0) {
-        send_action(BOSS4_TYPE3_STATE_GODOWN);
+        send_action(STATE_GODOWN);
     }
 }
 
@@ -1209,7 +1215,7 @@ void TBoss4Type3::update_light_magic() {
     if (state_timer == 73) {
         p = spawn_particle_effect(origin, 307);
         if (p != 0) {
-            p->set_flags(0x40);
+            p->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (state_timer == 69) {
@@ -1227,22 +1233,22 @@ void TBoss4Type3::update_light_magic() {
         start_pad_rumble_all(0xC0, 15);
     }
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type3::enter_dark_magic() {
-    node = 17;
-    prev_node = 17;
+    node = NODE_ABOVE;
+    prev_node = NODE_ABOVE;
     prev_heading = heading;
     play_sound_effect(0x4003B238, 0, 0, 0);
-    camera_mode = 1;
+    camera_mode = CAMERA_CLOSE;
     state_timer = 98;
 }
 
 void TBoss4Type3::advance_dark_magic() {
     if (state_timer == 0) {
-        send_action(BOSS4_TYPE3_STATE_LMAGIC);
+        send_action(STATE_LMAGIC);
     }
 }
 
@@ -1280,7 +1286,7 @@ void TBoss4Type3::update_dark_magic() {
         start_pad_rumble_all(0xC0, 15);
     }
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
@@ -1289,7 +1295,7 @@ void TBoss4Type3::update_dark_magic() {
 
 void TBoss4Type3::enter_capture() {
     play_sound_effect(0x4003C12B, 0, 0, 0);
-    camera_mode = 0;
+    camera_mode = CAMERA_DEFAULT;
     state_timer = 98;
 }
 
@@ -1317,7 +1323,7 @@ void TBoss4Type3::update_capture() {
     TParticleCtrl *h;
     id = capture_target;
     if (id == NO_ENTITY_ID) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
         return;
     }
     if (id == NO_ENTITY_ID || (p = get_player_by_client_id(id)) == NULL) {
@@ -1341,19 +1347,19 @@ void TBoss4Type3::update_capture() {
         h = create_particle_emitter(pos, 322);
         effect_parts[10] = h;
         if (h != 0) {
-            effect_parts[10]->set_flags(0x40);
+            effect_parts[10]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     if (effect_parts[10] != NULL) {
         effect_parts[10]->set_position(pos);
     }
     if (state_timer == 33) {
-        create_yutai(this, 0, capture_target);
+        create_yutai(this, TObjDFYutai::FADE_OUT_SLOW, capture_target);
     }
     if (state_timer == 28) {
         h = spawn_particle_effect(&v, 56);
         if (h != 0) {
-            h->set_flags(0x40);
+            h->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
     pos = &v;
@@ -1371,14 +1377,14 @@ void TBoss4Type3::update_capture() {
             h = create_particle_emitter(pos, 234);
             effect_parts[11] = h;
             if (h != 0) {
-                effect_parts[11]->set_flags(0x40);
+                effect_parts[11]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
         if (effect_parts[12] == 0) {
             h = create_particle_emitter(pos, 313);
             effect_parts[12] = h;
             if (h != 0) {
-                effect_parts[12]->set_flags(0x40);
+                effect_parts[12]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
             }
         }
     }
@@ -1389,12 +1395,12 @@ void TBoss4Type3::update_capture() {
         effect_parts[12]->set_position(pos);
     }
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type3::enter_bura() {
-    camera_mode = 0;
+    camera_mode = CAMERA_DEFAULT;
     state_timer = 147;
 }
 
@@ -1409,7 +1415,7 @@ void TBoss4Type3::advance_bura() {
         move_count = move_count + 1;
         count = move_count;
         if (count >= 5 || (count >= 2 && random_ratio() < 0.5f)) {
-            send_action(BOSS4_TYPE3_STATE_GOUP);
+            send_action(STATE_GOUP);
             return;
         }
         spawn_random_effect();
@@ -1425,13 +1431,13 @@ void TBoss4Type3::update_bura() {
     move_ratio = ease_out_pow6(move_ratio);
     interp_position_between_nodes();
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type3::enter_libera() {
-    create_yutai(this, 1, captured_player);
-    camera_mode = 0;
+    create_yutai(this, TObjDFYutai::FADE_IN, captured_player);
+    camera_mode = CAMERA_DEFAULT;
     state_timer = 98;
 }
 
@@ -1452,7 +1458,7 @@ void TBoss4Type3::advance_libera() {
 void TBoss4Type3::update_libera() {
     u16 id = captured_player;
     if (id == NO_ENTITY_ID) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
         return;
     }
     turn_toward_player(id);
@@ -1462,7 +1468,7 @@ void TBoss4Type3::update_libera() {
         captured_player = NO_ENTITY_ID;
     }
     if (--state_timer < 0) {
-        set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
+        set_action_from_table(STATE_WAITNEXT);
     }
 }
 

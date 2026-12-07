@@ -11,6 +11,12 @@ class TParticleCtrl;
 // firing origin for `delay` frames, then steers toward the target for up to 90 frames.
 class TObjNanoDragoTargetedBeam : public TObjCollidable {
 public:
+    // The beam's states (state): WAIT at the origin for `delay` frames, then FLIGHT toward the target.
+    enum state_id {
+        STATE_WAIT = 0,
+        STATE_FLIGHT = 1,
+    };
+
     TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay, u16 shooter_id);
     virtual ~TObjNanoDragoTargetedBeam();
     virtual void run_task();
@@ -23,7 +29,7 @@ public:
     Vec *origin; // the NanoDrago's beam origin the beam waits at
     f32 homing;  // the steering pull toward the target, grown every frame
     TParticleCtrl *effect;
-    s32 state; // 0 waiting at the origin, 1 in flight
+    state_id state;
     u16 target_id;
     u16 shooter_id;
 };

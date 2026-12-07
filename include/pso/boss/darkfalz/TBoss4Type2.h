@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/boss/darkfalz/DarkFalzMotionKind.h"
 #include <stddef.h>
 
 struct BmlResource;
@@ -30,32 +31,32 @@ struct TBoss4Type2Params {
 // Dark Falz's second form. Its ctor names it "TBoss4Type2" and create builds it with new(0x474).
 // It circles the arena centre and relays every action it picks through its owner (send_code_25_4),
 // so all clients run the same one.
-// A row of attack_pattern_table: how the animation ends (0 loops, 1 holds its
-// last frame, 2 goes on to next) and the motion of each of the two models.
+// A row of attack_pattern_table: how the animation ends (a dark_falz_motion_kind), the row a
+// chaining one goes on to and the motion of each of the two models.
 struct TBoss4Type2Motion {
     s32 kind, next, motions[2];
 };
 
-// The rows of boss4_type2_action_table, named after their name strings.
-enum TBoss4Type2_action {
-    BOSS4_TYPE2_ACTION_APPEAR = 0,
-    BOSS4_TYPE2_ACTION_WAITNEXT = 1,
-    BOSS4_TYPE2_ACTION_WAITKILL = 2,
-    BOSS4_TYPE2_ACTION_DEAD = 3,
-    BOSS4_TYPE2_ACTION_MOVE = 4,
-    BOSS4_TYPE2_ACTION_JISIN = 5,
-    BOSS4_TYPE2_ACTION_BEAM_L = 6,
-    BOSS4_TYPE2_ACTION_BEAM_R = 7,
-    BOSS4_TYPE2_ACTION_TENCHU = 8,
-    BOSS4_TYPE2_ACTION_MD_STOP1 = 9,
-    BOSS4_TYPE2_ACTION_MD_STOP2 = 10,
-    BOSS4_TYPE2_ACTION_MD_STOP3 = 11,
-    BOSS4_TYPE2_ACTION_MD_STOP4 = 12,
-    BOSS4_TYPE2_ACTION_MD_RECOVER = 13,
-};
-
 class TBoss4Type2 : public TObjEnemy {
 public:
+    // The rows of boss4_type2_action_table, named after their name strings.
+    enum action_id {
+        ACTION_APPEAR = 0,
+        ACTION_WAITNEXT = 1,
+        ACTION_WAITKILL = 2,
+        ACTION_DEAD = 3,
+        ACTION_MOVE = 4,
+        ACTION_JISIN = 5,
+        ACTION_BEAM_L = 6,
+        ACTION_BEAM_R = 7,
+        ACTION_TENCHU = 8,
+        ACTION_MD_STOP1 = 9,
+        ACTION_MD_STOP2 = 10,
+        ACTION_MD_STOP3 = 11,
+        ACTION_MD_STOP4 = 12,
+        ACTION_MD_RECOVER = 13,
+    };
+
     TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data);
     virtual ~TBoss4Type2();
     virtual void run_task();

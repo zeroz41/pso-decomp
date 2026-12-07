@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TObjResultWin.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
@@ -50,7 +51,7 @@ TObjNewFloorWin::TObjNewFloorWin(TObject *object, s32 client_id) : TObject(objec
     window = NULL;
     open_timer = 450;
     close_timer = 150;
-    state = 0;
+    state = STATE_WAIT_OPEN;
 }
 
 TObjNewFloorWin::~TObjNewFloorWin() {}
@@ -64,7 +65,7 @@ void TObjNewFloorWin::open_window() {
         window = create_window_menu(pos, 1, client);
     }
     if (window != NULL) {
-        sprintf(title, "%s %02d", get_message_text(103), get_current_lobby_id());
+        sprintf(title, "%s %02d", get_message_text(TEXT_GAME_MESSAGES_AREA), get_current_lobby_id());
         window->add_text_entry(title, 0, 0);
         window->calc_window_size();
         window->disable_input();
@@ -76,7 +77,7 @@ void TObjNewFloorWin::open_window() {
 
 void TObjNewFloorWin::run_task() {
     switch (state) {
-    case 0:
+    case STATE_WAIT_OPEN:
         if (window == NULL) {
             if (!has_window_task_root()) {
                 if (--open_timer <= 0) {
@@ -86,20 +87,20 @@ void TObjNewFloorWin::run_task() {
                 return;
             } else {
                 open_window();
-                state = 1;
+                state = STATE_OPEN;
             }
         }
         break;
-    case 1:
+    case STATE_OPEN:
         if (--close_timer == 60) {
             if (window != NULL) {
                 window->close();
                 window = NULL;
             }
-            state = 2;
+            state = STATE_CLOSED;
         }
         break;
-    case 2:
+    case STATE_CLOSED:
         if (--close_timer <= 0) {
             queue_destruction();
         }

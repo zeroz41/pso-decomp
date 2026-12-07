@@ -10,12 +10,42 @@ class TAdBackTxtGC;
 
 class TSaveChCr : public TObject {
 public:
+    // state_index, the row of save_chcr_state_actions. Named after the message each state opens on entry and
+    // what its task waits for.
+    enum state_id {
+        STATE_CHECK_CARD = 0,
+        STATE_SAVE_FILE_MISSING = 1,
+        STATE_SAVING = 2,
+        STATE_SAVE_FAILED_UNUSED = 3,
+        STATE_CLOSE = 4,
+        STATE_COUNT = 5,
+    };
+
+    // The messages of set_message_by_index: "No Memory Card detected in Slot A", the save file missing text,
+    // "Saving." and the save failed text.
+    enum message_id {
+        MESSAGE_NO_CARD = 0,
+        MESSAGE_SAVE_FILE_MISSING = 1,
+        MESSAGE_SAVING = 2,
+        MESSAGE_SAVE_FAILED = 3,
+        MESSAGE_COUNT = 4,
+    };
+
+    // The bits of card_status, from poll_memcard_status: no card in the slot, the card is still busy, or a
+    // card check failed. The low bits of TCheckMemoryCard::status_id, but here CHECK_FAILED also covers what
+    // TCheckMemoryCard::check_card reports apart (card status error, save files missing or corrupt).
+    enum card_status_id {
+        CARD_STATUS_NO_CARD = 0x1,
+        CARD_STATUS_BUSY = 0x2,
+        CARD_STATUS_CHECK_FAILED = 0x4,
+    };
+
     static const char *class_name;
     TSaveChCr(TObject *parent, s32 mode);
     virtual ~TSaveChCr();
     s32 poll_memcard_status();
     virtual void run_task();
-    s32 state_index;
+    state_id state_index;
     // 0 saves the character; otherwise it is loaded back from the card.
     s32 mode;
     s32 read_fail_count;
@@ -27,8 +57,8 @@ public:
     TWindowMessage *owned_window;
 
 public:
-    void close_and_advance(s32 message);
-    void set_message_by_index(s32 message);
+    void close_and_advance(message_id message);
+    void set_message_by_index(message_id message);
     void open_message_window(const char *text);
     void destroy_if_keyboard_idle();
     void save_if_dirty();
@@ -46,7 +76,7 @@ public:
     void close_window();
     void create_backgrounds();
     s32 save_character();
-    void set_state(s32 next_state);
+    void set_state(state_id next_state);
     static TSaveChCr *create(s32 mode);
 };
 

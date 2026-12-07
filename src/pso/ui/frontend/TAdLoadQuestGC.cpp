@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowCost.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayout.h"
@@ -32,14 +33,14 @@ void TAdLoadQuestGC::cleanup() {}
 
 TAdLoadQuestGC::TAdLoadQuestGC(TObject *parent) : TObject(parent) {
     m_name = TAdLoadQuestGC::class_name;
-    get_or_create_cell(0);
-    get_or_create_prt_txt(0);
-    get_or_create_cell(1);
-    get_or_create_cell(2);
+    get_or_create_cell(TAdLoadQuestCellGC::SLOT_SCANLINES);
+    get_or_create_prt_txt(TAdLoadQuestPrtTxtGC::TEXT_LEFT_COLUMN);
+    get_or_create_cell(TAdLoadQuestCellGC::SLOT_LETTERBOX_BARS);
+    get_or_create_cell(TAdLoadQuestCellGC::SLOT_PANEL_OVERLAYS);
     get_or_create_line(0);
     get_or_create_line(1);
-    get_or_create_prt_txt(1);
-    get_or_create_prt_txt(2);
+    get_or_create_prt_txt(TAdLoadQuestPrtTxtGC::TEXT_TOP_AND_BOTTOM_ROWS);
+    get_or_create_prt_txt(TAdLoadQuestPrtTxtGC::TEXT_RIGHT_GRID);
     quest_display = new TAdLdQuestPrtGC(this);
 }
 
@@ -76,5 +77,6 @@ TWindowCost *create_cost_window(s32 client) {
     if (TCameraCtrl::get_camera_id() <= 2) {
         return NULL;
     }
-    return new TWindowCost(get_window_layout_position(89), client, TWindowSubStatusDisp::get_message_10(265));
+    return new TWindowCost(get_window_layout_position(89), client,
+                           TWindowSubStatusDisp::get_message_10(TEXT_MENU_COST));
 }

@@ -1,6 +1,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/TWindowMessage.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/network/TGameProtocol.h"
@@ -51,7 +52,7 @@ TObjChallengeRetry::TObjChallengeRetry(TObject *parent) : TObject(parent) {
     selection_sent = 0;
     menu = NULL;
     message = NULL;
-    state = 0;
+    state = STATE_WAIT_IN_PIONEER2;
 }
 
 TObjChallengeRetry::~TObjChallengeRetry() {
@@ -63,19 +64,19 @@ TObjChallengeRetry::~TObjChallengeRetry() {
 void TObjChallengeRetry::run_task() {
     this->is_designated = is_designated_client();
     switch (this->state) {
-    case 0:
+    case STATE_WAIT_IN_PIONEER2:
         this->update_state_0();
         break;
-    case 1:
+    case STATE_CONFIRM:
         this->handle_challenge_retry_confirm();
         break;
-    case 2:
+    case STATE_RETRY_MENU:
         this->update_challenge_retry();
         break;
-    case 3:
+    case STATE_LOSS_SEQUENCE:
         this->handle_loss_sequence();
         break;
-    case 4:
+    case STATE_DESTROY_COUNTDOWN:
         this->update_destroy_countdown();
         break;
     }
@@ -100,7 +101,7 @@ void TObjChallengeRetry::update_state_0() {
             no_player_flagged = 1;
             for (client = 0; client < 4; client++) {
                 player = get_player_by_client_id(client);
-                if (player != NULL && player->test_actor_flags(0x02000000)) {
+                if (player != NULL && player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
                     no_player_flagged = 0;
                     break;
                 }
@@ -109,13 +110,13 @@ void TObjChallengeRetry::update_state_0() {
                 if (this->is_designated != 0) {
                     send_45_and_close_windows();
                     show_ctrl_and_play_effect();
-                    this->state = 2;
+                    this->state = STATE_RETRY_MENU;
                     return;
                 }
                 send_45_and_close_windows();
                 play_player_default_effect();
                 open_message();
-                this->state = 3;
+                this->state = STATE_LOSS_SEQUENCE;
             }
         }
         break;
@@ -130,7 +131,7 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
         test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         send_45_and_close_windows();
         show_ctrl_and_play_effect();
-        this->state = 2;
+        this->state = STATE_RETRY_MENU;
     }
 }
 
@@ -151,7 +152,7 @@ void TObjChallengeRetry::update_challenge_retry() {
             send_45_and_close_windows();
             play_player_default_effect();
             this->selection_sent = 1;
-            this->state = 3;
+            this->state = STATE_LOSS_SEQUENCE;
             return;
         }
     }
@@ -159,7 +160,7 @@ void TObjChallengeRetry::update_challenge_retry() {
         close_window_2c();
         send_45_and_close_windows();
         play_default_effect();
-        this->state = 1;
+        this->state = STATE_CONFIRM;
     }
 }
 
@@ -180,7 +181,7 @@ void TObjChallengeRetry::handle_loss_sequence() {
         close_message();
         close_window_2c();
         this->countdown = 30;
-        this->state = 4;
+        this->state = STATE_DESTROY_COUNTDOWN;
         return;
     default:
         if ((this->is_designated != 0) && (this->selection_sent == 0)) {
@@ -188,7 +189,7 @@ void TObjChallengeRetry::handle_loss_sequence() {
             show_ctrl_and_play_effect();
             close_message();
             open_loss_menu();
-            this->state = 2;
+            this->state = STATE_RETRY_MENU;
         }
         return;
     }
@@ -248,9 +249,9 @@ void TObjChallengeRetry::open_loss_menu() {
     this->menu =
         reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
     if (this->menu != NULL) {
-        this->menu->add_text_entry(get_message_text(91), 5, 0);
-        this->menu->add_text_entry(get_message_text(92), 5, 1);
-        this->menu->add_text_entry(get_message_text(93), 5, 2);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_TRY_AGAIN), 5, 0);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_QUIT), 5, 1);
+        this->menu->add_text_entry(get_message_text(TEXT_GAME_MESSAGES_JOIN_A_CHAT), 5, 2);
         this->menu->calc_window_size();
         this->menu->set_loss_flag();
         this->menu->set_selected_index(2);
@@ -272,7 +273,7 @@ void TObjChallengeRetry::open_message() {
     this->message = TWindowMessage::create(get_window_layout_position(57), challenge_retry_window_pos, 1);
     if (this->message != NULL) {
         this->message->set_depth(70200.0f);
-        this->message->append_line(get_message_text(94), 1);
+        this->message->append_line(get_message_text(TEXT_GAME_MESSAGES_LEADER_SELECTING_RETRY), 1);
     }
 }
 

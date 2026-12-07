@@ -63,7 +63,7 @@ LAYOUT_ASSERT(TWindowDD_WS_Word_pad_88, offsetof(TWindowDD_WS_Word, scroll_offse
 
 LAYOUT_ASSERT(TWindowDD_WS_Word_list_id, offsetof(TWindowDD_WS_Word, element_list_id) == 0x70);
 
-// Entry layout table of the window: one column, one text record (type 3); the row count is
+// Entry layout table of the window: one column, one LAYOUT_RECORD_TEXT record; the row count is
 // written before each build (init_layout_entries, TWindowDD_WS_Word::create).
 struct TWindowDD_WS_WordLayout {
     u32 cols;

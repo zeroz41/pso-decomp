@@ -156,7 +156,7 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     if (this->index >= 0 && this->index < ARRAY_COUNT(fog_instance_table)) {
         fog_instance_table[this->index] = this;
     }
-    mode = 0;
+    mode = MODE_IDLE;
     zero = FOG_ZERO;
     for (i = 0; i < ARRAY_COUNT(slot_storage); i++) {
         slot_storage[i].entry = 0;
@@ -205,18 +205,18 @@ void TFogCtrl::run_task() {
 
     update = 0;
     switch (mode) {
-    case 0:
+    case MODE_IDLE:
         if (is_controller_animated(selected) != 0) {
             update = 1;
         }
         break;
-    case 1:
+    case MODE_SWAP_SLOTS:
         swap_slots(request_to, request_selected);
         update = 1;
         selected = request_selected;
-        mode = 0;
+        mode = MODE_IDLE;
         break;
-    case 2:
+    case MODE_START_BLEND:
         blend_from = request_from;
         blend_to = request_to;
         blend_selected = request_selected;
@@ -231,8 +231,8 @@ void TFogCtrl::run_task() {
         }
         selected = 3;
         slots[3]->entry = slots[blend_to]->entry;
-        mode = 3;
-    case 3:
+        mode = MODE_BLENDING;
+    case MODE_BLENDING:
         mixed = slots[3];
         from = slots[blend_from];
         to = slots[blend_to];
@@ -241,7 +241,7 @@ void TFogCtrl::run_task() {
         if (amount >= 1.0f) {
             swap_slots(request_to, request_selected);
             selected = blend_selected;
-            mode = 0;
+            mode = MODE_IDLE;
         } else {
             c0 = from->params.color;
             c1 = to->params.color;
@@ -302,14 +302,14 @@ s32 TFogCtrl::is_controller_animated(s32 idx) {
     f32 next;
     FogSlot *slot = slots[idx];
     u32 flags = slot->params.flags;
-    if (flags & 2) {
+    if (flags & FOG_ENTRY_WAVES) {
         if (FOG_ZERO != slot->params.waves[2] || FOG_ZERO != slot->params.waves[4] ||
             slot->params.wave_phases[6] != 0) {
             return 1;
         }
         return 0;
     }
-    if (flags & 4) {
+    if (flags & FOG_ENTRY_SCROLL) {
         scroll = slot->scroll;
         floor_to_float(scroll);
         next = scroll + slot->params.waves[0];
@@ -365,9 +365,9 @@ s32 TFogCtrl::get_param() {
 
 void TFogCtrl::request_transition(s32 slot, s32 flags) {
     if (flags & 1) {
-        mode = 1;
+        mode = MODE_SWAP_SLOTS;
     } else {
-        mode = 2;
+        mode = MODE_START_BLEND;
     }
     request_from = selected;
     request_to = 2;
@@ -432,9 +432,9 @@ s32 TFogCtrl::restore_fog(s32 flags) {
         return 1;
     }
     if (flags & 1) {
-        mode = 1;
+        mode = MODE_SWAP_SLOTS;
     } else {
-        mode = 2;
+        mode = MODE_START_BLEND;
     }
     request_from = selected;
     request_to = 0;

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "dolphin/mtx/GeoTypes.h"
+#include "pso/player/EquipSlot.h"
 
 struct TItem;
 
@@ -14,12 +15,12 @@ struct PlayerMarkerPosition : Vec {
 
 struct TItem;
 
-// TObjPlayer::equipped_items: the item held in each of the 13 equip slots.
+// TObjPlayer::equipped_items: the item held in each equip slot (equip_slot).
 struct EquippedItems {
-    TItem *items[13];
+    TItem *items[EQUIP_SLOT_COUNT];
 
     EquippedItems();
-    // Empties the 13 equip slots.
+    // Empties the equip slots.
     void clear();
 };
 

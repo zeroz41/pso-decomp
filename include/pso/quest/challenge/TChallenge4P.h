@@ -36,7 +36,7 @@ s32 get_challenge4p_retry_choice(void);
 s32 challenge_get_time_record(void);
 void challenge_set_time_record(s32 seed);
 s32 challenge_set_rank_override(const char *match, const char *title, s32 color);
-s32 challenge_check_rank_time(s32 seed, u16 card);
+s32 challenge_check_rank_time(s32 seed, u16 card); // challenge_rank_check
 s32 challenge_set_rank_threshold(s32 idx, s32 value, s32 arg);
 s32 challenge_create_reward_item(TItemData *item, u16 slot_index);
 s32 challenge_check_any_player_dead(void);

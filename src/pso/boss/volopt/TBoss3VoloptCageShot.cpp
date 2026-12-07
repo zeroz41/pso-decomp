@@ -6,6 +6,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/enemy/gyaranzo/TObjGyaranzoMissile.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"
+#include "pso/boss/volopt/TBoss3VoloptP02.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjChara.h"
@@ -29,12 +30,14 @@
 
 static const Vec volopt_shot_forward = { 0.0f, 0.0f, 0.0f };
 
+// clang-format off
 static CollisionBody volopt_shot_collision_body[1] = {
-    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x10103 },
+    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_OBJECT },
 };
+// clang-format on
 
 void clear_cage_shot_in_flight(TObjEnemyCustom *boss) {
-    boss->behavior_flags &= ~0x100000;
+    boss->behavior_flags &= ~TBoss3VoloptP02::BEHAVIOR_FLAG_CAGE_SHOT_IN_FLIGHT;
 }
 
 // Float twin of TObjVoloptCage::get_int_param (volopt_cage_params).
@@ -117,7 +120,7 @@ s32 TBoss3VoloptCageShot::try_capture_target() {
     TObject *owner;
     clear_battle_param_slots();
     this->check_object_collisions();
-    if (bodies->flags & 0x80000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_battle_param(i);
             if (target == NULL) {

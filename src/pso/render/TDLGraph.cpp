@@ -28,12 +28,12 @@ TDLGraph::TDLGraph(TObject *parent) : TObject(parent) {
     m_name = class_name;
     m_progress = 0.0f;
     m_frame = 0;
-    m_eta_state = -1;
+    m_eta_state = ETA_PENDING;
     m_eta = -1;
     m_eta_frame = -1;
     reset_bar_colors();
     init_dl_graph_entries();
-    m_flags = 3;
+    m_flags = DL_GRAPH_SHOW_TIME_LEFT | DL_GRAPH_SHOW_PERCENT;
     graph_object = this;
 }
 
@@ -187,7 +187,7 @@ void TDLGraph::draw_countdown_timer(f32 x, f32 y) {
     s32 seconds;
     s32 tenths;
 
-    if (!(m_flags & 1)) {
+    if (!(m_flags & DL_GRAPH_SHOW_TIME_LEFT)) {
         return;
     }
     buf[0] = 0;
@@ -220,7 +220,7 @@ void TDLGraph::draw_percent_text(f32 x, f32 y) {
     char buf[8];
     s32 percent;
 
-    if (m_flags & 2) {
+    if (m_flags & DL_GRAPH_SHOW_PERCENT) {
         buf[0] = 0;
         percent = 100.0f * m_progress;
         if (percent < 0) {
@@ -264,7 +264,7 @@ void TDLGraph::set_progress(s32 done, s32 total) {
     } else if (m_progress > 1.0f) {
         m_progress = 1.0f;
     }
-    if (m_eta_state != 0 && push_sample(m_frame, m_progress)) {
+    if (m_eta_state != ETA_NONE && push_sample(m_frame, m_progress)) {
         eta = estimate_remaining_frames(m_progress);
         if (eta >= 0) {
             eta += (s32)__fmadds(30.0f, eta / 1800.0f, 30.0f);
@@ -272,16 +272,16 @@ void TDLGraph::set_progress(s32 done, s32 total) {
                 eta = 17999;
             }
             switch (m_eta_state) {
-            case 0:
+            case ETA_NONE:
                 break;
-            case -1:
+            case ETA_PENDING:
                 if (eta >= 300) {
-                    m_eta_state = 1;
+                    m_eta_state = ETA_SHOWN;
                     m_eta = eta;
                     m_eta_frame = m_frame;
                 }
                 break;
-            case 1:
+            case ETA_SHOWN:
                 if (m_eta > eta) {
                     m_eta = eta;
                 } else if (eta - m_eta >= 75) {

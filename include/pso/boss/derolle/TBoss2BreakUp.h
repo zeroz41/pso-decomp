@@ -8,24 +8,24 @@
 
 class TBreakUpMdlData;
 
-// BreakupPiece::state.
-enum BreakupPiece_state {
-    DE_ROL_LE_BREAKUP_PIECE_FALLING = 0,
-    DE_ROL_LE_BREAKUP_PIECE_SINKING = 1,
-    DE_ROL_LE_BREAKUP_PIECE_FADING = 2,
-    DE_ROL_LE_BREAKUP_PIECE_DONE = 3,
-};
-
 // One flying piece of the De Rol Le breakup effects (TBoss2BodyBreakUp, TBoss2JointBreakUp).
 // TBoss2BreakUp::move_piece moves it; a falling piece drops (vel.y -= 0.2) with its angles spinning.
 struct BreakupPiece {
+    // Values of state.
+    enum state_id {
+        STATE_FALLING = 0,
+        STATE_SINKING = 1,
+        STATE_FADING = 2,
+        STATE_DONE = 3,
+    };
+
     Vec pos;
     Vec vel;
     s32 ang_x;
     s32 spin; // added to ang_x, twice to ang_z, each frame
     s32 ang_z;
     f32 alpha;
-    s32 state;
+    state_id state;
 };
 
 class TBoss2BreakUp : public TObject {

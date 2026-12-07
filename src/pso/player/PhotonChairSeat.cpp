@@ -48,8 +48,11 @@ TBoss7LaserImpact::TBoss7LaserImpact(TObject *parent, const Vec *origin) : TObje
     hit_body.offset.z = 0.0f;
     hit_body.radius = 0.0f;
     hit_body.half_width = 0.0f;
-    hit_body.shape = 0;
-    hit_body.flags = 0x11F07;
+    hit_body.shape = COLLISION_SHAPE_SPHERE;
+    hit_body.flags = COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_HIGH |
+                     COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC |
+                     COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+                     COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_OBJECT;
     hit_body.center.x = 0.0f;
     hit_body.center.y = 0.0f;
     hit_body.center.z = 0.0f;

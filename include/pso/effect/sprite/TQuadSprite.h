@@ -6,6 +6,13 @@
 
 struct ParticleDefinition;
 
+// Where a QuadSpriteNode's pos is (its type).
+enum quad_sprite_space {
+    QUAD_SPRITE_WORLD_SPACE,
+    // Already in screen space: drawn without the view transform.
+    QUAD_SPRITE_SCREEN_SPACE,
+};
+
 // One sprite queued for this frame's draw. It sits in the list of its uv cell
 // (definition->uvs[uv_index]); pos + offset is where it is drawn.
 struct QuadSpriteNode {
@@ -16,7 +23,7 @@ struct QuadSpriteNode {
     f32 scale_y;
     u32 color;
     s8 uv_index;
-    s8 type; // 1: pos is already in screen space
+    s8 type; // quad_sprite_space
     s16 angle;
 };
 

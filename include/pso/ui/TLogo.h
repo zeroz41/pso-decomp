@@ -9,6 +9,19 @@ class TAdSoniclogo;
 struct TAdTrialModemChkGC;
 struct TAdVIConfigGC;
 
+// TLogo::state. The modem check that LOGO_SEQUENCE_CHECK_MODEM_UNUSED starts (LOGO_SEQUENCE_TRIAL_MODEM_CHECK)
+// has no case in run_task.
+enum logo_sequence_state_id {
+    LOGO_SEQUENCE_CHECK_VIDEO_MODE = 0, // check_progressive_ready
+    LOGO_SEQUENCE_VI_CONFIG = 1,        // waits for the TAdVIConfigGC answer
+    LOGO_SEQUENCE_CHECK_MODEM_UNUSED = 2,
+    LOGO_SEQUENCE_TRIAL_MODEM_CHECK = 3, // TAdTrialModemChkGC
+    LOGO_SEQUENCE_SEGA_LOGO = 4,
+    LOGO_SEQUENCE_SONIC_LOGO = 5,
+    LOGO_SEQUENCE_ADX_LOGO = 6,
+    LOGO_SEQUENCE_EXIT = 7, // requests the next main phase
+};
+
 // Boot logo sequence: video-mode check, modem check, then the SEGA, Sonic Team and ADX logos.
 class TLogo : public TObject {
 public:

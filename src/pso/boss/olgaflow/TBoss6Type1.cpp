@@ -5,6 +5,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"
 #include "pso/network/protocol/protocol_types.h"
+#include "pso/boss/olgaflow/Boss6MotionMode.h"
 #include "pso/boss/olgaflow/OlgaFlowActions.h"
 #include <ginja/ChunkModelDraw.h>
 #include "pso/network/TGameProtocol.h"
@@ -72,10 +73,17 @@ CollisionBody TBoss6Type1::collision_body_parts[7] = {
 __declspec(section ".data") s32 boss6_type1_part_model_ids[2] = { 3, 6 };
 
 Boss6Type1MotionSet TBoss6Type1::motion_set_table[21] = {
-    { 0, 0, 44, 45 },  { 0, 1, 42, 45 }, { 0, 2, 44, 56 }, { 2, 0, 40, 41 },  { 2, 2, 44, 53 },  { 2, 0, 37, 38 },
-    { 2, 2, 37, 38 },  { 2, 8, 29, 30 }, { 0, 8, 13, 14 }, { 2, 1, 47, 48 },  { 2, 2, 44, 22 },  { 2, 2, 44, 23 },
-    { 2, 2, 44, 43 },  { 2, 2, 44, 46 }, { 2, 2, 51, 52 }, { 2, 16, 44, 17 }, { 0, 16, 44, 18 }, { 2, 18, 44, 19 },
-    { 0, 18, 44, 20 }, { 2, 2, 44, 21 }, { 2, 2, 44, 15 },
+    { BOSS6_MOTION_MODE_LOOP, 0, 44, 45 },  { BOSS6_MOTION_MODE_LOOP, 1, 42, 45 },
+    { BOSS6_MOTION_MODE_LOOP, 2, 44, 56 },  { BOSS6_MOTION_MODE_CHAIN, 0, 40, 41 },
+    { BOSS6_MOTION_MODE_CHAIN, 2, 44, 53 }, { BOSS6_MOTION_MODE_CHAIN, 0, 37, 38 },
+    { BOSS6_MOTION_MODE_CHAIN, 2, 37, 38 }, { BOSS6_MOTION_MODE_CHAIN, 8, 29, 30 },
+    { BOSS6_MOTION_MODE_LOOP, 8, 13, 14 },  { BOSS6_MOTION_MODE_CHAIN, 1, 47, 48 },
+    { BOSS6_MOTION_MODE_CHAIN, 2, 44, 22 }, { BOSS6_MOTION_MODE_CHAIN, 2, 44, 23 },
+    { BOSS6_MOTION_MODE_CHAIN, 2, 44, 43 }, { BOSS6_MOTION_MODE_CHAIN, 2, 44, 46 },
+    { BOSS6_MOTION_MODE_CHAIN, 2, 51, 52 }, { BOSS6_MOTION_MODE_CHAIN, 16, 44, 17 },
+    { BOSS6_MOTION_MODE_LOOP, 16, 44, 18 }, { BOSS6_MOTION_MODE_CHAIN, 18, 44, 19 },
+    { BOSS6_MOTION_MODE_LOOP, 18, 44, 20 }, { BOSS6_MOTION_MODE_CHAIN, 2, 44, 21 },
+    { BOSS6_MOTION_MODE_CHAIN, 2, 44, 15 },
 };
 
 extern "C" {
@@ -150,13 +158,17 @@ const ModelNodePositionEntry boss6_type1_model_node_desc_b[8] = {
 const Boss6StripDesc boss6_type1_build_table[2] = { { 3, 1, 0 }, { 6, 1, 0 } };
 const Boss6StripDesc boss6_type1_scroll_strip_descs[1] = { { 0, 0, 0 } };
 const Boss6Point boss6_type1_origin = { { 0.0f, 0.0f, 0.0f } };
-const s32 boss6_type1_random_action_table[5] = { BOSS6_TYPE1_ACTION_KAKUSAN_MV, BOSS6_TYPE1_ACTION_FLLSR_MV,
-                                                 BOSS6_TYPE1_ACTION_SWORD, BOSS6_TYPE1_ACTION_SWORD_MV,
-                                                 BOSS6_TYPE1_ACTION_RND_MOVE };
+const s32 boss6_type1_random_action_table[5] = { TBoss6Type1::ACTION_KAKUSAN_MV, TBoss6Type1::ACTION_FLLSR_MV,
+                                                 TBoss6Type1::ACTION_SWORD, TBoss6Type1::ACTION_SWORD_MV,
+                                                 TBoss6Type1::ACTION_RND_MOVE };
 const Boss6Type1MotionState boss6_type1_initial_motion_set = { 2, 0 };
 const Boss6PartMotion boss6_type1_initial_part_motion = { NULL, 0.0f, 0.5f, 0.0f, 1.0f / 15.0f, NULL, 0.0f };
-const Boss6PartPositionSource TBoss6Type1::part_position_sources[7] = { { 1, 2 }, { 1, 1 }, { 0, 0 }, { 0, 1 },
-                                                                        { 0, 2 }, { 0, 3 }, { 0, 4 } };
+const Boss6PartPositionSource TBoss6Type1::part_position_sources[7] = {
+    { Boss6PartPositionSource::KIND_NODE_POINTS, 2 },        { Boss6PartPositionSource::KIND_NODE_POINTS, 1 },
+    { Boss6PartPositionSource::KIND_ARM_NODE_POSITIONS, 0 }, { Boss6PartPositionSource::KIND_ARM_NODE_POSITIONS, 1 },
+    { Boss6PartPositionSource::KIND_ARM_NODE_POSITIONS, 2 }, { Boss6PartPositionSource::KIND_ARM_NODE_POSITIONS, 3 },
+    { Boss6PartPositionSource::KIND_ARM_NODE_POSITIONS, 4 },
+};
 const f32 TBoss6Type1::sword_shot_hit_radii[4] = { 15.0f, 20.0f, 25.0f, 50.0f };
 // Model nodes the five kakusan shots of TBoss6Type1::fire_kakusan_shots leave from.
 const s32 boss6_type1_kakusan_shot_nodes[5] = { 4, 3, 7, 5, 6 };
@@ -231,7 +243,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     s32 i;
 
     m_name = TBoss6Type1::name;
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     plot_falz = params->owner;
     apply_set_data(&params->set_entry);
     if (exchange_object_state(&record, 1) != 0) {
@@ -245,7 +257,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     VecCopy(&position, &boss6_type1_spawn_position);
     copy_xyz(&rotation, (void *)boss6_type1_spawn_rotation);
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Type1::collision_body_parts, 7);
+    init_collision_body_parts(this, TBoss6Type1::collision_body_parts, ARRAY_COUNT(TBoss6Type1::collision_body_parts));
     update_position();
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -258,11 +270,11 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     init_motions();
     draw_callback_lists[1] = ModelNodePositionCapture::create(boss6_type1_model_node_desc, node_points);
     draw_callback_lists[0] = ModelNodePositionCapture::create(boss6_type1_model_node_desc_b, arm_node_positions);
-    scroll_strips_u.build_tables(boss6_type1_build_table, 2);
-    scroll_strips_v.build_tables(boss6_type1_scroll_strip_descs, 1);
+    scroll_strips_u.build_tables(boss6_type1_build_table, ARRAY_COUNT(boss6_type1_build_table));
+    scroll_strips_v.build_tables(boss6_type1_scroll_strip_descs, ARRAY_COUNT(boss6_type1_scroll_strip_descs));
     trail_point_receiver = TBoss6Zanzo::create(this, 7, 15);
     effect_point_receiver = TBoss6Zanzo::create(this, 2, 15);
-    target_mode = 0;
+    target_mode = TARGET_MODE_BEFORE_SCREAM;
     random_factor = 0;
     copy_boss6_type1_vec(&target_position, const_cast<Boss6Point *>(&boss6_type1_origin));
     VecCopy(&target_position.v, &position);
@@ -290,7 +302,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     clear_slot_array();
     clear_map_csn();
     VecCopy(&last_beam_point, &position);
-    set_action_state(BOSS6_TYPE1_ACTION_APPEAR);
+    set_action_state(ACTION_APPEAR);
 }
 
 #pragma pop
@@ -323,7 +335,7 @@ void TBoss6Type1::set_sync_data(OlgaFlowActionMsg *message) {
 
 void TBoss6Type1::load_params(const OlgaFlowActionMsg *message) {
     is_upside_down = message->is_upside_down;
-    target_mode = message->target_mode;
+    target_mode = (target_mode_id)message->target_mode;
     random_factor = message->random_factor;
 }
 
@@ -411,13 +423,13 @@ void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
 void TBoss6Type1::do_attack() {
     Boss6Type1AttackTarget atk;
 
-    if ((s32)this->target_mode == 0) {
+    if ((s32)this->target_mode == TARGET_MODE_BEFORE_SCREAM) {
         init_attack_params(&atk);
     } else {
         randomize_attack(&atk);
     }
     this->is_upside_down = 1;
-    send_6xA4_action(BOSS6_TYPE1_ACTION_RND_MOVE, &atk);
+    send_6xA4_action(ACTION_RND_MOVE, &atk);
 }
 
 void TBoss6Type1::send_ret_rnd() {
@@ -425,10 +437,10 @@ void TBoss6Type1::send_ret_rnd() {
     s32 action;
     init_attack_params(&s);
     s.radius = 28;
-    action = BOSS6_TYPE1_ACTION_RET_RND_UD;
+    action = ACTION_RET_RND_UD;
     is_upside_down = 1;
     if (position.y < -20.0f) {
-        action = BOSS6_TYPE1_ACTION_RET_RND_DU;
+        action = ACTION_RET_RND_DU;
     }
     send_6xA4_action(action, &s);
 }
@@ -439,58 +451,58 @@ void TBoss6Type1::choose_attack() {
     s32 n;
     s32 id;
     switch (target_mode) {
-    case 0:
+    case TARGET_MODE_BEFORE_SCREAM:
         if (is_near_center()) {
-            send_flow_action_if_idle(this, rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD, BOSS6_TYPE1_ACTION_SWORD2));
+            send_flow_action_if_idle(this, rand_range_inclusive(ACTION_SWORD, ACTION_SWORD2));
             break;
         }
-        switch (pick_remapped_list_value(BOSS6_TYPE1_ACTION_KAKUSAN, BOSS6_TYPE1_ACTION_SWORD, 32)) {
-        case BOSS6_TYPE1_ACTION_KAKUSAN:
-            send_flow_action_if_idle(this, (s8)(BOSS6_TYPE1_ACTION_KAKUSAN));
+        switch (pick_remapped_list_value(ACTION_KAKUSAN, ACTION_SWORD, 32)) {
+        case ACTION_KAKUSAN:
+            send_flow_action_if_idle(this, (s8)(ACTION_KAKUSAN));
             return;
-        case BOSS6_TYPE1_ACTION_SWORD:
-            send_flow_action_if_idle(this, rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD, BOSS6_TYPE1_ACTION_SWORD2));
+        case ACTION_SWORD:
+            send_flow_action_if_idle(this, rand_range_inclusive(ACTION_SWORD, ACTION_SWORD2));
             return;
-        case BOSS6_TYPE1_ACTION_KAKUSAN_MV:
+        case ACTION_KAKUSAN_MV:
             return;
         }
         break;
-    case 1:
+    case TARGET_MODE_AFTER_SCREAM:
         randomize_attack(&s);
         if (is_low()) {
-            id = BOSS6_TYPE1_ACTION_TAILATK_MV;
-            n = count_matches(BOSS6_TYPE1_ACTION_TAILATK_MV, 8);
+            id = ACTION_TAILATK_MV;
+            n = count_matches(ACTION_TAILATK_MV, 8);
             if (n == 0 || (1.0f / 32768.0f) * (f32)rand() < 0.4f / (f32)n) {
                 s.height = -2;
             } else {
-                id = BOSS6_TYPE1_ACTION_RND_MOVE;
+                id = ACTION_RND_MOVE;
             }
             send_6xA4_action(id, &s);
             break;
         }
         if (is_high()) {
-            send_6xA4_action(BOSS6_TYPE1_ACTION_KAKUSAN_MV, &s);
+            send_6xA4_action(ACTION_KAKUSAN_MV, &s);
             break;
         }
         action = pick_random_entry(boss6_type1_random_action_table, 5);
         switch (action) {
-        case BOSS6_TYPE1_ACTION_KAKUSAN_MV:
+        case ACTION_KAKUSAN_MV:
             if (s.height == -2) {
-                action = BOSS6_TYPE1_ACTION_RND_MOVE;
+                action = ACTION_RND_MOVE;
             } else {
                 s.radius = 28;
             }
             break;
-        case BOSS6_TYPE1_ACTION_FLLSR_MV:
+        case ACTION_FLLSR_MV:
             s.height = 10;
             break;
-        case BOSS6_TYPE1_ACTION_SWORD:
+        case ACTION_SWORD:
             s.height = 10;
-            action = rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD2, BOSS6_TYPE1_ACTION_SWORD3);
+            action = rand_range_inclusive(ACTION_SWORD2, ACTION_SWORD3);
             break;
-        case BOSS6_TYPE1_ACTION_SWORD_MV:
+        case ACTION_SWORD_MV:
             s.height = 10;
-            action = rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD_MV, BOSS6_TYPE1_ACTION_SWORD_MV3);
+            action = rand_range_inclusive(ACTION_SWORD_MV, ACTION_SWORD_MV3);
             break;
         }
         send_6xA4_action(action, &s);
@@ -523,7 +535,7 @@ void TBoss6Type1::send_chal_ud() {
     }
     atk.height = v;
     is_upside_down = 1;
-    send_6xA4_action(BOSS6_TYPE1_ACTION_CHAL_UD, &atk);
+    send_6xA4_action(ACTION_CHAL_UD, &atk);
 }
 
 #pragma pop
@@ -541,7 +553,7 @@ void handle_6xA4_olga_flow_boss_actions(game_subcommand *subcommand) {
     msg->flow.decode_target(&boss->target_position.v);
     boss->load_params(msg);
     action = msg->flow.action;
-    if (action < 0 || action >= BOSS6_TYPE1_ACTION_COUNT) {
+    if (action < 0 || action >= TBoss6Type1::ACTION_COUNT) {
         return;
     }
     boss->set_action_state(action);
@@ -554,8 +566,8 @@ void TBoss6Type1::run_hit_reaction() {
 }
 
 void TBoss6Type1::run_death_reaction() {
-    if ((s32)action_state != BOSS6_TYPE1_ACTION_DEAD) {
-        set_action_state(BOSS6_TYPE1_ACTION_DEAD);
+    if ((s32)action_state != ACTION_DEAD) {
+        set_action_state(ACTION_DEAD);
     }
 }
 
@@ -608,14 +620,14 @@ void TBoss6Type1::set_action_state(s32 state) {
     }
     this->action_history[0] = this->action_state;
     switch ((s32)this->action_state) {
-    case BOSS6_TYPE1_ACTION_CHAL_UD:
+    case ACTION_CHAL_UD:
         this->chal_ud_count++;
         break;
-    case BOSS6_TYPE1_ACTION_GOTO_CENTOP:
+    case ACTION_GOTO_CENTOP:
         this->center_trip_count++;
         this->centop_count++;
         break;
-    case BOSS6_TYPE1_ACTION_GOTO_CENBTM:
+    case ACTION_GOTO_CENBTM:
         this->center_trip_count++;
         this->cenbtm_count++;
         break;
@@ -676,13 +688,13 @@ void TBoss6Type1::advance_animations() {
     len = a->motion->nbFrame;
     a->frame += a->speed;
     switch (this->motion_state.motion_mode) {
-    case 0:
+    case BOSS6_MOTION_MODE_LOOP:
         if (a->frame >= len)
             a->frame -= len;
         break;
     case 1:
         break;
-    case 2:
+    case BOSS6_MOTION_MODE_CHAIN:
         lim = len - 1.0f;
         if (a->frame >= lim) {
             a->frame = lim;
@@ -848,7 +860,8 @@ void TBoss6Type1::update_turn_to_center() {
         if (is_upside_down != 0) {
             heading += ANGLE_DEGREES(180);
         }
-        rotation.y = approach_angle_limited(rotation.y, heading, target_mode == 0 ? 0x1B4 : ANGLE_DEGREES(30));
+        rotation.y = approach_angle_limited(rotation.y, heading,
+                                            target_mode == TARGET_MODE_BEFORE_SCREAM ? 0x1B4 : ANGLE_DEGREES(30));
     }
 }
 
@@ -871,13 +884,13 @@ void TBoss6Type1::update_sway() {
     }
     target = 0.0f;
     switch ((s32)action_state) {
-    case BOSS6_TYPE1_ACTION_DOWN_CENTOP:
-    case BOSS6_TYPE1_ACTION_LAND_CENTOP:
-    case BOSS6_TYPE1_ACTION_BOMB_CENTOP:
-    case BOSS6_TYPE1_ACTION_TKOF_CENTOP:
-    case BOSS6_TYPE1_ACTION_PUT_MINE:
+    case ACTION_DOWN_CENTOP:
+    case ACTION_LAND_CENTOP:
+    case ACTION_BOMB_CENTOP:
+    case ACTION_TKOF_CENTOP:
+    case ACTION_PUT_MINE:
         break;
-    case BOSS6_TYPE1_ACTION_SCREAM:
+    case ACTION_SCREAM:
         target = __fnmsubs(2.5f, fabs_float(sin_table_lookup(sway_phase)), sway_offset);
         break;
     default:
@@ -921,10 +934,10 @@ void TBoss6Type1::update_part_positions() {
             t = &TBoss6Type1::part_position_sources[i];
             base = NULL;
             switch (t->kind) {
-            case 1:
+            case Boss6PartPositionSource::KIND_NODE_POINTS:
                 base = node_points;
                 break;
-            case 0:
+            case Boss6PartPositionSource::KIND_ARM_NODE_POSITIONS:
                 base = arm_node_positions;
                 break;
             }
@@ -946,10 +959,10 @@ void TBoss6Type1::update_part_positions() {
 
 void TBoss6Type1::update_parts_flags() {
     clear_part_flag_bit0();
-    if (this->active_parts & 1) {
+    if (this->active_parts & ACTIVE_PARTS_NODE_POINT_BODIES) {
         set_child_flags();
     }
-    if (this->active_parts & 2) {
+    if (this->active_parts & ACTIVE_PARTS_ARM_NODE_BODIES) {
         enable_parts();
     }
 }
@@ -957,27 +970,27 @@ void TBoss6Type1::update_parts_flags() {
 void TBoss6Type1::clear_part_flag_bit0() {
     CollisionBody *p = bodies;
     if (p != NULL) {
-        CollisionBody *end = p + 7;
+        CollisionBody *end = p + ARRAY_COUNT(TBoss6Type1::collision_body_parts);
         for (; p < end; p++) {
-            p->flags &= ~1;
+            p->flags &= ~COLLISION_BODY_ENABLED;
         }
     }
 }
 
 void TBoss6Type1::set_child_flags() {
     if (this->bodies != NULL) {
-        this->bodies[0].flags |= 1;
-        this->bodies[1].flags |= 1;
+        this->bodies[0].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[1].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
 void TBoss6Type1::enable_parts() {
     if (this->bodies != NULL) {
-        this->bodies[2].flags |= 1;
-        this->bodies[3].flags |= 1;
-        this->bodies[4].flags |= 1;
-        this->bodies[5].flags |= 1;
-        this->bodies[6].flags |= 1;
+        this->bodies[2].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[3].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[4].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[5].flags |= COLLISION_BODY_ENABLED;
+        this->bodies[6].flags |= COLLISION_BODY_ENABLED;
     }
 }
 
@@ -1061,8 +1074,8 @@ void TBoss6Type1::update_beam_attack() {
         dlt.y *= s;
         dlt.z *= s;
         for (j = 0; j < cnt; j++) {
-            spawn_particle_effect_with_flags(&e, 530, 0x40);
-            spawn_particle_effect_with_flags(&e, 531, 0x40);
+            spawn_particle_effect_with_flags(&e, 530, PARTICLE_FLAG_ANY_DISTANCE);
+            spawn_particle_effect_with_flags(&e, 531, PARTICLE_FLAG_ANY_DISTANCE);
             vec3_add_to(&e, &dlt);
         }
         VecCopy(&last_beam_point, &c);
@@ -1627,7 +1640,7 @@ void TBoss6Type1::set_flag_on_threshold() {
 }
 
 int TBoss6Type1::is_chal_ud_threshold_reached() {
-    if ((s32)this->target_mode == 0) {
+    if ((s32)this->target_mode == TARGET_MODE_BEFORE_SCREAM) {
         return 0;
     }
     return get_hp_drop_since_latch() >= (s32)this->chal_ud_threshold ? 1 : 0;
@@ -1643,7 +1656,8 @@ s32 TBoss6Type1::check_damage_step_threshold() {
 }
 
 s32 TBoss6Type1::is_scream_threshold_reached() {
-    if (((s32)this->target_mode == 0) && (get_hp_drop_since_latch() >= (s32)this->scream_threshold)) {
+    if (((s32)this->target_mode == TARGET_MODE_BEFORE_SCREAM) &&
+        (get_hp_drop_since_latch() >= (s32)this->scream_threshold)) {
         return 1;
     }
     return 0;
@@ -1677,50 +1691,50 @@ s32 TBoss6Type1::is_timer_expired() {
 
 void TBoss6Type1::update_action_camera() {
     switch (this->action_state) {
-    case BOSS6_TYPE1_ACTION_RND_FLOAT:
-    case BOSS6_TYPE1_ACTION_RND_MOVE:
-    case BOSS6_TYPE1_ACTION_KAKUSAN_MV:
-    case BOSS6_TYPE1_ACTION_CHAL_UD:
-    case BOSS6_TYPE1_ACTION_CHAL_FLOAT:
+    case ACTION_RND_FLOAT:
+    case ACTION_RND_MOVE:
+    case ACTION_KAKUSAN_MV:
+    case ACTION_CHAL_UD:
+    case ACTION_CHAL_FLOAT:
         request_float_camera();
         break;
-    case BOSS6_TYPE1_ACTION_SWORD_U:
-    case BOSS6_TYPE1_ACTION_SWORD_U2:
-    case BOSS6_TYPE1_ACTION_SWORD_U3:
-    case BOSS6_TYPE1_ACTION_SWORD_U4:
-    case BOSS6_TYPE1_ACTION_SWORD_U5:
+    case ACTION_SWORD_U:
+    case ACTION_SWORD_U2:
+    case ACTION_SWORD_U3:
+    case ACTION_SWORD_U4:
+    case ACTION_SWORD_U5:
         request_top_jittered_camera();
         break;
-    case BOSS6_TYPE1_ACTION_FLLSR_MV:
+    case ACTION_FLLSR_MV:
         request_laser_camera();
         break;
-    case BOSS6_TYPE1_ACTION_TAILATK_MV:
+    case ACTION_TAILATK_MV:
         request_tail_attack_camera();
         break;
-    case BOSS6_TYPE1_ACTION_GOTO_CENTOP:
+    case ACTION_GOTO_CENTOP:
         request_float_camera();
         break;
-    case BOSS6_TYPE1_ACTION_LAND_CENTOP:
-    case BOSS6_TYPE1_ACTION_BOMB_CENTOP:
+    case ACTION_LAND_CENTOP:
+    case ACTION_BOMB_CENTOP:
         request_top_jittered_camera();
         break;
-    case BOSS6_TYPE1_ACTION_CENTOP_D:
+    case ACTION_CENTOP_D:
         request_top_jittered_camera();
         break;
-    case BOSS6_TYPE1_ACTION_TKOF_CENTOP:
+    case ACTION_TKOF_CENTOP:
         request_top_jittered_camera();
         break;
-    case BOSS6_TYPE1_ACTION_SWORD_D:
-    case BOSS6_TYPE1_ACTION_SWORD_D2:
-    case BOSS6_TYPE1_ACTION_SWORD_D3:
-    case BOSS6_TYPE1_ACTION_SWORD_D4:
-    case BOSS6_TYPE1_ACTION_SWORD_D5:
-    case BOSS6_TYPE1_ACTION_GOTO_CENBTM:
-    case BOSS6_TYPE1_ACTION_CENBTM_D:
-    case BOSS6_TYPE1_ACTION_CENBTM_U:
+    case ACTION_SWORD_D:
+    case ACTION_SWORD_D2:
+    case ACTION_SWORD_D3:
+    case ACTION_SWORD_D4:
+    case ACTION_SWORD_D5:
+    case ACTION_GOTO_CENBTM:
+    case ACTION_CENBTM_D:
+    case ACTION_CENBTM_U:
         this->request_default_jittered_camera();
         break;
-    case BOSS6_TYPE1_ACTION_PUT_MINE:
+    case ACTION_PUT_MINE:
         if (this->action_timer > (s32)((f32)this->action_duration - 30.0f)) {
             this->request_default_jittered_camera();
             break;
@@ -2112,7 +2126,7 @@ void TBoss6Type1::spawn_effect_slot(s32 slot) {
         Vec v = position;
         effect_slots[slot] = create_particle_emitter(&v, TBoss6Type1::effect_slot_table[slot].effect_id);
         if (effect_slots[slot] != 0) {
-            effect_slots[slot]->set_flags(0x40);
+            effect_slots[slot]->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         }
     }
 }

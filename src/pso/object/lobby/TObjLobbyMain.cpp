@@ -53,7 +53,13 @@ __declspec(section ".data") const char *bm_obj_lobby_main_motion_names[6] = {
 };
 BmlResourceDescriptor bm_obj_lobby_main_resource_descriptor = { "bm_obj_lobby_main.bml", bm_obj_lobby_main_model_names,
                                                                 bm_obj_lobby_main_motion_names, 18, 5 };
-CollisionBody lobby_main_collision_body = { { 0.0f, 0.0f, 0.0f }, 32.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody lobby_main_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                            32.0f,
+                                            0.0f,
+                                            COLLISION_SHAPE_SPHERE,
+                                            COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+                                            { 0.0f, 0.0f, 0.0f },
+                                            0.0f };
 // The motion each model plays (5: none).
 extern const s32 lobby_main_model_motions[18] = { 5, 5, 5, 5, 5, 5, 5, 0, 1, 2, 5, 5, 5, 5, 5, 3, 4, 4 };
 const char *obj_lobby_main_class_name = "TObjLobbyMain";
@@ -68,19 +74,19 @@ TObjLobbyMain::TObjLobbyMain(TObject *parent, ObjectSetData *set_data) : TObjMap
     apply_object_set_data(set_data);
     emitter0 = create_particle_emitter(&position, 546);
     if (emitter0 != NULL) {
-        emitter0->set_flags(0x40);
+        emitter0->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         emitter0->enable();
     }
     emitter1 = create_particle_emitter(&position, 546);
     if (emitter1 != NULL) {
-        emitter1->set_flags(0x40);
+        emitter1->set_flags(PARTICLE_FLAG_ANY_DISTANCE);
         emitter1->enable();
     }
     set_mode_index_from_state();
     resolve_theme_index();
     update_emitter_positions();
     fade_scale = 1.0f;
-    fade_state = 2;
+    fade_state = FADE_STATE_SHOWN;
     model_radius = 120.0f;
     animation_frame = 0.0f;
     init_collision_body_parts(this, &lobby_main_collision_body, 1);
@@ -127,14 +133,14 @@ void TObjLobbyMain::run_task() {
         demo_step();
     }
     switch (fade_state) {
-    case 0:
+    case FADE_STATE_FADE_OUT:
         update_fade();
         break;
-    case 1:
+    case FADE_STATE_FADE_IN:
         update_fade_in();
         break;
     default:
-    case 2:
+    case FADE_STATE_SHOWN:
         check_event_theme();
         break;
     }
@@ -145,7 +151,7 @@ void TObjLobbyMain::run_task() {
 
 void TObjLobbyMain::check_event_theme() {
     if (event_theme != get_theme_lobby_type()) {
-        fade_state = 0;
+        fade_state = FADE_STATE_FADE_OUT;
         fade_scale = 1.0f;
     }
 }
@@ -153,7 +159,7 @@ void TObjLobbyMain::check_event_theme() {
 void TObjLobbyMain::update_fade() {
     fade_scale -= 0.1f;
     if (fade_scale <= 0.0f) {
-        fade_state = 1;
+        fade_state = FADE_STATE_FADE_IN;
         fade_scale = 0.0f;
         resolve_theme_index();
         update_emitter_positions();
@@ -164,7 +170,7 @@ void TObjLobbyMain::update_fade() {
 void TObjLobbyMain::update_fade_in() {
     fade_scale += 0.1f;
     if (fade_scale >= 1.0f) {
-        fade_state = 2;
+        fade_state = FADE_STATE_SHOWN;
         fade_scale = 1.0f;
     }
 }
@@ -197,7 +203,7 @@ void TObjLobbyMain::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if (fade_state != 2) {
+        if (fade_state != FADE_STATE_SHOWN) {
             scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
         }
         set_texture_list(lobby_texlist);
@@ -214,7 +220,7 @@ void TObjLobbyMain::render() {
 }
 
 void TObjLobbyMain::update_particles() {
-    if (fade_state == 2) {
+    if (fade_state == FADE_STATE_SHOWN) {
         switch (model_index) {
         case 3:
             if (emitter0 != NULL) {

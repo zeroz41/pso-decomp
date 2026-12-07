@@ -15,6 +15,13 @@ struct TBoss2JointMaterial {
 };
 
 struct TBoss2Joint : public TObjEneDD {
+    // What start_flash flashes for (the rows of joint_flash_colors).
+    enum flash_id {
+        FLASH_HIT = 0, // a hit on the shell
+        FLASH_PAD = 1, // a photon pad spawning at the joint
+        FLASH_COUNT = 2,
+    };
+
     enum { SHELL_BROKEN = 1 }; // joint_flags
 
     TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, TBoss2JointMaterial *body_material,

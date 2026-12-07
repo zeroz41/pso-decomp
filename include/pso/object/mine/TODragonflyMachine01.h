@@ -13,6 +13,16 @@ struct BmlResource;
 struct NJS_OBJECT;
 
 struct TODragonflyMachine01 : public TODragonfly {
+    // yaw_animation_state: update_yaw_animation's head moves.
+    enum yaw_state_id {
+        HEAD_CHOOSE = 0,         // picks one of the moves at random
+        HEAD_SWING_POSITIVE = 1, // head yaw up to +50 degrees, then the other way (4 swings)
+        HEAD_SWING_NEGATIVE = 2, // head yaw down to -50 degrees
+        HEAD_SPIN_POSITIVE = 3,  // a full turn; render turns the body against it
+        HEAD_SPIN_NEGATIVE = 4,
+        HEAD_RESET = 5, // back to yaw 0, then choose again
+    };
+
     TODragonflyMachine01(ObjectSetData *set_data);
     virtual ~TODragonflyMachine01();
     virtual void render();

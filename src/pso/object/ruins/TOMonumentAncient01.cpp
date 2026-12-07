@@ -17,8 +17,13 @@ const char *bm_fs_obj_o_sekihi01_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_fs_obj_o_sekihi01_resource_descriptor = { "bm_fs_obj_o_sekihi01.bml",
                                                                    bm_fs_obj_o_sekihi01_model_names,
                                                                    bm_fs_obj_o_sekihi01_motion_names, 3, 0 };
-CollisionBody monument_ancient01_collision_body = { { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x10003,
-                                                    { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody monument_ancient01_collision_body = { { 0.0f, 0.0f, 0.0f },
+                                                    20.0f,
+                                                    0.0f,
+                                                    COLLISION_SHAPE_SPHERE,
+                                                    COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT,
+                                                    { 0.0f, 0.0f, 0.0f },
+                                                    0.0f };
 const char *TOMonumentAncient01::class_name = "TOMonumentAncient01";
 BmlResource *TOMonumentAncient01::model_resource;
 

@@ -1,3 +1,4 @@
+#include "pso/system/TextGroup.h"
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/TWindowStatusGauge.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -42,29 +43,33 @@ const char *TWindowLockOn::class_name = "TWindowLockOn";
 LockOnPlayerLayout lock_on_window_params = {
     2,
     1,
-    { 6, { 10.0f, 0.0f }, { 34.0f, 29.0f }, 34.0f, 202.0f, 0.5f, -1, &hud_texlist, 0, 4 },
-    { 3, { 44.0f, 5.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_SPRITE_PART, { 10.0f, 0.0f }, { 34.0f, 29.0f }, 34.0f, 202.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_TEXT, { 44.0f, 5.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 LockOnItemLayout lockon_window_layout_entries = {
     2,
     1,
-    { 8 },
-    { 10, { 10.0f, 20.0f } },
+    { LAYOUT_RECORD_ITEM_LIST_ROW },
+    { LAYOUT_RECORD_HELP_ITEM_RARITY_STAR_ROW, { 10.0f, 20.0f } },
 };
 
 LockOnEnemyLayout lock_on_window_layout_entries = {
     9,
     1,
-    { 3, { 10.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 10.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
-    { 3, { 10.0f, 20.0f }, 0.7f, 0xFFFFFFFF, 0, NULL },
-    { 6, { 10.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 1, 6 },
-    { 6, { 26.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 6 },
-    { 6, { 42.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 1, 6 },
-    { 6, { 58.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 1, 6 },
-    { { 2, { 10.0f, 50.0f }, 0.5f, 0xFF00FF15, 0x2A, 100.0f, 0, 0 }, 0xFF00CA9E, 0xFFFF2924 },
-    { { 2, { 10.0f, 62.0f }, 0.5f, 0xFF008CFC, 0x2A, 100.0f, 0, 0 }, 0xFF008DEE, 0xFFFF2924 },
+    { LAYOUT_RECORD_TEXT, { 10.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 10.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_TEXT, { 10.0f, 20.0f }, 0.7f, 0xFFFFFFFF, 0, NULL },
+    { LAYOUT_RECORD_SPRITE_PART, { 10.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 1, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 26.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 42.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 1, 6 },
+    { LAYOUT_RECORD_SPRITE_PART, { 58.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 1, 6 },
+    { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 10.0f, 50.0f }, 0.5f, 0xFF00FF15, 0x2A, 100.0f, 0, 0 },
+      0xFF00CA9E,
+      0xFFFF2924 },
+    { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 10.0f, 62.0f }, 0.5f, 0xFF008CFC, 0x2A, 100.0f, 0, 0 },
+      0xFF008DEE,
+      0xFFFF2924 },
 };
 
 WindowDescriptor lock_on_window_descriptor = {
@@ -166,7 +171,7 @@ void TWindowLockOn::update_for_target(TObjCollidable *actor) {
         update_for_other_player(actor);
         return;
     }
-    if (actor->test_actor_flags(0x80000000)) {
+    if (actor->test_actor_flags(ACTOR_FLAG_ITEM)) {
         update_for_item((TItem *)actor);
         return;
     }
@@ -204,7 +209,7 @@ void TWindowLockOn::update_for_item(TItem *item) {
     e->init_item_row(item, 0);
     e->calc_row_width();
     e->x = -8.0f;
-    if (e->status_icon != 51) {
+    if (e->status_icon != ITEM_LIST_ICON_NONE) {
         e->x += 18.0f;
     }
     target_size[0] = e->width;
@@ -230,11 +235,11 @@ void TWindowLockOn::update_for_item(TItem *item) {
 #pragma opt_propagation off
 
 void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
-    static const char *type_names[5] = { "Native", "A.Beast", "Machine", "Dark", "\tCG???" };
-    static u32 type_colors[5] = { 0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF };
+    static const char *type_names[LOCK_ON_ENEMY_TYPE_COUNT] = { "Native", "A.Beast", "Machine", "Dark", "\tCG???" };
+    static u32 type_colors[LOCK_ON_ENEMY_TYPE_COUNT] = { 0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF };
     u32 width;
     WindowTextEntry *e;
-    s32 kind;
+    lock_on_enemy_type_id kind;
     TWindowStatusGaugeFeedback *p;
     u32 w2;
 
@@ -242,7 +247,7 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
                                client_index);
     refresh = &TWindowLockOn::refresh_enemy_statuses;
     e = (WindowTextEntry *)get_array_entry(1);
-    TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(165));
+    TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(TEXT_MENU_ATTRIBUTE));
     e->reveal_all();
     width = calc_text_width(e->get_text());
     e = (WindowTextEntry *)get_array_entry(0);
@@ -254,17 +259,17 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
         target_size[1] += 29.0f;
     }
     if (enemy->has_target_attribute(0x40)) {
-        kind = 4;
-    } else if (enemy->has_target_attribute(1)) {
-        kind = 0;
-    } else if (enemy->has_target_attribute(2)) {
-        kind = 1;
-    } else if (enemy->has_target_attribute(4)) {
-        kind = 2;
-    } else if (enemy->has_target_attribute(8)) {
-        kind = 3;
+        kind = LOCK_ON_ENEMY_TYPE_UNKNOWN;
+    } else if (enemy->has_target_attribute(TARGET_ATTRIBUTE_NATIVE)) {
+        kind = LOCK_ON_ENEMY_TYPE_NATIVE;
+    } else if (enemy->has_target_attribute(TARGET_ATTRIBUTE_A_BEAST)) {
+        kind = LOCK_ON_ENEMY_TYPE_A_BEAST;
+    } else if (enemy->has_target_attribute(TARGET_ATTRIBUTE_MACHINE)) {
+        kind = LOCK_ON_ENEMY_TYPE_MACHINE;
+    } else if (enemy->has_target_attribute(TARGET_ATTRIBUTE_DARK)) {
+        kind = LOCK_ON_ENEMY_TYPE_DARK;
     } else {
-        kind = 4;
+        kind = LOCK_ON_ENEMY_TYPE_UNKNOWN;
     }
     e = (WindowTextEntry *)get_array_entry(2);
     TWindowDuelResult::set_default_status(e, type_names[kind]);
@@ -348,7 +353,7 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
         }
         return 0;
     }
-    if (actor->test_actor_flags(0x80000000)) {
+    if (actor->test_actor_flags(ACTOR_FLAG_ITEM)) {
         return 1;
     }
     return 0;
@@ -373,7 +378,7 @@ void TWindowLockOn::validate_target() {
                         frames_left = 15;
                     }
                 }
-            } else if (target->test_actor_flags(0x80000000) && ((TItem *)target)->get_mode() != ITEM_MODE_GROUND) {
+            } else if (target->test_actor_flags(ACTOR_FLAG_ITEM) && ((TItem *)target)->get_mode() != ITEM_MODE_GROUND) {
                 target_id = NO_ENTITY_ID;
                 if ((f32)frames_left > 15.0f) {
                     frames_left = 15;

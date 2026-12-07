@@ -24,9 +24,9 @@ TItem *TItemWeaponHildebearsCane::create(u8 *item) {
 }
 
 TItemWeaponHildebearsCane::TItemWeaponHildebearsCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK);
     open_angle = 0;
-    open_state = 0;
+    open_state = WEAPON_OPEN_STATE_CLOSED;
     set_technique_roll_range(10);
 }
 
@@ -38,46 +38,46 @@ void TItemWeaponHildebearsCane::on_equipped() {
 }
 
 void TItemWeaponHildebearsCane::update_weapon() {
-    s32 state;
+    weapon_open_state state;
     s32 angle;
 
     state = open_state;
-    if (state == 2) {
+    if (state == WEAPON_OPEN_STATE_OPENING) {
         angle = open_angle;
         if (angle < ANGLE_DEGREES(60)) {
             open_angle = angle + ANGLE_DEGREES(12);
             if (open_angle >= ANGLE_DEGREES(60)) {
                 open_angle = ANGLE_DEGREES(60);
-                open_state = 3;
+                open_state = WEAPON_OPEN_STATE_OPEN;
             }
         }
-    } else if (state == 1) {
+    } else if (state == WEAPON_OPEN_STATE_CLOSING) {
         angle = open_angle;
         if (angle > 0) {
             open_angle = angle - ANGLE_DEGREES(6);
             if (open_angle <= 0) {
                 open_angle = 0;
-                open_state = 0;
+                open_state = WEAPON_OPEN_STATE_CLOSED;
             }
         }
     }
 }
 
 void TItemWeaponHildebearsCane::update_attack() {
-    s32 state;
+    weapon_open_state state;
 
     state = open_state;
-    if ((state == 1) || (state == 0)) {
-        open_state = 2;
+    if ((state == WEAPON_OPEN_STATE_CLOSING) || (state == WEAPON_OPEN_STATE_CLOSED)) {
+        open_state = WEAPON_OPEN_STATE_OPENING;
     }
 }
 
 void TItemWeaponHildebearsCane::update_idle() {
-    if (open_state == 3) {
-        open_state = 1;
+    if (open_state == WEAPON_OPEN_STATE_OPEN) {
+        open_state = WEAPON_OPEN_STATE_CLOSING;
     }
-    if ((open_state == 0) && (((1.0f / 32768.0f) * (f32)rand()) < 0.1f)) {
-        open_state = 2;
+    if ((open_state == WEAPON_OPEN_STATE_CLOSED) && (((1.0f / 32768.0f) * (f32)rand()) < 0.1f)) {
+        open_state = WEAPON_OPEN_STATE_OPENING;
     }
 }
 

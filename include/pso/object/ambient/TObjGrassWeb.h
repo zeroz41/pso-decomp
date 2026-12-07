@@ -7,11 +7,18 @@
 // The web a TObjGrass spits at its target (TObjGrass::update_web_attack); it
 // applies its effect to the player it hit, then waits out a timer.
 struct TObjGrassWeb : public TObjBase {
+    // The web's states, named after the handlers run_task calls for them (STATE_DONE destroys it).
+    enum state_id {
+        STATE_APPLY_TO_PLAYER = 0,
+        STATE_HOLD = 1,
+        STATE_DONE = 2,
+    };
+
     TObjGrassWeb(TObject *parent, TObjCollidable *target);
     virtual ~TObjGrassWeb();
     virtual void run_task();
     virtual void render();
-    u32 state; // 0 apply the web to the player, 1 hold, 2 done
+    u32 state; // state_id
     u8 _pad94[0x10];
     u16 target_id; // entity id of the player it holds
     void queue_destruction();

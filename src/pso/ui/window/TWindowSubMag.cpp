@@ -106,7 +106,7 @@ TWindowSubMag::TWindowSubMag(TWindowMainMenu *parent, s32 client) : TObject(pare
     message = NULL;
     mag = NULL;
     displayed_item = -1;
-    state = 0;
+    state = STATE_INIT;
     timer = 0;
 }
 
@@ -150,8 +150,8 @@ void TWindowSubMag::run_task() {
     }
     port = is_player_input_active(client_id);
     switch (state) {
-    case 0:
-    case 1:
+    case STATE_INIT:
+    case STATE_OPEN_MAG_LIST:
         if (card != NULL) {
             card->close();
             card = NULL;
@@ -168,19 +168,19 @@ void TWindowSubMag::run_task() {
         list->refresh_mag_item_list(2);
         list->clear_decided();
         list->start_scroll(188.0f);
-        state = 2;
-    case 2:
+        state = STATE_MAG_LIST;
+    case STATE_MAG_LIST:
         update_displayed_item();
         mag = help->get_mag_state();
         slotwin->set_mag_slot_state(help->get_mag_state());
         if (list->is_cancelled()) {
             parent->on_submenu_closed();
-            state = 17;
+            state = STATE_CLOSED;
         } else if (list->is_decided()) {
-            state = 3;
+            state = STATE_OPEN_ACTION_MENU;
         }
         break;
-    case 3:
+    case STATE_OPEN_ACTION_MENU:
         if (message != NULL) {
             message->queue_destruction();
             message = NULL;
@@ -204,15 +204,15 @@ void TWindowSubMag::run_task() {
             card = (TWindowMenu *)create_action_menu(list->get_cursor_value());
         }
         card->clear_flag_and_release();
-        state = 4;
-    case 4:
+        state = STATE_ACTION_MENU;
+    case STATE_ACTION_MENU:
         if (card->is_cancelled()) {
-            state = 1;
+            state = STATE_OPEN_MAG_LIST;
         } else if (card->is_decided()) {
-            set_mag_mode(card->get_selected_value());
+            set_mag_mode((mag_menu_action)card->get_selected_value());
         }
         break;
-    case 5:
+    case STATE_OPEN_FEED_LIST:
         if (card != NULL) {
             card->close();
             card = NULL;
@@ -224,26 +224,26 @@ void TWindowSubMag::run_task() {
             list2 = create_list();
         }
         list2->clear_decided();
-        state = 6;
-    case 6:
+        state = STATE_FEED_LIST;
+    case STATE_FEED_LIST:
         if (list2->is_cancelled()) {
-            state = 3;
+            state = STATE_OPEN_ACTION_MENU;
         } else if (list2->is_decided()) {
-            state = 7;
+            state = STATE_FEED_MAG;
         }
         break;
-    case 7:
+    case STATE_FEED_MAG:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            state = 5;
+            state = STATE_OPEN_FEED_LIST;
         } else if (TWindowSubItem::is_usable(player)) {
             slots = count_slots();
             TWindowSubMag::feed_mag(player, list->get_cursor_value(), list2->get_cursor_value());
-            state = 8;
+            state = STATE_UPDATE_STATUS_GAUGES;
         }
         break;
-    case 8:
+    case STATE_UPDATE_STATUS_GAUGES:
         help->request_show();
         help->request_refresh();
         help->disable_help_toggle();
@@ -251,48 +251,48 @@ void TWindowSubMag::run_task() {
         list->refresh_mag_item_list(2);
         slotwin->set_mag_slot_state(help->get_mag_state());
         if (help->update_mag_status_gauges() != 0) {
-            state = 9;
+            state = STATE_WAIT_STATUS_ENTRIES;
         } else {
-            state = 3;
+            state = STATE_OPEN_ACTION_MENU;
         }
         break;
-    case 9:
+    case STATE_WAIT_STATUS_ENTRIES:
         if (help->are_status_entries_ready()) {
-            state = 10;
+            state = STATE_ADVANCE_MAG_LEVELS;
         }
         break;
-    case 10:
+    case STATE_ADVANCE_MAG_LEVELS:
         if (help->advance_mag_levels() != 0) {
             play_sound_effect(0x4002A80F, 0, 0, 0);
             timer = 0;
-            state = 11;
+            state = STATE_MAG_LEVEL_UP;
         } else {
-            state = 12;
+            state = STATE_CHECK_LEARNED_BLAST;
             break;
         }
-    case 11:
+    case STATE_MAG_LEVEL_UP:
         if ((f32)timer++ > 30.0f && help->are_status_entries_ready()) {
-            state = 10;
+            state = STATE_ADVANCE_MAG_LEVELS;
         }
         break;
-    case 12:
+    case STATE_CHECK_LEARNED_BLAST:
         if (slots != count_slots()) {
             timer = 0;
             help->update_help_item(2);
             message = create_learned_blast_toast();
-            state = 13;
+            state = STATE_LEARNED_BLAST_TOAST;
         } else {
-            state = 3;
+            state = STATE_OPEN_ACTION_MENU;
             break;
         }
-    case 13:
+    case STATE_LEARNED_BLAST_TOAST:
         if ((f32)timer++ > 90.0f && message != NULL) {
             message->close();
             message = NULL;
-            state = 3;
+            state = STATE_OPEN_ACTION_MENU;
         }
         break;
-    case 14:
+    case STATE_OPEN_PHOTON_BLAST:
         if (card != NULL) {
             card->close();
             card = NULL;
@@ -306,21 +306,21 @@ void TWindowSubMag::run_task() {
         photon->set_depth(get_main_menu_layer_depth((u8 *)parent, 3));
         message = create();
         help_blast = -1;
-        state = 15;
-    case 15:
+        state = STATE_PHOTON_BLAST;
+    case STATE_PHOTON_BLAST:
         update_mag_help();
         if (photon->is_cancelled()) {
-            state = 3;
+            state = STATE_OPEN_ACTION_MENU;
         } else if (photon->get_active_flag() != 0) {
-            state = 3;
+            state = STATE_OPEN_ACTION_MENU;
         }
         break;
-    case 16:
+    case STATE_WAIT_FOR_ACTION_UNUSED:
         if ((u32)player->is_action_active() == 0) {
-            state = 1;
+            state = STATE_OPEN_MAG_LIST;
         }
         break;
-    case 17:
+    case STATE_CLOSED:
         break;
     }
 }
@@ -333,7 +333,7 @@ TWindowSubEquipKind *TWindowSubMag::setup_list() {
 
     window_layout_position = get_window_layout_position(7);
     equip_kind_window = create_equip_kind_window(window_layout_position, &mag_equip_kind_window_size, this->client_id);
-    equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(41));
+    equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MAG_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)parent, 0));
     equip_kind_window->set_flag70_bit10();
     equip_kind_window->refresh_mag_item_list(2);
@@ -346,7 +346,7 @@ TWindowSubEquipKind *TWindowSubMag::create_list() {
     const NJS_POINT2 *window_layout_position = get_window_layout_position(13);
     equip_kind_window =
         create_equip_kind_window(window_layout_position, &mag_feed_equip_kind_window_size, this->client_id);
-    equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
+    equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_ITEM_LIST_TITLE));
     equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)parent, 2));
     equip_kind_window->set_flag70_bit10();
     equip_kind_window->refresh_usable_item_list();
@@ -374,15 +374,19 @@ void *TWindowSubMag::create_action_menu(s32 id) {
                                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
     window->set_depth(get_main_menu_layer_depth((u8 *)parent, 1));
     if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
-        add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(101)), 6, 1);
+        add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS)), 6,
+                            MAG_MENU_ACTION_GIVE_ITEMS);
     } else {
-        window->add_text_entry((TWindowSubStatusDisp::get_message_10(101)), 6, 1);
+        window->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_GIVE_ITEMS)), 6,
+                               MAG_MENU_ACTION_GIVE_ITEMS);
     }
     mag->deserialize_mag(&stats);
     if (stats.get_photon_blast(0) != -1) {
-        window->add_text_entry((TWindowSubStatusDisp::get_message_10(100)), 6, 0);
+        window->add_text_entry((TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST)), 6,
+                               MAG_MENU_ACTION_PHOTON_BLAST);
     } else {
-        add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(100)), 6, 0);
+        add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST)), 6,
+                            MAG_MENU_ACTION_PHOTON_BLAST);
     }
     window->set_flag70_bit10();
     window->update_layout_height(172.0f);
@@ -418,7 +422,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
         return 0;
     }
     text_builder_reset();
-    text_builder_append(TWindowSubStatusDisp::get_message_10(100));
+    text_builder_append(TWindowSubStatusDisp::get_message_10(TEXT_MENU_PHOTON_BLAST));
     append_text_space();
     text_builder_append(get_photon_blast_name(n));
     text_builder_append(TWindowSubStatusDisp::get_message_10(76));
@@ -441,13 +445,13 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
 
 #pragma fp_contract reset
 
-void TWindowSubMag::set_mag_mode(s32 mag_mode) {
+void TWindowSubMag::set_mag_mode(mag_menu_action mag_mode) {
     switch (mag_mode) {
-    case 1:
-        this->state = 5;
+    case MAG_MENU_ACTION_GIVE_ITEMS:
+        this->state = STATE_OPEN_FEED_LIST;
         return;
-    case 0:
-        this->state = 14;
+    case MAG_MENU_ACTION_PHOTON_BLAST:
+        this->state = STATE_OPEN_PHOTON_BLAST;
         return;
     }
 }
@@ -487,6 +491,6 @@ void TWindowSubMag::update_mag_help() {
             this->message->append_line(mag_empty_line, 0x80);
             return;
         }
-        this->message->append_line(get_help_text_string(selected_blast + 39), 0x80);
+        this->message->append_line(get_help_text_string(selected_blast + TEXT_HELP_FARLLA), 0x80);
     }
 }

@@ -103,7 +103,15 @@ GC_Mtx *model_node_matrix_output_cursor;
 
 const char *TItem::name = "TItem";
 
-const CollisionBody item_collider_body = { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x31F0B };
+const CollisionBody item_collider_body = { { 0.0f, 0.0f, 0.0f },
+                                           3.0f,
+                                           0.0f,
+                                           COLLISION_SHAPE_SPHERE,
+                                           COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_IGNORE_PLAYER |
+                                               COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC |
+                                               COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+                                               COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_OBJECT |
+                                               COLLISION_BODY_INTERACT };
 
 // The ground model of each item type (weapon, armor, mag, tool, meseta).
 const u8 item_type_drop_models[ITEM_TYPE_COUNT] = { 0, 1, 1, 2, 3 };
@@ -162,7 +170,7 @@ TItem::TItem(TObject *parent, u8 *item) : TObjCollidable(parent) {
     TItemData *data = (TItemData *)item;
 
     m_name = TItem::name;
-    set_actor_flags(0x80000000);
+    set_actor_flags(ACTOR_FLAG_ITEM);
     copy_collision_body(&collision_body, &item_collider_body);
     cursor_action.set_pick_up();
     set_collision_body(&collision_body);
@@ -752,7 +760,7 @@ void TItem::register_in_world(s32 clear_status) {
         set_entity_id(pop_free_entity_id());
         this->register_object_by_id();
         if (clear_status != 0) {
-            clear_player_status_flag(0, 1);
+            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
         }
     }
 }
@@ -764,7 +772,7 @@ void TItem::unregister_from_world() {
         unregister_object_by_id();
         push_free_entity_id(this->get_entity_id());
         set_entity_id(NO_ENTITY_ID);
-        set_indexed_flags(0, 1);
+        set_indexed_flags(0, COLLISION_BODY_ENABLED);
     }
 }
 
@@ -833,14 +841,14 @@ s16 calc_base_hp_bonus(u16 client) {
     TObjPlayer *player = get_player_by_client_id(client);
     s32 bonus = 0;
     if (player != NULL) {
-        s32 slot = 9;
+        s32 slot = EQUIP_SLOT_UNIT_1;
         do {
             TItemEquipBase *equipped = (TItemEquipBase *)player->get_equipped_item(slot);
             if (equipped != NULL) {
                 bonus += equipped->get_stat_bonus_ptr()->hp;
             }
             slot++;
-        } while (slot != 13);
+        } while (slot != EQUIP_SLOT_COUNT);
         return player->get_hp_bonus() - bonus;
     }
     return 0;
@@ -851,14 +859,14 @@ s16 calc_base_tp_bonus(u16 client) {
     TObjPlayer *player = get_player_by_client_id(client);
     s32 bonus = 0;
     if (player != NULL) {
-        s32 slot = 9;
+        s32 slot = EQUIP_SLOT_UNIT_1;
         do {
             TItemEquipBase *equipped = (TItemEquipBase *)player->get_equipped_item(slot);
             if (equipped != NULL) {
                 bonus += equipped->get_stat_bonus_ptr()->tp;
             }
             slot++;
-        } while (slot != 13);
+        } while (slot != EQUIP_SLOT_COUNT);
         return player->get_tp_bonus() - bonus;
     }
     return 0;
@@ -1016,14 +1024,14 @@ void TItem::set_owner_technique_level(s16 technique, s16 level) {
             s16 hp = ((TObjChara *)owner)->get_actor_hp();
             s16 tp = owner->get_actor_tp();
             s32 slot;
-            for (slot = 9; slot != 13; slot++) {
+            for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
                 TItem *equipped = owner->get_equipped_item(slot);
                 if (equipped != NULL) {
                     equipped->remove_equip_stats(1);
                 }
             }
             owner->technique_state.set_learned_level(technique, (u8)level);
-            for (slot = 9; slot != 13; slot++) {
+            for (slot = EQUIP_SLOT_UNIT_1; slot != EQUIP_SLOT_COUNT; slot++) {
                 TItem *equipped = owner->get_equipped_item(slot);
                 if (equipped != NULL) {
                     equipped->add_equip_stats(1);

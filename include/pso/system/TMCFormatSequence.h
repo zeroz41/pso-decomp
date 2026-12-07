@@ -11,12 +11,21 @@ struct TWindowMessagePage;
 // TQuestVmDownLoadServer.cpp (the class's TU).
 class TMCFormatSequence : public TObject {
 public:
-    void (*done_callback)(TMCFormatSequence *sequence);  // called in state 4: formatted, declined or cancelled
-    void (*error_callback)(TMCFormatSequence *sequence); // called in state 3, after the error message
-    s32 state;                                           // run_task's switch, 0-4
-    s32 card_slot;                                       // the card channel probed and formatted
-    s32 message_group;                                   // get_localized_text_entry(message_group, message_id):
-    s32 message_id;                                      // the question open_windows shows
+    // state
+    enum state_id {
+        STATE_OPEN_PROMPT = 0, // opens the question and the yes/no menu
+        STATE_CONFIRM = 1,     // waits for the answer; yes starts the format
+        STATE_FORMATTING = 2,  // waits for the card
+        STATE_ERROR_ACK = 3,   // "format failed" shown: A calls error_callback
+        STATE_DONE_ACK = 4,    // formatted, declined or cancelled: A calls done_callback
+    };
+
+    void (*done_callback)(TMCFormatSequence *sequence);  // called in STATE_DONE_ACK
+    void (*error_callback)(TMCFormatSequence *sequence); // called in STATE_ERROR_ACK
+    state_id state;
+    s32 card_slot;     // the card channel probed and formatted
+    s32 message_group; // get_localized_text_entry(message_group, message_id):
+    s32 message_id;    // the question open_windows shows
     TWindowMessagePage *message_window;
     TWindowMenu *confirm_menu; // init_shop_judgment_window's yes/no menu
 

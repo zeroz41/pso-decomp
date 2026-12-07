@@ -122,7 +122,7 @@ void bringer_effect_cleanup_noop(void) {}
 TObjEneDf2BringerRing::TObjEneDf2BringerRing(TObject *parent, const Vec *pos, f32 max_radius) : TObject(parent) {
     m_name = bringer_tp_absorb_effect_name;
     VecCopy(&position, pos);
-    state = 0;
+    state = STATE_GROW;
     radius = 10.0f;
     this->max_radius = max_radius;
     angle = 0;
@@ -175,15 +175,15 @@ void TObjEneDf2BringerRing::update_vertex_colors() {
 
 void TObjEneDf2BringerRing::run_task() {
     switch (state) {
-    case 0:
+    case STATE_GROW:
         radius += 7.0f;
         if (radius >= max_radius) {
             radius = max_radius;
-            state = 1;
+            state = STATE_FADE_OUT;
         }
         update_vertex_positions();
         break;
-    case 1:
+    case STATE_FADE_OUT:
         alpha = alpha - 0.05f;
         if (alpha < 0.0f) {
             alpha = 0.0f;
@@ -255,7 +255,7 @@ TObjEneDf2Bringer_Eff_TpAbsorb1::TObjEneDf2Bringer_Eff_TpAbsorb1(TObject *parent
     direction.y = 0.0f;
     direction.z = 0.0f;
     attack_history = history;
-    bodies->shape = 1;
+    bodies->shape = COLLISION_SHAPE_BOX;
 }
 
 TObjEneDf2Bringer_Eff_TpAbsorb1::~TObjEneDf2Bringer_Eff_TpAbsorb1() {}
@@ -316,7 +316,7 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::run_task() {
     bodies->half_width = 2.5f;
     bodies->radius = 0.5f * step;
     update_enemy_collision_flags();
-    if (bodies->flags & 0x200000) {
+    if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
         deactivate();
         return;
     }

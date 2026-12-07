@@ -486,16 +486,16 @@ void TOTrapChainSawDamage::hit_player(TObjPlayer *player) {
     attack.kind = ATTACK_KIND_PHYSICAL;
     attack.power = scale_by_level(damage);
     player->receive_direct_attack(this, attack, NULL, -1, -1);
-    player->set_actor_flags(0x400);
+    player->set_actor_flags(ACTOR_FLAG_HEAVY_DAMAGE);
 }
 
 void TOTrapChainSawDamage::update_state() {
     TOTrapChainSaw::update_state();
     if (switch_on == 1) {
-        clear_player_status_flag(1, 0x100);
+        clear_player_status_flag(1, COLLISION_BODY_NO_RESPONSE_PLAYER);
         return;
     }
-    set_indexed_flags(1, 0x100);
+    set_indexed_flags(1, COLLISION_BODY_NO_RESPONSE_PLAYER);
 }
 
 #pragma pop
@@ -669,7 +669,7 @@ TOTrapChainSawEdge::TOTrapChainSawEdge(TObject *parent, ObjectSetData *set_data)
     decode_params();
     select_model();
     pending_starts = 0;
-    phase = 0;
+    phase = PHASE_WAIT_START;
 }
 
 TOTrapChainSawEdge::~TOTrapChainSawEdge() {}
@@ -679,20 +679,20 @@ void TOTrapChainSawEdge::update_extension() {
     s32 limit;
 
     switch (phase) {
-    case 0:
+    case PHASE_WAIT_START:
         pending = pending_starts;
         if (pending > 0) {
             pending_starts = pending - 1;
             extent = max_offset;
-            phase = 1;
+            phase = PHASE_MOVING;
         }
         break;
-    case 1:
+    case PHASE_MOVING:
         yaw_offset = yaw_offset + step;
         if (yaw_offset < 0) {
             yaw_offset = 0;
             step *= -1.0f;
-            phase = 0;
+            phase = PHASE_WAIT_START;
         }
         if (yaw_offset > (limit = max_offset)) {
             yaw_offset = limit;
@@ -706,15 +706,15 @@ void TOTrapChainSawEdge::update_sweep() {
     s32 pending;
 
     switch (phase) {
-    case 0:
+    case PHASE_WAIT_START:
         pending = pending_starts;
         if (pending > 0) {
             pending_starts = pending - 1;
             extent = max_offset;
-            phase = 1;
+            phase = PHASE_MOVING;
         }
         return;
-    case 1:
+    case PHASE_MOVING:
         yaw_offset = yaw_offset + step;
         return;
     }

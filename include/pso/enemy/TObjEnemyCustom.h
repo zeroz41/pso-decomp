@@ -8,6 +8,31 @@ struct Vec;
 struct NJS_OBJECT;
 
 struct TObjEnemyCustom : public TObjEnemy {
+    // The mode numbers TObjEnemyCustom itself requests or dispatch_state handles, named after the virtuals that request
+    // them. Subclasses with their own dispatch reuse the numbers and add to them (their own enums). dispatch_state's
+    // case 6 has no handler.
+    enum mode_id {
+        MODE_IDLE = 0,   // run_idle_action
+        MODE_MOVE = 1,   // run_move_action
+        MODE_ATTACK = 2, // run_attack_action
+        // update_state_machine, the handler behind the empty run_miss_reaction: it waits out `timer` and clears the
+        // missed-attack flag (ACTOR_FLAG_ATTACK_MISSED). Nothing requests it.
+        MODE_MISS = 3,
+        MODE_HIT = 4,    // run_hit_reaction
+        MODE_DEATH = 5,  // run_death_reaction
+        MODE_APPEAR = 7, // start_appear
+    };
+
+    // state, the step inside a mode. run_task dispatches a mode's handler with ENTER on the first frame
+    // and once more with LEAVE before it changes mode; a handler sets LEAVE to end its mode. RUN is the running step of
+    // the handlers that have only one step after ENTER; handlers with several steps (1, 2, ...) keep their own per-handler
+    // step values.
+    enum state_id {
+        STATE_LEAVE = -1,
+        STATE_ENTER = 0,
+        STATE_RUN = 1,
+    };
+
     TObjEnemyCustom(TObject *parent);
     virtual ~TObjEnemyCustom();
     u16 find_nearest_enemy(Vec *out, f32 radius);
@@ -24,10 +49,10 @@ struct TObjEnemyCustom : public TObjEnemy {
     s32 turn_toward_point(Vec *point, s32 max_step, s32 angle_offset);
     void render_anim_model_at_pos();
     void run_demo_task();
-    // Enters action 7 (the subclass's appear / fade-in) with the action lock set.
+    // Enters MODE_APPEAR (the subclass's appear / fade-in) with the action lock set.
     void start_appear();
     void release_destroyed_target();
-    // Clears the actorFlags bits set_flags_30 sets (0x04040000).
+    // Clears the actorFlags bits set_flags_30 sets (ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE).
     void clear_flags_30();
     void set_flags_30();
     virtual void apply_enemy_state(EnemyStateRecord *);

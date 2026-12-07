@@ -14,6 +14,13 @@ struct NJS_CNK_MODEL;
 // with two bubble emitters for the fish tank and the computer screens'
 // scrolling UVs.
 struct TObjLobbyMain : public TObjMapObject {
+    // The fade states, named after the handlers run_task calls for them.
+    enum fade_state_id {
+        FADE_STATE_FADE_OUT = 0, // update_fade
+        FADE_STATE_FADE_IN = 1,  // update_fade_in
+        FADE_STATE_SHOWN = 2,    // check_event_theme
+    };
+
     TObjLobbyMain(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjLobbyMain();
     void demo_step();
@@ -26,7 +33,7 @@ struct TObjLobbyMain : public TObjMapObject {
     void update_fade_in();
     void update_fade();
     void check_event_theme();
-    s32 fade_state;      // 0 fading out, 1 fading in, 2 shown
+    s32 fade_state;      // fade_state_id
     s32 event_theme;     // the theme resolve_theme_index last read
     s16 model_index;     // the model (and motion) shown
     s16 set_model_index; // the model the set data picks with no event

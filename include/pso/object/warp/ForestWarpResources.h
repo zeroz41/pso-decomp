@@ -32,6 +32,14 @@ extern s32 quest_warp_enabled;
 extern s32 lobby_quest_progress_flag;
 }
 
+// The beam colours (set_params[2]) of the forest-style area warps ("<- COLOR : BLUE" / "RED" in their
+// debug_print_area_num).
+enum forest_warp_beam_color {
+    FOREST_WARP_BEAM_BLUE = 0,
+    FOREST_WARP_BEAM_RED = 1,
+    FOREST_WARP_BEAM_COLOR_COUNT = 2,
+};
+
 // fs_obj_warp.bml and fs_obj_warp.gvm, shared by the forest-style warps (TObjMapWarpForest,
 // TObjAreaWarpForest, TObjAreaWarpEnding, TObjAreaWarpQuest); TObjWarpBase::free_globals frees them.
 // Defined in TObjAreaWarpEndingJung.cpp; the getter names are inferred from their bodies.

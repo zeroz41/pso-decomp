@@ -23,7 +23,7 @@
 #include "ArrayCount.h"
 
 s32 shop_gear_pending_message;
-s32 shop_gear_pending_state;
+guards_shop_state_id shop_gear_pending_state;
 
 extern "C" {
 extern const char *shop_equipment_gear_sequence_class_name;
@@ -49,14 +49,14 @@ void TShopEquipmentGearSequence::clear_window_slots() {
 
 TShopEquipmentGearSequence::TShopEquipmentGearSequence(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
     m_name = shop_equipment_gear_sequence_class_name;
-    state = 0;
+    state = GUARDS_SHOP_RESTORE_PLAYER_STATE;
     this->player = player;
     choice_menu = NULL;
     meseta_window = NULL;
     counter_camera = NULL;
     shop_gear_sequence_instance = this;
     shop_gear_pending_message = 0;
-    shop_gear_pending_state = 0;
+    shop_gear_pending_state = GUARDS_SHOP_RESTORE_PLAYER_STATE;
     TShopEquipmentGearSequence::window_slot_table[get_split_screen_slot()] = 1;
 }
 
@@ -80,26 +80,26 @@ TShopEquipmentGearSequence::~TShopEquipmentGearSequence() {
 
 void TShopEquipmentGearSequence::update_state() {
     switch (state) {
-    case 0:
+    case GUARDS_SHOP_RESTORE_PLAYER_STATE:
         TShopSequence::restore_player_state();
-        set_state(1);
+        set_state(GUARDS_SHOP_OPEN_GREETING);
         return;
-    case 1:
+    case GUARDS_SHOP_OPEN_GREETING:
         open_greeting();
         return;
-    case 2:
+    case GUARDS_SHOP_BUY_SELL_CHOICE:
         update_buy_sell_choice();
         return;
-    case 3:
+    case GUARDS_SHOP_OPEN_BUY_WINDOW:
         open_armor_list_window();
         return;
-    case 4:
+    case GUARDS_SHOP_OPEN_SELL_WINDOW:
         open_sell_window();
         return;
-    case 6:
+    case GUARDS_SHOP_CLOSE:
         try_close();
         return;
-    case 7:
+    case GUARDS_SHOP_MESSAGE_ACK:
         handle_confirm();
     default:
         return;
@@ -111,9 +111,9 @@ void TShopEquipmentGearSequence::open_greeting() {
     pos.x = 332.0f;
     pos.y = 80.0f;
     create_message_window(get_window_layout_position(44), &pos);
-    display_shop_message(43, 1);
+    display_shop_message(SHOP_TEXT_GUARDS_SHOP_WELCOME, 1);
     meseta_window = (TWindowBase *)create_meseta_window((s32)(unsigned short)get_player_entity_id());
-    set_state(2);
+    set_state(GUARDS_SHOP_BUY_SELL_CHOICE);
     counter_camera = set_service_counter_camera(this, 4);
 }
 
@@ -133,21 +133,21 @@ void TShopEquipmentGearSequence::update_buy_sell_choice() {
     if (choice_menu != NULL && choice_menu->is_decided()) {
         r = choice_menu->get_selected_value();
         if (r == 0) {
-            set_state(3);
+            set_state(GUARDS_SHOP_OPEN_BUY_WINDOW);
             choice_menu->close();
             choice_menu = NULL;
             return;
         }
         if (r == 1) {
-            set_state(4);
+            set_state(GUARDS_SHOP_OPEN_SELL_WINDOW);
             choice_menu->close();
             choice_menu = NULL;
             return;
         }
     }
     if (choice_menu != NULL && choice_menu->is_cancelled()) {
-        display_shop_message(44, 1);
-        set_state(6);
+        display_shop_message(SHOP_TEXT_THANK_YOU, 1);
+        set_state(GUARDS_SHOP_CLOSE);
         choice_menu->close();
         choice_menu = NULL;
     }
@@ -157,7 +157,7 @@ void TShopEquipmentGearSequence::open_armor_list_window() {
     TShopArmorListWindow *o = new TShopArmorListWindow(tl_05, this, player);
     o->on_close = enter_quest_list;
     reset_controller_input_state();
-    this->set_state(5);
+    this->set_state(GUARDS_SHOP_WINDOW_OPEN);
 }
 
 void TShopEquipmentGearSequence::open_sell_window() {
@@ -165,7 +165,7 @@ void TShopEquipmentGearSequence::open_sell_window() {
     o->on_close = enter_quest_list;
     o->on_empty = open_gear_shop;
     reset_controller_input_state();
-    set_state(5);
+    set_state(GUARDS_SHOP_WINDOW_OPEN);
 }
 
 void TShopEquipmentGearSequence::try_close() {
@@ -185,16 +185,16 @@ void TShopEquipmentGearSequence::handle_confirm() {
 
 void TShopEquipmentGearSequence::enter_quest_list(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        sequence->display_shop_message(26, 1);
-        sequence->set_state(2);
+        sequence->display_shop_message(SHOP_TEXT_ANY_OTHER_HELP, 1);
+        sequence->set_state(GUARDS_SHOP_BUY_SELL_CHOICE);
     }
 }
 
 void TShopEquipmentGearSequence::open_gear_shop(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        sequence->display_shop_message(27, 1);
-        sequence->set_state(7);
-        shop_gear_pending_message = 26;
-        shop_gear_pending_state = 2;
+        sequence->display_shop_message(SHOP_TEXT_NO_ITEMS_TO_SELL, 1);
+        sequence->set_state(GUARDS_SHOP_MESSAGE_ACK);
+        shop_gear_pending_message = SHOP_TEXT_ANY_OTHER_HELP;
+        shop_gear_pending_state = GUARDS_SHOP_BUY_SELL_CHOICE;
     }
 }

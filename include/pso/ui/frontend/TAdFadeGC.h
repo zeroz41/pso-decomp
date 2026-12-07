@@ -6,6 +6,13 @@
 
 class TAdFadeGC : public TObject {
 public:
+    // The fade_mode values (start_fade, run_task, draw_fade).
+    enum mode_id {
+        MODE_WIPE = 0,       // white lines that widen by wipe_width each frame
+        MODE_TO_WHITE = 1,   // white, opacity rising to 1
+        MODE_FROM_BLACK = 2, // black, opacity falling to 0
+    };
+
     static const char *name;
     TAdFadeGC(TObject *parent, s32 mode);
     virtual ~TAdFadeGC();

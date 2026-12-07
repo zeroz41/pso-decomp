@@ -6,7 +6,19 @@ struct BmlMotionEntry;
 
 struct TObjMotionAction;
 
-// Body types are 0-5 and weapon motion types 0-18.
+// A player body type (the first index of the motion tables), set per class by
+// select_class_action_provider: MALE and FEMALE are shared by the other classes.
+enum player_body_type {
+    BODY_TYPE_MALE = 0,
+    BODY_TYPE_FEMALE = 1,
+    BODY_TYPE_FOMARL = 2,
+    BODY_TYPE_FOMAR = 3,
+    BODY_TYPE_HUCASEAL = 4,
+    BODY_TYPE_RAMARL = 5,
+    BODY_TYPE_COUNT = 6,
+};
+
+// Weapon motion types are 0-18.
 int is_valid_motion_type(u32 motion_type);
 int is_valid_body_type(u32 body_type);
 

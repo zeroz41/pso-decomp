@@ -65,11 +65,13 @@ void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 // The body (init_model) and the two blade bodies of the attack collider, which the slash moves
 // onto the sampled blade points (update_attack_child).
+// clang-format off
 CollisionBody bringer_collision_bodies[3] = {
-    { { 0.0f, 20.0f, 8.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
-    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 8.0f }, 7.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 // The Bringer's model and motions, and the archive that holds them.
 __declspec(section ".data") const char *bm_ene_df2_bringer_model_names[2] = { "bm8_s_kb_body.nj", NULL };
 const char *bm_ene_df2_bringer_motion_names[12] = {
@@ -299,7 +301,7 @@ void TObjEneDf2Bringer::init_enemy() {
     this->speed = 0.0f;
     this->pad_4C0 = 0.0f;
     this->emitter = NULL;
-    this->mode = 1;
+    this->mode = STATE_HIDDEN;
     this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
 }
 
@@ -346,21 +348,21 @@ void TObjEneDf2Bringer::run_task() {
 void TObjEneDf2Bringer::refresh_target() {}
 
 void TObjEneDf2Bringer::run_death_reaction() {
-    if (mode != 10) {
-        TObjEneDD::transition_enemy_state(10);
+    if (mode != STATE_DEATH) {
+        TObjEneDD::transition_enemy_state(STATE_DEATH);
     }
 }
 
 void TObjEneDf2Bringer::run_hit_reaction() {
-    if ((mode != 9) && (mode != 8)) {
+    if ((mode != STATE_DAMAGE) && (mode != STATE_SHOT)) {
         retarget_attacker();
     }
     if (status_flags & 4) {
         clear_attack_receipts();
         return;
     }
-    if (mode != 9) {
-        transition_enemy_state(9);
+    if (mode != STATE_DAMAGE) {
+        transition_enemy_state(STATE_DAMAGE);
     }
 }
 
@@ -410,7 +412,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
     clear_battle_param_slots();
     check_object_collisions();
     check_enemy_body_collisions(this);
-    if (bodies->flags & 0x180000) {
+    if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
         for (i = 0; i < 16; i++) {
             player = (TObjPlayer *)TObjPlayer::get_battle_param(i);
@@ -562,7 +564,7 @@ void TObjEneDf2Bringer::retarget_attacker() {
 
 s32 TObjEneDf2Bringer::check_stage_advance() {
     if (hit_count >= 5) {
-        this->transition_enemy_state(8);
+        this->transition_enemy_state(STATE_SHOT);
         return 1;
     }
     return 0;
@@ -570,37 +572,37 @@ s32 TObjEneDf2Bringer::check_stage_advance() {
 
 void TObjEneDf2Bringer::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case STATE_INIT:
         handle_state(reason);
         return;
-    case 1:
+    case STATE_HIDDEN:
         this->update_hidden_state(reason);
         return;
-    case 2:
+    case STATE_EMERGE:
         update_emerge_state(reason);
         return;
-    case 3:
+    case STATE_FADE_OUT:
         this->update_fade_out_state(reason);
         return;
-    case 4:
+    case STATE_WALK:
         update_walk_state(reason);
         return;
-    case 5:
+    case STATE_RUSH:
         update_rush_state(reason);
         return;
-    case 6:
+    case STATE_SLASH:
         update_slash_state(reason);
         return;
-    case 7:
+    case STATE_STAGGER:
         update_stagger_state(reason);
         return;
-    case 8:
+    case STATE_SHOT:
         update_shot_state(reason);
         return;
-    case 9:
+    case STATE_DAMAGE:
         this->update_damage_state(reason);
         return;
-    case 10:
+    case STATE_DEATH:
         this->update_death_state(reason);
     default:
         return;
@@ -610,11 +612,11 @@ void TObjEneDf2Bringer::dispatch_action(u32 state, s32 reason) {
 void TObjEneDf2Bringer::handle_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(0);
+        this->set_next_mode(STATE_INIT);
         this->step = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        this->transition_enemy_state(1);
+        this->transition_enemy_state(STATE_HIDDEN);
         return;
     case ENEMY_STATE_UPDATE:
         this->step++;
@@ -626,7 +628,7 @@ void TObjEneDf2Bringer::handle_state(s32 reason) {
 void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        this->set_next_mode(1);
+        this->set_next_mode(STATE_HIDDEN);
         this->status_flags |= 1;
         this->set_intangible();
         return;
@@ -636,7 +638,7 @@ void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
             this->update_velocity();
             this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)this->destination_direction.x,
                                                                     (f64)this->destination_direction.z));
-            this->transition_enemy_state(2);
+            this->transition_enemy_state(STATE_EMERGE);
         }
     case ENEMY_STATE_LEAVE:
     case ENEMY_STATE_UPDATE:
@@ -648,13 +650,13 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
-        this->set_next_mode(4);
+        this->set_next_mode(STATE_WALK);
         this->status_flags &= ~1;
         this->status_flags |= 2;
         this->set_intangible();
         this->body_fade.reset_obstruction_fade();
         this->step = 0;
-        this->counter = 0;
+        this->counter = EMERGE_STEP_WALK;
         play_sound_effect(this->remap_sound_for_area(0x3640D), &this->position, 0, 0);
         VecCopy(&this->position, &this->home_position);
         VecCopy(&this->prev_position, &this->position);
@@ -663,8 +665,8 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
         this->combo_count = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->counter == 2) {
-            this->transition_enemy_state(4);
+        if (this->counter == EMERGE_STEP_DONE) {
+            this->transition_enemy_state(STATE_WALK);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -672,9 +674,9 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
         this->update_linked_position(300.0f);
         this->step++;
         switch (this->counter) {
-        case 0:
+        case EMERGE_STEP_WALK:
             if (this->step > 20) {
-                this->counter = 1;
+                this->counter = EMERGE_STEP_STOP;
                 this->requested_action = 3;
                 play_sound_effect(this->remap_sound_for_area(0x4003B40E), &this->position, 0, 0);
                 play_effect_if_v2(-0x200);
@@ -683,10 +685,10 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
             this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, 1.2f);
             play_move_sound();
             break;
-        case 1:
+        case EMERGE_STEP_STOP:
             this->update_if_in_band();
             if (this->test_motion_held()) {
-                this->counter = 2;
+                this->counter = EMERGE_STEP_DONE;
             }
             break;
         }
@@ -707,17 +709,17 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(3);
+        this->set_next_mode(STATE_FADE_OUT);
         this->status_flags &= ~7;
         this->set_intangible();
-        this->step = 0;
+        this->step = FADE_OUT_STEP_WAIT_FOR_TARGET;
         this->counter = 0;
         return;
     case ENEMY_STATE_DECIDE:
-        if (this->step == 2) {
-            this->transition_enemy_state(4);
-        } else if (this->step == 3) {
-            this->transition_enemy_state(1);
+        if (this->step == FADE_OUT_STEP_TARGET_FOUND) {
+            this->transition_enemy_state(STATE_WALK);
+        } else if (this->step == FADE_OUT_STEP_FADED_OUT) {
+            this->transition_enemy_state(STATE_HIDDEN);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -725,21 +727,21 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->step) {
-        case 0:
+        case FADE_OUT_STEP_WAIT_FOR_TARGET:
             if (this->update_linked_position(300.0f) != 0) {
-                this->step = 2;
+                this->step = FADE_OUT_STEP_TARGET_FOUND;
             } else {
                 this->counter++;
                 if (this->counter >= 60) {
-                    this->step = 1;
+                    this->step = FADE_OUT_STEP_FADE_OUT;
                     this->body_fade.reset_color();
                     this->status_flags |= 2;
                 }
             }
             break;
-        case 1:
+        case FADE_OUT_STEP_FADE_OUT:
             if (this->body_fade.decay_value_toward_floor() != 0) {
-                this->step = 3;
+                this->step = FADE_OUT_STEP_FADED_OUT;
             }
             break;
         }
@@ -758,18 +760,18 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
-        set_next_mode(4);
+        set_next_mode(STATE_WALK);
         clear_intangible();
         status_flags &= ~7;
-        step = 0;
+        step = WALK_STEP_WALK;
         break;
     case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
-            transition_enemy_state(3);
+            transition_enemy_state(STATE_FADE_OUT);
         } else if (destination_distance >= (f32)df2_bringer_params->rush_distance && rush_count < 2) {
-            transition_enemy_state(5);
-        } else if (step == 1) {
-            transition_enemy_state(6);
+            transition_enemy_state(STATE_RUSH);
+        } else if (step == WALK_STEP_IN_REACH) {
+            transition_enemy_state(STATE_SLASH);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -789,7 +791,7 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
             t = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), t);
             if (t >= cos_table_lookup(0x1800)) {
-                step = 1;
+                step = WALK_STEP_IN_REACH;
             }
         } else {
             t = cos_table_lookup(rotation.y);
@@ -809,36 +811,37 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
-        set_next_mode(4);
+        set_next_mode(STATE_WALK);
         status_flags &= ~7;
-        step = 0;
+        step = RUSH_STEP_WIND_UP;
         counter = 0;
         speed = df2_bringer_params->rush_speed;
         fill_value_array(attack_history);
         set_active();
         break;
     case ENEMY_STATE_DECIDE:
-        if (step == 3) {
+        if (step == RUSH_STEP_DONE) {
             combo_count = 0;
             rush_count++;
             status_flags &= ~8;
             if (check_stage_advance() == 0) {
-                transition_enemy_state(7);
+                transition_enemy_state(STATE_STAGGER);
             }
         }
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
-        case 0:
+        case RUSH_STEP_WIND_UP:
             if (is_passing_frame(11.0f) || is_passing_frame(21.0f)) {
                 spawn_offset_particle();
             }
             if (test_motion_held()) {
                 requested_action = 2;
-                step = 1;
+                step = RUSH_STEP_RUSH;
                 status_flags |= 4;
-                bodies->flags |= 0x700;
+                bodies->flags |= COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC |
+                                 COLLISION_BODY_NO_RESPONSE_ENEMY;
             }
             if (enemy_validate_retained_target() != 0) {
                 enemy_copy_target_destination();
@@ -851,7 +854,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                                                                      ANGLE_DEGREES(45));
             check_collisions();
             break;
-        case 1:
+        case RUSH_STEP_RUSH:
             spawn_particle_if_in_band();
             hit = 0;
             if (enemy_probe_wall_ahead(destination_direction.x, destination_direction.z,
@@ -863,7 +866,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 hit = 1;
             }
             update_enemy_collision_flags();
-            if (bodies->flags & 0x200000) {
+            if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit = 1;
             }
             if (check_rush_hits() != 0) {
@@ -879,23 +882,23 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 }
             }
             if (hit != 0) {
-                step = 2;
+                step = RUSH_STEP_BRAKE;
                 counter = 0;
                 stagger_timer = df2_bringer_params->stagger_frames;
                 status_flags &= ~4;
-                set_next_mode(7);
+                set_next_mode(STATE_STAGGER);
                 play_sound_effect(remap_sound_for_area(0x4003B40E), &position, 0, 0);
                 play_effect_if_v2(-0x200);
             }
             play_persistent_sound(remap_sound_for_area(0x4003AD09), this, &position, 0, 0);
             break;
-        case 2:
+        case RUSH_STEP_BRAKE:
             counter++;
             if (counter >= 10) {
                 requested_action = 3;
                 update_if_in_band();
                 if (test_motion_held()) {
-                    step = 3;
+                    step = RUSH_STEP_DONE;
                 }
                 speed *= 0.95f;
             }
@@ -910,7 +913,8 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         status_flags &= ~4;
-        bodies->flags &= ~0x700;
+        bodies->flags &=
+            ~(COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY);
         clear_active_flags();
         break;
     }
@@ -925,24 +929,24 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 4;
-        set_next_mode(4);
+        set_next_mode(STATE_WALK);
         status_flags &= ~3;
         status_flags |= 4;
         fill_value_array(attack_history);
         attack_trail->clear_segments();
         step = 0;
-        counter = 0;
+        counter = SLASH_STEP_SLASH;
         rush_count = 0;
         break;
     case ENEMY_STATE_DECIDE:
-        if (counter == 2) {
+        if (counter == SLASH_STEP_DONE) {
             combo_count++;
             if (combo_count >= 2) {
                 combo_count = 0;
                 status_flags &= ~8;
             }
             if (check_stage_advance() == 0) {
-                transition_enemy_state(4);
+                transition_enemy_state(STATE_WALK);
             }
         }
         break;
@@ -951,7 +955,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
         angle = rotation.y;
         twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, ANGLE_DEGREES(45));
         switch (counter) {
-        case 0:
+        case SLASH_STEP_SLASH:
             if (is_passing_frame(11.0f)) {
                 spawn_offset_particle();
             }
@@ -973,14 +977,14 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
             }
             if (test_motion_held()) {
                 requested_action = 0;
-                counter = 1;
+                counter = SLASH_STEP_RECOVER;
                 step = 0;
             }
             break;
-        case 1:
+        case SLASH_STEP_RECOVER:
             step++;
             if ((f32)step >= df2_bringer_params->slash_recover_frames) {
-                counter = 2;
+                counter = SLASH_STEP_DONE;
             }
             break;
         }
@@ -998,12 +1002,12 @@ void TObjEneDf2Bringer::update_stagger_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 8;
-        set_next_mode(7);
+        set_next_mode(STATE_STAGGER);
         emitter = NULL;
         return;
     case ENEMY_STATE_DECIDE:
         if (stagger_timer <= 0) {
-            transition_enemy_state(4);
+            transition_enemy_state(STATE_WALK);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1040,34 +1044,34 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 9;
-        set_next_mode(4);
+        set_next_mode(STATE_WALK);
         status_flags &= ~3;
         status_flags |= 4;
-        step = 0;
+        step = SHOT_STEP_DRAIN;
         counter = 0;
         drained_tp = 0;
         target_angle = 0;
         emitter = NULL;
         break;
     case ENEMY_STATE_DECIDE:
-        if (step == 4) {
-            transition_enemy_state(4);
+        if (step == SHOT_STEP_DONE) {
+            transition_enemy_state(STATE_WALK);
         }
         break;
     case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
-        case 0:
+        case SHOT_STEP_DRAIN:
             if (test_motion_held()) {
                 if (target_farthest_visible_player() != 0) {
                     enemy_copy_target_destination();
                     update_velocity();
                     target_angle =
                         (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
-                    step = 1;
+                    step = SHOT_STEP_TURN;
                     requested_action = 1;
                 } else {
-                    step = 4;
+                    step = SHOT_STEP_DONE;
                 }
             } else {
                 if (is_passing_frame(8.0f)) {
@@ -1091,10 +1095,10 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 }
             }
             break;
-        case 1:
+        case SHOT_STEP_TURN:
             rotation.y = approach_angle_limited(rotation.y, target_angle, 0x300);
             if ((u16)rotation.y == target_angle) {
-                step = 2;
+                step = SHOT_STEP_SHOOT;
                 requested_action = 5;
                 play_sound_effect(remap_sound_for_area(0x4003A80A), &position, 0, 0);
             }
@@ -1104,7 +1108,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
             }
             play_move_sound();
             break;
-        case 2:
+        case SHOT_STEP_SHOOT:
             if (test_motion_held()) {
                 if (TObjEneDD::check_v2_mode()) {
                     counter++;
@@ -1114,20 +1118,20 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                             update_velocity();
                             target_angle = (u16)(s32)(RADIANS_TO_ANGLE *
                                                       atan2_float(destination_direction.x, destination_direction.z));
-                            step = 1;
+                            step = SHOT_STEP_TURN;
                             requested_action = 1;
                         } else {
-                            step = 4;
+                            step = SHOT_STEP_DONE;
                         }
                     } else {
                         counter = 0;
-                        step = 3;
+                        step = SHOT_STEP_REST;
                         hit_count = 0;
                         face_texture = 1;
                         status_flags &= ~8;
                     }
                 } else {
-                    step = 3;
+                    step = SHOT_STEP_REST;
                     hit_count = 0;
                     face_texture = 1;
                     status_flags &= ~8;
@@ -1159,10 +1163,10 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 e->set_position(&node_points[2]);
             }
             break;
-        case 3:
+        case SHOT_STEP_REST:
             counter++;
             if (counter >= 60) {
-                step = 4;
+                step = SHOT_STEP_DONE;
             }
             break;
         }

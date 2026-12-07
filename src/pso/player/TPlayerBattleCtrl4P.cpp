@@ -117,7 +117,7 @@ TPlayerBattleCtrl4P::TPlayerBattleCtrl4P(TObject *parent) : TObject(parent) {
     const char **p;
 
     m_name = class_name;
-    set_split_screen_battle_phase(0);
+    set_split_screen_battle_phase(PHASE_INITIALIZE);
     this->intro_window = 0;
     this->menu_window = 0;
     clear_player_windows();
@@ -150,7 +150,7 @@ TPlayerBattleCtrl4P::~TPlayerBattleCtrl4P() {
 }
 
 void TPlayerBattleCtrl4P::run_task() {
-    static BattleAction tbl[6] = {
+    static BattleAction tbl[PHASE_COUNT] = {
         &TPlayerBattleCtrl4P::initialize_battle,   &TPlayerBattleCtrl4P::update_intro_phase,
         &TPlayerBattleCtrl4P::update_battle_phase, &TPlayerBattleCtrl4P::update_results_phase,
         &TPlayerBattleCtrl4P::update_return_phase, &TPlayerBattleCtrl4P::update_reload_phase
@@ -160,11 +160,11 @@ void TPlayerBattleCtrl4P::run_task() {
 
 void TPlayerBattleCtrl4P::initialize_battle() {
     init_battle();
-    set_split_screen_battle_phase(1);
+    set_split_screen_battle_phase(PHASE_INTRO);
 }
 
 void TPlayerBattleCtrl4P::update_intro_phase() {
-    static BattleAction tbl[9] = {
+    static BattleAction tbl[INTRO_STEP_COUNT] = {
         &TPlayerBattleCtrl4P::open_intro_window,           &TPlayerBattleCtrl4P::show_intro_text,
         &TPlayerBattleCtrl4P::wait_for_intro_text,         &TPlayerBattleCtrl4P::show_team_matchup,
         &TPlayerBattleCtrl4P::wait_for_team_matchup,       &TPlayerBattleCtrl4P::begin_ready_wait,
@@ -175,35 +175,37 @@ void TPlayerBattleCtrl4P::update_intro_phase() {
 }
 
 void TPlayerBattleCtrl4P::update_battle_phase() {
-    static BattleAction tbl[2] = { &TPlayerBattleCtrl4P::start_battle,
-                                   &TPlayerBattleCtrl4P::update_battle_time_and_rankings };
+    static BattleAction tbl[BATTLE_STEP_COUNT] = { &TPlayerBattleCtrl4P::start_battle,
+                                                   &TPlayerBattleCtrl4P::update_battle_time_and_rankings };
     (this->*tbl[phase_state])();
 }
 
 void TPlayerBattleCtrl4P::update_results_phase() {
-    static BattleAction tbl[10] = { &TPlayerBattleCtrl4P::begin_battle_results,
-                                    &TPlayerBattleCtrl4P::wait_after_battle_end,
-                                    &TPlayerBattleCtrl4P::wait_before_recording_results,
-                                    &TPlayerBattleCtrl4P::open_result_windows,
-                                    &TPlayerBattleCtrl4P::wait_for_result_window_close,
-                                    &TPlayerBattleCtrl4P::update_rematch_menu,
-                                    &TPlayerBattleCtrl4P::close_rematch_menu,
-                                    &TPlayerBattleCtrl4P::wait_for_rematch_menu_button,
-                                    &TPlayerBattleCtrl4P::record_battle_results_after_delay,
-                                    &TPlayerBattleCtrl4P::close_battle_results };
+    static BattleAction tbl[RESULTS_STEP_COUNT] = { &TPlayerBattleCtrl4P::begin_battle_results,
+                                                    &TPlayerBattleCtrl4P::wait_after_battle_end,
+                                                    &TPlayerBattleCtrl4P::wait_before_recording_results,
+                                                    &TPlayerBattleCtrl4P::open_result_windows,
+                                                    &TPlayerBattleCtrl4P::wait_for_result_window_close,
+                                                    &TPlayerBattleCtrl4P::update_rematch_menu,
+                                                    &TPlayerBattleCtrl4P::close_rematch_menu,
+                                                    &TPlayerBattleCtrl4P::wait_for_rematch_menu_button,
+                                                    &TPlayerBattleCtrl4P::record_battle_results_after_delay,
+                                                    &TPlayerBattleCtrl4P::close_battle_results };
     (this->*tbl[phase_state])();
 }
 
 void TPlayerBattleCtrl4P::update_return_phase() {
-    static BattleAction tbl[3] = { &TPlayerBattleCtrl4P::return_to_hunters_guild,
-                                   &TPlayerBattleCtrl4P::idle_return_step1, &TPlayerBattleCtrl4P::idle_return_step2 };
+    static BattleAction tbl[RETURN_STEP_COUNT] = { &TPlayerBattleCtrl4P::return_to_hunters_guild,
+                                                   &TPlayerBattleCtrl4P::idle_return_step1,
+                                                   &TPlayerBattleCtrl4P::idle_return_step2 };
     (this->*tbl[phase_state])();
 }
 
 void TPlayerBattleCtrl4P::update_reload_phase() {
-    static BattleAction tbl[4] = { &TPlayerBattleCtrl4P::begin_battle_reload,
-                                   &TPlayerBattleCtrl4P::begin_battle_reload_fade,
-                                   &TPlayerBattleCtrl4P::finish_battle_reload, &TPlayerBattleCtrl4P::idle_reload_done };
+    static BattleAction tbl[RELOAD_STEP_COUNT] = { &TPlayerBattleCtrl4P::begin_battle_reload,
+                                                   &TPlayerBattleCtrl4P::begin_battle_reload_fade,
+                                                   &TPlayerBattleCtrl4P::finish_battle_reload,
+                                                   &TPlayerBattleCtrl4P::idle_reload_done };
     (this->*tbl[phase_state])();
 }
 
@@ -220,7 +222,7 @@ void TPlayerBattleCtrl4P::open_intro_window() {
         this->intro_window = TWindowMessage::create(get_window_layout_position(82), (const f32 *)(&size), 1);
     }
     lbl_805D6AB0 = 0;
-    set_phase_state(1);
+    set_phase_state(SHOW_INTRO_TEXT);
 }
 
 void TPlayerBattleCtrl4P::show_intro_text() {
@@ -228,16 +230,16 @@ void TPlayerBattleCtrl4P::show_intro_text() {
         this->intro_window->append_line(intro_text, 0x80);
     }
     this->frame_timer = 240;
-    set_phase_state(2);
+    set_phase_state(WAIT_FOR_INTRO_TEXT);
 }
 
 void TPlayerBattleCtrl4P::wait_for_intro_text() {
     if (--frame_timer <= 0) {
         if (lobby_rule_settings.get_is_teams() == 1) {
-            set_phase_state(3);
+            set_phase_state(SHOW_TEAM_MATCHUP);
             return;
         }
-        set_phase_state(5);
+        set_phase_state(BEGIN_READY_WAIT);
     }
 }
 
@@ -263,18 +265,18 @@ void TPlayerBattleCtrl4P::show_team_matchup() {
     sprintf(team_matchup_message_buffer, message_table[6], names[0], names[1], names[2], names[3]);
     intro_window->append_line(team_matchup_message_buffer, 0x80);
     frame_timer = 240;
-    set_phase_state(4);
+    set_phase_state(WAIT_FOR_TEAM_MATCHUP);
 }
 
 void TPlayerBattleCtrl4P::wait_for_team_matchup() {
     if (--frame_timer <= 0) {
-        set_phase_state(5);
+        set_phase_state(BEGIN_READY_WAIT);
     }
 }
 
 void TPlayerBattleCtrl4P::begin_ready_wait() {
     ready_timer = 900;
-    set_phase_state(6);
+    set_phase_state(UPDATE_READY_WAIT);
 }
 
 void TPlayerBattleCtrl4P::update_ready_wait() {
@@ -283,16 +285,16 @@ void TPlayerBattleCtrl4P::update_ready_wait() {
         if (this->intro_window != NULL) {
             this->intro_window->close();
             this->intro_window = 0U;
-            new TDuelEffectCtrl(this, 0);
+            new TDuelEffectCtrl(this, TDuelEffectCtrl::STATE_START_COUNTDOWN);
             frame_timer = 150;
-            set_phase_state(7);
+            set_phase_state(WAIT_FOR_START_COUNTDOWN);
         }
     }
 }
 
 void TPlayerBattleCtrl4P::wait_for_start_countdown() {
     if (--frame_timer <= 0) {
-        set_phase_state(8);
+        set_phase_state(CLOSE_INTRO_AND_START_BATTLE);
     }
 }
 
@@ -302,12 +304,12 @@ void TPlayerBattleCtrl4P::close_intro_and_start_battle() {
         intro_window->close();
         this->intro_window = 0U;
     }
-    set_split_screen_battle_phase(2);
+    set_split_screen_battle_phase(PHASE_BATTLE);
 }
 
 void TPlayerBattleCtrl4P::start_battle() {
     start_duel();
-    set_phase_state(1);
+    set_phase_state(UPDATE_BATTLE_TIME_AND_RANKINGS);
 }
 
 void TPlayerBattleCtrl4P::update_battle_time_and_rankings() {
@@ -318,12 +320,12 @@ void TPlayerBattleCtrl4P::update_battle_time_and_rankings() {
     remaining_seconds = r > 0 ? r : 0;
     TWindowCtrl::set_timer_window_time(remaining_seconds);
     if (remaining_seconds == 0) {
-        set_split_screen_battle_phase(3);
+        set_split_screen_battle_phase(PHASE_RESULTS);
         return;
     }
     if (is_battle_decided()) {
         if (--result_confirm_timer <= 0) {
-            set_split_screen_battle_phase(3);
+            set_split_screen_battle_phase(PHASE_RESULTS);
         }
     } else {
         result_confirm_timer = 300;
@@ -340,7 +342,7 @@ void TPlayerBattleCtrl4P::begin_battle_results() {
     s32 i;
     TObjPlayer *p;
     update();
-    new TDuelEffectCtrl(this, 1);
+    new TDuelEffectCtrl(this, TDuelEffectCtrl::STATE_END);
     frame_timer = 30;
     TWindowCtrl::close_timer_window();
     for (i = 0; i < 4; i++) {
@@ -353,14 +355,14 @@ void TPlayerBattleCtrl4P::begin_battle_results() {
         }
     }
     update_all_players();
-    set_phase_state(1);
+    set_phase_state(WAIT_AFTER_BATTLE_END);
 }
 
 void TPlayerBattleCtrl4P::wait_after_battle_end() {
     update_all_players();
     if (--frame_timer <= 0) {
         frame_timer = 90;
-        set_phase_state(2);
+        set_phase_state(WAIT_BEFORE_RECORDING_RESULTS);
     }
 }
 
@@ -368,7 +370,7 @@ void TPlayerBattleCtrl4P::wait_before_recording_results() {
     update_all_players();
     if (--frame_timer <= 0) {
         ready_timer = 30;
-        set_phase_state(8);
+        set_phase_state(RECORD_BATTLE_RESULTS_AFTER_DELAY);
     }
 }
 
@@ -387,14 +389,14 @@ void TPlayerBattleCtrl4P::open_result_windows() {
             player->release_attached_resource();
         }
     }
-    set_phase_state(4);
+    set_phase_state(WAIT_FOR_RESULT_WINDOW_CLOSE);
 }
 
 void TPlayerBattleCtrl4P::wait_for_result_window_close() {
     if (close_windows_on_button() != 0) {
         close_player_windows();
         update_players();
-        set_phase_state(5);
+        set_phase_state(UPDATE_REMATCH_MENU);
     }
 }
 
@@ -409,8 +411,8 @@ void TPlayerBattleCtrl4P::update_rematch_menu() {
         }
         if (menu_window == NULL) {
             menu_window = create_window_menu_default(get_window_layout_position(84), 2);
-            menu_window->add_text_entry(message_table[1], 6, 1);
-            menu_window->add_text_entry(message_table[3], 6, 3);
+            menu_window->add_text_entry(message_table[1], 6, BATTLE_REMATCH_YES);
+            menu_window->add_text_entry(message_table[3], 6, BATTLE_REMATCH_EXIT);
             menu_window->calc_window_size();
             menu_window->align_menu_entry_positions();
             menu_window->set_ready_flag();
@@ -418,13 +420,13 @@ void TPlayerBattleCtrl4P::update_rematch_menu() {
         if (menu_window != NULL) {
             if (menu_window->is_decided()) {
                 switch (menu_window->get_selected_value()) {
-                case 1:
+                case BATTLE_REMATCH_YES:
                     shuffle_order();
                     break;
-                case 2:
+                case BATTLE_REMATCH_NO:
                     break;
-                case 3:
-                    set_split_screen_battle_phase(4);
+                case BATTLE_REMATCH_EXIT:
+                    set_split_screen_battle_phase(PHASE_RETURN);
                     break;
                 }
             } else {
@@ -452,14 +454,14 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
             release_player(i, 1);
         }
     }
-    set_phase_state(7);
+    set_phase_state(WAIT_FOR_REMATCH_MENU_BUTTON);
 }
 
 void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->is_controls_locked() &&
         test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
-        set_phase_state(5);
+        set_phase_state(UPDATE_REMATCH_MENU);
     }
 }
 
@@ -475,7 +477,7 @@ void TPlayerBattleCtrl4P::record_battle_results_after_delay() {
         } else {
             notify_lobby("lose.adx", 150);
         }
-        set_phase_state(3);
+        set_phase_state(OPEN_RESULT_WINDOWS);
     }
 }
 
@@ -516,7 +518,7 @@ void TPlayerBattleCtrl4P::begin_battle_reload() {
         i += 1;
     } while (i < 4);
     frame_timer = 15;
-    set_phase_state(1);
+    set_phase_state(BEGIN_BATTLE_RELOAD_FADE);
 }
 
 void TPlayerBattleCtrl4P::begin_battle_reload_fade() {
@@ -529,7 +531,7 @@ void TPlayerBattleCtrl4P::begin_battle_reload_fade() {
         stop_audio_streams();
         reload_ready = 0;
         init_fadeout_state(TPlayerBattleCtrl4P::init);
-        set_phase_state(2);
+        set_phase_state(FINISH_BATTLE_RELOAD);
     }
 }
 
@@ -537,7 +539,7 @@ void TPlayerBattleCtrl4P::finish_battle_reload() {
     if (reload_ready != 0) {
         reset_players();
         TLobby::set_fade_params(TPlayerBattleCtrl4P::reset_ctrl_to_default);
-        set_phase_state(3);
+        set_phase_state(IDLE_RELOAD_DONE);
     }
 }
 
@@ -550,7 +552,7 @@ void TPlayerBattleCtrl4P::return_to_hunters_guild() {
 
 void TPlayerBattleCtrl4P::reset_random_enemies_mode(TObject *) {
     TLobby::clear_counter();
-    evt2_random_enemies_mode = 0;
+    quest_source = QUEST_SOURCE_NONE;
     set_keyboard_input_flag();
     lobby_rule_settings.reset_settings_to_default();
 }
@@ -674,7 +676,7 @@ void TPlayerBattleCtrl4P::shuffle_order() {
         this->menu_window = NULL;
     }
     close_player_windows();
-    set_split_screen_battle_phase(5);
+    set_split_screen_battle_phase(PHASE_RELOAD);
 }
 
 void TPlayerBattleCtrl4P::reset_players() {
@@ -903,7 +905,7 @@ s32 TPlayerBattleCtrl4P::check_all_players_flag() {
 
     for (client_id = 0; client_id < 4; client_id++) {
         player = get_player_by_client_id(client_id);
-        if (player != NULL && player->test_actor_flags(0x02000000)) {
+        if (player != NULL && player->test_actor_flags(ACTOR_FLAG_HIDDEN)) {
             return 0;
         }
     }
@@ -964,7 +966,7 @@ s32 TPlayerBattleCtrl4P::is_battle_decided() {
 void TPlayerBattleCtrl4P::update_timed_events(s32 frames) {
     s32 i;
     switch (timed_event_state) {
-    case 0:
+    case BATTLE_TIMED_EVENT_WAIT:
         if (local_client_id == designated_client_id) {
             for (i = 0; i < ARRAY_COUNT(timed_event_flags); i++) {
                 if (timed_event_flags[i] != 0 && frames / 60 == battle_event_second_table[i]) {
@@ -974,17 +976,17 @@ void TPlayerBattleCtrl4P::update_timed_events(s32 frames) {
             }
         }
         break;
-    case 1:
+    case BATTLE_TIMED_EVENT_COLLECT_SCORES:
         set_state();
         break;
-    case 2:
+    case BATTLE_TIMED_EVENT_SHOW_SCORES:
         start_match();
         break;
     }
 }
 
 void TPlayerBattleCtrl4P::request_timed_event() {
-    timed_event_state = 1;
+    timed_event_state = BATTLE_TIMED_EVENT_COLLECT_SCORES;
 }
 
 // start_match loads each of its strings with its own lis/addi (no pooled .rodata base).
@@ -1026,7 +1028,7 @@ void TPlayerBattleCtrl4P::update_players() {
 }
 
 s32 TPlayerBattleCtrl4P::set_state() {
-    this->timed_event_state = 2;
+    this->timed_event_state = BATTLE_TIMED_EVENT_SHOW_SCORES;
     return 1;
 }
 
@@ -1090,7 +1092,7 @@ void TPlayerBattleCtrl4P::record_results() {
 }
 
 void TPlayerBattleCtrl4P::reset_score_counters() {
-    this->timed_event_state = 0;
+    this->timed_event_state = BATTLE_TIMED_EVENT_WAIT;
     battle_team_report_count = 0;
 }
 
@@ -1100,7 +1102,7 @@ void TPlayerBattleCtrl4P::notify_lobby(const char *file, s32 duration) {
 }
 
 void TPlayerBattleCtrl4P::reset_phase() {
-    set_split_screen_battle_phase(0);
+    set_split_screen_battle_phase(PHASE_INITIALIZE);
 }
 
 void TPlayerBattleCtrl4P::init() {
@@ -1178,7 +1180,7 @@ BattleRanking *get_split_screen_battle_rankings(void) {
 s32 TPlayerBattleCtrl4P::is_battle_mode_active() {
     TPlayerBattleCtrl4P *ctrl = instance;
     if (ctrl != 0) {
-        return ctrl->phase == 1 || ctrl->phase == 2;
+        return ctrl->phase == PHASE_INTRO || ctrl->phase == PHASE_BATTLE;
     }
     return 0;
 }

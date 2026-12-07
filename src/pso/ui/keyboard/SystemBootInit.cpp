@@ -123,13 +123,13 @@ void main(void) {
 
     init_game_systems();
     while (main_phase_state.cur != MAIN_PHASE_RESET) {
-        main_phase_state.result = 0;
+        main_phase_state.result = MAIN_PHASE_RESULT_RUNNING;
         fn = main_phase_table[main_phase_state.cur].init;
         if (fn != NULL) {
             fn();
         }
         update = main_phase_table[main_phase_state.cur].update;
-        while (main_phase_state.result == 0 && update != NULL) {
+        while (main_phase_state.result == MAIN_PHASE_RESULT_RUNNING && update != NULL) {
             update();
             actor_frame_tick++;
         }
@@ -138,9 +138,9 @@ void main(void) {
             fn();
         }
         switch (main_phase_state.result) {
-        case 1:
-        case 2:
-        case 3:
+        case MAIN_PHASE_RESULT_REQUESTED:
+        case MAIN_PHASE_RESULT_QUEUED:
+        case MAIN_PHASE_RESULT_FALLBACK:
             main_phase_state.prev = main_phase_state.cur;
             main_phase_state.cur = main_phase_state.next;
             break;
@@ -265,13 +265,13 @@ void reset_main_phase_state(void) {
     main_phase_state.prev = MAIN_PHASE_LOGO;
 }
 
-void request_main_phase(s32 phase) {
+void request_main_phase(main_phase_id phase) {
     main_phase_state.next = phase;
-    main_phase_state.result = 1;
+    main_phase_state.result = MAIN_PHASE_RESULT_REQUESTED;
 }
 
-s32 request_queued_main_phase(void) {
-    main_phase_state.result = 2;
+main_phase_id request_queued_main_phase(void) {
+    main_phase_state.result = MAIN_PHASE_RESULT_QUEUED;
     return main_phase_state.next = main_phase_state.queued_main_phase;
 }
 
@@ -311,24 +311,24 @@ s32 get_input() {
     return keyboard_input_flag;
 }
 
-s32 switch_to_fallback_main_phase(void) {
-    main_phase_state.result = 3;
+main_phase_id switch_to_fallback_main_phase(void) {
+    main_phase_state.result = MAIN_PHASE_RESULT_FALLBACK;
     return main_phase_state.next = main_phase_state.fallback;
 }
 
-void set_queued_main_phase(s32 phase) {
+void set_queued_main_phase(main_phase_id phase) {
     main_phase_state.queued_main_phase = phase;
 }
 
-void set_fallback_main_phase(s32 phase) {
+void set_fallback_main_phase(main_phase_id phase) {
     main_phase_state.fallback = phase;
 }
 
-s32 get_main_phase(void) {
+main_phase_id get_main_phase(void) {
     return main_phase_state.cur;
 }
 
-s32 get_previous_main_phase(void) {
+main_phase_id get_previous_main_phase(void) {
     return main_phase_state.prev;
 }
 

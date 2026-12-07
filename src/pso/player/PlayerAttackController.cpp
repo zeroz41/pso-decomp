@@ -75,8 +75,8 @@ s16 LockOnTargetRecord::get_part() {
 }
 
 void PlayerAttackController::reset() {
-    queued_kind = 0;
-    attack_kind = 0;
+    queued_kind = PLAYER_ATTACK_KIND_NORMAL;
+    attack_kind = PLAYER_ATTACK_KIND_NORMAL;
     attack_speed = 1.0f;
     hit_count = 0;
     pending_stage = 0;
@@ -102,7 +102,7 @@ CapturedTargetList *PlayerAttackController::capture_lockon_targets(TObjPlayer *p
     slot = player->find_palette_lockon_slot();
     if (slot == 0)
         return 0;
-    if (get_cursor_palette_mode(slot) != 2)
+    if (get_cursor_palette_mode(slot) != ACTION_PALETTE_MODE_ATTACK)
         return 0;
     lock_range = slot->lock_range;
     horizontal_cone_cos = slot->horizontal_cone_cos;
@@ -186,14 +186,14 @@ void PlayerAttackController::queue_physical_attack_input(TObjPlayer *player, s32
             set_saved_attack_stage(maximum_stage);
         }
         kind = player->get_action_palette_entry(channel);
-        player->set_action_palette_state_mode(2);
+        player->set_action_palette_state_mode(ACTION_PALETTE_MODE_ATTACK);
         set_queued_kind(kind);
         TWindowCtrl::dispatch_to_child((u16)player->get_entity_id(), channel);
     }
 }
 
 s32 is_valid_attack_kind(s16 kind) {
-    if ((kind < 0) || (kind >= 3)) {
+    if ((kind < 0) || (kind >= PLAYER_ATTACK_KIND_COUNT)) {
         return 0;
     }
     return 1;
@@ -203,7 +203,7 @@ s16 PlayerAttackController::get_validated_attack_kind() {
     s16 kind;
     kind = attack_kind;
     if (!is_valid_attack_kind(kind)) {
-        kind = 0;
+        kind = PLAYER_ATTACK_KIND_NORMAL;
     }
     return kind;
 }
@@ -212,7 +212,7 @@ s16 PlayerAttackController::get_validated_queued_kind() {
     s16 kind;
     kind = queued_kind;
     if (!is_valid_attack_kind(kind)) {
-        kind = 0;
+        kind = PLAYER_ATTACK_KIND_NORMAL;
     }
     return kind;
 }

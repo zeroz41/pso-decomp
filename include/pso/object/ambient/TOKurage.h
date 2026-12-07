@@ -8,6 +8,16 @@
 struct NJS_MOTION;
 
 struct TOKurage : public TObjMapObject {
+    // The jellyfish's states: it hovers, drifts ahead and turns at random, swims back home once it strays more than scale.y
+    // from it, and fades out moving away from home while a player is within scale.x.
+    enum state_id {
+        STATE_HOVER = 0,
+        STATE_DRIFT = 1,
+        STATE_TURN = 2,
+        STATE_RETURN_HOME = 3,
+        STATE_VANISH = 4,
+    };
+
     TOKurage(TObject *parent, ObjectSetData *set_data);
     virtual ~TOKurage();
     void update_tilt();
@@ -20,7 +30,7 @@ struct TOKurage : public TObjMapObject {
     f32 lift;            // lift
     s16 timer;           // state timer
     s16 bob_phase;       // bob phase angle
-    u8 state;            // state; 3 drifts home, 4 fades out
+    u8 state;            // state_id
     u8 rising;           // rising
     u8 turn_dir;         // turn direction
     u8 _pad103[0x1];

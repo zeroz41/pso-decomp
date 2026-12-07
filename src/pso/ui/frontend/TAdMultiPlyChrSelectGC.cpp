@@ -68,7 +68,7 @@ void TAdSelectCurGC::lock_navigation() {
     navigation_locked = 1;
 }
 
-int TAdMultiPlyChrSelectGC::get_select_flag() {
+game_mode_scene_id TAdMultiPlyChrSelectGC::get_previous_scene() {
     return chg_game_mode_state_synced;
 }
 
@@ -78,21 +78,21 @@ TAdChrMoveEffectGC *TAdMultiPlyChrSelectGC::get_global_state() {
 
 s32 TAdChrSelBSlotGC::is_state_closing() {
     switch (state) {
-    case 6:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
+    case STATE_FORMAT_PROMPT:
+    case STATE_FORMAT_CONFIRM:
+    case STATE_FORMATTING:
+    case STATE_FORMATTED:
+    case STATE_FORMAT_FAILED:
         return 1;
     }
     return 0;
 }
 
-s32 TAdChrSelBSlotGC::get_state() {
+TAdChrSelBSlotGC::state_id TAdChrSelBSlotGC::get_state() {
     return state;
 }
 
-void TAdChrSelBSlotGC::set_state(s32 value) {
+void TAdChrSelBSlotGC::set_state(state_id value) {
     state = value;
 }
 
@@ -184,7 +184,7 @@ int TAdChrSelPlyPlateGC::get_instance() {
     return TAdMultiPlyChrSelectGC::selected_slot;
 }
 
-TAdMultiPlyChrSelectGC *TAdMultiPlyChrSelectGC::get_or_create(TObject *parent, s32 mode) {
+TAdMultiPlyChrSelectGC *TAdMultiPlyChrSelectGC::get_or_create(TObject *parent, mode_id mode) {
     if (TAdMultiPlyChrSelectGC::instance != NULL) {
         return TAdMultiPlyChrSelectGC::instance;
     }
@@ -193,11 +193,11 @@ TAdMultiPlyChrSelectGC *TAdMultiPlyChrSelectGC::get_or_create(TObject *parent, s
     return scene;
 }
 
-TAdMultiPlyChrSelectGC::TAdMultiPlyChrSelectGC(TObject *parent, s32 mode) : TObject(parent) {
+TAdMultiPlyChrSelectGC::TAdMultiPlyChrSelectGC(TObject *parent, mode_id mode) : TObject(parent) {
     m_name = TAdMultiPlyChrSelectGC::name;
     this->initialize_selection_state(mode);
     this->create_widgets();
-    this->handle_event(TAdMultiPlyChrSelectGC::get_select_flag());
+    this->handle_event(TAdMultiPlyChrSelectGC::get_previous_scene());
 }
 
 TAdMultiPlyChrSelectGC::~TAdMultiPlyChrSelectGC() {
@@ -255,17 +255,17 @@ TAdMultiPlyChrSelectGC::~TAdMultiPlyChrSelectGC() {
 #pragma opt_propagation off
 #pragma dont_inline on
 
-void TAdMultiPlyChrSelectGC::initialize_selection_state(s32 mode) {
+void TAdMultiPlyChrSelectGC::initialize_selection_state(mode_id mode) {
     s32 v;
     this->state_frames = 0;
     this->last_card_slot = -1;
     this->last_cursor = -1;
-    this->guide_state = 2;
+    this->guide_state = GUIDE_READY;
     this->swap_slot = 0;
     this->swap_search = 0;
     v = TAdMultiPlyChrSelectGC::get_clamped_cursor();
     this->cursor = v;
-    exit_action = 2;
+    exit_action = EXIT_NONE;
     v = 0;
     this->mode = mode;
     this->fade_task = reinterpret_cast<TAdFadeGC *>(v);
@@ -288,21 +288,21 @@ void TAdMultiPlyChrSelectGC::initialize_selection_state(s32 mode) {
     this->controllers_ready = v;
     this->show_flag_notice = v;
     this->resumed = v;
-    if (this->mode == 1) {
-        v = 29;
+    if (this->mode == MODE_SAVE) {
+        v = STATE_SAVE_WAIT_SLOT_WINDOWS;
     }
-    this->state = v;
+    this->state = (state_id)v;
 }
 
 #pragma pop
 
-void TAdMultiPlyChrSelectGC::handle_event(s32 select_flag) {
+void TAdMultiPlyChrSelectGC::handle_event(game_mode_scene_id previous_scene) {
     SlotGridPosition restored_position;
     SlotGridPosition fallback_position;
     s32 last_selected_player;
 
-    switch (select_flag) {
-    case 10:
+    switch (previous_scene) {
+    case GAME_MODE_SCENE_MULTI_CONFIRM:
         last_selected_player = TAdMultiPlyChrSelectGC::get_last_selected_player();
         TAdMultiPlyChrSelectGC::split_slot_index(last_selected_player, &restored_position.cursor_column,
                                                  &restored_position.card_slot);
@@ -311,7 +311,7 @@ void TAdMultiPlyChrSelectGC::handle_event(s32 select_flag) {
         player_plate->set_active_card_slot(restored_position.card_slot);
         this->resumed = 1;
         return;
-    case 4:
+    case GAME_MODE_SCENE_STORY_SELECT:
         if (!TAdSinglePlyChrSelectGC::is_slot_active(TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(
                 TAdMultiPlyChrSelectGC::get_last_selected_player()))) {
             last_selected_player = TAdMultiPlyChrSelectGC::get_last_selected_player();
@@ -333,19 +333,19 @@ void TAdMultiPlyChrSelectGC::create_widgets() {
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
     switch (this->mode) {
-    case 0:
-    case 2:
+    case MODE_SELECT:
+    case MODE_CHANGE:
         new TAdTitleGC(this, 0);
-        this->a_slot = get_or_create_slot_window(this, 1);
-        this->player_preview = get_or_create_player(this, 1, -1, 0);
+        this->a_slot = get_or_create_slot_window(this, CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B);
+        this->player_preview = get_or_create_player(this, CHR_SEL_PLAYER_LAYOUT_ENTRY_CENTER, -1, 0);
         break;
-    case 1: {
+    case MODE_SAVE: {
         new TAdTitleGC(this, 8);
-        this->a_slot = get_or_create_slot_window(this, 2);
+        this->a_slot = get_or_create_slot_window(this, CHR_SEL_A_SLOT_MODE_PLATE_B);
         this->b_slot = TAdChrSelBSlotGC::create(this);
         NJS_POINT2 pos = { 0.0f, 0.0f };
         this->select_cursor = new TAdSelectCurGC(this, &pos, &multi_chr_select_cursor_size);
-        this->player_preview = get_or_create_player(this, 2, -1, 0);
+        this->player_preview = get_or_create_player(this, CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER, -1, 0);
         break;
     }
     }
@@ -366,21 +366,23 @@ void TAdMultiPlyChrSelectGC::create_widgets() {
 void TAdMultiPlyChrSelectGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     this->controllers_ready = 1;
-    if (this->mode != 1 && !TAdMultiPlyChrSelectGC::is_controller_connected(0)) {
+    if (this->mode != MODE_SAVE && !TAdMultiPlyChrSelectGC::is_controller_connected(0)) {
         this->controllers_ready = 0;
         this->guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 11)));
+            0, reinterpret_cast<const char *>(get_localized_text_entry(
+                   TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NO_CONTROLLER_IN_SOCKET_1)));
         this->guide->set_line(1, "");
-    } else if (this->mode != 1 && TAdMultiPlyChrSelectGC::count_ready() < 2) {
+    } else if (this->mode != MODE_SAVE && TAdMultiPlyChrSelectGC::count_ready() < 2) {
         this->controllers_ready = 0;
         this->guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 12)));
+            0, reinterpret_cast<const char *>(get_localized_text_entry(
+                   TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_REQUIRES_2_CONTROLLERS)));
         this->guide->set_line(1, "");
     } else {
         switch (this->mode) {
-        case 0:
-        case 2:
-            if (this->state >= 12 && this->state < 25) {
+        case MODE_SELECT:
+        case MODE_CHANGE:
+            if (this->state >= STATE_WAIT_SLOT_B_WINDOW && this->state < STATE_SLOT_CHOSEN) {
                 if (TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
                     if (this->show_flag_notice == 0) {
                         if (TAdMultiPlyChrSelectGC::is_controller_connected(
@@ -393,48 +395,57 @@ void TAdMultiPlyChrSelectGC::run_task() {
                             this->guide->set_line(1, "");
                         }
                     } else {
-                        this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                     get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                        this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                     get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                        this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(
+                                                     TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                                     TEXT_MULTI_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
+                        this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(
+                                                     TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                                     TEXT_MULTI_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
                     }
                 } else if (this->show_flag_notice == 0) {
                     this->guide->set_line(0, "");
                     this->guide->set_line(1, "");
                 } else {
-                    this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                    this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                    this->guide->set_line(
+                        0, reinterpret_cast<const char *>(get_localized_text_entry(
+                               TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
+                    this->guide->set_line(
+                        1, reinterpret_cast<const char *>(get_localized_text_entry(
+                               TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
                 }
-            } else if (this->state >= 3 &&
+            } else if (this->state >= STATE_SELECT_SLOT &&
                        TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor())) {
                 if (this->show_flag_notice == 0) {
                     this->update_guide_text(TAdMultiPlyChrSelectGC::get_clamped_cursor());
                 } else {
-                    this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                    this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                    this->guide->set_line(
+                        0, reinterpret_cast<const char *>(get_localized_text_entry(
+                               TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
+                    this->guide->set_line(
+                        1, reinterpret_cast<const char *>(get_localized_text_entry(
+                               TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
                 }
             } else if (this->show_flag_notice == 0) {
                 this->guide->set_line(0, "");
                 this->guide->set_line(1, "");
             } else {
                 this->guide->set_line(
-                    0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
+                    0, reinterpret_cast<const char *>(get_localized_text_entry(
+                           TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NOT_CLOSED_NORMALLY)));
                 this->guide->set_line(
-                    1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                    1, reinterpret_cast<const char *>(get_localized_text_entry(
+                           TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ITEM_DATA_ELIMINATED)));
             }
             break;
-        case 1:
+        case MODE_SAVE:
             this->guide->set_line(
-                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 1)));
+                0, reinterpret_cast<const char *>(get_localized_text_entry(
+                       TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_RETURNING_CHARACTER_TO_SLOT_A)));
             this->guide->set_line(1, "");
             break;
         }
     }
-    static void (TAdMultiPlyChrSelectGC::*handlers[39])() = {
+    static void (TAdMultiPlyChrSelectGC::*handlers[STATE_COUNT])() = {
         &TAdMultiPlyChrSelectGC::update_state_serial,
         &TAdMultiPlyChrSelectGC::run_state_1,
         &TAdMultiPlyChrSelectGC::update_button_input,
@@ -510,24 +521,24 @@ void TAdMultiPlyChrSelectGC::update_state_serial() {
     }
     player_plate->set_state_ready();
     player_plate->reset_cursor_state();
-    player_preview->request_state(1);
+    player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
     this->last_card_slot = -1;
     this->state_frames = (this->state_frames + 1);
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (TAdMultiPlyChrSelectGC::get_chr_select_state() == 0)) {
-        if ((this->a_slot->get_state() != 14) && (this->state_frames > 10)) {
+        if ((this->a_slot->get_state() != TAdChrSelASlotGC::STATE_READY) && (this->state_frames > 10)) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            this->state = 27;
+            this->state = STATE_BACK;
             return;
         }
         if (TAdMultiPlyChrSelectGC::count_selected_slots() < 1) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            this->state = 27;
+            this->state = STATE_BACK;
             return;
         }
     }
-    if (this->a_slot->get_state() == 14) {
-        this->state = 1;
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_READY) {
+        this->state = STATE_ADD_SLOT_POSITIONS;
         if (this->resumed != 0) {
             this->resumed = 0;
             if (multi_chr_select_serial_access_state != TAdEnterSerialAccessGC::get_serial_seed()) {
@@ -539,16 +550,16 @@ void TAdMultiPlyChrSelectGC::update_state_serial() {
 
 void TAdMultiPlyChrSelectGC::run_state_1() {
     s32 slot_index;
-    player_preview->set_index_and_close_status(0);
+    player_preview->set_index_and_close_status(CHR_SEL_PLAYER_LAYOUT_LOADED_SIDE);
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (TAdMultiPlyChrSelectGC::get_chr_select_state() == 0) && (TAdMultiPlyChrSelectGC::count_selected_slots() < 1)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state = 27;
+        this->state = STATE_BACK;
         return;
     }
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         TAdMultiPlyChrSelectGC::reset_slot_selections();
-        this->state = 0;
+        this->state = STATE_WAIT_SLOT_A_WINDOW;
         return;
     }
     player_plate->reset_cursor_state();
@@ -571,39 +582,41 @@ void TAdMultiPlyChrSelectGC::run_state_1() {
         slot_index += 1;
     } while (slot_index < 4);
     player_plate->show_selected_slot_tags();
-    this->state = 3;
+    this->state = STATE_SELECT_SLOT;
 }
 
 void TAdMultiPlyChrSelectGC::update_button_input() {
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (TAdMultiPlyChrSelectGC::get_chr_select_state() == 0) && (TAdMultiPlyChrSelectGC::count_selected_slots() < 1)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state = 27;
+        this->state = STATE_BACK;
         return;
     }
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         TAdMultiPlyChrSelectGC::reset_slot_selections();
-        this->state = 0;
+        this->state = STATE_WAIT_SLOT_A_WINDOW;
         return;
     }
     if (!TAdMultiPlyChrSelectGC::is_controller_connected(0)) {
-        if (this->guide_state != 0) {
-            this->guide_state = 0;
+        if (this->guide_state != GUIDE_NO_CONTROLLER_1) {
+            this->guide_state = GUIDE_NO_CONTROLLER_1;
             guide->set_line(
-                0, reinterpret_cast<const char *>((get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 11))));
+                0, reinterpret_cast<const char *>((get_localized_text_entry(
+                       TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_NO_CONTROLLER_IN_SOCKET_1))));
             guide->set_line(1, "");
         }
     } else if (TAdMultiPlyChrSelectGC::count_ready() < 2) {
-        if (this->guide_state != 1) {
-            this->guide_state = 1;
+        if (this->guide_state != GUIDE_NEEDS_2_CONTROLLERS) {
+            this->guide_state = GUIDE_NEEDS_2_CONTROLLERS;
             guide->set_line(
-                0, reinterpret_cast<const char *>((get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 12))));
+                0, reinterpret_cast<const char *>((get_localized_text_entry(
+                       TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_REQUIRES_2_CONTROLLERS))));
             guide->set_line(1, "");
         }
     } else {
-        this->guide_state = 2;
+        this->guide_state = GUIDE_READY;
         update_guide_text(TAdMultiPlyChrSelectGC::get_clamped_cursor());
-        this->state = 3;
+        this->state = STATE_SELECT_SLOT;
     }
 }
 
@@ -652,7 +665,7 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
             return;
         }
         if (TAdMultiPlyChrSelectGC::get_chr_select_state() == 0) {
-            this->state = 27;
+            this->state = STATE_BACK;
         }
     } else {
         slot_index = 0;
@@ -663,19 +676,19 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
             }
             slot_index += 1;
         } while (slot_index < 4);
-        if (this->a_slot->get_state() == 1) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
-            this->state = 0;
+            this->state = STATE_WAIT_SLOT_A_WINDOW;
             return;
         }
         card_index = cursor_to_card_index(player_plate->get_cursor());
         if ((this->last_card_slot != player_plate->get_active_card_slot()) ||
             (this->last_cursor != player_plate->get_cursor())) {
-            player_preview->request_state(1);
+            player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
             this->show_flag_notice = 0;
             if (get_card_slot_summary(card_index) != 0U) {
                 load_tables(card_index);
-                player_preview->request_state(2);
+                player_preview->request_state(TAdChrSelPlayerGC::STATE_LOAD + 1);
                 if ((TAdSinglePlyChrSelectGC::check_flag(1) != 0U) && (this->controllers_ready != 0)) {
                     this->show_flag_notice = 1;
                 }
@@ -695,69 +708,69 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
                         this->a_slot->queue_destruction();
                         this->a_slot = NULL;
                     }
-                    this->state = 9;
+                    this->state = STATE_OPEN_SLOT_B_WINDOW;
                     return;
                 }
                 this->choice_menu = this->create_choice_menu();
-                this->state = 5;
+                this->state = STATE_CHOICE_MENU;
                 return;
             }
             if (TAdSinglePlyChrSelectGC::is_slot_active(card_index)) {
                 if (this->a_slot->is_character_transferred(player_plate->get_active_card_slot()) != 0) {
-                    this->fade_task = new TAdFadeGC(tl_fade, 0);
+                    this->fade_task = new TAdFadeGC(tl_fade, TAdFadeGC::MODE_WIPE);
                     this->yes_no_prompt = this->a_slot->open_yes_no_window(
                         (NJS_POINT2 *)&yes_no_prompt_position, TAdMultiPlyChrSelectGC::get_clamped_cursor());
-                    this->state = 7;
+                    this->state = STATE_TRANSFERRED_PROMPT;
                     return;
                 }
                 play_sound_effect(0x52D01, 0, 0, 0);
                 player_plate->start_selected_slot_anim();
                 player_plate->select_slot_at_cursor();
-                this->state = 25;
+                this->state = STATE_SLOT_CHOSEN;
                 return;
             }
             this->create_character_prompt =
                 this->a_slot->open_create_character_prompt((NJS_POINT2 *)&create_character_prompt_position);
-            this->state = 4;
+            this->state = STATE_CREATE_CHARACTER_PROMPT;
             return;
         }
         if (player_plate->is_confirm_pressed() && (TAdMultiPlyChrSelectGC::count_selected_slots() > 1) &&
             is_multiplayer_character_slot_selected(0)) {
-            this->next_state = 28;
-            this->state = 26;
-            this->exit_action = 1;
+            this->next_state = STATE_EXIT;
+            this->state = STATE_WAIT_PLATE_ANIMATION;
+            this->exit_action = EXIT_CONFIRM;
             return;
         }
         if ((TAdMultiPlyChrSelectGC::count_ready() == TAdMultiPlyChrSelectGC::count_selected_slots()) &&
             is_multiplayer_character_slot_selected(0) && (TAdMultiPlyChrSelectGC::count_selected_slots() > 1)) {
-            this->next_state = 28;
-            this->state = 26;
-            this->exit_action = 1;
+            this->next_state = STATE_EXIT;
+            this->state = STATE_WAIT_PLATE_ANIMATION;
+            this->exit_action = EXIT_CONFIRM;
         }
     }
 }
 
 void TAdMultiPlyChrSelectGC::update_card_confirm() {
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         TAdMultiPlyChrSelectGC::reset_slot_selections();
-        this->state = 0;
+        this->state = STATE_WAIT_SLOT_A_WINDOW;
         return;
     }
     if (!TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor())) {
         player_plate->set_state_ready();
-        this->state = 3;
+        this->state = STATE_SELECT_SLOT;
         return;
     }
     if (this->create_character_prompt->is_cancelled()) {
         player_plate->set_state_ready();
-        this->state = 3;
+        this->state = STATE_SELECT_SLOT;
         return;
     }
     if (this->create_character_prompt->is_child_visible()) {
         switch (this->create_character_prompt->get_selected_value()) {
         case 1:
             player_plate->set_state_ready();
-            this->state = 3;
+            this->state = STATE_SELECT_SLOT;
             return;
         case 0:
             play_sound_effect(0x52D01, 0, 0, 0);
@@ -768,9 +781,9 @@ void TAdMultiPlyChrSelectGC::update_card_confirm() {
                 this->create_character_prompt->close();
                 this->create_character_prompt = NULL;
             }
-            this->next_state = 28;
-            this->state = 26;
-            this->exit_action = 0;
+            this->next_state = STATE_EXIT;
+            this->state = STATE_WAIT_PLATE_ANIMATION;
+            this->exit_action = EXIT_OPENING_MOVIE;
             break;
         }
     }
@@ -779,31 +792,31 @@ void TAdMultiPlyChrSelectGC::update_card_confirm() {
 void TAdMultiPlyChrSelectGC::update_state_option() {
     s32 selected_menu_value;
 
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         TAdMultiPlyChrSelectGC::reset_slot_selections();
-        this->state = 0;
+        this->state = STATE_WAIT_SLOT_A_WINDOW;
         return;
     }
     if (!TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor())) {
         player_plate->set_state_ready();
-        this->state = 3;
+        this->state = STATE_SELECT_SLOT;
         return;
     }
     if (this->choice_menu->is_cancelled()) {
         player_plate->set_state_ready();
-        this->state = 3;
+        this->state = STATE_SELECT_SLOT;
         return;
     }
     if (this->choice_menu->is_decided()) {
         selected_menu_value = this->choice_menu->get_selected_value();
         switch (selected_menu_value) {
-        case 0:
+        case CHOICE_PLAY:
             play_sound_effect(0x52D01, 0, 0, 0);
             player_plate->start_selected_slot_anim();
             player_plate->select_slot_at_cursor();
-            this->state = 25;
+            this->state = STATE_SLOT_CHOSEN;
             return;
-        case 1:
+        case CHOICE_RETURN_TO_SLOT_B:
             play_sound_effect(0x52D01, 0, 0, 0);
             player_plate->capture_card_index();
             player_plate->restore_selection();
@@ -813,34 +826,34 @@ void TAdMultiPlyChrSelectGC::update_state_option() {
                 this->a_slot->queue_destruction();
                 this->a_slot = NULL;
             }
-            this->state = 10;
+            this->state = STATE_OPEN_SLOT_B_WINDOW_FOR_RETURN;
             return;
-        case 2:
+        case CHOICE_DELETE:
             this->choice_menu->open();
             this->delete_prompt = create_delete_prompt();
-            this->state = 6;
+            this->state = STATE_DELETE_PROMPT;
             return;
-        case 3:
+        case CHOICE_CANCEL:
             player_plate->set_state_ready();
-            this->state = 3;
+            this->state = STATE_SELECT_SLOT;
             break;
         }
     }
 }
 
 void TAdMultiPlyChrSelectGC::update_card_select() {
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         if (this->choice_menu != NULL) {
             this->choice_menu->close();
             this->choice_menu = NULL;
         }
         TAdMultiPlyChrSelectGC::reset_slot_selections();
-        this->state = 0;
+        this->state = STATE_WAIT_SLOT_A_WINDOW;
         return;
     }
     if (!TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor())) {
         player_plate->set_state_ready();
-        this->state = 3;
+        this->state = STATE_SELECT_SLOT;
         return;
     }
     if (this->delete_prompt->is_cancelled()) {
@@ -850,7 +863,7 @@ void TAdMultiPlyChrSelectGC::update_card_select() {
             this->delete_prompt->close();
             this->delete_prompt = NULL;
         }
-        this->state = 5;
+        this->state = STATE_CHOICE_MENU;
         return;
     }
     if (this->delete_prompt->is_child_visible()) {
@@ -862,7 +875,7 @@ void TAdMultiPlyChrSelectGC::update_card_select() {
                 this->delete_prompt->close();
                 this->delete_prompt = NULL;
             }
-            this->state = 5;
+            this->state = STATE_CHOICE_MENU;
             return;
         case 0:
             if (this->delete_prompt != NULL) {
@@ -870,40 +883,40 @@ void TAdMultiPlyChrSelectGC::update_card_select() {
                 this->delete_prompt = NULL;
             }
             TAdSinglePlyChrSelectGC::clear_slot_body(player_plate->get_active_card_slot() + 4);
-            this->a_slot->set_state(15);
-            this->state = 8;
+            this->a_slot->set_state(TAdChrSelASlotGC::STATE_START_SAVE);
+            this->state = STATE_WAIT_SLOT_A_SAVE;
             break;
         }
     }
 }
 
 void TAdMultiPlyChrSelectGC::update() {
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         TAdMultiPlyChrSelectGC::reset_slot_selections();
-        this->state = 0;
+        this->state = STATE_WAIT_SLOT_A_WINDOW;
         return;
     }
     if (!TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor())) {
         player_plate->set_state_ready();
-        this->state = 3;
+        this->state = STATE_SELECT_SLOT;
         return;
     }
     if (this->yes_no_prompt->is_cancelled()) {
         player_plate->set_state_ready();
-        this->state = 3;
+        this->state = STATE_SELECT_SLOT;
         return;
     }
     if (this->yes_no_prompt->is_child_visible()) {
         switch (this->yes_no_prompt->get_selected_value()) {
         case 1:
             player_plate->set_state_ready();
-            this->state = 3;
+            this->state = STATE_SELECT_SLOT;
             return;
         case 0:
             TAdSinglePlyChrSelectGC::clear_entry(player_plate->get_active_card_slot());
-            this->a_slot->set_state(15);
+            this->a_slot->set_state(TAdChrSelASlotGC::STATE_START_SAVE);
             player_plate->set_state_ready();
-            this->state = 8;
+            this->state = STATE_WAIT_SLOT_A_SAVE;
             break;
         }
     }
@@ -922,13 +935,13 @@ void TAdMultiPlyChrSelectGC::close_windows() {
         this->fade_task->queue_destruction();
         this->fade_task = NULL;
     }
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         TAdMultiPlyChrSelectGC::reset_slot_selections();
-        this->state = 0;
+        this->state = STATE_WAIT_SLOT_A_WINDOW;
         return;
     }
-    if (this->a_slot->get_state() == 1) {
-        this->state = 0;
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
+        this->state = STATE_WAIT_SLOT_A_WINDOW;
     }
 }
 
@@ -947,7 +960,7 @@ void TAdMultiPlyChrSelectGC::init_windows() {
     player_plate->set_cursor_fields(2, 2);
     player_plate->set_cursor_column(2);
     player_plate->set_selection(1);
-    player_preview->request_state(1);
+    player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
     this->move_requested = 1;
     this->move_finished = 0;
     open_windows();
@@ -956,12 +969,12 @@ void TAdMultiPlyChrSelectGC::init_windows() {
 void TAdMultiPlyChrSelectGC::open_windows() {
     game_start->destroy_windows();
     player_plate->set_select_mode(1);
-    player_preview->set_index_and_close_status(1);
-    this->a_slot = get_or_create_slot_window(this, 2);
+    player_preview->set_index_and_close_status(CHR_SEL_PLAYER_LAYOUT_ENTRY_CENTER);
+    this->a_slot = get_or_create_slot_window(this, CHR_SEL_A_SLOT_MODE_PLATE_B);
     this->b_slot = TAdChrSelBSlotGC::create(this);
     guide->set_line(0, "");
     guide->set_line(1, "");
-    this->state = 12;
+    this->state = STATE_WAIT_SLOT_B_WINDOW;
 }
 
 void TAdMultiPlyChrSelectGC::reset_to_select() {
@@ -998,7 +1011,7 @@ void TAdMultiPlyChrSelectGC::reset_to_select() {
         this->confirm_window = NULL;
     }
     this->move_requested = 0;
-    this->a_slot = get_or_create_slot_window(this, 1);
+    this->a_slot = get_or_create_slot_window(this, CHR_SEL_A_SLOT_MODE_PLATES_A_AND_B);
     player_plate->set_select_mode(0);
     player_plate->set_state_ready();
     if (!game_start->is_active() && (TAdMultiPlyChrSelectGC::count_selected_slots() > 1) &&
@@ -1009,7 +1022,7 @@ void TAdMultiPlyChrSelectGC::reset_to_select() {
             game_start->create_effects();
         }
     }
-    this->state = 0;
+    this->state = STATE_WAIT_SLOT_A_WINDOW;
 }
 
 void TAdMultiPlyChrSelectGC::run_state_12() {
@@ -1022,7 +1035,7 @@ void TAdMultiPlyChrSelectGC::run_state_12() {
         this->yes_no_prompt->close();
         this->yes_no_prompt = NULL;
     }
-    player_preview->request_state(1);
+    player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
     if (this->fade_task != NULL) {
         this->fade_task->queue_destruction();
         this->fade_task = NULL;
@@ -1036,12 +1049,12 @@ void TAdMultiPlyChrSelectGC::run_state_12() {
                 this->a_slot->queue_destruction();
                 this->a_slot = NULL;
             }
-            this->state = 11;
+            this->state = STATE_CLOSE_SLOT_B_WINDOW;
             return;
         }
     }
     player_plate->clear_slot_entries(2);
-    if (this->a_slot->get_state() >= 14) {
+    if (this->a_slot->get_state() >= TAdChrSelASlotGC::STATE_READY) {
         player_plate->init_slot_position(&multi_chr_select_character_slot_positions[0], 0, 1);
         player_plate->init_slot_position(&multi_chr_select_character_slot_positions[1], 1, 1);
         player_plate->init_slot_position(&multi_chr_select_character_slot_positions[2], 2, 1);
@@ -1050,11 +1063,11 @@ void TAdMultiPlyChrSelectGC::run_state_12() {
         player_plate->init_slot_position(&multi_chr_select_character_slot_positions[1], 1, 0);
         player_plate->init_slot_position(&multi_chr_select_character_slot_positions[2], 2, 0);
     }
-    if (this->b_slot->get_state() == 20) {
-        this->state = 13;
+    if (this->b_slot->get_state() == TAdChrSelBSlotGC::STATE_READY) {
+        this->state = STATE_ADD_SLOT_B_POSITIONS;
         return;
     }
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         frames = this->state_frames + 1;
         this->state_frames = frames;
         if (frames > 10) {
@@ -1064,7 +1077,7 @@ void TAdMultiPlyChrSelectGC::run_state_12() {
                 this->a_slot->queue_destruction();
                 this->a_slot = NULL;
             }
-            this->state = 11;
+            this->state = STATE_CLOSE_SLOT_B_WINDOW;
         }
     }
 }
@@ -1077,28 +1090,28 @@ void TAdMultiPlyChrSelectGC::run_state_13() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
         return;
     }
-    if (this->b_slot->get_state() <= 1) {
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        if (this->a_slot->get_state() == 1) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
             if (this->a_slot != NULL) {
                 this->a_slot->queue_destruction();
                 this->a_slot = NULL;
             }
-            this->state = 11;
+            this->state = STATE_CLOSE_SLOT_B_WINDOW;
             return;
         }
-        this->state = 12;
+        this->state = STATE_WAIT_SLOT_B_WINDOW;
         return;
     }
     player_plate->add_slot_position(&multi_chr_select_item_rect_table[0], 2);
     player_plate->add_slot_position(&multi_chr_select_item_rect_table[1], 2);
     player_plate->add_slot_position(&multi_chr_select_item_rect_table[2], 2);
     player_plate->add_slot_position(&multi_chr_select_item_rect_table[3], 2);
-    this->state = 14;
+    this->state = STATE_SELECT_SLOT_B;
 }
 
 void TAdMultiPlyChrSelectGC::update_select() {
@@ -1125,31 +1138,31 @@ void TAdMultiPlyChrSelectGC::update_select() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
         return;
     }
-    if (this->b_slot->get_state() <= 1) {
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        if (this->a_slot->get_state() == 1) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
             if (this->a_slot != NULL) {
                 this->a_slot->queue_destruction();
                 this->a_slot = NULL;
             }
-            this->state = 11;
+            this->state = STATE_CLOSE_SLOT_B_WINDOW;
             return;
         }
-        this->state = 12;
+        this->state = STATE_WAIT_SLOT_B_WINDOW;
         return;
     }
     card_index = cursor_to_card_index(player_plate->get_cursor());
     if (this->last_card_slot != player_plate->get_active_card_slot()) {
-        player_preview->request_state(1);
+        player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
         this->show_flag_notice = 0;
         if (get_secondary_slot_summary(card_index) != 0U) {
             load_tables(card_index);
             player_preview->set_status_value(card_index);
-            player_preview->request_state(2);
+            player_preview->request_state(TAdChrSelPlayerGC::STATE_LOAD + 1);
             if ((TAdSinglePlyChrSelectGC::check_slot_flags(card_index, 1) != 0U) && (this->controllers_ready != 0)) {
                 this->show_flag_notice = 1;
             }
@@ -1157,8 +1170,8 @@ void TAdMultiPlyChrSelectGC::update_select() {
         this->last_card_slot = player_plate->get_active_card_slot();
     }
     if (this->move_requested != 0) {
-        player_preview->request_state(1);
-        this->state = 21;
+        player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
+        this->state = STATE_RETURN_FIND_SLOT;
         return;
     }
     if (player_plate->get_selection() != 0) {
@@ -1166,13 +1179,13 @@ void TAdMultiPlyChrSelectGC::update_select() {
         if (is_secondary_slot_active(card_index)) {
             if (this->b_slot->is_character_transferred(card_index) == 0) {
                 this->confirm_window = create_confirm_window(player_plate->get_instance());
-                this->state = 15;
+                this->state = STATE_MOVE_PROMPT;
                 return;
             }
-            this->fade_task = new TAdFadeGC(tl_fade, 0);
+            this->fade_task = new TAdFadeGC(tl_fade, TAdFadeGC::MODE_WIPE);
             this->yes_no_prompt =
                 this->a_slot->open_yes_no_window((NJS_POINT2 *)&yes_no_prompt_position, player_plate->get_instance());
-            this->state = 16;
+            this->state = STATE_SLOT_B_TRANSFERRED_PROMPT;
             return;
         }
         player_plate->set_state_ready();
@@ -1184,37 +1197,37 @@ void TAdMultiPlyChrSelectGC::update_state_wait_card() {
     s32 active_card_slot;
     s32 card_index;
 
-    if (this->b_slot->get_state() <= 1) {
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
         play_sound_effect(0x52F16, 0, 0, 0);
         player_plate->set_state_ready();
-        if (this->a_slot->get_state() == 1) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
             if (this->a_slot != NULL) {
                 this->a_slot->queue_destruction();
                 this->a_slot = NULL;
             }
-            this->state = 11;
+            this->state = STATE_CLOSE_SLOT_B_WINDOW;
             return;
         }
-        this->state = 12;
+        this->state = STATE_WAIT_SLOT_B_WINDOW;
         return;
     }
     if (!TAdMultiPlyChrSelectGC::is_controller_connected(get_card_instance()->get_instance())) {
         player_plate->set_state_ready();
-        this->state = 12;
+        this->state = STATE_WAIT_SLOT_B_WINDOW;
         return;
     }
     if (this->confirm_window->is_cancelled()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         player_plate->set_state_ready();
-        this->state = 12;
+        this->state = STATE_WAIT_SLOT_B_WINDOW;
         return;
     }
     if (this->confirm_window->is_child_visible()) {
         switch (this->confirm_window->get_selected_value()) {
         case 1:
             player_plate->set_state_ready();
-            this->state = 12;
+            this->state = STATE_WAIT_SLOT_B_WINDOW;
             return;
         case 0:
             active_card_slot = player_plate->get_active_card_slot();
@@ -1227,53 +1240,53 @@ void TAdMultiPlyChrSelectGC::update_state_wait_card() {
                     }
                 }
                 this->moving_notice = create_moving_notice(&moving_notice_position);
-                this->b_slot->set_state(21);
-                this->state = 17;
+                this->b_slot->set_state(TAdChrSelBSlotGC::STATE_START_CHECKED_SAVE);
+                this->state = STATE_MOVE_WAIT_SLOT_B_SAVE;
                 return;
             }
             player_plate->set_state_ready();
-            this->state = 12;
+            this->state = STATE_WAIT_SLOT_B_WINDOW;
             break;
         }
     }
 }
 
 void TAdMultiPlyChrSelectGC::update_card_select_state() {
-    if (this->b_slot->get_state() <= 1) {
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
         player_plate->set_state_ready();
         play_sound_effect(0x52F16, 0, 0, 0);
-        if (this->a_slot->get_state() == 1) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
             if (this->a_slot != NULL) {
                 this->a_slot->queue_destruction();
                 this->a_slot = NULL;
             }
-            this->state = 11;
+            this->state = STATE_CLOSE_SLOT_B_WINDOW;
             return;
         }
-        this->state = 12;
+        this->state = STATE_WAIT_SLOT_B_WINDOW;
         return;
     }
     if (!TAdMultiPlyChrSelectGC::is_controller_connected(get_card_instance()->get_instance())) {
         player_plate->set_state_ready();
-        this->state = 14;
+        this->state = STATE_SELECT_SLOT_B;
         return;
     }
     if (this->yes_no_prompt->is_cancelled()) {
         player_plate->set_state_ready();
-        this->state = 14;
+        this->state = STATE_SELECT_SLOT_B;
         return;
     }
     if (this->yes_no_prompt->is_child_visible()) {
         switch (this->yes_no_prompt->get_selected_value()) {
         case 1:
             player_plate->set_state_ready();
-            this->state = 14;
+            this->state = STATE_SELECT_SLOT_B;
             return;
         case 0:
             TAdSinglePlyChrSelectGC::clear_slot_entry(player_plate->get_active_card_slot());
-            this->b_slot->set_state(22);
-            this->state = 20;
+            this->b_slot->set_state(TAdChrSelBSlotGC::STATE_START_CLOSING_SAVE);
+            this->state = STATE_WAIT_SLOT_B_SAVE;
             break;
         }
     }
@@ -1284,8 +1297,8 @@ void TAdMultiPlyChrSelectGC::update_state() {
         this->confirm_window->queue_destruction();
         this->confirm_window = NULL;
     }
-    if (this->b_slot->get_state() <= 1) {
-        if (this->a_slot->get_state() == 1) {
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
         }
         player_plate->set_state_ready();
@@ -1294,15 +1307,15 @@ void TAdMultiPlyChrSelectGC::update_state() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
         return;
     }
-    if (this->b_slot->get_state() == 25) {
-        this->a_slot->set_state(15);
-        this->state = 19;
+    if (this->b_slot->get_state() == TAdChrSelBSlotGC::STATE_SAVE_DONE) {
+        this->a_slot->set_state(TAdChrSelASlotGC::STATE_START_SAVE);
+        this->state = STATE_MOVE_WAIT_SLOT_A_SAVE;
         return;
     }
-    if (this->b_slot->get_state() == 24) {
+    if (this->b_slot->get_state() == TAdChrSelBSlotGC::STATE_SAVE_FAILED) {
         if (this->moving_notice != NULL) {
             this->moving_notice->queue_destruction();
             this->moving_notice = NULL;
@@ -1313,15 +1326,15 @@ void TAdMultiPlyChrSelectGC::update_state() {
                 effect->clear_entries();
             }
         }
-        this->state = 18;
+        this->state = STATE_MOVE_SLOT_B_SAVE_FAILED;
     }
 }
 
 void TAdMultiPlyChrSelectGC::run_state_18() {
-    if (this->b_slot->get_state() <= 1 ||
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()],
                                     BUTTON_B)) {
-        if (this->a_slot->get_state() == 1) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
         }
         player_plate->set_state_ready();
@@ -1330,13 +1343,13 @@ void TAdMultiPlyChrSelectGC::run_state_18() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
     }
 }
 
 void TAdMultiPlyChrSelectGC::handle_confirm_state() {
-    if (this->b_slot->get_state() <= 1) {
-        if (this->a_slot->get_state() == 1) {
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
         }
         player_plate->set_state_ready();
@@ -1346,17 +1359,17 @@ void TAdMultiPlyChrSelectGC::handle_confirm_state() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
         return;
     }
-    if (this->a_slot->get_state() == 1) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
         this->move_requested = 0;
         this->move_finished = 1;
         if (this->a_slot != NULL) {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
     }
 }
 
@@ -1369,9 +1382,9 @@ void TAdMultiPlyChrSelectGC::run_state_20() {
         this->fade_task->queue_destruction();
         this->fade_task = NULL;
     }
-    if (this->b_slot->get_state() == 1) {
+    if (this->b_slot->get_state() == TAdChrSelBSlotGC::STATE_NO_CARD) {
         player_plate->set_state_ready();
-        this->state = 12;
+        this->state = STATE_WAIT_SLOT_B_WINDOW;
     }
 }
 
@@ -1384,8 +1397,8 @@ void TAdMultiPlyChrSelectGC::update_state_move() {
     s32 ret;
     s32 card_index;
 
-    if (this->b_slot->get_state() <= 1) {
-        this->state = 12;
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
+        this->state = STATE_WAIT_SLOT_B_WINDOW;
         return;
     }
     instance = player_plate->get_instance();
@@ -1395,7 +1408,7 @@ void TAdMultiPlyChrSelectGC::update_state_move() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
         return;
     }
     for (iter = 0; iter < 4U; iter++) {
@@ -1414,10 +1427,10 @@ void TAdMultiPlyChrSelectGC::update_state_move() {
             card_index = cursor_to_card_index(player_plate->get_cursor());
             load_tables(card_index);
             player_preview->set_status_value(card_index);
-            player_preview->request_state(2);
+            player_preview->request_state(TAdChrSelPlayerGC::STATE_LOAD + 1);
             this->moving_notice = create_moving_notice(&moving_notice_position);
-            this->a_slot->set_state(17);
-            this->state = 22;
+            this->a_slot->set_state(TAdChrSelASlotGC::STATE_START_CHECKED_SAVE);
+            this->state = STATE_RETURN_WAIT_SLOT_A_SAVE;
             return;
         }
     }
@@ -1425,11 +1438,11 @@ void TAdMultiPlyChrSelectGC::update_state_move() {
     if (this->full_notice == NULL) {
         this->full_notice = create_full_notice(&full_notice_position);
     }
-    this->state = 14;
+    this->state = STATE_SELECT_SLOT_B;
 }
 
 void TAdMultiPlyChrSelectGC::run_state_22() {
-    if (this->b_slot->get_state() <= 1) {
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
         TAdMultiPlyChrSelectGC::reset_slot_selections();
         player_plate->set_state_ready();
         play_sound_effect(0x52F16, 0, 0, 0);
@@ -1437,15 +1450,15 @@ void TAdMultiPlyChrSelectGC::run_state_22() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
         return;
     }
-    if (this->a_slot->get_state() == 20) {
-        this->state = 24;
-        this->b_slot->set_state(27);
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_SAVE_DONE) {
+        this->state = STATE_RETURN_WAIT_SLOT_B_SAVE;
+        this->b_slot->set_state(TAdChrSelBSlotGC::STATE_START_SAVE);
         return;
     }
-    if (this->a_slot->get_state() == 19) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_SAVE_FAILED) {
         if (this->moving_notice != NULL) {
             this->moving_notice->queue_destruction();
             this->moving_notice = NULL;
@@ -1456,12 +1469,12 @@ void TAdMultiPlyChrSelectGC::run_state_22() {
                 effect->clear_entries();
             }
         }
-        this->state = 23;
+        this->state = STATE_RETURN_SLOT_A_SAVE_FAILED;
     }
 }
 
 void TAdMultiPlyChrSelectGC::run_state_23() {
-    if (this->b_slot->get_state() > 1) {
+    if (this->b_slot->get_state() > TAdChrSelBSlotGC::STATE_NO_CARD) {
         if (!test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()],
                                          BUTTON_B)) {
             return;
@@ -1475,13 +1488,13 @@ void TAdMultiPlyChrSelectGC::run_state_23() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
     }
 }
 
 void TAdMultiPlyChrSelectGC::handle_cancel_state() {
-    if (this->b_slot->get_state() <= 1) {
-        if (this->a_slot->get_state() == 1) {
+    if (this->b_slot->get_state() <= TAdChrSelBSlotGC::STATE_NO_CARD) {
+        if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_NO_CARD) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
         }
         player_plate->set_state_ready();
@@ -1490,10 +1503,10 @@ void TAdMultiPlyChrSelectGC::handle_cancel_state() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
         return;
     }
-    if (this->b_slot->get_state() == 29) {
+    if (this->b_slot->get_state() == TAdChrSelBSlotGC::STATE_SAVE_FINISHED) {
         this->move_requested = 0;
         this->move_finished = 1;
         player_plate->set_state_ready();
@@ -1501,7 +1514,7 @@ void TAdMultiPlyChrSelectGC::handle_cancel_state() {
             this->a_slot->queue_destruction();
             this->a_slot = NULL;
         }
-        this->state = 11;
+        this->state = STATE_CLOSE_SLOT_B_WINDOW;
     }
 }
 
@@ -1518,7 +1531,7 @@ void TAdMultiPlyChrSelectGC::update_confirm_start() {
         }
     }
     player_plate->set_state_ready();
-    this->state = 3;
+    this->state = STATE_SELECT_SLOT;
 }
 
 void TAdMultiPlyChrSelectGC::update_idle_timer() {
@@ -1535,17 +1548,17 @@ void TAdMultiPlyChrSelectGC::update_idle_timer() {
 void TAdMultiPlyChrSelectGC::run_state_27() {
     TAdMultiPlyChrSelectGC::reset_slot_selections();
     switch (this->mode) {
-    case 0:
+    case MODE_SELECT:
         if (TAdMultiPlyChrSelectGC::get_chr_select_state() != 0) {
             TAdMultiChgGameModeGC::open_multi_chg_game_mode_scene();
             return;
         }
         TAdMultiChgGameModeGC::open_select_game_mode_scene();
         return;
-    case 1:
+    case MODE_SAVE:
         TAdMultiChgGameModeGC::open_time_set_scene();
         return;
-    case 2:
+    case MODE_CHANGE:
         TAdMultiChgGameModeGC::open_multi_chg_game_mode_scene();
         return;
     }
@@ -1554,13 +1567,13 @@ void TAdMultiPlyChrSelectGC::run_state_27() {
 void TAdMultiPlyChrSelectGC::run_state_28() {
     multi_chr_select_serial_access_state = TAdEnterSerialAccessGC::get_serial_seed();
     switch (exit_action) {
-    case 2:
+    case EXIT_NONE:
         break;
-    case 0:
+    case EXIT_OPENING_MOVIE:
         set_opening_movie_purpose(1);
         request_main_phase(MAIN_PHASE_OPENING_MOVIE);
         break;
-    case 1:
+    case EXIT_CONFIRM:
         collect_player_slots();
         TAdMultiChgGameModeGC::open_multi_confirm_scene();
         break;
@@ -1580,35 +1593,36 @@ void TAdMultiPlyChrSelectGC::close_and_reset() {
     if (this->select_cursor != NULL) {
         this->select_cursor->disallow_rendering();
     }
-    player_preview->request_state(1);
+    player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
     guide->set_line(0, "");
     guide->set_line(1, "");
     this->last_card_slot = -1;
     if (!this->b_slot->is_state_closing() &&
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->next_state = 27;
-        this->state = 26;
+        this->next_state = STATE_BACK;
+        this->state = STATE_WAIT_PLATE_ANIMATION;
         return;
     }
-    if ((this->a_slot->get_state() == 14) && (this->b_slot->get_state() == 20)) {
-        this->state = 30;
+    if ((this->a_slot->get_state() == TAdChrSelASlotGC::STATE_READY) &&
+        (this->b_slot->get_state() == TAdChrSelBSlotGC::STATE_READY)) {
+        this->state = STATE_SAVE_ADD_SLOT_POSITIONS;
     }
 }
 
 void TAdMultiPlyChrSelectGC::run_state_30() {
-    player_preview->set_index_and_close_status(2);
+    player_preview->set_index_and_close_status(CHR_SEL_PLAYER_LAYOUT_LOADED_CENTER);
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->next_state = 27;
-        this->state = 26;
+        this->next_state = STATE_BACK;
+        this->state = STATE_WAIT_PLATE_ANIMATION;
         return;
     }
-    if (this->b_slot->get_state() < 20) {
-        if (this->a_slot->get_state() < 14) {
+    if (this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) {
+        if (this->a_slot->get_state() < TAdChrSelASlotGC::STATE_READY) {
             this->swap_search = 0;
         }
-        this->state = 29;
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
         return;
     }
     player_plate->reset_cursor_state();
@@ -1619,7 +1633,7 @@ void TAdMultiPlyChrSelectGC::run_state_30() {
     player_plate->add_slot_position(&multi_chr_select_item_rect_table[1], 2);
     player_plate->add_slot_position(&multi_chr_select_item_rect_table[2], 2);
     player_plate->add_slot_position(&multi_chr_select_item_rect_table[3], 2);
-    this->state = 31;
+    this->state = STATE_SAVE_FIND_CHARACTER;
 }
 
 void TAdMultiPlyChrSelectGC::run_state_31() {
@@ -1636,15 +1650,15 @@ void TAdMultiPlyChrSelectGC::run_state_31() {
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()],
                                     BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->next_state = 27;
-        this->state = 26;
+        this->next_state = STATE_BACK;
+        this->state = STATE_WAIT_PLATE_ANIMATION;
         return;
     }
-    if (this->b_slot->get_state() < 20) {
-        if (this->a_slot->get_state() < 14) {
+    if (this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) {
+        if (this->a_slot->get_state() < TAdChrSelASlotGC::STATE_READY) {
             this->swap_search = 0U;
         }
-        this->state = 29;
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
         return;
     }
     for (i = this->swap_search; i < 3; i++) {
@@ -1652,7 +1666,7 @@ void TAdMultiPlyChrSelectGC::run_state_31() {
         this->swap_slot = k;
         load_tables(k);
         if (TAdSinglePlyChrSelectGC::is_slot_active(k)) {
-            player_preview->request_state(2);
+            player_preview->request_state(TAdChrSelPlayerGC::STATE_LOAD + 1);
             if (this->select_cursor != NULL) {
                 this->select_cursor->allow_rendering();
             }
@@ -1661,11 +1675,11 @@ void TAdMultiPlyChrSelectGC::run_state_31() {
             this->select_cursor->lock_navigation();
             this->swap_search = i;
             this->yes_no_dialog = create_yes_no_dialog();
-            this->state = 32;
+            this->state = STATE_SAVE_RETURN_PROMPT;
             return;
         }
     }
-    this->state = 38;
+    this->state = STATE_SAVE_LEAVE;
 }
 
 void TAdMultiPlyChrSelectGC::update_input_state() {
@@ -1676,24 +1690,24 @@ void TAdMultiPlyChrSelectGC::update_input_state() {
             this->yes_no_dialog = NULL;
         }
         this->swap_search++;
-        this->state = 31;
+        this->state = STATE_SAVE_FIND_CHARACTER;
         return;
     }
-    if (this->b_slot->get_state() < 20) {
-        if (this->a_slot->get_state() < 14) {
+    if (this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) {
+        if (this->a_slot->get_state() < TAdChrSelASlotGC::STATE_READY) {
             this->swap_search = 0;
         }
         if (this->yes_no_dialog != NULL) {
             this->yes_no_dialog->close();
             this->yes_no_dialog = NULL;
         }
-        this->state = 29;
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
         return;
     }
     if (this->yes_no_dialog->is_child_visible()) {
         switch (this->yes_no_dialog->get_selected_value()) {
         case 0:
-            this->state = 33;
+            this->state = STATE_SAVE_FIND_SLOT;
             return;
         case 1:
             if (this->yes_no_dialog != NULL) {
@@ -1701,7 +1715,7 @@ void TAdMultiPlyChrSelectGC::update_input_state() {
                 this->yes_no_dialog = NULL;
             }
             this->swap_search++;
-            this->state = 31;
+            this->state = STATE_SAVE_FIND_CHARACTER;
             break;
         }
     }
@@ -1718,15 +1732,15 @@ void TAdMultiPlyChrSelectGC::run_state_33() {
     }
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->next_state = 27;
-        this->state = 26;
+        this->next_state = STATE_BACK;
+        this->state = STATE_WAIT_PLATE_ANIMATION;
         return;
     }
-    if (this->b_slot->get_state() < 20) {
-        if (this->a_slot->get_state() < 14) {
+    if (this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) {
+        if (this->a_slot->get_state() < TAdChrSelASlotGC::STATE_READY) {
             this->swap_search = 0;
         }
-        this->state = 29;
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
         return;
     }
     for (slot_index = 0U; slot_index < 4U; slot_index++) {
@@ -1742,17 +1756,17 @@ void TAdMultiPlyChrSelectGC::run_state_33() {
             load_tables(this->swap_slot);
             player_preview->set_status_value(slot_index);
             this->moving_notice = create_moving_notice(&moving_notice_position);
-            player_preview->request_state(1);
-            this->a_slot->set_state(17);
-            this->state = 35;
+            player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
+            this->a_slot->set_state(TAdChrSelASlotGC::STATE_START_CHECKED_SAVE);
+            this->state = STATE_SAVE_WAIT_SLOT_A_SAVE;
             return;
         }
     }
-    player_preview->request_state(1);
+    player_preview->request_state(TAdChrSelPlayerGC::STATE_NONE + 1);
     if (this->full_notice == NULL) {
         this->full_notice = create_full_notice(&full_notice_position);
     }
-    this->state = 34;
+    this->state = STATE_SAVE_ORIGINAL_MISSING_NOTICE;
 }
 
 void TAdMultiPlyChrSelectGC::handle_input() {
@@ -1762,22 +1776,22 @@ void TAdMultiPlyChrSelectGC::handle_input() {
         this->yes_no_dialog->close();
         this->yes_no_dialog = NULL;
     }
-    if (this->b_slot->get_state() < 20) {
-        if (this->a_slot->get_state() < 14) {
+    if (this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) {
+        if (this->a_slot->get_state() < TAdChrSelASlotGC::STATE_READY) {
             this->swap_search = 0;
         }
-        this->state = 29;
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
         return;
     }
     context = &controller_physical_port_bank.controllers[0];
     if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B)) {
-        this->state = 31;
+        this->state = STATE_SAVE_FIND_CHARACTER;
     }
 }
 
 void TAdMultiPlyChrSelectGC::run_state_35() {
-    if (this->b_slot->get_state() < 20) {
-        if (this->a_slot->get_state() < 14) {
+    if (this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) {
+        if (this->a_slot->get_state() < TAdChrSelASlotGC::STATE_READY) {
             this->swap_search = 0;
         }
         {
@@ -1786,15 +1800,15 @@ void TAdMultiPlyChrSelectGC::run_state_35() {
                 effect->clear_entries();
             }
         }
-        this->state = 29;
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
         return;
     }
-    if (this->a_slot->get_state() == 20) {
-        this->b_slot->set_state(27);
-        this->state = 37;
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_SAVE_DONE) {
+        this->b_slot->set_state(TAdChrSelBSlotGC::STATE_START_SAVE);
+        this->state = STATE_SAVE_WAIT_SLOT_B_SAVE;
         return;
     }
-    if (this->a_slot->get_state() == 19) {
+    if (this->a_slot->get_state() == TAdChrSelASlotGC::STATE_SAVE_FAILED) {
         if (this->moving_notice != NULL) {
             this->moving_notice->queue_destruction();
             this->moving_notice = NULL;
@@ -1806,16 +1820,16 @@ void TAdMultiPlyChrSelectGC::run_state_35() {
             }
         }
         player_plate->reset_cursor_state();
-        this->state = 36;
+        this->state = STATE_SAVE_SLOT_A_SAVE_FAILED;
     }
 }
 
 void TAdMultiPlyChrSelectGC::check_cancel_input() {
-    if ((this->b_slot->get_state() < 20) ||
+    if ((this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) ||
         test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         TAdPlayerLoadGC::set_state(1);
         this->swap_search = 0;
-        this->state = 29;
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
     }
 }
 
@@ -1824,8 +1838,8 @@ void TAdMultiPlyChrSelectGC::run_state_37() {
         this->confirm_window->queue_destruction();
         this->confirm_window = NULL;
     }
-    if (this->b_slot->get_state() < 20) {
-        if (this->a_slot->get_state() < 14) {
+    if (this->b_slot->get_state() < TAdChrSelBSlotGC::STATE_READY) {
+        if (this->a_slot->get_state() < TAdChrSelASlotGC::STATE_READY) {
             this->swap_search = 0;
         }
         {
@@ -1834,19 +1848,19 @@ void TAdMultiPlyChrSelectGC::run_state_37() {
                 effect->clear_entries();
             }
         }
-        this->state = 29;
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
         return;
     }
-    if (this->b_slot->get_state() == 29) {
+    if (this->b_slot->get_state() == TAdChrSelBSlotGC::STATE_SAVE_FINISHED) {
         {
             TAdChrMoveEffectGC *effect = TAdMultiPlyChrSelectGC::get_global_state();
             if (effect != NULL) {
                 effect->clear_entries();
             }
         }
-        this->state = 29;
-        this->a_slot->set_state(1);
-        this->b_slot->set_state(1);
+        this->state = STATE_SAVE_WAIT_SLOT_WINDOWS;
+        this->a_slot->set_state(TAdChrSelASlotGC::STATE_NO_CARD);
+        this->b_slot->set_state(TAdChrSelBSlotGC::STATE_NO_CARD);
     }
 }
 
@@ -1868,7 +1882,9 @@ s32 TAdMultiPlyChrSelectGC::cursor_to_card_index(s32 cursor) {
 
 u8 *TAdMultiPlyChrSelectGC::format_player_number_text(s32 player_number) {
     memset(player_number_text_buffer, 0, sizeof(player_number_text_buffer));
-    sprintf((char *)player_number_text_buffer, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 0),
+    sprintf((char *)player_number_text_buffer,
+            get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                     TEXT_MULTI_CHARACTER_SELECT_SELECT_PLAYER_CHARACTER),
             player_number + 1);
     return player_number_text_buffer;
 }
@@ -1904,13 +1920,13 @@ s32 TAdMultiPlyChrSelectGC::get_state_result() {
 
     instance = -1;
     switch (this->state) {
-    case 0:
+    case STATE_WAIT_SLOT_A_WINDOW:
         instance = 0;
         break;
-    case 12:
+    case STATE_WAIT_SLOT_B_WINDOW:
         instance = player_plate->get_instance();
         break;
-    case 29:
+    case STATE_SAVE_WAIT_SLOT_WINDOWS:
         instance = 0;
         break;
     }
@@ -1936,10 +1952,18 @@ void TAdMultiPlyChrSelectGC::collect_player_slots() {
 TWindowMenu *TAdMultiPlyChrSelectGC::create_choice_menu() {
     static const NJS_POINT2 choice_menu_position = { 397.0f, 132.0f };
     TWindowMenu *menu = create_window_menu(&choice_menu_position, 4, TAdMultiPlyChrSelectGC::get_clamped_cursor());
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 2), 6, 0);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 3), 6, 1);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 4), 6, 2);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 5), 6, 3);
+    menu->add_text_entry(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_PLAY_WITH_THIS), 6,
+        CHOICE_PLAY);
+    menu->add_text_entry(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_RETURN_TO_SLOT_B), 6,
+        CHOICE_RETURN_TO_SLOT_B);
+    menu->add_text_entry(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_DELETE), 6,
+        CHOICE_DELETE);
+    menu->add_text_entry(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_CANCEL), 6,
+        CHOICE_CANCEL);
     menu->update_layout_height(224.0f);
     menu->set_selected_index(0);
     menu->align_menu_entry_positions();
@@ -1948,7 +1972,9 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_choice_menu() {
 
 TWindowMenu *TAdMultiPlyChrSelectGC::create_moving_notice(const NJS_POINT2 *desc) {
     TWindowMenu *menu = create_window_menu_default(desc, 1);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 6), 0x21, 0);
+    menu->add_text_entry(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_TRANSFERRING_DATA),
+        0x21, 0);
     menu->disable_input();
     menu->set_status_flag_80();
     menu->calc_layout_height(190.0f);
@@ -1957,7 +1983,9 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_moving_notice(const NJS_POINT2 *desc
 
 TWindowMenu *TAdMultiPlyChrSelectGC::create_full_notice(const NJS_POINT2 *desc) {
     TWindowMenu *menu = create_window_menu_default(desc, 1);
-    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 7), 0x21, 0);
+    menu->add_text_entry(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_ORIGINAL_NOT_IN_SLOT_B),
+        0x21, 0);
     menu->disable_input();
     menu->set_status_flag_80();
     menu->calc_layout_height(190.0f);
@@ -1967,8 +1995,9 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_full_notice(const NJS_POINT2 *desc) 
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_confirm_window(s32 slot) {
     static const NJS_POINT2 confirm_window_position = { 225.0f, 132.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, slot, 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 8),
-                                         &confirm_window_position, 196.0f);
+    window->open_yes_no_prompt_with_text(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, TEXT_MULTI_CHARACTER_SELECT_MOVE_CHARACTER_PROMPT),
+        &confirm_window_position, 196.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -1976,8 +2005,10 @@ TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_confirm_window(s32 slot) {
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_yes_no_dialog() {
     static const NJS_POINT2 yes_no_dialog_position = { 225.0f, 132.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 9),
-                                         &yes_no_dialog_position, 196.0f);
+    window->open_yes_no_prompt_with_text(
+        get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                 TEXT_MULTI_CHARACTER_SELECT_MOVE_TO_ORIGINAL_CARD_PROMPT),
+        &yes_no_dialog_position, 196.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -1985,7 +2016,8 @@ TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_yes_no_dialog() {
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_delete_prompt() {
     static const NJS_POINT2 delete_prompt_position = { 407.0f, 172.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 10),
+    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT,
+                                                                  TEXT_MULTI_CHARACTER_SELECT_TEMPORARY_DELETE_PROMPT),
                                          &delete_prompt_position, 209.0f);
     window->set_menu_selected_index(1);
     return window;

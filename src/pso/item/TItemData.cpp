@@ -49,6 +49,7 @@
 #include "pso/item/ItemType.h"
 #include "pso/system/TextGroup.h"
 #include "pso/object/base/AttackKind.h"
+#include "pso/weapon/WeaponSpecialId.h"
 
 static const ItemIconIndexTable item_icon_index_by_category_table = { { 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,
                                                                         1, 3, 2 } };
@@ -58,7 +59,7 @@ extern const u8 item_wrapped_flag = 0x40;
 }
 
 const char *TWindowSubStatusDisp::get_meseta_unit() {
-    return get_message_text(0);
+    return get_message_text(TEXT_GAME_MESSAGES_MESETA);
 }
 
 const char *get_text_collection(s32 index) {
@@ -427,7 +428,7 @@ const char *TItemData::calc_buy_price() {
 
     if ((u8)this->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         special = this->data1.data_u8[4];
-        if ((special != 0) && (special < 0x29U) && !is_rare_item()) {
+        if ((special != WEAPON_SPECIAL_ID_NONE) && (special < (u32)WEAPON_SPECIAL_ID_COUNT) && !is_rare_item()) {
             if (check_item_flags() == 1) {
                 return get_item_description_text(this->data1.data_u8[4] + 0x1CB);
             }
@@ -613,7 +614,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
     weapon_type = this->data1.data_u8[1];
     multiplier = 1.0f;
     switch ((s32)weapon_type) {
-    case 1:
+    case WEAPON_GROUP_SABER:
         if (((u8)(this->data1.data_u8[2])) == 5) {
             first = player->get_equipped_shield();
             second = player->get_equipped_armor();
@@ -623,7 +624,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
             }
         }
         break;
-    case 2:
+    case WEAPON_GROUP_SWORD:
         if (((u8)(this->data1.data_u8[2])) == 5) {
             first_2 = player->get_equipped_shield();
             second_2 = player->get_equipped_armor();
@@ -633,7 +634,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
             }
         }
         break;
-    case 6:
+    case WEAPON_GROUP_HANDGUN:
         if (((u8)(this->data1.data_u8[2])) == 6) {
             first_3 = player->get_equipped_shield();
             second_3 = player->get_equipped_armor();
@@ -643,7 +644,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
             }
         }
         break;
-    case 26:
+    case WEAPON_GROUP_DELSABERS_BUSTER:
         item = player->get_equipped_shield();
         if ((item != 0) && (item->get_item_index() == 26)) {
             multiplier = 2.0f;
@@ -877,7 +878,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
     } else {
         s32 perm;
         tool = (ItemToolPmt *)lookup_item_pmt_record(data1.data_u8);
-        perm = check_class_equip_permission(player, 0xD7);
+        perm = check_class_equip_permission(player, EQUIP_CLASS_ANY_ANDROID);
         if (tool != 0) {
             flags = tool->flags;
             if (!(flags & 2)) {
@@ -959,41 +960,41 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             if (stats != 0) {
                 hit = 0;
                 switch (data1.data_u8[2]) {
-                case 0:
+                case MATERIAL_POWER:
                     if ((player->get_class_stat_entry()->stats.atp <= stats->stats.atp) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
                     break;
-                case 1:
+                case MATERIAL_MIND:
                     if ((player->get_class_stat_entry()->stats.mst <= stats->stats.mst) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
                     break;
-                case 2:
+                case MATERIAL_EVADE:
                     if ((player->get_class_stat_entry()->stats.evp <= stats->stats.evp) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
                     break;
-                case 3:
+                case MATERIAL_HP:
                     if (calc_base_hp_bonus(id) >= 0xFA) {
                         hit = 1;
                     }
                     break;
-                case 4:
+                case MATERIAL_TP:
                     if (calc_base_tp_bonus(id) >= 0xFA) {
                         hit = 1;
                     }
                     break;
-                case 5:
+                case MATERIAL_DEF:
                     if ((player->get_class_stat_entry()->stats.dfp <= stats->stats.dfp) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
                     }
                     break;
-                case 6:
+                case MATERIAL_LUCK:
                     if ((player->get_class_stat_entry()->stats.lck <= stats->stats.lck) ||
                         player->can_use_more_materials_for_class()) {
                         hit = 1;
@@ -1060,10 +1061,10 @@ s32 TItemData::has_bonus_stats() {
         break;
     case ITEM_TYPE_MAG:
         switch (data1.data_u8[1]) {
-        case 0x1D:
-        case 0x21:
-        case 0x22:
-        case 0x27:
+        case MAG_ID_PITRI:
+        case MAG_ID_SONITI:
+        case MAG_ID_PRETA:
+        case MAG_ID_CHUREL:
             return 1;
         }
         break;
@@ -1489,35 +1490,35 @@ void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, 
         kind = parm->stat;
         amount = parm->stat_amount + get_unit_modifier(this);
         switch (kind) {
-        case 0:
+        case UNIT_EFFECT_ATP:
             stats->atp += amount;
             break;
-        case 1:
+        case UNIT_EFFECT_MST:
             stats->mst += amount;
             break;
-        case 2:
+        case UNIT_EFFECT_ATA:
             stats->ata += amount * 10;
             break;
-        case 3:
+        case UNIT_EFFECT_EVP:
             stats->evp += amount;
             break;
-        case 4:
+        case UNIT_EFFECT_HP:
             if (hp_tp != NULL) {
                 hp_tp->hp += amount;
             }
             break;
-        case 5:
+        case UNIT_EFFECT_TP:
             if (hp_tp != NULL) {
                 hp_tp->tp += amount;
             }
             break;
-        case 6:
+        case UNIT_EFFECT_DFP:
             stats->dfp += amount;
             break;
-        case 7:
+        case UNIT_EFFECT_LCK:
             stats->lck += amount;
             break;
-        case 8:
+        case UNIT_EFFECT_ALL_STATS:
             stats->atp += amount;
             stats->mst += amount;
             stats->ata += amount;
@@ -1525,22 +1526,22 @@ void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, 
             stats->dfp += amount;
             stats->lck += amount;
             break;
-        case 9:
+        case UNIT_EFFECT_EFR:
             params->add_efr(amount);
             break;
-        case 10:
+        case UNIT_EFFECT_EIC:
             params->add_eic(amount);
             break;
-        case 11:
+        case UNIT_EFFECT_ETH:
             params->add_eth(amount);
             break;
-        case 12:
+        case UNIT_EFFECT_ELT:
             params->add_elt(amount);
             break;
-        case 13:
+        case UNIT_EFFECT_EDK:
             params->add_edk(amount);
             break;
-        case 14:
+        case UNIT_EFFECT_ALL_RESISTS:
             params->add_efr(amount);
             params->add_eic(amount);
             params->add_eth(amount);
@@ -1575,29 +1576,29 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
         boost = get_item_stat_boost_record(type, data1.data_u8[1], data1.data_u8[2]);
         if (boost != NULL && attack != NULL && params != NULL && stats != NULL)
             switch (boost->stat) {
-            case 1:
+            case ITEM_STAT_BOOST_ATP:
                 attack->add_atp_min(boost->amount);
                 attack->add_atp_max(boost->amount);
                 break;
-            case 2:
+            case ITEM_STAT_BOOST_ATA:
                 attack->add_ata(boost->amount * 10);
                 break;
-            case 3:
+            case ITEM_STAT_BOOST_EVP:
                 params->add_evp(boost->amount);
                 break;
-            case 4:
+            case ITEM_STAT_BOOST_DFP:
                 params->add_dfp(boost->amount);
                 break;
-            case 5:
+            case ITEM_STAT_BOOST_MST:
                 stats->mst += boost->amount;
                 break;
-            case 6:
+            case ITEM_STAT_BOOST_HP:
                 stats->hp += boost->amount;
                 break;
-            case 7:
+            case ITEM_STAT_BOOST_LCK:
                 stats->lck += boost->amount;
                 break;
-            case 8:
+            case ITEM_STAT_BOOST_ALL:
                 attack->add_atp_min(boost->amount);
                 attack->add_atp_max(boost->amount);
                 attack->add_ata(boost->amount * 10);
@@ -1606,29 +1607,29 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
                 stats->mst += boost->amount;
                 stats->lck += boost->amount;
                 break;
-            case 9:
+            case ITEM_STAT_LOWER_ATP:
                 attack->sub_atp_min(boost->amount);
                 attack->sub_atp_max(boost->amount);
                 break;
-            case 10:
+            case ITEM_STAT_LOWER_ATA:
                 attack->sub_ata(boost->amount * 10);
                 break;
-            case 11:
+            case ITEM_STAT_LOWER_EVP:
                 params->sub_evp(boost->amount);
                 break;
-            case 12:
+            case ITEM_STAT_LOWER_DFP:
                 params->sub_dfp(boost->amount);
                 break;
-            case 13:
+            case ITEM_STAT_LOWER_MST:
                 stats->mst -= boost->amount;
                 break;
-            case 14:
+            case ITEM_STAT_LOWER_HP:
                 stats->hp -= boost->amount;
                 break;
-            case 15:
+            case ITEM_STAT_LOWER_LCK:
                 stats->lck -= boost->amount;
                 break;
-            case 16:
+            case ITEM_STAT_LOWER_ALL:
                 attack->sub_atp_min(boost->amount);
                 attack->sub_atp_max(boost->amount);
                 attack->sub_ata(boost->amount * 10);
@@ -1651,30 +1652,30 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
         u8 id = data1.data_u8[2];
         if (id >= 0x53 && id <= 0x82) {
             s32 count = TObjPlayer::count_nearby_players_with_shield(player->get_entity_id(), data1.data_u8);
-            u8 kind = (data1.data_u8[2] - 0x53) % 8;
-            s16 bonus_per_player[8] = { 0, 50, 25, 25, 100, 50, 50, 10 };
+            u8 kind = (data1.data_u8[2] - 0x53) % RING_SHIELD_BONUS_COUNT;
+            s16 bonus_per_player[RING_SHIELD_BONUS_COUNT] = { 0, 50, 25, 25, 100, 50, 50, 10 };
             s16 amount = count * bonus_per_player[kind];
             switch (kind) {
-            case 1:
+            case RING_SHIELD_BONUS_DFP:
                 params->add_dfp(amount);
                 break;
-            case 2:
+            case RING_SHIELD_BONUS_EVP:
                 params->add_evp(amount);
                 break;
-            case 3:
+            case RING_SHIELD_BONUS_LCK:
                 stats->lck += amount;
                 break;
-            case 4:
+            case RING_SHIELD_BONUS_ATA:
                 attack->add_ata(amount);
                 break;
-            case 5:
+            case RING_SHIELD_BONUS_ATP:
                 attack->add_atp_min(amount);
                 attack->add_atp_max(amount);
                 break;
-            case 6:
+            case RING_SHIELD_BONUS_MST:
                 stats->mst += amount;
                 break;
-            case 7:
+            case RING_SHIELD_BONUS_RESISTANCES:
                 params->add_efr(amount);
                 params->add_eic(amount);
                 params->add_eth(amount);

@@ -32,6 +32,7 @@
 #include <stdlib.h>
 #include "pso/map/area/AreaScene.h"
 #include "pso/player/PhotonBlastResults.h"
+#include "pso/item/PhotonBlast.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/WindowSpritePart.h"
 #include "pso/ui/window/WindowTextEntry.h"
@@ -52,14 +53,18 @@ const u32 photon_blast_gauge_ring_color_table[7] = {
 SimpleStatusWindowLayout simple_status_window_layout_entries = {
     8,
     1,
-    { 6, { 7.0f, 5.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
-    { 3, { 47.0f, 26.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
-    { 4, { 47.0f, 39.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
-    { { 2, { 67.0f, 4.0f }, 0.5f, 0xFF00FF15, 0x28, 85.0f, 0, 0 }, 0xFF00CA9E, 0xFFFF2924 },
-    { { 2, { 67.0f, 16.0f }, 0.5f, 0xFF008CFC, 0x28, 85.0f, 0, 0 }, 0xFF008DEE, 0xFFFF2924 },
-    { 6, { 2.0f, 39.0f }, { 15.0f, 11.0f }, 230.0f, 104.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
-    { 6, { 47.0f, 3.0f }, { 19.0f, 10.0f }, 230.0f, 80.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
-    { 6, { 47.0f, 15.0f }, { 19.0f, 10.0f }, 230.0f, 92.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 7.0f, 5.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { LAYOUT_RECORD_TEXT, { 47.0f, 26.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
+    { LAYOUT_RECORD_NUMBER, { 47.0f, 39.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
+    { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 67.0f, 4.0f }, 0.5f, 0xFF00FF15, 0x28, 85.0f, 0, 0 },
+      0xFF00CA9E,
+      0xFFFF2924 },
+    { { LAYOUT_RECORD_STATUS_GAUGE_FEEDBACK, { 67.0f, 16.0f }, 0.5f, 0xFF008CFC, 0x28, 85.0f, 0, 0 },
+      0xFF008DEE,
+      0xFFFF2924 },
+    { LAYOUT_RECORD_SPRITE_PART, { 2.0f, 39.0f }, { 15.0f, 11.0f }, 230.0f, 104.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 47.0f, 3.0f }, { 19.0f, 10.0f }, 230.0f, 80.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
+    { LAYOUT_RECORD_SPRITE_PART, { 47.0f, 15.0f }, { 19.0f, 10.0f }, 230.0f, 92.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
 };
 WindowDescriptor simple_status_window_layout = {
     { 153.0f, 50.0f },
@@ -195,7 +200,7 @@ void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
     type = -1;
     if (key != 0xFFFF) {
         r = get_photon_blast_chain(&chain, client_id);
-        if (r == 1 || r == 2) {
+        if (r == PHOTON_BLAST_CHAIN_PENDING || r == PHOTON_BLAST_CHAIN_RUNNING) {
             s32 t;
             for (i = 0; (t = chain.kinds[i]) != -1; i++) {
                 if (chain.participants[i] == key) {
@@ -205,22 +210,22 @@ void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
             type = t;
         }
         switch (type) {
-        case 5:
+        case PHOTON_BLAST_MYLLA_YOULLA:
             help->set_sprite_uv_from_pixels(0.0f, 173.0f);
             break;
-        case 4:
+        case PHOTON_BLAST_LEILLA:
             help->set_sprite_uv_from_pixels(34.0f, 173.0f);
             break;
-        case 3:
+        case PHOTON_BLAST_PILLA:
             help->set_sprite_uv_from_pixels(68.0f, 173.0f);
             break;
-        case 1:
+        case PHOTON_BLAST_ESTLLA:
             help->set_sprite_uv_from_pixels(102.0f, 173.0f);
             break;
-        case 2:
+        case PHOTON_BLAST_GOLLA:
             help->set_sprite_uv_from_pixels(136.0f, 173.0f);
             break;
-        case 0:
+        case PHOTON_BLAST_FARLLA:
             help->set_sprite_uv_from_pixels(170.0f, 173.0f);
             break;
         default:
@@ -355,7 +360,7 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     count = 0;
     j = 0;
     i = get_photon_blast_chain(&chain, this->client_index);
-    if (i == 1 || i == 2) {
+    if (i == PHOTON_BLAST_CHAIN_PENDING || i == PHOTON_BLAST_CHAIN_RUNNING) {
         for (i = 0; chain.kinds[i] != -1; i++) {
             if (chain.participants[i] == this->client_index) {
                 break;

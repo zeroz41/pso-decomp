@@ -72,7 +72,7 @@ TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryph
     this->particles[1] = NULL;
     this->particles[2] = NULL;
     this->timer = 0;
-    this->state = 0;
+    this->state = STATE_START;
 }
 
 TBoss5GryphonTornado::~TBoss5GryphonTornado() {
@@ -101,9 +101,9 @@ void TBoss5GryphonTornado::run_task() {
         return;
     }
     switch (this->state) {
-    case 0:
-        this->state = 1;
-    case 1:
+    case STATE_START:
+        this->state = STATE_DRIFTING;
+    case STATE_DRIFTING:
         this->position.y = gryphon_max_floor_height;
         r = csnVecterUnder(&this->position, 0x16EF);
         if (r == NULL) {
@@ -118,11 +118,11 @@ void TBoss5GryphonTornado::run_task() {
         }
         if (this->particles[0] == NULL) {
             this->particles[0] = spawn_continuous_particle_effect_with_flags(
-                &this->position, gryphon_tornado_particle_id_table[0], 0x40);
+                &this->position, gryphon_tornado_particle_id_table[0], PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (this->particles[1] == NULL) {
             this->particles[1] = spawn_continuous_particle_effect_with_flags(
-                &this->position, gryphon_tornado_particle_id_table[1], 0x40);
+                &this->position, gryphon_tornado_particle_id_table[1], PARTICLE_FLAG_ANY_DISTANCE);
             if (this->particles[1] != NULL) {
                 attach_particle_model(this->particles[1], get_bml_model(boss5_gryphon_bml_resource, 0),
                                       boss5_gryphon_texture_list, get_bml_motion(boss5_gryphon_bml_resource, 0), 0,
@@ -131,7 +131,7 @@ void TBoss5GryphonTornado::run_task() {
         }
         if (this->particles[2] == NULL) {
             this->particles[2] = spawn_continuous_particle_effect_with_flags(
-                &this->position, gryphon_tornado_particle_id_table[2], 0x40);
+                &this->position, gryphon_tornado_particle_id_table[2], PARTICLE_FLAG_ANY_DISTANCE);
         }
         if (this->particles[0] != NULL) {
             this->particles[0]->set_position(&this->position);
@@ -143,7 +143,7 @@ void TBoss5GryphonTornado::run_task() {
             this->particles[2]->set_position(&this->position);
         }
         if (this->timer > 360) {
-            this->state = 2;
+            this->state = STATE_ENDING;
             this->timer = 0;
         }
         TBoss5Gryphon::apply_tornado_hit(TBoss5Gryphon::get_instance(), &this->position);
@@ -158,7 +158,7 @@ void TBoss5GryphonTornado::run_task() {
         play_persistent_sound(0x40032D05, this, &this->position, 0, 0);
         this->timer++;
         break;
-    case 2:
+    case STATE_ENDING:
         if (this->particles[0] != NULL) {
             this->particles[0]->enable();
         }

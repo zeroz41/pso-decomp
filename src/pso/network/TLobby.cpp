@@ -1,6 +1,7 @@
 #define TLOBBY_CPP
 #include "pso/system/TLanguage.h"
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/network/protocol/commands.h"
 #include "pso/network/protocol/packet_classes.h"
 #include "pso/network/TradeSession.h"
 #include "pso/network/GuildCardRecord.h"
@@ -36,6 +37,7 @@
 #include "pso/network/TPacket.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/network/TLobby.h"
+#include "pso/system/TextGroup.h"
 #include "pso/network/LobbyEventTheme.h"
 #include "pso/map/AreaEventSet.h"
 #include "pso/network/TLobbyAutoReply.h"
@@ -87,6 +89,7 @@
 #include "pso/object/warp/TObjLaboMapWarp.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/network/NetworkConnect.h"
+#include "pso/map/Episode.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/frontend/TTitleScene.h"
 #include "pso/object/switch/TSwitch.h"
@@ -115,6 +118,21 @@
 #include "ArrayCount.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/network/TLobbyHelperDecls.h"
+
+// Entry values of the lobby menus (TLobby_warp_menu_window, then the team and transport menus it opens),
+// named after the entry texts (TEXT_ONLINE_MESSAGES_ORGANIZE_TEAM, _TRANSPORT and _CHANGE_MARKER, _JOIN_A_TEAM and
+// _CREATE_A_TEAM, _CHANGE_SHIP and _CHANGE_BLOCK). The episode menu of "Create a TEAM" uses EPISODE_1 and EPISODE_2
+// (TEXT_ONLINE_MESSAGES_EPISODE_1 and _EPISODE_2).
+enum lobby_warp_menu_id {
+    LOBBY_WARP_MENU_ORGANIZE_TEAM = 0,
+    LOBBY_WARP_MENU_TRANSPORT = 1,
+    LOBBY_WARP_MENU_SEND_TEXT_LIST_UNUSED = 2,
+    LOBBY_WARP_MENU_CHANGE_MARKER = 3,
+};
+
+enum lobby_team_menu_id { LOBBY_TEAM_MENU_JOIN = 0, LOBBY_TEAM_MENU_CREATE = 1, LOBBY_TEAM_MENU_CLOSE_UNUSED = 2 };
+
+enum lobby_transport_menu_id { LOBBY_TRANSPORT_MENU_CHANGE_SHIP = 0, LOBBY_TRANSPORT_MENU_CHANGE_BLOCK = 1 };
 
 typedef char LobbyPlayerName[16];
 
@@ -259,7 +277,8 @@ void TLobby::open_scroll_text_window(const char *text) {
     if (lobby_scroll_text_window == 0) {
         strncpy((char *)lobby_scroll_text_buffer, text, sizeof(lobby_scroll_text_buffer));
         lobby_scroll_text_buffer[sizeof(lobby_scroll_text_buffer) - 1] = 0;
-        lobby_scroll_text_window = new TAdScrollWinGC(tl_window, 2, (const char *)lobby_scroll_text_buffer);
+        lobby_scroll_text_window =
+            new TAdScrollWinGC(tl_window, TAdScrollWinGC::MODE_LOBBY_TEXT, (const char *)lobby_scroll_text_buffer);
     }
     lobby_state = LOBBY_STATE_SCROLL_TEXT;
 }
@@ -397,7 +416,7 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
     }
     if (hardware_keyboard_state.has_any_key_pressed() || any_pad_input_active()) {
         t->start = t->now;
-        t->state = 0;
+        t->state = TLobbyIdleTimer::STATE_COUNTING;
         if (lobby_idle_timeout_window != 0) {
             delete lobby_idle_timeout_window;
             lobby_idle_timeout_window = 0;
@@ -406,11 +425,13 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
     t->limit = get_idle_timeout_limit(local_client_id);
     elapsed = t->now - t->start;
     switch (t->state) {
-    case 0:
+    case TLobbyIdleTimer::STATE_COUNTING:
         if (t->limit != 0 && elapsed + 30 > t->limit) {
-            t->state = 1;
+            t->state = TLobbyIdleTimer::STATE_WARNING;
             if (lobby_idle_timeout_window == 0 && has_window_task_root()) {
-                sprintf(lobby_idle_timeout_text_buffer, (const char *)TLobby::get_seq_phase(31), t->limit - elapsed);
+                sprintf(lobby_idle_timeout_text_buffer,
+                        (const char *)TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN),
+                        t->limit - elapsed);
                 lobby_idle_timeout_window = TWindowMessage::create(
                     (const NJS_POINT2 *)(get_window_layout_position(202)), (const f32 *)(&tmp), 1);
                 lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, (int)0x80);
@@ -419,7 +440,7 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
             }
         }
         break;
-    case 1:
+    case TLobbyIdleTimer::STATE_WARNING:
         limit = t->limit;
         if (elapsed > limit) {
             delete lobby_idle_timeout_window;
@@ -427,7 +448,9 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
             idle_timeout_active = 1;
             t->queue_destruction();
         } else {
-            sprintf(lobby_idle_timeout_text_buffer, (const char *)TLobby::get_seq_phase(31), limit - elapsed);
+            sprintf(lobby_idle_timeout_text_buffer,
+                    (const char *)TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_IDLE_DISCONNECT_COUNTDOWN),
+                    limit - elapsed);
         }
         break;
     }
@@ -447,7 +470,7 @@ u8 *init_idle_timeout_timer(u8 *timer, TObject *parent) {
     DateToSeconds(&date, &t->now);
     t->start = t->now;
     t->limit = get_idle_timeout_limit(local_client_id);
-    t->state = 0;
+    t->state = TLobbyIdleTimer::STATE_COUNTING;
     lobby_idle_timeout_window = 0;
     return timer;
 }
@@ -472,7 +495,8 @@ void handle_6x71_unblock_game_join(game_subcommand *) {
     s32 i;
 
     if (lobby_floor_reload_pending == 0) {
-        p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+        p = create_player_object(local_client_id, PLAYER_CONTROL_ROLE_LOCAL,
+                                 TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&TLobby::protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
         strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
@@ -484,7 +508,7 @@ void handle_6x71_unblock_game_join(game_subcommand *) {
                 if (get_player_by_client_id(i) == NULL) {
                     e = lobby_join_entries;
                     e += i;
-                    p = create_player_object(i, 4, &e->char_data);
+                    p = create_player_object(i, PLAYER_CONTROL_ROLE_REMOTE, &e->char_data);
                     p->guild_card_tag.copy_from((PlayerGuildCardTag *)&e->tag);
                     p->reset_motion_fields();
                     TLobby::open_udp_socket_for_player(i);
@@ -930,7 +954,7 @@ void TLobby::run_task() {
             TLobby::update_state();
             return;
         }
-        while (poll_memcard_result((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) == -1) {
+        while (poll_memcard_result((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) == MEMCARD_RESULT_BUSY) {
         }
         update_state_with_location();
     }
@@ -982,16 +1006,16 @@ void TLobby::handle_warp_menu_input() {
         if (TLobby_warp_menu_window->is_decided()) {
             selected_menu_value = TLobby_warp_menu_window->get_selected_value();
             switch (selected_menu_value) {
-            case 0:
+            case LOBBY_WARP_MENU_ORGANIZE_TEAM:
                 TLobby::create_warp_menu();
                 return;
-            case 1:
+            case LOBBY_WARP_MENU_TRANSPORT:
                 TLobby::open_warp_menu();
                 return;
-            case 2:
+            case LOBBY_WARP_MENU_SEND_TEXT_LIST_UNUSED:
                 TLobby::close_and_send_text_list();
                 return;
-            case 3:
+            case LOBBY_WARP_MENU_CHANGE_MARKER:
                 TLobby::open_city_warp_menu();
                 return;
             }
@@ -1010,13 +1034,13 @@ void TLobby::update_menu_window() {
         selected_menu_value = lobby_com_card_window->get_selected_value();
         if (lobby_com_card_window->is_decided()) {
             switch (selected_menu_value) {
-            case 0:
+            case LOBBY_TEAM_MENU_JOIN:
                 TLobby::request_game_list();
                 return;
-            case 1:
+            case LOBBY_TEAM_MENU_CREATE:
                 TLobby::open_menu_window();
                 return;
-            case 2:
+            case LOBBY_TEAM_MENU_CLOSE_UNUSED:
                 // The callee is called with no argument here; the (void *) in its symbol is a guess
                 ((void (*)())(void (*)(void *))TLobby::close_all_windows)();
                 return;
@@ -1066,10 +1090,10 @@ void TLobby::handle_com_card() {
             TLobby::close_com_card_window();
             selected_value = lobby_com_card_window->get_selected_value();
             switch (selected_value) {
-            case 0:
+            case LOBBY_TRANSPORT_MENU_CHANGE_SHIP:
                 TLobby::return_to_main_menu();
                 return;
-            case 1:
+            case LOBBY_TRANSPORT_MENU_CHANGE_BLOCK:
                 TLobby::close_menu_windows();
                 return;
             }
@@ -1185,11 +1209,11 @@ void TLobby::update_make_team_menu() {
         if (last_selection != selected_menu_value) {
             last_selection = selected_menu_value;
             switch (selected_menu_value) {
-            case 0:
-                TLobby::show_seq_phase_message(17);
+            case EPISODE_1:
+                TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_CREATE_EPISODE_1_TEAM);
                 break;
-            case 1:
-                TLobby::show_seq_phase_message(18);
+            case EPISODE_2:
+                TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_CREATE_EPISODE_2_TEAM);
                 break;
             }
         }
@@ -1206,10 +1230,10 @@ void TLobby::update_make_team_menu() {
                 lobby_com_card_window = NULL;
             }
             switch (selected_menu_value) {
-            case 0:
+            case EPISODE_1:
                 TLobby::open_make_team_window(1);
                 return;
-            case 1:
+            case EPISODE_2:
                 TLobby::open_make_team_window(2);
                 return;
             }
@@ -1457,33 +1481,38 @@ void TLobby::destroy_lobby_ui() {
 }
 
 void TLobby::set_menu_mode_0() {
-    TLobby::show_seq_phase_message(0);
+    TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_SELECT_SHIP);
     lobby_state = LOBBY_STATE_TEAM_SELECT;
 }
 
 void TLobby::set_menu_mode_1() {
-    TLobby::show_seq_phase_message(1);
+    TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_SELECT_BLOCK);
     lobby_state = LOBBY_STATE_TEAM_SELECT;
 }
 
 void TLobby::set_menu_mode_2() {
-    TLobby::show_seq_phase_message(2);
+    TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_INFORMATION_WINDOW);
     lobby_state = LOBBY_STATE_GAME_LIST_SELECT;
 }
 
 void TLobby::open_lobby_warp_menu() {
     const NJS_POINT2 *window_layout_position;
-    TLobby::show_seq_phase_message(3);
+    TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_INFORMATION_COUNTER);
     window_layout_position = get_window_layout_position(180);
     if ((s32)lobby_number < 13) {
         TLobby_warp_menu_window = create_window_menu_default(window_layout_position, 2);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(53), 6, 0);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(54), 6, 1);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_ORGANIZE_TEAM), 6,
+                                                LOBBY_WARP_MENU_ORGANIZE_TEAM);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_TRANSPORT), 6,
+                                                LOBBY_WARP_MENU_TRANSPORT);
     } else {
         TLobby_warp_menu_window = create_window_menu_default(window_layout_position, 3);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(53), 6, 0);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(54), 6, 1);
-        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(71), 6, 3);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_ORGANIZE_TEAM), 6,
+                                                LOBBY_WARP_MENU_ORGANIZE_TEAM);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_TRANSPORT), 6,
+                                                LOBBY_WARP_MENU_TRANSPORT);
+        TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_CHANGE_MARKER), 6,
+                                                LOBBY_WARP_MENU_CHANGE_MARKER);
     }
     TLobby_warp_menu_window->calc_window_size();
     TLobby_warp_menu_window->align_menu_entry_positions();
@@ -1496,7 +1525,8 @@ void update_state_with_location(void) {
     if (TLobby::join_lobby_controller != NULL) {
         if ((s32)TLobby::player_setup_pending == 0) {
             if ((s32)TLobby::lobby_state != LOBBY_STATE_CONNECTION_LOST) {
-                sprintf((char *)lobby_join_message_buffer, (const char *)TLobby::get_seq_phase(7), lobby_room_title);
+                sprintf((char *)lobby_join_message_buffer,
+                        (const char *)TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_LINE_DISCONNECTED), lobby_room_title);
                 show_dialog_value_line((const char *)lobby_join_message_buffer);
                 TLobby::current_dialog_window->reparent_to_main_ctrl();
                 TLobby::init_player_window_effect();
@@ -1518,7 +1548,7 @@ void TLobby::update_state() {
     if (join_lobby_controller != NULL) {
         if ((s32)player_setup_pending == 0) {
             if ((s32)lobby_state != LOBBY_STATE_CONNECTION_LOST) {
-                TLobby::show_seq_phase_message(33);
+                TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_DHCP_LEASE_LOST);
                 current_dialog_window->reparent_to_main_ctrl();
                 TLobby::init_player_window_effect();
                 join_lobby_idle_timer = 0;
@@ -1554,8 +1584,10 @@ void TLobby::create_warp_menu() {
     TLobby_warp_menu_window->open();
     window_layout_position = get_window_layout_position(181);
     lobby_com_card_window = create_window_menu_default(window_layout_position, 2);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(57), 6, 0);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(58), 6, 1);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_JOIN_A_TEAM), 6,
+                                          LOBBY_TEAM_MENU_JOIN);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_CREATE_A_TEAM), 6,
+                                          LOBBY_TEAM_MENU_CREATE);
     lobby_com_card_window->calc_window_size();
     lobby_com_card_window->align_menu_entry_positions();
     lobby_com_card_window->set_ready_flag();
@@ -1563,7 +1595,7 @@ void TLobby::create_warp_menu() {
 }
 
 void TLobby::request_game_list() {
-    TLobby::show_seq_phase_message(4);
+    TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_SELECT_TEAM);
     if (TLobby_warp_menu_window != NULL) {
         TLobby_warp_menu_window->close();
         TLobby_warp_menu_window = NULL;
@@ -1581,10 +1613,10 @@ void TLobby::open_menu_window() {
     if (menu != NULL) {
         menu->open();
     }
-    TLobby::show_seq_phase_message(17);
+    TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_CREATE_EPISODE_1_TEAM);
     lobby_make_team_menu_window = create_window_menu_default(get_window_layout_position(182), 2);
-    lobby_make_team_menu_window->add_text_entry(TLobby::get_seq_phase(69), 6, 0);
-    lobby_make_team_menu_window->add_text_entry(TLobby::get_seq_phase(70), 6, 1);
+    lobby_make_team_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_EPISODE_1), 6, EPISODE_1);
+    lobby_make_team_menu_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_EPISODE_2), 6, EPISODE_2);
     lobby_make_team_menu_window->calc_window_size();
     lobby_make_team_menu_window->align_menu_entry_positions();
     lobby_make_team_menu_window->set_ready_flag();
@@ -1606,8 +1638,10 @@ void TLobby::open_warp_menu() {
     TLobby_warp_menu_window->open();
     window_layout_position = get_window_layout_position(181);
     lobby_com_card_window = create_window_menu_default(window_layout_position, 2);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(62), 6, 0);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(63), 6, 1);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_CHANGE_SHIP), 6,
+                                          LOBBY_TRANSPORT_MENU_CHANGE_SHIP);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_CHANGE_BLOCK), 6,
+                                          LOBBY_TRANSPORT_MENU_CHANGE_BLOCK);
     lobby_com_card_window->calc_window_size();
     lobby_com_card_window->align_menu_entry_positions();
     lobby_com_card_window->set_ready_flag();
@@ -1617,7 +1651,7 @@ void TLobby::open_warp_menu() {
 void TLobby::return_to_main_menu() {
     TWindowBase *t;
 
-    TLobby::show_seq_phase_message(6);
+    TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_SELECT_TRANSPORT_SHIP);
     t = TLobby_warp_menu_window;
     if (t != NULL) {
         t->close();
@@ -1649,7 +1683,7 @@ void TLobby::return_to_main_menu() {
 }
 
 void TLobby::close_menu_windows() {
-    TLobby::show_seq_phase_message(6);
+    TLobby::show_seq_phase_message(TEXT_ONLINE_MESSAGES_SELECT_TRANSPORT_SHIP);
     TLobby_warp_menu_window->close();
     TLobby_warp_menu_window = NULL;
     lobby_com_card_window->close();
@@ -1676,7 +1710,7 @@ void TLobby::open_keyboard_window() {
         static const char *blank_entry = " ";
         window_layout_position = get_window_layout_position(195);
         lobby_keyboard_prompt_window = create_window_menu_default(window_layout_position, 2);
-        lobby_keyboard_prompt_window->add_text_entry(TLobby::get_seq_phase(68), 2, 0);
+        lobby_keyboard_prompt_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_INPUT_PASSWORD), 2, 0);
         lobby_keyboard_prompt_window->add_text_entry(blank_entry, 2, 1);
         lobby_keyboard_prompt_window->calc_window_size();
         lobby_keyboard_prompt_window->align_menu_entry_positions();
@@ -1706,11 +1740,11 @@ void TLobby::open_city_warp_menu() {
     TLobby_warp_menu_window->open();
     window_layout_position = get_window_layout_position(181);
     lobby_com_card_window = create_window_menu_default(window_layout_position, 5);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(76), 6, 0);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(72), 6, 1);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(73), 6, 2);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(74), 6, 3);
-    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(75), 6, 4);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_MARKER_NONE), 6, 0);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_MARKER_RED), 6, 1);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_MARKER_BLUE), 6, 2);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_MARKER_GREEN), 6, 3);
+    lobby_com_card_window->add_text_entry(TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_MARKER_YELLOW), 6, 4);
     lobby_com_card_window->calc_window_size();
     lobby_com_card_window->align_menu_entry_positions();
     lobby_com_card_window->set_ready_flag();
@@ -1898,64 +1932,64 @@ void TLobby::handle_regist_check(int ok) {
 void TLobby::handle_verify_result(unsigned int result) {
     s32 option_state;
     switch (result) {
-    case 0:
-    case 2:
+    case REGIST_CHECK_OK:
+    case REGIST_CHECK_OK_2:
         lobby_debug_printf_stub(lobby_msg_regist_check_ok);
         TLobby::dispatch_by_index(1);
         option_state = TLobby::get_option_state();
         protocol_instance->send_login_9e_extended(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.name,
                                                   (int)option_state);
         return;
-    case 1:
+    case REGIST_CHECK_NOT_REGISTERED:
         protocol_instance->send_register_9c();
         return;
-    case 3:
+    case REGIST_CHECK_BAD_ACCESS_KEY:
         TLobby::dispatch_by_index(0);
-        TLobby::reset_state(78);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_INVALID_ACCESS_KEY);
         return;
-    case 4:
+    case REGIST_CHECK_BAD_SERIAL_NUMBER:
         TLobby::dispatch_by_index(0);
-        TLobby::reset_state(79);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_INVALID_SERIAL_NUMBER);
         return;
-    case 7:
-        TLobby::reset_state(27);
+    case REGIST_CHECK_LICENSE_REQUIRED:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_REQUIRED);
         return;
-    case 8:
-        TLobby::reset_state(26);
+    case REGIST_CHECK_LICENSE_EXPIRED:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_EXPIRED);
         return;
-    case 11:
-        TLobby::reset_state(22);
+    case REGIST_CHECK_NO_LICENSE_112:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_NOT_REGISTERED_112);
         return;
-    case 12:
-        TLobby::reset_state(23);
+    case REGIST_CHECK_NO_LICENSE_113:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_NOT_REGISTERED_113);
         return;
-    case 13:
-        TLobby::reset_state(24);
+    case REGIST_CHECK_NO_LICENSE_114:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_NOT_REGISTERED_114);
         return;
-    case 14:
-        TLobby::reset_state(25);
+    case REGIST_CHECK_CONNECTION_ERROR:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_CONNECTION_ERROR);
         return;
-    case 15:
-    case 16:
-        TLobby::reset_state(21);
+    case REGIST_CHECK_SUSPENDED:
+    case REGIST_CHECK_SUSPENDED_2:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_CONNECTION_SUSPENDED);
         return;
-    case 17:
-        TLobby::reset_state(26);
+    case REGIST_CHECK_LICENSE_EXPIRED_2:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_EXPIRED);
         return;
-    case 18:
-        TLobby::reset_state(27);
+    case REGIST_CHECK_LICENSE_REQUIRED_2:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LICENSE_REQUIRED);
         return;
-    case 19:
-        TLobby::reset_state(28);
+    case REGIST_CHECK_MAINTENANCE:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_ALL_FACILITIES_MAINTENANCE);
         return;
-    case 26:
-        TLobby::reset_state(29);
+    case REGIST_CHECK_NETWORK_ERROR:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_NETWORK_ERROR);
         return;
-    case 27:
-        TLobby::reset_state(30);
+    case REGIST_CHECK_LINE_BUSY:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LINE_BUSY_120);
         return;
     default:
-        TLobby::reset_state(29);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_NETWORK_ERROR);
         return;
     }
 }
@@ -1967,7 +2001,7 @@ void TLobby::handle_register_name_result(int ok) {
     } else {
         lobby_debug_printf_stub(lobby_msg_name_taken);
         TLobby::dispatch_by_index(2);
-        TLobby::reset_state(13);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_WRONG_PASSWORD);
     }
 }
 
@@ -1984,13 +2018,13 @@ void TLobby::handle_register_result(int registered) {
     }
     lobby_debug_printf_stub(lobby_msg_name_taken);
     TLobby::dispatch_by_index(2);
-    TLobby::reset_state(80);
+    TLobby::reset_state(TEXT_ONLINE_MESSAGES_WRONG_PASSWORD_127);
 }
 
 void TLobby::handle_login_result(unsigned int result) {
     s32 event_counter;
     switch (result) {
-    case 0:
+    case LOGIN_RESULT_OK:
         lobby_debug_printf_stub(lobby_msg_login_success);
         store_serial_access_key(protocol_instance->m_serial_number2, protocol_instance->m_access_key2,
                                 protocol_instance->m_password);
@@ -2000,32 +2034,32 @@ void TLobby::handle_login_result(unsigned int result) {
             login_pending_flag = 0;
         }
         break;
-    case 1:
-        TLobby::reset_state(10);
+    case LOGIN_RESULT_LINE_BUSY:
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_LINE_BUSY);
         break;
-    case 2:
+    case LOGIN_RESULT_ALREADY_LOGGED_IN:
         TLobby::dispatch_by_index(0);
-        TLobby::reset_state(11);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_ALREADY_LOGGED_IN);
         break;
-    case 3:
+    case LOGIN_RESULT_WRONG_PASSWORD:
         TLobby::dispatch_by_index(2);
-        TLobby::reset_state(13);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_WRONG_PASSWORD);
         break;
-    case 4:
+    case LOGIN_RESULT_SUSPENDED:
         TLobby::dispatch_by_index(0);
-        TLobby::reset_state(14);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERIAL_NUMBER_SUSPENDED);
         break;
-    case 5:
+    case LOGIN_RESULT_MAINTENANCE:
         TLobby::dispatch_by_index(0);
-        TLobby::reset_state(15);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERVER_MAINTENANCE);
         break;
-    case 6:
+    case LOGIN_RESULT_WRONG_PASSWORD_127:
         lobby_login_result_flag = 1;
         TLobby::dispatch_by_index(2);
-        TLobby::reset_state(80);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_WRONG_PASSWORD_127);
         break;
     default:
-        TLobby::reset_state(8);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERVER_CONNECT_FAILED);
         break;
     }
 }
@@ -2086,14 +2120,14 @@ void TLobby::handle_state(int checksum_ok) {
             protocol_instance->send_server_time_request();
             return;
         case 1:
-            TLobby::close_and_set_state_13(19);
+            TLobby::close_and_set_state_13(TEXT_ONLINE_MESSAGES_BEHAVIOR_CAUTION);
             return;
         case 2:
-            TLobby::close_and_set_state_13(20);
+            TLobby::close_and_set_state_13(TEXT_ONLINE_MESSAGES_BEHAVIOR_WARNING);
             return;
         }
     } else {
-        TLobby::reset_state(32);
+        TLobby::reset_state(TEXT_ONLINE_MESSAGES_SAVE_FILE_ERROR);
         TAdSinglePlyChrSelectGC::reset_character_data();
         TAdSinglePlyChrSelectGC::save_online_character();
     }
@@ -2257,14 +2291,16 @@ void TLobby::make_players() {
     TObjPlayer *p;
     TObjPlayer *q;
     if (online_lobby_check_stub() != 0) {
-        p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+        p = create_player_object(local_client_id, PLAYER_CONTROL_ROLE_LOCAL,
+                                 TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
         strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
         lobby_debug_printf_stub(lobby_debug_make_player_format, local_client_id);
         protocol_instance->send_6F_burst_done();
         lobby_state = LOBBY_STATE_BURST_DONE;
-        p = create_player_object(1 - local_client_id, 4, TAdSinglePlyChrSelectGC::get_char_index(0));
+        p = create_player_object(1 - local_client_id, PLAYER_CONTROL_ROLE_REMOTE,
+                                 TAdSinglePlyChrSelectGC::get_char_index(0));
         if (p != NULL) {
             PlayerSyncRecord record;
             p->fill_player_record(&record);
@@ -2278,7 +2314,8 @@ void TLobby::make_players() {
             }
         }
     } else if (local_client_id == designated_client_id) {
-        p = create_player_object(local_client_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+        p = create_player_object(local_client_id, PLAYER_CONTROL_ROLE_LOCAL,
+                                 TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
         p->guild_card_tag.copy_from((PlayerGuildCardTag *)&protocol_instance->m_guildcard_tag);
         p->reset_motion_fields();
         strncpy(lobby_player_names[local_client_id], p->get_name(), sizeof(lobby_player_names[0]));
@@ -2347,7 +2384,8 @@ void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id
     for (i = 0; i < count; i++) {
         if (self_id == records[i].client_id) {
             if (get_player_by_client_id(self_id) == NULL) {
-                plr = create_player_object(self_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+                plr = create_player_object(self_id, PLAYER_CONTROL_ROLE_LOCAL,
+                                           TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
                 plr->guild_card_tag.copy_from((PlayerGuildCardTag *)&records[i].tag);
                 plr->reset_motion_fields();
                 lobby_debug_printf_stub(lobby_debug_my_player_format, self_id);
@@ -2360,7 +2398,7 @@ void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id
     for (j = 0; j < count; j++) {
         if (self_id != records[j].client_id) {
             if (get_player_by_client_id(records[j].client_id) == NULL) {
-                plr = create_player_object(records[j].client_id, 4, &records[j].char_data);
+                plr = create_player_object(records[j].client_id, PLAYER_CONTROL_ROLE_REMOTE, &records[j].char_data);
                 plr->guild_card_tag.copy_from((PlayerGuildCardTag *)&records[j].tag);
                 plr->reset_motion_fields();
                 lobby_debug_printf_stub(lobby_debug_create_player_format, records[j].client_id);
@@ -2400,7 +2438,7 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     game_join_player_records[e.client_id].client_id = e.client_id;
     strncpy(game_join_player_records[e.client_id].name, e.name, sizeof(game_join_player_records[e.client_id].name));
     join_state_flag = disable_udp;
-    sprintf(player_joined_message, (const char *)TLobby::get_seq_phase(16), e.name);
+    sprintf(player_joined_message, (const char *)TLobby::get_seq_phase(TEXT_ONLINE_MESSAGES_PLAYER_JOINING), e.name);
     show_dialog_value_line(player_joined_message);
     current_dialog_window->complete_reveal();
     current_dialog_window->reparent_to_main_ctrl();
@@ -2446,7 +2484,8 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     if (get_player_by_client_id(local_client_id) != NULL) {
         TLobby::send_6x70_player_data(e.client_id);
         if (get_player_by_client_id(e.client_id) == NULL) {
-            plr = create_player_object(e.client_id, 4, reinterpret_cast<TPlyCharData *>(e.char_data));
+            plr = create_player_object(e.client_id, PLAYER_CONTROL_ROLE_REMOTE,
+                                       reinterpret_cast<TPlyCharData *>(e.char_data));
             plr->guild_card_tag.copy_from((PlayerGuildCardTag *)e.tag);
             plr->reset_motion_fields();
             TLobby::open_udp_socket_for_player(e.client_id);
@@ -2521,7 +2560,7 @@ void TLobby::on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id) {
         lobby_debug_printf_stub(lobby_debug_delete_player_format, e.client_id);
     }
     strncpy(lobby_player_names[e.client_id], e.name, sizeof(lobby_player_names[0]));
-    plr = create_player_object(e.client_id, 4, reinterpret_cast<TPlyCharData *>(e.char_data));
+    plr = create_player_object(e.client_id, PLAYER_CONTROL_ROLE_REMOTE, reinterpret_cast<TPlyCharData *>(e.char_data));
     plr->guild_card_tag.copy_from((PlayerGuildCardTag *)e.tag);
     plr->reset_motion_fields();
     lobby_debug_printf_stub(lobby_debug_burst_player_format, e.client_id);
@@ -2603,7 +2642,7 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
     DateStamp date;
     void *p;
     TAdDialingMessageWindow *win;
-    s32 res;
+    server_connect_result res;
 
     if (TLobby::connection_lost == 0) {
         reset_controller_input_state();
@@ -2614,7 +2653,8 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
             init_idle_timeout_timer((u8 *)p, parent);
         }
         join_state_flag = 1;
-        win = TLobby::create_dialing_message_window(get_connection_message_text(7), 1);
+        win = TLobby::create_dialing_message_window(
+            get_connection_message_text(TEXT_CONNECTION_MESSAGES_CONNECTING_TO_DNS), 1);
         switch (lobby_server_choice_stub()) {
         case 0:
         case 1:
@@ -2632,16 +2672,16 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
             win->queue_destruction();
         }
         switch (res) {
-        case 0:
+        case SERVER_CONNECT_OK:
             return;
-        case 1:
-            TLobby::reset_state(8);
+        case SERVER_CONNECT_OPEN_FAILED:
+            TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERVER_CONNECT_FAILED);
             break;
-        case 2:
-            TLobby::reset_state(9);
+        case SERVER_CONNECT_RESOLVE_FAILED:
+            TLobby::reset_state(TEXT_ONLINE_MESSAGES_CHECK_PROVIDER_SETTINGS);
             break;
         default:
-            TLobby::reset_state(8);
+            TLobby::reset_state(TEXT_ONLINE_MESSAGES_SERVER_CONNECT_FAILED);
             break;
         }
     }

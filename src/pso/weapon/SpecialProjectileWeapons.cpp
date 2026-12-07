@@ -142,8 +142,8 @@ void TItemWeaponEvilCurst::on_equipped() {
 TItemWeaponEvilCurst::~TItemWeaponEvilCurst() {}
 
 TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(0x20);
-    set_weapon_flags(0x23);
+    effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
+    set_weapon_flags(WEAPON_FLAG_SPECIAL_AS_HEAVY | WEAPON_FLAG_NO_DEFAULT_ATTACK | WEAPON_FLAG_NO_DEFAULT_MODEL_DRAW);
     set_technique_roll_range(12);
     pad_1f8 = 0;
     swing_angle = 0;

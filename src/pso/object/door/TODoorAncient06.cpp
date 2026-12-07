@@ -21,9 +21,11 @@
 
 const char *door_ancient06_class_name = "TODoorAncient06";
 
+// clang-format off
 static CollisionBody door_ancient06_collision_body[1] = {
-    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, COLLISION_SHAPE_BOX, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT },
 };
+// clang-format on
 
 BmlResource *TODoorAncient06::bml_resource;
 NJS_TEXLIST **TODoorAncient06::texture_lists;
@@ -94,7 +96,7 @@ void TODoorAncient06::update_closed() {
         texlist = texture_lists[1];
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
             object_state = DOOR_OPENING;
-            set_indexed_flags(0, 8);
+            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
             play_sound_effect(0x4004B708, &position, 0, 0);
         }
     } else {
@@ -107,13 +109,13 @@ void TODoorAncient06::update_open() {
         texlist = texture_lists[1];
         if (is_any_player_within_radius_xz(10000.0f) != 1) {
             object_state = DOOR_CLOSING;
-            clear_player_status_flag(0, 8);
+            clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
             play_sound_effect(0x4004B708, &position, 0, 0);
         }
     } else {
         object_state = DOOR_CLOSING;
         texlist = texture_lists[0];
-        clear_player_status_flag(0, 8);
+        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
         play_sound_effect(0x4004B708, &position, 0, 0);
     }
 }

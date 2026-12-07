@@ -21,6 +21,103 @@ struct StelthBehaviorParams {
 };
 
 struct TObjEneMe3Stelth : public TObjEneDD_ST {
+    // The mode numbers, named after their handlers in dispatch_action.
+    enum mode_id {
+        MODE_RESET = 0,
+        MODE_FADE_IN = 1,
+        MODE_CHASE = 2,
+        MODE_AMBUSH = 3,
+        MODE_REVEAL = 4,
+        MODE_APPEAR = 5,
+        MODE_CHASE_TARGET = 6,
+        MODE_F_ATTACK = 7,
+        MODE_SWORD = 8,
+        MODE_BACKSTEP = 9,
+        MODE_VANISH = 10,
+        MODE_CAST_TECHNIQUE = 11,
+        MODE_WARP = 12,
+        MODE_WAIT = 13,
+        MODE_KNOCKBACK = 14,
+        MODE_DEATH = 15,
+        MODE_CAST_BARTA = 16,
+        MODE_STEALTH_ON = 17,
+        MODE_STEALTH_OFF = 18,
+    };
+
+    // The steps (state_step) of the handlers that run in several steps.
+    enum appear_step_id {
+        APPEAR_STEP_START = 0,
+        APPEAR_STEP_FALL = 1,
+        APPEAR_STEP_LAND = 2,
+        APPEAR_STEP_DONE = 3,
+    };
+
+    enum f_attack_step_id {
+        F_ATTACK_STEP_BLEND_IN = 0,
+        F_ATTACK_STEP_TURN = 1,
+        F_ATTACK_STEP_CHECK_PATH = 2,
+        F_ATTACK_STEP_LEAP = 3,
+        F_ATTACK_STEP_LAND = 4,
+        F_ATTACK_STEP_CANCEL = 5, // the leap is called off (blocked path, no ground there)
+    };
+
+    enum sword_step_id {
+        SWORD_STEP_SWING = 0,
+        SWORD_STEP_HOLD = 1,
+    };
+
+    enum backstep_step_id {
+        BACKSTEP_STEP_TURN = 0,
+        BACKSTEP_STEP_JUMP = 1,
+        BACKSTEP_STEP_LAND = 2,
+        BACKSTEP_STEP_DONE = 3,
+    };
+
+    enum cast_technique_step_id {
+        CAST_TECHNIQUE_STEP_CAST = 0,
+        CAST_TECHNIQUE_STEP_WAIT = 1,
+        CAST_TECHNIQUE_STEP_SUPPORT = 2, // Shifta, then Deband
+    };
+
+    enum vanish_step_id {
+        VANISH_STEP_MOTION_UNUSED = 0,
+        VANISH_STEP_FADE_OUT = 1,
+        VANISH_STEP_DONE = 2,
+    };
+
+    enum death_step_id {
+        DEATH_STEP_FALL_DOWN = 0,
+        DEATH_STEP_DELAY = 1,
+        DEATH_STEP_DESTROY = 2,
+    };
+
+    enum warp_step_id {
+        WARP_STEP_MOTION = 0,
+        WARP_STEP_FADE_OUT = 1,
+        WARP_STEP_DONE = 2,
+    };
+
+    enum stealth_on_step_id {
+        STEALTH_ON_STEP_START = 0,
+        STEALTH_ON_STEP_FADE = 1,
+        STEALTH_ON_STEP_FADED = 2,
+        STEALTH_ON_STEP_DONE = 3,
+    };
+
+    enum stealth_off_step_id {
+        STEALTH_OFF_STEP_START = 0,
+        STEALTH_OFF_STEP_FADE = 1,
+        STEALTH_OFF_STEP_FADED = 2,
+        STEALTH_OFF_STEP_DONE = 3,
+    };
+
+    enum cast_barta_step_id {
+        CAST_BARTA_STEP_AIM = 0,
+        CAST_BARTA_STEP_CAST = 1,
+        CAST_BARTA_STEP_WAIT = 2,
+        CAST_BARTA_STEP_DONE = 3,
+    };
+
     TObjEneMe3Stelth(TObject *parent);
     virtual ~TObjEneMe3Stelth();
     virtual s32 acquire_target(f32);
@@ -39,7 +136,7 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     virtual s32 clear_fade_if_flag_4();
     virtual void on_target_lost();
     virtual void apply_effect_pair();
-    // State 0 (the ctor enters it, state_vanish ends in it): back at home_position, intangible,
+    // MODE_RESET (the ctor enters it, state_vanish ends in it): back at home_position, intangible,
     // then fade_in or ambush after 5 steps (fade_in_start).
     virtual void state_reset(s32);
     virtual void setup_move();
@@ -63,7 +160,7 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     void run_task();
     // TObjEneDD fields its header does not declare yet (TObjEneBm5Wolf declares the same ones).
     s32 stealthed;
-    s32 fade_in_start; // parameters[0] 0 or 2: state 0 leads to fade_in (wait motion), else to ambush (t_wait)
+    s32 fade_in_start; // parameters[0] 0 or 2: RESET leads to FADE_IN (wait motion), else to ambush (t_wait)
     s32 variant_index;
     s32 behavior_flags;
     f32 body_y;

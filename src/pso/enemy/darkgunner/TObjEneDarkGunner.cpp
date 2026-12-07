@@ -159,9 +159,11 @@ EnemyMoveParams dark_gunner_movement_params[2] = {
     { 80.0f, 0.27777776f, 0x400, { 0x1E0000, 0, 1, 0 } },
 };
 
+// clang-format off
 CollisionBody dark_gunner_collision_bodies[1] = {
-    { { 0.0f, 3.5f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 3.5f, 0.0f }, 10.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 
 __declspec(section ".data") NJS_ARGB dark_gunner_constant_material = { 0.0f, 0.0f, 0.0f, 0.0f };
 
@@ -275,7 +277,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     initialize_enemy_photon_effect(this);
     variant = 0;
     set_param(RT_INDEX_DARK_GUNNER);
-    add_target_attributes(8);
+    add_target_attributes(TARGET_ATTRIBUTE_DARK);
     state36C = set_data->state;
     resetTimer = 15;
     timer = resetTimer;
@@ -300,15 +302,15 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     referenceHp = hp;
     update_prev_position();
     behavior_flags = 0x550000;
-    set_actor_flags(0x04040000);
+    set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
     rotation.z = ANGLE_DEGREES(180);
     render_y_offset = 0.0f;
     hover_speed = 0.0f;
     hover_height = 0.0f;
     trail_emitter = NULL;
     glow_emitter = NULL;
-    bodies->flags |= 4;
-    bodies->flags &= ~2;
+    bodies->flags |= COLLISION_BODY_HIGH;
+    bodies->flags &= ~COLLISION_BODY_LOW;
     pad_39e = 0;
     for (i = 0; i < ARRAY_COUNT(children); i++) {
         children[i] = NULL;
@@ -397,7 +399,7 @@ void TObjEneDarkGunner::run_task() {
         run_death_reaction();
     } else if (was_hit()) {
         run_hit_reaction();
-    } else if (test_actor_flags(0x100)) {
+    } else if (test_actor_flags(ACTOR_FLAG_ATTACK_MISSED)) {
         run_miss_reaction();
     }
     update_attack_stat_status();
@@ -439,12 +441,12 @@ void TObjEneDarkGunner::run_task() {
         return;
     }
     if (mode != next_action) {
-        if ((s32)state != -1) {
-            state = -1;
+        if ((s32)state != STATE_LEAVE) {
+            state = STATE_LEAVE;
             update_state();
         }
         mode = next_action;
-        state = 0;
+        state = STATE_ENTER;
     }
     update_state();
     update_prev_position();
@@ -469,9 +471,9 @@ void TObjEneDarkGunner::run_task() {
 void TObjEneDarkGunner::return_home_or_wait() {
     s32 next_mode;
     if (xz_distance_squared(&position, &home_position) > 100.0f) {
-        next_mode = 8;
+        next_mode = MODE_RETURN_HOME;
     } else {
-        next_mode = 0;
+        next_mode = MODE_WAIT;
     }
     update_if_active(next_mode);
 }
@@ -482,28 +484,28 @@ extern "C" {
 
 void TObjEneDarkGunner::update_wait() {
     switch (state) {
-    case 0:
+    case STATE_ENTER:
         if (behavior_flags & 0x10000) {
-            actorFlags |= 0x04040000;
+            actorFlags |= ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE;
             rotation.z = ANGLE_DEGREES(180);
-            state = 1;
+            state = WAIT_STEP_CEILING;
         } else {
             requested_action = 0;
-            state = 2;
+            state = WAIT_STEP_GROUND;
         }
         behavior_flags |= 0x400000;
         advance_animation();
         break;
-    case 1:
+    case WAIT_STEP_CEILING:
         break;
-    case -1:
+    case STATE_LEAVE:
         break;
     }
 }
 
 void TObjEneDarkGunner::start_move() {
     if (!(actorFlags & ACTOR_FLAG_DEAD)) {
-        update_if_active(1);
+        update_if_active(MODE_MOVE);
         behavior_flags |= 0x20000;
     }
 }
@@ -515,9 +517,9 @@ void TObjEneDarkGunner::start_move() {
 extern "C" {
 
 void TObjEneDarkGunner::update_move() {
-    clear_actor_flags(0x40000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         behavior_flags &= ~0x00200000;
         behavior_flags |= 0x400000;
         if (behavior_flags & 0x10000) {
@@ -525,74 +527,74 @@ void TObjEneDarkGunner::update_move() {
             velocity.z = 0.0f;
             velocity.y = 0.0f;
             velocity.x = 0.0f;
-            state = 1;
+            state = MOVE_STEP_DROP;
         } else {
-            actorFlags &= 0xFBFBFFFF;
-            state = 3;
+            actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+            state = MOVE_STEP_IDLE;
         }
         break;
-    case 1:
+    case MOVE_STEP_DROP:
         apply_actor_gravity(this, NULL, 0.0f);
         rotation.z -= 0x1000;
         if (rotation.z < 0) {
             rotation.z = 0;
         }
-        if (actorFlags & 0x800000) {
+        if (actorFlags & ACTOR_FLAG_ON_GROUND) {
             rotation.z = 0;
             requested_action = 2;
-            state = 2;
-            actorFlags &= 0xFBFBFFFF;
-            bodies->flags &= ~4;
-            bodies->flags |= 2;
+            state = MOVE_STEP_LAND;
+            actorFlags &= ~(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
+            bodies->flags &= ~COLLISION_BODY_HIGH;
+            bodies->flags |= COLLISION_BODY_LOW;
             spawn_hamon_effects(15, 0, 2.2f);
             spawn_hamon_effects(15, 3, 2.0f);
             spawn_hamon_effects(15, 6, 1.8f);
         }
         break;
-    case 2:
+    case MOVE_STEP_LAND:
         apply_actor_gravity(this, NULL, 0.0f);
         if (requested_action == 0) {
-            state = 3;
+            state = MOVE_STEP_IDLE;
         }
         break;
-    case 3:
+    case MOVE_STEP_IDLE:
         rotation.z = 0;
-        bodies->flags &= ~4;
-        bodies->flags |= 2;
+        bodies->flags &= ~COLLISION_BODY_HIGH;
+        bodies->flags |= COLLISION_BODY_LOW;
         advance_animation();
         if (behavior_flags & 0x20000) {
             behavior_flags &= ~0x20000;
             behavior_flags |= 0x80000;
             if (behavior_flags & 0x40000) {
                 behavior_flags &= ~0x40000;
-                state = 4;
+                state = MOVE_STEP_START_SLIDE;
             } else {
                 spin_count = 0;
-                state = 6;
+                state = MOVE_STEP_SPIN;
             }
         } else {
             behavior_flags &= ~0x80000;
         }
         break;
-    case 6:
+    case MOVE_STEP_SPIN:
         rotation.y += 0x555;
         spin_count++;
         if (spin_count >= 4) {
-            state = 4;
+            state = MOVE_STEP_START_SLIDE;
         }
         break;
-    case 4:
+    case MOVE_STEP_START_SLIDE:
         move_heading = rotation.y;
         move_speed = get_float_parameter(0);
         move_distance = 0.0f;
         turn_delay = 0;
         pad_39e = 0;
         requested_action = 1;
-        state = 5;
+        state = MOVE_STEP_SLIDE;
         rotation.z = 0;
-        bodies->flags &= ~4;
-        bodies->flags |= 2;
-    case 5:
+        bodies->flags &= ~COLLISION_BODY_HIGH;
+        bodies->flags |= COLLISION_BODY_LOW;
+    case MOVE_STEP_SLIDE:
         advance_animation();
         enemy_set_heading_velocity(move_speed, this, move_heading);
         step_along_ground();
@@ -600,12 +602,12 @@ void TObjEneDarkGunner::update_move() {
         move_speed = max_f32(-0.2f + move_speed, 0.5f);
         if (move_distance >= get_float_parameter(1)) {
             behavior_flags &= ~0x80000;
-            state = 3;
+            state = MOVE_STEP_IDLE;
         }
         play_persistent_sound(0x4003AD28, this, &position, 0, 0);
         if (turn_delay > 0) {
             turn_delay--;
-            if (bodies->flags & 0x300000) {
+            if (bodies->flags & (COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 move_heading += ANGLE_DEGREES(90);
                 turn_delay = 5;
             }
@@ -615,7 +617,7 @@ void TObjEneDarkGunner::update_move() {
         }
         apply_actor_gravity(this, NULL, 0.0f);
         break;
-    case -1:
+    case STATE_LEAVE:
         break;
     }
     update_collisions();
@@ -631,16 +633,16 @@ extern "C" {
 
 void TObjEneDarkGunner::update_attack() {
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         actorFlags |= 0x200000;
         behavior_flags &= 0xFFB7FFFF;
         attack_count = 0;
         requested_action = 3;
         play_sound_effect(0x4003B52F, &position, 0, 0);
         play_sound_effect(0x4003AD29, &position, 0, 0);
-        state = 1;
+        state = ATTACK_STEP_OPEN;
         break;
-    case 1:
+    case ATTACK_STEP_OPEN:
         if (frame >= 5.0f) {
             hover_speed = 1.6088889f;
         }
@@ -648,7 +650,7 @@ void TObjEneDarkGunner::update_attack() {
             break;
         behavior_flags |= 0x200000;
         attack_timer = get_int_parameter(0);
-        state = 2;
+        state = ATTACK_STEP_CHARGE;
         play_sound_effect(0x4003B52A, &position, 0, 0);
         {
             s32 i;
@@ -657,7 +659,7 @@ void TObjEneDarkGunner::update_attack() {
             }
         }
         break;
-    case 2:
+    case ATTACK_STEP_CHARGE:
         hover_speed = 1.6088889f;
         if (--attack_timer > 0)
             break;
@@ -673,45 +675,45 @@ void TObjEneDarkGunner::update_attack() {
                 }
             }
         }
-        state = 3;
+        state = ATTACK_STEP_FLASH;
         if (is_death_gunner()) {
             spawn_particle_effect(&shadow_pos, 216);
         } else {
             spawn_particle_effect(&shadow_pos, 210);
         }
         break;
-    case 3:
+    case ATTACK_STEP_FLASH:
         hover_speed = 1.6088889f;
         if (--attack_timer > 0)
             break;
         attack_count++;
         attack_timer = 15;
-        state = 4;
+        state = ATTACK_STEP_RECOIL;
         find_target_in_range(200.0f);
         if (targetId == NO_ENTITY_ID)
             break;
         new TObjEneDarkGunnerShot(this, &shadow_pos, &target->body_center);
         play_sound_effect(0x40039E2B, &position, 0, 0);
         break;
-    case 4:
+    case ATTACK_STEP_RECOIL:
         hover_speed = 1.6088889f;
         if (--attack_timer > 0)
             break;
-        state = 5;
+        state = ATTACK_STEP_CLOSE;
         requested_action = 13;
         hover_speed = 0.0f;
         break;
-    case 5:
+    case ATTACK_STEP_CLOSE:
         if (requested_action != 0)
             break;
         if (attack_count < 2) {
-            state = 1;
+            state = ATTACK_STEP_OPEN;
             requested_action = 3;
             break;
         }
-        update_if_active(1);
+        update_if_active(MODE_MOVE);
         break;
-    case -1:
+    case STATE_LEAVE:
         behavior_flags &= ~0x200000;
         actorFlags &= ~0x200000;
         {
@@ -726,7 +728,7 @@ void TObjEneDarkGunner::update_attack() {
         }
         break;
     }
-    clear_actor_flags(0x40000);
+    clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
     advance_animation();
     apply_actor_gravity(this, NULL, 0.0f);
     update_collisions();
@@ -742,13 +744,13 @@ void TObjEneDarkGunner::run_hit_reaction() {
     s16 cur_mode;
     TObjEneDarkGunCenter *center;
     cur_mode = this->mode;
-    if (cur_mode != 4) {
-        if ((cur_mode == 2) && is_death_gunner() &&
+    if (cur_mode != MODE_DAMAGE) {
+        if ((cur_mode == MODE_ATTACK) && is_death_gunner() &&
             (center = (TObjEneDarkGunCenter *)get_enemy_entity(center_id)) != NULL) {
             center->hide_gunners();
             return;
         }
-        this->set_state(4);
+        this->set_state(MODE_DAMAGE);
     }
 }
 
@@ -756,7 +758,7 @@ void TObjEneDarkGunner::update_damage() {
     f32 limit;
     f32 speed;
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         actorFlags = actorFlags & 0xFFDFFFFF;
         if (behavior_flags & 0x800000) {
             requested_action = 9;
@@ -773,8 +775,8 @@ void TObjEneDarkGunner::update_damage() {
             spawn_particle_effect(&body_center, 215);
         }
         pad_39e = 0;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         velocity.x *= 0.95;
         velocity.z *= 0.95;
         advance_animation();
@@ -792,13 +794,13 @@ void TObjEneDarkGunner::update_damage() {
         apply_actor_gravity(this, NULL, 0.0f);
         update_collisions();
         if (action_flags != 8U) {
-            clear_actor_flags(0x40300);
+            clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED | ACTOR_FLAG_HIT | ACTOR_FLAG_UNTARGETABLE);
             behavior_flags = behavior_flags & 0xFF7FFFFE;
             referenceHp = hp;
             start_move();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         behavior_flags = behavior_flags & 0xFFFFFFFE;
         break;
     }
@@ -809,7 +811,7 @@ void TObjEneDarkGunner::update_damage() {
 void TObjEneDarkGunner::update_dying() {
     behavior_flags &= 0xFF07FFFF;
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         requested_action = 7;
         refresh_lobby_state();
         send_entity_set_flags();
@@ -817,9 +819,9 @@ void TObjEneDarkGunner::update_dying() {
         create_particle_emitter_pair(&body_center);
         behavior_flags |= 4;
         play_sound_effect(0x4003AD37, &position, 0, 0);
-        state = 1;
+        state = STATE_RUN;
         break;
-    case 1:
+    case STATE_RUN:
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
         if (render_control.decay_value_toward_floor() == 1) {
@@ -827,7 +829,7 @@ void TObjEneDarkGunner::update_dying() {
             queue_destruction();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         break;
     }
 }
@@ -839,7 +841,7 @@ void TObjEneDarkGunner::render() {
     BOOL cancel;
     s32 i;
 
-    if (!test_actor_flags(0x02000000)) {
+    if (!test_actor_flags(ACTOR_FLAG_HIDDEN)) {
         view = classify_actor_view_detail(150.0f, 400.0f, 15.0f);
         if (view != 0) {
             select_actor_lighting(this);
@@ -908,7 +910,7 @@ void TObjEneDarkGunner::render() {
                     }
                 }
             }
-            if (!test_actor_flags(ACTOR_FLAG_DEAD) && drawn != 0 && test_actor_flags(0x800000)) {
+            if (!test_actor_flags(ACTOR_FLAG_DEAD) && drawn != 0 && test_actor_flags(ACTOR_FLAG_ON_GROUND)) {
                 Vec offset = dark_gunner_shadow_scale;
                 draw_ground_shadow(&offset, 0);
             }
@@ -965,16 +967,16 @@ void TObjEneDarkGunner::run_miss_reaction() {
 void TObjEneDarkGunner::update_state_machine() {
     s16 left;
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         behavior_flags = behavior_flags | 1;
-        clear_actor_flags(0x100);
+        clear_actor_flags(ACTOR_FLAG_ATTACK_MISSED);
         timer = resetTimer;
         requested_action = 0;
         actorFlags = actorFlags & 0xFF9FFFFF;
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
-        if (!(actorFlags & 0x800000)) {
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, NULL, 0.0f);
         }
         update_collisions();
@@ -986,7 +988,7 @@ void TObjEneDarkGunner::update_state_machine() {
             start_move();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         break;
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -1006,7 +1008,7 @@ void TObjEneDarkGunner::update_hover() {
     lo = 5.0f + hover_height;
     t.y = lo + render_y_offset;
     matrix_mult_vec(0, &t, &shadow_pos);
-    if (mode == 2) {
+    if (mode == MODE_ATTACK) {
         for (i = 0; i < ARRAY_COUNT(dark_gunner_child_local_offsets); i++) {
             matrix_mult_vec(0, &dark_gunner_child_local_offsets[i], &child_offsets[i]);
         }
@@ -1016,28 +1018,28 @@ void TObjEneDarkGunner::update_hover() {
 
 void TObjEneDarkGunner::update_state() {
     switch (mode) {
-    case 0:
+    case MODE_WAIT:
         update_wait();
         return;
-    case 1:
+    case MODE_MOVE:
         update_move();
         return;
-    case 2:
+    case MODE_ATTACK:
         update_attack();
         return;
-    case 4:
+    case MODE_DAMAGE:
         update_damage();
         return;
-    case 3:
+    case MODE_MISS:
         update_state_machine();
         return;
-    case 5:
+    case MODE_DYING:
         update_dying();
         return;
-    case 6:
+    case MODE_HIDE:
         update_hide_sequence();
         return;
-    case 8:
+    case MODE_RETURN_HOME:
         update_return_home();
         break;
     }
@@ -1045,7 +1047,7 @@ void TObjEneDarkGunner::update_state() {
 
 void TObjEneDarkGunner::start_hide() {
     if (!(actorFlags & ACTOR_FLAG_DEAD) && !(behavior_flags & 0x800000)) {
-        update_if_active(6);
+        update_if_active(MODE_HIDE);
     }
 }
 
@@ -1053,16 +1055,16 @@ void TObjEneDarkGunner::update_hide_sequence() {
     s32 left;
 
     switch ((s32)state) {
-    case 0:
+    case STATE_ENTER:
         clear_actor_flags(0x240300);
         behavior_flags |= 0x800000;
         behavior_flags &= ~0x480000;
         this->requested_action = 8;
         hide_timer = get_int_parameter(1);
-        state = 1;
-    case 1:
+        state = STATE_RUN;
+    case STATE_RUN:
         advance_animation();
-        if (!(this->actorFlags & 0x800000)) {
+        if (!(this->actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, (s32 *)(0), 0.0f);
         }
         update_collisions();
@@ -1072,7 +1074,7 @@ void TObjEneDarkGunner::update_hide_sequence() {
             start_move();
         }
         break;
-    case -1:
+    case STATE_LEAVE:
         behavior_flags &= 0xFF7FFFFF;
         break;
     }
@@ -1082,16 +1084,16 @@ void TObjEneDarkGunner::update_hide_sequence() {
 
 void TObjEneDarkGunner::update_return_home() {
     switch ((s32)state) {
-    case -1:
+    case STATE_LEAVE:
         break;
-    case 0:
+    case STATE_ENTER:
         behavior_flags &= ~0x200000;
         behavior_flags |= 0x480000;
         requested_action = 0;
-        state = 1;
-    case 1: {
+        state = STATE_RUN;
+    case STATE_RUN: {
         advance_animation();
-        if (!(actorFlags & 0x800000)) {
+        if (!(actorFlags & ACTOR_FLAG_ON_GROUND)) {
             apply_actor_gravity(this, (s32 *)(0), 0.0f);
         }
         calc_velocity_toward_destination(this, position, home_position, get_float_parameter(0));

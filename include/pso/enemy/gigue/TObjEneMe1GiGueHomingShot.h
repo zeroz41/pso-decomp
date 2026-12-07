@@ -10,6 +10,11 @@ class TParticleCtrl;
 // (made by TObjEneMe1GiGue; it overrides only the dtor and run_task).
 class TObjEneMe1GiGueHomingShot : public TObjCollidable {
 public:
+    enum state_id {
+        STATE_WAIT = 0,
+        STATE_FLY = 1,
+    };
+
     TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, Angle3 *angles, s32 delay, s32 double_hit, u16 src_id);
     virtual ~TObjEneMe1GiGueHomingShot();
     virtual void run_task();
@@ -23,7 +28,7 @@ public:
     f32 speed;
     TParticleCtrl *ptcl0;
     TParticleCtrl *ptcl1;
-    s32 state;
+    state_id state;
     s32 double_hit; // 1: a second ATTACK_KIND_CONFUSE hit follows
     u16 target_id;
     u16 src_id;

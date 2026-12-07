@@ -82,15 +82,15 @@ void TQuadSpriteSclColRot::render() {
             pos.x = n->pos.x + n->offset.x;
             pos.y = n->pos.y + n->offset.y;
             pos.z = n->pos.z + n->offset.z;
-            if (n->type != 1) {
+            if (n->type != QUAD_SPRITE_SCREEN_SPACE) {
                 transform_point_by_current_matrix(&pos.x, &out);
                 out.y = -out.y;
             } else {
                 VecCopy(&out, &pos);
             }
-            if (out.z <= one || n->type == 1) {
+            if (out.z <= one || n->type == QUAD_SPRITE_SCREEN_SPACE) {
                 set_constant_material_color(n->color);
-                if (n->type != 1) {
+                if (n->type != QUAD_SPRITE_SCREEN_SPACE) {
                     d = 1.0f / -out.z;
                     sx = sh * d;
                     sy = sw * d;
