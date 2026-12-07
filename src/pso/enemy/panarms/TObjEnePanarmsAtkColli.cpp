@@ -248,13 +248,13 @@ TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, V
         radius = 5.0f;
         radius_growth = 1.0416666f;
         lifetime = 12;
-        speed = *(const volatile f32 *)&panarms_beam_up_speed;
+        speed = *(const f32 *)&panarms_beam_up_speed;
         break;
     case 1:
         radius = 5.0f;
         radius_growth = 0.0f;
         lifetime = 12;
-        speed = *(const volatile f32 *)&panarms_beam_down_speed;
+        speed = *(const f32 *)&panarms_beam_down_speed;
         break;
     }
     this->velocity.x *= speed;

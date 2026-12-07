@@ -219,7 +219,7 @@ s32 get_current_floor(void) {
 
 f32 SubtractiveRng::next_ratio() {
     const u32 sample = static_cast<u32>(next());
-    return (f32)(sample >> 16) / *(const volatile f32 *)&subtractive_rng_ratio_divisor;
+    return (f32)(sample >> 16) / *(const f32 *)&subtractive_rng_ratio_divisor;
 }
 
 BOOL is_split_screen(void) {
