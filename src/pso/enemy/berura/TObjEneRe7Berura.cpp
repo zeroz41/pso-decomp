@@ -898,7 +898,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
         case 0:
             if (enemy_has_live_target() != 0) {
                 target_angle =
-                    (s32)(u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
+                    (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
             } else {
                 target_angle = rotation.y;
             }
@@ -920,8 +920,8 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
                     counter = 3;
                 } else {
                     if (enemy_has_live_target() != 0) {
-                        target_angle = (s32)(u16)(s32)(RADIANS_TO_ANGLE *
-                                                       atan2_float(destination_direction.x, destination_direction.z));
+                        target_angle = (u16)(s32)(RADIANS_TO_ANGLE *
+                                                  atan2_float(destination_direction.x, destination_direction.z));
                     } else {
                         target_angle = rotation.y;
                     }

@@ -1277,7 +1277,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
                 target_angle =
-                    (s32)(u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
+                    (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                 state_timer = 1;
             } else {
                 state_timer = 4;
@@ -1299,8 +1299,8 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
                         if (select_farthest_visible_player() != 0) {
                             this->enemy_copy_target_destination();
                             this->update_velocity();
-                            target_angle = (s32)(u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x,
-                                                                                          destination_direction.z));
+                            target_angle = (u16)(s32)(RADIANS_TO_ANGLE *
+                                                      atan2_float(destination_direction.x, destination_direction.z));
                             state_timer = 0;
                             this->requested_action = 1;
                         } else {
