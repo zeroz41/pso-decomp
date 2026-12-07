@@ -7,6 +7,8 @@
 #include <dolphin/mtx.h>
 #include "fused.h"
 
+class TParticleCtrl;
+
 class TObjDFBeamCursor : public TObject {
 public:
     TObjDFBeamCursor(TObject *parent, const Vec *position);
@@ -30,7 +32,7 @@ public:
     Vec target;
     Vec vel;
     f32 speed;
-    void *model; // its particle emitter
+    TParticleCtrl *model; // its particle emitter
     s32 timer;
     static const char *name;
 };

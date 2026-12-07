@@ -566,9 +566,9 @@ TParticleCtrl *create_oneshot_particle_emitter(const Vec *pos, Angle3 *dir, s32 
     return 0;
 }
 
-void TParticleCtrl::release(void *emitter) {
+void TParticleCtrl::release(TParticleCtrl *emitter) {
     if (emitter != NULL) {
-        ((TParticleCtrl *)emitter)->queue_destruction();
+        emitter->queue_destruction();
     }
 }
 

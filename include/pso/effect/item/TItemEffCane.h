@@ -5,6 +5,7 @@
 #include <stddef.h>
 
 struct TItem;
+class TParticleCtrl;
 
 class TItemEffCane : public TObject {
 public:
@@ -17,7 +18,7 @@ public:
     static void spawn_pair(TObject *parent, TItem *item, s32 first_attachment, s32 second_attachment);
 
     s32 attachment_index;
-    void *effect;
+    TParticleCtrl *effect;
     s32 item_id;
 
     static const char *class_name;

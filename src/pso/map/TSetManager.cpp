@@ -241,18 +241,18 @@ void ChallengeEventCommand::append() const {
 void select_event_shuffle_table(s16 id) {
     EventShuffleTableIndexEntry e;
     EventShuffleTableHeader hdr = *(EventShuffleTableHeader *)destroy_event_data;
-    u8 *table;
+    EventShuffleTableIndexEntry *table;
     s32 lo;
     s32 hi;
     s32 mid;
 
     hdr.bswap();
-    table = destroy_event_data + hdr.table;
+    table = (EventShuffleTableIndexEntry *)(destroy_event_data + hdr.table);
     lo = 0;
     hi = hdr.count - 1;
     while (lo < hi) {
         mid = (lo + hi) / 2;
-        copy_event_table_entry(&e, table + mid * 8);
+        copy_event_table_entry(&e, &table[mid]);
         bswap_event_table_entry(&e);
         if (e.id < id) {
             lo = mid + 1;
@@ -260,7 +260,7 @@ void select_event_shuffle_table(s16 id) {
             hi = mid;
         }
     }
-    copy_event_table_entry(&e, table + lo * 8);
+    copy_event_table_entry(&e, &table[lo]);
     bswap_event_table_entry(&e);
     if (e.id == id) {
         destroy_event_entries = (DestroyEventShuffleTableEntry *)((uaddr)destroy_event_data + hdr.data + e.offset);
@@ -581,9 +581,7 @@ void bswap_event_table_entry(EventShuffleTableIndexEntry *entry) {
     bswap_32((u32 *)&entry->offset);
 }
 
-void copy_event_table_entry(void *dst, void *src) {
-    EventShuffleTableIndexEntry *to = (EventShuffleTableIndexEntry *)dst;
-    EventShuffleTableIndexEntry *from = (EventShuffleTableIndexEntry *)src;
+void copy_event_table_entry(EventShuffleTableIndexEntry *to, EventShuffleTableIndexEntry *from) {
     to->id = from->id;
     to->count = from->count;
     to->offset = from->offset;

@@ -43,7 +43,7 @@ void TItemEffCane::run_task() {
         return;
     }
     item->get_joint_position(attachment_index, &position);
-    ((TParticleCtrl *)effect)->set_position(&position);
+    effect->set_position(&position);
 }
 
 void TItemEffCane::spawn_pair(TObject *parent, TItem *item, s32 first_attachment, s32 second_attachment) {

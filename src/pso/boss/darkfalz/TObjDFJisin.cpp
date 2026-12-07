@@ -497,7 +497,7 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
     speed = 1.0f;
     timer = 150;
     if ((model = create_particle_emitter(&pos, 175)) != NULL) {
-        ((TParticleCtrl *)model)->set_flags(0x40);
+        model->set_flags(0x40);
     }
 }
 
@@ -535,7 +535,7 @@ void TObjDFRecBall::run_task() {
     vel.y = speed * __fmadds(0.9f, vel.y, 0.100000024f * d.y);
     vel.z = speed * __fmadds(0.9f, vel.z, 0.100000024f * d.z);
     vec3_add_to(&pos, &vel);
-    ((TParticleCtrl *)model)->set_position(&pos);
+    model->set_position(&pos);
     if (xyz_distance(&pos, &target) <= speed) {
         queue_destruction();
     }
