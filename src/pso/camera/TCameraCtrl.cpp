@@ -788,20 +788,13 @@ s32 restore_player_cameras(void) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TCameraCtrl::release_photon_blast_camera() {
-    s32 flags;
     if (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_PHOTON_BLAST) {
-        flags = TCameraCtrl::view_state.flags & ~CAMERA_VIEW_FLAG_PHOTON_BLAST;
-        TCameraCtrl::view_state.flags = flags;
-        TCameraCtrl::view_state.flags = flags | CAMERA_VIEW_FLAG_RESTORE;
+        TCameraCtrl::view_state.flags &= ~CAMERA_VIEW_FLAG_PHOTON_BLAST;
+        TCameraCtrl::view_state.flags |= CAMERA_VIEW_FLAG_RESTORE;
     }
     return 0;
 }
-
-#pragma pop
 
 void set_active_camera_pose_from_params(CameraParams *params) {
     TCameraController *controller;
@@ -1035,26 +1028,19 @@ s32 CameraViewParams::begin_override() {
     return 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TCameraCtrl::reset_viewport_scissor() {
     // Scissor rectangle in 32-pixel tiles: the full 640x480 screen.
     TileRect rect = { 0.0f, 0.0f, 20.0f, 15.0f };
     if (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_VIEW_PARAMS_APPLIED) {
-        TCameraCtrl::view_state.flags = TCameraCtrl::view_state.flags & ~CAMERA_VIEW_FLAG_VIEW_PARAMS_APPLIED;
+        TCameraCtrl::view_state.flags &= ~CAMERA_VIEW_FLAG_VIEW_PARAMS_APPLIED;
     }
     set_viewport_scissor(0, &rect);
 }
 
-#pragma pop
-#pragma push
-#pragma opt_common_subs off
-
 void end_view_override() {
     CameraViewParams view;
     if (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_VIEW_OVERRIDE) {
-        TCameraCtrl::view_state.flags = TCameraCtrl::view_state.flags & ~CAMERA_VIEW_FLAG_VIEW_OVERRIDE;
+        TCameraCtrl::view_state.flags &= ~CAMERA_VIEW_FLAG_VIEW_OVERRIDE;
     }
     view.screen.projection.center_x = 320.0f;
     view.screen.projection.center_y = 240.0f;
@@ -1068,8 +1054,6 @@ void end_view_override() {
     view.view_scale[1] = 0.85f;
     view.apply();
 }
-
-#pragma pop
 
 void TCameraCtrl::init_default_view() {
     CameraViewParams view;
