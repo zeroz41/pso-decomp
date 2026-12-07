@@ -3804,9 +3804,6 @@ int TBoss2DeRolLe::run_demo_task() {
     return this->get_target_info();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TBoss2DeRolLe::render_body() {
     s32 i;
     NJS_MOTION *motion;
@@ -3836,12 +3833,12 @@ void TBoss2DeRolLe::render_body() {
     motion = motion_list[action_table[idx].motion].motion;
     if (test_previous_buttons_packed(&controller_input_state.controllers[2], BUTTON_A)) {
         max = motion->nbFrame - 1;
-        this->frame = this->frame + parameters[2];
+        this->frame += parameters[2];
         while (this->frame < 0.0f) {
-            this->frame = this->frame + max;
+            this->frame += max;
         }
         while (this->frame > max) {
-            this->frame = this->frame - max;
+            this->frame -= max;
         }
         frame = this->frame;
     } else {
@@ -3860,5 +3857,3 @@ void TBoss2DeRolLe::render_body() {
     current_scene_light->debug_scene_light_hook();
     pop_matrix();
 }
-
-#pragma pop
