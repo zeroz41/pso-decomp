@@ -444,21 +444,13 @@ s32 TObjEneSlime::try_spawn_child(Vec *position) {
     return this->spawn_slime_in_slot(i, &pos, &dir);
 }
 
-#pragma push
-
 TObjEneSlimeOne *TObjEneSlimeOne::create(TObjEneSlime *owner, EnemyPlacement *set_data) {
     return new TObjEneSlimeOne(new TObjControl(tl_04), owner, set_data);
 }
 
-#pragma pop
-
-#pragma push
-
 TObjEneSlimeOne *TObjEneSlimeOne::create(TObjEneSlime *owner, EnemyPlacement *set_data, const Vec *velocity) {
     return new TObjEneSlimeOne(new TObjControl(tl_04), owner, set_data, velocity);
 }
-
-#pragma pop
 
 #pragma push
 
@@ -482,10 +474,6 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
 
 #pragma pop
 
-#pragma push
-
-#pragma opt_common_subs off
-
 TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlacement *set_data, const Vec *velocity)
     : TObjEnemy(parent) {
     EnemyStateRecord state;
@@ -502,8 +490,6 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
     initialize_slime_instance_state();
     set_state(14);
 }
-
-#pragma pop
 
 void TObjEneSlimeOne::initialize_slime_instance_state() {
     this->model_archive = TObjEneSlimeOne::get_instance();
@@ -1356,8 +1342,6 @@ TObjEneSlimeWaterBomb::TObjEneSlimeWaterBomb(TObjEneSlimeOne *parent, TObjEneSli
 
 #pragma pop
 
-#pragma push
-
 TObjEneSlimeWaterBomb::~TObjEneSlimeWaterBomb() {
     if (particle != NULL) {
         TParticleCtrl::release(particle);
@@ -1365,17 +1349,9 @@ TObjEneSlimeWaterBomb::~TObjEneSlimeWaterBomb() {
     }
 }
 
-#pragma pop
-
-#pragma push
-
 TObjEneSlimeWaterBomb *TObjEneSlimeWaterBomb::create(TObjEneSlimeOne *parent, TObjEneSlimeOne *owner) {
     return new TObjEneSlimeWaterBomb(parent, owner);
 }
-
-#pragma pop
-
-#pragma push
 
 void TObjEneSlimeWaterBomb::run_task() {
     s32 die = 0;
@@ -1412,11 +1388,6 @@ void TObjEneSlimeWaterBomb::run_task() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneSlimeWaterBomb::render() {
     Vec shadow_scale;
     s32 angle_x;
@@ -1441,10 +1412,6 @@ void TObjEneSlimeWaterBomb::render() {
     draw_blob_shadow(0);
     pop_matrix();
 }
-
-#pragma pop
-
-#pragma push
 
 s32 TObjEneSlimeWaterBomb::check_hits() {
     s32 hit;
@@ -1481,10 +1448,7 @@ s32 TObjEneSlimeWaterBomb::check_hits() {
     return hit;
 }
 
-#pragma pop
-
 extern "C" const char slime_tail_attack_class_name_string[] = "TObjEneSlimeTailAttack";
-#pragma push
 
 TObjEneSlimeTailAttack::TObjEneSlimeTailAttack(TObject *parent, const Vec *position, s32 angle, TObjEneSlimeOne *owner)
     : TObjEnemy(parent) {
@@ -1509,22 +1473,12 @@ TObjEneSlimeTailAttack::TObjEneSlimeTailAttack(TObject *parent, const Vec *posit
     fade = 1.0f;
 }
 
-#pragma pop
-
-#pragma push
-
 TObjEneSlimeTailAttack::~TObjEneSlimeTailAttack() {}
-
-#pragma pop
-
-#pragma push
 
 TObjEneSlimeTailAttack *TObjEneSlimeTailAttack::create(TObjEneSlimeOne *, const Vec *position, s32 angle,
                                                        TObjEneSlimeOne *owner) {
     return new TObjEneSlimeTailAttack(new TObjControl(tl_04), position, angle, owner);
 }
-
-#pragma pop
 
 #pragma fp_contract on
 
@@ -1553,8 +1507,6 @@ void TObjEneSlimeTailAttack::run_task() {
 }
 
 #pragma fp_contract reset
-
-#pragma push
 
 s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     DirectAttackPayload hit;
@@ -1605,11 +1557,6 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     return result;
 }
 
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-
 void TObjEneSlimeTailAttack::render() {
     f32 frame;
     f32 segment_frames;
@@ -1628,11 +1575,6 @@ void TObjEneSlimeTailAttack::render() {
         draw_blob_shadows();
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
 
 void TObjEneSlimeTailAttack::draw_body() {
     push_matrix();
@@ -1659,8 +1601,6 @@ void TObjEneSlimeTailAttack::draw_body() {
     }
     pop_matrix();
 }
-
-#pragma pop
 
 #pragma fp_contract on
 

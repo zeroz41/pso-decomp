@@ -373,10 +373,6 @@ void TObjEneMorfos::update_body_colliders() {
     this->bodies->offset.y = (f32)(this->body_center.y - position.y);
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjEneMorfos::init_target_offsets() {
     if ((s32)this->variant <= 0) {
         can_walk = 1;
@@ -394,8 +390,6 @@ void TObjEneMorfos::init_target_offsets() {
     wall_chance = (f32)(0.1f + parameters[2]);
     burst_chance = (f32)(0.1f + parameters[3]);
 }
-
-#pragma pop
 
 void TObjEneMorfos::load_params() {
     morfos_projectile_speed = morfos_param_table->projectile_speed;
@@ -1290,9 +1284,6 @@ s32 TObjEneMorfos::render_model_if_visible() {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMorfos::draw_body() {
     if ((s32)main_task.get_task_flags() & 0x200) {
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(morfos_instance->models[2].texlist));
@@ -1311,8 +1302,6 @@ void TObjEneMorfos::draw_body() {
         pop_matrix();
     }
 }
-
-#pragma pop
 
 BmlResource *TObjEneMorfos::get_instance() {
     return morfos_instance;

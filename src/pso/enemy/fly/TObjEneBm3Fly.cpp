@@ -460,9 +460,6 @@ s32 TObjEneBm3Fly::acquire_target(f32 range) {
     return select_nearest_target(range);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneBm3Fly::update_launch_state(s32 msg) {
     Vec *p = &this->waypoint;
     switch (msg) {
@@ -592,8 +589,6 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneBm3Fly::update_chase_state(s32 msg) {
     Vec *pos;
@@ -933,9 +928,6 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneBm3Fly::update_recoil_state(s32 msg) {
     s32 t;
     f32 v;
@@ -980,8 +972,6 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneBm3Fly::action(s32 msg) {
     TObjEneBm3FlyNest *nest;

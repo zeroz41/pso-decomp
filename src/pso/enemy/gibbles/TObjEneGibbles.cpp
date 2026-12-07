@@ -1051,9 +1051,6 @@ s32 TObjEneGibbles::landing_damage_players() {
     return spawn_ground_contact_effect();
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
     bool hit = false;
     s32 i;
@@ -1097,11 +1094,6 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
     return hit;
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_loop_invariants off
-
 bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
     bool hit = false;
     s32 i;
@@ -1144,8 +1136,6 @@ bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
     }
     return hit;
 }
-
-#pragma pop
 
 void TObjEneGibbles::state_attack() {
     bodies->flags |= 1;

@@ -29,10 +29,6 @@ struct NJS_OBJECT;
 #include "pso/audio/SoundRequests.h"
 #include "pso/enemy/EnemyStateEvent.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 // The Re2 flower's draw functions open the flower's translation unit: their
 // literal pool (400.0, 25.0, 600.0) repeats values the Lappy
 // pool before it already holds, so they are not part of the Lappy file.

@@ -304,9 +304,6 @@ TObjEneMe3Stelth::TObjEneMe3Stelth(TObject *parent) : TObjEneDD_ST(parent) {
     m_name = me3_stelth_class_name;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneMe3StelthReal::init_common() {
     BmlModelEntry *entry;
     f32 y;
@@ -354,8 +351,6 @@ void TObjEneMe3StelthReal::init_common() {
     }
     clear_player_status_flag(0, 0x08000000);
 }
-
-#pragma pop
 
 TObjEneMe3Stelth::~TObjEneMe3Stelth() {
     if (owned_objects[0] != NULL) {

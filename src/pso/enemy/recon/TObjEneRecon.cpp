@@ -391,9 +391,7 @@ void TObjEneRecon::update_position_from_offsets() {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma opt_dead_assignments off
 
 void TObjEneRecon::clamp_min_height() {
     f32 height = hover_height;
@@ -969,10 +967,6 @@ void TObjEneRecon::state_fade_out(s32 reason) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjEneRecon::state_damage(s32 reason) {
     s32 n;
     f32 v;
@@ -1017,8 +1011,6 @@ void TObjEneRecon::state_damage(s32 reason) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneRecon::state_death(s32 reason) {
     switch (reason) {
@@ -1171,9 +1163,6 @@ void TObjEneRecon::advance_intro_stage(NJS_OBJECT *) {
     recon_intro_stage += 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneRecon::render() {
     s32 draw_now;
     s32 view_detail;
@@ -1241,8 +1230,6 @@ void TObjEneRecon::render() {
         }
     }
 }
-
-#pragma pop
 
 s32 TObjEneRecon::render_model_if_visible() {
     if ((s32)main_task.get_task_flags() & 0x20) {

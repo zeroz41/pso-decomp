@@ -347,9 +347,6 @@ void free_boss4_rock_pool(void) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneBeast::load_resources() {
     BmlResource *p;
     s32 i;
@@ -403,7 +400,6 @@ void TObjEneBeast::load_resources() {
     }
 }
 
-#pragma pop
 // Archive loaded instead of beast_resource_descriptor's when TObjEneDD::check_v2_mode() is set. Defined after
 // load_resources (it follows that function's initialisers and is not pooled there); the declaration above it would
 // otherwise send it to .data.

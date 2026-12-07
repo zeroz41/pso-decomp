@@ -22,8 +22,6 @@
 #include "pso/object/base/AttackKind.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner)
     : TObjCollidable(tl_06) {

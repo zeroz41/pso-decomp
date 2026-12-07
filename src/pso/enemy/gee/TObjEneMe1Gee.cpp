@@ -213,9 +213,6 @@ TObjEneMe1Gee::TObjEneMe1Gee(TObject *parent, TObjEneMe1Gee *leader, Vec *pos, u
     init_state();
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjEneMe1Gee::init_state() {
     s32 i;
     this->init_position_vectors();
@@ -281,8 +278,6 @@ void TObjEneMe1Gee::init_state() {
     }
     this->leader_id = NO_ENTITY_ID;
 }
-
-#pragma pop
 
 TObjEneMe1Gee::~TObjEneMe1Gee() {
     if (particle_emitter != NULL) {
@@ -350,9 +345,6 @@ void TObjEneMe1Gee::update_body_colliders() {
     this->bodies->offset.y = this->hover_offset;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMe1Gee::apply_parameters() {
     if ((s32)floor_to_float(this->parameters[0]) == 0) {
         this->set_in_fighter();
@@ -373,8 +365,6 @@ void TObjEneMe1Gee::apply_parameters() {
         this->appear_speed = 1.0f;
     }
 }
-
-#pragma pop
 
 void TObjEneMe1Gee::select_model() {
     this->model = me1_gee_resource_bundle->models->model;
@@ -648,9 +638,6 @@ void TObjEneMe1Gee::set_core_color(const NJS_ARGB *color) {
     this->update_packed_color();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMe1Gee::update_packed_color() {
     u8 g = (u32)(255.0f * this->core_color.g);
     u8 b = (u32)(0.8f * (255.0f * this->core_color.b));
@@ -658,8 +645,6 @@ void TObjEneMe1Gee::update_packed_color() {
     u8 a = (u32)(255.0f * this->core_color.a);
     this->core_color_packed = (b << 24) | (g << 16) | (r << 8) | a;
 }
-
-#pragma pop
 
 void TObjEneMe1Gee::apply_model_color() {
     if (gee_node4_diffuse != NULL) {
@@ -1627,9 +1612,6 @@ void TObjEneMe1Gee::hurt_state(s32 mode) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMe1Gee::state_vanish(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
@@ -1656,8 +1638,6 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
         return;
     }
 }
-
-#pragma pop
 
 void TObjEneMe1Gee::state_return_home(s32 mode) {
     switch (mode) {

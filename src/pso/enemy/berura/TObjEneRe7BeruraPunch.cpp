@@ -218,7 +218,6 @@ s32 TObjEneRe7BeruraPunch::update_attack_collision() {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 void TObjEneRe7BeruraPunch::update_flight() {
     Vec target;

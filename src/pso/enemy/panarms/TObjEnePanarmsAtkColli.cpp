@@ -137,9 +137,6 @@ void TObjEnePanarmsAtkColli::hit_player(TObjChara *player) {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
     Vec step;
     f32 len;
@@ -182,8 +179,6 @@ void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEnePanarmsAtkColli::check_radius_collisions() {
     s32 i;

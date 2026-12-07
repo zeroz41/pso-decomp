@@ -189,9 +189,6 @@ extern s16 *dark_gunner_body_child_polygons;
 extern s16 *dark_gunner_cly_line_polygons;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 extern "C" {
 inline f32 max_f32(f32 a, f32 b) {
     if (a > b) {
@@ -215,7 +212,6 @@ inline f32 max_f32_b(f32 a, f32 b) {
 }
 }
 
-#pragma pop
 f32 dark_gunner_shot_speed;
 
 BmlResource *TObjEneDarkGunner::bml_resource; // bm_ene_darkgunner.bml
@@ -376,9 +372,6 @@ void *TObjEneDarkGunner::create(EnemyPlacement *set_data) {
     return new TObjEneDarkGunner(tl_04, set_data);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 extern "C" {
 
 void TObjEneDarkGunner::run_task() {
@@ -477,7 +470,6 @@ void TObjEneDarkGunner::return_home_or_wait() {
 }
 }
 
-#pragma pop
 extern "C" {
 
 void TObjEneDarkGunner::update_wait() {
@@ -509,9 +501,6 @@ void TObjEneDarkGunner::start_move() {
 }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 extern "C" {
 
 void TObjEneDarkGunner::update_move() {
@@ -624,9 +613,6 @@ void TObjEneDarkGunner::update_move() {
 }
 }
 
-#pragma pop
-#pragma push
-#pragma opt_loop_invariants off
 extern "C" {
 
 void TObjEneDarkGunner::update_attack() {
@@ -735,7 +721,6 @@ void TObjEneDarkGunner::update_attack() {
 }
 }
 
-#pragma pop
 extern "C" {
 
 void TObjEneDarkGunner::run_hit_reaction() {
@@ -1110,10 +1095,6 @@ void TObjEneDarkGunner::load_params() {
 }
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline on
-#pragma dont_inline off
 extern "C" {
 
 void TObjEneDarkGunner::step_along_ground() {
@@ -1166,7 +1147,6 @@ void TObjEneDarkGunner::step_along_ground() {
 }
 }
 
-#pragma pop
 extern "C" {
 
 s32 TObjEneDarkGunner::update_action_hold_status() {

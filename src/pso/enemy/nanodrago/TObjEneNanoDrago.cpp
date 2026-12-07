@@ -79,10 +79,6 @@ LAYOUT_ASSERT(NanoDrago_t_offset, offsetof(TObjEneNanoDrago, wanderDistance) == 
 LAYOUT_ASSERT(NanoDrago_speed_offset, offsetof(TObjEneNanoDrago, speed) == 0x3d8);
 LAYOUT_ASSERT(NanoDrago_toggle_offset, offsetof(TObjEneNanoDrago, alternateBeam) == 0x3e0);
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 inline f32 max_float(f32 a, f32 b) {
     if (a > b) {
         return a;
@@ -93,8 +89,6 @@ inline f32 max_float(f32 a, f32 b) {
 inline f32 xz_length_squared(Vec *v) {
     return v->x * v->x + v->z * v->z;
 }
-
-#pragma pop
 
 #include "pso/network/TLobby.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -476,10 +470,6 @@ void TObjEneNanoDrago::run_death_reaction() {
     behavior_flags = (s32)(behavior_flags | 1);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 void TObjEneNanoDrago::update_circling_state() {
     (actorFlags) &= ~0x01000000;
     switch (state) {
@@ -553,8 +543,6 @@ void TObjEneNanoDrago::update_circling_state() {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneNanoDrago::update_single_beam_state() {
     s32 remainingFrames;
@@ -915,10 +903,6 @@ void TObjEneNanoDrago::update_knockback_state() {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 void TObjEneNanoDrago::update_dying_state() {
     switch (state) {
     case 0:
@@ -975,8 +959,6 @@ void TObjEneNanoDrago::update_dying_state() {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneNanoDrago::wander_around(Vec *center, f32 radius) {
     s32 ang;
@@ -1161,7 +1143,6 @@ void TObjEneNanoDrago::update_attack_parameters() {
 }
 
 #pragma push
-#pragma opt_common_subs off
 // pool_data off: find_open_direction reaches its two Vecs and the angle double with a lis/addi each.
 #pragma pool_data off
 // The probe step and the zeroed offset find_open_direction rotates around the drago.

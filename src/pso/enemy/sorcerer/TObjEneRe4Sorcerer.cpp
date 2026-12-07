@@ -219,8 +219,6 @@ TObjEneRe4Sorcerer::TObjEneRe4Sorcerer(TObject *parent, EnemyPlacement *set_data
     init_enemy();
 }
 
-#pragma push
-#pragma opt_loop_invariants off
 extern "C" {
 
 void TObjEneRe4Sorcerer::init_enemy() {
@@ -277,7 +275,6 @@ void TObjEneRe4Sorcerer::init_enemy() {
 }
 }
 
-#pragma pop
 extern "C" {
 
 TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
@@ -377,8 +374,6 @@ CsnHit *TObjEneRe4Sorcerer::update_ground_contact() {
 }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
 extern "C" {
 
 s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) {
@@ -451,7 +446,6 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
 }
 }
 
-#pragma pop
 extern "C" {
 
 s32 TObjEneRe4Sorcerer::try_attack(f32 ranger_range_sq, f32 range_sq) {
@@ -759,8 +753,6 @@ void TObjEneRe4Sorcerer::update_hidden_state(s32 reason) {
 }
 }
 
-#pragma push
-#pragma opt_common_subs off
 extern "C" {
 
 void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
@@ -824,7 +816,6 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
 }
 }
 
-#pragma pop
 extern "C" {
 
 void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {

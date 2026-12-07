@@ -1164,7 +1164,6 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
 }
 
 #pragma push
-#pragma optimization_level 3
 #pragma fp_contract on
 
 void TObjEneMe1Canadin::state_melee_attack(s32 msg) {

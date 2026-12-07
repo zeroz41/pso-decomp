@@ -412,44 +412,18 @@ void TObjEnePanBARA::start_split() {
     set_state(1);
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::init_state() {
     update_offset_from_parent();
     set_state(3);
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::do_action_2() {
     set_state(2);
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::start_merge() {
     set_state(5);
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TObjEnePanBARA::reset_split() {
     if (state != 0) {
@@ -457,18 +431,9 @@ void TObjEnePanBARA::reset_split() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::die_with_body() {
     run_death_reaction();
 }
-
-#pragma pop
 
 void TObjEnePanBARA::set_state(s32 next) {
     PanBARAStateFn enter;
@@ -486,22 +451,10 @@ void TObjEnePanBARA::set_state(s32 next) {
     }
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::set_links(TObjEnePanarms *body, TObjEnePanBARA *partner) {
     this->body = body;
     this->partner = partner;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TObjEnePanBARA::calc_part_position(Vec *pos, s32 *rotation) {
     f32 x;
@@ -521,23 +474,9 @@ void TObjEnePanBARA::calc_part_position(Vec *pos, s32 *rotation) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::calc_default_part_position() {
     calc_part_position(&position, &rotation.y);
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TObjEnePanBARA::update_offset_from_parent() {
     f32 x;
@@ -554,13 +493,6 @@ void TObjEnePanBARA::update_offset_from_parent() {
     this->rejoin_rotation = this->body->rotation.y;
     this->rejoin_rotation += panbara_parent_rotation_table[this->half_index];
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
     Vec dir = *delta;
@@ -603,13 +535,6 @@ s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TObjEnePanBARA::find_target_in_front() {
     Vec direction;
     s32 ret;
@@ -628,13 +553,6 @@ s32 TObjEnePanBARA::find_target_in_front() {
         return (u8)ret;
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TObjEnePanBARA::attack_target_player(s32 id) {
     TObjChara *player;
@@ -669,13 +587,6 @@ void TObjEnePanBARA::attack_target_player(s32 id) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::spawn_periodic_particle() {
     Vec point;
     if (!(frame_count & 7)) {
@@ -685,21 +596,12 @@ void TObjEnePanBARA::spawn_periodic_particle() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TObjEnePanBARA::reset_state() {
     collision_body_parts->flags &= ~1;
     move_speed = 0.0f;
     visible = 0;
     collision_enabled = 0;
 }
-
-#pragma pop
 
 void TObjEnePanBARA::snap_to_parent_position() {
     VecCopy(&position, &body->position);

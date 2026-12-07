@@ -1895,7 +1895,6 @@ void TObjEneBm5Wolf::update_state() {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma pool_data off
 
 void TObjEneBm5Wolf::render_debug() {

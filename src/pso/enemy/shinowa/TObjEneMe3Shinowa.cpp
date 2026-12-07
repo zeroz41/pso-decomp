@@ -316,9 +316,6 @@ TObjEneMe3Shinowa::TObjEneMe3Shinowa(TObject *parent) : TObjEneDD_ST(parent) {
     m_name = me3_shinowa_name;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneMe3Shinowa::init_enemy() {
     init_position_vectors();
     select_gold_or_normal_variant();
@@ -359,8 +356,6 @@ void TObjEneMe3Shinowa::init_enemy() {
     particle_emitters[0] = NULL;
     particle_emitters[1] = NULL;
 }
-
-#pragma pop
 
 TObjEneMe3Shinowa::~TObjEneMe3Shinowa() {
     attack_traces[1]->queue_destruction();

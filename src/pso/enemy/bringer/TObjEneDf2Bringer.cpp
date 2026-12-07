@@ -1255,9 +1255,6 @@ void bringer_render_node_callback(NJS_OBJECT *) {
     df2_bringer_render_node_index += 1;
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjEneDf2Bringer::render() {
     s32 detail;
     s32 fading;
@@ -1347,8 +1344,6 @@ void TObjEneDf2Bringer::render() {
         VecCopy(&node_points[i], &body_center);
     }
 }
-
-#pragma pop
 
 void TObjEneDf2Bringer::run_demo_task() {
     if (get_target_info() != 0) {

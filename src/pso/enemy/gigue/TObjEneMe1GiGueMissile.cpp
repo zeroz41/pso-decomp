@@ -50,9 +50,6 @@ TObjEneMe1GiGueMissile::TObjEneMe1GiGueMissile(TObjBase *owner, Vec *from, Vec *
     contact_mode = 1;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMe1GiGueMissile::run_task() {
     f32 frame;
     owner = find_entity_by_id(owner_id);
@@ -69,8 +66,6 @@ void TObjEneMe1GiGueMissile::run_task() {
     update_lifetime();
     check_target_hit(1);
 }
-
-#pragma pop
 
 void TObjEneMe1GiGueMissile::render() {
     if (gigue_missile_resource == NULL) {

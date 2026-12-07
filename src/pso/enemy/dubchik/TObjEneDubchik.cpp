@@ -72,8 +72,6 @@ NJS_OBJECT *lbl_805D50A0;
 TBreakUpMdlData *breakup_model_ptr;
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 extern "C" {
 
@@ -411,9 +409,6 @@ void TObjEneDubchik::run_synced_state_handler() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneDubchik::render() {
     s32 detail;
     s32 drew;
@@ -472,8 +467,6 @@ void TObjEneDubchik::render() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEneDubchik::run_demo_task() {}
 

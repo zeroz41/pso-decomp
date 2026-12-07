@@ -203,9 +203,6 @@ TObjEneMerillLia::~TObjEneMerillLia() {
     free_collision_body_parts(this);
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 void TObjEneMerillLia::load_resources() {
     s32 i;
     BmlResource *res;
@@ -243,8 +240,6 @@ void TObjEneMerillLia::load_resources() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEneMerillLia::free_resources() {
     if (merill_lia_rock_stats_table != NULL) {
@@ -339,9 +334,6 @@ void TObjEneMerillLia::select_hurt_action() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneMerillLia::init_behavior_params() {
     retreat_frames = (s16)((s32)parameters[3] + 300);
     retreat_chance = parameters[0] - 0.2f;
@@ -357,8 +349,6 @@ void TObjEneMerillLia::init_behavior_params() {
         notice_range = 15.0f;
     }
 }
-
-#pragma pop
 
 void TObjEneMerillLia::render() {
     Vec scale;

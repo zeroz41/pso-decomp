@@ -234,9 +234,6 @@ void TNeedleShoot::check_target_hit(s32) {
 
 void TNeedleShoot::vfunc_8() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TNeedleShoot::check_wall_hit() {
     Vec to;
     Vec from;
@@ -253,8 +250,6 @@ void TNeedleShoot::check_wall_hit() {
         on_wall_hit();
     }
 }
-
-#pragma pop
 
 void TNeedleShoot::render() {
     NJS_ARGB color = { 1.0f, 1.0f, 1.0f, 1.0f };

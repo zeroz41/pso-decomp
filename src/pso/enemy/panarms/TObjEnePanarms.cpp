@@ -354,7 +354,6 @@ void TObjEnePanarms::draw() {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma fp_contract on
 
 void TObjEnePanarms::draw_shadow() {
@@ -586,9 +585,6 @@ s32 TObjEnePanarms::has_ground_around(Vec *pos) {
     return 1;
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-
 s32 TObjEnePanarms::is_far_from_players() {
     s32 i;
     f32 best = 250000.0f;
@@ -606,8 +602,6 @@ s32 TObjEnePanarms::is_far_from_players() {
     }
     return 1;
 }
-
-#pragma pop
 
 void TObjEnePanarms::spawn_split_effect(s32 a, s32 b) {
     Vec origin;
@@ -838,10 +832,6 @@ void TObjEnePanarms::enter_dead() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjEnePanarms::update_dead() {
     Vec dust;
     Vec spot;
@@ -874,8 +864,6 @@ void TObjEnePanarms::update_dead() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEnePanarms::enter_charge_beam_up() {
     this->collision_body_parts->flags |= 1;

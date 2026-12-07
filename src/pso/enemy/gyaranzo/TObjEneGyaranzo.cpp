@@ -70,10 +70,6 @@ LAYOUT_ASSERT(GyaranzoYawOffset, offsetof(TObjEneGyaranzo, rotation) == 0x5c);
 
 #pragma inline_depth(1)
 
-#pragma auto_inline off
-
-#pragma dont_inline off
-
 NJS_OBJECT *gyaranzo_model_resources[22];
 
 NJS_OBJECT *gyaranzo_resource_ptrs[13];
@@ -201,9 +197,6 @@ TObjEneGyaranzo::~TObjEneGyaranzo() {
     free_collision_body_parts(this);
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneGyaranzo::load_resources() {
     s32 i;
 
@@ -241,8 +234,6 @@ void TObjEneGyaranzo::load_resources() {
                                               gyaranzo_bml_resource->models[3].texlist, &pos, 18.0f, 0.0f);
     }
 }
-
-#pragma pop
 
 void TObjEneGyaranzo::free_static_instances() {
     if (gyaranzo_bml_resource != NULL) {
@@ -373,8 +364,6 @@ void TObjEneGyaranzo::update_target_selection() {
     }
 }
 
-#pragma push
-
 void TObjEneGyaranzo::render() {
     s32 detail;
     RenderFadeState *fade;
@@ -434,8 +423,6 @@ void TObjEneGyaranzo::render() {
         }
     }
 }
-
-#pragma pop
 
 void TObjEneGyaranzo::run_demo_task() {}
 

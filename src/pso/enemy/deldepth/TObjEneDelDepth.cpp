@@ -247,17 +247,12 @@ void TObjEneDelDepth::init() {
     this->clear_lobby_object_state();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneDelDepth::update_target_depth() {
     this->bombSpeed = (f32)(0.6f + this->parameters[0]);
     if (this->bombSpeed < 0.0f) {
         this->bombSpeed = 0.0f;
     }
 }
-
-#pragma pop
 
 TObjEneDelDepth::~TObjEneDelDepth() {
     free_collision_body_parts(this);
@@ -963,9 +958,6 @@ void TObjEneDelDepth::init_move() {
     this->set_draw_mode(0);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneDelDepth::update_death_fade() {
     EnemyStateRecord record;
     switch (this->actionPhase) {
@@ -996,8 +988,6 @@ void TObjEneDelDepth::update_death_fade() {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneDelDepth::enter_fall_to_ground() {
     drawOffsetY = -2.5f;
@@ -1141,9 +1131,6 @@ void TObjEneDelDepthBomb::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneDelDepthBomb::render() {
     Vec shadowScale;
     s32 rotationX;
@@ -1179,8 +1166,6 @@ void TObjEneDelDepthBomb::render() {
     draw_blob_shadow(0);
     pop_matrix();
 }
-
-#pragma pop
 
 s32 TObjEneDelDepthBomb::render_check_stub() {
     return 0;

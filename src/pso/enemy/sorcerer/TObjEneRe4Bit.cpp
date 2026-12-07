@@ -387,10 +387,6 @@ void TObjEneRe4Bit::handle_event(s32 mode) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjEneRe4Bit::update_raise_state(s32 reason) {
     u32 flags;
     switch (reason) {
@@ -431,11 +427,6 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneRe4Bit::update_lower_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
@@ -461,8 +452,6 @@ void TObjEneRe4Bit::update_lower_state(s32 reason) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneRe4Bit::update_damage_state(s32 reason) {
     switch (reason) {

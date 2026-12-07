@@ -273,7 +273,6 @@ BmlResource *TObjEneBm3FlyNest::get_bml_resource() {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
 
 TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) : TObjEneDD(parent) {
     s32 i;

@@ -169,7 +169,6 @@ BmlResource *recobox_static_instance;
 
 const NpcAnimationBinding recobox_resource_binding_desc = { NULL, recobox_animation_entries, 0, 0, 4 };
 
-#pragma dont_inline off
 #pragma inline_depth(4)
 
 Vec *TObjEneRecobox::get_position_ptr() {
@@ -450,9 +449,6 @@ void TObjEneRecobox::update_child_spawn() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneRecobox::apply_set_parameters() {
     s32 n;
     mount_type = variant;
@@ -479,8 +475,6 @@ void TObjEneRecobox::apply_set_parameters() {
     }
     recon_total = 30;
 }
-
-#pragma pop
 
 void TObjEneRecobox::handle_state(s32 reason) {
     switch (reason) {

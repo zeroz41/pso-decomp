@@ -48,7 +48,6 @@ struct NJS_OBJECT;
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 
-#pragma inline_depth(1)
 // Joint index per guard slot and the joint-local point the guard angle is measured from (update_guard_anchor).
 // 20 rows of per-guard attack flags (update_attack_pattern).
 // Guard slot visiting order {2, 0, 1, 3} (select_slot_target).
@@ -277,9 +276,6 @@ void TObjEneEpsilonBody::check_collisions() {
     update_position();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjEneEpsilonBody::init_params() {
     move_speed = 0.5f + parameters[0];
     if (move_speed < 0.0f) {
@@ -300,8 +296,6 @@ void TObjEneEpsilonBody::init_params() {
     }
     guard_phase_frames *= 30.0f;
 }
-
-#pragma pop
 
 void TObjEneEpsilonBody::update_guard_flag() {
     if (update_linked_position(400.0f) == 1) {
@@ -894,8 +888,6 @@ void TObjEneEpsilonBody::action_destroy(s32 reason) {
     }
 }
 
-#pragma push
-
 void TObjEneEpsilonBody::render() {
     s32 detail;
     s32 i;
@@ -939,8 +931,6 @@ void TObjEneEpsilonBody::render() {
         }
     }
 }
-
-#pragma pop
 
 #pragma pool_data off
 
