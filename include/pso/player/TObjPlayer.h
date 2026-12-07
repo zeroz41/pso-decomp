@@ -389,7 +389,6 @@ struct TObjPlayer : public TObjChara {
     static void set_com_card_window(s32 client);
     TItem *get_equipped_weapon(); // equipped_items[6]
     static TObjPlayer *get_player_data(int index);
-    void queue_destruction();
     s32 test_action_mask(s32 bits);
     s32 is_walking();
     s32 is_in_death_state();

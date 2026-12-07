@@ -211,7 +211,7 @@ void TObjFreezeShell::run_task() {
         update_freeze_shell_timer();
         return;
     case 3:
-        ((TObjPlayer *)this)->queue_destruction();
+        freeze_shell_done();
         return;
     }
 }
@@ -277,8 +277,8 @@ void TObjFreezeShell::update_freeze_shell_timer() {
     }
 }
 
-void TObjPlayer::queue_destruction() {
-    TObject::queue_destruction();
+void TObjFreezeShell::freeze_shell_done() {
+    queue_destruction();
 }
 
 f32 TObjFreezeShell::receive_physical_attack(TObjChara *attacker, f32) {

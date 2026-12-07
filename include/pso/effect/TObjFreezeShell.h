@@ -19,6 +19,8 @@ public:
     void freeze_shell_grow();
     void freeze_shell_hold();
     void update_freeze_shell_timer();
+    // State 3: the shell has faded out and removes itself.
+    void freeze_shell_done();
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
     virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
     virtual f32 receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32);
