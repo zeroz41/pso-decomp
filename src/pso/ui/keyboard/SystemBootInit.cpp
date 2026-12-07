@@ -183,8 +183,8 @@ void init_game_systems(void) {
     init_texture_tables(texture_state_buffer, 740, texture_surface_buffer, 740);
     init_light_globals(0, 0);
     set_model_render_flags(0x100000);
-    resource_decompress_buffer = (u8 *)xmalloc(0x80000);
-    motion_blend_buffer = (void *)xmalloc(0x6000);
+    resource_decompress_buffer = (u8 *)xmalloc(RESOURCE_DECOMPRESS_BUFFER_SIZE);
+    motion_blend_buffer = (void *)xmalloc(MOTION_BLEND_BUFFER_SIZE);
     anim_model_matrix_array = (Mtx34 *)xmalloc(110 * sizeof(Mtx34));
     init_chunk_draw((ChunkCachedVertex *)resource_decompress_buffer, 0x2000);
     set_frame_update_callback(poll_input_devices_frame);

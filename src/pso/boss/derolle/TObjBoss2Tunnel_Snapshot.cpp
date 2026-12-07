@@ -822,7 +822,8 @@ s32 take_snapshot(void) {
         cmd.sound_id = 0x52B20;
         send_6xB2_play_sound(&cmd);
         if (memcard_check_snapshot(0, NULL) != 0) {
-            if (write_card_file(1, snapshot_card_filename, frame->save_image, 15) == 0) {
+            if (write_card_file(1, snapshot_card_filename, frame->save_image, TObjBoss2Tunnel::SNAPSHOT_CARD_BLOCKS) ==
+                0) {
                 t = 0.0f;
                 graph = TDLGraph::create();
                 if (get_main_phase() == MAIN_PHASE_ONLINE) {
@@ -955,7 +956,7 @@ void load_data_buffers(void) {
     ScreenSnapshot *buf;
 
     TObjBoss2Tunnel::snapshot_saved_flag = 0;
-    TObjBoss2Tunnel::snapshot_buffer = xmalloc(0x1E000);
+    TObjBoss2Tunnel::snapshot_buffer = xmalloc(TObjBoss2Tunnel::SNAPSHOT_CARD_BLOCKS * CARD_BLOCK_SIZE);
     TObjBoss2Tunnel::snapshot_state = 0;
     init_capture_texture(0);
     buf = static_cast<ScreenSnapshot *>(xmalloc(sizeof(ScreenSnapshot)));
@@ -1042,7 +1043,8 @@ s32 TObjBoss2Tunnel::save_snapshot_to_card() {
     c.size = sizeof(ScreenSnapshot);
     TAdPlayerLoadGC::build_save_file_image(TObjBoss2Tunnel::snapshot_buffer, &c);
     release_card_banner_and_icon(&c);
-    if (write_card_file(1, snapshot_card_filename, TObjBoss2Tunnel::snapshot_buffer, 15) != 0) {
+    if (write_card_file(1, snapshot_card_filename, TObjBoss2Tunnel::snapshot_buffer,
+                        TObjBoss2Tunnel::SNAPSHOT_CARD_BLOCKS) != 0) {
         return 0;
     }
     memcard_access_active = 1;

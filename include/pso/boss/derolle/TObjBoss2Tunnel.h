@@ -134,6 +134,10 @@ struct TObjBoss2Tunnel : public TObject {
     static const Vec raft_splash_offset_table[2];
     static const char *name;
     static u32 global_flags;
+
+    // The snapshot's card file takes 15 blocks; snapshot_buffer holds its image.
+    enum SnapshotCardBlocks { SNAPSHOT_CARD_BLOCKS = 15 };
+
     static void *snapshot_buffer;
     static u16 snapshot_state;
     static s32 snapshot_saved_flag;

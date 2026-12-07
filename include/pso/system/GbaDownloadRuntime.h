@@ -5,6 +5,9 @@
 
 struct GbaJoybootState;
 
+// The program sent to the GBA; a larger one is not sent (TLobby::update_alloc_size).
+enum GbaDownloadBufferSize { GBA_DOWNLOAD_BUFFER_SIZE = 0x40000 };
+
 extern u8 *gba_download_data_buffer;
 extern u32 gba_download_data_size;
 extern volatile s32 gba_download_state;
