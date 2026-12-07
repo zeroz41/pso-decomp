@@ -235,8 +235,9 @@ CATALOG: tuple[Pattern, ...] = (
        "types", fix="the member as it is, `get_tp()`, or `TItemWeapon::get_tp()` where the class hides a "
                     "non-virtual one; a cast of this to a class it derives from changes nothing"),
     _p("int_double_cast", "Widening casts under another cast", "(f32)(s32)adv for u8 adv", _NEVER, "types",
-       fix="convert the value as it is declared, `(f32)adv`; if the bytes need the widening, the declaration is "
-           "the wrong type (a parameter declared s32 that is an s16)"),
+       fix="convert the value as it is declared, `(f32)adv`; on assignment to an int drop the outer cast "
+           "(`(s32)(u16)x` -> `(u16)x`); a signed step before a float or a signed compare is real on CW, so write "
+           "the wrap as `x & 0xFFFF`, or fix the declaration (a parameter declared s32 that is an s16)"),
     # decompiler output
     _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
        fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
@@ -248,10 +249,13 @@ CATALOG: tuple[Pattern, ...] = (
        fix="an if: a loop whose body always leaves is a form picked for CW's block order; find the flow the "
            "original had (the test is often inlined or shared with a real loop)"),
     _p("comma_expr", "Comma expressions", "obj = (0, &request); f((0, x))", _NEVER, "decompiler",
-       fix="the value alone, `obj = &request;`; a statement the comma sequenced goes on its own line before it"),
+       fix="the value alone, `obj = &request;`; a statement the comma sequenced goes on its own line before it; "
+           "a condition `(x = y, x OP k)` is `(x = y) OP k` (if the operands come out swapped, nest the ifs); a "
+           "comma that only delays an operation is often an in-place compound, `t *= t`"),
     _p("cntlzw_bool", "Leading-zero counts as tests", "(u32)__cntlzw(flags & 4) >> 5", _NEVER, "decompiler",
        fix="the test it computes, `(flags & 4) == 0`, `!(a < b)`; CW emits the same cntlzw/srwi for it (if a "
-           "returned bool comes out as rlwinm, the value was an int: `x == 0 ? 1 : 0`)"),
+           "returned bool comes out as rlwinm, the value was an int: `x == 0 ? 1 : 0`, `a == b ? 1 : 0` with the "
+           "operands in the subtraction's order; float and flag tests take the if-form)"),
     _p("pragma_balance", "Unbalanced pragma push and pop", "#pragma push with no #pragma pop", _NEVER, "decompiler",
        fix="close each `#pragma push` with a `#pragma pop` in the same file, around the code that needs it"),
     _p("decomp_temp", "m2c temporaries", "temp_r3, var_f31", r"\b(?:temp|var)_[rfa]\d+(?:_\d+)?\b", "decompiler"),
@@ -272,7 +276,9 @@ CATALOG: tuple[Pattern, ...] = (
        needle=r"goto|(?:block|loop|label|lbl|bb|lab)_?[0-9A-Fa-f]+\s*:"),
     _p("permuter_var", "Permuter variables", "new_var2, phi_r3", r"\bnew_var\d*\b|\bsaved_reg_\w+|\bphi_[rf]\d+\b",
        "decompiler", needle=r"new_var|saved_reg_|phi_"),
-    _p("no_op", "No-op statements", "x = x; if (1), extern \"C\" {}", _NEVER, "decompiler"),
+    _p("no_op", "No-op statements", "x = x; if (1), extern \"C\" {}", _NEVER, "decompiler",
+       fix="delete it; `x = x` on a volatile is a real read and write and is not flagged, so a hit is plain dead "
+           "code (if the bytes change, a register or a load order depended on it: find the real statement)"),
     # names
     _p("data_label", "Address-named data", "lbl_8045A010",
        r"\b(?:lbl|DAT|PTR|dat)_[0-9A-Fa-f]{6,16}\b|\b\w+__data_[0-9A-Fa-f]{6,16}\b", "names"),
