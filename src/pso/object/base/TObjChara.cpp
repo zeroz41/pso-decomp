@@ -130,6 +130,8 @@
 #include "pso/object/base/ActorStatusFlags.h"
 #include "pso/weapon/WeaponSpecialKind.h"
 
+#pragma opt_loop_invariants off
+
 class TObjPlayer;
 
 s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f32 base_chance);
@@ -1880,7 +1882,6 @@ int TObjChara::deliver_attack_hits(f32) {
 
 #pragma push
 #pragma fp_contract on
-#pragma opt_loop_invariants off
 
 f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
     Vec hit;

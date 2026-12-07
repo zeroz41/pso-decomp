@@ -11,6 +11,8 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 
+#pragma opt_common_subs off
+
 TAdMultiPlyChrSelectTransitionGC *multi_chr_select_transition_instance;
 
 extern "C" void update_transition_anim_if_active(void *, void *);
@@ -44,9 +46,6 @@ TAdMultiPlyChrSelectTransitionGC::~TAdMultiPlyChrSelectTransitionGC() {
     multi_chr_select_transition_instance = NULL;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TAdMultiPlyChrSelectTransitionGC::run_task() {
     this->position0X = __fmadds(0.1f, this->target0X - this->position0X, this->position0X);
     this->position0Y = __fmadds(0.1f, this->target0Y - this->position0Y, this->position0Y);
@@ -71,8 +70,6 @@ void TAdMultiPlyChrSelectTransitionGC::run_task() {
         ++this->timer;
     }
 }
-
-#pragma pop
 
 void TAdMultiPlyChrSelectTransitionGC::render() {}
 

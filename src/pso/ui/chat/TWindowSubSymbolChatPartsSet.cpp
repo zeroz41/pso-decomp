@@ -20,6 +20,8 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 
+#pragma opt_lifetimes off
+
 const char *TWindowSubSymbolChatPartsSet::class_name = "TWindowSubSymbolChatPartsSet";
 static const NJS_POINT2 parts_set_window_size = { 178.0f, 188.0f };
 
@@ -285,9 +287,6 @@ void TWindowSubSymbolChatPartsSet::set_selection_and_refresh(s8 *selection) {
     update_part_sprites();
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *result) {
     SymbolChatPayload *data_ptr;
     s32 i;
@@ -353,5 +352,3 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
     }
     return 1;
 }
-
-#pragma pop

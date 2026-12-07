@@ -47,6 +47,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
+#pragma opt_lifetimes off
+
 BmlResource *trap_ancient01_bml_resource;
 
 const char *bm_o_trap_ancient01_model_names[] = {
@@ -144,9 +146,6 @@ TObjBase *TOTrapAncient01::create(ObjectSetData *set_data) {
     return new TOTrapAncient01(tl_05, set_data);
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 void TOTrapAncient01::render() {
     RenderFadeState *fade;
     NJS_OBJECT *n;
@@ -198,8 +197,6 @@ void TOTrapAncient01::render() {
         }
     }
 }
-
-#pragma pop
 
 void TOTrapAncient01::update_springing() {
     TObjPlayer *player;

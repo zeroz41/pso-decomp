@@ -17,6 +17,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
+#pragma opt_common_subs off
+
 u16 next_player_id;
 u16 next_enemy_id;
 u16 next_object_id;
@@ -104,9 +106,6 @@ void advance_enemy_id_counter(s32 count) {
     first_free_enemy_id = id;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
     ViewProbe probe;
     if (this->m_flags & RENDERING_SHADOWS) {
@@ -151,11 +150,6 @@ s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
     visibility = 1;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
 
 s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radius) {
     ViewProbe probe;
@@ -207,8 +201,6 @@ s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radi
     visibility = 1;
     return 1;
 }
-
-#pragma pop
 
 Vec *TObjBase::get_center() {
     return &center;

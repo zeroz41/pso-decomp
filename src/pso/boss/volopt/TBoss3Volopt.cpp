@@ -62,6 +62,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
+#pragma opt_lifetimes off
+
 static const char *bm_boss3_volopt_model_names[] = {
     "fe_obj_hira_kage.nj",
     "fe_obj_vo_mo_dai_aka.gj",
@@ -1205,9 +1207,6 @@ BOOL TBoss3Volopt::is_dead() {
     return volopt_death_active;
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 s32 TBoss3Volopt::shuffle_p01_order() {
     s32 count;
     s32 i;
@@ -1237,8 +1236,6 @@ s32 TBoss3Volopt::shuffle_p01_order() {
     }
     return count;
 }
-
-#pragma pop
 
 void TBoss3Volopt::set_primary_p01s(s32 count) {
     s32 i;

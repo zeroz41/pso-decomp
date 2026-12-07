@@ -58,6 +58,8 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/quest/QuestFloorDesignation.h"
 
+#pragma opt_propagation off
+
 struct ItemParamWords {
     u8 pad[0x30];
     s32 data[3];
@@ -755,9 +757,6 @@ void TObjContainerAbeItem::draw_model() {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerAbeItem::spawn_break_effects() const {
     TObjChipParams a = container_break_particle_parameters;
     f32 za;
@@ -791,8 +790,6 @@ void TObjContainerAbeItem::spawn_break_effects() const {
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
 }
-
-#pragma pop
 
 void TObjContainerAbeItem::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
@@ -883,9 +880,6 @@ f32 TObjContainerAbeEnemy::receive_physical_attack(TObjChara *, f32) {
     return container_item_zero;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjContainerAbeEnemy::spawn_break_effects() const {
     if (this->mode != 1) {
         TObjChipParams a = container_break_debris_desc;
@@ -921,8 +915,6 @@ void TObjContainerAbeEnemy::spawn_break_effects() const {
         play_container_break_sound(this);
     }
 }
-
-#pragma pop
 
 void TObjContainerAbeEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (live != 0) {
