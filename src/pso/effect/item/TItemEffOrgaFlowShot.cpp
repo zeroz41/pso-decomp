@@ -160,9 +160,9 @@ void read_be16_field2_forward(void *p) {
     ((G_ClientIDHeader *)p)->bswap();
 }
 
-void TItemEffOrgaFlowShot::bswap_6xAD_subordinate_action() {
+void G_OlgaFlowSubordinateBossActions_6xAD::send() {
     read_be16_field2_forward(this);
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void enable_olga_flow_subordinate_actions(void) {
@@ -241,6 +241,6 @@ void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
         for (i = 0; i < ARRAY_COUNT(b.actions); i++) {
             b.actions[i] = actions[i];
         }
-        ((TItemEffOrgaFlowShot *)(&b))->bswap_6xAD_subordinate_action();
+        b.send();
     }
 }

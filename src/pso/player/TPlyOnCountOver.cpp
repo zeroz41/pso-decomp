@@ -103,7 +103,7 @@ s32 TObjPlayer::interpolate_angle(s32 from_angle, s32 to_angle, s32 *step) {
 
 void PlayerShrinkPacket::send() {
     byte_swap();
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void PlayerShrinkPacket::initialize() {
@@ -125,7 +125,7 @@ void PlayerShrinkPacket::byte_swap() {
 
 void PlayerRestoreSizePacket::send() {
     bswap_g_client_id_header(&header);
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void PlayerRestoreSizePacket::initialize() {

@@ -60,12 +60,12 @@ G_DropItem_DC_6x5F::G_DropItem_DC_6x5F() {
 }
 
 G_DropItem_PC_V3_BB_6x5F::G_DropItem_PC_V3_BB_6x5F() {
-    __base_G_DropItem_DC_6x5F.header.subcommand = SUBCMD_6x5F_DROP_ITEM;
+    header.subcommand = SUBCMD_6x5F_DROP_ITEM;
     version[0] = 2;
     version[1] = 0;
     version[2] = 0;
     version[3] = 0;
-    __base_G_DropItem_DC_6x5F.header.size = 11;
+    header.size = 11;
 }
 
 void bswap_item_packet(G_DropItem_DC_6x5F *packet) {
@@ -74,8 +74,8 @@ void bswap_item_packet(G_DropItem_DC_6x5F *packet) {
 }
 
 void G_DropItem_PC_V3_BB_6x5F::send() {
-    bswap_item_packet(&__base_G_DropItem_DC_6x5F);
-    send_subcommand(reinterpret_cast<u8 *>(this));
+    bswap_item_packet(this);
+    send_subcommand(this);
 }
 
 TItemIdCounters::TItemIdCounters() {
@@ -208,7 +208,7 @@ void process_enemy_drop_request(s32 rt_index, s16 source, int client, s16 room, 
             if (item.isValidGroundDrop()) {
                 item.encode_for_network();
                 G_DropItem_PC_V3_BB_6x5F delivery;
-                FloorItem &floor_item = delivery.__base_G_DropItem_DC_6x5F.item;
+                FloorItem &floor_item = delivery.item;
                 floor_item.floor = client;
                 floor_item.source_type = 1;
                 floor_item.entity_index = source;
@@ -237,7 +237,7 @@ void drop_item_from_source(s16 source, int client, s16 room, int slot, f32 x, f3
             if (item.isValidGroundDrop()) {
                 item.encode_for_network();
                 G_DropItem_PC_V3_BB_6x5F delivery;
-                FloorItem &floor_item = delivery.__base_G_DropItem_DC_6x5F.item;
+                FloorItem &floor_item = delivery.item;
                 floor_item.floor = client;
                 floor_item.source_type = 2;
                 floor_item.entity_index = source;
@@ -304,7 +304,7 @@ void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request) {
             if (item.isValidGroundDrop()) {
                 item.encode_for_network();
                 G_DropItem_PC_V3_BB_6x5F delivery;
-                FloorItem &floor_item = delivery.__base_G_DropItem_DC_6x5F.item;
+                FloorItem &floor_item = delivery.item;
                 floor_item.floor = drop.floor;
                 floor_item.source_type = 2;
                 floor_item.entity_index = source;

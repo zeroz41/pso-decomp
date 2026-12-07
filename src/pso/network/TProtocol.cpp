@@ -870,9 +870,9 @@ void TProtocol::send_pso_data_long2(u32 flags, long_game_command &packet, size_t
     }
 }
 
-void TProtocol::send_pso_data2(u32 flags, game_command &packet, u32 size) {
+void TProtocol::send_pso_data2(u32 flags, game_command_header &packet, u32 size) {
     char buf[128];
-    sprintf(buf, "SndPsoData2 %d %d %d", packet.header.command, size, flags);
+    sprintf(buf, "SndPsoData2 %d %d %d", packet.command, size, flags);
     if (this->m_connected != 0) {
         TRecvPsoData pkt;
         int packet_size;
@@ -886,9 +886,9 @@ void TProtocol::send_pso_data2(u32 flags, game_command &packet, u32 size) {
     }
 }
 
-void TProtocol::send_pso_data(game_command &packet, u32 size) {
+void TProtocol::send_pso_data(game_command_header &packet, u32 size) {
     char buf[128];
-    sprintf(buf, "SndPsoData %d %d", packet.header.command, size);
+    sprintf(buf, "SndPsoData %d %d", packet.command, size);
     if (this->m_connected != 0) {
         TRecvPsoData pkt;
         int packet_size;

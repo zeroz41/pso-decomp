@@ -118,7 +118,7 @@ inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
 
 inline void TLobby::send_packet_60(void *packet) {
     bswap_client_id_header((G_ClientIDHeader *)packet);
-    send_subcommand(packet);
+    send_subcommand(static_cast<game_subcommand *>(packet));
 }
 
 inline void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {

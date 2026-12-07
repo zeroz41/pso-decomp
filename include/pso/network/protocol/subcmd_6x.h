@@ -68,7 +68,7 @@ struct StatusEffectChange : StatStatusReceipt {
 
 // 6x0C: Adds a status effect to a player. Sent by TObjPlayer::send_status_effect_add. Size
 // checked: G_AddStatusEffect_6x0C::init sets the header size to 3 words.
-struct G_AddStatusEffect_6x0C {
+struct G_AddStatusEffect_6x0C : game_subcommand {
     struct G_ClientIDHeader header;
     struct StatusEffectChange effect;
     void bswap();
@@ -81,7 +81,7 @@ LAYOUT_ASSERT(G_AddStatusEffect_6x0CSize, sizeof(G_AddStatusEffect_6x0C) == 0xC)
 
 // 6x0D: Removes a status effect from a player. Sent by TObjPlayer::send_status_effect_remove. Size
 // checked: G_RemoveStatusEffect_6x0D::init sets the header size to 3 words.
-struct G_RemoveStatusEffect_6x0D {
+struct G_RemoveStatusEffect_6x0D : game_subcommand {
     struct G_ClientIDHeader header;
     struct StatusEffectChange effect;
     void bswap();
@@ -491,7 +491,7 @@ LAYOUT_ASSERT(G_DonateToPhotonBlast_6x38Size, sizeof(G_DonateToPhotonBlast_6x38)
 // right after the join burst; the other clients paused when the player joined, and
 // handle_6x72_resume_game closes the "joined" dialog and resumes them. Size checked:
 // init_6x72_resume_packet sets the header size to 1 word.
-struct G_ResumeGame_6x72 {
+struct G_ResumeGame_6x72 : game_subcommand {
     struct G_UnusedHeader header;
 };
 
@@ -551,8 +551,7 @@ LAYOUT_ASSERT(G_DropItem_DC_6x5FSize, sizeof(G_DropItem_DC_6x5F) == 0x28);
 
 // 6x5F: An item drops on the floor from an enemy or a box. Sent by drop_item_from_source
 // and process_enemy_drop_request. Size checked: its constructor sets the header size to 11 words.
-struct G_DropItem_PC_V3_BB_6x5F {
-    G_DropItem_DC_6x5F __base_G_DropItem_DC_6x5F;
+struct G_DropItem_PC_V3_BB_6x5F : G_DropItem_DC_6x5F {
     u8 version[4];
     G_DropItem_PC_V3_BB_6x5F();
     void send();
@@ -914,7 +913,7 @@ LAYOUT_ASSERT(G_LobbyAnimation_6x58Size, sizeof(G_LobbyAnimation_6x58) == 0x8);
 // TObjPlayer::send_medical_center_revive_all_players; received by
 // handle_6x32_medical_center_revive_all_players. Size checked:
 // G_MedicalCenterReviveAllPlayers_6x32::init sets the header size to 1 word.
-struct G_MedicalCenterReviveAllPlayers_6x32 {
+struct G_MedicalCenterReviveAllPlayers_6x32 : game_subcommand {
     struct G_ClientIDHeader header; // client_id: the player at the medical center
     void send();
     void init();
@@ -985,6 +984,8 @@ LAYOUT_ASSERT(G_NPCControl_6x69Size, sizeof(G_NPCControl_6x69) == 0xC);
 struct G_OlgaFlowSubordinateBossActions_6xAD : game_subcommand {
     struct G_UnusedHeader header;
     s8 actions[64];
+    // Byte-swaps the header and sends the packet.
+    void send();
 };
 
 // 6x37: A player fires a photon blast. Sent by TObjPlayer::send_6x37_photon_blast; received by
@@ -1343,7 +1344,7 @@ LAYOUT_ASSERT(G_SetPhotonBlastReadyFlag_6x39Size, sizeof(G_SetPhotonBlastReadyFl
 // 6x51: A player's facing angle. Sent by TObjPlayer::send_6x51_set_player_angle. Our dispatch
 // table has no handler for it. Size checked: G_SetPlayerAngle_6x51::init sets the header size to 2
 // words.
-struct G_SetPlayerAngle_6x51 {
+struct G_SetPlayerAngle_6x51 : game_subcommand {
     struct G_ClientIDHeader header;
     u32 angle_y;
     void init();

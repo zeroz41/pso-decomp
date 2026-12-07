@@ -20,7 +20,6 @@ public:
     virtual ~TItemEffOrgaFlowShot();
     virtual void run_task();
     virtual void render();
-    void bswap_6xAD_subordinate_action();
     void update_segments();
     void update_position_from_velocity();
     static void create(TObject *parent, OrgaFlowShotParams *params);

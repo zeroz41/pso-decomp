@@ -408,7 +408,7 @@ void build_6x9D_packet(u8 *packet) {
 
 void send_challenge_dead_flag_packet(G_SetChallengeDeadFlag_6x9D *packet) {
     packet->bswap();
-    send_subcommand((u8 *)packet);
+    send_subcommand(packet);
 }
 
 void G_SetChallengeDeadFlag_6x9D::bswap() {

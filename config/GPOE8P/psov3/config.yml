@@ -4467,7 +4467,7 @@ force_active:
   - bswap__24G_DragonBossActions_6x12Fv
   - bswap__20GameStateSyncScratchFv
   - bswap__15G_GoGoBall_6x79Fv
-  - bswap_6xAD_subordinate_action__20TItemEffOrgaFlowShotFv
+  - send__37G_OlgaFlowSubordinateBossActions_6xADFv
   - bswap__17TPlyJoinLobbyDataFv
   - bswap__17G_PickUpItem_6x59Fv
   - bswap__18G_BuyShopItem_6x5EFv

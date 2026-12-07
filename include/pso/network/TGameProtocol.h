@@ -20,18 +20,18 @@ LAYOUT_ASSERT(TGameProtocol_size, sizeof(TGameProtocol) == 0x20);
 // The TObject whose children are the game packets TGameProtocol::run_task flushes.
 extern TObject *game_protocol_instance;
 
+struct game_subcommand;
 struct G_ParameterHeader;
 
+// Runs a 6x subcommand through pso_command_dispatch_table here.
 void dispatch_6x_subcommand(G_ParameterHeader *command);
 
 // Sends a 6x subcommand to every client and runs it here too.
-void send_subcommand(void *cmd);
+void send_subcommand(game_subcommand *cmd);
 // Sends a 6x subcommand to the leader (or runs it here offline).
-void send_subcommand_to_leader(void *cmd);
+void send_subcommand_to_leader(game_subcommand *cmd);
 // Sends a 6x subcommand to every client (queued per client in a game) and runs it here too.
 void broadcast_subcommand(void *cmd);
-
-struct game_subcommand;
 
 void handle_6x02(game_subcommand *subcommand);
 void handle_6x03(game_subcommand *subcommand);

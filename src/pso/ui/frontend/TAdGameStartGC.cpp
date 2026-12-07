@@ -160,7 +160,7 @@ void TAdGameStartGC::init_6x92(G_SetEndingHexLineParam_6x92 *p) {
 
 void TAdGameStartGC::send_6x92(G_SetEndingHexLineParam_6x92 *cmd) {
     bswap_6x92(cmd);
-    send_subcommand((u8 *)cmd);
+    send_subcommand(cmd);
 }
 
 void TAdGameStartGC::bswap_6x92(G_SetEndingHexLineParam_6x92 *cmd) {

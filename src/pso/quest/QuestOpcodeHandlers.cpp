@@ -1186,7 +1186,7 @@ void G_SyncQuestRegister_6x77::bswap() {
 
 void G_SyncQuestRegister_6x77::send() {
     bswap();
-    send_subcommand((u8 *)this);
+    send_subcommand(this);
 }
 
 void set_screen_bw(void) {
