@@ -6,6 +6,7 @@
 #include "types.h"
 #include <string.h>
 #include <dolphin/os/OSCache.h>
+#include <dolphin/os/OSError.h>
 #include <dolphin/os/OSTime.h>
 #include <ask/AskRecords.h>
 #include <ask/AskText.h>
@@ -127,9 +128,6 @@ extern s32 ask_page_node_index;
 extern AskTextNode *ask_page_node_head;
 extern s32 ask_page_preview_enabled;
 extern s32 ask_text_cursor_pos;
-extern "C" {
-void OSReport(const char *, ...);
-}
 extern u32 ask_aram_timeout;
 extern u32 ask_aram_priority;
 extern u32 ask_aram_owner;

@@ -37,7 +37,6 @@ extern void __OSFPRInit();
 extern void __OSCacheInit();
 
 void OSVReport(const char* fmt, va_list list);
-void OSReport(const char* fmt, ...);
 
 extern void __OSPSInit();
 extern void __OSCacheInit();

@@ -9,7 +9,7 @@
 OSErrorHandler __OSErrorTable[OS_ERROR_MAX];
 
 
-__declspec(weak) void OSReport(char* msg, ...) {
+__declspec(weak) void OSReport(const char* msg, ...) {
     va_list marker;
     va_start(marker, msg);
     vprintf(msg, marker);
