@@ -184,7 +184,7 @@ extern s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, vo
     if (ifc->state != 1) {
         return -2;
     }
-    if ((u32)(s16)len < sizeof(rec)) {
+    if ((s16)len < sizeof(rec)) {
         return -2;
     }
     rec.kind = 4;
@@ -198,7 +198,7 @@ extern s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, vo
     count = 1;
     n = 0;
     len -= sizeof(rec);
-    while ((u32)(s16)len >= sizeof(rec) && alias != NULL && n < g->max_aliases) {
+    while ((s16)len >= sizeof(rec) && alias != NULL && n < g->max_aliases) {
         rec.kind = 4;
         rec.addr = alias->addr;
         rec.mask = alias->mask;
