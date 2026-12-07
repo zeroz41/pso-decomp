@@ -313,7 +313,7 @@ int TWindowKeyBoardBase::is_confirmed() {
 }
 
 int TWindowKeyBoardBase::is_cancelled() {
-    return (state_flags >> 5) & 0x1;
+    return (state_flags & 0x20) != 0;
 }
 
 void TWindowKeyBoardBase::set_flag62_bit2() {
@@ -321,7 +321,7 @@ void TWindowKeyBoardBase::set_flag62_bit2() {
 }
 
 int TWindowKeyBoardHard::is_key_held() {
-    return (input_flags >> 8) & 0x1;
+    return (input_flags & 0x100) != 0;
 }
 
 void TWindowKeyBoardHard::clear_flag60_bit200() {

@@ -229,7 +229,7 @@ int TObjEneSlimeOne::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
 }
 
 int TObjEneSlimeOne::is_timer_active() {
-    return (this->actorFlags >> 4) & 0x1;
+    return (this->actorFlags & 0x10) != 0;
 }
 
 int TObjEneSlimeWaterBomb::find_nearest_enemy_masked(f32 range) {

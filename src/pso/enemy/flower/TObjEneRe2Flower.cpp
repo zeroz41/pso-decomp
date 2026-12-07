@@ -380,7 +380,7 @@ s32 TObjEneRe2Flower::is_rare_variant() {
 }
 
 int TObjEneRe2Flower::is_tower_variant() {
-    return (flags >> 11) & 0x1;
+    return (flags & 0x800) != 0;
 }
 
 s32 TObjEneRe2Flower::remap_sound_for_variant(s32 sound_id) {

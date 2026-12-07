@@ -69,7 +69,7 @@ int test_keyboard_card_flag_128(s32 client) {
 }
 
 int TWindowKeyBoardBase::is_state_flag_8_set() {
-    return (this->state_flags >> 3) & 0x1;
+    return (this->state_flags & 0x8) != 0;
 }
 
 void load_ask_dictionary() {
@@ -1067,7 +1067,7 @@ s32 TWindowKeyBoardBase::has_text() {
 #pragma pop
 
 int TWindowKeyBoardBase::is_key_state_2() {
-    return (state_flags >> 2) & 1;
+    return (state_flags & 0x4) != 0;
 }
 
 s32 TWindowKeyBoardBase::measure_text_overflow() {

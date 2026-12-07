@@ -4499,7 +4499,7 @@ void TObjPlayer::set_chair_seated() {
 }
 
 int TObjPlayer::uses_opposite_gender_motions() {
-    return (this->state_flags >> 27) & 0x1;
+    return (this->state_flags & 0x8000000) != 0;
 }
 
 void TObjPlayer::set_chair_seat_animation(s16 value) {
@@ -4507,7 +4507,7 @@ void TObjPlayer::set_chair_seat_animation(s16 value) {
 }
 
 int TObjPlayer::is_action_flag_28() {
-    return (this->state_flags >> 28) & 0x1;
+    return (this->state_flags & 0x10000000) != 0;
 }
 
 void TObjPlayer::set_opposite_gender_motions() {
@@ -4523,7 +4523,7 @@ void TObjPlayer::clear_lobby_pose_hold() {
 }
 
 int TObjPlayer::get_flag() {
-    return (this->state_flags >> 29) & 0x1;
+    return (this->state_flags & 0x20000000) != 0;
 }
 
 G_IntraMapWarp_6x55 &G_IntraMapWarp_6x55::operator=(G_IntraMapWarp_6x55 &src) {
@@ -4657,7 +4657,7 @@ s32 G_CreateLobbyChair_6xAB::uses_opposite_gender_motions() {
 }
 
 s32 G_CreateLobbyChair_6xAB::uses_alt_chair() {
-    return (flags >> 1) & 1;
+    return (flags & 0x2) != 0;
 }
 
 void G_CreateLobbyChair_6xAB::bswap() {
@@ -5265,7 +5265,7 @@ void TObjPlayer::set_override_blend_speed(f32 value) {
 }
 
 int TObjPlayer::is_motion_paused() {
-    return (this->motion_flags >> 6) & 1;
+    return (this->motion_flags & MOTION_PAUSED) != 0;
 }
 
 void TObjPlayer::set_action_flag() {

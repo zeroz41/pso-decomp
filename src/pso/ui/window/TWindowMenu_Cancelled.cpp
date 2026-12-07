@@ -4,5 +4,5 @@
 #include "pso/quest/TQuestListVM.h"
 
 int TWindowMenu::is_cancelled() {
-    return (this->menu_flags >> 2) & 0x1;
+    return (this->menu_flags & 0x4) != 0;
 }

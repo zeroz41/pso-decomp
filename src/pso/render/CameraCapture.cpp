@@ -162,7 +162,7 @@ void set_viewport_captured() {
 }
 
 s32 is_screen_bw_requested() {
-    return (camera_capture_flags >> 4) & 1;
+    return (camera_capture_flags & CAPTURE_SCREEN_BW) != 0;
 }
 
 void clear_screen_bw_request() {

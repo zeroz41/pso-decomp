@@ -391,7 +391,7 @@ int TWindowMenuMainMenu::get_menu_flag() {
 }
 
 int TWindowMenuMainMenu::is_flag_set() {
-    return (this->state_flags >> 1) & 0x1;
+    return (this->state_flags & 0x2) != 0;
 }
 
 void TWindowMenuMainMenu::clear_menu_flags() {

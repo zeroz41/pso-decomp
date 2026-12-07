@@ -327,11 +327,11 @@ s32 TObjBoss7Tunnel::check_both() {
 }
 
 s32 TObjBoss7Tunnel::is_phase_active() {
-    return (boss2_tunnel_state_flags >> 12) & 1;
+    return (boss2_tunnel_state_flags & 0x1000) != 0;
 }
 
 s32 TObjBoss7Tunnel::is_swaying_positive_x() {
-    return (boss2_tunnel_state_flags >> 13) & 1;
+    return (boss2_tunnel_state_flags & 0x2000) != 0;
 }
 
 void TObjBoss7Tunnel::start_sway_negative_x() {
@@ -388,7 +388,7 @@ void TObjBoss7Tunnel::spawn_segment_row_a() {
 }
 
 s32 TObjBoss7Tunnel::has_stopped() {
-    return (boss2_tunnel_state_flags >> 15) & 1;
+    return (boss2_tunnel_state_flags & 0x8000) != 0;
 }
 
 TObjBoss7TunnelSegment::TObjBoss7TunnelSegment(TObject *parent, s32 kind, Vec *pos, f32 half_length) : TObject(parent) {

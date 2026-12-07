@@ -79,7 +79,7 @@ s32 TObjEneBalClawBody::get_int_parameter(s32 i) {
 }
 
 int TObjEneBalClawBody::is_form_1() {
-    return (behavior_flags >> 24) & 0x1;
+    return (behavior_flags & 0x1000000) != 0;
 }
 
 void TObjEneBalClaw::set_attack_distance_flag() {

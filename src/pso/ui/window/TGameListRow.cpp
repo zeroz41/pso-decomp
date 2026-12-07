@@ -11,7 +11,7 @@
 #include "pso/system/GameModeQueries.h"
 
 int TGameListRow::get_flag_4_bit() {
-    return (this->flags >> 2) & 1;
+    return (this->flags & 0x4) != 0;
 }
 
 TGameListRow::TGameListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {

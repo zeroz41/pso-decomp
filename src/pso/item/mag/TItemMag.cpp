@@ -362,7 +362,7 @@ s32 TObjPlayer::get_photon_blast_charge() {
 }
 
 int TObjPlayer::is_frozen() {
-    return (state_flags >> 9) & 1;
+    return (state_flags & 0x200) != 0;
 }
 
 s16 MagStats::get_synchro() {

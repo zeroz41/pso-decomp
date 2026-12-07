@@ -22,11 +22,11 @@
 const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 
 int TWindowMenuInfomation::is_selected() {
-    return (this->state_flags >> 5) & 0x1;
+    return (this->state_flags & 0x20) != 0;
 }
 
 int TWindowMenuInfomation::is_open() {
-    return (this->state_flags >> 1) & 0x1;
+    return (this->state_flags & 0x2) != 0;
 }
 
 s16 TWindowChoiceSetting::get_index() {

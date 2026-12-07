@@ -46,11 +46,11 @@ int TWindowKeyBoardHard::is_key_active() {
 }
 
 int TWindowKeyBoardHard::is_caps_lock_on() {
-    return (this->input_flags >> 10) & 0x1;
+    return (this->input_flags & 0x400) != 0;
 }
 
 int TWindowKeyBoardHard::is_input_mode_3() {
-    return (this->input_flags >> 6) & 0x1;
+    return (this->input_flags & 0x40) != 0;
 }
 
 void TWindowKeyBoardHard::set_card_window_flag(s32 client_id, s32 value) {
@@ -550,7 +550,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
             break;
         }
         if (m_control->composition_flags & 1) {
-            return ((input_flags >> 7) & 1) ? 2 : 0;
+            return (input_flags & 0x80) ? 2 : 0;
         }
         return 1;
     }
@@ -573,7 +573,7 @@ s32 TWindowKeyBoardHard::translate_key_char(u8 key, u16 *out_char) {
             } else {
                 *out_char = keyboard_jp_unshifted_map[key];
             }
-            return ((input_flags >> 7) & 1) ? 2 : 0;
+            return (input_flags & 0x80) ? 2 : 0;
         }
         if (input_flags & 4) {
             *out_char = keyboard_jp_symbol_map[key];

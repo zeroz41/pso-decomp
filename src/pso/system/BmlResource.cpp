@@ -830,5 +830,5 @@ NJS_MOTION *get_bml_motion(BmlResource *resource, s32 index) {
 
 // Whether the archive has finished loading (set_flag_and_notify sets 0x400 in its flags).
 s32 is_bml_loaded(BmlResource *resource) {
-    return (resource->flags >> 10) & 1;
+    return (resource->flags & 0x400) != 0;
 }

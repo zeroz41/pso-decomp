@@ -633,7 +633,7 @@ void TObjEneMe1Canadin::wake_leader() {
 }
 
 int TObjEneMe1Canadin::is_activated() {
-    return (status_flags >> 15) & 0x1;
+    return (status_flags & 0x8000) != 0;
 }
 
 void TObjEneMe1Canadin::set_in_fighter() {

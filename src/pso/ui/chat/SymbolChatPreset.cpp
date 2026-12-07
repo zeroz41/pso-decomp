@@ -280,7 +280,7 @@ void SymbolChatPreset::set_entry_name(const char *text) {
 }
 
 int is_preset_flag_bit9_set(const SymbolChatPreset *preset) {
-    return (preset->payload.appearance >> 9) & 1;
+    return (preset->payload.appearance & 0x200) != 0;
 }
 
 void send_selected_symbol_chat(s32 *preset_index) {

@@ -67,15 +67,15 @@ int TWindowKeyBoardBase::get_flag62_bit8() {
 }
 
 int TWindowKeyBoardSoft::get_flag_bit5() {
-    return (this->state_flags >> 5) & 0x1;
+    return (this->state_flags & 0x20) != 0;
 }
 
 int TWindowKeyBoardSoft::get_flag_bit6() {
-    return (this->state_flags >> 6) & 0x1;
+    return (this->state_flags & 0x40) != 0;
 }
 
 int TWindowKeyBoardSoft::is_cursor_locked() {
-    return (this->state_flags >> 7) & 0x1;
+    return (this->state_flags & 0x80) != 0;
 }
 
 int TWindowKeyBoardSoft::get_flag_bit0() {

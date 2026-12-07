@@ -81,19 +81,19 @@ s32 TWindowCtrlPlayer::is_suppressed() {
 }
 
 s32 TWindowCtrlPlayer::is_status_window_hidden() {
-    return (this->flags >> 4) & 1;
+    return (this->flags & 0x10) != 0;
 }
 
 s32 TWindowCtrlPlayer::is_keyboard_held() {
-    return (this->flags >> 3) & 0x1;
+    return (this->flags & 0x8) != 0;
 }
 
 s32 TWindowCtrlPlayer::is_lock_on_window_hidden() {
-    return (this->flags >> 2) & 1;
+    return (this->flags & 0x4) != 0;
 }
 
 s32 TWindowCtrlPlayer::is_main_menu_disabled() {
-    return (this->flags >> 1) & 1;
+    return (this->flags & 0x2) != 0;
 }
 
 s32 TWindowCtrlPlayer::has_short_list() {
@@ -771,7 +771,7 @@ s32 TWindowCtrl::is_slot_suppressed(s32 client) {
 }
 
 s32 TWindowCtrl::is_flag_bit2_set() {
-    return (flags >> 2) & 0x1;
+    return (flags & 0x4) != 0;
 }
 
 s32 TWindowCtrl::is_client_main_menu_disabled(s32 client_id) {

@@ -48,7 +48,7 @@ void TWindowMenu::reset_selection() {
 }
 
 int TWindowMenu::is_input_disabled() {
-    return (this->menu_flags >> 6) & 0x1;
+    return (this->menu_flags & 0x40) != 0;
 }
 
 s32 TWindowMenu::is_locked(s32 buttons) {
@@ -703,7 +703,7 @@ void TWindowMenuInfomation::clear_flag_and_release2() {
 }
 
 int TWindowMenuInfomation::get_flag() {
-    return (state_flags >> 2) & 1;
+    return (state_flags & 0x4) != 0;
 }
 
 void TKeyBoardControl::set_composer_flag62_bit4() {

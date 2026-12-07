@@ -277,7 +277,7 @@ void TObjEneDD::clear_attack_receipts() {
 }
 
 int TObjEneBm3Fly::was_hit_by_ranged() {
-    return (this->hit_flags >> 1) & 0x1;
+    return (this->hit_flags & 0x2) != 0;
 }
 
 void TObjEnemy::refresh_and_send_entity_flags() {

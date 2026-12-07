@@ -337,7 +337,7 @@ void TBoss3VoloptHiraisin::update_descend() {
 }
 
 s32 TBoss3VoloptHiraisin::is_grounded() {
-    return (bodies->flags >> 1) & 1;
+    return (bodies->flags & 0x2) != 0;
 }
 
 void TBoss3VoloptHiraisin::exclude_from_lock_on() {

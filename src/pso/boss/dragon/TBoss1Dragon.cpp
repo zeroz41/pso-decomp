@@ -415,7 +415,7 @@ f32 floor_to_float(f32 value) {
 }
 
 int TObjEneDD::test_motion_held() {
-    return (this->motion_flags >> 4) & 0x1;
+    return (this->motion_flags & MOTION_HELD) != 0;
 }
 
 s32 TCameraCtrl::get_camera_mode() {

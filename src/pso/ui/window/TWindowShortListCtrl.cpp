@@ -447,7 +447,7 @@ s32 TWindowShortListCtrl::is_technique_usable() {
     if (is_technique_ready()) {
         return 1;
     }
-    return (appearance->classFlags >> 4) & 1; // the CLASS_FLAG_ANDROID bit
+    return (appearance->classFlags & CLASS_FLAG_ANDROID) != 0;
 }
 
 void TWindowShortListCtrl::set_displayed_item(s32 item_id) {

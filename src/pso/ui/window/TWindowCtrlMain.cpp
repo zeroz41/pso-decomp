@@ -68,7 +68,7 @@ void draw_viewport_fill(s32 viewport_index);
 WindowControlState TWindowCtrlMain::viewport_states[6];
 
 s32 TWindowCtrlPlayer::is_main_menu_locked() {
-    return (flags >> 6) & 0x1;
+    return (flags & 0x40) != 0;
 }
 
 void TWindowMainMenu::close_main_menu() {}
@@ -80,7 +80,7 @@ s32 TWindowMainMenu::is_open() {
 }
 
 s32 TWindowMainMenu::is_log_active() {
-    return (menu_flags >> 3) & 0x1;
+    return (menu_flags & 0x8) != 0;
 }
 
 void window_ctrl_close_stub(void) {}

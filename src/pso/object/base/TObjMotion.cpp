@@ -483,7 +483,7 @@ f32 TObjMotion::get_root_motion_step(f32 *dx, f32 *dz) {
 }
 
 int TObjMotion::is_motion_held() {
-    return (motion_flags >> 4) & 1;
+    return (motion_flags & MOTION_HELD) != 0;
 }
 
 void TDrawableModel::draw_model() {

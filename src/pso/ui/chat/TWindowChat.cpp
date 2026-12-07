@@ -44,7 +44,7 @@ int TWindowChat::is_open() {
 }
 
 int TWindowChat::is_mode_bit4() {
-    return (this->flags >> 4) & 0x1;
+    return (this->flags & 0x10) != 0;
 }
 
 void consume_active_flag(TWindowChat *window_chat) {
@@ -58,7 +58,7 @@ void consume_active_flag(TWindowChat *window_chat) {
 }
 
 int TWindowChat::is_visible() {
-    return (this->flags >> 5) & 0x1;
+    return (this->flags & 0x20) != 0;
 }
 
 void consume_input_active_flag(TWindowChat *window_chat) {
@@ -69,7 +69,7 @@ void consume_input_active_flag(TWindowChat *window_chat) {
 }
 
 int TWindowChat::is_mode_bit6() {
-    return (this->flags >> 6) & 0x1;
+    return (this->flags & 0x40) != 0;
 }
 
 void TWindowChat::set_input_active() {
@@ -97,7 +97,7 @@ s32 TWindowKeyBoardHard::is_status_text_shown() {
 }
 
 int TWindowKeyBoardBase::get_flag() {
-    return (state_flags >> 6) & 1;
+    return (state_flags & 0x40) != 0;
 }
 
 u8 TWindowKeyBoardBase::get_input_mode() {

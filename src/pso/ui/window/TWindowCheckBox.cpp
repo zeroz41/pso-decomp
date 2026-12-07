@@ -23,7 +23,7 @@
 const char *TWindowCheckBox::class_name = "TWindowCheckBox";
 
 int TWindowMenuIconLine::is_input_disabled() {
-    return (this->state_flags >> 6) & 0x1;
+    return (this->state_flags & 0x40) != 0;
 }
 
 int TWindowLayoutEntry::is_flag_4_set() const {

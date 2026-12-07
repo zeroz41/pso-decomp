@@ -79,7 +79,7 @@ void TWindowInputNumber::set_scale(f32 x, f32 y) {
 }
 
 int TWindowInputNumber::is_confirmed() {
-    return (this->inputFlags >> 1) & 0x1;
+    return (this->inputFlags & 0x2) != 0;
 }
 
 s32 TWindowInputNumber::get_value() {
@@ -87,7 +87,7 @@ s32 TWindowInputNumber::get_value() {
 }
 
 int TWindowInputNumber::is_cancelled() {
-    return (this->inputFlags >> 2) & 0x1;
+    return (this->inputFlags & 0x4) != 0;
 }
 
 #pragma pop

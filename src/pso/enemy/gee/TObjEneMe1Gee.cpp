@@ -663,7 +663,7 @@ void TObjEneMe1Gee::wake_leader() {
 }
 
 int TObjEneMe1Gee::is_activated() {
-    return (this->status_flags >> 15) & 0x1;
+    return (this->status_flags & 0x8000) != 0;
 }
 
 void TObjEneMe1Gee::set_low_appear() {

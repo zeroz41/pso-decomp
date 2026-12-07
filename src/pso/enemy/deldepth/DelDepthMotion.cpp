@@ -133,7 +133,7 @@ int TObjEneDelDepth::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
 }
 
 int TObjEneDelDepth::get_flag_bit4() {
-    return (this->actorFlags >> 4) & 0x1;
+    return (this->actorFlags & 0x10) != 0;
 }
 
 f32 TObjEneDelDepth::get_bomb_speed() {

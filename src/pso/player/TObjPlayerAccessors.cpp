@@ -218,7 +218,7 @@ s32 TObjPlayer::get_return_destination() {
 }
 
 int TObjPlayer::is_hold_flag_set() {
-    return (this->state_flags >> 30) & 0x1;
+    return (this->state_flags & 0x40000000) != 0;
 }
 
 void TObjPlayer::clear_action_active_flag() {
@@ -226,7 +226,7 @@ void TObjPlayer::clear_action_active_flag() {
 }
 
 int TObjPlayer::is_action_active() {
-    return (this->state_flags >> 1) & 0x1;
+    return (this->state_flags & 0x2) != 0;
 }
 
 void PlayerSyncRecord::set_class_flag_2(u8 v) {
@@ -464,7 +464,7 @@ u8 PlayerSyncRecord::get_power_materials_used() {
 }
 
 int TObjPlayer::is_mounted() {
-    return (state_flags >> 26) & 0x1;
+    return (state_flags & 0x4000000) != 0;
 }
 
 PhotonBlastAim::PhotonBlastAim() {

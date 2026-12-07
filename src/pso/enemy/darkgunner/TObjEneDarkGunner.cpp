@@ -230,7 +230,7 @@ void TObjEneDarkGunner::load_model_and_texlist(s32 index) {
 }
 
 int TObjEneDarkGunner::is_death_gunner() {
-    return (behavior_flags >> 26) & 0x1;
+    return (behavior_flags & 0x4000000) != 0;
 }
 
 s32 TObjEneDarkGunner::get_int_parameter(s32 index) {
@@ -898,7 +898,7 @@ void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
 }
 
 int TObjEneDarkGunner::is_on_ground() {
-    return (actorFlags >> 23) & 0x1;
+    return (actorFlags & 0x800000) != 0;
 }
 
 void TObjEneDarkGunner::run_miss_reaction() {

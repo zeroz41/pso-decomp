@@ -20,7 +20,7 @@ s32 PlayerPadBinding::is_button_enabled(s32 mask) {
 }
 
 int PlayerPadBinding::stick_enabled() {
-    return (flags >> 1) & 0x1;
+    return (flags & 0x2) != 0;
 }
 
 PlayerPadBinding::PlayerPadBinding() {

@@ -302,5 +302,5 @@ void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjChara *target, const f32 *hi
 }
 
 int TObjMotion::is_motion_blending() {
-    return (motion_flags >> 2) & 1;
+    return (motion_flags & MOTION_BLENDING) != 0;
 }

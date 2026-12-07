@@ -224,7 +224,7 @@ BOOL TBoss3VoloptP02::is_mode_0() {
 }
 
 int TBoss3VoloptP01::is_broken() {
-    return (behavior_flags >> 18) & 1;
+    return (behavior_flags & 0x40000) != 0;
 }
 
 void TObject::pause_update() {
