@@ -110,7 +110,7 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
     subtract_vector(&this->direction, &this->origin);
     this->length = normalize_vector_safe(&this->direction);
     this->point_count = this->length * gryphon_lightning_points_per_unit;
-    this->point_count = this->point_count + 1;
+    this->point_count += 1;
     if (this->point_count < 2) {
         this->point_count = 2;
     }

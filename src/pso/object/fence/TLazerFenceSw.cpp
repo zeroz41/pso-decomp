@@ -97,7 +97,7 @@ void TLazerFenceSw::draw_laser_beam() {
         scroll_ginja_mesh_uvs(reinterpret_cast<NJS_OBJECT *>(lazer_fence_switch_scroll_node)->ginja_model, 0,
                               (s32)uv_scroll, 5, 1);
         PPCSync();
-        uv_scroll = uv_scroll - (f32)(s32)uv_scroll;
+        uv_scroll -= (f32)(s32)uv_scroll;
     }
     switch (is_on) {
     case 0:

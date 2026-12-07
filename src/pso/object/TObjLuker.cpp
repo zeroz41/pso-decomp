@@ -280,7 +280,7 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
         return 1;
     }
     i = 0;
-    range = range * range;
+    range *= range;
     do {
         p = get_player_by_client_id(i);
         if (p != NULL) {

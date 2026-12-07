@@ -810,7 +810,7 @@ void TBoss6Type1::update_turn_to_center() {
     if (angle_difference_abs(rotation.x, pitch) < ANGLE_DEGREES(9)) {
         rotation.x = pitch;
     } else {
-        rotation.x = rotation.x + ANGLE_DEGREES(9);
+        rotation.x += ANGLE_DEGREES(9);
     }
     to_center.x = -position.x;
     to_center.z = -position.z;
@@ -1887,8 +1887,8 @@ void TBoss6Type1::clamp_to_arena_radius(Vec *out) {
         return;
     }
     s = 180.0f / len;
-    v.x = v.x * s;
-    v.z = v.z * s;
+    v.x *= s;
+    v.z *= s;
     out->x = v.x;
     out->y = 100.0f;
     out->z = v.z;
@@ -2168,7 +2168,7 @@ void TBoss6Type1::draw_model() {
     toggle_particle_effect();
     push_matrix();
     Vec pos = *&position;
-    pos.y = pos.y + sway_offset;
+    pos.y += sway_offset;
     post_translate_matrix(&pos.x);
     rotate_matrix_y(0, rotation.y);
     rotate_matrix_x(0, rotation.x);

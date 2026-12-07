@@ -124,7 +124,7 @@ void SlimeAnimationState::advance() {
         f32 v = frame + speed;
         frame = v;
         if (v >= frame_count) {
-            frame = frame - frame_count;
+            frame -= frame_count;
         }
     } else {
         if (slime_one_animation_end_initialized == 0) {

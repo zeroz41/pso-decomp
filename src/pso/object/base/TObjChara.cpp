@@ -967,7 +967,7 @@ f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) 
         enemy_set_heading_velocity(speed, this, this->rotation.y);
         move_with_wall_slide(this);
         dist_sq = horizontal_distance_squared(&this->move_destination, &this->body_center);
-        this->move_timer = this->move_timer + 1;
+        this->move_timer += 1;
     }
     return dist_sq;
 }
@@ -1390,7 +1390,7 @@ s32 TObjChara::select_melee_contact_body(TObjChara *attacker, f32 factor) {
             subtract_vector(&point, &attacker->position);
             dist2 = point.x * point.x + point.z * point.z;
             r2 = attacker->get_attack_range() * attacker->get_attack_range();
-            r2 = r2 * r2;
+            r2 *= r2;
             diff = angle_difference_abs(attacker->rotation.y,
                                         (s32)(angle_units_per_radian * atan2_float(point.x, point.z)));
             if (r2 < dist2 || attacker->get_attack_angle() < diff) {
@@ -1707,7 +1707,7 @@ void TObjChara::clear_harmful_statuses() {
         adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
         break;
     }
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_AILMENT_MASK);
+    this->actorFlags &= ~ACTOR_STATUS_AILMENT_MASK;
     this->low_game_flags = this->actorFlags & ACTOR_STATUS_AILMENT_MASK;
     this->status_effects[STATUS_SLOT_AILMENT_A].clear();
     this->status_effects[STATUS_SLOT_AILMENT_B].clear();
@@ -1827,7 +1827,7 @@ void TObjChara::clear_all_status_effects() {
         this->adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
         break;
     }
-    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_AILMENT_MASK);
+    this->actorFlags &= ~ACTOR_STATUS_AILMENT_MASK;
     low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
     this->status_effects[STATUS_SLOT_AILMENT_A].clear();
     this->status_effects[STATUS_SLOT_AILMENT_B].clear();
@@ -2912,13 +2912,13 @@ void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_heigh
         if (enemy->position.y <= y) {
             enemy->position.y = y;
             enemy->velocity.y = 0.0f;
-            enemy->actorFlags = (s32)(enemy->actorFlags | 0x800000);
+            enemy->actorFlags |= 0x800000;
             return;
         }
-        enemy->actorFlags = (s32)(enemy->actorFlags & 0xFF7FFFFF);
+        enemy->actorFlags &= 0xFF7FFFFF;
         return;
     }
-    enemy->actorFlags = (s32)(enemy->actorFlags & 0xFF7FFFFF);
+    enemy->actorFlags &= 0xFF7FFFFF;
 }
 
 s32 TObjChara::is_actor_cadence_frame(s32 x) {
@@ -3116,7 +3116,7 @@ s32 TObjChara::add_actor_exp(s32 amount) {
     int max_exp;
     player_stats *first_stats;
     first_stats = this->stat_block;
-    first_stats->exp = first_stats->exp + amount;
+    first_stats->exp += amount;
     stats = this->stat_block;
     max_exp = 99999999;
     if (max_exp < stats->exp) {
@@ -3136,7 +3136,7 @@ s32 TObjChara::consume_timer_field(s32 amount) {
 }
 
 s32 TObjPlayer::add_capped_counter_999(s32 amount) {
-    this->kill_count = (s16)(this->kill_count + amount);
+    this->kill_count += amount;
     if (this->kill_count > 999) {
         this->kill_count = 999;
         return 0;
@@ -3505,9 +3505,9 @@ s16 TObjPlayer::clamp_tp() {
 }
 
 void TObjPlayer::apply_velocity() {
-    this->position.x = (f32)(this->position.x + this->velocity.x);
-    this->position.y = (f32)(this->position.y + this->velocity.y);
-    this->position.z = (f32)(this->position.z + this->velocity.z);
+    this->position.x += this->velocity.x;
+    this->position.y += this->velocity.y;
+    this->position.z += this->velocity.z;
 }
 
 void TObjChara::clear_velocity() {

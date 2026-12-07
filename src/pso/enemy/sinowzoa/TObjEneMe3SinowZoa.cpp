@@ -402,7 +402,7 @@ void TObjEneMe3SinowZoa::run_miss_reaction() {}
 
 void TObjEneMe3SinowZoa::copy_pos_with_height_offset() {
     VecCopy(&body_center, &position);
-    this->body_center.y = this->body_center.y + (12.0f + this->body_offset_y);
+    this->body_center.y += 12.0f + this->body_offset_y;
     VecCopy(&center, &position);
 }
 
@@ -945,7 +945,7 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
             node_height = this->get_node_height();
             this->advance_animation();
             this->state_values[0] = this->get_node_height();
-            this->body_y = this->body_y + (node_height - this->state_values[0]);
+            this->body_y += node_height - this->state_values[0];
             this->state_step = 1;
             this->body_offset_y = this->body_y - this->position.y;
             break;
@@ -958,9 +958,9 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
             if (this->move_speed < -5.0f) {
                 this->move_speed = -5.0f;
             }
-            this->body_y = this->body_y + this->move_speed;
+            this->body_y += this->move_speed;
             height = this->get_node_height();
-            this->body_y = this->body_y - (height - this->state_values[0]);
+            this->body_y -= height - this->state_values[0];
             this->state_values[0] = height;
             if (this->body_y < this->position.y) {
                 this->body_y = this->position.y;
@@ -2152,7 +2152,7 @@ void TObjEneMe3SinowZoaReal::run_hit_reaction() {
 }
 
 void TObjEneMe3SinowZoaReal::select_next_attack_state() {
-    this->attack_count = this->attack_count + 1;
+    this->attack_count += 1;
     if ((this->attack_count >= 2) || (this->random_ratio() < 0.5f)) {
         transition_enemy_state(9);
         return;

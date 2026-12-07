@@ -155,7 +155,7 @@ void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp)
     q.u1 = 0.96484375f;
     ctx->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, depth);
-    size = size + (y - amp);
+    size += y - amp;
     q.x0 = x;
     q.y0 = size;
     q.x1 = 12.0f + q.x0;
@@ -215,13 +215,13 @@ void TWindowSubSymbolChatFaceType::handle_input() {
 
 void TWindowSubSymbolChatFaceType::confirm_selection() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8)(this->result_flags | 1);
+    this->result_flags |= 1;
     status_disp->set_state(2);
 }
 
 void TWindowSubSymbolChatFaceType::close_when_chat_closed() {
     if (!is_open()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8)(this->result_flags | 2);
+        this->result_flags |= 2;
     }
 }

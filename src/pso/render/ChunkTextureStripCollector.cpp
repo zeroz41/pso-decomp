@@ -81,7 +81,7 @@ void StripBufferPair::count_plist_strips_by_texture(s16 *plist, s32 texture_filt
         if ((c & 0xFF) < NJD_TINYOFF) {
             continue;
         }
-        c = c & 0xFF;
+        c &= 0xFF;
         if (c < NJD_MATOFF) {
             if ((*plist++ & NJD_TID_MASK) == texture_filter) {
                 plist_texture_matches_filter = 1;

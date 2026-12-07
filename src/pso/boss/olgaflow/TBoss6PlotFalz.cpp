@@ -100,7 +100,7 @@ s32 TBoss6PlotFalz::get_next_point(s16 *set_index_out, u16 *entity_id_out) {
     }
     *set_index_out = this->set_index + next_child_index;
     *entity_id_out = this->entity_id + next_child_index;
-    next_child_index = next_child_index + 1;
+    next_child_index += 1;
     return 1;
 }
 
@@ -602,8 +602,8 @@ f32 TBoss6Mine::next_random_float(s32 *seed) {
 
 s32 next_random_seed(s32 seed) {
     seed = seed * 0x41C64E6D + 12345;
-    seed = seed / 0x10000;
-    seed = seed % 0x8000;
+    seed /= 0x10000;
+    seed %= 0x8000;
     return seed & 0x7FFF;
 }
 

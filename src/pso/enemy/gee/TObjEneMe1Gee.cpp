@@ -586,7 +586,7 @@ void TObjEneMe1Gee::update_fade_sequence() {
         break;
     case 1:
         if (this->core_color.a > 0.0f) {
-            this->core_color.a = this->core_color.a - 0.06f;
+            this->core_color.a -= 0.06f;
         } else {
             this->core_color.a = 0.0f;
             this->fade_mode = 0;
@@ -1570,7 +1570,7 @@ void TObjEneMe1Gee::hurt_state(s32 mode) {
         this->velocity.z = v.z * len;
         switch (this->stage_timer) {
         case 0:
-            this->work_speed = this->work_speed - 0.13f;
+            this->work_speed -= 0.13f;
             if (this->work_speed < -4.0f) {
                 this->work_speed = -4.0f;
             }

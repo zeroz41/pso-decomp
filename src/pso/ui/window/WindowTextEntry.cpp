@@ -56,7 +56,7 @@ WindowTextEntry::~WindowTextEntry() {
 
 void WindowTextEntry::update() {
     if (!(flags & 8)) {
-        reveal_pos = reveal_pos + reveal_step;
+        reveal_pos += reveal_step;
         if (reveal_pos > 900000.0f) {
             reveal_pos = 900000.0f;
         }
@@ -120,15 +120,15 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
         entry->text = new char[num + 1];
         strncpy(entry->text, str, num);
         *(char *)(num + (uaddr)entry->text) = 0;
-        entry->flags = entry->flags | 0x20;
+        entry->flags |= 0x20;
     } else {
         entry->text = (char *)str;
     }
     if (entry->reveal_step > TEXT_ENTRY_ZERO) {
         entry->reveal_pos = TEXT_ENTRY_ZERO;
     }
-    entry->flags = entry->flags & ~0x2D1;
-    entry->flags = entry->flags | (flags & 0x2C1);
+    entry->flags &= ~0x2D1;
+    entry->flags |= flags & 0x2C1;
 }
 
 void WindowTextEntry::measure_text(f32 max_width) {

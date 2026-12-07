@@ -37,7 +37,7 @@ void read_player_motion(s32 aram_addr, void *dest, s32 size) {
 void get_player_motion_entry(s32 index, PlayerMotionAramEntry *entry) {
     RlcDirectoryEntry *dir;
     dir = (RlcDirectoryEntry *)((u8 *)player_motion_directory + player_motion_directory->get_directory_offset());
-    dir = dir + index;
+    dir += index;
     entry->set_aram_addr(player_motion_aram_addr + dir->get_offset());
     entry->set_size(dir->get_size());
 }
@@ -51,7 +51,7 @@ void alloc_player_motion_directory() {
     if (player_motion_directory == NULL) {
         count = get_player_motion_max_entries();
         entries_size = get_rlc_directory_entry_size();
-        entries_size = entries_size * count;
+        entries_size *= count;
         header_size = get_rlc_header_size();
         size = header_size + entries_size;
         directory = (RlcHeader *)::operator new[](size);

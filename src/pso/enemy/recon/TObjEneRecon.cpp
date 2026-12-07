@@ -341,7 +341,7 @@ void TObjEneRecon::sync_height() {
 
 void TObjEneRecon::aim_above_target() {
     enemy_copy_target_destination();
-    destination.y = destination.y + strike_height;
+    destination.y += strike_height;
 }
 
 void TObjEneRecon::set_orbit_destination(s32 angle) {

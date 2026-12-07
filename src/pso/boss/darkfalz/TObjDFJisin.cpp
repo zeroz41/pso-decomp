@@ -437,7 +437,7 @@ void TObjDFRecover::run_task() {
         return;
     }
     VecCopy(&position, &target->body_center);
-    countdown = countdown - 1;
+    countdown -= 1;
     current_phase = phase;
     switch (current_phase) {
     case 0:
@@ -832,7 +832,7 @@ void TObjDFYutai::run_task() {
         queue_destruction();
         return;
     }
-    t = t + rate;
+    t += rate;
     progress = t;
     if (progress <= 0.0f) {
         t = 0.0f;
