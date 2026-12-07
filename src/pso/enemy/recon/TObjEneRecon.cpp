@@ -1177,7 +1177,7 @@ void TObjEneRecon::render() {
                     update_secondary_light();
                     set_texture_list(texlist);
                     push_matrix();
-                    translate_matrix(0, (f32)position.x, (f32)hover_height, (f32)position.z);
+                    translate_matrix(0, position.x, hover_height, position.z);
                     rotate_matrix_y(0, rotation.y);
                     TObjEneDD::enable_model_depth_write();
                     recon_intro_stage = 0;
@@ -1215,7 +1215,7 @@ s32 TObjEneRecon::render_model_if_visible() {
         if (push_reflection_matrix(&floor_point) != 0) {
             set_texture_list(this->texlist);
             push_matrix();
-            translate_matrix(0, (f32)position.x, (f32)hover_height, (f32)position.z);
+            translate_matrix(0, position.x, hover_height, position.z);
             rotate_matrix_y(0, this->rotation.y);
             this->draw();
             pop_matrix();
