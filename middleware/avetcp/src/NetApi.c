@@ -42,14 +42,6 @@ LAYOUT_ASSERT(RawIpv6Receive_dst_offset, offsetof(RawIpv6Receive, dst) == 0x18);
 LAYOUT_ASSERT(RawIpv6Receive_size, sizeof(RawIpv6Receive) == 0x28);
 
 
-/* The IP options tcp_connect takes (AVE-TCP at_ip_option, see TTcpSocket.cpp): family 4 or 6, then the options. */
-typedef struct NetIpOption {
-    u32 family;
-    u8 opts[12];
-} NetIpOption;
-
-
-
 void deliver_to_receive_callback(NetworkReceiveCallback cb, NetworkReceivePrefix *hdr, NetPacket *pkt);
 /* The avetcp.a version strings; avetcp_init checks the banner's leading '\n' through avetcp_version_banner_ptr. */
 const u8 avetcp_version_banner[] =
@@ -749,7 +741,8 @@ s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
     NetIpOption tmp;
     s16 r;
     NetworkDispatchState *g;
-    void *p;
+    NetIp4Option *ip4_opts;
+    NetIPv6SendOptions *ip6_opts;
     if (nh & SOCKET_TAG_MASK) {
         return -4;
     }
@@ -761,7 +754,7 @@ s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
     } else {
         return -2;
     }
-    NetMemset(&tmp, 0, 16);
+    NetMemset(&tmp, 0, sizeof(tmp));
     if (opt != NULL && opt->family != 0) {
         if (opt->family != addr->family) {
             return -2;
@@ -771,12 +764,12 @@ s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
     }
     switch (addr->family) {
     case 4:
-        p = opt->opts;
-        opt = (NetIpOption *)tmp.opts;
+        ip4_opts = &opt->opts.ip4;
+        ip6_opts = &tmp.opts.ip6;
         break;
     case 6:
-        p = tmp.opts;
-        opt = (NetIpOption *)opt->opts;
+        ip4_opts = &tmp.opts.ip4;
+        ip6_opts = &opt->opts.ip6;
         break;
     case 5:
     default:
@@ -792,7 +785,7 @@ s16 tcp_connect(s32 nh, NetworkAddress *addr, u16 port, NetIpOption *opt) {
         unlock_mutex(g->lock_handle);
         return -9;
     }
-    tcp_set_ip_options(nh, p, opt);
+    tcp_set_ip_options(nh, ip4_opts, ip6_opts);
     r = AT_TCP_Connect(nh, addr, port);
     unlock_mutex(g->lock_handle);
     return r;
@@ -871,7 +864,7 @@ void NetDispatchSocketEvent(s16 handle, NetSocketEventCallback callback, s32 pro
     }
 }
 
-s16 if_get(s16 iface, void *hdr_src, s32 len, void *buf) {
+s16 if_get(s16 iface, IfAddrRecord *records, s32 len, void *link_addr) {
     NetBufferRef ref;
     s16 first;
     s16 second;
@@ -881,13 +874,13 @@ s16 if_get(s16 iface, void *hdr_src, s32 len, void *buf) {
     }
     total = 0;
     lock_mutex(network_dispatch_state.lock_handle);
-    init_packet_header(&ref, hdr_src);
-    first = copy_ipv4_interface_addresses(iface, &ref, len, buf);
+    init_packet_header(&ref, records);
+    first = copy_ipv4_interface_addresses(iface, &ref, len, link_addr);
     if (first > 0) {
         total = first;
-        len -= first * 28;
+        len -= first * sizeof(IfAddrRecord);
     }
-    second = copy_ipv6_interface_addresses(iface, &ref, len, buf);
+    second = copy_ipv6_interface_addresses(iface, &ref, len, link_addr);
     if (second > 0) {
         total += second;
     }
@@ -938,7 +931,7 @@ s16 if_down(s16 idx, s32 op) {
     return result;
 }
 
-s16 if_config(s16 iface, IfConfigRequest *req) {
+s16 if_config(s16 iface, IfAddrRecord *req) {
     s16 result;
     s32 intr;
     if (iface < 0) {

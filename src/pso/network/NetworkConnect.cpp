@@ -45,12 +45,9 @@ s32 lobby_connect_active_flag;
 s32 lbl_805D5714;
 s32 blocking_vsync_render_only;
 
-extern "C" {
-s16 if_config(s16, void *);
-}
 s32 lobby_net_session_id = -1;
 
-u32 lobby_if_config[7];
+IfAddrRecord lobby_if_config;
 u32 dhcp_work_buffer[368];
 char lobby_dns_domain[256];
 AccountEntry lobby_account_entries[3];
@@ -287,11 +284,11 @@ connect_result connect_modem(s32 idx, s16 id) {
     } while (state != 4);
     if (state == 4 && cancel == 0) {
         ppp_stat(&status);
-        lobby_if_config[0] = 4;
-        lobby_if_config[1] = status.addr_local;
-        lobby_if_config[2] = 0;
-        lobby_if_config[3] = 0;
-        if_config((s16)lobby_net_session_id, lobby_if_config);
+        lobby_if_config.family = 4;
+        lobby_if_config.ipv4.addr = status.addr_local;
+        lobby_if_config.ipv4.mask = 0;
+        lobby_if_config.ipv4.broadcast = 0;
+        if_config((s16)lobby_net_session_id, &lobby_if_config);
         set_default_gateway(status.addr_local);
         lobby_dns_server_addr = status.dns_local_primary;
         lobby_dns_server_addr2 = status.dns_local_secondary;
@@ -547,11 +544,11 @@ connect_result run_connect_sequence() {
             r = apply_static_network_config(&netmask);
         }
         if (r == CONNECT_RESULT_OK) {
-            lobby_if_config[0] = 4;
-            lobby_if_config[1] = lobby_local_ip_addr;
-            lobby_if_config[2] = netmask;
-            lobby_if_config[3] = 0;
-            if (if_config((s16)lobby_net_session_id, lobby_if_config) == 0) {
+            lobby_if_config.family = 4;
+            lobby_if_config.ipv4.addr = lobby_local_ip_addr;
+            lobby_if_config.ipv4.mask = netmask;
+            lobby_if_config.ipv4.broadcast = 0;
+            if (if_config((s16)lobby_net_session_id, &lobby_if_config) == 0) {
                 set_default_gateway(lobby_gateway_addr);
             } else {
                 return CONNECT_RESULT_BAD_IP_ADDRESS;
@@ -695,7 +692,7 @@ int get_post_save_lobby_action(void) {
 }
 
 void get_local_ip_address(s32 *out_addr) {
-    *out_addr = lobby_if_config[1];
+    *out_addr = lobby_if_config.ipv4.addr;
 }
 
 int get_phone_number_count(void) {
