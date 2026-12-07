@@ -54,9 +54,6 @@ TDeadSpotGroundEmitter::TDeadSpotGroundEmitter(TObject *parent, Vec *position, T
 
 TDeadSpotGroundEmitter::~TDeadSpotGroundEmitter() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TDeadSpotGroundEmitter::place_emitter() {
     Vec stack;
     f32 x;
@@ -70,5 +67,3 @@ void TDeadSpotGroundEmitter::place_emitter() {
     TObjBoss2Tunnel::adjust_to_ground(&stack, &stack);
     emitter->set_position(&stack);
 }
-
-#pragma pop

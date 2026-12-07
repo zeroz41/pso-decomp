@@ -27,8 +27,6 @@
 const char *ez_rope_base_name = "TObjEZRopeBase";
 const char *TObjHMS_EZRope_Player::class_name = "TObjHMS_EZRope_Player";
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 // The colour the debug spheres of the colliders are drawn with.
 NJS_ARGB ezrope_chunk_material_color_table = { 0.5f, 1.0f, 1.0f, 0.5f };

@@ -1302,9 +1302,6 @@ void TObjGrass::update_camera_vec_by_stage(NJS_OBJECT *) {
     grass_render_node_index++;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjGrass::update_dying() {
     set_actor_flags(0x04040000);
     advance_animation();
@@ -1370,8 +1367,6 @@ void TObjGrass::update_dying() {
         }
     }
 }
-
-#pragma pop
 
 void TObjGrass::update_demo() {}
 

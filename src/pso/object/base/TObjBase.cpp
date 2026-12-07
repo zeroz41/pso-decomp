@@ -106,7 +106,6 @@ void advance_enemy_id_counter(s32 count) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
     ViewProbe probe;
@@ -157,7 +156,6 @@ s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 
 s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radius) {
     ViewProbe probe;

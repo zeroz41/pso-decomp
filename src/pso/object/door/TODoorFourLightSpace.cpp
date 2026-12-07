@@ -29,10 +29,6 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 __declspec(section ".data") const char *bm_obj_door_ruins_model_names[2] = { "obj_o_vs2door02l.gj", NULL };
 __declspec(section ".data") const char *bm_obj_door_ruins_motion_names[2] = { "obj_o_vs2door02l.njm", NULL };
 BmlResourceDescriptor bm_obj_door_ruins_resource_descriptor = { "bm_obj_door_ruins.bml", bm_obj_door_ruins_model_names,
@@ -49,11 +45,6 @@ const char *door_four_light_ruins_class_name = "TODoorFourLightRuins";
 const FourLightNodeTable door_four_light_ruins_index_table = { 3, 4, 6, 8, 2, 5, 7, 9 };
 const char *door_four_light_space_class_name = "TODoorFourLightSpace";
 const FourLightNodeTable door_four_light_space_index_table = { 4, 6, 8, 10, 5, 7, 9, 11 };
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
     s32 i;
@@ -75,8 +66,6 @@ TODoorFourLightRuins::TODoorFourLightRuins(TObject *parent, ObjectSetData *set_d
         }
     }
 }
-
-#pragma pop
 
 TODoorFourLightRuins::~TODoorFourLightRuins() {
     this->unregister_object_by_id();

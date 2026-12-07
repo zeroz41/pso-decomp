@@ -333,14 +333,9 @@ s16 TObjPlayer::get_ata() {
     return this->ata;
 }
 
-#pragma push
-#pragma scheduling off
-
 s32 TObjChara::get_status_effect_timer(s32 i) {
     return this->status_effects[i].timer;
 }
-
-#pragma pop
 
 s16 TObjChara::test_immunity_flags(s32 mask) {
     return (s16)(this->immunity_flags & mask);
@@ -365,11 +360,6 @@ s16 AttackParams::get_atp_min() {
 s16 TObjChara::get_actor_attack_params_atp_min() {
     return this->attack_params->get_atp_min();
 }
-
-#pragma push
-#pragma scheduling off
-#pragma scheduling on
-#pragma scheduling off
 
 void obj_copyVec2_0(StatStatusReceipt *d, StatStatusReceipt *s) {
     d->kind = s->kind;
@@ -416,18 +406,9 @@ s32 TObjChara::obj_isState2_324() {
     return this->control_state == 2;
 }
 
-#pragma pop
-#pragma push
-#pragma scheduling off
-#pragma scheduling on
-
 void TObjChara::clear_attack_credit_slot(s32 index) {
     attack_credit_slots[index] = 0xFFFF;
 }
-
-#pragma pop
-#pragma push
-#pragma scheduling off
 
 u16 TObjChara::get_attack_credit_slot(s32 index) {
     return attack_credit_slots[index];
@@ -440,8 +421,6 @@ void TObjChara::set_attack_credit_slot(s32 index, u16 id) {
 s32 TObjChara::get_status_effect_type(s32 i) {
     return this->status_effects[i].type;
 }
-
-#pragma pop
 
 void StatusEffect::clear() {
     this->type = 0;
@@ -3040,9 +3019,6 @@ s32 subtract_actor_hp(TObjChara *actor, s32 amount) {
     return 1;
 }
 
-#pragma push
-#pragma scheduling off
-
 s32 add_actor_hp(TObjChara *actor, s16 amount) {
     if (amount < 0) {
         return 0;
@@ -3054,8 +3030,6 @@ s32 add_actor_hp(TObjChara *actor, s16 amount) {
     }
     return 1;
 }
-
-#pragma pop
 
 void TObjChara::set_hp_clamped(s16 value) {
     this->hp = value;
@@ -3285,17 +3259,12 @@ void TObjChara::gain_photon_blast_chain_charge(f32) {}
 
 void TObjChara::send_status_effect_add(StatStatusReceipt) {}
 
-#pragma push
-#pragma opt_pointer_analysis on
-
 void record_local_damage_if_enabled(TObjChara *victim, TObjBase *attacker, s32 damage) {
     if ((((lobby_rule_settings.get_rules_active() == 1) && victim->is_locally_controlled()) && (damage > 0)) &&
         (attacker != NULL)) {
         record_damage_stats(victim, attacker, damage);
     }
 }
-
-#pragma pop
 
 void empty_post_damage_hook(void *defender, void *attacker) {}
 

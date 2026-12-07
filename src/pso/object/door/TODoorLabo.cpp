@@ -39,8 +39,6 @@ struct BmlResource;
 struct NJS_TEXLIST;
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 extern "C" {
 __declspec(section ".data") const char *bm_o_door_seabed01_model_names[2] = { "fs_obj_doorx4_atui.gj", NULL };

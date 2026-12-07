@@ -12,7 +12,6 @@
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
 
-#pragma dont_inline off
 #pragma inline_depth(1)
 
 const char *bm_fs_obj_dokanban01_model_names[] = { "fs_obj_dokanban01.gj", NULL };

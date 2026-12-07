@@ -242,10 +242,6 @@ void TObjDoaEx01::update_open() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TObjDoaEx01::update_closing() {
     this->animation_frame = (f32)(this->animation_frame - this->animation_step);
     if (this->animation_frame < 0.0f) {
@@ -254,5 +250,3 @@ void TObjDoaEx01::update_closing() {
         clear_player_status_flag(0, 8);
     }
 }
-
-#pragma pop

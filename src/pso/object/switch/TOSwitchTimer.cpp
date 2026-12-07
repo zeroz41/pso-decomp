@@ -123,10 +123,6 @@ void TOSwitchTimer::init_from_set_data() {
     this->floor = get_current_floor();
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TOSwitchTimer::send_switch_states() {
     G_SetSwitchFlagFromTimer_6x93 clear_packet;
     G_SetSwitchFlagFromTimer_6x93 set_packet;
@@ -157,8 +153,6 @@ void TOSwitchTimer::send_switch_states() {
         } while (i != ARRAY_COUNT(target_switches));
     }
 }
-
-#pragma pop
 
 void handle_6x93_set_switch_flag_from_timer(game_subcommand *subcommand) {
     G_SetSwitchFlagFromTimer_6x93 *command = static_cast<G_SetSwitchFlagFromTimer_6x93 *>(subcommand);

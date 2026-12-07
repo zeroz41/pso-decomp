@@ -1043,9 +1043,6 @@ void TObjWarpString::delay_before_fade_in() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjWarpString::update_fade_in() {
     alpha += 10.0f;
     if (alpha > 255.0f) {
@@ -1054,8 +1051,6 @@ void TObjWarpString::update_fade_in() {
         timer = 90;
     }
 }
-
-#pragma pop
 
 void TObjWarpString::delay_before_fade_out() {
     if (--timer < 0) {
@@ -1070,9 +1065,6 @@ void TObjWarpString::fade_and_destroy() {
         queue_destruction();
     }
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void TObjWarpString::render() {
     f32 xr;
@@ -1101,8 +1093,6 @@ void TObjWarpString::render() {
     draw_menu_text(pos.xy.x, y, text, color);
     end_effect_render();
 }
-
-#pragma pop
 
 s64 TObjWarpString::get_screen_position(u16 client_id) {
     const WarpStringScreenPosition *p = warp_string_screen_position_table;

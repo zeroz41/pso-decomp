@@ -170,9 +170,6 @@ void TOHealGeneral::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TOHealGeneral::find_heal_target() {
     TObjPlayer *player;
     s32 i;
@@ -220,8 +217,6 @@ void TOHealGeneral::find_heal_target() {
     }
 }
 
-#pragma pop
-
 void TOHealGeneral::apply_heal_to_target() {
     TObjPlayer *player;
     u32 id = heal_target;
@@ -246,10 +241,6 @@ void TOHealGeneral::update_opening() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-
 void TOHealGeneral::update_closing() {
     s16 hp;
     TObjPlayer *player;
@@ -271,8 +262,6 @@ void TOHealGeneral::update_closing() {
         }
     }
 }
-
-#pragma pop
 
 void TOHealGeneral::update_demo() {}
 

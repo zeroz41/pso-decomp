@@ -23,8 +23,6 @@
 #include "ArrayCount.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 const char *bm_obj_comp_army_motion_filenames[1] = { 0 };
 const char *bm_obj_comp_norm_motion_filenames[1] = { 0 };

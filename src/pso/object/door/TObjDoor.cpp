@@ -278,17 +278,12 @@ void TObjDoor::draw_closed_glow() {
 
 void TObjDoor::update_closing() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjDoor::update_opening_glow() {
     this->glow -= 0.05f;
     if (this->glow < 0.0f) {
         this->glow = 0.0f;
     }
 }
-
-#pragma pop
 
 void TObjDoor::update_open() {}
 

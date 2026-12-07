@@ -390,11 +390,6 @@ void TOVS2Wall01::break_wall() {
     play_sound_effect(0x4004BC05, &position, 0, 0);
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 // Throws the wall's debris chips (models 7-15 of bm_o_vs2.bml, one per call).
 void TOVS2Wall01::spawn_debris(s32 index) {
     TObjChipParams params = vs2_wall_debris_desc;
@@ -426,8 +421,6 @@ void TOVS2Wall01::apply_saved_state(QuestObjectEntry *state, s32 live) {
         }
     }
 }
-
-#pragma pop
 
 void TOVS2Wall01::save_and_send_state(u16 update_reason) {
     QuestObjectEntry state;

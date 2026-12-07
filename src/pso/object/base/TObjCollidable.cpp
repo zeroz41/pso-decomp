@@ -41,8 +41,6 @@
 #include "ArrayCount.h"
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 entity_table_count;
 s32 registered_player_count;

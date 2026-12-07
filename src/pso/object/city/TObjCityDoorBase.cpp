@@ -211,9 +211,6 @@ void TObjCityDoorBase::city_door_tick_opening() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjCityDoorBase::city_door_tick_closing() {
     if (check_player_in_range(params->open_range_sq)) {
         phase = 1;
@@ -227,8 +224,6 @@ void TObjCityDoorBase::city_door_tick_closing() {
         }
     }
 }
-
-#pragma pop
 
 void TObjCityDoorBase::check_ground_or_fall() {
     if (!check_player_in_range(params->close_range_sq)) {

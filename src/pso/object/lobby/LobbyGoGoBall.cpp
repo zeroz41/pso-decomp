@@ -67,8 +67,6 @@
 #include "fused.h"
 BmlResource *gogo_ball_bml_resource;
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 // The ten ball setups TGoGoBallGame picks from by the internet beat.
 // clang-format off
 GoGoBallConfig gogo_ball_configs[10] = {

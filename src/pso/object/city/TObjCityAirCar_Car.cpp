@@ -136,9 +136,6 @@ s32 sample_aircar_path_position(s32 lane, Vec *pos, f32 frame) {
     return r;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
     s32 i;
     s32 j;
@@ -156,8 +153,6 @@ TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
         }
     }
 }
-
-#pragma pop
 
 TObjCityAirCar_Ctrl::~TObjCityAirCar_Ctrl() {}
 

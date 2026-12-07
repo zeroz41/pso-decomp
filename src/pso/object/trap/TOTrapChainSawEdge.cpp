@@ -264,9 +264,6 @@ void TOTrapChainSaw::run_task() {
     switch_on = 0;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TOTrapChainSaw::update_state() {
     static void (TOTrapChainSaw::*tbl[2])() = { &TOTrapChainSaw::update_extension, &TOTrapChainSaw::update_sweep };
     (this->*tbl[behavior])();
@@ -277,8 +274,6 @@ void TOTrapChainSaw::update_state() {
         }
     }
 }
-
-#pragma pop
 
 void TOTrapChainSaw::update_sweep() {
     if (switch_on == 0) {
@@ -410,11 +405,6 @@ f32 TOTrapChainSaw::scale_by_level(f32 level) {
     return level * scales[game_difficulty_selection];
 }
 
-#pragma push
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_depth(1)
-
 s32 TOTrapChainSaw::get_area_sound(s32 index) {
     s32 sounds[3][3] = {
         { 0x4D01F, 0x4C122, 0x4BC21 },
@@ -497,8 +487,6 @@ void TOTrapChainSawDamage::update_state() {
     }
     set_indexed_flags(1, 0x100);
 }
-
-#pragma pop
 
 void TOTrapChainSawDamage::draw_model() {
     set_texture_list(texlist);

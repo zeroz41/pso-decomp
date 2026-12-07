@@ -303,9 +303,6 @@ void TObjEnvSoundGlobal::copy_env_sound_row(EnvSoundRow *dst, EnvSoundRow *src) 
     dst->mode = src->mode;
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 s32 TObjEnvSoundGlobal::setup_sound() {
     s32 result;
     const EnvSoundRow *table;
@@ -327,5 +324,3 @@ s32 TObjEnvSoundGlobal::setup_sound() {
     }
     return result;
 }
-
-#pragma pop
