@@ -2742,6 +2742,8 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
                                    operand[2] if operand and not operand[2][:1].isdigit() else "",
                                    _element_of(arrays, match.start())))
         for match in _SPELLED_FN_CAST.finditer(code):
+            if _ADDRESS_OPERAND.match(code, match.end()):
+                continue   # an address the code calls, `(void (*)(void))(uaddr)module->prolog`: not a function
             operand = _CAST_OPERAND.match(code, match.end())
             what = (operand[1] or "").replace(" ", "") + operand[2].replace(" ", "") if operand else "(...)"
             if what not in _NULL_OPERAND:
@@ -2751,6 +2753,9 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
                 facts["spelled"].append((f"{_type_text(match[0])}{what}", blanked.line(match.start()), signature,
                                          operand[2] if operand and not operand[2][:1].isdigit() else ""))
     return facts
+
+
+_ADDRESS_OPERAND = re.compile(r"\s*\(\s*(?:uaddr|uintptr_t|u32)\s*\)")
 
 
 def _block_prototypes(text: str, blanked: "_Blanked") -> list[tuple[str, str, tuple[str, ...], int, bool]]:
