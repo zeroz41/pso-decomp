@@ -2586,11 +2586,7 @@ void clear_record_values(u8 *p) {
         if (*p <= 0xB) {
             p++;
         }
-        for (; p < end; p += 2) {
-            if (*p <= 0x38) {
-                break;
-            }
-        }
+        p = skip_entry_text(p, end);
     }
 }
 
@@ -2908,15 +2904,6 @@ inline s32 merge_duplicate_entry(AskQueryEntry *begin, AskQueryEntry *e) {
     }
     return 0;
 }
-inline u8 *skip_record_args(u8 *p, u8 *end) {
-    for (; p < end; p += 2) {
-        if (*p <= 0x38) {
-            break;
-        }
-    }
-    return p;
-}
-
 s32 parse_record_query_entries(u8 *data, AskQueryEntry *cur, s32 n, s32 *max) {
   u8 *end;
   AskQueryEntry *e = cur;
@@ -2953,7 +2940,7 @@ s32 parse_record_query_entries(u8 *data, AskQueryEntry *cur, s32 n, s32 *max) {
         break;
       }
     }
-    data = skip_record_args(data, end);
+    data = skip_entry_text(data, end);
   }
 
   return n;
