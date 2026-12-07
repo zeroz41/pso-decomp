@@ -1752,9 +1752,11 @@ class Body:
 # headers, not virtual) touches no field of Cls's hierarchy, under a quarter of its callers belong to that hierarchy,
 # its unit is not named after Cls, and nothing else explains the placement: the unit holds Cls's name or vtable
 # (HOME_UNIT), it constructs or deletes a Cls (SELF_FACTORY), it is a small function placed after its only callers
-# (INLINE_PLACEMENT, INLINE_TAIL), it passes or calls through this (THIS_USED), or the globals it uses are Cls's own
-# (OWN_GLOBAL). A cast of this keeps it debt unless the body also passes or calls through this; so does a function at
-# the edge of its unit next to the class's home unit (UNIT_BOUNDARY). A member taken as a pointer to member
+# (INLINE_PLACEMENT, INLINE_TAIL), it passes or calls through this (THIS_USED), it uses nothing at all (NOTHING_USED:
+# an empty body has no other class to move to), it is static and every global and function it uses is a static
+# member of Cls (OWN_STATIC), or the globals it uses are Cls's own (OWN_GLOBAL). A cast of this keeps it debt unless
+# the body also passes or calls through this; so does a function at the edge of its unit next to the class's home
+# unit (UNIT_BOUNDARY). A member taken as a pointer to member
 # (`&Cls::f`, an action table) is called through Cls's hierarchy, so it is not judged.
 
 _OWNER_SYMBOL = re.compile(r"^(\S+) = (\S+):0x([0-9A-Fa-f]+);(?: // (.*))?$")
@@ -1886,6 +1888,11 @@ def _misowned(rows: list[dict], bases: dict[str, set[str]], symbols_text: str,
                 return "THIS_USED"
         if r["this_cast"]:
             return "OWNER_DEBT"
+        if not (r["fields"] or r["globals"] or r["callees"] or r["this_args"]):
+            return "NOTHING_USED"
+        if r["static"] and not r["fields"] and \
+                all(u.startswith((cls + "::", cls + "__")) for u in (*r["globals"], *r["callees"])):
+            return "OWN_STATIC"
         if r["globals"]:
             homes = {home} | {u for u in ranges if _named_after(cls, u)} | \
                 {u for u, names in unit_data.items() if any(n in names for n in own_data)}
