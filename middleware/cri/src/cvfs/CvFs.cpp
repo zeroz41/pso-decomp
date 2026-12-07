@@ -550,8 +550,7 @@ void cvFsClose(CvFsHandle *handle) {
         operation = handle->vtbl->close;
         if (operation != NULL) {
             operation(handle->fd);
-            handle->fd = NULL;
-            handle->vtbl = NULL;
+            cvfs_free_handle(handle);
             return;
         }
         if (cvfs_completion_callback != NULL) {
