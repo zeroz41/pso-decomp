@@ -149,7 +149,7 @@ const ModelNodePositionEntry boss6_type1_model_node_desc_b[8] = {
 };
 const Boss6StripDesc boss6_type1_build_table[2] = { { 3, 1, 0 }, { 6, 1, 0 } };
 const Boss6StripDesc boss6_type1_scroll_strip_descs[1] = { { 0, 0, 0 } };
-const Vec boss6_type1_origin = { 0.0f, 0.0f, 0.0f };
+const Boss6Point boss6_type1_origin = { { 0.0f, 0.0f, 0.0f } };
 const s32 boss6_type1_random_action_table[5] = { BOSS6_TYPE1_ACTION_KAKUSAN_MV, BOSS6_TYPE1_ACTION_FLLSR_MV,
                                                  BOSS6_TYPE1_ACTION_SWORD, BOSS6_TYPE1_ACTION_SWORD_MV,
                                                  BOSS6_TYPE1_ACTION_RND_MOVE };
@@ -218,9 +218,9 @@ TBoss6Type1 *TBoss6Type1::create(Boss6BodySpawnParams *params) {
     return new TBoss6Type1(new TObjControl(tl_04), params);
 }
 
-u8 *copy_boss6_type1_vec(saddr dest, saddr source) {
-    *(ByteBlock_C_boss6_1 *)(dest) = *(const ByteBlock_C_boss6_1 *)(source);
-    return (u8 *)dest;
+Boss6Point *copy_boss6_type1_vec(Boss6Point *dest, Boss6Point *source) {
+    *dest = *source;
+    return dest;
 }
 
 #pragma push
@@ -264,9 +264,9 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     effect_point_receiver = TBoss6Zanzo::create(this, 2, 15);
     target_mode = 0;
     random_factor = 0;
-    copy_boss6_type1_vec((saddr)&target_position, (saddr)&boss6_type1_origin);
+    copy_boss6_type1_vec(&target_position, const_cast<Boss6Point *>(&boss6_type1_origin));
     VecCopy(&target_position.v, &position);
-    copy_boss6_type1_vec((saddr)&pad_42C, (saddr)&boss6_type1_origin);
+    copy_boss6_type1_vec(&pad_42C, const_cast<Boss6Point *>(&boss6_type1_origin));
     is_upside_down = 1;
     active_parts = 0;
     for (i = 0; i < ARRAY_COUNT(action_history); i++) {
