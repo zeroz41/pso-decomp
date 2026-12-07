@@ -378,7 +378,7 @@ static inline s32 dhcp_send_packet(s32 len, u32 to) {
     sock = dhcp_socket;
     len = imax(len, 300);
     buf.len = len;
-    buf.buff = (u8 *)&dhcp_buffers.outgoing;
+    buf.buff = &dhcp_buffers.outgoing;
     return udp_send(sock, &src, &dst, 67, NULL, 1, &buf);
 }
 

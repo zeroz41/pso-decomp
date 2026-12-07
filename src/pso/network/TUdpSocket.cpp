@@ -42,7 +42,7 @@ void TUdpSocket::recv() {
     m_buffer_cleared = true;
 }
 
-short TUdpSocket::send(u8 *data, size_t size) {
+short TUdpSocket::send(void *data, size_t size) {
     NetworkAddress src;
     NetworkAddress dst;
     UdpSendOptions options;

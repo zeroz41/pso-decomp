@@ -425,7 +425,7 @@ public:
     const u8 next();
 
     virtual void run_task();
-    virtual short send(u8 *data, size_t size);
+    virtual short send(void *data, size_t size);
 
     void some_stub();
     void handle_cmd_90(packet &pkt);

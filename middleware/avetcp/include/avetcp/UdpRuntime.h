@@ -54,7 +54,7 @@ LAYOUT_ASSERT(UdpSendOptions_size_check, sizeof(UdpSendOptions) == 0x10);
 /* One piece of the data to send (tcp_send, udp_send). */
 typedef struct send_buffs {
     short len;
-    u8 *buff; /* 0x04 */
+    void *buff; /* 0x04 */
 } send_buffs;
 LAYOUT_ASSERT(send_buffs_size_check, sizeof(send_buffs) == 8);
 

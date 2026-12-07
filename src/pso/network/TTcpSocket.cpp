@@ -59,7 +59,7 @@ void TTcpSocket::notify(short size, short sock_fd) {
     }
 }
 
-short TTcpSocket::send(u8 *data, size_t size) {
+short TTcpSocket::send(void *data, size_t size) {
     if (m_sock_fd != -1) {
         if (m_is_encrypted) {
             m_send_crypt.encrypt(data, size);

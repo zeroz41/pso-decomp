@@ -28,7 +28,7 @@ public:
     virtual void close();
     virtual void recv();
     virtual short send(u8 *data);
-    virtual short send(u8 *data, size_t size);
+    virtual short send(void *data, size_t size);
 
     short stat();
     void some_stub();

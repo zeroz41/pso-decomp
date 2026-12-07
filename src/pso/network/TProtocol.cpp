@@ -38,7 +38,7 @@ void TProtocol::send_keepalive() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 void TProtocol::handle_cmd_AC(packet &pkt) {
@@ -55,7 +55,7 @@ void TProtocol::send_quest_barrier() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 void TProtocol::handle_cmd_AB(packet &pkt) {
@@ -83,7 +83,7 @@ void TProtocol::send_statistic(u16 id, u16 first_label, u16 second_label, u32 *v
         pkt.values[i] = values[i];
     }
     pkt.bswap();
-    send((u8 *)&pkt, sizeof(pkt));
+    send(&pkt, sizeof(pkt));
 }
 
 void TProtocol::handle_cmd_9F(packet &) {
@@ -93,7 +93,7 @@ void TProtocol::handle_cmd_9F(packet &) {
     reply.header.size = sizeof(reply);
     reply.config = m_client_config;
     reply.bswap();
-    send((u8 *)&reply, sizeof(reply));
+    send(&reply, sizeof(reply));
 }
 
 void TProtocol::handle_cmd_DA(packet &pkt) {
@@ -117,7 +117,7 @@ void TProtocol::send_download_head(u8 flags, const char *filename) {
     pkt.header.size = sizeof(pkt);
     strncpy(pkt.filename, filename, sizeof(pkt.filename));
     pkt.bswap();
-    send((u8 *)&pkt, sizeof(pkt));
+    send(&pkt, sizeof(pkt));
 }
 
 void TProtocol::send_message_box_closed() {
@@ -126,7 +126,7 @@ void TProtocol::send_message_box_closed() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 packet *server_packet;
@@ -150,7 +150,7 @@ void TProtocol::send_cancel_trade() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 void TProtocol::recv_trade_result(packet &pkt) {
@@ -177,7 +177,7 @@ void TProtocol::send_trade_ready() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 void TProtocol::recv_advance_trade_state(packet &pkt) {
@@ -196,7 +196,7 @@ void TProtocol::send_trade_list(TTradeList *list) {
     pkt.header.flags = 0;
     pkt.header.size = sizeof(pkt);
     pkt.bswap();
-    send((u8 *)&pkt, sizeof(pkt));
+    send(&pkt, sizeof(pkt));
 }
 
 void TProtocol::send_text_packet_D9(char *str) {
@@ -210,7 +210,7 @@ void TProtocol::send_text_packet_D9(char *str) {
     n = (strlen(t) + 8) & ~3;
     pkt.header.size = n;
     pkt.bswap();
-    send((u8 *)&pkt, n);
+    send(&pkt, n);
 }
 
 void TProtocol::handle_cmd_D8(packet &pkt) {
@@ -228,7 +228,7 @@ void TProtocol::send_info_board_request() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 void TProtocol::send_disable_auto_reply() {
@@ -237,7 +237,7 @@ void TProtocol::send_disable_auto_reply() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 void TProtocol::send_text_packet_c7(char *str) {
@@ -252,7 +252,7 @@ void TProtocol::send_text_packet_c7(char *str) {
         n = (strlen(t) + 8) & ~3;
         pkt.header.size = n;
         pkt.bswap();
-        send((u8 *)&pkt, n);
+        send(&pkt, n);
     }
 }
 
@@ -261,7 +261,7 @@ void TProtocol::send_c6_packet(TBlockedSenders *senders) {
         senders->header.command = CMD_C6_BLOCKED_SENDERS;
         senders->header.size = sizeof(*senders);
         senders->bswap();
-        send((u8 *)senders, sizeof(*senders));
+        send(senders, sizeof(*senders));
     }
 }
 
@@ -295,7 +295,7 @@ s32 TProtocol::send_login_9e_extended(const char *player_name, int udp_disabled)
     strncpy(pkt.access_key2, m_access_key, sizeof(pkt.access_key2));
     strncpy(pkt.name, m_player_name, sizeof(pkt.name));
     pkt.bswap();
-    send((u8 *)&pkt, sizeof(pkt));
+    send(&pkt, sizeof(pkt));
     return 0;
 }
 
@@ -336,11 +336,11 @@ void TProtocol::handle_cmd_02(packet &pkt) {
             tmp2.extension = meet_user_settings;
             tmp2.header.size = sizeof(tmp2);
             tmp2.bswap();
-            send((u8 *)&tmp2, sizeof(tmp2));
+            send(&tmp2, sizeof(tmp2));
         } else {
             tmp2.header.size = offsetof(TSendLogin, extension);
             tmp2.bswap();
-            send((u8 *)&tmp2, offsetof(TSendLogin, extension));
+            send(&tmp2, offsetof(TSendLogin, extension));
         }
     } else {
         close();
@@ -414,7 +414,7 @@ void TProtocol::send_lobby_name_request() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 void TProtocol::handle_cmd_8A(packet &pkt) {
@@ -431,7 +431,7 @@ void TProtocol::send_lobby_arrow(int arrow) {
     header.flags = arrow;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 void TProtocol::handle_cmd_88(packet &pkt) {
@@ -463,7 +463,7 @@ void TProtocol::send_choice_search(TPlyChoiceSearchConfig &parameters) {
         packet.header.size = sizeof(packet);
         packet.parameters = parameters;
         packet.bswap();
-        send((u8 *)&packet, sizeof(packet));
+        send(&packet, sizeof(packet));
     }
 }
 
@@ -476,7 +476,7 @@ void TProtocol::send_choice_search_parameters(TPlyChoiceSearchConfig &parameters
         packet.header.size = sizeof(packet);
         packet.parameters = parameters;
         packet.bswap();
-        send((u8 *)&packet, sizeof(packet));
+        send(&packet, sizeof(packet));
     }
 }
 
@@ -496,7 +496,7 @@ void TProtocol::send_choice_search_options_request() {
         header.flags = 0;
         header.size = sizeof(header);
         header.bswap();
-        send((u8 *)&header, sizeof(header));
+        send(&header, sizeof(header));
     }
 }
 
@@ -531,7 +531,7 @@ void TProtocol::send_server_time_request() {
         header.flags = 0;
         header.size = sizeof(header);
         header.bswap();
-        send((u8 *)&header, sizeof(header));
+        send(&header, sizeof(header));
     }
 }
 
@@ -542,7 +542,7 @@ void TProtocol::send_server_time_accepted() {
         header.flags = 0;
         header.size = sizeof(header);
         header.bswap();
-        send((u8 *)&header, sizeof(header));
+        send(&header, sizeof(header));
     }
 }
 
@@ -557,7 +557,7 @@ void TProtocol::send_6F_burst_done() {
         header.flags = 0;
         header.size = sizeof(header);
         header.bswap();
-        send((u8 *)&header, sizeof(header));
+        send(&header, sizeof(header));
     }
 }
 
@@ -569,7 +569,7 @@ void TProtocol::send_quest_menu_closed() {
     header.command = CMD_A9_QUEST_MENU_CLOSED;
     header.size = sizeof(header);
     header.bswap();
-    send((u8 *)&header, sizeof(header));
+    send(&header, sizeof(header));
 }
 
 // ---- pso/network/TProtocol_801DB630
@@ -600,7 +600,7 @@ void TProtocol::send_character_save_info(int creation_timestamp, int event_count
     packet.creation_timestamp = creation_timestamp;
     packet.event_counter = event_counter;
     packet.bswap();
-    send((u8 *)&packet, sizeof(packet));
+    send(&packet, sizeof(packet));
 }
 
 void TProtocol::send_quest_menu_request() {
@@ -610,7 +610,7 @@ void TProtocol::send_quest_menu_request() {
         header.flags = 0;
         header.size = sizeof(header);
         header.bswap();
-        send((u8 *)&header, sizeof(header));
+        send(&header, sizeof(header));
     }
 }
 
@@ -622,7 +622,7 @@ void TProtocol::send_block_list_request() {
         packet.header.size = sizeof(packet);
         packet.tag = m_guildcard_tag;
         packet.bswap();
-        send((u8 *)&packet, sizeof(packet));
+        send(&packet, sizeof(packet));
     }
 }
 
@@ -634,7 +634,7 @@ void TProtocol::send_ship_list_request() {
         packet.header.size = sizeof(packet);
         packet.tag = m_guildcard_tag;
         packet.bswap();
-        send((u8 *)&packet, sizeof(packet));
+        send(&packet, sizeof(packet));
     }
 }
 
@@ -644,7 +644,7 @@ void TProtocol::send_simple_mail(TChatMessage &message) {
         message.header.flags = 0;
         message.header.size = 544;
         message.bswap();
-        send((u8 *)&message, 544);
+        send(&message, 544);
     }
 }
 
@@ -679,7 +679,7 @@ void TProtocol::send_register_9c() {
     strncpy(pkt.access_key, m_access_key, sizeof(pkt.access_key));
     strncpy(pkt.password, m_password, sizeof(pkt.password));
     pkt.bswap();
-    send((u8 *)&pkt, sizeof(pkt));
+    send(&pkt, sizeof(pkt));
 }
 
 // ---- pso/network/TProtocol_801DBA58
@@ -883,7 +883,7 @@ void TProtocol::send_pso_data2(u32 flags, game_command_header &packet, u32 size)
         packet_size = pkt.header.size;
         memcpy(&pkt.data.pkt, &packet, size);
         pkt.bswap();
-        this->send((u8 *)&pkt, packet_size);
+        this->send(&pkt, packet_size);
     }
 }
 
@@ -899,7 +899,7 @@ void TProtocol::send_pso_data(game_command_header &packet, u32 size) {
         packet_size = pkt.header.size;
         memcpy(&pkt.data.pkt, &packet, size);
         pkt.bswap();
-        this->send((u8 *)&pkt, packet_size);
+        this->send(&pkt, packet_size);
     }
 }
 
@@ -928,7 +928,7 @@ void TProtocol::send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge
         tmp.header.size = packet_size & ~3;
         encode_uploaded_player_inventory(&tmp.char_data);
         tmp.bswap();
-        send((u8 *)&tmp, packet_size & ~3);
+        send(&tmp, packet_size & ~3);
     }
 }
 
@@ -956,7 +956,7 @@ void TProtocol::send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &chall
         tmp.header.size = packet_size & ~3;
         encode_uploaded_player_inventory(&tmp.char_data);
         tmp.bswap();
-        send((u8 *)&tmp, packet_size & ~3);
+        send(&tmp, packet_size & ~3);
     }
 }
 
@@ -1393,7 +1393,7 @@ void TProtocol::recv_download(packet &pkt) {
         m_recv_handlers.handle_13_recv_download(tmp);
     }
 
-    send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
+    send(&tmp2, sizeof(tmp2));
 };
 
 void TProtocol::recv_vm_download(packet &pkt) {
@@ -1411,7 +1411,7 @@ void TProtocol::recv_vm_download(packet &pkt) {
         m_recv_handlers.handle_A7_recv_vm_download(tmp);
     }
 
-    send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
+    send(&tmp2, sizeof(tmp2));
 };
 
 void TProtocol::recv_vm_download_head(packet &pkt) {
@@ -1429,7 +1429,7 @@ void TProtocol::recv_vm_download_head(packet &pkt) {
         m_recv_handlers.handle_A6_recv_vm_download_head(tmp);
     }
 
-    send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
+    send(&tmp2, sizeof(tmp2));
 };
 
 void TProtocol::recv_download_head(packet &pkt) {
@@ -1447,7 +1447,7 @@ void TProtocol::recv_download_head(packet &pkt) {
         m_recv_handlers.handle_44_recv_download_head(tmp);
     }
 
-    send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
+    send(&tmp2, sizeof(tmp2));
 };
 
 void TProtocol::recv_banner_head(packet &pkt) {};
@@ -1753,7 +1753,7 @@ void TProtocol::parse_packet() {
     }
 }
 
-short TProtocol::send(u8 *data, size_t size) {
+short TProtocol::send(void *data, size_t size) {
     const short ret = TTcpSocket::send(data, size);
     return ret;
 }
