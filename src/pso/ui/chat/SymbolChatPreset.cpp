@@ -136,7 +136,7 @@ s32 is_symbol_chat_preset_in_use(const SymbolChatPreset *preset) {
     if (flags & 1) {
         return 1;
     }
-    return (flags & 2) ? 1 : 0;
+    return (flags & 2) != 0;
 }
 
 const char *SymbolChatPreset::get_symbol_chat_data() {

@@ -2710,11 +2710,11 @@ s32 PlayerMotionKey::get_motion_type() {
 }
 
 int is_valid_body_type(u32 body_type) {
-    return body_type < 6 ? true : false;
+    return body_type < 6;
 }
 
 int is_valid_motion_type(u32 motion_type) {
-    return motion_type < 19 ? true : false;
+    return motion_type < 19;
 }
 
 int PlayerMotionKey::matches(s32 body_type, s32 motion_type) {

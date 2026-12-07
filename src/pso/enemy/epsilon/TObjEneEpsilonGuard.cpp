@@ -711,7 +711,7 @@ s32 TObjEneEpsilonGuard::is_guard_ready() {
     if (flags & 0x20) {
         return 0;
     }
-    return (flags & 4) ? 1 : 0;
+    return (flags & 4) != 0;
 }
 
 s32 TObjEneEpsilonGuard::is_state_flag_set() {
@@ -724,7 +724,7 @@ s32 TObjEneEpsilonGuard::is_state_flag_set() {
     if (flags & 0x20) {
         return 0;
     }
-    return (flags & 4) ? 1 : 0;
+    return (flags & 4) != 0;
 }
 
 s32 TObjEneEpsilonGuard::is_guard_active() {
