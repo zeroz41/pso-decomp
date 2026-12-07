@@ -5,11 +5,12 @@
 extern "C" {
 
 void sndAuxCallbackReverbHI(u8 reason, SND_AUX_INFO *info, void *user) {
+    SoundReverb *rev = (SoundReverb *)user;
     switch (reason) {
     case 0:
-        if (((SoundReverb *)user)->disabled == 0) {
+        if (rev->disabled == 0) {
             ReverbHICallback(info->data.bufferUpdate.left, info->data.bufferUpdate.right,
-                             info->data.bufferUpdate.surround, &((SoundReverb *)user)->rv);
+                             info->data.bufferUpdate.surround, &rev->rv);
         }
     case 1:
         return;
