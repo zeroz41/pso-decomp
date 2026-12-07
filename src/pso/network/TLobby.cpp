@@ -547,18 +547,13 @@ void TLobby::send_6x70_player_data(int client_id) {
     }
 }
 
-#pragma push
-#pragma peephole off
-
 void handle_6x6F_set_quest_flags_v2(game_subcommand *subcommand) {
     G_SetQuestFlags_V2_V3_6x6F *pkt = static_cast<G_SetQuestFlags_V2_V3_6x6F *>(subcommand);
-    if (((s16)lobby_floor_reload_pending == 0) && (((s32)TLobby::lobby_state == LOBBY_STATE_UI_DESTROYED) ||
-                                                   ((s32)TLobby::lobby_state == LOBBY_STATE_BURST_DONE))) {
+    if (lobby_floor_reload_pending == 0 &&
+        (TLobby::lobby_state == LOBBY_STATE_UI_DESTROYED || TLobby::lobby_state == LOBBY_STATE_BURST_DONE)) {
         memcpy(quest_story_flags_by_difficulty, pkt->quest_flags, sizeof(quest_story_flags_by_difficulty));
     }
 }
-
-#pragma pop
 
 void handle_6x6E_sync_game_state(game_subcommand *subcommand) {
     CompressedSyncPacket *pkt = static_cast<CompressedSyncPacket *>(subcommand);
