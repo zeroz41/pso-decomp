@@ -56,7 +56,7 @@ TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f
     f32 zero;
     f32 step;
     f32 z;
-    this->m_name = TBoss1DragonColli_C::name;
+    this->m_name = name;
     VecCopy(&this->local_position, pos);
     this->entity_id = alloc_object_ids(0);
     this->body_count = count;
@@ -120,7 +120,7 @@ void TBoss1DragonColli_C::render() {}
 
 TBoss1DragonColli::TBoss1DragonColli(TObject *parent) : TObject(parent) {
     Vec stack;
-    m_name = TBoss1DragonColli::name;
+    m_name = name;
     stack.x = 0.0f;
     stack.y = 0.0f;
     stack.z = 0.0f;

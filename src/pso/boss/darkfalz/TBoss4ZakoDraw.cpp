@@ -50,11 +50,11 @@ void TBoss4ZakoDraw::run_task() {
         queue_destruction();
         return;
     }
-    old = TBoss4ZakoDraw::draw_buffer_index;
+    old = draw_buffer_index;
     boss4_zako_draw_buffers[old].count = 0;
-    TBoss4ZakoDraw::draw_buffer_index = old ^ 1;
-    if (++TBoss4ZakoDraw::rotation_phase >= 4) {
-        TBoss4ZakoDraw::rotation_phase = 0;
+    draw_buffer_index = old ^ 1;
+    if (++rotation_phase >= 4) {
+        rotation_phase = 0;
     }
 }
 
@@ -63,7 +63,7 @@ TBoss4ZakoDraw::~TBoss4ZakoDraw() {}
 const char *TBoss4ZakoDraw::class_name = "TBoss4ZakoDraw";
 
 TBoss4ZakoDraw::TBoss4ZakoDraw(TObject *parent) : TObject(parent) {
-    m_name = TBoss4ZakoDraw::class_name;
+    m_name = class_name;
 }
 
 extern "C" {
@@ -148,7 +148,7 @@ __declspec(section ".sdata2") const f32 zako_fade_full = 1.0f;
 __declspec(section ".sdata2") const f32 zako_fade_color = -1.0f;
 
 void TBoss4ZakoDraw::draw_queued() {
-    if (boss4_zako_draw_buffers[TBoss4ZakoDraw::draw_buffer_index].count != 0) {
+    if (boss4_zako_draw_buffers[draw_buffer_index].count != 0) {
         const TileRect *rect = &TCameraCtrl::view_params.scissor;
         if (!is_split_screen()) {
             set_viewport_scissor(2, rect);

@@ -55,7 +55,7 @@ inline const Angle3 *intro_camera_angles() {
 TObjDFDemo4::TObjDFDemo4(TObject *parent, const Vec *pos, s32 angle) : TObjBase(parent) {
     BmlResource *res;
     s32 i;
-    m_name = TObjDFDemo4::name;
+    m_name = name;
     VecCopy(&this->pos, pos);
     this->angle = angle;
     res = TBoss4DarkFalz::get_dat_resource();

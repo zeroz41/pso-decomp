@@ -31,7 +31,7 @@ f32 acosf(f32 x) {
 }
 
 void TBoss2Fin::init_effect_table() {
-    TObjEZRopeSegment *seg = TBoss2Fin::effect_table;
+    TObjEZRopeSegment *seg = effect_table;
     s32 i;
     for (i = 0; i < 2; i++) {
         seg->count = 6;
@@ -50,7 +50,7 @@ void TBoss2Fin::release_effect_table() {}
 TBoss2Fin::TBoss2Fin(TObject *parent, Vec *first_anchor, Vec *second_anchor) : TObjEZRopeBase(parent) {
     s32 i;
     TObjEZRopeCollider *collider;
-    m_name = TBoss2Fin::name;
+    m_name = name;
     anchor_a = first_anchor;
     anchor_b = second_anchor;
     collider = rope_colliders;
@@ -62,7 +62,7 @@ TBoss2Fin::TBoss2Fin(TObject *parent, Vec *first_anchor, Vec *second_anchor) : T
     }
     collider->radius = -1.0f;
     init_link_points();
-    init_ropes(TBoss2Fin::effect_table, rope_ends, rope_colliders);
+    init_ropes(effect_table, rope_ends, rope_colliders);
 }
 
 TBoss2Fin::~TBoss2Fin() {}

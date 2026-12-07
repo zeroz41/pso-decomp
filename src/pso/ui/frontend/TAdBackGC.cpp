@@ -34,7 +34,7 @@ void free_global() {
 }
 
 TAdBackGC::TAdBackGC(TObject *parent) : TObject(parent) {
-    m_name = TAdBackGC::class_name;
+    m_name = class_name;
     m_depth = -400.0f;
     render_direct = 1;
 }

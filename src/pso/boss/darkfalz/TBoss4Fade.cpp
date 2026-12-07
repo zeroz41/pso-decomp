@@ -26,7 +26,7 @@ TBoss4Fade *create_boss4_fade() {
 }
 
 TBoss4Fade::TBoss4Fade(TObject *parent) : TObject(parent) {
-    m_name = TBoss4Fade::name;
+    m_name = name;
     frames[0].active = 0;
     frames[1].active = 0;
     write_index = 0;
@@ -54,7 +54,7 @@ void TBoss4Fade::render() {
         q.colors[first_slot].color = c;
         q.tex = NULL;
         q.num = 4;
-        q.p = TBoss4Fade::fullscreen_vertices;
+        q.p = fullscreen_vertices;
         set_depth_buffer_settings_1();
         draw_strip_swap_color(&q, 4, 6, -1.0f);
         restore_saved_depth_alpha_state();

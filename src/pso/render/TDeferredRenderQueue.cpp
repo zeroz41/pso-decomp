@@ -42,11 +42,11 @@ void TDeferredRenderQueue::render() {
 }
 
 s32 TDeferredRenderQueue::enqueue_in_instance(TObject *object) {
-    if (TDeferredRenderQueue::instance != NULL) {
-        if (TDeferredRenderQueue::instance->is_rendering()) {
+    if (instance != NULL) {
+        if (instance->is_rendering()) {
             return 0;
         }
-        TDeferredRenderQueue::instance->enqueue(object);
+        instance->enqueue(object);
         return 1;
     }
     return 0;

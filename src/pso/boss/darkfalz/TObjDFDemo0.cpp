@@ -63,7 +63,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     s32 i;
     s32 j;
 
-    m_name = TObjDFDemo0::name;
+    m_name = name;
     h = TBoss4DarkFalz::get_dat_resource();
     for (i = 0; i < 6; i++) {
         int id = boss4_type1_model_ids[i]; // an int BML index, not the table's s32
@@ -76,7 +76,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     for (j = 0; j < 5; j++) {
         particle_emitters[j] = NULL;
     }
-    strips.init(TObjDFDemo0::model_node_entries, 7);
+    strips.init(model_node_entries, 7);
     activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&df_demo0_center, &df_demo0_center, &df_demo0_camera_angles);
     df_demo0_camera_playback.play(ANGLE_DEGREES(92));

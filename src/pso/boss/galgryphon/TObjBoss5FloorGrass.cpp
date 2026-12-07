@@ -18,7 +18,7 @@ void *TObjBoss5FloorGrass::create() {
 }
 
 TObjBoss5FloorGrass::TObjBoss5FloorGrass(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss5FloorGrass::name;
+    m_name = name;
 }
 
 TObjBoss5FloorGrass::~TObjBoss5FloorGrass() {}

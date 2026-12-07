@@ -24,7 +24,7 @@ NJS_TEXLIST *get_ending_ab_wall_texture_list(void) {
 TEndingPic::TEndingPic(TObject *parent) : TObject(parent) {
     m_name = name;
     elapsed_ticks = -1;
-    TEndingPic::animation_state = 0;
+    animation_state = 0;
     pad_20 = 0xFF;
     picture_pair = 0;
     next_picture = 0;
@@ -47,7 +47,7 @@ void TEndingPic::run_task() {
 }
 
 void TEndingPic::render() {
-    if (TEndingPic::animation_state != 0) {
+    if (animation_state != 0) {
         set_texture_list(ending_pic_wall_texture_list);
         draw_current_pic();
     }
@@ -106,7 +106,7 @@ void TEndingPic::init_positions() {
 
 void TEndingPic::draw_current_pic() {
     begin_screen_draw(1);
-    switch (TEndingPic::animation_state) {
+    switch (animation_state) {
     case 1:
     case 3:
         break;
@@ -126,12 +126,12 @@ void TEndingPic::draw_current_pic() {
 }
 
 void TEndingPic::advance_animation_state() {
-    switch (TEndingPic::animation_state) {
+    switch (animation_state) {
     case 1: {
         s32 ticks = ++elapsed_ticks;
         s32 rate = timing_rate;
         if (ticks > rate * 3 - rate) {
-            TEndingPic::animation_state = 2;
+            animation_state = 2;
             TEndingPicStage::set_picture(next_picture);
             ++next_picture;
         }
@@ -139,7 +139,7 @@ void TEndingPic::advance_animation_state() {
     }
     case 2:
         if (++elapsed_ticks > timing_rate * 13) {
-            TEndingPic::animation_state = 3;
+            animation_state = 3;
             return;
         }
         break;
@@ -147,7 +147,7 @@ void TEndingPic::advance_animation_state() {
         s32 ticks = ++elapsed_ticks;
         s32 rate = timing_rate;
         if (ticks > rate * 14 - rate) {
-            TEndingPic::animation_state = 4;
+            animation_state = 4;
             TEndingPicStage::set_picture(next_picture);
             ++next_picture;
             return;
@@ -157,10 +157,10 @@ void TEndingPic::advance_animation_state() {
     case 4:
         if (++elapsed_ticks > timing_rate * 24) {
             elapsed_ticks = 0;
-            TEndingPic::animation_state = 1;
+            animation_state = 1;
             if (++picture_pair > 5) {
                 picture_pair = 5;
-                TEndingPic::animation_state = 5;
+                animation_state = 5;
                 return;
             }
         }

@@ -54,7 +54,7 @@ TChCrLoadReq *create_ch_cr_load_req(TObject *parent, const CharacterPreviewLoadA
 }
 
 TChCrLoadReq::TChCrLoadReq(TObjPlayer *player) : TObject(player) {
-    m_name = TChCrLoadReq::name;
+    m_name = name;
     inputs.appearance = &player->appearance;
     inputs.completion_flags = &player->model_load_flags;
     inputs.load_slot = player->get_entity_id();
@@ -78,7 +78,7 @@ void CharacterPreviewLoadArgs::copy_from(const CharacterPreviewLoadArgs *source)
 }
 
 TChCrLoadReq::TChCrLoadReq(TObject *parent, const CharacterPreviewLoadArgs *args) : TObject(parent) {
-    m_name = TChCrLoadReq::name;
+    m_name = name;
     inputs.copy_from(args);
     reset_request();
 }

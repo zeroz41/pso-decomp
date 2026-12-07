@@ -11,7 +11,7 @@ s32 pso_pass_save_accepted;
 const char *TAdPsoPassSaveGC::name = "TAdPsoPassSaveGC";
 
 TAdPsoPassSaveGC::TAdPsoPassSaveGC(TObject *parent) : TAdYesNoBaseGC(parent) {
-    m_name = TAdPsoPassSaveGC::name;
+    m_name = name;
     new TAdTitleGC(this, 18);
 }
 

@@ -142,7 +142,7 @@ TWindowMenuInfomation *create_information_counter_window(s32 rows) {
 void TWindowMenuInfomation::init_entries(u32 rows) {
     u32 i;
     WindowTextEntry *entry;
-    m_name = TWindowMenuInfomation::class_name;
+    m_name = class_name;
     next_entry = 0;
     index = 0;
     entry_capacity = (s16)rows;

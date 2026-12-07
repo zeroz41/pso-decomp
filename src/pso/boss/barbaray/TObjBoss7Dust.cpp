@@ -38,22 +38,22 @@ void TObjBoss7DustCtrl::init_strips() {
     s32 i;
     s32 j;
 
-    for (i = 0; i < ARRAY_COUNT(TObjBoss7DustCtrl::helix_points); i++) {
+    for (i = 0; i < ARRAY_COUNT(helix_points); i++) {
         int a = (int)(10922.667f * (f32)i);
         f32 sine = sin_table_lookup(a);
-        TObjBoss7DustCtrl::helix_points[i].x = 0.7f * sine;
-        TObjBoss7DustCtrl::helix_points[i].y = 0.083333336f * (f32)i;
-        TObjBoss7DustCtrl::helix_points[i].z = 0.7f * cos_table_lookup(a);
+        helix_points[i].x = 0.7f * sine;
+        helix_points[i].y = 0.083333336f * (f32)i;
+        helix_points[i].z = 0.7f * cos_table_lookup(a);
     }
     {
-        s32 *p = TObjBoss7DustCtrl::rotation_pairs;
-        for (i = 0; i < ARRAY_COUNT(TObjBoss7DustCtrl::rotation_pairs); i++) {
+        s32 *p = rotation_pairs;
+        for (i = 0; i < ARRAY_COUNT(rotation_pairs); i++) {
             *p++ = random_angle();
         }
     }
     {
-        TrailStripVertex *o = TObjBoss7DustCtrl::transformed_vertices;
-        for (i = 0; i < ARRAY_COUNT(TObjBoss7DustCtrl::transformed_vertices); i++) {
+        TrailStripVertex *o = transformed_vertices;
+        for (i = 0; i < ARRAY_COUNT(transformed_vertices); i++) {
             o->x = 0.0f;
             o->y = 0.0f;
             o->z = 0.0f;
@@ -61,8 +61,8 @@ void TObjBoss7DustCtrl::init_strips() {
             o++;
         }
     }
-    for (j = 0; j < ARRAY_COUNT(TObjBoss7DustCtrl::vertical_phase_angles); j++) {
-        TObjBoss7DustCtrl::vertical_phase_angles[j] = random_angle();
+    for (j = 0; j < ARRAY_COUNT(vertical_phase_angles); j++) {
+        vertical_phase_angles[j] = random_angle();
     }
     TObjBoss7DustCtrl_dust_counter = 0;
 }
@@ -74,7 +74,7 @@ void TObjBoss7DustCtrl::create() {
 }
 
 TObjBoss7DustCtrl::TObjBoss7DustCtrl(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss7DustCtrl::name;
+    m_name = name;
 }
 
 TObjBoss7DustCtrl::~TObjBoss7DustCtrl() {}
@@ -86,11 +86,11 @@ void TObjBoss7DustCtrl::run_task() {
     s32 i;
     s32 j;
 
-    rot = TObjBoss7DustCtrl::rotation_pairs;
-    out = TObjBoss7DustCtrl::transformed_vertices;
+    rot = rotation_pairs;
+    out = transformed_vertices;
     push_matrix();
-    ang = TObjBoss7DustCtrl::vertical_phase_angles;
-    for (i = 0; i < ARRAY_COUNT(TObjBoss7DustCtrl::vertical_phase_angles); i++) {
+    ang = vertical_phase_angles;
+    for (i = 0; i < ARRAY_COUNT(vertical_phase_angles); i++) {
         set_matrix_identity(0);
         translate_matrix(0, 0.0f, 6.0f * sin_table_lookup(ang[i]), 0.0f);
         {
@@ -103,7 +103,7 @@ void TObjBoss7DustCtrl::run_task() {
         }
         *rot += 0x555;
         rotate_matrix_x(0, *rot++);
-        for (j = 0; j < ARRAY_COUNT(TObjBoss7DustCtrl::helix_points); j++) {
+        for (j = 0; j < ARRAY_COUNT(helix_points); j++) {
             matrix_mult_vec(NULL, &TObjBoss7DustCtrl::helix_points[j], (Vec *)out++);
         }
     }
@@ -129,7 +129,7 @@ void boss7_dust_draw_at(const Vec *position, s32 slot) {
 }
 
 TObjBoss7Dust::TObjBoss7Dust(TObject *parent, const Vec *position) : TObject(parent) {
-    m_name = TObjBoss7Dust::name;
+    m_name = name;
     VecCopy(&this->position, position);
     ticks = 0;
     strip_slot = TObjBoss7DustCtrl::next_strip_slot();

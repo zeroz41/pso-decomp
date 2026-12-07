@@ -43,7 +43,7 @@ TChCrLoadGmNjReq *create_ch_cr_load_gm_nj_req(TObject *parent, TChCrLoadGmNjReqA
 }
 
 TChCrLoadGmNjReq::TChCrLoadGmNjReq(TObject *parent, TChCrLoadGmNjReqArgs *args) : TObject(parent) {
-    m_name = TChCrLoadGmNjReq::class_name;
+    m_name = class_name;
     load_slot = args->load_slot;
     completion_flags = args->completion_flags;
     model_out = args->model_out;

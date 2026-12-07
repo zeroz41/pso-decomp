@@ -61,7 +61,7 @@ TBoss5GryphonTornado *TBoss5GryphonTornado::spawn(TObject *parent, TBoss5Gryphon
 TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos,
                                            u16 target_client_id)
     : TObject(parent) {
-    m_name = TBoss5GryphonTornado::class_name;
+    m_name = class_name;
     VecCopy(&this->position, pos);
     this->target_client_id = target_client_id;
     this->gryphon = gryphon;

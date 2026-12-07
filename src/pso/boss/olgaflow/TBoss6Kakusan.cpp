@@ -37,7 +37,7 @@ TBoss6Kakusan *TBoss6Type1::create_kakusan(Vec *pos, Vec *dir, u16 target_client
 }
 
 TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_client, f32 radius) : TObject(parent) {
-    m_name = TBoss6Kakusan::name;
+    m_name = name;
     this->target_client = target_client;
     this->radius = radius;
     if (this->radius <= 0.0f) {
@@ -85,14 +85,14 @@ void TBoss6Kakusan::run_task() {
         return;
     VecCopy(&prev_position, &position);
     if ((s8)boss6_kakusan_homing_start_initialized == 0) {
-        TBoss6Kakusan::homing_start_frame = 7;
+        homing_start_frame = 7;
         boss6_kakusan_homing_start_initialized = 1;
     }
-    if ((s8)TBoss6Kakusan::homing_end_frame_initialized == 0) {
+    if ((s8)homing_end_frame_initialized == 0) {
         boss6_kakusan_homing_end_frame = 37;
-        TBoss6Kakusan::homing_end_frame_initialized = 1;
+        homing_end_frame_initialized = 1;
     }
-    if (frame >= TBoss6Kakusan::homing_start_frame && frame <= boss6_kakusan_homing_end_frame) {
+    if (frame >= homing_start_frame && frame <= boss6_kakusan_homing_end_frame) {
         speed = vector_length(&velocity);
         if (!(speed <= 1e-05f)) {
             player = get_player_by_client_id(target_client);

@@ -200,7 +200,7 @@ const u8 status_page_list_kinds[4] = { 3, 4, 4, 0 };
 
 TWindowSubStatusDisp::TWindowSubStatusDisp(s32 client)
     : TWindowBase(&TWindowSubStatusDisp::window_layout, client, get_window_layout_position(25)) {
-    m_name = TWindowSubStatusDisp::class_name;
+    m_name = class_name;
     client_index = client;
     page = 0;
     requested_page = page;

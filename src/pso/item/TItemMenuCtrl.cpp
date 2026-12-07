@@ -62,23 +62,23 @@ void TItemMenuCtrl::set_menu_flags(u32 mask) {
 }
 
 void TItemMenuCtrl::open_menu(u32 menu) {
-    if (TItemMenuCtrl::instance == NULL) {
+    if (instance == NULL) {
         new TItemMenuCtrl(tl_05);
     }
     if (menu < 7U) {
         if (menu == 0) {
-            TItemMenuCtrl::instance->queue_destruction();
+            instance->queue_destruction();
             return;
         }
-        TItemMenuCtrl::instance->set_menu_flags(1U << menu);
+        instance->set_menu_flags(1U << menu);
     }
 }
 
 TItemMenuCtrl::TItemMenuCtrl(TObject *parent) : TObject(parent) {
-    TItemMenuCtrl::instance = this;
+    instance = this;
     m_name = TItemMenuCtrl_name;
 }
 
 TItemMenuCtrl::~TItemMenuCtrl() {
-    TItemMenuCtrl::instance = 0;
+    instance = 0;
 }

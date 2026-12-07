@@ -51,7 +51,7 @@ TBoss6Demo11_TYPE1_DEAD::TBoss6Demo11_TYPE1_DEAD(TBoss6PlotFalz *plot, const Vec
     u32 model_id;
     BmlResource *resource;
     s32 i;
-    m_name = TBoss6Demo11_TYPE1_DEAD::name;
+    m_name = name;
     this->plot = plot;
     VecCopy(&position, &death_origin);
     resource = TBoss6PlotFalz::get_scene_archive();

@@ -37,7 +37,7 @@ TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     s32 res;
     bool ok;
     bool go;
-    m_name = TAdEp3Exist::name;
+    m_name = name;
     scroll_window = NULL;
     cursor = NULL;
     callback_window = NULL;

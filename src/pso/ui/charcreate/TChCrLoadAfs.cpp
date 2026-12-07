@@ -20,7 +20,7 @@ TChCrLoadAfs *TChCrLoadAfs::create(TObject *parent, u32 archive, u32 entry) {
 }
 
 TChCrLoadAfs::TChCrLoadAfs(TObject *object, u32 archive, u32 entry) : TObject(object) {
-    m_name = TChCrLoadAfs::name;
+    m_name = name;
     load_handle = 0;
     source_20 = archive;
     source_24 = entry;

@@ -5,7 +5,7 @@ const char *TWindowCost::class_name = "TWindowCost";
 
 TWindowCost::TWindowCost(const NJS_POINT2 *position, s32 client, const char *text)
     : TWindowMeseta(position, client, text) {
-    m_name = TWindowCost::class_name;
+    m_name = class_name;
     set_cost(0);
 }
 

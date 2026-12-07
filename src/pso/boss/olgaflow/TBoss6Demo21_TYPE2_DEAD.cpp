@@ -52,7 +52,7 @@ TBoss6Demo21_TYPE2_DEAD *TBoss6Demo21_TYPE2_DEAD::create(TBoss6PlotFalz *plot, c
 TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec *target) : TObject(plot) {
     Vec delta;
     s32 i;
-    m_name = TBoss6Demo21_TYPE2_DEAD::name;
+    m_name = name;
     this->plot = plot;
     VecCopy(&camera_position, &boss6_type2_dead_origin);
     VecCopy(&delta, target);

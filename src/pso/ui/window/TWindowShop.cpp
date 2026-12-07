@@ -82,7 +82,7 @@ TWindowShop *create_item_list_window(const char *title, s32 count, s32 client) {
 }
 
 void TWindowShop::init_list_window(const char *title) {
-    this->m_name = TWindowShop::class_name;
+    this->m_name = class_name;
     ensure_status_display(title);
     create_menu_scroll_bar();
     this->set_depth(39000.0f);

@@ -60,7 +60,7 @@ void free_select_cursor_texture() {
 
 TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size) : TObject(parent) {
     s32 i;
-    m_name = TAdSelectCurGC::name;
+    m_name = name;
     copy_vec2(&entry_positions[0], const_cast<NJS_POINT2 *>(position));
     copy_vec2(&cursor_size, const_cast<NJS_POINT2 *>(size));
     selected_index = 0;

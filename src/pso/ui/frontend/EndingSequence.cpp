@@ -77,10 +77,10 @@ TEndingMovie::TEndingMovie() : TObject(tl_04) {
     case DIFFICULTY_NORMAL:
     case DIFFICULTY_HARD:
     case DIFFICULTY_VERY_HARD:
-        new TMovie(tl_00, "ending_normal.sfd", TEndingMovie::finish_movie, 0, 1, 0);
+        new TMovie(tl_00, "ending_normal.sfd", finish_movie, 0, 1, 0);
         break;
     case DIFFICULTY_ULTIMATE:
-        new TMovie(tl_00, "ending_normal.sfd", TEndingMovie::finish_movie, 0, 0, 0);
+        new TMovie(tl_00, "ending_normal.sfd", finish_movie, 0, 0, 0);
         break;
     }
 }

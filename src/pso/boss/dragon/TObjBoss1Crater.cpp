@@ -109,7 +109,7 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
     f32 r;
     s32 i;
     r = boss1_crater_attack_params.radius;
-    m_name = TObjBoss1Crater::name;
+    m_name = name;
     bodies->radius = r;
     VecCopy(&position, pos);
     rotation.y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -118,8 +118,8 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
     for (i = 0; i < ARRAY_COUNT(hit_timers); i++) {
         hit_timers[i] = 0;
     }
-    if (TObjBoss1Crater::instance_count < ARRAY_COUNT(TObjBoss1Crater::instance_list)) {
-        TObjBoss1Crater::instance_list[TObjBoss1Crater::instance_count++] = this;
+    if (TObjBoss1Crater::instance_count < ARRAY_COUNT(instance_list)) {
+        instance_list[instance_count++] = this;
     }
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:

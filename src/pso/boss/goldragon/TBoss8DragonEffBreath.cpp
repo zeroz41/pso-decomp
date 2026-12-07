@@ -13,7 +13,7 @@ const char *TBoss8DragonEffBreath::name = "TBoss8DragonEffBreath";
 
 TBoss8DragonEffBreath::TBoss8DragonEffBreath(TObject *parent, Vec *pos, Vec *direction, s32 kind, u16 owner)
     : TObject(parent) {
-    m_name = TBoss8DragonEffBreath::name;
+    m_name = name;
     VecCopy(&position, pos);
     VecCopy(&velocity, direction);
     velocity.x *= 5.0f;

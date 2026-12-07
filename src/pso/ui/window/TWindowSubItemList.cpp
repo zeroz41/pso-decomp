@@ -14,7 +14,7 @@ const char *TWindowSubItemList::class_name = "TWindowSubItemList";
 
 TWindowSubItemList::TWindowSubItemList(const NJS_POINT2 *position, s32 client)
     : TWindowMenuIconLine(position, 36, client) {
-    m_name = TWindowSubItemList::class_name;
+    m_name = class_name;
     ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
     create_menu_scroll_bar();
     reset_selected();

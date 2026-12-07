@@ -464,7 +464,7 @@ void TBoss8Dragon::load_resources() {
     boss8_dragon_capture_flags = 0;
     boss8_dragon_main_instance = 0;
     for (i = 0; i < ARRAY_COUNT(boss8_dragon_part_hp_stats); i++) {
-        boss8_dragon_part_hp_stats[i] = dispatch_shared_handler_b(TBoss8Dragon::part_stat_param_ids[i]);
+        boss8_dragon_part_hp_stats[i] = dispatch_shared_handler_b(part_stat_param_ids[i]);
     }
     for (j = 0; j < ARRAY_COUNT(boss8_dragon_behavior_params); j++) {
         boss8_dragon_behavior_params[j] =
@@ -1490,7 +1490,7 @@ void TBoss8Dragon::sweep_death_body_attack() {
 void TBoss8Dragon::apply_trail_attack() {}
 
 void TBoss8Dragon::setup_breath_instance(Vec *pos, u32 kind, AreaAttackHistory *history) {
-    DragonAttackParams s = TBoss8Dragon::breath_params;
+    DragonAttackParams s = breath_params;
     s.attack.power = boss8_dragon_behavior_params[0]->values[0];
     s.attack.kind = kind;
     setup_instance(pos, &s, history);
@@ -2995,7 +2995,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
             Vec v;
             this->fallVelocity += this->action_speed;
             this->move_with_wall_stop(this->destination_direction.x, this->destination_direction.z, this->fallVelocity);
-            eval_bezier_curve(TBoss8Dragon::dive_height_curve, 3, 0, &v, (f32)this->impactAge / 60.0f);
+            eval_bezier_curve(dive_height_curve, 3, 0, &v, (f32)this->impactAge / 60.0f);
             this->position.y = v.y;
             this->impactAge++;
             if (this->is_passing_frame(39.0f)) {
@@ -3013,7 +3013,7 @@ void TBoss8Dragon::update_dive_state(s32 event) {
                 this->action_spin += 279;
             }
             this->rotation.z += this->action_spin;
-            eval_bezier_curve(TBoss8Dragon::dive_height_curve, 3, 0, &v, (f32)this->impactAge / 60.0f);
+            eval_bezier_curve(dive_height_curve, 3, 0, &v, (f32)this->impactAge / 60.0f);
             this->position.y = v.y;
             this->impactAge++;
             if (this->breath_origin.y <= boss8_dragon_arena_center.y - 50.0f && this->stateStep == 4) {
@@ -4646,7 +4646,7 @@ void TBoss8Dragon::render_body_model() {
     boss8_dragon_capture_cursor = 0;
     boss8_dragon_capture_points_out = this->node_positions;
     boss8_dragon_capture_flags = this->flags;
-    set_chunk_model_node_callback(TBoss8Dragon::capture_node_points);
+    set_chunk_model_node_callback(capture_node_points);
     push_matrix();
     set_motion_packed_rotation();
     post_translate_matrix(&this->position.x);

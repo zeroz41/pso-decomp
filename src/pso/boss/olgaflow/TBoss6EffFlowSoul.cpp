@@ -28,7 +28,7 @@ TBoss6EffFlowSoul *TBoss6Type2::spawn_flow_soul(TObject *parent, Vec *pos, s32 d
 }
 
 TBoss6EffFlowSoul::TBoss6EffFlowSoul(TObject *parent, Vec *pos, s32 player, s32 duration) : TObject(parent) {
-    m_name = TBoss6EffFlowSoul::name;
+    m_name = name;
     owner = static_cast<TBoss6Type2 *>(parent);
     VecCopy(&position, pos);
     this->player = player;

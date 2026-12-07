@@ -1722,7 +1722,7 @@ void TObjEneMe3Stelth::render() {
             me3_stelth_render_node_index = 0;
             projection_scroll += 0x222;
             stelth_projection_texture_handle = projection_scroll;
-            set_model_node_callback(TObjEneMe3Stelth::add_instance);
+            set_model_node_callback(add_instance);
             if (stealthed != 0) {
                 set_ginja_draw_list_mask(3);
             }

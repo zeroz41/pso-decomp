@@ -40,7 +40,7 @@ TWindowMessage::TWindowMessage(const NJS_POINT2 *position, u32 rows, s32 client)
     : TWindowAddition(&message_window_settings, (s16)client, position) {
     u32 i;
     TWindowMessageLine *line;
-    m_name = TWindowMessage::class_name;
+    m_name = class_name;
     oldest_line = 0;
     reveal_line = 0;
     next_line = 0;

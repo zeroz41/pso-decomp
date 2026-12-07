@@ -71,7 +71,7 @@ s32 TKeyBoardControl::get_cursor_position() {
 TAdEnterSerialAccessGC::TAdEnterSerialAccessGC(TObject *parent) : TAdEnterBaseGC(parent) {
     char serial[16];
     char access_key[16];
-    m_name = TAdEnterSerialAccessGC::name;
+    m_name = name;
     state_timer = 0;
     input_state = 0;
     next_state = 0;

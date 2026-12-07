@@ -45,14 +45,14 @@ TObjBoss2CeilJunk *TObjBoss2CeilJunk::create(const Vec *position) {
 }
 
 TObjBoss2CeilJunk::TObjBoss2CeilJunk(TObject *parent, const Vec *position) : TObjBase(parent) {
-    m_name = TObjBoss2CeilJunk::name;
+    m_name = name;
     VecCopy(&this->position, position);
     kind = (s32)(6.0f * ((1.0f / 32768.0f) * (f32)rand()));
     if (TObjBoss2Tunnel::spawn_effect(&this->position, &prev_position, &ground_normal) == 0) {
         state = DE_ROL_LE_CEIL_JUNK_FALLING_INTO_WATER;
     } else {
         state = DE_ROL_LE_CEIL_JUNK_FALLING_ONTO_GROUND;
-        home_position.y = prev_position.y + TObjBoss2CeilJunk::height_offset_table[kind];
+        home_position.y = prev_position.y + height_offset_table[kind];
     }
     rotation.y = random_angle();
     rotation.x = (s32)(4096.0f * rand_signed_unit());
@@ -119,8 +119,8 @@ void TObjBoss2CeilJunk::run_task() {
             hit = 0;
             n = TLobby::get_game_mode();
             top = position.y - velocity.y;
-            bottom = position.y - TObjBoss2CeilJunk::height_offset_table[kind];
-            rad = 10.0f + TObjBoss2CeilJunk::radius_table[kind];
+            bottom = position.y - height_offset_table[kind];
+            rad = 10.0f + radius_table[kind];
             for (i = 0; i < n; i++) {
                 pl = TObjPlayer::get_player_data(i);
                 if (pl->is_valid_target()) {
@@ -173,7 +173,7 @@ void TObjBoss2CeilJunk::render() {
     float shadow_scale;
     if (state == DE_ROL_LE_CEIL_JUNK_FALLING_ONTO_GROUND) {
         Vec s;
-        f32 t = TObjBoss2CeilJunk::radius_table[kind];
+        f32 t = radius_table[kind];
         shadow_scale = 0.2f * t;
         s.y = 1.0f;
         s.x = (s.z = shadow_scale);

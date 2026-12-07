@@ -34,20 +34,20 @@ void free_adx_logo_texture() {}
 TAdADXlogo::TAdADXlogo(TObject *parent) : TObject(parent) {
     m_name = TAdADXlogo_name;
     m_frames = 0;
-    TAdADXlogo::state = 0;
-    TAdADXlogo::done = 0;
+    state = 0;
+    done = 0;
     new TScreenFadeIn(tl_00, fade_in_done);
 }
 
 TAdADXlogo::~TAdADXlogo() {}
 
 void TAdADXlogo::run_task() {
-    switch (TAdADXlogo::state) {
+    switch (state) {
     case 0:
         break;
     case 1:
         if ((f32)++m_frames > 60.0f) {
-            TAdADXlogo::state = 2;
+            state = 2;
             new TScreenFadeOut(tl_00, fade_out_done);
         }
         break;
@@ -57,15 +57,15 @@ void TAdADXlogo::run_task() {
 }
 
 void TAdADXlogo::render() {
-    render_logo_with_default(TAdADXlogo::texture, 0, -1, -150.0f);
+    render_logo_with_default(texture, 0, -1, -150.0f);
 }
 
 void TAdADXlogo::fade_in_done(TObject *fade) {
     fade->queue_destruction();
-    TAdADXlogo::state = 1;
+    state = 1;
 }
 
 void TAdADXlogo::fade_out_done(TObject *fade) {
     fade->queue_destruction();
-    TAdADXlogo::done = 1;
+    done = 1;
 }

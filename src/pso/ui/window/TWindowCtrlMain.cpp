@@ -422,41 +422,41 @@ void TWindowCtrlMain::reset_all(s32) {
     load_hud_palette_textures();
     clear_shared_window_draw_context();
     WindowDrawContext::get_or_create_instance();
-    TWindowCtrlMain::display_flags = 0;
-    TWindowCtrlMain::window_task_root = NULL;
-    TWindowCtrlMain::screen_controller = NULL;
-    TWindowCtrlMain::sub_controller = NULL;
+    display_flags = 0;
+    window_task_root = NULL;
+    screen_controller = NULL;
+    sub_controller = NULL;
     window_clip_out_instance = NULL;
-    TWindowCtrlMain::instance = NULL;
+    instance = NULL;
     window_depth_order_cursor = -1.5999999f;
-    for (i = 0; i < ARRAY_COUNT(TWindowCtrlMain::viewport_states); i++) {
-        TWindowCtrlMain::viewport_states[i].init();
+    for (i = 0; i < ARRAY_COUNT(viewport_states); i++) {
+        viewport_states[i].init();
     }
 }
 
 void TWindowCtrlMain::free_all_windows() {
     TObject *root;
     s32 i;
-    root = TWindowCtrlMain::window_task_root;
-    TWindowCtrlMain::window_task_root = NULL;
+    root = window_task_root;
+    window_task_root = NULL;
     if (window_clip_out_instance != NULL) {
         delete window_clip_out_instance;
         window_clip_out_instance = NULL;
     }
-    if (TWindowCtrlMain::sub_controller != NULL) {
-        delete TWindowCtrlMain::sub_controller;
-        TWindowCtrlMain::sub_controller = NULL;
+    if (sub_controller != NULL) {
+        delete sub_controller;
+        sub_controller = NULL;
     }
-    if (TWindowCtrlMain::screen_controller != NULL) {
-        delete TWindowCtrlMain::screen_controller;
-        TWindowCtrlMain::screen_controller = NULL;
+    if (screen_controller != NULL) {
+        delete screen_controller;
+        screen_controller = NULL;
     }
-    for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
+    for (i = ARRAY_COUNT(viewport_states) - 1; i >= 0; i--) {
         release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
-    if (TWindowCtrlMain::instance != NULL) {
-        delete TWindowCtrlMain::instance;
-        TWindowCtrlMain::instance = NULL;
+    if (instance != NULL) {
+        delete instance;
+        instance = NULL;
     }
     if (root != NULL) {
         delete root;
@@ -469,22 +469,22 @@ TWindowCtrlMain::TWindowCtrlMain() : TObject(tl_fadeafter) {
     WindowControlState *e;
     s32 i;
     m_name = class_name;
-    if (TWindowCtrlMain::window_task_root == NULL) {
-        TWindowCtrlMain::window_task_root = new TObject(NULL);
+    if (window_task_root == NULL) {
+        window_task_root = new TObject(NULL);
     }
-    if (TWindowCtrlMain::instance == NULL) {
-        TWindowCtrlMain::instance = new TObject(TWindowCtrlMain::window_task_root);
+    if (instance == NULL) {
+        instance = new TObject(window_task_root);
     }
-    for (i = 0; i < ARRAY_COUNT(TWindowCtrlMain::viewport_states); i++) {
+    for (i = 0; i < ARRAY_COUNT(viewport_states); i++) {
         e = &TWindowCtrlMain::viewport_states[i];
         e->init();
-        e->window_root = new TObject(TWindowCtrlMain::window_task_root);
+        e->window_root = new TObject(window_task_root);
     }
-    if (TWindowCtrlMain::screen_controller == NULL) {
-        TWindowCtrlMain::screen_controller = new TWindowCtrlScreen(tl_window);
+    if (screen_controller == NULL) {
+        screen_controller = new TWindowCtrlScreen(tl_window);
     }
-    if (TWindowCtrlMain::sub_controller == NULL) {
-        TWindowCtrlMain::sub_controller = new TWindowCtrlSub(tl_01);
+    if (sub_controller == NULL) {
+        sub_controller = new TWindowCtrlSub(tl_01);
     }
     if (window_clip_out_instance == NULL) {
         window_clip_out_instance = new TWindowCtrlClipOut(tl_clipout);
@@ -494,26 +494,26 @@ TWindowCtrlMain::TWindowCtrlMain() : TObject(tl_fadeafter) {
 TWindowCtrlMain::~TWindowCtrlMain() {
     TObject *root;
     s32 i;
-    root = TWindowCtrlMain::window_task_root;
-    TWindowCtrlMain::window_task_root = NULL;
+    root = window_task_root;
+    window_task_root = NULL;
     if (window_clip_out_instance != NULL) {
         delete window_clip_out_instance;
         window_clip_out_instance = NULL;
     }
-    if (TWindowCtrlMain::sub_controller != NULL) {
-        delete TWindowCtrlMain::sub_controller;
-        TWindowCtrlMain::sub_controller = NULL;
+    if (sub_controller != NULL) {
+        delete sub_controller;
+        sub_controller = NULL;
     }
-    if (TWindowCtrlMain::screen_controller != NULL) {
-        delete TWindowCtrlMain::screen_controller;
-        TWindowCtrlMain::screen_controller = NULL;
+    if (screen_controller != NULL) {
+        delete screen_controller;
+        screen_controller = NULL;
     }
-    for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
+    for (i = ARRAY_COUNT(viewport_states) - 1; i >= 0; i--) {
         release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
-    if (TWindowCtrlMain::instance != NULL) {
-        delete TWindowCtrlMain::instance;
-        TWindowCtrlMain::instance = NULL;
+    if (instance != NULL) {
+        delete instance;
+        instance = NULL;
     }
     if (root != NULL) {
         delete root;
@@ -775,11 +775,11 @@ f32 TWindowCtrlMain::get_bottom(s32 viewport_index) {
 }
 
 void TWindowCtrlMain::enable_display() {
-    TWindowCtrlMain::display_flags &= ~1;
+    display_flags &= ~1;
 }
 
 void TWindowCtrlMain::disable_display() {
-    TWindowCtrlMain::display_flags |= 1;
+    display_flags |= 1;
 }
 
 f32 TWindowCtrlMain::get_scale(s32 viewport) {

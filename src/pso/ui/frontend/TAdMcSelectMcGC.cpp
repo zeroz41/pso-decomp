@@ -23,19 +23,19 @@ s32 TAdMcSelectCursorGC::get_selected_slot() {
 }
 
 void TAdMcSelectMcGC::init_memorycard() {
-    TAdMcSelectMcGC::texture_list_ptr = &mc_select_memorycard_texture_list;
+    texture_list_ptr = &mc_select_memorycard_texture_list;
     load_streamed_prs_texture("f256_memorycard", &mc_select_memorycard_texture_list);
 }
 
 void TAdMcSelectMcGC::release_selected_entry() {
-    if (TAdMcSelectMcGC::texture_list_ptr != NULL && TAdMcSelectMcGC::texture_list_ptr->textures->texture != NULL) {
-        release_texture_list(TAdMcSelectMcGC::texture_list_ptr);
+    if (texture_list_ptr != NULL && TAdMcSelectMcGC::texture_list_ptr->textures->texture != NULL) {
+        release_texture_list(texture_list_ptr);
     }
 }
 
 TAdMcSelectMcGC::TAdMcSelectMcGC(TObject *parent, s32 slot) : TObject(parent) {
     s32 i;
-    m_name = TAdMcSelectMcGC::class_name;
+    m_name = class_name;
     pad_130 = 0;
     fade_step = 0;
     pad_128 = 0;
@@ -121,7 +121,7 @@ void TAdMcSelectMcGC::render() {
 
 void TAdMcSelectMcGC::draw_status_window() {
     begin_screen_draw(1);
-    set_texture_list(TAdMcSelectMcGC::texture_list_ptr);
+    set_texture_list(texture_list_ptr);
     set_draw_texture_and_color(0, (alpha << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(&quads[0].x0, 0.8f);
     end_screen_draw();

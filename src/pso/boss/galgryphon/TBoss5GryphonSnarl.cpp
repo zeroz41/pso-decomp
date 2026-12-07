@@ -38,7 +38,7 @@ void free_boss5_common_assets(void) {
 void TBoss5GryphonSnarl::select_effect_table() {
     switch (get_boss_asset_variant()) {
     case 0:
-        TBoss5GryphonSnarl::effect_table = boss5_gryphon_snarl_effect_id_table;
+        effect_table = boss5_gryphon_snarl_effect_id_table;
         break;
     }
 }
@@ -47,13 +47,13 @@ void TBoss5GryphonSnarl::release_effect_table() {}
 
 TBoss5GryphonSnarl::TBoss5GryphonSnarl(TObject *parent, Vec *origin) : TObject(parent) {
     s32 i;
-    m_name = TBoss5GryphonSnarl::name;
+    m_name = name;
     VecCopy(&position, origin);
     position.y = 2.0f;
     frame = 0;
     state = 0;
-    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[3], 0x40);
-    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[2], 0x40);
+    spawn_particle_effect_with_flags(&position, effect_table[3], 0x40);
+    spawn_particle_effect_with_flags(&position, effect_table[2], 0x40);
     for (i = 0; i < ARRAY_COUNT(children_20); i++) {
         children_20[i] = NULL;
         children_a0[i] = NULL;
@@ -94,8 +94,8 @@ void TBoss5GryphonSnarl::run_task() {
         for (i = 0; i < ARRAY_COUNT(children_20); i++) {
             angle = (i << 16) / 32;
             if (children_20[i] == NULL) {
-                children_20[i] = (TObject *)spawn_continuous_particle_effect_with_flags(
-                    &position, TBoss5GryphonSnarl::effect_table[0], 0x2040);
+                children_20[i] =
+                    (TObject *)spawn_continuous_particle_effect_with_flags(&position, effect_table[0], 0x2040);
             }
             if (children_20[i] != NULL) {
                 v.x = __fmadds(inner, sin_table_lookup(angle), position.x);
@@ -104,8 +104,8 @@ void TBoss5GryphonSnarl::run_task() {
                 ((TParticleCtrl *)children_20[i])->set_position(&v);
             }
             if (children_a0[i] == NULL) {
-                children_a0[i] = (TObject *)spawn_continuous_particle_effect_with_flags(
-                    &position, TBoss5GryphonSnarl::effect_table[1], 0x40);
+                children_a0[i] =
+                    (TObject *)spawn_continuous_particle_effect_with_flags(&position, effect_table[1], 0x40);
                 if (children_a0[i] != NULL) {
                     attach_particle_model(static_cast<TParticleCtrl *>(children_a0[i]),
                                           get_bml_model(boss5_gryphon_bml_resource, 1), boss5_gryphon_texture_list, 0,

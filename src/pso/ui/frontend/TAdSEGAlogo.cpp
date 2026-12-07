@@ -33,7 +33,7 @@ int sega_logo_done_flag;
 
 void TLogo::request_exit(TObject *fade) {
     fade->queue_destruction();
-    TLogo::exit_requested_flag = 1;
+    exit_requested_flag = 1;
 }
 
 void register_texture_logo_e(void) {
@@ -49,9 +49,9 @@ void free_held_object() {
 }
 
 TAdSEGAlogo::TAdSEGAlogo(TObject *parent) : TObject(parent) {
-    m_name = TAdSEGAlogo::class_name;
+    m_name = class_name;
     m_wait_frames = 0;
-    TAdSEGAlogo::state = 0;
+    state = 0;
     sega_logo_done_flag = 0;
     init_logo_state(0);
     new TScreenFadeIn(tl_00, request_destroy);
@@ -60,13 +60,13 @@ TAdSEGAlogo::TAdSEGAlogo(TObject *parent) : TObject(parent) {
 TAdSEGAlogo::~TAdSEGAlogo() {}
 
 void TAdSEGAlogo::run_task() {
-    switch (TAdSEGAlogo::state) {
+    switch (state) {
     case 0:
         break;
     case 1:
         if ((f32)++m_wait_frames > 60.0f) {
-            TAdSEGAlogo::state = 2;
-            new TScreenFadeOut(tl_00, TAdSEGAlogo::destroy_and_mark_done);
+            state = 2;
+            new TScreenFadeOut(tl_00, destroy_and_mark_done);
         }
         break;
     case 2:
@@ -80,7 +80,7 @@ void TAdSEGAlogo::render() {
 
 void TAdSEGAlogo::request_destroy(TObject *fade) {
     fade->queue_destruction();
-    TAdSEGAlogo::state = 1;
+    state = 1;
 }
 
 void TAdSEGAlogo::destroy_and_mark_done(TObject *fade) {

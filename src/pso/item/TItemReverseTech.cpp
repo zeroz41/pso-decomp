@@ -187,7 +187,7 @@ void TItemReverseTech::create() {
 }
 
 TItemReverseTech::TItemReverseTech(TObject *parent) : TObject(parent) {
-    m_name = TItemReverseTech::name;
+    m_name = name;
     part_one = new TItemReverseTechPart1(this, texture_list);
     part_two = NULL;
     new TAdEndText(this);
@@ -218,7 +218,7 @@ void TItemReverseTech::run_task() {
 const char *TItemReverseTechPart1::name = "TItemReverseTechPart1";
 
 TItemReverseTechPart1::TItemReverseTechPart1(TObject *parent, NJS_TEXLIST *texlist) : TObject(parent) {
-    m_name = TItemReverseTechPart1::name;
+    m_name = name;
     state = 0;
     timer = 0;
     fade_in_time = 150;
@@ -285,7 +285,7 @@ void TItemReverseTechPart2::destroy_and_flag(TObject *fade) {
 const char *TItemReverseTechPart2::name = "TItemReverseTechPart2";
 
 TItemReverseTechPart2::TItemReverseTechPart2(TObject *parent, NJS_TEXLIST *texlist) : TObject(parent) {
-    m_name = TItemReverseTechPart2::name;
+    m_name = name;
     picture_0.hold_time = 300;
     picture_0.fade_time = 0;
     picture_0.texlist = texlist;
@@ -394,7 +394,7 @@ void TItemReverseTechPart2::render() {}
 const char *TItemReverseTechBG::name = "TItemReverseTechBG";
 
 TItemReverseTechBG::TItemReverseTechBG(TObject *parent, TItemReverseTechPicture *picture) : TObject(parent) {
-    m_name = TItemReverseTechBG::name;
+    m_name = name;
     hold_time = picture->hold_time;
     fade_time = picture->fade_time;
     texlist = picture->texlist;

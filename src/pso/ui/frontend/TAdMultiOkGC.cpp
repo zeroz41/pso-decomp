@@ -41,7 +41,7 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
     s32 n;
     s32 i;
     s32 k;
-    m_name = TAdMultiOkGC::name;
+    m_name = name;
     m_count = setup->count;
     m_flags = 0;
     if (m_count < 2) {

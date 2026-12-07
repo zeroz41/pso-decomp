@@ -16,7 +16,7 @@ char level_text_buffer[64];
 
 TAdSubPlyItemGC::TAdSubPlyItemGC(TObject *parent) : TObject(parent) {
     u32 i;
-    m_name = TAdSubPlyItemGC::name;
+    m_name = name;
     for (i = 0; i < ARRAY_COUNT(alpha); i++) {
         alpha[i] = 0;
         visible[i] = 0;

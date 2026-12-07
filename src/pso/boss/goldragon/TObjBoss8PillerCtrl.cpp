@@ -19,7 +19,7 @@ const PillerGridStep boss8_piller_ctrl_params[41] = {
 // clang-format on
 
 TObjBoss8PillerCtrl::TObjBoss8PillerCtrl(TObject *parent, f32, const Vec *pos, u16 id) : TObject(parent) {
-    m_name = TObjBoss8PillerCtrl::class_name;
+    m_name = class_name;
     VecCopy(&position, pos);
     position_stub(&position);
     position.y = 0.0f;

@@ -61,7 +61,7 @@ TWindowSimpleStatus *create_status_window(s32 client) {
 
 TWindowStatus::TWindowStatus(const NJS_POINT2 *position, s32 client, WindowDescriptor *descriptor)
     : TWindowSimpleStatus(position, client, descriptor) {
-    m_name = TWindowStatus::class_name;
+    m_name = class_name;
 }
 
 TWindowStatus::~TWindowStatus() {}

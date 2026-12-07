@@ -31,7 +31,7 @@ void TAdLoadQuestGC::setup() {}
 void TAdLoadQuestGC::cleanup() {}
 
 TAdLoadQuestGC::TAdLoadQuestGC(TObject *parent) : TObject(parent) {
-    m_name = TAdLoadQuestGC::class_name;
+    m_name = class_name;
     get_or_create_cell(0);
     get_or_create_prt_txt(0);
     get_or_create_cell(1);

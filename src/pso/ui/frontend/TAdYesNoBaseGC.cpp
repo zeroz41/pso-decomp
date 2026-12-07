@@ -114,7 +114,7 @@ TAdYesNoBaseGC::~TAdYesNoBaseGC() {
 TAdYesNoBaseGC::TAdYesNoBaseGC(TObject *parent) : TObject(parent) {
     void *o;
     void *o2;
-    m_name = TAdYesNoBaseGC::class_name;
+    m_name = class_name;
     state_frames = 0;
     message_position.x = 46.0f;
     message_position.y = 131.0f;

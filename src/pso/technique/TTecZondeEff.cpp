@@ -29,7 +29,7 @@ s32 TTecZondeEff::beam_texture_id;
 void TTecZondeEff::init_resources() {
     tec_zonde_texture_list.textures = technique_ringwave_texnames;
     tec_zonde_texture_list.nbTexture = 16;
-    TTecZondeEff::beam_texture_id = shared_effect_texture_list.textures[16].texture->surface->id;
+    beam_texture_id = shared_effect_texture_list.textures[16].texture->surface->id;
 }
 
 void clear_zonde_beam_vertex_pointer(void) {
@@ -91,7 +91,7 @@ TTecZondeEff::~TTecZondeEff() {}
 void TTecZondeEff::run_task() {
     s32 i;
     f32 s;
-    TTecZondeEff::beam_texture_id = tec_zonde_texture_list.textures[idx].texture->surface->id;
+    beam_texture_id = tec_zonde_texture_list.textures[idx].texture->surface->id;
     if (timer > 120) {
         queue_destruction();
         return;
@@ -143,7 +143,7 @@ void TTecZondeEff::render() {
     if (project_lightning_points(screen_points, strip_widths, strip_heights) != 0 &&
         build_lightning_strip(verts, screen_points, strip_widths, strip_heights) != 0) {
         set_additive_blend();
-        draw_window_vertices(verts, point_count * 2, (u32)TTecZondeEff::beam_texture_id, 1);
+        draw_window_vertices(verts, point_count * 2, (u32)beam_texture_id, 1);
         set_default_alpha_blend();
     }
     end_effect_render();

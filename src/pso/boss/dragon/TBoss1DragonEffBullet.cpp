@@ -28,7 +28,7 @@ void TBoss1Dragon::select_fireball_particle_table() {
 }
 
 TBoss1DragonEffBullet::TBoss1DragonEffBullet(TObject *parent, const Vec *start, const Vec *target) : TObject(parent) {
-    m_name = TBoss1DragonEffBullet::name;
+    m_name = name;
     VecCopy(&position, start);
     VecCopy(&direction, target);
     subtract_vector(&direction, &position);

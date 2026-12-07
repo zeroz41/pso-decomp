@@ -19,7 +19,7 @@ TBoss6EffHyoui *TBoss6EffHyoui::create(u16 client, s32 effect, s32 duration) {
 }
 
 TBoss6EffHyoui::TBoss6EffHyoui(TObject *parent, u16 client, s32 effect, s32 duration) : TObject(parent) {
-    m_name = TBoss6EffHyoui::name;
+    m_name = name;
     this->client = client;
     this->duration = duration;
     emitter = NULL;

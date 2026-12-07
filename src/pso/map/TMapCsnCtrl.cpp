@@ -10,7 +10,7 @@
 const char *TObjMapCsn::class_name = "TObjMapCsn";
 
 TMapCsnCtrl::TMapCsnCtrl(TObject *parent) : TObject(parent) {
-    m_name = TMapCsnCtrl::class_name;
+    m_name = class_name;
     clear_groups();
 }
 

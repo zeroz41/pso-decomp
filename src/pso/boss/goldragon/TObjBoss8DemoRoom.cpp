@@ -28,29 +28,27 @@ s32 validate_6x0E_clear_negative_status_effects(G_ClientIDHeader *packet) {
 }
 
 void TObjBoss8DemoRoom::load_resource() {
-    TObjBoss8DemoRoom::shared_resource_object = new BmlResource(1, &TObjBoss8DemoRoom::resource_desc, 0, 0, NULL);
+    shared_resource_object = new BmlResource(1, &TObjBoss8DemoRoom::resource_desc, 0, 0, NULL);
 }
 
 void TObjBoss8DemoRoom::free_static_instance() {
-    if (TObjBoss8DemoRoom::shared_resource_object != 0) {
-        delete TObjBoss8DemoRoom::shared_resource_object;
-        TObjBoss8DemoRoom::shared_resource_object = 0;
+    if (shared_resource_object != 0) {
+        delete shared_resource_object;
+        shared_resource_object = 0;
     }
 }
 
 TObjBoss8DemoRoom::TObjBoss8DemoRoom(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss8DemoRoom::name;
+    m_name = name;
 }
 
 TObjBoss8DemoRoom::~TObjBoss8DemoRoom() {}
 
 // Scrolls the UVs of the room model's first two child meshes.
 void TObjBoss8DemoRoom::run_task() {
-    scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->chunk_model->polygon_list,
-                           0, 1, 3);
-    scroll_chunk_plist_uvs(
-        TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->sibling->chunk_model->polygon_list, 0, 20,
-        1);
+    scroll_chunk_plist_uvs(shared_resource_object->models[0].model->child->chunk_model->polygon_list, 0, 1, 3);
+    scroll_chunk_plist_uvs(shared_resource_object->models[0].model->child->sibling->chunk_model->polygon_list, 0, 20,
+                           1);
     TBoss8Dragon *leader = get_boss8_dragon_part(0);
     if ((leader != NULL) && leader->has_appeared()) {
         this->queue_destruction();
@@ -58,9 +56,9 @@ void TObjBoss8DemoRoom::run_task() {
 }
 
 void TObjBoss8DemoRoom::render() {
-    set_texture_list(TObjBoss8DemoRoom::shared_resource_object->models[0].texlist);
+    set_texture_list(shared_resource_object->models[0].texlist);
     push_matrix();
-    draw_chunk_object(TObjBoss8DemoRoom::shared_resource_object->models[0].model);
+    draw_chunk_object(shared_resource_object->models[0].model);
     set_default_alpha_blend();
     pop_matrix();
 }

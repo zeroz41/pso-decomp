@@ -81,7 +81,7 @@ void TBoss2Joint::apply_poison_status() {}
 TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor,
                          TBoss2JointMaterial *body_material, TBoss2JointMaterial *rim_material)
     : TObjEneDD(parent) {
-    m_name = TBoss2Joint::name;
+    m_name = name;
     init_common_from(static_cast<TObjBase *>(parent));
     this->entity_id = entity_id;
     this->set_index = set_index;

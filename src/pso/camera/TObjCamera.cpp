@@ -132,7 +132,7 @@ void TObjCamera::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         node_scan_index = 0;
-        set_model_node_callback(TObjCamera::record_lamp_positions);
+        set_model_node_callback(record_lamp_positions);
         draw_ginja_model_with_motion(get_bml_model(model_resource, 0), get_bml_motion(model_resource, 0),
                                      animation_frame);
         set_model_node_callback(0);

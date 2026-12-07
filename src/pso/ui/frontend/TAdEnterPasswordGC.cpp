@@ -32,7 +32,7 @@ typedef void (TAdEnterPasswordGC::*StateHandler)();
 char TAdEnterPasswordGC::input_buffer[9] = { 0 };
 
 TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent) {
-    m_name = TAdEnterPasswordGC::class_name;
+    m_name = class_name;
     reset(2);
     password_entry_dispatch_state = 0;
     len = 0;

@@ -36,7 +36,7 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     BmlResource *res;
     int id;
     s32 i;
-    m_name = TObjDFDemo5::name;
+    m_name = name;
     VecCopy(&this->pos, pos);
     this->angle = angle;
     res = TBoss4DarkFalz::get_dat_resource();

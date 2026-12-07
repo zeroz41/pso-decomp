@@ -74,7 +74,7 @@ TWindowSimpleStatus *TWindowSimpleStatus::create(const NJS_POINT2 *position, s32
 
 TWindowSimpleStatus::TWindowSimpleStatus(const NJS_POINT2 *position, s32 client, WindowDescriptor *descriptor)
     : TWindowBase(descriptor, (s16)client, position) {
-    m_name = TWindowSimpleStatus::class_name;
+    m_name = class_name;
     client_index = (s16)client;
     shake_ticks = 0;
     display_age = -1.0f;

@@ -27,7 +27,7 @@ TObjBoss5Pillar *TObjBoss5Pillar::create(Vec *pos) {
 }
 
 TObjBoss5Pillar::TObjBoss5Pillar(TObject *parent, Vec *pos) : TObject(parent) {
-    m_name = TObjBoss5Pillar::class_name;
+    m_name = class_name;
     VecCopy(&this->position, pos);
     this->state = BOSS5_PILLAR_STATE_WAITING;
     this->frame = 0.0f;

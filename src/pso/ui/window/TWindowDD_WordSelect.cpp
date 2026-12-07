@@ -101,9 +101,9 @@ s32 TWindowDD::get_entry_value_french(u32 mode, s32 entry_id, s32 value_index) {
     } break;
     case 13:
         if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = TWindowDD::ws_data_table[15].values[this->selected_word - 0x37];
+            v = ws_data_table[15].values[this->selected_word - 0x37];
         } else {
-            v = TWindowDD::ws_data_table[16].values[this->selected_word - 0x37];
+            v = ws_data_table[16].values[this->selected_word - 0x37];
         }
         break;
     case 14:
@@ -188,9 +188,9 @@ s32 TWindowDD::get_entry_value_german(u32 mode, s32 entry_id, s32 value_index) {
     } break;
     case 13:
         if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = TWindowDD::ws_data_table[15].values[this->selected_word - 0x37];
+            v = ws_data_table[15].values[this->selected_word - 0x37];
         } else {
-            v = TWindowDD::ws_data_table[16].values[this->selected_word - 0x37];
+            v = ws_data_table[16].values[this->selected_word - 0x37];
         }
         break;
     case 14:
@@ -275,9 +275,9 @@ s32 TWindowDD::get_entry_value_spanish(u32 mode, s32 entry_id, s32 value_index) 
     } break;
     case 13:
         if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = TWindowDD::ws_data_table[15].values[this->selected_word - 0x37];
+            v = ws_data_table[15].values[this->selected_word - 0x37];
         } else {
-            v = TWindowDD::ws_data_table[16].values[this->selected_word - 0x37];
+            v = ws_data_table[16].values[this->selected_word - 0x37];
         }
         break;
     case 14:
@@ -1252,9 +1252,9 @@ s32 TWindowDD::get_entry_value_english(u32 mode, s32 entry_id, s32 value_index) 
     } break;
     case 13:
         if (read_resolved_value(-0x50, value_index) == 0x2C8) {
-            v = TWindowDD::ws_data_table[15].values[this->selected_word - 0x37];
+            v = ws_data_table[15].values[this->selected_word - 0x37];
         } else {
-            v = TWindowDD::ws_data_table[16].values[this->selected_word - 0x37];
+            v = ws_data_table[16].values[this->selected_word - 0x37];
         }
         break;
     case 14:
@@ -1357,7 +1357,7 @@ void TWindowDD::build_item_list() {
     s16 *b;
     s32 i;
     s32 j;
-    switch (TWindowDD::window_mode) {
+    switch (window_mode) {
     case 0:
         kind = 0x11;
         id = 0xE;
@@ -1438,7 +1438,7 @@ TWindowDDValueList *TWindowDD::get_element_ptr(s32 index) {
         return NULL;
     }
     if (index == -0x32) {
-        switch ((s32)TWindowDD::window_mode) {
+        switch ((s32)window_mode) {
         case 0:
             return &TWindowDD::ws_data_base[280];
         default:
@@ -1864,7 +1864,7 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
                     }
                 } else {
                     append_string(num, buf, pos);
-                    if (TWindowDD::window_mode != 0) {
+                    if (window_mode != 0) {
                         append_char(' ', buf, pos);
                     }
                     append_string(word, buf, pos);
@@ -2070,7 +2070,7 @@ void TWindowDD::refresh_word_select_message(WordSelectMessage *message) {
     TWindowDD_WS_String *s;
     WindowTextEntry *e;
     f32 x;
-    format_message(message, TWindowDD::work_buffer, local_client_id);
+    format_message(message, work_buffer, local_client_id);
     s = labels[3];
     if (s != NULL) {
         e = (WindowTextEntry *)s->get_array_entry(0);
@@ -2359,7 +2359,7 @@ s32 TWindowDD::can_append_chars(s32 len, s32 *pos) {
 }
 
 void TWindowDD::format_message(WordSelectMessage *message, char *text, u16 player) {
-    switch ((s32)TWindowDD::window_mode) {
+    switch ((s32)window_mode) {
     case LANGUAGE_JAPANESE:
         format_entry_text(message, text);
         return;

@@ -101,16 +101,16 @@ TChCrLoadAfsTextureReq::~TChCrLoadAfsTextureReq() {
 }
 
 s32 TChCrLoadAfsTextureReq::try_acquire_load_slot() {
-    if (TChCrLoadAfsTextureReq::active_load_count < 0 || TChCrLoadAfsTextureReq::active_load_count > 3) {
+    if (TChCrLoadAfsTextureReq::active_load_count < 0 || active_load_count > 3) {
         return 0;
     }
     if (holds_load_slot == 1) {
         return 0;
     }
-    if (TChCrLoadAfsTextureReq::active_load_count >= 3) {
+    if (active_load_count >= 3) {
         return 0;
     }
-    TChCrLoadAfsTextureReq::active_load_count += 1;
+    active_load_count += 1;
     holds_load_slot = 1;
     return 1;
 }
@@ -119,8 +119,8 @@ void TChCrLoadAfsTextureReq::finish_request() {
     s32 count;
 
     if (holds_load_slot != 0 && TChCrLoadAfsTextureReq::active_load_count <= 3) {
-        count = TChCrLoadAfsTextureReq::active_load_count - 1;
-        TChCrLoadAfsTextureReq::active_load_count = count;
+        count = active_load_count - 1;
+        active_load_count = count;
         if (count >= 0) {
             holds_load_slot = 0;
         }

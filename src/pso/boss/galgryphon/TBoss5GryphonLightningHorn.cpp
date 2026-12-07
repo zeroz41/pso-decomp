@@ -48,7 +48,7 @@ TBoss5GryphonLightningHorn *TBoss5GryphonLightningHorn::spawn_ground_lightning(T
 
 TBoss5GryphonLightningHorn::TBoss5GryphonLightningHorn(TObject *parent, Vec *pos, s32 rotation_y)
     : TBoss5GryphonLightning(parent, pos, 10.0f) {
-    m_name = TBoss5GryphonLightningHorn::name;
+    m_name = name;
     this->rotation_y = rotation_y;
     velocity.x = 5.0f * sin_table_lookup(this->rotation_y);
     velocity.y = 0.0f;

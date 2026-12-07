@@ -102,9 +102,9 @@ void clear_aram_request_busy(uaddr request) {
 }
 
 void TAdWarningBaseGC::init_heap() {
-    TAdWarningBaseGC::aram_capacity = 0x80000;
+    aram_capacity = 0x80000;
     ad_warning_aram_base = ARAlloc(0x80000);
-    TAdWarningBaseGC::aram_alloc_size = 0;
+    aram_alloc_size = 0;
     warning_aram_load_done_flag = 0;
     lobby_count_value = 0;
 }
@@ -129,8 +129,8 @@ TGbaAramUploadTask::~TGbaAramUploadTask() {}
 
 s32 TAdWarningBaseGC::post_aram_request(void *buf, int size) {
     u32 aligned = (size + 0x1F) & ~0x1F;
-    TAdWarningBaseGC::aram_alloc_size = size;
-    if (aligned > TAdWarningBaseGC::aram_capacity) {
+    aram_alloc_size = size;
+    if (aligned > aram_capacity) {
         return 0;
     }
     DCFlushRange(buf, aligned);
@@ -145,7 +145,7 @@ int get_aligned_aram_alloc_size(void) {
 }
 
 int TAdWarningBaseGC::get_alloc_size() {
-    return TAdWarningBaseGC::aram_alloc_size;
+    return aram_alloc_size;
 }
 
 s32 TAdWarningBaseGC::load_from_aram_sync(void *buf) {
@@ -153,7 +153,7 @@ s32 TAdWarningBaseGC::load_from_aram_sync(void *buf) {
     if (warning_aram_load_done_flag == 0) {
         return 0;
     }
-    size = (TAdWarningBaseGC::aram_alloc_size + 0x1F) & ~0x1F;
+    size = (aram_alloc_size + 0x1F) & ~0x1F;
     DCInvalidateRange(buf, size);
     aram_request_busy_flag = 1;
     ARQPostRequest(&ad_warning_arq_request, 4, 1, 1, ad_warning_aram_base, reinterpret_cast<uaddr>(buf), size,

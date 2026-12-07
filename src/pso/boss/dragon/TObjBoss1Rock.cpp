@@ -34,7 +34,7 @@ TObjBoss1Rock::TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel, s3
 }
 
 void TObjBoss1Rock::init(const Vec *pos, const Vec *vel, s32 kind) {
-    m_name = TObjBoss1Rock::name;
+    m_name = name;
     VecCopy(&m_position, pos);
     VecCopy(&m_velocity, vel);
     m_rotation_y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));

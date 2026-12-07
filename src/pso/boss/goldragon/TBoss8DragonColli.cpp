@@ -28,7 +28,7 @@ TBoss8DragonColli_C::TBoss8DragonColli_C(TObject *parent, s32 count, Vec *offset
     f32 zero;
     f32 step;
     f32 z;
-    m_name = TBoss8DragonColli_C::name;
+    m_name = name;
     VecCopy(&local_position, offset);
     entity_id = alloc_object_ids(0);
     body_count = count;
@@ -90,7 +90,7 @@ void TBoss8DragonColli_C::render() {}
 
 TBoss8DragonColli::TBoss8DragonColli(TObject *parent) : TObject(parent) {
     Vec offset;
-    m_name = TBoss8DragonColli::name;
+    m_name = name;
     offset.x = 0.0f;
     offset.y = 0.0f;
     offset.z = 0.0f;

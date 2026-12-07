@@ -49,7 +49,7 @@ TObjBoss5PillarSmoke *TObjBoss5Pillar::create_smoke(TObject *parent, NJS_OBJECT 
 
 TObjBoss5PillarSmoke::TObjBoss5PillarSmoke(TObject *parent, NJS_OBJECT *node) : TObject(parent) {
     s32 i;
-    m_name = TObjBoss5PillarSmoke::name;
+    m_name = name;
     this->count = 0;
     this->particles_a = NULL;
     this->particles_b = NULL;

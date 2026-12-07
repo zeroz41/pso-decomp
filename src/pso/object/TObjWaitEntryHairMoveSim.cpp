@@ -467,7 +467,7 @@ T_OWEHMS_Exp *T_OWEHMS_Exp::create(TObjPlayer *p) {
 }
 
 T_OWEHMS_Exp::T_OWEHMS_Exp(TObjPlayer *p) : TObject(p) {
-    m_name = T_OWEHMS_Exp::class_name;
+    m_name = class_name;
     player = p;
     descriptor_index = TObjWaitEntryHairMoveSim::get_move_done_result(player);
 }

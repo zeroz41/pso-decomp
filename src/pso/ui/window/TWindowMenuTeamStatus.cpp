@@ -33,7 +33,7 @@ void TWindowMenuTeamStatus::init(u32 count, s32 id) {
     s32 i;
     TGameListRow *row;
 
-    m_name = TWindowMenuTeamStatus::class_name;
+    m_name = class_name;
     client_index = id;
     entry_count = 0;
     cursor = 0;

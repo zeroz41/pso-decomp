@@ -12,11 +12,11 @@
 const char *TChCrTagInformation::class_name = "TChCrTagInformation";
 
 int TChCrCharSelect::get_instance() {
-    return TChCrCharSelect::selected_slot_index;
+    return selected_slot_index;
 }
 
 int TChCrCharSelect::get_selected_char() {
-    return TChCrCharSelect::selected_char_index;
+    return selected_char_index;
 }
 
 TChCrTagInformation *TChCrTagInformation::create_default() {
@@ -28,7 +28,7 @@ TChCrTagInformation *TChCrTagInformation::create(s32 index) {
 }
 
 TChCrTagInformation::TChCrTagInformation(TObject *parent, s32 index) : TChCrTag(parent, index) {
-    m_name = TChCrTagInformation::class_name;
+    m_name = class_name;
     m_fade_in_step = 0.06666667f;
     m_fade_out_step = -0.06666667f;
     m_highlight_in_step = 0.06666667f;
@@ -110,5 +110,5 @@ void TChCrTagInformation::draw_char_info_sprites() {
 }
 
 int TChCrCharSelect::get_selected_index() {
-    return TChCrCharSelect::input_mode;
+    return input_mode;
 }

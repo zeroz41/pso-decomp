@@ -74,7 +74,7 @@ TItem *TItemProShield::create(TItemData *item) {
 }
 
 TItemProShield::TItemProShield(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
-    m_name = TItemProShield::name;
+    m_name = name;
     set_attach_slot(3);
     pmt = (ShieldPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
     effect_entry = &shield_table[pmt->block_effect];

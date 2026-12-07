@@ -48,7 +48,7 @@ void TBoss2Tentacle::load_shared_model() {
     dst = tentacle_model_nodes;
     boss2_tentacle_model = boss2_derolle_resource->models[4].model;
     src = boss2_tentacle_model;
-    TBoss2Tentacle::motion_data = boss2_derolle_resource->motions[17].motion;
+    motion_data = boss2_derolle_resource->motions[17].motion;
     boss2_tentacle_texlist = boss2_derolle_resource->models[2].texlist;
     for (i = 0; i < 12; i++) {
         copy_model_node(dst, src);
@@ -61,10 +61,10 @@ void TBoss2Tentacle::load_shared_model() {
     copy_model_node(&dst[1], src->sibling);
     for (i = 0; i < ARRAY_COUNT(tentacle_model_nodes); i++) {
         tentacle_model_nodes[i].evalflags &= ~(NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG);
-        TBoss2Tentacle::segment_points[i].x = (f64)tentacle_model_nodes[i].pos[0];
-        TBoss2Tentacle::segment_points[i].y = tentacle_model_nodes[i].pos[1];
-        TBoss2Tentacle::segment_points[i].z = tentacle_model_nodes[i].pos[2];
-        TBoss2Tentacle::segment_point_defaults[i] = tentacle_model_nodes[i].ang[2];
+        segment_points[i].x = (f64)tentacle_model_nodes[i].pos[0];
+        segment_points[i].y = tentacle_model_nodes[i].pos[1];
+        segment_points[i].z = tentacle_model_nodes[i].pos[2];
+        segment_point_defaults[i] = tentacle_model_nodes[i].ang[2];
     }
 }
 
@@ -72,7 +72,7 @@ void TBoss2Tentacle::release_shared_model() {}
 
 TBoss2Tentacle::TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index) : TObject(parent) {
     s32 i;
-    m_name = TBoss2Tentacle::name;
+    m_name = name;
     this->joint = joint;
     this->index = index;
     state = DE_ROL_LE_TENTACLE_STATE_SWAY;
@@ -80,9 +80,9 @@ TBoss2Tentacle::TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
     attack_phase = DE_ROL_LE_TENTACLE_ATTACK_SHRINK;
     for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss2Tentacle::segment_points[i]);
-        segment_ang[i] = TBoss2Tentacle::segment_point_defaults[i];
+        segment_ang[i] = segment_point_defaults[i];
     }
-    frame = (TBoss2Tentacle::motion_data->nbFrame - 1) * ((1.0f / 32768.0f) * (f32)rand());
+    frame = (motion_data->nbFrame - 1) * ((1.0f / 32768.0f) * (f32)rand());
     frame_speed = 0.8f;
     yaw = 0;
     pitch = 0;
@@ -125,7 +125,7 @@ void TBoss2Tentacle::reset_segment_points() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss2Tentacle::segment_points[i]);
-        segment_ang[i] = TBoss2Tentacle::segment_point_defaults[i];
+        segment_ang[i] = segment_point_defaults[i];
     }
 }
 
@@ -197,7 +197,7 @@ s32 TBoss2Tentacle::is_turning_to_rest() {
 }
 
 void TBoss2Tentacle::advance_motion_position() {
-    f32 lim = (TBoss2Tentacle::motion_data->nbFrame - 1);
+    f32 lim = (motion_data->nbFrame - 1);
     frame += frame_speed;
     if (frame >= lim) {
         frame -= lim;
@@ -251,7 +251,7 @@ void TBoss2Tentacle::shape_strike_arc(f32 length) {
         k = 1.0f - w;
         k *= segment_scale;
         for (i = 2; i < 12; i++) {
-            segment_pos[i].x = __fmadds(segment_pos[i].x, w, k * TBoss2Tentacle::segment_points[i].x);
+            segment_pos[i].x = __fmadds(segment_pos[i].x, w, k * segment_points[i].x);
         }
         segment_ang[2] = (s32)__fmadds(16384.0f, 1.0f - bend, (f32)segment_ang[2] * w);
         for (i = 3; i < 12; i++) {
@@ -335,7 +335,7 @@ void TBoss2Tentacle::run_task() {
                 attack_phase = DE_ROL_LE_TENTACLE_ATTACK_REACH_OUT;
             }
             for (i = 2; i < 12; i++) {
-                segment_pos[i].x = segment_scale * TBoss2Tentacle::segment_points[i].x;
+                segment_pos[i].x = segment_scale * segment_points[i].x;
             }
             segment_ang[2] = ANGLE_DEGREES(90);
             break;
@@ -413,7 +413,7 @@ void TBoss2Tentacle::render() {
     case DE_ROL_LE_TENTACLE_STATE_SWAY:
         ::concat_matrix(NULL, joint);
         rotate_matrix_y(0, yaw);
-        draw_model_motion(boss2_tentacle_model, TBoss2Tentacle::motion_data, frame);
+        draw_model_motion(boss2_tentacle_model, motion_data, frame);
         break;
     case DE_ROL_LE_TENTACLE_STATE_RAISE:
     case DE_ROL_LE_TENTACLE_STATE_TURN_TO_REST:
@@ -421,7 +421,7 @@ void TBoss2Tentacle::render() {
         ::concat_matrix(NULL, joint);
         rotate_matrix_x(0, pitch);
         rotate_matrix_y(0, yaw);
-        draw_model_motion(boss2_tentacle_model, TBoss2Tentacle::motion_data, frame);
+        draw_model_motion(boss2_tentacle_model, motion_data, frame);
         break;
     case DE_ROL_LE_TENTACLE_STATE_AIM:
         ::concat_matrix(NULL, joint);

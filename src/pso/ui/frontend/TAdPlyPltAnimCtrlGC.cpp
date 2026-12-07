@@ -29,7 +29,7 @@ TAdPlyPltAnimCtrlGC *TAdPlyPltAnimCtrlGC::get_instance(TObject *parent) {
 TAdPlyPltAnimCtrlGC::TAdPlyPltAnimCtrlGC(TObject *parent) : TObject(parent) {
     s32 index;
     index = 0;
-    m_name = TAdPlyPltAnimCtrlGC::class_name;
+    m_name = class_name;
     state = 0;
     frame = -1;
     do {

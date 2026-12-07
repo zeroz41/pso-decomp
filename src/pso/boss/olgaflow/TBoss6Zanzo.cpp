@@ -20,7 +20,7 @@ TBoss6Zanzo *TBoss6Zanzo::create(TObject *parent, s32 points, s32 frames) {
 TBoss6Zanzo::TBoss6Zanzo(TObject *object, s32 points, s32 trail_length) : TObject(object) {
     Boss6TrailFrame *p;
     Boss6TrailFrame *end;
-    m_name = TBoss6Zanzo::name;
+    m_name = name;
     point_count = points;
     if (point_count < 2)
         point_count = 2;

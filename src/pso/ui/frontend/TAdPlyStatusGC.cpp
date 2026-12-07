@@ -67,13 +67,13 @@ TAdPlyStatusGC *TAdPlyStatusGC::get_instance(TObject *parent, s32 window_offset_
 }
 
 TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(parent) {
-    m_name = TAdPlyStatusGC::class_name;
+    m_name = class_name;
     state = 0;
     prev_state = state;
     window = NULL;
     ply_status_preview = NULL;
     window_offset_index = offset_index;
-    TAdPlyStatusGC::is_shown = 1;
+    is_shown = 1;
     buttons[0].kind = 2;
     buttons[0].from.x = 432.0f;
     buttons[0].from.y = 421.0f;
@@ -137,7 +137,7 @@ void TAdPlyStatusGC::close_window() {
 void TAdPlyStatusGC::update_shown() {
     TAdGuideButtonGC *guide_button;
     s32 port;
-    TAdPlyStatusGC::is_shown = 1;
+    is_shown = 1;
     if ((s32)TAdPlyStatusGC::window_offset_index < ARRAY_COUNT(ply_status_window_offset_table)) {
         if (window == NULL) {
             window = create_status_window(&ply_status_window_offset_table[window_offset_index]);
@@ -157,7 +157,7 @@ void TAdPlyStatusGC::update_shown() {
 void TAdPlyStatusGC::update_hidden() {
     TAdGuideButtonGC *guide_button;
     s32 port;
-    TAdPlyStatusGC::is_shown = 0;
+    is_shown = 0;
     if (window != NULL) {
         window->close();
         window = NULL;
@@ -180,7 +180,7 @@ void TAdPlyStatusGC::set_load_state(s32 load_result) {
     if (load_result > 0) {
         if (state == 0) {
             new_state = 2;
-            if ((s32)TAdPlyStatusGC::is_shown != 0) {
+            if ((s32)is_shown != 0) {
                 new_state = 1;
             }
             state = new_state;
@@ -211,7 +211,7 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
     memset(text[1], 0, sizeof(text[1]));
     memset(text[2], 0, sizeof(text[2]));
     c = 0;
-    switch (TAdPlyStatusGC::window_offset_index) {
+    switch (window_offset_index) {
     case 0:
     case 2:
         record = get_character_save_record(0xFFFF);

@@ -23,7 +23,7 @@ const char *TWindowCallBack::class_name = "TWindowCallBack";
 
 TWindowCallBack::TWindowCallBack(const NJS_POINT2 *position, const NJS_POINT2 *scale, WindowCallback callback_function)
     : TWindowBase(&window_callback_base_params, 4, position) {
-    m_name = TWindowCallBack::class_name;
+    m_name = class_name;
     copy_vec2(target_size, const_cast<NJS_POINT2 *>(scale));
     save_position();
     set_callback(callback_function);

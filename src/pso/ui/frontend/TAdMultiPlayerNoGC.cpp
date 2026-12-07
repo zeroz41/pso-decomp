@@ -43,7 +43,7 @@ void free_global_object() {
 }
 
 TAdMultiPlayerNoGC::TAdMultiPlayerNoGC(TObject *parent, s32 player_count, u32 slot, u32 player_no) : TObject(parent) {
-    m_name = TAdMultiPlayerNoGC::name;
+    m_name = name;
     switch (player_count) {
     case 2:
         x = slot * 304 + 104;

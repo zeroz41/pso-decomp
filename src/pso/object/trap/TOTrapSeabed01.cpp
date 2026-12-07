@@ -274,7 +274,7 @@ void TOTrapSeabed01::render_effect_layers() {
         }
         effect_uv_scroll_last_tick = actor_frame_tick;
     }
-    set_model_node_callback(TOTrapSeabed01::trigger_by_id);
+    set_model_node_callback(trigger_by_id);
     push_matrix();
     post_translate_matrix(&position.x);
     rotate_matrix_y(NULL, rotation.y);

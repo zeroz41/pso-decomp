@@ -63,7 +63,7 @@ TWindowDD_WS_ScrollBar *TWindowDD_WS_ScrollBar::create() {
 }
 
 TWindowDD_WS_ScrollBar::TWindowDD_WS_ScrollBar() : TWindowBase(&scroll_bar_descriptor, 4, &scroll_bar_position) {
-    m_name = TWindowDD_WS_ScrollBar::class_name;
+    m_name = class_name;
     count = 6.0f;
     visible_count = 6.0f;
     first_index = 0.0f;

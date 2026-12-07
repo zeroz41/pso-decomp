@@ -14,7 +14,7 @@
 const char *TAdTrialModemChkGC::name = "TAdTrialModemChkGC";
 
 TAdTrialModemChkGC::TAdTrialModemChkGC(TObject *parent) : TAdWarningBaseGC(parent) {
-    m_name = TAdTrialModemChkGC::name;
+    m_name = name;
 }
 
 TAdTrialModemChkGC::~TAdTrialModemChkGC() {}

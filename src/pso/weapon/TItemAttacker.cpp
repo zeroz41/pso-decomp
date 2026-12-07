@@ -88,7 +88,7 @@ void DelayedWeaponHit::copy_from(DelayedWeaponHit *source_record) {
 TItemAttacker::TItemAttacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record)
     : TObject(parent) {
     TObjCollidable *entity;
-    m_name = TItemAttacker::name;
+    m_name = name;
     this->hit.copy_from(attack_record);
     done = 0;
     VecCopy(&this->origin, position);

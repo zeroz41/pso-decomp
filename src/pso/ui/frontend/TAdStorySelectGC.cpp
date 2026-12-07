@@ -31,7 +31,7 @@ const char *TAdStorySelectGC::class_name = TAdStorySelectGC_class_name_string;
 s32 story_select_cursor;
 
 TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
-    m_name = TAdStorySelectGC::class_name;
+    m_name = class_name;
     story_select_cursor = EPISODE_1;
     cursor = 0;
     guide = 0;

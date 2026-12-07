@@ -35,7 +35,7 @@ char ppp_password_buffer[32] = "";
 
 TAdEnterPPPPassGC::TAdEnterPPPPassGC(TObject *parent) : TAdEnterBaseGC(parent) {
     s32 ok;
-    m_name = TAdEnterPPPPassGC::name;
+    m_name = name;
     reset(3);
     password_entry_dispatch_state = 0;
     text_length = 0;

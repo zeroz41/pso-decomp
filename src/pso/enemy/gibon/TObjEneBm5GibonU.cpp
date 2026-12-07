@@ -2144,7 +2144,7 @@ void TObjEneBm5GibonU::render() {
             }
             bm5_gibon_u_render_node_index = 0;
             bm5_gibon_u_render_joint_y_rotation = -(turn_offset / 2);
-            set_chunk_model_node_callback(TObjEneBm5GibonU::advance_anim_frame);
+            set_chunk_model_node_callback(advance_anim_frame);
             enable_model_depth_write();
             toggle_particle_effect();
             if (fade != 0) {

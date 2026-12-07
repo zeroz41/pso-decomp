@@ -51,7 +51,7 @@ void free_curse_resources(void) {
 }
 
 TObjEneRe2Flower_EffCurse3::TObjEneRe2Flower_EffCurse3(TObject *parent, TObjBase *target) : TObject(parent) {
-    m_name = TObjEneRe2Flower_EffCurse3::class_name;
+    m_name = class_name;
     timer = 0;
     this->target = target;
     if (this->target->is_alive()) {

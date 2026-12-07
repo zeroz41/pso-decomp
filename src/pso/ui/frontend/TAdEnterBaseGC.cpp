@@ -110,7 +110,7 @@ s32 is_pso_pass_save_accepted(void) {
 }
 
 TAdEnterBaseGC::TAdEnterBaseGC(TObject *parent) : TObject(parent) {
-    m_name = TAdEnterBaseGC::class_name;
+    m_name = class_name;
     reset(0);
 }
 
@@ -132,7 +132,7 @@ TAdEnterBaseGC::~TAdEnterBaseGC() {
 void TAdEnterBaseGC::reset(int a1) {
     this->close_delay_ticks = 0;
     this->pending_dispatch_state = 0;
-    TAdEnterBaseGC::entry_mode = a1;
+    entry_mode = a1;
     input_valid = 0;
     prev_input_valid = 0;
     this->m_28 = 0;
@@ -145,7 +145,7 @@ void TAdEnterBaseGC::reset(int a1) {
 void TAdEnterBaseGC::create_parts() {
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
-    if (TAdEnterBaseGC::entry_mode == 3) {
+    if (entry_mode == 3) {
         this->select_cursor =
             new TAdSelectCurGC(tl_clipout, reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_positions[2]),
                                reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_sizes[1]));

@@ -33,7 +33,7 @@ const char *TAdFloorLoadPrtGC::class_name = "TAdFloorLoadPrtGC";
 
 TAdFloorLoadPrtGC::TAdFloorLoadPrtGC(TObject *parent) : TObject(parent) {
     s32 i;
-    m_name = TAdFloorLoadPrtGC::class_name;
+    m_name = class_name;
     memset(emitters, 0, sizeof(emitters));
     origin_particle = NULL;
     for (i = 0; i < ARRAY_COUNT(floor_load_particle_positions); i++) {

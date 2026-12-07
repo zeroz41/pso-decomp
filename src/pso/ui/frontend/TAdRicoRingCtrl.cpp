@@ -74,9 +74,9 @@ TAdRicoRing *TAdRicoRingCtrl::create(TObject *parent) {
 }
 
 TAdRicoRing::TAdRicoRing(TObject *parent) : TObject(parent) {
-    m_name = TAdRicoRing::class_name;
-    model = get_bml_model(TAdRicoRing::resource_bundle, 0);
-    textures = get_bml_texlist(TAdRicoRing::resource_bundle, 0);
+    m_name = class_name;
+    model = get_bml_model(resource_bundle, 0);
+    textures = get_bml_texlist(resource_bundle, 0);
     scale[3] = 0.0f;
     scale[2] = 0.0f;
     scale[1] = 0.0f;
@@ -199,7 +199,7 @@ void TAdRicoRing::start_fade(f32 duration) {
 }
 
 TAdRicoRingCtrl::TAdRicoRingCtrl(TObject *parent) : TObject(parent) {
-    m_name = TAdRicoRingCtrl::class_name;
+    m_name = class_name;
     rings[0] = create(tl_04);
     TAdRicoRing *ring = rings[0];
     if (ring != NULL) {

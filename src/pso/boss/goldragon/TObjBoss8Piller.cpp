@@ -31,24 +31,24 @@ const char *TObjBoss8Piller::class_name = "TObjBoss8Piller";
 BmlResource *TObjBoss8Piller::shared_resource;
 
 void TObjBoss8Piller::load_resource_descriptor() {
-    TObjBoss8Piller::shared_resource = new BmlResource(5, &bm_obj_boss8_piller_resource_descriptor, 0, 0, NULL);
+    shared_resource = new BmlResource(5, &bm_obj_boss8_piller_resource_descriptor, 0, 0, NULL);
 }
 
 void TObjBoss8Piller::free_held_object() {
-    if (TObjBoss8Piller::shared_resource != NULL) {
-        delete TObjBoss8Piller::shared_resource;
-        TObjBoss8Piller::shared_resource = NULL;
+    if (shared_resource != NULL) {
+        delete shared_resource;
+        shared_resource = NULL;
     }
 }
 
 TObjBoss8Piller::TObjBoss8Piller(TObject *parent, Vec *pos, f32, u16 dragon_id) : TObject(parent) {
-    m_name = TObjBoss8Piller::class_name;
+    m_name = class_name;
     VecCopy(&this->position, pos);
     this->position.y = 0.0f;
     this->frame = 0.0f;
     this->dragon_id = dragon_id;
     this->frame = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
-    this->motion = TObjBoss8Piller::shared_resource->motions[0].motion;
+    this->motion = shared_resource->motions[0].motion;
 }
 
 TObjBoss8Piller::~TObjBoss8Piller() {}
@@ -73,11 +73,11 @@ void TObjBoss8Piller::render() {
 
     if (!is_any_teammate_in_state()) {
         if (is_split_screen()) {
-            model = TObjBoss8Piller::shared_resource->models[2].model;
+            model = shared_resource->models[2].model;
         } else {
-            model = TObjBoss8Piller::shared_resource->models[0].model;
+            model = shared_resource->models[0].model;
         }
-        set_texture_list(TObjBoss8Piller::shared_resource->models[0].texlist);
+        set_texture_list(shared_resource->models[0].texlist);
         push_matrix();
         post_translate_matrix(&this->position.x);
         scale_matrix(0, 1.0f, 1.0f, 1.0f);

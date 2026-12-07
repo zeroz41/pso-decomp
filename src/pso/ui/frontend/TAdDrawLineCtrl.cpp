@@ -54,7 +54,7 @@ TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, 
 }
 
 TAdDrawLineTask::TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *ctrl) : TObject(parent) {
-    m_name = TAdDrawLineTask::class_name;
+    m_name = class_name;
     controller = ctrl;
     copy_draw_line_record(&line, record);
     line.start.w = draw_line_minus_one / line.start.w;
@@ -169,7 +169,7 @@ TAdDrawLineCtrl *create_draw_line_ctrl(TObject *parent, s32 group_index, f32 dep
 }
 
 TAdDrawLineCtrl::TAdDrawLineCtrl(TObject *parent, DrawLineGroup *data, f32 depth) : TObject(parent) {
-    m_name = TAdDrawLineCtrl::class_name;
+    m_name = class_name;
     line_data = data;
     child_root = new TObject(NULL);
     render_mode = 1;

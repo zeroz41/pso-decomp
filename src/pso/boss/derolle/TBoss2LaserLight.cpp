@@ -9,7 +9,7 @@
 const char *TBoss2LaserLight::name = "TBoss2LaserLight";
 
 TBoss2LaserLight::TBoss2LaserLight(TObject *parent, Vec *position) : TObject(parent) {
-    m_name = TBoss2LaserLight::name;
+    m_name = name;
     m_position = position;
     m_state = OFF;
     m_request = REQUEST_NONE;

@@ -19,7 +19,7 @@ void *TObjBoss5FloorStone::create() {
 }
 
 TObjBoss5FloorStone::TObjBoss5FloorStone(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss5FloorStone::name;
+    m_name = name;
 }
 
 TObjBoss5FloorStone::~TObjBoss5FloorStone() {}

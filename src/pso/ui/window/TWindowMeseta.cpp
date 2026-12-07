@@ -34,7 +34,7 @@ TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char 
     : TWindowBase(&TWindowMeseta::window_descriptor, (s16)client, position) {
     WindowTextEntry *a;
     TWindowLayoutCountingNumber *b;
-    m_name = TWindowMeseta::class_name;
+    m_name = class_name;
     this->client = client;
     meseta = this->get_meseta_value();
     a = (WindowTextEntry *)get_array_entry(0);

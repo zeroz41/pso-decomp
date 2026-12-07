@@ -20,7 +20,7 @@ TObjBoss5Ctrl *TObjBoss5Ctrl::create() {
 }
 
 TObjBoss5Ctrl::TObjBoss5Ctrl(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss5Ctrl::class_name;
+    m_name = class_name;
     floor_grass = NULL;
     floor_stone = NULL;
     pillar_controller = NULL;

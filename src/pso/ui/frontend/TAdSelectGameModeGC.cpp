@@ -38,8 +38,8 @@ const SelectGameModeButtonRects select_game_mode_button_rect = { { { 185.0f, 198
 s32 TAdSelectGameModeGC::cached_mode_value;
 
 TAdSelectGameModeGC::TAdSelectGameModeGC(TObject *parent) : TObject(parent) {
-    m_name = TAdSelectGameModeGC::name;
-    TAdSelectGameModeGC::cached_mode_value = 0;
+    m_name = name;
+    cached_mode_value = 0;
     cursor = 0;
     guide = 0;
     new TAdBackGC(this);
@@ -70,11 +70,11 @@ TAdSelectGameModeGC::~TAdSelectGameModeGC() {}
 void TAdSelectGameModeGC::run_task() {
     s32 mode_data;
     TAdMultiChgGameModeGC::set_default_camera();
-    if ((s32)TAdSelectGameModeGC::cached_mode_value != cursor->selection_index()) {
+    if ((s32)cached_mode_value != cursor->selection_index()) {
         guide->set_line(1, reinterpret_cast<const char *>(
                                get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, cursor->selection_index() + 1)));
     }
-    TAdSelectGameModeGC::cached_mode_value = cursor->selection_index();
+    cached_mode_value = cursor->selection_index();
     if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);

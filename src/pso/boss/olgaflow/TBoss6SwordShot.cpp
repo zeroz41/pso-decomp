@@ -97,7 +97,7 @@ TBoss6SwordWave *TBoss6SwordWave::create(TBoss6Type2 *owner, const Vec *position
 
 TBoss6SwordWave::TBoss6SwordWave(TBoss6Type2 *owner, const Vec *position, s32 start_angle, s32 end_angle, f32 radius)
     : TObject(owner) {
-    m_name = TBoss6SwordWave::name;
+    m_name = name;
     this->owner = owner;
     VecCopy(&this->position, position);
     this->position.y = 0.0f;
@@ -278,7 +278,7 @@ TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_p
     f32 scale;
     f32 v;
     TParticleCtrl *particle;
-    m_name = TBoss6SwordShot::name;
+    m_name = name;
     this->owner = owner;
     VecCopy(&this->position, position);
     this->radius = radius;
