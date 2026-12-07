@@ -842,7 +842,7 @@ void TBoss2DeRolLe::run_task() {
     s32 teammate_state;
     s32 flags;
     if (get_target_info() != 0) {
-        vfunc_105();
+        run_demo_task();
         return;
     }
     flags = state_flags;
@@ -3805,7 +3805,7 @@ void TBoss2DeRolLe::render() {
     part_group.render_nodes();
 }
 
-int TBoss2DeRolLe::vfunc_105() {
+int TBoss2DeRolLe::run_demo_task() {
     return this->get_target_info();
 }
 
