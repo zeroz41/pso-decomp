@@ -32,7 +32,6 @@
 #include "pso/map/TSetEvtDestroy.h"
 #include "pso/system/FileExtension.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-#include "pso/system/ByteBlocks.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/player/TPlayerBattleCtrl.h"

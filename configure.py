@@ -679,7 +679,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TObjRoomId.cpp reaches each .rodata object with its own lis/addi: -pool off.
     "pso/object/TObjRoomId.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/switch/TOSensorAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # Inlining stays on so copy_fog_entry's block copies fold in instead of becoming out-of-line ByteBlock assignments.
+    # Inlining stays on so copy_fog_entry's block copies fold in instead of becoming out-of-line operator= calls.
     "pso/render/TFogCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     # The render helpers (0x801412D0-0x80142770): GC/1.3.2, one .sdata2 pool. Only
     # 1.3.2 keeps approach_vector_fixed_distance's early-out copy unscheduled.

@@ -314,7 +314,6 @@ void handle_6x11_dragon_boss_actions(game_subcommand *subcommand);
 void handle_6x12_dragon_boss_actions(game_subcommand *subcommand);
 
 #include <stddef.h>
-#include "pso/system/ByteBlocks.h"
 #define DRAGON_OFFSET(member, offset) LAYOUT_ASSERT(DragonOffset_##member, offsetof(TBoss1Dragon, member) == offset)
 DRAGON_OFFSET(target_id, 0x38C);
 DRAGON_OFFSET(breath_origin, 0x40C);

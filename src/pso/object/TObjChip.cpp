@@ -20,7 +20,6 @@
 #include "pso/player/TObjPlayer.h"
 #include <ginja/DebugFont.h>
 #include "pso/object/TObjChip.h"
-#include "pso/system/ByteBlocks.h"
 
 #pragma inline_depth(1)
 extern "C" {
