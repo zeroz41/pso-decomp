@@ -148,7 +148,7 @@ void adx_encoder_destroy(AdxEncoder *enc) {
             c->used = 0;
             memset(c, 0, sizeof(AdxEncChannel));
         }
-        memset(enc, 0, 4);
+        memset(enc, 0, offsetof(AdxEncoder, input));
         adx_unlock();
     }
 }

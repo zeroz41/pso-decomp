@@ -300,7 +300,6 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     u16 first_delays[2];
     u16 second_delays[2];
     s16 header_size;
-    u8 *buffer;
     adxb->header_decode_started = 1;
     if (adx_parse_header_info(hdr, size, &header_size, (u8 *)&adxb->encoding_type, &adxb->bits, &adxb->block_bytes, (u8 *)&adxb->channels, &adxb->rate, &adxb->samples, &adxb->block_samples) < 0) {
         return 0;
@@ -326,7 +325,6 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
         adx_parse_header_loop(hdr, size, &adxb->loop_enabled, &adxb->loop_type, &adxb->loop_count, &adxb->loop_start_sample, &adxb->loop_start_byte, &adxb->loop_end_sample, &adxb->loop_end_byte);
         adxb->format = 0;
     }
-    buffer = adxb->start_pos;
     adxb->stream_channels = adxb->channels;
     adxb->stream_block_bytes = adxb->block_bytes;
     adxb->stream_block_samples = adxb->block_samples;
@@ -335,9 +333,9 @@ s32 ADXB_DecodeHeaderAdx(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->rOff = adxb->wrap_offset;
     adxb->cur_off = adxb->start_off;
     adxb->cur_line = adxb->start_line;
-    adxb->cur_pos = buffer;
+    adxb->cur_pos = adxb->start_pos;
     adxb->write_pos = 0;
-    memset(buffer, 0, 4);
+    memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return header_size;
 }
 

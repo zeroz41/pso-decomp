@@ -171,7 +171,6 @@ s32 adxb_decode_header_au(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     s16 len;
     s32 err;
     u8 *data;
-    u8 *buf;
     adxb->header_decode_started = 1;
     if (size < 8) {
         len = 0;
@@ -199,7 +198,6 @@ s32 adxb_decode_header_au(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     if (err < 0) {
         return 0;
     }
-    buf = adxb->start_pos;
     adxb->cutoff = 0;
     adxb->start_line = 0;
     adxb->start_off = 0;
@@ -218,12 +216,12 @@ s32 adxb_decode_header_au(AdxbDecoder *adxb, u8 *hdr, s32 size) {
     adxb->rOff = adxb->wrap_offset;
     adxb->cur_off = adxb->start_off;
     adxb->cur_line = adxb->start_line;
-    adxb->cur_pos = buf;
+    adxb->cur_pos = adxb->start_pos;
     adxb->write_pos = 0;
     adxb->total_written = 0;
     adxb->format = 4;
     adxb->encoding = format;
-    memset(buf, 0, 4);
+    memset(adxb->start_pos, 0, sizeof(adxb->start_pos));
     return len;
 }
 
