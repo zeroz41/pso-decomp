@@ -57,7 +57,7 @@ void TObjSeabedSuisoBrakable::load_resources() {
 
     switch (get_current_floor_area()) {
     case AREA_SEABED_LOWER: {
-        loaded = new BmlResource(1, (BmlResourceDescriptor *)&bm_obj_seabed_suiso_2_resource_descriptor, 0, 0, NULL);
+        loaded = new BmlResource(1, &bm_obj_seabed_suiso_2_resource_descriptor, 0, 0, NULL);
         bml_resource = static_cast<BmlResource *>(loaded);
         if ((texture_list = LoadPvmFileTls("obj_seabed_suiso_2.GVM")) != NULL) {
             SeabedSuisoTextureNames names = seabed_suiso_2_texture_names;
@@ -69,7 +69,7 @@ void TObjSeabedSuisoBrakable::load_resources() {
     }
     case AREA_SEABED_UPPER:
     default: {
-        loaded = new BmlResource(1, (BmlResourceDescriptor *)&bm_obj_seabed_suiso_resource_descriptor, 0, 0, NULL);
+        loaded = new BmlResource(1, &bm_obj_seabed_suiso_resource_descriptor, 0, 0, NULL);
         bml_resource = static_cast<BmlResource *>(loaded);
         if ((texture_list = LoadPvmFileTls("obj_seabed_suiso.GVM")) != NULL) {
             SeabedSuisoTextureNames names = seabed_suiso_texture_names;

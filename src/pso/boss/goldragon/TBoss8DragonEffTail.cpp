@@ -33,8 +33,7 @@ BmlResource *boss8_eff_tail_bml_resource;
 NJS_TEXLIST *dragon_tail_gvm_texture_handle;
 
 void TBoss8DragonEffTail::load_statics() {
-    boss8_eff_tail_bml_resource =
-        load_enemy_bml_resource((BmlResourceDescriptor *)&bm_obj_boss1_common_j_resource_descriptor);
+    boss8_eff_tail_bml_resource = load_enemy_bml_resource(&bm_obj_boss1_common_j_resource_descriptor);
     dragon_tail_gvm_texture_handle = LoadPvmFileTls(obj_boss1_common_j_texture_filename);
 }
 

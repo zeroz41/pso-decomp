@@ -903,7 +903,7 @@ void TBoss6Type1::update_part_positions() {
             if (base == NULL) {
                 return;
             }
-            VecCopy(&v, (const Vec *)&base[t->idx]);
+            VecCopy(&v, &base[t->idx]);
             subtract_vector(&v, &position);
             push_matrix();
             set_matrix_identity(0);
@@ -1098,7 +1098,7 @@ void TBoss6Type1::spawn_sword_shots() {
 void TBoss6Type1::check_sweep_hits() {
     f32 frame = motion_state.part_motions[0].frame;
     NJS_MOTION *motion = motion_state.part_motions[0].motion;
-    Vec *tip = (Vec *)&arm_node_positions[6];
+    Vec *tip = &arm_node_positions[6];
     s32 i;
     s32 n;
     Vec v[2];
@@ -1212,7 +1212,7 @@ void TBoss6Type1::check_laser_hits() {
             continue;
         }
         inside = 1;
-        VecCopy((Vec *)&pts[0], (const Vec *)((void *)VecCopy(p3, (const Vec *)((void *)VecCopy(p4, pA)))));
+        VecCopy(&pts[0], (const Vec *)((void *)VecCopy(p3, (const Vec *)((void *)VecCopy(p4, pA)))));
         VecCopy(p1, (const Vec *)((void *)VecCopy(p2, pB)));
         off.x = -500.0f * sin_table_lookup(rotation.y);
         off.y = 0.0f;
@@ -1220,7 +1220,7 @@ void TBoss6Type1::check_laser_hits() {
         vec3_add_to(p2, &off);
         vec3_add_to(p3, &off);
         for (j = 0; j < 4; j++) {
-            VecCopy(&e, (const Vec *)&pts[j + 1]);
+            VecCopy(&e, &pts[j + 1]);
             subtract_vector(&e, &pts[j]);
             e.y = 0.0f;
             VecCopy(&f, &pl->position);
@@ -1539,9 +1539,9 @@ void TBoss6Type1::init_parts() {
 void TBoss6Type1::update_trail_points() {
     Vec points[7];
     Vec delta;
-    VecCopy(&points[0], (const Vec *)&node_points[8]);
-    VecCopy(&points[3], (const Vec *)&node_points[9]);
-    VecCopy(&delta, (const Vec *)&node_points[10]);
+    VecCopy(&points[0], &node_points[8]);
+    VecCopy(&points[3], &node_points[9]);
+    VecCopy(&delta, &node_points[10]);
     subtract_vector(&delta, &points[3]);
     f32 length = vector_length(&delta);
     if (length <= 0.00001f)
@@ -1550,22 +1550,22 @@ void TBoss6Type1::update_trail_points() {
     delta.x *= scale;
     delta.y *= scale;
     delta.z *= scale;
-    VecCopy(&points[1], (const Vec *)&points[0]);
-    VecCopy(&points[5], (const Vec *)&points[0]);
+    VecCopy(&points[1], &points[0]);
+    VecCopy(&points[5], &points[0]);
     subtract_vector(&points[1], &delta);
     vec3_add_to(&points[5], &delta);
-    VecCopy(&points[2], (const Vec *)&points[1]);
-    VecCopy(&points[4], (const Vec *)&points[1]);
+    VecCopy(&points[2], &points[1]);
+    VecCopy(&points[4], &points[1]);
     subtract_vector(&points[2], &delta);
     vec3_add_to(&points[4], &delta);
-    VecCopy((Vec *)&points[6], (const Vec *)&points[0]);
+    VecCopy(&points[6], &points[0]);
     trail_point_receiver->set_effect_points(points, boss6_type1_trail_point_offsets);
 }
 
 void TBoss6Type1::update_effect_points() {
     Vec points[2];
-    VecCopy(&points[0], (const Vec *)&arm_node_positions[5]);
-    VecCopy(&points[1], (const Vec *)&arm_node_positions[6]);
+    VecCopy(&points[0], &arm_node_positions[5]);
+    VecCopy(&points[1], &arm_node_positions[6]);
     set_part_default_value(&points[1]);
     effect_point_receiver->set_effect_points(points, boss6_type1_effect_point_colors);
 }

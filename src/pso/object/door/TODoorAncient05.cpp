@@ -49,8 +49,7 @@ TODoorAncient05::~TODoorAncient05() {
 }
 
 void TODoorAncient05::load_resources() {
-    BmlResource *resource =
-        new BmlResource(1, (BmlResourceDescriptor *)&door_ancient_567_resource_descriptor, 0, 0, NULL);
+    BmlResource *resource = new BmlResource(1, &door_ancient_567_resource_descriptor, 0, 0, NULL);
     bml_resource = resource;
     texture_lists = new NJS_TEXLIST *[2];
     texture_lists[0] = bml_resource->models[0].texlist;

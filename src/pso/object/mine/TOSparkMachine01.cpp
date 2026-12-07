@@ -52,8 +52,7 @@ TOSparkMachine01::TOSparkMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
 TOSparkMachine01::~TOSparkMachine01() {}
 
 void TOSparkMachine01::load_static_resource() {
-    BmlResource *archive =
-        new BmlResource(1, (BmlResourceDescriptor *)&bm_fe_obj_tank_hikari_resource_descriptor, 0, 0, NULL);
+    BmlResource *archive = new BmlResource(1, &bm_fe_obj_tank_hikari_resource_descriptor, 0, 0, NULL);
     spark_machine01_static_resource = archive;
 }
 

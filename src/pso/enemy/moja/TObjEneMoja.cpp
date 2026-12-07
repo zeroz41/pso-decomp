@@ -663,7 +663,7 @@ void TObjEneMoja::update_appearance_drop() {
     switch (phase) {
     case 0:
     default:
-        VecCopy((Vec *)&scratch_vec, &home_position);
+        VecCopy(&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
         rotation.y =
             approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z)),
@@ -1012,7 +1012,7 @@ void TObjEneMoja::update_technique_state() {
                 enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
                 move_with_wall_slide(this);
             } else {
-                VecCopy(&dir, (const Vec *)&target->body_center);
+                VecCopy(&dir, &target->body_center);
                 subtract_vector(&dir, &body_center);
                 a = turn_toward_direction(movementParameters->turn_speed, &dir);
             }
@@ -1035,7 +1035,7 @@ void TObjEneMoja::update_technique_state() {
             pop_matrices(1);
             vec3_add_to(&pos, &body_center);
             if (target != NULL) {
-                VecCopy(&dir, (const Vec *)&target->body_center);
+                VecCopy(&dir, &target->body_center);
                 subtract_vector(&dir, &body_center);
                 ang2 = turn_toward_direction(movementParameters->turn_speed, &dir);
             } else {

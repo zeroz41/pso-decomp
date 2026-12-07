@@ -71,7 +71,7 @@ void TAdFloorLoadCamGC::run_task() {
     this->up.x += dx;
     this->up.y += dy;
     this->up.z += dz;
-    VecCopy(&up, (const Vec *)&this->up);
+    VecCopy(&up, &this->up);
     if (vec_squared_length(&this->up) == 0.0f) {
         up.y = 1.0f;
     } else {

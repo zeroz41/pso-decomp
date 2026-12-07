@@ -56,11 +56,11 @@ void AttackParams::sub_ata(s16 amount) {
 }
 
 void PlayerAttackController::clear_item_effect() {
-    ((FlagWord *)&flags)->clear(0x20);
+    flags.clear(0x20);
 }
 
 void PlayerAttackController::set_item_effect() {
-    ((FlagWord *)&flags)->set(0x20);
+    flags.set(0x20);
 }
 
 void TechniqueBoost::clear() {

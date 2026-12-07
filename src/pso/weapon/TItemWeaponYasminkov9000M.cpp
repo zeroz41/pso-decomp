@@ -52,8 +52,8 @@ void TItemWeaponYasminkov9000M::emit_marker_effects() {
     } else {
         launch_shot(&muzzles[1], 0, 0, 1);
     }
-    spawn_particle_effect((const Vec *)&muzzles[0], 9);
-    spawn_particle_effect((const Vec *)&muzzles[1], 9);
+    spawn_particle_effect(&muzzles[0], 9);
+    spawn_particle_effect(&muzzles[1], 9);
 }
 
 void TItemWeaponYasminkov9000M::update_weapon() {

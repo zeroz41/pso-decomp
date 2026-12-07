@@ -105,7 +105,7 @@ void TTecRaFoie::update_detonation(Vec *pos) {
     if (age != 10) {
         return;
     }
-    new TFireExplosion((Vec *)&target, band, 10, tl_particle, (f32)level);
+    new TFireExplosion(&target, band, 10, tl_particle, (f32)level);
     switch (band) {
     case 0:
         h = play_sound_effect(0x4002A803, &target, 0, 0);

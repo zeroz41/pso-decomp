@@ -528,7 +528,7 @@ void TChallenge::update_card_save_info() {
     if (++record->challenge.tombstone.deaths > 9999) {
         record->challenge.tombstone.deaths = 9999;
     }
-    VecCopy((Vec *)&record->challenge.tombstone.position, (const Vec *)&player->position);
+    VecCopy(&record->challenge.tombstone.position, &player->position);
     getDateStamp(&date);
     if (date.year / 100 != 20) {
         stamp = 15;

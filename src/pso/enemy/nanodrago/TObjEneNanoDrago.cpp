@@ -487,11 +487,11 @@ void TObjEneNanoDrago::update_circling_state() {
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
-            play_sound_effect(0x4003AD23, (Vec *)&position, 0, 0);
+            play_sound_effect(0x4003AD23, &position, 0, 0);
         }
         if (target != NULL) {
             Vec d = ((TObjBase *)target)->position;
-            subtract_vector(&d, (Vec *)&position);
+            subtract_vector(&d, &position);
             if (xz_length_squared(&d) <= 160000.0f &&
                 angle_difference_abs(-(s32)(RADIANS_TO_ANGLE * atan2_float(d.z, d.x)) + ANGLE_DEGREES(90), rotation.y) <
                     ANGLE_DEGREES(15)) {
@@ -526,7 +526,7 @@ void TObjEneNanoDrago::update_circling_state() {
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         if (is_passing_frame(4.0f) || is_passing_frame(20.0f)) {
-            play_sound_effect(0x4003AD23, (Vec *)&position, 0, 0);
+            play_sound_effect(0x4003AD23, &position, 0, 0);
         }
         wanderDistance += speed;
         if (wanderDistance > 100.0f) {
@@ -810,7 +810,7 @@ void TObjEneNanoDrago::update_growth_state() {
             scale.y = 0.1f + scale.x;
             spawn_particle_effect(&body_center, 250);
             speed = movementParameters->move_speed * scale.x;
-            play_sound_effect(0x4003A824, (Vec *)&position, 0, 0);
+            play_sound_effect(0x4003A824, &position, 0, 0);
             atp += 8;
             base_atp += 8;
         } else {
@@ -962,13 +962,13 @@ void TObjEneNanoDrago::update_dying_state() {
 void TObjEneNanoDrago::wander_around(Vec *center, f32 radius) {
     s32 ang;
     f32 r;
-    if (xz_distance_squared((Vec *)&this->position, (Vec *)&this->moveDestination) < 400.0f) {
+    if (xz_distance_squared(&this->position, &this->moveDestination) < 400.0f) {
         ang = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
         r = 0.4f * (radius * (1.0f + random_ratio()));
         this->moveDestination.x = __fmadds(r, cos_table_lookup(ang), center->x);
         this->moveDestination.z = __fmadds(r, sin_table_lookup(ang), center->z);
     }
-    VecCopy(&this->move_destination, (const Vec *)&this->moveDestination);
+    VecCopy(&this->move_destination, &this->moveDestination);
     this->enemy_turn_toward_dest(this->movementParameters->turn_speed);
     enemy_set_heading_velocity(this->speed, this, this->rotation.y);
     move_with_wall_slide(this);
@@ -1044,7 +1044,7 @@ void TObjEneNanoDrago::begin_hidden_flight() {
     rotate_vector_by_matrix(0, &v, &v);
     pop_matrix();
     vec3_add_to(&position, &v);
-    VecCopy((Vec *)&prev_position, (const Vec *)&position);
+    VecCopy(&prev_position, &position);
     actorFlags |= 0x01000000;
     this->update_if_active(11);
     resume_action = 1;

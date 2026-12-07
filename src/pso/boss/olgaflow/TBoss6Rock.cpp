@@ -487,7 +487,7 @@ s32 TBoss6Rock::get_push_target(s32 i, Vec *out, f32 *radius) {
         return 0;
     }
     r = kind->radius;
-    VecCopy(&a, (Vec *)&boss6_rock_owner->position);
+    VecCopy(&a, &boss6_rock_owner->position);
     a.y = 0.0f;
     VecCopy(&b, &TBoss6Rock::rock_point_table[i]);
     VecCopy(&c, &b);

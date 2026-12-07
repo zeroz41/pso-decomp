@@ -101,8 +101,8 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         bolt_points[i].z = __fmadds(r, sin_table_lookup(ang), position.z);
     }
     for (j = 0; j < 7; j++) {
-        VecCopy(&a, (const Vec *)&bolt_points[j]);
-        VecCopy(&b, (const Vec *)&bolt_points[j + 1]);
+        VecCopy(&a, &bolt_points[j]);
+        VecCopy(&b, &bolt_points[j + 1]);
         b.x = b.x - a.x;
         b.y = b.y - a.y;
         b.z = b.z - a.z;

@@ -77,7 +77,7 @@ void TBoss3VoloptMissile::run_task() {
         subtract_vector(&steer, &position);
         vec_set_length(&steer, TBoss3VoloptP02::get_float_param(1));
         vec3_add_to(&velocity, &steer);
-        vec_set_length((Vec *)&velocity, TBoss3VoloptP02::get_float_param(0));
+        vec_set_length(&velocity, TBoss3VoloptP02::get_float_param(0));
     }
     VecCopy(&prev_position, &position);
     vec3_add_to(&position, &velocity);
