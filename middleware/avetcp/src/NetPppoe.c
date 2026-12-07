@@ -49,7 +49,7 @@ LAYOUT_ASSERT(PppoeSlot_rx_length_offset, offsetof(PppoeSlot, rx_frame_len) == 0
 /* lobby_pppoe_slot_table: the client's one session and the address received frames must be sent to. */
 typedef struct PppoeTable {
     PppoeSlot slots[1];
-    u8 local_mac[6];            /* 0xE14: no code in this build writes them */
+    u8 local_mac[6];            /* 0xE14: pppoe_open has open_pppoe_adapter fill both */
     u8 broadcast_mac[6];
 } PppoeTable;
 LAYOUT_ASSERT(PppoeTable_size_check, sizeof(PppoeTable) == 0xE20);
@@ -842,7 +842,7 @@ s32 pppoe_close(s16 slot) {
 }
 
 s16 pppoe_open(PppoeNames *names) {
-    PppoeSlot *tbl;
+    PppoeTable *table;
     PppoeSlot *p;
     PppoeSlot *e;
     s32 now;
@@ -851,16 +851,16 @@ s16 pppoe_open(PppoeNames *names) {
     s16 slot;
     s16 set;
 
-    tbl = (0, (PppoeSlot *)&lobby_pppoe_slot_table);
+    table = (0, &lobby_pppoe_slot_table);
     set = 0;
-    for (p = &tbl[0], i = 0; i < 1; p++, (i++) & 0xFFFFFFFFFFFFFFFF) {
+    for (p = table->slots, i = 0; i < 1; p++, (i++) & 0xFFFFFFFFFFFFFFFF) {
         if (p->state == 6) {
             p->state = -1;
             set = 1;
             break;
         }
     }
-    for (p = &tbl[0], i = 0, e = NULL; i < 1; p++, i++) {
+    for (p = table->slots, i = 0, e = NULL; i < 1; p++, i++) {
         e = p;
         if (e->state == -1) {
             slot = i;
@@ -870,7 +870,7 @@ s16 pppoe_open(PppoeNames *names) {
     if (e == NULL) {
         return -1;
     }
-    if (open_pppoe_adapter((u8 *)&tbl[1]) < 0) {
+    if (open_pppoe_adapter(table->local_mac) < 0) {
         return -1;
     }
     e->names = *names;
