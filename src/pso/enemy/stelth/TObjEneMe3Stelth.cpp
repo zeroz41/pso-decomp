@@ -2131,10 +2131,10 @@ void TObjEneMe3StelthReal::run_hit_reaction() {
 void TObjEneMe3StelthReal::select_next_attack_state() {
     attack_count = attack_count + 1;
     if (attack_count >= 2 || random_ratio() < 0.5f) {
-        transition_enemy_state(9);
+        transition_enemy_state(SINOW_BERILL_STATE_BACKSTEP);
         return;
     }
-    transition_enemy_state(6);
+    transition_enemy_state(SINOW_BERILL_STATE_CHASE_TARGET);
 }
 
 void TObjEneMe3StelthReal::on_target_lost() {}
