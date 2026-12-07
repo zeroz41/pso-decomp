@@ -171,6 +171,10 @@ CATALOG: tuple[Pattern, ...] = (
        needle=r"ByteBlock"),
     _p("overlay_type", "Structs only reached by casts", "struct PhaseView { u8 pad[0x28]; s32 phase; };", _NEVER,
        "layout"),
+    _p("duplicate_type", "Record types copied under another name", "(RadarDot *)&radar_marker_buffer (RadarMarker's "
+       "fields)", _NEVER, "layout",
+       fix="keep the type the owner header declares, convert every use of the copy and drop the cast; run "
+           "tools/sym_sync.py --write if a mangled name changes"),
     # types
     _p("fp_cast", "Function-pointer casts", "((void (*)(T *))p)(x)",
        r"\(\s*[A-Za-z_][\w:\s\*&<>,]*\(\s*\*+\s*\)\s*\([^()]*\)\s*\)\s*(?!\(\s*" + _INT_TYPE + r"\s*\))[\w(*&]",
@@ -2777,7 +2781,7 @@ PARSED = {
 # header named after an address (address_unit) counts only when no unit has its name, since one rename fixes both.
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
-               "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast", "undefined_member"}
+               "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast", "undefined_member", "duplicate_type"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -3381,6 +3385,9 @@ class FileScan:
     typing: dict = dataclasses.field(default_factory=dict)          # see typing_facts()
     this_members: list = dataclasses.field(default_factory=list)    # (owner, cast type, line): ((T *)this)->x
     members: tuple = ((), frozenset())   # member_facts(): (declared members, defined (class, name) pairs)
+    layouts: list = dataclasses.field(default_factory=list)        # see record_layouts()
+    object_casts: list = dataclasses.field(default_factory=list)   # see object_casts()
+    type_aliases: list = dataclasses.field(default_factory=list)   # (type, typedef or using name, line)
 
 
 class _Blanked:
@@ -3500,6 +3507,7 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
     this_casts, subobject_calls, this_members = [], [], []
     classes: dict[str, set[str]] = collections.defaultdict(set)
     aliases: dict[str, str] = {}
+    type_aliases = []
     if any(word in text for word in ("class", "struct", "union", "typedef", "using")):
         code = blanked()
         for match in _CLASS_DECL.finditer(code):
@@ -3511,8 +3519,10 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                     bases.add(base)
         for match in _TYPEDEF.finditer(code):
             aliases[match[2]] = match[1]
+            type_aliases.append((match[1], match[2], match.start()))
         for match in _USING.finditer(code):
             aliases[match[1]] = match[2]
+            type_aliases.append((match[2], match[1], match.start()))
         for match in _TYPEDEF_BODY.finditer(code):
             close = _matching(code, match.end() - 1)
             name = re.match(r"\s*([A-Za-z_]\w*)\s*;", code[close + 1:close + 200])
@@ -3547,6 +3557,7 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                  and c.declared and c.declared != c.cast] if "*)" in text or "_cast" in text else []
     suffix = Path(rel).suffix.lower()
     void_fields, typed_fields = member_types(blanked)
+    type_aliases = [(target, alias, blanked.line(at)) for target, alias, at in type_aliases if target != alias]
     return FileScan(counts, this_casts, subobject_calls, dict(classes), aliases, bodies,
                     found if keep else None, c_functions, signatures(blanked), *plain_structs(blanked),
                     var_casts=var_casts, void_uses=void_function_candidates(text, blanked),
@@ -3554,7 +3565,9 @@ def scan_file(rel: str, text: str, keep: bool = False) -> FileScan:
                     prototypes=free_prototypes(blanked) if header else [],
                     c_definitions=extern_c_defined(text, blanked) if suffix in CPP_SUFFIXES and "extern" in text
                     else [], typing=typing_facts(rel, blanked), this_members=this_members,
-                    members=member_facts(blanked))
+                    members=member_facts(blanked), layouts=record_layouts(blanked) if blanked.bodies() else [],
+                    object_casts=object_casts(blanked) if "*)" in text or "_cast" in text else [],
+                    type_aliases=type_aliases)
 
 
 class ClassMap:
@@ -3698,6 +3711,147 @@ def plain_structs(blanked: _Blanked) -> tuple[list[tuple[str, int, str]], dict[s
     return out, blobs
 
 
+# --- one type per thing: two record types with the same fields ------------------------------------------------------
+# A record's layout is its bases and its fields' types in order, with an integer's spelling and signedness left out
+# (u32, unsigned long and s32 are one 32-bit field). A class with a virtual, a destructor or a member function it
+# only declares (defined out of line, not weak) has none: CW does no code folding, so two such bodies are two types.
+
+_FIELD_WIDTH = {"u8": "i8", "s8": "i8", "char": "i8", "unsigned char": "i8", "signed char": "i8", "uint8_t": "i8",
+                "int8_t": "i8", "u16": "i16", "s16": "i16", "short": "i16", "signed short": "i16",
+                "unsigned short": "i16", "uint16_t": "i16", "int16_t": "i16", "u32": "i32", "s32": "i32",
+                "int": "i32", "signed": "i32", "signed int": "i32", "long": "i32", "signed long": "i32",
+                "unsigned": "i32", "unsigned int": "i32", "unsigned long": "i32", "uint32_t": "i32", "int32_t": "i32",
+                "float": "f32", "double": "f64"}
+_FIELD_TYPE = re.compile(r"((?:(?:unsigned|signed|long|short)\s+)*[A-Za-z_][\w:]*(?:\s*<[^<>;]*>)?)\s*(.*)", re.S)
+_DECLARATOR = re.compile(r"(\**)\s*([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*)(?::\s*(\w+))?")
+_FN_FIELD = re.compile(r"[^(]*\(\s*\*\s*[A-Za-z_]\w*\s*\)\s*\(")
+LOCAL_COPY_FIELDS = 5   # a source file's own record copies a header's by chance below this many fields
+
+
+def _layout(code: str, brace: int) -> tuple | None:
+    """The field types of the class body at brace, in order, or None when it is not a plain record."""
+    inner = code[brace + 1:_matching(code, brace)]
+    if re.search(r"\bvirtual\b|~", inner):
+        return None
+    statements, flat, depth = [], [], 0
+    for c in inner:
+        if c == "{":
+            if depth == 0:
+                statements.append(("".join(flat), True))
+                flat = []
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif depth == 0 and c == ";":
+            statements.append(("".join(flat), False))
+            flat = []
+        elif depth == 0:
+            flat.append(c)
+    fields = []
+    for text, opens in statements:
+        text = re.sub(r"\b(?:public|private|protected)\s*:(?!:)", "", text).strip()
+        if not text:
+            continue
+        if opens:   # an inline member's body (weak), or a nested record whose fields are not read here
+            if re.search(r"\)\s*(?:const\s*)?$", text):
+                continue
+            return None
+        if re.match(r"(?:static|typedef|friend|using|enum|template)\b", text):
+            continue
+        text = re.sub(r"\b(?:const|volatile|mutable|struct|class|union|enum)\b\s*", "", text).strip()
+        if "(" in text:
+            if _FN_FIELD.match(text):
+                fields.append(("fn*", ""))
+                continue
+            return None   # a member function defined out of line
+        match = _FIELD_TYPE.fullmatch(text)
+        if not match:
+            return None
+        kind = " ".join(match[1].split())
+        kind = _FIELD_WIDTH.get(kind, kind)
+        for part in match[2].split(","):
+            declarator = _DECLARATOR.fullmatch(part.strip())
+            if not declarator:
+                return None
+            fields.append((kind + declarator[1], re.sub(r"\s", "", declarator[3])
+                           + (":" + declarator[4] if declarator[4] else "")))
+    return tuple(fields)
+
+
+def record_layouts(blanked: _Blanked) -> list[tuple[str, int, tuple]]:
+    """(name, line, layout) of each plain record with a body here (two fields or more): its bases and _layout()."""
+    code, out = blanked(), []
+    for offset, _, name in blanked.bodies():
+        brace = code.index("{", offset)
+        fields = _layout(code, brace)
+        if fields is None or len(fields) < 2:
+            continue
+        base = re.search(r":(?!:)\s*([^{]*)$", code[offset:brace])
+        bases = tuple(sorted(re.sub(r"\b(?:public|private|protected|virtual)\b", "", b).strip()
+                             for b in base[1].split(","))) if base else ()
+        out.append((name, blanked.line(offset), (bases, fields)))
+    return out
+
+
+def object_casts(blanked: _Blanked) -> list[tuple[str, str, int]]:
+    """(declared type, cast type, line) of each cast of an object's address, or of a pointer to it, to a pointer to
+    another class: `(RadarDot *)&radar_marker_buffer` with `RadarMarker radar_marker_buffer[128];`."""
+    out = []
+    for c in typed_casts(blanked):
+        if c.depth != 1 or c.member or c.name == "this" or not c.declared:
+            continue
+        declared = re.sub(r"^(?:(?:const|volatile|struct|class|union)\s+)+", "", c.declared)
+        if declared != c.cast and (c.declared_depth == 0 if c.address else c.declared_depth == 1 or c.array):
+            out.append((declared, c.cast, blanked.line(c.offset)))
+    return out
+
+
+def _component(rel: str) -> str:
+    """The library a file belongs to: middleware/<folder>, or the game."""
+    parts = rel.split("/")
+    return "/".join(parts[:2]) if parts[0] == "middleware" else "game"
+
+
+def duplicate_types(scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
+    """duplicate_type findings by file: two records of one library with the same layout (record_layouts()) where a
+    cast hands an object of one to code reading it as the other ("cast / declared", at the first such cast in a
+    file), a game typedef names a game record again ("alias / record", at the typedef), or a source file keeps its
+    own record of LOCAL_COPY_FIELDS fields or more that a header of its library declares ("copy / header's", at the
+    copy). A game type and an SDK or middleware type with the same fields are two libraries' types; two G_* packets
+    are two commands."""
+    places, defined = collections.defaultdict(set), collections.defaultdict(set)   # name -> {(library, layout)}
+    for rel, scan in scans.items():
+        for name, _, layout in scan.layouts:
+            places[name].add((_component(rel), layout))
+        for name in scan.bodies:
+            defined[name].add(_component(rel))
+    same = lambda a, b: bool(places.get(a, set()) & places.get(b, set())) and not (a[:2] == b[:2] == "G_")
+    out = collections.defaultdict(list)
+    for rel, scan in scans.items():
+        found = set()
+        for declared, cast, line in scan.object_casts:
+            if same(declared, cast) and (cast, declared) not in found:
+                found.add((cast, declared))
+                out[rel].append(Finding("duplicate_type", f"{cast} / {declared}", line))
+        if rel.startswith(GAME_ROOTS):
+            out[rel] += [Finding("duplicate_type", f"{alias} / {target}", line)
+                         for target, alias, line in scan.type_aliases
+                         if "game" in defined.get(target, ()) and alias not in defined
+                         and not (alias[:2] == target[:2] == "G_")]
+    headers = collections.defaultdict(list)   # (library, layout) -> names a header declares with it
+    for rel, scan in scans.items():
+        if Path(rel).suffix.lower() in HEADER_SUFFIXES:
+            for name, _, layout in scan.layouts:
+                headers[(_component(rel), layout)].append(name)
+    for rel, scan in scans.items():
+        if Path(rel).suffix.lower() not in HEADER_SUFFIXES:
+            for name, line, layout in scan.layouts:
+                kept = sorted(n for n in headers.get((_component(rel), layout), ()) if n != name)
+                if kept and len(layout[1]) >= LOCAL_COPY_FIELDS and not (name[:2] == kept[0][:2] == "G_"):
+                    out[rel].append(Finding("duplicate_type", f"{name} / {kept[0]}", line))
+    return {rel: found for rel, found in out.items() if found}
+
+
 _BLOB_SIZE = re.compile(r"ByteBlock_?(?:0x)?([0-9A-Fa-f]{1,4})")
 
 
@@ -3815,6 +3969,8 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
     for rel, found in void_functions(scans, library, classes).items():
         out[rel] += found
     for rel, found in misplaced_units(scans).items():
+        out[rel] += found
+    for rel, found in duplicate_types(scans).items():
         out[rel] += found
     if config is not None:
         for rel, found in undefined_members(scans, config).items():
