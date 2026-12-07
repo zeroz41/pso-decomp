@@ -47,14 +47,14 @@ BmlResource *ctrl_dubchik_shared_resource;
 void TOCtrlDubchik::apply_knockback_from_attacker(TObjBase *, f32) {}
 
 s32 TOCtrlDubchik::roll_physical_accuracy(TObjChara *attacker, s32 collider, f32 accuracy) {
-    if (mode != 0) {
+    if (mode != DUBCHIC_CONTROL_MODE_WAITING) {
         return TObjChara::roll_physical_accuracy(attacker, collider, accuracy);
     }
     return 0;
 }
 
 s32 TOCtrlDubchik::try_start_action(TObjChara *attacker, s32 collider, f32 accuracy) {
-    if (mode != 0) {
+    if (mode != DUBCHIC_CONTROL_MODE_WAITING) {
         return TObjChara::try_start_action(attacker, collider, accuracy);
     }
     return 0;
@@ -62,14 +62,14 @@ s32 TOCtrlDubchik::try_start_action(TObjChara *attacker, s32 collider, f32 accur
 
 f32 TOCtrlDubchik::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *hit, s32,
                                          s32) {
-    if (mode != 0) {
+    if (mode != DUBCHIC_CONTROL_MODE_WAITING) {
         return TObjChara::receive_direct_attack(attacker, payload, hit, -1, -1);
     }
     return 0.0f;
 }
 
 s32 TOCtrlDubchik::select_melee_contact_body(TObjChara *source, f32 factor) {
-    if (mode != 0) {
+    if (mode != DUBCHIC_CONTROL_MODE_WAITING) {
         return TObjChara::select_melee_contact_body(source, factor);
     }
     return 0;
@@ -85,7 +85,7 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     refresh_collision_body_centers();
     register_object_by_id();
     set_indexed_flags(0, 0x08000000);
-    mode = 0;
+    mode = DUBCHIC_CONTROL_MODE_WAITING;
     hp = 300;
     hpmax = 300;
     view_range = 400.0f;
@@ -183,32 +183,32 @@ void TOCtrlDubchik::run_task() {
         return;
     }
     if (test_actor_flags(ACTOR_FLAG_DEAD)) {
-        mode = 6;
+        mode = DUBCHIC_CONTROL_MODE_DESTROY;
     } else if (update_movement_status() != 0) {
         refresh_collision_body_centers();
         submit_cursor_candidate(this, -1);
         return;
     }
     switch (mode) {
-    case 0:
+    case DUBCHIC_CONTROL_MODE_WAITING:
         update_waiting();
         break;
-    case 1:
+    case DUBCHIC_CONTROL_MODE_BOBBING:
         update_bobbing();
         break;
-    case 2:
+    case DUBCHIC_CONTROL_MODE_EFFECT_GROW:
         update_effect_grow();
         break;
-    case 3:
+    case DUBCHIC_CONTROL_MODE_SPIN:
         update_spin();
         break;
-    case 4:
+    case DUBCHIC_CONTROL_MODE_EFFECT_SHRINK:
         decay_timer_and_finish();
         break;
-    case 5:
+    case DUBCHIC_CONTROL_MODE_PARTS_CLOSE:
         decay_timer_and_clear_flag();
         break;
-    case 6:
+    case DUBCHIC_CONTROL_MODE_DESTROY:
         complete_and_destroy();
         break;
     }
@@ -227,7 +227,7 @@ void TOCtrlDubchik::update_waiting() {
         p = (TObjEnemy *)TObjPlayer::get_player_data(i);
         if (p != NULL && p != this && p->test_actor_flags(ACTOR_FLAG_DEAD) &&
             p->check_value_equals(dubchik_class_name) && p->variant == 0 && room == p->room) {
-            mode = 1;
+            mode = DUBCHIC_CONTROL_MODE_BOBBING;
         }
     }
 }
@@ -239,7 +239,7 @@ void TOCtrlDubchik::update_bobbing() {
     part_spread += 0.1f;
     if (1.0f < part_spread) {
         part_spread = 1.0f;
-        mode = 2;
+        mode = DUBCHIC_CONTROL_MODE_EFFECT_GROW;
     }
 }
 
@@ -250,7 +250,7 @@ void TOCtrlDubchik::update_effect_grow() {
     effect_scale += 0.1f;
     if (1.0f < effect_scale) {
         effect_scale = 1.0f;
-        mode = 3;
+        mode = DUBCHIC_CONTROL_MODE_SPIN;
         clear_player_status_flag(0, 0x08000004);
         set_indexed_flags(0, 2);
     }
@@ -267,7 +267,7 @@ void TOCtrlDubchik::decay_timer_and_finish() {
     effect_scale -= 0.1f;
     if (effect_scale < 0.0f) {
         effect_scale = 0.0f;
-        mode = 5;
+        mode = DUBCHIC_CONTROL_MODE_PARTS_CLOSE;
     }
 }
 
@@ -275,7 +275,7 @@ void TOCtrlDubchik::decay_timer_and_clear_flag() {
     part_spread -= 0.1f;
     if (part_spread < 0.0f) {
         part_spread = 0.0f;
-        mode = 0;
+        mode = DUBCHIC_CONTROL_MODE_WAITING;
         set_indexed_flags(0, 0x08000000);
     }
 }
@@ -313,7 +313,7 @@ void TOCtrlDubchik::kill_room_dubchiks() {
 
 f32 TOCtrlDubchik::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *hit) {
     Vec pos;
-    if (mode != 0) {
+    if (mode != DUBCHIC_CONTROL_MODE_WAITING) {
         if (TObjChara::select_melee_contact_body(attacker, 1.0f) != 0) {
             return TObjChara::receive_physical_attack(attacker, 1.0f);
         }
