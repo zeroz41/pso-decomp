@@ -16,7 +16,7 @@ AskTextNode *ask_page_node_head;
 s32 ask_page_text_limit;
 s32 ask_free_list_ready_flag;
 s32 ask_free_cell_count;
-AskFreeLink *ask_free_list;
+AskPoolCell *ask_free_list;
 s32 lbl_805D78B4;
 
 u8 *input_code_end;
@@ -1097,7 +1097,7 @@ inline void return_ask_pool_cell(void *storage) {
     AskPoolCell *cell = static_cast<AskPoolCell *>(storage);
     new (&cell->free, ask_pool_storage) AskFreeLink;
     cell->free.next = ask_free_list;
-    ask_free_list = &cell->free;
+    ask_free_list = cell;
     ask_free_cell_count += 1;
 }
 
@@ -1159,68 +1159,63 @@ void free_ask_segment_chain(AskSegment *p) {
     }
 }
 
-inline AskFreeLink *pop_free_block() {
-    AskFreeLink *p = ask_free_list;
+inline AskPoolCell *pop_free_block() {
+    AskPoolCell *p = ask_free_list;
     if (p == NULL) {
         return NULL;
     }
-    ask_free_list = ask_free_list->next;
+    ask_free_list = ask_free_list->free.next;
     ask_free_cell_count--;
     return p;
 }
 
 AskQueueNode *alloc_ask_queue_node(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     new (&cell->queue, ask_pool_storage) AskQueueNode;
-    return reinterpret_cast<AskQueueNode *>(p);
+    return &cell->queue;
 }
 
 AskTextNode *alloc_ask_text_node(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     u8 *bytes = reinterpret_cast<u8 *>(cell);
     const u8 attribute_high = bytes[offsetof(AskTextNode, attribute)];
     const u8 attribute_low = bytes[offsetof(AskTextNode, attribute) + 1];
     new (&cell->text, ask_pool_storage) AskTextNode;
     bytes[offsetof(AskTextNode, attribute)] = attribute_high;
     bytes[offsetof(AskTextNode, attribute) + 1] = attribute_low;
-    return reinterpret_cast<AskTextNode *>(p);
+    return &cell->text;
 }
 
 AskSegment *alloc_ask_segment(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     new (&cell->segment, ask_pool_storage) AskSegment;
-    return reinterpret_cast<AskSegment *>(p);
+    return &cell->segment;
 }
 AskEntryNode *alloc_ask_entry_node(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     new (&cell->entry, ask_pool_storage) AskEntryNode;
-    return reinterpret_cast<AskEntryNode *>(p);
+    return &cell->entry;
 }
 
 AskItemNode *alloc_ask_item_node(void) {
-    AskFreeLink *p = pop_free_block();
-    if (p == NULL) {
+    AskPoolCell *cell = pop_free_block();
+    if (cell == NULL) {
         return NULL;
     }
-    AskPoolCell *cell = reinterpret_cast<AskPoolCell *>(p);
     new (&cell->item, ask_pool_storage) AskItemNode;
-    return reinterpret_cast<AskItemNode *>(p);
+    return &cell->item;
 }
 
 void release_ask_pool_cell(void *storage) {
@@ -1235,10 +1230,10 @@ void init_block_free_list() {
     if (ask_free_list_ready_flag == 0 && ask_free_cell_count == 2000) {
         return;
     }
-    ask_free_list = &ask_block_pool[0].free;
+    ask_free_list = &ask_block_pool[0];
     for (p = ask_block_pool; p < &ask_block_pool[1999]; p++) {
         new (&p->free, ask_pool_storage) AskFreeLink;
-        p->free.next = &(p + 1)->free;
+        p->free.next = p + 1;
     }
     new (&p->free, ask_pool_storage) AskFreeLink;
     p->free.next = NULL;

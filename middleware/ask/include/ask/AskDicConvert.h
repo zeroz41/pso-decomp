@@ -42,7 +42,9 @@ void render_ask_text_page(void);
 void reset_entry_text_accumulator(void);
 void seek_ask_text_page(s32 pos, s32 mode);
 
-struct AskFreeLink { AskFreeLink *next; };
+union AskPoolCell;
+
+struct AskFreeLink { AskPoolCell *next; };
 
 // Every block is either free or occupied by one live node.
 union AskPoolCell {
