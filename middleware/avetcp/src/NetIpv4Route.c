@@ -50,8 +50,7 @@ s16 init_ipv4_routing(void) {
 }
 
 static inline s16 is_ipv4_broadcast(s16 id, u32 addr) {
-    Ipv4Iface *p;
-    p = (Ipv4Iface *)get_active_entry_by_index(id);
+    Ipv4Iface *p = (Ipv4Iface *)get_active_entry_by_index(id);
     if (p == NULL) {
         return 0;
     }
@@ -105,8 +104,7 @@ static inline s16 first_iface_addr(s16 *pn, Ipv4Iface **pb, u32 *out) {
 
 static inline void remove_iface_route(Ipv4RoutingState *g, u32 dst, u32 gateway) {
     s16 i;
-    Ipv4Route *e;
-    e = g->routes;
+    Ipv4Route *e = g->routes;
     for (i = 0; i < g->nroutes; i++, e++) {
             if ((e->flags & 1) && e->dst == dst && e->gateway == gateway && (e->type & 1) == 1) {
             e->flags = 0;
@@ -119,13 +117,12 @@ extern s16 AT_IP4_SrcAddrSel(u32 *out, u32 dst, s16 c)
 {
   s16 n;
   u32 addr;
-  Ipv4RoutingState *tbl;
+  Ipv4RoutingState *tbl = &ipv4_address_routing_state;
   Ipv4Iface *ifaces;
   Ipv4Iface *e;
   s16 i;
   Ipv4Alias *node;
   u32 m;
-  tbl = &ipv4_address_routing_state;
   if ((c < 0) || (c >= tbl->nifaces))
   {
     return -6;
@@ -218,14 +215,13 @@ extern s16 copy_ipv4_interface_addresses(s16 idx, NetBufferRef *out, s32 len, vo
 }
 
 extern s16 bring_down_ipv4_interface(s16 id) {
-    Ipv4RoutingState *g;
+    Ipv4RoutingState *g = &ipv4_address_routing_state;
     s16 *pn;
     Ipv4Iface **pb;
     s16 cnt;
     Ipv4Iface *b;
     Ipv4Alias *nd;
     u32 addr;
-    g = &ipv4_address_routing_state;
 
     if (id < 0 || id >= *(pn = &g->nifaces)) {
         return -0x109;
@@ -259,8 +255,7 @@ extern s16 bring_down_ipv4_interface(s16 id) {
     }
     {
         Ipv4Route *e;
-        s16 n;
-        n = g->nroutes;
+        s16 n = g->nroutes;
         e = g->routes;
         for (; n > 0; n--, e++) {
             if ((e->flags & 1) && e->iface == id) {
@@ -749,8 +744,7 @@ s16 *get_active_entry_by_index(s16 iface) {
 #pragma pop
 
 s16 compare_ipv4_addr(s32 lhs, s32 rhs) {
-    s32 diff;
-    diff = lhs - rhs;
+    s32 diff = lhs - rhs;
     if (diff < 0) {
         return -1;
     }

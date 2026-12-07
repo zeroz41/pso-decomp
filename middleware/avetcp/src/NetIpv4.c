@@ -308,7 +308,7 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
   u8 *opt;
   s16 optlen;
   Ipv4Route *rt;
-  u8 hlen;
+  u8 hlen = pkt[0];
   s16 frag_off;
   s16 mtu;
   s16 ifidx;
@@ -325,7 +325,6 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
   s16 frag_word;
   s16 len_word;
   s16 first;
-  hlen = pkt[0];
   hlen = (hlen & 0xF) * 4;
   if (hlen == 20)
   {

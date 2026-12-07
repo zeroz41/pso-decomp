@@ -38,12 +38,11 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
   NetPacketFragment *q;
   s16 r;
   u32 i;
-  NetPacketFragment *rec;
+  NetPacketFragment *rec = &pkt->fragments[1];
   NetPacket *out;
   unsigned int a;
   u32 net;
   u32 mask;
-  rec = &pkt->fragments[1];
   set_value_and_enable(&stream, hdr);
   netbuf_copy_by_ref(&stream, &rec->buffer, 8);
   if (calc_ip_checksum(pkt, 0) != 0)

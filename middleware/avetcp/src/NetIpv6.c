@@ -57,8 +57,7 @@ s16 NetIPv6Init(void) {
 
 static inline s16 process_options_header(u8 *ext, s16 rem, u8 *ip, s16 len, s16 iface) {
     s32 options_len;
-    u8 *options;
-    options = ext + 2;
+    u8 *options = ext + 2;
     options_len = ((ext[1] + 1) << 3) - 2;
     if ((s16)options_len > rem) {
         return -1;
@@ -347,7 +346,7 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   Ipv6Route *hit;
   u8 *hop_limit;
   u8 *prev;
-  s16 l;
+  s16 l = lim;
   s16 flag;
   s16 h6;
   u16 flags;
@@ -355,7 +354,6 @@ extern s16 ipv6_forward(u8 *self, u8 *p, s16 lim, s16 ctx)
   u8 *dst;
   s32 adv;
   s16 sent;
-  l = lim;
   tot = l - 40;
   hop_limit = &params.hop_limit;
   rem = tot;

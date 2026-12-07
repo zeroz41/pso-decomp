@@ -734,8 +734,7 @@ extern TcpTcb *tcp_close(TcpTcb *self) {
         idx = self->listener;
         tmp = (u32)idx;
         if (tmp != 0xffff) {
-            TcpTcb *e;
-            e = g->tcbs;
+            TcpTcb *e = g->tcbs;
             e += idx;
             if (e->state == 1) {
                 e->pending -= 1;
@@ -2322,8 +2321,7 @@ s32 tcp_pcbbind(s16 idx, NetworkAddress *a, u16 id) {
     if (idx < 0 || idx >= (g = &tcp_protocol_state)->count) {
         rc = -4;
     } else {
-        TcpTcb *p;
-        p = g->tcbs + idx;
+        TcpTcb *p = g->tcbs + idx;
         if (p->state != 1) {
             rc = -4;
         } else {

@@ -37,12 +37,11 @@ void NetStoreCurrentThread(NetThreadHandle *thread) {
 }
 
 void net_sleep_ms(s32 ms) {
-    s32 level;
+    s32 level = OSDisableInterrupts();
     s32 i;
     NetworkAlarmSlot *slot;
     OSAlarm *alarm;
     s64 ticks;
-    level = OSDisableInterrupts();
     for (i = 0; i < ARRAY_COUNT(lobby_alarm_slot_table); i++) {
         if (lobby_alarm_slot_table[i].active == 0) {
             break;

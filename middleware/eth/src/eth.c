@@ -92,9 +92,8 @@ void exi_write(s32 reg, void *data, s32 len) {
 }
 
 static inline u8 bba_cmd_in8(u32 reg) {
-    u16 cmd;
+    u16 cmd = reg << 8;
     u8 val;
-    cmd = reg << 8;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -106,10 +105,8 @@ static inline u8 bba_cmd_in8(u32 reg) {
 
 /* `req` keeps the full command word in the stack slot the original frames have for it. */
 static inline void bba_cmd_out8(u32 reg, u8 val) {
-    u32 req;
-    u16 cmd;
-    req = (reg << 8) | 0x4000;
-    cmd = req;
+    u32 req = (reg << 8) | 0x4000;
+    u16 cmd = req;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -128,10 +125,8 @@ static inline void bba_cmd_ins(u32 reg, void *buf, s32 len) {
 }
 
 static inline void bba_cmd_outs(u32 reg, void *buf, s32 len) {
-    u32 req;
-    u16 cmd;
-    req = (reg << 8) | 0x4000;
-    cmd = req;
+    u32 req = (reg << 8) | 0x4000;
+    u16 cmd = req;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -272,10 +267,8 @@ void bba_receive_next_frame(void) {
 }
 
 void start_exi_dma_read(u16 reg) {
-    u32 len;
-    s32 cmd;
-    len = (exi_dma_read_length + 0x1F) & ~0x1F;
-    cmd = ((reg << 8) & 0xFFFF00) | 0x80000000;
+    u32 len = (exi_dma_read_length + 0x1F) & ~0x1F;
+    s32 cmd = ((reg << 8) & 0xFFFF00) | 0x80000000;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
@@ -283,9 +276,8 @@ void start_exi_dma_read(u16 reg) {
 }
 
 void start_exi_dma_write(s32 chan, OSContext *ctx) {
-    u32 len;
+    u32 len = (exi_dma_write_length + 0x1F) & ~0x1F;
     s32 cmd;
-    len = (exi_dma_write_length + 0x1F) & ~0x1F;
     EXIDeselect(0);
     cmd = 0x80010000;
     EXISelect(0, 2, 5);
@@ -439,20 +431,16 @@ void bba_exi_interrupt(s32 chan, OSContext *ctx) {
 }
 
 static inline void bba_udelay(u32 usec) {
-    u32 start;
-    u32 ticks;
-    start = OSGetTick();
-    ticks = OSMicrosecondsToTicks(usec);
+    u32 start = OSGetTick();
+    u32 ticks = OSMicrosecondsToTicks(usec);
     while (OSGetTick() - start < ticks) {
     }
 }
 
 static inline u32 bba_cmd_in32(u32 reg) {
-    u32 req;
+    u32 req = reg << 8;
     u32 val;
-    u16 cmd;
-    req = reg << 8;
-    cmd = req;
+    u16 cmd = req;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -463,9 +451,8 @@ static inline u32 bba_cmd_in32(u32 reg) {
 }
 
 static inline u8 bba_cmd_in8_slow(u32 reg) {
-    u16 cmd;
+    u16 cmd = reg << 8;
     u8 val;
-    cmd = reg << 8;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -588,9 +575,8 @@ void copy_mac_address(void *address) {
 /* Lays out the receive ring (boundary, write and read pages at page 1, the high boundary at page 0x0F; the page
  * registers are little-endian), accepts broadcasts and starts the receiver. */
 static inline void bba_start_receive(void) {
-    u16 page;
+    u16 page = 0x100;
     s32 ncrb;
-    page = 0x100;
     bba_outs(0x0A, &page, 2);
     bba_outs(0x16, &page, 2);
     bba_outs(0x18, &page, 2);
@@ -653,13 +639,12 @@ void bba_set_receive_filter_types(u16 *types, s32 count) {
 
 u32 bba_multicast_hash(void *addr) {
     u8 *p = (u8 *)addr;
-    u32 crc;
+    u32 crc = 0xFFFFFFFF;
     u8 c;
     s32 i;
     s32 j;
     u32 carry;
     u32 hash;
-    crc = 0xFFFFFFFF;
     for (i = 0; i < 6; i++) {
         c = p[i];
         for (j = 0; j < 8; j++) {
@@ -684,8 +669,7 @@ void enable_network_multicast_address(void *address) {
     u16 reg;
     u8 val;
     s32 enabled;
-    s32 isDefault;
-    isDefault = 0;
+    s32 isDefault = 0;
     if (memcmp(address, ethernet_broadcast_address, 6) == 0) {
         isDefault = 1;
     }
@@ -715,9 +699,8 @@ u32 exi_read_status_byte(void) {
     u8 val;
     u16 cmd;
     s16 pad;
-    s32 enabled;
+    s32 enabled = OSDisableInterrupts();
     u8 ret;
-    enabled = OSDisableInterrupts();
     while (1) {
         if (EXILock(0, 2, wake_network_thread) == 1) {
             OSRestoreInterrupts(enabled);

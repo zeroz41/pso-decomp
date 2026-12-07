@@ -508,13 +508,11 @@ s16 NetIPv6ParseRedirectOptions(NetPacketFragment *frag, s32 n, NetIcmpv6Redirec
 s16 NetIPv6HandleNeighborAdvertisement(NetPacket *pkt, u8 *src, u8 *address, s16 id) {
     NetBufferRef ref;
     NetIcmpv6NeighborAdvertisement msg;
-    u8 *lladdr;
-    s16 lladlen;
+    u8 *lladdr = 0;
+    s16 lladlen = 0;
     NetPacketFragment *hdr;
     u32 len;
     s16 r;
-    lladdr = 0;
-    lladlen = 0;
 
     hdr = &pkt->fragments[1];
     len = pkt->fragments[1].length;
@@ -581,8 +579,7 @@ static inline Ipv6NdNeighbor *find_neighbor(Ipv6NdState *g, void *name) {
 static inline Ipv6NdRouter *forget_router(Ipv6NdState *g, void *name) {
     s16 m;
     Ipv6NdRouter *p;
-    Ipv6NdRouter *hit;
-    hit = 0;
+    Ipv6NdRouter *hit = 0;
     m = g->nrouters;
     p = g->routers;
     for (; m > 0; m--, p++) {
@@ -725,8 +722,7 @@ static inline Ipv6NdRouter *find_router_in(s16 *cnt, Ipv6NdRouter **list, void *
 static inline Ipv6NdRouter *forget_router_in(s16 *cnt, Ipv6NdRouter **list, void *name) {
     s16 m;
     Ipv6NdRouter *p;
-    Ipv6NdRouter *hit;
-    hit = 0;
+    Ipv6NdRouter *hit = 0;
     m = *cnt;
     p = *list;
     for (; m > 0; m--, p++) {
@@ -746,11 +742,9 @@ s16 NetIPv6ParseRouterAdvertisementOptions(NetPacketFragment *self, s32 n, u8 *d
 s16 NetIPv6HandleNeighborSolicitation(NetPacket *pkt, u8 *src, u8 *dst, s16 iface) {
     NetBufferRef ref;
     IPv6NeighborSolicitation ns;
-    NetPacketFragment *hdr;
-    u32 len;
+    NetPacketFragment *hdr = &pkt->fragments[1];
+    u32 len = pkt->fragments[1].length;
     s16 r;
-    hdr = &pkt->fragments[1];
-    len = pkt->fragments[1].length;
     if (len < 24) {
         return -1;
     }
@@ -1434,8 +1428,7 @@ s16 NetIPv6EmitRouterSolicitation(NetPacket *net_packet, NetIPv6SendParameters *
 #pragma pop
 
 static inline saddr send_pending_packet(Ipv6NdNeighbor *e) {
-    NetPacket *nw;
-    nw = alloc_free_entry();
+    NetPacket *nw = alloc_free_entry();
     if (nw == 0) {
         return (saddr)e;
     }

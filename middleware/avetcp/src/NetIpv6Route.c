@@ -637,8 +637,7 @@ s16 bring_down_ipv6_interface(s16 idx) {
     }
     {
         Ipv6Route *e;
-        s16 n;
-        n = g->route_count;
+        s16 n = g->route_count;
         e = g->routes;
         for (; n > 0; n--, e++) {
             if (e->state == 1 && e->iface == idx) {
@@ -1834,8 +1833,7 @@ s16 NetIPv6IsUnspecified(u8 *address) {
 }
 
 s16 NetIPv6CompareAddresses(u8 *a, u8 *b) {
-    s32 order;
-    order = NetMemcmp(a, b, 16);
+    s32 order = NetMemcmp(a, b, 16);
     if (order < 0) {
         return -1;
     }

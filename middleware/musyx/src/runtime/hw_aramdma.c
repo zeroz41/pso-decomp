@@ -34,9 +34,8 @@ void aramQueueCallback(uaddr ptr) {
 }
 
 void aramUploadData(u8 *src, u32 dst, u32 len, s32 dir, ARAMTransferCallback callback, u32 user) {
-    ARAMTransferQueue *q;
+    ARAMTransferQueue *q = (u32)dir != 0 ? &aramQueueHi : &aramQueueLo;
     s32 lvl;
-    q = (u32)dir != 0 ? &aramQueueHi : &aramQueueLo;
     while (1) {
         lvl = OSDisableInterrupts();
         if (q->valid < 16) {
@@ -146,13 +145,11 @@ void InitStreamBuffers(void) {
 }
 
 u8 aramAllocateStreamBuffer(u32 len) {
-    ARAMStreamBuffer *p;
+    ARAMStreamBuffer *p = aramFreeStreamBuffers;
     ARAMStreamBuffer *found;
     ARAMStreamBuffer *prev;
     u32 best;
-    u32 size;
-    p = aramFreeStreamBuffers;
-    size = (len + 0x1F) & ~0x1F;
+    u32 size = (len + 0x1F) & ~0x1F;
     found = NULL;
     prev = NULL;
     best = -1;
