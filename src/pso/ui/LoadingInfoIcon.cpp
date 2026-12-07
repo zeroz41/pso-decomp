@@ -168,12 +168,18 @@ void render_info_icon_overlay(void) {
     }
 }
 
+// NowLoading.prs is read into a buffer of NOW_LOADING_PACKED_SIZE bytes and its texture archive unpacked into
+// one of NOW_LOADING_ARCHIVE_SIZE bytes.
+enum NowLoadingArchiveSize { NOW_LOADING_ARCHIVE_SIZE = 0x11000 };
+
+enum NowLoadingPackedSize { NOW_LOADING_PACKED_SIZE = 0x2000 };
+
 void load_now_loading_texture() {
     void *archive;
     void *packed;
     if (!(lobby_request_flags & 2)) {
-        archive = alloc(0x11000);
-        packed = alloc(0x2000);
+        archive = alloc(NOW_LOADING_ARCHIVE_SIZE);
+        packed = alloc(NOW_LOADING_PACKED_SIZE);
         read_disc_file_sectors("NowLoading.prs", packed);
         prs_decompress_buffer(packed, archive);
         load_gvm_texture_archive(archive, &loading_texture_list);

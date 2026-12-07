@@ -28,6 +28,10 @@ LAYOUT_ASSERT(BmlModelLoadRequestSize, sizeof(BmlModelLoadRequest) == 0x18);
 LAYOUT_ASSERT(BmlModelLoadRequestArchiveOffset, offsetof(BmlModelLoadRequest, resource) == 0xC);
 LAYOUT_ASSERT(BmlModelLoadRequestSizeOffset, offsetof(BmlModelLoadRequest, size) == 0x14);
 
+// The archive header buffer (bml_load_buffer). The loaders warn ("TOO LARGE BMLHEAD SIZE") when the
+// header's sector count exceeds this byte size.
+enum BmlHeaderBufferSize { BML_HEADER_BUFFER_SIZE = 0x4000 };
+
 extern "C" {
 char tmp_buf_name[32];
 u8 bml_load_state;
@@ -183,7 +187,7 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
                 return;
             }
             sectors = (((model_count + motion_count + 1) << 6) + 0x7FF) / 0x800;
-            if (sectors > 0x4000) {
+            if (sectors > BML_HEADER_BUFFER_SIZE) {
                 debug_printf_nop("TOO LARGE BMLHEAD SIZE(%08x)", sectors);
             }
             hdr = (BmlArchiveHeader *)bml_load_buffer;
@@ -501,7 +505,7 @@ void check_bin_model_loaded(BmlResource *resource) {
 }
 
 void init_download_buffers() {
-    bml_load_buffer = static_cast<u8 *>(xmalloc(0x4000));
+    bml_load_buffer = static_cast<u8 *>(xmalloc(BML_HEADER_BUFFER_SIZE));
     lobby_download_buffer = (u8 *)alloc(TMP_BUF_SIZE);
     reset_gstream_globals();
     tmp_buf_free_flag = 1;
@@ -536,7 +540,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             return -1;
         }
         n = ((bml->model_count + bml->motion_count + 1) * 64 + 0x7FF) / 0x800;
-        if (n > 0x4000) {
+        if (n > BML_HEADER_BUFFER_SIZE) {
             debug_printf_nop("TOO LARGE BMLHEAD SIZE(%08x)", n);
         }
         bml_archive_header = reinterpret_cast<BmlArchiveHeader *>(bml_load_buffer);
