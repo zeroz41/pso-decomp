@@ -127,11 +127,12 @@ void set_shadow_material_state() {
 
 NJS_ARGB saved_model_draw_color;
 NJS_ARGB lbl_8050BED0; // no reference in the game
-f32 scratch_vec[8];
-f32 scratch_vec2[8];
-u32 scratch_vec3[8];
-u32 scratch_vec4[8];
-f32 scratch_vec5[16];
+// Each scratch block starts on a 32-byte boundary.
+Vec scratch_vec ATTRIBUTE_ALIGN(32);
+Vec scratch_vec2 ATTRIBUTE_ALIGN(32);
+Vec scratch_vec3 ATTRIBUTE_ALIGN(32);
+Vec scratch_vec4 ATTRIBUTE_ALIGN(32);
+f32 scratch_vec5[16] ATTRIBUTE_ALIGN(32);
 u32 scratch_rotation[16];
 NJS_ARGB player_feedback_light_color;
 NJS_ARGB color_draw_saved_color;
