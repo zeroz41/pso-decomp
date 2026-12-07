@@ -527,34 +527,7 @@ __declspec(section ".rodata") extern const u8 romaji_kana_char_class_table[256] 
     0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08, 0x08,
 };
 
-// The small kana and iteration marks, which can't start a syllable. The same test as the inline
-// is_non_initial_kana below: set_non_initial_kana_run calls this copy.
-s32 is_non_initial_kana_code(u8 cmd) {
-    if ((ask_convert_mode - 1) <= 1U) {
-        return 0;
-    }
-    switch (cmd) {
-    case 0x9D:
-    case 0xA1:
-    case 0xA3:
-    case 0xA5:
-    case 0xA7:
-    case 0xA9:
-    case 0xC3:
-    case 0xE3:
-    case 0xE5:
-    case 0xE7:
-    case 0xEE:
-    case 0xF2:
-    case 0xF3:
-        return 1;
-    default:
-        return 0;
-    }
-}
-
-#pragma push
-#pragma opt_common_subs off
+// The small kana and iteration marks, which can't start a syllable.
 inline s32 is_non_initial_kana(u8 cmd) {
     if ((ask_convert_mode - 1) <= 1U) {
         return 0;
@@ -578,6 +551,14 @@ inline s32 is_non_initial_kana(u8 cmd) {
         return 0;
     }
 }
+
+// set_non_initial_kana_run calls the test out of line.
+s32 is_non_initial_kana_code(u8 cmd) {
+    return is_non_initial_kana(cmd);
+}
+
+#pragma push
+#pragma opt_common_subs off
 // Inferred: true for the characters that end a name (space, punctuation, SJIS-range markers).
 inline s32 is_name_break_char(u8 c) {
     if (c >= 0xA0) {
