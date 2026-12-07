@@ -22,12 +22,6 @@ public:
 
 LAYOUT_ASSERT(HelpItemRarityStarRow_size, sizeof(HelpItemRarityStarRow) == 0x14);
 
-extern "C" {
-// HelpItemRarityStarRow::HelpItemRarityStarRow(PointLayoutRecord *, s32). init_window_layout_entries cannot use new: calc_bar_width
-// stays pure (slot 0 of the vtable), so the class is abstract.
-void *__ct__21HelpItemRarityStarRowFP17PointLayoutRecordl(void *p, PointLayoutRecord *rec, s32 client);
-}
-
 struct StarUV {
     f32 u;
     f32 v;

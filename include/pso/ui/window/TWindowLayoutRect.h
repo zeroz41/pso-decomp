@@ -29,9 +29,4 @@ public:
 
 LAYOUT_ASSERT(TWindowLayoutRect_size, sizeof(TWindowLayoutRect) == 0x18);
 
-extern "C" {
-// The constructors and destructor, called by the parts that are still written by hand.
-void *__ct__17TWindowLayoutRectFPUcl(void *p, u8 *rec, s32 client);
-}
-
 #endif

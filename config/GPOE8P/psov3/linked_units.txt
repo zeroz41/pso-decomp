@@ -1115,6 +1115,7 @@ pso/ui/window/StringLength.cpp
 pso/ui/window/TextBuilder.cpp
 pso/ui/window/PageIndicator.cpp
 pso/ui/window/WindowTextDraw.cpp
+pso/ui/window/TWindowLayoutEntry.cpp
 pso/ui/window/TWindowStatusGauge.cpp
 pso/ui/window/TWindowStatusGaugeFeedback.cpp
 pso/ui/window/WindowLayoutEntries.cpp

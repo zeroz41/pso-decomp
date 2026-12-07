@@ -35,13 +35,6 @@ public:
 
 LAYOUT_ASSERT(WindowTextEntry_size, sizeof(WindowTextEntry) == 0x2C);
 
-extern "C" {
-// WindowTextEntry::WindowTextEntry(TextLayoutRecord *, s32). The class leaves the pure
-// TWindowLayoutEntry::calc_bar_width slot empty (its vtable holds 0 there), so the layout
-// builder allocates it and calls the constructor by hand, as it does for TWindowLayoutRect.
-void *__ct__15WindowTextEntryFP16TextLayoutRecordl(void *p, TextLayoutRecord *rec, s32 client);
-}
-
 void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags);
 
 #endif

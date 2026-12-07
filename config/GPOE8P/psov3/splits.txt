@@ -5655,10 +5655,14 @@ pso/ui/window/TWindowInputNumber.cpp:
 	.sdata      start:0x805D3918 end:0x805D3920
 	.sdata2     start:0x805DCE18 end:0x805DCE58
 
+pso/ui/window/TWindowLayoutEntry.cpp:
+	.text       start:0x80256B94 end:0x80256C00
+	.data       start:0x804CF918 end:0x804CF930
+
 pso/ui/window/TWindowStatusGauge.cpp:
-	.text       start:0x80256B94 end:0x8025737C
+	.text       start:0x80256C00 end:0x8025737C
 	.rodata     start:0x8044EE40 end:0x8044EE48
-	.data       start:0x804CF918 end:0x804CF948
+	.data       start:0x804CF930 end:0x804CF948
 	.sdata2     start:0x805DCE58 end:0x805DCED0
 
 pso/ui/window/TWindowStatusGaugeFeedback.cpp:

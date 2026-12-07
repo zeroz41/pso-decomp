@@ -32,10 +32,4 @@ public:
 
 LAYOUT_ASSERT(LabelValueRow_size, sizeof(LabelValueRow) == 0x28);
 
-extern "C" {
-// LabelValueRow::LabelValueRow(u8 *, s32). init_window_layout_entries cannot use new: calc_bar_width
-// stays pure (slot 0 of the vtable), so the class is abstract.
-void *__ct__13LabelValueRowFPUcl(void *p, u8 *rec, s32 client);
-}
-
 #endif

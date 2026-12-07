@@ -191,14 +191,3 @@ void TWindowStatusGauge::calc_bar_width() {
     }
     this->width = v;
 }
-
-void TWindowLayoutEntry::render(WindowDrawContext *) {}
-
-void TWindowLayoutEntry::update() {}
-
-TWindowLayoutEntry::TWindowLayoutEntry(s32 client) {
-    this->flags = 0;
-    this->client = client;
-}
-
-TWindowLayoutEntry::~TWindowLayoutEntry() {}

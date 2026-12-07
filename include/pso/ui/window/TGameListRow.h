@@ -31,9 +31,4 @@ public:
 
 LAYOUT_ASSERT(TGameListRow_size, sizeof(TGameListRow) == 0x28);
 
-extern "C" {
-// TGameListRow::TGameListRow(u8 *, s32), called by init_window_layout_entries.
-void *__ct__12TGameListRowFPUcl(void *p, u8 *rec, s32 client);
-}
-
 #endif

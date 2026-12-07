@@ -39,10 +39,4 @@ public:
 
 LAYOUT_ASSERT(TWindowLayoutCountingNumber_size, sizeof(TWindowLayoutCountingNumber) == 0x30);
 
-extern "C" {
-// The constructors, called by init_window_layout_entries.
-void *__ct__19TWindowLayoutNumberFP17ValueLayoutRecordl(void *p, ValueLayoutRecord *rec, s32 client);
-void *__ct__27TWindowLayoutCountingNumberFP17ValueLayoutRecordl(void *p, ValueLayoutRecord *rec, s32 client);
-}
-
 #endif
