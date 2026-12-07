@@ -575,13 +575,13 @@ s32 SoundControlState::init_sound_aux_effects() {
         return 1;
     }
     reverb_level = 0.0f;
-    reverb.disabled = 0;
-    reverb.parameterTime = 2.0f;
-    reverb.parameterPreDelay = 0.1f;
-    reverb.parameterDamping = 0.6f;
-    reverb.parameterColoration = 0.9f;
-    reverb.parameterCrossTalk = 0.0f;
-    reverb.parameterMix = 1.0f;
+    reverb.tempDisableFX = 0;
+    reverb.time = 2.0f;
+    reverb.preDelay = 0.1f;
+    reverb.damping = 0.6f;
+    reverb.coloration = 0.9f;
+    reverb.crosstalk = 0.0f;
+    reverb.mix = 1.0f;
     chorus.baseDelay = 15;
     chorus.variation = 0;
     chorus.period = 500;

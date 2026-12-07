@@ -153,6 +153,43 @@ typedef struct SND_AUX_CHORUS {
     u32 period;
 } SND_AUX_CHORUS;
 
+typedef struct _SND_REVHI_DELAYLINE {
+    s32 inPoint;
+    s32 outPoint;
+    s32 length;
+    f32 *inputs;
+    f32 lastOutput;
+} _SND_REVHI_DELAYLINE;
+
+typedef struct _SND_REVHI_WORK {
+    _SND_REVHI_DELAYLINE AP[9];
+    _SND_REVHI_DELAYLINE C[9];
+    f32 allPassCoeff;
+    f32 combCoef[9];
+    f32 lpLastout[3];
+    f32 level;
+    f32 damping;
+    s32 preDelayTime;
+    f32 crosstalk;
+    f32 *preDelayLine[3];
+    f32 *preDelayPtr[3];
+} _SND_REVHI_WORK;
+
+typedef struct SND_AUX_REVERBHI {
+    _SND_REVHI_WORK rv;
+    u8 tempDisableFX;
+    f32 coloration;
+    f32 mix;
+    f32 time;
+    f32 damping;
+    f32 preDelay;
+    f32 crosstalk;
+} SND_AUX_REVERBHI;
+
+LAYOUT_ASSERT(SndRevhiDelaylineSize, sizeof(_SND_REVHI_DELAYLINE) == 0x14);
+LAYOUT_ASSERT(SndRevhiWorkSize, sizeof(_SND_REVHI_WORK) == 0x1C4);
+LAYOUT_ASSERT(SndAuxReverbhiSize, sizeof(SND_AUX_REVERBHI) == 0x1E0);
+
 typedef u32 (*SND_STREAM_UPDATE_CALLBACK)(void *buffer1, u32 len1, void *buffer2, u32 len2, u32 user);
 
 typedef struct SND_ADPCMSTREAM_INFO {
@@ -169,6 +206,7 @@ void sndSetHooks(SND_HOOKS *hooks);
 void sndSetAuxProcessingCallbacks(u8 studio, SND_AUX_CALLBACK auxA, void *userA, u8 midiA, SND_SEQID seqIDA,
                                   SND_AUX_CALLBACK auxB, void *userB, u8 midiB, SND_SEQID seqIDB);
 void sndAuxCallbackReverbHI(u8 reason, SND_AUX_INFO *info, void *user);
+void sndAuxCallbackPrepareReverbHI(SND_AUX_REVERBHI *rev);
 void sndAuxCallbackChorus(u8 reason, SND_AUX_INFO *info, void *user);
 u32 sndAuxCallbackPrepareChorus(SND_AUX_CHORUS *chorus);
 u32 sndFXStartParaInfo(u16 fid, u8 vol, u8 pan, u8 studio, SND_PARAMETER_INFO *paraInfo);

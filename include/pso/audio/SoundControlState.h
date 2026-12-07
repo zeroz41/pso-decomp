@@ -7,7 +7,6 @@ struct Vec;
 
 #include "types.h"
 #include <musyx/musyx.h>
-#include <musyx/SoundReverb.h>
 #include <stddef.h>
 
 // One sound group's bank files, as sndPushGroup takes them.
@@ -50,7 +49,7 @@ public:
     s32 update_sound_frame();
     s32 init_sound_aux_effects();
 
-    SoundReverb reverb;
+    SND_AUX_REVERBHI reverb;
     SND_AUX_CHORUS chorus;
     f32 reverb_level;
     s32 voice_volume_adjustment;

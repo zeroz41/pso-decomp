@@ -12,8 +12,9 @@ extern "C" {
 extern u8 dspSlave[];
 extern u16 dspSlaveLength;
 
-struct SoundReverbWork;
-void ReverbHICallback(s32 *left, s32 *right, s32 *surround, SoundReverbWork *rv);
+s32 ReverbHICreate(_SND_REVHI_WORK *rv, f32 coloration, f32 time, f32 mix, f32 damping, f32 preDelay,
+                   f32 crosstalk);
+void ReverbHICallback(s32 *left, s32 *right, s32 *surround, _SND_REVHI_WORK *rv);
 
 typedef struct SynthITDInfo {
     u8 music;
