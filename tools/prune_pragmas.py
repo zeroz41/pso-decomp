@@ -40,11 +40,12 @@ else at the top of the file); it is kept only when the object is identical.
 All of a file's settings are tried together first, then each on its own.
 Headers are left alone under `--hoist` and `--labels`.
 
-With `--labels`, only those scoped settings are tried (each alone, with its
+With `--labels` alone, only those scoped settings are tried (each alone, with its
 `reset` partner and a `push`/`pop` left scoping nothing), and an object that
 differs only in the compiler's local label numbers (`@N`, `$N`: the names of
 anonymous constants and strings, which no linked output carries) counts as
 identical: code, data, relocation targets and every other symbol must agree.
+`--hoist --labels` hoists with that comparison.
 
     prune_pragmas.py [paths ...] --work DIR [--apply] [--hoist | --labels] [-j N]
 
@@ -508,7 +509,7 @@ def prune_file(src: str, work: str, apply: bool, hoist: bool = False, labels: bo
         return res
     if (hoist or labels) and header:
         return res
-    if labels:
+    if labels and not hoist:
         scoped, _, _ = scoped_settings(lines)
         res["pragmas"] = sum(len(v) for v in scoped.values())
         if not scoped:
@@ -569,13 +570,14 @@ def prune_file(src: str, work: str, apply: bool, hoist: bool = False, labels: bo
 
         def same_text(text: str) -> bool:
             path.write_text(text, errors="surrogateescape")
-            got = compile_all("try", lambda i, o: not o or bool(same_object(refs[i], o)))
-            return all(o and not same_object(r, o) for (o, _), r in zip(got, refs))
+            cmp = same_but_labels if labels else same_object
+            got = compile_all("try", lambda i, o: not o or bool(cmp(refs[i], o)))
+            return all(o and not cmp(r, o) for (o, _), r in zip(got, refs))
 
         def same(drop: set[int]) -> bool:
             return same_text(render(lines, drop)[0])
 
-        if labels:
+        if labels and not hoist:
             argv, ref = units[0][1], refs[0]     # a source: its own unit only
 
             def same_labels(drop: set[int]) -> bool:
