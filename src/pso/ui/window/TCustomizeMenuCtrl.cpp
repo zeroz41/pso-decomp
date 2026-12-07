@@ -100,7 +100,7 @@ void TCustomizeMenuCtrl::run_task() {
             state = 1;
         }
         if (custom_select->is_active()) {
-            PaletteAction *e = const_cast<PaletteAction *>(custom_select->get_selected_action());
+            PaletteAction *e = custom_select->get_selected_action();
             this->custom_equip->toggle_action_binding(e);
             state = 1;
         }

@@ -86,8 +86,8 @@ u8 TWindowSubCustomEquip::bank_ring_init_done;
 f32 ring_y_scale;
 u8 ring_y_scale_init_done;
 
-const PaletteAction *TWindowSubCustomSelect::get_selected_action() {
-    return &action_table[static_cast<s8>(column) + static_cast<s8>(row) * 3];
+PaletteAction *TWindowSubCustomSelect::get_selected_action() {
+    return const_cast<PaletteAction *>(&action_table[static_cast<s8>(column) + static_cast<s8>(row) * 3]);
 }
 
 TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot)

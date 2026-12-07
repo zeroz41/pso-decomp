@@ -40,7 +40,9 @@ struct TWindowSubCustomSelect : public TWindowAddition {
     virtual void run_task();
     int is_active();
     int is_cancelled(); // set by handle_cancel
-    const PaletteAction *get_selected_action();
+    // The action tables are const, but the customize menu hands the action to toggle_action_binding, which takes
+    // PaletteAction *.
+    PaletteAction *get_selected_action();
 };
 
 LAYOUT_ASSERT(TWindowSubCustomSelect_size, sizeof(TWindowSubCustomSelect) == 0x84);
