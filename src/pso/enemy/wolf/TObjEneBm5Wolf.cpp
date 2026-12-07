@@ -751,7 +751,7 @@ void TObjEneBm5Wolf::anchor_state(s32 event) {
             this->leader_id = leader->get_entity_id();
         }
         if ((this->is_leader != 0) || (leader == 0)) {
-            VecCopy(&this->group_anchor, (const Vec *)&this->spawn_position);
+            VecCopy(&this->group_anchor, &this->spawn_position);
         } else {
             VecCopy(&this->group_anchor, leader->get_spawn_position());
         }

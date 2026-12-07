@@ -1282,7 +1282,7 @@ void TObjEneSlimeOne::render_trail() {
     a.x *= 0.5f;
     a.y *= 0.5f;
     a.z *= 0.5f;
-    VecCopy(&c, (const Vec *)&this->trail_position);
+    VecCopy(&c, &this->trail_position);
     vec3_add_to(&c, &a);
     c.y += -1.125f;
     ang = RADIANS_TO_ANGLE * atan2_float(a.x, a.z);

@@ -114,7 +114,7 @@ void TWindowLockOn::run_task() {
 void TWindowLockOn::render() {
     WindowDrawContext *context;
 
-    context = setup_window_draw_context((f32 *)&scale);
+    context = setup_window_draw_context(&scale);
     draw_window_frame(context);
     if (target_position[0] == frame_position[0] && target_position[1] == frame_position[1] &&
         target_size[0] == frame_size[0] && target_size[1] == frame_size[1]) {

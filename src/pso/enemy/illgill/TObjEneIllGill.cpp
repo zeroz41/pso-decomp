@@ -298,10 +298,10 @@ void TObjEneIllGill::render() {
             this->draw_motion_model();
         }
         set_chunk_model_node_callback(NULL);
-        VecCopy(&weaponEffectPosition, (const Vec *)&illGillWeaponEffectPosition);
-        VecCopy(&shadowEffectPosition, (const Vec *)&illGillShadowEffectPosition);
-        VecCopy(&chargeEffectPosition1, (const Vec *)&illGillChargeEffectPosition1);
-        VecCopy(&chargeEffectPosition2, (const Vec *)&illGillChargeEffectPosition2);
+        VecCopy(&weaponEffectPosition, &illGillWeaponEffectPosition);
+        VecCopy(&shadowEffectPosition, &illGillShadowEffectPosition);
+        VecCopy(&chargeEffectPosition1, &illGillChargeEffectPosition1);
+        VecCopy(&chargeEffectPosition2, &illGillChargeEffectPosition2);
         pop_matrix();
     }
 }
@@ -454,15 +454,15 @@ void TObjEneIllGill::clear_charge_hits() {
 
 void TObjEneIllGill::move_toward_dest_with_detour() {
     s32 ang;
-    VecCopy(&this->move_destination, (const Vec *)&this->home_position);
-    VecCopy(&this->move_origin, (const Vec *)&this->body_center);
-    VecCopy((Vec *)&this->prev_position, (const Vec *)&this->position);
-    VecCopy((Vec *)&scratch_vec, (const Vec *)&this->home_position);
+    VecCopy(&this->move_destination, &this->home_position);
+    VecCopy(&this->move_origin, &this->body_center);
+    VecCopy(&this->prev_position, &this->position);
+    VecCopy(&scratch_vec, &this->home_position);
     subtract_vector(&scratch_vec, &this->position);
     ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z));
     if (this->project_step_to_ground(ang) == 1) {
         this->requested_action = 1;
-        VecCopy((Vec *)&this->position, (const Vec *)&scratch_vec2);
+        VecCopy(&this->position, &scratch_vec2);
         this->rotation.y = approach_angle_limited(this->rotation.y, ang, this->movementParameters->turn_speed);
     } else {
         if (fabs_float(scratch_vec.x) < fabs_float(scratch_vec.z)) {
@@ -472,7 +472,7 @@ void TObjEneIllGill::move_toward_dest_with_detour() {
         }
         if (this->project_step_to_ground(ang) == 1) {
             this->requested_action = 1;
-            VecCopy((Vec *)&this->position, (const Vec *)&scratch_vec2);
+            VecCopy(&this->position, &scratch_vec2);
             this->rotation.y = approach_angle_limited(this->rotation.y, ang, this->movementParameters->turn_speed);
         } else {
             if (fabs_float(scratch_vec.x) < fabs_float(scratch_vec.z)) {
@@ -482,7 +482,7 @@ void TObjEneIllGill::move_toward_dest_with_detour() {
             }
             if (this->project_step_to_ground(ang) == 1) {
                 this->requested_action = 1;
-                VecCopy((Vec *)&this->position, (const Vec *)&scratch_vec2);
+                VecCopy(&this->position, &scratch_vec2);
                 this->rotation.y = approach_angle_limited(this->rotation.y, ang, this->movementParameters->turn_speed);
             } else {
                 this->requested_action = 0;

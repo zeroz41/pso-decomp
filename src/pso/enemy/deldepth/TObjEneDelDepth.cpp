@@ -583,15 +583,15 @@ void TObjEneDelDepth::update_movement() {
         }
     }
     this->progress -= fabs_float(this->movementSpeed);
-    VecCopy((Vec *)&this->prev_position, (const Vec *)&this->position);
+    VecCopy(&this->prev_position, &this->position);
     for (k = 1; k < 15; k++) {
         f32 s;
         f32 c;
         f32 d;
         this->position.x = __fmadds(this->movementSpeed, this->direction.x, this->position.x);
         this->position.z = __fmadds(this->movementSpeed, this->direction.z, this->position.z);
-        VecCopy(&p, (const Vec *)&this->position);
-        VecCopy(&n, (const Vec *)&this->direction);
+        VecCopy(&p, &this->position);
+        VecCopy(&n, &this->direction);
         normalize_vector(&n);
         d = 1.3f * TObjEneDelDepth_collision_body_parts[0].radius;
         p.x = __fmadds(d, n.x, p.x);
@@ -602,7 +602,7 @@ void TObjEneDelDepth::update_movement() {
             hit = csnVector(&this->prev_position, &p, 0x88E0);
             if (hit != 0) {
                 Vec w;
-                VecCopy(&p, (const Vec *)&this->position);
+                VecCopy(&p, &this->position);
                 w.x = hit->contact->normal.z;
                 w.z = -hit->contact->normal.x;
                 normalize_vector_xz((&w));
@@ -643,7 +643,7 @@ void TObjEneDelDepth::update_movement() {
         this->direction.z = __fmadds(s, this->direction.x, c * this->direction.z);
         normalize_vector(&this->direction);
         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->direction.x, this->direction.z));
-        VecCopy((Vec *)&this->position, (const Vec *)&this->prev_position);
+        VecCopy(&this->position, &this->prev_position);
     }
     if (this->progress <= 0.0f && 0.0f == this->movementSpeed) {
         Vec q;
@@ -1014,12 +1014,12 @@ void TObjEneDelDepth::update_fall_to_ground() {
     tries = 4;
     this->fallVelocity.y += -0.075f;
     do {
-        VecCopy(&a, (const Vec *)&this->position);
+        VecCopy(&a, &this->position);
         vec3_add_to(&a, &this->fallVelocity);
         VecCopy(&b, &a);
         b.y += k + fabs_float(this->fallVelocity.y);
         if (project_actor_to_ground(this, &b, 0) != 0) {
-            VecCopy((Vec *)&this->position, &a);
+            VecCopy(&this->position, &a);
             if (!(this->position.y > b.y)) {
                 this->position.y = b.y;
                 done = 1;
@@ -1034,7 +1034,7 @@ void TObjEneDelDepth::update_fall_to_ground() {
     } while (tries > 0);
     if (tries == 0) {
         this->fallVelocity.x = this->fallVelocity.z = 0.0f;
-        VecCopy(&c, (const Vec *)&this->position);
+        VecCopy(&c, &this->position);
         c.y += 5.0f + fabs_float(this->fallVelocity.y);
         if (project_actor_to_ground(this, &c, 0) != 0) {
             if (!(this->position.y > c.y)) {

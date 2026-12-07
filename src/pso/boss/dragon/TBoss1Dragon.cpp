@@ -2778,7 +2778,7 @@ void TBoss1Dragon::update_air_fire_state(u32 reason) {
     Vec d;
     Vec out;
 
-    tgt = (Vec *)&this->action_point;
+    tgt = &this->action_point;
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 16;
@@ -3784,7 +3784,7 @@ void TBoss1Dragon::handle_spiral_state(u32 reason) {
 
 void TBoss1Dragon::update_emergence_state(u32 reason) {
     f32 factor;
-    Vec *v = (Vec *)&this->action_point;
+    Vec *v = &this->action_point;
     f32 len;
 
     switch (reason) {
@@ -4651,7 +4651,7 @@ void TBoss1Dragon::handle_fall_state(u32 reason) {
         this->destination_direction.x = -this->position.x;
         this->destination_direction.y = 0.0f;
         this->destination_direction.z = -this->position.z;
-        normalize_vector_xz((Vec *)&this->destination_direction);
+        normalize_vector_xz(&this->destination_direction);
         this->rotation.y = (s32)(boss1_dragon_angle_units_per_radian *
                                  atan2_float(this->destination_direction.x, this->destination_direction.z));
         this->moko_hill->start_without_hold();
