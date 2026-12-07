@@ -201,12 +201,12 @@ THunterGuildWarning::THunterGuildWarning(TObject *object, s32 initial_mode) : TO
     timer = 90;
     clear_windows(this);
     open_warning_windows(mode);
-    THunterGuildWarning::instance = this;
+    instance = this;
 }
 
 THunterGuildWarning::~THunterGuildWarning() {
     close_windows();
-    THunterGuildWarning::instance = NULL;
+    instance = NULL;
 }
 
 void THunterGuildWarning::run_task() {
@@ -302,18 +302,18 @@ void clear_guild_warning_on_guild_exit(void) {
 }
 
 s32 THunterGuildWarning::is_active() {
-    return (u8)(THunterGuildWarning::instance != 0);
+    return (u8)(instance != 0);
 }
 
 void THunterGuildWarning::create_instance(s32 mode) {
-    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance == NULL)) {
+    if ((is_split_screen_active() == 1) && (instance == NULL)) {
         new THunterGuildWarning(tl_05, mode);
     }
 }
 
 void THunterGuildWarning::queue_destruction() {
-    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance != NULL) &&
+    if ((is_split_screen_active() == 1) && (instance != NULL) &&
         THunterGuildWarning::instance->all_parents_unqueued_for_destruction()) {
-        THunterGuildWarning::instance->TObject::queue_destruction();
+        instance->TObject::queue_destruction();
     }
 }

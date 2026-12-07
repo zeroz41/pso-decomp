@@ -35,7 +35,7 @@ void KeyboardKeyState::reset_global_keys_a() {
 void KeyboardKeyState::reset_input() {
     init_pad_states();
     reset_state();
-    set_si_polling_callback(KeyboardKeyState::append_next_char_global);
+    set_si_polling_callback(append_next_char_global);
 }
 
 void KeyboardKeyState::reset_state() {

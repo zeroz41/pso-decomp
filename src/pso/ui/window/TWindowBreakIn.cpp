@@ -52,7 +52,7 @@ s32 is_trade_active(void) {
 }
 
 TWindowBreakIn::TWindowBreakIn() : TWindowBase(&window_break_in_layout, 4, get_window_layout_position(170)) {
-    m_name = TWindowBreakIn::class_name;
+    m_name = class_name;
 }
 
 TWindowBreakIn::~TWindowBreakIn() {}

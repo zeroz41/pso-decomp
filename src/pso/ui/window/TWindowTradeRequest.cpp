@@ -20,7 +20,7 @@
 const char *TWindowTradeRequest::class_name = "TWindowTradeRequest";
 
 TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
-    m_name = TWindowTradeRequest::class_name;
+    m_name = class_name;
     TObjPlayer *player = get_player_by_client_id(static_cast<s8>(get_trade_mode()));
     text_builder_reset();
     if (player != NULL) {
@@ -62,8 +62,8 @@ void TWindowTradeRequest::run_task() {
     case 0:
     case 1:
         if (dialog->is_cancelled()) {
-            TWindowTradeRequest::reset_trade();
-            TWindowTradeRequest::close_request_window();
+            reset_trade();
+            close_request_window();
             state = 3;
             break;
         }
@@ -71,12 +71,12 @@ void TWindowTradeRequest::run_task() {
             slot = dialog->get_selected_value();
             if (slot == 0) {
                 send_trade_proposal_modify();
-                TWindowTradeRequest::close_request_window();
+                close_request_window();
                 state = 2;
             }
             if (slot == 1) {
-                TWindowTradeRequest::reset_trade();
-                TWindowTradeRequest::close_request_window();
+                reset_trade();
+                close_request_window();
                 state = 3;
             }
         }

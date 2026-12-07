@@ -33,7 +33,7 @@ static const MultiChgGameModePositions multi_chg_game_mode_position_table = {
 };
 
 TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) {
-    m_name = TAdMultiChgGameModeGC::class_name;
+    m_name = class_name;
     pad_1C = 0;
     selection = 2;
     prev_selection = -1;

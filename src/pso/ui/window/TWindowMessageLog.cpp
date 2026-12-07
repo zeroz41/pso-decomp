@@ -80,7 +80,7 @@ void free_chat_log_lines(void) {
 TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 30, client) {
     NJS_POINT2 extent;
     f32 bar_width;
-    m_name = TWindowMessageLog::class_name;
+    m_name = class_name;
     set_message_log_window(this);
     bar_width = this->target_size[0] - 8.0f;
     extent.y = 0.0f;

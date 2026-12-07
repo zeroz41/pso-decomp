@@ -65,7 +65,7 @@ TWindowSubInformationBoard::~TWindowSubInformationBoard() {
         this->menu_window->close();
         this->menu_window = 0;
     }
-    TWindowSubInformationBoard::clear_if_current(&this->board);
+    clear_if_current(&this->board);
 }
 
 void TWindowSubInformationBoard::run_task() {
@@ -109,7 +109,7 @@ void TWindowSubInformationBoard::run_task() {
         }
         break;
     case 5:
-        TWindowSubInformationBoard::clear_if_current(&this->board);
+        clear_if_current(&this->board);
         this->state = 1U;
         break;
     case 6:

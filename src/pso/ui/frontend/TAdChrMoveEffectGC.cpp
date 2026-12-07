@@ -31,7 +31,7 @@ TAdChrMoveEffectGC *TAdMultiPlyChrSelectGC::get_move_effect(TObject *ad_chr_move
 }
 
 TAdChrMoveEffectGC::TAdChrMoveEffectGC(TObject *parent) : TObject(parent) {
-    m_name = TAdChrMoveEffectGC::class_name;
+    m_name = class_name;
     active = 0;
 }
 

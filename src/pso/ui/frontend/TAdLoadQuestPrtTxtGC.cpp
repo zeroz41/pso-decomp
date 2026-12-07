@@ -24,7 +24,7 @@ TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_or_create_prt_txt(int slot) {
 TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(parent) {
     s32 i;
     s32 j;
-    m_name = TAdLoadQuestPrtTxtGC::name;
+    m_name = name;
     this->slot = slot;
     timer = 0;
     for (i = 0; i < ARRAY_COUNT(particles); i++) {

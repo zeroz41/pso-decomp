@@ -44,7 +44,7 @@ WindowDescriptor window_snapshot_layout = {
 
 TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position) : TWindowBase(&window_snapshot_layout, 4, position) {
     WindowTextEntry *entry_1;
-    m_name = TWindowSnapShot::class_name;
+    m_name = class_name;
     this->result_flags = 0;
     if (!TObjBoss2Tunnel::verify_snapshot_checksum()) {
         this->result_flags |= 2;

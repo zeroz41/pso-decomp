@@ -56,7 +56,7 @@ s32 TWindowInputNumber::test_input_flag(s32 buttons) {
 
 TWindowInputNumber::TWindowInputNumber(const NJS_POINT2 *position, s32 low, s32 high, s32 initial, s16 client)
     : TWindowBase(&window_input_number_layout, client, position) {
-    m_name = TWindowInputNumber::class_name;
+    m_name = class_name;
     client_index = client;
     inputFlags = 0;
     selectedDigit = 0;
@@ -263,7 +263,7 @@ void TWindowInputNumber::create(const char *title) {
 
 void TWindowInputNumber::set_value(f32 value) {
     this->target_size[0] = value;
-    TWindowBase::save_position();
+    save_position();
     align_digits();
 }
 
@@ -331,7 +331,7 @@ void TWindowInputNumber::confirm_input() {
 }
 
 void TWindowInputNumber::mark_confirmed() {
-    if (!(this->inputFlags & 8) && !TWindowInputNumber::is_confirmed()) {
+    if (!(this->inputFlags & 8) && !is_confirmed()) {
         this->inputFlags |= 4;
     }
 }

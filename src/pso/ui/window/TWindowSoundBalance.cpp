@@ -47,7 +47,7 @@ TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
     WindowTextEntry *e;
     SystemSaveData *st;
 
-    this->m_name = TWindowSoundBalance::class_name;
+    this->m_name = class_name;
     this->result_flags = 0;
     this->selection = 0;
     this->music_gain = 1;

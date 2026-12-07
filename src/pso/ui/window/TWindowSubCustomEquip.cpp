@@ -93,7 +93,7 @@ PaletteAction *TWindowSubCustomSelect::get_selected_action() {
 TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot)
     : TWindowBase(&custom_equip_window_descriptor, slot, get_window_layout_position(15)) {
     WindowHeading *heading;
-    this->m_name = TWindowSubCustomEquip::class_name;
+    this->m_name = class_name;
     this->client_index = slot;
     this->state_flags = 0;
     this->slot = 1;
@@ -256,9 +256,9 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     f32 cos_value;
     s32 brightness;
     WindowSpritePart *part;
-    if ((s8)TWindowSubCustomEquip::bank_ring_init_done == 0) {
-        TWindowSubCustomEquip::bank_ring_init_done = 1;
-        TWindowSubCustomEquip::ring_scale = 75.0f;
+    if ((s8)bank_ring_init_done == 0) {
+        bank_ring_init_done = 1;
+        ring_scale = 75.0f;
     }
     if ((s8)ring_y_scale_init_done == 0) {
         ring_y_scale_init_done = 1;
@@ -267,7 +267,7 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     sin_value = sin_table_lookup(angle);
     cos_value = cos_table_lookup(angle);
     part = static_cast<WindowSpritePart *>(this->get_array_entry(index));
-    part->x = __fmadds(TWindowSubCustomEquip::ring_scale, cos_value, 27.0f);
+    part->x = __fmadds(ring_scale, cos_value, 27.0f);
     part->y = __fmadds(ring_y_scale, sin_value, 34.0f);
     if ((angle - 0x7200) & 0x8000) {
         shade = FUSED_MUL_ADD(0.5f, cos_table_lookup(angle + 0xFFFF4E00), 1.0f);

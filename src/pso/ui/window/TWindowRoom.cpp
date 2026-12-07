@@ -29,7 +29,7 @@ const char *TWindowRoom::class_name = "TWindowRoom";
 
 TWindowRoom::TWindowRoom(char *title) : TWindowBase(&room_window_base_parameters, 4, get_window_layout_position(175)) {
     WindowTextEntry *entry;
-    m_name = TWindowRoom::class_name;
+    m_name = class_name;
     entry = (WindowTextEntry *)this->get_array_entry(0);
     set_text_entry_string(entry, title, 0x60);
     measure_message_text_width_default(entry);

@@ -28,7 +28,7 @@ TAdMcCheckGC *TAdMcCheckGC::get_instance(TObject *parent, s32 slot) {
 }
 
 TAdMcCheckGC::TAdMcCheckGC(TObject *object, s32 slot) : TObject(object) {
-    this->m_name = TAdMcCheckGC::name;
+    this->m_name = name;
     card_slot = slot;
     this->check_step = 0;
     previous_step = check_step;

@@ -80,7 +80,7 @@ void TWindowShortListCtrl::set_card_window_flags(s32 client_id, s32 page) {
 }
 
 TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TObject(parent) {
-    m_name = TWindowShortListCtrl::class_name;
+    m_name = class_name;
     this->client_id = client_id;
     TObjPlayer *player = get_player_by_client_id(this->client_id);
     if (player == NULL) {

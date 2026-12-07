@@ -53,7 +53,7 @@ void free_select_gamen_texture() {
 }
 
 TAdSelectTxtGC::TAdSelectTxtGC(TObject *parent, TAdSelectTxtLayout *layout, s32 value) : TObject(parent) {
-    this->m_name = TAdSelectTxtGC::class_name;
+    this->m_name = class_name;
     this->init_slot_entries(layout, value);
 }
 

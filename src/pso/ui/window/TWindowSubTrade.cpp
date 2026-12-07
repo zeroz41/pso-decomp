@@ -35,7 +35,7 @@ extern const f32 trade_message_window_size[2] = { 384.0f, 120.0f };
 TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *);
 
 TWindowSubTrade::TWindowSubTrade(TWindowMainMenu *parent, s32 client) : TObject(parent) {
-    this->m_name = TWindowSubTrade::class_name;
+    this->m_name = class_name;
     parent_menu = parent;
     client_id = client;
     this->selected_player = 4;

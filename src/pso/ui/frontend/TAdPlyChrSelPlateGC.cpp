@@ -18,7 +18,7 @@ const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, ChrSelPlateLayout *layout) : TObject(parent) {
     SelectionPlateInit *state = reinterpret_cast<SelectionPlateInit *>(this);
     s32 i;
-    state->name = TAdPlyChrSelPlateGC::name;
+    state->name = name;
     state->settings = layout->settings;
     state->frame = -1;
     state->count = 0;

@@ -70,7 +70,7 @@ void TWindowMainMenu::on_menu_opened() {}
 
 TWindowMainMenu::TWindowMainMenu(TObject *parent, s32 client) : TObject(parent) {
     s32 i;
-    m_name = TWindowMainMenu::class_name;
+    m_name = class_name;
     client_index = client;
     menu_flags = 0;
     submenu_depth = 0;

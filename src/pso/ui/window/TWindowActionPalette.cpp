@@ -115,7 +115,7 @@ TWindowActionPalette::TWindowActionPalette(s32 slot)
     : TWindowBase(&twindow_action_palette_layout, (s16)slot, get_window_layout_position(31)) {
     u32 i;
 
-    this->m_name = TWindowActionPalette::class_name;
+    this->m_name = class_name;
     if (TCameraCtrl::get_camera_id() > 2) {
         this->scale.x = 0.5f;
         this->scale.y = 0.5f;
@@ -316,8 +316,7 @@ void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
 
 void TWindowActionPalette::set_bank_panel_art(unsigned short state) {
     WindowSpritePart *sprite = (WindowSpritePart *)get_array_entry(1);
-    sprite->set_sprite_uv_from_pixels(TWindowActionPalette::bank_panel_uv_origins[state][0],
-                                      TWindowActionPalette::bank_panel_uv_origins[state][1]);
+    sprite->set_sprite_uv_from_pixels(bank_panel_uv_origins[state][0], bank_panel_uv_origins[state][1]);
 }
 
 void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {

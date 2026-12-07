@@ -216,7 +216,7 @@ TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     BmlResource *res;
     CharacterAppearanceFields *cm;
 
-    m_name = TCMCharacter::name;
+    m_name = name;
     memcard_access_active = 1;
     cm = creation_player_character;
     char_select_active_flag = 0;

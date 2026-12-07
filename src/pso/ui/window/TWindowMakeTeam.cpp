@@ -28,7 +28,7 @@ extern const NJS_POINT2 make_team_name_menu_position = { 389.0f, 251.0f };
 extern const NJS_POINT2 make_team_comment_menu_position = { 389.0f, 251.0f };
 
 TWindowMakeTeam::TWindowMakeTeam(TObject *parent, s32 kind) : TObject(parent) {
-    m_name = TWindowMakeTeam::class_name;
+    m_name = class_name;
     state = 0;
     flags = 0;
     this->kind = kind;
@@ -42,7 +42,7 @@ TWindowMakeTeam::TWindowMakeTeam(TObject *parent, s32 kind) : TObject(parent) {
     if (this->kind == 1 || this->kind == 2) {
         m_menu->set_entry_string_by_id(get_mode_label(mode), 2);
     }
-    m_menu->set_entry_string_by_id(TWindowMakeTeam::get_value_label(selected_value), 3);
+    m_menu->set_entry_string_by_id(get_value_label(selected_value), 3);
 }
 
 TWindowMakeTeam::~TWindowMakeTeam() {
@@ -144,7 +144,7 @@ void TWindowMakeTeam::run_task() {
             this->state = 1;
         } else if (sub_menu->is_decided()) {
             this->mode = sub_menu->get_selected_value();
-            m_menu->set_entry_string_by_id(TWindowMakeTeam::get_mode_label(this->mode), 2);
+            m_menu->set_entry_string_by_id(get_mode_label(this->mode), 2);
             send_state();
             this->state = 1;
         }
@@ -157,7 +157,7 @@ void TWindowMakeTeam::run_task() {
             this->state = 1;
         } else if (sub_menu->is_decided()) {
             this->selected_value = sub_menu->get_selected_value();
-            m_menu->set_entry_string_by_id(TWindowMakeTeam::get_value_label(this->selected_value), 3);
+            m_menu->set_entry_string_by_id(get_value_label(this->selected_value), 3);
             this->state = 1;
         }
         break;
@@ -183,9 +183,9 @@ TWindowMenuInfomation *TWindowMakeTeam::create_menu() {
 TWindowMenu *TWindowMakeTeam::create_entry_menu_window() {
     TWindowMenu *r;
     r = create_window_menu_default(&make_team_name_menu_position, 3);
-    r->add_text_entry(TWindowMakeTeam::get_mode_label(GAME_PLAY_MODE_NORMAL), 6, GAME_PLAY_MODE_NORMAL);
-    r->add_text_entry(TWindowMakeTeam::get_mode_label(GAME_PLAY_MODE_CHALLENGE), 6, GAME_PLAY_MODE_CHALLENGE);
-    r->add_text_entry(TWindowMakeTeam::get_mode_label(GAME_PLAY_MODE_BATTLE), 6, GAME_PLAY_MODE_BATTLE);
+    r->add_text_entry(get_mode_label(GAME_PLAY_MODE_NORMAL), 6, GAME_PLAY_MODE_NORMAL);
+    r->add_text_entry(get_mode_label(GAME_PLAY_MODE_CHALLENGE), 6, GAME_PLAY_MODE_CHALLENGE);
+    r->add_text_entry(get_mode_label(GAME_PLAY_MODE_BATTLE), 6, GAME_PLAY_MODE_BATTLE);
     r->calc_window_size();
     r->align_menu_entry_positions();
     r->set_selected_index(this->mode);
@@ -196,12 +196,12 @@ TWindowMenu *TWindowMakeTeam::create_status_menu_window() {
     TWindowMenu *r;
     s32 m;
     r = create_window_menu_default(&make_team_comment_menu_position, 4);
-    r->add_text_entry(TWindowMakeTeam::get_value_label(DIFFICULTY_NORMAL), 6, DIFFICULTY_NORMAL);
-    r->add_text_entry(TWindowMakeTeam::get_value_label(DIFFICULTY_HARD), 6, DIFFICULTY_HARD);
-    r->add_text_entry(TWindowMakeTeam::get_value_label(DIFFICULTY_VERY_HARD), 6, DIFFICULTY_VERY_HARD);
+    r->add_text_entry(get_value_label(DIFFICULTY_NORMAL), 6, DIFFICULTY_NORMAL);
+    r->add_text_entry(get_value_label(DIFFICULTY_HARD), 6, DIFFICULTY_HARD);
+    r->add_text_entry(get_value_label(DIFFICULTY_VERY_HARD), 6, DIFFICULTY_VERY_HARD);
     m = this->kind;
     if (m == 1 || m == 2) {
-        r->add_text_entry(TWindowMakeTeam::get_value_label(DIFFICULTY_ULTIMATE), 6, DIFFICULTY_ULTIMATE);
+        r->add_text_entry(get_value_label(DIFFICULTY_ULTIMATE), 6, DIFFICULTY_ULTIMATE);
     }
     r->calc_window_size();
     r->align_menu_entry_positions();

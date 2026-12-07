@@ -411,7 +411,7 @@ s32 TWindowChat::submit_keyboard_input() {
     if (composer->get_flag() != 0) {
         *this->result = *get_chat_shortcut((s8)composer->get_input_mode());
         if ((this->result->kind.value == 3U) && !this->is_mode_bit6()) {
-            TWindowChat::open_symbol_chat(&this->result->body.symbol_chat_preset)->update_selected_symbol();
+            open_symbol_chat(&this->result->body.symbol_chat_preset)->update_selected_symbol();
         }
     } else {
         this->composer->export_text(this->result->body.text);
@@ -458,7 +458,7 @@ s32 TWindowChat::update_symbol_chat_window() {
     preset_index = &this->result->body.symbol_chat_preset;
     *preset_index = this->symbolChatWindow->get_selected_index();
     if (this->flags & 0x80) {
-        TWindowChat::open_symbol_chat(preset_index)->update_selected_symbol();
+        open_symbol_chat(preset_index)->update_selected_symbol();
     }
     return 1;
 }

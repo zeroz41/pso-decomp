@@ -110,7 +110,7 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     if (sectorSize == 0x2000) {
         if (!(card_slot_state_flags & (4 << channel))) {
             mount_memcard(channel);
-            if ((u32)TAdPlayerLoadGC::get_load_result(channel) == -0x7FU) {
+            if ((u32)get_load_result(channel) == -0x7FU) {
                 card_result_code = -0x7F;
                 return 0;
             }
@@ -632,8 +632,7 @@ s32 TAdPlayerLoadGC::check_memcard_status(s32 chan) {
         card_result_code = -0xFF;
         return -0xFF;
     }
-    if ((TAdPlayerLoadGC::probe_card_slot(chan) == 0) || (poll_memcard_result(chan) != 0) ||
-        (TAdPlayerLoadGC::probe_and_check_card(chan) == 0)) {
+    if ((probe_card_slot(chan) == 0) || (poll_memcard_result(chan) != 0) || (probe_and_check_card(chan) == 0)) {
         card_result_code = -0xFF;
         return -0xFF;
     }
@@ -662,8 +661,8 @@ s32 TAdPlayerLoadGC::find_card_file(s32 chan, const char *name) {
         card_result_code = -0xFB;
         return -0xFB;
     }
-    if (TAdPlayerLoadGC::probe_card_slot(chan) == 0 || poll_memcard_result(chan) != 0 ||
-        TAdPlayerLoadGC::probe_and_check_card(chan) == 0 || TAdPlayerLoadGC::check_memcard_status(chan) != 0) {
+    if (probe_card_slot(chan) == 0 || poll_memcard_result(chan) != 0 || probe_and_check_card(chan) == 0 ||
+        check_memcard_status(chan) != 0) {
         card_result_code = -0xFB;
         return -0xFB;
     }
@@ -719,7 +718,7 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
         card_result_code = -0xFF;
         return -0xFF;
     }
-    switch (TAdPlayerLoadGC::check_memcard_status(chan)) {
+    switch (check_memcard_status(chan)) {
     case -1:
         card_result_code = -1;
         return -1;
@@ -730,7 +729,7 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
     case 0:
         break;
     }
-    switch (TAdPlayerLoadGC::find_card_file(chan, name)) {
+    switch (find_card_file(chan, name)) {
     case -0xFB:
         card_result_code = -0xFB;
         return -0xFB;

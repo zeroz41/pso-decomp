@@ -237,7 +237,7 @@ void TLockOnCursor::free_cursor_resources() {
         lock_on_cursor_bml_resource = NULL;
     }
     lock_on_cursor_model = NULL;
-    TLockOnCursor::target_cursor_model = NULL;
+    target_cursor_model = NULL;
 }
 
 void TLockOnCursor::reset_and_spawn_cursors() {
@@ -1031,8 +1031,8 @@ void TMainCursor::refresh_target_marker() {
         queue_destruction();
         return;
     }
-    color_index = TMainCursor::check_visible(&player->action_palettes.m_primary_palette, player, get_palette_mode(),
-                                             this->get_palette_slot());
+    color_index =
+        check_visible(&player->action_palettes.m_primary_palette, player, get_palette_mode(), this->get_palette_slot());
     if (color_index == -1) {
         queue_destruction();
         return;
@@ -1151,9 +1151,8 @@ void TMainCursor::validate_target() {
         return;
     }
     if (get_target_palette_mode(&target.palette_tag) != 1) {
-        if (TMainCursor::check_visible(&t->action_palettes.m_primary_palette, t,
-                                       get_target_palette_mode(&target.palette_tag),
-                                       get_target_palette_slot(&target.palette_tag)) == -1) {
+        if (check_visible(&t->action_palettes.m_primary_palette, t, get_target_palette_mode(&target.palette_tag),
+                          get_target_palette_slot(&target.palette_tag)) == -1) {
             t->lock_on_cursor->selection.target.set_entity_id(NO_ENTITY_ID);
             this->mark_target_invalid();
             return;
@@ -1282,7 +1281,7 @@ void TMainCursor::update_photon_chair() {
     if (marker.get_alpha() > 0.99999f) {
         save_model_draw_state(&marker);
         begin_constant_color_draw_argb(&marker, 1.0f, cursor_float_zero, cursor_float_zero, cursor_float_zero);
-        draw_chunk_object(TMainCursor::get_cursor_model());
+        draw_chunk_object(get_cursor_model());
         restore_model_draw_state(&marker);
     }
 }

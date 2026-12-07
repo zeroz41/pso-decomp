@@ -73,7 +73,7 @@ TChCrTagPlBack *TChCrTagPlBack::create(s32 index) {
 }
 
 TChCrTagPlBack *TChCrTagPlBack::create_default() {
-    return TChCrTagPlBack::create(0);
+    return create(0);
 }
 
 // The frame sprites' positions (and the edge scale), defined after their use so

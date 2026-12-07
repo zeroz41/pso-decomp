@@ -29,7 +29,7 @@ TWindowSimpleStatus *get_simple_status_window(s8 i) {
 
 TWindowEffectParty::TWindowEffectParty(TObject *object, u16 source, u16 target, s32 effect_id) : TObject(object) {
     Vec position;
-    m_name = TWindowEffectParty::class_name;
+    m_name = class_name;
     this->source_slot = source;
     set_slot_position(this->source_slot, &this->pos_x);
     this->target_slot = target;

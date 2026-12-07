@@ -71,7 +71,7 @@ void TWindowKeyBoardHard::set_bits_shift7(s32 client_id, s32 value) {
 
 TWindowKeyBoardHard::TWindowKeyBoardHard(TWindowKeyBoardBase *control)
     : TWindowBase(&keyboard_hard_window_descriptor, 4, get_window_layout_position(185)) {
-    this->m_name = TWindowKeyBoardHard::class_name;
+    this->m_name = class_name;
     this->input_flags = 0;
     m_control = control;
     this->m_64 = 0;
@@ -349,7 +349,7 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
             input_flags = (t & ~0x10) | ~((t & 0x10) | 0xFFFF0000 | 0xFFEF);
         } else {
             m_control->composition_flags |= 2;
-            TWindowKeyBoardHard::set_card_window_flag(client_index, 1);
+            set_card_window_flag(client_index, 1);
         }
         break;
     case 26:
@@ -358,11 +358,11 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
             t = w->composition_flags;
             if (t & 1) {
                 w->composition_flags = t & ~1;
-                TWindowKeyBoardHard::clear_card_window_flag(client_index, 0);
+                clear_card_window_flag(client_index, 0);
                 m_control->init();
             } else {
                 w->composition_flags = t | 1;
-                TWindowKeyBoardHard::clear_card_window_flag(client_index, 1);
+                clear_card_window_flag(client_index, 1);
             }
         }
         break;
@@ -375,22 +375,22 @@ s32 TWindowKeyBoardHard::handle_control_key(u8 key) {
                 u = w->composition_flags;
                 if (u & 2) {
                     w->composition_flags = u & ~2;
-                    TWindowKeyBoardHard::set_card_window_flag(client_index, 0);
+                    set_card_window_flag(client_index, 0);
                 } else if (t & 4) {
                     w->composition_flags = (u & ~4) | ~((u & 4) | 0xFFFF0000 | 0xFFFB);
                     if (m_control->composition_flags & 4) {
-                        TWindowKeyBoardHard::update_card_window_page_flags(client_index, 1);
+                        update_card_window_page_flags(client_index, 1);
                     } else {
-                        TWindowKeyBoardHard::update_card_window_page_flags(client_index, 0);
+                        update_card_window_page_flags(client_index, 0);
                     }
                     break;
                 }
                 if (input_flags & 0x80) {
                     m_control->composition_flags |= 8;
-                    TWindowKeyBoardHard::set_bits_shift7(client_index, 1);
+                    set_bits_shift7(client_index, 1);
                 } else {
                     m_control->composition_flags &= ~8;
-                    TWindowKeyBoardHard::set_bits_shift7(client_index, 0);
+                    set_bits_shift7(client_index, 0);
                 }
             }
         }

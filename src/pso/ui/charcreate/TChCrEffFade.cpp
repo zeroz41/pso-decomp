@@ -43,7 +43,7 @@ TChCrEffFade *TObjCMMainMenu::create_fade(s32 duration, s32 mode) {
 TChCrEffFade::TChCrEffFade(s32 new_step, s32 new_length, s32 unused) : TObject(tl_fade) {
     s32 len;
     s32 direction;
-    m_name = TChCrEffFade::class_name;
+    m_name = class_name;
     step = new_step;
     length = (new_length + 3);
     len = length;

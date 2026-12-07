@@ -128,7 +128,7 @@ TWindowCheckBox *create_check_box_window_on_layer(const NJS_POINT2 *position, co
 }
 
 void TWindowCheckBox::init_check_box(s32 client) {
-    this->m_name = TWindowCheckBox::class_name;
+    this->m_name = class_name;
     this->client_index = client;
 }
 

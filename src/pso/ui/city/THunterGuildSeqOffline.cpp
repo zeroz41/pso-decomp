@@ -37,18 +37,18 @@
 #pragma defer_codegen off
 
 void THunterGuildSeqOffline::set_state_close(TShopWindowBase *) {
-    if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(12, 1);
-        THunterGuildSeqOffline::active_instance->exit_action = 0;
-        THunterGuildSeqOffline::active_instance->set_state(5);
+    if (active_instance != NULL) {
+        active_instance->display_guild_message(12, 1);
+        active_instance->exit_action = 0;
+        active_instance->set_state(5);
     }
 }
 
 void THunterGuildSeqOffline::set_state_4(TShopWindowBase *) {
-    if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(6, 1);
-        THunterGuildSeqOffline::active_instance->exit_action = 4;
-        THunterGuildSeqOffline::active_instance->set_state(5);
+    if (active_instance != NULL) {
+        active_instance->display_guild_message(6, 1);
+        active_instance->exit_action = 4;
+        active_instance->set_state(5);
     }
 }
 
@@ -60,27 +60,26 @@ void THunterGuildSeqOffline::handle_click() {
 }
 
 void THunterGuildSeqOffline::set_state_3() {
-    if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(6, 1);
-        THunterGuildSeqOffline::active_instance->exit_action = 3;
-        THunterGuildSeqOffline::active_instance->set_state(5);
+    if (active_instance != NULL) {
+        active_instance->display_guild_message(6, 1);
+        active_instance->exit_action = 3;
+        active_instance->set_state(5);
     }
 }
 
 void THunterGuildSeqOffline::init_quest_list() {
-    THunterGuildSeqOffline::active_instance->set_state(9);
+    active_instance->set_state(9);
 }
 
 void THunterGuildSeqOffline::notify_close() {
-    if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(25, 1);
-        THunterGuildSeqOffline::active_instance->set_state(4);
+    if (active_instance != NULL) {
+        active_instance->display_guild_message(25, 1);
+        active_instance->set_state(4);
     }
 }
 
 void THunterGuildSeqOffline::create_quest_list_vm(TShopWindowBase *) {
-    TQuestListVM *vm = new TQuestListVM(tl_05, THunterGuildSeqOffline::active_instance,
-                                        THunterGuildSeqOffline::active_instance->player);
+    TQuestListVM *vm = new TQuestListVM(tl_05, active_instance, active_instance->player);
     if (vm != NULL) {
         vm->on_close = notify_close;
         vm->on_error = init_quest_list;
@@ -89,10 +88,10 @@ void THunterGuildSeqOffline::create_quest_list_vm(TShopWindowBase *) {
 }
 
 void THunterGuildSeqOffline::set_state_close2(TShopWindowBase *) {
-    if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(12, 1);
-        THunterGuildSeqOffline::active_instance->exit_action = 0;
-        THunterGuildSeqOffline::active_instance->set_state(5);
+    if (active_instance != NULL) {
+        active_instance->display_guild_message(12, 1);
+        active_instance->exit_action = 0;
+        active_instance->set_state(5);
     }
 }
 
@@ -115,10 +114,10 @@ void THunterGuildSeqOffline::set_enemy_mode_0(TObject *) {
 }
 
 void THunterGuildSeqOffline::request_close(TShopWindowBase *) {
-    if (THunterGuildSeqOffline::active_instance != NULL) {
-        THunterGuildSeqOffline::active_instance->display_guild_message(6, 1);
-        THunterGuildSeqOffline::active_instance->exit_action = 2;
-        THunterGuildSeqOffline::active_instance->set_state(5);
+    if (active_instance != NULL) {
+        active_instance->display_guild_message(6, 1);
+        active_instance->exit_action = 2;
+        active_instance->set_state(5);
     }
 }
 
@@ -175,11 +174,11 @@ void THunterGuildSeqOffline::close_window() {
     case 0:
         break;
     case 1:
-        new TScreenFadeOut(tl_00, THunterGuildSeqOffline::set_enemy_mode_0);
+        new TScreenFadeOut(tl_00, set_enemy_mode_0);
         set_shop_slot_active(player->get_entity_id());
         break;
     case 2:
-        new TScreenFadeOut(tl_00, THunterGuildSeqOffline::set_enemy_mode_1);
+        new TScreenFadeOut(tl_00, set_enemy_mode_1);
         set_shop_slot_active(player->get_entity_id());
         break;
     case 3:
@@ -187,7 +186,7 @@ void THunterGuildSeqOffline::close_window() {
         set_shop_slot_active(player->get_entity_id());
         break;
     case 4:
-        new TScreenFadeOut(tl_00, THunterGuildSeqOffline::set_enemy_mode_5);
+        new TScreenFadeOut(tl_00, set_enemy_mode_5);
         set_shop_slot_active(player->get_entity_id());
         break;
     }
@@ -206,16 +205,16 @@ void THunterGuildSeqOffline::open_quest_list() {
     case GAME_PLAY_MODE_BATTLE:
         challenge = new TQuestListChallenge(tl_05, this, player);
         if (challenge != NULL) {
-            challenge->on_accept = THunterGuildSeqOffline::request_close;
-            challenge->on_cancel = THunterGuildSeqOffline::set_state_close2;
+            challenge->on_accept = request_close;
+            challenge->on_cancel = set_state_close2;
             set_state(10);
         }
         break;
     case GAME_PLAY_MODE_CHALLENGE:
         challenge = new TQuestListChallenge(tl_05, this, player);
         if (challenge != NULL) {
-            challenge->on_accept = THunterGuildSeqOffline::set_state_4;
-            challenge->on_cancel = THunterGuildSeqOffline::set_state_close;
+            challenge->on_accept = set_state_4;
+            challenge->on_cancel = set_state_close;
             set_state(10);
         }
         break;
@@ -223,9 +222,9 @@ void THunterGuildSeqOffline::open_quest_list() {
     default:
         offline = new TQuestListOffline(tl_05, this, player);
         if (offline != NULL) {
-            offline->on_accept = THunterGuildSeqOffline::request_close;
-            offline->on_cancel = THunterGuildSeqOffline::set_state_close2;
-            offline->on_download = THunterGuildSeqOffline::create_quest_list_vm;
+            offline->on_accept = request_close;
+            offline->on_cancel = set_state_close2;
+            offline->on_download = create_quest_list_vm;
             set_state(10);
         }
         break;
@@ -356,8 +355,8 @@ void clear_offline_instance_table(void) {
 
 void THunterGuildSeqOffline::clear_instance_table() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(THunterGuildSeqOffline::instance_table); i++)
-        THunterGuildSeqOffline::instance_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(instance_table); i++)
+        instance_table[i] = 0;
 }
 
 THunterGuildSeqOffline::THunterGuildSeqOffline(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
@@ -368,8 +367,8 @@ THunterGuildSeqOffline::THunterGuildSeqOffline(TObject *parent, TObjPlayer *play
     counter_camera = NULL;
     quest_thread = 0;
     exit_action = 0;
-    THunterGuildSeqOffline::active_instance = this;
-    THunterGuildSeqOffline::instance_table[get_split_screen_slot()] = 1;
+    active_instance = this;
+    instance_table[get_split_screen_slot()] = 1;
 }
 
 THunterGuildSeqOffline::~THunterGuildSeqOffline() {
@@ -386,8 +385,8 @@ THunterGuildSeqOffline::~THunterGuildSeqOffline() {
         ((TObject *)quest_thread)->queue_destruction();
         quest_thread = 0;
     }
-    THunterGuildSeqOffline::instance_table[get_split_screen_slot()] = 0;
-    THunterGuildSeqOffline::active_instance = NULL;
+    instance_table[get_split_screen_slot()] = 0;
+    active_instance = NULL;
 }
 
 void THunterGuildSeqOffline::update_state() {

@@ -24,7 +24,7 @@ const char *TAdMultiSaveGC::class_name = "TAdMultiSaveGC";
 static const NJS_POINT2 save_menu_pos = { 324.0f, 374.0f };
 
 TAdMultiSaveGC::TAdMultiSaveGC(TObject *parent) : TObject(parent) {
-    m_name = TAdMultiSaveGC::class_name;
+    m_name = class_name;
     m_state = 0;
     no_card_window = NULL;
     card_status_window = NULL;
@@ -160,7 +160,7 @@ void TAdMultiSaveGC::run_task() {
         }
         break;
     case 8: {
-        new TScreenFadeOut(tl_fade, TAdMultiSaveGC::queue_destruction);
+        new TScreenFadeOut(tl_fade, queue_destruction);
     } break;
     case 9:
         break;

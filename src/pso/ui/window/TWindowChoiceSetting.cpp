@@ -35,7 +35,7 @@ s16 TWindowChoiceSetting::get_index() {
 
 TWindowChoiceSetting::TWindowChoiceSetting(const NJS_POINT2 *position, s32 rows)
     : TWindowMenuInfomation(position, rows) {
-    m_name = TWindowChoiceSetting::class_name;
+    m_name = class_name;
     choice_flags = 0;
 }
 

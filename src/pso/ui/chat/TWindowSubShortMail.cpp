@@ -213,7 +213,7 @@ void TWindowSubShortMail::run_task() {
         mail_list->clear_decided();
         state = 8;
     case 8:
-        if (TWindowSubShortMail::is_active()) {
+        if (is_active()) {
             refresh_mail_list(mail_list);
         }
         update_mail_count();
@@ -240,7 +240,7 @@ void TWindowSubShortMail::run_task() {
         action_menu->clear_transition_flag();
         state = 10;
     case 10:
-        if (TWindowSubShortMail::is_active() && refresh_mail_list(mail_list) == 0) {
+        if (is_active() && refresh_mail_list(mail_list) == 0) {
             state = 7;
         } else if (action_menu->is_cancelled()) {
             state = 7;
@@ -325,7 +325,7 @@ void TWindowSubShortMail::run_task() {
         confirm_window = open_confirm_dialog();
         state = 18;
     case 18:
-        if (TWindowSubShortMail::is_active() && refresh_mail_list(mail_list) == 0) {
+        if (is_active() && refresh_mail_list(mail_list) == 0) {
             state = 7;
         } else if (confirm_window->is_cancelled()) {
             state = 9;

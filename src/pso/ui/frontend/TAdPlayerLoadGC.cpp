@@ -21,7 +21,7 @@ int get_player_load_state(void) {
 }
 
 TAdPlayerLoadGC::TAdPlayerLoadGC(TObject *parent, int mode) : TObject(parent) {
-    m_name = TAdPlayerLoadGC::class_name;
+    m_name = class_name;
     state = 0;
     this->mode = mode;
     set_state(0);

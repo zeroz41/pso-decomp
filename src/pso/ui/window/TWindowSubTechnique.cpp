@@ -58,7 +58,7 @@ s32 TWindowSubTechnique::update_selection(s16 *tp, s32 *hold_status, s32 client)
     s32 new_hold_status;
     s16 new_tp;
 
-    TWindowSubTechnique::get_selection(&new_tp, &new_hold_status, client);
+    get_selection(&new_tp, &new_hold_status, client);
     if ((new_tp == *tp) && (new_hold_status == *hold_status)) {
         return 0;
     }
@@ -83,7 +83,7 @@ const s16 *technique_menu_category_lists[5] = { technique_menu_category_0, techn
                                                 technique_menu_category_4 };
 
 void TWindowSubTechnique::get_current_selection(s16 *tp, s32 *hold_status, s32 client) {
-    TWindowSubTechnique::get_selection(tp, hold_status, client);
+    get_selection(tp, hold_status, client);
 }
 
 s32 TWindowSubTechnique::is_technique_available(s16 sub, s32 client) {
@@ -95,7 +95,7 @@ s32 TWindowSubTechnique::is_technique_available(s16 sub, s32 client) {
     if (!is_current_area_item_enabled()) {
         return 0;
     }
-    if (TWindowSubTechnique::lookup_technique(sub, client) != 0) {
+    if (lookup_technique(sub, client) != 0) {
         return player->is_palette_entry_displayable(3, sub);
     }
     return 0;
@@ -113,11 +113,11 @@ void TWindowSubTechnique::draw_technique_row(s16 id, s32 client, TWindowMenu *li
     const char *technique_name;
 
     technique_name = get_technique_name(id);
-    if (TWindowSubTechnique::lookup_technique(id, client) == 0) {
+    if (lookup_technique(id, client) == 0) {
         add_gray_text_entry(list, technique_name, 6, id);
         return;
     }
-    if (TWindowSubTechnique::is_technique_available(id, client) == 0) {
+    if (is_technique_available(id, client) == 0) {
         list->add_text_entry(technique_name, 0x16, id, 0xFFFD3901);
         return;
     }
@@ -131,7 +131,7 @@ void TWindowSubTechnique::rebuildTechniqueList(TWindowMenu *list, s32 category) 
     selected = list->get_cursor_pos();
     list->reset_entries();
     while (*entry != TECHNIQUE_NONE) {
-        TWindowSubTechnique::draw_technique_row(*entry, playerIndex, list);
+        draw_technique_row(*entry, playerIndex, list);
         ++entry;
     }
     list->update_layout_height(179.0f);
@@ -217,12 +217,12 @@ void TWindowSubTechnique::run_task() {
         }
         technique_menu->disable_input();
         technique_menu->set_status_flag_80();
-        TWindowSubTechnique::get_current_selection(&shown_tp, &shown_hold_status, playerIndex);
+        get_current_selection(&shown_tp, &shown_hold_status, playerIndex);
         category_menu->clear_flag_and_release();
         state = 2;
     case 2: {
         s32 r = category_changed();
-        if (r == 1 || TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
+        if (r == 1 || update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
             rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
             if (r != 0) {
                 technique_menu->set_selected_index(0);
@@ -248,7 +248,7 @@ void TWindowSubTechnique::run_task() {
         state = 4;
     case 4:
         player->update_cursor((s16)technique_menu->get_selected_value());
-        if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
+        if (update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
             rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
         }
         update_selected_help((s16)technique_menu->get_selected_value());
@@ -261,7 +261,7 @@ void TWindowSubTechnique::run_task() {
         break;
     case 5:
         player->update_cursor((s16)technique_menu->get_selected_value());
-        if (TWindowSubTechnique::is_technique_available(technique_menu->get_selected_value(), playerIndex) == 0 ||
+        if (is_technique_available(technique_menu->get_selected_value(), playerIndex) == 0 ||
             test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);

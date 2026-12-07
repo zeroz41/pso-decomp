@@ -214,41 +214,41 @@ void TRaderMapCore::load_map_resources() {
     status = TScene::get_status();
     files = get_floor_scene_table(area);
     replace_file_extension(buf, (char *)files[status].map_name, "r.rel");
-    TRaderMapCore::floor_map_resource = static_cast<RadarRegionMap *>(create_named_object(buf));
-    if (TRaderMapCore::floor_map_resource != NULL && TRaderMapCore::floor_map_resource->textures != 0) {
+    floor_map_resource = static_cast<RadarRegionMap *>(create_named_object(buf));
+    if (floor_map_resource != NULL && TRaderMapCore::floor_map_resource->textures != 0) {
         replace_file_extension(buf, (char *)files[status].map_name, "r");
-        bind_gvm_texture_list(buf, TRaderMapCore::floor_map_resource->textures);
+        bind_gvm_texture_list(buf, floor_map_resource->textures);
     }
     copy_name("..");
     memcard_access_active = 0;
-    TRaderMapCore::load_frame_texture();
-    if ((pieces = TRaderMapCore::floor_map_resource) != NULL) {
+    load_frame_texture();
+    if ((pieces = floor_map_resource) != NULL) {
         init_radar_floor_flags(get_current_floor(), pieces);
     }
     radar_marker_count = 0;
     lbl_805D5F34 = 0;
     lbl_805D5F38 = 0;
-    TRaderMapCore::render_mode = 1;
+    render_mode = 1;
 }
 
 void TRaderMapCore::unload_floor_map() {
     NJS_TEXLIST *texlist;
     RadarRegionMap *map_data;
-    if ((map_data = TRaderMapCore::floor_map_resource) != NULL) {
+    if ((map_data = floor_map_resource) != NULL) {
         save_floor_discovery(get_current_floor(), map_data);
     }
-    TRaderMapCore::free_statics();
-    if (TRaderMapCore::floor_map_resource != NULL) {
-        texlist = TRaderMapCore::floor_map_resource->textures;
+    free_statics();
+    if (floor_map_resource != NULL) {
+        texlist = floor_map_resource->textures;
         if (texlist != NULL) {
             release_texture_list(texlist);
         }
     }
-    if (TRaderMapCore::floor_map_resource != NULL) {
-        TLobby::free_nodes_with_id(TRaderMapCore::floor_map_resource);
-        TRaderMapCore::floor_map_resource = NULL;
+    if (floor_map_resource != NULL) {
+        TLobby::free_nodes_with_id(floor_map_resource);
+        floor_map_resource = NULL;
     }
-    TRaderMapCore::render_mode = 0;
+    render_mode = 0;
 }
 
 void TRaderMapCore::create() {
@@ -294,9 +294,9 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     view_flags = 2;
     zoom_state = 0;
     zoom_step = radar_camera_rise_speed;
-    TRaderMapCore::view_mode = 0;
+    view_mode = 0;
     map_angle = 0;
-    TRaderMapCore::instance = this;
+    instance = this;
     countdown = 60;
     angle = 0;
     pulse_alpha = 0.0f;
@@ -306,7 +306,7 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     zoom_speed = 0.0f;
     if (is_split_screen_active() == 1) {
         radar_render_flags = 0x800810;
-        TRaderMapCore::view_mode = 2;
+        view_mode = 2;
     } else {
         radar_render_flags = 0x800810;
     }
@@ -315,27 +315,27 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     } else {
         alpha_limit = 0.8f;
     }
-    if (TRaderMapCore::floor_map_resource == 0) {
+    if (floor_map_resource == 0) {
         queue_destruction();
         return;
     }
 }
 
 TRaderMapCore::~TRaderMapCore() {
-    TRaderMapCore::instance = 0;
+    instance = 0;
 }
 
 void TRaderMapCore::run_task() {
     TObjPlayer *player;
     s32 delay;
     s32 i;
-    if (TRaderMapCore::floor_map_resource != NULL) {
+    if (floor_map_resource != NULL) {
         delay = countdown;
         if (delay > 0) {
             countdown = (delay - 1);
             return;
         }
-        switch (TRaderMapCore::view_mode) {
+        switch (view_mode) {
         case 0:
             update_target();
             break;
@@ -350,7 +350,7 @@ void TRaderMapCore::run_task() {
         if ((is_split_screen_active() == 1) && (target_player != NULL)) {
             follow_marker = target_player->get_entity_id();
         }
-        update_follow_projection(TRaderMapCore::view_mode);
+        update_follow_projection(view_mode);
         if (is_split_screen_active() == 1) {
             i = 0;
             do {
@@ -438,9 +438,9 @@ void TRaderMapCore::update_pan_zoom_input() {
                                        BUTTON_R, 0x27, 1)) {
             zoom_speed += 6.0f;
         }
-        TRaderMapCore::pan_horizontal(pan_x_speed);
-        TRaderMapCore::pan_vertical(pan_z_speed);
-        TRaderMapCore::add_zoom_distance(zoom_speed);
+        pan_horizontal(pan_x_speed);
+        pan_vertical(pan_z_speed);
+        add_zoom_distance(zoom_speed);
         pan_x_speed *= 0.8f;
         pan_z_speed *= 0.8f;
         zoom_speed *= 0.8f;
@@ -475,7 +475,7 @@ void TRaderMapCore::set_default_view_size() {
 s32 TRaderMapCore::is_render_admitted(s32 mode) {
     s32 i;
     TObjPlayer *p;
-    if (TRaderMapCore::render_mode == 0) {
+    if (render_mode == 0) {
         return 0;
     }
     if (target_player != NULL) {
@@ -509,43 +509,43 @@ s32 TRaderMapCore::is_render_admitted(s32 mode) {
 }
 
 void TRaderMapCore::render() {
-    if (TRaderMapCore::floor_map_resource != NULL) {
-        if (is_render_admitted(TRaderMapCore::view_mode) == 0) {
+    if (floor_map_resource != NULL) {
+        if (is_render_admitted(view_mode) == 0) {
             lbl_805D5F2C = 0;
             radar_marker_count = 0;
             return;
         }
-        switch (TRaderMapCore::view_mode) {
+        switch (view_mode) {
         case 0:
-            draw_backdrop(this, TRaderMapCore::view_mode);
-            begin_map_view(TRaderMapCore::view_mode);
-            render_region_records(TRaderMapCore::view_mode);
+            draw_backdrop(this, view_mode);
+            begin_map_view(view_mode);
+            render_region_records(view_mode);
             draw_enemy_gate_markers();
             draw_player_markers();
-            setup_view(TRaderMapCore::view_mode);
-            draw_compass(TRaderMapCore::view_mode);
+            setup_view(view_mode);
+            draw_compass(view_mode);
             break;
         case 1:
             TCameraCtrl::restore_full_screen_view();
-            draw_backdrop(this, TRaderMapCore::view_mode);
+            draw_backdrop(this, view_mode);
             TCameraCtrl::restore_saved_view();
-            begin_map_view(TRaderMapCore::view_mode);
-            render_region_records(TRaderMapCore::view_mode);
+            begin_map_view(view_mode);
+            render_region_records(view_mode);
             draw_enemy_gate_markers();
             draw_player_markers();
-            setup_view(TRaderMapCore::view_mode);
+            setup_view(view_mode);
             TCameraCtrl::restore_full_screen_view();
             this->map_angle = 0;
-            draw_compass(TRaderMapCore::view_mode);
+            draw_compass(view_mode);
             TCameraCtrl::restore_saved_view();
             break;
         case 2:
-            draw_backdrop(this, TRaderMapCore::view_mode);
-            begin_map_view(TRaderMapCore::view_mode);
-            render_region_records(TRaderMapCore::view_mode);
+            draw_backdrop(this, view_mode);
+            begin_map_view(view_mode);
+            render_region_records(view_mode);
             draw_enemy_gate_markers();
             draw_player_markers();
-            setup_view(TRaderMapCore::view_mode);
+            setup_view(view_mode);
             break;
         }
         lbl_805D5F2C = 0;
@@ -563,14 +563,14 @@ void TRaderMapCore::render_region_records(s32 mode) {
     saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
     model_render_flags |= core->radar_render_flags;
     set_chunk_material_override_pair(~NJD_FST_MASK, NJD_FST_UA | NJD_FST_IL);
-    if (TRaderMapCore::floor_map_resource->textures != NULL) {
-        set_texture_list(TRaderMapCore::floor_map_resource->textures);
+    if (floor_map_resource->textures != NULL) {
+        set_texture_list(floor_map_resource->textures);
     }
     i = 0;
     {
         RadarBackdropColor c = radar_map_backdrop_color;
-        r = TRaderMapCore::floor_map_resource->regions;
-        for (; i < TRaderMapCore::floor_map_resource->count; i++, r++) {
+        r = floor_map_resource->regions;
+        for (; i < floor_map_resource->count; i++, r++) {
             if (!(r->flags & 1)) {
                 r->fade += 0.08f;
                 if (r->fade > core->alpha_limit) {
@@ -974,14 +974,13 @@ NJS_POINT2 get_follow_marker_position(TRaderMapCore *core) {
 
 s32 TRaderMapCore::reveal_region_by_id(s16 id) {
     s32 i;
-    if (TRaderMapCore::floor_map_resource == NULL) {
+    if (floor_map_resource == NULL) {
         return 0;
     }
-    for (i = 0; i < TRaderMapCore::floor_map_resource->count; i++) {
-        if (TRaderMapCore::floor_map_resource->regions[i].id == id &&
-            (TRaderMapCore::floor_map_resource->regions[i].flags & 1)) {
-            TRaderMapCore::floor_map_resource->regions[i].flags &= ~1;
-            TRaderMapCore::floor_map_resource->regions[i].fade = -1.0f;
+    for (i = 0; i < floor_map_resource->count; i++) {
+        if (floor_map_resource->regions[i].id == id && (floor_map_resource->regions[i].flags & 1)) {
+            floor_map_resource->regions[i].flags &= ~1;
+            floor_map_resource->regions[i].fade = -1.0f;
             return 1;
         }
     }
@@ -990,12 +989,12 @@ s32 TRaderMapCore::reveal_region_by_id(s16 id) {
 
 s32 TRaderMapCore::block_region_by_id(s16 id) {
     s32 i;
-    if (TRaderMapCore::floor_map_resource == NULL) {
+    if (floor_map_resource == NULL) {
         return 0;
     }
-    for (i = 0; i < TRaderMapCore::floor_map_resource->count; i++) {
-        if (TRaderMapCore::floor_map_resource->regions[i].id == id) {
-            TRaderMapCore::floor_map_resource->regions[i].flags |= 2;
+    for (i = 0; i < floor_map_resource->count; i++) {
+        if (floor_map_resource->regions[i].id == id) {
+            floor_map_resource->regions[i].flags |= 2;
             return 1;
         }
     }
@@ -1108,7 +1107,7 @@ void TRaderMapCore::reset_marker_scale() {
 }
 
 void TRaderMapCore::pan_horizontal(f32 delta) {
-    if (TRaderMapCore::view_mode == 1 || TRaderMapCore::view_mode == 2) {
+    if (view_mode == 1 || view_mode == 2) {
         NJS_CAMERA *camera = &radar_map_view_state[1].camera;
         camera->px -= delta;
         switch (get_current_floor_area()) {
@@ -1130,7 +1129,7 @@ void TRaderMapCore::pan_horizontal(f32 delta) {
 }
 
 void TRaderMapCore::pan_vertical(f32 delta) {
-    if (TRaderMapCore::view_mode == 1 || TRaderMapCore::view_mode == 2) {
+    if (view_mode == 1 || view_mode == 2) {
         NJS_CAMERA *camera = &radar_map_view_state[1].camera;
         camera->pz -= delta;
         switch (get_current_floor_area()) {
@@ -1153,9 +1152,9 @@ void TRaderMapCore::pan_vertical(f32 delta) {
 
 void TRaderMapCore::open_free_map_view() {
     NJS_CAMERA *camera = &radar_map_view_state[1].camera;
-    TRaderMapCore::view_mode = 1;
+    view_mode = 1;
     {
-        NJS_POINT2 p = get_follow_marker_position(TRaderMapCore::instance);
+        NJS_POINT2 p = get_follow_marker_position(instance);
         camera->px = p.x;
         camera->pz = p.y;
     }
@@ -1163,7 +1162,7 @@ void TRaderMapCore::open_free_map_view() {
 
 void TRaderMapCore::add_zoom_distance(f32 delta) {
     f32 py;
-    if ((TRaderMapCore::view_mode == 1) || (TRaderMapCore::view_mode == 2)) {
+    if ((view_mode == 1) || (view_mode == 2)) {
         py = radar_map_view_state[1].camera.py + delta;
         radar_map_view_state[1].camera.py = py;
         if (py < radar_camera_height_min) {
@@ -1185,12 +1184,12 @@ void set_radar_marker_color(TRaderMapCore *unused, u32 color) {
 }
 
 void TRaderMapCore::set_piece_flags(s32 piece_flags) {
-    if (TRaderMapCore::floor_map_resource != 0) {
-        RadarRegionMap *m = TRaderMapCore::floor_map_resource;
+    if (floor_map_resource != 0) {
+        RadarRegionMap *m = floor_map_resource;
         if (m->regions != 0) {
             RadarRegion *region = m->regions;
             s32 i;
-            for (i = 0; i < TRaderMapCore::floor_map_resource->count; i++, region++) {
+            for (i = 0; i < floor_map_resource->count; i++, region++) {
                 region->flags |= piece_flags;
             }
         }
@@ -1199,22 +1198,22 @@ void TRaderMapCore::set_piece_flags(s32 piece_flags) {
 
 void TRaderMapCore::create_heap(void) {
     s32 i;
-    TRaderMapCore::map_heap = new THeap(0x1000, 0x20);
+    map_heap = new THeap(0x1000, 0x20);
     for (i = 0; i < FLOOR_COUNT; i++) {
         ((s16 **)&TRaderMapCore::floor_discovery_table)[i] = NULL;
     }
 }
 
 void TRaderMapCore::free_heap() {
-    delete TRaderMapCore::map_heap;
-    TRaderMapCore::map_heap = 0;
+    delete map_heap;
+    map_heap = 0;
 }
 
 void TRaderMapCore::free_map_data() {
     s32 i;
     for (i = 17; i >= 0; i--) {
         if (((s16 **)&TRaderMapCore::floor_discovery_table)[i] != NULL) {
-            TRaderMapCore::map_heap->heap_free(((s16 **)&TRaderMapCore::floor_discovery_table)[i]);
+            map_heap->heap_free(((s16 **)&TRaderMapCore::floor_discovery_table)[i]);
             ((s16 **)&TRaderMapCore::floor_discovery_table)[i] = NULL;
         }
     }
@@ -1307,16 +1306,16 @@ void TRaderMapCore::configure_viewport(const RadarViewportParameters *view) {
 }
 
 void TRaderMapCore::show_radar() {
-    if (TRaderMapCore::instance != NULL) {
-        TRaderMapCore::instance->reset_counter();
-        TRaderMapCore::instance->allow_rendering();
+    if (instance != NULL) {
+        instance->reset_counter();
+        instance->allow_rendering();
     }
 }
 
 void TRaderMapCore::hide_radar() {
-    if (TRaderMapCore::instance != NULL) {
-        TRaderMapCore::instance->reset_counter();
-        TRaderMapCore::instance->disallow_rendering();
+    if (instance != NULL) {
+        instance->reset_counter();
+        instance->disallow_rendering();
     }
 }
 
@@ -1332,15 +1331,15 @@ s32 TRaderMapCore::should_show_map(void) {
 }
 
 s32 TRaderMapCore::is_active() {
-    if (TRaderMapCore::instance != NULL) {
-        if (TRaderMapCore::instance->m_flags & DISALLOW_RENDER) {
+    if (instance != NULL) {
+        if (instance->m_flags & DISALLOW_RENDER) {
             return 0;
         }
-        return TRaderMapCore::instance->is_render_admitted_default();
+        return instance->is_render_admitted_default();
     }
     return 0;
 }
 
 s32 TRaderMapCore::is_render_admitted_default() {
-    return is_render_admitted(TRaderMapCore::view_mode);
+    return is_render_admitted(view_mode);
 }

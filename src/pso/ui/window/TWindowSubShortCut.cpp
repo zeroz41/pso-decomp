@@ -33,7 +33,7 @@ void TWindowChat::set_flag1e_bit80() {
 }
 
 TWindowSubShortCut::TWindowSubShortCut(TObject *parent, s32 client) : TObject(parent) {
-    this->m_name = TWindowSubShortCut::class_name;
+    this->m_name = class_name;
     parent_menu = static_cast<TWindowMainMenu *>(parent);
     client_id = client;
     this->com_card_list = 0;

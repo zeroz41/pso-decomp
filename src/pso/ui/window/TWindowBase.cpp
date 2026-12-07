@@ -212,7 +212,7 @@ WindowDrawContext *TWindowBase::draw_default_entry() {
 }
 
 void TWindowBase::set_depth(f32 depth) {
-    TWindowBase::bring_to_front();
+    bring_to_front();
     this->sort_depth = depth;
     resort_window_order();
 }

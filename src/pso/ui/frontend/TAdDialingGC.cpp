@@ -22,7 +22,7 @@
 #include "pso/system/TextGroup.h"
 
 void TAdDialingGC::open() {
-    TAdDialingGC::instance = NULL;
+    instance = NULL;
     load_title_midashi_texture();
     load_player_tex_texture();
 }
@@ -30,11 +30,11 @@ void TAdDialingGC::open() {
 void TAdDialingGC::close() {
     free_player_tex_texture();
     free_title_midashi_texture();
-    TAdDialingGC::instance = NULL;
+    instance = NULL;
 }
 
 void TAdDialingGC::create() {
-    if (TAdDialingGC::instance == NULL) {
+    if (instance == NULL) {
         new TAdDialingGC(tl_window);
     }
 }
@@ -44,8 +44,8 @@ TAdDialingGC *TAdDialingGC::instance;
 const char *TAdDialingGC::name = "TAdDialingGC";
 
 TAdDialingGC::TAdDialingGC(TObject *parent) : TObject(parent) {
-    m_name = TAdDialingGC::name;
-    TAdDialingGC::instance = this;
+    m_name = name;
+    instance = this;
     if (is_pppoe_selected()) {
         this->dial_mode = 1;
     } else if (has_broadband_adapter() == 1) {
@@ -63,7 +63,7 @@ TAdDialingGC::TAdDialingGC(TObject *parent) : TObject(parent) {
 }
 
 TAdDialingGC::~TAdDialingGC() {
-    TAdDialingGC::instance = 0;
+    instance = 0;
 }
 
 void TAdDialingGC::run_task() {
@@ -159,34 +159,34 @@ void TAdDialingGC::update_status_display() {
         refresh_display();
         return;
     case 2:
-        TAdDialingGC::update_dialing_display(9);
+        update_dialing_display(9);
         return;
     case 3:
-        TAdDialingGC::update_dialing_display(10);
+        update_dialing_display(10);
         return;
     case 4:
-        TAdDialingGC::update_dialing_display(12);
+        update_dialing_display(12);
         return;
     case 5:
-        TAdDialingGC::update_dialing_display(11);
+        update_dialing_display(11);
         return;
     case 6:
-        TAdDialingGC::update_dialing_display(13);
+        update_dialing_display(13);
         return;
     case 7:
-        TAdDialingGC::update_dialing_display(6);
+        update_dialing_display(6);
         return;
     case 16:
-        TAdDialingGC::update_dialing_display(5);
+        update_dialing_display(5);
         return;
     case 8:
-        TAdDialingGC::update_dialing_display(15);
+        update_dialing_display(15);
         return;
     case 9:
-        TAdDialingGC::update_dialing_display(16);
+        update_dialing_display(16);
         return;
     case 10:
-        TAdDialingGC::update_dialing_display(16);
+        update_dialing_display(16);
         return;
     case 0:
     case 11:
@@ -202,22 +202,22 @@ void TAdDialingGC::update_status_display() {
 void TAdDialingGC::handle_state() {
     switch (this->status_code) {
     case 11:
-        TAdDialingGC::update_dialing_display(17);
+        update_dialing_display(17);
         return;
     case 12:
-        TAdDialingGC::update_dialing_display(18);
+        update_dialing_display(18);
         return;
     case 13:
-        TAdDialingGC::update_dialing_display(19);
+        update_dialing_display(19);
         return;
     case 14:
         refresh_display();
         return;
     case 15:
-        TAdDialingGC::update_dialing_display(22);
+        update_dialing_display(22);
         return;
     default:
-        TAdDialingGC::update_dialing_display(16);
+        update_dialing_display(16);
         return;
     }
 }
@@ -225,25 +225,25 @@ void TAdDialingGC::handle_state() {
 void TAdDialingGC::update_status_message() {
     switch (this->status_code) {
     case 11:
-        TAdDialingGC::update_dialing_display(17);
+        update_dialing_display(17);
         return;
     case 12:
-        TAdDialingGC::update_dialing_display(18);
+        update_dialing_display(18);
         return;
     case 13:
-        TAdDialingGC::update_dialing_display(19);
+        update_dialing_display(19);
         return;
     case 14:
         refresh_display();
         return;
     case 8:
-        TAdDialingGC::update_dialing_display(15);
+        update_dialing_display(15);
         return;
     case 15:
-        TAdDialingGC::update_dialing_display(22);
+        update_dialing_display(22);
         return;
     default:
-        TAdDialingGC::update_dialing_display(16);
+        update_dialing_display(16);
         return;
     }
 }
@@ -274,13 +274,13 @@ void TAdDialingGC::update() {
 }
 
 void TAdDialingGC::set_dial_result(s32 status) {
-    if (TAdDialingGC::instance != 0) {
-        TAdDialingGC::instance->status_code = status;
-        TAdDialingGC::instance->dial_step = 2;
-        switch (TAdDialingGC::instance->dial_mode) {
+    if (instance != 0) {
+        instance->status_code = status;
+        instance->dial_step = 2;
+        switch (instance->dial_mode) {
         case 0:
-            TAdDialingGC::instance->spawn_title_screen();
-            TAdDialingGC::instance->show_guide_button();
+            instance->spawn_title_screen();
+            instance->show_guide_button();
             break;
         case 1:
         case 2:
@@ -290,8 +290,8 @@ void TAdDialingGC::set_dial_result(s32 status) {
             case 17:
                 return;
             }
-            TAdDialingGC::instance->spawn_title_screen();
-            TAdDialingGC::instance->show_guide_button();
+            instance->spawn_title_screen();
+            instance->show_guide_button();
             break;
         }
     }
@@ -318,10 +318,10 @@ void TAdDialingGC::update_state_display() {
             this->update_status_display();
             break;
         case 4:
-            TAdDialingGC::update_dialing_display(20);
+            update_dialing_display(20);
             break;
         case 6:
-            TAdDialingGC::update_dialing_display(3);
+            update_dialing_display(3);
             break;
         case 8:
             this->update_status_display();
@@ -337,21 +337,21 @@ void TAdDialingGC::update_state_display() {
     if (this->dial_step == 1) {
         switch (this->link_status.state) {
         case 0:
-            TAdDialingGC::update_dialing_display(23);
+            update_dialing_display(23);
             break;
         case 2:
             init_dialog();
             draw_dialing_status();
             break;
         case 3:
-            TAdDialingGC::update_dialing_display(2);
+            update_dialing_display(2);
             break;
         case 4:
-            TAdDialingGC::update_dialing_display(20);
+            update_dialing_display(20);
             break;
         case 6:
         case 8:
-            TAdDialingGC::update_dialing_display(23);
+            update_dialing_display(23);
             break;
         case 1:
         case 5:

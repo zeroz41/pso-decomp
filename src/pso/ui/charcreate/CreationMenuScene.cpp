@@ -45,11 +45,11 @@ void enable_dressing_room_mode(void) {
 }
 
 s32 TObjCMMainMenu::is_state_3() {
-    return TObjCMMainMenu::state == 3;
+    return state == 3;
 }
 
 s32 TObjCMMainMenu::is_state_4() {
-    return TObjCMMainMenu::state == 4;
+    return state == 4;
 }
 
 s32 TObjCMMainMenu::get_selected_menu_entry_kind() {

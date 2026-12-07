@@ -198,7 +198,7 @@ void TAdVIConfigGC::run_task() {
 TAdVIConfigGC::~TAdVIConfigGC() {}
 
 TAdVIConfigGC::TAdVIConfigGC(TObject *parent) : TAdYesNoBaseGC(parent) {
-    m_name = TAdVIConfigGC::class_name;
+    m_name = class_name;
     set_default_choice(0);
     answered = 0;
 }

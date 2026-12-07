@@ -248,7 +248,7 @@ TWindowMenuIconLine *create_menu_icon_line(const NJS_POINT2 *position, const NJS
 void TWindowMenuIconLine::init(u32 count, s32 client) {
     u32 i;
     WindowTextEntry *e;
-    m_name = TWindowMenuIconLine::class_name;
+    m_name = class_name;
     client_index = client;
     entry_count = 0;
     cursor = 0;

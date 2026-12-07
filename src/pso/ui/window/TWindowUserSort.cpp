@@ -57,7 +57,7 @@ void TWindowMainMenu1P::open_main_menu() {
 
 void TWindowMainMenu1P::close_main_menu() {
     if (menu_flags & 1) {
-        TWindowMainMenu::close_and_clear_flags();
+        close_and_clear_flags();
     }
 }
 
@@ -79,7 +79,7 @@ void TWindowMainMenu1P::on_submenu_closed() {
 
 TWindowUserSort::TWindowUserSort(const NJS_POINT2 *position, GuildCardRecord *record)
     : TWindowBase(&window_user_sort_settings, 4, position) {
-    m_name = TWindowUserSort::class_name;
+    m_name = class_name;
     this->record = record;
     entry_list.fill_card_text_entries(record);
 }

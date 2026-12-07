@@ -33,7 +33,7 @@ static const NJS_POINT2 equip_list_window_size = { 308.0f, 184.0f };
 static const NJS_POINT2 equip_kind_window_size = { 308.0f, 124.0f };
 
 TWindowSubEquip::TWindowSubEquip(TWindowMainMenu *parent, s32 client) : TObject(parent) {
-    m_name = TWindowSubEquip::class_name;
+    m_name = class_name;
     this->parent = parent;
     this->client_id = client;
     this->equip_list =

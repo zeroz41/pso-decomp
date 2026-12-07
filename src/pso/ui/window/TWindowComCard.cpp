@@ -97,7 +97,7 @@ char *GuildCardEntry::get_text() {
 
 TWindowComCard::TWindowComCard(const NJS_POINT2 *position, GuildCardEntry *card)
     : TWindowBase(&com_card_window_descriptor, 4, position) {
-    m_name = TWindowComCard::class_name;
+    m_name = class_name;
     update_com_card_display(&entry_list, card);
 }
 
@@ -116,7 +116,7 @@ void TWindowComCard::render() {
 }
 
 TWindowComCard *TWindowSubComCard::create_com_card_window(const NJS_POINT2 *position) {
-    GuildCardEntry *own_card = TWindowSubComCard::get_own_guild_card();
+    GuildCardEntry *own_card = get_own_guild_card();
     if (own_card == NULL) {
         return 0;
     }

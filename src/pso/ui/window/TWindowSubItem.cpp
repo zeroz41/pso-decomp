@@ -274,7 +274,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }
-            if (TWindowSubItem::is_usable(p)) {
+            if (is_usable(p)) {
                 exec_item_command(item_list->get_cursor_value(), this->purpose_menu->get_selected_value());
                 return;
             }
@@ -361,7 +361,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }
-            if (TWindowSubItem::is_usable(p)) {
+            if (is_usable(p)) {
                 p->request_item_drop(item_list->get_cursor_value(), this->amount);
                 this->state = 22;
                 return;
@@ -375,7 +375,7 @@ void TWindowSubItem::run_task() {
                 this->state = 1;
             }
             p = get_player_by_client_id(this->client_id);
-            if (p != 0 && TWindowSubItem::is_usable(p) && TWindowCtrl::is_client_countdown_done(this->client_id)) {
+            if (p != 0 && is_usable(p) && TWindowCtrl::is_client_countdown_done(this->client_id)) {
                 p->send_trap_packet(item_list->get_cursor_value() & 0xF);
                 this->state = 1;
                 return;
@@ -389,7 +389,7 @@ void TWindowSubItem::run_task() {
                 this->state = 1;
             }
             p = get_player_by_client_id(this->client_id);
-            if (p != 0 && TWindowSubItem::is_usable(p) && TBattleProximitySound::create() != 0) {
+            if (p != 0 && is_usable(p) && TBattleProximitySound::create() != 0) {
                 p->sonar_stock.consume(1);
                 this->state = 1;
                 return;
@@ -434,7 +434,7 @@ void TWindowSubItem::run_task() {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }
-            if (TWindowSubItem::is_usable(p)) {
+            if (is_usable(p)) {
                 p->request_meseta_drop(this->amount);
                 this->state = 22;
                 return;

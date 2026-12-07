@@ -57,7 +57,7 @@ TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
     f32 title_width;
     WindowTextEntry *entry_0;
     WindowHeading *heading;
-    m_name = TWindowSubQuestBoardSelect::class_name;
+    m_name = class_name;
     heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(43), this->client_index);
     this->status_disp = heading;
     state_flags = 0;
@@ -264,14 +264,14 @@ void TWindowSubQuestBoardSelect::update_slot_title() {
 }
 
 void TWindowCtrl::set_quest_board_open() {
-    if (TWindowCtrl::instance != NULL) {
-        TWindowCtrl::instance->flags |= 0x10;
+    if (instance != NULL) {
+        instance->flags |= 0x10;
     }
 }
 
 void TWindowCtrl::clear_quest_board_open() {
-    if (TWindowCtrl::instance != NULL) {
-        TWindowCtrl::instance->flags &= ~0x10;
+    if (instance != NULL) {
+        instance->flags &= ~0x10;
     }
 }
 

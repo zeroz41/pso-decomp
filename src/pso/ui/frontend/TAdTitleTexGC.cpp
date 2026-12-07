@@ -62,7 +62,7 @@ void free_player_tex_texture() {
 }
 
 TAdTitleTexGC::TAdTitleTexGC(TObject *parent) : TObject(parent) {
-    m_name = TAdTitleTexGC::name;
+    m_name = name;
     alpha = 51;
     frames = -1;
     rects[0].u1 = 0.8203125f;

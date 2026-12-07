@@ -55,7 +55,7 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
     TWindowLayoutNumber *count;
     s32 hours;
 
-    m_name = TWindowChallengeResult::class_name;
+    m_name = class_name;
     for (i = 0; i < ARRAY_COUNT(challenge_result_labels); i++) {
         e = (WindowTextEntry *)get_array_entry(i * 2);
         set_text_entry_string(e, challenge_result_labels[i], 0);

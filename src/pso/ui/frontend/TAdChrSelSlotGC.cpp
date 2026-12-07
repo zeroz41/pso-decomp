@@ -62,7 +62,7 @@ TAdChrSelSlotGC::TAdChrSelSlotGC(TObject *object) : TObject(object) {
     u32 j;
     u32 k;
     f32 t;
-    m_name = TAdChrSelSlotGC::name;
+    m_name = name;
     frame = -1;
     enabled = 1;
     for (i = 0; i < ARRAY_COUNT(colors); i++) {

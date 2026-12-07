@@ -76,7 +76,7 @@ const NJS_POINT2 window_layout_position_table[92] = {
 const char *TWindowMainMenu1P::class_name = "TWindowMainMenu1P";
 
 TWindowMainMenu1P::TWindowMainMenu1P(TObject *parent, s32 client) : TWindowMainMenu(parent, client) {
-    this->m_name = TWindowMainMenu1P::class_name;
+    this->m_name = class_name;
     transition_x = 0;
     transition_y = 0;
     backdrop.screen.projection.center_x = 320.0f;

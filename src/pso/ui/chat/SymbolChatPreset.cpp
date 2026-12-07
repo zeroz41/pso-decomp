@@ -167,11 +167,11 @@ void TWindowSubSymbolChat::update_symbol_chat_result(s32 index) {
 }
 
 s32 TWindowSubSymbolChat::update_layout() {
-    return TWindowSubSymbolChat::get_instance()->count_used_slots();
+    return get_instance()->count_used_slots();
 }
 
 s32 TWindowSubSymbolChat::count_instance_empty_slots() {
-    return TWindowSubSymbolChat::get_instance()->count_empty_slots();
+    return get_instance()->count_empty_slots();
 }
 
 void SymbolChatPreset::set_symbol_flags(s32 low_bits, s32 mode) {

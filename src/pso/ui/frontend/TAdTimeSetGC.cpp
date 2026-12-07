@@ -84,7 +84,7 @@ void TAdPlyStatusGC::set_status_index(int index) {
 }
 
 void TAdPlyStatusGC::close_window(s32 index) {
-    TAdPlyStatusGC::window_offset_index = index;
+    window_offset_index = index;
     if (window != NULL) {
         window->close();
         window = NULL;
@@ -1048,7 +1048,7 @@ T_ATS_DrawCalendar *T_ATS_DrawCalendar::create() {
 }
 
 T_ATS_DrawCalendar::T_ATS_DrawCalendar(TObject *parent) : TObject(parent) {
-    m_name = T_ATS_DrawCalendar::name;
+    m_name = name;
     visible = 0;
     copy_vec2(&pos, time_set_calendar_pos);
 }

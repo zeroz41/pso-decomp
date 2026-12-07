@@ -53,7 +53,7 @@ const char *opening_movie_path_table[10] = {
 };
 
 int TAdSelectGameModeGC::get_mode_data() {
-    return TAdSelectGameModeGC::cached_mode_value;
+    return cached_mode_value;
 }
 
 // Plays the opening movie (or, from the lobby keyboard path, the movie of

@@ -247,7 +247,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     CharacterAppearanceFields *q;
     const PaletteAction *e;
     WindowHeading *o;
-    m_name = TWindowSubCustomSelect::class_name;
+    m_name = class_name;
     client_index = client;
     player = get_player_by_client_id(client_index);
     if (player == NULL) {

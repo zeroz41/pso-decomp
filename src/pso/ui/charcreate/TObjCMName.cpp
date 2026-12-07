@@ -222,7 +222,7 @@ void TObjCMMainMenu::run_task() {
         }
         break;
     }
-    TObjCMMainMenu::set_speed(30.0f * (1.0f - this->preview));
+    set_speed(30.0f * (1.0f - this->preview));
     get_creation_pad_stick(0, &magnitude);
     if (magnitude > 0.0f || creation_buttons_held(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
         if (this->idle_ticks > 0) {
@@ -306,7 +306,7 @@ void TObjCMMainMenu::update_confirmation() {
             play_sound_effect(0x52D01, 0, 0, 0);
             this->delay = 7;
             state = 5;
-            TObjCMMainMenu::create_fade(7, 1);
+            create_fade(7, 1);
         }
     } else {
         fv = this->progress;
@@ -446,13 +446,13 @@ void TObjCMMainMenu::draw_confirmation() {
         alpha = progress / 0.8f;
     }
     vec2f pos;
-    pos.x = 243.0f - TObjCMMainMenu::get_creation_sprite_id(154);
+    pos.x = 243.0f - get_creation_sprite_id(154);
     pos.y = 173.0f;
     draw_ui_sprite(154, &pos, -3.0625f, alpha);
-    pos.x = 242.0f - TObjCMMainMenu::get_creation_sprite_id(150);
+    pos.x = 242.0f - get_creation_sprite_id(150);
     pos.y = 210.0f;
     draw_ui_sprite(150, &pos, -3.0625f, alpha);
-    pos.x = 202.0f - TObjCMMainMenu::get_creation_sprite_id(153);
+    pos.x = 202.0f - get_creation_sprite_id(153);
     pos.y = 246.0f;
     draw_ui_sprite(153, &pos, -3.0625f, alpha);
 
@@ -507,7 +507,7 @@ NJS_POINT2 footer_divider_vertices[2][4] = {
 void TObjCMMainMenu::draw_footer_divider() {
     NJS_POINT2COL prim;
     NJS_COLOR cols[4];
-    f32 s = TObjCMMainMenu::get_scale();
+    f32 s = get_scale();
     f32 top = 416.0f * s;
     f32 bot = top + 3.0f * s;
     u32 *src;
@@ -539,10 +539,10 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
     f32 s;
     f32 step;
     f32 y;
-    if (entries[selected_entry] == 9 && TObjCMMainMenu::validate_character_name(character->name) == 0) {
+    if (entries[selected_entry] == 9 && validate_character_name(character->name) == 0) {
         color =
             ((u32)(255.0f * __fnmsubs(0.35f, fabs_float(sin_table_lookup(reveal_ticks << 10)), 1.0f)) << 24) | 0xFFFFFF;
-        s = TObjCMMainMenu::get_scale();
+        s = get_scale();
         step = 19.0f * s;
         y = __fmsubs(396.0f, s, step);
         for (i = 0; i < 2; i++) {
@@ -557,7 +557,7 @@ void TObjCMMainMenu::draw_name_warning_and_icons() {
     switch (state) {
     case 0:
         if (is_char_select_active()) {
-            if (entries[selected_entry] == 9 && TObjCMMainMenu::validate_character_name(character->name) == 0) {
+            if (entries[selected_entry] == 9 && validate_character_name(character->name) == 0) {
                 s32 icon_ids[] = { 1 };
                 TObjCMIcon::show_only_creation_icons(1, icon_ids);
             } else if (character->section == -1) {
@@ -663,7 +663,7 @@ void TObjCMMainMenu::draw_root_menu() {
         a.y = 80.0f;
         for (i = 0; i < entry_count; i++) {
             k = 0;
-            v = TObjCMMainMenu::get_creation_sprite_id(entries[i] + 0x8F) + 0x90;
+            v = get_creation_sprite_id(entries[i] + 0x8F) + 0x90;
             for (j = 0; j < ARRAY_COUNT(char_creation_root_menu_tab_table); j++) {
                 e = char_creation_root_menu_tab_table[j];
                 if (v < e) {
@@ -709,7 +709,7 @@ void TObjCMMainMenu::draw_root_menu() {
         base = 0.6f * sq;
         for (q = 0; q < entry_count; q++) {
             flag = 0;
-            if (entries[q] == 9 && TObjCMMainMenu::validate_character_name(character->name) == 0) {
+            if (entries[q] == 9 && validate_character_name(character->name) == 0) {
                 flag = 1;
             }
             r = flag;
@@ -814,7 +814,7 @@ const char *TObjCMAssignMenu::name = "TObjCMAssignMenu";
 TObjCMAssignMenu::TObjCMAssignMenu(TObject *parent, s32 kind) : TObject(parent) {
     u32 bit;
     s32 i;
-    m_name = TObjCMAssignMenu::name;
+    m_name = name;
     appearance = creation_player_character;
     enabled = 0;
     this->kind = kind;
@@ -1189,7 +1189,7 @@ const char *TObjCMHairMenu::name = "TObjCMHairMenu";
 
 TObjCMHairMenu::TObjCMHairMenu(TObject *parent) : TObject(parent) {
     s32 i;
-    m_name = TObjCMHairMenu::name;
+    m_name = name;
     appearance = creation_player_character;
     initialized = 0;
     selection = 0;
@@ -1486,7 +1486,7 @@ void TObjCMHairMenu::render() {
 const char *TObjCMAutoMkData::name = "TObjCMAutoMkData";
 
 TObjCMAutoMkData::TObjCMAutoMkData(TObject *parent) : TObject(parent) {
-    m_name = TObjCMAutoMkData::name;
+    m_name = name;
     appearance = creation_player_character;
     copy_vec2(&width, &appearance->width);
     fade = 0.0f;
@@ -1615,7 +1615,7 @@ void TObjCMAutoMkData::render() {
 const char *TObjCMProportion::name = "TObjCMProportion";
 
 TObjCMProportion::TObjCMProportion(TObject *parent) : TObject(parent) {
-    m_name = TObjCMProportion::name;
+    m_name = name;
     appearance = creation_player_character;
     initialized = 0;
     active = 1;

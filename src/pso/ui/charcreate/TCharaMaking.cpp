@@ -642,7 +642,7 @@ TCharaMaking::~TCharaMaking() {
 }
 
 TCharaMaking::TCharaMaking(TObject *parent) : TObject(parent) {
-    m_name = TCharaMaking::name;
+    m_name = name;
     new TCMCharacter(this);
     creation_main_menu_obj = TObjCMMainMenu::create(this);
     light_pitch = ANGLE_DEGREES(30);

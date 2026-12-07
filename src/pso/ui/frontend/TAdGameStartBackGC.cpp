@@ -13,7 +13,7 @@ const char *TAdGameStartBackGC::class_name = "TAdGameStartBackGC";
 NJS_TEXLIST *game_start_background_texture_list;
 
 TAdGameStartBackGC::TAdGameStartBackGC(TObject *parent) : TObject(parent) {
-    m_name = TAdGameStartBackGC::class_name;
+    m_name = class_name;
     m_origin.x = 106.0f;
     m_origin.y = 192.0f;
     m_alpha = 0xFF;

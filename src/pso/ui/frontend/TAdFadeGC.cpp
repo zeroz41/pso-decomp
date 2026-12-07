@@ -40,7 +40,7 @@ s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {
 }
 
 TAdFadeGC::TAdFadeGC(TObject *parent, s32 mode) : TObject(parent) {
-    m_name = TAdFadeGC::name;
+    m_name = name;
     elapsed_frames = -1;
     wipe_width = 0.0f;
     fade_mode = mode;

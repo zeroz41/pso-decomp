@@ -223,7 +223,7 @@ s32 TCheckRoomSequence::copy_item_record(int idx, TItemData *data, int slot) {
     if (recs[idx].is_empty()) {
         return 0;
     }
-    TCheckRoomSequence::copy_data(&recs[idx], data);
+    copy_data(&recs[idx], data);
     return 1;
 }
 
@@ -251,11 +251,11 @@ void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) 
     s32 n;
     if (idx <= 199) {
         if (recs[idx].item.data1.data_u8[0] != ITEM_TYPE_TOOL) {
-            TCheckRoomSequence::init_item_entry(&recs[idx]);
+            init_item_entry(&recs[idx]);
             bank_item_count_by_slot[slot]--;
             copy_bank_to_card_window(slot);
         } else if (get_item_def(&recs[idx].item) == 0) {
-            TCheckRoomSequence::init_item_entry(&recs[idx]);
+            init_item_entry(&recs[idx]);
             bank_item_count_by_slot[slot]--;
             copy_bank_to_card_window(slot);
         } else if (!recs[idx].is_empty()) {
@@ -263,7 +263,7 @@ void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) 
             n -= amount;
             if (n >= 0) {
                 if (n == 0) {
-                    TCheckRoomSequence::init_item_entry(&recs[idx]);
+                    init_item_entry(&recs[idx]);
                     bank_item_count_by_slot[slot]--;
                     copy_bank_to_card_window(slot);
                 } else {
@@ -375,7 +375,7 @@ void TCheckRoomSequence::compact_items(int slot) {
             for (b = a + 1; b < base + 200; b++) {
                 if (!b->is_empty()) {
                     *a = *b;
-                    TCheckRoomSequence::init_item_entry(b);
+                    init_item_entry(b);
                     break;
                 }
             }
@@ -393,21 +393,21 @@ s32 bank_has_free_row(s32 slot) {
 
 void TCheckRoomSequence::reset_slots() {
     lbl_805D6160 = 0;
-    TCheckRoomSequence::error_return_text_id = 0;
-    TCheckRoomSequence::error_return_state = 0;
-    TCheckRoomSequence::active_instance = NULL;
-    for (s32 i = 0; i < ARRAY_COUNT(TCheckRoomSequence::slot_active_flags); i++) {
-        TCheckRoomSequence::slot_active_flags[i] = 0;
+    error_return_text_id = 0;
+    error_return_state = 0;
+    active_instance = NULL;
+    for (s32 i = 0; i < ARRAY_COUNT(slot_active_flags); i++) {
+        slot_active_flags[i] = 0;
     }
 }
 
 void TCheckRoomSequence::reset_slot_state() {
     lbl_805D6160 = 0;
-    TCheckRoomSequence::error_return_text_id = 0;
-    TCheckRoomSequence::error_return_state = 0;
-    TCheckRoomSequence::active_instance = NULL;
-    for (s32 i = 0; i < ARRAY_COUNT(TCheckRoomSequence::slot_active_flags); i++) {
-        TCheckRoomSequence::slot_active_flags[i] = 0;
+    error_return_text_id = 0;
+    error_return_state = 0;
+    active_instance = NULL;
+    for (s32 i = 0; i < ARRAY_COUNT(slot_active_flags); i++) {
+        slot_active_flags[i] = 0;
     }
 }
 
@@ -422,9 +422,9 @@ TCheckRoomSequence::TCheckRoomSequence(TObject *parent, TObjPlayer *player) : TS
     counter_camera = NULL;
     menu_step = 0;
     set_state(0);
-    TCheckRoomSequence::active_instance = this;
+    active_instance = this;
     scratch_buffer = NULL;
-    TCheckRoomSequence::slot_active_flags[get_split_screen_slot()] = 1;
+    slot_active_flags[get_split_screen_slot()] = 1;
 }
 
 TCheckRoomSequence::~TCheckRoomSequence() {
@@ -450,7 +450,7 @@ TCheckRoomSequence::~TCheckRoomSequence() {
         choice_menu = NULL;
     }
     close_extra_window();
-    TCheckRoomSequence::slot_active_flags[get_split_screen_slot()] = 0;
+    slot_active_flags[get_split_screen_slot()] = 0;
     if (scratch_buffer != NULL) {
         safe_free(scratch_buffer);
         scratch_buffer = NULL;
@@ -693,8 +693,8 @@ void TCheckRoomSequence::open_deposit_item_window() {
     TShopKeepItemWindow *window;
     if (get_room_table_entry(get_split_screen_slot()) > 200) {
         display_shop_message(60, 1);
-        TCheckRoomSequence::error_return_text_id = 70;
-        TCheckRoomSequence::error_return_state = 2;
+        error_return_text_id = 70;
+        error_return_state = 2;
         set_state(16);
         return;
     }
@@ -729,14 +729,14 @@ void TCheckRoomSequence::begin_meseta_deposit() {
             return;
         }
         display_shop_message(71, 1);
-        TCheckRoomSequence::error_return_text_id = 70;
-        TCheckRoomSequence::error_return_state = 2;
+        error_return_text_id = 70;
+        error_return_state = 2;
         set_state(16);
         return;
     }
     display_shop_message(55, 1);
-    TCheckRoomSequence::error_return_text_id = 70;
-    TCheckRoomSequence::error_return_state = 2;
+    error_return_text_id = 70;
+    error_return_state = 2;
     set_state(16);
 }
 
@@ -786,14 +786,14 @@ void TCheckRoomSequence::begin_meseta_withdrawal() {
             return;
         }
         display_shop_message(74, 1);
-        TCheckRoomSequence::error_return_text_id = 70;
-        TCheckRoomSequence::error_return_state = 2;
+        error_return_text_id = 70;
+        error_return_state = 2;
         set_state(16);
         return;
     }
     display_shop_message(61, 1);
-    TCheckRoomSequence::error_return_text_id = 70;
-    TCheckRoomSequence::error_return_state = 2;
+    error_return_text_id = 70;
+    error_return_state = 2;
     set_state(16);
 }
 
@@ -840,8 +840,8 @@ void TCheckRoomSequence::open_delete_item_window() {
 
 void TCheckRoomSequence::handle_error_ack() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(TCheckRoomSequence::error_return_text_id, 1);
-        set_state(TCheckRoomSequence::error_return_state);
+        display_shop_message(error_return_text_id, 1);
+        set_state(error_return_state);
     }
 }
 
@@ -856,8 +856,8 @@ void TCheckRoomSequence::notify_quest_list_vm(TShopWindowBase *sequence) {
 
 void TCheckRoomSequence::init_check(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        TCheckRoomSequence::error_return_text_id = 70;
-        TCheckRoomSequence::error_return_state = 2;
+        error_return_text_id = 70;
+        error_return_state = 2;
         sequence->set_state(16);
     }
 }
@@ -872,8 +872,8 @@ void TCheckRoomSequence::finish_room_check(TShopWindowBase *sequence) {
 }
 
 void TCheckRoomSequence::init_check_params(TShopWindowBase *sequence) {
-    TCheckRoomSequence::error_return_text_id = 70;
-    TCheckRoomSequence::error_return_state = 2;
+    error_return_text_id = 70;
+    error_return_state = 2;
     if (sequence != NULL) {
         sequence->set_state(16);
     }

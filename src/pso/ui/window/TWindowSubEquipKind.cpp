@@ -33,7 +33,7 @@ static const u8 equip_kind_tab_label_colors[4] = { 1, 2, 2, 1 };
 
 TWindowSubEquipKind::TWindowSubEquipKind(const NJS_POINT2 *position, s32 client)
     : TWindowMenuIconLine(position, 31, client) {
-    m_name = TWindowSubEquipKind::class_name;
+    m_name = class_name;
     create_menu_scroll_bar();
     trade_state = 4;
     state_timer = 0;

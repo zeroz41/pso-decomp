@@ -23,7 +23,7 @@ s32 TWindowArea::count_ratio_value;
 const char *TWindowArea::class_name = "TWindowArea";
 
 TWindowArea::TWindowArea() : TWindowRoom(NULL) {
-    this->m_name = TWindowArea::class_name;
+    this->m_name = class_name;
     const NJS_POINT2 *position = get_window_layout_position(37);
     copy_vec2(frame_position, const_cast<NJS_POINT2 *>(position));
     this->tabParameter = 0.0f;

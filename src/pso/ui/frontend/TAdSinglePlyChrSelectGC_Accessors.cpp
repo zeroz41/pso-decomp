@@ -198,7 +198,7 @@ void TAdSinglePlyChrSelectGC::set_global_flags(s32 flags) {
 }
 
 int TAdSinglePlyChrSelectGC::get_selection() {
-    return TAdSinglePlyChrSelectGC::selection_index;
+    return selection_index;
 }
 
 void TPlyInventory::clear_item(s32 index) {

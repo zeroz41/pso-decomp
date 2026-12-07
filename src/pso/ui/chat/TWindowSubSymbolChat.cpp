@@ -147,15 +147,15 @@ char *SymbolChatPreset::get_name() {
 }
 
 s32 TWindowSubSymbolChat::calc_remaining_slots() {
-    return 12 - TWindowSubSymbolChat::count_instance_empty_slots();
+    return 12 - count_instance_empty_slots();
 }
 
 s32 TWindowSubSymbolChat::compute_total_height() {
     s32 remaining;
 
     s32 layout;
-    remaining = TWindowSubSymbolChat::calc_remaining_slots();
-    layout = TWindowSubSymbolChat::update_layout();
+    remaining = calc_remaining_slots();
+    layout = update_layout();
     return layout + remaining;
 }
 
@@ -183,7 +183,7 @@ TWindowSubSymbolChat::TWindowSubSymbolChat(TObject *parent, s32 client) : TObjec
     symbol_chat_flip_u = 0;
     symbol_chat_flip_v = 0;
     selected_list_index = 0;
-    TWindowSubSymbolChat::instance = this;
+    instance = this;
     close_callback = create_callback_at_zero_vec2(close_child);
     selected_value = 0;
 }
@@ -244,7 +244,7 @@ TWindowSubSymbolChat::~TWindowSubSymbolChat() {
         close_callback->close();
         close_callback = NULL;
     }
-    TWindowSubSymbolChat::instance = 0;
+    instance = 0;
 }
 
 void TWindowSubSymbolChat::run_task() {
@@ -280,8 +280,8 @@ void TWindowSubSymbolChat::run_task() {
         }
         if (this->symbol_list->is_decided()) {
             this->selected_list_index = this->symbol_list->get_selected_value();
-            TWindowSubSymbolChat::update_symbol_chat_result(this->selected_list_index);
-            this->selected_preset = TWindowSubSymbolChat::get_instance();
+            update_symbol_chat_result(this->selected_list_index);
+            this->selected_preset = get_instance();
             this->selected_preset->update_selected_symbol();
             selected_preset->set_flag_bit2();
             this->symbol_window->update_visibility();
@@ -442,7 +442,7 @@ void TWindowSubSymbolChat::run_task() {
         if (this->help_window == NULL) {
             this->help_window = new TWindowSubSymbolChatHelp(&symbol_chat_color, &symbol_chat_mirror_mode);
         }
-        if (TWindowSubSymbolChat::count_instance_empty_slots() > 1) {
+        if (count_instance_empty_slots() > 1) {
             help_window->set_flag60_bit1();
         } else {
             help_window->clear_help_feature_flag1();
@@ -478,7 +478,7 @@ void TWindowSubSymbolChat::run_task() {
         if (this->parts_set->is_active()) {
             this->add_part_at_cursor();
             this->symbol_window->update_visibility();
-            if (TWindowSubSymbolChat::count_instance_empty_slots() > 0) {
+            if (count_instance_empty_slots() > 0) {
                 this->selected_value = 12U;
                 return;
             }
@@ -604,7 +604,7 @@ void TWindowSubSymbolChat::run_task() {
         }
         if (parts_set->select_symbol_chat_record(&symbol_chat_color, &symbol_chat_mirror_mode) != 0) {
             help_window->set_flag60_bit2();
-        } else if (TWindowSubSymbolChat::count_instance_empty_slots() > 0) {
+        } else if (count_instance_empty_slots() > 0) {
             help_window->set_flag60_bit1();
         }
         help_window->set_pos_and_flag(&symbol_chat_flip_u, &symbol_chat_flip_v);
@@ -684,7 +684,7 @@ void TWindowSubSymbolChat::run_task() {
             return;
         }
         if (this->symbol_list->is_decided()) {
-            TWindowSubSymbolChat::play_symbol_sound(this->symbol_list->get_selected_value());
+            play_symbol_sound(this->symbol_list->get_selected_value());
             this->selected_value = 36U;
             return;
         }
@@ -811,7 +811,7 @@ TWindowMenu *TWindowSubSymbolChat::open_edit_menu() {
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(180), 6, 30);
     }
-    if ((s8)TWindowSubSymbolChat::get_pending_symbol_chat_count() > 0) {
+    if ((s8)get_pending_symbol_chat_count() > 0) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(181), 6, 32);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(181), 6, 32);
@@ -832,7 +832,7 @@ TWindowMenu *TWindowSubSymbolChat::create_new_parts_menu() {
 void TWindowSubSymbolChat::open_menu(TWindowMenu *menu) {
     TWindowSubComCardList *list = (TWindowSubComCardList *)menu;
     list->reset_entries();
-    if (TWindowSubSymbolChat::count_instance_empty_slots() > 0) {
+    if (count_instance_empty_slots() > 0) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(174), 6, 12);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(174), 6, 12);
@@ -857,7 +857,7 @@ TWindowMenu *TWindowSubSymbolChat::create_parts_edit_menu() {
 
     list = create_titled_window_menu_default(get_window_layout_position(121), 3,
                                              TWindowSubStatusDisp::get_message_10(170));
-    if (TWindowSubSymbolChat::compute_total_height() <= 0) {
+    if (compute_total_height() <= 0) {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(176), 6, 22);
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(177), 6, 26);
     } else {
@@ -966,9 +966,9 @@ void TWindowSubSymbolChat::draw_selected_entry() {
     s32 rem;
     x = parts_set->get_cursor_x();
     y = parts_set->get_cursor_pos();
-    inst = TWindowSubSymbolChat::get_instance();
+    inst = get_instance();
     data = inst->get_data_ptr();
-    rem = TWindowSubSymbolChat::calc_remaining_slots();
+    rem = calc_remaining_slots();
     if (rem > this->symbol_index) {
         this->selected_preset->set_entry(this->symbol_index, data->parts[this->symbol_index].id, x, y,
                                          symbol_chat_flip_u, symbol_chat_flip_v);
@@ -1002,7 +1002,7 @@ void TWindowSubSymbolChat::update_state() {
     case 26:
         select_symbol_chat_slot(this->parts);
         this->symbol_window->update_visibility();
-        if (TWindowSubSymbolChat::compute_total_height() <= 0) {
+        if (compute_total_height() <= 0) {
             this->selected_value = 4;
             return;
         }
@@ -1072,7 +1072,7 @@ void draw_second_window_arrow(TWindowSubSymbolChat *window) {
 
 void TWindowSubSymbolChat::close_child(void *, void *) {
     TWindowSubSymbolChat *chat;
-    chat = (TWindowSubSymbolChat *)TWindowSubSymbolChat::instance;
+    chat = (TWindowSubSymbolChat *)instance;
     if (chat != NULL) {
         draw_second_window_arrow(chat);
     }

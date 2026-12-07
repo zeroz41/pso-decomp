@@ -61,7 +61,7 @@ void TWindowInputNumber::disable_input() {
 
 TWindowSubTradeMain::TWindowSubTradeMain(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     TObjPlayer *player;
-    this->m_name = TWindowSubTradeMain::class_name;
+    this->m_name = class_name;
     this->state = 0;
     this->flags = 0;
     this->timer = 0;
@@ -235,7 +235,7 @@ void TWindowSubTradeMain::run_task() {
         entry = this->list->get_cursor_value();
         n = get_trade_list_items()->get_item_count(entry);
         if (n <= 1) {
-            TWindowSubTradeMain::draw_request(entry, 1);
+            draw_request(entry, 1);
             this->state = 9;
             break;
         }
@@ -249,7 +249,7 @@ void TWindowSubTradeMain::run_task() {
         }
         if (this->input_number->is_confirmed()) {
             n = this->input_number->get_value();
-            TWindowSubTradeMain::draw_request(this->list->get_cursor_value(), n);
+            draw_request(this->list->get_cursor_value(), n);
             this->state = 9;
         }
         break;
@@ -307,7 +307,7 @@ void TWindowSubTradeMain::run_task() {
         entry = this->request->get_cursor_value();
         n = get_trade_window_state()->get_item_count(entry);
         if (n <= 1) {
-            TWindowSubTradeMain::draw_offer(entry, 1);
+            draw_offer(entry, 1);
             this->state = 16;
             break;
         }
@@ -321,7 +321,7 @@ void TWindowSubTradeMain::run_task() {
         }
         if (this->input_number->is_confirmed()) {
             n = this->input_number->get_value();
-            TWindowSubTradeMain::draw_offer(this->request->get_cursor_value(), n);
+            draw_offer(this->request->get_cursor_value(), n);
             this->state = 16;
         }
         break;

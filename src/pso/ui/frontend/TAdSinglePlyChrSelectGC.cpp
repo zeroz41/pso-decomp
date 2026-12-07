@@ -85,7 +85,7 @@ void TAdSelectCurGC::set_selection_state(s32 v) {
 #pragma pool_data off
 
 TAdSinglePlyChrSelectGC::TAdSinglePlyChrSelectGC(TObject *parent) : TObject(parent) {
-    m_name = TAdSinglePlyChrSelectGC::class_name;
+    m_name = class_name;
     clear_members();
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
@@ -145,7 +145,7 @@ void TAdSinglePlyChrSelectGC::clear_members() {
 }
 
 s32 TAdSinglePlyChrSelectGC::can_pay_fee() {
-    player_stats stats = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_stats;
+    player_stats stats = get_char_index(0xFFFF)->m_stats;
     if (stats.meseta >= 10000) {
         return 1;
     }
@@ -378,7 +378,7 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
         if (get_card_slot_summary(this->cursor->selection_index()) != NULL) {
             load_tables(cursor->selection_index());
             player->request_state(2);
-            if (TAdSinglePlyChrSelectGC::check_flag(1) != 0) {
+            if (check_flag(1) != 0) {
                 flag_notice_shown = 1;
                 this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 5));
                 this->guide->set_line(1, get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 6));
@@ -392,7 +392,7 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
     }
     if (cursor->confirmation_result() == 1) {
         load_tables(cursor->selection_index());
-        if (TAdSinglePlyChrSelectGC::is_slot_active(cursor->selection_index())) {
+        if (is_slot_active(cursor->selection_index())) {
             if (this->slot_window->is_character_transferred((u32)this->cursor->selection_index()) != 0) {
                 this->fade_task = new TAdFadeGC(tl_fade, 0);
                 this->yes_no_prompt = this->slot_window->open_yes_no_window(&single_chr_select_yes_no_pos, 0);
@@ -451,7 +451,7 @@ void TAdSinglePlyChrSelectGC::update() {
     if (this->yes_no_prompt->is_child_visible()) {
         switch (this->yes_no_prompt->get_selected_value()) {
         case 0:
-            TAdSinglePlyChrSelectGC::clear_entry(cursor->selection_index());
+            clear_entry(cursor->selection_index());
             this->slot_window->get_state();
             this->slot_window->set_state(15);
             this->cursor->set_selection_state(1);
@@ -555,7 +555,7 @@ void TAdSinglePlyChrSelectGC::close_and_change_scene() {
     frames = this->state_timer + 1;
     this->state_timer = frames;
     if ((f32)frames > 4.5f) {
-        switch (TAdSinglePlyChrSelectGC::get_data()) {
+        switch (get_data()) {
         case 0:
             TAdMultiChgGameModeGC::open_time_set_scene();
             return;
@@ -589,7 +589,7 @@ void TAdSinglePlyChrSelectGC::finish_character_selection_transition() {
     if ((f32)frames > 4.5f) {
         switch (this->menu_choice) {
         case 0:
-            if ((TAdSinglePlyChrSelectGC::get_data()) == 0) {
+            if ((get_data()) == 0) {
                 TAdMultiChgGameModeGC::open_lic_agreement_scene();
                 return;
             }

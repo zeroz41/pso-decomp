@@ -270,7 +270,7 @@ TAdMultiSelGameModeGC::~TAdMultiSelGameModeGC() {}
 #pragma pool_data off
 
 TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObject(parent) {
-    m_name = TAdMultiSelGameModeGC::name;
+    m_name = name;
     state = 0;
     selection = 3;
     this->mode = mode;

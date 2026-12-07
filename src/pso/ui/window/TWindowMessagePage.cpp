@@ -16,7 +16,7 @@ const char *TWindowMessagePage::class_name = "TWindowMessagePage";
 
 TWindowMessagePage::TWindowMessagePage(const NJS_POINT2 *position, s32 rows, s32 client)
     : TWindowMessage(position, rows, client) {
-    this->m_name = TWindowMessagePage::class_name;
+    this->m_name = class_name;
     this->line_mode = 0;
     this->client_index = (s16)client;
     this->page_text = NULL;
@@ -45,7 +45,7 @@ void TWindowMessagePage::render() {
 }
 
 u8 *TWindowMessagePage::set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows) {
-    return TWindowMessagePage::create(position, extent, rows, local_client_id);
+    return create(position, extent, rows, local_client_id);
 }
 
 u8 *TWindowMessagePage::create(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows, s32 client) {
