@@ -413,6 +413,10 @@ CATALOG: tuple[Pattern, ...] = (
        fix="write the enumerator that holds the number, `case ENEMY_STATE_PAD_DECIDE:`; a value the enum lacks gets "
            "an enumerator named for what sends or sets it; a value nothing sends stays a number only when its "
            "empty case shapes the switch (LITERAL_LABELS_KEPT, with the reason)"),
+    _p("literal_state_use", "States written as numbers", "transition_enemy_state(4); if (this->mode == 2) with "
+       "enum TObjEneX_state declared", _NEVER, "names",
+       fix="write the enumerator of the class's state enum that holds the value, `transition_enemy_state("
+           "SINOW_ZOA_STATE_REVEAL)`; a count bound (`mode >= NPC_STATE_COUNT`) keeps its compare as CW emits it"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
@@ -4524,7 +4528,8 @@ def text_relations(texts: dict[str, str], pairs: Iterable[tuple[str, str]],
     out = collections.defaultdict(list)
     includes = Includes(texts)
     for found in (misowned_members(texts, pairs, scans), overlay_types(texts, scans),
-                  extern_c_after_cxx(texts, scans, includes), sdk_types_includes(scans, includes)):
+                  extern_c_after_cxx(texts, scans, includes), sdk_types_includes(scans, includes),
+                  literal_state_uses(texts, scans)):
         for rel, items in found.items():
             out[rel] += items
     return dict(out)
@@ -4745,6 +4750,117 @@ def mixed_case_labels(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
 PARSED.update({
     "mixed_case_labels": lambda rel, text, blanked: mixed_case_labels(rel, blanked) if "case" in text else [],
 })
+
+# A class's states: `enum <Class>_state` (or `_mode`) in a header names the values of its mode, next_mode or state
+# field; a class without one takes its nearest base's. The enum covers a field (or the state setter) the class's
+# members already use with one of its enumerators: an enemy's `state` is often a step inside a mode, not a mode.
+_STATE_ENUM = re.compile(r"\benum\s+(\w+)_(?:state|mode)\s*\{([^{}]*)\}")
+_ENUMERATOR = re.compile(r"\s*([A-Za-z_]\w*)\s*(?:=\s*(.+?))?\s*$", re.S)
+_STATE_VALUE = r"\(?-?(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\)?|[A-Za-z_]\w*"
+_OWN = r"(?:\bthis->|(?<![\w.>]))"
+_STATE_USE = re.compile(
+    rf"{_OWN}(transition_enemy_state|set_next_mode|set_state|change_state)\s*\(\s*({_STATE_VALUE})\s*\)"
+    rf"|{_OWN}(mode|next_mode|state)\s*(?:==|!=|=(?!=))\s*({_STATE_VALUE})(?=\s*[;),?&|])"
+    rf"|(?<![\w.>])({_STATE_VALUE})\s*(?:==|!=)\s*(?:this->)?(mode|next_mode|state)\b(?!\s*[.\[(-])")
+_STATE_SWITCH = re.compile(r"\bswitch\s*\(\s*(?:\(\s*\w+\s*\)\s*)?(?:this->)?(mode|next_mode|state)\s*\)")
+_STATE_SETTERS = {"transition_enemy_state", "set_next_mode", "set_state", "change_state"}
+
+
+def _int_value(text: str) -> int | None:
+    text = text.replace(" ", "").strip("()").rstrip("uUlL")
+    try:
+        return int(text, 0)
+    except ValueError:
+        return None
+
+
+def state_enums(texts: dict[str, str]) -> dict[str, dict[str, int]]:
+    """Class -> {enumerator: value} of each `enum <Class>_state` / `<Class>_mode` in the game's headers; an
+    enumerator whose value is not a number or an earlier enumerator ends the implicit count."""
+    out: dict[str, dict[str, int]] = {}
+    for rel, text in texts.items():
+        if not rel.startswith(GAME_ROOTS) or "enum" not in text or not _STATE_ENUM.search(text):
+            continue
+        for match in _STATE_ENUM.finditer(blank(text)):
+            names, value = {}, -1
+            for item in match[2].split(","):
+                found = _ENUMERATOR.fullmatch(item)
+                if not item.strip() or not found:
+                    continue
+                if found[2] is None:
+                    value = None if value is None else value + 1
+                else:
+                    value = names.get(found[2].strip(), _int_value(found[2]))
+                if value is None:
+                    break
+                names[found[1]] = value
+            if names:
+                out.setdefault(match[1], {}).update(names)
+    return out
+
+
+def literal_state_uses(texts: dict[str, str], scans: dict[str, FileScan]) -> dict[str, list[Finding]]:
+    """literal_state_use findings: in a member of a class with a state enum (its own, else its nearest base's), a
+    number passed to its state setter, compared with or assigned to its mode, next_mode or state field, or written
+    as a label of a switch on that field, where the enum has an enumerator of that value and the class's members use
+    that setter or field with an enumerator elsewhere. Ordering compares (a count bound, `mode >= 12`) are not
+    counted."""
+    enums = state_enums(texts)
+    if not enums:
+        return {}
+    classes = ClassMap(scans.values())
+    used, numbers = set(), []
+    for rel in scans:
+        text = texts.get(rel)
+        if not rel.startswith(GAME_ROOTS) or not text or "::" not in text:
+            continue
+        blanked = _Blanked(text)
+        code = None
+        for definition in blanked.defs():
+            owner = definition.owner
+            if not owner or definition.open >= definition.end:
+                continue
+            owner = classes.resolve(owner)
+            key = owner if owner in enums else None
+            if key is None:
+                bases = [base for base in classes.ancestors(owner) if base in enums]
+                if len(bases) != 1:
+                    continue
+                key = bases[0]
+            code = code or blanked()
+            body = code[definition.open:definition.end]
+            # a local or parameter of that name hides the field (dispatch_action's `state` is the mode it handles)
+            hidden = {name for name in ("mode", "next_mode", "state")
+                      if re.search(rf"(?<![\w>.])(?!return\b|case\b|else\b|goto\b|delete\b)[A-Za-z_]\w*(?:\s+\**|\s*\*+\s*){name}"
+                                   rf"\s*[;=,)\[]", code[definition.params[0]:definition.end])}
+            if definition.name.endswith("dispatch_action"):
+                hidden.discard("state")
+            uses = []
+            for match in _STATE_USE.finditer(body):
+                field, value = next((match[g], match[v]) for g, v in ((1, 2), (3, 4), (6, 5)) if match[g])
+                if field not in hidden or "this->" in match[0]:
+                    uses.append((match.start(2 if match[1] else 4 if match[3] else 5), field, value))
+            for match in _STATE_SWITCH.finditer(body):
+                if match[1] in hidden and "this->" not in match[0]:
+                    continue
+                for offset, label in next((labels for at, labels in switch_labels(body[match.start():])
+                                           if at == 0), []):
+                    uses.append((match.start() + offset, match[1], label))
+            for offset, field, value in uses:
+                field = "setter" if field in _STATE_SETTERS else field
+                if value in enums[key]:
+                    used.add((owner, key, field))
+                elif (number := _int_value(value)) is not None:
+                    numbers.append((rel, blanked.line(definition.open + offset), owner, key, field, value, number))
+    out: dict[str, list[Finding]] = {}
+    for rel, line, owner, key, field, literal, number in numbers:
+        named = [name for name, value in enums[key].items() if value == number]
+        if named and ((owner, key, field) in used or (key, key, field) in used):
+            out.setdefault(rel, []).append(Finding("literal_state_use", f"{literal} for {named[0]} in {owner}", line))
+    return out
+
+
+TREE_CHECKS |= {"literal_state_use"}
 
 
 # --- reading revisions -------------------------------------------------------------------------------------------
