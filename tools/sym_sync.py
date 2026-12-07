@@ -22,12 +22,14 @@ size, adds an entry for each source object it covered, and drops unused
 force_active entries. Names that differ only in a compiler number
 (`tbl$101`/`tbl$105`) or that the compiler made up (`@101`) are left alone.
 Function entries are renamed the same way; their sizes are not touched.
-Rebuild, then check `ninja` and `tools/link_units.py check` stay green.
+--write refuses to run unless the built DOL matches build.sha1: a link that
+does not rebuild the original puts names at the wrong addresses. Rebuild, then check `ninja` and `tools/link_units.py check` stay green.
 """
 from __future__ import annotations
 
 import argparse
 import bisect
+import hashlib
 import re
 import sys
 from collections import defaultdict
@@ -41,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SYMBOLS = ROOT / "config/GPOE8P/psov3/symbols.txt"
 CONFIG = ROOT / "config/GPOE8P/psov3/config.yml"
 ELF = ROOT / "build/GPOE8P/psov3.elf"
+CHECKSUM = ROOT / "config/GPOE8P/psov3/build.sha1"
 LINE = re.compile(r"^(\S+) = (\.?\w+):0x([0-9A-Fa-f]+); // (.*)$")
 
 
@@ -160,12 +163,29 @@ def apply(lines, entries, renames, resizes, adds):
     return final
 
 
+def elf_not_exact() -> str | None:
+    """Why the ELF can't be trusted for --write, or None when its DOL matches build.sha1."""
+    want, path = CHECKSUM.read_text().split()[:2]
+    dol = ROOT / path
+    if not dol.exists():
+        return f"{path} is missing"
+    if dol.stat().st_mtime < ELF.stat().st_mtime:
+        return f"{path} is older than {ELF.relative_to(ROOT)}"
+    if hashlib.sha1(dol.read_bytes()).hexdigest() != want:
+        return f"{path} does not match {CHECKSUM.relative_to(ROOT)}"
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
     if not ELF.exists():
         print(f"{ELF.relative_to(ROOT)} is missing: run ninja first", file=sys.stderr)
+        return 2
+    if args.write and (why := elf_not_exact()):
+        print(f"not writing: {why}; a link that does not rebuild the original DOL has the wrong addresses",
+              file=sys.stderr)
         return 2
     lines = SYMBOLS.read_text().split("\n")
     objs, globals_, funcs = elf_symbols(ELF)
