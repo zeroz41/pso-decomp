@@ -390,19 +390,12 @@ void TObjEneRecon::update_position_from_offsets() {
 }
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void TObjEneRecon::clamp_min_height() {
-    f32 height = hover_height;
-    f32 ground = position.y;
-    if (height - ground < 5.0f) {
-        hover_height = 5.0f + ground;
+    if (hover_height - position.y < 5.0f) {
+        hover_height = position.y + 5.0f;
     }
     body_center.y = hover_height;
 }
-
-#pragma pop
 
 void TObjEneRecon::check_collisions() {
     update_body_colliders();
