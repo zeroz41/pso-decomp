@@ -1056,7 +1056,7 @@ void TQuestVmDownLoadServer::check_client_connections() {
                 chan += 1;
             } while (chan < 8);
             card_mask_now = this->card_mask;
-            if (card_mask_now != (s32)this->prev_card_mask) {
+            if (card_mask_now != this->prev_card_mask) {
                 this->prev_card_mask = card_mask_now;
                 if (quest_download_in_progress != 0) {
                     quest_download_in_progress = 0;

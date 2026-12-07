@@ -49,7 +49,7 @@ void *TObjNpcBringer::create(EnemyPlacement *set_data) {
 }
 
 void TObjNpcBringer::request_action(s32) {
-    if ((s16)this->mode != 2) {
+    if (this->mode != 2) {
         this->requested_action = 0;
         return;
     }

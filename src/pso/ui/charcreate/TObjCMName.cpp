@@ -293,7 +293,7 @@ void TObjCMMainMenu::update_confirmation() {
     if (delay < 0) {
         this->delay = 0;
     }
-    if (((s32)creation_resource_ready_state == 2) || ((s32)this->delay == 0)) {
+    if ((creation_resource_ready_state == 2) || (this->delay == 0)) {
         progress = this->progress;
         if (progress < 0.8f) {
             this->progress = __fmadds(0.25f, 0.8f - progress, progress);

@@ -206,7 +206,7 @@ void TObjBoss7Tunnel::run_task_stub() {}
 void TObjBoss7Tunnel::advance_effect_timer() {
     this->scroll_speed += 0.05f;
     if (this->scroll_speed > boss7_tunnel_max_scroll_speed) {
-        this->scroll_speed = (f32)boss7_tunnel_max_scroll_speed;
+        this->scroll_speed = boss7_tunnel_max_scroll_speed;
     }
 }
 
