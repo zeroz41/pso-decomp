@@ -342,14 +342,16 @@ static inline void restart_timer(PppoeSlot *e, s16 retries, s32 timeout) {
     e->retries = retries;
 }
 
+static inline s16 send_frame(PppoeSlot *e, u16 len) {
+    return post_send_message(e->frame.bytes, len);
+}
+
 void pppoe_process_slot(PppoeSlot *self) {
     u16 a;
     u16 q;
     u8 *w;
     u8 buf[8];
     u8 *p;
-    s32 tm;
-    s16 cnt;
     s16 r;
 
     switch (self->state) {
@@ -357,7 +359,6 @@ void pppoe_process_slot(PppoeSlot *self) {
         if (self->retries > 0) {
             r = pppoe_terminate_hook();
             if (r >= 0) {
-                u16 h;
                 if (self->reused) {
                     p = self->frame.bytes + 20;
                     q = 0xC021;
@@ -383,19 +384,12 @@ void pppoe_process_slot(PppoeSlot *self) {
                 if (r < 0) {
                     return;
                 }
-                h = self->frame_len;
-                post_send_message(self->frame.bytes, h);
+                send_frame(self, self->frame_len);
                 self->state = 1;
-                get_time_ms(&self->last);
-                self->timeout = 3000;
-                self->retries = 2;
+                restart_timer(self, 2, 3000);
                 return;
             }
-            tm = self->timeout;
-            cnt = self->retries - 1;
-            get_time_ms(&self->last);
-            self->timeout = tm;
-            self->retries = cnt;
+            restart_timer(self, self->retries - 1, self->timeout);
         } else {
             self->timeout = 0;
             self->state = -1;
@@ -404,17 +398,11 @@ void pppoe_process_slot(PppoeSlot *self) {
     case 1:
     case 3:
         if (self->retries > 0) {
-            u16 h;
             r = pppoe_send_discovery(self);
             if (r >= 0) {
-                h = self->frame_len;
-                post_send_message(self->frame.bytes, h);
+                send_frame(self, self->frame_len);
             }
-            tm = self->timeout * 2;
-            cnt = self->retries - 1;
-            get_time_ms(&self->last);
-            self->timeout = tm;
-            self->retries = cnt;
+            restart_timer(self, self->retries - 1, self->timeout * 2);
         } else {
             self->timeout = 0;
             self->state = 5;
@@ -427,10 +415,6 @@ void pppoe_process_slot(PppoeSlot *self) {
     default:
         break;
     }
-}
-
-static inline s16 send_frame(PppoeSlot *e, u16 len) {
-    return post_send_message(e->frame.bytes, len);
 }
 
 /* Detaches the PPPoE protocols unless the slot is already free (state -1). */
