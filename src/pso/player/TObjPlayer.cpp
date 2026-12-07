@@ -3747,14 +3747,14 @@ void TObjPlayer::init_trait_flags() {
 }
 
 void send_impose_hold(TObjPlayer *player, int frames) {
-    send_6x2C_impose_hold(player, player->get_position_ptr(), frames, 0, player_zero);
+    send_6x2C_impose_hold(player_zero, player, player->get_position_ptr(), frames, 0);
 }
 
 void TObjPlayer::play_effect(TObjPlayer *player, s32 effect_id, s32 mode) {
-    send_6x2C_impose_hold(player, player->get_position_ptr(), effect_id, mode, player_zero);
+    send_6x2C_impose_hold(player_zero, player, player->get_position_ptr(), effect_id, mode);
 }
 
-void send_6x2C_impose_hold(TObjPlayer *player, Vec *pos, s32 frames, s32 mode, f32 radius) {
+void send_6x2C_impose_hold(f32 radius, TObjPlayer *player, Vec *pos, s32 frames, s32 mode) {
     G_ImposeHold_6x2C pkt;
     if (player == NULL || !player->obj_isState2_324()) {
         pkt.init();
