@@ -151,9 +151,9 @@ void TItemEffOrgaFlowShot::update_segments() {
     }
 }
 
-void build_6xAD_olga_flow_subordinate_boss_actions(void *p) {
-    *(u8 *)((char *)p + 0x0) = 173;
-    *(u8 *)((char *)p + 0x1) = 17;
+void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *packet) {
+    packet->header.subcommand = SUBCMD_6xAD_OLGA_FLOW_SUBORDINATE_BOSS_ACTIONS;
+    packet->header.size = sizeof(*packet) / 4;
 }
 
 void read_be16_field2_forward(void *p) {
