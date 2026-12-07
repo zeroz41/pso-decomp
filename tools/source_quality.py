@@ -246,6 +246,8 @@ CATALOG: tuple[Pattern, ...] = (
     _p("cntlzw_bool", "Leading-zero counts as tests", "(u32)__cntlzw(flags & 4) >> 5", _NEVER, "decompiler",
        fix="the test it computes, `(flags & 4) == 0`, `!(a < b)`; CW emits the same cntlzw/srwi for it (if a "
            "returned bool comes out as rlwinm, the value was an int: `x == 0 ? 1 : 0`)"),
+    _p("pragma_balance", "Unbalanced pragma push and pop", "#pragma push with no #pragma pop", _NEVER, "decompiler",
+       fix="close each `#pragma push` with a `#pragma pop` in the same file, around the code that needs it"),
     _p("decomp_temp", "m2c temporaries", "temp_r3, var_f31", r"\b(?:temp|var)_[rfa]\d+(?:_\d+)?\b", "decompiler"),
     _p("stack_local", "Stack-slot locals", "sp1C", r"\bsp[0-9A-F]{1,3}\b", "decompiler"),
     _p("arg_name", "Numbered parameters", "arg0, farg1, arg2_, param1",
@@ -1440,6 +1442,26 @@ def typed_casts(blanked: "_Blanked", returned: bool = False) -> list[TypedCast]:
     return blanked._typed[returned]
 
 
+_PRAGMA_STACK = re.compile(r"^[ \t]*#[ \t]*pragma[ \t]+(push|pop)\b", re.M)
+
+
+def pragma_balance(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, pragma) of each `#pragma push` no `#pragma pop` later in the file restores, and each pop with no push
+    before it: a file's pragmas leak into what follows it (the next file of the unit, or an includer)."""
+    kept = blanked.kept()
+    line = _line_index(kept)
+    pushed, out = [], []
+    for match in _PRAGMA_STACK.finditer(kept):
+        if match[1] == "push":
+            pushed.append(match.start())
+        elif pushed:
+            pushed.pop()
+        else:
+            out.append((line(match.start()), "#pragma pop without a push"))
+    out += [(line(at), "#pragma push without a pop") for at in pushed]
+    return sorted(out)
+
+
 def redundant_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast of a variable, or of its address, to the type it already has: `(T *)&t` for `T t`,
     `(T)t` for `T t`, also as a return value. A cast that changes nothing is left from a decompiler or from a
@@ -2337,6 +2359,7 @@ PARSED = {
     "once_loop": lambda rel, text, blanked: once_loops(blanked) if "while" in text or "for" in text else [],
     "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
     "cntlzw_bool": lambda rel, text, blanked: cntlzw_bools(blanked) if "__cntlzw" in text else [],
+    "pragma_balance": lambda rel, text, blanked: pragma_balance(blanked) if "pragma" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
     "void_value": lambda rel, text, blanked: void_values(blanked) if "void" in text else [],
