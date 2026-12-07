@@ -112,10 +112,10 @@ void salCtrlDsp(s16 *dest) {
     PPCSync();
     DSPSendMailToDSP(dspCmdFirstSize | 0xBABE0000);
     do {
-    } while (DSPCheckMailToDSP() != 0U);
+    } while (DSPCheckMailToDSP() != 0);
     DSPSendMailToDSP((u32)(uaddr)mail);
     do {
-    } while (DSPCheckMailToDSP() != 0U);
+    } while (DSPCheckMailToDSP() != 0);
 }
 
 u32 salGetStartDelay(void) {

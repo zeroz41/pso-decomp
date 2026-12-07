@@ -545,7 +545,7 @@ void close_network_transport(void) {
             tries = 0;
 retry_close:
             net_sleep_ms(10);
-            if ((pppoe_recv_packet(NULL, 0U, NULL) >= 0) && (get_pppoe_session_id(net_slot_id) != -1)) {
+            if ((pppoe_recv_packet(NULL, 0, NULL) >= 0) && (get_pppoe_session_id(net_slot_id) != -1)) {
                 tries += 1;
                 if (tries < 300) {
                     goto retry_close;

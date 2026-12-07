@@ -54,7 +54,7 @@ void draw_ginja_object(NJS_OBJECT *child) {
     if (ginja_draw_end_callback != NULL) {
         ginja_draw_end_callback();
     }
-    if ((u32) (ginja_draw_flags & 2) != 0U) {
+    if ((ginja_draw_flags & 2) != 0) {
         enable_scene_fog();
         apply_scene_fog();
     }
@@ -97,11 +97,11 @@ void set_ginja_channel_ctrl(s32 channel, s32 flags) {
     GXBool enabled;
     if ((u32)(flags & 0x100) != 0) enabled = GX_FALSE; else enabled = GX_TRUE;
     if ((u32)(flags & 0x1000) != 0) ambientSource = GX_SRC_VTX; else ambientSource = GX_SRC_REG;
-    if ((u32)(ginja_draw_flags & 2) != 0) {
+    if ((ginja_draw_flags & 2) != 0) {
         GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
         return;
     }
-    if ((u32)(model_render_flags & 0x30) != 0) materialSource = GX_SRC_REG;
+    if ((model_render_flags & 0x30) != 0) materialSource = GX_SRC_REG;
     else if ((u32)(flags & 0x800) != 0) materialSource = GX_SRC_VTX;
     else materialSource = GX_SRC_REG;
     GXSetChanCtrl((GXChannelID)channel, enabled, ambientSource, materialSource, gx_chan_ctrl_light_mask, GX_DF_CLAMP, GX_AF_NONE);
@@ -116,7 +116,7 @@ void set_ginja_channel_counts(u32 flags, u32 mask) {
     s32 i;
     if ((u32)(mask & 0x1903) != 0) {
         s32 n = flags & 3;
-        if ((u32)(model_render_flags & 0x80000) != 0) {
+        if ((model_render_flags & 0x80000) != 0) {
             s32 pre = ginja_material_cache.channel_offset;
             s32 post = ginja_material_cache.post_channel_count;
             ginja_material_cache.material_channel_count = n;
@@ -140,7 +140,7 @@ void set_ginja_channel_counts(u32 flags, u32 mask) {
     }
     if ((u32)(mask & 0xF0) != 0) {
         u8 n = (u32)(flags & 0xF0) >> 4;
-        if ((u32)(model_render_flags & 0x80000) != 0) {
+        if ((model_render_flags & 0x80000) != 0) {
             s32 pre = ginja_material_cache.texgen_offset;
             s32 post = ginja_material_cache.post_texgen_count;
             ginja_material_cache.material_texgen_count = n;
@@ -161,7 +161,7 @@ void set_ginja_channel_counts(u32 flags, u32 mask) {
     }
     if ((u32)(mask & 0xF0000) != 0) {
         u8 n = (u32)(flags & 0xF0000) >> 16;
-        if ((u32)(model_render_flags & 0x80000) != 0) {
+        if ((model_render_flags & 0x80000) != 0) {
             s32 pre = ginja_material_cache.tev_stage_offset;
             s32 post = ginja_material_cache.post_tev_stage_count;
             ginja_material_cache.material_tev_stage_count = n;
@@ -191,12 +191,12 @@ void set_ginja_material_color(u32 v, u32 changed) {
     ginja_material_cache.material_color.g = (v & 0xFF0000) >> 16;
     ginja_material_cache.material_color.b = (v & 0xFF00) >> 8;
     ginja_material_cache.material_color.a = v & 0xFF;
-    if ((u32) (ginja_draw_flags & 2) != 0U) {
+    if ((ginja_draw_flags & 2) != 0) {
         GXSetChanMatColor(GX_COLOR0A0, fallback);
-    } else if ((u32) (model_render_flags & 0x10) != 0U) {
+    } else if ((model_render_flags & 0x10) != 0) {
         convert_color_f32_to_u8(&model_material_color, &converted);
         GXSetChanMatColor(GX_COLOR0A0, converted);
-    } else if ((u32) (model_render_flags & 0x20) != 0U) {
+    } else if ((model_render_flags & 0x20) != 0) {
         convert_color_u8_to_f32(mat, &add);
         add.a += model_material_color.a;
         add.r += model_material_color.r;
@@ -296,15 +296,15 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
             ginja_parameter_handlers[parameter->kind](parameter->value, changed);
         }
     }
-    if ((u32)(ginja_draw_flags & 2) != 0) {
+    if ((ginja_draw_flags & 2) != 0) {
         GXSetBlendMode(GX_BM_NONE, GX_BL_ZERO, GX_BL_ZERO, GX_LO_CLEAR);
-    } else if ((u32)(model_render_flags & 0x800000) != 0) {
+    } else if ((model_render_flags & 0x800000) != 0) {
         GXSetZCompLoc(GX_FALSE);
         GXSetZMode(GX_TRUE, GX_ALWAYS, GX_FALSE);
     } else if (ginja_material_cache.textured == 0) {
         u32 blend = ginja_material_cache.blend;
         GXBlendMode mode;
-        if ((u32)(model_render_flags & 0x8000) != 0) {
+        if ((model_render_flags & 0x8000) != 0) {
             blend = ginja_blend_override;
         }
         mode = (GXBlendMode)((blend & 0xC000) >> 14);
@@ -322,12 +322,12 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
         GXBlendFactor source = (GXBlendFactor)((blend & 0x3800) >> 11);
         GXBlendFactor destination = (GXBlendFactor)((blend & 0x700) >> 8);
         GXLogicOp operation = (GXLogicOp)(blend & 0xFF);
-        if ((u32)(model_render_flags & 0x400) != 0) {
+        if ((model_render_flags & 0x400) != 0) {
             GXSetBlendMode(mode, source, destination, operation);
             GXSetZCompLoc(GX_FALSE);
             GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
-        } else if ((u32)(model_render_flags & 1) != 0) {
-            if ((u32)(model_render_flags & 0x8000) != 0) {
+        } else if ((model_render_flags & 1) != 0) {
+            if ((model_render_flags & 0x8000) != 0) {
                 u16 texture = ginja_material_cache.texture & 0x1FFF;
                 u8 opaque = 1;
                 const u32 *format;
@@ -337,11 +337,11 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
                     ginja_draw_list_state |= 4;
                     return;
                 }
-                if ((u32)(model_render_flags & 0x10) != 0 &&
+                if ((model_render_flags & 0x10) != 0 &&
                     1.0f != model_material_color.a) {
                     opaque = 0;
                 }
-                if ((u32)(model_render_flags & 0x20) != 0 &&
+                if ((model_render_flags & 0x20) != 0 &&
                     0.0f != model_material_color.a) {
                     opaque = 0;
                 }
@@ -385,7 +385,7 @@ void apply_ginja_material_params(const GinjaDrawRecord *record) {
                     ginja_draw_list_state |= 4;
                     return;
                 }
-                if ((u32)(model_render_flags & 0x1000000) != 0 &&
+                if ((model_render_flags & 0x1000000) != 0 &&
                     (u32)(ginja_draw_flags & 2) == 0) {
                     GXSetBlendMode(mode, source, destination, operation);
                     GXSetZCompLoc(GX_FALSE);
@@ -498,7 +498,7 @@ void prepare_ginja_model(void) {
 }
 
 void end_ginja_model_draw(void) {
-    if ((u32) (ginja_draw_flags & 2) != 0) {
+    if ((ginja_draw_flags & 2) != 0) {
         enable_scene_fog();
         apply_scene_fog();
     }

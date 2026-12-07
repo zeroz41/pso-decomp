@@ -151,12 +151,12 @@ void lobby_timer_start(PppFsmTimer *timer) {
     if (timer != NULL) {
         state = timer->state;
         if ((state == 1) && (timer != NULL) && (state == 1)) {
-            timer->state = 0U;
+            timer->state = 0;
         }
         period = timer->period;
-        if (period != 0U) {
+        if (period != 0) {
             timer->timeout = period;
-            if (timer->timeout == 0U) {
+            if (timer->timeout == 0) {
                 timer->timeout = 1U;
             }
             get_time_ms(&timer->start_time);
@@ -415,7 +415,7 @@ s32 ppp_poll_input(void)
       ppp_rx_frame_ptr = 0;
       continue;
     }
-    if ((c == 0x7d) != 0U)
+    if (c == 0x7d)
     {
       ppp_rx_escape_pending |= 1;
       continue;

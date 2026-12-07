@@ -169,7 +169,7 @@ s32 get_network_adapter_type(s32 *out_type) {
             cached_adapter_type = 2U;
             break;
         case 67240448:
-            if (exi_read_status_byte() == 0U) {
+            if (exi_read_status_byte() == 0) {
                 *out_type = 5;
                 cached_adapter_type = 5U;
             } else {

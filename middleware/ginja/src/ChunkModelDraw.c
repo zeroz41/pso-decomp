@@ -362,16 +362,16 @@ void submit_chunk_material_color(s32 type, s16* data) {
     GXColor fallback = {0, 0, 0, 0x7F};
     GXColor converted;
     GXColor convertedAdd;
-    if ((u32)(((u8)type-0x10)&1)!=0U) {
+    if ((u32)(((u8)type-0x10)&1)!=0) {
         s16 gb=data[0],ar=data[1];
         color.a=(ar>>8)&255;
         color.r=(u8)ar;
         color.g=(gb>>8)&255;
         color.b=(u8)gb;
-        if ((u32)(model_render_flags&0x10)!=0U) {
+        if ((model_render_flags&0x10) != 0) {
             convert_color_f32_to_u8(&model_material_color,&converted);
             GXSetChanMatColor(GX_COLOR0A0, converted);
-        } else if ((u32)(model_render_flags&0x20)!=0U) {
+        } else if ((model_render_flags&0x20) != 0) {
             convert_color_u8_to_f32(&color,&add);
             add.a+=model_material_color.a;
             add.r+=model_material_color.r;
@@ -381,7 +381,7 @@ void submit_chunk_material_color(s32 type, s16* data) {
             GXSetChanMatColor(GX_COLOR0A0, convertedAdd);
         } else GXSetChanMatColor(GX_COLOR0A0, color);
     }
-    if ((u32)(ginja_draw_flags&2)!=0U) GXSetChanMatColor(GX_COLOR0A0, fallback);
+    if ((ginja_draw_flags&2) != 0) GXSetChanMatColor(GX_COLOR0A0, fallback);
 }
 
 void set_chunk_blend(u32 x) {
@@ -416,7 +416,7 @@ void setup_tev_passclr(void) {
 }
 
 void setup_chunk_tev_stages(void) {
-    if ((u32) (model_render_flags & 0x80000) != 0) {
+    if ((model_render_flags & 0x80000) != 0) {
         GXSetNumTevStages(chunk_tev_stage_extra + 1);
         GXSetNumTexGens(chunk_texgen_extra + 1);
     } else {
@@ -481,10 +481,10 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
         alpha_surface = current_render_context->textures->textures[chunk_texture_record_index].texture->surface;
         id = model_render_flags;
         if (((u32) (id & 0x10) != 0) && (1.0f != model_material_color.a)) {
-            material_opaque = 0U;
+            material_opaque = 0;
         }
         if (((u32) (id & 0x20) != 0) && (0.0f != model_material_color.a)) {
-            material_opaque = 0U;
+            material_opaque = 0;
         }
         if (alpha_surface->header.format == 0xEU) {
             if ((u32) (id & 0x400000) != 0) {
@@ -498,12 +498,12 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
         if ((u32) (id & 1) != 0) {
             alpha_reasons |= model_alpha_reason;
         }
-        if ((material_opaque != 0U) && (alpha_reasons != 0) && (src_factor == GX_BL_SRCALPHA) && (dst_factor == GX_BL_INVSRCALPHA)) {
+        if ((material_opaque != 0) && (alpha_reasons != 0) && (src_factor == GX_BL_SRCALPHA) && (dst_factor == GX_BL_INVSRCALPHA)) {
             if (chunk_render_flags != 0) {
                 chunk_render_flags |= 0x200;
             }
             GXSetBlendMode(blend_mode, src_factor, dst_factor, GX_LO_CLEAR);
-            if ((u32) (model_render_flags & 0x200000) != 0) {
+            if ((model_render_flags & 0x200000) != 0) {
                 GXSetZCompLoc(GX_FALSE);
                 GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
                 set_chunk_alpha_compare_ref(0);
@@ -524,7 +524,7 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
             } else {
                 GXSetBlendMode(blend_mode, src_factor, dst_factor, GX_LO_CLEAR);
                 GXSetZCompLoc(GX_FALSE);
-                if (material_opaque != 0U) {
+                if (material_opaque != 0) {
                     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
                 } else {
                     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
@@ -548,7 +548,7 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
             GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
         }
     }
-    if ((u32) (model_render_flags & 0x400) != 0) {
+    if ((model_render_flags & 0x400) != 0) {
         GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
     }
 }
@@ -593,7 +593,7 @@ void dispatch_chunk_polygon_list(s16 *list, ChunkCachedVertex *vertex_buffer) {
         } else {
             strip_size = *(u16 *)list++;
             strip_info = (s16)*list++;
-            if ((u32)(model_render_flags & 0x800) != 0) {
+            if ((model_render_flags & 0x800) != 0) {
                 struct MaskWord {
                     s16 value;
                 } masked;
@@ -691,7 +691,7 @@ void setup_model_draw_state(void *model) {
     Mtx34 scale;
     Mtx34 trans;
     Mtx34 m;
-    if ((u32) (ginja_draw_flags & 2) != 0) {
+    if ((ginja_draw_flags & 2) != 0) {
         disable_scene_fog();
         apply_scene_fog();
     }
@@ -702,7 +702,7 @@ void setup_model_draw_state(void *model) {
     chunk_strip_dirty_flags = -1;
     GXLoadPosMtxImm(identity_matrix, 0);
     GXLoadNrmMtxImm(identity_matrix, 0);
-    if ((u32) (model_render_flags & 0x100000) != 0) {
+    if ((model_render_flags & 0x100000) != 0) {
         PSMTXScale(scale, -0.5f, -0.5f, 0.0f);
         PSMTXTrans(trans, 0.5f, 0.5f, 1.0f);
         PSMTXConcat(scale, identity_matrix, m);
@@ -714,7 +714,7 @@ void setup_model_draw_state(void *model) {
 }
 
 void end_chunk_draw(void) {
-    if ((u32) (ginja_draw_flags & 2) != 0) {
+    if ((ginja_draw_flags & 2) != 0) {
         enable_scene_fog();
         apply_scene_fog();
     }
