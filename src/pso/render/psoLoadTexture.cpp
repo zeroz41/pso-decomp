@@ -9,7 +9,6 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/byteswap.h"
-#include "pso/system/TLanguage.h"
 #include "pso/network/TProtocol.h"
 #include "pso/system/TGStream.h"
 #include "pso/network/TLobby.h"
@@ -38,7 +37,7 @@
 
 // A GVM texture archive's header ("GVMH").
 
-u8 *language_read_cursor;
+u8 *gvm_read_cursor;
 
 TTextureWave::TTextureWave(NJS_TEXLIST *list) {
     phase = 0;
@@ -135,31 +134,31 @@ void TTextureWave::update_texture_wave_image() {
     }
 }
 
-s32 TLanguage::read_u16_le() {
-    s32 lo = *language_read_cursor++;
-    lo |= *language_read_cursor++ << 8;
+s32 read_u16_le() {
+    s32 lo = *gvm_read_cursor++;
+    lo |= *gvm_read_cursor++ << 8;
     return lo;
 }
 
-s32 TLanguage::read_u32_le() {
-    s32 v = *language_read_cursor++;
-    v |= *language_read_cursor++ << 8;
-    v |= *language_read_cursor++ << 16;
-    v |= *language_read_cursor++ << 24;
+s32 read_u32_le() {
+    s32 v = *gvm_read_cursor++;
+    v |= *gvm_read_cursor++ << 8;
+    v |= *gvm_read_cursor++ << 16;
+    v |= *gvm_read_cursor++ << 24;
     return v;
 }
 
-void TLanguage::read_into_buffer(void *destination, s32 length) {
-    move_data(destination, language_read_cursor, length);
-    language_read_cursor += length;
+void read_into_buffer(void *destination, s32 length) {
+    move_data(destination, gvm_read_cursor, length);
+    gvm_read_cursor += length;
 }
 
-int TLanguage::read_file_header(u8 *cursor, GvmFileHeader *hdr) {
-    language_read_cursor = cursor;
-    TLanguage::read_into_buffer(hdr, 4);
-    hdr->size = TLanguage::read_u32_le();
-    hdr->flags = TLanguage::read_u16_le();
-    hdr->count = TLanguage::read_u16_le();
+int read_file_header(u8 *cursor, GvmFileHeader *hdr) {
+    gvm_read_cursor = cursor;
+    read_into_buffer(hdr, 4);
+    hdr->size = read_u32_le();
+    hdr->flags = read_u16_le();
+    hdr->count = read_u16_le();
     bswap_32(&hdr->size);
     bswap_16(&hdr->flags);
     bswap_16(&hdr->count);
@@ -191,7 +190,7 @@ NJS_TEXLIST *LoadPvmFileTls(const char *name) {
         buf = tmp_buf_use_req("LoadPvmFileTls");
     }
     TGStream::gsSctLoadFile(name, buf);
-    count = TLanguage::read_file_header(buf, &hdr);
+    count = read_file_header(buf, &hdr);
     if (count == 0) {
         if (big != NULL) {
             safe_free(big);
@@ -208,19 +207,19 @@ NJS_TEXLIST *LoadPvmFileTls(const char *name) {
     str = (char *)(ent + count);
     for (; i < count; i++, ent++, str += 32) {
         ent->filename = str;
-        language_read_cursor += 2;
+        gvm_read_cursor += 2;
         if (hdr.flags & 1) {
-            TLanguage::read_into_buffer(str, 28);
+            read_into_buffer(str, 28);
             str[28] = 0;
         }
         if (hdr.flags & 2) {
-            language_read_cursor += 2;
+            gvm_read_cursor += 2;
         }
         if (hdr.flags & 4) {
-            language_read_cursor += 2;
+            gvm_read_cursor += 2;
         }
         if (hdr.flags & 8) {
-            language_read_cursor += 4;
+            gvm_read_cursor += 4;
         }
     }
     load_gvm_texture_archive(buf, res);

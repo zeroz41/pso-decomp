@@ -595,7 +595,7 @@ force_active:
   - komorebi_resource_descriptor
   - class_name__9TLanguage
   - class_name__13TLazerFenceSw
-  - language_read_cursor
+  - gvm_read_cursor
   - battle_alive_table
   - card_list_selected_index__6TLobby
   - card_list_window__6TLobby
@@ -13100,12 +13100,12 @@ force_active:
   - read_byte__24TMessageWindowControllerFv
   - read_byte_advance__6TLobbyFv
   - read_data_sync__FP10AdxfHandlelPv
-  - read_file_header__9TLanguageFPUcP13GvmFileHeader
-  - read_into_buffer__9TLanguageFPvl
+  - read_file_header__FPUcP13GvmFileHeader
+  - read_into_buffer__FPvl
   - read_stream_u16__Fv
   - read_stream_u8__Fv
-  - read_u16_le__9TLanguageFv
-  - read_u32_le__9TLanguageFv
+  - read_u16_le__Fv
+  - read_u32_le__Fv
   - rebuildTechniqueList__19TWindowSubTechniqueFP11TWindowMenul
   - rebuild_all__6TLobbyFPUc
   - rebuild_area_keep_players__Fv
