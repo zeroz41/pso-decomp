@@ -157,10 +157,9 @@ void TObjDFDemo1::render() {
 
 void TObjDFDemo1::draw_fading_model() {
     f32 max;
-    f32 alpha;
+    f32 alpha = 1.0f;
     f32 f;
     s32 i;
-    alpha = 1.0f;
     if (timer >= 136) {
         return;
     }
@@ -196,13 +195,12 @@ void TObjDFDemo1::draw_fading_model() {
 }
 
 void TObjDFDemo1::draw_zanzo_parts() {
-    f32 alpha;
+    f32 alpha = 1.0f;
     s32 i;
     s16 *col;
     f32 f;
     DFDemo1NodeColor *e;
     s32 j;
-    alpha = 1.0f;
     if (timer <= 124) {
         return;
     }

@@ -365,9 +365,8 @@ void TBoss4DarkFalz::init_state() {
 }
 
 void TBoss4DarkFalz::update_countdown_shrink() {
-    f32 ratio;
+    f32 ratio = 1.0f - ((f32)state_timer / 114.0f);
     s32 timer;
-    ratio = 1.0f - ((f32)state_timer / 114.0f);
     set_fade(0xFFFFFF, ratio * (ratio * (ratio * ratio)));
     timer = state_timer - 1;
     state_timer = timer;
@@ -385,9 +384,8 @@ void TBoss4DarkFalz::enter_demo_warp3() {
 
 void TBoss4DarkFalz::update_demo_warp3() {
     TBoss4FormSetData set_data;
-    f32 ratio;
+    f32 ratio = (f32)state_timer / 126.0f;
     s32 timer;
-    ratio = (f32)state_timer / 126.0f;
     set_fade(0xFFFFFF, ratio * (ratio * (ratio * ratio)));
     timer = state_timer - 1;
     state_timer = timer;

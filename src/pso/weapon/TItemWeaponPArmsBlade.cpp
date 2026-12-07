@@ -29,10 +29,8 @@ TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, TItemData *item) :
 }
 
 void TItemWeaponPArmsBlade::draw_held_model() {
-    s32 saved;
-    NJS_OBJECT *saved_model;
-    saved = get_photon_color_id();
-    saved_model = item_model;
+    s32 saved = get_photon_color_id();
+    NJS_OBJECT *saved_model = item_model;
     if (is_rand_below_threshold() == 0) {
         set_photon_color_id(8);
         item_render_state.set(4);

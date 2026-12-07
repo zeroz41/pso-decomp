@@ -306,9 +306,8 @@ s32 TObjCMMainMenu::get_creation_sprite_id(s32 sprite_id) {
 void draw_creation_ruler_lines(f32 fade) {
     NJS_POINT3COL d;
     u32 colors[32];
-    u32 c;
+    u32 c = ((u32)(24.0f * fade) << 24) | 0xFF0000 | 0xFFA0;
     s32 i;
-    c = ((u32)(24.0f * fade) << 24) | 0xFF0000 | 0xFFA0;
     for (i = 0; i < ARRAY_COUNT(colors); i++) {
         colors[i] = c;
     }

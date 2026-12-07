@@ -57,13 +57,11 @@ TLoadingCur::~TLoadingCur() {
 #pragma fp_contract on
 
 void TLoadingCur::run_task() {
-    f32 x;
-    f32 y;
+    f32 x = 0.0f;
+    f32 y = x;
     u32 flags;
     ControllerInputContext *p;
     f32 z;
-    x = 0.0f;
-    y = x;
     FUSED_ADD_TO(x, 0.0078125f, (f32)controller_input_state.controllers[0].stick_x);
     FUSED_SUB_FROM(y, 0.0078125f, (f32)controller_input_state.controllers[0].stick_y);
     FUSED_ADD_TO(x, 0.0078125f, (f32)controller_input_state.controllers[0].cstick_x);
@@ -141,9 +139,8 @@ void TLoadingCur::keep_on_screen() {
 }
 
 s32 TLoadingCur::calc_clamp_offset(const f32 *screen, NJS_POINT2 *push) {
-    f32 x;
+    f32 x = screen[0];
     f32 y;
-    x = screen[0];
     if (x < 30.0f) {
         push->x = 30.0f - x;
     } else if (x > 610.0f) {

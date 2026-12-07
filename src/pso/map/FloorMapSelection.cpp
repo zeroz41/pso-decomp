@@ -294,10 +294,9 @@ void init_episode2_floor_map_registry(void) {
 }
 
 void randomize_adventure_maps(void) {
-    FloorMapSelection *map;
+    FloorMapSelection *map = floor_map_registry;
     s32 main_phase;
     s32 i;
-    map = floor_map_registry;
     select_episode(selected_episode);
     main_phase = get_main_phase();
     if (is_split_screen_active() == 1) {

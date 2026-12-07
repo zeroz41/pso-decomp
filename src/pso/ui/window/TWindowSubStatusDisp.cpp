@@ -342,10 +342,9 @@ void TWindowSubStatusDisp::vt0() {
 }
 
 void TWindowSubStatusDisp::vt11() {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(client_index);
     player_stats *q;
     TWindowLayoutNumber *e;
-    p = get_player_by_client_id(client_index);
     if (p != NULL) {
         q = p->get_stats();
         if (q != NULL) {

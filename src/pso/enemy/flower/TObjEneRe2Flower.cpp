@@ -352,10 +352,9 @@ void TObjEneRe2Flower::start_hit_cooldown() {
 
 TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
     s32 n;
-    TObjPlayer *result;
+    TObjPlayer *result = NULL;
     TObjPlayer *p;
     s32 i;
-    result = NULL;
     n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);

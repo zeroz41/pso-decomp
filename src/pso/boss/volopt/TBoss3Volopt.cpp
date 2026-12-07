@@ -371,9 +371,8 @@ TBoss3Volopt::~TBoss3Volopt() {
 }
 
 void TBoss3Volopt::load_resources() {
-    s32 v2;
+    s32 v2 = TObjEneDD::check_v2_mode();
     BmlResource *resource;
-    v2 = TObjEneDD::check_v2_mode();
     if (v2 != 0) {
         resource = new BmlResource(5, &bm_boss3_volopt_ap_resource_descriptor, 0, 0, NULL);
         boss3_volopt_resources = resource;

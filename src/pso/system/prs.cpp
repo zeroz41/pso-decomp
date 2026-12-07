@@ -43,13 +43,12 @@ u8 PrsDecoder::prs_read_byte_at(u32 offset) {
 }
 
 s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
-    s32 n;
+    s32 n = 0;
     s32 off;
     u32 size;
     u8 *p;
     u32 hi;
     u8 a;
-    n = 0;
     src = src_begin = in;
     dst = out;
     dst_begin = out;

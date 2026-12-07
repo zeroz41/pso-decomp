@@ -66,13 +66,12 @@ void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
     f32 scale;
     f32 lo;
     f32 hi;
-    f32 used;
+    f32 used = this->y / 21.0f + this->x / context->inner_w;
     f32 avail;
     f32 cur;
     f32 ratio;
     f32 sz;
     s32 col;
-    used = this->y / 21.0f + this->x / context->inner_w;
     used *= 7.5f;
     avail = 17.0f * ((f32)context->open_tick - used);
     if (avail <= 0.0f) {

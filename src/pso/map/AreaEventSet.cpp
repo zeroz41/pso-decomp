@@ -219,16 +219,14 @@ s32 set_floor_event_flags(s32 floor, s32 id, s32 flags) {
 }
 
 s32 export_floor_event_flags(s16 *dest) {
-    s32 ret;
+    s32 ret = count_floor_event_sync_bytes();
     FloorEventSet **t;
-    s16 *src;
+    s16 *src = dest;
     s32 i;
     s32 n;
     SetDestroyEventRecord *r;
     s32 j;
     s16 tmp;
-    ret = count_floor_event_sync_bytes();
-    src = dest;
     t = floor_event_sets;
     i = 0;
     do {
@@ -287,11 +285,10 @@ s32 count_floor_event_sync_bytes() {
 void clear_floor_event_flags(void) {
     FloorEventSet **t;
     FloorEventSet *set;
-    s32 i;
+    s32 i = 0;
     s32 n;
     SetDestroyEventRecord *r;
     s32 j;
-    i = 0;
     t = floor_event_sets;
     do {
         set = t[i];

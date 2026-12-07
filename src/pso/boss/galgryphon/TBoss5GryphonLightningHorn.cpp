@@ -119,10 +119,9 @@ void TBoss5GryphonLightningHorn::apply_lightning_effect() {
     Vec wing;
     Vec hit;
     Vec dir;
-    TBoss5Gryphon *inst;
+    TBoss5Gryphon *inst = TBoss5Gryphon::get_instance();
     s32 i;
     TObjPlayer *c;
-    inst = TBoss5Gryphon::get_instance();
     if (inst != NULL) {
         i = 0;
         do {

@@ -228,12 +228,10 @@ void TeneFakeTecThunderEff::build_beam_points() {
     case 0: {
         f32 u;
         f32 k;
-        f32 inv;
+        f32 inv = 1.0f / delta.x;
         f32 e2;
-        f32 e1;
+        f32 e1 = delta.y;
         f32 v;
-        inv = 1.0f / delta.x;
-        e1 = delta.y;
         e2 = delta.z;
         k = 5.0f;
         for (i = 0; i < point_count; i++) {
@@ -249,12 +247,10 @@ void TeneFakeTecThunderEff::build_beam_points() {
     }
     case 1: {
         f32 u;
-        f32 inv;
+        f32 inv = 1.0f / delta.y;
         f32 e2;
-        f32 e1;
+        f32 e1 = delta.z;
         f32 v;
-        inv = 1.0f / delta.y;
-        e1 = delta.z;
         e2 = delta.x;
         f32 k = 5.0f;
         for (i = 0; i < point_count; i++) {
@@ -270,12 +266,10 @@ void TeneFakeTecThunderEff::build_beam_points() {
     }
     case 2: {
         f32 u;
-        f32 inv;
+        f32 inv = 1.0f / delta.z;
         f32 e2;
-        f32 e1;
+        f32 e1 = delta.x;
         f32 v;
-        inv = 1.0f / delta.z;
-        e1 = delta.x;
         e2 = delta.y;
         f32 k = 5.0f;
         for (i = 0; i < point_count; i++) {

@@ -111,10 +111,9 @@ void register_actor_light(s32 id, TObjLight *light) {
 }
 
 void publish_light_direction_color(u32 id, const Vec *dir, NJS_ARGB *color) {
-    s32 add;
+    s32 add = 1;
     s32 i;
     ActorLight *e;
-    add = 1;
     if (light_count < ARRAY_COUNT(light_table)) {
         for (i = 0; i < ARRAY_COUNT(light_table); i++) {
             e = &light_table[i];
@@ -142,10 +141,9 @@ void publish_light_direction_color(u32 id, const Vec *dir, NJS_ARGB *color) {
 
 void publish_actor_light_scalars(u32 id, f32 intensity, f32 ambient) {
     s32 count = light_count;
-    s32 add;
+    s32 add = 1;
     s32 i;
     ActorLight *e;
-    add = 1;
     if (count < ARRAY_COUNT(light_table)) {
         for (i = 0; i < ARRAY_COUNT(light_table); i++) {
             if (id == light_table[i].id) {

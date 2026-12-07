@@ -129,7 +129,7 @@ s32 Lzss::encode(void *src, s32 size, u8 *dst) {
     u8 code_buf[17];
     char msg[256];
     s32 t0;
-    LzssHeader *header;
+    LzssHeader *header = (LzssHeader *)dst;
     s32 len;
     s32 code_buf_ptr;
     u8 mask;
@@ -139,7 +139,6 @@ s32 Lzss::encode(void *src, s32 size, u8 *dst) {
     s32 m;
     s32 i;
     s32 t1;
-    header = (LzssHeader *)dst;
     t0 = get_coarse_time();
     set_range((u8 *)src, size, dst + sizeof(LzssHeader));
     init_tree();

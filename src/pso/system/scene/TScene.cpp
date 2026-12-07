@@ -217,9 +217,8 @@ void TScene::load_scene_data(const char *name) {
 
 void TScene::load_scene_rel_file(const char *name) {
     char id[40];
-    floor_area area;
+    floor_area area = get_current_floor_area();
     s32 size;
-    area = get_current_floor_area();
     scene_material_root = NULL;
     size = 0;
     map_rel_load_buffer = NULL;
@@ -1236,12 +1235,11 @@ s32 TScene::check_object_in_view_cone(SceneMaterialSection *section, Vec *pos, V
     Vec b;
     f32 r2;
     f32 g2;
-    f32 k;
+    f32 k = 0.0f;
     f32 z;
     f32 x;
     f32 dist2;
     f32 d;
-    k = 0.0f;
     x = section->position.x;
     a.x = x;
     a.y = k;
@@ -1434,10 +1432,9 @@ void TScene::update_room_visibility_from_camera() {
     RoomVisibilityEntry *e;
     s16 *ids;
     SceneMaterialSection *room;
-    s32 sec;
+    s32 sec = find_section_at_position(&camera_ctrl_instance->pos);
     s32 i;
     f32 d;
-    sec = find_section_at_position(&camera_ctrl_instance->pos);
     if (sec < 0) {
         cull_sections_within_map_radius();
         return;
@@ -1526,9 +1523,8 @@ void TScene::update_records_in_range() {
 
 void TScene::update_room_object_visibility(SceneMaterialSection *room) {
     SceneMaterialStatic *object;
-    s32 i;
+    s32 i = 0;
     SceneMaterialAnimated *anim;
-    i = 0;
     room->flags |= 0x10000;
     for (object = room->objects; i < room->count; i++, object++) {
         if (object->node != NULL) {
@@ -1642,16 +1638,14 @@ void TScene::tick_material_fmt1() {
     }
     room = scene_material_root->sections;
     for (section = 0; section < scene_material_root->count; section++, room++) {
-        SceneMaterialStatic *o2;
+        SceneMaterialStatic *o2 = room->objects;
         s32 k;
-        o2 = room->objects;
         for (k = 0; k < room->count; k++, o2++) {
             o2->flags &= ~0x20000;
         }
         {
-            SceneMaterialAnimated *a2;
+            SceneMaterialAnimated *a2 = room->animated;
             s32 k2;
-            a2 = room->animated;
             for (k2 = 0; k2 < room->animatedCount; k2++, a2++) {
                 a2->flags &= ~0x20000;
             }
@@ -1739,16 +1733,14 @@ void TScene::tick_material_fmt2() {
     }
     room = scene_material_root->sections;
     for (section = 0; section < scene_material_root->count; section++, room++) {
-        SceneMaterialStatic *o2;
+        SceneMaterialStatic *o2 = room->objects;
         s32 k;
-        o2 = room->objects;
         for (k = 0; k < room->count; k++, o2++) {
             o2->flags &= ~0x20000;
         }
         {
-            SceneMaterialAnimated *a2;
+            SceneMaterialAnimated *a2 = room->animated;
             s32 k2;
-            a2 = room->animated;
             for (k2 = 0; k2 < room->animatedCount; k2++, a2++) {
                 a2->flags &= ~0x20000;
             }

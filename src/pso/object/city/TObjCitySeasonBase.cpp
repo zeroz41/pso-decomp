@@ -84,9 +84,8 @@ BmlResource *TObjCitySeasonBase::get_anim_frame() {
 }
 
 s32 TObjCitySeasonBase::advance_anim_time(s32 motion, f32 step) {
-    BmlResource *resource;
+    BmlResource *resource = get_anim_frame();
     f32 last_frame;
-    resource = get_anim_frame();
     if (resource != NULL) {
         last_frame = resource->motions[motion].motion->nbFrame - 1;
         anim_time += step;

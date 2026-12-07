@@ -315,9 +315,8 @@ TItemList *TPlyItem::start_inventory_update(int key) {
 }
 
 void TItemList::destroy_subobjects_recursive() {
-    TItemList *p;
+    TItemList *p = (TItemList *)m_down;
     TItem *o;
-    p = (TItemList *)m_down;
     while (p != NULL) {
         if (is_item_valid(p)) {
             o = p->get_owner_if_alive();
@@ -519,11 +518,10 @@ int TPlyItem::run_and_get_result(s32 *out) {
 }
 
 s32 TPlyItem::swap_items(s32 item_id, s32 other_id) {
-    TItemList *node_a;
+    TItemList *node_a = start_inventory_update(item_id);
     TItemList *node_b;
     TItem *item_a;
     TItem *item_b;
-    node_a = start_inventory_update(item_id);
     if (node_a == NULL) {
         return 0;
     }
@@ -552,11 +550,10 @@ InventorySortEntry &InventorySortEntry::operator=(InventorySortEntry &other) {
 
 void InventorySortBuffer::sort_by_key() {
     InventorySortEntry t;
-    s32 n;
+    s32 n = count;
     s32 j;
     InventorySortEntry *p;
     InventorySortEntry *q;
-    n = count;
     while (--n > 0) {
         p = items;
         for (j = 0; j < n; p++, j++) {
@@ -718,12 +715,11 @@ s32 selected_character_has_item(s32 id) {
 }
 
 void remove_list_entry_by_id(s32 id) {
-    TPlyInventory *selected;
+    TPlyInventory *selected = reinterpret_cast<TPlyInventory *>(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
     s32 i;
     s32 n;
     TPlyInventoryItem *p;
     s32 rem;
-    selected = reinterpret_cast<TPlyInventory *>(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
     if (selected != NULL) {
         p = selected->get_items();
         n = selected->m_num_items;

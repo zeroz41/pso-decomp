@@ -39,9 +39,8 @@ void TWindowShop::run_task() {
 }
 
 void TWindowShop::render() {
-    WindowDrawContext *context;
+    WindowDrawContext *context = get_draw_context();
     s32 n;
-    context = get_draw_context();
     draw_window_frame(context);
     draw_visible_window_entries(this, &entry_list, context);
     if (!(this->state_flags & 0x80)) {

@@ -73,9 +73,8 @@ void TChCrTagInformation::render() {
 }
 
 void TChCrTagInformation::draw_char_info_sprites() {
-    f32 alpha;
+    f32 alpha = 0.0f;
     s32 c;
-    alpha = 0.0f;
     if (m_fade >= 0.5f) {
         alpha = (m_fade - 0.5f) / 0.5f;
     }

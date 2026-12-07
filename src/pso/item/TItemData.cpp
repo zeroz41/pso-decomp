@@ -378,11 +378,9 @@ void TItemData::format_item_name(char *buf) {
 
 const char *format_item_description(TItemData *item) {
     const char *format;
-    UnitPmtEntry *p;
-    char *out;
+    UnitPmtEntry *p = (UnitPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
+    char *out = get_item_chunk_buffer(0);
     s32 name;
-    p = (UnitPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
-    out = get_item_chunk_buffer(0);
     if (p != NULL && out != NULL) {
         format = NULL;
         if (item->is_wrapped()) {
@@ -458,14 +456,13 @@ void TItemData::init() {
 s32 TItemData::calc_price() {
     WeaponParams *weapon;
     ArmorPmtEntry *armor;
-    s32 price;
+    s32 price = 0;
     f32 coef;
     f32 power;
     f32 atp;
     f32 stars;
     s32 bonus;
     s32 i;
-    price = 0;
     switch (data1.data_u8[0]) {
     case ITEM_TYPE_WEAPON:
         if (data1.data_u8[4] & 0x80) {
@@ -606,9 +603,8 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
     TItem *first_3;
     TItem *second_2;
     TItem *second_3;
-    u8 weapon_type;
+    u8 weapon_type = this->data1.data_u8[1];
     TItem *item;
-    weapon_type = this->data1.data_u8[1];
     multiplier = 1.0f;
     switch ((s32)weapon_type) {
     case 1:
@@ -652,7 +648,7 @@ f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
 }
 
 f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
-    f32 v;
+    f32 v = 1.0f;
     TItem *b1;
     TItem *a1;
     TItem *a2;
@@ -668,7 +664,6 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
     TObjPlayer *other;
     TItem *armor;
     u8 c;
-    v = 1.0f;
     switch (data1.data_u8[2]) {
     case 24:
         found = 0;
@@ -759,9 +754,8 @@ f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
     TItem *weapon_3;
     TItem *partner_2;
     TItem *partner_3;
-    u8 set_id;
+    u8 set_id = this->data1.data_u8[2];
     TItem *weapon;
-    set_id = this->data1.data_u8[2];
     multiplier = 1.0f;
     switch ((s32)set_id) {
     case 26:
@@ -1477,10 +1471,9 @@ void TItemData::add_shield_stat_contribution(TObjPlayer *player, AttackParams *a
 
 void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
                                       player_stats *stats, EquipHpTpBonus *hp_tp) {
-    UnitPmtEntry *parm;
+    UnitPmtEntry *parm = (UnitPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     s32 kind;
     s16 amount;
-    parm = (UnitPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     if (parm != NULL && stats != NULL && params != NULL) {
         kind = parm->stat;
         amount = parm->stat_amount + get_unit_modifier(this);

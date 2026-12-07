@@ -603,10 +603,9 @@ void TAdChrSelBSlotGC::check_cancel_and_close() {
 }
 
 void TAdChrSelBSlotGC::wait_format_failed_dismiss() {
-    TWindowMessageYesNo *confirm;
+    TWindowMessageYesNo *confirm = format_confirm;
     TWindowBase *window;
     ControllerInputContext *context;
-    confirm = format_confirm;
     if (confirm != NULL) {
         confirm->close();
         format_confirm = NULL;

@@ -55,9 +55,8 @@ void launch_browser(s32 use_modem_url) {
 
 s32 launch_switcher_dol(const char *url) {
     char buf[256];
-    s32 r;
+    s32 r = get_resource_file_size(switcher_dol_filename);
     u8 *v;
-    r = get_resource_file_size(switcher_dol_filename);
     read_disc_file(switcher_dol_filename, v = resource_decompress_buffer);
     VISetBlack(1);
     VIFlush();

@@ -43,9 +43,8 @@ s32 TBoss2Tentacle::segment_point_defaults[14];
 
 void TBoss2Tentacle::load_shared_model() {
     NJS_OBJECT *src;
-    NJS_OBJECT *dst;
+    NJS_OBJECT *dst = tentacle_model_nodes;
     s32 i;
-    dst = tentacle_model_nodes;
     boss2_tentacle_model = boss2_derolle_resource->models[4].model;
     src = boss2_tentacle_model;
     motion_data = boss2_derolle_resource->motions[17].motion;

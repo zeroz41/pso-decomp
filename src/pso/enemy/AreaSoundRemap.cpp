@@ -28,10 +28,9 @@ AreaSoundRemapEntry area_sound_remap_table_b[] = {
 };
 
 s32 remap_area_sound_id(s32 sound_id, s32 rt_index) {
-    floor_area area;
+    floor_area area = get_current_floor_area();
     s32 base;
     s32 start;
-    area = get_current_floor_area();
     if (get_episode() != EPISODE_1) {
         if (area != AREA_VR_TEMPLE_ALPHA && area != AREA_VR_TEMPLE_BETA && area != AREA_VR_SPACESHIP_ALPHA &&
             area != AREA_VR_SPACESHIP_BETA && area != AREA_SEASIDE_NIGHT && area != AREA_TOWER) {

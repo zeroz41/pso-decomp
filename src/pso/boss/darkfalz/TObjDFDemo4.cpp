@@ -165,9 +165,8 @@ void TObjDFDemo4::render() {
 }
 
 void TObjDFDemo4::draw_zanzo_parts() {
-    f32 alpha;
+    f32 alpha = 1.0f;
     s32 i;
-    alpha = 1.0f;
     if (timer > 76) {
         return;
     }

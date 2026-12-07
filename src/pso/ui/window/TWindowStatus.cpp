@@ -136,14 +136,13 @@ void TWindowStatus::draw_background(WindowDrawContext *context) {
 }
 
 void TWindowStatus::update_hp_tp_values() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(get_width());
     TWindowLayoutCountingNumber *charge;
     TWindowLayoutNumber *current;
     TWindowLayoutNumber *maximum;
     WindowTextEntry *label;
     WindowTextEntry *slash;
     s32 color;
-    player = get_player_by_client_id(get_width());
     if (player != NULL) {
         current = (TWindowLayoutNumber *)get_array_entry(7);
         maximum = (TWindowLayoutNumber *)get_array_entry(9);

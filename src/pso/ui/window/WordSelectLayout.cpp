@@ -95,12 +95,10 @@ void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {
     f32 inner_left;
     f32 inner_left_u;
     f32 right_u;
-    f32 right;
+    f32 right = x + width;
     f32 bottom_v;
     f32 top_v;
-    f32 left_u;
-    right = x + width;
-    left_u = window_dd_texel_scale * x;
+    f32 left_u = window_dd_texel_scale * x;
     top_v = window_dd_texel_scale * y;
     points[0].x = left_u;
     bottom_v = window_dd_texel_scale * (window_dd_row_height + y);

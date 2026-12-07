@@ -435,9 +435,8 @@ void TWindowCtrlMain::reset_all(s32) {
 }
 
 void TWindowCtrlMain::free_all_windows() {
-    TObject *root;
+    TObject *root = window_task_root;
     s32 i;
-    root = window_task_root;
     window_task_root = NULL;
     if (window_clip_out_instance != NULL) {
         delete window_clip_out_instance;
@@ -492,9 +491,8 @@ TWindowCtrlMain::TWindowCtrlMain() : TObject(tl_fadeafter) {
 }
 
 TWindowCtrlMain::~TWindowCtrlMain() {
-    TObject *root;
+    TObject *root = window_task_root;
     s32 i;
-    root = window_task_root;
     window_task_root = NULL;
     if (window_clip_out_instance != NULL) {
         delete window_clip_out_instance;

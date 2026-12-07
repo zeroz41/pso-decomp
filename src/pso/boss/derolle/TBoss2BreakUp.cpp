@@ -138,11 +138,10 @@ void TBoss2JointBreakUp::free_model() {
 
 TBoss2JointBreakUp::TBoss2JointBreakUp(TObject *parent, const Vec *pos) : TBoss2BreakUp(parent) {
     f32 alpha;
-    f32 spin_max;
+    f32 spin_max = breakup_spin_max;
     BreakupPiece *p;
     Vec *v;
     s32 i;
-    spin_max = breakup_spin_max;
     alpha = breakup_unit;
     for (i = 0, p = m_pieces; i < 19; i++, p++) {
         VecCopy(&p->pos, pos);
@@ -235,10 +234,9 @@ void TBoss2BodyBreakUp::free_model() {
 }
 
 TBoss2BodyBreakUp::TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]) : TBoss2BreakUp(parent) {
-    BreakupPiece *p;
+    BreakupPiece *p = m_pieces;
     s32 i;
     Vec *v;
-    p = m_pieces;
     m_matrix = matrix;
     push_matrix();
     set_matrix_identity(0);
@@ -286,11 +284,10 @@ void TBoss2BodyBreakUp::run_task() {
 
 void TBoss2BodyBreakUp::render() {
     NJS_OBJECT *n;
-    BreakupPiece *p;
+    BreakupPiece *p = m_pieces;
     s32 i;
     BmlModelEntry *models;
     NJS_OBJECT *mesh;
-    p = m_pieces;
     models = boss2_derolle_resource->models;
     mesh = models[5].model;
     {

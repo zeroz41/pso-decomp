@@ -49,13 +49,10 @@ f32 TObjCMProportion::get_right_trigger_ratio() {
 }
 
 void get_creation_pad_stick(s32 *angle, f32 *magnitude) {
-    f32 x;
-    f32 y;
+    f32 x = (f32)get_creation_pad()->stickX;
+    f32 y = (f32)get_creation_pad()->stickY;
     f32 d;
-    s32 ang;
-    x = (f32)get_creation_pad()->stickX;
-    y = (f32)get_creation_pad()->stickY;
-    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(x, -y));
+    s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(x, -y));
     d = newton_sqrtf(__fmadds(x, x, y * y)) / creation_stick_range;
     if (d > 1.0f) {
         d = 1.0f;
@@ -81,10 +78,9 @@ s32 creation_buttons_pressed(s32 mask) {
 }
 
 void update_creation_direction_repeat(void) {
-    s32 held;
+    s32 held = creation_input_state.held_buttons & (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT);
     s32 rest;
     s32 *p;
-    held = creation_input_state.held_buttons & (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT);
     creation_input_state.repeated_buttons = 0;
     if (held == 0) {
         creation_input_state.repeat_frames = 0;
@@ -111,9 +107,8 @@ void update_creation_direction_repeat(void) {
 }
 
 void TObjCMProportion::poll_pad_buttons() {
-    s32 old;
+    s32 old = creation_input_state.held_buttons;
     s32 i;
-    old = creation_input_state.held_buttons;
     creation_input_state.held_buttons = get_creation_pad()->held;
     if (!(creation_input_state.held_buttons & (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT))) {
         if (get_creation_pad()->stickX < -115) {

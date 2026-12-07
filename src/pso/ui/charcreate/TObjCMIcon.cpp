@@ -38,12 +38,11 @@ TObjCMIcon *TObjCMIcon::create(TObject *object) {
 #pragma fp_contract on
 
 void TObjCMIcon::run_task() {
-    CreationIconState *p;
+    CreationIconState *p = creation_icon_states;
     CreationIconGroup *g;
     s32 i;
     f32 v;
     f32 x;
-    p = creation_icon_states;
     for (i = 0; i < ARRAY_COUNT(creation_icon_states); i++, p++) {
         if (p->hidden == 0) {
             if ((p->fade += 0.16666667f) > 1.0f) {
@@ -89,7 +88,7 @@ void TObjCMIcon::render() {
     s32 i;
     s32 j;
     s32 id;
-    CreationIconState *e;
+    CreationIconState *e = creation_icon_states;
     CreationIconGroup *g;
     s32 n;
     s32 tid;
@@ -99,7 +98,6 @@ void TObjCMIcon::render() {
     f32 z;
     f32 depth;
     f32 x0;
-    e = creation_icon_states;
     for (i = 0; i < ARRAY_COUNT(creation_icon_states); i++, e++) {
         k = e->fade * e->fade;
         id = i;

@@ -79,11 +79,10 @@ s32 KeyboardTextBuffer::would_overflow_with(u16 ch) {
 s32 KeyboardTextBuffer::check_text_overflow(u16 *buf) {
     u32 x;
     u32 y;
-    u32 count;
+    u32 count = 0;
     u16 *p;
     s32 n;
     s32 c;
-    count = 0;
     y = 0;
     x = 0;
     p = buffer;
@@ -146,9 +145,8 @@ s32 KeyboardTextBuffer::measure_char_overflow(u16 code, u32 *x, u32 *y, u32 *cou
 
 void KeyboardTextBuffer::insert_char_slot() {
     u32 len;
-    u16 *p;
+    u16 *p = &buffer[cursor];
     u16 *q;
-    p = &buffer[cursor];
     len = 0;
     while ((s32)*p != 0) {
         p++;
@@ -163,9 +161,8 @@ void KeyboardTextBuffer::insert_char_slot() {
 
 void KeyboardTextBuffer::make_room_in_buffer(s32 pos, s32 n) {
     u32 len;
-    u16 *p;
+    u16 *p = &buffer[pos];
     u16 *q;
-    p = &buffer[pos];
     len = 0;
     while ((s32)*p != 0) {
         p++;
@@ -327,10 +324,9 @@ void KeyboardTextBuffer::insert_char(u16 ch) {
 }
 
 void KeyboardTextBuffer::set_text_from_string(const char *s) {
-    u16 *dst;
+    u16 *dst = buffer;
     s32 jp;
     s32 c;
-    dst = buffer;
     length = 0;
     cursor = length;
     if (s == NULL) {

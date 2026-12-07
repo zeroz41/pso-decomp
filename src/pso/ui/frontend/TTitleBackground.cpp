@@ -113,10 +113,8 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
 }
 
 void TTitleBackground::rotate_title_background_quad(TitleQuad *q, f32 *center, s32 angle, f32 radius) {
-    f32 sin_r;
-    f32 cos_r;
-    sin_r = radius * sin_table_lookup(angle);
-    cos_r = radius * cos_table_lookup(angle);
+    f32 sin_r = radius * sin_table_lookup(angle);
+    f32 cos_r = radius * cos_table_lookup(angle);
     q->x = __fmadds(0.5f, sin_r - cos_r, center[0]);
     q->y = __fnmsubs(0.5f, sin_r + cos_r, center[1]);
     q->bx = cos_r;

@@ -173,10 +173,9 @@ void TTecZondeEff::init_bolt_points() {
 
 void TTecZondeEff::randomize_bolt_jitter() {
     Vec *dir;
-    s32 axis;
+    s32 axis = calc_dominant_axis();
     s32 i;
     f32 k;
-    axis = calc_dominant_axis();
     dir = jitter_dirs;
     for (i = 0; i < point_count; i++, dir++) {
         calc_lightning_scatter_direction(axis, dir);
@@ -254,15 +253,11 @@ void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
 }
 
 s32 TTecZondeEff::project_lightning_points(Vec *out, f32 *strip_widths, f32 *strip_heights) {
-    f32 sy0;
-    f32 sx0;
-    f32 cx;
-    f32 cy;
+    f32 sy0 = screen_projection.distance;
+    f32 sx0 = screen_projection.distance * (480.0f / (480.0f * screen_projection.width));
+    f32 cx = screen_projection.center_x;
+    f32 cy = screen_projection.center_y;
     s32 i;
-    sy0 = screen_projection.distance;
-    sx0 = screen_projection.distance * (480.0f / (480.0f * screen_projection.width));
-    cx = screen_projection.center_x;
-    cy = screen_projection.center_y;
     for (i = 0; i < point_count; i++) {
         Vec v;
         f32 w;
@@ -294,17 +289,15 @@ s32 TTecZondeEff::build_lightning_strip(NJS_TEXTURE_VTX *out, Vec *pts, f32 *wid
     f32 ny;
     f32 dx;
     f32 dy;
-    f32 v;
+    f32 v = 0.0f;
     f32 inv;
     f32 ox;
     f32 oy;
-    f32 scale;
+    f32 scale = 1.0f;
     u32 color;
     NJS_TEXTURE_VTX *o;
     Vec *p;
     s32 i;
-    v = 0.0f;
-    scale = 1.0f;
     px = pts->x;
     py = pts->y;
     pz = pts->z;

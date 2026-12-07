@@ -303,10 +303,8 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
     s32 k;
     s32 n;
     s32 m;
-    s32 i;
-    s32 pos;
-    i = 0;
-    pos = i;
+    s32 i = 0;
+    s32 pos = i;
     n = src->count;
     if (n == 0) {
         buf[0] = i;
@@ -488,12 +486,10 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
 }
 
 s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 player) {
-    s32 pos;
+    s32 pos = 0;
     s32 id;
     s32 kind;
-    s32 n;
-    pos = 0;
-    n = src->count;
+    s32 n = src->count;
     if (n == 0) {
         buf[0] = 0;
         return 1;
@@ -641,9 +637,8 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             s1 = get_word_select_token_text(id);
         }
         if (n > 1) {
-            s32 found;
+            s32 found = 1;
             s32 cnt;
-            found = 1;
             id = src->ids[1];
             cnt = ws_word_form_lists[4].count;
             {
@@ -741,9 +736,8 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
     s32 k;
     s32 n;
     s32 i;
-    s32 pos;
+    s32 pos = i = 0;
     s32 s;
-    pos = i = 0;
     n = src->count;
     if (n == 0) {
         buf[0] = i;
@@ -986,9 +980,8 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         }
         break;
     case 4: {
-        s32 id;
+        s32 id = src->ids[0];
         s32 k;
-        id = src->ids[0];
         if (id != 0x2C8) {
             append_word_select_token(id, buf, &pos);
         }
@@ -1109,10 +1102,8 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
 }
 
 s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
-    s32 pos;
-    s32 n;
-    pos = 0;
-    n = entry->count;
+    s32 pos = 0;
+    s32 n = entry->count;
     if (n == 0) {
         buf[0] = 0;
         return 1;
@@ -1562,9 +1553,8 @@ void ws_data_load(void) {
 }
 
 s32 TWindowDD::get_initial_word_select_list() {
-    s32 list_base;
+    s32 list_base = 0;
     s32 offset;
-    list_base = 0;
     switch (get_word_select_context()) {
     case 0:
         list_base = 1;
@@ -1595,10 +1585,8 @@ s32 TWindowDD::get_initial_word_select_list() {
 void TWindowDD::render() {}
 
 s16 TWindowDD::read_indexed_value(s32 entry_index, s32 value_index) {
-    s16 result;
-    TWindowDDValueList *entry;
-    result = -1;
-    entry = get_entry(entry_index);
+    s16 result = -1;
+    TWindowDDValueList *entry = get_entry(entry_index);
     if (entry != NULL) {
         if ((value_index < 0) || (value_index >= entry->count)) {
             result = -1;
@@ -1610,10 +1598,8 @@ s16 TWindowDD::read_indexed_value(s32 entry_index, s32 value_index) {
 }
 
 s16 TWindowDD::read_resolved_value(s32 entry_id, s32 value_index) {
-    s16 result;
-    TWindowDDValueList *entry;
-    result = -1;
-    entry = get_element_ptr(entry_id);
+    s16 result = -1;
+    TWindowDDValueList *entry = get_element_ptr(entry_id);
     if (entry != NULL) {
         if ((value_index < 0) || (value_index >= entry->count)) {
             result = -1;
@@ -1651,8 +1637,8 @@ s32 TWindowDD::is_rememberable_word(s16 id) {
 
 void TWindowDD::build_player_word_lists() {
     s32 i;
-    s32 n;
-    s16 *list;
+    s32 n = 0;
+    s16 *list = word_select_lists[2].values;
     s32 j;
     s32 j2;
     s32 k;
@@ -1661,8 +1647,6 @@ void TWindowDD::build_player_word_lists() {
     s16 *l3;
     TObjPlayer *player;
     s16 v;
-    n = 0;
-    list = word_select_lists[2].values;
     list[n++] = 0x2c7;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         player = get_player_by_client_id(i);
@@ -2456,13 +2440,11 @@ void TWindowDD_WS_String::draw(WindowDrawContext *ctx, s32 idx, f32 offset) {
 void set_frame_row_vertices_y(WindowDrawContext *context, NJS_TEXTURE_VTX *vertices, s32 row) {
     s32 i;
     f32 hs;
-    f32 half;
+    f32 half = 0.5f * context->h;
     f32 v;
     f32 t0;
     f32 step;
-    f32 sc;
-    half = 0.5f * context->h;
-    sc = context->scale[1];
+    f32 sc = context->scale[1];
     t0 = context->y + half;
     step = window_dd_row_height * sc;
     hs = half * sc;
@@ -2482,11 +2464,10 @@ void set_frame_column_vertices_x(WindowDrawContext *context, NJS_TEXTURE_VTX *ve
     f32 inner_right;
     f32 half_scaled;
     f32 inner_left;
-    f32 half_width;
+    f32 half_width = 0.5f * context->w;
     f32 x;
     f32 right;
     f32 edge;
-    half_width = 0.5f * context->w;
     half_scaled = half_width * context->scale[0];
     center_x = context->x + half_width;
     x = (0, center_x - half_scaled);
@@ -2532,12 +2513,10 @@ void TWindowBase::calc_inner_rect(WindowDrawContext *context) {
     f32 y0;
     f32 ky;
     f32 x0;
-    f32 x;
-    f32 y;
+    f32 x = frame_position[0];
+    f32 y = frame_position[1];
     f32 w;
     f32 h;
-    x = frame_position[0];
-    y = frame_position[1];
     ky = window_dd_frame_margin_y;
     x0 = x + window_dd_frame_margin;
     w = frame_size[0];

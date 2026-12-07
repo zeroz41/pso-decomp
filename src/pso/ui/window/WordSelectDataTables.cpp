@@ -20,12 +20,11 @@ s32 lookup_item_category(s32 item) {
         { category3_ids, category3_id_count, 3 },
         { category4_ids, category4_id_count, 4 },
     };
-    s32 r;
+    s32 r = 5;
     s32 i;
     s32 j;
     ItemCategoryIds *e;
     const s32 *list;
-    r = 5;
     for (i = 0; i < ARRAY_COUNT(categories); i++) {
         e = &categories[i];
         list = e->ids;

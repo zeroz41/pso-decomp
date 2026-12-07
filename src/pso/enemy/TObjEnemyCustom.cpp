@@ -439,11 +439,9 @@ BOOL TObjEnemyCustom::find_target_in_range(f32 radius) {
 }
 
 BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {
-    u16 player;
-    u16 enemy;
+    u16 player = find_nearest_visible_player(this, NULL, radius);
+    u16 enemy = find_nearest_enemy(NULL, radius);
     f32 player_distance;
-    player = find_nearest_visible_player(this, NULL, radius);
-    enemy = find_nearest_enemy(NULL, radius);
     if (player == NO_ENTITY_ID) {
         targetId = NO_ENTITY_ID;
     } else if (enemy == NO_ENTITY_ID) {
@@ -465,10 +463,9 @@ u16 TObjEnemyCustom::find_nearest_enemy(Vec *out, f32 radius) {
     u16 best;
     s32 i;
     TObjChara *entity;
-    f32 best_distance;
+    f32 best_distance = radius * radius;
     f32 distance;
     u16 id;
-    best_distance = radius * radius;
     best = NO_ENTITY_ID;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         entity = (TObjChara *)TObjPlayer::get_player_data(i);
@@ -501,10 +498,9 @@ void TObjEneDubchik::target_nearest_player(f32 radius) {
     s32 count;
     u16 best;
     s32 i;
-    f32 best_distance;
+    f32 best_distance = radius * radius;
     f32 distance;
     TObjEnemyCustom *entity;
-    best_distance = radius * radius;
     best = NO_ENTITY_ID;
     if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         count = registered_player_count + registered_enemy_count;
@@ -530,9 +526,8 @@ u16 TObjEnemyCustom::pick_random_nearby_player(f32 radius) {
     s32 found;
     s32 count;
     s32 i;
-    f32 radius_sq;
+    f32 radius_sq = radius * radius;
     TObjEnemyCustom *entity;
-    radius_sq = radius * radius;
     found = 0;
     if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         count = registered_player_count + registered_enemy_count;
@@ -593,17 +588,13 @@ s32 is_local_client_floor_leader(void) {
 
 void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
     Vec eye;
-    f32 heading;
-    f32 best;
-    s32 angle;
-    s32 best_angle;
+    f32 heading = atan2_float(dir[0], dir[2]);
+    f32 best = 10.0f;
+    s32 angle = (s32)(RADIANS_TO_ANGLE * heading);
+    s32 best_angle = angle;
     s32 i;
     CsnHit *hit;
     f32 clearance;
-    heading = atan2_float(dir[0], dir[2]);
-    best = 10.0f;
-    angle = (s32)(RADIANS_TO_ANGLE * heading);
-    best_angle = angle;
     VecCopy(&eye, &position);
     eye.y += 5.0f;
     push_matrix_from(identity_matrix);

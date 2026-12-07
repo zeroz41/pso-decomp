@@ -57,12 +57,11 @@ TObjEZRopeBase::~TObjEZRopeBase() {
 
 void TObjEZRopeBase::init_ropes(TObjEZRopeSegment *segment_list, TObjEZRopeEnd *end_list,
                                 TObjEZRopeCollider *collider_list) {
-    s32 total;
+    s32 total = 0;
     TObjEZRopeSegment *s;
     TObjEZRopeEnd *p;
     Vec *out;
     s32 n;
-    total = 0;
     segments = segment_list;
     ends = end_list;
     colliders = collider_list;
@@ -89,9 +88,8 @@ void TObjEZRopeBase::update_ropes(Vec *gravity) {
     TObjEZRopeEnd *end;
     Vec *p;
     s32 n;
-    f32 zero;
+    f32 zero = 0.0f;
     f32 len;
-    zero = 0.0f;
     seg = segments;
     end = ends;
     p = points;
@@ -265,12 +263,10 @@ void copy_ezrope_collider(TObjEZRopeCollider *dst, TObjEZRopeCollider *src) {
 
 TObjHMS_EZRope_Player::TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec *ropes, TObjHMSColliderSpec *colliders)
     : TObjEZRopeBase(parent) {
-    s32 rope_count;
-    s32 collider_count;
+    s32 rope_count = 0;
+    s32 collider_count = 0;
     TObjHMSColliderSpec *collider;
     TObjHMSRopeSpec *rope;
-    rope_count = 0;
-    collider_count = 0;
     m_name = class_name;
     owner = parent;
     rope_specs = ropes;
@@ -290,9 +286,8 @@ TObjHMS_EZRope_Player::TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec
     }
     {
         TObjHMSRopeSpec *spec;
-        TObjEZRopeSegment *segment;
+        TObjEZRopeSegment *segment = segment_buffer;
         TObjEZRopeEnd *end;
-        segment = segment_buffer;
         spec = rope_specs;
         end = end_buffer;
         for (; spec->bone >= 0; spec++, segment++, end++) {

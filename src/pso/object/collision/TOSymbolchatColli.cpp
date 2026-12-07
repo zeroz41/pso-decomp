@@ -113,10 +113,8 @@ void TOSymbolchatColli::init_collision_params() {
     set_motion_params(&collision_stats);
     for (i = 0; i < ARRAY_COUNT(set_params); i++) {
         u32 v = set_params[i];
-        u32 hi;
-        u32 lo;
-        hi = v >> 16;
-        lo = (u16)v;
+        u32 hi = v >> 16;
+        u32 lo = (u16)v;
         if (symbolchat_colli_param_table[i] == 0) {
             hi = v >> 16;
             if (lo < 24) {

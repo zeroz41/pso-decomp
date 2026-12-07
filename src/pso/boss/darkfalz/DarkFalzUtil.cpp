@@ -53,10 +53,9 @@ void begin_alpha_blend(f32 alpha) {
 // Takes up to `damage` HP from the player in Dark Falz's arena and returns what was taken
 // (the arena twin of TBoss6PlotFalz::damage_player_hp).
 u32 drain_player_hp(u16 client, u32 damage) {
-    u32 drained;
+    u32 drained = damage;
     TObjPlayer *p;
     s32 hp;
-    drained = damage;
     if (client == NO_ENTITY_ID || (p = get_player_by_client_id(client)) == NULL || !is_player_in_boss_area(client)) {
         return 0;
     }

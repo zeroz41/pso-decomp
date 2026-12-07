@@ -120,9 +120,8 @@ void TLevelSelect::run_task() {
 }
 
 int TLevelSelect::count_unlocked_difficulties(void) {
-    u8 f;
+    u8 f = 0;
     int n;
-    f = 0;
     if (get_story_flag_in_bank(0, 0x35) != 0 || get_story_flag_in_bank(0, 0x57) != 0) {
         f = 1;
     }

@@ -301,10 +301,8 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
 }
 
 void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_8() {
-    f32 f;
-    s32 t;
-    f = 0.0f;
-    t = timer;
+    f32 f = 0.0f;
+    s32 t = timer;
     if (t > 285 && t < 428) {
         if (t >= 300 && t <= 428) {
             f = 1.0f;

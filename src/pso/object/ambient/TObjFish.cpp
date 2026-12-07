@@ -278,11 +278,9 @@ void TObjFish::run_task() {
         f->velocity.x *= 0.98f;
         f->velocity.z *= 0.98f;
         if (f->mode == 1) {
-            f32 ex;
+            f32 ex = f->target.x - f->pos.x;
             f32 ez;
-            f32 ey;
-            ex = f->target.x - f->pos.x;
-            ey = f->target.y - f->pos.y;
+            f32 ey = f->target.y - f->pos.y;
             ez = f->target.z - f->pos.z;
             if (__fmadds(ez, ez, __fmadds(ex, ex, ey * ey)) < 10000.0f) {
                 f->mode = 0;
@@ -395,9 +393,8 @@ void TObjFish::render() {
         }
         while (n-- != 0) {
             s16 a;
-            s16 *pa;
+            s16 *pa = &a;
             f32 r;
-            pa = &a;
             *pa = (s16)f->yaw - f->angle;
             if (*pa > 0) {
                 *pa -= ANGLE_DEGREES(90);

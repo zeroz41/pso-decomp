@@ -104,9 +104,8 @@ void TAdEnterPPPPassGC::open_keyboard_window() {
 }
 
 void TAdEnterPPPPassGC::update_password_input() {
-    char *buf;
+    char *buf = password_entry_keyboard_control->realloc_buffer();
     s32 cur;
-    buf = password_entry_keyboard_control->realloc_buffer();
     if ((text_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
         (text_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         delete[] buf;

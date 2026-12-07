@@ -107,11 +107,9 @@ void TObjDFDemo5::render() {
 }
 
 void TObjDFDemo5::draw_fading_motion() {
-    f32 alpha;
+    f32 alpha = 1.0f;
     f32 part_frame;
-    s32 t;
-    alpha = 1.0f;
-    t = timer;
+    s32 t = timer;
     if (t >= 240) {
         return;
     }

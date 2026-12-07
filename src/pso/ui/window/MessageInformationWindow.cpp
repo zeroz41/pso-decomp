@@ -8,9 +8,8 @@
 
 TWindowMessageInfomation *create_message_information_window(const NJS_POINT2 *position, const NJS_POINT2 *extent,
                                                             s32 client) {
-    WindowDescriptor *settings;
+    WindowDescriptor *settings = get_message_window_settings();
     TWindowMessageInfomation *window;
-    settings = get_message_window_settings();
     settings->flags |= 0x20;
     set_message_window_size(extent, 16);
     window = new TWindowMessageInfomation(position, client);

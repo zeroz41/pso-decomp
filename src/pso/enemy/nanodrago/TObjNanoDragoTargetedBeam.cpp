@@ -70,9 +70,8 @@ TObjNanoDragoTargetedBeam::~TObjNanoDragoTargetedBeam() {
 
 void TObjNanoDragoTargetedBeam::run_task() {
     Vec dir;
-    TObjCollidable *shooter;
+    TObjCollidable *shooter = find_entity_by_id(shooter_id);
     TObjChara *target;
-    shooter = find_entity_by_id(shooter_id);
     if (shooter == NULL) {
         queue_destruction();
         return;

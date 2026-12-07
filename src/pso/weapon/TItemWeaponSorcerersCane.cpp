@@ -109,10 +109,9 @@ void TItemWeaponSorcerersCane::update_weapon() {
 }
 
 void TItemWeaponSorcerersCane::transform_model_node() {
-    s32 player_list;
+    s32 player_list = get_model_node_counter();
     s32 scale_step;
     s32 step;
-    player_list = get_model_node_counter();
     switch (player_list) {
     case 1:
         begin_effect_render();

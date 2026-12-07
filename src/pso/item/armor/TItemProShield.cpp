@@ -255,11 +255,10 @@ void TItemProShield::apply_shield_effect_flags() {
 s32 TObjPlayer::count_nearby_players_with_shield(u16 idx, const TItemData *item) {
     s32 key;
     TObjPlayer *me;
-    s32 count;
+    s32 count = 0;
     u16 i;
     TObjPlayer *other;
     TItem *shield;
-    count = 0;
     me = get_player_by_client_id(idx);
     if (me != NULL && item != NULL) {
         key = me->get_floor();

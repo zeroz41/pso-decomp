@@ -125,13 +125,11 @@ void TItemEffOrgaFlowShot::update_position_from_velocity() {
 }
 
 void TItemEffOrgaFlowShot::update_segments() {
-    TrailStripVertex *dst;
-    TrailStripVertex *src;
+    TrailStripVertex *dst = &trail[0];
+    TrailStripVertex *src = &trail[1];
     f32 dx;
     f32 dz;
     s32 i;
-    dst = &trail[0];
-    src = &trail[1];
     trail[1].x = __fmadds(head_dir.x, spread, trail[3].x);
     trail[1].y = __fmadds(head_dir.y, spread, trail[3].y);
     trail[1].z = __fmadds(head_dir.z, spread, trail[3].z);

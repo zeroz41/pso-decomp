@@ -71,9 +71,8 @@ void copy_recv_port(void *dst, void *src) {
 }
 
 void find_and_load_com_card(u32 serial) {
-    s32 n;
+    s32 n = TLobby::get_com_card_data();
     s32 i;
-    n = TLobby::get_com_card_data();
     for (i = 0; i < n; i++) {
         if (serial == TLobby::get_com_card_entry(i)->get_serial())
             break;

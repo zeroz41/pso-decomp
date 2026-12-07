@@ -64,14 +64,13 @@ void clear_boss1_crater_instances(void) {
 void TObjBoss1Crater::free_resources() {}
 
 f32 calc_nearest_crater_distance(Vec *position) {
-    f32 best;
+    f32 best = 100000000.0f;
     s32 i;
     f32 x;
     f32 z;
     f32 d;
     f32 dx;
     f32 dz;
-    best = 100000000.0f;
     if (TObjBoss1Crater::instance_count == 0) {
         return 0.0f;
     }
@@ -106,9 +105,8 @@ s32 TObjBoss1Crater::is_count_below_limit() {
 }
 
 TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : TAttackCollider(parent, owner) {
-    f32 r;
+    f32 r = boss1_crater_attack_params.radius;
     s32 i;
-    r = boss1_crater_attack_params.radius;
     m_name = name;
     bodies->radius = r;
     VecCopy(&position, pos);
@@ -143,10 +141,9 @@ TObjBoss1Crater::~TObjBoss1Crater() {
 }
 
 void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, DirectAttackPayload *attack) {
-    s32 off;
+    s32 off = 0;
     s32 i;
     CollisionBody *body;
-    off = 0;
     for (i = 0; i < chara->body_count; i++) {
         body = (CollisionBody *)((u8 *)chara->bodies + off);
         if (body->flags & 0x04000000) {

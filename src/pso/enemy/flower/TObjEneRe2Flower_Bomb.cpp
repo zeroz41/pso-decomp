@@ -145,13 +145,11 @@ void TObjEneRe2Flower_Bomb::render() {
 // file's pool already holds 30.0.
 s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
                                                       AreaAttackHistory *history, f32 range) {
-    s32 result;
-    s32 flags;
+    s32 result = 0;
+    s32 flags = 0;
     TObjChara *p;
     s32 i;
     s32 ok;
-    result = 0;
-    flags = 0;
     if (this->owner == 0) {
         return 0;
     }

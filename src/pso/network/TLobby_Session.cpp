@@ -176,13 +176,10 @@ void TLobby::send_status_packet() {
 }
 
 void TBlockedSenders::collect_active_card_ids() {
-    GuildCardEntry *card;
-    u32 *p;
+    GuildCardEntry *card = TWindowSubComCard::get_card_slot(0);
+    u32 *p = blocked_senders;
     s32 i;
-    s32 n;
-    card = TWindowSubComCard::get_card_slot(0);
-    p = blocked_senders;
-    n = 0;
+    s32 n = 0;
     i = 0;
     do {
         if (!card->is_active()) {

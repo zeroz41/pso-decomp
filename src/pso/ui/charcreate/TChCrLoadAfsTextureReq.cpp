@@ -173,9 +173,8 @@ void TChCrLoadAfsTextureReq::start_read() {
 }
 
 void TChCrLoadAfsTextureReq::update_loading() {
-    s32 retry;
+    s32 retry = 0;
     s32 i;
-    retry = 0;
     switch (ADXF_GetStat(load_handle)) {
     case 1:
         if (++stop_count >= 3) {
@@ -219,7 +218,7 @@ void TChCrLoadAfsTextureReq::update_loading() {
 }
 
 s32 find_player_texture_name_ordinal(TChCrLoadAfsTextureReq *req) {
-    const char *name;
+    const char *name = req->textures->textures[req->index].filename;
     s32 count;
     s32 steps;
     s32 mid;
@@ -228,7 +227,6 @@ s32 find_player_texture_name_ordinal(TChCrLoadAfsTextureReq *req) {
     s32 i;
     f32 l2;
     s32 r;
-    name = req->textures->textures[req->index].filename;
     count = player_class_texture_archive_table[req->display_index].count;
     l2 = logf(2.0f);
     steps = (s32)ceil_to_float(logf(count) / l2) + 1;

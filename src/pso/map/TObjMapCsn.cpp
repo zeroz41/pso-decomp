@@ -70,11 +70,9 @@ s32 TObjMapCsn::build_box_triangles() {
     Vec *p2;
     s32 j;
     s32 i;
-    s8 *idx;
+    s8 *idx = map_csn_box_triangle_indices;
     CsnFace *t;
-    Vec *nrm;
-    idx = map_csn_box_triangle_indices;
-    nrm = map_csn_box_face_normals;
+    Vec *nrm = map_csn_box_face_normals;
     t = collision_faces;
     corners[0].x = -(0.5f * scale.x);
     corners[0].y = 0.0f;

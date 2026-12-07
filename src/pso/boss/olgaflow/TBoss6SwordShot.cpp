@@ -241,11 +241,10 @@ void TBoss6SwordWave::check_player_hits() {
 }
 
 void TBoss6SwordWave::spawn_wave_ring_particles() {
-    f32 circumference;
+    f32 circumference = 6.28f * outer_radius;
     f32 step_turns;
     s32 step;
     s32 angle;
-    circumference = 6.28f * outer_radius;
     if (circumference <= 1e-05f) {
         step_turns = 1.0f;
     } else {

@@ -181,11 +181,10 @@ void update_status_help_item(TWindowSimpleStatus *window) {
 void update_photon_blast_player_marker(WindowSpritePart *help, s32 client_id) {
     PhotonBlastChainCopy chain;
     s32 type;
-    u32 key;
+    u32 key = client_id;
     s32 r;
     s32 i;
     TObjPlayer *p;
-    key = client_id;
     type = -1;
     if (key != 0xFFFF) {
         r = get_photon_blast_chain(&chain, client_id);
@@ -268,9 +267,8 @@ void WindowTextEntry::show_player_name(s32 client_id) {
 }
 
 void TWindowSimpleStatus::update_hp_tp_level() {
-    WindowSpritePart *hp_label;
+    WindowSpritePart *hp_label = (WindowSpritePart *)this->get_array_entry(6);
     WindowSpritePart *tp_label;
-    hp_label = (WindowSpritePart *)this->get_array_entry(6);
     hp_label->color = this->update_hp_entry();
     tp_label = (WindowSpritePart *)this->get_array_entry(7);
     tp_label->color = this->update_hp_gauge();

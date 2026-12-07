@@ -12,12 +12,11 @@ THeap *scroll_win_chat_log_heap;
 char *chat_last_line_buffer;
 
 void copy_clipped_text(char *dst, const char *src, s32 size) {
-    s32 sjis;
+    s32 sjis = 0;
     const char *next;
     s32 len;
     s32 n;
     s8 c;
-    sjis = 0;
     if (dst != NULL && size > 0) {
         if (src == NULL || size <= 1) {
             *dst = 0;

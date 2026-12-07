@@ -293,9 +293,8 @@ void send_inter_level_warp_all(s32 value) {
 }
 
 void apply_to_players(s32 value, const Vec *pos, s32 heading) {
-    s32 client;
+    s32 client = 0;
     TObjPlayer *player;
-    client = 0;
     do {
         player = get_player_by_client_id(client);
         if ((player != NULL) && player->obj_isState3_324() && (player->get_npc_controller() != NO_ENTITY_ID)) {
@@ -342,9 +341,8 @@ void show_partner_chatter_for_key(s16 key) {
 
 void notify_partner_room_cleared(s32 room) {
     char *remark = npc_partner_dialogue_state[18].text;
-    s32 i;
+    s32 i = 0;
     TObjPlayer *player;
-    i = 0;
     do {
         player = get_player_by_client_id(i);
         if (player != NULL && player->obj_isState3_324() && room == player->get_room() &&
@@ -364,9 +362,8 @@ void quest_remove_npc_player(u16 client) {
 }
 
 void delete_npc_players() {
-    s32 i;
+    s32 i = 0;
     TObjPlayer *player;
-    i = 0;
     do {
         player = get_player_by_client_id(i);
         if (player != NULL && player->obj_isState3_324()) {
@@ -405,12 +402,11 @@ void send_stop_at_position(u16 id, const Vec *pos, s32 angle) {
 
 void quest_player_look_at_partner(u16 src) {
     G_StopAtPosition_6x3E cmd;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(src);
     TObjPlayer *partner;
     s32 i;
     s16 near_enemy;
     s32 angle;
-    player = get_player_by_client_id(src);
     if (player == NULL) {
         return;
     }
@@ -456,10 +452,9 @@ void quest_player_look_at_partner(u16 src) {
 
 void quest_player_face_actor(u16 src, u16 dst) {
     G_StopAtPosition_6x3E cmd;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(src);
     TObjPlayer *target;
     s32 angle;
-    player = get_player_by_client_id(src);
     if (player == NULL) {
         return;
     }
@@ -602,9 +597,8 @@ TNpcPartnerSpawner::TNpcPartnerSpawner(TObject *parent) : TObject(parent) {
 }
 
 TNpcPartnerSpawner::~TNpcPartnerSpawner() {
-    s32 i;
+    s32 i = 0;
     TObjPlayer *player;
-    i = 0;
     do {
         player = get_player_by_client_id(i);
         if (player != NULL) {

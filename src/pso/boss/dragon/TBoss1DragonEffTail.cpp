@@ -25,9 +25,8 @@ CollisionBody TBoss1DragonEffTail::collision_body_templates[17] = {
 
 TBoss1DragonEffTail::TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes)
     : TAttackCollider(NULL, dragon, TBoss1DragonEffTail::collision_body_templates, 17) {
-    CollisionBody *data;
+    CollisionBody *data = collision_body_templates;
     s32 i;
-    data = collision_body_templates;
     m_name = name;
     for (i = 1; i < 17; i++) {
         copy_collision_body(&bodies[i], data);

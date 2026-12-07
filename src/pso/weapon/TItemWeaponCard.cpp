@@ -231,9 +231,8 @@ void TItemWeaponDancingHitogata::on_equipped() {
 }
 
 void TItemWeaponDancingHitogata::update_weapon() {
-    s16 frames;
+    s16 frames = orbit_timer;
     s16 count;
-    frames = orbit_timer;
     frames += 1;
     orbit_timer = frames;
     if (frames == 150) {
@@ -256,12 +255,11 @@ void TItemWeaponDancingHitogata::update_orbit_points() {
     Vec *origin;
     f32 *center;
     s32 tilt;
-    s16 n;
+    s16 n = orbit_count;
     s32 angle;
     s32 step;
     s32 tilt_step;
     s32 count;
-    n = orbit_count;
     if (n != 0) {
         angle = orbit_angle;
         count = n;
@@ -318,13 +316,11 @@ void TItemWeaponDancingHitogata::draw_held_model() {
 }
 
 void TItemWeaponDancingHitogata::emit_marker_effects() {
-    Vec *origin;
+    Vec *origin = orbit_points;
     s32 angle;
     s32 step;
     s32 n;
-    s32 count;
-    origin = orbit_points;
-    count = orbit_count;
+    s32 count = orbit_count;
     n = count;
     angle = orbit_angle - owner->rotation.y;
     step = ANGLE_DEGREES(360) / count;

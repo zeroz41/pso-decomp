@@ -488,11 +488,10 @@ void TWindowDD::run_state() {
 void TWindowDD::begin_word_select_state() {
     TWindowDDStateEntry *entry;
     TWindowDDStateEntry *next_entry;
-    s32 next;
+    s32 next = next_state;
     s32 entry_flags;
     TWindowDD_WS_Word *word_window;
     TWindowDD_WS_Word *created;
-    next = next_state;
     if ((next == 20) || (next == 12)) {
         build_player_word_lists();
     }
@@ -571,14 +570,11 @@ void TWindowDD::advance_word_select_level() {
 }
 
 void TWindowDD::apply_entry_layout() {
-    TWindowDDStateEntry *prev;
-    TWindowDDStateEntry *entry;
-    TWindowDD_WS_Word *w;
+    TWindowDDStateEntry *prev = get_state_entry(state);
+    TWindowDDStateEntry *entry = get_state_entry(level_states[depth - 1]);
+    TWindowDD_WS_Word *w = init_last_child();
     TWindowDD_WS_Word *child;
     s32 id;
-    prev = get_state_entry(state);
-    entry = get_state_entry(level_states[depth - 1]);
-    w = init_last_child();
     if (w != NULL) {
         if (entry->flags & 1) {
             w->target_size[0] = wide_word_page_width;

@@ -222,9 +222,8 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
 
 void TWindowMessage::update_scroll() {
     f32 distance;
-    f32 target;
+    f32 target = target_scroll_y;
     f32 step;
-    target = target_scroll_y;
     distance = target - scroll_offset[1];
     step = 0.15f * distance;
     if (step < 15.0f) {
@@ -238,10 +237,8 @@ void TWindowMessage::update_scroll() {
 }
 
 void TWindowMessage::retire_scrolled_lines() {
-    WindowTextEntry *e;
-    TWindowMessageLine *m;
-    e = static_cast<WindowTextEntry *>(get_array_entry(oldest_line));
-    m = &lines[oldest_line];
+    WindowTextEntry *e = static_cast<WindowTextEntry *>(get_array_entry(oldest_line));
+    TWindowMessageLine *m = &lines[oldest_line];
     while (e->get_text() != 0 && e->y + e->height < scroll_offset[1]) {
         scroll_up_line(e);
         m->flags = 0;
@@ -298,9 +295,8 @@ void TWindowMessage::update_line_timers() {
 }
 
 void TWindowMessage::advance_reveal_cursor() {
-    WindowTextEntry *e;
+    WindowTextEntry *e = static_cast<WindowTextEntry *>(get_array_entry(reveal_line));
     s32 t;
-    e = static_cast<WindowTextEntry *>(get_array_entry(reveal_line));
     while (e->get_text() != 0 && (e->flags & 0x10)) {
         t = reveal_line + 1;
         reveal_line = t;
@@ -320,9 +316,8 @@ void TWindowMessage::advance_reveal_cursor() {
 
 void TWindowMessage::scroll_up_line(WindowTextEntry *entry) {
     f32 d;
-    s32 i;
+    s32 i = 0;
     WindowTextEntry *line;
-    i = 0;
     d = 2.0f + entry->height;
     this->target_scroll_y -= d;
     this->scroll_offset[1] -= d;

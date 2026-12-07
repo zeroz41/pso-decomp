@@ -99,10 +99,9 @@ void TChCrLoadGmNjReq::start_character_load_task() {
 }
 
 void TChCrLoadGmNjReq::update_model_load() {
-    s32 timer;
+    s32 timer = load_timer - 1;
     NJS_OBJECT *bml_model;
     BmlResource *request;
-    timer = load_timer - 1;
     load_timer = timer;
     if (timer < 0) {
         if (loaded_bml != NULL) {

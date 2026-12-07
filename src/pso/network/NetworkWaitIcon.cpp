@@ -68,12 +68,10 @@ void draw_network_wait_icon(void) {
 
 void draw_wait_icon_quad(f32 *pos, f32 *scale, s32 angle, s32 uv_angle) {
     f32 q[18];
-    f32 s;
-    f32 c;
+    f32 s = 128.0f * sin_table_lookup(angle);
+    f32 c = 128.0f * cos_table_lookup(angle);
     f32 s2;
     f32 c2;
-    s = 128.0f * sin_table_lookup(angle);
-    c = 128.0f * cos_table_lookup(angle);
     q[0] = __fmadds(0.5f, s * scale[1], __fnmsubs(0.5f, c * scale[0], pos[0]));
     q[1] = __fnmsubs(0.5f, c * scale[1], __fnmsubs(0.5f, s * scale[0], pos[1]));
     q[3] = c * scale[0];
