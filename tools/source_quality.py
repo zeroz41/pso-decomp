@@ -1241,7 +1241,8 @@ def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     than once: the value is declared as one type and used as another. Casts of this (this_cast), to byte and void
     pointers (raw_offset and offset_cast count their arithmetic) and of call results are left out. Casts in two
     arms of one #if are alternatives, one of which compiles, not a repeat; so are two casts of a walker that moves
-    between them (+= -= ++ --): each views the next block of a stream."""
+    between them (+= -= ++ --): each views the next block of a stream. A const_cast is not a view: it only takes
+    the const off."""
     code = blanked()
     out = []
     arms = None
@@ -1257,6 +1258,8 @@ def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
         for match in _CAST_OF.finditer(code, start, stop):
             pointee = re.sub(r"\b(?:struct|class|union)\s+", "", match[1])
             value = re.sub(r"\s+", "", match[4])
+            if blanked.text.startswith("const_cast", match.start()) or blanked.text.startswith("const_cast", match.start() - 1):
+                continue   # only takes const off a const table (copy_xyz's src is not const in the original)
             if pointee not in _BYTE_POINTEE and not re.match(r"(?:this|NULL|nullptr)\b", value):
                 seen[f"({pointee} {match[2]}){value}"].append((match.start(), value))
         for cast, found in seen.items():
