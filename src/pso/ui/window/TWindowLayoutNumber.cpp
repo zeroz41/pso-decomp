@@ -65,7 +65,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
         d = n % 10;
         switch (mode) {
         case 0:
-            r = bind_menu_font_glyph(((u8(*)(u16))map_char_to_font_code)(d + 0x30), &pos, this->color);
+            r = bind_menu_font_glyph((u8)map_char_to_font_code(d + 0x30), &pos, this->color);
             pos.y0 = y;
             x -= r;
             pos.x0 = x;
