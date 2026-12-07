@@ -59,8 +59,6 @@
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/object/base/ObjectSetData.h"
 
-#pragma opt_propagation off
-
 static const char *fe_obj_hako01_hahen02_model_names[4] = {
     "fe_obj_hako01_hahen02.gj",
     "fs_obj_hako01.gj",
@@ -755,29 +753,17 @@ void TObjContainerAbeItem::draw_model() {
 
 void TObjContainerAbeItem::spawn_break_effects() const {
     TObjChipParams a = container_break_particle_parameters;
-    f32 za;
-    f32 ya;
-    f32 xa;
-    xa = position.x;
-    ya = position.y;
-    za = position.z;
-    a.pos.x = xa;
-    a.pos.y = ya;
-    a.pos.z = za;
-    a.floor_y = ya;
+    a.pos.x = position.x;
+    a.pos.y = position.y;
+    a.pos.z = position.z;
+    a.floor_y = position.y;
     a.model = get_container_breakup_model(0);
     a.textures = container_breakup_textures;
     TObjChipParams b = container_break_small_debris_parameters;
-    f32 zb;
-    f32 yb;
-    f32 xb;
-    xb = position.x;
-    yb = position.y;
-    zb = position.z;
-    b.pos.x = xb;
-    b.pos.y = yb;
-    b.pos.z = zb;
-    b.floor_y = yb;
+    b.pos.x = position.x;
+    b.pos.y = position.y;
+    b.pos.z = position.z;
+    b.floor_y = position.y;
     b.model = get_container_breakup_model(1);
     b.textures = container_breakup_textures;
     spawn_particle_effect_with_flags(&position, 69, 0x40);
@@ -879,29 +865,17 @@ f32 TObjContainerAbeEnemy::receive_physical_attack(TObjChara *, f32) {
 void TObjContainerAbeEnemy::spawn_break_effects() const {
     if (this->mode != 1) {
         TObjChipParams a = container_break_debris_desc;
-        f32 za;
-        f32 ya;
-        f32 xa;
-        xa = position.x;
-        ya = position.y;
-        za = position.z;
-        a.pos.x = xa;
-        a.pos.y = ya;
-        a.pos.z = za;
-        a.floor_y = ya;
+        a.pos.x = position.x;
+        a.pos.y = position.y;
+        a.pos.z = position.z;
+        a.floor_y = position.y;
         a.model = get_container_breakup_model(0);
         a.textures = container_breakup_textures;
         TObjChipParams b = container_break_debris_desc_b;
-        f32 zb;
-        f32 yb;
-        f32 xb;
-        xb = position.x;
-        yb = position.y;
-        zb = position.z;
-        b.pos.x = xb;
-        b.pos.y = yb;
-        b.pos.z = zb;
-        b.floor_y = yb;
+        b.pos.x = position.x;
+        b.pos.y = position.y;
+        b.pos.z = position.z;
+        b.floor_y = position.y;
         b.model = get_container_breakup_model(1);
         b.textures = container_breakup_textures;
         spawn_particle_effect_with_flags(&position, 69, 0x40);

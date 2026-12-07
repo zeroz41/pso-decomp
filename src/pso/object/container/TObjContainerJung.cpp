@@ -43,8 +43,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
 
-#pragma opt_propagation off
-
 static __declspec(section ".rodata") const char fe_obj_hako01_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01.gj";
 static __declspec(section ".rodata") const char fe_obj_hako01_hahen1_gj[] ATTRIBUTE_ALIGN(4) =
     "fe_obj_hako01_hahen1.gj";
@@ -212,29 +210,17 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
 void TObjContainerJung::spawn_break_effects() const {
     if (mode != 1) {
         TObjChipParams a = container_jung_debris_desc;
-        f32 pz;
-        f32 py;
-        f32 px;
-        px = position.x;
-        py = position.y;
-        pz = position.z;
-        a.pos.x = px;
-        a.pos.y = py;
-        a.pos.z = pz;
-        a.floor_y = py;
+        a.pos.x = position.x;
+        a.pos.y = position.y;
+        a.pos.z = position.z;
+        a.floor_y = position.y;
         a.model = get_bml_model(jungle_container_archive, 1);
         a.textures = jungle_container_textures;
         TObjChipParams b = container_jung_spawn_params;
-        f32 qz;
-        f32 qy;
-        f32 qx;
-        qx = position.x;
-        qy = position.y;
-        qz = position.z;
-        b.pos.x = qx;
-        b.pos.y = qy;
-        b.pos.z = qz;
-        b.floor_y = qy;
+        b.pos.x = position.x;
+        b.pos.y = position.y;
+        b.pos.z = position.z;
+        b.floor_y = position.y;
         b.model = get_bml_model(jungle_container_archive, 2);
         b.textures = jungle_container_textures;
         spawn_particle_effect_with_flags(&position, 69, 0x40);
@@ -336,29 +322,17 @@ void TObjContainerJungEx::apply_saved_state(QuestObjectEntry *state, s32 live) {
 
 void TObjContainerJungEx::spawn_break_effects() const {
     TObjChipParams a = container_jung_ex_spawn_params_a;
-    f32 pz;
-    f32 py;
-    f32 px;
-    px = position.x;
-    py = position.y;
-    pz = position.z;
-    a.pos.x = px;
-    a.pos.y = py;
-    a.pos.z = pz;
-    a.floor_y = py;
+    a.pos.x = position.x;
+    a.pos.y = position.y;
+    a.pos.z = position.z;
+    a.floor_y = position.y;
     a.model = TObjContainerJungEx::get_model(1);
     a.textures = TObjContainerJungEx::get_textures(0);
     TObjChipParams b = container_jung_ex_spawn_params_b;
-    f32 qz;
-    f32 qy;
-    f32 qx;
-    qx = position.x;
-    qy = position.y;
-    qz = position.z;
-    b.pos.x = qx;
-    b.pos.y = qy;
-    b.pos.z = qz;
-    b.floor_y = qy;
+    b.pos.x = position.x;
+    b.pos.y = position.y;
+    b.pos.z = position.z;
+    b.floor_y = position.y;
     b.model = TObjContainerJungEx::get_model(2);
     b.textures = TObjContainerJungEx::get_textures(0);
     spawn_particle_effect_with_flags(&position, 69, 0x40);
@@ -481,29 +455,17 @@ f32 TObjContainerJungEnemy::receive_physical_attack(TObjChara *, f32) {
 void TObjContainerJungEnemy::spawn_break_effects() const {
     if (mode != 1) {
         TObjChipParams a = container_jung_enemy_spawn_params_a;
-        f32 za;
-        f32 ya;
-        f32 xa;
-        xa = position.x;
-        ya = position.y;
-        za = position.z;
-        a.pos.x = xa;
-        a.pos.y = ya;
-        a.pos.z = za;
-        a.floor_y = ya;
+        a.pos.x = position.x;
+        a.pos.y = position.y;
+        a.pos.z = position.z;
+        a.floor_y = position.y;
         a.model = large_fragment_model;
         a.textures = texlist;
         TObjChipParams b = container_jung_enemy_spawn_params_b;
-        f32 zb;
-        f32 yb;
-        f32 xb;
-        xb = position.x;
-        yb = position.y;
-        zb = position.z;
-        b.pos.x = xb;
-        b.pos.y = yb;
-        b.pos.z = zb;
-        b.floor_y = yb;
+        b.pos.x = position.x;
+        b.pos.y = position.y;
+        b.pos.z = position.z;
+        b.floor_y = position.y;
         b.model = small_fragment_model;
         b.textures = texlist;
         spawn_particle_effect_with_flags(&position, 69, 0x40);
