@@ -2,8 +2,6 @@
 #include "pso/effect/particle/ParticleDefinition.h"
 #include "pso/effect/TEF_LensFlare.h"
 #include "pso/effect/sprite/TQuadSprite.h"
-#include "pso/effect/TEF_PvrWave.h"
-#include "pso/render/TTextureWave.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixVector.h>
@@ -38,12 +36,6 @@ LensFlareElement lens_flare_reflected_element_descriptors[10] = {
     { 2, 1.4f, 1.7f, 0.0f, 0.7f, -10.6f },  { 5, 1.5f, 0.6f, 1.0f, 0.7f, -10.7f },
     { 6, 1.8f, 1.5f, 0.0f, 0.7f, -10.8f },  { 2, 0.0f, 4.0f, 2.0f, 0.4f, -10.9f },
 };
-
-void TEF_PvrWave::run_task() {
-    wave->update_texture_wave_image();
-}
-
-void TEF_PvrWave::render() {}
 
 void TEF_LensFlare::run_task() {}
 

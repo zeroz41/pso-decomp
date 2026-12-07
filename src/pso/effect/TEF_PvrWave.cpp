@@ -32,3 +32,9 @@ TEF_PvrWave::~TEF_PvrWave() {
     list->textures[texture_index].filename = saved_entry.filename;
     delete wave;
 }
+
+void TEF_PvrWave::run_task() {
+    wave->update_texture_wave_image();
+}
+
+void TEF_PvrWave::render() {}
