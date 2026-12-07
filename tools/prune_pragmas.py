@@ -37,6 +37,14 @@ so an unchanged object proves nothing about it.
 (each unit with its own command). `--work` (or $PRUNE_PRAGMAS_WORK) is a
 scratch directory outside the build tree for the trial objects and the
 backups.
+
+Headers are taken only when named as files or under an include/ path. A
+header's pragmas reach every unit that includes it, so each trial compiles
+all of them (the units whose `ninja -t deps` name the header) and a removal
+stays only when every one is unchanged. In a header only whole `push ... pop`
+blocks and pairs go, or pragmas inside a block that stays, so no setting
+leaks into the includers' own code. Pragmas other compilers honor too
+(`pack`, `once`, ...) are never removed.
 """
 from __future__ import annotations
 
@@ -55,11 +63,15 @@ from elftools.elf.elffile import ELFFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_JOBS = 3
+HEADERS = (".h", ".hpp")
 
 # Sections that change with line numbers only.
 LINE_SECTIONS = (".line", ".debug", ".rela.line", ".rela.debug")
 
 _PRAGMA = re.compile(r"^\s*#\s*pragma\s+(\w+)(?:\s+(\w+))?")
+# Pragmas other compilers honor too: they state the data layout or the
+# program's structure, not CodeWarrior's code generation, so they always stay.
+PORTABLE = {"pack", "once", "push_macro", "pop_macro", "weak", "STDC"}
 _COMMENT = re.compile(r"^\s*(//|/\*|\*)")
 # What a comment says when it explains a pragma (by the pragma's name) rather
 # than the code that follows it.
@@ -149,6 +161,35 @@ def object_for(src: str) -> str | None:
     return _units.get(src)
 
 
+_deps: dict[str, set[str]] | None = None
+
+
+def _tree_path(p: str) -> str:
+    """A dependency path relative to the tree: an absolute one may name another
+    checkout's copy, so it keeps the part from its first source root on."""
+    p = p.strip()
+    if not p.startswith("/"):
+        return p
+    hits = [i for r in ("include/", "src/", "libs/", "middleware/", "build/") for i in [p.find("/" + r)] if i >= 0]
+    return p[min(hits) + 1:] if hits else p
+
+
+def includers(header: str) -> list[str]:
+    """The built objects whose ninja deps name `header`."""
+    global _deps
+    if _deps is None:
+        _deps = {}
+        out = subprocess.run(["ninja", "-t", "deps"], cwd=ROOT, capture_output=True, text=True).stdout
+        cur = None
+        for line in out.splitlines():
+            if line and not line.startswith(" ") and ":" in line:
+                cur = line.split(":")[0]
+                _deps[cur] = set()
+            elif cur and line.strip():
+                _deps[cur].add(_tree_path(line))
+    return sorted(o for o, d in _deps.items() if header in d and o.endswith(".o"))
+
+
 def compile_command(obj: str) -> list[str] | None:
     """The unit's compile command (last line of `ninja -t commands`), without
     the dependency post-processing after `&&`."""
@@ -163,8 +204,11 @@ def compile_command(obj: str) -> list[str] | None:
     return argv
 
 
-def compile_into(argv: list[str], out_dir: Path, src: str) -> tuple[Path | None, str]:
-    """Run `argv` with its `-o` pointed at `out_dir`; the object it wrote."""
+def compile_into(argv: list[str], out_dir: Path, src: str | None = None) -> tuple[Path | None, str]:
+    """Run `argv` with its `-o` pointed at `out_dir`; the object it wrote
+    (named after `src`, by default the source the command compiles)."""
+    if src is None:
+        src = argv[argv.index("-c") + 1]
     out_dir.mkdir(parents=True, exist_ok=True)
     for f in out_dir.iterdir():
         f.unlink()
@@ -201,10 +245,10 @@ _MWERKS = re.compile(r"^\s*(__MWERKS__|defined\s*\(?\s*__MWERKS__\s*\)?)\s*(//.*
 
 def conditional_lines(lines: list[str]) -> set[int]:
     """Lines inside an `#if`/`#else` branch other than the `__MWERKS__` one
-    (`#ifdef __MWERKS__`, `#if defined(__MWERKS__)`), which the build may
-    not compile."""
+    (`#ifdef __MWERKS__`, `#if defined(__MWERKS__)`) or an include guard,
+    which the build may not compile."""
     out: set[int] = set()
-    stack: list[bool] = []          # whether each open branch is a CW one
+    stack: list[bool] = []          # whether each open branch is compiled
     for i, text in enumerate(lines):
         m = _COND.match(text)
         if m:
@@ -212,7 +256,9 @@ def conditional_lines(lines: list[str]) -> set[int]:
             if word in ("if", "ifdef"):
                 stack.append(bool(_MWERKS.match(rest)))
             elif word == "ifndef":
-                stack.append(False)
+                name = rest.split()[0] if rest.split() else ""
+                nxt = next((t for t in lines[i + 1:] if t.strip()), "")
+                stack.append(bool(name) and re.match(r"\s*#\s*define\s+" + re.escape(name) + r"\b", nxt) is not None)
             elif word in ("elif", "else") and stack:
                 stack[-1] = False
             elif word == "endif" and stack:
@@ -230,7 +276,7 @@ def parse(lines: list[str]) -> list[Node]:
     skip = conditional_lines(lines)
     for i, text in enumerate(lines):
         m = _PRAGMA.match(text)
-        if not m or i in skip:
+        if not m or i in skip or m.group(1) in PORTABLE:
             continue
         word = m.group(1)
         if word == "push":
@@ -317,9 +363,16 @@ def _init_worker():
     signal.signal(signal.SIGTERM, _on_term)
 
 
-def prune_file(src: str, work: str, apply: bool) -> dict:
-    res = {"src": src, "pragmas": 0, "removed": 0, "kept": 0, "compiles": 0,
+def is_header(src: str) -> bool:
+    return Path(src).suffix in HEADERS
+
+
+def prune_file(src: str, work: str, apply: bool, jobs: int = 1) -> dict:
+    """Prune one file: a source against its own unit, a header against every
+    unit that includes it (compiled `jobs` at a time)."""
+    res = {"src": src, "pragmas": 0, "removed": 0, "kept": 0, "compiles": 0, "units": 0,
            "recipe": "", "error": "", "comments": [], "kinds_removed": {}}
+    header = is_header(src)
     path = ROOT / src
     original = path.read_text(errors="surrogateescape")
     lines = original.split("\n")
@@ -332,35 +385,58 @@ def prune_file(src: str, work: str, apply: bool) -> dict:
     res["pragmas"] = len(pragma_lines)
     if not pragma_lines:
         return res
-    obj = object_for(src)
-    argv = compile_command(obj) if obj else None
-    if not argv:
-        res["error"] = "no compile command"
+    objs = includers(src) if header else [o for o in [object_for(src)] if o]
+    units = [(o, compile_command(o)) for o in objs]
+    res["units"] = len(units)
+    if not units or not all(argv for _, argv in units):
+        res["error"] = "no includers" if header and not units else "no compile command"
         return res
     out_dir = Path(work) / "obj" / str(os.getpid())
     backup = Path(work) / "backup" / src
     backup.parent.mkdir(parents=True, exist_ok=True)
     backup.write_text(original, errors="surrogateescape")
     final = None
-    try:
-        ref_dir = out_dir.with_name(out_dir.name + "-ref")
-        ref, err = compile_into(argv, ref_dir, src)
-        res["compiles"] += 1
-        if not ref:
-            res["error"] = "unchanged source does not compile: " + err
-            return res
-        built = ROOT / obj
-        if built.exists() and not same_object(built, ref):
-            res["recipe"] = "identical to the built object"
+
+    def compile_all(tag: str, stop_on=None) -> list:
+        """Compile every unit into its own directory; [(object, error)].
+        `stop_on(i, object)` returning True skips the units not started yet."""
+        out: list = [(None, "skipped")] * len(units)
+        stop = [False]
+
+        def one(i: int):
+            if stop[0]:
+                return
+            out[i] = compile_into(units[i][1], out_dir.with_name(f"{out_dir.name}-{tag}{i}"))
+            if stop_on and stop_on(i, out[i][0]):
+                stop[0] = True
+        if jobs <= 1 or len(units) == 1:
+            for i in range(len(units)):
+                one(i)
         else:
-            res["recipe"] = "differs from the built object (stale build?); compared with a fresh compile"
+            with cf.ThreadPoolExecutor(jobs) as ex:
+                list(ex.map(one, range(len(units))))
+        res["compiles"] += sum(1 for o in out if o[1] != "skipped")
+        return out
+
+    try:
+        refs = compile_all("ref")
+        bad = [(units[i][0], e) for i, (o, e) in enumerate(refs) if not o]
+        if bad:
+            res["error"] = f"unchanged source does not compile ({bad[0][0]}): " + bad[0][1]
+            return res
+        refs = [o for o, _ in refs]
+        stale = [o for (o, _), r in zip(units, refs) if not (ROOT / o).exists() or same_object(ROOT / o, r)]
+        if not stale:
+            res["recipe"] = "identical to the built object" + (f"s ({len(units)} includers)" if header else "")
+        else:
+            res["recipe"] = (f"differs from the built object ({len(stale)} of {len(units)}, stale build?);"
+                             " compared with a fresh compile")
 
         def same(drop: set[int]) -> bool:
             text, _ = render(lines, drop)
             path.write_text(text, errors="surrogateescape")
-            got, _ = compile_into(argv, out_dir, src)
-            res["compiles"] += 1
-            return bool(got) and not same_object(ref, got)
+            got = compile_all("try", lambda i, o: not o or bool(same_object(refs[i], o)))
+            return all(o and not same_object(r, o) for (o, _), r in zip(got, refs))
 
         drop: set[int] = set()
         if same(set(pragma_lines)):
@@ -371,15 +447,17 @@ def prune_file(src: str, work: str, apply: bool) -> dict:
                 or it restores its own setting (a whole push/pop, a K/K reset pair)."""
                 return c.all_lines() <= drop or c.kind == "pair" or (c.kind == "block" and len(c.lines) == 2)
 
-            def walk(nodes: list[Node]):
+            def walk(nodes: list[Node], top: bool):
                 for n in nodes:
+                    if header and top and n.kind == "single":
+                        continue        # its setting reaches the includers' own code
                     if same(drop | n.all_lines()):
                         drop.update(n.all_lines())
                     elif n.kind == "block":
-                        walk(n.children)
+                        walk(n.children, False)
                         if all(scopes_nothing(c) for c in n.children) and same(drop | set(n.lines)):
                             drop.update(n.lines)
-            walk(tree)
+            walk(tree, True)
         if drop and not same(drop):
             res["error"] = "kept removals do not verify together"
             drop = set()
@@ -413,7 +491,10 @@ def sources(paths: list[str]) -> list[str]:
         files = [base] if base.is_file() else sorted(base.rglob("*"))
         for f in files:
             rel = f.relative_to(ROOT).as_posix()
-            if f.suffix not in (".c", ".cpp") or rel.startswith("include/"):
+            if f.suffix in HEADERS:
+                if not (base.is_file() or rel.startswith("include/")):
+                    continue
+            elif f.suffix not in (".c", ".cpp") or rel.startswith("include/"):
                 continue
             if re.search(r"^\s*#\s*pragma", f.read_text(errors="replace"), re.M):
                 out.append(rel)
@@ -442,21 +523,27 @@ def main(argv=None) -> int:
     files = sources(args.paths)
     results = []
     signal.signal(signal.SIGTERM, _on_term)
+
+    def report(r: dict):
+        results.append(r)
+        note = f"  ! {r['error']}" if r["error"] else ""
+        units = f", {r['units']} includers" if is_header(r["src"]) else ""
+        print(f"{r['src']}: {r['pragmas']} pragma lines, removed {r['removed']}, kept {r['kept']}"
+              f" ({r['compiles']} compiles{units}){note}", flush=True)
+        for c in r["comments"]:
+            print(f"    comment removed: {c.strip()}")
     with cf.ProcessPoolExecutor(jobs, initializer=_init_worker) as ex:
-        futs = {ex.submit(prune_file, f, str(work), args.apply): f for f in files}
+        futs = {ex.submit(prune_file, f, str(work), args.apply): f for f in files if not is_header(f)}
         try:
             for fut in cf.as_completed(futs):
-                r = fut.result()
-                results.append(r)
-                note = f"  ! {r['error']}" if r["error"] else ""
-                print(f"{r['src']}: {r['pragmas']} pragma lines, removed {r['removed']}, kept {r['kept']}"
-                      f" ({r['compiles']} compiles){note}", flush=True)
-                for c in r["comments"]:
-                    print(f"    comment removed: {c.strip()}")
+                report(fut.result())
         except (KeyboardInterrupt, Interrupted):
             for f in futs:
                 f.cancel()
             raise
+    for f in files:             # one header at a time, its includers `jobs` at a time
+        if is_header(f):
+            report(prune_file(f, str(work), args.apply, jobs))
     total = sum(r["pragmas"] for r in results)
     removed = sum(r["removed"] for r in results)
     changed = sum(1 for r in results if r["removed"])
