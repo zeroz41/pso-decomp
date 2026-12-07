@@ -2049,20 +2049,17 @@ extern AskRequestStorage learned_name_request;
 
 #pragma push
 #pragma optimization_level 2
-void learn_conversion_result(s32 pos, s32 len, AskTextNode *cmdp, AskEntryNode *listp) {
+void learn_conversion_result(s32 pos, s32 len, AskTextNode *cmd, AskEntryNode *listp) {
   AskEntryNode *list = listp;
   s32 *buf;
   AskRequest *obj = (0, &learned_name_request.request);
-  AskTextNode *cmd = (AskTextNode *) cmdp;
   const AskItemNode *p;
   s32 r;
-  AskTextNode *q2;
   u32 prev;
   AskRequest *request;
   s32 pad;
   s32 *pp = &pad;
-  q2 = cmd;
-  if (q2->key == (-1))
+  if (cmd->key == (-1))
   {
     p = 0;
   }
