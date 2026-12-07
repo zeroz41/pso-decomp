@@ -2040,6 +2040,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     f32 dmg;
     f32 f;
     f32 heal;
+    TObjChara *attacker;
     obj_copyVec2_0(&info, (StatStatusReceipt *)&payload);
     if (info.power < 0.0f) {
         info.power = 0.0f;
@@ -2061,6 +2062,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         }
         return 0.0f;
     }
+    attacker = (TObjChara *)att;
     attach_mine_trap(att);
     if (obj_isState2_324()) {
         if ((u32)(info.kind - ATTACK_KIND_HEAL) <= 3 || info.kind == ATTACK_KIND_DEBAND) {
@@ -2069,7 +2071,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             immune = 1;
         }
     } else if (this->attacker_id < FIRST_ENEMY_ID && get_main_phase() == MAIN_PHASE_ONLINE) {
-        if (((TObjChara *)att)->obj_isState2_324()) {
+        if (attacker->obj_isState2_324()) {
             if (this->is_locally_controlled() || obj_isState3_324()) {
                 if ((u32)(info.kind - ATTACK_KIND_HEAL) <= 4 || ((TObjPlayer *)att)->pk_state.is_enabled()) {
                     immune = 0;
@@ -2086,7 +2088,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         immune = 0;
     }
     if (this->attacker_id < FIRST_OBJECT_ID) {
-        mst = ((TObjChara *)att)->stat_block->stats.mst;
+        mst = attacker->stat_block->stats.mst;
         if (mst < 0.0f) {
             mst = 0.0f;
         }
