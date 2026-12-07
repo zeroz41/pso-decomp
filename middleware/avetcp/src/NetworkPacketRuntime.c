@@ -27,12 +27,18 @@ static inline NetworkPacketBufferDescriptor *find_packet_descriptor(u8 *packet) 
     return &network_packet_buffer_descriptors[i];
 }
 
+/* Looks up the descriptor owning a packet buffer under the pool mutex. */
+static inline NetworkPacketBufferDescriptor *find_entry_locked(u8 *packet) {
+    NetworkPacketBufferDescriptor *e;
+    lock_mutex(network_packet_mutex);
+    e = find_entry_by_address(packet);
+    unlock_mutex(network_packet_mutex);
+    return e;
+}
+
 void clear_message_entry(u8 *packet) {
     NetworkPacketBufferDescriptor *entry;
-    u8 unused[8];
-    lock_mutex(network_packet_mutex);
-    entry = find_entry_by_address(packet);
-    unlock_mutex(network_packet_mutex);
+    entry = find_entry_locked(packet);
     if (entry != NULL) {
         entry->in_use = 0;
         entry->queued_length = 0;
