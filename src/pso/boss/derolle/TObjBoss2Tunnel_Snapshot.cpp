@@ -480,8 +480,8 @@ void PiecewiseCurve::init(f32 accel, f32 decel, f32 dist, f32 v0, f32 peak) {
 f32 PiecewiseCurve::speed_at(f32 time) {
     f32 t;
     f32 r = 0.0f;
-    if (time < r) {
-        r = r;
+    if (time < 0.0f) {
+        r = 0.0f;
     } else {
         if (time < this->accelEnd) {
             r = __fmadds(this->accel, time, this->v0);
