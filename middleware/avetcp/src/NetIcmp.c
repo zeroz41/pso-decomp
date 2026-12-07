@@ -28,7 +28,10 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
   NetPacketFragment *p;
   NetBufferRef stream;
   u8 hdr[8];
-  u8 ip[24];
+  union {
+    IPv4Header hdr;
+    u8 bytes[24];
+  } ip;
   u8 udp[8];
   u32 addr;
   u8 pad[12];
@@ -93,10 +96,10 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
 
     case 3:
       netbuf_ref_advance(&rec->buffer, 8);
-      set_value_and_enable(&stream, ip);
+      set_value_and_enable(&stream, ip.bytes);
       netbuf_copy_by_ref(&stream, &rec->buffer, 20);
-      netbuf_ref_advance(&rec->buffer, (ip[0] & 0xf) << 2);
-      switch (ip[9])
+      netbuf_ref_advance(&rec->buffer, (ip.hdr.ver_ihl & 0xf) << 2);
+      switch (ip.hdr.proto)
     {
       case 6:
         break;
@@ -113,7 +116,7 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
 
     case 5:
       netbuf_ref_advance(&rec->buffer, 8);
-      set_value_and_enable(&stream, ip);
+      set_value_and_enable(&stream, ip.bytes);
       netbuf_copy_by_ref(&stream, &rec->buffer, 20);
       switch (hdr[1])
     {
@@ -121,7 +124,7 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
 
       case 2:
         NetMemcpy(&addr, hdr + 4, 4);
-        a = *((u32 *)(ip + 16));
+        a = ip.hdr.dst;
         net = ((a & 0x80000000) == 0) ? (a & 0xFF000000) : (((a & 0xC0000000) == 0x80000000) ? (a & 0xFFFF0000) : (((a & 0xE0000000) == 0xC0000000) ? (a & 0xFFFFFF00) : (0)));
         mask = ((a & 0x80000000) == 0) ? (0xFF000000) : (((a & 0xC0000000) == 0x80000000) ? (0xFFFF0000) : (((a & 0xE0000000) == 0xC0000000) ? (0xFFFFFF00) : (0)));
         route4_redirect(net, addr, mask, 2, src);
@@ -131,7 +134,7 @@ s16 icmp_input(NetPacket *pkt, u32 src, u32 dst)
 
       case 3:
         NetMemcpy(&addr, hdr + 4, 4);
-        route4_redirect(*((u32 *)(ip + 16)), addr, -1, 6, src);
+        route4_redirect(ip.hdr.dst, addr, -1, 6, src);
         break;
 
     }
