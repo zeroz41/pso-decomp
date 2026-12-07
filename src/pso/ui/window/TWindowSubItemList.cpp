@@ -12,7 +12,8 @@
 
 const char *TWindowSubItemList::class_name = "TWindowSubItemList";
 
-TWindowSubItemList::TWindowSubItemList(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 36, client) {
+TWindowSubItemList::TWindowSubItemList(const NJS_POINT2 *position, s32 client)
+    : TWindowMenuIconLine(position, 36, client) {
     m_name = TWindowSubItemList::class_name;
     ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
     create_menu_scroll_bar();
@@ -43,7 +44,7 @@ void TWindowSubItemList::render() {
 
 TWindowSubItemList *create_sub_item_list_window(const NJS_POINT2 *anchor, const NJS_POINT2 *position, s32 client) {
     set_menu_icon_line_params(position, 36);
-    return new TWindowSubItemList((u8 *)anchor, client);
+    return new TWindowSubItemList(anchor, client);
 }
 
 void TWindowSubItemList::draw_blinking_selection(WindowDrawContext *context) {

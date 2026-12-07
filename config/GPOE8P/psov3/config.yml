@@ -1644,7 +1644,7 @@ force_active:
   - class_name__14TWindowCtrlSub
   - update_countdown__17TWindowCtrlPlayerFv
   - set_return_city_open__11TWindowCtrlFv
-  - __ct__19TWindowDD_WS_StringFPfPfPCcl
+  - __ct__19TWindowDD_WS_StringFP10NJS_POINT2P10NJS_POINT2PCcl
   - __ct__17TWindowDD_WS_WordFll
   - layout_entries__17TWindowDuelResult
   - class_name__18TWindowEffectParty
@@ -1675,11 +1675,11 @@ force_active:
   - class_name__13TWindowMeseta
   - __ct__18TWindowMessagePageFPC10NJS_POINT2ll
   - class_name__19TWindowMessageYesNo
-  - __ct__18TWindowPartyStatusFlPUc
+  - __ct__18TWindowPartyStatusFlP16WindowDescriptor
   - class_name__18TWindowPartyStatus
   - __ct__15TWindowQuantityFl
   - client_scan_index__17TWindowReturnCity
-  - __ct__13TWindowStatusFPC10NJS_POINT2lPUc
+  - __ct__13TWindowStatusFPC10NJS_POINT2lP16WindowDescriptor
   - class_name__21TWindowSubComCardList
   - update_matching_card
   - draw_window_scanline__FP11TWindowBaselP17WindowDrawContextf

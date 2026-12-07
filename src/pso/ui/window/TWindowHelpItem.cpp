@@ -191,7 +191,7 @@ const char *get_help_text_string(s32 id) {
 }
 
 TWindowHelpItem::TWindowHelpItem(const NJS_POINT2 *pos, s32 idx)
-    : TWindowBase((u8 *)&window_help_item_layout, (s16)idx, (u8 *)pos) {
+    : TWindowBase(&window_help_item_layout, (s16)idx, pos) {
     this->m_name = class_name;
     copy_vec2(target_position, const_cast<NJS_POINT2 *>(pos));
     this->save_position();

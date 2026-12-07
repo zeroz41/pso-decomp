@@ -21,7 +21,7 @@ WindowDescriptor team_status_window_layout = {
 };
 
 TWindowMenuTeamStatus::TWindowMenuTeamStatus(const char *arg)
-    : TWindowShop((u8 *)get_window_layout_position(176), arg, 64, (u8 *)&team_status_window_layout) {}
+    : TWindowShop(get_window_layout_position(176), arg, 64, &team_status_window_layout) {}
 
 TWindowMenuTeamStatus::~TWindowMenuTeamStatus() {}
 

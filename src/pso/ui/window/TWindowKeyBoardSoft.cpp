@@ -83,7 +83,7 @@ int TWindowKeyBoardSoft::get_flag_bit0() {
 }
 
 TWindowKeyBoardSoft::TWindowKeyBoardSoft(TWindowKeyBoardBase *control, s32 client)
-    : TWindowBase((u8 *)&soft_keyboard_window_and_action_data, client, (u8 *)get_window_layout_position(186)) {
+    : TWindowBase(&soft_keyboard_window_and_action_data, client, get_window_layout_position(186)) {
     m_name = class_name;
     state_flags = 0;
     layout_page = 0;

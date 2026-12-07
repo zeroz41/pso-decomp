@@ -42,12 +42,12 @@ TWindowPartyStatus *create_party_status_window(s32 slot_offset) {
     s32 n = slot_offset + 1;
     s32 g = local_client_id;
     u32 slot = (u32)(g + n) & 3;
-    return new TWindowPartyStatus(slot, (u8 *)&party_status_window_params);
+    return new TWindowPartyStatus(slot, &party_status_window_params);
 }
 
 #pragma pop
 
-TWindowPartyStatus::TWindowPartyStatus(s32 slot, u8 *descriptor)
+TWindowPartyStatus::TWindowPartyStatus(s32 slot, WindowDescriptor *descriptor)
     : TWindowSimpleStatus(get_window_layout_position(171), local_client_id, descriptor) {
     m_name = TWindowPartyStatus::class_name;
     client_index = (s16)slot;

@@ -37,7 +37,7 @@ WindowDescriptor message_window_settings = {
 };
 
 TWindowMessage::TWindowMessage(const NJS_POINT2 *position, u32 rows, s32 client)
-    : TWindowAddition((u8 *)&message_window_settings, (s16)client, (u8 *)position) {
+    : TWindowAddition(&message_window_settings, (s16)client, position) {
     u32 i;
     TWindowMessageLine *line;
     m_name = TWindowMessage::class_name;

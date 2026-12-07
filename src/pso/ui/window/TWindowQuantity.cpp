@@ -38,7 +38,7 @@ TWindowQuantity *create_window_quantity(s32 client) {
 }
 
 TWindowQuantity::TWindowQuantity(s32 client)
-    : TWindowBase((u8 *)&quantity_window_layout, (s16)client, (u8 *)(get_window_layout_position(42))) {
+    : TWindowBase(&quantity_window_layout, (s16)client, get_window_layout_position(42)) {
     TWindowLayoutRect *e1;
     WindowTextEntry *e0;
     const char *id;

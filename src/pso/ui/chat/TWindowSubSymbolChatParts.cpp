@@ -49,7 +49,7 @@ WindowDescriptor symbol_chat_parts_window_layout = {
 };
 
 TWindowSubSymbolChatParts::TWindowSubSymbolChatParts(const NJS_POINT2 *position, s32 *flip_u_flag, s32 *flip_v_flag)
-    : TWindowAddition((u8 *)&symbol_chat_parts_window_layout, 4, (u8 *)position) {
+    : TWindowAddition(&symbol_chat_parts_window_layout, 4, position) {
     NJS_POINT2 v;
     WindowHeading *p;
 

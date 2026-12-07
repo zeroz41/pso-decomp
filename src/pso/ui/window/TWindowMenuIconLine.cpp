@@ -146,14 +146,15 @@ void TWindowMenuIconLine::enable_input() {
 }
 
 // The default form: the list window descriptor of this unit.
-TWindowMenuIconLine::TWindowMenuIconLine(u8 *parent, u32 count, s16 client)
-    : TWindowAddition((u8 *)&list_window_descriptor, client, parent) {
+TWindowMenuIconLine::TWindowMenuIconLine(const NJS_POINT2 *position, u32 count, s16 client)
+    : TWindowAddition(&list_window_descriptor, client, position) {
     init(count, client);
 }
 
 // The descriptor-taking form; the window layout comes from the caller.
-TWindowMenuIconLine::TWindowMenuIconLine(u8 *parent, u32 count, s16 client, u8 *descriptor)
-    : TWindowAddition(descriptor, client, parent) {
+TWindowMenuIconLine::TWindowMenuIconLine(const NJS_POINT2 *position, u32 count, s16 client,
+                                         WindowDescriptor *descriptor)
+    : TWindowAddition(descriptor, client, position) {
     init(count, client);
 }
 
@@ -241,7 +242,7 @@ void set_menu_icon_line_params(const NJS_POINT2 *size, s32 count) {
 
 TWindowMenuIconLine *create_menu_icon_line(const NJS_POINT2 *position, const NJS_POINT2 *size, u32 count, s16 client) {
     set_menu_icon_line_params(size, count);
-    return new TWindowMenuIconLine((u8 *)position, count, client);
+    return new TWindowMenuIconLine(position, count, client);
 }
 
 void TWindowMenuIconLine::init(u32 count, s32 client) {

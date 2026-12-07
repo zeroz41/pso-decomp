@@ -80,7 +80,8 @@ void TWindowArea::set_count_ratio_text(s32 count, s32 total) {
     count_ratio_value = count;
 }
 
-TWindowAddition::TWindowAddition(u8 *descriptor, s16 client, u8 *parent) : TWindowBase(descriptor, client, parent) {
+TWindowAddition::TWindowAddition(WindowDescriptor *descriptor, s16 client, const NJS_POINT2 *position)
+    : TWindowBase(descriptor, client, position) {
     init_addition(descriptor);
 }
 

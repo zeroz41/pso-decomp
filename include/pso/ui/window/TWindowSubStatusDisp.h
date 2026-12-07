@@ -19,7 +19,7 @@ struct SummaryPageLayout;
 class ItemListRow;
 
 struct TWindowSubStatusDisp : public TWindowBase {
-    static void *window_layout[5];
+    static WindowDescriptor window_layout;
     static NumberedTimesLayout numbered_times_layout;
     static RankTimeRecordsLayout rank_time_records_layout;
     static RecordSummaryLayout record_summary_layout;

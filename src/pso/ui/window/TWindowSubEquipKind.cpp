@@ -31,7 +31,8 @@ extern "C" {
 static const u8 equip_kind_tab_label_colors[4] = { 1, 2, 2, 1 };
 }
 
-TWindowSubEquipKind::TWindowSubEquipKind(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 31, client) {
+TWindowSubEquipKind::TWindowSubEquipKind(const NJS_POINT2 *position, s32 client)
+    : TWindowMenuIconLine(position, 31, client) {
     m_name = TWindowSubEquipKind::class_name;
     create_menu_scroll_bar();
     trade_state = 4;
@@ -70,7 +71,7 @@ void TWindowSubEquipKind::render() {
 
 TWindowSubEquipKind *create_equip_kind_window(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
     set_menu_icon_line_params(size, 31);
-    return new TWindowSubEquipKind((u8 *)position, client);
+    return new TWindowSubEquipKind(position, client);
 }
 
 void TWindowMenuIconLine::populate_judgment_item_list() {

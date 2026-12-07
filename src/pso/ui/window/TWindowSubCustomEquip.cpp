@@ -91,7 +91,7 @@ const PaletteAction *TWindowSubCustomSelect::get_selected_action() {
 }
 
 TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot)
-    : TWindowBase((u8 *)&custom_equip_window_descriptor, slot, (u8 *)get_window_layout_position(15)) {
+    : TWindowBase(&custom_equip_window_descriptor, slot, get_window_layout_position(15)) {
     WindowHeading *heading;
     this->m_name = TWindowSubCustomEquip::class_name;
     this->client_index = slot;

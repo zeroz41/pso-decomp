@@ -114,7 +114,7 @@ WindowDescriptor window_chat_symbol_settings = {
 };
 
 TWindowChatSymbol::TWindowChatSymbol(const NJS_POINT2 *position, const NJS_POINT2 *size)
-    : TWindowBase((u8 *)&window_chat_symbol_settings, (s16)4, (u8 *)position) {
+    : TWindowBase(&window_chat_symbol_settings, (s16)4, position) {
     this->m_name = class_name;
     set_size((f32 *)size);
     this->selected_preset = 0;

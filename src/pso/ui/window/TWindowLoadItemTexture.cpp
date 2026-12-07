@@ -34,7 +34,7 @@ void enable_item_texture_frame(TWindowLoadItemTexture *window) {
 }
 
 TWindowLoadItemTexture::TWindowLoadItemTexture(const NJS_POINT2 *position, f32 *extent, s32 client)
-    : TWindowBase((u8 *)&TWindowLoadItemTexture::window_descriptor, (s16)client, (u8 *)position) {
+    : TWindowBase(&TWindowLoadItemTexture::window_descriptor, (s16)client, position) {
     m_name = TWindowLoadItemTexture::class_name;
     switch (TCameraCtrl::get_camera_id()) {
     case 1:

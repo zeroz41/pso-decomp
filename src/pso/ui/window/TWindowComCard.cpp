@@ -96,7 +96,7 @@ char *GuildCardEntry::get_text() {
 }
 
 TWindowComCard::TWindowComCard(const NJS_POINT2 *position, GuildCardEntry *card)
-    : TWindowBase((u8 *)&com_card_window_descriptor, 4, (u8 *)position) {
+    : TWindowBase(&com_card_window_descriptor, 4, position) {
     m_name = TWindowComCard::class_name;
     update_com_card_display(&entry_list, card);
 }

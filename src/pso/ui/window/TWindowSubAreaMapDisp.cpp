@@ -55,8 +55,8 @@ void TWindowCtrl::set_flag_bit0() {
 }
 
 TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
-    : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16)local_client_id),
-                  (u8 *)(get_window_layout_position(89))) {
+    : TWindowBase(&TWindowSubAreaMapDisp::window_parameters, (s16)((s16)local_client_id),
+                  get_window_layout_position(89)) {
     s32 title_len;
     WindowHeading *display;
     u8 *str;

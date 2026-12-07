@@ -35,7 +35,7 @@ WindowDescriptor window_timer_layout = {
 
 const char *TWindowTimer::class_name = "TWindowTimer";
 
-TWindowTimer::TWindowTimer() : TWindowBase((u8 *)&window_timer_layout, 4, (u8 *)(get_zero_vec2())) {
+TWindowTimer::TWindowTimer() : TWindowBase(&window_timer_layout, 4, get_zero_vec2()) {
     m_name = TWindowTimer::class_name;
     flags = 0;
     update_chat_parts();

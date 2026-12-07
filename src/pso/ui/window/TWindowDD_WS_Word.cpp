@@ -27,7 +27,7 @@ TWindowDD_WS_WordLayout word_select_page_layout = {
     1,
     { 3, { 0.0f, 0.0f }, 0.2f, window_dd_color_white, 0x40, NULL },
 };
-__declspec(section ".data") f32 word_page_position[2] = { word_page_x, word_page_y };
+__declspec(section ".data") NJS_POINT2 word_page_position = { word_page_x, word_page_y };
 WindowDescriptor word_select_page_descriptor = {
     { word_page_width, word_page_height },
     word_page_depth,
@@ -41,7 +41,7 @@ TWindowDD_WS_Word *TWindowDD_WS_Word::create(s32 element_list, s32 rows) {
 }
 
 TWindowDD_WS_Word::TWindowDD_WS_Word(s32 list_id, s32 visible_count)
-    : TWindowBase((u8 *)&word_select_page_descriptor, 4, (u8 *)word_page_position) {
+    : TWindowBase(&word_select_page_descriptor, 4, &word_page_position) {
     m_name = class_name;
     visible_row_count = visible_count;
     strip_point_index = 0;

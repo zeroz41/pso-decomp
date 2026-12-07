@@ -70,7 +70,7 @@ void TWindowKeyBoardHard::set_bits_shift7(s32 client_id, s32 value) {
 }
 
 TWindowKeyBoardHard::TWindowKeyBoardHard(TWindowKeyBoardBase *control)
-    : TWindowBase((u8 *)&keyboard_hard_window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(185))) {
+    : TWindowBase(&keyboard_hard_window_descriptor, (s16)(4), get_window_layout_position(185)) {
     this->m_name = TWindowKeyBoardHard::class_name;
     this->input_flags = 0;
     m_control = control;

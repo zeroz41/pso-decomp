@@ -44,7 +44,7 @@ TWindowMenuMainMenu *TWindowMainMenu::create_menu(const NJS_POINT2 *position, s3
 }
 
 TWindowMenuMainMenu::TWindowMenuMainMenu(const NJS_POINT2 *position, s32 client)
-    : TWindowBase((u8 *)&window_menu_main_menu_params, (s16)client, (u8 *)position) {
+    : TWindowBase(&window_menu_main_menu_params, (s16)client, position) {
     s32 i;
     TMainMenuEntry *entry;
     entry = entries;

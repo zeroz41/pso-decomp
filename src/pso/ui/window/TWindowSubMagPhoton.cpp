@@ -57,7 +57,7 @@ WindowDescriptor TWindowSubMagPhoton::layout_descriptor = {
 };
 
 TWindowSubMagPhoton::TWindowSubMagPhoton(const NJS_POINT2 *position, TItemData *mag_state, s32 client)
-    : TWindowBase((u8 *)&TWindowSubMagPhoton::layout_descriptor, client, (u8 *)position) {
+    : TWindowBase(&TWindowSubMagPhoton::layout_descriptor, client, position) {
     m_name = class_name;
     copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
     save_position();

@@ -14,7 +14,7 @@ class TWindowLayoutRect;
 
 class TWindowBase : public TObject {
 public:
-    TWindowBase(u8 *descriptor, s16 client, u8 *parent);
+    TWindowBase(WindowDescriptor *descriptor, s16 client, const NJS_POINT2 *position);
     virtual ~TWindowBase();
     void reparent_to_main_ctrl();
     void draw_window_frame(WindowDrawContext *context);
@@ -35,7 +35,7 @@ public:
     void update_window_entry_list(const WindowLayoutEntries *entries);
     void update_fade();
     void draw_quest_message_frame(WindowDrawContext *c);
-    void init_window(WindowDescriptor *descriptor, u8 *parent, s16 client);
+    void init_window(WindowDescriptor *descriptor, const NJS_POINT2 *position, s16 client);
     WindowDrawContext *setup_window_draw_context(f32 *scale);
     WindowDrawContext *draw_default_entry();
     s32 is_window_reveal_complete();

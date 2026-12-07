@@ -92,7 +92,7 @@ void load_ask_dictionary() {
 extern "C" {
 
 TWindowKeyBoardBase::TWindowKeyBoardBase()
-    : TWindowBase((u8 *)&TWindowKeyBoardBase::window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(183))) {
+    : TWindowBase(&TWindowKeyBoardBase::window_descriptor, (s16)(4), get_window_layout_position(183)) {
     s32 language;
 
     this->m_name = class_name;

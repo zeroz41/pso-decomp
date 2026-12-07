@@ -184,9 +184,7 @@ NumberedTimesLayout TWindowSubStatusDisp::numbered_times_layout = {
     { 3, { 160.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
 };
 
-void *TWindowSubStatusDisp::window_layout[5] = {
-    (void *)0x439c0000, (void *)0x43200000, (void *)0x47438200, (void *)0x0, (void *)0x3,
-};
+WindowDescriptor TWindowSubStatusDisp::window_layout = { { 312.0f, 160.0f }, 50050.0f, NULL, 3 };
 
 extern "C" {
 const s32 status_disp_vt5_message_ids[4] = { 0x91, 0x92, 0x91, 0x92 };
@@ -201,7 +199,7 @@ const s32 status_disp_vt5_message_ids[4] = { 0x91, 0x92, 0x91, 0x92 };
 const u8 status_page_list_kinds[4] = { 3, 4, 4, 0 };
 
 TWindowSubStatusDisp::TWindowSubStatusDisp(s32 client)
-    : TWindowBase((u8 *)TWindowSubStatusDisp::window_layout, client, (u8 *)get_window_layout_position(25)) {
+    : TWindowBase(&TWindowSubStatusDisp::window_layout, client, get_window_layout_position(25)) {
     m_name = TWindowSubStatusDisp::class_name;
     client_index = client;
     page = 0;

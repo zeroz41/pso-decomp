@@ -75,7 +75,7 @@ void WindowScrollBar::set_extent(const NJS_POINT2 *size) {
 }
 
 TWindowMenu::TWindowMenu(u32 count, s32 client, const NJS_POINT2 *position)
-    : TWindowAddition((u8 *)&menu_window_descriptor, (s16)client, (u8 *)position) {
+    : TWindowAddition(&menu_window_descriptor, (s16)client, position) {
     u32 i;
     TWindowMenuRow *p;
     m_name = class_name;

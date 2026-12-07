@@ -27,8 +27,7 @@ WindowDescriptor room_window_base_parameters = {
 
 const char *TWindowRoom::class_name = "TWindowRoom";
 
-TWindowRoom::TWindowRoom(char *title)
-    : TWindowBase((u8 *)&room_window_base_parameters, 4, (u8 *)get_window_layout_position(175)) {
+TWindowRoom::TWindowRoom(char *title) : TWindowBase(&room_window_base_parameters, 4, get_window_layout_position(175)) {
     WindowTextEntry *entry;
     m_name = TWindowRoom::class_name;
     entry = (WindowTextEntry *)this->get_array_entry(0);

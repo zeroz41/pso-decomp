@@ -28,14 +28,15 @@ WindowDescriptor word_select_string_descriptor = {
     3,
 };
 
-TWindowDD_WS_String *TWindowDD_WS_String::create(f32 width, f32 *pos, f32 *size, const char *str, s32 style) {
+TWindowDD_WS_String *TWindowDD_WS_String::create(f32 width, NJS_POINT2 *pos, NJS_POINT2 *size, const char *str,
+                                                 s32 style) {
     word_select_string_descriptor.size[0] = width;
     word_select_string_descriptor.size[1] = window_dd_row_height;
     return new TWindowDD_WS_String(pos, size, str, style);
 }
 
-TWindowDD_WS_String::TWindowDD_WS_String(f32 *pos, f32 *size, const char *str, s32 style)
-    : TWindowBase((u8 *)&word_select_string_descriptor, 4, (u8 *)pos) {
+TWindowDD_WS_String::TWindowDD_WS_String(NJS_POINT2 *pos, NJS_POINT2 *size, const char *str, s32 style)
+    : TWindowBase(&word_select_string_descriptor, 4, pos) {
     WindowTextEntry *entry;
     m_name = class_name;
     copy_vec2(start_position, pos);

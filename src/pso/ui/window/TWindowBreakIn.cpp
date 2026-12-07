@@ -51,8 +51,7 @@ s32 is_trade_active(void) {
     return ((u16)short_mail_flags >> 3U) & 1;
 }
 
-TWindowBreakIn::TWindowBreakIn()
-    : TWindowBase((u8 *)&window_break_in_layout, (s16)(4), (u8 *)(get_window_layout_position(170))) {
+TWindowBreakIn::TWindowBreakIn() : TWindowBase(&window_break_in_layout, (s16)(4), get_window_layout_position(170)) {
     m_name = TWindowBreakIn::class_name;
 }
 

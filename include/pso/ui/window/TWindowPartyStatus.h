@@ -6,7 +6,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 
 struct TWindowPartyStatus : public TWindowSimpleStatus {
-    TWindowPartyStatus(s32 slot, u8 *descriptor);
+    TWindowPartyStatus(s32 slot, WindowDescriptor *descriptor);
     virtual ~TWindowPartyStatus();
     static const char *class_name;
     virtual void render();

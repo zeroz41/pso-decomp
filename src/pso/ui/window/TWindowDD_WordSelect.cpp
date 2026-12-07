@@ -2127,7 +2127,7 @@ void TWindowDD::create_word_select_cursor_label(s32 slot) {
         }
         b.x = word_label_hidden_x;
         b.y = a.y;
-        o = TWindowDD_WS_String::create(cursor_label_width, (f32 *)&a, (f32 *)&b, r, 1);
+        o = TWindowDD_WS_String::create(cursor_label_width, &a, &b, r, 1);
         if (o != NULL) {
             o->set_depth(word_cursor_depth);
             o->fit_width_to_text();

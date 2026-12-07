@@ -53,8 +53,7 @@ WindowDescriptor TWindowSubQuestBoardSelect::window_parameters = {
 #pragma fp_contract on
 
 TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
-    : TWindowBase((u8 *)&TWindowSubQuestBoardSelect::window_parameters, (s16)(4),
-                  (u8 *)(get_window_layout_position(112))) {
+    : TWindowBase(&TWindowSubQuestBoardSelect::window_parameters, (s16)(4), get_window_layout_position(112)) {
     f32 title_width;
     WindowTextEntry *entry_0;
     WindowHeading *heading;

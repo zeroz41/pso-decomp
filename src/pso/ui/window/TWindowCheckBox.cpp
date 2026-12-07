@@ -34,7 +34,7 @@ s32 ItemListRow::get_item() {
     return item;
 }
 
-TWindowCheckBox::TWindowCheckBox(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 5, client) {
+TWindowCheckBox::TWindowCheckBox(const NJS_POINT2 *position, s32 client) : TWindowMenuIconLine(position, 5, client) {
     init_check_box(client);
 }
 
@@ -115,7 +115,7 @@ TWindowCheckBox *create_check_box_window_for_local_client(const NJS_POINT2 *layo
 
 TWindowCheckBox *TWindowCheckBox::create(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
     set_menu_icon_line_params(size, 5);
-    return new TWindowCheckBox((u8 *)position, client);
+    return new TWindowCheckBox(position, client);
 }
 
 TWindowCheckBox *create_check_box_window_on_layer(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {

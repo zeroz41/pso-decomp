@@ -8,7 +8,7 @@ struct PageIndicator;
 struct NJS_POINT2;
 
 struct TWindowSubShortCutList : public TWindowMenuIconLine {
-    TWindowSubShortCutList(u8 *parent, s32 index);
+    TWindowSubShortCutList(const NJS_POINT2 *position, s32 index);
     virtual ~TWindowSubShortCutList();
     static const char *class_name;
     virtual void render();

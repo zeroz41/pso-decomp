@@ -83,7 +83,7 @@ void TWindowFukidasi::set_flag2c_bit100() {
 }
 
 TWindowFukidasi::TWindowFukidasi(u16 speaker, const char *text, s32 client, f32 scale)
-    : TWindowAddition((u8 *)&window_fukidasi_addition_params, (s16)client, (u8 *)get_zero_vec2()) {
+    : TWindowAddition(&window_fukidasi_addition_params, (s16)client, get_zero_vec2()) {
     init_balloon(speaker, text, client, scale);
 }
 

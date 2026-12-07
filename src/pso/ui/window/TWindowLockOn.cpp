@@ -75,7 +75,7 @@ WindowDescriptor lock_on_window_descriptor = {
 };
 
 TWindowLockOn::TWindowLockOn(s32 player, u16 id)
-    : TWindowBase((u8 *)&lock_on_window_descriptor, player, (u8 *)get_window_layout_position(30)) {
+    : TWindowBase(&lock_on_window_descriptor, player, get_window_layout_position(30)) {
     this->m_name = TWindowLockOn::class_name;
     if (TCameraCtrl::get_camera_id() > 2) {
         this->scale = 0.7f;

@@ -112,7 +112,7 @@ void TWindowLayoutEntry::show() {
 }
 
 TWindowActionPalette::TWindowActionPalette(s32 slot)
-    : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(31))) {
+    : TWindowBase(&twindow_action_palette_layout, (s16)slot, get_window_layout_position(31)) {
     u32 i;
 
     this->m_name = TWindowActionPalette::class_name;

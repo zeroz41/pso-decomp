@@ -31,7 +31,7 @@ WindowDescriptor TWindowMeseta::window_descriptor = {
 };
 
 TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char *str)
-    : TWindowBase((u8 *)&TWindowMeseta::window_descriptor, (s16)client, (u8 *)position) {
+    : TWindowBase(&TWindowMeseta::window_descriptor, (s16)client, position) {
     WindowTextEntry *a;
     TWindowLayoutCountingNumber *b;
     m_name = TWindowMeseta::class_name;

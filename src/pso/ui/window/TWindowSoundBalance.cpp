@@ -43,7 +43,7 @@ const char *TWindowSoundBalance::class_name = "TWindowSoundBalance";
 #pragma fp_contract on
 
 TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
-    : TWindowBase((u8 *)&window_sound_balance_settings, 4, (u8 *)position) {
+    : TWindowBase(&window_sound_balance_settings, 4, position) {
     WindowTextEntry *e;
     SystemSaveData *st;
 

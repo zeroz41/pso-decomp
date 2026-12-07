@@ -45,7 +45,7 @@ s32 LabelValueRow::get_entry_id() {
 }
 
 TWindowMenuInfomation::TWindowMenuInfomation(const NJS_POINT2 *position, s32 rows)
-    : TWindowAddition((u8 *)&choice_setting_popup_window_descriptor, 4, (u8 *)position) {
+    : TWindowAddition(&choice_setting_popup_window_descriptor, 4, position) {
     init_entries((u32)rows);
 }
 

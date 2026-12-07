@@ -262,9 +262,9 @@ TWindowFukidasi *TWindowFukidasi::find_balloon_overlap_for(TObject *first) {
     return find_overlapping_balloon(target_position, target_size, first);
 }
 
-void TWindowBase::init_window(WindowDescriptor *descriptor, u8 *parent, s16 client) {
+void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *position, s16 client) {
     m_name = class_name;
-    copy_vec2(target_position, parent);
+    copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
     copy_vec2(target_size, descriptor);
     save_position();
     sort_depth = descriptor->sort_depth;
@@ -823,8 +823,9 @@ TWindowBase::~TWindowBase() {
     bring_to_front();
 }
 
-TWindowBase::TWindowBase(u8 *descriptor, s16 client, u8 *parent) : TObject(get_client_window_root(client)) {
-    init_window(reinterpret_cast<WindowDescriptor *>(descriptor), parent, client);
+TWindowBase::TWindowBase(WindowDescriptor *descriptor, s16 client, const NJS_POINT2 *position)
+    : TObject(get_client_window_root(client)) {
+    init_window(descriptor, position, client);
 }
 
 extern const char f256_hyouji_a_palette_file[];

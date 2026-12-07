@@ -40,7 +40,7 @@ WindowDescriptor symbol_chat_face_type_window_layout = {
 const char *TWindowSubSymbolChatFaceType::class_name = symbol_chat_face_type_class_name_string;
 
 TWindowSubSymbolChatFaceType::TWindowSubSymbolChatFaceType(const NJS_POINT2 *position, s8 *selected)
-    : TWindowBase((u8 *)&symbol_chat_face_type_window_layout, 4, (u8 *)position) {
+    : TWindowBase(&symbol_chat_face_type_window_layout, 4, position) {
     WindowHeading *heading;
     m_name = class_name;
     result_flags = 0;

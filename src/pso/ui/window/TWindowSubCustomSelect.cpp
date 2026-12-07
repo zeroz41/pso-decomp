@@ -240,8 +240,8 @@ const PaletteAction custom_select_android_action_table[20] = {
 };
 
 TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
-    : TWindowAddition((u8 *)&TWindowSubCustomSelect::window_settings, static_cast<s16>(client),
-                      (u8 *)get_window_layout_position(16)) {
+    : TWindowAddition(&TWindowSubCustomSelect::window_settings, static_cast<s16>(client),
+                      get_window_layout_position(16)) {
     NJS_POINT2 pos;
     TObjPlayer *player;
     CharacterAppearanceFields *q;

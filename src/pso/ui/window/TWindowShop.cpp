@@ -23,12 +23,12 @@ static const NJS_POINT2 shop_judgment_item_list_rect_table[3] = { { 385.0f, 184.
                                                                   { 300.0f, 104.0f } };
 
 TWindowShop::TWindowShop(const char *title, u32 count, s32 client)
-    : TWindowMenuIconLine((u8 *)get_window_layout_position(38), count, client) {
+    : TWindowMenuIconLine(get_window_layout_position(38), count, client) {
     init_list_window(title);
 }
 
-TWindowShop::TWindowShop(u8 *parent, const char *title, u32 count, u8 *descriptor)
-    : TWindowMenuIconLine(parent, count, local_client_id, descriptor) {
+TWindowShop::TWindowShop(const NJS_POINT2 *position, const char *title, u32 count, WindowDescriptor *descriptor)
+    : TWindowMenuIconLine(position, count, local_client_id, descriptor) {
     init_list_window(title);
 }
 

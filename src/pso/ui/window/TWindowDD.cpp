@@ -271,14 +271,14 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
         a.y = word_page_label_y;
         b.x = word_label_hidden_x;
         b.y = word_page_label_y;
-        labels[0] = TWindowDD_WS_String::create(word_page_label_width, &a.x, &b.x, word_page_select_label, 4);
+        labels[0] = TWindowDD_WS_String::create(word_page_label_width, &a, &b, word_page_select_label, 4);
     }
     {
         a.x = next_word_page_label_x;
         a.y = next_word_page_label_y;
         b.x = word_label_hidden_right_x;
         b.y = next_word_page_label_y;
-        labels[1] = TWindowDD_WS_String::create(next_word_page_label_width, &a.x, &b.x, word_page_next_label, 4);
+        labels[1] = TWindowDD_WS_String::create(next_word_page_label_width, &a, &b, word_page_next_label, 4);
     }
     {
         a.x = word_prompt_x;
@@ -286,7 +286,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
         b.x = word_prompt_x;
         b.y = word_prompt_hidden_y;
         TWindowDD_WS_String *prompt =
-            TWindowDD_WS_String::create(word_prompt_width, &a.x, &b.x, get_word_select_token_text(0x687), 5);
+            TWindowDD_WS_String::create(word_prompt_width, &a, &b, get_word_select_token_text(0x687), 5);
         labels[2] = prompt;
         if (prompt != 0) {
             prompt->fit_width_to_text();
@@ -298,7 +298,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
         a.y = message_label_y;
         b.x = word_label_hidden_x;
         b.y = message_label_y;
-        text = TWindowDD_WS_String::create(message_label_width, &a.x, &b.x, TWindowDD::work_buffer, 0);
+        text = TWindowDD_WS_String::create(message_label_width, &a, &b, TWindowDD::work_buffer, 0);
         labels[3] = text;
         if (text != 0) {
             text->fit_width_to_text();

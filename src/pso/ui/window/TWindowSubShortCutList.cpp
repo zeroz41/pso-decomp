@@ -22,8 +22,8 @@ const char *TWindowSubShortCutList::class_name = "TWindowSubShortCutList";
 static const NJS_POINT2 short_cut_list_icon_line_size = { 405.0f, 188.0f };
 
 // index: the shortcut slot; its page (index / 4) picks the list page, its column the cursor.
-TWindowSubShortCutList::TWindowSubShortCutList(u8 *parent, s32 index)
-    : TWindowMenuIconLine(parent, 4, local_client_id) {
+TWindowSubShortCutList::TWindowSubShortCutList(const NJS_POINT2 *position, s32 index)
+    : TWindowMenuIconLine(position, 4, local_client_id) {
     s32 row;
     s32 col;
     m_name = TWindowSubShortCutList::class_name;
@@ -62,7 +62,7 @@ void TWindowSubShortCutList::render() {
 
 TWindowSubShortCutList *TWindowSubShortCutList::create(const NJS_POINT2 *position, s32 index) {
     set_menu_icon_line_params(&short_cut_list_icon_line_size, 4);
-    return new TWindowSubShortCutList(reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(position)), index);
+    return new TWindowSubShortCutList(position, index);
 }
 
 void TWindowSubShortCutList::refresh_entries() {

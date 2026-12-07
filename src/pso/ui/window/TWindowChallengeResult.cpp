@@ -49,7 +49,7 @@ void measure_message_text_width_default(WindowTextEntry *entry) {
 }
 
 TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_seconds, s32 death_count)
-    : TWindowBase((u8 *)&challenge_result_window_descriptor, 4, (u8 *)get_window_layout_position(63)) {
+    : TWindowBase(&challenge_result_window_descriptor, 4, get_window_layout_position(63)) {
     s32 i;
     WindowTextEntry *e;
     TWindowLayoutNumber *count;

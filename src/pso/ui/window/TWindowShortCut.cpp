@@ -55,7 +55,7 @@ WindowDescriptor window_short_cut_layout = {
 static const u8 shortcut_kind_sprites[] = { 0x12, 0x10, 0x11 };
 
 TWindowShortCut::TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *chat_shortcut)
-    : TWindowBase((u8 *)&window_short_cut_layout, (s16)4, (u8 *)position) {
+    : TWindowBase(&window_short_cut_layout, (s16)4, position) {
     WindowHeading *heading;
     m_name = TWindowShortCut::class_name;
     heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(53), this->client_index);

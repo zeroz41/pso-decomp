@@ -9,7 +9,7 @@ struct WindowDrawContext;
 
 struct TWindowSubEquipKind : public TWindowMenuIconLine {
     static const char *class_name;
-    TWindowSubEquipKind(u8 *parent, s32 client);
+    TWindowSubEquipKind(const NJS_POINT2 *position, s32 client);
     virtual ~TWindowSubEquipKind();
     void draw_tab_label(WindowDrawContext *context);
     void set_trade_state(s16 trade_state);

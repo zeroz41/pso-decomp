@@ -69,11 +69,11 @@ WindowDescriptor simple_status_window_layout = {
 };
 
 TWindowSimpleStatus *TWindowSimpleStatus::create(const NJS_POINT2 *position, s32 client) {
-    return new TWindowSimpleStatus(position, client, (u8 *)&simple_status_window_layout);
+    return new TWindowSimpleStatus(position, client, &simple_status_window_layout);
 }
 
-TWindowSimpleStatus::TWindowSimpleStatus(const NJS_POINT2 *position, s32 client, u8 *descriptor)
-    : TWindowBase(descriptor, (s16)client, (u8 *)position) {
+TWindowSimpleStatus::TWindowSimpleStatus(const NJS_POINT2 *position, s32 client, WindowDescriptor *descriptor)
+    : TWindowBase(descriptor, (s16)client, position) {
     m_name = TWindowSimpleStatus::class_name;
     client_index = (s16)client;
     shake_ticks = 0;

@@ -5,7 +5,7 @@
 
 class TWindowShop : public TWindowMenuIconLine {
 public:
-    TWindowShop(u8 *parent, const char *title, u32 count, u8 *descriptor);
+    TWindowShop(const NJS_POINT2 *position, const char *title, u32 count, WindowDescriptor *descriptor);
     TWindowShop(const char *title, u32 count, s32 client);
     virtual ~TWindowShop();
     static const char *class_name;

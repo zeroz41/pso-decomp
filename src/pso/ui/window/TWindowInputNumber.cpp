@@ -55,7 +55,7 @@ s32 TWindowInputNumber::test_input_flag(s32 buttons) {
 }
 
 TWindowInputNumber::TWindowInputNumber(const NJS_POINT2 *position, s32 low, s32 high, s32 initial, s16 client)
-    : TWindowBase((u8 *)&window_input_number_layout, client, (u8 *)position) {
+    : TWindowBase(&window_input_number_layout, client, position) {
     m_name = TWindowInputNumber::class_name;
     client_index = client;
     inputFlags = 0;
