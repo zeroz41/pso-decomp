@@ -72,23 +72,26 @@ void TObject::run_tasks() {
         TObject *node = child;
         child = child->m_next;
         if (node->m_flags & DISALLOW_UPDATE) {
-            if (node->m_flags & QUEUE_DESTRUCTION &&
-                (node->m_flags &= ~QUEUE_DESTRUCTION, !(node->m_flags & DISALLOW_DESTRUCTION))) {
-                delete node;
-            } else {
-                if (node->m_flags & CHILD_QUEUE_DESTRUCTION) {
-                    node->delete_children();
-                    node->run_task();
-                    node->m_flags &= ~CHILD_QUEUE_DESTRUCTION;
-                }
-
-                if (node->m_flags & SUSPEND_UPDATE) {
+            if (node->m_flags & QUEUE_DESTRUCTION) {
+                node->m_flags &= ~QUEUE_DESTRUCTION;
+                if (!(node->m_flags & DISALLOW_DESTRUCTION)) {
+                    delete node;
                     continue;
                 }
+            }
 
-                if (node->m_flags & PAUSE_UPDATE) {
-                    continue;
-                }
+            if (node->m_flags & CHILD_QUEUE_DESTRUCTION) {
+                node->delete_children();
+                node->run_task();
+                node->m_flags &= ~CHILD_QUEUE_DESTRUCTION;
+            }
+
+            if (node->m_flags & SUSPEND_UPDATE) {
+                continue;
+            }
+
+            if (node->m_flags & PAUSE_UPDATE) {
+                continue;
             }
         } else {
             node->run_task();

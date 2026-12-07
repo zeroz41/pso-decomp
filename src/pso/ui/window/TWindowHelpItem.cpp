@@ -751,12 +751,16 @@ void TWindowHelpItem::update_stat_disp2() {
     TObjPlayer *player;
     TItemData *item;
     player = get_player_by_client_id(client_index);
-    if ((player != 0) &&
-        (native_row = (HelpItemStatCompareRow *)get_array_entry(0),
-         abeast_row = (HelpItemStatCompareRow *)get_array_entry(1),
-         machine_row = (HelpItemStatCompareRow *)get_array_entry(2),
-         dark_row = (HelpItemStatCompareRow *)get_array_entry(3),
-         hit_row = (HelpItemStatCompareRow *)get_array_entry(4), (item = primary_item, (item == NULL) == 0))) {
+    if (player == 0) {
+        return;
+    }
+    native_row = (HelpItemStatCompareRow *)get_array_entry(0);
+    abeast_row = (HelpItemStatCompareRow *)get_array_entry(1);
+    machine_row = (HelpItemStatCompareRow *)get_array_entry(2);
+    dark_row = (HelpItemStatCompareRow *)get_array_entry(3);
+    hit_row = (HelpItemStatCompareRow *)get_array_entry(4);
+    item = primary_item;
+    if (item != NULL) {
         if (check_equip_requirements(player, item, &requirement) != 0) {
             native_row->set_compare_enabled(1);
             abeast_row->set_compare_enabled(1);
