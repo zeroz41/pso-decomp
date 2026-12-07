@@ -9,6 +9,7 @@
 #include <avetcp/netcfg.h>
 #include <avetcp/BufferRef.h>
 #include <avetcp/IPv6.h>
+#include <avetcp/NetTcpState.h>
 
 #include "types.h"
 #include <avetcp/NetworkTransport.h>
@@ -168,18 +169,7 @@ void lobby_timer_start(PppFsmTimer *timer) {
 
 s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
 {
-  struct TcpWireHeader
-  {
-    u16 src_port;   /* the TCP header (RFC 793) */
-    u16 dst_port;
-    u32 seq;
-    u32 ack;
-    u8 data_offset; /* in the high 4 bits, in words */
-    u8 flags;
-    u16 window;
-    u16 checksum;
-    u16 urgent;
-  } hdr;
+  TcpHdr hdr;
   u8 *p;
   u16 size;
   u16 rem;
@@ -191,12 +181,12 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   u32 n;
   ret = ppp_buffer_read(pp, &hdr, 20);
   (void) (&pad);
-  record->src_port = hdr.src_port;
-  record->dst_port = hdr.dst_port;
+  record->src_port = hdr.sport;
+  record->dst_port = hdr.dport;
   record->seq = hdr.seq;
   record->ack = hdr.ack;
   flags = hdr.flags;
-  cb = hdr.data_offset;
+  cb = hdr.off;
   record->urg = flags & 0x20;
   record->ack_flag = flags & 0x10;
   record->psh = flags & 0x8;
@@ -204,9 +194,9 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   record->syn = flags & 0x2;
   record->fin = flags & 0x1;
   cb = (cb & 0xf0) >> 2;
-  record->window = hdr.window;
-  record->checksum = hdr.checksum;
-  record->urgent = hdr.urgent;
+  record->window = hdr.win;
+  record->checksum = hdr.sum;
+  record->urgent = hdr.urp;
   record->mss = 0;
   record->option_len = cb - 20;
   if ((((u16) ret) < 20) || (20 > cb))
