@@ -88,7 +88,7 @@ void TWindowMakeTeam::run_task() {
     case 3: {
         TKeyBoardControl *kb = new TKeyBoardControl(this, 14, 0, 4, local_client_id);
         keyboard = kb;
-        keyboard->set_sub_position((u8 *)(get_window_layout_position(203)));
+        keyboard->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(203)));
         keyboard->set_depth(38500.0f);
         keyboard->set_composer_flag62_bit4();
         keyboard->set_text(name);
@@ -114,7 +114,7 @@ void TWindowMakeTeam::run_task() {
     case 5: {
         TKeyBoardControl *kb = new TKeyBoardControl(this, 16, 0, 0, local_client_id);
         keyboard = kb;
-        keyboard->set_sub_position((u8 *)(get_window_layout_position(204)));
+        keyboard->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(204)));
         keyboard->set_depth(38500.0f);
         keyboard->set_text(comment);
         m_menu->set_entry_string_by_id(NULL, 1);

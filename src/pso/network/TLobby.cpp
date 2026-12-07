@@ -1677,8 +1677,8 @@ void TLobby::open_keyboard_window() {
         lobby_keyboard_prompt_window->disable_input();
     }
     lobby_keyboard_controller = new TKeyBoardControl(join_lobby_controller, 16, 0, 0, local_client_id);
-    lobby_keyboard_controller->set_sub_position((u8 *)(get_window_layout_position(196)));
-    lobby_keyboard_controller->set_hard_position((u8 *)get_window_layout_position(197));
+    lobby_keyboard_controller->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(196)));
+    lobby_keyboard_controller->set_hard_position(const_cast<NJS_POINT2 *>(get_window_layout_position(197)));
     lobby_state = LOBBY_STATE_KEYBOARD;
 }
 

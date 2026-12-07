@@ -67,7 +67,7 @@ const s32 serial_keyboard_field_width_table[4] = { 10, 12, 8, 31 };
 // The anchor of the centred prompt text.
 const f32 enter_base_text_anchor[2] = { 320.0f, 250.0f };
 
-const f32 serial_keyboard_position_table[4][2] = {
+const NJS_POINT2 serial_keyboard_position_table[4] = {
     { 234.0f, 500.0f }, { 234.0f, 500.0f }, { 256.0f, 230.0f }, { 87.0f, 500.0f }
 };
 
@@ -305,7 +305,7 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
     if (kb == NULL) {
         return NULL;
     }
-    kb->set_sub_position((u8 *)serial_keyboard_position_table[field]);
+    kb->set_sub_position(const_cast<NJS_POINT2 *>(&serial_keyboard_position_table[field]));
     if (has_serial_input(parent, field) != 0) {
         kb->set_text((char *)get_serial_text(parent, field));
     }

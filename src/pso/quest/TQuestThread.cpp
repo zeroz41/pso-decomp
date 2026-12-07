@@ -984,9 +984,9 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     m_name = obj_item_name_entry_class_name;
     keyboard = new TKeyBoardControl(this, ITEM_NAME_ENTRY_LENGTH, 0, 1, local_client_id);
     if (keyboard != NULL) {
-        keyboard->set_sub_position((u8 *)get_window_layout_position(191));
-        keyboard->set_soft_position((u8 *)get_window_layout_position(192));
-        keyboard->set_hard_position((u8 *)get_large_vec2());
+        keyboard->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(191)));
+        keyboard->set_soft_position(const_cast<NJS_POINT2 *>(get_window_layout_position(192)));
+        keyboard->set_hard_position(const_cast<NJS_POINT2 *>(get_large_vec2()));
     }
     prompt_menu = create_window_menu_default(get_window_layout_position(86), 1);
     if (prompt_menu != NULL) {

@@ -29,25 +29,19 @@ void TKeyBoardControl::set_text(const char *s) {
     m_base->set_text(s);
 }
 
-void TKeyBoardControl::set_sub_position(u8 *pos) {
-    const NJS_POINT2 *point = (const NJS_POINT2 *)pos;
-
+void TKeyBoardControl::set_sub_position(NJS_POINT2 *point) {
     m_base->target_position[0] = point->x - 4.0f;
     m_base->target_position[1] = point->y - 10.0f;
     m_base->save_position();
 }
 
-void TKeyBoardControl::set_hard_position(u8 *pos) {
-    const NJS_POINT2 *point = (const NJS_POINT2 *)pos;
-
+void TKeyBoardControl::set_hard_position(NJS_POINT2 *point) {
     m_hard->target_position[0] = point->x;
     m_hard->target_position[1] = point->y;
     m_hard->save_position();
 }
 
-void TKeyBoardControl::set_soft_position(u8 *pos) {
-    const NJS_POINT2 *point = (const NJS_POINT2 *)pos;
-
+void TKeyBoardControl::set_soft_position(NJS_POINT2 *point) {
     m_soft->target_position[0] = point->x;
     m_soft->target_position[1] = point->y;
     m_soft->save_position();

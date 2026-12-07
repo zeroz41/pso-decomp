@@ -1781,7 +1781,7 @@ TObjCMName *TObjCMName::create(TObject *parent) {
 }
 
 void TObjCMName::run_task() {
-    f32 pos[2];
+    NJS_POINT2 pos;
     char name[13];
     TKeyBoardControl *kb;
     char *buf;
@@ -1795,12 +1795,12 @@ void TObjCMName::run_task() {
             keyboard = kb;
             (keyboard)->set_text((char *)appearance->name);
             scale = TObjCMMainMenu::get_scale();
-            pos[0] = 148.0f;
-            pos[1] = 137.0f * scale;
-            (keyboard)->set_sub_position((u8 *)pos);
-            pos[0] = 53.0f;
-            pos[1] = 178.0f * scale;
-            (keyboard)->set_soft_position((u8 *)pos);
+            pos.x = 148.0f;
+            pos.y = 137.0f * scale;
+            (keyboard)->set_sub_position(&pos);
+            pos.x = 53.0f;
+            pos.y = 178.0f * scale;
+            (keyboard)->set_soft_position(&pos);
             initialized = 1;
         }
     } else if (active == 0) {

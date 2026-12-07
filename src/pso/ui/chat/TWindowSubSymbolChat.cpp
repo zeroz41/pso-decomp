@@ -927,7 +927,7 @@ TKeyBoardControl *TWindowSubSymbolChat::create_keyboard_control() {
     keyboard = new TKeyBoardControl(this, 144, 1, 4, local_client_id);
     keyboard->set_composer_flag62_bit4();
     keyboard->set_text(this->selected_preset->get_name());
-    keyboard->set_sub_position((u8 *)(get_window_layout_position(187)));
+    keyboard->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
     keyboard->set_flag62_bit2();
     keyboard->set_soft_flag60_bit1();
     return keyboard;

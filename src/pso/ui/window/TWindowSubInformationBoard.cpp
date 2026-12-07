@@ -236,7 +236,7 @@ TWindowMessage *TWindowSubInformationBoard::show_card_a7() {
 TKeyBoardControl *TWindowSubInformationBoard::open_keyboard() {
     TKeyBoardControl *keyboard = new TKeyBoardControl(this, 198, 5, 4, local_client_id);
     keyboard->set_text(TLobby::get_info_board_text());
-    keyboard->set_sub_position((u8 *)(get_window_layout_position(187)));
+    keyboard->set_sub_position(const_cast<NJS_POINT2 *>(get_window_layout_position(187)));
     keyboard->set_flag62_bit2();
     keyboard->set_soft_flag60_bit1();
     return keyboard;
