@@ -296,11 +296,7 @@ void TBoss6Mag::set_action(s32 action) {
 }
 
 TBoss6MagMotion *TBoss6MagMotion::copy_from(const TBoss6MagMotion *src) {
-    TBoss6MagMotionWords *d = (TBoss6MagMotionWords *)this;
-    const TBoss6MagMotionWords *s = (const TBoss6MagMotionWords *)src;
-    d->index = s->index;
-    d->mode = s->mode;
-    d->track = s->track;
+    *this = *src;
     return this;
 }
 

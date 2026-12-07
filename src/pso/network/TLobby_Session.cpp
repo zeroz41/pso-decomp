@@ -169,20 +169,19 @@ s32 TWindowSubComCard::init_card() {
 }
 
 void TLobby::send_status_packet() {
-    char lobby[132];
+    TBlockedSenders packet;
 
-    ((TLobby *)lobby)->collect_active_card_ids();
-    protocol_instance->send_c6_packet((TBlockedSenders *)lobby);
+    packet.collect_active_card_ids();
+    protocol_instance->send_c6_packet(&packet);
 }
 
-void TLobby::collect_active_card_ids() {
-    CollectActiveCardIdsL *self = (CollectActiveCardIdsL *)this;
+void TBlockedSenders::collect_active_card_ids() {
     GuildCardEntry *card;
-    s32 *p;
+    u32 *p;
     s32 i;
     s32 n;
     card = TWindowSubComCard::get_card_slot(0);
-    p = self->ids;
+    p = blocked_senders;
     n = 0;
     i = 0;
     do {
@@ -194,7 +193,7 @@ void TLobby::collect_active_card_ids() {
         n++;
         card++;
     } while (i < 28);
-    self->count = n;
+    header.flags = n;
     for (i = n; i < 30; i++) {
         *p++ = 0;
     }

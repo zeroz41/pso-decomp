@@ -364,7 +364,7 @@ void TLobby::send_game_character() {
     memset(c, 0, sizeof(c));
     strncpy(c, TLobby::get_info_board_text(), sizeof(c));
     memset(&blocked_senders, 0, sizeof(blocked_senders));
-    ((TLobby *)&blocked_senders)->collect_active_card_ids();
+    blocked_senders.collect_active_card_ids();
     memset(&auto_reply, 0, sizeof(auto_reply));
     if (get_flag_bit0() != 0) {
         auto_reply.header.flags = 1;
@@ -2044,7 +2044,7 @@ void TLobby::send_selected_character() {
     memset(c, 0, sizeof(c));
     strncpy(c, TLobby::get_info_board_text(), sizeof(c));
     memset(&blocked_senders, 0, sizeof(blocked_senders));
-    ((TLobby *)&blocked_senders)->collect_active_card_ids();
+    blocked_senders.collect_active_card_ids();
     memset(&auto_reply, 0, sizeof(auto_reply));
     if (get_flag_bit0() != 0) {
         auto_reply.header.flags = 1;

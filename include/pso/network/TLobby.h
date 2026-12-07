@@ -121,7 +121,6 @@ struct TLobby : public TObject {
     static void install_game_join_handlers();
     static void close_result_windows();
     static s32 get_game_mode();
-    void collect_active_card_ids();
     static void send_status_packet();
     // Empty free half of set_ending_callback in the scene load/free tables
     static int get_lobby_flag();
@@ -142,7 +141,6 @@ struct TLobby : public TObject {
     static void reset_counter();
     static u32 clamp_min_drop(u32 min, u32 max);
     static void free_boss4rock();
-    void bswap_vec3();
     static int rebuild_entry();
     static int init_sub_state();
     static void *create_tl05_object(TObjPlayer *player);

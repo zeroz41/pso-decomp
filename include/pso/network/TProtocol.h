@@ -45,6 +45,8 @@ public:
 
 public:
     void bswap();
+    // Fills the list with the ids of the active guild cards; header.flags holds their count.
+    void collect_active_card_ids();
 };
 
 LAYOUT_ASSERT(TBlockedSendersSize, sizeof(TBlockedSenders) == 0x7C);

@@ -240,13 +240,13 @@ void ChallengeEventCommand::append() const {
 
 void select_event_shuffle_table(s16 id) {
     EventShuffleTableIndexEntry e;
-    TLobbyHdr2 hdr = *(TLobbyHdr2 *)destroy_event_data;
+    EventShuffleTableHeader hdr = *(EventShuffleTableHeader *)destroy_event_data;
     u8 *table;
     s32 lo;
     s32 hi;
     s32 mid;
 
-    ((TLobby *)(&hdr))->bswap_vec3();
+    hdr.bswap();
     table = destroy_event_data + hdr.table;
     lo = 0;
     hi = hdr.count - 1;
@@ -589,11 +589,10 @@ void copy_event_table_entry(void *dst, void *src) {
     to->offset = from->offset;
 }
 
-void TLobby::bswap_vec3() {
-    Vec *vec = (Vec *)this;
-    bswap_32((u32 *)&vec->x);
-    bswap_32((u32 *)&vec->y);
-    bswap_32((u32 *)&vec->z);
+void EventShuffleTableHeader::bswap() {
+    bswap_32((u32 *)&table);
+    bswap_32((u32 *)&data);
+    bswap_32((u32 *)&count);
 }
 
 void DestroyEventShuffleTableEntry::bswap() {

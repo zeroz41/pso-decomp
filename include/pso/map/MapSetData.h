@@ -89,10 +89,13 @@ struct PickWeightedEntryEntry {
     u8 pad;
 };
 
-struct TLobbyHdr2 {
+// Head of the destroy event data: offsets of the id-sorted index and of the entries, and the index's length.
+struct EventShuffleTableHeader {
     s32 table;
     s32 data;
     s32 count;
+
+    void bswap();
 };
 
 struct EventShuffleTableIndexEntry {
