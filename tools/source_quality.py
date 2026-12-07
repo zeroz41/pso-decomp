@@ -417,6 +417,10 @@ CATALOG: tuple[Pattern, ...] = (
        "enum TObjEneX_state declared", _NEVER, "names",
        fix="write the enumerator of the class's state enum that holds the value, `transition_enemy_state("
            "SINOW_ZOA_STATE_REVEAL)`; a count bound (`mode >= NPC_STATE_COUNT`) keeps its compare as CW emits it"),
+    _p("tool_hash_typedef", "Types named after a hash", "typedef void (*RecoveredCallback_1268626c296b)(void *);",
+       r"\b(?:Recovered\w*_[0-9a-f]{8,}|[A-Za-z]\w*_(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{12,})\b", "names",
+       fix="name the type for what it holds, `typedef void (*AhxNotifyCallback)(void *);`, or declare the object with "
+           "its type spelled out where only one object has it"),
 )
 BY_KEY = {p.key: p for p in CATALOG}
 
