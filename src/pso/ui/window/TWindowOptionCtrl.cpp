@@ -410,14 +410,14 @@ TWindowMenu *TWindowOptionCtrl::create_menu() {
 
 TWindowCheckBox *TWindowOptionCtrl::create_select_menu_window() {
     TWindowCheckBox *check_box_window;
-    check_box_window = create_check_box_window_for_local_client(
-        (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(207), &select_menu_window_size);
+    check_box_window =
+        create_check_box_window_for_local_client(TWindowOptionCtrl::get_option_entry(207), &select_menu_window_size);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 8), 0);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 9), 1);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 10), 2);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 11), 3);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 12), 4);
-    check_box_window->set_selected_index((s16)((s16)current_language));
+    check_box_window->set_selected_index((s16)current_language);
     return check_box_window;
 }
 
@@ -489,8 +489,8 @@ TWindowMenu *TWindowOptionCtrl::create_sub_menu_window() {
 TWindowCheckBox *TWindowOptionCtrl::create_udp_option_menu() {
     TWindowCheckBox *check_box_window;
 
-    check_box_window = create_check_box_window_for_local_client(
-        (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(208), &option_menu_window_size);
+    check_box_window =
+        create_check_box_window_for_local_client(TWindowOptionCtrl::get_option_entry(208), &option_menu_window_size);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 16), 0);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 17), 1);
     check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 18), 2);

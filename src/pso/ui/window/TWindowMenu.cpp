@@ -403,7 +403,7 @@ void TWindowMenu::set_scroll_target(f32 width, f32 max_height) {
         ensure_scroll_bar();
     }
     this->target_size[1] = max_height;
-    layout_height = (f32)(max_height - 20.0f);
+    layout_height = max_height - 20.0f;
     save_position();
     update_scroll_target_position();
 }

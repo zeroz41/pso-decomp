@@ -142,7 +142,7 @@ void TBoss7LaserPtcl::init_laser() {
 }
 
 s32 TBoss7LaserPtcl::is_state_2() {
-    return (u8)((u8)(this->state == 2));
+    return (u8)(this->state == 2);
 }
 
 void TBoss7LaserPtcl::update_position() {

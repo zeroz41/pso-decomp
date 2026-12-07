@@ -223,7 +223,7 @@ void TWindowSubTechnique::run_task() {
     case 2: {
         s32 r = category_changed();
         if (r == 1 || TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
-            rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
+            rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
             if (r != 0) {
                 technique_menu->set_selected_index(0);
             }
@@ -249,7 +249,7 @@ void TWindowSubTechnique::run_task() {
     case 4:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, playerIndex) != 0) {
-            rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
+            rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
         }
         update_selected_help((s16)technique_menu->get_selected_value());
         if (technique_menu->is_cancelled()) {
@@ -265,7 +265,7 @@ void TWindowSubTechnique::run_task() {
             test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
-            rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
+            rebuildTechniqueList(technique_menu, category_menu->get_selected_value());
             state = 1;
         } else if (player->try_equip_item((s16)technique_menu->get_selected_value()) != 0) {
             state = 1;

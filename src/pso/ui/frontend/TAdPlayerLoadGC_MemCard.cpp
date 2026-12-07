@@ -612,7 +612,7 @@ s32 TAdPlayerLoadGC::probe_card_slot(s32 chan) {
         switch (probe_result) {
         case 0:
             if (!(card_slot_state_flags & (4 << chan))) {
-                if (((s32)mount_memcard(chan)) == 0) {
+                if ((mount_memcard(chan)) == 0) {
                     card_result_code = 0;
                     return 1;
                 }
@@ -637,7 +637,7 @@ s32 TAdPlayerLoadGC::check_memcard_status(s32 chan) {
         card_result_code = -0xFF;
         return -0xFF;
     }
-    if (!(card_slot_state_flags & (4 << chan)) && (((s32)mount_memcard(chan)) != 0)) {
+    if (!(card_slot_state_flags & (4 << chan)) && ((mount_memcard(chan)) != 0)) {
         card_result_code = -0xFF;
         return -0xFF;
     }

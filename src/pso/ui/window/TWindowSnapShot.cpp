@@ -80,8 +80,7 @@ void TWindowSnapShot::render() {
             draw_screen_snapshot(position);
         }
     } else {
-        draw_window_text(&context->inner_x, (const char *)(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 7)), -1, 0,
-                         1000000.0f);
+        draw_window_text(&context->inner_x, get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 7), -1, 0, 1000000.0f);
     }
 }
 

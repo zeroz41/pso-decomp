@@ -284,7 +284,7 @@ void TAdSystemFileCheckGC::enter_state_0() {
 }
 
 void TAdSystemFileCheckGC::confirm_mode_selection() {
-    if (((int)handle_mode_selection()) == 0) {
+    if ((handle_mode_selection()) == 0) {
         set_state(1);
     }
 }
@@ -365,7 +365,7 @@ void TAdSystemFileCheckGC::check_player_load_result() {
 void TAdSystemFileCheckGC::enter_state_6() {}
 
 void TAdSystemFileCheckGC::update_mode_selection_and_save() {
-    if (((int)handle_mode_selection()) == 0) {
+    if ((handle_mode_selection()) == 0) {
         TAdSinglePlyChrSelectGC::refresh_char_slots();
         if (TAdSinglePlyChrSelectGC::encrypt_save_and_write() != 0) {
             set_state(7);

@@ -631,7 +631,7 @@ void TWindowHelpItem::update_level_requirement() {
             item_pmt_record = (ArmorPmtEntry *)lookup_item_pmt_record(active_item->data1.data_u8);
             if (check_equip_requirements(player, active_item, &requirement) != 0 || !(requirement & 1)) {
                 if (item_pmt_record->required_level != 0) {
-                    level_value->value = (s32)(player->get_actor_level_index() + 1);
+                    level_value->value = player->get_actor_level_index() + 1;
                 }
             }
         }

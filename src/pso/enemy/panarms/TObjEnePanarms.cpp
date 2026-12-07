@@ -657,7 +657,7 @@ void TObjEnePanarms::try_activate() {
 void TObjEnePanarms::enter_wait_hidden() {
     VecCopy(&this->position, &this->home_position);
     this->snap_to_ground();
-    this->position.y = (f32)(-39.600002f + this->ground_y);
+    this->position.y = -39.600002f + this->ground_y;
     set_actor_flags(0x04040000);
     this->collision_body_parts->flags &= ~1;
     this->collision_body_parts->flags |= 0x08000000;
@@ -889,7 +889,7 @@ void TObjEnePanarms::enter_beam_up() {
     angles.y = 0;
     angles.x = angle;
     angles.z = ANGLE_DEGREES(90);
-    particle_handles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&draw_positions[2], &angles, 261);
+    particle_handles[0] = spawn_continuous_particle_with_direction(&draw_positions[2], &angles, 261);
     direction.y = 0.0f;
     direction.x = sin_table_lookup(this->rotation.y);
     direction.z = cos_table_lookup(this->rotation.y);
@@ -945,7 +945,7 @@ void TObjEnePanarms::enter_beam_down() {
     angles.y = 0;
     angles.x = angle;
     angles.z = ANGLE_DEGREES(90);
-    particle_handles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&draw_positions[4], &angles, 264);
+    particle_handles[0] = spawn_continuous_particle_with_direction(&draw_positions[4], &angles, 264);
     direction.y = 0.0f;
     direction.x = sin_table_lookup(this->rotation.y);
     direction.z = cos_table_lookup(this->rotation.y);

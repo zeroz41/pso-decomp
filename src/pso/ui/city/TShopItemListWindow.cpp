@@ -171,7 +171,7 @@ void TShopItemListWindow::build_item_list() {
         help_window->set_displayed_item_colored(shop_items);
     }
     if (status_window == NULL) {
-        status_window = create_window_quantity((u16)get_player_entity_id());
+        status_window = create_window_quantity(get_player_entity_id());
         n = player->inventory_objects->count_items_by_id(&shop_items[0]);
         status_window->set_quantity(n);
     }

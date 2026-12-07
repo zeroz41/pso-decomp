@@ -61,5 +61,5 @@ void TWindowRoom::set_entry_display_value(const char *str) {
 }
 
 void *TWindowRoom::get_title_entry() {
-    return (void *)this->get_array_entry(0);
+    return this->get_array_entry(0);
 }

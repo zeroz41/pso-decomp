@@ -428,7 +428,7 @@ TParticleCtrl *TPlayerParticleOwner::get_particle() {
 }
 
 TObjPlayer *TPlayerSoul::get_player() {
-    return (TObjPlayer *)get_player_by_client_id(player_id);
+    return get_player_by_client_id(player_id);
 }
 
 void TObjPlayer::revive_or_spawn_marker() {
@@ -510,7 +510,7 @@ void TPlayerLevelFeedback::run_task() {
 }
 
 void TPlayerReadyCallback::run_task() {
-    TObjPlayer *player = (TObjPlayer *)get_player_by_client_id(player_id);
+    TObjPlayer *player = get_player_by_client_id(player_id);
     if (player != NULL && player->model_load_flags == 0) {
         void (*fn)(TObjPlayer *) = callback;
         if (fn != NULL) {

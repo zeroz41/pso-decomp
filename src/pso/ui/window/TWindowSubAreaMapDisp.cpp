@@ -55,8 +55,7 @@ void TWindowCtrl::set_flag_bit0() {
 }
 
 TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
-    : TWindowBase(&TWindowSubAreaMapDisp::window_parameters, (s16)((s16)local_client_id),
-                  get_window_layout_position(89)) {
+    : TWindowBase(&TWindowSubAreaMapDisp::window_parameters, (s16)local_client_id, get_window_layout_position(89)) {
     s32 title_len;
     WindowHeading *display;
     const char *str;
@@ -64,14 +63,14 @@ TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
     this->m_name = TWindowSubAreaMapDisp::class_name;
     if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         text_builder_reset();
-        text_builder_append((const char *)(get_message_text(103)));
+        text_builder_append(get_message_text(103));
         append_text_space();
         append_padded_number((get_window_count_ratio_value()), (2U));
         str = get_shared_text_buffer();
     } else {
         str = get_floor_destination_name(get_current_floor_area());
     }
-    title_len = (s32)measure_string_len(str);
+    title_len = measure_string_len(str);
     title = new char[title_len + 1];
     strncpy(title, str, (u32)title_len + 1);
     display = new WindowHeading(title, client_index);
@@ -124,9 +123,9 @@ void TWindowSubAreaMapDisp::draw_zoom_button_hints(WindowDrawContext *context) {
     set_text_draw_params(context, 0, 0, scale, 100000.0f);
     pos.x = 487.0f + context->clip_x0;
     pos.y = 41.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(283)), color, 0, 1000000.0f);
+    draw_window_text((f32 *)&pos, TWindowSubStatusDisp::get_message_10(283), color, 0, 1000000.0f);
     pos.y = 97.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(284)), color, 0, 1000000.0f);
+    draw_window_text((f32 *)&pos, TWindowSubStatusDisp::get_message_10(284), color, 0, 1000000.0f);
 }
 
 void TWindowSubAreaMapDisp::draw_pan_arrows(WindowDrawContext *context) {

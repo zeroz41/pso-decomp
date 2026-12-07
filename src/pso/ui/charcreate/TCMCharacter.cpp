@@ -345,7 +345,7 @@ void TCMCharacter::reset_model_parts() {
 }
 
 s32 is_char_select_active() {
-    return (u8)((u8)(char_select_active_flag == 1));
+    return (u8)(char_select_active_flag == 1);
 }
 
 int get_char_creation_figure_draw_flag(void) {

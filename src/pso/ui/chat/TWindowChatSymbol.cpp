@@ -308,7 +308,7 @@ void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16
 }
 
 void TWindowSubSymbolChatPartsSet::set_pos(WindowSpritePart *sprite, s16 x, s16 y) {
-    sprite->x = (f32)(32.0f + (f32)x);
+    sprite->x = 32.0f + (f32)x;
     sprite->y = (f32)y;
 }
 

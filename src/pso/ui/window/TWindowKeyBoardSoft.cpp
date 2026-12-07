@@ -121,7 +121,7 @@ void TWindowKeyBoardSoft::run_task() {
 
 void TWindowKeyBoardSoft::render() {
     WindowDrawContext *ctx;
-    ctx = (WindowDrawContext *)(draw_default_entry());
+    ctx = draw_default_entry();
     draw_key_frames(ctx);
     draw_key_area_borders(ctx);
     draw_key_labels(ctx);

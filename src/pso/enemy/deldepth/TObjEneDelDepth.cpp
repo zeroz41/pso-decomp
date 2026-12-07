@@ -224,7 +224,7 @@ void TObjEneDelDepth::init() {
     this->texlist = get_bml_texlist(shared_resource = TObjEneDelDepth::get_data(), 0);
     this->model = get_bml_model(shared_resource, 0);
     VecCopy(&this->prev_position,
-            (const Vec *)(VecCopy(&this->home_position, (const Vec *)(VecCopy(&this->center, &this->position)))));
+            (VecCopy(&this->home_position, (const Vec *)(VecCopy(&this->center, &this->position)))));
     this->collisionBody = init_collision_body_parts(this, TObjEneDelDepth_collision_body_parts, 1);
     this->set_action_table(deldepth_motion_actions);
     this->set_motion_list(shared_resource->motions);
@@ -248,7 +248,7 @@ void TObjEneDelDepth::init() {
 }
 
 void TObjEneDelDepth::update_target_depth() {
-    this->bombSpeed = (f32)(0.6f + this->parameters[0]);
+    this->bombSpeed = 0.6f + this->parameters[0];
     if (this->bombSpeed < 0.0f) {
         this->bombSpeed = 0.0f;
     }
@@ -321,8 +321,8 @@ void TObjEneDelDepth::render() {
 }
 
 s32 TObjEneDelDepth::draw_if_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
-        if (push_reflection_matrix((Vec *)(&this->groundPoint)) != 0) {
+    if (main_task.get_task_flags() & 0x20) {
+        if (push_reflection_matrix(&this->groundPoint) != 0) {
             push_matrix();
             Vec v = this->position;
             v.y += this->drawOffsetY;

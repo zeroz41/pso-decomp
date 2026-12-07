@@ -844,7 +844,7 @@ void TBoss4Type1::choose_next_attack() {
 }
 
 void TBoss4Type1::check_state_transition() {
-    if (owner->get_live_minion_count() <= (s32)(12 - uro_limit)) {
+    if (owner->get_live_minion_count() <= (12 - uro_limit)) {
         send_state_to_target(BOSS4_TYPE1_STATE_HAKILOOP);
         return;
     }

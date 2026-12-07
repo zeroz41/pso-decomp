@@ -105,7 +105,7 @@ void TWindowMakeTeam::run_task() {
             delete[] name;
             name = keyboard->realloc_buffer();
             mask_profanity_words(name, get_shared_text_buffer());
-            n = (s32)measure_string_len(name);
+            n = measure_string_len(name);
             strncpy(name, get_shared_text_buffer(), n);
             m_menu->set_entry_string_by_id(name, 0);
             this->state = 1;
@@ -130,7 +130,7 @@ void TWindowMakeTeam::run_task() {
             delete[] comment;
             comment = keyboard->realloc_buffer();
             mask_profanity_words(comment, get_shared_text_buffer());
-            n = (s32)measure_string_len(comment);
+            n = measure_string_len(comment);
             strncpy(comment, get_shared_text_buffer(), n);
             m_menu->set_entry_string_by_id(comment, 1);
             this->state = 1;

@@ -290,7 +290,7 @@ void TLockOnCursor::render() {
         if (TCameraCtrl::get_camera_no() != TCameraCtrl::get_split_screen_view_index(get_target_id())) {
             return;
         }
-    } else if ((s32)main_task.get_task_flags() & 0x10) {
+    } else if (main_task.get_task_flags() & 0x10) {
         return;
     }
     for (i = 0; i < 4; i++) {
@@ -1032,7 +1032,7 @@ void TMainCursor::refresh_target_marker() {
         return;
     }
     color_index = TMainCursor::check_visible(&player->action_palettes.m_primary_palette, player, get_palette_mode(),
-                                             (u8)this->get_palette_slot());
+                                             this->get_palette_slot());
     if (color_index == -1) {
         queue_destruction();
         return;
@@ -1117,7 +1117,7 @@ void TMainCursor::render() {
         if (no != cam) {
             return;
         }
-    } else if ((s32)main_task.get_task_flags() & 0x10) {
+    } else if (main_task.get_task_flags() & 0x10) {
         return;
     }
     switch (this->phase) {
@@ -1232,7 +1232,7 @@ s32 TMainCursor::is_unpickable_item_target() {
     TObjPlayer *player;
 
     entity = find_entity_by_id(target.get_entity_id());
-    if ((entity != NULL) && ((u32)(entity->test_actor_flags(0x80000000) + 0x80000000) == 0) &&
+    if ((entity != NULL) && ((entity->test_actor_flags(0x80000000) + 0x80000000) == 0) &&
         ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
         return 1;
     }
@@ -1414,7 +1414,7 @@ void set_action_channel_inactive(gc_tag *tag) {
 }
 
 s32 is_channel_active(const gc_tag *tag) {
-    return (u8)((u8)((tag->tag2 & 1) ^ 1));
+    return (u8)((tag->tag2 & 1) ^ 1);
 }
 
 s32 TMainCursor::check_visible(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 type, s32 enabled) {

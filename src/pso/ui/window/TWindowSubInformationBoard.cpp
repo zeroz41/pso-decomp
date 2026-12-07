@@ -178,7 +178,7 @@ TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(279)), 6, 3);
     } else {
-        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(279)), 6, 3);
+        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(279), 6, 3);
     }
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(280)), 6, 9);
     list->set_flag70_bit10();
@@ -210,7 +210,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
         }
     }
     if (w->get_entry_count() <= 0) {
-        add_gray_text_entry(w, (const char *)(TWindowSubStatusDisp::get_message_10(210)), 6, -1);
+        add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(210), 6, -1);
     }
     w->set_flag70_bit10();
     w->set_scroll_target(223.0f, 184.0f);
@@ -220,7 +220,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
 TWindowMessage *TWindowSubInformationBoard::open_card_info_window() {
     static const f32 size[2] = { 188.0f, 160.0f };
     TWindowMessage *window;
-    window = TWindowMessage::create((const NJS_POINT2 *)get_window_layout_position(165), size, 1);
+    window = TWindowMessage::create(get_window_layout_position(165), size, 1);
     this->shown_index = -1;
     return window;
 }
@@ -228,7 +228,7 @@ TWindowMessage *TWindowSubInformationBoard::open_card_info_window() {
 TWindowMessage *TWindowSubInformationBoard::show_card_a7() {
     static const f32 size[2] = { 206.0f, 180.0f };
     TWindowMessage *window;
-    window = TWindowMessage::create((const NJS_POINT2 *)get_window_layout_position(167), size, 1);
+    window = TWindowMessage::create(get_window_layout_position(167), size, 1);
     this->shown_index = -1;
     return window;
 }

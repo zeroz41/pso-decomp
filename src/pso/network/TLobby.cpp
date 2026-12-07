@@ -410,7 +410,7 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
         if (t->limit != 0 && elapsed + 30 > t->limit) {
             t->state = 1;
             if (lobby_idle_timeout_window == 0 && has_window_task_root()) {
-                sprintf(lobby_idle_timeout_text_buffer, (const char *)TLobby::get_seq_phase(31), t->limit - elapsed);
+                sprintf(lobby_idle_timeout_text_buffer, TLobby::get_seq_phase(31), t->limit - elapsed);
                 lobby_idle_timeout_window = TWindowMessage::create(
                     (const NJS_POINT2 *)(get_window_layout_position(202)), (const f32 *)(&tmp), 1);
                 lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, (int)0x80);
@@ -427,7 +427,7 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
             idle_timeout_active = 1;
             t->queue_destruction();
         } else {
-            sprintf(lobby_idle_timeout_text_buffer, (const char *)TLobby::get_seq_phase(31), limit - elapsed);
+            sprintf(lobby_idle_timeout_text_buffer, TLobby::get_seq_phase(31), limit - elapsed);
         }
         break;
     }
@@ -2385,7 +2385,7 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     game_join_player_records[e.client_id].client_id = e.client_id;
     strncpy(game_join_player_records[e.client_id].name, e.name, sizeof(game_join_player_records[e.client_id].name));
     join_state_flag = disable_udp;
-    sprintf(player_joined_message, (const char *)TLobby::get_seq_phase(16), e.name);
+    sprintf(player_joined_message, TLobby::get_seq_phase(16), e.name);
     show_dialog_value_line(player_joined_message);
     current_dialog_window->complete_reveal();
     current_dialog_window->reparent_to_main_ctrl();

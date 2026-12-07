@@ -172,7 +172,7 @@ void TWindowBase::request_show() {
         return;
     }
     if (state_flags & 2) {
-        window_flags = (s32)(state_flags | 4);
+        window_flags = state_flags | 4;
         return;
     }
     if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {

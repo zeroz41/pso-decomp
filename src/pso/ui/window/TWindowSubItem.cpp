@@ -265,7 +265,7 @@ void TWindowSubItem::run_task() {
                 this->state = 1;
             }
             if (this->purpose_menu->is_decided()) {
-                set_cursor_row_for_mode((s32)(this->purpose_menu->get_selected_value()));
+                set_cursor_row_for_mode(this->purpose_menu->get_selected_value());
                 return;
             }
             break;
@@ -510,8 +510,7 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
 
     id = ((item_id & 0xF) == 4 ? 1 : 0) + 4;
     if (!is_current_area_item_enabled() || is_boss_area()) {
-        add_gray_text_entry(titled_window_menu, (const char *)(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15)), 6,
-                            id);
+        add_gray_text_entry(titled_window_menu, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15), 6, id);
         return;
     }
     titled_window_menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15), 0x26, id);

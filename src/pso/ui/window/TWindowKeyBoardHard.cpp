@@ -54,19 +54,19 @@ int TWindowKeyBoardHard::is_input_mode_3() {
 }
 
 void TWindowKeyBoardHard::set_card_window_flag(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, (s32)(value << 5), -0x21);
+    set_card_window_flags(client_id, value << 5, -0x21);
 }
 
 void TWindowKeyBoardHard::clear_card_window_flag(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, (s32)(value << 4), -0x11);
+    set_card_window_flags(client_id, value << 4, -0x11);
 }
 
 void TWindowKeyBoardHard::update_card_window_page_flags(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, (s32)(value << 6), -0x41);
+    set_card_window_flags(client_id, value << 6, -0x41);
 }
 
 void TWindowKeyBoardHard::set_bits_shift7(s32 client_id, s32 value) {
-    set_card_window_flags(client_id, (s32)(value << 7), -0x81);
+    set_card_window_flags(client_id, value << 7, -0x81);
 }
 
 TWindowKeyBoardHard::TWindowKeyBoardHard(TWindowKeyBoardBase *control)

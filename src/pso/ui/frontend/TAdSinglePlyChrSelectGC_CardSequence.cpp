@@ -1184,7 +1184,7 @@ s32 TAdSinglePlyChrSelectGC::load_pso_system(int chan) {
         r = TAdPlayerLoadGC::find_card_file(chan, pso_system_card_filename);
         if (r == 0) {
             memcard_access_active = 1;
-            r = ((s32)read_card_file(system_save_card_channel, pso_system_card_filename, (system_save_file_buffer)));
+            r = (read_card_file(system_save_card_channel, pso_system_card_filename, (system_save_file_buffer)));
         }
     }
     return r;
@@ -1811,7 +1811,7 @@ s32 TAdSinglePlyChrSelectGC::encrypt_save_and_write() {
     chr_select_serial_seeds[0] = seed;
     TAdSinglePlyChrSelectGC::encrypt_save_data(card_character_save_buffer);
     TAdSinglePlyChrSelectGC::save_character_file(1);
-    if (((s32)start_character_file_write()) != 0) {
+    if ((start_character_file_write()) != 0) {
         return 0;
     }
     card_load_sequence_state = 6;
@@ -2174,7 +2174,7 @@ s32 TAdSinglePlyChrSelectGC::verify_save_checksum(int keep_on_mismatch) {
     memcpy(system_save_payload, system_save_file_buffer + sizeof(CardSaveHeader), sizeof(*system_save_payload));
     stored_sum = system_save_payload->checksum;
     system_save_payload->checksum = 0;
-    actual_sum = ((u32)calc_crc32_bitwise(system_save_payload, 284));
+    actual_sum = (calc_crc32_bitwise(system_save_payload, 284));
     if (actual_sum != stored_sum) {
         if (keep_on_mismatch == 0) {
             TAdSinglePlyChrSelectGC::reset_save_header();
@@ -2191,7 +2191,7 @@ void TAdSinglePlyChrSelectGC::verify_save_checksum(void) {
            sizeof(*secondary_card_system_save_payload));
     sum = secondary_card_system_save_payload->checksum;
     secondary_card_system_save_payload->checksum = 0;
-    r = (u32)calc_crc32_bitwise(secondary_card_system_save_payload, 284);
+    r = calc_crc32_bitwise(secondary_card_system_save_payload, 284);
     if (r != sum) {
         return;
     }

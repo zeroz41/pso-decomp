@@ -230,7 +230,7 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
         return 0;
     scale = 80.0f;
     if (get_current_floor_area() == AREA_SEABED_UPPER) {
-        if ((s16)p->get_room() == 90) {
+        if (p->get_room() == 90) {
             scale = 300.0f;
         } else {
             scale = 80.0f;

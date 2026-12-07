@@ -402,7 +402,7 @@ void TObjEneBm5Wolf::run_miss_reaction() {}
 
 void TObjEneBm5Wolf::update_collision_center() {
     this->body_center.x = (f32)this->position.x;
-    this->body_center.y = (f32)((this->jump_height) + (10.0f + this->position.y));
+    this->body_center.y = (this->jump_height) + (10.0f + this->position.y);
     this->body_center.z = (f32)this->position.z;
     VecCopy(&this->center, &this->body_center);
 }
@@ -468,15 +468,15 @@ void TObjEneBm5Wolf::choose_roaming_destination() {
     normalize_vector_xz(&dir);
     rotate_xz_pair_by_angle(&dir.x, &dir.z, (s32)(32768.0f * this->random_ratio()) + ANGLE_DEGREES(90));
     radius = 120.0f * this->rand_range(0.3f, 1.0f);
-    this->destination.x = (f32)__fmadds(dir.x, radius, this->group_anchor.x);
-    this->destination.z = (f32)__fmadds(dir.z, radius, this->group_anchor.z);
+    this->destination.x = __fmadds(dir.x, radius, this->group_anchor.x);
+    this->destination.z = __fmadds(dir.z, radius, this->group_anchor.z);
     hit = csnVector(&this->body_center, &this->destination, 0x88E0U);
     if (hit != NULL) {
         dir.x = hit->contact->point.x - this->position.x;
         dir.z = hit->contact->point.z - this->position.z;
         wall_distance = normalize_vector_xz(&dir) - 25.0f;
-        this->destination.x = (f32)__fmadds(dir.x, wall_distance, this->position.x);
-        this->destination.z = (f32)__fmadds(dir.z, wall_distance, this->position.z);
+        this->destination.x = __fmadds(dir.x, wall_distance, this->position.x);
+        this->destination.z = __fmadds(dir.z, wall_distance, this->position.z);
     }
 }
 
@@ -488,12 +488,12 @@ void TObjEneBm5Wolf::approach_target(f32 step) {
     desired = this->desired_speed;
     if (current != desired) {
         if (current > desired) {
-            this->current_speed = (f32)(current - step);
+            this->current_speed = current - step;
             if (this->current_speed < this->desired_speed) {
                 this->current_speed = this->desired_speed;
             }
         } else {
-            this->current_speed = (f32)(current + step);
+            this->current_speed = current + step;
             if (this->current_speed > this->desired_speed) {
                 this->current_speed = this->desired_speed;
             }
@@ -507,8 +507,8 @@ void TObjEneBm5Wolf::calc_rotated_vector(s32 angle, Vec *out, s32 *heading) {
 
     s = sin_table_lookup(angle);
     c = cos_table_lookup(angle);
-    out->z = (f32)__fmsubs(c, destination_direction.z, s * destination_direction.x);
-    out->x = (f32)__fmadds(s, destination_direction.z, c * destination_direction.x);
+    out->z = __fmsubs(c, destination_direction.z, s * destination_direction.x);
+    out->x = __fmadds(s, destination_direction.z, c * destination_direction.x);
     *heading = (s32)(RADIANS_TO_ANGLE * atan2_float(out->x, out->z));
 }
 
@@ -622,7 +622,7 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
     if (is_target_unobstructed_from(this->current_target) != 0) {
         this->enemy_copy_target_destination();
         this->update_velocity();
-        if (((s32)get_flag_bit0()) != 0) {
+        if ((get_flag_bit0()) != 0) {
             side_offset = 7.0f;
         } else {
             side_offset = -7.0f;
@@ -639,8 +639,8 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
     this->destination_direction.y = 0.0f;
     this->destination_direction.z = cos_table_lookup(this->rotation.y);
     VecCopy(&this->destination, &this->position);
-    this->destination.x = (f32)__fmadds(30.0f, this->destination_direction.x, this->destination.x);
-    this->destination.z = (f32)__fmadds(30.0f, this->destination_direction.z, this->destination.z);
+    this->destination.x = __fmadds(30.0f, this->destination_direction.x, this->destination.x);
+    this->destination.z = __fmadds(30.0f, this->destination_direction.z, this->destination.z);
     this->destination_distance = 30.0f;
     return this->rotation.y;
 }
@@ -865,7 +865,7 @@ void TObjEneBm5Wolf::alerted_state(s32 event) {
         this->requested_action = 4;
         this->set_next_mode(4);
         (this->set_intangible());
-        wait_frames = (s32)(((s32)(60.0f * this->random_ratio())) + 10);
+        wait_frames = ((s32)(60.0f * this->random_ratio())) + 10;
         this->substate = wait_frames;
         return;
     case ENEMY_STATE_DECIDE:
@@ -876,7 +876,7 @@ void TObjEneBm5Wolf::alerted_state(s32 event) {
         return;
         return;
     case ENEMY_STATE_UPDATE:
-        this->substate = (s32)((this->substate) - 1);
+        this->substate = (this->substate) - 1;
         play_variant_sound();
         this->advance_animation();
         (this->update_ground_contact());
@@ -900,7 +900,7 @@ void TObjEneBm5Wolf::standing_state(s32 event) {
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
-        this->substate = (s32)((this->substate) + 1);
+        this->substate = (this->substate) + 1;
         this->advance_animation();
         this->is_passing_frame(7.0f);
         if (enemy_validate_retained_target() != 0) {
@@ -990,11 +990,11 @@ void TObjEneBm5Wolf::roaming_state(int event) {
         this->near_target = 0;
         angle = (s32)(65536.0f * this->random_ratio());
         radius = 120.0f * this->random_ratio();
-        this->destination.x = (f32)__fmadds(radius, sin_table_lookup(angle), this->group_anchor.x);
-        this->destination.z = (f32)__fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
-        this->desired_speed = (f32)__fmadds(0.7f, this->random_ratio(), 0.3f);
+        this->destination.x = __fmadds(radius, sin_table_lookup(angle), this->group_anchor.x);
+        this->destination.z = __fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
+        this->desired_speed = __fmadds(0.7f, this->random_ratio(), 0.3f);
         this->current_speed = 0.0f;
-        this->stopping_distance = (f32)(2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed));
+        this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
         this->update_velocity();
         return;
     case ENEMY_STATE_DECIDE:
@@ -1031,9 +1031,9 @@ void TObjEneBm5Wolf::roaming_state(int event) {
                 this->state_timer = 0;
                 choose_roaming_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
-                this->stopping_distance = (f32)(2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed));
+                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
             }
-            this->play_speed = (f32)(1.1f * this->current_speed);
+            this->play_speed = 1.1f * this->current_speed;
             walk_speed = this->current_speed;
             enemy_turn_and_move_on_ground((s32)(512.0f * walk_speed), walk_speed);
             break;
@@ -1046,7 +1046,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
                 this->state_timer = (s32)this->rand_range(240.0f, 360.0f);
                 this->requested_action = 0;
             }
-            this->play_speed = (f32)(1.1f * this->current_speed);
+            this->play_speed = 1.1f * this->current_speed;
             stop_speed = this->current_speed;
             enemy_turn_and_move_on_ground((s32)(512.0f * stop_speed), stop_speed);
             break;
@@ -1057,7 +1057,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
                 choose_roaming_destination();
                 this->desired_speed = this->rand_range(0.3f, 1.0f);
                 this->current_speed = 0.0f;
-                this->stopping_distance = (f32)(2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed));
+                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
                 this->substate = 0;
                 this->requested_action = 1;
             }
@@ -1112,12 +1112,12 @@ void TObjEneBm5Wolf::chasing_state(s32 event) {
             this->update_velocity();
             if (this->frame >= 15.0f) {
                 this->current_speed *= 0.9f;
-                this->play_speed = (f32)(0.8f * this->current_speed);
+                this->play_speed = 0.8f * this->current_speed;
                 slowed_speed = this->current_speed;
                 enemy_turn_and_move_on_ground((768.0f * slowed_speed), slowed_speed);
             } else {
                 approach_target(0.1f);
-                this->play_speed = (f32)(0.8f * this->current_speed);
+                this->play_speed = 0.8f * this->current_speed;
                 speed = this->current_speed;
                 enemy_turn_and_move_on_ground((768.0f * speed), speed);
             }
@@ -1444,7 +1444,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
                                                      this->current_speed);
                 t = this->frame - 15.0f;
                 this->jump_height =
-                    (f32)((this->stopping_distance + __fmadds(this->circle_radius, t * t, 20.0f)) - this->position.y);
+                    ((this->stopping_distance + __fmadds(this->circle_radius, t * t, 20.0f)) - this->position.y);
             } else {
                 if (this->near_target == 0) {
                     this->current_speed *= 0.8f;

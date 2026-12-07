@@ -314,7 +314,7 @@ void TObjEneSlime::render() {
     if (check_demo_mode()) {
         type_offset = (this->state36C * 4) & 4;
         debug_printf_at(0x130020, "TYPE [0/1] : %s",
-                        (int)(*(s32 *)((s8 *)((u8 *)slime_debug_label_table + type_offset) + 0)));
+                        (*(s32 *)((s8 *)((u8 *)slime_debug_label_table + type_offset) + 0)));
         toggle_particle_effect();
         push_matrix();
         model_index = *(s32 *)((s8 *)((u8 *)slime_model_index_by_type + type_offset) + 0);
@@ -725,13 +725,10 @@ void TObjEneSlimeOne::update_grow() {
     f32 progress;
     f32 wobble;
     f32 wobble_scale;
-    this->draw_offset_y = (f32)(-2.5f * (1.0f - this->state_value));
-    this->draw_scale.x =
-        (f32)__fmadds(this->state_value, slime_full_scale.x - slime_puddle_scale.x, slime_puddle_scale.x);
-    this->draw_scale.y =
-        (f32)__fmadds(this->state_value, slime_full_scale.y - slime_puddle_scale.y, slime_puddle_scale.y);
-    this->draw_scale.z =
-        (f32)__fmadds(this->state_value, slime_full_scale.z - slime_puddle_scale.z, slime_puddle_scale.z);
+    this->draw_offset_y = -2.5f * (1.0f - this->state_value);
+    this->draw_scale.x = __fmadds(this->state_value, slime_full_scale.x - slime_puddle_scale.x, slime_puddle_scale.x);
+    this->draw_scale.y = __fmadds(this->state_value, slime_full_scale.y - slime_puddle_scale.y, slime_puddle_scale.y);
+    this->draw_scale.z = __fmadds(this->state_value, slime_full_scale.z - slime_puddle_scale.z, slime_puddle_scale.z);
     wobble_scale = 1.0f;
     progress = this->state_value;
     if (progress > 0.8f) {
@@ -745,7 +742,7 @@ void TObjEneSlimeOne::update_grow() {
     if (progress >= 0.5f) {
         this->alpha = 1.0f;
     } else {
-        this->alpha = (f32)(2.0f * progress);
+        this->alpha = 2.0f * progress;
     }
     if ((this->state_value += 0.033333335f) > 1.0f) {
         if (find_nearest_visible_player(this, 0, 200.0f) != NO_ENTITY_ID) {
@@ -767,13 +764,10 @@ void TObjEneSlimeOne::update_shrink() {
     f32 progress;
     f32 wobble;
     f32 wobble_scale;
-    this->draw_offset_y = (f32)(-2.5f * (1.0f - this->state_value));
-    this->draw_scale.x =
-        (f32)__fmadds(this->state_value, slime_full_scale.x - slime_puddle_scale.x, slime_puddle_scale.x);
-    this->draw_scale.y =
-        (f32)__fmadds(this->state_value, slime_full_scale.y - slime_puddle_scale.y, slime_puddle_scale.y);
-    this->draw_scale.z =
-        (f32)__fmadds(this->state_value, slime_full_scale.z - slime_puddle_scale.z, slime_puddle_scale.z);
+    this->draw_offset_y = -2.5f * (1.0f - this->state_value);
+    this->draw_scale.x = __fmadds(this->state_value, slime_full_scale.x - slime_puddle_scale.x, slime_puddle_scale.x);
+    this->draw_scale.y = __fmadds(this->state_value, slime_full_scale.y - slime_puddle_scale.y, slime_puddle_scale.y);
+    this->draw_scale.z = __fmadds(this->state_value, slime_full_scale.z - slime_puddle_scale.z, slime_puddle_scale.z);
     wobble_scale = 1.0f;
     progress = this->state_value;
     if (progress > 0.8f) {
@@ -787,7 +781,7 @@ void TObjEneSlimeOne::update_shrink() {
     if (progress >= 0.5f) {
         this->alpha = 1.0f;
     } else {
-        this->alpha = (f32)(2.0f * progress);
+        this->alpha = 2.0f * progress;
     }
     if ((this->state_value += -0.011111111f) < 0.0f) {
         this->set_state(0);
@@ -802,8 +796,8 @@ void TObjEneSlimeOne::enter_slide() {
         return;
     }
     angle = (s32)(1048575.0f * this->random_ratio());
-    this->movement_direction.x = (f32)__fmadds(15.0f, sin_table_lookup(angle), this->movement_direction.x);
-    this->movement_direction.z = (f32)__fmadds(15.0f, cos_table_lookup(angle), this->movement_direction.z);
+    this->movement_direction.x = __fmadds(15.0f, sin_table_lookup(angle), this->movement_direction.x);
+    this->movement_direction.z = __fmadds(15.0f, cos_table_lookup(angle), this->movement_direction.z);
     if (vector_length(&movement_direction) <= 0.01f) {
         this->set_state(2);
         return;
@@ -901,7 +895,7 @@ void TObjEneSlimeOne::update_dive_timer() {
 void TObjEneSlimeOne::enter_scan() {
     unsigned int next_state;
     this->target_client_id = NO_ENTITY_ID;
-    this->motion_phase = (s32)((((s32)(4.0f * this->random_ratio())) + 4) << 16);
+    this->motion_phase = (((s32)(4.0f * this->random_ratio())) + 4) << 16;
     this->state_timer = S32_MAX;
     this->turn_speed = 1024;
     next_state = 1;
@@ -1182,7 +1176,7 @@ void TObjEneSlimeOne::update_effect_fade_lifetime() {
 }
 
 void TObjEneSlimeOne::enter_launched() {
-    this->particle = (TParticleCtrl *)create_particle_emitter(&position, 225);
+    this->particle = create_particle_emitter(&position, 225);
     this->draw_offset_y = -2.5f;
     this->draw_scale.z = 0.0f;
     this->draw_scale.y = 0.0f;
@@ -1323,7 +1317,7 @@ TObjEneSlimeWaterBomb::TObjEneSlimeWaterBomb(TObjEneSlimeOne *parent, TObjEneSli
     movement.y = 0.0f;
     movement.z = 0.6f * c;
     lifetime = 0.0f;
-    particle = (TParticleCtrl *)create_particle_emitter(&position, 207);
+    particle = create_particle_emitter(&position, 207);
     attack_power = *(f32 *)dispatch_shared_handler_a(slime_attack_target_param_table[this->owner->get_attack_target()]);
     if (attack_power < 0.0f) {
         attack_power = 0.0f;
@@ -1425,7 +1419,7 @@ s32 TObjEneSlimeWaterBomb::check_hits() {
     }
     enemy_id = find_nearest_enemy_masked(25.0f);
     if (enemy_id != NO_ENTITY_ID) {
-        enemy = (TObjChara *)get_enemy_entity(enemy_id);
+        enemy = get_enemy_entity(enemy_id);
         if (enemy != NULL && !(horizontal_distance_squared(&body_center, &enemy->body_center) > 25.0f)) {
             f32 damage = enemy->receive_direct_attack(owner, attack, 0, -1, -1);
             if (0.0f != damage) {
@@ -1532,8 +1526,8 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     id2 = this->find_nearest_enemy_with_flag(25.0f);
     if (id2 != NO_ENTITY_ID) {
         TObjEneSlimeOne *owner = this->owner;
-        if (owner == NULL || id2 != (u16)owner->get_entity_id()) {
-            e2 = (TObjChara *)get_enemy_entity(id2);
+        if (owner == NULL || id2 != owner->get_entity_id()) {
+            e2 = get_enemy_entity(id2);
             if (e2 != NULL && !(horizontal_distance_squared(&this->body_center, &e2->body_center) > 56.25f)) {
                 f32 damage = e2->receive_direct_attack(this->owner, hit, 0, -1, -1);
                 if (0.0f != damage) {
@@ -1554,9 +1548,9 @@ void TObjEneSlimeTailAttack::render() {
         frame = this->frame;
         segment_frames = 7.0f;
         if (frame < segment_frames) {
-            draw_stretched_segment(&owner->position, &position, (f32)(frame / segment_frames));
+            draw_stretched_segment(&owner->position, &position, frame / segment_frames);
         } else if ((frame >= 41.0f) && (frame < 48.0f)) {
-            draw_stretched_segment(&position, &owner->position, (f32)((frame - 41.0f) / segment_frames));
+            draw_stretched_segment(&position, &owner->position, (frame - 41.0f) / segment_frames);
         }
     }
     frame = this->frame;
@@ -1568,7 +1562,7 @@ void TObjEneSlimeTailAttack::render() {
 void TObjEneSlimeTailAttack::draw_body() {
     push_matrix();
     post_translate_matrix(&position.x);
-    rotate_matrix_y(0, (int)(this->rotation.y));
+    rotate_matrix_y(0, this->rotation.y);
     set_texture_list(texlist);
     if (active != 0) {
         reset_slime_tail_node_index();

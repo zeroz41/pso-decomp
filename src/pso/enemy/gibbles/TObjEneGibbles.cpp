@@ -1812,13 +1812,13 @@ s32 TObjEneGibbles::spawn_ground_impact_effects(const Vec *pos, f32 scale) {
     point.y += 15.0f;
     CsnHit *hit = csnVectorUnder(&point, ground_candidates.groups, 5);
     if (hit != NULL && (hit->hit_mask & 4) != 0) {
-        TParticleCtrl *spray = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 73);
+        TParticleCtrl *spray = spawn_particle_effect(&hit->contact[2].point, 73);
         if (spray != NULL) {
             attach_particle_model(spray, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1,
                                   1.0f);
             spray->set_scale(scale, 1.0f);
         }
-        TParticleCtrl *ripple = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 164);
+        TParticleCtrl *ripple = spawn_particle_effect(&hit->contact[2].point, 164);
         if (ripple != NULL) {
             ripple->set_scale(scale, 1.5f);
         }

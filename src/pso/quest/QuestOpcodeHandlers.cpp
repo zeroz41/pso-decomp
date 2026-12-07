@@ -1941,7 +1941,7 @@ void qst_op_switch_call(u8 reg, u8 count, u16 *labels) {
 }
 
 void qst_op_stack_push(u8 reg) {
-    qst_call_stack_push((int)(qst_registers[reg].i));
+    qst_call_stack_push(qst_registers[reg].i);
 }
 
 void qst_op_stack_pop(u8 a0) {
@@ -2909,17 +2909,17 @@ void qst_op_switch_off(void) {
 }
 
 void qst_op_playbgm_epi(void) {
-    TQuestBgmCtrl::defer_bgm((int)(qst_args[0].i));
+    TQuestBgmCtrl::defer_bgm(qst_args[0].i);
 }
 
 void qst_op_set_bgm() {
-    TQuestBgmCtrl::force_bgm((int)(qst_args[0].i));
+    TQuestBgmCtrl::force_bgm(qst_args[0].i);
 }
 
 void qst_op_set_mainwarp(void) {
     s32 main_warp_id;
     main_warp_id = qst_args[0].i;
-    TObjCityMainWarp::set_active_bit((int)(qst_args[0].i));
+    TObjCityMainWarp::set_active_bit(qst_args[0].i);
     TObjDoor::set_main_warp_id(main_warp_id);
 }
 
@@ -3473,14 +3473,14 @@ void qst_op_map_designate_ex(u8 first) {
 }
 
 void qst_op_disable_weapon_drop(void) {
-    TObjPlayer *pl = get_player_by_client_id((int)(qst_args[0].i));
+    TObjPlayer *pl = get_player_by_client_id(qst_args[0].i);
     if (pl != NULL) {
         pl->send_disable_drop_weapon_on_death();
     }
 }
 
 void qst_op_enable_weapon_drop(void) {
-    TObjPlayer *pl = get_player_by_client_id((int)(qst_args[0].i));
+    TObjPlayer *pl = get_player_by_client_id(qst_args[0].i);
     if (pl != NULL) {
         pl->send_enable_drop_weapon_on_death();
     }
@@ -3635,10 +3635,10 @@ void qst_op_nop_F821(u8 regs) {
 
 void qst_op_nop_F822(u8 reg) {
     if (is_split_screen() == 1) {
-        quest_op_F822_split_screen_stub((int)(qst_registers[reg].i));
+        quest_op_F822_split_screen_stub(qst_registers[reg].i);
         return;
     }
-    quest_op_F822_stub((int)(qst_registers[reg].i));
+    quest_op_F822_stub(qst_registers[reg].i);
 }
 
 void qst_op_set_cmode_char_template() {
@@ -3822,10 +3822,10 @@ void qst_op_prepare_npc_visual(u16 label) {
 
 void qst_op_set_cmode_base_time(u8 reg) {
     if (is_split_screen() == 1) {
-        update_challenge_timer((int)(qst_registers[reg].i));
+        update_challenge_timer(qst_registers[reg].i);
         return;
     }
-    set_challenge_base_time((int)(qst_registers[reg].i));
+    set_challenge_base_time(qst_registers[reg].i);
 }
 
 void qst_op_ba_player_give_damage_score(s32 a) {
@@ -3952,11 +3952,11 @@ void qst_op_ba_set_meseta_drop_mode(void) {
 }
 
 void qst_op_set_area_total() {
-    TLobby::set_area_total((int)(qst_args[0].i));
+    TLobby::set_area_total(qst_args[0].i);
 }
 
 void qst_op_set_current_area_number(void) {
-    TLobby::set_lobby_id((int)(qst_args[0].i));
+    TLobby::set_lobby_id(qst_args[0].i);
 }
 
 void qst_op_override_warp_dest_floor() {
@@ -4009,14 +4009,14 @@ void qst_op_unequip_item() {
 }
 
 void qst_op_p_talk_guild_local(void) {
-    TObjPlayer *player = get_player_by_client_id((int)(local_client_id));
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         handle_main_phase(player);
     }
 }
 
 void qst_op_set_allow_item_flags(void) {
-    TItemMenuCtrl::open_menu((int)(qst_args[0].i));
+    TItemMenuCtrl::open_menu(qst_args[0].i);
 }
 
 void qst_op_ba_enable_sonar() {
@@ -4221,7 +4221,7 @@ void qst_op_item_create_cmode(u8 regs, u8 dst) {
 }
 
 void qst_op_ba_set_box_drop_area(u8 reg) {
-    TItemDropSub::create_instance((int)(qst_registers[reg].i));
+    TItemDropSub::create_instance(qst_registers[reg].i);
 }
 
 void qst_op_award_item_ok(u8 a0) {
@@ -4268,7 +4268,7 @@ void qst_op_set_cmode_rank_override(void) {
 
 void qst_op_enable_stealth_suit_effect(u8 slot_reg) {
     TObjPlayer *player;
-    player = get_player_by_client_id((int)(qst_registers[slot_reg].i));
+    player = get_player_by_client_id(qst_registers[slot_reg].i);
     if ((player != NULL) && player->is_local_or_split_screen()) {
         player->send_enable_stealth_suit_effect();
     }
@@ -4276,7 +4276,7 @@ void qst_op_enable_stealth_suit_effect(u8 slot_reg) {
 
 void qst_op_disable_stealth_suit_effect(u8 slot_reg) {
     TObjPlayer *player;
-    player = get_player_by_client_id((int)(qst_registers[slot_reg].i));
+    player = get_player_by_client_id(qst_registers[slot_reg].i);
     if ((player != NULL) && player->is_local_or_split_screen()) {
         player->send_disable_stealth_suit_effect();
     }
@@ -4416,8 +4416,7 @@ void qst_op_get_pl_job(u8 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[reg].i);
     if (player != NULL) {
-        strncpy(quest_player_class_name_buffer,
-                (const char *)(get_class_type_name((int)(player->appearance.classFlags))),
+        strncpy(quest_player_class_name_buffer, (get_class_type_name((int)(player->appearance.classFlags))),
                 sizeof(quest_player_class_name_buffer) - 1);
         quest_player_class_name_buffer[sizeof(quest_player_class_name_buffer) - 1] = 0;
         qst_registers[reg].i = 1;
@@ -4583,7 +4582,7 @@ void qst_op_chl_set_timerecord(u8 reg) {
         challenge_set_time_record((qst_registers[reg].i));
         return;
     }
-    set_challenge_time_record((int)(qst_registers[reg].i));
+    set_challenge_time_record(qst_registers[reg].i);
 }
 
 void qst_op_chl_get_timerecord(u8 reg) {
@@ -5029,7 +5028,7 @@ void qst_op_chl_set_min_time_online(u8 reg) {
         challenge_set_min_clear_time((qst_registers[reg].i));
         return;
     }
-    set_challenge_min_clear_time((int)(qst_registers[reg].i));
+    set_challenge_min_clear_time(qst_registers[reg].i);
 }
 
 void qst_op_disable_retry_menu() {
@@ -6207,7 +6206,7 @@ void qst_op_get_item_stackability() {
     u8 dest_reg;
     TItem *item;
     dest_reg = (u8)qst_args[1].i;
-    item = find_item_by_id((int)(qst_args[0].i));
+    item = find_item_by_id(qst_args[0].i);
     if (item != NULL) {
         if (item->is_stackable()) {
             qst_registers[dest_reg].i = 1;
@@ -6278,7 +6277,7 @@ void append_hero_name(void) {
 void append_hero_class_name(void) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
-        append_string((const char *)get_class_type_name(player->appearance.classFlags));
+        append_string(get_class_type_name(player->appearance.classFlags));
     } else {
         append_string("Error Job");
     }
@@ -6420,7 +6419,7 @@ void parse_message_tag() {
                 TLobby::append_float_value(idx);
                 return;
             }
-            if ((idx = TLobby::parse_color_code((char *)(buf))) != -1) {
+            if ((idx = TLobby::parse_color_code(buf)) != -1) {
                 TLobby::append_color_code(idx);
                 return;
             }

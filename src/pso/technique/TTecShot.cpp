@@ -226,7 +226,7 @@ void TTecShot::advance_lifetime_or_destroy() {
         queue_destruction();
         return;
     }
-    this->traveled = (f32)(distance + this->speed);
+    this->traveled = distance + this->speed;
 }
 
 void TTecShot::render() {}

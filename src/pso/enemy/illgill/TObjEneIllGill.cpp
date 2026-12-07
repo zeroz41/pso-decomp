@@ -502,7 +502,7 @@ void TObjEneIllGill::update_idle() {
     switch (this->phase) {
     case 0:
         this->set_actor_flags(0x04040000);
-        ((TObjEnemyColorFade *)(&this->fade))->start_fade_in();
+        this->fade.start_fade_in();
         play_area_se_with_particle(&position);
         this->phase = 1;
         break;
@@ -522,7 +522,7 @@ void TObjEneIllGill::update_idle() {
         } else {
             this->body_center.y += 5.0f;
             movement = movementParameters;
-            this->enemy_wander_home((f32)(0.25f * movement->move_speed), 100.0f, 50.0f, movement->turn_speed);
+            this->enemy_wander_home(0.25f * movement->move_speed, 100.0f, 50.0f, movement->turn_speed);
         }
         this->refresh_collision_body_centers();
         break;
@@ -832,7 +832,7 @@ void TObjEneIllGill::update_weapon_attack() {
         if (this->is_passing_frame(5.0f)) {
             play_sound_effect(0x4003A353, &position, 0, 0);
         }
-        if (this->is_passing_frame((f32)((f32)this->hitFrame))) {
+        if (this->is_passing_frame((f32)this->hitFrame)) {
             this->hitFrame = 0;
             hit_target = this->target;
             if ((hit_target != NULL) && (hit_target->select_melee_contact_body(this, 1.0f) != 0)) {
@@ -840,27 +840,27 @@ void TObjEneIllGill::update_weapon_attack() {
                 case 1:
                     set_model_id(7);
                     set_model_param((int)((s16)illGillAttackBehavior->specialParameter));
-                    ((TObjChara *)(this->target))->receive_weapon_special_attack(this, 0);
+                    (this->target)->receive_weapon_special_attack(this, 0);
                     play_sound_effect(0x40039E54, &position, 0, 0);
                     break;
                 case 2:
                     set_model_id(0xA);
                     set_model_param((int)((s16)illGillAttackBehavior->specialParameter));
-                    ((TObjChara *)(this->target))->receive_weapon_special_attack(this, 0);
+                    (this->target)->receive_weapon_special_attack(this, 0);
                     play_sound_effect(0x40039E54, &position, 0, 0);
                     break;
                 case 3:
                     set_model_id(0xB);
                     set_model_param((int)((s16)illGillAttackBehavior->thirdSpecialParameter));
-                    if (((TObjChara *)(this->target))->receive_weapon_special_attack(this, 0) <= 0.0f) {
-                        ((TObjChara *)(this->target))->receive_physical_attack(this, 1.0f);
+                    if ((this->target)->receive_weapon_special_attack(this, 0) <= 0.0f) {
+                        (this->target)->receive_physical_attack(this, 1.0f);
                     }
                     play_sound_effect(0x40039E55, &position, 0, 0);
                     break;
                 default:
-                    damage = ((TObjChara *)(this->target))->receive_physical_attack(this, 1.0f);
+                    damage = (this->target)->receive_physical_attack(this, 1.0f);
                     play_sound_effect(0x40039E54, &position, 0, 0);
-                    ((TObjChara *)(this->target))->apply_knockback_from_attacker(this, damage);
+                    (this->target)->apply_knockback_from_attacker(this, damage);
                     break;
                 }
             }
@@ -965,8 +965,8 @@ void TObjEneIllGill::update_damage_recovery() {
             this->actorFlags |= 0x2000;
             this->target = 0;
             this->targetId = NO_ENTITY_ID;
-            VecCopy(&this->move_origin, (const Vec *)(&body_center));
-            VecCopy(&move_destination, (const Vec *)(&body_center));
+            VecCopy(&this->move_origin, &body_center);
+            VecCopy(&move_destination, &body_center);
             this->chargeDistance = 0.0f;
         }
         this->referenceHp = this->hp;
@@ -1092,7 +1092,7 @@ void TObjEneIllGill::update_shadow_attack() {
             subtract_vector(&v, &body_center);
             a = this->turn_toward_direction(movementParameters->turn_speed, &v);
             apply_actor_gravity(this, (s32 *)(0), 0.0f);
-            if (a < ((AttackParams *)(ill_gill_combat_parameter_variants[2]))->get_attack_angle()) {
+            if (a < (ill_gill_combat_parameter_variants[2])->get_attack_angle()) {
                 this->phase = 1;
                 this->requested_action = 4;
                 this->actionTimer = 0;
@@ -1112,8 +1112,7 @@ void TObjEneIllGill::update_shadow_attack() {
                 ang.y = 0;
                 ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.y));
                 if (this->primaryEffect == NULL) {
-                    this->primaryEffect =
-                        (TParticleCtrl *)spawn_continuous_particle_with_direction(&shadowEffectPosition, &ang, 548);
+                    this->primaryEffect = spawn_continuous_particle_with_direction(&shadowEffectPosition, &ang, 548);
                 }
                 spawn_directional_particle(&shadowEffectPosition, &ang, 547);
             }
@@ -1127,7 +1126,7 @@ void TObjEneIllGill::update_shadow_attack() {
             VecCopy(&w, &target->body_center);
             subtract_vector(&w, &body_center);
             a = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(w.x, w.z)));
-            if (a < ((AttackParams *)(ill_gill_combat_parameter_variants[2]))->get_attack_angle()) {
+            if (a < (ill_gill_combat_parameter_variants[2])->get_attack_angle()) {
                 VecCopy(&w, &target->position);
                 subtract_vector(&w, &shadowEffectPosition);
                 atan2_float(w.z, newton_sqrtf(w.x * w.x + w.y * w.y));

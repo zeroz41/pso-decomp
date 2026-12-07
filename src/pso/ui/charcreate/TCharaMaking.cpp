@@ -114,7 +114,7 @@ s32 TObjCMMainMenu::validate_character_name(char *name) {
 }
 
 s32 get_current_char_flag() {
-    s32 x = (s8)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.section_id;
+    s32 x = TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.section_id;
     return x == -1 ? 1 : 0;
 }
 
@@ -386,7 +386,7 @@ s32 validate_player_visual_record(void *record) {
         ok = 0;
         d->name[3] = 0;
     }
-    if ((u32)(d->nameColor & 0xFF000000) != 0xFF000000) {
+    if ((d->nameColor & 0xFF000000) != 0xFF000000) {
         d->nameColor = -1;
     }
     if (d->section == -1) {

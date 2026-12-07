@@ -374,7 +374,7 @@ void TObjGoGoBall::render() {
     translate_matrix_vec3(0, &pos);
     rate = 0.15f * gogo_ball_configuration.radius;
     scale_matrix(0, rate, rate, rate);
-    set_constant_material((const NJS_ARGB *)((&color)));
+    set_constant_material(&color);
     if (vec_squared_length(&dir)) {
         rotate_matrix_about_axis(NULL, &dir, roll);
     }
@@ -953,7 +953,7 @@ void TGoGoBallGoal::render() {
         ::draw_ginja_model(bml_model->child->sibling->model);
         pop_matrix();
         push_matrix();
-        rotate_matrix_z(0, (int)(-this->flap_angle));
+        rotate_matrix_z(0, -this->flap_angle);
         ::draw_ginja_model(bml_model->child->sibling->sibling->model);
         pop_matrix();
         pop_matrix();

@@ -358,7 +358,7 @@ void TWindowMenuIconLine::ensure_status_display(const char *title) {
     if (this->status_display == NULL) {
         heading = new WindowHeading(title, this->client_index);
         this->status_display = heading;
-        (this->window_flags) = (s32)((this->window_flags) | 0x40);
+        (this->window_flags) = (this->window_flags) | 0x40;
     }
 }
 
@@ -466,7 +466,7 @@ void TWindowMenuIconLine::draw_item_list_capacity(WindowDrawContext *context, s3
         draw_window_tab(context, &pt.x, -60.0f, 0);
         pt.x += 50.0f;
         pt.y += 4.0f;
-        set_text_draw_params(context, 0, 0, (f32)(-1.0f / (0.1794f + context->depth)), 100000.0f);
+        set_text_draw_params(context, 0, 0, -1.0f / (0.1794f + context->depth), 100000.0f);
         text_builder_reset();
         text_builder_append_int(current_items);
         pt.x -= (f32)calc_text_width(get_shared_text_buffer());

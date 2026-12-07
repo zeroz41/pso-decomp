@@ -198,7 +198,7 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
         r.x = 0;
         r.y = 0;
         r.z = ANGLE_DEGREES(90);
-        this->particles[0] = (TParticleCtrl *)spawn_continuous_particle_with_direction(&this->center, &r, 413);
+        this->particles[0] = spawn_continuous_particle_with_direction(&this->center, &r, 413);
         this->radius = 5.0f;
     } else {
         s32 i;

@@ -374,7 +374,7 @@ void *TWindowSubMag::create_action_menu(s32 id) {
                                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
     window->set_depth(get_main_menu_layer_depth(parent, 1));
     if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
-        add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(101)), 6, 1);
+        add_gray_text_entry(window, TWindowSubStatusDisp::get_message_10(101), 6, 1);
     } else {
         window->add_text_entry((TWindowSubStatusDisp::get_message_10(101)), 6, 1);
     }
@@ -382,7 +382,7 @@ void *TWindowSubMag::create_action_menu(s32 id) {
     if (stats.get_photon_blast(0) != -1) {
         window->add_text_entry((TWindowSubStatusDisp::get_message_10(100)), 6, 0);
     } else {
-        add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(100)), 6, 0);
+        add_gray_text_entry(window, TWindowSubStatusDisp::get_message_10(100), 6, 0);
     }
     window->set_flag70_bit10();
     window->update_layout_height(172.0f);

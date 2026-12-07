@@ -3979,7 +3979,7 @@ void TBoss7DeRolLeC::reset_node_transforms() {
 void TBoss7DeRolLeC::render() {
     TBoss7Joint **joint;
     s32 i;
-    if (!((s32)main_task.get_task_flags() & 0x20) || !(position.y < -35.0f)) {
+    if (!(main_task.get_task_flags() & 0x20) || !(position.y < -35.0f)) {
         joint = joints;
         i = 0;
         do {
