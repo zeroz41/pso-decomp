@@ -1325,7 +1325,7 @@ retry:
                 if ((found->srtt += delta) <= 0) {
                     found->srtt = 1;
                 }
-                if ((s32)(s16)delta < 0L) {
+                if ((s16)delta < 0) {
                     delta = -delta;
                 }
                 delta -= found->rttvar >> 2;
