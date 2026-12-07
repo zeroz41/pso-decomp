@@ -51,12 +51,6 @@
 
 typedef void (TObjCMMainMenu::*MainMenuStateHandler)();
 
-#ifdef __MWERKS__
-extern "C" {
-void run_task__16TObjCMAssignMenuFv(void *menu);
-}
-#endif
-
 s32 creation_menu_selected_entry;
 s32 TObjCMMainMenu::state;
 
@@ -864,113 +858,95 @@ TObjCMAssignMenu *TObjCMAssignMenu::create(TObject *parent, s32 kind) {
     return new TObjCMAssignMenu(parent, kind);
 }
 
-#pragma push
-#pragma opt_common_subs off
-// CodeWarrior: the original allocates the menu as a local copy of a parameter (r30, between the part offset
-// and the appearance); a member's this always ranks below both, whatever the declaration order.
-#ifdef __MWERKS__
-void run_task__16TObjCMAssignMenuFv(void *menu) {
-#else
 void TObjCMAssignMenu::run_task() {
-    void *menu = this;
-#endif
     s32 step;
     s32 wrap;
     s32 old;
     s16 r;
-    s16 *target;
     s16 v;
     s32 t;
-    f32 fade;
-    s32 off;
-    TObjCMAssignMenu *self = (TObjCMAssignMenu *)menu;
-    u8 *app;
+    s16 *slot;
     s32 delta;
-    self->ticks++;
-    if (self->active == 0) {
-        if ((self->fade += -0.083333336f) <= 0.0f) {
-            self->fade = 0.0f;
-            self->queue_destruction();
+    ticks++;
+    if (active == 0) {
+        if ((fade += -0.083333336f) <= 0.0f) {
+            fade = 0.0f;
+            queue_destruction();
         }
         return;
     }
-    if ((self->fade += 0.16666667f) > 1.0f) {
-        self->fade = 1.0f;
+    if ((fade += 0.16666667f) > 1.0f) {
+        fade = 1.0f;
     }
     delta = 0;
-    if (self->enabled != 0) {
+    if (enabled != 0) {
         if (creation_direction_repeated(BUTTON_RIGHT)) {
             delta = 1;
         } else if (creation_direction_repeated(BUTTON_LEFT)) {
             delta = -1;
         }
-        if (self->pages > 1) {
+        if (pages > 1) {
             if (creation_direction_repeated(BUTTON_DOWN)) {
-                delta = self->columns;
+                delta = columns;
             } else if (creation_direction_repeated(BUTTON_UP)) {
-                delta = -self->columns;
+                delta = -columns;
             }
         }
     }
     if (delta != 0) {
-        app = (u8 *)self->appearance;
-        off = (self->kind * 2) + 0x38;
-        old = *((s16 *)(((s8 *)app) + off));
-        *((s16 *)(((s8 *)app) + off)) = old + delta;
+        // kind picks one of the s16 parts from costume to blue.
+        slot = &appearance->costume + kind;
+        old = *slot;
+        *slot = old + delta;
         if ((delta == 1) || (delta == (-1))) {
-            v = *((s16 *)(((s8 *)app) + off));
-            if (v >= self->limit) {
-                *((s16 *)(((s8 *)app) + off)) = 0;
+            v = *slot;
+            if (v >= limit) {
+                *slot = 0;
             } else if (v < 0) {
-                *((s16 *)(((s8 *)app) + off)) = self->limit - 1;
+                *slot = limit - 1;
             }
         } else {
-            step = self->columns;
-            v = *((s16 *)(((s8 *)app) + off));
+            step = columns;
+            v = *slot;
             r = old % step;
-            wrap = self->item_count;
+            wrap = item_count;
             if (v >= wrap) {
-                *((s16 *)(((s8 *)app) + off)) = r;
+                *slot = r;
             } else {
-                if (self->fade) {
-                }
                 if (v < 0) {
                     t = r;
                     while ((t + step) < wrap) {
                         t += step;
                     }
-                    *((s16 *)(((s8 *)app) + off)) = t;
+                    *slot = t;
                 }
             }
         }
-        target = (s16 *)(((s8 *)app) + off);
-        if ((*target) != old) {
+        if (*slot != old) {
             play_sound_effect(0x54100, 0, 0, 0);
         }
-        self->value = *target;
+        value = *slot;
     }
-    self->calc_grid_layout();
-    if (self->scroll < ((f32)self->page)) {
-        self->scroll += 0.33333334f;
-        if (self->scroll > ((f32)self->page)) {
-            self->scroll = (f32)self->page;
+    calc_grid_layout();
+    if (scroll < ((f32)page)) {
+        scroll += 0.33333334f;
+        if (scroll > ((f32)page)) {
+            scroll = (f32)page;
         }
-    } else if (self->scroll > ((f32)self->page)) {
-        self->scroll -= 0.33333334f;
-        if (self->scroll < ((f32)self->page)) {
-            self->scroll = (f32)self->page;
+    } else if (scroll > ((f32)page)) {
+        scroll -= 0.33333334f;
+        if (scroll < ((f32)page)) {
+            scroll = (f32)page;
         }
     }
-    if ((self->enabled != 0) && creation_buttons_pressed(BUTTON_B | BUTTON_A)) {
+    if ((enabled != 0) && creation_buttons_pressed(BUTTON_B | BUTTON_A)) {
         play_sound_effect(0x53704, 0, 0, 0);
         TObjCMMainMenu::clear_task_state();
-        self->active = 0;
-    } else if (self->enabled == 0) {
-        self->enabled = 1;
+        active = 0;
+    } else if (enabled == 0) {
+        enabled = 1;
     }
 }
-
-#pragma pop
 
 void TObjCMAssignMenu::calc_grid_layout() {
     s32 index = 0;
