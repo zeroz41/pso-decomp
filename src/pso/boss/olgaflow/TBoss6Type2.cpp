@@ -65,7 +65,6 @@
 #include <ginja/DebugFont.h>
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
-#include "pso/system/ByteBlocks.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
@@ -113,7 +112,7 @@ const ModelNodePositionEntry boss6_type2_effect_desc_table[20] = {
 const s32 boss6_type2_variant_id_table[4] = { 1, 2, 3, 4 };
 const s32 boss6_type2_body_model_indices[2] = { 4, 5 };
 const Boss6StripDesc boss6_type2_plot_falz_entry_table[2] = { { 4, 0x69, 0 }, { 5, 0x69, 0 } };
-const s32 boss6_type2_zero_vec[4] = { 0, 0, 0, 0 };
+const Boss6Type2MoveTarget boss6_type2_zero_vec = { 0, { 0.0f, 0.0f, 0.0f } };
 const MotionIndexBlock boss6_type2_zero_motion_block = { 0 };
 const TBoss6Type2MotionTrack boss6_type2_motion_entry_transform = { NULL, 0.0f, 0.0f, 0.0f, 1.0f / 15.0f, NULL, 0.0f };
 const s32 TBoss6Type2::no_target_sound_ids[4] = { 0x68528, 0x68529, 0x6852A, 0x6852B };
@@ -140,7 +139,7 @@ Vec boss6_type2_follow_camera_position = { 0.0f, 34.8f, -5.0f };
 Vec boss6_type2_follow_camera_target = { 0.0f, 10.43f, 70.42f };
 
 extern "C" {
-void copy_move_target(s32 *dest, s32 *boss6_type2_zero_vec);
+void copy_move_target(Boss6Type2MoveTarget *dest, Boss6Type2MoveTarget *src);
 
 // Read by the TBoss6Type2Actions unit and TBoss6Rock; emitted ahead of the literal pool.
 extern const f32 boss6_arena_radius = 400.0f;
@@ -193,9 +192,9 @@ TBoss6Type2 *TBoss6Type2::create(Boss6BodySpawnParams *params) {
     return new TBoss6Type2(new TObjControl(tl_04), params);
 }
 
-void copy_move_target(s32 *dest, s32 *boss6_type2_zero_vec) {
-    *dest = *boss6_type2_zero_vec;
-    *(ByteBlock_C *)((saddr)dest + 4) = *(const ByteBlock_C *)((saddr)boss6_type2_zero_vec + 4);
+void copy_move_target(Boss6Type2MoveTarget *dest, Boss6Type2MoveTarget *src) {
+    dest->heading = src->heading;
+    __memcpy(&dest->position, &src->position, sizeof(dest->position));
 }
 
 // The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
@@ -250,7 +249,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     trail_effect = TBoss6Zanzo::create(this, 7, 15);
     random_factor = 0;
     next_motion = BOSS6_TYPE2_ACTION_IAI_F;
-    copy_move_target((s32 *)&move_target, (s32 *)boss6_type2_zero_vec);
+    copy_move_target(&move_target, const_cast<Boss6Type2MoveTarget *>(&boss6_type2_zero_vec));
     move_target.heading = rotation.y;
     VecCopy(&move_target.position, &position);
     action_flags = 0;
