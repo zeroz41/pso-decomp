@@ -22,7 +22,7 @@ NJS_POINT2 empty_warp_overlay_vertices[4] = {
 };
 extern const f32 empty_warp_overlay_zero_vec[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 
-void *TBoss6EmptyWarp::create() {
+TBoss6EmptyWarp *TBoss6EmptyWarp::create() {
     return new TBoss6EmptyWarp(tl_02);
 }
 

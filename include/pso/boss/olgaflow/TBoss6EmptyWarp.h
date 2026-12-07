@@ -9,7 +9,7 @@ struct TBoss6EmptyWarp : public TObject {
     virtual ~TBoss6EmptyWarp();
     void render();
     void run_task();
-    static void *create();
+    static TBoss6EmptyWarp *create();
     static void init_warp();
     s32 warp_delay; // run_task calls init_warp once it passes 3
     static const char *name;

@@ -46,7 +46,7 @@ struct TBoss4Thanks : public TObject {
     void advance_thanks_state();
     void mark_done();
     void run_task();
-    static void *create();
+    static TBoss4Thanks *create();
     static s32 is_door_open_and_ready();
     static s32 check_ready();
     static const char *class_name;

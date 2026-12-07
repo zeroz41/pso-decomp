@@ -87,9 +87,8 @@ s32 TBoss4Thanks::is_door_open_and_ready() {
     return 0;
 }
 
-void *TBoss4Thanks::create() {
-    void *o = new TBoss4Thanks(tl_02);
-    return o;
+TBoss4Thanks *TBoss4Thanks::create() {
+    return new TBoss4Thanks(tl_02);
 }
 
 TBoss4Thanks::TBoss4Thanks(TObject *parent) : TObject(parent) {

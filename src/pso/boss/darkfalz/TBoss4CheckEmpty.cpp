@@ -11,7 +11,7 @@
 
 const char *TBoss4CheckEmpty::name = "TBoss4CheckEmpty";
 
-void *TBoss4CheckEmpty::create() {
+TBoss4CheckEmpty *TBoss4CheckEmpty::create() {
     return new TBoss4CheckEmpty(tl_02);
 }
 
