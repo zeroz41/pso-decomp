@@ -316,22 +316,25 @@ s16 pppoe_terminate_hook(void) {
     return 0;
 }
 
+/* Queues a packet buffer for the EXI send thread with its payload length. */
+static inline s32 queue_send_packet(u8 *packet, u32 length) {
+    NetworkPacketBufferDescriptor *msg = find_packet_buffer_locked(packet);
+    if (msg != NULL) {
+        msg->queued_length = length;
+        OSSendMessage(&exi_send_queue.queue, msg, OS_MESSAGE_NOBLOCK);
+    }
+    return 0;
+}
+
 s16 post_send_message(void *data, u16 len) {
     u32 size = len;
     u8 *buf;
-    NetworkPacketBufferDescriptor *msg;
-    u8 pad[8];
     buf = alloc_packet_buffer_locked(size);
     if (buf == NULL) {
         return -1;
     }
     NetMemcpy(buf, data, size);
-    msg = find_packet_buffer_locked(buf);
-    if (msg != NULL) {
-        msg->queued_length = size;
-        OSSendMessage(&exi_send_queue.queue, msg, OS_MESSAGE_NOBLOCK);
-    }
-    return 0;
+    return queue_send_packet(buf, size);
 }
 
 void clear_message_entry_wrapper(u8 *packet) {
