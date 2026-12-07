@@ -819,22 +819,15 @@ void TLiveCameraView::disable() {
     flags |= 4;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 void draw_capture_caption_bar() {
     QuadSpriteRect rect;
-    f32 y;
-    f32 x;
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(0, -1);
     begin_screen_draw(1);
-    x = 192.0f;
-    y = 315.0f;
-    rect.x0 = x;
-    rect.y0 = y;
-    rect.x1 = x + 256.0f;
-    rect.y1 = y + 19.0f;
+    rect.x0 = 192.0f;
+    rect.y0 = 315.0f;
+    rect.x1 = rect.x0 + 256.0f;
+    rect.y1 = rect.y0 + 19.0f;
     rect.u0 = 0.0f;
     rect.v0 = 0.9254902f;
     rect.u1 = 1.0f;
@@ -842,5 +835,3 @@ void draw_capture_caption_bar() {
     draw_textured_quad_at_depth(&rect.x0, 0.5f);
     end_screen_draw();
 }
-
-#pragma pop
