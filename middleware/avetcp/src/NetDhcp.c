@@ -552,19 +552,20 @@ s32 dhcp_request_step(void) {
 }
 s16 dhcp_handle_reply(s16 mode, NetworkReceivePrefix *record);
 /* One step of the DHCP discover state machine (dhcp_step). */
+/* Opens the client socket on port 68 for replies from any server on port 67. */
+static inline s16 dhcp_open_reply_socket(NetworkAddress *remote) {
+    remote->family = 4;
+    remote->ipv4 = 0;
+    return udp_open(NULL, 68, remote, 67, 0, dhcp_handle_reply);
+}
+
 s32 dhcp_discover_step(void) {
     s32 now;
     IfConfigRequest req;
     IfConfigRequest req2;
-    u32 pad2[3];
-    u32 buf[2];
-    u32 pad1[1];
-    send_buffs rd;
-    NetworkAddress dst;
-    NetworkAddress src;
+    NetworkAddress remote;
     s32 len;
     s16 sock;
-    u32 pad[4];
     get_time_ms(&now);
     switch (dhcp_step) {
     case 0:
@@ -591,9 +592,7 @@ s32 dhcp_discover_step(void) {
             }
         }
         dhcp_interface_mode = 1;
-        buf[0] = 4;
-        buf[1] = 0;
-        sock = udp_open(NULL, 68, buf, 67, 0, dhcp_handle_reply);
+        sock = dhcp_open_reply_socket(&remote);
         dhcp_socket = sock;
         if (sock < 0) {
             if_down(dhcp_iface, 4);
@@ -608,15 +607,7 @@ s32 dhcp_discover_step(void) {
     case 1:
         len = build_dhcp_discover_packet(&dhcp_buffers.outgoing);
         dhcp_reply_received = 0;
-        src.family = 4;
-        dst.family = 4;
-        src.ipv4 = 0;
-        dst.ipv4 = 0xFFFFFFFF;
-        sock = dhcp_socket;
-        len = len > 300 ? len : 300;
-        rd.len = len;
-        rd.buff = (u8 *)&dhcp_buffers.outgoing;
-        if (udp_send(sock, &src, &dst, 67, NULL, 1, &rd) < 0) {
+        if (dhcp_send_packet(len, 0xFFFFFFFF) < 0) {
             udp_close(dhcp_socket);
             dhcp_socket = -1;
             if (dhcp_state == 1 || dhcp_state == 2 || dhcp_state == 6) {
