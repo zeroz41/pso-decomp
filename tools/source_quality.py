@@ -246,6 +246,10 @@ CATALOG: tuple[Pattern, ...] = (
        "decompiler",
        fix="a scalar of the element type, `s16 type;` and `&type`; where `&buf[0]` is cast to another type, a "
            "local of that type; the rest of the array's space belongs to another local or to an inline's locals"),
+    _p("open_coded_inline", "Inline bodies written out again", "tmp.len = e->len; ret = udp_send(e->socket, &tmp);"
+       " beside an inline with that body", _NEVER, "decompiler",
+       fix="call the inline, `ret = dns_send_query(e, found);`, and drop the locals the written-out copy declared for "
+           "it (they are often dummy_local or fake_array hits); a function whose whole body is the inline's calls it"),
     _p("goto", "goto in game code", "goto busy;", _NEVER, "decompiler",
        fix="write the flow the branches make: if/else, a loop with break or continue, an early return; CW lays out "
            "a while as `b test; body; test: ...; bne body`"),
@@ -1342,6 +1346,149 @@ def fake_arrays(blanked: "_Blanked") -> list[tuple[int, str]]:
             uses = [m.end() for m in re.finditer(r"(?<![\w.>])" + re.escape(name) + r"\b", code[match.end():stop])]
             if uses and all(_ELEMENT_0.match(code, match.end() + at) for at in uses):
                 out.append((blanked.line(match.start(2)), f"{name}[{' '.join(match[3].split())}]"))
+    return out
+
+
+_TOKEN = re.compile(r"[A-Za-z_]\w*|0[xX][0-9A-Fa-f]+[uUlL]*|\d+(?:\.\d*)?(?:[eE][-+]?\d+)?[fFuUlL]*|->|\+\+|--"
+                    r"|<<=?|>>=?|[<>=!+\-*/%&|^]=|&&|\|\||::|\S")
+_STATEMENT_WORDS = {"if", "else", "for", "while", "do", "switch", "case", "return", "break", "continue", "sizeof",
+                    "default", "goto"}
+
+
+def _inline_pattern(code: str, definition: Definition) -> tuple[list, int] | None:
+    """An inline's body as a token pattern: its parameters become ("param", i), which match any expression, and its
+    locals ("local", name), which match one name; local declarations are dropped (`T x = e;` keeps `x = e;`), and a
+    final `return e;` (or `r = e; return r;` for a local r) leaves `e`. None when the body has no call and only one
+    statement, or fewer than three names of its own: a field read or a setter alone is too common to say anything.
+    The second value is the number of statements."""
+    params = []
+    for part in code[definition.params[0] + 1:definition.params[1]].split(","):
+        names = re.findall(r"[A-Za-z_]\w*", re.sub(r"\[[^\]]*\]", "", part))
+        if len(names) > 1:
+            params.append(names[-1])
+    body = code[definition.open + 1:definition.end]
+    locals_ = {m[3] for m in _VAR_DECL.finditer(body) if m[1].split()[-1] not in _NOT_TYPE and m[3] not in params}
+    statements, current = [], []
+    for token in _TOKEN.findall(body):
+        current.append(token)
+        if token in (";", "{", "}"):
+            statements.append(current)
+            current = []
+    if current:
+        statements.append(current)
+    kept = []
+    for statement in statements:
+        words = [t for t in statement if t not in ("*", "&", "const", "volatile", "struct", "class", "union")]
+        if len(words) >= 3 and words[1] in locals_ and words[0] not in _STATEMENT_WORDS and \
+                re.fullmatch(r"[A-Za-z_]\w*", words[0]) and words[2] in (";", "=", "["):
+            if words[2] == "=":
+                kept.append(statement[statement.index(words[1]):])
+            continue   # `T x;` declares a local: dropped
+        kept.append(statement)
+    target = None   # where the returned value starts: the caller may store it, `ret = <value>`
+    if kept and kept[-1][:1] == ["return"]:
+        value = kept.pop()[1:-1]
+        if len(value) == 1 and value[0] in locals_ and kept and kept[-1][:2] == [value[0], "="]:
+            value = kept.pop()[2:-1]
+        if value and not (len(value) == 1 and (value[0] in params or value[0] in locals_)):
+            target = sum(map(len, kept))   # (returning a parameter or local back adds nothing to look for)
+            kept.append(value)
+    tokens = [t for s in kept for t in s]
+    fields = {i for i in range(1, len(tokens)) if tokens[i - 1] in ("->", ".")}   # e->timeout is no parameter
+    pattern = [("tok", t) if i in fields else ("param", params.index(t)) if t in params else
+               ("local", t) if t in locals_ else ("tok", t) for i, t in enumerate(tokens)]
+    calls = sum(1 for (kind, a), (_, b) in zip(pattern, pattern[1:]) if kind == "tok" and b == "("
+                and re.fullmatch(r"[A-Za-z_]\w*", a) and a not in _STATEMENT_WORDS)
+    own = {t for kind, t in pattern if kind == "tok" and re.fullmatch(r"[A-Za-z_]\w*|\d\w*", t)}
+    if (not calls and len(kept) < 2) or len(own) < 3:
+        return None
+    if target is not None:
+        pattern.insert(target, ("target", 0))
+    return pattern, len(kept)
+
+
+def _match_pattern(pattern: list, tokens: list[str], at: int) -> int | None:
+    """The end of a match of an inline's pattern at tokens[at] (see _inline_pattern), or None. A parameter matches
+    one balanced expression, the same text each time; a local matches one name, the same each time."""
+    def match(p: int, t: int, bound: dict) -> int | None:
+        if p == len(pattern):
+            return t
+        kind, value = pattern[p]
+        if kind == "target":   # nothing, or a store of the value: `ret = `, `p->result = `
+            found = match(p + 1, t, bound)
+            for end in range(t, min(len(tokens), t + 12)):
+                if found is not None or tokens[end] in (";", "{", "}", "(", ")", ","):
+                    break
+                if tokens[end] == "=":
+                    found = match(p + 1, end + 1, bound)
+            return found
+        if kind == "tok":
+            return match(p + 1, t + 1, bound) if t < len(tokens) and tokens[t] == value else None
+        if (kind, value) in bound:
+            seen = bound[kind, value]
+            return match(p + 1, t + len(seen), bound) if tokens[t:t + len(seen)] == seen else None
+        if kind == "local":
+            if t < len(tokens) and re.fullmatch(r"[A-Za-z_]\w*", tokens[t]):
+                return match(p + 1, t + 1, {**bound, (kind, value): [tokens[t]]})
+            return None
+        depth = 0
+        for end in range(t, min(len(tokens), t + 40)):
+            token = tokens[end]
+            if token in (";", "{", "}") or (token == "," and depth == 0):
+                return None
+            depth += token in ("(", "[")
+            depth -= token in (")", "]")
+            if depth < 0:
+                return None
+            if depth == 0:
+                found = match(p + 1, end + 1, {**bound, (kind, value): tokens[t:end + 1]})
+                if found is not None:
+                    return found
+        return None
+
+    return match(0, at, {})
+
+
+def open_coded_inlines(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, inline) of each place a function writes out the body of an inline function the same source file
+    defines, its parameters standing for any expressions and its locals for any names (see _inline_pattern): the
+    decompiler's view of an inlined call, whose locals the other function then declares (often as dummy_locals)."""
+    if Path(rel).suffix.lower() in HEADER_SUFFIXES:
+        return []
+    code = blanked()
+    defs = [d for d in blanked.defs() if d.end > d.open]
+    inlines = []
+    for d in defs:
+        if d.in_class:
+            continue
+        head_start = max(code.rfind(c, 0, d.params[0]) for c in ";{}") + 1
+        if re.search(r"\b(?:__)?inline\b", code[head_start:d.params[0]]):
+            found = _inline_pattern(code, d)
+            if found:
+                inlines.append((d, found[0]))
+    if not inlines:
+        return []
+    out = []
+    for d in defs:
+        positions = [(m.start(), m[0]) for m in _TOKEN.finditer(code, d.open + 1, d.end)]
+        tokens = [t for _, t in positions]
+        found = []   # (start, -length, inline order, name): the longest match at a place wins
+        for order, (inline, pattern) in enumerate(inlines):
+            if inline is d or next((v for k, v in pattern if k == "tok"), None) not in tokens:
+                continue
+            at = 0
+            while at < len(tokens):
+                end = _match_pattern(pattern, tokens, at)
+                if end is None:
+                    at += 1
+                    continue
+                found.append((at, at - end, order, inline.name.rsplit("::", 1)[-1]))
+                at = end
+        covered = -1
+        for at, length, _, name in sorted(found):
+            if at > covered:
+                out.append((blanked.line(positions[at][0]), f"{name} open-coded in {d.name.rsplit('::', 1)[-1]}"))
+                covered = at - length - 1
     return out
 
 
@@ -2525,6 +2672,7 @@ PARSED = {
     "local_class": lambda rel, text, blanked: local_classes(rel, blanked),
     "dummy_local": lambda rel, text, blanked: dummy_locals(blanked) if "[" in text else [],
     "fake_array": lambda rel, text, blanked: fake_arrays(blanked) if "[" in text else [],
+    "open_coded_inline": lambda rel, text, blanked: open_coded_inlines(rel, blanked) if "inline" in text else [],
     "goto": lambda rel, text, blanked: gotos(rel, blanked) if "goto" in text else [],
     "once_loop": lambda rel, text, blanked: once_loops(blanked) if "while" in text or "for" in text else [],
     "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
