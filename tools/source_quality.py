@@ -235,6 +235,12 @@ CATALOG: tuple[Pattern, ...] = (
     _p("dummy_local", "Local arrays nothing uses", "u8 pad[0x10];", _NEVER, "decompiler",
        fix="find the real local the space belongs to (a struct passed by address, a buffer of the right type) or "
            "the size of a type that is wrong; then drop the array"),
+    _p("goto", "goto in game code", "goto busy;", _NEVER, "decompiler",
+       fix="write the flow the branches make: if/else, a loop with break or continue, an early return; CW lays out "
+           "a while as `b test; body; test: ...; bne body`"),
+    _p("once_loop", "Loops that never repeat", "while (busy()) { code = -1; return -1; }", _NEVER, "decompiler",
+       fix="an if: a loop whose body always leaves is a form picked for CW's block order; find the flow the "
+           "original had (the test is often inlined or shared with a real loop)"),
     _p("decomp_temp", "m2c temporaries", "temp_r3, var_f31", r"\b(?:temp|var)_[rfa]\d+(?:_\d+)?\b", "decompiler"),
     _p("stack_local", "Stack-slot locals", "sp1C", r"\bsp[0-9A-F]{1,3}\b", "decompiler"),
     _p("arg_name", "Numbered parameters", "arg0, farg1, arg2_, param1",
@@ -1211,6 +1217,58 @@ def dummy_locals(blanked: "_Blanked") -> list[tuple[int, str]]:
             uses = re.findall(r"(?<![\w.>])" + re.escape(name) + r"\b", code[start:stop])
             if len(uses) == 1:
                 out.append((blanked.line(match.start(3)), name))
+    return out
+
+
+_GOTO = re.compile(r"\bgoto\s+([A-Za-z_]\w*)\s*;")
+_DECOMP_LABEL = re.compile(r"(?:block|loop|label|lbl|L|bb|jump|case|lab)_?[0-9A-Fa-f]+$")   # decomp_label's
+_GAME_ROOTS = ("src/", "include/")
+
+
+def gotos(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, goto label) of each goto in the game's own code, where it is CW's branch layout written back as jumps
+    (the game is C++ written with structured flow). Middleware keeps its library's own gotos: avetcp is BSD's stack
+    (tcp_input's `goto drop`, slcompress's `goto uncompressed`), and the SDKs use them for cleanup. A goto to a
+    decompiler's numbered label is decomp_label's."""
+    if not rel.startswith(_GAME_ROOTS):
+        return []
+    return [(blanked.line(m.start()), f"goto {m[1]}") for m in _GOTO.finditer(blanked())
+            if not _DECOMP_LABEL.match(m[1])]
+
+
+_LOOP_HEAD = re.compile(r"\b(while|for)\s*\(")
+_LEAVES = re.compile(r"\b(return\b[^;{}]*|break\s*);\s*$")
+
+
+def _depth_zero(body: str, at: int) -> bool:
+    """Whether body[at] is outside every brace of body."""
+    return body.count("{", 0, at) == body.count("}", 0, at)
+
+
+def once_loops(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, loop) of each while or for whose body always leaves: its last statement, outside every brace and not
+    under an if or else, is a return or break, and nothing in it continues. The body runs at most once, so the loop
+    is an if written for CW's block order (`b test; body; test:`). `while (0)` and `do { } while (0)` are no_op's."""
+    code = blanked()
+    out = []
+    for start, stop in _outermost((d.open, d.end) for d in blanked.defs() if d.end > d.open):
+        for match in _LOOP_HEAD.finditer(code, start, stop):
+            close = _parenthesis(code, match.end() - 1)
+            if close is None:
+                continue
+            brace = re.match(r"\s*\{", code[close + 1:stop])
+            if not brace:
+                continue   # a do-while's tail, or a body without braces
+            open_ = close + brace.end()
+            end = _matching(code, open_)
+            body = code[open_ + 1:end]
+            leave = _LEAVES.search(body)
+            if not leave or not _depth_zero(body, leave.start()) or re.search(r"\bcontinue\b", body):
+                continue
+            prefix = body[:leave.start()].rstrip()
+            if prefix and prefix[-1] not in ";{}":
+                continue   # under an if, else, case or label
+            out.append((blanked.line(match.start()), f"{match[1]} that never repeats"))
     return out
 
 
@@ -2224,6 +2282,8 @@ PARSED = {
     address_unit(rel),
     "local_class": lambda rel, text, blanked: local_classes(rel, blanked),
     "dummy_local": lambda rel, text, blanked: dummy_locals(blanked) if "[" in text else [],
+    "goto": lambda rel, text, blanked: gotos(rel, blanked) if "goto" in text else [],
+    "once_loop": lambda rel, text, blanked: once_loops(blanked) if "while" in text or "for" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
     "void_value": lambda rel, text, blanked: void_values(blanked) if "void" in text else [],
