@@ -2302,8 +2302,8 @@ def _return_type(code: str, d: Definition) -> str:
 def typing_facts(rel: str, blanked: "_Blanked") -> dict:
     """The facts typing_relations() reads from one file (see the section comment)."""
     text, code = blanked.text, blanked()
-    facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "variables": [], "casts": [],
-                   "spelled": [], "members": []}
+    facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "block_functions": [], "variables": [],
+                   "casts": [], "spelled": [], "members": []}
     conditions = None
     c_file = Path(rel).suffix.lower() == ".c"
     if "typedef" in text:
@@ -2375,6 +2375,13 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
             empty = not code[d.params[0] + 1:d.params[1]].strip()
             facts["functions"].append((d.name, is_def, bool(re.search(r"\bstatic\b", head)), _return_type(code, d),
                                        _params(code, d.params), line, conditions[line - 1], empty, c_file))
+    for name, ret, params, at, empty in _block_prototypes(text, blanked):
+        if conditions is None:
+            conditions = _conditions(blanked.kept())
+        line = blanked.line(at)
+        if ("0", True) not in conditions[line - 1]:
+            facts["block_functions"].append((name, False, False, ret, params, line, conditions[line - 1], empty,
+                                             c_file))
     if "(" in text:
         arrays = _array_initializers(code) if "=" in code else []
         for match in _NAME_CAST.finditer(code):
@@ -2406,6 +2413,29 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
                 facts["spelled"].append((f"{_type_text(match[0])}{what}", blanked.line(match.start()), signature,
                                          operand[2] if operand and not operand[2][:1].isdigit() else ""))
     return facts
+
+
+def _block_prototypes(text: str, blanked: "_Blanked") -> list[tuple[str, str, tuple[str, ...], int, bool]]:
+    """(name, return type, parameter types, offset, empty parameter list) of each function prototype declared inside
+    a function body, `extern` and `extern "C"` ones included (the declarations block_decls() reads)."""
+    code = blanked()
+    found = list(_BLOCK_EXTERN.finditer(code)) if "extern" in text else []
+    for open_, end in _outermost((d.open, d.end) for d in blanked.defs()):
+        found += [m for m in _BLOCK_PROTOTYPE.finditer(code, open_, end) if not _MACRO_CALL.search(m[0])]
+    if not found:
+        return []
+    inside, out = _in_bodies(blanked), []
+    for m in found:
+        lead = m.start() + len(m[0]) - len(m[0].lstrip())
+        fn = re.match(r"([^;(){}=]*?)\b([A-Za-z_]\w*)\s*\(", code[lead:m.end()])
+        if not inside(lead) or not fn or fn[2] in _CALL_WORDS:
+            continue
+        ret = _type_text(fn[1])
+        open_ = lead + fn.end() - 1
+        close = _parenthesis(code, open_)
+        if ret and close is not None and code[close + 1:m.end()].strip() == ";":   # one declarator, a function
+            out.append((fn[2], ret, _params(code, (open_, close)), lead, not code[open_ + 1:close].strip()))
+    return out
 
 
 # name[...] = {: the brace initializer of an array
@@ -2626,7 +2656,7 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
     # decl_mismatch
     functions = collections.defaultdict(list)
     for rel, f in facts.items():
-        for name, is_def, static, ret, params, line, cond, empty, c_file in f["functions"]:
+        for name, is_def, static, ret, params, line, cond, empty, c_file in f["functions"] + f["block_functions"]:
             functions[name].append((rel, is_def, static, ret, params, line, cond, empty, c_file))
     standard = {name for rel, f in facts.items() if Path(rel).name in _STANDARD_HEADERS
                 for name, *_ in f["functions"]}
