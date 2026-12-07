@@ -117,7 +117,7 @@ s16 ppp_link_forward_packet(s16 ch, u8 *addr, NetPacket *packet) {
 
 s32 ppp_link_free_buffer(s16 ch, u8 *addr) {
     PppLink *p = &lobby_net_buffer_desc_b;
-    s16 size;
+    s32 size;
     s16 i;
     s16 *used;
     u8 *base;
@@ -137,7 +137,7 @@ s32 ppp_link_free_buffer(s16 ch, u8 *addr) {
             *used = 0;
             return 0;
         }
-        base += (s16)size;
+        base += size;
     }
 
     return -0x112;
