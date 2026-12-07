@@ -130,16 +130,15 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 }
 
 void WindowLayoutEntries::destroy_all_items() {
-    uaddr address;
+    void **entry;
     u32 remaining;
     remaining = count;
     if (remaining != 0) {
-        address = reinterpret_cast<uaddr>(items);
-        address += (remaining - 1) * sizeof(*items);
-        // Use a target address so the final decrement forms no out-of-bounds pointer.
+        entry = items;
+        entry += remaining - 1;
         while (remaining-- != 0) {
-            delete static_cast<TWindowLayoutEntry *>(*reinterpret_cast<void **>(address));
-            address -= sizeof(*items);
+            delete static_cast<TWindowLayoutEntry *>(*entry);
+            entry--;
         }
         delete[] items;
         count = 0;
