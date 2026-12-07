@@ -57,13 +57,9 @@
 #include "pso/object/container/TContainerAncient01R.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/object/base/ObjectSetData.h"
 
 #pragma opt_propagation off
-
-struct ItemParamWords {
-    u8 pad[0x30];
-    s32 data[3];
-};
 
 static const char *fe_obj_hako01_hahen02_model_names[4] = {
     "fe_obj_hako01_hahen02.gj",
@@ -331,7 +327,7 @@ void TObjContainerBase::render() {
 #pragma pool_data off
 
 void TObjContainerBase::debug_print_item_box_info() {
-    ItemParamWords item;
+    ObjectSetData set_data;
     if (this->scale.x > container_item_zero) {
         this->random_item = 1;
     } else {
@@ -344,10 +340,10 @@ void TObjContainerBase::debug_print_item_box_info() {
         set_debug_text_color(0xFF00FF);
         debug_printf_at(0x13001C, container_fixed_item_message);
         debug_printf_at(0x130020, container_item_parameter_message);
-        item.data[0] = set_params[0];
-        item.data[1] = set_params[1];
-        item.data[2] = set_params[2];
-        debug_print_item_param(&item);
+        set_data.set_params[0] = set_params[0];
+        set_data.set_params[1] = set_params[1];
+        set_data.set_params[2] = set_params[2];
+        debug_print_item_param(&set_data);
     }
     set_debug_text_color(0xF0F0F0FF);
 }
