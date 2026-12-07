@@ -2,7 +2,6 @@
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 #include "pso/item/item_create.h"
 #include "pso/system/ControllerInputState.h"
-#define PSO_SDK_COMPACT_MATH
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/save/CardFileInfo.h"

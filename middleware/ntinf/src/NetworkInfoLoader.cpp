@@ -1,4 +1,3 @@
-#define PSO_SDK_COMPACT_MATH
 #include "types.h"
 #include <string.h>
 #include <dolphin/os/OSAlloc.h>

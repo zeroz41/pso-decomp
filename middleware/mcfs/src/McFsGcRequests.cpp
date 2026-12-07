@@ -2,9 +2,7 @@
 #include <mcfs/McFsGcRequests.h>
 #include <mcfs/McFsGc.h>
 #include <string.h>
-#define PSO_SDK_COMPACT_MATH
 #include <mcfs/CardFileEntry.h>
-#undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 
 
