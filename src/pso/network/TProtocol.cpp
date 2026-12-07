@@ -396,10 +396,10 @@ s32 TProtocol::set_server_info(const char *serial_v1, const char *access_key_v1,
     memset(m_access_key_v1, 0, sizeof(m_access_key_v1));
     memset(m_serial_number2, 0, sizeof(m_serial_number2));
     memset(m_access_key2, 0, sizeof(m_access_key2));
-    strncpy(m_serial_number_v1, serial_v1, 8);
-    strncpy(m_access_key_v1, access_key_v1, 12);
-    strncpy(m_serial_number2, serial, 8);
-    strncpy(m_access_key2, access_key, 12);
+    strncpy(m_serial_number_v1, serial_v1, SERIAL_NUMBER_LENGTH);
+    strncpy(m_access_key_v1, access_key_v1, ACCESS_KEY_LENGTH);
+    strncpy(m_serial_number2, serial, SERIAL_NUMBER_LENGTH);
+    strncpy(m_access_key2, access_key, ACCESS_KEY_LENGTH);
     if (open() < 0) {
         return 1;
     }

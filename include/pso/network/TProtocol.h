@@ -49,6 +49,12 @@ public:
 
 LAYOUT_ASSERT(TBlockedSendersSize, sizeof(TBlockedSenders) == 0x7C);
 
+// The serial number goes out as 8 hex digits (the player types it as 10 decimal ones) and the
+// access key as 12 characters; the buffers that carry them have room to spare.
+enum SerialNumberLength { SERIAL_NUMBER_LENGTH = 8 };
+
+enum AccessKeyLength { ACCESS_KEY_LENGTH = 12 };
+
 // 90: the serial number and access key the client answers the port map's 91 greeting with
 // (TProtocol::recv_pso_regist_connect).
 class TSendPsoRegistConnect {

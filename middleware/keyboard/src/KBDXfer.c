@@ -386,7 +386,7 @@ s32 poll_keyboard_port(s32 chan, u8 *out) {
             state->type = 0;
             break;
         case 0:
-            memcpy(state->in, resp, 8);
+            memcpy(state->in, resp, sizeof(resp));
             break;
         }
     }

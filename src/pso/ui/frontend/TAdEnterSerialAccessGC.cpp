@@ -8,6 +8,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
+#include "pso/network/TProtocol.h"
 #include "pso/ui/frontend/TAdBackGC.h"
 #include "pso/ui/frontend/TAdBackTxtGC.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
@@ -232,7 +233,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control = NULL;
             }
             cursor->reset_entries();
-            memset(access_key_input_buffer, 0, 13);
+            memset(access_key_input_buffer, 0, ACCESS_KEY_LENGTH + 1);
             next_state = 1;
             input_state = 5;
             break;
@@ -300,7 +301,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control->queue_destruction();
                 keyboard_control = NULL;
             }
-            strncpy(access_key_input_buffer, text, 13);
+            strncpy(access_key_input_buffer, text, ACCESS_KEY_LENGTH + 1);
             set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 1);
             next_state = 7;
             input_state = 5;
@@ -351,8 +352,8 @@ void TAdEnterSerialAccessGC::set_raw_serial(const char *serial) {
 #pragma pop
 
 void TAdEnterSerialAccessGC::set_access_key(const char *key) {
-    memset(access_key_input_buffer, 0, 13);
-    strncpy(access_key_input_buffer, key, 13);
+    memset(access_key_input_buffer, 0, ACCESS_KEY_LENGTH + 1);
+    strncpy(access_key_input_buffer, key, ACCESS_KEY_LENGTH + 1);
 }
 
 void TAdEnterSerialAccessGC::initialize_serial_input(const char *serial) {
