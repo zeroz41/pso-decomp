@@ -582,7 +582,6 @@ void start_exi_send(u8 *data, s32 len, ExiSendCompletionCallback callback) {
 }
 
 void exi_start_send_dma(s32 chan, OSContext *ctx) {
-    u8 pad[4];
     s32 cmd;
     if (EXILock(0, 2, exi_start_send_dma) != 0) {
         if (exi_send_size < 60) {

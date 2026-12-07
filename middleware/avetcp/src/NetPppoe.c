@@ -274,7 +274,6 @@ s16 pppoe_build_padr_tags(PppoeSlot *e) {
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 s16 pppoe_build_padi_tags(PppoeSlot *self) {
-    u8 pad1[4];
     u8 *p;
     u16 w[8];
     u8 pad2[12];

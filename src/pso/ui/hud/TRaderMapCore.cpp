@@ -1015,7 +1015,6 @@ s32 TRaderMapCore::block_region_by_id(s16 id) {
 s32 minimap_render_dot(Vec *pos, s32 color, s16 kind, s32 flags) {
     const NJS_CAMERA *cam = &radar_map_view_state[0].camera;
     Vec v;
-    u8 pad[0x10];
     RadarDot *d;
     if (radar_marker_count > 127) {
         return 0;
@@ -1041,7 +1040,6 @@ s32 minimap_render_dot(Vec *pos, s32 color, s16 kind, s32 flags) {
 s32 minimap_render_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags) {
     const NJS_CAMERA *cam = &radar_map_view_state[0].camera;
     Vec v;
-    u8 pad[0x10];
     if (radar_marker_count > ARRAY_COUNT(radar_marker_buffer) - 1) {
         return 0;
     }
@@ -1065,7 +1063,6 @@ s32 minimap_render_gate(Vec *pos, u32 color, u16 rot, s16 kind, s32 flags) {
 s32 add_radar_scaled_marker(Vec *pos, s32 color, s16 kind, s32 flags, f32 scale) {
     const NJS_CAMERA *cam = &radar_map_view_state[0].camera;
     Vec v;
-    u8 pad[0x10];
     RadarDot *d;
     if (radar_marker_count > ARRAY_COUNT(radar_marker_buffer) - 1) {
         return 0;

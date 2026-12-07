@@ -2072,7 +2072,6 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
     s32 result;
     u32 saved;
     Vec sp;
-    u8 unused[12];
     body = this->bodies;
     saved = body->flags;
     body->flags = 0x9D01;
