@@ -37,7 +37,6 @@ __declspec(section ".data") f32 challenge_retry_window_pos[2] = { 360.0f, 125.0f
 }
 
 const char *obj_challenge_retry_class_name = "TObjChallengeRetry";
-extern "C" {
 
 TObjChallengeRetry *TObjChallengeRetry::create(TObject *parent) {
     return new TObjChallengeRetry(parent);
@@ -279,7 +278,6 @@ void TObjChallengeRetry::close_message() {
         this->message->close();
         this->message = NULL;
     }
-}
 }
 
 s32 is_ready_to_draw() {

@@ -60,8 +60,6 @@ TOLightMachine01::TOLightMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
 
 TOLightMachine01::~TOLightMachine01() {}
 
-extern "C" {
-
 void TOLightMachine01::load_assets() {
     BmlResource *archive = new BmlResource(1, &light_machine01_resource_desc, 0, 0, NULL);
     light_machine01_shared_bml_archive = archive;
@@ -104,5 +102,4 @@ void TOLightMachine01::run_task() {
     this->bob_angle = (s32)(this->bob_angle + this->bob_angle_step);
     this->bob_offset = (f32)(bob_amplitude * sin_table_lookup((s32)bob_angle));
     this->spin_angle = (s32)(this->spin_angle + this->set_params[2]);
-}
 }

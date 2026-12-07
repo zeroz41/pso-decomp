@@ -100,8 +100,6 @@ f32 TObjEneRecobox::get_recon_rotate_rad() {
     return recon_rotate_rad;
 }
 
-extern "C" {
-
 void TObjEneRecon::load_resources() {
     recon_recobox_static_instance = TObjEneRecobox::get_bml_resource();
     boss3_volopt_instance = new TBreakUpMdlData(recon_recobox_static_instance->models->model);
@@ -121,7 +119,6 @@ void TObjEneRecon::load_resources() {
 
 TObjEneRecon *TObjEneRecon::create(TObjEneRecobox *owner, u16 id, s32 index, Vec *pos, Vec *dir) {
     return new TObjEneRecon(tl_04, owner, id, index, pos, dir);
-}
 }
 
 void TObjEneRecon::release_static_instance() {
@@ -147,8 +144,6 @@ TObjEneRecon::TObjEneRecon(TObject *parent, TObjEneRecobox *owner, u16 id, s32 i
     rotate_rad += owner->get_recon_rotate_rad();
     set_entry = 0;
 }
-
-extern "C" {
 
 #pragma push
 #pragma fp_contract on
@@ -215,7 +210,6 @@ void TObjEneRecon::init_state() {
 }
 
 #pragma pop
-}
 
 TObjEneRecon::~TObjEneRecon() {
     this->send_entity_set_flags();
@@ -324,8 +318,6 @@ void TObjEneRecon::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-extern "C" {
-
 void TObjEneRecon::refresh_target() {}
 
 void TObjEneRecon::run_death_reaction() {
@@ -388,7 +380,6 @@ void TObjEneRecon::update_position_from_offsets() {
     body_center.z = position.z;
     VecCopy(&center, &body_center);
 }
-}
 
 void TObjEneRecon::clamp_min_height() {
     if (hover_height - position.y < 5.0f) {
@@ -423,8 +414,6 @@ void TObjEneRecon::update_body_colliders() {
     }
     bodies->offset.y = d;
 }
-
-extern "C" {
 
 f32 TObjEneRecon::approach_value(f32 current, f32 target) {
     f32 diff;
@@ -1112,7 +1101,6 @@ s32 TObjEneRecon::calc_scaled_value() {
 s32 TObjEneRecon::is_dead() {
     return mode == 8 || mode == 7;
 }
-}
 
 s32 TObjEneRecon::is_anim_5() {
     return (u8)(mode == 5);
@@ -1138,8 +1126,6 @@ void TObjEneRecon::update_ground_probe() {
 }
 
 void TObjEneRecon::run_demo_task() {}
-
-extern "C" {
 
 void TObjEneRecon::advance_intro_stage(NJS_OBJECT *) {
     switch ((s32)recon_intro_stage) {
@@ -1269,5 +1255,4 @@ void TObjEneRecon::render_shadows() {
         draw_chunk_object(bml_model);
         pop_matrix();
     }
-}
 }

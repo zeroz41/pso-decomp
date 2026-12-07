@@ -89,8 +89,6 @@ void load_ask_dictionary() {
     start_askdic();
 }
 
-extern "C" {
-
 TWindowKeyBoardBase::TWindowKeyBoardBase()
     : TWindowBase(&TWindowKeyBoardBase::window_descriptor, (s16)(4), get_window_layout_position(183)) {
     s32 language;
@@ -379,7 +377,6 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
         }
     }
 }
-}
 
 void draw_text_cursor(WindowDrawContext *context, NJS_POINT2 *cursor) {
     NJS_POINT2 pos[4];
@@ -411,8 +408,6 @@ void draw_text_cursor(WindowDrawContext *context, NJS_POINT2 *cursor) {
     pos[3].y = bottom;
     draw_polygon_2d(&d, 4, 6, depth);
 }
-
-extern "C" {
 
 void TWindowKeyBoardBase::convert_trailing_romaji(s32 finalize) {
     u16 *p;
@@ -1690,5 +1685,4 @@ int TWindowKeyBoardBase::is_alnum(u16 code) {
         return 1;
     }
     return 0;
-}
 }

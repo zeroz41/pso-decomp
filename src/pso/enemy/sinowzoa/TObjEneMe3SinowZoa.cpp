@@ -235,8 +235,6 @@ void TObjEneMe3SinowZoa::load_resources() {
     }
 }
 
-extern "C" {
-
 void *TObjEneMe3SinowZoa::create_real(EnemyPlacement *set_data) {
     return TObjEneMe3SinowZoaReal::create_instance(set_data);
 }
@@ -262,13 +260,10 @@ void TObjEneMe3SinowZoa::set_entry_value_clamped(s32 index, f32 speed) {
     }
     me3_sinow_zoa_animation_descriptors[index].speed = speed;
 }
-}
 
 TObjEneMe3SinowZoa::TObjEneMe3SinowZoa(TObject *parent) : TObjEneDD_ST(parent) {
     m_name = me3_sinow_zoa_name;
 }
-
-extern "C" {
 
 void TObjEneMe3SinowZoaReal::init_enemy() {
     s32 kind;
@@ -1773,7 +1768,6 @@ void TObjEneMe3SinowZoa::render() {
     }
     end_effect_render();
 }
-}
 
 void TObjEneMe3SinowZoa::setup_move() {
     if (get_target_info() != 0) {
@@ -1781,8 +1775,6 @@ void TObjEneMe3SinowZoa::setup_move() {
         init_variant();
     }
 }
-
-extern "C" {
 
 s32 TObjEneMe3SinowZoa::render_model_if_visible() {
     if ((s32)main_task.get_task_flags() & 0x20) {
@@ -2228,5 +2220,4 @@ s32 TObjEneMe3SinowZoa::check_floor_contact(const Vec *origin) {
         }
     }
     return 0;
-}
 }
