@@ -18,8 +18,6 @@
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
-extern "C" {
-
 TSnapshotFileSetup::TSnapshotFileSetup(TObject *parent) : TObject(parent) {
     this->state = 0;
     this->flags = 0;
@@ -280,7 +278,6 @@ void TSnapshotFileSetup::open_confirm_dialog(const char *message, s32 yes_no) {
 
 s32 TSnapshotFileSetup::get_result() {
     return this->result;
-}
 }
 
 void reset_info_board_on_load() {

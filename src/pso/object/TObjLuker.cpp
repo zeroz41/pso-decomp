@@ -325,8 +325,6 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
     return ret;
 }
 
-extern "C" {
-
 void TObjLuker::open_destination_windows() {
     s32 target = get_player_by_client_id(this->owner_id)->telepipe.state.floor;
     s32 i;
@@ -398,5 +396,4 @@ void TObjLuker::hide_part(u16 part) {
         windows[part]->suspend_update();
         windows[part]->disallow_rendering();
     }
-}
 }

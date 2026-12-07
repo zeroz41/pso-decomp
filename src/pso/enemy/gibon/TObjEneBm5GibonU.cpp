@@ -1237,7 +1237,6 @@ void TObjEneBm5GibonU::flanking_state(s32 msg) {
     }
 }
 
-extern "C" {
 void TObjEneBm5GibonU::run_idle_state(s32 msg) {
     s32 ang;
     Vec *a = &((TObjEneBm5GibonU *)this)->work_point;
@@ -1419,7 +1418,6 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
         clear_active_flags();
         break;
     }
-}
 }
 
 void TObjEneBm5GibonU::update_lunge(s32 msg) {

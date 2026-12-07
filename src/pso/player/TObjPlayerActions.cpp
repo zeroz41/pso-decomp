@@ -1139,8 +1139,6 @@ void handle_6x52_set_animation_state(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
 void TObjPlayer::send_6x52_animation_state() {
     G_SetAnimationState_6x52 pkt;
     if (this == NULL || !this->obj_isState2_324()) {
@@ -1245,7 +1243,6 @@ void TObjPlayer::init_action() {
         this->death_fade->queue_destruction();
         this->death_fade = NULL;
     }
-}
 }
 
 void handle_6x4F_player_revived(game_subcommand *subcommand) {
@@ -1406,7 +1403,6 @@ void queue_player_injured_pose(TObjPlayer *player) {
     new TPlayerReadyCallback(player, player->get_entity_id(), init_subobject);
 }
 
-extern "C" {
 void TObjPlayer::update_active_state() {
     if (is_on_current_floor()) {
         this->clear_state_flags(4);
@@ -1423,7 +1419,6 @@ void TObjPlayer::update_active_state() {
         death_sink.set_progress(1.0f);
         this->revive_or_spawn_marker();
     }
-}
 }
 
 void handle_6x4E_player_revivable(game_subcommand *subcommand) {
@@ -1586,8 +1581,6 @@ void handle_6x4D_player_died(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
 void TObjPlayer::prepare_death() {
     G_SetKillerEntityID_6x89 c1;
     if (this->is_locally_controlled()) {
@@ -1736,7 +1729,6 @@ void TObjPlayer::start_action_0e() {
     this->phase = 0;
     this->set_action_state(PLAYER_ACTION_KNOCKED_DOWN, this->get_action_animation());
 }
-}
 
 void handle_6x4C_hit_by_enemy(game_subcommand *subcommand) {
     G_HitByEnemy_6x4C *command = static_cast<G_HitByEnemy_6x4C *>(subcommand);
@@ -1759,8 +1751,6 @@ void handle_6x4C_hit_by_enemy(game_subcommand *subcommand) {
         }
     }
 }
-
-extern "C" {
 
 void TObjPlayer::begin_fall_reaction() {
     f32 x;
@@ -1877,7 +1867,6 @@ void TObjPlayer::end_freeze_action() {
     this->clear_actor_flags(0x10000);
     this->set_action_state(PLAYER_ACTION_HURT, this->call_model_m24());
 }
-}
 
 void handle_6x4B_hit_by_enemy(game_subcommand *subcommand) {
     G_HitByEnemy_6x4B *command = static_cast<G_HitByEnemy_6x4B *>(subcommand);
@@ -1901,7 +1890,6 @@ void handle_6x4B_hit_by_enemy(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
 void TObjPlayer::send_6x4B_hurt_reaction() {
     G_HitByEnemy_6x4B pkt;
     if (this == NULL || !this->obj_isState2_324()) {
@@ -2055,7 +2043,6 @@ void TObjPlayer::start_action_c() {
     }
     this->set_action_state(PLAYER_ACTION_SWITCH_INTERACTION, this->get_weapon_stat_c());
 }
-}
 
 void handle_6x50_switch_interaction(game_subcommand *subcommand) {
     G_SwitchInteraction_6x50 *command = static_cast<G_SwitchInteraction_6x50 *>(subcommand);
@@ -2072,8 +2059,6 @@ void handle_6x50_switch_interaction(game_subcommand *subcommand) {
         }
     }
 }
-
-extern "C" {
 
 void TObjPlayer::send_6x50_switch_interaction() {
     G_SwitchInteraction_6x50 pkt;
@@ -2162,7 +2147,6 @@ void TObjPlayer::start_guard_reaction() {
         this->current_action = (s16)get_no_action();
     }
     this->set_action_state(PLAYER_ACTION_GUARD, this->query_child_state());
-}
 }
 
 void handle_6x4A_shield_attack(game_subcommand *subcommand) {
@@ -2396,8 +2380,6 @@ void handle_6x37_photon_blast(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
 void TObjPlayer::send_6x37_photon_blast() {
     G_PhotonBlast_6x37 packet;
     if (this == NULL || !obj_isState2_324()) {
@@ -2517,7 +2499,6 @@ void TObjPlayer::enter_photon_blast_action() {
     this->set_action_state(PLAYER_ACTION_PHOTON_BLAST, this->query_equip());
     this->set_state_flags(0x80);
     TObjPlayer::start_photon_blast(this->photon_blast_gauge.get_valid_index(), (u16)this->get_entity_id());
-}
 }
 
 void handle_6x49_execute_photon_blast(game_subcommand *subcommand) {
@@ -2771,8 +2752,6 @@ void handle_6x48_cast_technique_complete(game_subcommand *subcommand) {
     start_technique_cast_from_packet(p, tech, lvl);
 }
 
-extern "C" {
-
 void TObjPlayer::pay_tp_and_send_6x48_cast() {
     s16 tech;
     u8 hi;
@@ -2926,7 +2905,6 @@ void TObjPlayer::enter_technique_cast() {
     }
     set_action_state(PLAYER_ACTION_TECHNIQUE, get_status());
 }
-}
 
 void handle_6x47_cast_technique(game_subcommand *subcommand) {
     G_CastTechnique_6x47 *command = static_cast<G_CastTechnique_6x47 *>(subcommand);
@@ -2996,7 +2974,6 @@ void handle_6x8D_set_technique_level_override(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
 void TObjPlayer::request_technique_cast() {
     u8 hi;
     u8 lo;
@@ -3108,7 +3085,6 @@ void TObjPlayer::enter_attack_stage3() {
     this->set_action_state(PLAYER_ACTION_ATTACK3, this->get_model_state());
     apply_speed_scale(get_action_rate_entry() * this->attack_state.get_attack_speed());
 }
-}
 
 void handle_6x45_attack(game_subcommand *subcommand) {
     G_Attack_6x45 *command = static_cast<G_Attack_6x45 *>(subcommand);
@@ -3133,8 +3109,6 @@ void handle_6x45_attack(game_subcommand *subcommand) {
     player->target_heading = pkt.angle_y;
     player->run_action_state_phase(PLAYER_ACTION_ATTACK3, 0);
 }
-
-extern "C" {
 
 void TObjPlayer::send_attack_stage3_request() {
     G_Attack_6x45 cmd;
@@ -3241,7 +3215,6 @@ void TObjPlayer::enter_attack_stage2() {
     this->set_action_state(PLAYER_ACTION_ATTACK2, this->get_state());
     apply_speed_scale(get_action_rate_entry() * this->attack_state.get_attack_speed());
 }
-}
 
 void handle_6x44_attack(game_subcommand *subcommand) {
     G_Attack_6x44 *command = static_cast<G_Attack_6x44 *>(subcommand);
@@ -3266,8 +3239,6 @@ void handle_6x44_attack(game_subcommand *subcommand) {
     player->target_heading = pkt.angle_y;
     player->run_action_state_phase(PLAYER_ACTION_ATTACK2, 0);
 }
-
-extern "C" {
 
 void TObjPlayer::send_attack_stage2_request() {
     G_Attack_6x44 cmd;
@@ -3517,7 +3488,6 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
     }
     return hit;
 }
-}
 
 void handle_6x46_attack_finished(game_subcommand *subcommand) {
     G_AttackFinished_6x46 *command = static_cast<G_AttackFinished_6x46 *>(subcommand);
@@ -3540,8 +3510,6 @@ void handle_6x46_attack_finished(game_subcommand *subcommand) {
         }
     }
 }
-
-extern "C" {
 
 void TObjPlayer::send_attack_target_packet() {
     if ((!this->obj_isState2_324() || this->is_item_area_enabled_here()) &&
@@ -3709,7 +3677,6 @@ void TObjPlayer::enter_attack_stage1() {
     this->set_action_state(PLAYER_ACTION_ATTACK1, this->get_attack1_action());
     apply_speed_scale(get_action_rate_entry() * this->attack_state.get_attack_speed());
 }
-}
 
 void handle_6x43_attack(game_subcommand *subcommand) {
     G_Attack_6x43 *command = static_cast<G_Attack_6x43 *>(subcommand);
@@ -3756,7 +3723,6 @@ void TObjPlayer::request_normal_attack_stage1() {
     }
 }
 
-extern "C" {
 void TObjPlayer::attack_stage1_phase8_nop() {}
 
 void TObjPlayer::finish_attack_stage1() {
@@ -3893,7 +3859,6 @@ void TObjPlayer::start_action() {
     unscaled_speed = move_speed.get_unscaled_speed();
     rate = get_action_rate_entry();
     set_override_speed(rate * unscaled_speed);
-}
 }
 
 void handle_6x42_move_to_position(game_subcommand *subcommand) {
@@ -4163,8 +4128,6 @@ void handle_6x40_walk_to_position(game_subcommand *subcommand) {
     }
 }
 
-extern "C" {
-
 void TObjPlayer::send_6x40_walk_to_position() {
     G_WalkToPosition_6x40 m;
     if (update_combat_stats() != 0) {
@@ -4311,7 +4274,6 @@ void TObjPlayer::start_animation() {
     run_action_state_phase(this->mode, 6);
     cleanup_idle_entry();
     this->set_action_state(PLAYER_ACTION_IDLE, this->get_idle_animation());
-}
 }
 
 void handle_6x3F_set_position(game_subcommand *subcommand) {

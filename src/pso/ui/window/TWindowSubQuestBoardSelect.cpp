@@ -72,8 +72,6 @@ TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
 
 #pragma pop
 
-extern "C" {
-
 TWindowSubQuestBoardSelect::~TWindowSubQuestBoardSelect() {
     delete status_disp;
 }
@@ -199,7 +197,6 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     v[2].x = x2 + e->width;
     v[2].y = v[1].y;
     draw_color_lines(&d, 3, 0x10, depth);
-}
 }
 
 void TWindowSubQuestBoardSelect::select_next() {

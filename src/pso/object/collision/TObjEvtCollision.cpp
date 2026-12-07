@@ -27,8 +27,6 @@ TObjEvtCollision::TObjEvtCollision(TObject *parent, ObjectSetData *set_data) : T
 
 TObjEvtCollision::~TObjEvtCollision() {}
 
-extern "C" {
-
 void TObjEvtCollision::run_task() {
     G_FloorEvent_6x67 pkt;
     if (--countdown <= 0) {
@@ -70,5 +68,4 @@ s32 TObjEvtCollision::is_any_player_in_range(f32 range_sq) {
         }
     }
     return 0;
-}
 }

@@ -74,8 +74,6 @@ TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const V
 
 TObjEneReconBomb::~TObjEneReconBomb() {}
 
-extern "C" {
-
 void TObjEneReconBomb::run_task() {
     Vec pos;
     s32 i;
@@ -199,5 +197,4 @@ s32 TObjEneReconBomb::has_player_nearby() {
         }
     }
     return near;
-}
 }

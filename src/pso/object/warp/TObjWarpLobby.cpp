@@ -114,8 +114,6 @@ void TObjWarpLobby::run_task() {
     }
 }
 
-extern "C" {
-
 void TObjWarpLobby::render() {
     if ((show_beam != 0) && (this->update_object_view_visibility(400.0f, 20.0f) != 0)) {
         set_texture_list(lobby_warp_textures);
@@ -143,7 +141,6 @@ void TObjWarpLobby::open_lobby_menu() {
     this->menu_window->align_menu_entry_positions();
     this->menu_window->set_flag70_bit10();
     request_active_window_close();
-}
 }
 
 void TObjWarpLobby::debug_print_area_num() {

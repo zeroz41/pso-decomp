@@ -170,12 +170,9 @@ void clear_entry_active_flag(GuildCardEntry *entry) {
     entry->flags &= ~1;
 }
 
-extern "C" {
-
 void GuildCardEntry::set_text(const char *src) {
     strncpy(text, src, sizeof(text) - 1);
     text[sizeof(text) - 1] = 0;
-}
 }
 
 void replace_matching_card(GuildCardSlotBase *card, GuildCardSlotBase *entries, s32 count) {
@@ -244,8 +241,6 @@ s32 has_free_card_slot(GuildCardEntry *cards, s32 count) {
     return 0;
 }
 
-extern "C" {
-
 s32 TWindowSubComCard::count_active_cards() {
     GuildCardSlot *p = TWindowSubComCard::get_card_entry(0);
     s32 i;
@@ -265,7 +260,6 @@ s32 TWindowSubComCard::count_leading_active(GuildCardEntry *cards, s32 count) {
         }
     }
     return i;
-}
 }
 
 void send_guild_card_to_client(s32 client_id) {

@@ -221,8 +221,6 @@ TObjEneRe4Sorcerer::TObjEneRe4Sorcerer(TObject *parent, EnemyPlacement *set_data
     init_enemy();
 }
 
-extern "C" {
-
 void TObjEneRe4Sorcerer::init_enemy() {
     s32 i;
     u16 id;
@@ -275,9 +273,6 @@ void TObjEneRe4Sorcerer::init_enemy() {
     }
     disable_hits();
 }
-}
-
-extern "C" {
 
 TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
     s32 i;
@@ -374,9 +369,6 @@ CsnHit *TObjEneRe4Sorcerer::update_ground_contact() {
     }
     return ground;
 }
-}
-
-extern "C" {
 
 s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) {
     f32 d;
@@ -446,9 +438,6 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
     enemy_clear_target();
     return 0;
 }
-}
-
-extern "C" {
 
 s32 TObjEneRe4Sorcerer::try_attack(f32 ranger_range_sq, f32 range_sq) {
     if (tick_period_counter(this, &acquire_counter, 30) != 0) {
@@ -753,9 +742,6 @@ void TObjEneRe4Sorcerer::update_hidden_state(s32 reason) {
         break;
     }
 }
-}
-
-extern "C" {
 
 void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
     s32 i;
@@ -816,9 +802,6 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
         break;
     }
 }
-}
-
-extern "C" {
 
 void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
     f32 scale;
@@ -1262,9 +1245,6 @@ void TObjEneRe4Sorcerer::handle_death_state(s32 mode) {
         return;
     }
 }
-}
-
-extern "C" {
 
 void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
     s32 t;
@@ -1290,9 +1270,6 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
     }
     re4_sorcerer_render_node_index += 1;
 }
-}
-
-extern "C" {
 
 void TObjEneRe4Sorcerer::render() {
     s32 camera;
@@ -1401,5 +1378,4 @@ void TObjEneRe4Sorcerer::render_demo() {
         model_render_flags &= 0xFFFDFFFF;
         pop_matrix();
     }
-}
 }

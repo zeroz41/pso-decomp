@@ -70,8 +70,6 @@ TObjLight::~TObjLight() {
     this->mask_object_set_row_flags(-3);
 }
 
-extern "C" {
-
 // The original reaches the forward vector's initialiser with its own lis/addi, not
 // from a pooled .rodata base: pool_data is off for this function.
 #pragma push
@@ -181,4 +179,3 @@ void TObjLight::run_task() {
 #pragma pop
 
 void TObjLight::render() {}
-}

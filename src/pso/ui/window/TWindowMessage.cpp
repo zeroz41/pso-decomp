@@ -194,8 +194,6 @@ s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) 
     return 1;
 }
 
-extern "C" {
-
 #pragma push
 #pragma fp_contract on
 
@@ -337,5 +335,4 @@ void TWindowMessage::scroll_up_line(WindowTextEntry *entry) {
     entry->y = 0.0f;
     entry->height = 0.0f;
     TWindowDuelResult::set_default_status(entry, 0);
-}
 }

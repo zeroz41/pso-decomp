@@ -192,8 +192,6 @@ void TBoss4Thanks::render() {
     }
 }
 
-extern "C" {
-
 int TBoss4Thanks::is_player_nearby() {
     s32 n;
     s32 i;
@@ -262,5 +260,4 @@ s32 TBoss4Thanks::is_door_open() {
 
 s32 TBoss4Thanks::was_thanks_shown() {
     return get_story_flag(0x99) != 0;
-}
 }

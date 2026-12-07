@@ -471,8 +471,6 @@ void TBoss2MotionProfile::set_move_params(f32 max_speed, f32 distance, f32 accel
     plan_profile();
 }
 
-extern "C" {
-
 void TBoss2MotionProfile::plan_profile() {
     f32 cur_speed = speed;
     f32 neg_decel = -decel;
@@ -620,7 +618,6 @@ void TBoss2DeRolLe::reset_parts() {
         delete boss2_derolle_resource;
         boss2_derolle_resource = NULL;
     }
-}
 }
 
 TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent), part_group(NULL) {
@@ -831,8 +828,6 @@ TBoss2DeRolLe::~TBoss2DeRolLe() {
     }
 }
 
-extern "C" {
-
 void TBoss2DeRolLe::run_task() {
     s32 teammate_state;
     s32 flags;
@@ -915,7 +910,6 @@ void TBoss2DeRolLe::run_task() {
         part_group.run_tasks();
     }
 }
-}
 
 void TBoss2DeRolLe::update_or_dispatch() {
     if (is_ready()) {
@@ -925,14 +919,9 @@ void TBoss2DeRolLe::update_or_dispatch() {
     dispatch_action(mode, ENEMY_STATE_AI_DECIDE);
 }
 
-extern "C" {
-
 void TBoss2DeRolLe::refresh_target() {}
 
 void TBoss2DeRolLe::run_death_reaction() {}
-}
-
-extern "C" {
 
 void TBoss2DeRolLe::run_hit_reaction() {
     s32 damage;
@@ -965,7 +954,6 @@ void TBoss2DeRolLe::update_body_colliders() {
     VecCopy(&offsets[1], &part_points[2]);
     VecCopy(&offsets[2], &part_points[3]);
     update_local_colliders_from_world(offsets);
-}
 }
 
 void TBoss2DeRolLe::set_state_and_send(s32 state) {
@@ -1015,8 +1003,6 @@ void TBoss2DeRolLe::reload_stats_for_phase(s32 kind) {
                             TBoss2DeRolLe::resistance_params[b]);
 }
 
-extern "C" {
-
 // A ceiling junk piece that lands on a player (TObjBoss2CeilJunk) hits it through the boss.
 void TBoss2DeRolLe::forward_switch_phase_stats(TObjChara *victim) {
     if (TBoss2DeRolLe::instance != NULL) {
@@ -1051,7 +1037,6 @@ f32 TBoss2DeRolLe::get_mine_power() {
 
 s32 TBoss2DeRolLe::get_shell_max_hp() {
     return derolle_params[0]->shell_max_hp;
-}
 }
 
 void TBoss2DeRolLe::set_position_index(s32 index) {
@@ -1328,14 +1313,11 @@ void TBoss2DeRolLe::clear_all_intangible() {
     }
 }
 
-extern "C" {
-
 void TBoss2DeRolLe::enable_body_collision() {
     TObjEneDD::enable_body_collision();
     if ((state_flags & 8) || TObjEneDD::check_v2_mode()) {
         clear_play_flags();
     }
-}
 }
 
 void TBoss2DeRolLe::apply_hp_damage_with_sound(s32 damage, u16) {
@@ -1670,8 +1652,6 @@ void TBoss2DeRolLe::update_pulsing_colors() {
 
 #undef SWAP_COLOR_HALVES
 
-extern "C" {
-
 void TBoss2DeRolLe::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case DE_ROL_LE_MODE_OPENING:
@@ -1772,7 +1752,6 @@ void TBoss2DeRolLe::dispatch_action(u32 state, s32 reason) {
     default:
         return;
     }
-}
 }
 
 void TBoss2DeRolLe::handle_opening_state(u32 reason) {

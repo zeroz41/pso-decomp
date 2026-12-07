@@ -55,8 +55,6 @@ TWindowSubSymbolChatFaceType::~TWindowSubSymbolChatFaceType() {
     delete status_disp;
 }
 
-extern "C" {
-
 void TWindowSubSymbolChatFaceType::run_task() {
     TWindowSubSymbolChatFaceType *window_sub_symbol_chat_face_type = this;
     ControllerInputContext *context;
@@ -97,7 +95,6 @@ void TWindowSubSymbolChatFaceType::update_parts_entries() {
         WindowSpritePart *e = (WindowSpritePart *)get_array_entry(i);
         e->color = TWindowSubSymbolChatPartsSet::get_parts_color(*selection);
     }
-}
 }
 
 void draw_face_selection(TWindowSubSymbolChatFaceType *window, WindowDrawContext *context) {

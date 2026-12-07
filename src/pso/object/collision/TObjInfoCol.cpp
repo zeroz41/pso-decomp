@@ -45,12 +45,9 @@ s32 TObjInfoCol::is_target_in_range(f32 radius_squared) {
     return 0;
 }
 
-extern "C" {
-
 void G_Unknown_6x78::bswap() {
     header.bswap();
     bswap_16(&client_id);
     bswap_16(&unused1);
     bswap_32(&unused2);
-}
 }

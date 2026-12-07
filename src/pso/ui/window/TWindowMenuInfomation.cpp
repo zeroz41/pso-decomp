@@ -204,8 +204,6 @@ static void get_scroll_clip(TWindowMenuInfomation *window, f32 *clip) {
     }
 }
 
-extern "C" {
-
 void TWindowMenuInfomation::create_sub_window(const char *title) {
     WindowHeading *heading;
 
@@ -277,5 +275,4 @@ void TWindowMenuInfomation::request_close() {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state_flags = (u16)(this->state_flags | 4);
     }
-}
 }

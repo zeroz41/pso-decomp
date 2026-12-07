@@ -420,8 +420,6 @@ s32 TWindowChat::submit_keyboard_input() {
     return 1;
 }
 
-extern "C" {
-
 s32 TWindowChat::update_word_select_window() {
     s32 mode_code;
     TWindowDD *word_window;
@@ -473,7 +471,6 @@ s32 TWindowChat::is_chat_in_use() {
         return 1;
     }
     return hardKeyboard->is_status_text_shown() ? 1 : 0;
-}
 }
 
 void TWindowChat::set_keyboard_flag62_bit4() {

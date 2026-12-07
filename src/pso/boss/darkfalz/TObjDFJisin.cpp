@@ -262,7 +262,6 @@ void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist
     }
 }
 
-extern "C" {
 void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, f32 frame, f32 alpha) {
     TObjPlayer *player;
     NJS_OBJECT *head;
@@ -373,7 +372,6 @@ void TObjDFTenchuFuru::capture_matrix_by_frame(NJS_OBJECT *) {
         break;
     }
     matrix_node_index += 1;
-}
 }
 
 TObjDFTenchuFuru *TObjDFTenchuFuru::create(TObject *parent, const Vec *position) {

@@ -3617,8 +3617,6 @@ s32 TBoss5Gryphon::is_sphere_in_camera_cone(Vec *point, f32 radius) {
     return 0;
 }
 
-extern "C" {
-
 void TBoss5Gryphon::capture_bone_node(NJS_OBJECT *) {
     Vec *pos;
     if (boss5_gryphon_render_node_index == boss5_gryphon_bone_capture_node_indices[boss5_gryphon_bone_capture_index]) {
@@ -3628,7 +3626,6 @@ void TBoss5Gryphon::capture_bone_node(NJS_OBJECT *) {
         boss5_gryphon_bone_capture_index += 1;
     }
     boss5_gryphon_render_node_index += 1;
-}
 }
 
 void TBoss5Gryphon::draw_body() {
@@ -3789,8 +3786,6 @@ void TBoss5Gryphon::render_nodes_with_flag() {
     model_render_flags = saved_model_render_flags;
 }
 
-extern "C" {
-
 // Strikes a lightning wing from the left or right horn at a player in its arc, else at the ground beside the boss.
 void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
     Vec pos;
@@ -3832,7 +3827,6 @@ void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
     mid.y = 250.0f + pos.y;
     mid.z = 0.5f * (pos.z + out.z);
     TBoss5GryphonLightningWing::spawn(this, &pos, &mid, &out, 0x14, 0x11);
-}
 }
 
 s32 TBoss5Gryphon::get_player_pos_in_arc(s32 left, s32 client_id, Vec *org, Vec *out) {

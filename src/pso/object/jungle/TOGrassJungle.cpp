@@ -42,8 +42,6 @@ TOGrassJungle::TOGrassJungle(TObject *parent, ObjectSetData *set_data) : TObjBas
 
 TOGrassJungle::~TOGrassJungle() {}
 
-extern "C" {
-
 void TOGrassJungle::render() {
     if (this->update_object_view_visibility(400.0f, 20.0f) == 1) {
         set_texture_list(grass_jungle_grass_gvm_texture);
@@ -77,5 +75,4 @@ void TOGrassJungle::release_static_instance() {
 
 TObjBase *TOGrassJungle::create(ObjectSetData *set_data) {
     return new TOGrassJungle(tl_05, set_data);
-}
 }

@@ -241,8 +241,6 @@ s32 find_free_chat_log_slot() {
     return ARRAY_COUNT(chat_log_lines) - 1;
 }
 
-extern "C" {
-
 // Grows or shrinks the window to a new height over 3 ticks.
 void TWindowMessageLog::set_target_height(f32 height) {
     if (height != target_size[1]) {
@@ -342,7 +340,6 @@ char *TWindowMessageLog::get_active_photon_object(u16 id) {
         name = 0;
     }
     return name;
-}
 }
 
 void TWindowMessageLog::load_chat_history() {

@@ -109,8 +109,6 @@ TOAttackableCol::~TOAttackableCol() {
     free_collision_body_parts(this);
 }
 
-extern "C" {
-
 TObjBase *TOAttackableCol::create(ObjectSetData *set_data) {
     TObjBase *o;
     o = new TOAttackableCol(set_data);
@@ -250,7 +248,6 @@ void TOAttackableCol::send_state_change(u16 state) {
         msg.floor = get_current_floor();
         msg.send();
     }
-}
 }
 
 void handle_6x91_update_attackable_col_state(game_subcommand *subcommand) {

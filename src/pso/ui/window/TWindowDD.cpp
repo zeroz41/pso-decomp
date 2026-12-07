@@ -144,8 +144,6 @@ void load_word_select_data(void) {
     init_ws_data_tables();
 }
 
-extern "C" {
-
 void TWindowDD::free_buffers() {
     clear_window_dd_nodes();
     if (TWindowDD::word_select_lists != NULL) {
@@ -331,13 +329,11 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
 TWindowDD::~TWindowDD() {
     close_all_windows();
 }
-}
 
 void TWindowDD::copy_chat_entry(WordSelectMessage *body, WordSelectMessage *src) {
     *body = *src;
 }
 
-extern "C" {
 void TWindowDD::run_task() {
     TWindowDD_WS_Word *cur;
     s32 done;
@@ -683,7 +679,6 @@ s32 TWindowDD::update_close_flag() {
         return 1;
     }
     return 0;
-}
 }
 
 s32 TWindowDD::update_numeric_parameter_input() {

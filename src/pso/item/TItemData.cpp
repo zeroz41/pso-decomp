@@ -420,8 +420,6 @@ const char *format_item_description(TItemData *item) {
     return empty_string;
 }
 
-extern "C" {
-
 const char *TItemData::calc_buy_price() {
     u8 special;
 
@@ -1119,7 +1117,6 @@ s16 TItemData::get_unit_modifier(TItemData *item) {
 s32 TItemData::lookup_item_def() {
     return is_item_stackable(data1.data_u8[0], data1.data_u8[1]);
 }
-}
 
 s32 TItemData::get_max_stack_size() {
     if (lookup_item_def() != 0) {
@@ -1272,8 +1269,6 @@ s32 get_item_icon_index(const TItemData *item) {
     }
     return 0;
 }
-
-extern "C" {
 
 void TItemData::unpack_from_item(ObjectSetData *set) {
     MagStats mag;
@@ -1717,5 +1712,4 @@ void TItemData::set_present_color(s8 box_color) {
     case ITEM_TYPE_MAG:
         return;
     }
-}
 }

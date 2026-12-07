@@ -47,8 +47,6 @@ void TObjEneRe4Bit::run_demo_task() {}
 
 void TObjEneRe4Bit::render_demo() {}
 
-extern "C" {
-
 SlimeAnimationState::SlimeAnimationState(TObjEneSlimeOne *owner) : owner(owner), state(-1) {}
 
 SlimeAnimationState::~SlimeAnimationState() {}
@@ -252,7 +250,6 @@ s32 TObjEneSlimeOne::is_in_water_bomb_states() {
 
 s32 TObjEneSlimeOne::get_attack_target() {
     return variant;
-}
 }
 
 int TObjEneSlimeTailAttack::find_nearest_enemy_with_flag(f32 range) {

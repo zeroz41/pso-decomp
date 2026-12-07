@@ -357,8 +357,6 @@ void mark_unequippable_items(TWindowSubEquipKind *window) {
     }
 }
 
-extern "C" {
-
 void TWindowSubEquipKind::draw_tab_label(WindowDrawContext *context) {
     NJS_POINT2 pos;
     const char *msg;
@@ -392,5 +390,4 @@ void TWindowSubEquipKind::set_trade_state(s16 trade_state) {
     if (this->trade_state == 3) {
         state_timer = 60;
     }
-}
 }

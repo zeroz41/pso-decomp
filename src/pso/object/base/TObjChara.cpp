@@ -3602,7 +3602,6 @@ void TObjChara::spawn_confusion_feedback_effect(s32 play_sound) {
     }
 }
 
-extern "C" {
 void TObjChara::play_shock_feedback(s32 play_sound) {
     TParticleCtrl *effect;
     if (!this->test_actor_flags(0x02000000)) {
@@ -3681,5 +3680,4 @@ s32 TObjChara::check_heavy_damage_flag(f32 dmg) {
         return 1;
     }
     return 0;
-}
 }

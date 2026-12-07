@@ -92,8 +92,6 @@ TObjCGrass::~TObjCGrass() {
     }
 }
 
-extern "C" {
-
 void TObjCGrass::load_resources() {
     if (TObjEneDD::check_v2_mode()) {
         TObjCGrass_bml_resource =
@@ -172,5 +170,4 @@ void TObjCGrass::render() {
             pop_matrices(1);
         }
     }
-}
 }

@@ -355,7 +355,6 @@ void TBoss8Dragon::apply_paralysis() {}
 
 void TBoss8Dragon::apply_poison_status() {}
 
-extern "C" {
 // Copies the node tree under src into the node array at dst, every copy drawing model; returns the
 // next free node.
 NJS_OBJECT *TBoss8Dragon::clone_node_tree(NJS_OBJECT *src, NJS_OBJECT *dst, NJS_CNK_MODEL *model) {
@@ -630,7 +629,6 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
         this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
     }
     this->lobby_state_changed = 0;
-}
 }
 
 TBoss8Dragon::~TBoss8Dragon() {

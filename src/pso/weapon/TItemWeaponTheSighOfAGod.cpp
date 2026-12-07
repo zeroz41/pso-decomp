@@ -32,8 +32,6 @@ void TItemWeaponTheSighOfAGod::on_equipped() {
     roll_technique();
 }
 
-extern "C" {
-
 void TItemWeaponTheSighOfAGod::emit_marker_effects() {
     CapturedTargetList *state;
     TargetCursorRecord *record;
@@ -64,5 +62,4 @@ void TItemWeaponTheSighOfAGod::emit_marker_effects() {
     } else {
         update_active_game_effect();
     }
-}
 }

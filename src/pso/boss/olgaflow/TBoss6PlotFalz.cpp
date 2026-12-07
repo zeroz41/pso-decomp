@@ -175,8 +175,6 @@ __declspec(section ".rodata") static Vec boss6_plot_falz_warp_origin = { 0.0f, 0
 const Vec boss6_plot_falz_type1_default_target = { 0.0f, 0.0f, 0.0f };
 const Vec boss6_plot_falz_type2_default_target = { -10000.0f, 0.0f, 0.0f };
 
-extern "C" {
-
 void TBoss6PlotFalz::update_random_shake() {
     if (shake_active != 0) {
         s32 n = shake_timer - 1;
@@ -364,7 +362,6 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
             }
         }
     }
-}
 }
 
 void TBoss6PlotFalz::award_exp_and_destroy() {
@@ -703,8 +700,6 @@ int TBoss6PlotFalz::get_phase() {
     return plot_falz_phase;
 }
 
-extern "C" {
-
 void TBoss6PlotFalz::update_active_flag() {
     plot_falz_phase = 0;
     if ((get_main_phase() == MAIN_PHASE_ONLINE) || is_split_screen()) {
@@ -792,7 +787,6 @@ void TBoss6PlotFalz::refresh_players_equipment() {
         }
     }
 }
-}
 
 void place_players_in_warp_circle(void) {
     s32 step;
@@ -822,7 +816,6 @@ void place_players_in_warp_circle(void) {
 }
 
 void place_players_in_warp_circle(void);
-extern "C" {
 
 void TBoss6EmptyWarp::init_warp() {
     place_players_in_warp_circle();
@@ -862,7 +855,6 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     player->save_previous_position();
     player->set_indexed_flags(0, 0x900000);
     player->actorFlags &= ~ACTOR_STATUS_FREEZE;
-}
 }
 
 BmlResource *boss6_scene_archive;
