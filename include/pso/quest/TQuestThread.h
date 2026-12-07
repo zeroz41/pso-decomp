@@ -80,6 +80,9 @@ void load_area_dialogue_script();
 // The name typed into the item-name entry window, read back by the quest VM.
 extern char entered_item_name[16];
 
+// The most characters the item-name entry keyboard takes.
+enum { ITEM_NAME_ENTRY_LENGTH = 8 };
+
 void clear_quest_floor_handlers(void);
 
 struct ItemNameEntry {

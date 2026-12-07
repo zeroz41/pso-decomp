@@ -981,7 +981,7 @@ TQuestThreadBoard *TQuestThreadBoard::create_instance(int label) {
 
 TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
     m_name = obj_item_name_entry_class_name;
-    keyboard = new TKeyBoardControl(this, 8, 0, 1, local_client_id);
+    keyboard = new TKeyBoardControl(this, ITEM_NAME_ENTRY_LENGTH, 0, 1, local_client_id);
     if (keyboard != NULL) {
         keyboard->set_sub_position((u8 *)get_window_layout_position(191));
         keyboard->set_soft_position((u8 *)get_window_layout_position(192));
@@ -1034,8 +1034,8 @@ s32 TObjItemNameEntry::process_keyboard_input() {
 }
 
 void TObjItemNameEntry::set_entered_name(const char *name) {
-    strncpy(entered_item_name, name, 8);
-    entered_item_name[8] = 0;
+    strncpy(entered_item_name, name, ITEM_NAME_ENTRY_LENGTH);
+    entered_item_name[ITEM_NAME_ENTRY_LENGTH] = 0;
 }
 
 TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
