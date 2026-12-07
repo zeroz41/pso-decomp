@@ -6,8 +6,7 @@
 
 void append_extension_if_missing(char *dest, char *name, char *ext) {
     char buf[8];
-    s32 len;
-    len = strlen(name);
+    s32 len = strlen(name);
     strcpy(buf, &name[len - 4]);
     convert_string_chars_via_table((u8 *)buf);
     if (buf[0] == '.') {

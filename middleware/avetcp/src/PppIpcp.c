@@ -34,8 +34,7 @@ s16 wait_for_ipcp_open(PppFsm *self) {
     PppFsm *ipv6cp;
     NetThreadState *pd;
     PppProtoBlocks *blocks;
-    s16 st;
-    st = 1;
+    s16 st = 1;
     blocks = self->blocks;
     self->abort = 0;
     ipv6cp = &ppp_proto_blocks.ipv6cp;
@@ -489,8 +488,7 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
             }
         } else {
             s32 v54;
-            s32 v78;
-            v78 = cfg->peer.got.our_addr;
+            s32 v78 = cfg->peer.got.our_addr;
             v54 = cfg->peer.want.our_addr;
             if (v78 == v54) {
                 if (v54 == 0) {
@@ -504,8 +502,7 @@ s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side
             }
             {
                 s32 v8;
-                s32 v7C;
-                v7C = cfg->peer.got.his_addr;
+                s32 v7C = cfg->peer.got.his_addr;
                 v8 = cfg->local.want.our_addr;
                 if (v7C == v8) {
                     if (v8 == 0) {
@@ -651,8 +648,7 @@ PppFrame *build_ipcp_config_request(PppFsm *self) {
     s16 i;
     s16 flags;
     const u8 *p;
-    IpcpConfig *base;
-    base = self->ipcp_config;
+    IpcpConfig *base = self->ipcp_config;
     blk = 0;
 
     blk = init_net_buffer_entry(0);

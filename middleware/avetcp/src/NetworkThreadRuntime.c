@@ -243,8 +243,7 @@ void NetMemcpy(void *destination, const void *source, int size) {
 }
 
 s16 check_connection_status(PppFsm *fsm) {
-    PppProtoBlocks *blocks;
-    blocks = fsm->blocks;
+    PppProtoBlocks *blocks = fsm->blocks;
     if ((is_timed_out() != 0) || (blocks->phase == 4)) {
         fsm->abort = 0;
         return -1;
@@ -510,8 +509,7 @@ s16 recv_ipv6cp_config_request(PppFsm *self, PppHeader *src, PppFrame *h)
   u8 pair[2];
   s16 state;
   s16 res;
-  Ipv6cpConfig *opts;
-  opts = self->ipv6cp_config;
+  Ipv6cpConfig *opts = self->ipv6cp_config;
   m = opts;
   cnt = src->len;
   state = 2;
@@ -706,8 +704,7 @@ void append_masked_ipv6cp_options(PppFrame **self, Ipv6cpOptionSet *opts, s32 ma
 void append_ipv6cp_option(PppFrame **pbuf, Ipv6cpOptionSet *opts, s32 type, s32 total_len, PppFrame **src) {
     u8 *p;
     PppFrame *b;
-    s16 n;
-    n = total_len - 2;
+    s16 n = total_len - 2;
     if (*pbuf != NULL) {
         b = *pbuf;
     } else {

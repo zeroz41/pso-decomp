@@ -157,8 +157,7 @@ void mcmdPlayMacro(SynthVoice *svoice, SynthMacroStep *step) {
 #pragma opt_common_subs on
 void mcmdStartSample(SynthVoice *svoice, SynthMacroStep *step) {
     static SAMPLE_INFO newsmp;
-    u16 smp;
-    smp = step->para[0] >> 8;
+    u16 smp = step->para[0] >> 8;
 
     if (dataGetSample(smp, &newsmp) != 0) {
         return;
@@ -419,8 +418,7 @@ void mcmdSetPitchADSR(SynthVoice *svoice, SynthMacroStep *step) {
 #pragma opt_common_subs on
 void DoPanningSetup(SynthVoice *svoice, SynthMacroStep *step, u8 pi) {
     u32 mstime;
-    s32 width;
-    width = (u16)(step->para[0] >> 16);
+    s32 width = (u16)(step->para[0] >> 16);
     svoice->panTime[pi] = width;
     sndConvertMs(&svoice->panTime[pi]);
     mstime = (s8)step->para[1];
@@ -994,8 +992,7 @@ static inline void mcmdSetAgeCounterSpeed(SynthVoice *svoice, SynthMacroStep *st
 }
 
 static inline void mcmdSetAgeCounterByVolume(SynthVoice *svoice, SynthMacroStep *step) {
-    u32 age;
-    age = (((u8)(svoice->volume >> 16) * (u16)step->para[1]) >> 7) + (u16)(step->para[0] >> 16);
+    u32 age = (((u8)(svoice->volume >> 16) * (u16)step->para[1]) >> 7) + (u16)(step->para[0] >> 16);
     svoice->age = age > 60000 ? 0x75300000 : age * 0x8000;
     hwSetPriority(svoice->id & 0xff, (u32)svoice->prio << 0x18 | svoice->age >> 0xf);
 }
@@ -1079,8 +1076,7 @@ static inline void mcmdSetMod2Vibrato(SynthVoice *svoice, SynthMacroStep *step) 
 static inline void mcmdSetupLFO(SynthVoice *svoice, SynthMacroStep *step) {
     u32 time;
     u32 phase;
-    u8 n;
-    n = (u8)(step->para[0] >> 8);
+    u8 n = (u8)(step->para[0] >> 8);
     time = (u16)(step->para[0] >> 0x10);
     sndConvertMs(&time);
     if (svoice->lfo[n].period != 0) {
@@ -1164,8 +1160,7 @@ static inline void mcmdSetPianoPanning(SynthVoice *svoice, SynthMacroStep *step)
 
 static inline void mcmdScaleVolume(SynthVoice *svoice, SynthMacroStep *step) {
     u16 curve;
-    u16 scale;
-    scale = (u16)(u8)(step->para[0] >> 8);
+    u16 scale = (u16)(u8)(step->para[0] >> 8);
     if ((u8)(step->para[1] >> 8) == 0) {
         svoice->volume = (svoice->volume * scale) / 0x7f;
     } else {
@@ -1182,8 +1177,7 @@ static inline void mcmdScaleVolume(SynthVoice *svoice, SynthMacroStep *step) {
 }
 
 static inline void mcmdScaleVolumeDLS(SynthVoice *svoice, SynthMacroStep *step) {
-    u16 scale;
-    scale = (step->para[0] >> 8);
+    u16 scale = (step->para[0] >> 8);
     if ((u8)(step->para[0] >> 0x18) == 0) {
         svoice->volume = ((svoice->volume >> 5) * scale) >> 7;
     } else {
@@ -1315,8 +1309,7 @@ static inline void mcmdIfVarCompare(SynthVoice *svoice, SynthMacroStep *step, u8
 }
 
 static inline void mcmdGetMessage(SynthVoice *svoice, SynthMacroStep *step) {
-    s32 mesg;
-    mesg = 0;
+    s32 mesg = 0;
     if (svoice->mesgNum != 0) {
         mesg = svoice->mesgQueue[svoice->mesgRead];
         svoice->mesgRead = (svoice->mesgRead + 1) & 3;

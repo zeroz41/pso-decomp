@@ -225,8 +225,7 @@ u8 lookup_value_by_key(u16 key) {
 
 s32 kana_takes_handakuten(u16 ch) {
     u8 decoded[2];
-    u16 code;
-    code = ch;
+    u16 code = ch;
     if (is_sjis_double_byte(ch)) {
         code = sjis_to_jis(code);
     }
@@ -238,8 +237,7 @@ s32 kana_takes_handakuten(u16 ch) {
 
 s32 kana_takes_dakuten(u16 ch) {
     u8 decoded[2];
-    u16 code;
-    code = ch;
+    u16 code = ch;
     if (is_sjis_double_byte(ch)) {
         code = sjis_to_jis(code);
     }
@@ -310,8 +308,7 @@ u16 map_key_to_code(u32 ch) {
 }
 
 u16 single_byte_to_kana_jis_code(u16 ch) {
-    u16 jis;
-    jis = single_byte_to_jis_table[ch & 0xFF];
+    u16 jis = single_byte_to_jis_table[ch & 0xFF];
     if (((s32) (jis & 0xFF00) == 0x2500) && !(ch & 0x100)) {
         return (u8) jis | 0x2400;
     }
@@ -982,8 +979,7 @@ s32 close_ask_dictionary(void) {
 }
 
 s32 find_file_info_index() {
-    s32 handle;
-    handle = aram_open(ask_dictionary_file_info, ask_dictionary_open_mode);
+    s32 handle = aram_open(ask_dictionary_file_info, ask_dictionary_open_mode);
     if (handle == -1) {
         ask_file_handle = -1;
         return -1;

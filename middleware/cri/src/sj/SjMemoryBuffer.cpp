@@ -182,8 +182,7 @@ SjMemoryBuffer* sj_memory_buffer_create(void* data, s32 buffer_size) {
 }
 
 void sj_memory_buffer_shutdown(void) {
-    s32 ref_count;
-    ref_count = sj_memory_buffer_init_count - 1;
+    s32 ref_count = sj_memory_buffer_init_count - 1;
     sj_memory_buffer_init_count = ref_count;
     if (ref_count == 0) {
         memset(&sj_memory_buffer_pool, 0, sizeof(sj_memory_buffer_pool));

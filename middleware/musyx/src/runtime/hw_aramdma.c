@@ -108,8 +108,7 @@ s32 aramStoreData(u8 *src, u32 size) {
     u32 chunk;
     s32 start;
     u8 *buf;
-    u32 len;
-    len = (size + 0x1F) & ~0x1F;
+    u32 len = (size + 0x1F) & ~0x1F;
     start = aramWrite;
     if (aramUploadCallback == 0) {
         DCFlushRange(src, len);

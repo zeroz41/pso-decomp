@@ -342,8 +342,7 @@ void adxb_init(void) {
     memset(audio_stream_input_pool, 0, sizeof(audio_stream_input_pool));
 }
 void adxb_exec_one_wav(AdxbDecoder *adxb) {
-    s16 encoding;
-    encoding = adxb->encoding;
+    s16 encoding = adxb->encoding;
     if (encoding == 2) {
         adxb_exec_wav_split16(adxb);
         return;

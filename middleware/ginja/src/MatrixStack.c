@@ -72,8 +72,7 @@ s32 push_matrix_from(void *src) {
 }
 
 s32 pop_matrices(s32 count) {
-    GC_Mtx *new_top;
-    new_top = current_matrix - count;
+    GC_Mtx *new_top = current_matrix - count;
     if (new_top < matrix_stack_base) {
         return 0;
     }
@@ -124,8 +123,7 @@ asm s32 push_matrix(void) {
 }
 
 s32 pop_matrix(void) {
-    GC_Mtx *new_top;
-    new_top = current_matrix - 1;
+    GC_Mtx *new_top = current_matrix - 1;
     if (new_top < matrix_stack_base) {
         return 0;
     }

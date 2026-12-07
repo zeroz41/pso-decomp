@@ -60,8 +60,7 @@ void init_texture_surfaces(GinjaSurfaceState *surfaces, s32 count) {
 s32 find_texture_by_surface_id(u32 id) {
     GinjaTextureState *texture;
     GinjaSurfaceState *surface;
-    s32 i;
-    i = 0;
+    s32 i = 0;
     texture = texture_states;
     for (; i < texture_state_count; texture++, i++) {
         surface = texture->surface;

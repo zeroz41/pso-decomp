@@ -176,8 +176,7 @@ static inline void pap_auth_done(PppFsm *self, u32 pending_bit) {
 void PP_pap_proc(PppFsm *self, PppFrame *source) {
     PppFsm *connection;
     PppHeader header;
-    PapOptions *options;
-    options = pap_options(self);
+    PapOptions *options = pap_options(self);
     if (fsm_read_header(&header, &source)) {
         return;
     }

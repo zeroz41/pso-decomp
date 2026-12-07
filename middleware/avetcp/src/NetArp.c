@@ -256,8 +256,7 @@ static inline void detach_hold(ArpEntry *e) {
 
 void age_arp_cache(void) {
     ArpEntry* p;
-    s16 n;
-    n = arp_state.nentries;
+    s16 n = arp_state.nentries;
     p = arp_state.entries;
     for (; n > 0; n--, p++) {
         if (p->state != 0) {

@@ -87,8 +87,7 @@ void apply_motion_node_transform(NJS_OBJECT *node) {
     f32 scl[3];
     s32 ang[3];
     f32 quat[4];
-    s32 kind;
-    kind = blend_motion_poses(node, pos, ang, scl, quat);
+    s32 kind = blend_motion_poses(node, pos, ang, scl, quat);
     post_translate_matrix(pos);
     switch (kind) {
     case 0:
@@ -268,8 +267,7 @@ void compose_motion_node_matrix(NJS_OBJECT *node) {
     f32 scl[3];
     s32 ang[3];
     f32 quat[4];
-    s32 kind;
-    kind = sample_motion_node_transform(node, pos, ang, scl, quat);
+    s32 kind = sample_motion_node_transform(node, pos, ang, scl, quat);
     post_translate_matrix(pos);
     switch (kind) {
     case 0:

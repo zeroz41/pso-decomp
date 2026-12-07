@@ -316,8 +316,7 @@ void update_card_write(s32 file) {
         }
         {
             CARDFileInfo *info = &((CardFileEntry *)((u8 *)card_open_files + off))->file_info;
-            s32 rc;
-            rc = CARDWriteAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
+            s32 rc = CARDWriteAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
             ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
@@ -368,8 +367,7 @@ void update_card_write(s32 file) {
         }
         {
             CardFileEntry *entry = (CardFileEntry *)((u8 *)card_open_files + off);
-            s32 rc;
-            rc = CARDSetStatusAsync(*channel, entry->file_info.fileNo, &entry->stat, 0);
+            s32 rc = CARDSetStatusAsync(*channel, entry->file_info.fileNo, &entry->stat, 0);
             ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;
@@ -445,8 +443,7 @@ void update_card_read(s32 file) {
         }
         {
             CARDFileInfo *info = &((CardFileEntry *)((u8 *)card_open_files + off))->file_info;
-            s32 rc;
-            rc = CARDReadAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
+            s32 rc = CARDReadAsync(info, load_request_slots[*channel].buffer, load_request_slots[*channel].length, load_request_slots[*channel].offset, 0);
             ioff = *channel * sizeof(load_request_slots[0]);
             result = (s32 *)((u8 *)&load_request_slots[0].result + ioff);
             *result = rc;

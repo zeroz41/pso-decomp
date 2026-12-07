@@ -585,8 +585,7 @@ AskSegment *find_segments_at(s32 pos, s32 end, u8 a, u8 b) {
     const AskSlot *slot;
     const AskMatchToken *sub;
     const AskMatchToken *e;
-    AskSegment *head;
-    head = NULL;
+    AskSegment *head = NULL;
     if (pos >= end) {
         if (ask_convert_mode < 3) {
             return NULL;
@@ -1359,8 +1358,7 @@ void reset_slot(AskSlot *slot, s32 mode) {
 
 void reset_slot_range(s32 begin, s32 end, s32 mode) {
     AskSlot *slot;
-    AskSlot *limit;
-    limit = &ask_slot_chain_table[end];
+    AskSlot *limit = &ask_slot_chain_table[end];
     slot = &ask_slot_chain_table[begin];
     for (; slot < limit; slot++) {
         reset_slot(slot, mode);

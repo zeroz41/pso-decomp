@@ -59,8 +59,7 @@ u16 ppp_fcs16_table[256] = {
 s32 ppp_opened_count;
 
 void fsm_init(PppFsm *fsm) {
-    PppFsmTimer *timer;
-    timer = &fsm->timer;
+    PppFsmTimer *timer = &fsm->timer;
     fsm->max_request_attempts = fsm->proto->max_request_attempts;
     fsm->max_peer_attempts = fsm->proto->max_peer_attempts;
     fsm->max_terminate_attempts = fsm->proto->max_terminate_attempts;
@@ -641,8 +640,7 @@ u32 ip_checksum_accumulate(u32 sum, PppFrame* buf, u16 count) {
     s32 odd;
     s16 half;
     s16 i;
-    u8* data;
-    data = buf->data;
+    u8* data = buf->data;
     n = buf->len < count ? buf->len : count;
     if (n & 1) {
         odd = 1;

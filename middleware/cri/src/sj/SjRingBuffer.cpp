@@ -211,8 +211,7 @@ SjRingBuffer *sj_ring_buffer_create(void* buffer, s32 buffer_size, s32 extra_buf
 }
 
 void sj_ring_buffer_shutdown(void) {
-    s32 ref_count;
-    ref_count = sj_ring_buffer_init_count - 1;
+    s32 ref_count = sj_ring_buffer_init_count - 1;
     sj_ring_buffer_init_count = ref_count;
     if (ref_count == 0) {
         memset(sj_ring_buffer_pool, 0, sizeof(sj_ring_buffer_pool));

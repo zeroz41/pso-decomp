@@ -327,8 +327,7 @@ void draw_chunk_color_tex_strips(s16 *list, ChunkCachedVertex *verts, u32 flags,
             if (draw) {
                 f32 x;
                 f32 y;
-                f32 z;
-                z = v->pos.z;
+                f32 z = v->pos.z;
                 y = v->pos.y;
                 x = v->pos.x;
                 GXPosition3f32(x, y, z);

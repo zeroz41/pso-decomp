@@ -76,8 +76,7 @@ void read_pads(void) {
 #pragma pop
 
 PadSlot *get_pad_slot(u32 device) {
-    s32 slot;
-    slot = 0;
+    s32 slot = 0;
     switch (device) {
     case 1:
     case 2:

@@ -213,8 +213,7 @@ s16 wait_timeout_loop(ModemRequest *request) {
     s32 now;
     s16 *p;
     u32 limit;
-    s16 ret;
-    ret = 0;
+    s16 ret = 0;
     get_time_ms(&start);
     p = lobby_net_session_state.fields[0].number;
     if (p == NULL) {

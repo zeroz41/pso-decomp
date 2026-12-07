@@ -466,8 +466,7 @@ static inline s32 ModemRunCommand(char *command) {
 }
 
 static inline BOOL ModemWriteCommand(u16 command) {
-    BOOL selected;
-    selected = EXISelect(0, 2, 4);
+    BOOL selected = EXISelect(0, 2, 4);
     EXIImm(0, &command, 2, EXI_WRITE, NULL);
     EXISync(0);
     EXIDeselect(0);
@@ -475,8 +474,7 @@ static inline BOOL ModemWriteCommand(u16 command) {
 }
 
 static inline char *ModemBuildCountryCommand(char *buf, const char *country) {
-    char *result;
-    result = strcpy(buf, "AT+GCI=");
+    char *result = strcpy(buf, "AT+GCI=");
     strcat(buf, country);
     strcat(buf, "\r");
     return result;

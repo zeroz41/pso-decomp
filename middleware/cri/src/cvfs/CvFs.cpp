@@ -418,8 +418,7 @@ s32 cvFsGetFileSize(const char *name) {
 
 s32 cvFsGetStat(CvFsHandle *handle) {
     s32 (*operation)(void *);
-    s32 result;
-    result = 3;
+    s32 result = 3;
     if (handle == NULL) {
         if (cvfs_completion_callback != NULL) {
             cvfs_completion_callback(cvfs_completion_context, "cvFsGetStat #1:handle error", 0);

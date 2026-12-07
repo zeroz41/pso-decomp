@@ -326,8 +326,7 @@ void disable_channel_polling(s32 chan) {
 }
 
 static inline u32 verify_keyboard_checksum(u32 *resp) {
-    u32 sum;
-    sum = resp[0] >> 24;
+    u32 sum = resp[0] >> 24;
     sum ^= (u8)(resp[0] >> 16);
     sum ^= (u8)(resp[0] >> 8);
     sum ^= (u8)resp[0];

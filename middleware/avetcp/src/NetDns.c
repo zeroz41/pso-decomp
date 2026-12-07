@@ -1191,8 +1191,7 @@ static inline s32 close_query_socket(DnsQuery *query, s32 id) {
     return r;
 }
 s32 close_and_reset_connection(DnsQuery *self) {
-    s32 result;
-    result = close_query_socket(self, self->socket);
+    s32 result = close_query_socket(self, self->socket);
     lock_at_sem();
     if (self->msg != NULL) {
         dns_free_buffer(self->msg);

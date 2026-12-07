@@ -181,8 +181,7 @@ void CheckRoomStatus(void) {
 #pragma opt_common_subs on
 static inline void CalcDoorParameters_S3D(SND_DOOR *door) {
     f32 f;
-    f32 v;
-    v = door->open;
+    f32 v = door->open;
     f = (1.f - door->open) * door->dampen;
     door->input.volA = door->fxVol * v;
     door->input.volB = 0;

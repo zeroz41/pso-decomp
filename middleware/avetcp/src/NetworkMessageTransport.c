@@ -328,8 +328,7 @@ static inline s32 queue_send_packet(u8 *packet, u32 length) {
 
 s16 post_send_message(void *data, u16 len) {
     u32 size = len;
-    u8 *buf;
-    buf = alloc_packet_buffer_locked(size);
+    u8 *buf = alloc_packet_buffer_locked(size);
     if (buf == NULL) {
         return -1;
     }

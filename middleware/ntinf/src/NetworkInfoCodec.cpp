@@ -65,8 +65,7 @@ extern u32 network_info_unparsed_config_length;
 #pragma peephole off
 s32 parse_netinfo(char *buf, u32 len, NetworkInfoConfig *config) {
     u32 i;
-    u32 start;
-    start = 0;
+    u32 start = 0;
     network_info_unparsed_config_length = 0;
     if (strncmp(buf, network_info_file_header, strlen(network_info_file_header)) != 0) {
         return -1;
@@ -292,8 +291,7 @@ extern NetworkInfoCipherWorkspace network_info_cipher_workspace;
 s32 parse_hex_string(char *s) {
     char c;
     s32 i;
-    s32 v;
-    v = 0;
+    s32 v = 0;
     i = 0;
     while ((c = s[i]) >= '0' && c <= 'f') {
         if (c >= '0' && c <= '9') {

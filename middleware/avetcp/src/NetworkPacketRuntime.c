@@ -37,8 +37,7 @@ static inline NetworkPacketBufferDescriptor *find_entry_locked(u8 *packet) {
 }
 
 void clear_message_entry(u8 *packet) {
-    NetworkPacketBufferDescriptor *entry;
-    entry = find_entry_locked(packet);
+    NetworkPacketBufferDescriptor *entry = find_entry_locked(packet);
     if (entry != NULL) {
         entry->in_use = 0;
         entry->queued_length = 0;

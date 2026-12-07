@@ -402,8 +402,7 @@ s32 get_network_info_file_size(void) {
 s32 get_network_info_card_key(int chan, u8 *out) {
   u64 serial;
   u64 code;
-  s32 rc;
-  rc = CARDGetSerialNo(chan, &serial);
+  s32 rc = CARDGetSerialNo(chan, &serial);
   if (rc != 0)
   {
     return rc;

@@ -106,8 +106,7 @@ s32 ipv6cp_set_interface_identifiers(s32 ignored, u8 *first_identifier, u8 *seco
 
 s32 ipcp_configure_all_options(s16 vj_disabled, s32 addr_local, s32 addr_peer, s32 dns_local_primary, s32 dns_local_secondary, s32 dns_peer_primary, s32 dns_peer_secondary) {
     IpcpConfig *ipcp_cfg;
-    PppFsm *fsm_state;
-    fsm_state = &ppp_proto_blocks.ipcp;
+    PppFsm *fsm_state = &ppp_proto_blocks.ipcp;
     ipcp_cfg = fsm_state->ipcp_config;
     PP_doppp_active(fsm_state);
     if (ipcp_set_vj_compression(vj_disabled, &ipcp_cfg->local) != 0) {

@@ -83,8 +83,7 @@ void wake_network_thread(s32 chan, OSContext *ctx) {
 }
 
 void exi_write(s32 reg, void *data, s32 len) {
-    s32 cmd;
-    cmd = ((reg << 8) & 0xFFFF00) | 0x80000000;
+    s32 cmd = ((reg << 8) & 0xFFFF00) | 0x80000000;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
@@ -120,8 +119,7 @@ static inline void bba_cmd_out8(u32 reg, u8 val) {
 }
 
 static inline void bba_cmd_ins(u32 reg, void *buf, s32 len) {
-    u16 cmd;
-    cmd = reg << 8;
+    u16 cmd = reg << 8;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 2, 1, 0);
     EXISync(0);
@@ -142,8 +140,7 @@ static inline void bba_cmd_outs(u32 reg, void *buf, s32 len) {
 }
 
 static inline void bba_ins(u16 reg, void *buf, s32 len) {
-    u32 cmd;
-    cmd = (reg << 8) | 0x80000000;
+    u32 cmd = (reg << 8) | 0x80000000;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
@@ -152,8 +149,7 @@ static inline void bba_ins(u16 reg, void *buf, s32 len) {
 }
 
 static inline void bba_outs(u16 reg, void *buf, s32 len) {
-    u32 cmd;
-    cmd = (reg << 8) | 0xC0000000;
+    u32 cmd = (reg << 8) | 0xC0000000;
     EXISelect(0, 2, 5);
     EXIImm(0, &cmd, 4, 1, 0);
     EXISync(0);
@@ -172,8 +168,7 @@ static inline void bba_out8(u32 reg, u8 val) {
 }
 
 static inline u16 bba_swap16(u16 val) {
-    u16 swapped;
-    swapped = __lhbrx(&val, 0);
+    u16 swapped = __lhbrx(&val, 0);
     return swapped;
 }
 
@@ -209,8 +204,7 @@ static inline void bba_challenge(void) {
 }
 
 static inline void bba_out16(u32 reg, u16 val) {
-    u16 le;
-    le = bba_swap16(val);
+    u16 le = bba_swap16(val);
     bba_outs(reg, &le, 2);
 }
 

@@ -34,8 +34,7 @@ inline s32 IsSjisLead(u8 c) {
 inline AskCachedNameNode *find_cached_name(char *buf, s16 len, AskCachedNameNode ***plink) {
     AskCachedNameNode *n;
     AskCachedNameNode *prev = NULL;
-    s32 h;
-    h = hash_name(buf);
+    s32 h = hash_name(buf);
     for (n = name_cache_index.heads[h]; n != NULL; n = n->next) {
         s32 r;
         u8 elen = n->encodedRecord[2];

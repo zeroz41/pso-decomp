@@ -574,8 +574,7 @@ u32 seqStartPlay(SynthSeqPage *norm, SynthSeqPage *drum, SynthMidiSetup *midiSet
 #pragma push
 #pragma opt_common_subs on
 void HandleMasterTrack(u8 secIndex) {
-    SynthSeqSection *section;
-    section = &seqCurrent->section[secIndex];
+    SynthSeqSection *section = &seqCurrent->section[secIndex];
     if (section->mTrack.base != NULL) {
         while (section->mTrack.addr->time != -1) {
             if (section->mTrack.addr->time > section->time[section->timeIndex].high) {
@@ -1448,8 +1447,7 @@ static inline u32 GetNextEventTime(SynthSeqSection *section) {
 }
 
 static inline SynthSeqEvent *GetGlobalEvent(SynthSeqSection *section) {
-    SynthSeqEvent *ev;
-    ev = section->globalEventRoot;
+    SynthSeqEvent *ev = section->globalEventRoot;
     if (ev != NULL && ((section->globalEventRoot = ev->next) != NULL)) {
         section->globalEventRoot->prev = NULL;
     }

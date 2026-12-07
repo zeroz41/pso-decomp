@@ -109,8 +109,7 @@ s32 reference_loaded_texture(u32 id, u32 tlut_name, s32 format, s32 *slot_out) {
 s32 create_texture_state(u32 id, u32 tlut_name, GvrTextureDesc *desc) {
     GinjaTextureState *texture;
     GinjaSurfaceState *surface;
-    s32 slot;
-    slot = find_free_texture_slot(&texture, &surface);
+    s32 slot = find_free_texture_slot(&texture, &surface);
     if (slot < 0) {
         return -1;
     }

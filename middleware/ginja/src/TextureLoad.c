@@ -243,8 +243,7 @@ void gvm_stream_begin(void *buf) {
 }
 
 void *gvm_stream_read(s32 stride) {
-    u8 *prevCursor;
-    prevCursor = gvm_stream_cursor;
+    u8 *prevCursor = gvm_stream_cursor;
     gvm_stream_cursor = prevCursor + stride;
     return prevCursor;
 }
@@ -272,8 +271,7 @@ void copy_u16_bytes(void *dst, const void *src) {
 void copy_4word_struct(void *dst, void *src) {
     s8 *d = (s8 *)dst;
     s8 *s = (s8 *)src;
-    s32 t;
-    t = s[0];
+    s32 t = s[0];
     d[0] = t;
     t = s[1];
     d[1] = t;
@@ -297,8 +295,7 @@ void replace_gvm_texture_directory(NJS_TEXLIST* list, s32 stride, const GvmTextu
     s32 count;
     u8* record;
     NJS_TEXNAME* texture;
-    s32 index;
-    index = 0;
+    s32 index = 0;
     off = 0;
     flags = header->flags;
     names = flags & 1;

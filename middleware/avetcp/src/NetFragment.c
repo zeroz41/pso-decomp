@@ -104,8 +104,7 @@ NetPacket *fragment_input(u8* self, u16 hdr_len, s16 frag_len, u8 ttl, u32 ident
 static inline NetFragment *frag_pool_take_entry(NetFragment **pb, s16 *pn) {
     s16 n;
     s16 i;
-    NetFragment *ent;
-    ent = *pb;
+    NetFragment *ent = *pb;
     n = *pn;
     for (i = 0; i < n; i++) {
         if (ent->used == 0) {
@@ -556,8 +555,7 @@ s32 fragment_flush(void) {
     s16 n;
     s16 n2;
     NetFragment *e2;
-    NetFragPool *base;
-    base = &packet_fragment_pool_state;
+    NetFragPool *base = &packet_fragment_pool_state;
     n = base->npackets;
     e = base->packets;
     while (n > 0) {

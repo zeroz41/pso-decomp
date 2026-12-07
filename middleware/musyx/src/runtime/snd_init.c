@@ -7,8 +7,7 @@ extern "C" {
 #pragma inline_depth(4)
 #pragma opt_common_subs on
 static inline s32 DoInit(u32 mixFrq, u32 aramSize, u32 numVoices, u32 flags) {
-    u32 ret;
-    ret = 0;
+    u32 ret = 0;
     dataInitStack();
     dataInit(0, aramSize);
     seqInit();

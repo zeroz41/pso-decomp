@@ -108,8 +108,7 @@ u32 ppp_frame_length(PppFrame *frame) {
 PppFrame *init_net_buffer_entry(u16 idx) {
     PppBuffers *g = &ppp_buffers;
     PppFrame *t = (PppFrame *)(g->pool + idx * g->pool_words * 4);
-    PppFrame *e;
-    e = (PppFrame *)(g->pool + idx * g->pool_words * 4);
+    PppFrame *e = (PppFrame *)(g->pool + idx * g->pool_words * 4);
     e->data = (u8 *)t + ((g->headroom + 0x83) & ~3);
     e->len = 0;
     return e;

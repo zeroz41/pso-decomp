@@ -755,8 +755,7 @@ build:
 
 u16 jis_to_sjis(u16 jis) {
     u8 lo;
-    u8 hi;
-    hi = jis >> 8;
+    u8 hi = jis >> 8;
     lo = jis;
     if (jis < 0x2121 || jis > 0x7E7E) {
         return 0;
