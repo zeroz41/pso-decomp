@@ -22,7 +22,6 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
-#include "pso/weapon/TItemWeaponRubyBullet.h"
 #include "pso/item/TItem.h"
 #include "pso/item/armor/TItemProShield.h"
 #include "pso/object/switch/TOSwitchItem.h"
@@ -30,7 +29,6 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
-#include "pso/effect/item/TItemEffLandHit.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 
@@ -66,19 +64,6 @@ static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
     { 510, 50, 90 },
     { 450, 70, 120 },
 };
-
-void TItemWeaponRubyBullet::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->flags |= 0x1C;
-    // copy_argb reads the color get_weapon_color returns, with no named copy.
-#ifdef __MWERKS__
-    copy_argb(&desc->color, &get_weapon_color());
-#else
-    NJS_ARGB color = get_weapon_color();
-    copy_argb(&desc->color, &color);
-#endif
-    desc->model = second_model;
-    desc->wall_effect = spawn_wall_hit_particles;
-}
 
 s32 any_player_has_listed_equipment(void) {
     s32 n = TLobby::get_game_mode();
