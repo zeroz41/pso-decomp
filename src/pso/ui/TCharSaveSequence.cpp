@@ -106,7 +106,7 @@ void TCharSaveSequence::alloc_download_buffer() {
 }
 
 void TCharSaveSequence::report_missing_file() {
-    state = 11;
+    state = CHAR_SAVE_STATE_RETRY_NO_FILE;
     char_save_message_flags &= 0xFFFFFFFE;
     set_char_slots(10, chr_select_state + 15);
     init_warps();
@@ -120,12 +120,12 @@ void TCharSaveSequence::handle_retry_menu() {
     if (menu->is_decided()) {
         switch (menu->get_selected_value()) {
         case 0:
-            state = 0;
+            state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
             close_message_window();
             close_window();
             break;
         default:
-            state = 14;
+            state = CHAR_SAVE_STATE_DESTROY;
             close_message_window();
             close_window();
             new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);
@@ -136,7 +136,7 @@ void TCharSaveSequence::handle_retry_menu() {
 
 void TCharSaveSequence::handle_player_load() {
     if (TAdPlayerLoadGC::probe_card_slot(chr_select_state) == 0) {
-        state = 0;
+        state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
         close_message_window();
         return;
     }
@@ -146,12 +146,12 @@ void TCharSaveSequence::handle_player_load() {
         case 0:
             switch (TAdPlayerLoadGC::get_load_result(chr_select_state)) {
             case 0:
-                state = 14;
+                state = CHAR_SAVE_STATE_DESTROY;
                 close_window();
                 new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);
                 break;
             default:
-                state = 13;
+                state = CHAR_SAVE_STATE_RETRY_CARD_ERROR;
                 char_save_message_flags &= ~1;
                 set_char_slots(11, -1);
                 init_warps();
@@ -165,26 +165,26 @@ void TCharSaveSequence::handle_player_load() {
 
 void TCharSaveSequence::update_setup() {
     if (TAdSinglePlyChrSelectGC::setup(chr_select_state) == 0) {
-        state = 8;
+        state = CHAR_SAVE_STATE_PLAYER_LOAD;
         TAdSinglePlyChrSelectGC::set_player_index(0xC);
         return;
     }
-    state = 0;
+    state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
     close_message_window();
 }
 
 void TCharSaveSequence::check_memcard_space() {
     switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_guildcard_card_filename.filename, 0)) {
     case 0:
-        state = 7;
+        state = CHAR_SAVE_STATE_SETUP;
         break;
     case -1:
         break;
     default:
         if (flag_count <= TAdPlayerLoadGC::query_memcard_capacity(chr_select_state, 0)) {
-            state = 7;
+            state = CHAR_SAVE_STATE_SETUP;
         } else {
-            state = 10;
+            state = CHAR_SAVE_STATE_RETRY_NO_SPACE;
             char_save_message_flags &= ~1;
             set_char_slots(8, -1);
             init_warps();
@@ -195,7 +195,7 @@ void TCharSaveSequence::check_memcard_space() {
 
 void TCharSaveSequence::wait_character_file_write() {
     if (TAdPlayerLoadGC::probe_card_slot(chr_select_state) == 0) {
-        state = 0;
+        state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
         close_message_window();
         return;
     }
@@ -205,13 +205,13 @@ void TCharSaveSequence::wait_character_file_write() {
         case 0:
             switch (TAdPlayerLoadGC::get_load_result(chr_select_state)) {
             case 0:
-                state = 6;
+                state = CHAR_SAVE_STATE_CHECK_MEMCARD_SPACE;
                 chr_select_state = (s8)TAdSinglePlyChrSelectGC::get_chr_select_state();
                 flag_count = get_guild_card_file_block_count();
                 TAdSinglePlyChrSelectGC::check_ready();
                 break;
             default:
-                state = 13;
+                state = CHAR_SAVE_STATE_RETRY_CARD_ERROR;
                 char_save_message_flags &= ~1;
                 set_char_slots(11, -1);
                 init_warps();
@@ -225,12 +225,12 @@ void TCharSaveSequence::wait_character_file_write() {
 
 void TCharSaveSequence::update_select_state() {
     if (start_character_file_write() == 0) {
-        state = 5;
+        state = CHAR_SAVE_STATE_WAIT_FILE_WRITE;
         TAdSinglePlyChrSelectGC::set_player_index(6);
         set_char_slots(12, -1);
         return;
     }
-    state = 0;
+    state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
     close_message_window();
 }
 
@@ -248,7 +248,7 @@ void TCharSaveSequence::handle_load_result() {
         if (TAdSinglePlyChrSelectGC::init_and_register(obj) == 0) {
             char_save_message_flags &= ~1;
             message_window->append_line(get_message_text(109), 1);
-            state = 11;
+            state = CHAR_SAVE_STATE_RETRY_NO_FILE;
             init_warp();
             if (obj != NULL) {
                 delete obj;
@@ -258,7 +258,7 @@ void TCharSaveSequence::handle_load_result() {
                                                               get_character_save_record(0xFFFF), obj,
                                                               TAdSinglePlyChrSelectGC::get_instance());
             if (r != 7) {
-                state = 12;
+                state = CHAR_SAVE_STATE_RETRY_HEADER_MISMATCH;
                 char_save_message_flags &= ~1;
                 message_window->append_line(get_message_text(10), 1);
                 if (r == 6) {
@@ -270,7 +270,7 @@ void TCharSaveSequence::handle_load_result() {
                 seed_character_select_serial_rng(TAdEnterSerialAccessGC::get_serial_seed());
                 TAdSinglePlyChrSelectGC::encrypt_save_data(TAdSinglePlyChrSelectGC::get_instance());
                 TAdSinglePlyChrSelectGC::save_character_file(1);
-                state = 4;
+                state = CHAR_SAVE_STATE_START_FILE_WRITE;
             }
             if (obj != NULL) {
                 delete obj;
@@ -287,10 +287,10 @@ void TCharSaveSequence::start_character_read() {
             switch (start_memcard_read(chr_select_state, pso_character_card_filename.filename, download_buffer,
                                        flag_count)) {
             case 0:
-                state = 3;
+                state = CHAR_SAVE_STATE_LOAD_RESULT;
                 break;
             default:
-                state = 0;
+                state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
                 close_message_window();
                 break;
             }
@@ -305,7 +305,7 @@ void TCharSaveSequence::start_character_read() {
     case -254:
     case -252:
     default:
-        state = 0;
+        state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
         close_message_window();
         break;
     }
@@ -316,7 +316,7 @@ void TCharSaveSequence::wait_card_check() {
         if (check_memory_card->is_card_ready() == 1) {
             check_memory_card->queue_destruction();
             check_memory_card = NULL;
-            state = 2;
+            state = CHAR_SAVE_STATE_CHARACTER_READ;
             message_window = create_message_window_for_size((NJS_POINT2 *)char_save_message_window_pos,
                                                             (NJS_POINT2 *)char_save_message_window_size);
             char_save_message_flags |= 1;
@@ -325,13 +325,13 @@ void TCharSaveSequence::wait_card_check() {
         if (check_memory_card->prompt_was_accepted() == 1) {
             check_memory_card->queue_destruction();
             check_memory_card = NULL;
-            state = 14;
+            state = CHAR_SAVE_STATE_DESTROY;
             close_message_window();
             close_window();
             new TScreenFadeOut(tl_fade, on_chr_select_fade_out_done);
         }
     } else {
-        state = 0;
+        state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
     }
 }
 
@@ -342,7 +342,7 @@ void TCharSaveSequence::start_check_memory_card() {
     if (check != NULL) {
         check->enable_prompt();
     }
-    state = 1;
+    state = CHAR_SAVE_STATE_WAIT_CARD_CHECK;
 }
 
 void TCharSaveSequence::set_char_slots(s32 message, s32 sub_message) {
@@ -489,7 +489,7 @@ TCharSaveSequence::TCharSaveSequence() : TObject(tl_01) {
     check_memory_card = NULL;
     chr_select_state = (s8)TAdSinglePlyChrSelectGC::get_chr_select_state();
     flag_count = TAdSinglePlyChrSelectGC::get_flag_count();
-    state = 0;
+    state = CHAR_SAVE_STATE_CHECK_MEMORY_CARD;
     download_buffer = NULL;
     download_buffer_size = 0;
     p = new TAdBackGC(this);

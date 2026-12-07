@@ -94,7 +94,7 @@ TObjBase *TObjDoor::create(ObjectSetData *set_data) {
 TObjDoor::TObjDoor(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
     this->m_name = name;
     apply_object_set_data(set_data);
-    this->state = 0;
+    this->state = DOOR_STATE_LOCKED;
     this->accentFrame = 0.0f;
     this->frame = 0.0f;
     this->behavior = 1;
@@ -125,15 +125,15 @@ void TObjDoor::run_task() {
         &TObjDoor::update_locked_pulse, &TObjDoor::update_anim,         &TObjDoor::draw_closed_glow,
         &TObjDoor::update_closing,      &TObjDoor::update_opening_glow, &TObjDoor::update_open,
     };
-    s32 saved = this->state;
+    TObjDoor_state saved = this->state;
     if (door_masterkey_on != 0) {
-        this->state = 0;
+        this->state = DOOR_STATE_LOCKED;
         set_indexed_flags(0, 1);
     } else {
         update_state();
     }
     (this->*update_fns[this->state])();
-    if (this->state == 0) {
+    if (this->state == DOOR_STATE_LOCKED) {
         minimap_render_gate(&this->position, 0xFFFF0000, this->rotation.y, 0, 0);
     } else {
         minimap_render_gate(&this->position, 0xFF00FF00, this->rotation.y, 0, 0);
@@ -146,18 +146,18 @@ void TObjDoor::run_task() {
 void TObjDoor::update_state() {
     Vec target, position;
     switch (this->state) {
-    case 0:
+    case DOOR_STATE_LOCKED:
         if (is_current_floor_switch_set((u16)this->switchId) == 1) {
             if (door_masterkey_on == 0)
                 this->accentFrame = 0.0f;
             if (this->cameraMode == 0)
-                this->state = 2;
+                this->state = DOOR_STATE_CLOSED;
             else
-                this->state = 1;
+                this->state = DOOR_STATE_UNLOCK_CAMERA;
         }
         set_indexed_flags(0, 1);
         return;
-    case 1:
+    case DOOR_STATE_UNLOCK_CAMERA:
         if (this->cameraMode == 1 && activate_camera_mode(CAMERA_MODE_FIXED) != 0) {
             VecCopy(&target, &this->position);
             VecCopy(&position, (const Vec *)((f32 *)&this->scale));
@@ -169,7 +169,7 @@ void TObjDoor::update_state() {
             this->cameraTicks = ticks;
             if (ticks == 0) {
                 restore_player_cameras();
-                this->state = 2;
+                this->state = DOOR_STATE_CLOSED;
                 return;
             }
         }
@@ -179,34 +179,34 @@ void TObjDoor::update_state() {
                 this->accentFrame = 0.0f;
         }
         return;
-    case 2:
+    case DOOR_STATE_CLOSED:
         set_indexed_flags(0, 1);
         if (check_player_door_proximity(this, 0, 70.0f)) {
             this->frame = 0.0f;
-            this->state = 4;
+            this->state = DOOR_STATE_OPENING;
             clear_player_status_flag(0, 1);
         }
         break;
-    case 4:
+    case DOOR_STATE_OPENING:
         play_persistent_sound(0x49e08, this, &this->position, 0, 0);
         this->frame += 1.8f;
         if (this->frame > (motion_table[0]->nbFrame - 1)) {
             this->frame = (motion_table[0]->nbFrame - 1);
-            this->state = 5;
+            this->state = DOOR_STATE_OPEN;
         }
         break;
-    case 3:
+    case DOOR_STATE_CLOSING:
         play_persistent_sound(0x49e08, this, &this->position, 0, 0);
         this->frame -= 1.8f;
         if (this->frame < 0.0f) {
             this->frame = 0.0f;
-            this->state = 2;
+            this->state = DOOR_STATE_CLOSED;
         }
         break;
-    case 5:
+    case DOOR_STATE_OPEN:
         clear_player_status_flag(0, 1);
         if (check_player_door_proximity(this, 1, 100.0f)) {
-            this->state = 3;
+            this->state = DOOR_STATE_CLOSING;
             set_indexed_flags(0, 1);
         }
         break;
@@ -218,11 +218,11 @@ void TObjDoor::render() {
         &TObjDoor::draw_locked,  &TObjDoor::update_timer, &TObjDoor::draw_closed,
         &TObjDoor::draw_closing, &TObjDoor::draw_opening, &TObjDoor::draw_model,
     };
-    s32 saved = this->state;
+    TObjDoor_state saved = this->state;
     if (door_masterkey_on != 0) {
-        this->state = 0;
+        this->state = DOOR_STATE_LOCKED;
     }
-    if (this->state == 0 || this->state == 2) {
+    if (this->state == DOOR_STATE_LOCKED || this->state == DOOR_STATE_CLOSED) {
         if (is_visible(700.0f, 250.0f)) {
             (this->*draw_fns[this->state])();
         }

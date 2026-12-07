@@ -7,6 +7,28 @@ class TCheckMemoryCard;
 struct TWindowMenu;
 struct TWindowMessage;
 
+// The states of TCharSaveSequence, named after the handler run_task's table runs for each (RETRY_MENU and the four
+// after it all run handle_retry_menu). The retry menus follow a full card (NO_SPACE), a missing character file or one
+// that init_and_register refuses (NO_FILE), a save header that differs (HEADER_MISMATCH) and a failed card read or write
+// (CARD_ERROR).
+enum TCharSaveSequence_state {
+    CHAR_SAVE_STATE_CHECK_MEMORY_CARD = 0,
+    CHAR_SAVE_STATE_WAIT_CARD_CHECK = 1,
+    CHAR_SAVE_STATE_CHARACTER_READ = 2,
+    CHAR_SAVE_STATE_LOAD_RESULT = 3,
+    CHAR_SAVE_STATE_START_FILE_WRITE = 4,
+    CHAR_SAVE_STATE_WAIT_FILE_WRITE = 5,
+    CHAR_SAVE_STATE_CHECK_MEMCARD_SPACE = 6,
+    CHAR_SAVE_STATE_SETUP = 7,
+    CHAR_SAVE_STATE_PLAYER_LOAD = 8,
+    CHAR_SAVE_STATE_RETRY_MENU = 9,
+    CHAR_SAVE_STATE_RETRY_NO_SPACE = 10,
+    CHAR_SAVE_STATE_RETRY_NO_FILE = 11,
+    CHAR_SAVE_STATE_RETRY_HEADER_MISMATCH = 12,
+    CHAR_SAVE_STATE_RETRY_CARD_ERROR = 13,
+    CHAR_SAVE_STATE_DESTROY = 14,
+};
+
 // Created under tl_01 by init_single_player_char_select_scene; run_task steps the single-player character
 // select through a table of handlers indexed by state.
 class TCharSaveSequence : public TObject {
@@ -38,7 +60,7 @@ public:
     void *download_buffer;
     s32 chr_select_state; // TAdSinglePlyChrSelectGC::get_chr_select_state() at construction
     s32 flag_count;       // TAdSinglePlyChrSelectGC::get_flag_count() at construction
-    s32 state;            // run_task's handler index
+    TCharSaveSequence_state state;
     s32 unk_30;
     s32 unk_34;
     TWindowMessage *message_window; // the handlers append lines to it

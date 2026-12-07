@@ -18,12 +18,23 @@ struct DoorModelSet {
     NJS_OBJECT *signal_back;  // fs_obj_doa_shingo_ura
 };
 
+// The states of a door; run_task and render pick an update and a draw for each. LOCKED waits for the floor switch,
+// UNLOCK_CAMERA holds a fixed camera on the door for cameraTicks frames and CLOSED opens when a player comes within 70.
+enum TObjDoor_state {
+    DOOR_STATE_LOCKED = 0,
+    DOOR_STATE_UNLOCK_CAMERA = 1,
+    DOOR_STATE_CLOSED = 2,
+    DOOR_STATE_CLOSING = 3,
+    DOOR_STATE_OPENING = 4,
+    DOOR_STATE_OPEN = 5,
+};
+
 struct TObjDoor : public TObjCollidable {
     TObjDoor(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjDoor();
     virtual void render();
     virtual void run_task();
-    s32 state;
+    TObjDoor_state state;
     s32 behavior;
     f32 frame;
     f32 accentFrame;
@@ -36,14 +47,14 @@ struct TObjDoor : public TObjCollidable {
     s32 label;
     static void reset_instance();
     s32 is_visible(f32 far_dist, f32 near_dist);
-    // render's draw per state (0 locked .. 5 open).
+    // render's draw per TObjDoor_state.
     void draw_locked();
     void update_timer();
     void draw_closed();
     void draw_closing();
     void draw_opening();
     void draw_model();
-    // run_task's update per state.
+    // run_task's update per TObjDoor_state.
     void update_locked_pulse();
     void update_anim();
     void draw_closed_glow();
