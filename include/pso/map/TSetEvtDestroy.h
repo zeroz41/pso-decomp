@@ -10,8 +10,8 @@ struct SetDestroyEventRecord {
     s32 id; // matched by activate_first_floor_event and set_floor_event_flags (name inferred)
     s16 flags;
     s16 create_type; // index into floor_event_create_table: 0 none, 1 TSetEvtDestroy (name inferred)
-    s16 spawn_arg0;
-    s16 spawn_arg1;
+    s16 room;        // the room and wave of the enemies it spawns (spawn_matching_objects)
+    s16 wave;
     s32 delay_ticks;
     s32 action_offset;
 };
@@ -65,8 +65,8 @@ LAYOUT_ASSERT(FloorEventSetRecordsOffset, offsetof(FloorEventSet, records) == 0x
 LAYOUT_ASSERT(WaveEventContextSize, sizeof(WaveEventContext) == 8);
 LAYOUT_ASSERT(WaveEventStreamOffset, offsetof(WaveEventContext, stream) == 0);
 LAYOUT_ASSERT(WaveEventCursorOffset, offsetof(WaveEventContext, cursor) == 4);
-LAYOUT_ASSERT(SetDestroyEventSpawn0Offset, offsetof(SetDestroyEventRecord, spawn_arg0) == 8);
-LAYOUT_ASSERT(SetDestroyEventSpawn1Offset, offsetof(SetDestroyEventRecord, spawn_arg1) == 0xA);
+LAYOUT_ASSERT(SetDestroyEventRoomOffset, offsetof(SetDestroyEventRecord, room) == 8);
+LAYOUT_ASSERT(SetDestroyEventWaveOffset, offsetof(SetDestroyEventRecord, wave) == 0xA);
 LAYOUT_ASSERT(SetDestroyBaseSize, sizeof(TObject) == 0x1C);
 LAYOUT_ASSERT(SetDestroyBaseNameOffset, offsetof(TObject, m_name) == 0);
 LAYOUT_ASSERT(SetDestroyBaseFlagsOffset, offsetof(TObject, m_flags) == 4);

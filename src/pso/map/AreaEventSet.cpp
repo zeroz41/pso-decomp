@@ -322,8 +322,8 @@ void bswap_floor_event_set(s32 floor) {
             bswap_32((u32 *)&r->id);
             bswap_16((u16 *)&r->flags);
             bswap_16((u16 *)&r->create_type);
-            bswap_16((u16 *)&r->spawn_arg0);
-            bswap_16((u16 *)&r->spawn_arg1);
+            bswap_16((u16 *)&r->room);
+            bswap_16((u16 *)&r->wave);
             bswap_32((u32 *)&r->delay_ticks);
             bswap_32((u32 *)&r->action_offset);
         }
@@ -334,7 +334,7 @@ void create_empty_floor_event(SetDestroyEventRecord *event) {}
 
 void spawn_destroy_event(SetDestroyEventRecord *event) {
     if (get_destroy_event_id() != -1) {
-        show_partner_chatter_for_key(event->spawn_arg0);
+        show_partner_chatter_for_key(event->room);
     }
     new TSetEvtDestroy(tl_01, event);
     set_destroy_event_id(-1);

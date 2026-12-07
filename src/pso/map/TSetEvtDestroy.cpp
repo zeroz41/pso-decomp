@@ -93,7 +93,7 @@ void TSetEvtDestroy::run_task() {
             m_phase = 2;
         }
         if (--m_countdown < 0) {
-            if (spawn_matching_objects(m_event_record->spawn_arg0, m_event_record->spawn_arg1, m_enemy_tasks) != 0) {
+            if (spawn_matching_objects(m_event_record->room, m_event_record->wave, m_enemy_tasks) != 0) {
                 m_phase = 1;
             } else {
                 m_phase = 2;
@@ -111,7 +111,7 @@ void TSetEvtDestroy::run_task() {
             m_event_record->flags |= 8;
             set_wave_event_stream(&m_event_context);
             if (run_wave_event_actions() == 0) {
-                notify_partner_room_cleared(m_event_record->spawn_arg0);
+                notify_partner_room_cleared(m_event_record->room);
             }
         }
         m_event_record->flags &= ~4;

@@ -35,16 +35,6 @@ struct ChallengeRandomEvent {
     void swap_endian();
 };
 
-struct ChallengeFixedEvent {
-    s32 id;
-    s16 flags;
-    s16 eventType;
-    s16 room;
-    s16 wave;
-    s32 delay;
-    s32 commandOffset;
-};
-
 struct ChallengeEventCommand {
     enum {
         Stop = 0x01,
@@ -58,13 +48,14 @@ struct ChallengeEventCommand {
 
 LAYOUT_ASSERT(ChallengeEventHeaderSize, sizeof(ChallengeEventHeader) == 0x10);
 LAYOUT_ASSERT(ChallengeRandomEventSize, sizeof(ChallengeRandomEvent) == 0x18);
-LAYOUT_ASSERT(ChallengeFixedEventSize, sizeof(ChallengeFixedEvent) == 0x14);
-LAYOUT_ASSERT(ChallengeFixedEventCommandOffset, offsetof(ChallengeFixedEvent, commandOffset) == 0x10);
+
+// The challenge floor's fixed events, built in the floor event set's record form (pso/map/TSetEvtDestroy.h).
+struct SetDestroyEventRecord;
 
 extern "C" {
 extern u8 *challenge_event_source;
 extern u8 *challenge_enemy_buffer;
-extern ChallengeFixedEvent *challenge_event_buffer;
+extern SetDestroyEventRecord *challenge_event_buffer;
 extern s32 challenge_event_count;
 extern u8 *challenge_action_buffer;
 extern s32 challenge_action_size;

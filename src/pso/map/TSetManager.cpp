@@ -81,7 +81,7 @@ u8 *destroy_event_data;
 u8 *item_data_table_buffer;
 u8 *challenge_enemy_buffer;
 DestroyEventShuffleTableEntry *destroy_event_entries;
-ChallengeFixedEvent *challenge_event_buffer;
+SetDestroyEventRecord *challenge_event_buffer;
 s32 challenge_event_count;
 u8 *challenge_action_buffer;
 s32 challenge_action_size;
@@ -136,7 +136,6 @@ extern const s32 lobby_random_slot_id_table[42] = {
 
 LAYOUT_ASSERT(ChallengeEventHeaderSize, sizeof(ChallengeEventHeader) == 0x10);
 LAYOUT_ASSERT(ChallengeRandomEventSize, sizeof(ChallengeRandomEvent) == 0x18);
-LAYOUT_ASSERT(ChallengeFixedEventSize, sizeof(ChallengeFixedEvent) == 0x14);
 
 u32 item_drop_server_seed;
 s32 lbl_805D60D4;
@@ -451,12 +450,12 @@ void build_challenge_enemy_set(s32 floor) {
             if (waves > 0) {
                 challenge_event_buffer[challenge_event_count].id = id;
                 challenge_event_buffer[challenge_event_count].flags = event.flags;
-                challenge_event_buffer[challenge_event_count].eventType = event.eventType;
+                challenge_event_buffer[challenge_event_count].create_type = event.eventType;
                 challenge_event_buffer[challenge_event_count].room = event.room;
                 challenge_event_buffer[challenge_event_count].wave = wave;
-                challenge_event_buffer[challenge_event_count].delay =
+                challenge_event_buffer[challenge_event_count].delay_ticks =
                     TLobby::clamp_min_drop(event.minDelay, event.maxDelay + 1);
-                challenge_event_buffer[challenge_event_count].commandOffset = commandSize + challenge_action_size;
+                challenge_event_buffer[challenge_event_count].action_offset = commandSize + challenge_action_size;
 
                 // When this wave ends, its action stream triggers the next event.
                 id = event.id + 10000 + wave;
@@ -477,13 +476,13 @@ void build_challenge_enemy_set(s32 floor) {
         event.swap_endian();
         challenge_event_buffer[challenge_event_count].id = id;
         challenge_event_buffer[challenge_event_count].flags = event.flags;
-        challenge_event_buffer[challenge_event_count].eventType = event.eventType;
+        challenge_event_buffer[challenge_event_count].create_type = event.eventType;
         challenge_event_buffer[challenge_event_count].room = event.room;
         challenge_event_buffer[challenge_event_count].wave = wave;
-        challenge_event_buffer[challenge_event_count].delay =
+        challenge_event_buffer[challenge_event_count].delay_ticks =
             TLobby::clamp_min_drop(event.minDelay, event.maxDelay + 1);
         ++nextEvent;
-        challenge_event_buffer[challenge_event_count].commandOffset = event.commandOffset;
+        challenge_event_buffer[challenge_event_count].action_offset = event.commandOffset;
         ++challenge_event_count;
     }
 
@@ -496,21 +495,21 @@ void build_challenge_enemy_set(s32 floor) {
     if (challenge_event_count > 0) {
         addedSize = (challenge_action_size + 3) & ~3;
         output = alloc_floor_event_set(floor, sizeof(ChallengeEventHeader) +
-                                                  challenge_event_count * sizeof(ChallengeFixedEvent) + commandSize +
+                                                  challenge_event_count * sizeof(SetDestroyEventRecord) + commandSize +
                                                   addedSize);
         if (output != NULL) {
             // The original copies all 16 bytes and leaves the format word unwritten.
             ChallengeEventHeader header;
             header.eventOffset = sizeof(ChallengeEventHeader);
             header.eventCount = challenge_event_count;
-            header.commandOffset = challenge_event_count * sizeof(ChallengeFixedEvent) + sizeof(ChallengeEventHeader);
+            header.commandOffset = challenge_event_count * sizeof(SetDestroyEventRecord) + sizeof(ChallengeEventHeader);
             move_data(output, &header, sizeof(header));
             if (challenge_event_count > 0) {
                 output += sizeof(header);
-                move_data(output, challenge_event_buffer, challenge_event_count * sizeof(ChallengeFixedEvent));
+                move_data(output, challenge_event_buffer, challenge_event_count * sizeof(SetDestroyEventRecord));
             }
             if (static_cast<s32>(commandSize) > 0) {
-                output += challenge_event_count * sizeof(ChallengeFixedEvent);
+                output += challenge_event_count * sizeof(SetDestroyEventRecord);
                 move_data(output, challenge_event_source + input.commandOffset, commandSize);
             }
             if (static_cast<s32>(addedSize) > 0) {
@@ -532,7 +531,7 @@ void TLobby::init_buffers(int id, u8 *quest) {
     item_data_table_buffer = (u8 *)items;
     if (challenge_event_source != NULL && destroy_event_data != NULL && items != NULL) {
         challenge_enemy_buffer = static_cast<u8 *>(alloc(ChallengeEnemyBufferSize));
-        challenge_event_buffer = static_cast<ChallengeFixedEvent *>(alloc(ChallengeEventBufferSize));
+        challenge_event_buffer = static_cast<SetDestroyEventRecord *>(alloc(ChallengeEventBufferSize));
         challenge_event_count = 0;
         challenge_action_buffer = static_cast<u8 *>(alloc(ChallengeCommandBufferSize));
         challenge_action_size = 0;
