@@ -26,7 +26,6 @@
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
-#include "pso/npc/TObjNpcBringer.h"
 #include "pso/npc/TObjNpcEnemy.h"
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/ActorCollision.h"
@@ -585,12 +584,4 @@ void G_StopAtPosition_6x3E::init() {
     pos.x = 0.0f;
     header.subcommand = SUBCMD_6x3E_STOP_AT_POSITION;
     header.size = sizeof(G_StopAtPosition_6x3E) / 4;
-}
-
-void TObjNpcBringer::request_action(s32) {
-    if ((s16)this->mode != 2) {
-        this->requested_action = 0;
-        return;
-    }
-    this->requested_action = 1;
 }

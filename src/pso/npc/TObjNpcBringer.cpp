@@ -47,3 +47,11 @@ void *TObjNpcBringer::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjNpcBringer(control, set_data);
 }
+
+void TObjNpcBringer::request_action(s32) {
+    if ((s16)this->mode != 2) {
+        this->requested_action = 0;
+        return;
+    }
+    this->requested_action = 1;
+}

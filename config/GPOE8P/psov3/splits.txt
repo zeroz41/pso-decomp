@@ -2941,7 +2941,7 @@ pso/npc/TObjNpcARW00.cpp:
 	.sbss       start:0x805D5730 end:0x805D5738
 
 pso/npc/TObjNpcBase.cpp:
-	.text       start:0x801480F4 end:0x8014946C
+	.text       start:0x801480F4 end:0x80149448
 	.rodata     start:0x8043F4D0 end:0x8043F578
 	.data       start:0x804A7CB8 end:0x804A7E9C
 	.sdata      start:0x805D2D20 end:0x805D2D24
@@ -2949,7 +2949,7 @@ pso/npc/TObjNpcBase.cpp:
 	.sdata2     start:0x805DB1B8 end:0x805DB1E4
 
 pso/npc/TObjNpcBringer.cpp:
-	.text       start:0x8014946C end:0x80149630
+	.text       start:0x80149448 end:0x80149630
 	.rodata     start:0x8043F578 end:0x8043F588
 	.data       start:0x804A7EA0 end:0x804A8090
 	.sdata      start:0x805D2D28 end:0x805D2D30
