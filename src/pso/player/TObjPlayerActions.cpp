@@ -4579,7 +4579,7 @@ void release_control_lock(TObjPlayer *player) {
 }
 
 void TObjPlayer::clear_flag_200() {
-    this->state_flags &= 0xfffffdff;
+    this->state_flags &= ~0x200;
 }
 
 void TObjPlayer::set_flag_200() {

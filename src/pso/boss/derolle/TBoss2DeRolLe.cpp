@@ -3438,7 +3438,7 @@ void TBoss2DeRolLe::handle_deep_sink_state(u32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         state_flags |= 4;
-        state_flags &= 0xFFFFFEFF;
+        state_flags &= ~0x100;
         set_all_intangible();
         rotation.x = 0;
         height_offset = 0.0f;
@@ -3613,7 +3613,7 @@ void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
         requested_action = 16;
         set_all_intangible();
         state_flags |= 4;
-        state_flags &= 0xFFFFFEFF;
+        state_flags &= ~0x100;
         TObjBoss2Tunnel::request_brake();
         if (TObjBoss2Tunnel::is_active()) {
             TObjBoss2Tunnel::request_fog_restore();

@@ -324,7 +324,7 @@ void TObjEneSlime::render() {
             set_chunk_render_flags(1);
             draw_chunk_object(get_bml_model(slime_bml_resource, model_index));
             clear_chunk_render_flags();
-            model_render_flags &= 0xFFBFFFFF;
+            model_render_flags &= ~0x400000;
         } else {
             set_chunk_render_flags(2);
             set_cull_back();
@@ -673,7 +673,7 @@ void TObjEneSlimeOne::run_hit_reaction() {
 
 void TObjEneSlimeOne::run_miss_reaction() {
     if (this->state != 11) {
-        this->actorFlags &= 0xFFFFFEFF;
+        this->actorFlags &= ~0x100;
         set_state(11);
     }
 }
@@ -713,7 +713,7 @@ void TObjEneSlimeOne::update_wait_search() {
 
 void TObjEneSlimeOne::reset_display() {
     set_display_mode(0);
-    this->actorFlags = (this->actorFlags & 0xfffbffff);
+    this->actorFlags = (this->actorFlags & ~0x40000);
     this->state_value = 0.0f;
     this->draw_offset_y = -2.5f;
 }

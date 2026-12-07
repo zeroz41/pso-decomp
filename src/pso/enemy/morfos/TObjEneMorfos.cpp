@@ -520,7 +520,7 @@ void TObjEneMorfos::state_fade_in(s32 ev) {
         this->update_body_colliders();
         return;
     case ENEMY_STATE_LEAVE:
-        morfos_flags &= 0xFFFFFFFD;
+        morfos_flags &= ~0x2;
         break;
     }
 }
@@ -575,7 +575,7 @@ void TObjEneMorfos::state_hidden(s32 ev) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_intangible();
-        morfos_flags &= 0xFFFFFFF9;
+        morfos_flags &= ~0x6;
         morfos_flags |= 1;
         this->set_next_mode(MORFOS_STATE_HIDDEN);
         VecCopy(&position, &home_position);
@@ -1084,7 +1084,7 @@ void TObjEneMorfos::state_damage(s32 ev) {
         if (this->test_motion_held()) {
             flags = morfos_flags;
             if (flags & 0x20) {
-                morfos_flags = (s32)(flags & 0xFFFFFFDF);
+                morfos_flags = (s32)(flags & ~0x20);
                 if (this->try_enter_low_hp_state() == 0) {
                     this->transition_enemy_state(this->next_mode);
                 }

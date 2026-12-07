@@ -307,7 +307,7 @@ void TObjGrass::run_task() {
     target = this->target;
     if ((target != NULL) && (target->actorFlags & 0x02000800)) {
         this->timer = 0;
-        this->actorFlags &= 0xFFDFFFFF;
+        this->actorFlags &= ~0x200000;
         this->target = NULL;
     }
     this->update_prev_position();
@@ -806,7 +806,7 @@ void TObjGrass::run_attack_action() {
     this->phase = 0;
     this->requested_action = 1;
     this->actorFlags |= 0x200000;
-    this->actorFlags &= 0xFFFBFFFF;
+    this->actorFlags &= ~0x40000;
 }
 
 void TObjGrass::update_swing_attack() {
@@ -1184,7 +1184,7 @@ void TObjGrass::run_miss_reaction() {
         this->mode = 6;
         this->requested_action = 0;
     }
-    this->actorFlags &= 0xFF9BFFFF;
+    this->actorFlags &= ~0x640000;
 }
 
 void TObjGrass::update() {
@@ -1201,7 +1201,7 @@ void TObjGrass::update() {
     timer = this->timer;
     this->timer = (timer - 1);
     if (timer < 0) {
-        this->actorFlags &= 0xFFFFFEFF;
+        this->actorFlags &= ~0x100;
         this->timer = this->resetTimer;
         this->referenceHp = this->hp;
     }
@@ -1212,9 +1212,9 @@ void TObjGrass::run_hit_reaction() {
     if (this->mode != 7) {
         this->mode = 7;
         this->requested_action = 5;
-        this->actorFlags &= 0xFFFBFFFF;
+        this->actorFlags &= ~0x40000;
     }
-    this->actorFlags &= 0xFFDFFFFF;
+    this->actorFlags &= ~0x200000;
 }
 
 void TObjGrass::update_hit_reaction() {
@@ -1230,7 +1230,7 @@ void TObjGrass::update_hit_reaction() {
         play_effect_if_v2(-0x200);
     }
     if ((this->action_flags) != 8U) {
-        this->actorFlags &= 0xFFFFF9FF;
+        this->actorFlags &= ~0x600;
         bodies = this->bodies;
         bodies->flags &= 0xFBFFFFFF;
         if ((this->hp) < ((this->hpmax) * (this->parameters[0]))) {
@@ -1253,7 +1253,7 @@ void TObjGrass::run_death_reaction() {
         this->mode = 8;
         this->phase = 0;
         this->requested_action = 6;
-        this->bodies->flags &= 0xFFFF7FFE;
+        this->bodies->flags &= ~0x8001;
         spawn_particle_effect(&this->body_center, 242);
         refresh_lobby_state();
         this->send_entity_set_flags();

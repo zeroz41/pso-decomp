@@ -286,7 +286,7 @@ void end_projection_texture(s32 flags) {
         set_ginja_post_tev_stage_count(0);
         set_ginja_post_texgen_count(0);
         set_global_effect_state(0);
-        model_render_flags &= 0xFFF7FFFF;
+        model_render_flags &= ~0x80000;
     }
 }
 

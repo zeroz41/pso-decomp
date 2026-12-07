@@ -107,7 +107,7 @@ void TWindowFukidasi::set_active() {
 }
 
 void TWindowFukidasi::clear_flag2c_bit100() {
-    this->window_flags &= 0xfffffeff;
+    this->window_flags &= ~0x100;
 }
 
 void TWindowFukidasi::set_flag2c_bit200() {
@@ -115,7 +115,7 @@ void TWindowFukidasi::set_flag2c_bit200() {
 }
 
 void TWindowFukidasi::clear_flag2c_bit200() {
-    this->window_flags &= 0xfffffdff;
+    this->window_flags &= ~0x200;
 }
 
 void TWindowFukidasi::set_flag2c_bit100() {
@@ -181,7 +181,7 @@ void TWindowFukidasi::run_task() {
     case 7:
         this->clear_flag();
         this->clear_flag2c_bit100();
-        this->window_flags &= 0xFFFFFFFE;
+        this->window_flags &= ~0x1;
         balloon_flags |= 0x10;
         state = 8U;
     case 8:
@@ -473,7 +473,7 @@ void TWindowFukidasi::init_flags(s32 flags) {
     if (flags & 2) {
         this->balloon_flags |= 8;
     } else {
-        this->balloon_flags &= 0xFFFFFFF7;
+        this->balloon_flags &= ~0x8;
     }
     if (flags & 0x20) {
         this->balloon_flags |= 2;
@@ -482,7 +482,7 @@ void TWindowFukidasi::init_flags(s32 flags) {
         this->slot = 4;
         return;
     }
-    this->balloon_flags &= 0xFFFFFFFD;
+    this->balloon_flags &= ~0x2;
 }
 
 // Dead-stripped from the DOL: no code of it survives, only its literal (1e6,
@@ -518,7 +518,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     if (flags & 0x80) {
         entry->flags |= 0x200;
     } else {
-        entry->flags &= 0xFFFFFDFF;
+        entry->flags &= ~0x200;
     }
     entry->color = 0xFF000000;
     length = bounded_strlen(str, 256);

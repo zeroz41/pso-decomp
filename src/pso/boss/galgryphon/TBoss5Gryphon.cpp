@@ -1748,7 +1748,7 @@ void TBoss5Gryphon::update_demo_state(s32 event) {
         this->position_correction.y = 0.0f;
         this->position_correction.z = 0.0f;
         *demo_flag = 0;
-        this->flags = (s32)(this->flags & 0xFFFFFF7F);
+        this->flags = (s32)(this->flags & ~0x80);
         TWindowCtrl::unsuppress_all_slots();
         this->release_cutscene_players();
         break;

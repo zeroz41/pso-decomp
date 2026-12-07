@@ -34,7 +34,7 @@ void request_active_window_close(void) {
 }
 
 void TWindowTradeRequest::close_request_window() {
-    short_mail_flags &= 0xFFFFFFF7;
+    short_mail_flags &= ~0x8;
     TWindowCtrl *controller = reinterpret_cast<TWindowCtrl *>(TWindowCtrl::instance);
     if (controller != NULL) {
         TWindowTradeRequest *request = controller->trade_request;

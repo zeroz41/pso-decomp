@@ -66,7 +66,7 @@ void MaterialColorFade::set_flags_and_apply_damage_color() {
 }
 
 void MaterialColorFade::clear_flag_and_notify() {
-    model_render_flags &= 0xFFFF77DF;
+    model_render_flags &= ~0x8820;
     set_chunk_material_override_pair(NJD_FST_MASK, 0);
     set_chunk_blend(0x2500);
 }

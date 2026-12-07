@@ -129,7 +129,7 @@ s32 aramStoreData(u8 *src, u32 size) {
 }
 
 void aramRemoveData(s32 addr, s32 size) {
-    aramWrite -= (size + 0x1F) & 0xFFFFFFE0;
+    aramWrite -= (size + 0x1F) & ~0x1F;
 }
 
 void InitStreamBuffers(void) {

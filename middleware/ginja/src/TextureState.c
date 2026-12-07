@@ -41,8 +41,8 @@ s32 copy_texture_pixel_range(GinjaTextureHeader *header, const void *src, s32 of
     u32 copyMax;
     u32 copyStart;
     u32 copyLen;
-    copyStart = offsetRaw & 0xFFFFFFFC;
-    copyMax = lengthRaw & 0xFFFFFFFC;
+    copyStart = offsetRaw & ~0x3;
+    copyMax = lengthRaw & ~0x3;
     if (copyMax == 0) {
         return 0;
     }

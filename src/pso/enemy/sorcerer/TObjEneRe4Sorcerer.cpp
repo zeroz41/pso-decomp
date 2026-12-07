@@ -810,7 +810,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
         this->clear_intangible();
         disable_hits();
         this->behavior_flags |= 2;
-        this->behavior_flags &= 0xFFFFFFF7;
+        this->behavior_flags &= ~0x8;
         for (i = 0; i < 2; i++) {
             TObjEneRe4Bit *bit = (TObjEneRe4Bit *)find_entity_by_id(this->bit_ids[i]);
             if (bit != NULL) {
@@ -842,7 +842,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
             } else if (this->fade.decay_value_toward_floor() != 0) {
                 this->state_timer = 0;
                 this->state_step = 1;
-                this->behavior_flags &= 0xFFFFFFF9;
+                this->behavior_flags &= ~0x6;
             }
             play_idle_sound();
             break;
@@ -853,7 +853,7 @@ void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
         this->update_ground_contact();
         break;
     case ENEMY_STATE_LEAVE:
-        this->behavior_flags &= 0xFFFFFFFB;
+        this->behavior_flags &= ~0x4;
         this->effect_scale = 1.0f;
         break;
     }
@@ -990,7 +990,7 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
         if (bit != NULL) {
             bit->set_attack_flag();
         }
-        this->behavior_flags &= 0xFFFFFFF7;
+        this->behavior_flags &= ~0x8;
         break;
     }
 }
@@ -1186,7 +1186,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
         if (bit != NULL) {
             bit->set_attack_flag();
         }
-        this->behavior_flags &= 0xFFFFFFF7;
+        this->behavior_flags &= ~0x8;
         enemy_clear_target();
         break;
     }
@@ -1256,7 +1256,7 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
         f32 k = re4_sorcerer_effect_render_scale;
         t = model_render_flags;
         re4_sorcerer_saved_render_flags = t;
-        model_render_flags = t & 0xFFFF7FFF;
+        model_render_flags = t & ~0x8000;
         scale_matrix(0, k, k, k);
         begin_effect_render();
         break;
@@ -1373,7 +1373,7 @@ void TObjEneRe4Sorcerer::render_demo() {
         toggle_particle_effect();
         draw_chunk_object(model);
         end_effect_render();
-        model_render_flags &= 0xFFFDFFFF;
+        model_render_flags &= ~0x20000;
         pop_matrix();
     }
 }

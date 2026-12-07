@@ -1117,7 +1117,7 @@ void TBoss8Dragon::activate_attack() {
 }
 
 void TBoss8Dragon::reset_action() {
-    this->flags = (this->flags & 0xfffffffe);
+    this->flags = (this->flags & ~0x1);
     this->position.y = -400.0f;
 }
 
@@ -1593,7 +1593,7 @@ void TBoss8Dragon::freeze_player_at_self() {
         if (player->get_floor() == get_current_floor()) {
             player->start_freeze();
             player->protection.set_frames(20);
-            player->actorFlags = player->actorFlags & 0xFFEFFFDF;
+            player->actorFlags = player->actorFlags & ~0x100020;
             VecCopy(&player->position, &this->position);
             player->position.y = player->position.y - 200.0f;
             player->rotation.y = this->rotation.y;
@@ -1739,7 +1739,7 @@ void TBoss8Dragon::calc_velocity_from_angle() {
 s32 TBoss8Dragon::mask_flags(s32 input_flags, s32 mask) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player == NULL) || player->is_controls_locked()) {
-        input_flags &= 0xFFFCF9F9;
+        input_flags &= ~0x30606;
     }
     return input_flags & mask;
 }
@@ -2645,7 +2645,7 @@ void TBoss8Dragon::update_appear_fall_state(s32 event) {
         update_fall_state(event);
         return;
     case ENEMY_STATE_LEAVE:
-        this->flags = (s32)(this->flags & 0xFFFFFEFF);
+        this->flags = (s32)(this->flags & ~0x100);
         update_fall_state(event);
         return;
     case ENEMY_STATE_PLAYER_DECIDE:
@@ -2750,7 +2750,7 @@ void TBoss8Dragon::update_head_down_attack_state(s32 event) {
         this->reset_timer();
         this->set_active_flag();
         this->flags = (s32)(this->flags | 0x16);
-        this->flags = this->flags & 0xFFFFFFDF;
+        this->flags = this->flags & ~0x20;
         this->stateStep = 0;
         this->impactAge = 0;
         this->play_effect_sound(0x4003AD06);
@@ -2839,7 +2839,7 @@ void TBoss8Dragon::update_stretch_state(s32 event) {
         this->reset_timer();
         this->set_active_flag();
         this->flags = (s32)(this->flags | 0x30);
-        this->flags = (s32)(this->flags & 0xFFFFFFF9);
+        this->flags = (s32)(this->flags & ~0x6);
         this->set_invulnerable();
         break;
     case 2:
@@ -2879,7 +2879,7 @@ void TBoss8Dragon::state_roar(s32 event) {
         this->set_state();
         this->activate_attack();
         this->flags = (s32)(this->flags | 0x30);
-        this->flags = (s32)(this->flags & 0xFFFFFFF9);
+        this->flags = (s32)(this->flags & ~0x6);
         play_cue_stream_file("draroar.adx");
         this->set_invulnerable();
         this->stateStep = 0;
@@ -3148,7 +3148,7 @@ void TBoss8Dragon::update_burrow_outward_run(s32 event) {
         this->set_action_state();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
-        this->flags = (s32)(this->flags & 0xFFFFFFF8);
+        this->flags = (s32)(this->flags & ~0x7);
         this->set_invulnerable();
         this->disable_body_collision();
         this->stateStep = 0;
@@ -3967,7 +3967,7 @@ void TBoss8Dragon::update_controlled_burrow_state(s32 event) {
         this->set_action_state();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
-        this->flags = (s32)(this->flags & 0xFFFFFFF8);
+        this->flags = (s32)(this->flags & ~0x7);
         this->set_invulnerable();
         this->disable_body_collision();
         this->stateStep = 0;
@@ -4016,7 +4016,7 @@ void TBoss8Dragon::handle_walk_state(s32 event) {
         this->set_action_state();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
-        this->flags = (s32)(this->flags & 0xFFFFFFF8);
+        this->flags = (s32)(this->flags & ~0x7);
         this->set_invulnerable();
         this->disable_body_collision();
         VecCopy(prev, &this->position);
@@ -4079,7 +4079,7 @@ void TBoss8Dragon::state_circle_flight(s32 event) {
         this->set_action_state();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
-        this->flags = (s32)(this->flags & 0xFFFFFFF8);
+        this->flags = (s32)(this->flags & ~0x7);
         this->set_invulnerable();
         this->disable_body_collision();
         this->calc_velocity_from_angle();
@@ -4128,7 +4128,7 @@ void TBoss8Dragon::handle_fall_state(s32 event) {
         this->set_action_state();
         this->reset_action();
         this->flags = (s32)(this->flags | 0x30);
-        this->flags = (s32)(this->flags & 0xFFFFFFF8);
+        this->flags = (s32)(this->flags & ~0x7);
         this->set_invulnerable();
         this->disable_body_collision();
         this->fallVelocity = 0.0f;
@@ -4227,7 +4227,7 @@ void TBoss8Dragon::update_vanish_walk_state(s32 event) {
         }
         return;
     case ENEMY_STATE_LEAVE:
-        this->flags = (s32)(this->flags & 0xFFFFFEFF);
+        this->flags = (s32)(this->flags & ~0x100);
         break;
     }
 }
@@ -4295,7 +4295,7 @@ void TBoss8Dragon::update_appear_walk_state(s32 event) {
         }
         return;
     case ENEMY_STATE_LEAVE:
-        this->flags = (s32)(this->flags & 0xFFFFFEFF);
+        this->flags = (s32)(this->flags & ~0x100);
         break;
     }
 }

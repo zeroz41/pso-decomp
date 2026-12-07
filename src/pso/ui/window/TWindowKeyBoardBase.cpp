@@ -515,7 +515,7 @@ void TWindowKeyBoardBase::convert_input_text() {
         strncpy(name, (const char *)candidate_buffer, sizeof(name));
         text[0] = 0;
     } else {
-        state_flags = (u16)(state_flags & 0xFFFFFFEF);
+        state_flags = (u16)(state_flags & ~0x10);
         candidate_count = ime_request_convert(candidate_buffer, name, text);
         candidate_index = 1;
         add_conversion_candidate(name);
@@ -1312,7 +1312,7 @@ void TWindowKeyBoardBase::update_input_state2() {
 void TWindowKeyBoardBase::key_escape() {
     u16 flags = state_flags;
     if (flags & 4) {
-        state_flags = (u16)(flags & 0xFFFFFFFB);
+        state_flags = (u16)(flags & ~0x4);
         return;
     }
     if (flags & 2) {
@@ -1333,7 +1333,7 @@ void TWindowKeyBoardBase::key_backspace() {
             update();
             return;
         }
-        state_flags = (u16)(flags & 0xFFFFFFFB);
+        state_flags = (u16)(flags & ~0x4);
         return;
     }
     if (active_text->cursor != 0) {
@@ -1352,7 +1352,7 @@ void TWindowKeyBoardBase::handle_backspace() {
             this->update();
             return;
         }
-        state_flags = (u16)(flags & 0xFFFFFFFB);
+        state_flags = (u16)(flags & ~0x4);
         return;
     }
     if (active_text->cursor == 0) {
@@ -1369,7 +1369,7 @@ void TWindowKeyBoardBase::handle_backspace() {
 void TWindowKeyBoardBase::key_delete() {
     u16 flags = state_flags;
     if (flags & 4) {
-        state_flags = (u16)(flags & 0xFFFFFFFB);
+        state_flags = (u16)(flags & ~0x4);
         return;
     }
     active_text->delete_char();

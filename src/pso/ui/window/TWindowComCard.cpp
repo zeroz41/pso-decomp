@@ -69,7 +69,7 @@ void WindowSpritePart::set_help_mode(s32 help_mode) {
         flags |= 2;
         return;
     }
-    flags &= 0xFFFFFFFD;
+    flags &= ~0x2;
     if (help_mode < 10) {
         kind = 1;
     } else {

@@ -22,7 +22,7 @@ const char *TChCrLoadReq::name = "TChCrLoadReq";
 
 // A node tree is valid when no node, child, sibling or model pointer lies in the low 2 MB.
 s32 is_node_tree_valid(NJS_OBJECT *object) {
-    if (object->evalflags & 0xFFFFE000) {
+    if (object->evalflags & ~0x1FFF) {
         return 0;
     }
     static NJS_OBJECT *node_tree_range_start = (NJS_OBJECT *)0;

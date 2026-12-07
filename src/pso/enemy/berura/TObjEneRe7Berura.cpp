@@ -1311,7 +1311,7 @@ void TObjEneRe7Berura::demo_frame_callback(NJS_OBJECT *) {
     switch (re7_berura_demo_state) {
     case 2:
         berura_node_saved_render_flags = model_render_flags;
-        model_render_flags &= 0xFFFF7FFF;
+        model_render_flags &= ~0x8000;
         break;
     case 3:
         model_render_flags = berura_node_saved_render_flags;
@@ -1349,7 +1349,7 @@ void TObjEneRe7Berura::advance_state(NJS_OBJECT *) {
     switch (re7_berura_demo_state) {
     case 25:
         berura_node_saved_render_flags = model_render_flags;
-        model_render_flags &= 0xFFFF7FFF;
+        model_render_flags &= ~0x8000;
         break;
     case 26:
         model_render_flags = berura_node_saved_render_flags;

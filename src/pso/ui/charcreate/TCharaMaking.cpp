@@ -428,7 +428,7 @@ s32 validate_player_visual_record(void *record) {
 
 void TCharaMaking::clear_flag_bit0() {
     restore_alpha_ref();
-    model_render_flags = (model_render_flags & 0xfffffffe);
+    model_render_flags = (model_render_flags & ~0x1);
 }
 
 void TCharaMaking::enable_making() {

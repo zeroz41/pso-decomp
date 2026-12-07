@@ -399,7 +399,7 @@ void TOMine::follow_target() {
 void TOMine::set_armed() {
     this->mode = 2;
     set_indexed_flags(0, 1);
-    this->actorFlags &= 0xFFFBFFFF;
+    this->actorFlags &= ~0x40000;
     calc_attach_pos();
     refresh_collision_body_centers();
     play_effect_sound();
@@ -477,7 +477,7 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (mode == 3) {
         this->mode = mode;
         set_indexed_flags(0, 1);
-        this->actorFlags &= 0xFFFBFFFF;
+        this->actorFlags &= ~0x40000;
         this->calc_attach_pos();
         refresh_collision_body_centers();
         this->play_effect_sound();
@@ -862,13 +862,13 @@ void TOMineTrap::run_task() {
 void TOMineTrap::set_armed() {
     this->mode = 2;
     this->set_indexed_flags(0, 1);
-    this->actorFlags &= 0xFFFBFFFF;
+    this->actorFlags &= ~0x40000;
 }
 
 void TOMineTrap::set_triggered() {
     this->mode = 3;
     this->set_indexed_flags(0, 1);
-    this->actorFlags &= 0xFFFBFFFF;
+    this->actorFlags &= ~0x40000;
 }
 
 s32 TOMineTrap::find_target_in_range() {

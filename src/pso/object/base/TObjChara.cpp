@@ -2913,10 +2913,10 @@ void apply_actor_gravity(TObjEnemy *enemy, s32 *ground_position, f32 hover_heigh
             enemy->actorFlags |= 0x800000;
             return;
         }
-        enemy->actorFlags &= 0xFF7FFFFF;
+        enemy->actorFlags &= ~0x800000;
         return;
     }
-    enemy->actorFlags &= 0xFF7FFFFF;
+    enemy->actorFlags &= ~0x800000;
 }
 
 s32 TObjChara::is_actor_cadence_frame(s32 x) {

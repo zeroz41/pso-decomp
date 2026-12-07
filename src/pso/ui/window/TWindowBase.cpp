@@ -122,7 +122,7 @@ s32 TWindowBase::is_open_and_unblocked() {
 }
 
 void hide_window(TWindowBase *window) {
-    window->window_flags &= 0xFFFFFFF8;
+    window->window_flags &= ~0x7;
     window->closing_tick = 0;
     window->disallow_rendering();
 }
@@ -168,7 +168,7 @@ void TWindowBase::request_show() {
 
     state_flags = window_flags;
     if (state_flags & 1) {
-        window_flags = (s32)(state_flags & 0xFFFFFFFB);
+        window_flags = (s32)(state_flags & ~0x4);
         return;
     }
     if (state_flags & 2) {
@@ -778,7 +778,7 @@ void TWindowBase::update_open_close() {
                 window_flags &= ~5;
                 return;
             }
-            window_flags = (s32)(state_flags & 0xFFFFFFFD);
+            window_flags = (s32)(state_flags & ~0x2);
         }
     } else {
         closing_tick += 1;
@@ -793,12 +793,12 @@ void TWindowBase::update_open_close() {
                 if (!(card_window_flags & 0x20)) {
                     play_sound_effect(0x53703, 0, 0, 0);
                 }
-                window_flags &= 0xFFFFFFFB;
+                window_flags &= ~0x4;
                 window_flags |= 1;
                 open_tick = 0;
                 return;
             }
-            window_flags = (s32)(card_window_flags & 0xFFFFFFFD);
+            window_flags = (s32)(card_window_flags & ~0x2);
             this->disallow_rendering();
         }
     }

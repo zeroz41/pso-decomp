@@ -989,7 +989,7 @@ void TObjEneMe1Canadin::state_formation(s32 msg) {
         switch (stage) {
         case 0:
             if (status_flags & 4) {
-                status_flags &= 0xFFFFFFFB;
+                status_flags &= ~0x4;
                 if (has_status_flag(0x200)) {
                     stage = 1;
                     start_fade_sequence(1);

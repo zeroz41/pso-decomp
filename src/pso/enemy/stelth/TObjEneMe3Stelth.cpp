@@ -1854,7 +1854,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
         this->requested_action = 12;
         this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFFFFFF1;
+        this->behavior_flags &= ~0xE;
         this->behavior_flags |= 1;
         this->state_step = 0;
         play_sound_effect(0x3B23B, &this->position, 0, 0);
@@ -1909,7 +1909,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         this->requested_action = 11;
         this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFFFFFF1;
+        this->behavior_flags &= ~0xE;
         this->behavior_flags |= 1;
         this->behavior_flags |= 0x40000;
         this->clear_player_status_flag(0, 0x08000000);
@@ -1969,7 +1969,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
         this->requested_action = 10;
         this->set_next_mode(SINOW_BERILL_STATE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFFFFFF8;
+        this->behavior_flags &= ~0x7;
         this->behavior_flags |= 0x10000;
         this->enemy_copy_target_destination();
         this->state_step = 0;

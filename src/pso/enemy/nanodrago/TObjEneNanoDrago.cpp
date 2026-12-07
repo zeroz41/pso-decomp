@@ -377,7 +377,7 @@ void TObjEneNanoDrago::render() {
         rotate_matrix_y(0, rotation.y);
         modelScale = scale.x;
         scale_matrix(0, modelScale, modelScale, modelScale);
-        model_render_flags &= 0xFFFFFBFF;
+        model_render_flags &= ~0x400;
         if (check_demo_mode() == 1) {
             draw_chunk_object(model);
         } else if (behavior_flags & 4) {
@@ -559,7 +559,7 @@ void TObjEneNanoDrago::update_single_beam_state() {
         }
         state = 1;
         advance_animation();
-        behavior_flags &= 0xFFFBFFFF;
+        behavior_flags &= ~0x40000;
         break;
     case 3:
     case 2:
@@ -829,7 +829,7 @@ void TObjEneNanoDrago::update_growth_state() {
         break;
     case -1:
         scale.x = scale.y;
-        (behavior_flags) &= 0xFFFDFFFE;
+        (behavior_flags) &= ~0x20001;
         (next_action) = 1;
         break;
     }
@@ -843,7 +843,7 @@ void TObjEneNanoDrago::update_knockback_state() {
     switch (state) {
     case 0:
         animation = 3;
-        actorFlags &= 0xFFDFFFFF;
+        actorFlags &= ~0x200000;
         if (actorFlags & 0x01000000) {
             animation = 10;
         }
@@ -874,7 +874,7 @@ void TObjEneNanoDrago::update_knockback_state() {
     case -1:
         retaliate = 0;
         actorFlags &= ~ACTOR_FLAG_HIT;
-        behavior_flags &= 0xFFFFFFFE;
+        behavior_flags &= ~0x1;
         resume_action = 1;
         previousHp = referenceHp;
         if (((s32)(previousHp - hp) > (s32)(previousHp / 4)) && !(actorFlags & 2)) {

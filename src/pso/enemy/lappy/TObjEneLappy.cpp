@@ -393,7 +393,7 @@ void TObjEneLappy::render() {
                 scale_matrix(0, 2.0f, 1.5f, 2.0f);
                 lappy_render_scale_stub(0.6666667f);
             }
-            model_render_flags &= 0xFFFFFBFF;
+            model_render_flags &= ~0x400;
             set_motion_packed_rotation();
             if (is_item_light_interaction_blocked() == 1) {
                 draw_chunk_object(model);
@@ -497,7 +497,7 @@ void TObjEneLappy::update_hurt() {
 
 void TObjEneLappy::run_hit_reaction() {
     TObjPlayer *attacker;
-    this->actorFlags &= 0xFFDFFFFF;
+    this->actorFlags &= ~0x200000;
     if (this->lappy_flags & LAPPY_FLEEING) {
         this->clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_STATUS_AILMENT_MASK);
         return;
@@ -521,7 +521,7 @@ void TObjEneLappy::update_invuln_timer() {
     }
     update_collisions();
     if (this->timer-- < 0) {
-        this->actorFlags &= 0xFFFFFEFF;
+        this->actorFlags &= ~0x100;
         this->timer = this->resetTimer;
         this->referenceHp = this->hp;
     }
@@ -531,7 +531,7 @@ void TObjEneLappy::run_miss_reaction() {
     if (this->mode != 3) {
         this->mode = 3;
         this->requested_action = 1;
-        this->actorFlags &= 0xFF9FFFFF;
+        this->actorFlags &= ~0x600000;
     }
 }
 
@@ -580,7 +580,7 @@ void TObjEneLappy::update_attacking() {
         apply_actor_gravity(this, NULL, 0.0f);
         if (action_flags != 4U) {
             velocity.x = velocity.y = velocity.z = 0.0f;
-            actorFlags &= 0xFFDFFFFF;
+            actorFlags &= ~0x200000;
             run_move_action();
             timer = 0;
         }
@@ -736,7 +736,7 @@ void TObjEneLappy::run_move_action() {
                     this->down_timer = 0;
                     this->idle_mode = 0;
                     this->mode = 1;
-                    this->actorFlags &= 0xFFDBFFFF;
+                    this->actorFlags &= ~0x240000;
                 }
             }
         }

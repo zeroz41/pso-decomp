@@ -66,7 +66,7 @@ void TKeyBoardControl::show() {
 
     cur_flags = flags;
     if (cur_flags & 4) {
-        flags = cur_flags & 0xFFFFFFFB;
+        flags = cur_flags & ~0x4;
         if (m_hard != NULL) {
             m_hard->clear_flag60_bit200();
         }

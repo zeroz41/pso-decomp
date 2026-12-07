@@ -1013,7 +1013,7 @@ void TItemWeapon::draw_weapon_model() {
                 set_chunk_model_node_callback(apply_weapon_node_material);
             }
             TEquippedWeaponDrawTask::save_model_render_state();
-            model_render_flags &= 0xFFFFFFEF;
+            model_render_flags &= ~0x10;
             TEquippedWeaponDrawTask::set_fade_alpha(this->get_owner_alpha());
             if (this->has_no_defer_render()) {
                 model_render_flags |= 0x8011;
@@ -1030,7 +1030,7 @@ void TItemWeapon::draw_weapon_model() {
                     draw_model_motion(this->item_model, this->model_motion, this->motion_frame);
                     clear_motion_packed_rotation();
                 }
-                model_render_flags &= 0xFFFF7FEE;
+                model_render_flags &= ~0x8011;
             } else if (this->model_motion == NULL) {
                 if (this->test_weapon_flags(0x40) != 0) {
                     this->apply_sign_effect(this->owner->item_node_matrices);
@@ -1100,7 +1100,7 @@ TItemWeapon::TItemWeapon(TObject *parent, TItemData *item) : TItemEquipBase(pare
     identified = item->check_item_flags();
     special = parameters->special;
     if (special == 0) {
-        special_selector = (u8)(item->data1.data_u8[4] & 0xFFFFFFBF);
+        special_selector = (u8)(item->data1.data_u8[4] & ~0x40);
     } else {
         special_selector = special;
     }

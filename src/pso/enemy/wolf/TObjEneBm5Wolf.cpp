@@ -829,7 +829,7 @@ void TObjEneBm5Wolf::sleeping_state(s32 event) {
         (this->set_intangible());
         this->enemy_clear_target();
         this->turn_offset = 0;
-        this->status_flags &= 0xFFFFFFFE;
+        this->status_flags &= ~0x1;
         return;
     case ENEMY_STATE_DECIDE:
         if ((this->status_flags) & 1) {
@@ -853,7 +853,7 @@ void TObjEneBm5Wolf::sleeping_state(s32 event) {
         (this->update_body_colliders());
         return;
     case ENEMY_STATE_LEAVE:
-        this->status_flags &= 0xFFFFFFFE;
+        this->status_flags &= ~0x1;
         break;
     }
 }
@@ -1373,7 +1373,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
         this->requested_action = 12;
         this->set_next_mode(SAVAGE_WOLF_STATE_REPOSITIONING);
         this->clear_intangible();
-        this->status_flags &= 0xFFFFFFFD;
+        this->status_flags &= ~0x2;
         this->status_flags = (this->status_flags | 4);
         this->substate = 0;
         this->state_timer = 0;

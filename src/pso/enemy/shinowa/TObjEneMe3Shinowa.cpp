@@ -520,7 +520,7 @@ void TObjEneMe3Shinowa::halve_evp() {
 }
 
 void TObjEneMe3ShinowaReal::consume_spawn_request() {
-    behavior_flags &= 0xFFFFFFEF;
+    behavior_flags &= ~0x10;
     evp = normal_evp;
 }
 
@@ -716,7 +716,7 @@ void TObjEneMe3Shinowa::state_fade_appear(s32 reason) {
         requested_action = 1;
         set_next_mode(SINOW_BEAT_STATE_RESET);
         set_intangible();
-        behavior_flags &= 0xFFFFFFFC;
+        behavior_flags &= ~0x3;
         fade.start_fade_in();
         VecCopy(&pos, &position);
         y = body_y;
@@ -741,7 +741,7 @@ void TObjEneMe3Shinowa::state_t_wait(s32 reason) {
         this->requested_action = 0;
         this->set_next_mode(SINOW_BEAT_STATE_DROP_APPEAR);
         this->set_intangible();
-        this->behavior_flags &= 0xFFFFFFFC;
+        this->behavior_flags &= ~0x3;
         this->state_step = 0;
         this->state_timer = 0;
         return;
@@ -801,7 +801,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
         this->requested_action = 1;
         this->set_next_mode(SINOW_BEAT_STATE_WAIT);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFFFFFFD;
+        this->behavior_flags &= ~0x2;
         this->behavior_flags |= 1;
         this->state_step = 0;
         this->move_speed = 0.0f;
@@ -867,7 +867,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
         this->body_offset_y = this->body_y - this->position.y;
         return;
     case ENEMY_STATE_LEAVE:
-        this->behavior_flags &= 0xFFFFFFFE;
+        this->behavior_flags &= ~0x1;
         this->body_offset_y = 0.0f;
         break;
     }
@@ -879,7 +879,7 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
         requested_action = 9;
         set_next_mode(SINOW_BEAT_STATE_CHASE_TARGET);
         clear_intangible();
-        behavior_flags &= 0xFFFFFFFC;
+        behavior_flags &= ~0x3;
         destination_distance = 300.0f;
         if (behavior_flags & 0x10) {
             move_speed = (f32)TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->weakened_walk_speed;

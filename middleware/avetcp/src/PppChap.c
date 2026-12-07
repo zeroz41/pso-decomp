@@ -149,24 +149,24 @@ void chap_input(PppFsm *self, PppFrame *source) {
                 if (lobby_session_flags & 2) {
                     blocks = self->blocks;
                     lobby_timer_stop(&self->timer);
-                    flags = self->flags & 0xFFFFFFEF;
+                    flags = self->flags & ~0x10;
                     self->flags = flags;
                     if (!(flags & 0x10)) {
                         self->state = 5;
                     }
-                    blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFEF);
-                    blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFDF);
+                    blocks->auth_pending = (u8) (blocks->auth_pending & ~0x10);
+                    blocks->auth_pending = (u8) (blocks->auth_pending & ~0x20);
                     start_ipcp_after_auth(blocks);
                     return;
                 }
                 blocks = self->blocks;
                 lobby_timer_stop(&self->timer);
-                flags = self->flags & 0xFFFFFFDF;
+                flags = self->flags & ~0x20;
                 self->flags = flags;
                 if (!(flags & 0x10)) {
                     self->state = 5;
                 }
-                blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFDF);
+                blocks->auth_pending = (u8) (blocks->auth_pending & ~0x20);
                 start_ipcp_after_auth(blocks);
                 return;
             }
@@ -175,13 +175,13 @@ void chap_input(PppFsm *self, PppFrame *source) {
             lobby_timer_stop(&self->timer);
             blocks = self->blocks;
             lobby_timer_stop(&self->timer);
-            flags = self->flags & 0xFFFFFFEF;
+            flags = self->flags & ~0x10;
             self->flags = flags;
             if (!(flags & 0x10)) {
                 self->state = 5;
             }
-            blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFEF);
-            blocks->auth_pending = (u8) (blocks->auth_pending & 0xFFFFFFDF);
+            blocks->auth_pending = (u8) (blocks->auth_pending & ~0x10);
+            blocks->auth_pending = (u8) (blocks->auth_pending & ~0x20);
             start_ipcp_after_auth(blocks);
             return;
         case 4:

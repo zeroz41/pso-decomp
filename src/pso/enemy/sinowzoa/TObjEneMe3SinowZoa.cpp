@@ -336,7 +336,7 @@ void TObjEneMe3SinowZoa::run_task() {
     this->update_body_colliders();
     flags = this->behavior_flags;
     if (flags & 0x40000) {
-        this->behavior_flags = flags & 0xFFFBFFFF;
+        this->behavior_flags = flags & ~0x40000;
     } else {
         submit_default_cursor_candidate();
     }
@@ -355,7 +355,7 @@ void TObjEneMe3SinowZoa::update_stealth_fade() {
             this->behavior_flags |= 4;
             if (fade.advance_toward_max() != 0) {
                 this->stealthed = 0;
-                this->behavior_flags &= 0xFFEFFFFB;
+                this->behavior_flags &= ~0x100004;
                 this->behavior_flags |= 0x40000;
                 clear_player_status_flag(0, 0x08000000);
             }
@@ -750,7 +750,7 @@ void TObjEneMe3SinowZoa::state_fade_in(s32 mode) {
         this->requested_action = 2;
         this->set_next_mode(SINOW_ZOA_STATE_RESET);
         this->set_intangible();
-        this->behavior_flags &= 0xFFEFFFFD;
+        this->behavior_flags &= ~0x100002;
         this->behavior_flags |= 5;
         this->fade.start_fade_in();
         VecCopy(&v, &this->position);
@@ -858,7 +858,7 @@ void TObjEneMe3SinowZoa::state_ambush(s32 mode) {
     case ENEMY_STATE_UPDATE:
         break;
     case ENEMY_STATE_LEAVE:
-        this->behavior_flags &= 0xFFFFFFFB;
+        this->behavior_flags &= ~0x4;
         break;
     }
 }
@@ -922,7 +922,7 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
         this->requested_action = 1;
         this->set_next_mode(SINOW_ZOA_STATE_WAIT);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFEFFFF9;
+        this->behavior_flags &= ~0x100006;
         this->behavior_flags |= 1;
         this->state_step = 0;
         this->move_speed = 0.0f;
@@ -982,7 +982,7 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
         this->body_offset_y = this->body_y - this->position.y;
         break;
     case ENEMY_STATE_LEAVE:
-        this->behavior_flags &= 0xFFFFFFFE;
+        this->behavior_flags &= ~0x1;
         this->body_offset_y = 0.0f;
         break;
     }
@@ -1359,7 +1359,7 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
         (this->requested_action) = 8;
         this->set_next_mode(SINOW_ZOA_STATE_CAST_TECHNIQUE);
         this->clear_intangible();
-        (this->behavior_flags) &= 0xFFEFFFF8;
+        (this->behavior_flags) &= ~0x100007;
         if ((this->stealthed) != 0) {
             this->fade.set_rate(0.05f);
             this->fade.reset_obstruction_fade();
@@ -1468,7 +1468,7 @@ void TObjEneMe3SinowZoa::state_vanish(s32 mode) {
         this->requested_action = 8;
         this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
         this->set_intangible();
-        this->behavior_flags &= 0xFFEFFFFC;
+        this->behavior_flags &= ~0x100003;
         this->behavior_flags |= 4;
         this->fade.set_rate_from_divisor(30);
         this->fade.reset_color();
@@ -1496,7 +1496,7 @@ void TObjEneMe3SinowZoa::state_vanish(s32 mode) {
         this->update_ground_contact();
         break;
     case ENEMY_STATE_LEAVE:
-        this->behavior_flags &= 0xFFFFFFFB;
+        this->behavior_flags &= ~0x4;
         break;
     }
 }
@@ -1604,7 +1604,7 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
         this->requested_action = 12;
         this->set_next_mode(SINOW_ZOA_STATE_WARP);
         this->set_intangible();
-        this->behavior_flags &= 0xFFEFFFF9;
+        this->behavior_flags &= ~0x100006;
         this->behavior_flags |= 1;
         this->state_step = 0;
         break;
@@ -1884,7 +1884,7 @@ void TObjEneMe3SinowZoa::state_stealth_on(s32 mode) {
         this->requested_action = 12;
         this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFEFFFFD;
+        this->behavior_flags &= ~0x100002;
         this->behavior_flags |= 5;
         this->fade.set_rate_from_divisor(30);
         play_sound_effect(0x4003AD2F, &this->position, 0, 0);
@@ -1918,7 +1918,7 @@ void TObjEneMe3SinowZoa::state_stealth_off(s32 mode) {
         this->requested_action = 11;
         this->set_next_mode(SINOW_ZOA_STATE_CHASE_TARGET);
         this->clear_intangible();
-        this->behavior_flags &= 0xFFEFFFFD;
+        this->behavior_flags &= ~0x100002;
         this->behavior_flags |= 5;
         this->fade.set_rate_from_divisor(30);
         this->stealthed = 0;

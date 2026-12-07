@@ -2111,7 +2111,7 @@ void attach_objects_by_id(s32 floor) {
             } else {
                 row->object = NULL;
             }
-            row->flags &= 0xFFFFFFFE;
+            row->flags &= ~0x1;
         }
     }
 }
@@ -2142,7 +2142,7 @@ void assign_objects_to_slots(FloorObjectSetRow *rows, s32 object_count) {
             } else {
                 row->object = NULL;
             }
-            row->flags &= 0xFFFFFFFE;
+            row->flags &= ~0x1;
         }
     }
 }

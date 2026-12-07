@@ -174,7 +174,7 @@ s32 TWindowSubSymbolChat::count_instance_empty_slots() {
 }
 
 void SymbolChatPreset::set_symbol_flags(s32 low_bits, s32 mode) {
-    payload.appearance &= 0xFFFFFFE0;
+    payload.appearance &= ~0x1F;
     payload.appearance |= mode * 4;
     payload.appearance |= low_bits;
     flags |= 1;
@@ -258,7 +258,7 @@ s32 SymbolChatPreset::count_empty_slots() {
 }
 
 void SymbolChatPreset::set_symbol_index(s32 symbol_index) {
-    payload.appearance &= 0xFFFFFE1F;
+    payload.appearance &= ~0x1E0;
     payload.appearance |= symbol_index << 5;
     flags |= 1;
 }
@@ -268,7 +268,7 @@ void SymbolChatPreset::set_flag_bit9(s32 enable) {
     if (bit != 0) {
         bit = 1;
     }
-    payload.appearance &= 0xFFFFFDFF;
+    payload.appearance &= ~0x200;
     payload.appearance |= bit << 9;
     flags |= 1;
 }

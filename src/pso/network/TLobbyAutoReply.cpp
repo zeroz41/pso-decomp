@@ -33,7 +33,7 @@ s32 set_flag_bit0(s32 enabled) {
     if (ret == enabled) {
         return 0;
     }
-    flags = auto_reply_flags & 0xFFFFFFFE;
+    flags = auto_reply_flags & ~0x1;
     if (enabled != 0) {
         flags = auto_reply_flags | 1;
     }

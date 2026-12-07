@@ -75,7 +75,7 @@ void set_alt_model_flag() {
 }
 
 void clear_alt_model_flag() {
-    model_render_flags &= 0xFFFFF7FF;
+    model_render_flags &= ~0x800;
     set_chunk_material_override_pair(NJD_FST_MASK, 0);
 }
 

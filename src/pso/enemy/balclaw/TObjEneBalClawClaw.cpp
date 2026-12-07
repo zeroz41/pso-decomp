@@ -487,7 +487,7 @@ void TObjEneBalClawClaw::update_wait() {
         apply_actor_gravity(this, NULL, 0.0f);
         return;
     case -1:
-        actorFlags &= 0xFFFBFFFF;
+        actorFlags &= ~0x40000;
         return;
     }
 }
@@ -505,7 +505,7 @@ void TObjEneBalClawClaw::render() {
             select_actor_lighting(this);
             toggle_particle_effect();
             push_matrix();
-            model_render_flags &= 0xFFFFFBFF;
+            model_render_flags &= ~0x400;
             if (check_demo_mode() == 1) {
                 post_translate_matrix(&position.x);
                 rotate_matrix_x(0, rotation.x);
@@ -596,7 +596,7 @@ void TObjEneBalClawClaw::join_body(u16 body_id) {
     this->body_id = body_id;
     targetId = body_id;
     behavior_flags |= 0x20000000;
-    actorFlags &= 0xFFFBFFFF;
+    actorFlags &= ~0x40000;
     target_distance_sq = 100000.0f;
     update_if_active(10);
     clear_all_status_effects();

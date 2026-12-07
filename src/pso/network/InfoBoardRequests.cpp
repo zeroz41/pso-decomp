@@ -31,14 +31,14 @@ void flush_pending_send() {
         if (TLobby::protocol_instance != NULL) {
             TLobby::protocol_instance->send_text_packet_D9(TLobby::get_info_board_text());
         }
-        info_board_state_flags &= 0xFFFFFFFE;
+        info_board_state_flags &= ~0x1;
     }
 }
 
 void request_info_board(TRecvInfoBoard *buffer) {
     if (information_board_response_buffer == NULL) {
         information_board_response_buffer = buffer;
-        info_board_state_flags &= 0xFFFFFFFD;
+        info_board_state_flags &= ~0x2;
         if (TLobby::protocol_instance != NULL) {
             TLobby::protocol_instance->send_info_board_request();
         }

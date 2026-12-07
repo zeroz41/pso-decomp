@@ -153,7 +153,7 @@ WindowDescriptor window_help_item_layout = {
 void TWindowHelpItem::unlock_page_flip() {
     u8 flags = this->help_flags;
     if (flags & 2) {
-        this->help_flags = flags & 0xFFFFFFFB;
+        this->help_flags = flags & ~0x4;
     }
 }
 

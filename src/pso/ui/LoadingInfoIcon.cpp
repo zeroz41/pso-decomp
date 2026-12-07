@@ -190,7 +190,7 @@ void load_now_loading_texture() {
 void handle_flag2_request() {
     if (lobby_request_flags & 2) {
         release_texture_list(&loading_texture_list);
-        lobby_request_flags &= 0xFFFFFFFD;
+        lobby_request_flags &= ~0x2;
     }
 }
 

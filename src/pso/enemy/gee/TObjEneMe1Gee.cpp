@@ -392,7 +392,7 @@ CsnHit *TObjEneMe1Gee::move_xz_on_ground(Vec *dest) {
 void TObjEneMe1Gee::approach_hover_y(f32 height) {
     f32 delta;
     delta = height - this->hover_y;
-    this->status_flags &= 0xFFF7FFFF;
+    this->status_flags &= ~0x80000;
     if (delta >= 0.5f) {
         this->hover_y += 0.5f;
         return;
@@ -678,12 +678,12 @@ void TObjEneMe1Gee::set_high_appear() {
 
 void TObjEneMe1Gee::set_in_fighter() {
     this->status_flags |= 0x100;
-    this->status_flags &= 0xFFFFFDFF;
+    this->status_flags &= ~0x200;
 }
 
 void TObjEneMe1Gee::set_out_fighter() {
     this->status_flags |= 0x200;
-    this->status_flags &= 0xFFFFFEFF;
+    this->status_flags &= ~0x100;
 }
 
 s32 TObjEneMe1Gee::has_status_flag(s32 mask) {
@@ -960,7 +960,7 @@ void TObjEneMe1Gee::state_activate(s32 msg) {
     case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (this->status_flags & 2) {
-                this->status_flags &= 0xFFFFFFFD;
+                this->status_flags &= ~0x2;
                 if (this->kind == 1) {
                     this->transition_enemy_state(GEE_STATE_FORMATION);
                 } else {
@@ -1061,7 +1061,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
         switch (this->stage) {
         case 0:
             if (this->status_flags & 4) {
-                this->status_flags &= 0xFFFFFFFB;
+                this->status_flags &= ~0x4;
                 if (this->has_status_flag(0x200)) {
                     this->stage = 1;
                     start_fade_sequence(1);

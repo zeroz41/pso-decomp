@@ -542,10 +542,10 @@ void TNECFontEORFunction::run_task() {
         // The entry count is passed as the byte count, so only the palette's first half is flushed.
         DCFlushRange(menu_font_palette, MENU_FONT_PALETTE_ENTRIES);
         init_and_load_tlut(0, 2, MENU_FONT_PALETTE_ENTRIES, menu_font_palette);
-        menu_font_upload_flags &= 0xFFFFFFFD;
+        menu_font_upload_flags &= ~0x2;
     }
     if (menu_font_upload_flags & 1) {
-        menu_font_upload_flags &= 0xFFFFFFFE;
+        menu_font_upload_flags &= ~0x1;
         menu_font_upload_epoch += 1;
     }
 }

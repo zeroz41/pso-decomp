@@ -330,7 +330,7 @@ void TObjEneMoja::run_task() {
     if ((t != NULL) && (t->actorFlags & 0x02000800)) {
         this->attackSequence = -1;
         (this->timer) = 0;
-        (this->actorFlags) = (s32)((this->actorFlags) & 0xFFDFFFFF);
+        (this->actorFlags) = (s32)((this->actorFlags) & ~0x200000);
         this->target = NULL;
     }
     this->frame_timer++;
@@ -964,7 +964,7 @@ void TObjEneMoja::update_punch_attack() {
                 if (attackSequence >= 3) {
                     attackSequence = -1;
                 }
-                actorFlags &= 0xFFDFFFFF;
+                actorFlags &= ~0x200000;
             }
         }
         break;
@@ -1002,7 +1002,7 @@ void TObjEneMoja::update_technique_state() {
         if (target == NULL) {
             phase = 2;
             attackSequence = -1;
-            actorFlags &= 0xFFDFFFFF;
+            actorFlags &= ~0x200000;
         } else {
             if (select_enemy_destination(this, target->body_center, 1) != 0) {
                 copy_position_if_valid(this, body_center);
@@ -1118,7 +1118,7 @@ void TObjEneMoja::update_technique_state() {
         attackSequence++;
         if (attackSequence >= 2) {
             attackSequence = -1;
-            actorFlags &= 0xFFDFFFFF;
+            actorFlags &= ~0x200000;
         } else {
             phase = 0;
             timer = 0;
@@ -1206,7 +1206,7 @@ void TObjEneMoja::update_attack_jump() {
 void TObjEneMoja::run_miss_reaction() {
     switch (mode) {
     case 4:
-        (this->actorFlags) &= 0xFFFFFEFF;
+        (this->actorFlags) &= ~0x100;
         ((this->bodies))->flags |= moja_hittable_body_flags;
         referenceHp = hp;
         roar = 0;
@@ -1216,7 +1216,7 @@ void TObjEneMoja::run_miss_reaction() {
         (this->timer) = 15;
     case 7:
         this->requested_action = 0;
-        (this->actorFlags) = (s32)((this->actorFlags) & 0xFF9BFFFF);
+        (this->actorFlags) = (s32)((this->actorFlags) & ~0x640000);
         break;
     }
     appearance = 0;
@@ -1233,7 +1233,7 @@ void TObjEneMoja::update_invincibility() {
     t = timer;
     timer = t - 1;
     if (t < 0) {
-        actorFlags &= 0xFFFFFEFF;
+        actorFlags &= ~0x100;
         bodies->flags |= moja_hittable_body_flags;
         timer = resetTimer;
         referenceHp = hp;
@@ -1252,7 +1252,7 @@ void TObjEneMoja::run_hit_reaction() {
         mode = 8;
     case 8:
         this->requested_action = 6;
-        (this->actorFlags) = (s32)((this->actorFlags) & 0xFFDBFFFF);
+        (this->actorFlags) = (s32)((this->actorFlags) & ~0x240000);
         break;
     }
     appearance = 0;
@@ -1280,7 +1280,7 @@ void TObjEneMoja::run_death_reaction() {
     if (this->mode != 9) {
         this->mode = 9;
         this->requested_action = 7;
-        bodies->flags &= 0xFFFF7FFE;
+        bodies->flags &= ~0x8001;
         spawn_particle_effect(&body_center, 241);
         refresh_lobby_state();
         send_entity_set_flags();

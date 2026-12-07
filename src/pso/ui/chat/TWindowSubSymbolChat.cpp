@@ -72,7 +72,7 @@ s32 TWindowSubSymbolChatPartsSet::get_cursor_pos() {
 }
 
 void SymbolChatPreset::clear_flag_bit2() {
-    flags &= 0xFFFFFFFD;
+    flags &= ~0x2;
 }
 
 void SymbolChatPreset::set_flag_bit2() {

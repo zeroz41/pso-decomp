@@ -759,7 +759,7 @@ void TObjEneIllGill::update_weapon_attack() {
     case 0:
         chase_target = this->target;
         if (chase_target == NULL) {
-            this->actorFlags &= 0xFFDFFFFF;
+            this->actorFlags &= ~0x200000;
             this->actionTimer = 0;
         } else {
             Vec v = chase_target->body_center;
@@ -887,7 +887,7 @@ void TObjEneIllGill::update_weapon_attack() {
         apply_actor_gravity(this, (s32 *)0, 0.0f);
         this->actionTimer = (this->actionTimer - 1);
         if (this->actionTimer < 0) {
-            this->actorFlags &= 0xFFDFFFFF;
+            this->actorFlags &= ~0x200000;
             this->actionTimer = 0;
         }
         break;
@@ -923,7 +923,7 @@ void TObjEneIllGill::update_state_6() {
     }
     update_collisions();
     if (actionTimer-- < 0) {
-        this->actorFlags &= 0xFFFFFEFF;
+        this->actorFlags &= ~0x100;
         this->actionTimer = (s32)this->resetTimer;
         this->referenceHp = this->hp;
     }
@@ -943,8 +943,8 @@ void TObjEneIllGill::run_hit_reaction() {
         this->requested_action = 5;
         this->free_resources();
     }
-    this->actorFlags &= 0xFFFBFFFF;
-    this->actorFlags &= 0xFFDFFFFF;
+    this->actorFlags &= ~0x40000;
+    this->actorFlags &= ~0x200000;
 }
 
 void TObjEneIllGill::update_damage_recovery() {
@@ -978,7 +978,7 @@ void TObjEneIllGill::run_death_reaction() {
         this->mode = 8;
         this->phase = 0;
         this->requested_action = 6;
-        bodies->flags &= 0xFFFF7FFE;
+        bodies->flags &= ~0x8001;
         this->free_resources();
         spawn_particle_effect(&body_center, 242);
         refresh_lobby_state();

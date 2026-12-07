@@ -640,7 +640,7 @@ void TObjEnePanarms::run_hit_reaction() {
 }
 
 void TObjEnePanarms::run_miss_reaction() {
-    this->actorFlags &= 0xfffffeff;
+    this->actorFlags &= ~0x100;
 }
 
 void TObjEnePanarms::enter_idle() {

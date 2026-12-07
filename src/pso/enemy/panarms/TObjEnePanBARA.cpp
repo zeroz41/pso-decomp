@@ -403,7 +403,7 @@ void TObjEnePanBARA::run_hit_reaction() {
 }
 
 void TObjEnePanBARA::run_miss_reaction() {
-    this->actorFlags &= 0xfffffeff;
+    this->actorFlags &= ~0x100;
 }
 
 void TObjEnePanBARA::start_split() {

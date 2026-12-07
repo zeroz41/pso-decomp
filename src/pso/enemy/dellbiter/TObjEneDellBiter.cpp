@@ -789,7 +789,7 @@ void TObjEneDellBiter::update_emerge_walk_state(s32 reason) {
             break;
         }
         if (fade.advance_toward_max() != 0) {
-            flags &= 0xFFFFFFFD;
+            flags &= ~0x2;
             this->clear_intangible();
             this->check_collisions();
             return;
@@ -1108,7 +1108,7 @@ void TObjEneDellBiter::update_attack_state(s32 reason) {
             combo_count = (combo_count + 1);
             if (combo_count >= 2) {
                 combo_count = 0;
-                flags &= 0xFFFFFFF7;
+                flags &= ~0x8;
             }
             if (this->try_laser() == 0) {
                 transition_enemy_state(DELBITER_STATE_WALK);
@@ -1333,7 +1333,7 @@ void TObjEneDellBiter::update_laser_state(s32 reason) {
         this->check_collisions();
         return;
     case ENEMY_STATE_LEAVE:
-        flags &= 0xFFFFFFF7;
+        flags &= ~0x8;
         break;
     }
 }

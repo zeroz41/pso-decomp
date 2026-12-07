@@ -48,7 +48,7 @@ WindowTextEntry::~WindowTextEntry() {
     if (text != NULL) {
         old_flags = flags;
         if (old_flags & 0x20) {
-            flags = old_flags & 0xFFFFFFDF;
+            flags = old_flags & ~0x20;
             delete[] text;
         }
     }
@@ -111,7 +111,7 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
     if (entry->text != NULL) {
         old_flags = entry->flags;
         if (old_flags & 0x20) {
-            entry->flags = old_flags & 0xFFFFFFDF;
+            entry->flags = old_flags & ~0x20;
             delete[] entry->text;
         }
     }

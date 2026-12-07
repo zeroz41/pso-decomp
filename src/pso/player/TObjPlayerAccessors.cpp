@@ -222,7 +222,7 @@ int TObjPlayer::is_hold_flag_set() {
 }
 
 void TObjPlayer::clear_action_active_flag() {
-    this->state_flags &= 0xfffffffd;
+    this->state_flags &= ~0x2;
 }
 
 int TObjPlayer::is_action_active() {

@@ -113,7 +113,7 @@ void TItemWeaponEvilCurst::draw_held_model() {
         if (get_joint_position(5, &joint_position) != 0) {
             push_matrix();
             TEquippedWeaponDrawTask::save_model_render_state();
-            model_render_flags &= 0xFFFFFFEF;
+            model_render_flags &= ~0x10;
             TEquippedWeaponDrawTask::set_fade_alpha(this->get_owner_alpha());
             post_translate_matrix(&joint_position.x);
             rotate_matrix_y(0, this->owner->rotation.y);

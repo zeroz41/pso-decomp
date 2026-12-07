@@ -80,7 +80,7 @@ s16 ppp_link_send_packet(s16 ch, s16 mode, u8 *addr, NetPacket *packet) {
     }
     lock_mutex(net_thread_state.mutex);
     if ((s16) lobby_modem_connect_state == 4) {
-        pkt->data = (u8 *)ppp_buffers.ip_out + ((ppp_buffers.headroom + 0x83) & 0xFFFFFFFC);
+        pkt->data = (u8 *)ppp_buffers.ip_out + ((ppp_buffers.headroom + 0x83) & ~0x3);
         pkt->len = len;
         link_packet_copy(pkt->data, packet);
         ppp_output_datagram(pkt, lobby_net_buffer_desc_b.protocols[ch].type);
@@ -105,7 +105,7 @@ s16 ppp_link_forward_packet(s16 ch, u8 *addr, NetPacket *packet) {
     }
     lock_mutex(net_thread_state.mutex);
     if ((s16) lobby_modem_connect_state == 4) {
-        pkt->data = (u8 *)ppp_buffers.ip_out + ((ppp_buffers.headroom + 0x83) & 0xFFFFFFFC);
+        pkt->data = (u8 *)ppp_buffers.ip_out + ((ppp_buffers.headroom + 0x83) & ~0x3);
         pkt->len = len;
         link_packet_copy(pkt->data, packet);
         ppp_output_datagram(pkt, lobby_net_buffer_desc_b.protocols[ch].type);

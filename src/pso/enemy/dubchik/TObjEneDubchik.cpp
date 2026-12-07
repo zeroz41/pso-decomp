@@ -423,7 +423,7 @@ void TObjEneDubchik::render() {
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
             scale_matrix(0, 1.3f, 1.3f, 1.3f);
-            model_render_flags &= 0xFFFFFBFF;
+            model_render_flags &= ~0x400;
             if (check_demo_mode() == 1) {
                 draw_chunk_object(model);
             } else if (behavior_flags & 4) {
@@ -998,7 +998,7 @@ void TObjEneDubchik::update_timed_state() {
         }
         break;
     case -1:
-        actorFlags &= 0xFFFBFFFF;
+        actorFlags &= ~0x40000;
         timer = resetTimer;
         break;
     }
@@ -1126,7 +1126,7 @@ s32 TObjEneDubchik::update_movement_status() {
 
 void TObjEneDubchik::clear_state7_flag() {
     if (next_action == 7) {
-        behavior_flags &= 0xFFFFFFFE;
+        behavior_flags &= ~0x1;
         update_if_active(0);
     }
 }
@@ -1136,7 +1136,7 @@ void TObjEneDubchik::set_flag_start_effect() {
     if (!(flags & 0x04000000)) {
         behavior_flags = flags | 0x04000000;
         behavior_flags |= 1;
-        behavior_flags &= 0xFF7FFFFF;
+        behavior_flags &= ~0x800000;
         timer = 30;
         create_dead_spot(&body_center, timer, 2.0f);
     }

@@ -765,7 +765,7 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
         this->requested_action = 15;
         this->set_next_mode(GIBBON_STATE_ROAMING);
         this->set_intangible();
-        this->status_flags = (s32)(this->status_flags & 0xFFFFFFFC);
+        this->status_flags = (s32)(this->status_flags & ~0x3);
         enemy_clear_target();
         this->turn_offset = 0;
         VecCopy(home, &this->position);
@@ -848,7 +848,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
         (this->clear_intangible());
         enemy_clear_target();
         this->turn_offset = 0;
-        this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
+        this->status_flags = (s32)((this->status_flags) & ~0x1);
         return;
     case ENEMY_STATE_DECIDE:
         if ((this->status_flags) & 1) {
@@ -872,7 +872,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
         return;
         return;
     case ENEMY_STATE_LEAVE:
-        this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
+        this->status_flags = (s32)((this->status_flags) & ~0x1);
         break;
     }
 }
@@ -1423,7 +1423,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
         this->requested_action = 10;
         this->set_next_mode(GIBBON_STATE_REPOSITIONING);
         this->clear_intangible();
-        flags = this->status_flags & 0xFFFFFFFD;
+        flags = this->status_flags & ~0x2;
         this->status_flags = flags;
         this->substate = 0;
         this->state_timer = 0;

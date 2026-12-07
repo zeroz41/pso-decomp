@@ -233,7 +233,7 @@ void TWindowSubQuestBoardSelect::update_slot_display_flags() {
             slot_entry->flags |= 2;
         } else {
             no_slot_open = 0;
-            slot_entry->flags &= 0xFFFFFFFD;
+            slot_entry->flags &= ~0x2;
         }
         i += 1;
     } while (i < 6);
@@ -244,7 +244,7 @@ void TWindowSubQuestBoardSelect::update_slot_display_flags() {
         state_flags |= 4;
         return;
     }
-    entry_1->flags &= 0xFFFFFFFD;
+    entry_1->flags &= ~0x2;
     state_flags &= ~4;
 }
 

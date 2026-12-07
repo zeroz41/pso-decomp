@@ -91,7 +91,7 @@ void TWindowKeyBoardHard::run_task() {
                 if (current_language == LANGUAGE_JAPANESE) {
                     this->mode_label_timer = 60;
                 }
-                this->input_flags &= 0xFFFFFEFF;
+                this->input_flags &= ~0x100;
                 m_control->composition_flags &= ~0x40;
                 if (!(this->input_flags & 0x40)) {
                     m_control->load_input_mode_options();
@@ -202,33 +202,33 @@ void TWindowKeyBoardHard::update_modifier_flags() {
         if (hardware_keyboard_state.is_key_pressed(0x56) || hardware_keyboard_state.is_key_pressed(0x5B)) {
             input_flags |= 2;
         } else {
-            input_flags &= 0xFFFFFFFD;
+            input_flags &= ~0x2;
         }
     }
     if (hardware_keyboard_state.is_control_held()) {
         input_flags |= 2;
     } else {
-        input_flags &= 0xFFFFFFFD;
+        input_flags &= ~0x2;
     }
     if (hardware_keyboard_state.is_alt_held()) {
         input_flags |= 4;
     } else {
-        input_flags &= 0xFFFFFFFB;
+        input_flags &= ~0x4;
     }
     if (hardware_keyboard_state.is_menu_key_held()) {
         input_flags |= 8;
     } else {
-        input_flags &= 0xFFFFFFF7;
+        input_flags &= ~0x8;
     }
     if ((hardware_keyboard_state.get_key_state() == 2) || (hardware_keyboard_state.get_key_state() == 3)) {
         input_flags |= 1;
     } else {
-        input_flags &= 0xFFFFFFFE;
+        input_flags &= ~0x1;
     }
     if (hardware_keyboard_state.is_key_pressed(0x54) || hardware_keyboard_state.is_key_pressed(0x55)) {
         input_flags |= 0x80;
     } else {
-        input_flags &= 0xFFFFFF7F;
+        input_flags &= ~0x80;
     }
     if ((input_flags & 0x80) && (input_flags & 1)) {
         input_flags &= ~0x10;

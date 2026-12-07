@@ -460,7 +460,7 @@ void TWindowMainMenu::close_and_clear_flags() {
 }
 
 s32 TWindowMainMenu::close_active_submenu() {
-    menu_flags &= 0xFFFFFFFB;
+    menu_flags &= ~0x4;
     destroy_submenu();
     if (active_entries == NULL) {
         this->close_main_menu();

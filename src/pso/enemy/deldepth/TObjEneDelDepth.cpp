@@ -164,7 +164,7 @@ void TObjEneDelDepth::setup_draw_material_default(f32 opacity) {
 }
 
 void TObjEneDelDepth::reset_globals() {
-    model_render_flags &= 0xFFFF77DF;
+    model_render_flags &= ~0x8820;
     set_chunk_material_override_pair(NJD_FST_MASK, 0);
     set_chunk_blend(0x2500);
     set_chunk_blend(0x2500);

@@ -1652,7 +1652,7 @@ s32 TObjPlayer::end_camera_pan() {
     if (!(mode_mask & PLAYER_ACTION_MASK_SERVICE_HOLD)) {
         return 0;
     }
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFEFFFF);
+    this->actorFlags = (s32)(this->actorFlags & ~0x10000);
     return 1;
 }
 
@@ -2026,7 +2026,7 @@ s32 TObjPlayer::update_target_lock() {
         }
     } else {
         if (lock_target_id == NO_ENTITY_ID) {
-            this->actorFlags = (s32)(this->actorFlags & 0xFFEFFFFF);
+            this->actorFlags = (s32)(this->actorFlags & ~0x100000);
             return 0;
         }
         if ((target = (TObjPlayer *)find_entity_by_id(lock_target_id)) == NULL) {
@@ -2034,7 +2034,7 @@ s32 TObjPlayer::update_target_lock() {
         }
         if (lock_target_distance_sq > player_lock_release_range_sq ||
             !is_target_in_facing_cone(target->get_position_ptr())) {
-            this->actorFlags = (s32)(this->actorFlags & 0xFFEFFFFF);
+            this->actorFlags = (s32)(this->actorFlags & ~0x100000);
             return 0;
         }
     }

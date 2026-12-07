@@ -191,7 +191,7 @@ void TObjCollidable::check_object_collisions() {
     CollisionBody *contact;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags &= 0xFFB7FFFF;
+        body->flags &= ~0x480000;
         for (j = 0; j < registered_player_count; j++) {
             player = TObjPlayer::get_player_data(j);
             if (player != NULL && player->entity_id < 0x1000U) {
@@ -302,7 +302,7 @@ void TObjCollidable::mark_enemy_body_contacts() {
     s32 i;
     CollisionBody *body = bodies;
     if (body != NULL) {
-        body->flags &= 0xFFEFFFFF;
+        body->flags &= ~0x100000;
         for (i = 0; i < entity_table_count; i++) {
             actor = entity_table[i];
             if (actor == NULL) {

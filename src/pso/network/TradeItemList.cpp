@@ -338,7 +338,7 @@ void update_trade_proposal_state() {
         trade_proposal_delay = 0;
         if (trade_protocol_flags & 0x20) {
             TLobby::send_trade_proposal_result(3, 4);
-            trade_protocol_flags &= 0xFFFFFFDF;
+            trade_protocol_flags &= ~0x20;
             if (trade_main_window != NULL) {
                 trade_main_window->forward_to_child(0);
             }
@@ -361,7 +361,7 @@ void update_trade_proposal_state() {
             if (trade_main_window != NULL) {
                 trade_main_window->forward_to_child(1);
             }
-            trade_protocol_flags &= 0xFFFFFEFF;
+            trade_protocol_flags &= ~0x100;
             trade_proposal_state = 4;
         }
     } else if (!(trade_protocol_flags & 0x100)) {
@@ -433,7 +433,7 @@ s32 are_both_trade_offers_confirmed(void) {
 }
 
 void clear_local_trade_final_confirmation(void) {
-    trade_protocol_flags &= 0xFFFFFF7F;
+    trade_protocol_flags &= ~0x80;
 }
 
 void set_local_trade_final_confirmation(void) {
@@ -445,7 +445,7 @@ s32 is_local_trade_offer_confirmation_requested(void) {
 }
 
 void clear_local_trade_offer_confirmation(void) {
-    trade_protocol_flags &= 0xFFFFFFEF;
+    trade_protocol_flags &= ~0x10;
 }
 
 void set_local_trade_offer_confirmation(void) {
@@ -627,7 +627,7 @@ void handle_6xA6_modify_trade_proposal(game_subcommand *subcommand) {
 void TLobby::clear_flag400() {
     if (trade_protocol_flags & 0x400) {
         protocol_instance->send_cancel_trade();
-        trade_protocol_flags &= 0xFFFFFBFF;
+        trade_protocol_flags &= ~0x400;
     }
 }
 
@@ -720,7 +720,7 @@ void reset_trade_session() {
         trade_proposal_state = 0;
         trade_partner_meseta = 0;
         trade_proposal_delay = 0;
-        trade_protocol_flags &= 0xFFFFF80F;
+        trade_protocol_flags &= ~0x7F0;
         if (trade_message_controller != NULL) {
             trade_message_controller->finish();
         }
@@ -741,7 +741,7 @@ void reset_trade_session(const char *message) {
         trade_partner_client_id = 4;
         trade_partner_meseta = 0;
         trade_proposal_delay = 0;
-        trade_protocol_flags &= 0xFFFFF80F;
+        trade_protocol_flags &= ~0x7F0;
         TWindowCtrl::replace_submenu(local_client_id, 0x1E);
         TWindowSubTradeMessage *controller = trade_message_controller;
         if (controller != NULL) {
@@ -891,7 +891,7 @@ void handle_trade_final_confirmation(G_ModifyTradeProposal_6xA6 *proposal) {
         }
         break;
     case 4:
-        trade_protocol_flags &= 0xFFFFFDFF;
+        trade_protocol_flags &= ~0x200;
         if (trade_main_window != NULL) {
             trade_main_window->notify_child_if_present(1);
         }
@@ -908,7 +908,7 @@ void handle_trade_offer_confirmation(G_ModifyTradeProposal_6xA6 *proposal) {
         }
         break;
     case 4:
-        trade_protocol_flags &= 0xFFFFFFBF;
+        trade_protocol_flags &= ~0x40;
         if (trade_main_window != NULL) {
             trade_main_window->notify_child_if_present(0);
         }

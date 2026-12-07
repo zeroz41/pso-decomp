@@ -127,7 +127,7 @@ void TWindowMainMenu1P::update_backdrop_transition() {
         if ((((s8)transition_x) == 0) && (((s8)transition_y) == 0)) {
             flags_after = menu_flags;
             if (flags_after & 2) {
-                menu_flags = (s32)(flags_after & 0xFFFFFFFD);
+                menu_flags = (s32)(flags_after & ~0x2);
                 end_view_override();
             }
         }

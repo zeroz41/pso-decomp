@@ -158,7 +158,7 @@ s32 PlayerActionProvider::load_motion(s32 set, s32 index, s32 size, s32 aram_add
     s32 aligned;
     QuestDownloadFile *file;
     u8 *dst;
-    aligned = (size + 0x1F) & 0xFFFFFFE0;
+    aligned = (size + 0x1F) & ~0x1F;
     file = (QuestDownloadFile *)::operator new[](aligned);
     if (file == 0) {
         return 0;

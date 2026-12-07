@@ -325,7 +325,7 @@ int TWindowKeyBoardHard::is_key_held() {
 }
 
 void TWindowKeyBoardHard::clear_flag60_bit200() {
-    input_flags &= 0xfffffdff;
+    input_flags &= ~0x200;
 }
 
 void TWindowKeyBoardHard::set_flag60_bit200() {

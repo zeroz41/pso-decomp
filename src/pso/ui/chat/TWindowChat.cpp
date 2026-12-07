@@ -49,7 +49,7 @@ int TWindowChat::is_mode_bit4() {
 
 void consume_active_flag(TWindowChat *window_chat) {
     if (window_chat->is_mode_bit4()) {
-        window_chat->flags &= 0xFFFFFFEF;
+        window_chat->flags &= ~0x10;
         if (window_chat->composer != NULL) {
             window_chat->composer->flush_if_flagged();
         }
@@ -63,7 +63,7 @@ int TWindowChat::is_visible() {
 
 void consume_input_active_flag(TWindowChat *window_chat) {
     if (window_chat->is_visible()) {
-        window_chat->flags &= 0xFFFFFFDF;
+        window_chat->flags &= ~0x20;
         window_chat->open_next_input_window();
     }
 }
@@ -167,7 +167,7 @@ void TWindowChat::run_task() {
             flags |= 4;
             return;
         }
-        flags &= 0xFFFFFFFB;
+        flags &= ~0x4;
     }
 }
 
@@ -214,7 +214,7 @@ void TWindowChat::handle_chat_input() {
             context = &controller_input_state.controllers[0];
             if (test_pressed_buttons_packed(context, BUTTON_Y) &&
                 !test_previous_buttons_packed(context, get_control_button_mask(local_client_id))) {
-                flags &= 0xFFFFFFFD;
+                flags &= ~0x2;
                 close_all_children();
                 open_next_input_window();
                 if (is_mode_bit6()) {

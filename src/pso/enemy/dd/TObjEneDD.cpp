@@ -960,7 +960,7 @@ void TObjEneDD::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
 }
 
 void TObjEneDD::enable_model_depth_write() {
-    model_render_flags = (model_render_flags & 0xfffffbff);
+    model_render_flags = (model_render_flags & ~0x400);
 }
 
 void TObjEneDD::render_minimap_dot() {

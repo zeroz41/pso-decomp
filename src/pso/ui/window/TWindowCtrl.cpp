@@ -206,7 +206,7 @@ s32 is_chat_flag2_clear(const TWindowChat *chat) {
 }
 
 void TWindowChat::clear_flag1e_bit8() {
-    flags &= 0xfffffff7;
+    flags &= ~0x8;
 }
 
 void TWindowChat::set_flag1e_bit8() {
@@ -1209,7 +1209,7 @@ s32 is_player_input_active(s32 client) {
 
 void destroy_com_card_window(void) {
     TObject *object;
-    short_mail_flags &= 0xFFFFFFFD;
+    short_mail_flags &= ~0x2;
     if (TWindowCtrl::instance != NULL) {
         object = (TObject *)TWindowCtrl::instance->com_card_window;
         if (object != NULL) {

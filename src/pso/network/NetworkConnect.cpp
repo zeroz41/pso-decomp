@@ -342,7 +342,7 @@ s32 disconnect_network(void) {
     remove_default_route();
     if (connect_pending_flags & 4) {
         ppp_term();
-        connect_pending_flags &= 0xFFFFFFFB;
+        connect_pending_flags &= ~0x4;
     }
     teardown_dns();
     lobby_net_session_id = -1;
@@ -567,12 +567,12 @@ void flush_pending_flags() {
     NetLinkStatus status;
     NetWaitParam stop;
 
-    connect_pending_flags &= 0xFFFFFFFE;
+    connect_pending_flags &= ~0x1;
     teardown_dns();
     if (is_dhcp_selected()) {
         if (connect_pending_flags & 0x10) {
             DHCP_release((s16)lobby_net_session_id, lobby_local_ip_addr, 3);
-            connect_pending_flags &= 0xFFFFFFEF;
+            connect_pending_flags &= ~0x10;
             dhcp_stop();
         }
     } else if (is_pppoe_selected()) {
@@ -587,21 +587,21 @@ void flush_pending_flags() {
         }
         if (connect_pending_flags & 4) {
             ppp_term();
-            connect_pending_flags &= 0xFFFFFFFB;
+            connect_pending_flags &= ~0x4;
         }
     }
     lobby_net_session_id = -1;
     if (connect_pending_flags & 0x20) {
         loopback_shutdown();
-        connect_pending_flags &= 0xFFFFFFDF;
+        connect_pending_flags &= ~0x20;
     }
     if (connect_pending_flags & 0x40) {
         dix_term();
-        connect_pending_flags &= 0xFFFFFFBF;
+        connect_pending_flags &= ~0x40;
     }
     if (connect_pending_flags & 0x80) {
         arp_term();
-        connect_pending_flags &= 0xFFFFFF7F;
+        connect_pending_flags &= ~0x80;
     }
 }
 
@@ -640,7 +640,7 @@ void cleanup() {
     }
     if (connect_pending_flags & 8) {
         avetcp_term();
-        connect_pending_flags &= 0xFFFFFFF7;
+        connect_pending_flags &= ~0x8;
     }
     if (avetcp_work_area != NULL) {
         xfree(avetcp_work_area);
@@ -865,7 +865,7 @@ void set_default_gateway(s32 gateway) {
 void remove_default_route() {
     if (connect_pending_flags & 2) {
         route4_del(0, 0, lobby_default_gateway);
-        connect_pending_flags &= 0xFFFFFFFD;
+        connect_pending_flags &= ~0x2;
     }
 }
 

@@ -39,7 +39,7 @@ void flush_packet_send_buffer(TPacket *packet) {
     if (length > 0) {
         if (length & 3) {
             packet->m_send_size = (length + 3);
-            packet->m_send_size &= 0xFFFFFFFC;
+            packet->m_send_size &= ~0x3;
         }
         packet->send(packet->m_send_buffer, packet->m_send_size);
     }

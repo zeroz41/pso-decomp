@@ -826,7 +826,7 @@ void TObjEneBalClawBody::render() {
             select_actor_lighting(this);
             toggle_particle_effect();
             push_matrix();
-            model_render_flags &= 0xFFFFFBFF;
+            model_render_flags &= ~0x400;
             if (check_demo_mode() == 1) {
                 show_claw_arms(4);
                 post_translate_matrix(&position.x);
@@ -1100,7 +1100,7 @@ void TObjEneBalClawBody::update_return_home() {
     s16 mode;
     switch (this->state) {
     case 0:
-        this->actorFlags &= 0xFFFBFEFF;
+        this->actorFlags &= ~0x40100;
         mode = 6;
         if (this->behavior_flags & 0x01000000) {
             mode = 1;

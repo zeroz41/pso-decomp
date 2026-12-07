@@ -331,7 +331,7 @@ s16 NetIPv6CPSetInterfaceIdentifier(Ipv6cpOptions *state, u8 *ident) {
     } else {
         state->current.words[0] = 0;
         state->current.words[1] = 0;
-        state->current.mask = (s16) (state->current.mask & 0xFFFFFFFD);
+        state->current.mask = (s16) (state->current.mask & ~0x2);
     }
     return 0;
 }

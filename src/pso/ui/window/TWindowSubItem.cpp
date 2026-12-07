@@ -460,7 +460,7 @@ TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
                                                    TWindowSubStatusDisp::get_message_10(38), this->client_id);
     if (item_id == -0xFF) {
         this->add_meseta_purpose_actions(titled_window_menu);
-    } else if ((s32)(item_id & 0xFFFFFFF0) == -0x10) {
+    } else if ((s32)(item_id & ~0xF) == -0x10) {
         this->draw_slot(titled_window_menu, item_id);
     } else {
         add_item_purpose_actions(this, titled_window_menu, item_id);

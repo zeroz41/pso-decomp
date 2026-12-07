@@ -3079,7 +3079,7 @@ void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
         }
         clear_all_intangible();
         state_flags |= 4;
-        state_flags &= 0xFFFFFEFF;
+        state_flags &= ~0x100;
         position_slot = position_index;
         set_swim_direction(position_slot);
         if (position_slot == 0) {
@@ -3096,7 +3096,7 @@ void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
         state_floats[2] = 0.0f;
         state_ints[4] = 1280;
         TObjBoss7Tunnel::stop_sway();
-        state_flags &= 0xFFFFFDFF;
+        state_flags &= ~0x200;
         break;
     case ENEMY_STATE_PAD_DECIDE:
         if (state_step == 2) {

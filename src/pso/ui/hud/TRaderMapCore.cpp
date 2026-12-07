@@ -389,7 +389,7 @@ void TRaderMapCore::update_target() {
             this->view_flags |= radar_view_target_flag;
             return;
         }
-        this->view_flags &= 0xFFFFFFFE;
+        this->view_flags &= ~0x1;
     }
 }
 
