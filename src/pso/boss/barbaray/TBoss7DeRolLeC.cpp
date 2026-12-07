@@ -3983,7 +3983,7 @@ void TBoss7DeRolLeC::render() {
         joint = joints;
         i = 0;
         do {
-            if ((*joint)->is_part_active() != 0U) {
+            if ((*joint)->is_part_active() != 0) {
                 hide_joint_polygons(i);
             }
             i += 1;

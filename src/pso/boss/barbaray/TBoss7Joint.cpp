@@ -99,7 +99,7 @@ void TBoss7Joint::run_task() {
 
 void TBoss7Joint::run_hit_reaction() {
     s32 damage = hpmax - hp;
-    if (is_part_active() != 0U) {
+    if (is_part_active() != 0) {
         TBoss7DeRolLeC::spawn_offset_particle(&position, 15.0f, 12.0f);
         static_cast<TBoss7DeRolLeC *>(m_up)->apply_damage_and_set_effect(damage, attacker_id);
     } else {
@@ -150,7 +150,7 @@ void TBoss7Joint::init_boss_stats() {
     play_sound_effect(0x3A312, &position, 0, 0);
 }
 
-int TBoss7Joint::is_part_active() {
+u32 TBoss7Joint::is_part_active() {
     return part_flags & 0x1;
 }
 
