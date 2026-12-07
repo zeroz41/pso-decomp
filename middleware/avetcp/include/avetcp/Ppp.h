@@ -44,7 +44,8 @@ void ipcp_finish_termination(PppFsm *fsm);
 void fsm_lowerdown(PppFsm *fsm);
 /* The PPP open paths pass 0; the argument is ignored. */
 s32 ppp_init_protocols(s32 ignored);
-s16 ppp_begin_connect(s32 ignored, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, char *modem_name, s32 no_modem);
+/* settingN is mapped into settings[N] of the transport open request. */
+s16 ppp_begin_connect(s32 ignored, s32 setting0, s32 setting1, s32 setting2, s32 setting4, s32 setting5, char *modem_name, s32 no_modem);
 s16 ppp_fsm_send_packet(PppFsm *fsm, u8 code, int reply_identifier, PppFrame *payload);
 s16 fsm_send_config_request(PppFsm *fsm);
 void fsm_open(PppFsm *fsm);
