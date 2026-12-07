@@ -1537,7 +1537,6 @@ pso/ui/chat/ChatShortcuts.cpp
 pso/ui/chat/SymbolChatCommand.cpp
 pso/network/protocol/choice_search.cpp
 pso/effect/TDuelEffectCtrl.cpp
-pso/enemy/flower/TObjEneRe2FlowerStates.cpp
 pso/network/LegacyEnemyKill.cpp
 pso/enemy/nanodrago/TObjNanoDragoSingleBeam.cpp
 pso/system/TScreenFadeController.cpp

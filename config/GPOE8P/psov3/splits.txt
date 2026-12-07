@@ -1431,16 +1431,13 @@ pso/enemy/flower/TObjEneRe2Flower_Render.cpp:
 	.text       start:0x800C20D0 end:0x800C2A88
 	.sdata2     start:0x805D9FA0 end:0x805D9FC8
 
-pso/enemy/flower/TObjEneRe2FlowerStates.cpp:
-	.text       start:0x800C2A88 end:0x800C3088
-	.sdata2     start:0x805D9FC8 end:0x805DA000
-
 pso/enemy/flower/TObjEneRe2Flower.cpp:
-	.text       start:0x800C3088 end:0x800C45AC
+	.text       start:0x800C2A88 end:0x800C45AC
 	.rodata     start:0x8043BBD0 end:0x8043BC10
 	.data       start:0x80493078 end:0x804933D8
 	.sdata      start:0x805D2A48 end:0x805D2A50
 	.sbss       start:0x805D5170 end:0x805D5188
+	.sdata2     start:0x805D9FC8 end:0x805DA000
 
 pso/enemy/flower/TObjEneRe2Flower_Bomb.cpp:
 	.text       start:0x800C45AC end:0x800C4B78

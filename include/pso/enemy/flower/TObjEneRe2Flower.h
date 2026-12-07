@@ -78,7 +78,7 @@ struct NpcAnimationBinding;
 struct TObjMotionAction;
 
 // The flower's shared tables and literals. FlowerRe2Data.cpp defines the names, the binding, the
-// stat block ids and the curse's hit; TObjEneRe2FlowerStates.cpp the float tuning;
+// stat block ids and the curse's hit;
 // TObjEneRe2Flower.cpp the motion table and the chunk node callback's state.
 extern TObjMotionAction re2_flower_animation_descriptors[8];
 extern const NpcAnimationBinding re2_flower_animation_binding;
@@ -101,18 +101,10 @@ extern const u32 re2_flower_param_ids[3];
 // The curse's hit on a target that is not a player.
 extern const DirectAttackPayload flower_curse_attack[1];
 
-extern const f32 re2_flower_lose_target_distance;
-extern const f32 re2_flower_attack_distance;
-extern const f32 re2_flower_track_timeout;
-extern const f32 re2_flower_retarget_margin;
 // The tower variant's self-destruct blast and the draw_ground_shadow scales of render and render_demo.
 extern const DragonAttackParams re2_flower_tower_attack_params;
 extern const Vec re2_flower_shadow_scale[];
 extern const Vec re2_flower_demo_shadow_scale[];
-extern const f32 re2_flower_acquire_range;
-extern const f32 re2_flower_player_range_sq;
-extern const f32 re2_flower_body_center_height;
-extern const f32 re2_flower_rare_chance; // 0.002
 
 // State of the chunk node callback update_effect_sequence: the node counter, the head yaw
 // applied at node 1 and the two points transformed at node 14.
