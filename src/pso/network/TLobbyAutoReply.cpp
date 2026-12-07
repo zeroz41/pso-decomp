@@ -49,8 +49,8 @@ void set_short_mail_text(char *text) {
     char *mail_text;
     mail_text = get_character_save_record((0xFFFFU))->short_mail_text;
     mask_profanity_words(text, get_shared_text_buffer());
-    strncpy(mail_text, get_shared_text_buffer(), 171);
-    mail_text[171] = 0;
+    strncpy(mail_text, get_shared_text_buffer(), SHORT_MAIL_TEXT_SIZE - 1);
+    mail_text[SHORT_MAIL_TEXT_SIZE - 1] = 0;
     auto_reply_flags |= 4;
     if (is_active()) {
         set_flag_bit0(1);

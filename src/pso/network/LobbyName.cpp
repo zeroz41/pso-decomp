@@ -25,6 +25,6 @@ s32 start_lobby_name_request() {
 
 void receive_lobby_name(char *name) {
     clear_lobby_name();
-    strncpy(lobby_name, name, 16);
-    lobby_name[16] = 0;
+    strncpy(lobby_name, name, LOBBY_NAME_LENGTH);
+    lobby_name[LOBBY_NAME_LENGTH] = 0;
 }

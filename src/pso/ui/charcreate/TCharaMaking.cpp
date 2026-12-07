@@ -63,8 +63,8 @@ void invalidate_creation_visual_record(void) {
 }
 
 void copy_char_name(const char *name) {
-    strncpy(character_creation_name_buffer, name, 12);
-    character_creation_name_buffer[12] = 0;
+    strncpy(character_creation_name_buffer, name, CHARACTER_NAME_LENGTH);
+    character_creation_name_buffer[CHARACTER_NAME_LENGTH] = 0;
 }
 
 void select_char_menu() {

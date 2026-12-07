@@ -133,8 +133,8 @@ TObjCMMainMenu::TObjCMMainMenu(TObject *parent) : TObject(parent) {
     if (!(character->flags & 0xA) && character->classId == get_creation_visual_record()->classId) {
         copy_player_visual_record((disp_data_part2 *)character, (disp_data_part2 *)get_creation_visual_record());
     }
-    strncpy(character->name, (const char *)get_name_buffer(), 12);
-    character->name[12] = 0;
+    strncpy(character->name, (const char *)get_name_buffer(), CHARACTER_NAME_LENGTH);
+    character->name[CHARACTER_NAME_LENGTH] = 0;
     character->extraModel = 0;
     character->flags &= ~0xA;
     if (character->section == -1) {
@@ -1815,7 +1815,7 @@ void TObjCMName::run_task() {
     ticks++;
     if (initialized == 0) {
         if (ticks > 1) {
-            kb = new TKeyBoardControl(this, 12, 0, 0, TChCrEffCtrlPl::get_clamped_player_index());
+            kb = new TKeyBoardControl(this, CHARACTER_NAME_LENGTH, 0, 0, TChCrEffCtrlPl::get_clamped_player_index());
             keyboard = kb;
             (keyboard)->set_text((char *)appearance->name);
             scale = TObjCMMainMenu::get_scale();
@@ -1839,19 +1839,19 @@ void TObjCMName::run_task() {
         if ((keyboard)->is_confirmed()) {
             buf = (char *)(keyboard)->realloc_buffer();
             sound = 0x53704;
-            strncpy(name, buf, 12);
-            name[12] = 0;
+            strncpy(name, buf, CHARACTER_NAME_LENGTH);
+            name[CHARACTER_NAME_LENGTH] = 0;
             if (TObjCMMainMenu::validate_character_name((s8 *)name) == 0) {
                 sound = 0x5280D;
             }
             if (is_name_rejected(name)) {
                 sound = 0x52608;
-                strncpy(name, (char *)appearance->name, 12);
-                name[12] = 0;
+                strncpy(name, (char *)appearance->name, CHARACTER_NAME_LENGTH);
+                name[CHARACTER_NAME_LENGTH] = 0;
             }
             copy_char_name(name);
-            strncpy((char *)appearance->name, name, 12);
-            appearance->name[12] = 0;
+            strncpy((char *)appearance->name, name, CHARACTER_NAME_LENGTH);
+            appearance->name[CHARACTER_NAME_LENGTH] = 0;
             delete[] buf;
             play_sound_effect(sound, 0, 0, 0);
             TObjCMMainMenu::clear_task_state();

@@ -148,9 +148,11 @@ union packet {
 
 // 8A: the name of the lobby the client is in, the answer to TProtocol::send_lobby_name_request.
 // start_lobby_name_request installs receive_lobby_name as the handler before it asks.
+enum LobbyNameLength { LOBBY_NAME_LENGTH = 16 };
+
 struct TRecvLobbyName {
     packet_header header;
-    char name[16];
+    char name[LOBBY_NAME_LENGTH];
 
     void bswap();
 };

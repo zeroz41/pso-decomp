@@ -22,6 +22,10 @@ struct BattleRecord {
 
 LAYOUT_ASSERT(BattleRecord_size, sizeof(BattleRecord) == 0x1C);
 
+// A short mail (and the auto-reply, which is one) or an info board text: up to 171 characters and
+// a terminator.
+enum ShortMailTextSize { SHORT_MAIL_TEXT_SIZE = 172 };
+
 // The parts of a character's save record that are read by name.
 struct CharacterSaveRecord {
     CharacterSaveRecord();
@@ -56,8 +60,8 @@ struct CharacterSaveRecord {
     u8 guild_card[144];
     SymbolChatPreset symbol_chat_presets[12];
     ChatShortcut chat_shortcuts[20];
-    char short_mail_text[172]; // the auto-reply text
-    char info_board_text[172];
+    char short_mail_text[SHORT_MAIL_TEXT_SIZE]; // the auto-reply text
+    char info_board_text[SHORT_MAIL_TEXT_SIZE];
     // Battle results sent with the character data (61/98) and shown in the lobby.
     BattleRecord online_battle;
     // Challenge mode records; the 6x7C packet carries a copy.

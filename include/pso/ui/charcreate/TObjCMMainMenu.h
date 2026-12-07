@@ -126,6 +126,10 @@ void enable_dressing_room_mode(void);
 void clear_creation_name_buffer(void);
 void disable_dressing_room_mode(void);
 void init_creation_menu_scene(void);
+
+// A character's name: up to 12 characters (the creation name screen's keyboard limit).
+enum CharacterNameLength { CHARACTER_NAME_LENGTH = 12 };
+
 // The name typed on the creation name screen.
 extern char character_creation_name_buffer[24];
 // Set while character creation runs as the dressing room.
