@@ -158,7 +158,7 @@ void TAdMcSelectCursorGC::render() {
 void TAdMcSelectCursorGC::render_cursor() {
     begin_screen_draw(1);
     set_texture_list(reinterpret_cast<NJS_TEXLIST *>(TAdMcSelectCursorGC::texture_entry));
-    set_draw_texture_and_color(0, ((this->cursor_alpha << 24) | 0xFF0000 | 0xFFFF));
+    set_draw_texture_and_color(0, (this->cursor_alpha << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(&quads[0].x0, 0.9f);
     end_screen_draw();
 }

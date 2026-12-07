@@ -65,13 +65,13 @@ LAYOUT_ASSERT(SyncItemHeaderFloorCounts,
 
 void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
     for (s32 i = 0; i < ARRAY_COUNT(header->next_drop_number_per_floor); ++i) {
-        bswap_16((&header->next_drop_number_per_floor[i]));
+        bswap_16(&header->next_drop_number_per_floor[i]);
     }
     for (s32 i = 0; i < CLIENT_SLOT_COUNT; ++i) {
-        bswap_32((&header->next_item_id_per_player[i]));
+        bswap_32(&header->next_item_id_per_player[i]);
     }
     for (s32 i = 0; i < ARRAY_COUNT(header->floor_item_count_per_floor); ++i) {
-        bswap_32((&header->floor_item_count_per_floor[i]));
+        bswap_32(&header->floor_item_count_per_floor[i]);
     }
 }
 

@@ -87,11 +87,11 @@ void WindowTextEntry::render(WindowDrawContext *context) {
         if (len > reveal_pos) {
             len = reveal_pos;
         }
-        set_text_draw_params(context, (!(flags & 0x100)), (flags & 0x80), scale, clip);
+        set_text_draw_params(context, !(flags & 0x100), flags & 0x80, scale, clip);
         if (flags & 4) {
             fully_shown = draw_small_font_string_clipped((f32 *)&pt, text, color, len);
         } else {
-            fully_shown = draw_window_text((f32 *)&pt, text, color, ((flags >> 9) & 1), len);
+            fully_shown = draw_window_text((f32 *)&pt, text, color, (flags >> 9) & 1, len);
         }
         if (fully_shown != 0) {
             flags |= 0x10;

@@ -17,5 +17,5 @@ TItemToolTechniqueDisk::~TItemToolTechniqueDisk() {}
 void TItemToolTechniqueDisk::apply_use_effect() {
     u8 item_index;
     item_index = (s32)get_item_index();
-    set_owner_technique_level(((s16)(get_technique() & 0xFF)), ((s16)(item_index & 0xFFFFFFFFu)));
+    set_owner_technique_level((s16)(get_technique() & 0xFF), (s16)(item_index & 0xFFFFFFFFu));
 }

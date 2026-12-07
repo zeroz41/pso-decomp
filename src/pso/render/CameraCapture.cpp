@@ -686,7 +686,7 @@ void TLiveCameraView::render_shadows() {
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
         GXSetScissor(0, 0, 640, 480);
         Vec up = { 0.0f, 1.0f, 0.0f };
-        set_perspective_projection_from_fov((camera_ctrl_instance->fov), 1.1333334f, 1.0f, 21000.0f);
+        set_perspective_projection_from_fov(camera_ctrl_instance->fov, 1.1333334f, 1.0f, 21000.0f);
         set_camera_look_at(&eye, &target, &up);
         if (camera_ctrl_instance != NULL) {
             Vec dir;

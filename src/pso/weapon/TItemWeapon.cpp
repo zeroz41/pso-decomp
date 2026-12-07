@@ -84,7 +84,7 @@ void TItemWeapon::set_weapon_category_flags() {
 
 void TItemWeapon::drain_owner_hp_fraction(f32 fraction) {
     if (owner != NULL) {
-        subtract_actor_hp(owner, (fraction * (f32)((TObjChara *)owner)->get_hpmax()));
+        subtract_actor_hp(owner, fraction * (f32)((TObjChara *)owner)->get_hpmax());
     }
 }
 
@@ -462,7 +462,7 @@ s32 TItemWeapon::launch_shot(Vec *origin, s32 target, s32 angle, s32 apply) {
                         hit.weapon = this->get_item_id();
                         hit.collider = last_entry->get_captured_target_collider_index();
                         hit.damage = owner->query_extended_state();
-                        spawn_item_attacker(tl_05, origin, ((s32)flight_frames), &hit);
+                        spawn_item_attacker(tl_05, origin, (s32)flight_frames, &hit);
                         launched = 1;
                         this->restore_action_type();
                     }
@@ -999,7 +999,7 @@ void TItemWeapon::draw_weapon_model() {
         } else {
             visible = this->update_object_view_visibility(400.0f, 20.0f);
         }
-        set_texlist((this->texlist));
+        set_texlist(this->texlist);
         push_matrix_from(this->owner->get_joint_matrix((s8)get_attach_joint()));
         if ((visible != 0) && !this->is_hidden()) {
             weapon_render_callback_object = this;

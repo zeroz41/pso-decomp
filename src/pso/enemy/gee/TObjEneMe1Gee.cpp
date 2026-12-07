@@ -1512,7 +1512,7 @@ void TObjEneMe1Gee::state_regroup(s32 mode) {
         this->status_flags &= 0xFFBFFFFF;
         this->set_intangible();
         if (this->kind == 1) {
-            this->leader = (TObjEneMe1Gee *)find_entity_by_id((this->leader_id));
+            this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
             (this->leader)->set_flag3c8_bit8();
         }
         this->attack_count = 0;

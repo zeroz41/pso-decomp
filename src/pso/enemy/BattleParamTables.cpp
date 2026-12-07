@@ -546,7 +546,7 @@ void load_battle_param_entry(void) {
         read_disc_file(name, file);
         idx = battle_parameter_difficulty;
         bank = (dst = battle_parameter_buffer);
-        move_data(((dst->stats)), (file->stats[idx]), sizeof(dst->stats));
+        move_data(dst->stats, file->stats[idx], sizeof(dst->stats));
         {
             player_stats *p = dst->stats;
             s32 i;
@@ -555,7 +555,7 @@ void load_battle_param_entry(void) {
                 p++;
             }
         }
-        move_data(((bank->attacks)), ((u8 *)file->attacks + idx * sizeof(dst->attacks)), sizeof(dst->attacks));
+        move_data(bank->attacks, (u8 *)file->attacks + idx * sizeof(dst->attacks), sizeof(dst->attacks));
         {
             AttackParams *p = bank->attacks;
             s32 i;
@@ -564,7 +564,7 @@ void load_battle_param_entry(void) {
                 p++;
             }
         }
-        move_data(((bank->resistances)), ((u8 *)file->resistances + idx * sizeof(dst->resistances)),
+        move_data(bank->resistances, (u8 *)file->resistances + idx * sizeof(dst->resistances),
                   sizeof(dst->resistances));
         {
             s32 i;
@@ -574,7 +574,7 @@ void load_battle_param_entry(void) {
                 p++;
             }
         }
-        move_data(((bank->movement)), ((u8 *)file->movement + idx * sizeof(dst->movement)), sizeof(dst->movement));
+        move_data(bank->movement, (u8 *)file->movement + idx * sizeof(dst->movement), sizeof(dst->movement));
         {
             s32 i;
             BattleMovementParams *p = bank->movement;

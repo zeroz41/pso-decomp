@@ -243,7 +243,7 @@ void *read_ninja_chunk(const u8 *file, u32 *offset, u32 *type, void *destination
     if (size_out != 0) {
         *size_out = size;
     }
-    move_data((buf), (p), size);
+    move_data(buf, p, size);
     DCFlushRange(buf, size);
     p += size;
     *offset += size;
@@ -262,7 +262,7 @@ next:
         p += 8;
         *offset += 4;
         while (size != 0) {
-            move_data(((&b0)), (p), 1);
+            move_data(&b0, p, 1);
             p++;
             *offset += 1;
             size--;
@@ -273,18 +273,18 @@ next:
                 off = b0 & 0x3F;
                 break;
             case 0x80:
-                move_data(((&b1)), (p), 1);
+                move_data(&b1, p, 1);
                 p++;
                 size--;
                 *offset += 1;
                 off = ((b0 << 8) & 0x3F00) | b1;
                 break;
             case 0xC0:
-                move_data(((&b1)), (p), 1);
+                move_data(&b1, p, 1);
                 size--;
-                move_data(((&b2)), (p + 1), 1);
+                move_data(&b2, p + 1, 1);
                 size--;
-                move_data(((&b3)), (p + 2), 1);
+                move_data(&b3, p + 2, 1);
                 p += 3;
                 size--;
                 *offset += 3;
@@ -352,8 +352,8 @@ void draw_polygon_2d(NJS_POINT2COL *poly, s32 count, u32 flags, f32 depth) {
         tmp.tex = poly->tex;
         tmp.num = 2;
         draw_color_lines(poly, count, flags | 0x10, depth);
-        copy_vec2((&v[0]), &poly->p[0]);
-        copy_vec2((&v[1]), &poly->p[poly->num - 1]);
+        copy_vec2(&v[0], &poly->p[0]);
+        copy_vec2(&v[1], &poly->p[poly->num - 1]);
         copy_u32(&c[0].color, &poly->col[0].color);
         copy_u32(&c[1].color, &poly->col[poly->num - 1].color);
         draw_color_lines(&tmp, 2, flags, depth);

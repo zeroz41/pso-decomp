@@ -95,7 +95,7 @@ void TMotorcycle::render() {
             set_texture_list(motorcycle_texture_list);
             push_matrix();
             post_translate_matrix(&position.x);
-            rotate_matrix_yxz(0, (this->rotation.x), (this->rotation.y), (this->rotation.z));
+            rotate_matrix_yxz(0, this->rotation.x, this->rotation.y, this->rotation.z);
             draw_ginja_object(get_bml_model(motorcycle_bml_resource, model_index));
             pop_matrix();
         }

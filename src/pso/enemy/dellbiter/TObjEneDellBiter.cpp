@@ -1185,7 +1185,7 @@ void TObjEneDellBiter::update_howl_state(s32 reason) {
                     }
                 }
             } else if (is_passing_frame(1.0f)) {
-                effect = (TParticleCtrl *)create_particle_emitter((&position), 529);
+                effect = (TParticleCtrl *)create_particle_emitter(&position, 529);
             }
             if (is_passing_frame(11.0f)) {
                 this->confuse_nearby_players();

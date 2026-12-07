@@ -173,7 +173,7 @@ s16 ipv4_input(u8 *ip, s16 len, s16 iface)
     set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, ip);
     pkt->fragment_count++;
     pkt->fragments[pkt->fragment_count].length = data_len;
-    set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, (ip + hlen));
+    set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, ip + hlen);
     pkt->fragment_count++;
     reassembled = 0;
   }
@@ -458,7 +458,7 @@ s16 AT_IP4_Forward(u32 dst, u32 src, u8 *pkt, s16 len, s16 iface)
     rec->fragment_count = 0;
     rec->total_bytes = len;
     rec->fragments[rec->fragment_count].length = len;
-    set_value_and_enable(&rec->fragments[rec->fragment_count].buffer, (pkt + hlen));
+    set_value_and_enable(&rec->fragments[rec->fragment_count].buffer, pkt + hlen);
     rec->fragment_count += 1;
     rec->total_bytes += hlen;
     rec->fragments[rec->fragment_count].length = hlen;

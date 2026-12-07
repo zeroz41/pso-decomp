@@ -156,7 +156,7 @@ void TObjEneRecon::init_state() {
     set_action_table(recon_animation_entries);
     set_motion_list(recon_recobox_static_instance->motions);
     this->requested_action = 0;
-    set_animation((this->requested_action));
+    set_animation(this->requested_action);
     set_requested_action((int)this->requested_action);
     reset_hp(recon_base_params, recon_attack_params, recon_resistance_params);
     add_machine_attribute();

@@ -192,12 +192,12 @@ s16 icmp_send(u8 type, u8 code, u32 src, u32 dst, NetPacket *pkt) {
 
     switch (type) {
     case 0:
-        set_value_and_enable((&ref), &hdr);
+        set_value_and_enable(&ref, &hdr);
         netbuf_copy_by_ref(&ref, &pkt->fragments[pkt->fragment_count - 1].buffer, sizeof(hdr));
         netbuf_ref_advance(&pkt->fragments[pkt->fragment_count - 1].buffer, sizeof(hdr));
         pkt->fragments[pkt->fragment_count - 1].length -= sizeof(hdr);
         pkt->fragments[pkt->fragment_count].length = sizeof(hdr);
-        set_value_and_enable((&pkt->fragments[pkt->fragment_count].buffer), &hdr);
+        set_value_and_enable(&pkt->fragments[pkt->fragment_count].buffer, &hdr);
         pkt->fragment_count++;
         break;
     default:
@@ -206,7 +206,7 @@ s16 icmp_send(u8 type, u8 code, u32 src, u32 dst, NetPacket *pkt) {
     hdr.type = type;
     hdr.code = code;
     hdr.checksum = 0;
-    hdr.checksum = calc_ip_checksum((pkt), 1);
+    hdr.checksum = calc_ip_checksum(pkt, 1);
     if (AT_IP4_Send(pkt, dst, src, 0, 0, 0, 1)) {
         return -1;
     }

@@ -252,7 +252,7 @@ void TObjEneMorfos::run_task() {
         this->update_action_state();
         if (morfos_body_scroll_tick != actor_frame_tick) {
             morfos_body_scroll_tick = actor_frame_tick;
-            scroll_chunk_plist_uvs(morfos_body_scroll_polygons, (s16)((s16)texture_scroll), 0, 2);
+            scroll_chunk_plist_uvs(morfos_body_scroll_polygons, (s16)(s16)texture_scroll, 0, 2);
         }
         if (morfos_wall_scroll_tick != actor_frame_tick) {
             morfos_wall_scroll_tick = actor_frame_tick;
@@ -420,7 +420,7 @@ s32 TObjEneMorfos::select_target_in_view() {
         VecCopy(&v, &p->position);
         subtract_vector(&v, &body_center);
         v.y = 0.0f;
-        d = normalize_vector_xz((&v));
+        d = normalize_vector_xz(&v);
         if (d < 400.0f && d > best && __fmadds(dx, v.x, dz * v.z) > cosLim &&
             csnLookAt(&body_center, &p->body_center) == 0) {
             id = p->get_entity_id();

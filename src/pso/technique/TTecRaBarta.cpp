@@ -211,7 +211,7 @@ void TTecRaBarta::run_task() {
         queue_destruction();
         return;
     }
-    this->source = find_entity_by_id((this->sourceId));
+    this->source = find_entity_by_id(this->sourceId);
     if (this->source == NULL) {
         queue_destruction();
         return;

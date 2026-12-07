@@ -45,7 +45,7 @@ TWindowTradeRequest::~TWindowTradeRequest() {
         reinterpret_cast<TWindowMessageYesNo *>(dialog)->close();
         dialog = NULL;
     }
-    TWindowCtrl::show_client_lock_on_window((local_client_id));
+    TWindowCtrl::show_client_lock_on_window(local_client_id);
     TWindowCtrl::enable_client_main_menu(local_client_id);
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {

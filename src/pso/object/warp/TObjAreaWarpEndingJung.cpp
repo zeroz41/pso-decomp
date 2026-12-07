@@ -592,10 +592,10 @@ void TObjAreaWarp::handle_area_selection() {
 }
 
 void TObjAreaWarp::confirm_area_transfer(TObjPlayer *player) {
-    floor_transition_state.set_next_floor(this->dest_floor, (int)(get_floor_map_terrain(this->dest_floor)));
+    floor_transition_state.set_next_floor(this->dest_floor, (int)get_floor_map_terrain(this->dest_floor));
     mark_area_change_pending();
     send_inter_level_warp_all(floor_transition_state.get_next_floor());
-    send_6x21_inter_level_warp(player, (floor_transition_state.get_next_floor()));
+    send_6x21_inter_level_warp(player, floor_transition_state.get_next_floor());
     play_sound_effect(0x40003205, NULL, 0, 0);
 }
 
@@ -683,7 +683,7 @@ void TObjAreaWarpForest::render() {
         while (m != NULL) {
             push_matrix();
             post_translate_matrix(m->pos);
-            rotate_matrix_zyx(NULL, (m->ang[0]), (m->ang[1]), (m->ang[2]));
+            rotate_matrix_zyx(NULL, m->ang[0], m->ang[1], m->ang[2]);
             rotate_matrix_x(NULL, static_cast<s32>(beam_rotation));
             draw_ginja_model(m->model);
             pop_matrix();
@@ -770,7 +770,7 @@ void TObjAreaWarpQuest::render() {
         while (m != NULL) {
             push_matrix();
             post_translate_matrix(m->pos);
-            rotate_matrix_zyx(NULL, (m->ang[0]), (m->ang[1]), (m->ang[2]));
+            rotate_matrix_zyx(NULL, m->ang[0], m->ang[1], m->ang[2]);
             rotate_matrix_x(NULL, static_cast<s32>(beam_rotation));
             draw_ginja_model(m->model);
             pop_matrix();

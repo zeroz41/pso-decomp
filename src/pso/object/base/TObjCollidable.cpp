@@ -658,7 +658,7 @@ s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *, Collis
     }
     VecCopy(&displacement, &contact->center);
     subtract_vector(&displacement, &actor->prev_position);
-    angle = angle_diff_s16((RADIANS_TO_ANGLE * atan2_float(displacement.x, displacement.z)), actor->rotation.y);
+    angle = angle_diff_s16(RADIANS_TO_ANGLE * atan2_float(displacement.x, displacement.z), actor->rotation.y);
     if ((s32)angle < ANGLE_DEGREES(90)) {
         tangent_scale = 0.25f;
         turn = ANGLE_DEGREES(90);

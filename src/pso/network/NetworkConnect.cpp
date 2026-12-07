@@ -577,7 +577,7 @@ void flush_pending_flags() {
         }
     } else if (is_pppoe_selected()) {
         if (lobby_net_session_id != -1) {
-            if_down(((s16)lobby_net_session_id), 0);
+            if_down((s16)lobby_net_session_id, 0);
             stop.wait = 0;
             ppp_stop(&stop);
             do {

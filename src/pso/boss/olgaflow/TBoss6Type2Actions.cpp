@@ -433,7 +433,7 @@ void TBoss6Type2::update_iai() {
             idx = n % 3;
             idx = ((random_factor & 1) + idx);
             idx = (idx + 1) % 3;
-            set_action_state((idx + ((grp - 1) * 3) + BOSS6_TYPE2_ACTION_IAI_L));
+            set_action_state(idx + ((grp - 1) * 3) + BOSS6_TYPE2_ACTION_IAI_L);
             break;
         }
     }

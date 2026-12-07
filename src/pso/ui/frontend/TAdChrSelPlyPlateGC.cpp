@@ -300,7 +300,7 @@ s32 TAdMultiPlyChrSelectGC::is_controller_connected(s32 port) {
     if ((port < 0) || (port > ARRAY_COUNT(multiplayer_controller_device_codes) - 1)) {
         return 0;
     }
-    return *(s32 *)((s8 *)(*(s32 **)((s8 *)(get_pad_slot(multiplayer_controller_device_codes[port])) + 0x30)) + 0) & 1;
+    return *(s32 *)((s8 *)(*(s32 **)((s8 *)get_pad_slot(multiplayer_controller_device_codes[port]) + 0x30)) + 0) & 1;
 }
 
 void TAdChrSelPlyPlateGC::show_selected_slot_tags() {
@@ -828,7 +828,7 @@ void TAdChrSelPlyPlateGC::draw_slot_tags() {
     u32 i;
     for (i = 0; i < ARRAY_COUNT(multi_ply_chr_select_tag_shown); i++) {
         if (multi_ply_chr_select_tag_shown[i] == 1) {
-            s32 alpha = (s32)(__fmadds(255.0f, multi_ply_chr_select_tag_alpha[i], 0.5f));
+            s32 alpha = (s32)__fmadds(255.0f, multi_ply_chr_select_tag_alpha[i], 0.5f);
             begin_screen_draw(1);
             set_texture_list(chr_sel_plate_texlist);
             set_draw_texture_and_color(0, (alpha << 24) | 0xFFFFFF);

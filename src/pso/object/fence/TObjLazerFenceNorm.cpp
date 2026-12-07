@@ -199,7 +199,7 @@ void TObjLazerFenceNorm::draw_model() {
 void TObjLazerFenceNorm::draw_animated_beam() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(beam_part_models); i++) {
-        set_ginja_model_texture_slot(beam_part_models[i], (lazer_fence_texture_slots[scale_level]));
+        set_ginja_model_texture_slot(beam_part_models[i], lazer_fence_texture_slots[scale_level]);
     }
     set_texture_list(lazer_fence_norm_texture_list);
     push_matrix();

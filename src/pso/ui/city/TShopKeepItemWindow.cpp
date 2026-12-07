@@ -221,7 +221,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
     }
     if (this->confirm_window == NULL) {
         this->confirm_window =
-            create_yes_no_window(get_window_layout_position(43), (this->player->get_entity_id()), NULL, NULL);
+            create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
         this->confirm_window->set_ready_flag();
         f32 scale = get_scale();
         this->confirm_window->set_position_xy(get_scale(), scale);

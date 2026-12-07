@@ -88,7 +88,7 @@ void draw_bottom_bar() {
     buffer_8[6] = 0.5f;
     buffer_8[7] = 1.0f;
     do {
-        draw_textured_quad_at_depth((&buffer_8[0]), 0.5f);
+        draw_textured_quad_at_depth(&buffer_8[0], 0.5f);
         i += 1;
         buffer_8[0] += 64.0f;
         buffer_8[2] += 64.0f;

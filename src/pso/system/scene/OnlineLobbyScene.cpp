@@ -347,7 +347,7 @@ void run_main_frame() {
     take_snapshot();
     run_challenge_frame();
     if ((TLobby::connection_lost == 0) &&
-        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
+        (poll_memcard_result((int)(s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != -1)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -400,7 +400,7 @@ void run_lobby_frame() {
     noop();
     take_snapshot();
     if ((TLobby::connection_lost == 0) &&
-        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
+        (poll_memcard_result((int)(s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != -1)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {

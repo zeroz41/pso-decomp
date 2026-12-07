@@ -275,7 +275,7 @@ void TObjEneMe3SinowZoaReal::init_enemy() {
     motion_flags = 0;
     this->set_action_table(me3_sinow_zoa_animation_descriptors);
     this->set_motion_list(me3_sinow_zoa_bml_resource->motions);
-    set_animation((this->requested_action));
+    set_animation(this->requested_action);
     kind = this->kind_index;
     reset_hp(me3_sinow_zoa_base_params_by_variant[kind], me3_sinow_zoa_attack_params_by_variant[kind],
              me3_sinow_zoa_resistance_params_by_variant[kind]);
@@ -1527,7 +1527,7 @@ void TObjEneMe3SinowZoa::state_knockback(s32 mode) {
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
         VecCopy(&v, &velocity);
-        len = normalize_vector_xz((&v));
+        len = normalize_vector_xz(&v);
         this->move_clamped_on_ground(v.x, v.z, len);
         this->velocity.x *= 0.8f;
         this->velocity.z *= 0.8f;
@@ -2047,7 +2047,7 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
                 }
                 if (angle < this->attack_params->attack_angle / 2 && this->current_target != NULL) {
                     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
-                        TTecRaBarta::create(this, (&out), (&this->position),
+                        TTecRaBarta::create(this, &out, &this->position,
                                             TObjEneDD::clamp_frame_index(
                                                 me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
                     } else {

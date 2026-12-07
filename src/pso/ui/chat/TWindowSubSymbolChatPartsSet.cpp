@@ -81,8 +81,8 @@ void TWindowSubSymbolChatPartsSet::render() {
     WindowDrawContext *c_arg;
 
     c_arg = reinterpret_cast<WindowDrawContext *>(draw_default_entry());
-    copy_vec2((&saved_pos), &c_arg->inner_x);
-    copy_vec2((&saved_scale), c_arg->scale);
+    copy_vec2(&saved_pos, &c_arg->inner_x);
+    copy_vec2(&saved_scale, c_arg->scale);
     if (c_arg->open_tick < 0) {
         c_arg->scale[0] = (f32)((f32)this->open_tick / 7.5f);
         c_arg->scale[1] = c_arg->scale[0];
@@ -95,8 +95,8 @@ void TWindowSubSymbolChatPartsSet::render() {
     c_arg->scale[1] = (f32)(ctx * this->scale);
     draw_visible_window_entries(this, &this->entry_list, c_arg);
     this->draw_selected_part_cursor(c_arg);
-    copy_vec2((&c_arg->inner_x), &saved_pos);
-    copy_vec2((c_arg->scale), &saved_scale);
+    copy_vec2(&c_arg->inner_x, &saved_pos);
+    copy_vec2(c_arg->scale, &saved_scale);
     this->heading_display->render(c_arg);
 }
 
@@ -256,7 +256,7 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
     SymbolChatPreset *instance;
     result_out = result;
     scale = 2.0f;
-    if (((s32)(*result)) == 1) {
+    if (((s32)*result) == 1) {
         cursor_x = 20;
         cursor_y = 32;
     } else {

@@ -1077,7 +1077,7 @@ void TObjEneMoja::update_technique_state() {
                         rotate_vector_by_matrix(0, &dir, &dir);
                         pop_matrix();
                     }
-                    new TTecZondeEff(tl_07, &pos, &dir, 0x14000000, 20, (f32)(attack_params->get_attack_range()), 1.8f);
+                    new TTecZondeEff(tl_07, &pos, &dir, 0x14000000, 20, (f32)attack_params->get_attack_range(), 1.8f);
                     play_sound_effect(0x4002A408, &pos, 0, 0);
                     break;
                 }

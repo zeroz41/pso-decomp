@@ -358,7 +358,7 @@ s32 TGStream::read_whole_file(const char *name, u8 *dst) {
     rem = size % 0x800;
     if (rem > 0) {
         stream.read_sectors_sync(1, gstream_sector_buffer);
-        move_data(((dst + n * 0x800)), ((const void *)gstream_sector_buffer), rem);
+        move_data(dst + n * 0x800, (const void *)gstream_sector_buffer, rem);
     }
     return size;
 }

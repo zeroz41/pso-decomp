@@ -44,17 +44,17 @@ TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
         text_builder_reset();
         text_builder_append(card->get_name());
         text_builder_append(static_cast<const char *>(TWindowSubStatusDisp::get_message_10(54)));
-        message->append_line((get_shared_text_buffer()), 2);
+        message->append_line(get_shared_text_buffer(), 2);
         timer = 0;
     } else {
-        message->append_line((TWindowSubStatusDisp::get_message_10(55)), 0);
+        message->append_line(TWindowSubStatusDisp::get_message_10(55), 0);
         timer = 900;
     }
     if ((player = get_player_by_client_id(local_client_id)) != NULL) {
         player->reset_equip_slots();
     }
     TWindowCtrl::disable_client_main_menu(local_client_id);
-    TWindowCtrl::hide_client_lock_on_window((local_client_id));
+    TWindowCtrl::hide_client_lock_on_window(local_client_id);
     state = 0;
 }
 

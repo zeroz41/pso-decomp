@@ -118,7 +118,7 @@ void TChallenge4PResult::update_input() {
 }
 
 void TChallenge4PResult::handle_result_code() {
-    switch (challenge_check_rank_time((this->result_code), (this->slot_index))) {
+    switch (challenge_check_rank_time(this->result_code, this->slot_index)) {
     case 2:
         handle_third_reward();
         return;

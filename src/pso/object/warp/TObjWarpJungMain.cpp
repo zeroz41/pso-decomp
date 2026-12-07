@@ -111,14 +111,14 @@ s32 TObjWarpJung::set_beam_texture(s32 color) {
     case 0:
         if (warp_jung_beam_entry_index >= 0) {
             for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
+                set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_entry_index & 0xFFFF);
             }
         }
         break;
     case 1:
         if (warp_jung_beam_blue_tex_entry >= 0) {
             for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
+                set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_blue_tex_entry & 0xFFFF);
             }
         }
         break;
@@ -280,14 +280,14 @@ void TObjWarpJungMain::render() {
         case 0:
             if (warp_jung_beam_entry_index >= 0) {
                 for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                    set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_entry_index & 0xFFFF));
+                    set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_entry_index & 0xFFFF);
                 }
             }
             break;
         case 1:
             if (warp_jung_beam_blue_tex_entry >= 0) {
                 for (i = 0; i < ARRAY_COUNT(warp_jung_beam_models); i++) {
-                    set_ginja_model_texture_slot(warp_jung_beam_models[i], (warp_jung_beam_blue_tex_entry & 0xFFFF));
+                    set_ginja_model_texture_slot(warp_jung_beam_models[i], warp_jung_beam_blue_tex_entry & 0xFFFF);
                 }
             }
             break;

@@ -572,7 +572,7 @@ void TObjEneNanoDrago::update_single_beam_state() {
         case 1:
             if (frame >= 5.0f) {
                 capture_beam_origins();
-                spawn_particle_effect((&beamOrigins[0]), 247);
+                spawn_particle_effect(&beamOrigins[0], 247);
                 state = 2;
             }
             break;
@@ -920,7 +920,7 @@ void TObjEneNanoDrago::update_dying_state() {
         advance_animation();
         apply_actor_gravity(this, 0, 0.0f);
         if (frame >= 30.0f) {
-            spawn_particle_effect((&position), 240);
+            spawn_particle_effect(&position, 240);
             state = 3;
             return;
         }
@@ -933,7 +933,7 @@ void TObjEneNanoDrago::update_dying_state() {
             flightHeight = max_float(flightHeight + descentSpeed, lim);
         }
         if (frame >= 30.0f) {
-            spawn_particle_effect((&position), 240);
+            spawn_particle_effect(&position, 240);
             play_sound_effect(0x40039E22, &position, 0, 0);
             state = 3;
             return;

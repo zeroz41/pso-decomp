@@ -46,7 +46,7 @@ void TChCrTagName::draw_tag_sprites() {
     }
     bright = FUSED_MUL_ADD(0.75f, s * s, 0.25f);
     t2 = t * t;
-    copy_vec2((&pos), &this->pos);
+    copy_vec2(&pos, &this->pos);
     pos.x += 5.0f;
     pos.y += 9.0f;
     alpha = t2;
@@ -60,7 +60,7 @@ void TChCrTagName::draw_tag_sprites() {
         }
     }
     draw_ui_sprite_shaded(id, &pos, &scale, depth, alpha, bright);
-    copy_vec2((&pos), &this->pos);
+    copy_vec2(&pos, &this->pos);
     pos.x = 169.0f;
     pos.y += 3.0f;
     draw_ui_sprite_shaded(this->m_index + 87, &pos, &scale, depth, t2, bright);
@@ -87,7 +87,7 @@ void TChCrTagName::draw_tag_frame() {
     {
         vec2f scale = name_tag_edge_scale;
         vec2f pos;
-        copy_vec2((&pos), &this->pos);
+        copy_vec2(&pos, &this->pos);
         draw_ui_sprite_shaded(65, &pos, &scale, depth, t, bright);
         pos.y += 22.0f;
         draw_ui_sprite_shaded(66, &pos, &scale, depth, t, bright);
@@ -95,7 +95,7 @@ void TChCrTagName::draw_tag_frame() {
     {
         vec2f scale = name_tag_corner_scale;
         vec2f pos;
-        copy_vec2((&pos), &this->pos);
+        copy_vec2(&pos, &this->pos);
         pos.x += 226.0f;
         draw_ui_sprite_shaded(this->m_index == 0 ? 0x44 : 0x48, &pos, &scale, depth, t, bright);
         pos.y += 22.0f;
@@ -104,7 +104,7 @@ void TChCrTagName::draw_tag_frame() {
     {
         vec2f scale = name_tag_side_scale;
         vec2f pos;
-        copy_vec2((&pos), &this->pos);
+        copy_vec2(&pos, &this->pos);
         pos.x += 226.0f;
         pos.y += 8.0f;
         draw_ui_sprite_shaded(64, &pos, &scale, depth, t, bright);
@@ -112,7 +112,7 @@ void TChCrTagName::draw_tag_frame() {
     if (this->m_fade < 1.0f) {
         vec2f scale = name_tag_cap_scale;
         vec2f pos;
-        copy_vec2((&pos), &this->pos);
+        copy_vec2(&pos, &this->pos);
         pos.x -= 3.0f;
         draw_ui_sprite_shaded(63, &pos, &scale, depth, t, bright);
     }
@@ -135,7 +135,7 @@ void TChCrTagName::draw_tag_sprite() {
     } else {
         depth = __fmadds(0.3125f, s, -2.75f);
     }
-    copy_vec2((&pos), &this->pos);
+    copy_vec2(&pos, &this->pos);
     pos.y += 3.0f;
     draw_ui_sprite_shaded(id, &pos, &scale, depth, t * t, __fmadds(0.75f, s * s, 0.25f));
 }

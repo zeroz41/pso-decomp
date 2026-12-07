@@ -165,7 +165,7 @@ void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f3
     quad.x0 = x;
     quad.y0 = y;
     set_default_alpha_blend();
-    reset_gauge((0));
+    reset_gauge(0);
     flags &= 1;
     while ((*s) != 0) {
         s = parse_text_control_codes(s, &mb, 0);

@@ -239,11 +239,11 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
     case 0:
         if ((voice->previousVolume) != voice->volume) {
             voice->previousVolume = voice->volume;
-            sndFXCtrl((int)voice->token, 7, (int)((u8)voice->volume));
+            sndFXCtrl((int)voice->token, 7, (int)(u8)voice->volume);
         }
         if ((voice->previousPan) != voice->pan) {
             voice->previousPan = voice->pan;
-            sndFXCtrl((int)voice->token, 10, (int)((u8)voice->pan));
+            sndFXCtrl((int)voice->token, 10, (int)(u8)voice->pan);
         }
         if (voice->bank == 5) {
             sndFXCtrl((int)voice->token, 131, 0);
@@ -251,7 +251,7 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
         }
         if ((voice->previousSurround) != voice->surround) {
             voice->previousSurround = voice->surround;
-            sndFXCtrl((int)voice->token, 131, (int)((u8)voice->surround));
+            sndFXCtrl((int)voice->token, 131, (int)(u8)voice->surround);
         }
         break;
     }
@@ -808,7 +808,7 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
             if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
                 OSRestoreInterrupts(level);
             }
-            send_sound_request_reverb((v));
+            send_sound_request_reverb(v);
             v->state = 1;
             break;
         case 0:
@@ -843,7 +843,7 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
                 calc_sound_spatial_params(v);
             }
             v->refresh--;
-            send_sound_request_reverb((v));
+            send_sound_request_reverb(v);
             v->clamp_params();
             v->update();
             if (sndFXCheck(v->token) == 0xFFFFFFFF) {

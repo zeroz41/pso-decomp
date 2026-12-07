@@ -271,7 +271,7 @@ s16 recv_lcp_config_reject(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     if (msg->id != fsm->id) {
         return -1;
     }
-    while (left > 0 && (s16)read_2_bytes((opt), &src) != -1) {
+    while (left > 0 && (s16)read_2_bytes(opt, &src) != -1) {
         len = opt[1];
         left -= len;
         if (left < 0) {
@@ -305,7 +305,7 @@ s16 recv_lcp_config_nak(PppFsm *fsm, PppHeader *msg, PppFrame *src) {
     if (msg->id != fsm->id) {
         return -1;
     }
-    while (remaining > 0 && (s16)read_2_bytes((hdr), &src) != -1) {
+    while (remaining > 0 && (s16)read_2_bytes(hdr, &src) != -1) {
         remaining -= hdr[1];
         if (remaining < 0) {
             return -1;

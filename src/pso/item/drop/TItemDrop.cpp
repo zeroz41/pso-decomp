@@ -789,7 +789,7 @@ u16 TItemDrop::roll_meseta_range(ItemDropMesetaRange *ranges, s32 row, s32 colum
         return lo;
     }
     {
-        u16 r = roll_channel_below((hi - lo + 1), 5);
+        u16 r = roll_channel_below(hi - lo + 1, 5);
         return r + base;
     }
 }
@@ -805,7 +805,7 @@ u8 TItemDrop::roll_technique_level(ItemDropLevelRange *ranges, s32 row, s32 colu
         return lo;
     }
     {
-        u8 r = roll_channel_below((hi - lo + 1), 4);
+        u8 r = roll_channel_below(hi - lo + 1, 4);
         return r + base;
     }
 }
@@ -845,7 +845,7 @@ u8 TItemDrop::select_weighted_byte(u8 *weights, s32 column, s32 count, s32 strid
     if (total == 0) {
         return 0xFF;
     }
-    r = roll_channel_below((total), 2);
+    r = roll_channel_below(total, 2);
     for (i = 0; i != count; i++) {
         u8 w = p[i * stride];
         if (w != 0) {

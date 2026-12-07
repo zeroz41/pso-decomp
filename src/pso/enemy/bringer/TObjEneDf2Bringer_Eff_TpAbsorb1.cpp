@@ -105,13 +105,13 @@ void init_bringer_effect_tables(void) {
         v++;
     }
 
-    blue = (u8)((u32)floor_to_float(255.0f * ((1.0f / 32768.0f) * rand())));
+    blue = (u8)(u32)floor_to_float(255.0f * ((1.0f / 32768.0f) * rand()));
     green = floor_to_float(255.0f * ((1.0f / 32768.0f) * rand()));
-    c = (((u8)((u32)green)) << 8) | blue;
+    c = (((u8)(u32)green) << 8) | blue;
     p = bringer_effect_color_table;
     for (j = 0; j < ARRAY_COUNT(bringer_effect_color_table); j++) {
         c = ((u16)c) << 8;
-        c |= (u8)((u32)floor_to_float(255.0f * ((1.0f / 32768.0f) * rand())));
+        c |= (u8)(u32)floor_to_float(255.0f * ((1.0f / 32768.0f) * rand()));
         *p = c;
         p++;
     }

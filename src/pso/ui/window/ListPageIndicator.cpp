@@ -121,7 +121,7 @@ void draw_page_arrow_right(WindowDrawContext *context, f32 x, f32 y, f32 depth, 
     quad.x0 = x;
     quad.y0 = y;
     if (arrow_offset > 0.0f) {
-        quad.x0 = ((f32)((double)x)) + arrow_offset;
+        quad.x0 = ((f32)(double)x) + arrow_offset;
     }
     quad.x1 = 29.0f + quad.x0;
     bottom = 15.0f + quad.y0;
@@ -139,7 +139,7 @@ void draw_page_arrow_left(WindowDrawContext *context, f32 x, f32 y, f32 depth, f
     quad.x0 = x;
     quad.y0 = y;
     if (arrow_offset < 0.0f) {
-        quad.x0 = ((f32)((double)x)) + arrow_offset;
+        quad.x0 = ((f32)(double)x) + arrow_offset;
     }
     quad.x1 = 29.0f + quad.x0;
     quad.y1 = 15.0f + quad.y0;

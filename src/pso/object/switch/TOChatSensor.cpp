@@ -237,7 +237,7 @@ void TOChatSensor::set_trigger_text(const char *trigger_text) {
 void TOChatSensor::check_player_proximity() {
     TObjPlayer *player;
 
-    player = get_player_by_client_id((local_client_id));
+    player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         if (horizontal_distance_squared(&player->position, &position) < this->range_squared) {
             this->player_inside = 1;

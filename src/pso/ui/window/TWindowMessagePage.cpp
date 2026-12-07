@@ -26,7 +26,7 @@ TWindowMessagePage::~TWindowMessagePage() {}
 
 void TWindowMessagePage::run_task() {
     TWindowMessage::run_task();
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active((this->client_index))],
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[is_player_input_active(this->client_index)],
                                     BUTTON_A) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
         if (this->is_message_window_ready()) {

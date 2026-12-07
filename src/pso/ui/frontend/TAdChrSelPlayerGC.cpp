@@ -279,7 +279,7 @@ void TAdChrSelPlayerGC::init_model_animation() {
     this->set_action_table(chr_sel_player_actions);
     this->set_motion_list(multi_ply_chr_select_resource_bundle->motions);
     set_cursor_index(0);
-    set_animation((this->requested_action));
+    set_animation(this->requested_action);
 }
 
 void TAdChrSelPlayerGC::set_cursor_index(s32 index) {

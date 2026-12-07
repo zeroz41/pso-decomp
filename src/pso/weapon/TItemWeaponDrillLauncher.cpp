@@ -174,7 +174,7 @@ void TItemShootDrillLauncher::render() {
             post_translate_matrix(&this->m_pos.x);
             rotate_matrix_y(0, this->rot.y);
             rotate_matrix_x(0, this->rot.x - ANGLE_DEGREES(90));
-            draw_ginja_object((this->model));
+            draw_ginja_object(this->model);
             pop_matrix();
             render_node->scl[0] = 1.0f;
         }

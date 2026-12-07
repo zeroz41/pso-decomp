@@ -86,7 +86,7 @@ void TItemWeaponHildebluesCane::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         if (get_joint_position(0, &muzzle) != 0) {
             owner = this->owner;
-            TTecGiBarta::create_ex(owner, &muzzle, owner->rotation.y, (get_tp()));
+            TTecGiBarta::create_ex(owner, &muzzle, owner->rotation.y, get_tp());
             roll_technique();
         }
     } else {

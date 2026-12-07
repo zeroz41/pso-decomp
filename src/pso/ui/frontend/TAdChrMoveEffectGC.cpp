@@ -68,7 +68,7 @@ void TAdChrMoveEffectGC::run_task() {
                 vx = __fmadds(-dx / 30.0f, (f32)this->entries[i].frame, dx);
                 vy = __fmadds(-dy / 30.0f, (f32)this->entries[i].frame, dy);
                 if (this->entries[i].frame == 0) {
-                    copy_vec2((&this->entries[i].current), &this->entries[i].start);
+                    copy_vec2(&this->entries[i].current, &this->entries[i].start);
                     copy4(&this->entries[i].current_color, &this->entries[i].start_color);
                 } else {
                     this->entries[i].current.x += vx;
@@ -85,7 +85,7 @@ void TAdChrMoveEffectGC::run_task() {
                 this->entries[i].alpha = this->entries[i].current_color.a / 5;
                 this->entries[i].frame++;
             } else {
-                copy_vec2((&this->entries[i].current), &this->entries[i].end);
+                copy_vec2(&this->entries[i].current, &this->entries[i].end);
                 copy4(&this->entries[i].current_color, &this->entries[i].end_color);
                 t = this->entries[i].end_color.a / 10;
                 this->entries[i].alpha = (this->entries[i].alpha > t) ? this->entries[i].alpha - t : 0;
@@ -111,8 +111,8 @@ void TAdChrMoveEffectGC::setup_move_effect_params(s32 from_index, s32 to_index) 
     ChrMoveEffectParams p;
     copy_vec2(&p.start, const_cast<f32 *>(chr_move_effect_pos_table[from_index]));
     copy_vec2(&p.end, const_cast<f32 *>(chr_move_effect_pos_table[to_index]));
-    copy4(&p.start_color, (from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]));
-    copy4(&p.end_color, (to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]));
+    copy4(&p.start_color, from_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]);
+    copy4(&p.end_color, to_index < 3 ? &chr_move_effect_color_table[0] : &chr_move_effect_color_table[1]);
     copy_vec2(&p.size, const_cast<f32 *>(chr_move_effect_size));
     start_move_effect(&p);
 }

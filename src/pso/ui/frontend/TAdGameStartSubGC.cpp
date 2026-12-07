@@ -95,7 +95,7 @@ void TAdGameStartSubGC::render() {
 void TAdGameStartSubGC::draw_background() {
     begin_screen_draw(1);
     set_texture_list(game_start_player_instance);
-    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
+    set_draw_texture_and_color(0, (m_alpha << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(&m_quad.x0, FUSED_MUL_ADD(0.01f, (f32)m_cell, 0.8f));
     end_screen_draw();
 }

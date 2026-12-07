@@ -91,7 +91,7 @@ void TItemWeaponHeavenPunisher::activate_effect(s32 effect_variant) {
         if (is_current_area_item_enabled()) {
             if (get_current_floor() == owner->get_floor()) {
                 if (effect_variant == 0) {
-                    (this->launch_shot(&captured_muzzle, (0), (0), (1)));
+                    (this->launch_shot(&captured_muzzle, 0, 0, 1));
                     return;
                 }
                 if (effect_variant == 1) {

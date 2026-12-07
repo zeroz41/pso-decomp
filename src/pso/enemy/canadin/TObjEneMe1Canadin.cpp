@@ -1856,11 +1856,11 @@ void TObjEneMe1Canadin::run_demo_task() {
 void TObjEneMe1Canadin::render_demo() {
     if (((s32)get_target_info() != 0) && (kind == 0)) {
         if (status_flags & 0x100) {
-            queue_debug_text((s32)(pack_debug_text_position(0, 0)), "TYPE:IN FIGHTER");
+            queue_debug_text((s32)pack_debug_text_position(0, 0), "TYPE:IN FIGHTER");
         } else if (status_flags & 0x200) {
-            queue_debug_text((s32)(pack_debug_text_position(0, 0)), "TYPE:OUT FIGHTER");
+            queue_debug_text((s32)pack_debug_text_position(0, 0), "TYPE:OUT FIGHTER");
         } else {
-            queue_debug_text((s32)(pack_debug_text_position(0, 0)), "TYPE:UNKOWN");
+            queue_debug_text((s32)pack_debug_text_position(0, 0), "TYPE:UNKOWN");
         }
     }
     if (update_object_view_visibility(400.0f, 15.0f) != 0) {

@@ -123,6 +123,6 @@ void TAttackTraceStrip::run_task() {
 void TAttackTraceStrip::render() {
     if ((this->defer_render() == 0) && ((s32)this->segment_count > 1)) {
         set_additive_blend();
-        draw_trail_strip(vertices, (this->segment_count * 2), 1);
+        draw_trail_strip(vertices, this->segment_count * 2, 1);
     }
 }

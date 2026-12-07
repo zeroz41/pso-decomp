@@ -57,7 +57,7 @@ void free_chr_sel_slot_texture() {
 #pragma push
 #pragma fp_contract on
 
-TAdChrSelSlotGC::TAdChrSelSlotGC(TObject *object) : TObject((object)) {
+TAdChrSelSlotGC::TAdChrSelSlotGC(TObject *object) : TObject(object) {
     u32 i;
     u32 j;
     u32 k;

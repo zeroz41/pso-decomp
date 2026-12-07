@@ -65,7 +65,7 @@ TWindowSubTrade::~TWindowSubTrade() {
 
 void TWindowSubTrade::run_task() {
     s32 controller_index;
-    controller_index = is_player_input_active((this->client_id));
+    controller_index = is_player_input_active(this->client_id);
     switch (this->state) {
     case 0:
     case 1:
@@ -118,7 +118,7 @@ void TWindowSubTrade::run_task() {
             this->m_message_window =
                 this->open_player_message_window(this->selected_player, TWindowSubStatusDisp::get_message_10(215));
         }
-        send_6xA6_modify_trade_proposal((this->selected_player));
+        send_6xA6_modify_trade_proposal(this->selected_player);
         this->state = 6U;
     case 6:
         if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
@@ -193,7 +193,7 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
     }
     text_builder_append(TWindowSubStatusDisp::get_message_10(214));
     prompt = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+    open_yes_no_prompt(prompt, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
     prompt->set_menu_selected_index(1);
     prompt->set_choice_menu_flag70_bit10();

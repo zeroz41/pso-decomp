@@ -78,7 +78,7 @@ void TAdGameStartBackGC::render() {
 void TAdGameStartBackGC::render_background_status() {
     begin_screen_draw(1);
     set_texture_list(game_start_background_texture_list);
-    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
+    set_draw_texture_and_color(0, (m_alpha << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(&m_quad.x0, 0.79f);
     end_screen_draw();
 }

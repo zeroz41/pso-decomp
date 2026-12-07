@@ -231,7 +231,7 @@ void TQuestListOnline::handle_list_selection() {
     if (list_window != NULL) {
         s32 sel = list_window->get_cursor_value();
         if (description_window != NULL && sel != selected_index) {
-            description_window->append_line((quest_list_online_quest_list_buffer->entries[sel].short_description),
+            description_window->append_line(quest_list_online_quest_list_buffer->entries[sel].short_description,
                                             (int)0x80);
         }
         if (info_window != NULL && sel != selected_index) {

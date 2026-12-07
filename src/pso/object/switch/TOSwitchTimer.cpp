@@ -135,7 +135,7 @@ void TOSwitchTimer::send_switch_states() {
             clear_packet.switch_flag_num = this->trigger_switch;
             clear_packet.should_set = 0;
             clear_packet.send();
-            clear_floor_switch_flag((this->trigger_switch), (this->floor));
+            clear_floor_switch_flag(this->trigger_switch, this->floor);
         }
     } else {
         switch_id = target_switches;

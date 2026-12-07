@@ -289,5 +289,5 @@ void TObjEneMe1Canadin_EffLight::render() {
         }
     }
     set_additive_blend();
-    draw_trail_strip(vertices, (n * 2), 1);
+    draw_trail_strip(vertices, n * 2, 1);
 }

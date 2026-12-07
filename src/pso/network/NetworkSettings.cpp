@@ -102,7 +102,7 @@ s32 init_struct(LanConfigRecord *info) {
 
 s32 is_dhcp_selected(void) {
     u8 state;
-    if (get_network_config_ip_set_type((&state)) != 0) {
+    if (get_network_config_ip_set_type(&state) != 0) {
         return 0;
     }
     if (state == 0) {
@@ -114,7 +114,7 @@ s32 is_dhcp_selected(void) {
 s32 is_pppoe_selected() {
     u8 state;
 
-    if (get_network_config_ip_set_type((&state)) != 0) {
+    if (get_network_config_ip_set_type(&state) != 0) {
         return 0;
     }
     if (state == 0) {

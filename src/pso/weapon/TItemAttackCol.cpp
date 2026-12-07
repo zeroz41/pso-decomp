@@ -173,7 +173,7 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
     f32 dealt;
     target = (TObjChara *)hit->target;
     player = get_player_by_client_id(this->client_id);
-    item = find_item_by_id((this->item_id));
+    item = find_item_by_id(this->item_id);
     target_body = &hit->target->bodies[hit->body];
     if ((player != NULL) && (item != NULL) &&
         (target->calc_distance_accuracy_penalty(player, target_body, NULL, this->accuracy) != 0)) {

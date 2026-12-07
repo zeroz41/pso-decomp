@@ -41,7 +41,7 @@ void TChCrTagPlBack::draw_frame() {
     vec2f base = tag_back_origin;
     vec2f cur;
     for (; base.y <= 396.0f; base.y += 8.0f) {
-        copy_vec2((&cur), &base);
+        copy_vec2(&cur, &base);
         draw_ui_sprite(129, &cur, -3.375f, a);
         cur.x += 32.0f;
         draw_ui_sprite_scaled(0x82, &cur, &scale, -3.375f, a);
