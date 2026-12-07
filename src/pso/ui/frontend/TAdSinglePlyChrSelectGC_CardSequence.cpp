@@ -781,8 +781,8 @@ s32 save_active_character_to_card(void) {
             TAdSinglePlyChrSelectGC::render_frame();
             render_tick();
         }
-        if ((obj = TAdPlayerLoadGC::find_card_file(character_save_card_slot,
-                                                   (const char *)&pso_character_card_filename)) != 0) {
+        obj = TAdPlayerLoadGC::find_card_file(character_save_card_slot, pso_character_card_filename.filename);
+        if (obj != 0) {
             TLobby::disconnect_protocol();
             return obj;
         }
@@ -901,8 +901,8 @@ s32 TAdSinglePlyChrSelectGC::load_character_from_card() {
             render_frame();
             render_tick();
         }
-        if ((obj = TAdPlayerLoadGC::find_card_file(character_save_card_slot,
-                                                   (const char *)&pso_character_card_filename)) != 0) {
+        obj = TAdPlayerLoadGC::find_card_file(character_save_card_slot, pso_character_card_filename.filename);
+        if (obj != 0) {
             if (get_game_mode() == 1) {
                 TLobby::disconnect_protocol();
             }
