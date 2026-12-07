@@ -24,7 +24,7 @@ static inline void DLcreate(SoundReverbDelay * dl, s32 max_byteLength) {
     dl->readOffset = 0;
 }
 
-s32 ReverbHICreate(SoundReverb * rv, float coloration, float time, float mix, float damping, float preDelay, float crossTalk) {
+s32 ReverbHICreate(SoundReverbWork * rv, float coloration, float time, float mix, float damping, float preDelay, float crossTalk) {
     u8 i;
     u8 k;
     static s32 lens[] = {1789, 1999, 2333, 433, 149, 47, 73, 67};
@@ -37,7 +37,7 @@ s32 ReverbHICreate(SoundReverb * rv, float coloration, float time, float mix, fl
      || (preDelay   < 0.0f ) || (preDelay   > 0.1f )) {
         return 0;
     }
-    memset(rv, 0, 0x1C4);
+    memset(rv, 0, sizeof(SoundReverbWork));
     for(k = 0; k < 3; k++) {
         for(i = 0; i < 3; i++) {
             DLcreate(&rv->comb[i + (k * 3)], lens[i] + 2);
@@ -87,13 +87,13 @@ asm void DoCrossTalk(s32 *a, s32 *b, f32 start, f32 end) {
 #include "orig_asm/runtime/StdReverb/reverb/DoCrossTalk.inc"
 }
 
-asm void HandleReverb(s32 *sptr, SoundReverb *rv, s32 k) {
+asm void HandleReverb(s32 *sptr, SoundReverbWork *rv, s32 k) {
 #include "orig_asm/runtime/StdReverb/reverb/HandleReverb.inc"
 }
 
 #pragma push
 #pragma peephole off
-void ReverbHICallback(s32 *left, s32 *right, s32 *surround, SoundReverb *rv) {
+void ReverbHICallback(s32 *left, s32 *right, s32 *surround, SoundReverbWork *rv) {
     u8 i;
     for (i = 0; i < 3; i++) {
         switch (i) {

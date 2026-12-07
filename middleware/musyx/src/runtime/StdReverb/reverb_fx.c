@@ -9,7 +9,7 @@ void sndAuxCallbackReverbHI(u8 reason, SND_AUX_INFO *info, void *user) {
     case 0:
         if (((SoundReverb *)user)->disabled == 0) {
             ReverbHICallback(info->data.bufferUpdate.left, info->data.bufferUpdate.right,
-                             info->data.bufferUpdate.surround, (SoundReverb *)user);
+                             info->data.bufferUpdate.surround, &((SoundReverb *)user)->rv);
         }
     case 1:
         return;
@@ -18,7 +18,7 @@ void sndAuxCallbackReverbHI(u8 reason, SND_AUX_INFO *info, void *user) {
 
 void sndAuxCallbackPrepareReverbHI(SoundReverb *rev) {
     rev->disabled = 0;
-    ReverbHICreate(rev, rev->parameterColoration, rev->parameterTime, rev->parameterMix,
+    ReverbHICreate(&rev->rv, rev->parameterColoration, rev->parameterTime, rev->parameterMix,
                    rev->parameterDamping, rev->parameterPreDelay, rev->parameterCrossTalk);
 }
 
