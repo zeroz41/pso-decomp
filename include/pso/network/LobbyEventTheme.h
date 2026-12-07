@@ -4,8 +4,6 @@
 // TLobby::event_theme_id: the seasonal event the server sets for the lobby (join_data.event). Named after what the
 // game loads for each: the lobby music of TObjBgmColCtrl::play_lobby_theme_music, the lobby centre piece of
 // TObjLobbyMain::resolve_theme_index and the Pioneer 2 decorations of city_season_resource_descriptors.
-// 12 and 13 (red-and-white curtain pillars; 13 also shows the lobby of LOBBY_EVENT_SAKURA) and 14 (Event.adx, like
-// 12) have no name yet.
 enum lobby_event_theme_id {
     LOBBY_EVENT_NONE = 0,
     LOBBY_EVENT_CHRISTMAS = 1, // Jinglebell.adx, lobby_ivent_christmas.gj, bm_obj_city_xmas.bml
@@ -19,6 +17,11 @@ enum lobby_event_theme_id {
     LOBBY_EVENT_WHITE_DAY = 9, // Valentine.adx, lobby_obj_wday_main.gj
     LOBBY_EVENT_WEDDING = 10,  // WEDDING.adx, the wedding bell
     LOBBY_EVENT_MOMIJI = 11,   // lobby_momiji_waku.gj
+    // The red-and-white pillars of TObjCurtainLobby (lobby_kouhaku_hashira.gj): 12 on the plain lobby with Event.adx,
+    // 13 on the LOBBY_EVENT_SAKURA lobby.
+    LOBBY_EVENT_KOUHAKU = 12,
+    LOBBY_EVENT_KOUHAKU_SAKURA = 13,
+    LOBBY_EVENT_EVENT_MUSIC = 14, // Event.adx only; the lobby objects see LOBBY_EVENT_NONE
 };
 
 #endif

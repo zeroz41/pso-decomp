@@ -177,14 +177,14 @@ void TObjParticleLobby::render() {}
 
 void TObjParticleLobby::demo_step() {}
 
-// The lobby's event theme as this object's set data numbers it: theme 12
-// shows the LOBBY_EVENT_NONE set and theme 13 the LOBBY_EVENT_SAKURA one.
+// The lobby's event theme as this object's set data numbers it: LOBBY_EVENT_KOUHAKU
+// shows the LOBBY_EVENT_NONE set and LOBBY_EVENT_KOUHAKU_SAKURA the LOBBY_EVENT_SAKURA one.
 s32 TObjParticleLobby::get_event_theme_index() {
     s32 theme = TLobby::get_filtered_event_theme();
     switch (theme) {
-    case 12:
+    case LOBBY_EVENT_KOUHAKU:
         return LOBBY_EVENT_NONE;
-    case 13:
+    case LOBBY_EVENT_KOUHAKU_SAKURA:
         return LOBBY_EVENT_SAKURA;
     }
     return theme;

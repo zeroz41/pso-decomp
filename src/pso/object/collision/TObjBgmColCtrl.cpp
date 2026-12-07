@@ -237,8 +237,8 @@ void TObjBgmColCtrl::play_lobby_theme_music() {
     case LOBBY_EVENT_SONIC:
         play_area_music("open.adx");
         break;
-    case 12:
-    case 14:
+    case LOBBY_EVENT_KOUHAKU:
+    case LOBBY_EVENT_EVENT_MUSIC:
         play_area_music("Event.adx");
         break;
     case LOBBY_EVENT_WEDDING:
