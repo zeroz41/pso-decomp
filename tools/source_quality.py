@@ -259,6 +259,10 @@ CATALOG: tuple[Pattern, ...] = (
        fix="read or write the object as it is declared, `panarms_beam_up_speed`; a volatile that keeps a load or a "
            "store in place stands for the original's statement order or a local it kept; a hardware register is "
            "volatile in its own declaration (`vu16 *`) and an integer address cast is not counted"),
+    _p("repeat_define", "Macros defined twice in one file", "#define TOBJECT_CPP ... #define TOBJECT_CPP", _NEVER,
+       "decompiler",
+       fix="drop the second #define: the first already holds wherever the second is reached; a header that needs "
+           "the macro gets it from the first, so keep that one before the first include that tests it"),
     _p("goto", "goto in game code", "goto busy;", _NEVER, "decompiler",
        fix="write the flow the branches make: if/else, a loop with break or continue, an early return; CW lays out "
            "a while as `b test; body; test: ...; bne body`"),
@@ -1528,6 +1532,39 @@ def volatile_puns(rel: str, blanked: "_Blanked") -> list[tuple[int, str]]:
     return out
 
 
+_DIRECTIVE = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif|define|undef)\b[ \t]*([A-Za-z_]\w*)?", re.M)
+
+
+def repeat_defines(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, #define NAME) of each #define of a macro the same file has already defined, with no #undef between,
+    where the first is reached whenever the second is (at the same or an outer level of the same #if branches):
+    `#define TOBJECT_OUT_OF_LINE_HELPERS` before one include and again before the next. The second changes
+    nothing; a macro defined in each branch of an #if/#else is not counted."""
+    out = []
+    path = []        # [conditional group, branch] of each open #if
+    groups = 0
+    defined = {}     # name -> the branch paths it was defined on
+    kept = blanked.kept()
+    for match in _DIRECTIVE.finditer(kept):
+        word, name = match[1], match[2]
+        if word in ("if", "ifdef", "ifndef"):
+            groups += 1
+            path.append((groups, 0))
+        elif word in ("elif", "else") and path:
+            path[-1] = (path[-1][0], path[-1][1] + 1)
+        elif word == "endif" and path:
+            path.pop()
+        elif word == "undef" and name:
+            defined.pop(name, None)
+        elif word == "define" and name:
+            here = tuple(path)
+            if any(here[:len(first)] == first for first in defined.get(name, ())):
+                out.append((kept.count("\n", 0, match.start()) + 1, f"#define {name}"))
+            else:
+                defined.setdefault(name, []).append(here)
+    return out
+
+
 def _integer(text: str) -> int | None:
     """The value of an integer literal (decimal, hex or octal, with any suffix), or None."""
     literal = re.fullmatch(r"\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*", text)
@@ -2709,6 +2746,7 @@ PARSED = {
     "dummy_local": lambda rel, text, blanked: dummy_locals(blanked) if "[" in text else [],
     "fake_array": lambda rel, text, blanked: fake_arrays(blanked) if "[" in text else [],
     "open_coded_inline": lambda rel, text, blanked: open_coded_inlines(rel, blanked) if "inline" in text else [],
+    "repeat_define": lambda rel, text, blanked: repeat_defines(blanked) if text.count("define") > 1 else [],
     "volatile_pun": lambda rel, text, blanked: volatile_puns(rel, blanked) if "volatile" in text or "*)" in text
     else [],
     "goto": lambda rel, text, blanked: gotos(rel, blanked) if "goto" in text else [],
