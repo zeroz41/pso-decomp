@@ -54,7 +54,7 @@ PlayerSubObjectSlots::PlayerSubObjectSlots() {
 }
 
 G_SetPhotonBlastReadyFlag_6x39 &G_SetPhotonBlastReadyFlag_6x39::operator=(const G_SetPhotonBlastReadyFlag_6x39 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -71,7 +71,7 @@ void G_DonateToPhotonBlast_6x38::init_subcommand_6x38() {
 }
 
 void *G_DonateToPhotonBlast_6x38::copy_packet_header_6x38(G_DonateToPhotonBlast_6x38 *src) {
-    copy_subcommand_header(this, src);
+    copy_subcommand_header(&header, &src->header);
     target_client_id = src->target_client_id;
     unused = src->unused;
     return this;
@@ -115,7 +115,7 @@ void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() {
 
 G_ClearTemporaryPhotonBlastStateFlags_6x3B &
 G_ClearTemporaryPhotonBlastStateFlags_6x3B::operator=(const G_ClearTemporaryPhotonBlastStateFlags_6x3B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -178,7 +178,7 @@ void PhotonBlastGauge::set_ready_flag() {
 
 G_ClearPhotonBlastReadyFlag_6x3A &
 G_ClearPhotonBlastReadyFlag_6x3A::operator=(const G_ClearPhotonBlastReadyFlag_6x3A &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 

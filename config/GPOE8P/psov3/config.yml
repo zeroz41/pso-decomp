@@ -531,7 +531,7 @@ force_active:
   - swap_slots__8TFogCtrlFll
   - on_entries_released__8TFogCtrlFv
   - on_entries_loaded__8TFogCtrlFv
-  - assign_subcommand_header__FPvPv
+  - assign_subcommand_header__FP16G_ClientIDHeaderP16G_ClientIDHeader
   - set_charge_capped__16PhotonBlastGaugeFv
   - is_photon_blast_charge_full__16PhotonBlastGaugeFv
   - reset_blast__16PhotonBlastGaugeFv

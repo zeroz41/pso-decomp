@@ -982,7 +982,7 @@ void handle_6x53(game_subcommand *subcommand) {
 extern "C" {
 
 G_EnterFreezeState_6x53 &G_EnterFreezeState_6x53::operator=(const G_EnterFreezeState_6x53 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -1267,7 +1267,7 @@ void handle_6x4F_player_revived(game_subcommand *subcommand) {
 extern "C" {
 
 G_PlayerRevived_6x4F &G_PlayerRevived_6x4F::operator=(const G_PlayerRevived_6x4F &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -1446,7 +1446,7 @@ void handle_6x4E_player_revivable(game_subcommand *subcommand) {
 extern "C" {
 
 G_PlayerRevivable_6x4E &G_PlayerRevivable_6x4E::operator=(const G_PlayerRevivable_6x4E &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -2186,7 +2186,7 @@ void handle_6x4A_shield_attack(game_subcommand *subcommand) {
 extern "C" {
 
 G_ShieldAttack_6x4A &G_ShieldAttack_6x4A::operator=(const G_ShieldAttack_6x4A &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -4629,7 +4629,7 @@ int TObjPlayer::get_flag() {
 }
 
 G_IntraMapWarp_6x55 &G_IntraMapWarp_6x55::operator=(G_IntraMapWarp_6x55 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle_y = src.angle_y;
     __memcpy(&from_pos, &src.from_pos, sizeof(Vec));
     __memcpy(&pos, &src.pos, sizeof(Vec));
@@ -4730,7 +4730,7 @@ void G_MoveLobbyChair_6xB0::bswap() {
 }
 
 G_MoveLobbyChair_6xB0 &G_MoveLobbyChair_6xB0::operator=(const G_TurnOrMoveLobbyChair_6xAF_6xB0 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle = src.angle;
     return *this;
 }
@@ -4747,7 +4747,7 @@ void G_TurnLobbyChair_6xAF::bswap() {
 }
 
 G_TurnLobbyChair_6xAF &G_TurnLobbyChair_6xAF::operator=(const G_TurnOrMoveLobbyChair_6xAF_6xB0 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle = src.angle;
     return *this;
 }
@@ -4773,7 +4773,7 @@ void G_CreateLobbyChair_6xAB::bswap() {
 }
 
 G_CreateLobbyChair_6xAB &G_CreateLobbyChair_6xAB::operator=(G_CreateLobbyChair_6xAB &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     animation_number = src.animation_number;
     flags = src.flags;
     return *this;
@@ -4820,7 +4820,7 @@ void G_LobbyAnimation_6x58::bswap() {
 }
 
 G_LobbyAnimation_6x58 &G_LobbyAnimation_6x58::operator=(G_LobbyAnimation_6x58 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     animation_number = src.animation_number;
     flags = src.flags;
     return *this;
@@ -4843,7 +4843,7 @@ void G_LobbyAnimation_6x58::set_opposite_gender_motions() {
 }
 
 G_EnterOffFloorState_6x57 &G_EnterOffFloorState_6x57::operator=(const G_EnterOffFloorState_6x57 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -4866,7 +4866,7 @@ void G_SetPlayerPositionAndAngle_6x56::bswap() {
 }
 
 G_SetPlayerPositionAndAngle_6x56 &G_SetPlayerPositionAndAngle_6x56::operator=(G_SetPlayerPositionAndAngle_6x56 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle_y = src.angle_y;
     __memcpy(&pos, &src.pos, sizeof(pos));
     return *this;
@@ -4933,7 +4933,7 @@ void G_SetAnimationState_6x52::bswap() {
 }
 
 G_SetAnimationState_6x52 &G_SetAnimationState_6x52::operator=(G_SetAnimationState_6x52 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     animation = src.animation;
     state = src.state;
     angle = src.angle;
@@ -4970,7 +4970,7 @@ void G_SetKillerEntityID_6x89::bswap() {
 }
 
 G_SetKillerEntityID_6x89 &G_SetKillerEntityID_6x89::operator=(G_SetKillerEntityID_6x89 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     killer_entity_id = src.killer_entity_id;
     unused = src.unused;
     return *this;
@@ -5043,7 +5043,7 @@ void G_HitByEnemy_6x4B::bswap() {
 }
 
 G_HitByEnemy_6x4B &G_HitByEnemy_6x4B::operator=(G_HitByEnemy_6x4B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle = src.angle;
     current_hp = src.current_hp;
     velocity = src.velocity;
@@ -5088,7 +5088,7 @@ void G_SwitchInteraction_6x50::bswap() {
 }
 
 G_SwitchInteraction_6x50 &G_SwitchInteraction_6x50::operator=(const G_SwitchInteraction_6x50 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle_y = src.angle_y;
     return *this;
 }
@@ -5121,7 +5121,7 @@ void G_PhotonBlast_6x37::bswap() {
 }
 
 G_PhotonBlast_6x37 &G_PhotonBlast_6x37::operator=(G_PhotonBlast_6x37 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     amount = src.amount;
     unused = src.unused;
     return *this;
@@ -5155,7 +5155,7 @@ void G_ExecutePhotonBlastParams_6x49::bswap() {
 }
 
 G_ExecutePhotonBlast_6x49 &G_ExecutePhotonBlast_6x49::operator=(G_ExecutePhotonBlast_6x49 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&params, &src.params, sizeof(params));
     __memcpy(targets, src.targets, sizeof(targets));
     return *this;
@@ -5200,7 +5200,7 @@ void G_RevivePlayer_6x33::bswap() {
 }
 
 G_RevivePlayer_6x33 &G_RevivePlayer_6x33::operator=(G_RevivePlayer_6x33 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     client_id2 = src.client_id2;
     unused = src.unused;
     return *this;
@@ -5225,7 +5225,7 @@ void G_CastTechniqueComplete_6x48::bswap() {
 }
 
 G_CastTechniqueComplete_6x48 &G_CastTechniqueComplete_6x48::operator=(G_CastTechniqueComplete_6x48 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     technique_number = src.technique_number;
     level = src.level;
     return *this;
@@ -5244,7 +5244,7 @@ void G_CastTechniqueComplete_6x48::send() {
 }
 
 G_CastTechnique_6x47 &G_CastTechnique_6x47::operator=(const G_CastTechnique_6x47 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&params, &src.params, sizeof(params));
     __memcpy(targets, src.targets, sizeof(targets));
     return *this;
@@ -5256,7 +5256,7 @@ void G_SetTechniqueLevelOverride_6x8D::bswap() {
 }
 
 G_SetTechniqueLevelOverride_6x8D &G_SetTechniqueLevelOverride_6x8D::operator=(G_SetTechniqueLevelOverride_6x8D &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     level_upgrade = src.level_upgrade;
     unused1 = src.unused1;
     unused2 = src.unused2;
@@ -5277,14 +5277,14 @@ void G_SetTechniqueLevelOverride_6x8D::send() {
 }
 
 G_Attack_6x45 &G_Attack_6x45::operator=(G_Attack_6x45 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle_y = src.angle_y;
     action_type = src.action_type;
     return *this;
 }
 
 G_Attack_6x44 &G_Attack_6x44::operator=(G_Attack_6x44 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle_y = src.angle_y;
     action_type = src.action_type;
     return *this;
@@ -5316,21 +5316,21 @@ u8 G_AttackFinished_6x46::get_size() {
 }
 
 G_Attack_6x43 &G_Attack_6x43::operator=(G_Attack_6x43 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle_y = src.angle_y;
     action_type = src.action_type;
     return *this;
 }
 
 G_WalkToPosition_6x40 &G_WalkToPosition_6x40::operator=(G_WalkToPosition_6x40 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&pos, &src.pos, sizeof(pos));
     flags = src.flags;
     return *this;
 }
 
 G_SetPosition_6x3F &G_SetPosition_6x3F::operator=(G_SetPosition_6x3F &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     is_near_enemy = src.is_near_enemy;
     angle = src.angle;
     floor = src.floor;
@@ -5340,7 +5340,7 @@ G_SetPosition_6x3F &G_SetPosition_6x3F::operator=(G_SetPosition_6x3F &src) {
 }
 
 G_StopAtPosition_6x3E &G_StopAtPosition_6x3E::operator=(G_StopAtPosition_6x3E &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     is_near_enemy = src.is_near_enemy;
     angle = src.angle;
     floor = src.floor;
@@ -5610,7 +5610,7 @@ void FlagWord::bswap() {
 }
 
 G_PlayerDied_6x4D &G_PlayerDied_6x4D::operator=(G_PlayerDied_6x4D &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     death_flags.bits = src.death_flags.bits;
     return *this;
 }
@@ -5621,7 +5621,7 @@ void PacketVelocityXZ::bswap() {
 }
 
 G_HitByEnemy_6x4C &G_HitByEnemy_6x4C::operator=(G_HitByEnemy_6x4C &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle = src.angle;
     current_hp = src.current_hp;
     velocity = src.velocity;
@@ -5629,7 +5629,7 @@ G_HitByEnemy_6x4C &G_HitByEnemy_6x4C::operator=(G_HitByEnemy_6x4C &src) {
 }
 
 G_MoveToPosition_6x41_6x42 &G_MoveToPosition_6x41_6x42::operator=(const G_MoveToPosition_6x41_6x42 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&pos, &src.pos, sizeof(pos));
     return *this;
 }
@@ -5716,7 +5716,7 @@ void CapturedTarget::bswap() {
 }
 
 G_AttackFinished_6x46 &G_AttackFinished_6x46::operator=(G_AttackFinished_6x46 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&targets, &src.targets, sizeof(targets));
     return *this;
 }

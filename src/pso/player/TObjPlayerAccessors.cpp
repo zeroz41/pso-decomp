@@ -193,7 +193,7 @@ int TObjPlayer::check_flag_4() {
 }
 
 G_SetPlayerInvisible_6x22 &G_SetPlayerInvisible_6x22::operator=(const G_SetPlayerInvisible_6x22 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -914,7 +914,7 @@ MovementHold &MovementHold::operator=(MovementHold &src) {
 }
 
 G_RemoveStatusEffect_6x0D &G_RemoveStatusEffect_6x0D::operator=(G_RemoveStatusEffect_6x0D &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&effect, &src.effect, sizeof(effect));
     return *this;
 }
@@ -1151,7 +1151,7 @@ s32 FlagWord::get_bits() {
 }
 
 G_ImposeHold_6x2C &G_ImposeHold_6x2C::operator=(G_ImposeHold_6x2C &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     frames = src.frames;
     effect_type = src.effect_type;
     __memcpy(&pos, &src.pos, sizeof(pos));
@@ -1280,27 +1280,21 @@ void bswap_g_client_id_header(G_ClientIDHeader *header) {
 }
 
 G_LevelUpAllTechniques_6x9B &G_LevelUpAllTechniques_6x9B::operator=(G_LevelUpAllTechniques_6x9B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     num_levels = src.num_levels;
     __copy(unused, src.unused, 3);
     return *this;
 }
 
-void *copy_subcommand_header(void *dst, const void *src) {
-    assign_subcommand_header(dst, const_cast<void *>(src));
+G_ClientIDHeader *copy_subcommand_header(G_ClientIDHeader *dst, const G_ClientIDHeader *src) {
+    assign_subcommand_header(dst, const_cast<G_ClientIDHeader *>(src));
     return dst;
 }
 
-void assign_subcommand_header(void *destination, void *source) {
-    u8 *out = static_cast<u8 *>(destination);
-    const u8 *in = static_cast<const u8 *>(source);
-    out[0] = in[0];
-    out[1] = in[1];
-#ifdef __MWERKS__
-    __memcpy(out + 2, in + 2, 2);
-#else
-    memcpy(out + 2, in + 2, 2);
-#endif
+void assign_subcommand_header(G_ClientIDHeader *dst, G_ClientIDHeader *src) {
+    dst->subcommand = src->subcommand;
+    dst->size = src->size;
+    dst->client_id = src->client_id;
 }
 
 void G_LevelUpAllTechniques_6x9B::init() {
@@ -1324,7 +1318,7 @@ void G_AddBattleDamageScores_6x8F::bswap() {
 }
 
 G_AddBattleDamageScores_6x8F &G_AddBattleDamageScores_6x8F::operator=(G_AddBattleDamageScores_6x8F &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     target_entity_id = src.target_entity_id;
     amount = src.amount;
     return *this;
@@ -1348,7 +1342,7 @@ void G_SetPlayerBattleTeam_6x90::bswap() {
 }
 
 G_SetPlayerBattleTeam_6x90 &G_SetPlayerBattleTeam_6x90::operator=(G_SetPlayerBattleTeam_6x90 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     team_number = src.team_number;
     return *this;
 }
@@ -1447,7 +1441,7 @@ void G_ChangePlayerHP_6x2F::bswap() {
 }
 
 G_ChangePlayerHP_6x2F &G_ChangePlayerHP_6x2F::operator=(G_ChangePlayerHP_6x2F &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     type = src.type;
     amount = src.amount;
     client_id = src.client_id;
@@ -1476,7 +1470,7 @@ void G_TeleportPlayer_6x24::bswap() {
 }
 
 G_TeleportPlayer_6x24 &G_TeleportPlayer_6x24::operator=(G_TeleportPlayer_6x24 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     angle_y = src.angle_y;
     __memcpy(&pos, &src.pos, sizeof(pos));
     return *this;
@@ -1522,7 +1516,7 @@ void G_AddStatusEffect_6x0C::bswap() {
 }
 
 G_AddStatusEffect_6x0C &G_AddStatusEffect_6x0C::operator=(G_AddStatusEffect_6x0C &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&effect, &src.effect, sizeof(effect));
     return *this;
 }
@@ -1606,7 +1600,7 @@ void G_SetOrClearPlayerFlags_6x2E::bswap() {
 }
 
 G_SetOrClearPlayerFlags_6x2E &G_SetOrClearPlayerFlags_6x2E::operator=(G_SetOrClearPlayerFlags_6x2E &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     and_mask = src.and_mask;
     or_mask = src.or_mask;
     return *this;
@@ -1656,7 +1650,7 @@ void G_FeedMag_6x28::bswap() {
 }
 
 G_FeedMag_6x28 &G_FeedMag_6x28::operator=(G_FeedMag_6x28 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     mag_item_id = src.mag_item_id;
     fed_item_id = src.fed_item_id;
     return *this;
@@ -1680,7 +1674,7 @@ void G_UseItem_6x27::bswap() {
 }
 
 G_UseItem_6x27 &G_UseItem_6x27::operator=(G_UseItem_6x27 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     item_id = src.item_id;
     return *this;
 }
@@ -1711,7 +1705,7 @@ G_CreateInventoryItem_PC_V3_BB_6x2B::operator=(G_CreateInventoryItem_PC_V3_BB_6x
 }
 
 G_CreateInventoryItem_DC_6x2B &G_CreateInventoryItem_DC_6x2B::operator=(G_CreateInventoryItem_DC_6x2B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     __memcpy(&item_data, &src.item_data, sizeof(item_data));
     return *this;
 }
@@ -1748,7 +1742,7 @@ void G_DropItem_6x2A::bswap() {
 }
 
 G_DropItem_6x2A &G_DropItem_6x2A::operator=(G_DropItem_6x2A &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     amount = src.amount;
     floor = src.floor;
     item_id = src.item_id;
@@ -1779,7 +1773,7 @@ void G_PlaceTrap_6x83::bswap() {
 }
 
 G_PlaceTrap_6x83 &G_PlaceTrap_6x83::operator=(G_PlaceTrap_6x83 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     trap_type = src.trap_type;
     trap_index = src.trap_index;
     return *this;
@@ -1810,7 +1804,7 @@ void G_DeleteMultipleInventoryItems_6xAC::bswap() {
 
 G_DeleteMultipleInventoryItems_6xAC &
 G_DeleteMultipleInventoryItems_6xAC::operator=(G_DeleteMultipleInventoryItems_6xAC &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     num_items = src.num_items;
     item_ids = src.item_ids;
     return *this;
@@ -1833,7 +1827,7 @@ void G_DeleteInventoryItem_6x29::bswap() {
 }
 
 G_DeleteInventoryItem_6x29 &G_DeleteInventoryItem_6x29::operator=(G_DeleteInventoryItem_6x29 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     item_id = src.item_id;
     amount = src.amount;
     return *this;
@@ -1876,7 +1870,7 @@ void G_EquipItem_6x25::bswap() {
 }
 
 G_EquipItem_6x25 &G_EquipItem_6x25::operator=(G_EquipItem_6x25 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     item_id = src.item_id;
     equip_slot = src.equip_slot;
     return *this;
@@ -1903,7 +1897,7 @@ void G_SetAnimationState_6xAE::bswap() {
 }
 
 G_SetAnimationState_6xAE &G_SetAnimationState_6xAE::operator=(G_SetAnimationState_6xAE &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     animation_number = src.animation_number;
     unused = src.unused;
     player_flags = src.player_flags;
@@ -1930,7 +1924,7 @@ void G_SetPosition_6x20::bswap() {
 }
 
 G_SetPosition_6x20 &G_SetPosition_6x20::operator=(G_SetPosition_6x20 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     floor = src.floor;
     __memcpy(&pos, &src.pos, sizeof(pos));
     angle_y = src.angle_y;
@@ -1963,7 +1957,7 @@ void G_SetPlayerFloor_6x1F::bswap() {
 }
 
 G_SetPlayerFloor_6x1F &G_SetPlayerFloor_6x1F::operator=(const G_SetPlayerFloor_6x1F &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     floor = src.floor;
     return *this;
 }
@@ -1985,7 +1979,7 @@ void G_InterLevelWarp_6x21::bswap() {
 }
 
 G_InterLevelWarp_6x21 &G_InterLevelWarp_6x21::operator=(const G_InterLevelWarp_6x21 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     floor = src.floor;
     return *this;
 }

@@ -1806,7 +1806,7 @@ void TObjPlayer::send_6x26_unequip_item(u32 item_id) {
 }
 
 G_UnequipItem_6x26 &G_UnequipItem_6x26::operator=(G_UnequipItem_6x26 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     item_id = src.item_id;
     equip_slot = src.equip_slot;
     return *this;
@@ -3077,7 +3077,7 @@ void TObjPlayer::send_6x30_change_player_level() {
 }
 
 G_ChangePlayerLevel_6x30 &G_ChangePlayerLevel_6x30::operator=(G_ChangePlayerLevel_6x30 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     atp = src.atp;
     mst = src.mst;
     evp = src.evp;
@@ -3766,7 +3766,7 @@ void send_release_hold(TObjPlayer *player) {
 }
 
 G_ReleaseHold_6x2D &G_ReleaseHold_6x2D::operator=(G_ReleaseHold_6x2D &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -4077,7 +4077,7 @@ void TObjPlayer::send_use_medical_center() {
 }
 
 G_UseMedicalCenter_6x31 &G_UseMedicalCenter_6x31::operator=(G_UseMedicalCenter_6x31 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -4135,7 +4135,7 @@ void TObjPlayer::send_6xA1_player_id() {
 }
 
 G_RevivePlayer_V3_BB_6xA1 &G_RevivePlayer_V3_BB_6xA1::operator=(G_RevivePlayer_V3_BB_6xA1 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -4732,7 +4732,7 @@ void handle_6x0C_add_or_remove_status_effect(game_subcommand *subcommand) {
 
 G_ClearNegativeStatusEffects_6x0E &
 G_ClearNegativeStatusEffects_6x0E::operator=(G_ClearNegativeStatusEffects_6x0E &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -5176,7 +5176,7 @@ void TObjPlayer::send_local_player_visible() {
 }
 
 inline G_SetPlayerVisible_6x23 &G_SetPlayerVisible_6x23::operator=(const G_SetPlayerVisible_6x23 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -5296,7 +5296,7 @@ void TObjPlayer::send_enable_pk_mode(TObjPlayer *player) {
 }
 
 G_EnablePKModeForPlayer_6x1B &G_EnablePKModeForPlayer_6x1B::operator=(G_EnablePKModeForPlayer_6x1B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -5334,7 +5334,7 @@ void TObjPlayer::send_disable_pk_mode(TObjPlayer *player) {
 }
 
 G_DisablePKModeForPlayer_6x1C &G_DisablePKModeForPlayer_6x1C::operator=(G_DisablePKModeForPlayer_6x1C &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -5455,7 +5455,7 @@ void TObjPlayer::send_enable_stealth_suit_effect() {
 }
 
 G_EnableStealthSuitEffect_6x7A &G_EnableStealthSuitEffect_6x7A::operator=(G_EnableStealthSuitEffect_6x7A &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -5489,7 +5489,7 @@ void TObjPlayer::send_disable_stealth_suit_effect() {
 }
 
 G_DisableStealthSuitEffect_6x7B &G_DisableStealthSuitEffect_6x7B::operator=(G_DisableStealthSuitEffect_6x7B &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -5740,7 +5740,7 @@ void TObjPlayer::send_disable_drop_weapon_on_death() {
 }
 
 G_DisableDropWeaponOnDeath_6x81 &G_DisableDropWeaponOnDeath_6x81::operator=(G_DisableDropWeaponOnDeath_6x81 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 
@@ -5773,7 +5773,7 @@ void TObjPlayer::send_enable_drop_weapon_on_death() {
 }
 
 G_EnableDropWeaponOnDeath_6x82 &G_EnableDropWeaponOnDeath_6x82::operator=(G_EnableDropWeaponOnDeath_6x82 &src) {
-    copy_subcommand_header(this, &src);
+    copy_subcommand_header(&header, &src.header);
     return *this;
 }
 

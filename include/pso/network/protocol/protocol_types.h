@@ -59,8 +59,8 @@ struct G_ClientIDHeader {
 
 // Header helpers of the 6x packets: send swaps the header, operator= copies it.
 void bswap_g_client_id_header(G_ClientIDHeader *header);
-void assign_subcommand_header(void *dst, void *src);
-void *copy_subcommand_header(void *dst, const void *src);
+void assign_subcommand_header(G_ClientIDHeader *dst, G_ClientIDHeader *src);
+G_ClientIDHeader *copy_subcommand_header(G_ClientIDHeader *dst, const G_ClientIDHeader *src);
 
 // 6x05: a floor switch was set or cleared (TOKey's TU sends and handles it).
 struct G_SwitchStateChanged_6x05 : game_subcommand {

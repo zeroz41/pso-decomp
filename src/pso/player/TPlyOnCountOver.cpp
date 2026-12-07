@@ -113,7 +113,7 @@ void PlayerShrinkPacket::initialize() {
 }
 
 PlayerShrinkPacket *PlayerShrinkPacket::copy_from(const PlayerShrinkPacket &source) {
-    copy_subcommand_header(this, &source);
+    copy_subcommand_header(&header, &source.header);
     scalar = source.scalar;
     return this;
 }
@@ -134,7 +134,7 @@ void PlayerRestoreSizePacket::initialize() {
 }
 
 PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {
-    copy_subcommand_header(this, &source);
+    copy_subcommand_header(&header, &source.header);
     return this;
 }
 
