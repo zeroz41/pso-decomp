@@ -108,9 +108,4 @@ u16 update_crc16_ccitt(u16 crc, u8 c);
 s32 set_voice_pitch_slide(struct SoundRequestVoice *voice, s32 target, s32 duration);
 s32 tick_sound_voice(struct SoundRequestVoice *v);
 
-typedef struct ResolveSoundEffectBankRange {
-    s32 start;
-    s32 end;
-} ResolveSoundEffectBankRange;
-
 #endif

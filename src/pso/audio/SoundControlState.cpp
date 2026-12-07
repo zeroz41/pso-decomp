@@ -294,67 +294,65 @@ __declspec(section ".data") SoundEffectRange sound_effect_range_nb_env = { 0x56E
 __declspec(section ".data") SoundEffectRange sound_effect_range_t_enemy = { 0x4FD, 0x557 };
 __declspec(section ".data") SoundEffectRange sound_effect_range_t_env = { 0x4D9, 0x4FC };
 
-SoundEffectBankRoutes sound_effect_bank_range_routes = {
-    {
-        &sound_effect_range_player,
-        &sound_effect_range_weapon,
-        &sound_effect_range_technic,
-        0,
-        0,
-        &sound_effect_range_system,
-        0,
-    },
-    {
-        0,
-        0,
-        &sound_effect_range_f_enemy,
-        &sound_effect_range_b1_enemy,
-        &sound_effect_range_c_enemy,
-        &sound_effect_range_b2_enemy,
-        &sound_effect_range_m_enemy,
-        &sound_effect_range_b3_enemy,
-        &sound_effect_range_a_enemy,
-        &sound_effect_range_b4_enemy,
-        &sound_effect_range_d1_enemy,
-        &sound_effect_range_d2_enemy,
-        &sound_effect_range_j_enemy,
-        &sound_effect_range_b7_enemy,
-        &sound_effect_range_v1_enemy,
-        &sound_effect_range_v2_enemy,
-        &sound_effect_range_w_enemy,
-        &sound_effect_range_b81_enemy,
-        &sound_effect_range_b5_enemy,
-        &sound_effect_range_nb_enemy,
-        &sound_effect_range_t_enemy,
-        &sound_effect_range_b6_enemy,
-    },
-    {
-        0,
-        &sound_effect_range_city,
-        &sound_effect_range_f_env,
-        0,
-        &sound_effect_range_c_env,
-        0,
-        &sound_effect_range_m_env,
-        0,
-        &sound_effect_range_a_env,
-        0,
-        &sound_effect_range_d1_env,
-        &sound_effect_range_d2_env,
-        &sound_effect_range_j_env,
-        0,
-        &sound_effect_range_v1_env,
-        &sound_effect_range_v2_env,
-        &sound_effect_range_w_env,
-        0,
-        0,
-        &sound_effect_range_nb_env,
-        &sound_effect_range_t_env,
-        0,
-    },
-    {
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &sound_effect_range_b82_enemy, 0, 0, 0, 0,
-    },
+SoundEffectRange *sound_effect_group_ranges[SOUND_EFFECT_GROUP_COUNT] = {
+    &sound_effect_range_player,
+    &sound_effect_range_weapon,
+    &sound_effect_range_technic,
+    0,
+    0,
+    &sound_effect_range_system,
+    0,
+};
+SoundEffectRange *sound_effect_area_enemy_ranges[SOUND_ROUTE_COUNT] = {
+    0,
+    0,
+    &sound_effect_range_f_enemy,
+    &sound_effect_range_b1_enemy,
+    &sound_effect_range_c_enemy,
+    &sound_effect_range_b2_enemy,
+    &sound_effect_range_m_enemy,
+    &sound_effect_range_b3_enemy,
+    &sound_effect_range_a_enemy,
+    &sound_effect_range_b4_enemy,
+    &sound_effect_range_d1_enemy,
+    &sound_effect_range_d2_enemy,
+    &sound_effect_range_j_enemy,
+    &sound_effect_range_b7_enemy,
+    &sound_effect_range_v1_enemy,
+    &sound_effect_range_v2_enemy,
+    &sound_effect_range_w_enemy,
+    &sound_effect_range_b81_enemy,
+    &sound_effect_range_b5_enemy,
+    &sound_effect_range_nb_enemy,
+    &sound_effect_range_t_enemy,
+    &sound_effect_range_b6_enemy,
+};
+SoundEffectRange *sound_effect_area_env_ranges[SOUND_ROUTE_COUNT] = {
+    0,
+    &sound_effect_range_city,
+    &sound_effect_range_f_env,
+    0,
+    &sound_effect_range_c_env,
+    0,
+    &sound_effect_range_m_env,
+    0,
+    &sound_effect_range_a_env,
+    0,
+    &sound_effect_range_d1_env,
+    &sound_effect_range_d2_env,
+    &sound_effect_range_j_env,
+    0,
+    &sound_effect_range_v1_env,
+    &sound_effect_range_v2_env,
+    &sound_effect_range_w_env,
+    0,
+    0,
+    &sound_effect_range_nb_env,
+    &sound_effect_range_t_env,
+    0,
+};
+SoundEffectRange *sound_effect_area_enemy_extra_ranges[SOUND_ROUTE_COUNT] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &sound_effect_range_b82_enemy, 0, 0, 0, 0,
 };
 
 u16 sound_bank_file_indices[SOUND_BANK_COUNT][4] = {
@@ -420,8 +418,6 @@ u16 sound_bank_group_ids[SOUND_BANK_COUNT] = {
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "ArrayCount.h"
-
-#pragma opt_propagation off
 
 SoundRequestVoice sound_request_voices[40];
 u8 sound_bin_data[600];       // contents of SOUND.BIN (read by init_sound_aux_effects)
@@ -817,45 +813,30 @@ s32 SoundControlState::is_ready() {
 }
 
 s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index) {
-    u8 *t = (u8 *)&sound_bank_file_sizes;
     s32 result = -1;
-    ResolveSoundEffectBankRange *r = NULL;
+    SoundEffectRange *r = NULL;
     switch (kind) {
     case 0:
         switch (bank) {
         case SOUND_EFFECT_GROUP_PLAYER:
         case SOUND_EFFECT_GROUP_WEAPON:
         case SOUND_EFFECT_GROUP_TECHNIC:
-        case SOUND_EFFECT_GROUP_SYSTEM: {
-            s32 off = bank * 4;
-            u8 *a = t + 0x728;
-            r = *(ResolveSoundEffectBankRange **)(a + off);
-        } break;
+        case SOUND_EFFECT_GROUP_SYSTEM:
+            r = sound_effect_group_ranges[bank];
+            break;
         case SOUND_EFFECT_GROUP_AREA_ENEMY:
             if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                {
-                    s32 off = owner->group_state * 4;
-                    u8 *a = t + 0x744;
-                    r = *(ResolveSoundEffectBankRange **)(a + off);
-                }
+                r = sound_effect_area_enemy_ranges[owner->group_state];
             }
             break;
         case SOUND_EFFECT_GROUP_AREA_ENV:
             if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                {
-                    s32 off = owner->group_state * 4;
-                    u8 *a = t + 0x79C;
-                    r = *(ResolveSoundEffectBankRange **)(a + off);
-                }
+                r = sound_effect_area_env_ranges[owner->group_state];
             }
             break;
         case SOUND_EFFECT_GROUP_AREA_ENEMY_EXTRA:
             if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
-                {
-                    s32 off = owner->group_state * 4;
-                    u8 *a = t + 0x7F4;
-                    r = *(ResolveSoundEffectBankRange **)(a + off);
-                }
+                r = sound_effect_area_enemy_extra_ranges[owner->group_state];
             }
             break;
         }

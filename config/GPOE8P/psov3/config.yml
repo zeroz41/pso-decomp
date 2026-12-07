@@ -14991,7 +14991,10 @@ force_active:
   - sound_bank_load_list_v1_enemy_v1_env
   - sound_bank_load_list_v2_enemy_v2_env
   - sound_bank_load_list_w_enemy_w_env
-  - sound_effect_bank_range_routes
+  - sound_effect_area_enemy_extra_ranges
+  - sound_effect_area_enemy_ranges
+  - sound_effect_area_env_ranges
+  - sound_effect_group_ranges
   - sound_effect_range_a_enemy
   - sound_effect_range_a_env
   - sound_effect_range_b1_enemy
