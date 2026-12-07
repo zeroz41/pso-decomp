@@ -5,6 +5,7 @@
 #include <dolphin/os/OSAlloc.h>
 #include <dolphin/os/OSArena.h>
 #include <dolphin/os/OSReset.h>
+#include <dolphin/os/OSUtil.h>
 #include <dolphin/dvd.h>
 #include <dolphin/vi.h>
 #include <dolphin/pad.h>
@@ -151,7 +152,7 @@ void main(void) {
 
 void init_game_systems(void) {
     VideoSystemConfig cfg;
-    uaddr lo;
+    void *lo;
     u8 *hi;
     u32 size;
     u8 *start;
@@ -162,13 +163,13 @@ void init_game_systems(void) {
     VIInit();
     PADInit();
     reset_projection_state();
-    lo = (uaddr)OSGetArenaLo();
+    lo = OSGetArenaLo();
     hi = (u8 *)OSGetArenaHi();
     cfg.render_mode = NULL;
     cfg.render_mode = &GXNtsc480IntDf;
     cfg.present_interval = 2;
     size = calc_framebuffer_size_bytes(NULL);
-    cfg.display_framebuffer = (u8 *)((lo + 0x1F) & ~0x1F);
+    cfg.display_framebuffer = (u8 *)OSRoundUp32B(lo);
     cfg.fifo_size = 0x40000;
     cfg.draw_framebuffer = cfg.display_framebuffer + size;
     cfg.fifo_buffer = cfg.draw_framebuffer + size;
