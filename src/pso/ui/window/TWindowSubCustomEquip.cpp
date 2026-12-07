@@ -135,7 +135,7 @@ void TWindowSubCustomEquip::run_task() {
         status_disp->update();
     }
     update_window();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->update_window_entry_list(&this->entry_list);
     this->cursor_frame = (this->cursor_frame + 1);
 }
 

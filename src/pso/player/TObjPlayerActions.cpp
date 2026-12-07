@@ -2131,8 +2131,7 @@ void TObjPlayer::run_switch_interaction_phase(s16 phase) {
 }
 
 s32 TObjPlayer::can_guard() {
-    if (((TObjCollidable *)((u8 *)this))->test_actor_flags(0x100) &&
-        !((TObjCollidable *)((u8 *)this))->test_actor_flags(0x04000000)) {
+    if (this->test_actor_flags(0x100) && !this->test_actor_flags(0x04000000)) {
         return 1;
     }
     return 0;
@@ -4089,7 +4088,7 @@ s32 TObjPlayer::update_combat_stats() {
     if (collision == 0) {
         return 1;
     }
-    if (((TObjChara *)((u8 *)this))->is_locally_controlled() && !this->check_player_flag1() && (collision == 4)) {
+    if (this->is_locally_controlled() && !this->check_player_flag1() && (collision == 4)) {
         return 1;
     }
     return 0;

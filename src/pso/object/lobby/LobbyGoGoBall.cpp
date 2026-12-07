@@ -852,7 +852,7 @@ void TGoGoBallGoal::update_effects() {
             VecCopy(&v6, &this->pos);
             v6.y += 7.0f;
             spawn_particle_effect_with_flags(&v6, 525, 0x40);
-            play_sound_effect(0x4001A82E, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
+            play_sound_effect(0x4001A82E, &this->pos, 0, 0);
         }
     } else if (gogo_ball_configuration.ball_type == 2) {
         (this->goal_frames)++;
@@ -863,7 +863,7 @@ void TGoGoBallGoal::update_effects() {
                 v2a.y += 7.0f;
                 spawn_particle_effect_with_flags(&v2a, 69, 0x40);
                 spawn_particle_effect_with_flags(&v2a, 393, 0x40);
-                play_sound_effect(0x4001C112, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
+                play_sound_effect(0x4001C112, &this->pos, 0, 0);
             }
         } else {
             if (this->goal_frames == 1) {
@@ -872,7 +872,7 @@ void TGoGoBallGoal::update_effects() {
                 v2b.y += 7.0f;
                 spawn_particle_effect_with_flags(&v2b, 69, 0x40);
                 spawn_particle_effect_with_flags(&v2b, 393, 0x40);
-                play_sound_effect(0x4001C112, reinterpret_cast<const Vec *>((u8 *)&this->pos), 0, 0);
+                play_sound_effect(0x4001C112, &this->pos, 0, 0);
             }
         }
     } else if (gogo_ball_configuration.ball_type != 0) {

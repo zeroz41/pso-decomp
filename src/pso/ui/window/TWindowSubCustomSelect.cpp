@@ -216,7 +216,7 @@ void TWindowSubCustomSelect::run_task() {
         scroll_bar->increment_counter();
     }
     update_window();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->update_window_entry_list(&this->entry_list);
     this->cursor_frame = (s32)(this->cursor_frame + 1);
 }
 

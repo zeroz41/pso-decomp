@@ -155,7 +155,7 @@ void TWindowMenu::run_task() {
     this->update_target_y();
     this->clamp_menu_choice_scroll();
     this->advance_past_disabled_menu_rows();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->update_window_entry_list(&this->entry_list);
 }
 
 void TWindowMenu::render() {

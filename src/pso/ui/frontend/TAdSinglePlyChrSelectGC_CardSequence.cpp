@@ -511,12 +511,12 @@ s32 TAdSinglePlyChrSelectGC::load_player_by_slot(s32 chan) {
     card_file = -1;
     card_load_channel = chan;
     if ((chan >= 0) && (chan <= 7)) {
-        card_file = TAdPlayerLoadGC::find_card_file(chan, (const char *)&pso_guildcard_card_filename);
+        card_file = TAdPlayerLoadGC::find_card_file(chan, pso_guildcard_card_filename.filename);
         if (card_file == 0) {
             TAdSinglePlyChrSelectGC::set_quest_download_server(card_load_channel);
             memcard_access_active = 1;
-            card_file = read_card_file(card_load_channel, (const char *)&pso_guildcard_card_filename,
-                                       guild_card_save_file_buffer);
+            card_file =
+                read_card_file(card_load_channel, pso_guildcard_card_filename.filename, guild_card_save_file_buffer);
         }
     }
     return card_file;

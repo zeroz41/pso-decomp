@@ -73,7 +73,7 @@ void TWindowMessage::run_task() {
     this->advance_reveal_cursor();
     update_window();
     this->update_fade();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->update_window_entry_list(&this->entry_list);
 }
 
 void TWindowMessage::render() {

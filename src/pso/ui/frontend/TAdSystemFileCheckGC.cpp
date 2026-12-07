@@ -418,7 +418,7 @@ void TAdSystemFileCheckGC::update_mode_selection() {
 
 void TAdSystemFileCheckGC::enter_state_3() {
     if (menu_window != NULL) {
-        ((TWindowBase *)((void *)(menu_window)))->close();
+        menu_window->close();
         menu_window = NULL;
     }
     setup_mode_menu(1);
@@ -499,7 +499,7 @@ void TAdSystemFileCheckGC::setup_mode_menu(s32 mode) {
 
 void TAdSystemFileCheckGC::close_menu_window() {
     if (menu_window != 0) {
-        ((TWindowBase *)((void *)(menu_window)))->close();
+        menu_window->close();
         menu_window = 0;
     }
 }

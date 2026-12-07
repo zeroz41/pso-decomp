@@ -449,7 +449,7 @@ void TObjEneBalClawBody::run_death_sequence() {
             this->velocity.y = this->hover_height / 11.666666f;
             this->state = 2;
         }
-        play_sound_effect(0x4003AD37, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
+        play_sound_effect(0x4003AD37, &this->position, 0, 0);
         break;
     case 1:
         this->advance_animation();

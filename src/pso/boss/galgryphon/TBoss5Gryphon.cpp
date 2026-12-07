@@ -1149,7 +1149,7 @@ void TBoss5Gryphon::spawn_ground_splash() {
     Vec pos;
     f32 y;
     CsnHit *hit;
-    VecCopy(&pos, (Vec *)((void *)(&this->position)));
+    VecCopy(&pos, &this->position);
     hit = csnVecterUnder(&pos, 0x16EF);
     if (hit != NULL) {
         y = hit->contact->point.y;

@@ -360,7 +360,7 @@ void TFloorReflection::render_shadows() {
         scene_sora_recon_active_flag = 0;
         if (is_boss_area()) {
             if (p != NULL) {
-                ((TMainTask *)((u8 *)&main_task))->render_object_layers(2);
+                main_task.render_object_layers(2);
                 if (get_current_floor_area() == AREA_BARBA_RAY) {
                     c3.point.x = p->position.x;
                     c3.point.y = p->position.y;
@@ -370,12 +370,12 @@ void TFloorReflection::render_shadows() {
                     c3.normal.z = c3.normal.x;
                     push_matrix();
                     reflect_matrix_in_plane(NULL, &c3);
-                    ((TMainTask *)((u8 *)&main_task))->render_object_layers(3);
+                    main_task.render_object_layers(3);
                     pop_matrix();
                 }
             }
         } else if (p != NULL) {
-            ((TMainTask *)((u8 *)&main_task))->render_object_layers(1);
+            main_task.render_object_layers(1);
             c2.point.x = reflect_plane.point.x;
             c2.point.y = reflect_plane.point.y;
             c2.point.z = reflect_plane.point.z;
@@ -384,11 +384,11 @@ void TFloorReflection::render_shadows() {
             c2.normal.z = c2.normal.x;
             push_matrix();
             reflect_matrix_in_plane(NULL, &c2);
-            ((TMainTask *)((u8 *)&main_task))->render_object_layers(4);
+            main_task.render_object_layers(4);
             pop_matrix();
         }
     }
-    ((TMainTask *)((u8 *)&main_task))->render_task_layer_02();
+    main_task.render_task_layer_02();
     if (p != NULL) {
         c1.point.x = reflect_plane.point.x;
         c1.point.y = reflect_plane.point.y;
@@ -398,7 +398,7 @@ void TFloorReflection::render_shadows() {
         c1.normal.z = c1.normal.x;
         push_matrix();
         reflect_matrix_in_plane(NULL, &c1);
-        ((TMainTask *)((u8 *)&main_task))->render_object_layers(5);
+        main_task.render_object_layers(5);
         pop_matrix();
     }
     k = 0.0f;
@@ -432,7 +432,7 @@ void TFloorReflection::render_shadows() {
             VecCopy(&tmp, &p->body_center);
             r = reflect_matrix_at_floor(&tmp, 0x4000);
             if (r == 1) {
-                ((TMainTask *)((u8 *)&main_task))->render_object_layers(0);
+                main_task.render_object_layers(0);
             }
             pop_matrix();
             pop_matrix();

@@ -1164,7 +1164,7 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
 }
 
 void TObjBoss2Tunnel::poll_pso_screen_load() {
-    TAdPlayerLoadGC::delete_memcard_file(1, (const char *)(((u8 *)&snapshot_card_filename)));
+    TAdPlayerLoadGC::delete_memcard_file(1, snapshot_card_filename);
 }
 
 s32 TObjBoss2Tunnel::run_confirm_message_loop() {

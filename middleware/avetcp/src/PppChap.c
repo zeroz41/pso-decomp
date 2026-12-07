@@ -195,10 +195,10 @@ void chap_input(PppFsm *self, PppFrame *source) {
 s32 chap_set_secret(u8 *source, u8 *chap_secret, PppFsm *fsm) {
     PppChap *options = fsm->chap;
 
-    if (NetStringLength((const char *)((void *)source)) >= 128) {
+    if (NetStringLength((const char *)source) >= 128) {
         source[127] = 0;
     }
-    if (NetStringLength((const char *)((void *)chap_secret)) >= 128) {
+    if (NetStringLength((const char *)chap_secret) >= 128) {
         chap_secret[127] = 0;
     }
     NetCopyString(ppp_chap_authentication_state.peer_id, (const char *)source);
