@@ -206,7 +206,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
                 p++;
             }
             if (small) {
-                w = get_small_font_glyph_width(get_small_font_glyph_id((u8)c));
+                w = get_small_font_glyph_width((u8)get_small_font_glyph_id((u8)c));
             } else {
                 w = get_font_char_advance(((u16(*)(s32))map_char_to_font_code)(c));
             }

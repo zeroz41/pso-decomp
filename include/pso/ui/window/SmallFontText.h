@@ -4,17 +4,14 @@
 #include "types.h"
 
 void draw_beat_time_label(s32 text_color, f32 x, f32 y, f32 depth);
-extern "C" {
 s32 get_small_font_glyph_id(s32 c);
-}
 u32 calc_small_font_text_width(const char *s);
 void draw_small_font_text(u32 color, const char *s, f32 x, f32 y, f32 scale);
-u32 get_name_text_width(void *p);
+u32 get_name_text_width(const char *name);
 struct TexturedQuad;
-extern "C" {
-u8 get_small_font_glyph_width(u8 c);
-void build_small_font_glyph_quad(u8 c, TexturedQuad *q);
-}
+u8 get_small_font_glyph_width(s32 glyph);
+void build_small_font_glyph_quad(s32 glyph, TexturedQuad *q);
+void calc_plain_glyph_quad(s32 glyph, TexturedQuad *q);
 
 void draw_number_digits(u32 color, s16 value, u16 digits, f32 x, f32 y, f32 scale);
 void free_ending_callback();

@@ -7,6 +7,7 @@
 #include "pso/ui/window/TWindowKeyBoardBase.h"
 #include "pso/ui/Language.h"
 #include "pso/ui/window/WindowTextDraw.h"
+#include "pso/ui/window/SmallFontText.h"
 #include <ginja/ScreenQuadDraw.h>
 
 WindowDrawContext *text_draw_clip_context;
@@ -19,12 +20,6 @@ extern f32 text_draw_depth;
 extern f32 text_draw_right_limit_x;
 extern s32 text_clip_enabled_flag;
 extern s32 text_draw_mode;
-extern "C" {
-u8 get_small_font_glyph_width(s32);
-s32 get_small_font_glyph_id(s32);
-void calc_plain_glyph_quad(s32, TexturedQuad *);
-void build_small_font_glyph_quad(s32, TexturedQuad *);
-}
 
 void set_text_draw_params(WindowDrawContext *context, s32 clip, s32 mode, f32 depth, f32 right_limit) {
     text_draw_clip_context = context;

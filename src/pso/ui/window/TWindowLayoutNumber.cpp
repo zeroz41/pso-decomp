@@ -6,13 +6,8 @@
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/system/memory.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
+#include "pso/ui/window/SmallFontText.h"
 #include <ginja/ScreenQuadDraw.h>
-
-extern "C" {
-u8 get_small_font_glyph_width(s32);
-s32 get_small_font_glyph_id(s32);
-void build_small_font_glyph_quad(s32, TexturedQuad *);
-}
 
 TWindowLayoutNumber::TWindowLayoutNumber(ValueLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
     this->x = rec->pos[0];

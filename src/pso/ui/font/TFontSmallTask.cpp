@@ -238,7 +238,7 @@ void TFontSmallTask::render() {
     begin_screen_draw(1);
     TWindowSubStatusDisp::render_forward();
     while (*cursor != 0) {
-        u8 c = *cursor++;
+        s32 c = (u8)*cursor++;
         u32 alpha;
         f32 adv;
         if (reveal <= 0.0f) {
