@@ -5327,7 +5327,7 @@ force_active:
   - decode_params__20TOTrapChainSawDamageFv
   - decode_challenge_value__FUl
   - decrypt_network_info_cipher_block__FPUlP22NetworkInfoCipherBlockP22NetworkInfoCipherBlock
-  - decrypt_network_info_cipher_blocks__FPUlPUclPUc
+  - decrypt_network_info_cipher_blocks__FPUlP22NetworkInfoCipherBlocklP22NetworkInfoCipherBlock
   - decrypt_network_info_cipher_round__FPUlPUl
   - deduct_cap_excess__14TItemEquipBaseFlPss
   - deform_indirect_texture_scroll__FPUcUlUllUl

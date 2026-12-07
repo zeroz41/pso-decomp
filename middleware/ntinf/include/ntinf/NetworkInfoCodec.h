@@ -130,7 +130,7 @@ void clear_network_info_cipher_pool(void);
 void copy_network_info_cipher_block(u32 *dst, u32 *src);
 s32 copy_network_info_config_string(char *dest, char *line, u32 num, u32 size);
 void decrypt_network_info_cipher_block(u32 *key, NetworkInfoCipherBlock *src, NetworkInfoCipherBlock *dst);
-s32 decrypt_network_info_cipher_blocks(u32 *key, u8 *src, s32 len, u8 *dst);
+s32 decrypt_network_info_cipher_blocks(u32 *key, NetworkInfoCipherBlock *src, s32 len, NetworkInfoCipherBlock *dst);
 void decrypt_network_info_cipher_round(u32 *key, u32 *block);
 s32 parse_hex_string(char *s);
 s32 parse_network_info_config_decimal(char *s, u32 n);
