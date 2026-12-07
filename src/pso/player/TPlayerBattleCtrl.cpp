@@ -72,7 +72,6 @@
 #include "pso/system/byteswap.h"
 
 // The placement ordinals show_score_results prints; their strings open the unit's .sdata2.
-#pragma push
 
 char *lobby_rank_ordinal_text_table[] = { "1st", "2nd", "3rd", "4th" };
 TPlayerBattleCtrl *battle_mode_data_ptr;

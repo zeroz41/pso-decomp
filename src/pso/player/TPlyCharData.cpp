@@ -39,8 +39,6 @@ void PlayerGuildCardTag::copy_from(PlayerGuildCardTag *src) {
 }
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 disp_data_part2 *copy_player_visual_record(disp_data_part2 *dst, disp_data_part2 *src) {
     *dst = *src;

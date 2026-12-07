@@ -480,28 +480,11 @@ s32 TObjPlayer::get_entrance_id() {
     return entrance_id;
 }
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 #pragma defer_codegen on
 
 ContactSurfaceFlags::~ContactSurfaceFlags() {}
 
 ContactSurfaceState::~ContactSurfaceState() {}
-
-#pragma push
-#pragma dont_inline on
 
 PlayerActionPaletteState::~PlayerActionPaletteState() {}
 
@@ -526,8 +509,6 @@ void PlayerActionPaletteState::init_tag() {
     disabled_slots = 0;
     tag.init();
 }
-
-#pragma pop
 
 void PlayerDeathSink::reset() {
     offset = player_zero;
@@ -1030,12 +1011,8 @@ void TObjPlayer::set_shared_flag(int flag) {
 }
 
 #pragma defer_codegen off
-#pragma push
-#pragma dont_inline on
 
 ProtectionTimer::~ProtectionTimer() {}
-
-#pragma pop
 
 EquippedItems::EquippedItems() {
     clear();
@@ -1288,10 +1265,6 @@ u8 get_item_count_max() {
     return 255;
 }
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void PlayerTechniqueState::enable_techniques() {
     flags.clear(2);
 }
@@ -1508,8 +1481,6 @@ G_TeleportPlayer_6x24 &G_TeleportPlayer_6x24::operator=(G_TeleportPlayer_6x24 &s
 }
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void G_TeleportPlayer_6x24::init() {
     angle_y = 0;
@@ -2018,10 +1989,6 @@ G_InterLevelWarp_6x21 &G_InterLevelWarp_6x21::operator=(const G_InterLevelWarp_6
     floor = src.floor;
     return *this;
 }
-
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void G_InterLevelWarp_6x21::init() {
     floor = 0;

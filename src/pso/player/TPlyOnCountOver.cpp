@@ -724,9 +724,6 @@ void PlayerAppearFade::begin() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void PlayerAppearFade::update() {
     f32 alpha;
     TObjPlayer *player;
@@ -771,14 +768,9 @@ void PlayerAppearFade::update() {
     }
 }
 
-#pragma pop
-
 void PlayerDeathSink::update_offset() {
     offset = height * progress;
 }
-
-#pragma push
-#pragma opt_common_subs off
 
 void PlayerDeathSink::calc_height(TObjPlayer *player) {
     Vec node;
@@ -791,8 +783,6 @@ void PlayerDeathSink::calc_height(TObjPlayer *player) {
         height = -4.0f;
     }
 }
-
-#pragma pop
 
 TForceOperate::TForceOperate(TObject *parent, u16 id) : TObject(parent) {
     m_name = class_name;

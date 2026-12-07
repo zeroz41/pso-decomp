@@ -2516,9 +2516,6 @@ void TObjPlayer::bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventor
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventoryItem *record) {
     TItem *item = create_item(&record->m_data);
     if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & ITEM_FLAG_EQUIPPED) &&
@@ -2529,8 +2526,6 @@ void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventor
         player->clear_flag_20000();
     }
 }
-
-#pragma pop
 
 void assign_inventory_item_ids(TObjPlayer *player, TPlyInventoryItem *records, s32 count) {
     s32 i;
@@ -3532,32 +3527,17 @@ u16 TObjPlayer::get_action_palette_entry(s32 index) {
     return this->refresh_effect()->get_current_tag_slot(index);
 }
 
-#pragma push
-#pragma scheduling off
-
 u16 TObjPlayer::select_action_palette_and_apply(s32 secondary, s32 row, s32 index) {
     return this->select_action_palette(secondary)->get_tag_slot(row, index);
 }
-
-#pragma pop
-
-#pragma push
-#pragma scheduling off
 
 void set_selected_palette_tag_slot(TObjPlayer *player, s32 secondary, s32 row, s32 index, u16 slot) {
     player->select_action_palette(secondary)->set_tag_slot(row, index, slot);
 }
 
-#pragma pop
-
-#pragma push
-#pragma scheduling off
-
 void TObjPlayer::set_action_palette_entry(s32 secondary, s32 valid, s32 idx, s32 mode, u16 slot) {
     this->select_action_palette(secondary)->set_tag(valid, idx, mode, slot);
 }
-
-#pragma pop
 
 void TObjPlayer::refresh_party_cursors() {
     TObjPlayer::update_party_cursors(refresh_effect(), this);
@@ -4679,12 +4659,6 @@ void TObjPlayer::set_return_hunter() {
     set_return_destination(1);
 }
 
-#pragma push
-#pragma scheduling off
-#pragma scheduling on
-#pragma scheduling off
-#pragma scheduling on
-
 void TObjPlayer::prepare_guild_return(s32) {
     floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
     mark_area_change_pending();
@@ -4696,30 +4670,15 @@ void TObjPlayer::prepare_guild_return(s32) {
                      get_npc_guild_return_yaw());
 }
 
-#pragma pop
-
-#pragma push
-#pragma scheduling off
-#pragma scheduling on
-#pragma scheduling off
-
 void TObjPlayer::recover_player_full(TObjPlayer *player) {
     player->recover_full();
 }
-
-#pragma pop
-
-#pragma push
-#pragma scheduling off
-#pragma scheduling on
 
 s32 TObjPlayer::build_player_equipment_requirement_stats(PlayerRequirementStats *player_requirement_stats) {
     player_requirement_stats->set(this, this->get_stats(), get_class_attack_template(this),
                                   get_class_defense_template(this));
     return 1;
 }
-
-#pragma pop
 
 #pragma push
 #pragma scheduling off

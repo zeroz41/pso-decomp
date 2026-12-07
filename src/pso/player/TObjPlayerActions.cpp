@@ -607,11 +607,6 @@ void TObjPlayer::send_6x57() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void TObjPlayer::update_off_floor_state() {
     f32 alpha;
     s16 *phase_ptr;
@@ -639,13 +634,6 @@ void TObjPlayer::update_off_floor_state() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void TObjPlayer::fade_out_off_floor() {
     f32 alpha;
     if (is_on_current_floor()) {
@@ -665,8 +653,6 @@ void TObjPlayer::fade_out_off_floor() {
         return;
     }
 }
-
-#pragma pop
 
 void TObjPlayer::off_floor_phase2_nop() {}
 
@@ -2729,10 +2715,6 @@ s32 TObjPlayer::try_equip_item(s16 tech) {
     return 0;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
-
 inline void start_technique_cast_from_packet(TObjPlayer *p, s32 t, s8 lvl) {
     switch (t) {
     case 10:
@@ -2752,12 +2734,9 @@ inline void start_technique_cast_from_packet(TObjPlayer *p, s32 t, s8 lvl) {
         launch_technique(t, lvl, p);
     }
 }
-
-#pragma pop
 }
 
 #pragma push
-#pragma dont_inline off
 #pragma inline_depth(4)
 
 void handle_6x48_cast_technique_complete(game_subcommand *subcommand) {
@@ -4054,9 +4033,6 @@ int TObjPlayer::apply_status_action_b() {
     return try_status_action();
 }
 
-#pragma push
-#pragma opt_lifetimes off
-
 void TObjPlayer::run_action3_phase(s16 phase) {
     {
         switch (phase) {
@@ -4088,11 +4064,6 @@ void TObjPlayer::run_action3_phase(s16 phase) {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma opt_lifetimes off
-
 // The slow walk while move_speed flag 8 is set.
 s16 TObjPlayer::get_walk_action() {
     if (move_speed.flags.test_flags_any(8)) {
@@ -4100,8 +4071,6 @@ s16 TObjPlayer::get_walk_action() {
     }
     return action_provider->get_walk_action();
 }
-
-#pragma pop
 
 s32 TObjPlayer::update_combat_stats() {
     f32 x;
@@ -4663,10 +4632,6 @@ int TObjPlayer::get_flag() {
     return (this->state_flags >> 29) & 0x1;
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 G_IntraMapWarp_6x55 &G_IntraMapWarp_6x55::operator=(G_IntraMapWarp_6x55 &src) {
     copy_subcommand_header(this, &src);
     angle_y = src.angle_y;
@@ -4674,8 +4639,6 @@ G_IntraMapWarp_6x55 &G_IntraMapWarp_6x55::operator=(G_IntraMapWarp_6x55 &src) {
     __memcpy(&pos, &src.pos, sizeof(Vec));
     return *this;
 }
-
-#pragma pop
 
 short TObjPlayer::query_child_state2() {
     return action_provider->get_stand_up_action();
@@ -4906,10 +4869,6 @@ void G_SetPlayerPositionAndAngle_6x56::bswap() {
     bswap_32((u32 *)&pos.z);
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 G_SetPlayerPositionAndAngle_6x56 &G_SetPlayerPositionAndAngle_6x56::operator=(G_SetPlayerPositionAndAngle_6x56 &src) {
     copy_subcommand_header(this, &src);
     angle_y = src.angle_y;
@@ -4918,7 +4877,6 @@ G_SetPlayerPositionAndAngle_6x56 &G_SetPlayerPositionAndAngle_6x56::operator=(G_
 }
 
 extern int fold_flush_9;
-#pragma pop
 
 void G_SetPlayerPositionAndAngle_6x56::init() {
     pos.z = 0.0f;
@@ -5090,7 +5048,6 @@ void G_HitByEnemy_6x4B::bswap() {
 
 #pragma push
 #pragma inline_depth(1)
-#pragma dont_inline off
 
 G_HitByEnemy_6x4B &G_HitByEnemy_6x4B::operator=(G_HitByEnemy_6x4B &src) {
     copy_subcommand_header(this, &src);
@@ -5205,10 +5162,6 @@ void G_ExecutePhotonBlastParams_6x49::bswap() {
     bswap_16((u16 *)&unused2);
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 G_ExecutePhotonBlast_6x49 &G_ExecutePhotonBlast_6x49::operator=(G_ExecutePhotonBlast_6x49 &src) {
     copy_subcommand_header(this, &src);
     __memcpy(&params, &src.params, sizeof(params));
@@ -5216,18 +5169,10 @@ G_ExecutePhotonBlast_6x49 &G_ExecutePhotonBlast_6x49::operator=(G_ExecutePhotonB
     return *this;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 G_ExecutePhotonBlast_6x49::G_ExecutePhotonBlast_6x49() {
     header.subcommand = SUBCMD_6x49_EXECUTE_PHOTON_BLAST;
     header.size = sizeof(G_ExecutePhotonBlast_6x49) / 4;
 }
-
-#pragma pop
 
 G_ExecutePhotonBlastParams_6x49::G_ExecutePhotonBlastParams_6x49() {
     unused2 = 0;
@@ -5306,18 +5251,12 @@ void G_CastTechniqueComplete_6x48::send() {
     send_subcommand(this);
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 G_CastTechnique_6x47 &G_CastTechnique_6x47::operator=(const G_CastTechnique_6x47 &src) {
     copy_subcommand_header(this, &src);
     __memcpy(&params, &src.params, sizeof(params));
     __memcpy(targets, src.targets, sizeof(targets));
     return *this;
 }
-
-#pragma pop
 
 void G_SetTechniqueLevelOverride_6x8D::bswap() {
     header.bswap();
@@ -5380,17 +5319,9 @@ void G_AttackFinished_6x46::bswap_for_send() {
     targets.bswap_for_send();
 }
 
-#pragma push
-#pragma dont_inline off
-
 u8 G_AttackFinished_6x46::get_size() {
     return sizeof(G_AttackFinished_6x46) - (10 - targets.get_captured_target_count()) * sizeof(CapturedTarget);
 }
-
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
 
 G_Attack_6x43 &G_Attack_6x43::operator=(G_Attack_6x43 &src) {
     copy_subcommand_header(this, &src);
@@ -5399,24 +5330,12 @@ G_Attack_6x43 &G_Attack_6x43::operator=(G_Attack_6x43 &src) {
     return *this;
 }
 
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-
 G_WalkToPosition_6x40 &G_WalkToPosition_6x40::operator=(G_WalkToPosition_6x40 &src) {
     copy_subcommand_header(this, &src);
     __memcpy(&pos, &src.pos, sizeof(pos));
     flags = src.flags;
     return *this;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
 
 G_SetPosition_6x3F &G_SetPosition_6x3F::operator=(G_SetPosition_6x3F &src) {
     copy_subcommand_header(this, &src);
@@ -5428,12 +5347,6 @@ G_SetPosition_6x3F &G_SetPosition_6x3F::operator=(G_SetPosition_6x3F &src) {
     return *this;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 G_StopAtPosition_6x3E &G_StopAtPosition_6x3E::operator=(G_StopAtPosition_6x3E &src) {
     copy_subcommand_header(this, &src);
     is_near_enemy = src.is_near_enemy;
@@ -5443,8 +5356,6 @@ G_StopAtPosition_6x3E &G_StopAtPosition_6x3E::operator=(G_StopAtPosition_6x3E &s
     __memcpy(&pos, &src.pos, sizeof(Vec));
     return *this;
 }
-
-#pragma pop
 
 void TObjMotion::set_frame(f32 frame) {
     this->frame = frame;
@@ -5667,41 +5578,17 @@ int PlayerActionProvider::get_idle_action() {
     return -1;
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 PlayerAnimationState::get_angle() {
     return angle;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s16 PlayerAnimationState::get_animation() {
     return animation;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s16 PlayerAnimationState::get_state() {
     return state;
 }
-
-#pragma pop
-
-#pragma push
-#pragma opt_common_subs off
 
 void PlayerDeathSink::add_progress(f32 step) {
     progress += step;
@@ -5710,58 +5597,27 @@ void PlayerDeathSink::add_progress(f32 step) {
     }
 }
 
-#pragma pop
-
 f32 PlayerMoveSpeed::get_unscaled_speed() {
     return unscaled_speed;
 }
 
 #pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void PlayerMoveSpeed::increment_run_counter() {
     run_counter++;
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 PlayerMoveSpeed::get_run_counter() {
     return run_counter;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 ControllerInputContext *PlayerPadBinding::get_controller() {
     return controller;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void FlagWord::bswap() {
     bswap_32((u32 *)&bits);
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 G_PlayerDied_6x4D &G_PlayerDied_6x4D::operator=(G_PlayerDied_6x4D &src) {
     copy_subcommand_header(this, &src);
@@ -5769,21 +5625,13 @@ G_PlayerDied_6x4D &G_PlayerDied_6x4D::operator=(G_PlayerDied_6x4D &src) {
     return *this;
 }
 
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-
 void PacketVelocityXZ::bswap() {
     bswap_32((u32 *)&xz[0]);
     bswap_32((u32 *)&xz[1]);
 }
 
-#pragma pop
-
 #pragma push
 #pragma inline_depth(1)
-#pragma dont_inline off
 
 G_HitByEnemy_6x4C &G_HitByEnemy_6x4C::operator=(G_HitByEnemy_6x4C &src) {
     copy_subcommand_header(this, &src);
@@ -5795,178 +5643,71 @@ G_HitByEnemy_6x4C &G_HitByEnemy_6x4C::operator=(G_HitByEnemy_6x4C &src) {
 
 #pragma pop
 
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 G_MoveToPosition_6x41_6x42 &G_MoveToPosition_6x41_6x42::operator=(const G_MoveToPosition_6x41_6x42 &src) {
     copy_subcommand_header(this, &src);
     __memcpy(&pos, &src.pos, sizeof(pos));
     return *this;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-#pragma auto_inline off
-
 void PhotonBlastGauge::clear_photon_blast_state() {
     ((FlagWord *)&flags)->clear(0x3E);
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void PhotonBlastGauge::trigger_photon_blast() {
     ((FlagWord *)&flags)->clear(4);
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void PhotonBlastGauge::check_photon_blast_flag() {
     ((FlagWord *)&flags)->set(8);
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 int PhotonBlastGauge::check_flag_clear() {
     return flags.test_flags_any(1) == 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 int PhotonBlastGauge::is_blast_launched() {
     return flags.test_flags_any(8);
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void PhotonBlastGauge::set_complete_threshold(f32 threshold) {
     complete_threshold = threshold;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 PhotonBlastGauge::get_countdown() {
     return countdown;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void PhotonBlastGauge::decrement_countdown() {
     countdown--;
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 f32 PhotonBlastGauge::get_frame_step() {
     return frame_step;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void PhotonBlastGauge::set_frame_step(f32 v) {
     frame_step = v;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void PhotonBlastGauge::set_countdown(s32 v) {
     countdown = v;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 PhotonBlastTarget *PhotonBlastGauge::get_target(s32 i) {
     return &targets[i];
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void PhotonBlastGauge::set_charge(f32 v) {
     charge = v;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void PhotonBlastGauge::start_photon_blast_action() {
     ((FlagWord *)&flags)->set(4);
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 f32 PhotonBlastGauge::get_dist() {
     return complete_threshold;
 }
-
-#pragma pop
 
 PhotonBlastRequest *PhotonBlastRegistry::get_element(s32 index) {
     return &slots[index];
@@ -5984,33 +5725,16 @@ void CapturedTargetList::bswap_received() {
     }
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void CapturedTarget::bswap() {
     bswap_16(&uid);
     bswap_16((u16 *)&collider_index);
 }
-
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
 
 G_AttackFinished_6x46 &G_AttackFinished_6x46::operator=(G_AttackFinished_6x46 &src) {
     copy_subcommand_header(this, &src);
     __memcpy(&targets, &src.targets, sizeof(targets));
     return *this;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
 
 void CapturedTargetList::bswap_for_send() {
     s32 i;
@@ -6020,28 +5744,13 @@ void CapturedTargetList::bswap_for_send() {
     bswap_32((u32 *)&count);
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-
 void PlayerTechniqueState::set_technique_state(s32 v) {
     state = v;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma dont_inline off
-#pragma auto_inline off
-
 void PlayerTechniqueState::set_level(u8 v) {
     level = v;
 }
-
-#pragma pop
 
 s32 PlayerTechniqueState::test_flag_2() {
     return flags.test_flags_any(2);
@@ -6063,16 +5772,9 @@ PhotonBlastTarget *PlayerTechniqueState::get_technique_data() {
     return targets;
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void PlayerTechniqueState::set_tech_override(u8 v) {
     level_override = v;
 }
-
-#pragma pop
 
 f32 PlayerAttackController::get_attack_speed() {
     return attack_speed;
@@ -6085,11 +5787,6 @@ void PlayerAttackController::set_queued_kind(s16 kind) {
 FlagWord *PlayerAttackController::get_flags() {
     return &flags;
 }
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 f32 PlayerAttackController::calc_attack_stage_multiplier(s32 kind) {
     return attack_type_accuracy_scales[kind] * attack_combo_accuracy_multipliers[get_validated_attack_stage()];
@@ -6118,11 +5815,6 @@ s32 PlayerAttackController::get_recovery_timer() {
 void PlayerFollowParticles::request_heavy_attack_particles() {
     hands.emit_heavy_attack_particles(owner_id);
 }
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void PlayerHandParticles::emit_heavy_attack_particles(u16 target_id) {
     emit_effect_on_entity(target_id, 187);
