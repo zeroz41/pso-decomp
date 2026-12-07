@@ -1183,12 +1183,10 @@ AskTextNode *alloc_ask_text_node(void) {
     if (cell == NULL) {
         return NULL;
     }
-    u8 *bytes = reinterpret_cast<u8 *>(cell);
-    const u8 attribute_high = bytes[offsetof(AskTextNode, attribute)];
-    const u8 attribute_low = bytes[offsetof(AskTextNode, attribute) + 1];
+    // The node keeps the attribute its cell last held; new_raw_text_node sets none.
+    const u16 attribute = cell->text.attribute;
     new (&cell->text, ask_pool_storage) AskTextNode;
-    bytes[offsetof(AskTextNode, attribute)] = attribute_high;
-    bytes[offsetof(AskTextNode, attribute) + 1] = attribute_low;
+    cell->text.attribute = attribute;
     return &cell->text;
 }
 

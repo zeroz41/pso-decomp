@@ -132,17 +132,13 @@ s16 AT_CreateTask(NetThreadEntry entry, NetThreadHandle *out_key) {
     if (i >= n) {
         return -1;
     }
-    {
-        s32 off = i * sizeof(NetworkThreadSlot);
-        NetworkThreadSlot *slot = (NetworkThreadSlot *)((u8 *)tbl + off);
-        slot->entry = entry;
-        slot = (NetworkThreadSlot *)((u8 *)lobby_thread_pool_base + off);
-        if (OSCreateThread((OSThread *)((u8 *)lobby_thread_pool_base + off + offsetof(NetworkThreadSlot, thread)), run_current_thread_callback, NULL,
-                           slot->stack + slot->stack_size, slot->stack_size, net_default_thread_priority, 1) == 1) {
-            lobby_thread_pool_base[i].active = 1;
-            *out_key = lobby_thread_pool_base[i].key;
-            return 0;
-        }
+    tbl[i].entry = entry;
+    if (OSCreateThread(&lobby_thread_pool_base[i].thread, run_current_thread_callback, NULL,
+                       lobby_thread_pool_base[i].stack + lobby_thread_pool_base[i].stack_size,
+                       lobby_thread_pool_base[i].stack_size, net_default_thread_priority, 1) == 1) {
+        lobby_thread_pool_base[i].active = 1;
+        *out_key = lobby_thread_pool_base[i].key;
+        return 0;
     }
     return -1;
 }

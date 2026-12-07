@@ -218,20 +218,16 @@ s32 start_get_type_async(s32 chan, s32 out_bytes, s32 in_bytes, KeyboardTypeCall
 
 void update_pressed_keys(KeyboardChannelState *state) {
     s32 n;
+    s32 i;
     memcpy(state->prev, state->cur, sizeof(state->prev));
     if (state->in[4] == 1 || state->in[4] == 2) {
         return;
     }
     n = 0;
-    if (state->in[4] != 0) {
-        n = 1;
-        state->cur[0] = state->in[4];
-    }
-    if (state->in[5] != 0) {
-        ((u8 *)state)[n++ + offsetof(KeyboardChannelState, cur)] = state->in[5];
-    }
-    if (state->in[6] != 0) {
-        ((u8 *)state)[n++ + offsetof(KeyboardChannelState, cur)] = state->in[6];
+    for (i = 4; i < 7; i++) {
+        if (state->in[i] != 0) {
+            state->cur[n++] = state->in[i];
+        }
     }
     for (; n < ARRAY_COUNT(state->cur); n++) {
         state->cur[n] = 0;
