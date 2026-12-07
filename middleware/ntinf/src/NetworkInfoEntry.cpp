@@ -12,7 +12,6 @@
 
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_login_user(char *dst, s32 len) {
     s16 i;
@@ -43,7 +42,6 @@ s32 get_network_config_login_user(char *dst, s32 len) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_login_password(char *dst, s32 len) {
     s16 i;
@@ -74,7 +72,6 @@ s32 get_network_config_login_password(char *dst, s32 len) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_dns_server1(void *dst) {
     NetworkInfoConfig *cfg;
@@ -100,7 +97,6 @@ s32 get_network_config_dns_server1(void *dst) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_dns_server2(void *dst) {
     NetworkInfoConfig *cfg;
@@ -126,7 +122,6 @@ s32 get_network_config_dns_server2(void *dst) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_dial_type(u8 *dst) {
     NetworkInfoConfig *cfg;
@@ -155,7 +150,6 @@ s32 get_network_config_dial_type(u8 *dst) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_outside_line_number(char *dst, s32 len) {
     s16 i;
@@ -226,7 +220,6 @@ s32 get_network_config_phone_number(s32 n, char *dst, s32 len) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_modem_command(char *dst, s32 len) {
     s16 i;
@@ -260,7 +253,6 @@ s32 get_network_config_modem_command(char *dst, s32 len) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_ip_set_type(u8 *dst) {
     NetworkInfoConfig *cfg;
@@ -289,7 +281,6 @@ s32 get_network_config_ip_set_type(u8 *dst) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_ip_address(void *dst) {
     NetworkInfoConfig *cfg;
@@ -319,7 +310,6 @@ s32 get_network_config_ip_address(void *dst) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_subnet_mask(void *dst) {
     if (get_network_config_mode() == 0) return -1;
     if (get_network_config_backup_mode() == 0 && get_network_config_mode() == 1) return -5;
@@ -336,7 +326,6 @@ s32 get_network_config_subnet_mask(void *dst) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_default_gateway(void *dst) {
     NetworkInfoConfig *s;
     s16 i;
@@ -365,7 +354,6 @@ s32 get_network_config_default_gateway(void *dst) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_pc_name(char *buf, u32 n) {
     NetworkInfoConfig *s;
     s16 i;
@@ -398,7 +386,6 @@ s32 get_network_config_pc_name(char *buf, u32 n) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_mail_name(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -429,7 +416,6 @@ s32 get_network_config_mail_name(char *buf, s32 n) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_mail_address(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -460,7 +446,6 @@ s32 get_network_config_mail_address(char *buf, s32 n) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_mail_server(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -491,7 +476,6 @@ s32 get_network_config_mail_server(char *buf, s32 n) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_pop_server(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -522,7 +506,6 @@ s32 get_network_config_pop_server(char *buf, s32 n) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_pop_id(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -553,7 +536,6 @@ s32 get_network_config_pop_id(char *buf, s32 n) {
 
 #pragma push
 #pragma peephole off
-#pragma scheduling off
 s32 get_network_config_pop_password(char *buf, s32 n) {
     s16 i;
     if (get_network_config_mode() == 0) {
@@ -583,7 +565,6 @@ s32 get_network_config_pop_password(char *buf, s32 n) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
 #pragma peephole off
 s32 get_network_config_proxy_port(u16 *out) {
     NetworkInfoConfig *s;

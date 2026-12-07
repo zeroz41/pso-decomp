@@ -229,7 +229,6 @@ s32 parse_network_info_config_line(char *s, u32 n, NetworkInfoConfig *q) {
 #pragma pop
 
 #pragma push
-#pragma peephole off
 #pragma scheduling off
 s32 parse_network_info_config_decimal(char *s, u32 n) {
     char buf[32];
@@ -246,7 +245,6 @@ s32 parse_network_info_config_decimal(char *s, u32 n) {
 #pragma pop
 
 #pragma push
-#pragma peephole off
 #pragma scheduling off
 s32 parse_network_info_config_hex(char *s, u32 n) {
     char buf[32];
@@ -290,8 +288,6 @@ extern NetworkInfoCipherPoolBinding network_info_cipher_pool_binding;
 extern NetworkInfoCipherWorkspace network_info_cipher_workspace;
 
 #pragma push
-#pragma scheduling off
-#pragma peephole off
 #pragma optimization_level 2
 s32 parse_hex_string(char *s) {
     char c;
@@ -339,7 +335,6 @@ s32 decode_network_info_payload(u8 *key_data, u8 *payload, u32 size, NetworkInfo
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
 #pragma optimization_level 2
 void copy_network_info_cipher_block(u32 *dst, u32 *src) {
     s32 i;
@@ -351,8 +346,6 @@ void copy_network_info_cipher_block(u32 *dst, u32 *src) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
-#pragma optimization_level 2
 void decrypt_network_info_cipher_round(u32 *key, u32 *block) {
     u32 t = block[3];
     block[3] = ~(block[0] ^ ((key[1] - block[1]) >> 1));
@@ -364,7 +357,6 @@ void decrypt_network_info_cipher_round(u32 *key, u32 *block) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
 #pragma optimization_level 2
 void decrypt_network_info_cipher_block(u32 *key, NetworkInfoCipherBlock *src, NetworkInfoCipherBlock *dst) {
     u32 block[4];
@@ -379,7 +371,6 @@ void decrypt_network_info_cipher_block(u32 *key, NetworkInfoCipherBlock *src, Ne
 
 #pragma push
 #pragma scheduling off
-#pragma optimization_level 1
 void bind_network_info_cipher_pool(u32 *p, s32 n) {
     network_info_cipher_pool_binding.pool = p;
     if (n > 16) {
@@ -391,8 +382,6 @@ void bind_network_info_cipher_pool(u32 *p, s32 n) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
-#pragma optimization_level 2
 void clear_network_info_cipher_pool(void) {
     *network_info_cipher_pool_binding.pool = 0;
     network_info_cipher_pool_binding.pool = 0;
@@ -460,8 +449,6 @@ u32 *allocate_network_info_cipher_key(u8 *key_data) {
 
 #pragma push
 #pragma scheduling off
-#pragma peephole off
-#pragma optimization_level 2
 void release_network_info_cipher_key(u32 *mask) {
     *network_info_cipher_pool_binding.pool &= ~*mask;
 }

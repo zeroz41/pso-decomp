@@ -5,8 +5,6 @@
 #include <dolphin/card.h>
 #include <mcfs/McFsGcRequests.h>
 
-#pragma scheduling off
-
 #include <ntinf/NetworkInfoLoader.h>
 #include <ntinf/NetworkInfoCodec.h>
 #include <mcfs/McFsGc.h>
@@ -204,8 +202,6 @@ void update_network_info_load(void) {
     }
 }
 
-#pragma push
-#pragma scheduling off
 s32 request_network_info_exists(s32 channel) {
     NetworkInfoLoadState *s;
     switch (get_network_config_mode()) {
@@ -228,10 +224,7 @@ s32 request_network_info_exists(s32 channel) {
     s->result = 200;
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
 s32 take_network_info_exists_result(s32 *card_result, s32 *card_detail) {
     NetworkInfoLoadState *s;
     s32 r;
@@ -256,10 +249,7 @@ s32 take_network_info_exists_result(s32 *card_result, s32 *card_detail) {
     }
     return r;
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
 void update_network_info_exists(void) {
     NetworkInfoLoadState *s;
     NetworkInfoLoadState *t;
@@ -296,9 +286,7 @@ void update_network_info_exists(void) {
         break;
     }
 }
-#pragma pop
 
-#pragma scheduling off
 #pragma optimization_level 2
 void init_network_config_defaults(void) {
     s16 i;
@@ -400,8 +388,6 @@ void set_network_config_card_channel(s32 channel) {
     }
 }
 
-#pragma push
-#pragma scheduling off
 s32 get_network_config_buffer_size(s32 mode) {
     s32 n = 0x19D4;
     if (mode == 1) {
@@ -409,13 +395,10 @@ s32 get_network_config_buffer_size(s32 mode) {
     }
     return n;
 }
-#pragma pop
 
 s32 get_network_info_file_size(void) {
     return 0x8000;
 }
-#pragma push
-#pragma scheduling off
 s32 get_network_info_card_key(int chan, u8 *out) {
   u64 serial;
   u64 code;
@@ -448,15 +431,9 @@ s32 get_network_info_card_key(int chan, u8 *out) {
   out[15] = (code >> 56) & 0xFF;
   return rc;
 }
-#pragma pop
 
 // CRC-32 (polynomial 0xEDB88320) lookup table, defined after its user.
 extern u32 crc32_table[];
-
-#pragma push
-#pragma scheduling off
-#pragma peephole off
-#pragma optimization_level 2
 
 u32 update_crc32(u32 crc, u8 *buf, s32 len) {
     s32 i;
@@ -465,7 +442,6 @@ u32 update_crc32(u32 crc, u8 *buf, s32 len) {
     }
     return crc;
 }
-#pragma pop
 
 u32 calc_crc32(u8 *buf, s32 len) {
     return update_crc32(0xFFFFFFFF, buf, len) ^ 0xFFFFFFFF;
