@@ -175,8 +175,8 @@ void TObjEneRe4Sorcerer::load_resources() {
     re4_sorcerer_zero_vector.y = 0.0f;
     re4_sorcerer_zero_vector.z = 0.0f;
     if (TObjEneDD::check_v2_mode()) {
-        sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource_named(&bm_ene_re4_sorcerer_resource_descriptor,
-                                                                             "bm_ene_re4_sorcerer_a.bml");
+        sorcerer_bml_resource =
+            load_enemy_bml_resource_named(&bm_ene_re4_sorcerer_resource_descriptor, "bm_ene_re4_sorcerer_a.bml");
     } else {
         sorcerer_bml_resource = load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
     }

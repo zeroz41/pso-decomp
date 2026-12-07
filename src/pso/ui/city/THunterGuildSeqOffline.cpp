@@ -275,8 +275,7 @@ void THunterGuildSeqOnline_Client::handle_confirm_window() {
             display_guild_message(9, 1);
             exit_action = 1;
             if (quest_result_callbacks[2] != -1) {
-                quest_thread =
-                    reinterpret_cast<TQuestThread *>(TQuestThread::create_in_root(quest_result_callbacks[2]));
+                quest_thread = TQuestThread::create_in_root(quest_result_callbacks[2]);
             }
             set_state(12);
             break;
@@ -451,8 +450,7 @@ void THunterGuildSeqOffline::resolve_active_quest_result() {
             if (TQuestThread::get_register(quest_mission_manager, 0xFF) == 1) {
                 this->display_guild_message(11, 1);
                 if (quest_result_callbacks[1] != -1) {
-                    this->quest_thread =
-                        reinterpret_cast<TQuestThread *>(TQuestThread::create_in_root(quest_result_callbacks[1]));
+                    this->quest_thread = TQuestThread::create_in_root(quest_result_callbacks[1]);
                 }
                 this->set_state(7);
                 return;
@@ -460,8 +458,7 @@ void THunterGuildSeqOffline::resolve_active_quest_result() {
             if (TQuestThread::get_register(quest_mission_manager, 0xFD) == 1) {
                 this->display_guild_message(18, 1);
                 if (quest_result_callbacks[0] != -1) {
-                    this->quest_thread =
-                        reinterpret_cast<TQuestThread *>(TQuestThread::create_in_root(quest_result_callbacks[0]));
+                    this->quest_thread = TQuestThread::create_in_root(quest_result_callbacks[0]);
                 }
                 this->set_state(8);
                 return;
@@ -477,8 +474,8 @@ void THunterGuildSeqOffline::resolve_active_quest_result() {
 
 void THunterGuildSeqOffline::open_judgment_window() {
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        this->choice_menu = (TWindowMenu *)create_yes_no_window(get_window_layout_position(43),
-                                                                this->player->get_entity_id(), NULL, NULL);
+        this->choice_menu =
+            create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
         this->choice_menu->set_selected_index(1);
         this->choice_menu->set_position_xy(get_scale(), get_scale());
         this->display_guild_message(8, 1);

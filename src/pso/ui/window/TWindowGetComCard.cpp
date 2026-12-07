@@ -43,7 +43,7 @@ TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
         GuildCardEntry *card = get_received_guild_card_tags();
         text_builder_reset();
         text_builder_append(card->get_name());
-        text_builder_append(static_cast<const char *>(TWindowSubStatusDisp::get_message_10(54)));
+        text_builder_append(TWindowSubStatusDisp::get_message_10(54));
         message->append_line(get_shared_text_buffer(), 2);
         timer = 0;
     } else {

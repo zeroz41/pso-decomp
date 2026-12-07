@@ -69,8 +69,7 @@ void TAdMultiChgGameModeGC::run_task() {
     set_default_camera();
     selection = select_cursor->selection_index();
     if (prev_selection != selection) {
-        guide_text->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_CHANGE, selection)));
+        guide_text->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_CHANGE, selection));
     }
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {

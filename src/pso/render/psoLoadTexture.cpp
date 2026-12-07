@@ -283,7 +283,7 @@ s32 psoLoadTexturePvmFile(const char *name, NJS_TEXLIST *texlist) {
         }
         allocated = 1;
     } else {
-        buf = (u8 *)tmp_buf_use_req("LoadTexturePvm");
+        buf = tmp_buf_use_req("LoadTexturePvm");
     }
     TGStream::gsSctLoadFile(path, buf);
     ret = load_gvm_texture_archive(buf, texlist);

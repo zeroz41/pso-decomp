@@ -527,11 +527,11 @@ void TObjEneBalClawBody::update_attack() {
                 this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
                 this->requested_action = 7;
                 this->state = 2;
-                this->effects[2] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                    &this->body_center, &this->attack_effect_angle, 299, 2);
+                this->effects[2] =
+                    spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 299, 2);
                 this->effects[2]->enable();
-                this->effects[3] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
-                    &this->body_center, &this->attack_effect_angle, 300, 2);
+                this->effects[3] =
+                    spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 300, 2);
                 this->effects[3]->enable();
             }
         }

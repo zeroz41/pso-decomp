@@ -190,8 +190,8 @@ void TTecGiBarta::create_particles() {
             pos.y -= 5.0f;
         }
         if (gibarta_emitter_bands[band].rows[i].flags & 2) {
-            emitter = static_cast<TParticleCtrl *>(
-                spawn_continuous_particle_with_direction(&pos, &angles, gibarta_emitter_bands[band].rows[i].entry));
+            emitter =
+                spawn_continuous_particle_with_direction(&pos, &angles, gibarta_emitter_bands[band].rows[i].entry);
         } else {
 #ifdef __MWERKS__
             __memcpy(&off, &giBarta_emitter_offset, sizeof(off));

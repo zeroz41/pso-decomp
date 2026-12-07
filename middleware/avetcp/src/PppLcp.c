@@ -639,7 +639,7 @@ void append_lcp_option(PppFrame **pbuf, LcpVals *vals, u8 type, u8 len, PppFrame
         break;
     }
     while ((rem--) > 0) {
-        if ((s16)ppp_buffer_read(src, lobby_read_byte_buffer, 1) != 1) {
+        if (ppp_buffer_read(src, lobby_read_byte_buffer, 1) != 1) {
             c = -1;
         } else {
             c = (s16)lobby_read_byte_buffer[0];

@@ -221,8 +221,7 @@ void TAdSinglePlyChrSelectGC::cleanup() {
         return;
     }
     if (this->slot_window->get_state() == 14) {
-        this->guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 0)));
+        this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 0));
         this->guide->set_line(1, "");
         this->state = 1;
     }
@@ -381,15 +380,12 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
             player->request_state(2);
             if (TAdSinglePlyChrSelectGC::check_flag(1) != 0) {
                 flag_notice_shown = 1;
-                this->guide->set_line(
-                    0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 5)));
-                this->guide->set_line(
-                    1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 6)));
+                this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 5));
+                this->guide->set_line(1, get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 6));
             }
         }
         if (flag_notice_shown == 0) {
-            this->guide->set_line(
-                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 0)));
+            this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 0));
             this->guide->set_line(1, "");
         }
         this->last_cursor_index = cursor->selection_index();

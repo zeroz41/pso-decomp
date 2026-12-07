@@ -368,7 +368,7 @@ void TLobby::send_game_character() {
     memset(&auto_reply, 0, sizeof(auto_reply));
     if (get_flag_bit0() != 0) {
         auto_reply.header.flags = 1;
-        strncpy(auto_reply.text, (char *)get_card_window_area(), sizeof(auto_reply.text));
+        strncpy(auto_reply.text, get_card_window_area(), sizeof(auto_reply.text));
     }
     memset(&challenge, 0, sizeof(challenge));
     challenge.challenge = card->challenge;
@@ -2034,7 +2034,7 @@ void TLobby::send_selected_character() {
     memset(&auto_reply, 0, sizeof(auto_reply));
     if (get_flag_bit0() != 0) {
         auto_reply.header.flags = 1;
-        strncpy(auto_reply.text, (char *)get_card_window_area(), sizeof(auto_reply.text));
+        strncpy(auto_reply.text, get_card_window_area(), sizeof(auto_reply.text));
     }
     memset(&challenge, 0, sizeof(challenge));
     challenge.challenge = card->challenge;

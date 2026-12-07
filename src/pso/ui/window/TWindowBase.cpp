@@ -86,7 +86,7 @@ f32 TWindowBase::get_normalized_progress() {
 }
 
 void TWindowBase::reparent_to_main_ctrl() {
-    set_parent(reinterpret_cast<TObject *>(get_main_window_root()));
+    set_parent(get_main_window_root());
 }
 
 void TWindowBase::save_position() {

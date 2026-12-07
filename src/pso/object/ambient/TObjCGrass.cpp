@@ -95,7 +95,7 @@ TObjCGrass::~TObjCGrass() {
 void TObjCGrass::load_resources() {
     if (TObjEneDD::check_v2_mode()) {
         TObjCGrass_bml_resource =
-            (BmlResource *)load_enemy_bml_resource_named(&bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
+            load_enemy_bml_resource_named(&bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
     } else {
         BmlResource *archive = new BmlResource(1, &bm_ene_cgrass_resource_descriptor, 0, 0, NULL);
         TObjCGrass_bml_resource = archive;

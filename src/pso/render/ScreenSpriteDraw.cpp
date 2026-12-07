@@ -233,7 +233,7 @@ void *read_ninja_chunk(const u8 *file, u32 *offset, u32 *type, void *destination
         goto bad;
     }
     if (destination == NULL) {
-        buf = (void *)alloc(size);
+        buf = alloc(size);
     } else {
         buf = destination;
     }

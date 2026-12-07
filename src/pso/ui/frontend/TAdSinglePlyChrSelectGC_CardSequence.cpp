@@ -1146,8 +1146,8 @@ s32 start_character_file_write(void) {
     if (chr_select_state < 2) {
         TAdSinglePlyChrSelectGC::set_quest_download_server(chr_select_state);
         memcard_access_active = 1;
-        result = ((s32)write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename,
-                                                 character_save_file_buffer, character_save_file_block_count));
+        result = write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename,
+                                           character_save_file_buffer, character_save_file_block_count);
     }
     return result;
 }
@@ -1161,8 +1161,8 @@ s32 begin_character_card_save(void) {
     if (chr_select_state < 2) {
         TAdSinglePlyChrSelectGC::set_quest_download_server(chr_select_state);
         memcard_access_active = 1;
-        result = ((s32)write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename,
-                                                 character_save_file_buffer, character_save_file_block_count));
+        result = write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename,
+                                           character_save_file_buffer, character_save_file_block_count);
     }
     card_load_sequence_state = 19;
     return result;

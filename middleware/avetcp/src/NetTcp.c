@@ -330,7 +330,7 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
         NetDispatchSocketEvent((s16)(tp - ts->tcbs), tp->event_ctx, 3, 0xc);
         return -6;
     }
-    mss = (s16)AT_IP_GetMssFromDstSrc(&tp->remote, &tp->local);
+    mss = AT_IP_GetMssFromDstSrc(&tp->remote, &tp->local);
     b = tp->maxseg;
     mss = (s16)(b < mss ? b : mss);
     if (mss < 0) {
@@ -1637,7 +1637,7 @@ s32 tcp_dooptions(TcpTcb *self, u8 *data, s16 total, TcpHdr *th)
     data += sz;
   }
 
-  self->maxseg = ((self->peer_mss) < ((s16) AT_TCP_Mss(self))) ? (self->peer_mss) : ((s16) AT_TCP_Mss(self));
+  self->maxseg = (self->peer_mss < AT_TCP_Mss(self)) ? self->peer_mss : AT_TCP_Mss(self);
   return 0;
 }
 #pragma pop

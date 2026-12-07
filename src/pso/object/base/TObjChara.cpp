@@ -1062,8 +1062,8 @@ s32 TObjChara::is_target_in_attack_range() {
                         dist = v.x * v.x + v.z * v.z;
                         range = (target->bodies[i].radius + get_attack_range()) *
                                 (target->bodies[i].radius + get_attack_range());
-                        ang = ((s32)angle_difference_abs(this->rotation.y,
-                                                         (s32)(angle_units_per_radian * atan2_float(v.x, v.z))));
+                        ang = angle_difference_abs(this->rotation.y,
+                                                   (s32)(angle_units_per_radian * atan2_float(v.x, v.z)));
                         if (dist < range && ang < get_attack_angle()) {
                             return 1;
                         }
@@ -1071,8 +1071,7 @@ s32 TObjChara::is_target_in_attack_range() {
                 }
             } else {
                 dist = calc_xz_distance_sq(this, t, &out);
-                ang = ((s32)angle_difference_abs(this->rotation.y,
-                                                 (s32)(angle_units_per_radian * atan2_float(out.x, out.z))));
+                ang = angle_difference_abs(this->rotation.y, (s32)(angle_units_per_radian * atan2_float(out.x, out.z)));
                 if (target->bodies != NULL) {
                     prod =
                         (target->bodies->radius + get_attack_range()) * (target->bodies->radius + get_attack_range());

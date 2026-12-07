@@ -56,13 +56,13 @@ s32 TObjEvtCollision::is_any_player_in_range(f32 range_sq) {
 
     if (is_split_screen()) {
         for (i = 0; i < 4; i += 1) {
-            player = static_cast<TObjPlayer *>(get_player_by_client_id(i));
+            player = get_player_by_client_id(i);
             if ((player != NULL) && (xyz_distance_squared(&player->position, &position) < range_sq)) {
                 return 1;
             }
         }
     } else {
-        local_player = static_cast<TObjPlayer *>(get_player_by_client_id(local_client_id));
+        local_player = get_player_by_client_id(local_client_id);
         if ((local_player != NULL) && (xyz_distance_squared(&local_player->position, &position) < range_sq)) {
             return 1;
         }

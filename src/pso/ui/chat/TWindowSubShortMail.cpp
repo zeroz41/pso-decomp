@@ -481,8 +481,7 @@ s32 TWindowSubShortMail::refresh_mail_list(TWindowMenuIconLine *mail_list) {
             this->message_window = 0;
         }
     } else if (this->message_window == 0) {
-        this->message_window = reinterpret_cast<TWindowMessage *>(
-            TWindowMessage::create(get_window_layout_position(156), short_mail_text_window_size, 1));
+        this->message_window = TWindowMessage::create(get_window_layout_position(156), short_mail_text_window_size, 1);
         this->mail_id = -1;
     }
     if (sel == -1) {

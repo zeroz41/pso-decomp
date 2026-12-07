@@ -88,7 +88,7 @@ void PageIndicator::draw(WindowDrawContext *context) {
     set_text_draw_params(context, 0, 1, scale, 100000.0f);
     text_builder_reset();
     text_builder_append_int(page + 1);
-    pos.x -= (f32)calc_text_width(reinterpret_cast<char *>(get_shared_text_buffer()));
+    pos.x -= (f32)calc_text_width(get_shared_text_buffer());
     u8 advance = get_font_char_advance(map_char_to_font_code('/'));
     pos.x = __fnmsubs(0.5f, (f32)advance, pos.x);
     text_builder_append("/");

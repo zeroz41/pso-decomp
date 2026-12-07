@@ -115,13 +115,13 @@ void TSceneSora::create_instance() {
 
 TSceneSora::TSceneSora(TObject *parent) : TObjBase(parent) {
     m_name = name;
-    sky_model = reinterpret_cast<NJS_OBJECT *>(get_bml_model(sky_bml_resource, 0));
+    sky_model = get_bml_model(sky_bml_resource, 0);
     if (has_sky_motion != 0) {
         sky_motion = get_bml_motion(sky_bml_resource, 0);
     } else {
         sky_motion = NULL;
     }
-    sky_textures = reinterpret_cast<NJS_TEXLIST *>(get_bml_texlist(sky_bml_resource, 0));
+    sky_textures = get_bml_texlist(sky_bml_resource, 0);
     motion_step = 0.1f;
     motion_frame = 0.0f;
 }

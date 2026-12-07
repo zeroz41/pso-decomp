@@ -518,8 +518,8 @@ void TAdSystemFileCheckGC::open_message_window(s32 index) {
         this->message_window->close();
         this->message_window = NULL;
     }
-    this->message_window = (TWindowMessage *)create_message_window_for_size(
-        (NJS_POINT2 *)multi_chg_game_mode_window_extent, (NJS_POINT2 *)multi_chg_game_mode_window_size);
+    this->message_window = create_message_window_for_size((NJS_POINT2 *)multi_chg_game_mode_window_extent,
+                                                          (NJS_POINT2 *)multi_chg_game_mode_window_size);
     if (this->message_window != NULL) {
         this->message_window->append_line(get_system_file_check_text(index, this->language), 3);
     }

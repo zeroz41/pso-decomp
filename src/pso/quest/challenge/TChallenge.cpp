@@ -515,7 +515,7 @@ void TChallenge::update_card_save_info() {
         return;
     }
     record = get_character_save_record(0xFFFF);
-    player = static_cast<TObjPlayer *>(get_player_by_client_id(local_client_id));
+    player = get_player_by_client_id(local_client_id);
     if (player == NULL) {
         return;
     }

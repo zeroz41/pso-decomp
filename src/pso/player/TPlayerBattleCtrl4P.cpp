@@ -682,7 +682,7 @@ void TPlayerBattleCtrl4P::reset_players() {
     TObjPlayer *p;
     init_scene_objects();
     for (i = 0; i < 4; i++) {
-        p = reinterpret_cast<TObjPlayer *>(get_player_by_client_id(i));
+        p = get_player_by_client_id(i);
         if (p != 0) {
             p->send_selected_spawn_position(player_order[p->get_entity_id()]);
             reset_cameras_to_actor(p, 0);

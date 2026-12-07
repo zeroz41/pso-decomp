@@ -202,8 +202,7 @@ void TAdMultiSelGameModeGC::run_state_2() {
 void TAdMultiSelGameModeGC::run_state_1() {
     selection = cursor->selection_index();
     if (prev_selection != selection) {
-        guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, selection)));
+        guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, selection));
     }
     if (menu != NULL) {
         menu->queue_destruction();

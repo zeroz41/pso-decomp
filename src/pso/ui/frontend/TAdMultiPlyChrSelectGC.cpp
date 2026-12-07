@@ -367,13 +367,11 @@ void TAdMultiPlyChrSelectGC::run_task() {
     this->controllers_ready = 1;
     if (this->mode != 1 && !TAdMultiPlyChrSelectGC::is_controller_connected(0)) {
         this->controllers_ready = 0;
-        this->guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 11)));
+        this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 11));
         this->guide->set_line(1, "");
     } else if (this->mode != 1 && TAdMultiPlyChrSelectGC::count_ready() < 2) {
         this->controllers_ready = 0;
-        this->guide->set_line(
-            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 12)));
+        this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 12));
         this->guide->set_line(1, "");
     } else {
         switch (this->mode) {
@@ -392,43 +390,34 @@ void TAdMultiPlyChrSelectGC::run_task() {
                             this->guide->set_line(1, "");
                         }
                     } else {
-                        this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                     get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                        this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                     get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                        this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13));
+                        this->guide->set_line(1, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14));
                     }
                 } else if (this->show_flag_notice == 0) {
                     this->guide->set_line(0, "");
                     this->guide->set_line(1, "");
                 } else {
-                    this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                    this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                    this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13));
+                    this->guide->set_line(1, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14));
                 }
             } else if (this->state >= 3 &&
                        TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor())) {
                 if (this->show_flag_notice == 0) {
                     this->update_guide_text(TAdMultiPlyChrSelectGC::get_clamped_cursor());
                 } else {
-                    this->guide->set_line(0, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                    this->guide->set_line(1, reinterpret_cast<const char *>(
-                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                    this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13));
+                    this->guide->set_line(1, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14));
                 }
             } else if (this->show_flag_notice == 0) {
                 this->guide->set_line(0, "");
                 this->guide->set_line(1, "");
             } else {
-                this->guide->set_line(
-                    0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
-                this->guide->set_line(
-                    1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
+                this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13));
+                this->guide->set_line(1, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14));
             }
             break;
         case 1:
-            this->guide->set_line(
-                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 1)));
+            this->guide->set_line(0, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 1));
             this->guide->set_line(1, "");
             break;
         }
