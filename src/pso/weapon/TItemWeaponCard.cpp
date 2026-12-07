@@ -46,11 +46,11 @@ TItemWeaponMahu::~TItemWeaponMahu() {}
 
 TItemWeaponTalis::~TItemWeaponTalis() {}
 
-TItem *TItemWeaponCard::create(u8 *item) {
+TItem *TItemWeaponCard::create(TItemData *item) {
     if (item != NULL) {
-        switch (item[1]) {
+        switch (item->data1.data_u8[1]) {
         case 0x8C:
-            switch (item[2]) {
+            switch (item->data1.data_u8[2]) {
             case 0:
                 break;
             case 1:
@@ -73,7 +73,7 @@ TItem *TItemWeaponCard::create(u8 *item) {
     return NULL;
 }
 
-TItemWeaponCard::TItemWeaponCard(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponCard::TItemWeaponCard(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(3);
     fan_flags = 0;
     effect_id = 445;
@@ -185,17 +185,17 @@ void spawn_hitogata_particle(Vec *pos) {
     }
 }
 
-TItemWeaponTalis::TItemWeaponTalis(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
+TItemWeaponTalis::TItemWeaponTalis(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
     effect_scale = 5.0f;
 }
 
-TItemWeaponMahu::TItemWeaponMahu(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
+TItemWeaponMahu::TItemWeaponMahu(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
     effect_id = 341;
     wall_effect = start_red_wall_card;
     hit_effect = create_aux_object;
 }
 
-TItemWeaponHitogata::TItemWeaponHitogata(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
+TItemWeaponHitogata::TItemWeaponHitogata(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
     effect_id = 447;
     wall_effect = alloc_and_init;
     hit_effect = create_and_init_effect;
@@ -205,7 +205,8 @@ void TItemWeaponHitogata::spawn_throw_effect(Vec *pos) {
     spawn_hitogata_particle(pos);
 }
 
-TItemWeaponDancingHitogata::TItemWeaponDancingHitogata(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
+TItemWeaponDancingHitogata::TItemWeaponDancingHitogata(TObject *parent, TItemData *item)
+    : TItemWeaponCard(parent, item) {
     s32 i;
     Vec *origin;
     orbit_timer = 0;
@@ -346,7 +347,7 @@ void TItemWeaponDancingHitogata::init_weapon_effect_descriptor(WeaponEffectDescr
     desc->speed = 5.0f;
 }
 
-TItemWeaponSectionIdCard::TItemWeaponSectionIdCard(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
+TItemWeaponSectionIdCard::TItemWeaponSectionIdCard(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
     effect_id = 341;
     hit_effect = spawn_hit_particles_at;
     wall_effect = spawn_hit_particles_at_vec;
@@ -380,7 +381,7 @@ void TItemWeaponSectionIdCard::spawn_hit_particles(Vec *pos, const Vec *dir) {
     }
 }
 
-TItemWeaponAmoreRose::TItemWeaponAmoreRose(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
+TItemWeaponAmoreRose::TItemWeaponAmoreRose(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
     effect_scale = 1.0f;
     wall_effect = create_needle_pos_effect;
     hit_effect = create_needle_effect;
@@ -391,7 +392,7 @@ void TItemWeaponAmoreRose::init_weapon_effect_descriptor(WeaponEffectDescriptor 
     desc->spin[0] = ANGLE_DEGREES(180);
 }
 
-TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, u8 *item) : TItemWeaponCard(parent, item) {
+TItemWeaponGalWind::TItemWeaponGalWind(TObject *parent, TItemData *item) : TItemWeaponCard(parent, item) {
     effect_scale = 5.0f;
     set_weapon_flags(0x20);
     hit_effect = spawn_hit_effect;

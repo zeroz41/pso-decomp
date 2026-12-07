@@ -49,14 +49,14 @@ void drill_launcher_return_timer(TObject *weapon) {
 
 TItemShootDrillLauncher::~TItemShootDrillLauncher() {}
 
-TItem *TItemWeaponDrillLauncher::create(u8 *item) {
+TItem *TItemWeaponDrillLauncher::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDrillLauncher(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDrillLauncher::TItemWeaponDrillLauncher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDrillLauncher::TItemWeaponDrillLauncher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = drill_launcher_create_shot;
     shot_speed = 9.0f;
     set_weapon_flags(0x22);

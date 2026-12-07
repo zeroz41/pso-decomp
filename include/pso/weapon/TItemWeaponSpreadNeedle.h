@@ -9,8 +9,8 @@ class TItemWeaponSpreadNeedle : public TItemWeapon {
 public:
     virtual ~TItemWeaponSpreadNeedle();
     virtual void emit_marker_effects();
-    TItemWeaponSpreadNeedle(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSpreadNeedle(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 extern const s32 five_joint_shot_angle_table[5];

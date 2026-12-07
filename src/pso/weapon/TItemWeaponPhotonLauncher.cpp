@@ -13,14 +13,14 @@
 
 TItemWeaponPhotonLauncher::~TItemWeaponPhotonLauncher() {}
 
-TItem *TItemWeaponPhotonLauncher::create(u8 *item) {
+TItem *TItemWeaponPhotonLauncher::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPhotonLauncher(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPhotonLauncher::TItemWeaponPhotonLauncher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPhotonLauncher::TItemWeaponPhotonLauncher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
     muzzle_offset = 0.0f;
 }

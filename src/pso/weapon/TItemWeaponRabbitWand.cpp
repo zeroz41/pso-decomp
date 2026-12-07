@@ -5,14 +5,14 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponRabbitWand::create(u8 *item) {
+TItem *TItemWeaponRabbitWand::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRabbitWand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRabbitWand::TItemWeaponRabbitWand(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponRabbitWand::TItemWeaponRabbitWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponRabbitWand::~TItemWeaponRabbitWand() {}
 

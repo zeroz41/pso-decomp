@@ -17,17 +17,17 @@
 
 TItemWeaponSlicer::~TItemWeaponSlicer() {}
 
-TItem *TItemWeaponSlicer::create(u8 *item) {
+TItem *TItemWeaponSlicer::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSlicer(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSlicer::TItemWeaponSlicer(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSlicer::TItemWeaponSlicer(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
     rotation = 0;
-    switch (item[2]) {
+    switch (item->data1.data_u8[2]) {
     case 6:
         break;
     case 5:

@@ -5,14 +5,14 @@
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponSambaMaracas::create(u8 *item) {
+TItem *TItemWeaponSambaMaracas::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSambaMaracas(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSambaMaracas::TItemWeaponSambaMaracas(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSambaMaracas::TItemWeaponSambaMaracas(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x203);
     shot_callback = spawn_shoot_particle_9f;
     shot_speed = 11.0f;

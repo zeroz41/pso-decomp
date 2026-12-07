@@ -40,9 +40,9 @@ void TItemProArmor::load_data() {}
 
 void TItemProArmor::free() {}
 
-TItem *TItemProArmor::create(u8 *item) {
+TItem *TItemProArmor::create(TItemData *item) {
     if (item != NULL) {
-        switch (((ArmorPmtEntry *)lookup_item_pmt_record(item))->model_type) {
+        switch (((ArmorPmtEntry *)lookup_item_pmt_record(item->data1.data_u8))->model_type) {
         case 0:
         case 1:
             return new TItemProArmor(tl_05, item);
@@ -53,15 +53,14 @@ TItem *TItemProArmor::create(u8 *item) {
     return NULL;
 }
 
-TItemProArmor::TItemProArmor(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
+TItemProArmor::TItemProArmor(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     m_name = item_pro_armor_class_name;
     set_attach_slot(2);
     armor_flags = 0;
-    slot_count = item[5];
-    TItemData *record = reinterpret_cast<TItemData *>(item);
-    dfp_bonus = TItemData::get_dfp_bonus(record);
-    evp_bonus = TItemData::get_evp_bonus(record);
-    pmt = (ArmorPmtEntry *)lookup_item_pmt_record(item);
+    slot_count = item->data1.data_u8[5];
+    dfp_bonus = TItemData::get_dfp_bonus(item);
+    evp_bonus = TItemData::get_evp_bonus(item);
+    pmt = (ArmorPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
     dfp_range = pmt->dfp_range;
     evp_range = pmt->evp_range;
     if (slot_count > ARMOR_MAX_SLOTS) {

@@ -42,14 +42,14 @@ void TItemWeaponSorcerersCane::on_equipped() {
     cached_tp = -1;
 }
 
-TItem *TItemWeaponSorcerersCane::create(u8 *item) {
+TItem *TItemWeaponSorcerersCane::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSorcerersCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSorcerersCane::TItemWeaponSorcerersCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSorcerersCane::TItemWeaponSorcerersCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale_state = 3;
     scale_step = 0;
     cached_tp = -1;

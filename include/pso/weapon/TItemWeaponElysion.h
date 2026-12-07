@@ -9,8 +9,8 @@ class TItemWeaponElysion : public TItemWeapon {
 public:
     virtual ~TItemWeaponElysion();
     virtual void emit_marker_effects();
-    TItemWeaponElysion(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponElysion(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

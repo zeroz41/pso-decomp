@@ -6,14 +6,14 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponMarinasBag::create(u8 *item) {
+TItem *TItemWeaponMarinasBag::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMarinasBag(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMarinasBag::TItemWeaponMarinasBag(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponMarinasBag::TItemWeaponMarinasBag(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponMarinasBag::~TItemWeaponMarinasBag() {}
 

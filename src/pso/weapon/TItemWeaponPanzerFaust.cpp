@@ -16,14 +16,14 @@
 
 void spawn_faust_explosion(TItemWeapon *weapon, const Vec &pos);
 
-TItem *create_panzer_faust(u8 *item) {
+TItem *create_panzer_faust(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPanzerFaust(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPanzerFaust::TItemWeaponPanzerFaust(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPanzerFaust::TItemWeaponPanzerFaust(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     pad_200 = 0.1f;
     pad_1fc = 0.1f;
     pad_1f8 = 0.1f;

@@ -4,14 +4,14 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItemToolAddSlot.h"
 
-TItem *TItemToolAddSlot::create(u8 *item) {
+TItem *TItemToolAddSlot::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolAddSlot(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolAddSlot::TItemToolAddSlot(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolAddSlot::TItemToolAddSlot(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolAddSlot::~TItemToolAddSlot() {}
 

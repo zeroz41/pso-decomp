@@ -17,14 +17,14 @@ void TItemWeaponPArmsBlade::set_photon_color_id(s16 v) {
 
 TItemWeaponPArmsBlade::~TItemWeaponPArmsBlade() {}
 
-TItem *TItemWeaponPArmsBlade::create(u8 *item) {
+TItem *TItemWeaponPArmsBlade::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPArmsBlade(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x201);
 }
 

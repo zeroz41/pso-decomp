@@ -10,14 +10,14 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
-TItem *create_photon_field_weapon(u8 *item) {
+TItem *create_photon_field_weapon(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTsumikiri(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
     if (get_item_group() == WEAPON_GROUP_BERDYSH) {
         effect_radius = 70.0f;

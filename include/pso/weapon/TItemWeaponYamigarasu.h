@@ -11,8 +11,8 @@ class TItemWeaponYamigarasu : public TItemWeapon {
 public:
     virtual void on_equipped();
     virtual ~TItemWeaponYamigarasu();
-    TItemWeaponYamigarasu(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponYamigarasu(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

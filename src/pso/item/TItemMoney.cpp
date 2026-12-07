@@ -8,14 +8,14 @@
 
 const char *TItemMoney::name = "TItemMoney";
 
-TItem *TItemMoney::create(u8 *item) {
+TItem *TItemMoney::create(TItemData *item) {
     if (item != NULL) {
-        return new TItemMoney(tl_05, reinterpret_cast<TItemData *>(item));
+        return new TItemMoney(tl_05, item);
     }
     return NULL;
 }
 
-TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, (u8 *)data) {
+TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, data) {
     s32 max = MESETA_MAX;
     m_name = TItemMoney::name;
     amount = data->data2.data_u32;

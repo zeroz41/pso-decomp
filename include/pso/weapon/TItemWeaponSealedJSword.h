@@ -12,8 +12,8 @@ public:
     virtual void update_weapon();
     virtual void on_equipped();
     virtual ~TItemWeaponSealedJSword();
-    TItemWeaponSealedJSword(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSealedJSword(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 
     s16 kill_count_seen; // 0x1F8: owner kill count already counted (inferred name)
 };

@@ -7,14 +7,14 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/TItem.h"
 
-TItem *TItemToolMaterial::create(u8 *item) {
+TItem *TItemToolMaterial::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolMaterial(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMaterial::TItemToolMaterial(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolMaterial::TItemToolMaterial(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolMaterial::~TItemToolMaterial() {}
 

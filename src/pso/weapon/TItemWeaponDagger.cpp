@@ -13,18 +13,18 @@ void TItemWeapon::set_color_node(s16 node) {
 
 TItemWeaponDagger::~TItemWeaponDagger() {}
 
-TItem *TItemWeaponDagger::create(u8 *item) {
+TItem *TItemWeaponDagger::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDagger(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDagger::TItemWeaponDagger(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDagger::TItemWeaponDagger(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     u8 kind;
     set_weapon_flags(0x600);
     blade_scale = 1.0f;
-    kind = item[2];
+    kind = item->data1.data_u8[2];
     if ((kind >= 5U) && (kind != 7)) {
         set_color_node(-1);
     }

@@ -10,14 +10,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *create_dark_meteor_weapon(u8 *item) {
+TItem *create_dark_meteor_weapon(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDarkMeteor(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDarkMeteor::TItemWeaponDarkMeteor(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDarkMeteor::TItemWeaponDarkMeteor(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
     rotation_z = 0;
     shot_callback = TItemShoot::spawn_shoot_particle;

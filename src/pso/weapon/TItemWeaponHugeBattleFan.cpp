@@ -6,14 +6,14 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponHugeBattleFan::create(u8 *item) {
+TItem *TItemWeaponHugeBattleFan::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHugeBattleFan(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHugeBattleFan::TItemWeaponHugeBattleFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHugeBattleFan::TItemWeaponHugeBattleFan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale.x = scale.y = scale.z = 1.0f;
 }
 

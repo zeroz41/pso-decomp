@@ -14,7 +14,7 @@ enum {
 // An armor of PMT model type 2 (TItemProArmor::create): a particle effect
 // follows its owner while it is equipped.
 struct TItemProArmorParticle : public TItemProArmor {
-    TItemProArmorParticle(TObject *parent, u8 *item);
+    TItemProArmorParticle(TObject *parent, TItemData *item);
     virtual ~TItemProArmorParticle();
     virtual void update_equipped();
     virtual void on_equip();

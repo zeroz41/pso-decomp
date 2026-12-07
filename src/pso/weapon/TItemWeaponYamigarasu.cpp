@@ -13,14 +13,14 @@ TItemTimerEventConfusionCurse::TItemTimerEventConfusionCurse(TItemHeapObject *pa
     chance = rate;
 }
 
-TItem *TItemWeaponYamigarasu::create(u8 *item) {
+TItem *TItemWeaponYamigarasu::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponYamigarasu(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYamigarasu::TItemWeaponYamigarasu(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponYamigarasu::TItemWeaponYamigarasu(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponYamigarasu::~TItemWeaponYamigarasu() {}
 

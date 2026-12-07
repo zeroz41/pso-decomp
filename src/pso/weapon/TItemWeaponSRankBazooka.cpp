@@ -19,14 +19,14 @@ void TItemWeaponSRankBazooka::start_attack_effect() {
     recoil_state = 1;
 }
 
-TItem *TItemWeaponSRankBazooka::create(u8 *item) {
+TItem *TItemWeaponSRankBazooka::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankBazooka(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     barrel_offset = 0.0f;
     impact_callback = spawn_flame_wall_impact;
     recoil_state = 0;

@@ -11,14 +11,14 @@
 
 TItemWeaponMagicalPiece::~TItemWeaponMagicalPiece() {}
 
-TItem *TItemWeaponMagicalPiece::create(u8 *item) {
+TItem *TItemWeaponMagicalPiece::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMagicalPiece(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMagicalPiece::TItemWeaponMagicalPiece(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
 }
 

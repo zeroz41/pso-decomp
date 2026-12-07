@@ -8,8 +8,8 @@ class TItemShoot;
 
 class TItemWeaponSRankPunch : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankPunch(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankPunch(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankPunch();
     virtual void transform_model_node();
     virtual void draw_held_model();

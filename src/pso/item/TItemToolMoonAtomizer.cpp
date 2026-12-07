@@ -7,14 +7,14 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-TItem *TItemToolMoonAtomizer::create(u8 *item) {
+TItem *TItemToolMoonAtomizer::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolMoonAtomizer(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMoonAtomizer::TItemToolMoonAtomizer(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolMoonAtomizer::TItemToolMoonAtomizer(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolMoonAtomizer::~TItemToolMoonAtomizer() {}
 

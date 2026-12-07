@@ -14,8 +14,8 @@ public:
     virtual void emit_marker_effects();
     virtual void update_idle();
     virtual void update_attack();
-    TItemWeaponSlicer(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSlicer(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSlicer();
 
     s32 rotation; // 0x1F8: blade angle (rotate_matrix_x/z)

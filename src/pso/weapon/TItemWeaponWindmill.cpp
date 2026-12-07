@@ -30,14 +30,14 @@ void charge_ready_timer(TObject *weapon) {
 
 TItemShootWindmill::~TItemShootWindmill() {}
 
-TItem *TItemWeaponWindmill::create(u8 *item) {
+TItem *TItemWeaponWindmill::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponWindmill(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponWindmill::TItemWeaponWindmill(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponWindmill::TItemWeaponWindmill(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x23);
     shot_callback = create_shoot_model;
     rotation = 0;

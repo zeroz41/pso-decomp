@@ -5,8 +5,8 @@
 
 class TItemWeaponDemolitionComet : public TItemWeapon {
 public:
-    TItemWeaponDemolitionComet(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponDemolitionComet(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponDemolitionComet();
     virtual void update_attack();
     virtual void update_idle();

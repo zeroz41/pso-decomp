@@ -17,8 +17,8 @@ public:
     virtual void update_weapon();
     virtual void emit_marker_effects();
     virtual ~TItemWeaponYasminkov2000H();
-    TItemWeaponYasminkov2000H(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponYasminkov2000H(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     s32 shown;       // 0x1F8: 1 while scale is full size (inferred name)
     Vec scale;       // scale_current_matrix in transform_model_node
     s32 slide_state; // 2 opening, 3 open, 1 closing, 0 closed

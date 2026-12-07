@@ -7,7 +7,7 @@
 // volley when its special is ready.
 class TItemWeaponDarkMeteor : public TItemWeapon {
 public:
-    TItemWeaponDarkMeteor(TObject *parent, u8 *item);
+    TItemWeaponDarkMeteor(TObject *parent, TItemData *item);
     virtual ~TItemWeaponDarkMeteor();
     virtual void emit_marker_effects();
     virtual void update_attack();
@@ -18,6 +18,6 @@ public:
     s32 rotation_z;
 };
 
-TItem *create_dark_meteor_weapon(u8 *item);
+TItem *create_dark_meteor_weapon(TItemData *item);
 
 #endif

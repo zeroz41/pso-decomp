@@ -5,8 +5,8 @@
 
 class TItemWeaponBaranzLauncher : public TItemWeapon {
 public:
-    TItemWeaponBaranzLauncher(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponBaranzLauncher(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponBaranzLauncher();
     virtual void update_weapon();
     virtual void emit_marker_effects();

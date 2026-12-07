@@ -6,14 +6,14 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/ItemType.h"
 
-TItem *TItemToolKillCounter::create(u8 *item) {
+TItem *TItemToolKillCounter::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolKillCounter(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolKillCounter::TItemToolKillCounter(TObject *parent, u8 *item) : TItemObject(parent, item) {
+TItemToolKillCounter::TItemToolKillCounter(TObject *parent, TItemData *item) : TItemObject(parent, item) {
     clear_item_flags(ITEM_FLAG_CONSUMABLE);
 }
 

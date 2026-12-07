@@ -16,8 +16,8 @@ public:
     virtual void update_attack();
     virtual void on_equipped();
     virtual void transform_model_node();
-    TItemWeaponSRedsBlade(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRedsBlade(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRedsBlade();
     s32 rotation_x; // rotate_matrix_x angle of the model hook
 };

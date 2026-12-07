@@ -6,8 +6,8 @@
 // Base of the S-rank weapons (create_srank_common_weapon makes the plain one).
 class TItemWeaponSRank : public TItemWeapon {
 public:
-    TItemWeaponSRank(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRank(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRank();
     void send_srank_stat_extra(TObjChara *target, s32 body);
     void send_srank_stat_extra_to_locks();

@@ -21,14 +21,14 @@ s32 knuckle_marker_joint_table[18] = {
 
 TItemWeaponFist::~TItemWeaponFist() {}
 
-TItem *TItemWeaponFist::create(u8 *item) {
+TItem *TItemWeaponFist::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponFist(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFist::TItemWeaponFist(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponFist::TItemWeaponFist(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x241);
 }
 

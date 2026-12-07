@@ -78,7 +78,7 @@ u8 TItem::get_item_index() {
     return item_index;
 }
 
-TItemEquipBase::TItemEquipBase(TObject *parent, u8 *item) : TItem(parent, item) {
+TItemEquipBase::TItemEquipBase(TObject *parent, TItemData *item) : TItem(parent, item) {
     m_name = item_equip_base_class_name;
     attach_slot = 0;
     attach_joint = 0;

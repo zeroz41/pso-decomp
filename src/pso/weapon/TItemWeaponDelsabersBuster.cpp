@@ -5,14 +5,14 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponDelsabersBuster::create(u8 *item) {
+TItem *TItemWeaponDelsabersBuster::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDelsabersBuster(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDelsabersBuster::TItemWeaponDelsabersBuster(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponDelsabersBuster::TItemWeaponDelsabersBuster(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponDelsabersBuster::~TItemWeaponDelsabersBuster() {}
 

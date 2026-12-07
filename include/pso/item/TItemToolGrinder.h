@@ -5,10 +5,10 @@
 
 class TItemToolGrinder : public TItemObject {
 public:
-    TItemToolGrinder(TObject *parent, u8 *item);
+    TItemToolGrinder(TObject *parent, TItemData *item);
     virtual ~TItemToolGrinder();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

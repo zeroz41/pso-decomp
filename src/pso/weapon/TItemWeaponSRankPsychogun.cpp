@@ -7,14 +7,15 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponSRankPsychogun::create(u8 *item) {
+TItem *TItemWeaponSRankPsychogun::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankPsychogun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankPsychogun::TItemWeaponSRankPsychogun(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankPsychogun::TItemWeaponSRankPsychogun(TObject *parent, TItemData *item)
+    : TItemWeaponSRank(parent, item) {
     set_weapon_flags(0x223);
     shot_callback = create_gun_shot;
     impact_callback = spawn_weapon_impact_effect;

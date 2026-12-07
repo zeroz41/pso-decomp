@@ -7,8 +7,8 @@ class TItemWeaponFlightCutter : public TItemWeapon {
 public:
     virtual ~TItemWeaponFlightCutter();
     virtual void emit_marker_effects();
-    TItemWeaponFlightCutter(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponFlightCutter(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

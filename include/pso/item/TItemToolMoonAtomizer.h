@@ -5,10 +5,10 @@
 
 class TItemToolMoonAtomizer : public TItemObject {
 public:
-    TItemToolMoonAtomizer(TObject *parent, u8 *item);
+    TItemToolMoonAtomizer(TObject *parent, TItemData *item);
     virtual ~TItemToolMoonAtomizer();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

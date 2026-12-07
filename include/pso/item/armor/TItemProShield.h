@@ -28,7 +28,7 @@ enum {
 // An equipped shield: the DFP/EVP bonuses kept in its item data, its
 // technique boosts and the effect a block plays.
 struct TItemProShield : public TItemEquipBase {
-    TItemProShield(TObject *parent, u8 *item);
+    TItemProShield(TObject *parent, TItemData *item);
     virtual ~TItemProShield();
     virtual void update_owned();
     virtual void update_equipped();
@@ -45,7 +45,7 @@ struct TItemProShield : public TItemEquipBase {
     // item code (replace_item_with_new_code) into the new item's data.
     static void carry_over_stats(TItemData *data, TItem *item);
     // The shield entry of construct_item's table: NULL without data.
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
     // The shield entries of the item class load/unload table.
     static void free();
     static void load_data();

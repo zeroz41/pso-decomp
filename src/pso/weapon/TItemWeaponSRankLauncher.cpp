@@ -13,14 +13,14 @@
 
 TItemWeaponSRankLauncher::~TItemWeaponSRankLauncher() {}
 
-TItem *TItemWeaponSRankLauncher::create(u8 *item) {
+TItem *TItemWeaponSRankLauncher::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankLauncher(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankLauncher::TItemWeaponSRankLauncher(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankLauncher::TItemWeaponSRankLauncher(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(2);
     muzzle_offset = 0.0f;
 }

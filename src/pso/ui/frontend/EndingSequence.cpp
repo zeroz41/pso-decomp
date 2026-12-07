@@ -107,14 +107,14 @@ NJS_TEXLIST *get_shared_capture_texture_list(void) {
 
 TItemWeaponSBerillsHands::~TItemWeaponSBerillsHands() {}
 
-TItem *create_s_berills_hands_weapon(u8 *item) {
+TItem *create_s_berills_hands_weapon(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSBerillsHands(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSBerillsHands::TItemWeaponSBerillsHands(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSBerillsHands::TItemWeaponSBerillsHands(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(1);
     if (get_item_index() == 1) {
         set_weapon_flags(0x800);

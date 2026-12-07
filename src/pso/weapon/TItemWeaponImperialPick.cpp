@@ -9,14 +9,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponImperialPick::create(u8 *item) {
+TItem *TItemWeaponImperialPick::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponImperialPick(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponImperialPick::TItemWeaponImperialPick(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponImperialPick::TItemWeaponImperialPick(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
 }
 

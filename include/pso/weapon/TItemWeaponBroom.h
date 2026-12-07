@@ -6,8 +6,8 @@
 class TItemWeaponBroom : public TItemWeapon {
 public:
     virtual ~TItemWeaponBroom();
-    TItemWeaponBroom(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponBroom(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual void emit_marker_effects();
 };
 

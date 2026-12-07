@@ -6,14 +6,14 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponMeteorCudgel::create(u8 *item) {
+TItem *TItemWeaponMeteorCudgel::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMeteorCudgel(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMeteorCudgel::TItemWeaponMeteorCudgel(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMeteorCudgel::TItemWeaponMeteorCudgel(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 0, 3, 2);
     set_weapon_trail_joints(this, 1, 4, 5);
     scale.x = scale.y = scale.z = 1.0f;

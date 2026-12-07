@@ -10,14 +10,14 @@
 
 TItemWeaponSRankScythe::~TItemWeaponSRankScythe() {}
 
-TItem *TItemWeaponSRankScythe::create(u8 *item) {
+TItem *TItemWeaponSRankScythe::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankScythe(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankScythe::TItemWeaponSRankScythe(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankScythe::TItemWeaponSRankScythe(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     rotation = 0;
 }
 

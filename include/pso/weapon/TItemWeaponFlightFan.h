@@ -13,8 +13,8 @@ public:
     virtual void update_idle();
     virtual void emit_marker_effects();
     virtual void update_attack();
-    TItemWeaponFlightFan(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponFlightFan(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     Vec scale;      // 0x1F8: scale_current_matrix of model 2; 1 idle, 10 attacking
     s32 rotation_x; // 0x204: rotate_matrix_x of models 1 and 3 (opposite ways)
 };

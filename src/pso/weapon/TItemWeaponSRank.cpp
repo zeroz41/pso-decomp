@@ -17,14 +17,14 @@ extern "C" {
 TObjChara *resolve_hittable_target(s32, s32);
 }
 
-TItem *TItemWeaponSRank::create(u8 *item) {
+TItem *TItemWeaponSRank::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRank(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRank::TItemWeaponSRank(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSRank::TItemWeaponSRank(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
     kind = get_item_index();
     switch (kind) {

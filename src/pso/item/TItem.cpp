@@ -158,28 +158,26 @@ void TItem::operator delete(void *p) {
     obj_heap->heap_free(p);
 }
 
-TItem::TItem(TObject *parent, u8 *item) : TObjCollidable(parent) {
-    TItemData *data = (TItemData *)item;
-
+TItem::TItem(TObject *parent, TItemData *item) : TObjCollidable(parent) {
     m_name = TItem::name;
     set_actor_flags(0x80000000);
     copy_collision_body(&collision_body, &item_collider_body);
     cursor_action.set_pick_up();
     set_collision_body(&collision_body);
     owner_client_id = NO_ENTITY_ID;
-    item_id = data->id;
+    item_id = item->id;
     item_flags = 0;
     pickup_wait_frames = 0;
     model_node_callback = 0;
-    item_type = data->data1.data_u8[0];
-    item_group = data->data1.data_u8[1];
-    item_index = data->data1.data_u8[2];
+    item_type = item->data1.data_u8[0];
+    item_group = item->data1.data_u8[1];
+    item_index = item->data1.data_u8[2];
     owner = NULL;
     item_model = NULL;
     kill_count = 0;
-    apply_item_flags(data);
-    box_color = data->get_type_nibble();
-    if (data->is_rare_item()) {
+    apply_item_flags(item);
+    box_color = item->get_type_nibble();
+    if (item->is_rare_item()) {
         set_drop_model(4);
     } else {
         set_drop_model(item_type_drop_models[clamp_s32(get_item_type(), 0, ITEM_TYPE_COUNT - 1)]);

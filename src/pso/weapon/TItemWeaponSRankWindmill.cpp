@@ -9,14 +9,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponSRankWindmill::create(u8 *item) {
+TItem *TItemWeaponSRankWindmill::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankWindmill(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankWindmill::TItemWeaponSRankWindmill(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankWindmill::TItemWeaponSRankWindmill(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(0x23);
     blade_angle = 0;
     blade_speed = ANGLE_DEGREES(18);

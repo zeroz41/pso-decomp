@@ -6,14 +6,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 
-TItem *TItemToolUseEffect::create(u8 *item) {
+TItem *TItemToolUseEffect::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolUseEffect(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolUseEffect::TItemToolUseEffect(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolUseEffect::TItemToolUseEffect(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolUseEffect::~TItemToolUseEffect() {}
 

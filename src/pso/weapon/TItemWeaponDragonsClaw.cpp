@@ -6,14 +6,14 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponDragonsClaw::create(u8 *item) {
+TItem *TItemWeaponDragonsClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDragonsClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 6, 5);
     set_weapon_flags(0x23);
     set_technique_roll_range(13);

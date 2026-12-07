@@ -8,13 +8,13 @@ void TItemWeaponSRank::start_attack_effect() {}
 
 TItemWeaponSRankBlade::~TItemWeaponSRankBlade() {}
 
-TItem *TItemWeaponSRankBlade::create(u8 *item) {
+TItem *TItemWeaponSRankBlade::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankBlade(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankBlade::TItemWeaponSRankBlade(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankBlade::TItemWeaponSRankBlade(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(0x600);
 }

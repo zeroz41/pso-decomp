@@ -44,14 +44,14 @@ void TItemWeaponSRankPunch::clear_rico_ring_flag(TObject *object) {
 
 TItemShootSRankPunch::~TItemShootSRankPunch() {}
 
-TItem *TItemWeaponSRankPunch::create(u8 *item) {
+TItem *TItemWeaponSRankPunch::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankPunch(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     this->effect_flags.set(0x20);
     set_weapon_flags(0x203);
     impact_callback = notify_hit_target;

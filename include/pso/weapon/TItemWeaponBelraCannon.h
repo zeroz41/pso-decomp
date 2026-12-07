@@ -6,8 +6,8 @@
 class TItemWeaponBelraCannon : public TItemWeapon {
 public:
     virtual ~TItemWeaponBelraCannon();
-    TItemWeaponBelraCannon(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponBelraCannon(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual void update_weapon();
     virtual void emit_marker_effects();
     // 0 after a shot until belra_cannon_return_timer fires (30 frames); update_weapon

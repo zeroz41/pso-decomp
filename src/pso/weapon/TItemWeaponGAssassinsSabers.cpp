@@ -7,14 +7,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponGAssassinsSabers::create(u8 *item) {
+TItem *TItemWeaponGAssassinsSabers::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponGAssassinsSabers(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGAssassinsSabers::TItemWeaponGAssassinsSabers(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponGAssassinsSabers::TItemWeaponGAssassinsSabers(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x600);
     pass1_angle = 0;
     pass2_angle = 0;

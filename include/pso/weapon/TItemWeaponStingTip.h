@@ -10,8 +10,8 @@ class TItemWeaponStingTip : public TItemWeapon {
 public:
     virtual ~TItemWeaponStingTip();
     virtual void transform_model_node();
-    TItemWeaponStingTip(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponStingTip(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual void update_weapon();
     s32 rotation_z; // rotate_matrix_z angle of the model hook
 };

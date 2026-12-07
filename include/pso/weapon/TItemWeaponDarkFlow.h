@@ -5,8 +5,8 @@
 
 class TItemWeaponDarkFlow : public TItemWeapon {
 public:
-    TItemWeaponDarkFlow(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponDarkFlow(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponDarkFlow();
     virtual void emit_marker_effects();
     virtual void update_weapon();

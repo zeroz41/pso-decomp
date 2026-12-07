@@ -15,14 +15,14 @@
 
 TItemWeaponSRankCard::~TItemWeaponSRankCard() {}
 
-TItem *TItemWeaponSRankCard::create(u8 *item) {
+TItem *TItemWeaponSRankCard::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankCard(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(3);
     fan_flags = 0;
 }

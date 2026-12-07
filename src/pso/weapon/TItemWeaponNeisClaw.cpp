@@ -33,14 +33,14 @@
 // Gi Gue bazooka (TItemWeaponGiGueBazooka), TItemWeaponNeisClaw and the fire-explosion spawners: its own
 // TU, since its 10.0f literal sits between two 4-byte pads.
 
-TItem *TItemWeaponNeisClaw::create(u8 *item) {
+TItem *TItemWeaponNeisClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponNeisClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponNeisClaw::TItemWeaponNeisClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponNeisClaw::TItemWeaponNeisClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(1);
     spin_angle = -ANGLE_DEGREES(170);
     second_spin_angle = -ANGLE_DEGREES(40);
@@ -78,14 +78,14 @@ void TItemWeaponNeisClaw::transform_model_node() {
     }
 }
 
-TItem *TItemWeaponGiGueBazooka::create(u8 *item) {
+TItem *TItemWeaponGiGueBazooka::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponGiGueBazooka(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGiGueBazooka::TItemWeaponGiGueBazooka(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponGiGueBazooka::TItemWeaponGiGueBazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x8000);
     spin_angle = -ANGLE_DEGREES(40);
     second_spin_angle = -ANGLE_DEGREES(30);

@@ -21,7 +21,7 @@ enum {
 // units and mags. It keeps the stat bonuses the item gives its owner and the
 // model drawn on the owner while equipped.
 struct TItemEquipBase : public TItem {
-    TItemEquipBase(TObject *parent, u8 *item);
+    TItemEquipBase(TObject *parent, TItemData *item);
     virtual ~TItemEquipBase();
     virtual void set_attach_slot(s8 slot);
     virtual void equip();

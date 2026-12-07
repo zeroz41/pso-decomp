@@ -5,8 +5,8 @@
 
 class TItemWeaponLavisBlade : public TItemWeapon {
 public:
-    TItemWeaponLavisBlade(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponLavisBlade(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponLavisBlade();
     virtual void emit_marker_effects();
 };

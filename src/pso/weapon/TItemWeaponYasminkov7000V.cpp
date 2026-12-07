@@ -14,14 +14,14 @@
 #include "AngleUnits.h"
 
 // Yasminkov 7000V (inferred)
-TItem *TItemWeaponYasminkov7000V::create(u8 *item) {
+TItem *TItemWeaponYasminkov7000V::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponYasminkov7000V(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = NULL;
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;

@@ -5,14 +5,14 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponAngelHarp::create(u8 *item) {
+TItem *TItemWeaponAngelHarp::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponAngelHarp(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponAngelHarp::TItemWeaponAngelHarp(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponAngelHarp::TItemWeaponAngelHarp(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     shot_callback = TItemShootGun::create;
 }
 

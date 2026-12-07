@@ -6,14 +6,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-TItem *TItemWeaponBroom::create(u8 *item) {
+TItem *TItemWeaponBroom::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponBroom(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponBroom::TItemWeaponBroom(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+TItemWeaponBroom::TItemWeaponBroom(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponBroom::~TItemWeaponBroom() {}
 

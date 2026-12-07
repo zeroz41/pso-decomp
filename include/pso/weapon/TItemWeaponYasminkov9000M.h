@@ -16,8 +16,8 @@ public:
     virtual void emit_marker_effects();
     void yasminkov_9000m_eject_casing(Vec *pos, s32 angle_offset);
     virtual ~TItemWeaponYasminkov9000M();
-    TItemWeaponYasminkov9000M(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponYasminkov9000M(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     s32 slide_state; // 2 opening, 3 open, 1 closing, 0 closed
     Vec slide;
     Vec muzzles[2];  // joint 3 of each gun

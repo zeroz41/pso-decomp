@@ -8,8 +8,8 @@ public:
     virtual ~TItemWeaponMarinasBag();
     virtual void emit_marker_effects();
     virtual void on_equipped();
-    TItemWeaponMarinasBag(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponMarinasBag(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

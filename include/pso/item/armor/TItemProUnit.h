@@ -19,7 +19,7 @@ enum {
 // An equipped unit: a stat effect from its ItemPMT record, a +/- modifier
 // kept in the item data, and the technique levels it adds to its owner.
 struct TItemProUnit : public TItemEquipBase {
-    TItemProUnit(TObject *parent, u8 *item);
+    TItemProUnit(TObject *parent, TItemData *item);
     virtual ~TItemProUnit();
     virtual void update_owned();
     virtual void update_equipped();
@@ -33,7 +33,7 @@ struct TItemProUnit : public TItemEquipBase {
     // item code (replace_item_with_new_code) into the new item's data.
     static void carry_over_stats(TItemData *data, TItem *item);
     // The unit entry of construct_item's table: NULL without data.
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
     // The unit entries of the item class load/unload table (nothing to do).
     static void free();
     static void load_data();

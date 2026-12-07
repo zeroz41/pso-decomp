@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankNeedle : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankNeedle(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankNeedle(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankNeedle();
     virtual void emit_marker_effects();
 };

@@ -3,14 +3,14 @@
 #include "pso/item/TItemToolTelepipe.h"
 #include "pso/technique/TTecCtrl.h"
 
-TItem *TItemToolTelepipe::create(u8 *item) {
+TItem *TItemToolTelepipe::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolTelepipe(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolTelepipe::TItemToolTelepipe(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolTelepipe::TItemToolTelepipe(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolTelepipe::~TItemToolTelepipe() {}
 

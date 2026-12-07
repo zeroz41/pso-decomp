@@ -6,14 +6,14 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponTwinkleStar::create(u8 *item) {
+TItem *TItemWeaponTwinkleStar::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTwinkleStar(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTwinkleStar::TItemWeaponTwinkleStar(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTwinkleStar::TItemWeaponTwinkleStar(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     star_angle = 0;
 }
 

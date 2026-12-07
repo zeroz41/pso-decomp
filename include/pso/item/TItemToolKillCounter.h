@@ -5,10 +5,10 @@
 
 class TItemToolKillCounter : public TItemObject {
 public:
-    TItemToolKillCounter(TObject *parent, u8 *item);
+    TItemToolKillCounter(TObject *parent, TItemData *item);
     virtual ~TItemToolKillCounter();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

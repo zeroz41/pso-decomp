@@ -11,14 +11,14 @@
 
 TItemWeaponLavisCannon::~TItemWeaponLavisCannon() {}
 
-TItem *TItemWeaponLavisCannon::create(u8 *item) {
+TItem *TItemWeaponLavisCannon::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponLavisCannon(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponLavisCannon::TItemWeaponLavisCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponLavisCannon::TItemWeaponLavisCannon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
     shot_callback = create_lavis_shot;
     shot_speed = 10.0f;

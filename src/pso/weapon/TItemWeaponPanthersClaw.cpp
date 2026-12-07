@@ -6,14 +6,14 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixStack.h>
 
-TItem *TItemWeaponPanthersClaw::create(u8 *item) {
+TItem *TItemWeaponPanthersClaw::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPanthersClaw(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPanthersClaw::TItemWeaponPanthersClaw(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x201);
     scale.x = scale.y = scale.z = 0.0f;
 }

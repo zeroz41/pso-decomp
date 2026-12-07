@@ -6,8 +6,8 @@
 // Made by TItemWeaponRifle::create.
 class TItemWeaponRifle : public TItemWeapon {
 public:
-    TItemWeaponRifle(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponRifle(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponRifle();
     virtual void transform_model_node();
     virtual void update_idle();

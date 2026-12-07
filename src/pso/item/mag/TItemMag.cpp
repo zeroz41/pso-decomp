@@ -501,21 +501,21 @@ void TItemMag::cleanup() {
     item_mag_motions = NULL;
 }
 
-TItem *TItemMag::create(u8 *item) {
+TItem *TItemMag::create(TItemData *item) {
     if (item != NULL) {
         return new TItemMag(tl_05, item);
     }
     return NULL;
 }
 
-TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
+TItemMag::TItemMag(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     s32 i;
     stats.init();
     m_name = item_mag_class_name;
     action_cooldown = 0.0f;
     fullness_frames = 6300.0f;
     feeds_while_full = 2.0f;
-    ((TItemData *)item)->deserialize_mag(&stats);
+    item->deserialize_mag(&stats);
     stats.photon_blast_flags &= ~0x40;
     set_item_index(stats.get_level());
     set_attach_slot(1);

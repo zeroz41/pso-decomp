@@ -6,7 +6,7 @@
 
 class TItemWeaponHeavenPunisher : public TItemWeapon {
 public:
-    TItemWeaponHeavenPunisher(TObject *parent, u8 *item);
+    TItemWeaponHeavenPunisher(TObject *parent, TItemData *item);
     virtual ~TItemWeaponHeavenPunisher();
     virtual void activate_effect(s32);
     void heaven_punisher_strike_locks();
@@ -23,6 +23,6 @@ u32 *copy_attack_targets(u32 *dst, u32 *src);
 
 struct TItem;
 
-TItem *create_heaven_punisher(u8 *item);
+TItem *create_heaven_punisher(TItemData *item);
 
 #endif

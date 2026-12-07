@@ -9,8 +9,8 @@ class TItemWeaponWokOfAkikosShop : public TItemWeapon {
 public:
     virtual ~TItemWeaponWokOfAkikosShop();
     virtual void draw_held_model();
-    TItemWeaponWokOfAkikosShop(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponWokOfAkikosShop(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

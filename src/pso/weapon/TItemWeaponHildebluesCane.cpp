@@ -8,14 +8,14 @@
 #include <stdlib.h>
 #include "AngleUnits.h"
 
-TItem *TItemWeaponHildebluesCane::create(u8 *item) {
+TItem *TItemWeaponHildebluesCane::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHildebluesCane(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHildebluesCane::TItemWeaponHildebluesCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHildebluesCane::TItemWeaponHildebluesCane(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
     open_angle = 0;
     open_state = 0;

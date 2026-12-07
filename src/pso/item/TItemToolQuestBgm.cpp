@@ -15,14 +15,14 @@ static char *event_music_adx_table[] = {
 
 static TItemQuestBgmTask *pending_destroy_object;
 
-TItem *TItemToolQuestBgm::create(u8 *item) {
+TItem *TItemToolQuestBgm::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolQuestBgm(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolQuestBgm::TItemToolQuestBgm(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolQuestBgm::TItemToolQuestBgm(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolQuestBgm::~TItemToolQuestBgm() {}
 

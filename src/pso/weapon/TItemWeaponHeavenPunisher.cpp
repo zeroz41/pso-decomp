@@ -26,14 +26,14 @@ CapturedTargetList::CapturedTargetList() {
 
 TItemWeaponHeavenPunisher::~TItemWeaponHeavenPunisher() {}
 
-TItem *create_heaven_punisher(u8 *item) {
+TItem *create_heaven_punisher(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHeavenPunisher(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHeavenPunisher::TItemWeaponHeavenPunisher(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHeavenPunisher::TItemWeaponHeavenPunisher(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
 }
 

@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankLauncher : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankLauncher(TObject *parent, u8 *item);
-    static TItem *create(u8 *item); // weapon_factory_table entry
+    TItemWeaponSRankLauncher(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item); // weapon_factory_table entry
     virtual ~TItemWeaponSRankLauncher();
     virtual void update_idle();
     virtual void update_attack();

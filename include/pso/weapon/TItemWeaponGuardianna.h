@@ -6,12 +6,12 @@
 // The guardianna weapon class, made by create_guardianna.
 class TItemWeaponGuardianna : public TItemWeapon {
 public:
-    TItemWeaponGuardianna(TObject *parent, u8 *item);
+    TItemWeaponGuardianna(TObject *parent, TItemData *item);
     virtual ~TItemWeaponGuardianna();
     virtual void emit_marker_effects();
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
 };
 
-TItem *create_guardianna(u8 *item);
+TItem *create_guardianna(TItemData *item);
 
 #endif

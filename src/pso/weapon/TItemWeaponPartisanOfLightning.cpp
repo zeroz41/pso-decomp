@@ -6,14 +6,15 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponPartisanOfLightning::create(u8 *item) {
+TItem *TItemWeaponPartisanOfLightning::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPartisanOfLightning(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPartisanOfLightning::TItemWeaponPartisanOfLightning(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPartisanOfLightning::TItemWeaponPartisanOfLightning(TObject *parent, TItemData *item)
+    : TItemWeapon(parent, item) {
     effect_thickness = 1.0f;
 }
 

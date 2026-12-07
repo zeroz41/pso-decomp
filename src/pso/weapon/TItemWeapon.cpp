@@ -1090,25 +1090,25 @@ void TItemWeapon::request_equipped_model() {
 
 TItemWeapon::~TItemWeapon() {}
 
-TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
+TItemWeapon::TItemWeapon(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     s32 identified;
     u8 special;
     set_attach_slot(6);
-    parameters = (WeaponParams *)lookup_item_pmt_record(item);
+    parameters = (WeaponParams *)lookup_item_pmt_record(item->data1.data_u8);
     technique_boosts = get_shield_pmt_entry(parameters->technique_boost);
     photon_color_id = (s16)(s8)parameters->photon_color;
-    grind = item[3];
-    identified = ((TItemData *)item)->check_item_flags();
+    grind = item->data1.data_u8[3];
+    identified = item->check_item_flags();
     special = parameters->special;
     if (special == 0) {
-        special_selector = (u8)(item[4] & 0xFFFFFFBF);
+        special_selector = (u8)(item->data1.data_u8[4] & 0xFFFFFFBF);
     } else {
         special_selector = special;
     }
     if (identified == 0) {
         special_selector = (u8)(special_selector | weapon_unidentified_flag);
     }
-    memcpy(attributes, item + 6, sizeof(attributes));
+    memcpy(attributes, &item->data1.data_u8[6], sizeof(attributes));
     impact_callback = 0;
     hit_callback = 0;
     shot_callback = create_gun_shot;
@@ -1156,11 +1156,11 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
 }
 
 // weapon_factory_table's entry for weapons without a class of their own.
-TItem *create_common_weapon(u8 *item) {
+TItem *create_common_weapon(TItemData *item) {
     return new TItemWeapon(tl_05, item);
 }
 
-TItem *create_weapon_for_item(u8 *item) {
+TItem *create_weapon_for_item(TItemData *item) {
     if (item != NULL) {
         ItemCreateFunction factory = get_weapon_factory_for_item(item);
         return factory(item);

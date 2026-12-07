@@ -4,14 +4,14 @@
 #include "pso/item/TItemToolMagCell.h"
 #include "pso/player/TObjPlayer.h"
 
-TItem *TItemToolMagCell::create(u8 *item) {
+TItem *TItemToolMagCell::create(TItemData *item) {
     if (item != NULL) {
         return new TItemToolMagCell(tl_05, item);
     }
     return NULL;
 }
 
-TItemToolMagCell::TItemToolMagCell(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+TItemToolMagCell::TItemToolMagCell(TObject *parent, TItemData *item) : TItemObject(parent, item) {}
 
 TItemToolMagCell::~TItemToolMagCell() {}
 

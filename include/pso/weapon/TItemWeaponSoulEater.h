@@ -15,8 +15,8 @@ public:
     virtual void update_attack();
     virtual void on_equipped();
     virtual void emit_marker_effects();
-    TItemWeaponSoulEater(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSoulEater(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSoulEater();
     s32 rotation_z; // rotate_matrix_z angle of the model hook
 };

@@ -9,14 +9,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponDarkFlow::create(u8 *item) {
+TItem *TItemWeaponDarkFlow::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDarkFlow(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
 }
 

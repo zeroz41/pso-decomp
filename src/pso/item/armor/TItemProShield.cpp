@@ -66,24 +66,23 @@ void TItemProShield::free() {
     shield_table = NULL;
 }
 
-TItem *TItemProShield::create(u8 *item) {
+TItem *TItemProShield::create(TItemData *item) {
     if (item != NULL) {
         return new TItemProShield(tl_05, item);
     }
     return NULL;
 }
 
-TItemProShield::TItemProShield(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
+TItemProShield::TItemProShield(TObject *parent, TItemData *item) : TItemEquipBase(parent, item) {
     m_name = TItemProShield::name;
     set_attach_slot(3);
-    pmt = (ShieldPmtEntry *)lookup_item_pmt_record(item);
+    pmt = (ShieldPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
     effect_entry = &shield_table[pmt->block_effect];
     technique_boosts = get_shield_pmt_entry(pmt->technique_boost);
     dfp_range = pmt->dfp_range;
     evp_range = pmt->evp_range;
-    TItemData *record = reinterpret_cast<TItemData *>(item);
-    dfp_bonus = TItemData::get_dfp_bonus(record);
-    evp_bonus = TItemData::get_evp_bonus(record);
+    dfp_bonus = TItemData::get_dfp_bonus(item);
+    evp_bonus = TItemData::get_evp_bonus(item);
     shield_flags = 0;
     set_attach_joint(36);
     apply_shield_effect_flags();

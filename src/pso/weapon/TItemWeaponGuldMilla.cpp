@@ -7,14 +7,14 @@
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponGuldMilla::create(u8 *item) {
+TItem *TItemWeaponGuldMilla::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponGuldMilla(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGuldMilla::TItemWeaponGuldMilla(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponGuldMilla::TItemWeaponGuldMilla(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x203);
     impact_callback = spawn_weapon_impact_effect;
 }

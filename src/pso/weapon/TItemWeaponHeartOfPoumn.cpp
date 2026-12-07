@@ -6,14 +6,14 @@
 #include "pso/weapon/TItemWeaponMonkeyKingBar.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponHeartOfPoumn::create(u8 *item) {
+TItem *TItemWeaponHeartOfPoumn::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHeartOfPoumn(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHeartOfPoumn::TItemWeaponHeartOfPoumn(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHeartOfPoumn::TItemWeaponHeartOfPoumn(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_trail_joints(this, 2, 1, 2);
     set_weapon_trail_joints(this, 3, 3, 4);
     set_weapon_flags(0x201);

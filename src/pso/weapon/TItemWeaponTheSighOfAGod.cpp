@@ -12,14 +12,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
 
-TItem *TItemWeaponTheSighOfAGod::create(u8 *item) {
+TItem *TItemWeaponTheSighOfAGod::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTheSighOfAGod(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(0x20);
     set_weapon_flags(0x22);
     set_technique_roll_range(5);

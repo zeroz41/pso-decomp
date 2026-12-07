@@ -19,14 +19,14 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
-TItem *TItemWeaponTwinBlaze::create(u8 *item) {
+TItem *TItemWeaponTwinBlaze::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTwinBlaze(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
     set_technique_roll_range(10);
     floor_area = -1;

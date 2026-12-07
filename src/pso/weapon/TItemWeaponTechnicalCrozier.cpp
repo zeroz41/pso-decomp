@@ -9,14 +9,14 @@
 
 TItemWeaponTechnicalCrozier::~TItemWeaponTechnicalCrozier() {}
 
-TItem *TItemWeaponTechnicalCrozier::create(u8 *item) {
+TItem *TItemWeaponTechnicalCrozier::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTechnicalCrozier(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTechnicalCrozier::TItemWeaponTechnicalCrozier(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTechnicalCrozier::TItemWeaponTechnicalCrozier(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
 }
 

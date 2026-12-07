@@ -13,8 +13,8 @@ public:
     virtual void emit_marker_effects();
     virtual void update_weapon();
     virtual ~TItemWeaponYasminkov3000R();
-    TItemWeaponYasminkov3000R(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponYasminkov3000R(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     Vec slide;
     s32 slide_state; // 2 opening, 3 open, 1 closing, 0 closed
 };

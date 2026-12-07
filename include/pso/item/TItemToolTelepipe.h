@@ -5,10 +5,10 @@
 
 class TItemToolTelepipe : public TItemObject {
 public:
-    TItemToolTelepipe(TObject *parent, u8 *item);
+    TItemToolTelepipe(TObject *parent, TItemData *item);
     virtual ~TItemToolTelepipe();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

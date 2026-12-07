@@ -22,11 +22,11 @@ void TItemWeaponChainSawd::update_weapon() {
     }
 }
 
-TItemWeaponChainSawd::TItemWeaponChainSawd(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponChainSawd::TItemWeaponChainSawd(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     uv_scroll = 35;
 }
 
-TItem *TItemWeaponChainSawd::create(u8 *item) {
+TItem *TItemWeaponChainSawd::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponChainSawd(tl_05, item);
     }

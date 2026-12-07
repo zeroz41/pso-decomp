@@ -33,7 +33,7 @@ TItemTimerEventArmorParticle::TItemTimerEventArmorParticle(TItemHeapObject *pare
     particle_id = particle;
 }
 
-TItemProArmorParticle::TItemProArmorParticle(TObject *parent, u8 *item) : TItemProArmor(parent, item) {
+TItemProArmorParticle::TItemProArmorParticle(TObject *parent, TItemData *item) : TItemProArmor(parent, item) {
     u8 index;
     m_name = item_pro_armor_particle_class_name;
     last_area = -1;

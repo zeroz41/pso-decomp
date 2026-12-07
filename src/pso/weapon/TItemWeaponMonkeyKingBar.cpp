@@ -6,14 +6,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItem.h"
 
-TItem *TItemWeaponMonkeyKingBar::create(u8 *item) {
+TItem *TItemWeaponMonkeyKingBar::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMonkeyKingBar(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMonkeyKingBar::TItemWeaponMonkeyKingBar(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMonkeyKingBar::TItemWeaponMonkeyKingBar(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale.x = scale.y = scale.z = 1.0f;
 }
 

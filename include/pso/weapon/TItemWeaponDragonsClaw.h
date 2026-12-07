@@ -5,8 +5,8 @@
 
 class TItemWeaponDragonsClaw : public TItemWeapon {
 public:
-    TItemWeaponDragonsClaw(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponDragonsClaw(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponDragonsClaw();
     virtual void on_equipped();
     virtual void draw_held_model();

@@ -8,7 +8,7 @@
 #include "pso/effect/item/TItemEffLavis.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponAgito::create(u8 *item) {
+TItem *TItemWeaponAgito::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponAgito(tl_05, item);
     }
@@ -16,7 +16,7 @@ TItem *TItemWeaponAgito::create(u8 *item) {
 }
 
 // Agito (inferred from TItemWeaponAgito::create)
-TItemWeaponAgito::TItemWeaponAgito(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponAgito::TItemWeaponAgito(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
     if (get_item_index() == 0) {
         set_weapon_flags(0x20);

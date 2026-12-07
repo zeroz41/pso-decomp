@@ -7,8 +7,8 @@
 class TItemWeaponTwinChakram : public TItemWeapon {
 public:
     virtual ~TItemWeaponTwinChakram();
-    TItemWeaponTwinChakram(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponTwinChakram(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

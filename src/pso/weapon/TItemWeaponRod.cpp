@@ -4,15 +4,15 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponRod::create(u8 *item) {
+TItem *TItemWeaponRod::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRod(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRod::TItemWeaponRod(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    switch (item[2]) {
+TItemWeaponRod::TItemWeaponRod(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
+    switch (item->data1.data_u8[2]) {
     case 5:
     case 6:
         set_weapon_trail_joints(this, 0, 3, 2);
@@ -24,7 +24,7 @@ TItemWeaponRod::TItemWeaponRod(TObject *parent, u8 *item) : TItemWeapon(parent, 
         set_weapon_trail_joints(this, 0, 2, 3);
         break;
     }
-    if (item[2] >= 4U) {
+    if (item->data1.data_u8[2] >= 4U) {
         set_color_node(-1);
     }
 }

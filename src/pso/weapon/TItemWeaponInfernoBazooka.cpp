@@ -35,14 +35,14 @@ void expire_weapon_casing(TObject *p) {
 
 TWeaponCasing::~TWeaponCasing() {}
 
-TItem *TItemWeaponInfernoBazooka::create(u8 *item) {
+TItem *TItemWeaponInfernoBazooka::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponInfernoBazooka(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponInfernoBazooka::TItemWeaponInfernoBazooka(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponInfernoBazooka::TItemWeaponInfernoBazooka(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     barrel_offset = 0.0f;
     impact_callback = spawn_flame_wall_impact;
     recoil_state = 0;

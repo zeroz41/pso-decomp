@@ -80,7 +80,7 @@ extern MagFollowParameters *item_mag_motions;
 // A mag: it follows its owner, is fed items, gains stats and photon blasts,
 // and acts on the owner's support events.
 struct TItemMag : public TItemEquipBase {
-    TItemMag(TObject *parent, u8 *item);
+    TItemMag(TObject *parent, TItemData *item);
     virtual ~TItemMag();
     // Sends the owner's stats again when the mag's are out of range.
     virtual void update_owned();
@@ -100,7 +100,7 @@ struct TItemMag : public TItemEquipBase {
     virtual void on_model_loaded();
 
     // The mag entry of construct_item's table: NULL without data.
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
     static void cleanup();
     static void load_data_files();
     // Copies what an item of this class keeps when it is replaced by a new

@@ -272,14 +272,14 @@ TItemWpnCardModelEffect::~TItemWpnCardModelEffect() {}
 
 TItemWeaponGuardianna::~TItemWeaponGuardianna() {}
 
-TItem *create_guardianna(u8 *item) {
+TItem *create_guardianna(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponGuardianna(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponGuardianna::TItemWeaponGuardianna(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponGuardianna::TItemWeaponGuardianna(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
 }
 

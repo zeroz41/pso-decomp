@@ -655,11 +655,11 @@ extern "C" void clear_drop_request_position(Vec *v) {
     v->z = 0.0f;
 }
 
-TItem *create_armor_for_item(u8 *item) {
+TItem *create_armor_for_item(TItemData *item) {
     if (item != 0) {
-        if (item[1] < ARRAY_COUNT(item_pro_create_fn_table)) {
-            if (item_pro_create_fn_table[item[1]] != 0) {
-                return item_pro_create_fn_table[item[1]](item);
+        if (item->data1.data_u8[1] < ARRAY_COUNT(item_pro_create_fn_table)) {
+            if (item_pro_create_fn_table[item->data1.data_u8[1]] != 0) {
+                return item_pro_create_fn_table[item->data1.data_u8[1]](item);
             }
         }
     }
@@ -677,7 +677,7 @@ TItem *construct_item(TItemData *data) {
                 fn = item_create_fn_table[src->data1.data_u8[0]];
                 if (fn != 0) {
                     observe_item_id(item.id);
-                    return fn((u8 *)&item);
+                    return fn(&item);
                 }
             }
         }
@@ -1302,16 +1302,16 @@ void handle_select_confirm() {
 
 void select_confirm_exit_stub(void) {}
 
-ItemCreateFunction get_weapon_factory_for_item(u8 *item) {
-    u8 i = item[1];
+ItemCreateFunction get_weapon_factory_for_item(TItemData *item) {
+    u8 i = item->data1.data_u8[1];
     if (i < ARRAY_COUNT(weapon_factory_table)) {
         return weapon_factory_table[i];
     }
     return create_common_weapon;
 }
 
-ItemCreateFunction get_tool_factory_for_item(u8 *item) {
-    u8 i = item[1];
+ItemCreateFunction get_tool_factory_for_item(TItemData *item) {
+    u8 i = item->data1.data_u8[1];
     if (i < ARRAY_COUNT(item_tool_factory_table)) {
         return item_tool_factory_table[i];
     }

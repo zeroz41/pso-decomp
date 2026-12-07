@@ -16,14 +16,14 @@ const s32 basic_shot_angle_table[6] = { 0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12)
 
 TItemWeaponShot::~TItemWeaponShot() {}
 
-TItem *TItemWeaponShot::create(u8 *item) {
+TItem *TItemWeaponShot::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponShot(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponShot::TItemWeaponShot(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponShot::TItemWeaponShot(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
     shot_callback = create_gun_shot;
     impact_callback = spawn_weapon_impact_effect;
@@ -33,7 +33,7 @@ TItemWeaponShot::TItemWeaponShot(TObject *parent, u8 *item) : TItemWeapon(parent
     barrel_nodes[2] = -1;
     barrel_nodes[3] = -1;
     barrel_angle = -1; // the original stores 0x220 again here, not slide_node
-    switch (item[2]) {
+    switch (item->data1.data_u8[2]) {
     case 5:
         muzzle_joints[0] = 9;
         muzzle_joints[1] = 4;
@@ -75,7 +75,7 @@ TItemWeaponShot::TItemWeaponShot(TObject *parent, u8 *item) : TItemWeapon(parent
         barrel_nodes[1] = 4;
         break;
     }
-    if (item[2] >= 5) {
+    if (item->data1.data_u8[2] >= 5) {
         set_color_node(-1);
     }
 }

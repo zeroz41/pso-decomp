@@ -5,10 +5,10 @@
 
 class TItemToolTechniqueDisk : public TItemObject {
 public:
-    TItemToolTechniqueDisk(TObject *parent, u8 *item);
+    TItemToolTechniqueDisk(TObject *parent, TItemData *item);
     virtual ~TItemToolTechniqueDisk();
     virtual void apply_use_effect();
-    static TItem *create(u8 *item);
+    static TItem *create(TItemData *item);
 };
 
 #endif

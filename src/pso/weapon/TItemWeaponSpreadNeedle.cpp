@@ -13,14 +13,14 @@ const s32 five_joint_shot_angle_table[5] = { 0, ANGLE_DEGREES(12), -ANGLE_DEGREE
 
 TItemWeaponSpreadNeedle::~TItemWeaponSpreadNeedle() {}
 
-TItem *TItemWeaponSpreadNeedle::create(u8 *item) {
+TItem *TItemWeaponSpreadNeedle::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSpreadNeedle(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSpreadNeedle::TItemWeaponSpreadNeedle(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSpreadNeedle::TItemWeaponSpreadNeedle(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
     hit_callback = spawn_target_needle;
     impact_callback = spawn_needle_wall_impact;

@@ -8,8 +8,8 @@ class TItemWeaponPArmsBlade : public TItemWeapon {
 public:
     virtual ~TItemWeaponPArmsBlade();
     virtual void draw_held_model();
-    TItemWeaponPArmsBlade(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponPArmsBlade(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     // Nonzero on 30% of calls: the blade keeps its photon colour then.
     s32 is_rand_below_threshold();
     s16 get_photon_color_id();

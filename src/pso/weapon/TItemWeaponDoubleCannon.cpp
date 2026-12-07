@@ -26,14 +26,14 @@ s16 PlayerAttackController::get_hit_count() {
     return hit_count;
 }
 
-TItem *TItemWeaponDoubleCannon::create(u8 *item) {
+TItem *TItemWeaponDoubleCannon::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponDoubleCannon(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x100022);
     shot_speed = 10.0f;
     rotation_z = 0;

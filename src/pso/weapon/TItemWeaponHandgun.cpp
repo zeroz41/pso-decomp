@@ -6,28 +6,28 @@
 
 TItemWeaponHandgun::~TItemWeaponHandgun() {}
 
-TItem *TItemWeaponHandgun::create(u8 *item) {
+TItem *TItemWeaponHandgun::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponHandgun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHandgun::TItemWeaponHandgun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponHandgun::TItemWeaponHandgun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     impact_callback = spawn_weapon_impact_effect;
-    if (item[2] >= 5U) {
+    if (item->data1.data_u8[2] >= 5U) {
         set_color_node(-1);
     }
 }
 
-TItem *TItemWeaponSuppressedGun::create(u8 *item) {
+TItem *TItemWeaponSuppressedGun::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSuppressedGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSuppressedGun::TItemWeaponSuppressedGun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSuppressedGun::TItemWeaponSuppressedGun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     impact_callback = spawn_weapon_impact_effect;
 }
 

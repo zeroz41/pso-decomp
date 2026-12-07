@@ -9,14 +9,14 @@
 
 #pragma inline_depth(1)
 
-TItem *TItemWeaponMadamsParasol::create(u8 *item) {
+TItem *TItemWeaponMadamsParasol::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponMadamsParasol(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponMadamsParasol::TItemWeaponMadamsParasol(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponMadamsParasol::TItemWeaponMadamsParasol(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     scale.x = scale.y = scale.z = 1.0f;
 }
 

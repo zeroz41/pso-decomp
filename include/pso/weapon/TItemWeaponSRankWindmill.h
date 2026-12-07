@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankWindmill : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankWindmill(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankWindmill(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankWindmill();
     virtual void transform_model_node();
     virtual void update_idle();

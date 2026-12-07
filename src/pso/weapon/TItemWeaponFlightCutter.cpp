@@ -21,14 +21,14 @@ void enlarge_flight_cutter_slicer(TObject *object) {
     }
 }
 
-TItem *TItemWeaponFlightCutter::create(u8 *item) {
+TItem *TItemWeaponFlightCutter::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponFlightCutter(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFlightCutter::TItemWeaponFlightCutter(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponFlightCutter::TItemWeaponFlightCutter(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
 }
 

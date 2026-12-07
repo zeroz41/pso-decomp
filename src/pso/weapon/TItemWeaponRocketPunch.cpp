@@ -40,7 +40,7 @@ void rocket_punch_return_timer(TObject *weapon) {
 
 TItemShootRocketPunch::~TItemShootRocketPunch() {}
 
-TItem *TItemWeaponRocketPunch::create(u8 *item) {
+TItem *TItemWeaponRocketPunch::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRocketPunch(tl_05, item);
     }
@@ -53,7 +53,7 @@ void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 targ
 
 void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 
-TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(0x20);
     set_weapon_flags(0x203);
     impact_callback = rocket_punch_wall_impact;

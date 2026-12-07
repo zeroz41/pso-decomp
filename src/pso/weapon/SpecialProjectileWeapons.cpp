@@ -141,7 +141,7 @@ void TItemWeaponEvilCurst::on_equipped() {
 
 TItemWeaponEvilCurst::~TItemWeaponEvilCurst() {}
 
-TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     effect_flags.set(0x20);
     set_weapon_flags(0x23);
     set_technique_roll_range(12);
@@ -150,7 +150,7 @@ TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, u8 *item) : TItemWea
     floor_area = -1;
 }
 
-TItem *TItemWeaponEvilCurst::create(u8 *item) {
+TItem *TItemWeaponEvilCurst::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponEvilCurst(tl_05, item);
     }

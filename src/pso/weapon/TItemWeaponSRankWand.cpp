@@ -8,14 +8,14 @@
 
 TItemWeaponSRankWand::~TItemWeaponSRankWand() {}
 
-TItem *TItemWeaponSRankWand::create(u8 *item) {
+TItem *TItemWeaponSRankWand::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRankWand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRankWand::TItemWeaponSRankWand(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {}
+TItemWeaponSRankWand::TItemWeaponSRankWand(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {}
 
 void TItemWeaponSRankWand::start_attack_effect() {
     if (get_attack_stage() == 0) {

@@ -13,14 +13,14 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponPartisan::create(u8 *item) {
+TItem *TItemWeaponPartisan::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPartisan(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPartisan::TItemWeaponPartisan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPartisan::TItemWeaponPartisan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation = 0;
     scale.x = 1.0f;
     scale.y = 1.0f;

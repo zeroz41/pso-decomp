@@ -12,14 +12,14 @@
 
 TItemShootPlantainHugeFan::~TItemShootPlantainHugeFan() {}
 
-TItem *TItemWeaponPlantainHugeFan::create(u8 *item) {
+TItem *TItemWeaponPlantainHugeFan::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPlantainHugeFan(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPlantainHugeFan::TItemWeaponPlantainHugeFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPlantainHugeFan::TItemWeaponPlantainHugeFan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
     shot_callback = create_item_shoot_model;
     shot_speed = 10.0f;

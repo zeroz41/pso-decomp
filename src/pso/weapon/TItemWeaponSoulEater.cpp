@@ -13,14 +13,14 @@
 
 TItemWeaponSoulEater::~TItemWeaponSoulEater() {}
 
-TItem *TItemWeaponSoulEater::create(u8 *item) {
+TItem *TItemWeaponSoulEater::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSoulEater(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSoulEater::TItemWeaponSoulEater(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSoulEater::TItemWeaponSoulEater(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
     if (get_item_index() == 1) {
         set_weapon_flags(0x22);

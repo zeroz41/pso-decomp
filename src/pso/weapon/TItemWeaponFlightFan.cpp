@@ -12,14 +12,14 @@
 #include "pso/weapon/SlicerLaunchState.h"
 #include "AngleUnits.h"
 
-TItem *TItemWeaponFlightFan::create(u8 *item) {
+TItem *TItemWeaponFlightFan::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponFlightFan(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFlightFan::TItemWeaponFlightFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponFlightFan::TItemWeaponFlightFan(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
     rotation_x = 0;
     scale.x = scale.y = scale.z = 1.0f;

@@ -29,14 +29,14 @@ void TItemWeaponPsychoWand::on_equipped() {
     last_tp = -1;
 }
 
-TItem *TItemWeaponPsychoWand::create(u8 *item) {
+TItem *TItemWeaponPsychoWand::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponPsychoWand(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
     rotation_z = 0;
     extension = 0.0f;

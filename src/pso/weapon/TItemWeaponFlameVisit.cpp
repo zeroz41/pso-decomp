@@ -6,14 +6,14 @@
 
 TItemWeaponFlameVisit::~TItemWeaponFlameVisit() {}
 
-TItem *TItemWeaponFlameVisit::create(u8 *item) {
+TItem *TItemWeaponFlameVisit::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponFlameVisit(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponFlameVisit::TItemWeaponFlameVisit(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponFlameVisit::TItemWeaponFlameVisit(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x8000);
     shot_speed = 5.0f;
     if (get_item_index() == 1) {

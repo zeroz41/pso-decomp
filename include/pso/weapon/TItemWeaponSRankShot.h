@@ -5,8 +5,8 @@
 
 class TItemWeaponSRankShot : public TItemWeaponSRank {
 public:
-    TItemWeaponSRankShot(TObject *parent, u8 *item);
-    static TItem *create(u8 *item);
+    TItemWeaponSRankShot(TObject *parent, TItemData *item);
+    static TItem *create(TItemData *item);
     virtual ~TItemWeaponSRankShot();
     virtual void transform_model_node();
     virtual void update_idle();

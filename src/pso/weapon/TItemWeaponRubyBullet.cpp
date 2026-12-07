@@ -7,14 +7,14 @@
 #include "pso/effect/item/TItemEffLandHit.h"
 #include "pso/system/NinjaTypes.h"
 
-TItem *TItemWeaponRubyBullet::create(u8 *item) {
+TItem *TItemWeaponRubyBullet::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponRubyBullet(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponRubyBullet::TItemWeaponRubyBullet(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponRubyBullet::TItemWeaponRubyBullet(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x8000);
 }
 

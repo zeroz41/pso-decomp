@@ -14,13 +14,13 @@ public:
     virtual void draw_held_model();
     virtual void update_weapon();
     virtual void emit_marker_effects();
-    TItemWeaponSBerillsHands(TObject *parent, u8 *item);
+    TItemWeaponSBerillsHands(TObject *parent, TItemData *item);
     s32 charge_ticks; // 5 at construction and on emit_marker_effects, counted down by update_weapon
     s32 sway_offset;  // 182 * sin(sway_angle) once charge_ticks is 0
     s32 sway_angle;   // angle, +0xB6 per update_weapon
 };
 
-TItem *create_s_berills_hands_weapon(u8 *item);
+TItem *create_s_berills_hands_weapon(TItemData *item);
 
 // The texture list holding the shared capture texture (defined in TObjPlayer_80083594.cpp).
 extern NJS_TEXLIST shared_capture_texture_list;

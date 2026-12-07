@@ -12,14 +12,14 @@
 
 TItemWeaponSRedsBlade::~TItemWeaponSRedsBlade() {}
 
-TItem *TItemWeaponSRedsBlade::create(u8 *item) {
+TItem *TItemWeaponSRedsBlade::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponSRedsBlade(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponSRedsBlade::TItemWeaponSRedsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponSRedsBlade::TItemWeaponSRedsBlade(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     rotation_x = ANGLE_DEGREES(60);
     set_weapon_flags(0x622);
     set_technique_roll_range(2);

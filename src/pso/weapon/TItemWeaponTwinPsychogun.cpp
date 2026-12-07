@@ -7,14 +7,14 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-TItem *TItemWeaponTwinPsychogun::create(u8 *item) {
+TItem *TItemWeaponTwinPsychogun::create(TItemData *item) {
     if (item != NULL) {
         return new TItemWeaponTwinPsychogun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, TItemData *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x223);
 }
 
