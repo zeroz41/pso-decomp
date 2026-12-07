@@ -203,10 +203,10 @@ void TObjGrass::load_resources() {
     grass_left_attack_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
     grass_right_attack_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
     grass_left_attack_points->sample_two_nodes(
-        (NJS_OBJECT *)grass_resource_bundle->models[0].model,
+        grass_resource_bundle->models[0].model,
         (NJS_MOTION *)grass_resource_bundle->motions[grass_grass_type_param_table[2].motion].motion, 0x46, 0x48);
     grass_right_attack_points->sample_two_nodes(
-        (NJS_OBJECT *)grass_resource_bundle->models[0].model,
+        grass_resource_bundle->models[0].model,
         (NJS_MOTION *)grass_resource_bundle->motions[grass_grass_type_param_table[3].motion].motion, 0x3C, 0x3E);
     grass_attack_params = new AttackParams *[3];
     grass_base_stats = register_boss(78);

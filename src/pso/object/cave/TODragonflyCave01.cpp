@@ -218,7 +218,7 @@ void TODragonflyCave01::load_resources() {
 
 void TODragonflyCave01::release_static_instance() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }

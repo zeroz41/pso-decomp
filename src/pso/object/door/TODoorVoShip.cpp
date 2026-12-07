@@ -80,7 +80,7 @@ void TODoorVoShip::load_shared_resource() {
 
 void TODoorVoShip::free_static_data() {
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }
@@ -96,7 +96,7 @@ void TODoorVoShip::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         set_texture_list(texlist);
-        draw_chunk_model_with_shape_motion(model, motion, (NJS_MOTION *)shape_motion, (f32)animation_frame);
+        draw_chunk_model_with_shape_motion(model, motion, shape_motion, (f32)animation_frame);
         set_texture_list(light_texlist);
         u32 flags = model_render_flags;
         saved_model_render_flags = flags;

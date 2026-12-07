@@ -83,7 +83,7 @@ TObjLazerFence4::~TObjLazerFence4() {
 }
 
 TObjBase *TObjLazerFence4::create(ObjectSetData *set_data) {
-    return new TObjLazerFence4((TObject *)tl_05, set_data);
+    return new TObjLazerFence4(tl_05, set_data);
 }
 
 void TObjLazerFence4::run_task() {

@@ -60,7 +60,7 @@ f32 asinf(f32 x) {
 }
 
 TBoss6Mine *TBoss6Mine::create(TBoss6MineSetData *set_data) {
-    return new TBoss6Mine(new TObjControl((TObject *)tl_04), set_data);
+    return new TBoss6Mine(new TObjControl(tl_04), set_data);
 }
 
 #pragma push

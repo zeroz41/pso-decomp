@@ -101,7 +101,7 @@ void TObjRain::draw_streaks() {
     for (i = 0; i < count; drop++, i++) {
         if (drop->active != 0) {
             set_line_width(5);
-            VecCopy((Vec *)rain_streak_line_list.p, &drop->position);
+            VecCopy(rain_streak_line_list.p, &drop->position);
             Vec pos = drop->position;
             if (xz_distance_squared(&camera_ctrl_instance->pos, &pos) < 90000.0f) {
                 Vec dir = drop->velocity;

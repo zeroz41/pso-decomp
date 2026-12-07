@@ -153,7 +153,7 @@ void TBoss7DeRolLeCLaserTrail::run_task() {
             m_particle->enable();
             break;
         case 1:
-            ((TParticleCtrl *)m_particle)->set_position(&m_points[m_cur]);
+            m_particle->set_position(&m_points[m_cur]);
             m_cur++;
             if (m_cur >= NUM_POINTS) {
                 m_cur = 0;

@@ -223,7 +223,7 @@ void TObjEneRe7Berura::load_static_resources() {
     vecs[0].x = 10.0f;
     vecs[2].x = 10.0f;
     sampled->sample(
-        (NJS_OBJECT *)re7_berura_shared_resource->models->model,
+        re7_berura_shared_resource->models->model,
         (NJS_MOTION *)re7_berura_shared_resource->motions[re7_berura_animation_definitions[2].motion].motion, pair,
         vecs);
     for (i = 0; i < 1; i++) {

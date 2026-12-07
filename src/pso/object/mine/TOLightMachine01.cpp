@@ -64,12 +64,12 @@ void TOLightMachine01::load_assets() {
     BmlResource *archive = new BmlResource(1, &light_machine01_resource_desc, 0, 0, NULL);
     light_machine01_shared_bml_archive = archive;
     light_machine_ginja_model_handle = get_bml_model(archive, 0);
-    light_machine_ginja_param = get_bml_texlist((BmlResource *)light_machine01_shared_bml_archive, 0);
+    light_machine_ginja_param = get_bml_texlist(light_machine01_shared_bml_archive, 0);
 }
 
 void TOLightMachine01::destroy_instance() {
     if (light_machine01_shared_bml_archive != NULL) {
-        delete (BmlResource *)light_machine01_shared_bml_archive;
+        delete light_machine01_shared_bml_archive;
         light_machine01_shared_bml_archive = NULL;
     }
 }

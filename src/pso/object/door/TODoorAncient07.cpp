@@ -84,7 +84,7 @@ void TODoorAncient07::destroy() {
         }
     }
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }

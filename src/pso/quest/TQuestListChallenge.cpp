@@ -183,7 +183,7 @@ void TQuestListChallenge::create_quest_list_window() {
             e = get_quest_list_text(text_group, entries[i].title_text);
             list_window->add_list_entry(44, e, i);
         }
-        ((TWindowMenuIconLine *)list_window)->calc_content_extent();
+        list_window->calc_content_extent();
         set_state(1);
     }
 }

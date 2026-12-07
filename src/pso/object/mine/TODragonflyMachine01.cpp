@@ -72,7 +72,7 @@ void TODummyKeyCave01Sound::play_cave01_key_sound() {
 TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);
-    model = (NJS_OBJECT *)model_resource->models->model;
+    model = model_resource->models->model;
     texlist = model_resource->models->texlist;
     motion = model_resource->motions->motion;
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
@@ -106,7 +106,7 @@ void TODragonflyMachine01::load_resources() {
 
 void TODragonflyMachine01::unload_static_data() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }

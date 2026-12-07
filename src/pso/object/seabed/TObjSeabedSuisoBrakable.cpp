@@ -104,7 +104,7 @@ void TObjSeabedSuisoBrakable::free_static_resources() {
         texture_list = NULL;
     }
     if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
+        delete bml_resource;
         bml_resource = NULL;
     }
 }

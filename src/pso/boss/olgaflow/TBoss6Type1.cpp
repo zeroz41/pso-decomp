@@ -1447,7 +1447,7 @@ void TBoss6Type1::spawn_mines() {
         set.heading = heading;
         seed = next_random_seed(seed);
         set.seed = seed;
-        if (((TBoss6PlotFalz *)plot_falz)->get_next_point(&set.placement.enemy_index, &set.placement.id) == 0) {
+        if (plot_falz->get_next_point(&set.placement.enemy_index, &set.placement.id) == 0) {
             break;
         }
         if (TBoss6Mine::create(&set) == NULL) {

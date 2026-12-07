@@ -71,7 +71,7 @@ void TItemWeaponDrillLauncher::update_weapon() {
     NJS_OBJECT *second;
     NJS_OBJECT *angled;
     projectile_spin = (projectile_spin + ANGLE_DEGREES(36));
-    second = (NJS_OBJECT *)this->second_model;
+    second = this->second_model;
     if (second != NULL) {
         angled = second->child;
         angled->evalflags &= ~NJD_EVAL_UNIT_ANG;

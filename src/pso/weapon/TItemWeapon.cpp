@@ -254,7 +254,7 @@ void TItemWeaponTsumikiri::spawn_pg_effect(const Vec *origin, s32 item, f32 radi
     VecCopy(&prm.position, origin);
     prm.max_radius = radius;
     prm.model = this->second_model;
-    prm.texture_list = (NJS_TEXLIST *)this->texlist;
+    prm.texture_list = this->texlist;
     if (owner->is_locally_controlled()) {
         TItemEffPG::create(tl_05, &prm);
     } else {

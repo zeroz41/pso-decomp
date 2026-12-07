@@ -48,7 +48,7 @@ void TOGrassJungle::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
-        draw_ginja_object(get_bml_model((BmlResource *)grass_jungle_bml_resource, this->model_index));
+        draw_ginja_object(get_bml_model(grass_jungle_bml_resource, this->model_index));
         pop_matrix();
     }
 }
@@ -57,8 +57,8 @@ void TOGrassJungle::load_resources() {
     BmlResource *archive = new BmlResource(1, &ograss_jungle_resource_descriptor, 0, 0, NULL);
     grass_jungle_bml_resource = archive;
     grass_jungle_grass_gvm_texture = LoadPvmFileTls("o_grass_jungle.gvm");
-    TObjNpcEnemy::register_ginja(0x3F, get_bml_model((BmlResource *)grass_jungle_bml_resource, 0),
-                                 grass_jungle_grass_gvm_texture, 12.0f, -10.0f);
+    TObjNpcEnemy::register_ginja(0x3F, get_bml_model(grass_jungle_bml_resource, 0), grass_jungle_grass_gvm_texture,
+                                 12.0f, -10.0f);
 }
 
 void TOGrassJungle::release_static_instance() {
@@ -68,7 +68,7 @@ void TOGrassJungle::release_static_instance() {
         grass_jungle_grass_gvm_texture = NULL;
     }
     if (grass_jungle_bml_resource != NULL) {
-        delete (BmlResource *)grass_jungle_bml_resource;
+        delete grass_jungle_bml_resource;
         grass_jungle_bml_resource = NULL;
     }
 }

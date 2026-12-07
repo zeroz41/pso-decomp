@@ -189,7 +189,7 @@ void TODummyKeyCave01::init_from_set_data() {
     case AREA_RUINS1:
     case AREA_RUINS2:
     case AREA_RUINS3:
-        model = get_bml_model((BmlResource *)key_ancient03_model_archive, 0);
+        model = get_bml_model(key_ancient03_model_archive, 0);
         this->off_textures = key_ancient03_texture_variants[0];
         this->on_textures = key_ancient03_texture_variants[1];
         break;

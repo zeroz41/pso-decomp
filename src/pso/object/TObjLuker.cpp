@@ -49,7 +49,7 @@ void FlagWord::set_bits(s32 value) {
 }
 
 TObjBase *TObjLuker::create(ObjectSetData *set_data) {
-    return new TObjLuker((TObject *)tl_05, set_data);
+    return new TObjLuker(tl_05, set_data);
 }
 
 TObjLuker::TObjLuker(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {

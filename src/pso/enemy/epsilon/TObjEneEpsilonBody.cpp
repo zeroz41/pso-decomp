@@ -466,7 +466,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             if (fire_timer <= 0) {
                 TObjPlayer *player;
                 s32 i;
-                new TFireExplosion(40.0f, d, 0, (TObject *)tl_07);
+                new TFireExplosion(40.0f, d, 0, tl_07);
                 play_sound_effect(0x4003A348, &position, 0, 0);
                 for (i = 0; i < 4; i++) {
                     player = get_player_by_client_id(i);

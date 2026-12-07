@@ -40,7 +40,7 @@ void TItemWeaponTheSighOfAGod::emit_marker_effects() {
 
     if (is_mode_two_and_ready()) {
         get_joint_position(0, &cast_point);
-        state = ((TObjPlayer *)owner)->get_extended_state();
+        state = owner->get_extended_state();
         if (state != 0) {
             targets.count = state->get_captured_target_count();
             record = targets.records;

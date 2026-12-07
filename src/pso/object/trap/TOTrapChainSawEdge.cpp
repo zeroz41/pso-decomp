@@ -613,7 +613,7 @@ void TOTrapChainSawKey::draw_model() {
     rotate_matrix_y(NULL, rotation.y);
     rotate_matrix_y(NULL, yaw_offset);
     set_model_node_callback(draw_node_callback);
-    draw_ginja_motion(saw_model, (NJS_MOTION *)motion, animation_end_frame);
+    draw_ginja_motion(saw_model, motion, animation_end_frame);
     set_model_node_callback(NULL);
     if (switch_on == 1) {
         begin_effect_render();

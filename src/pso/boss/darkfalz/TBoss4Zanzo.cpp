@@ -132,7 +132,7 @@ static const Vec boss4_type2_follow_camera_offset_b = { 0.0f, 15.43f, 55.42f };
 const char *TBoss4Zanzo::name = "TBoss4Zanzo";
 
 TBoss4Type2 *TBoss4Type2::create(TBoss4FormSetData *set_data) {
-    return new TBoss4Type2(new TObjControl((TObject *)tl_04), set_data);
+    return new TBoss4Type2(new TObjControl(tl_04), set_data);
 }
 
 TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEnemy(parent) {

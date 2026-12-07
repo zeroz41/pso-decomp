@@ -41,7 +41,7 @@ void TObjStendGlassLobby::load_resources() {
 
 void TObjStendGlassLobby::free_resources() {
     if (static_model_resource != NULL) {
-        delete (BmlResource *)static_model_resource;
+        delete static_model_resource;
         static_model_resource = NULL;
     }
 }

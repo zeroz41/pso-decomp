@@ -62,7 +62,7 @@ void TOMekaFish00::load_shared_resource() {
 
 void TOMekaFish00::release_static_instance() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }
@@ -98,7 +98,7 @@ void TOMekaFish01::load_shared_resource() {
 
 void TOMekaFish01::free_static_data() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }
@@ -134,7 +134,7 @@ void TOBiwaMushi::load_resource_instance() {
 
 void TOBiwaMushi::free_shared_data() {
     if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
+        delete model_resource;
         model_resource = NULL;
     }
 }

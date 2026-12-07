@@ -45,7 +45,7 @@ TObjBase *TOAirconCave01::create(ObjectSetData *set_data) {
 }
 
 void TOAirconCave01::render() {
-    NJS_OBJECT *object = (NJS_OBJECT *)aircon_cave01_model_archive->models[0].model;
+    NJS_OBJECT *object = aircon_cave01_model_archive->models[0].model;
     if (update_object_view_visibility(view_range, model_radius) != 0) {
         rotation.x += 0x106;
         push_matrix();

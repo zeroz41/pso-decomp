@@ -58,7 +58,7 @@ void TObjBoss1MokoHill_Solo::render() {
 void TObjBoss1Floor::load_resources() {}
 
 void TObjBoss1Floor::create_instance() {
-    void *obj = new TObjBoss1Floor((TObject *)tl_02);
+    void *obj = new TObjBoss1Floor(tl_02);
 }
 
 void TObjBoss1Floor::free_resources() {}

@@ -50,7 +50,7 @@ void TOTrap::update_holding() {
     if ((s32)this->set_params[0] < 0) {
         TObjChara *p;
         this->receive_physical_attack(this->target, 1.0f);
-        p = (TObjChara *)this->target;
+        p = this->target;
         if (p != NULL) {
             u32 v = p->get_entity_id();
             if (v < 0x1000U) {
@@ -72,8 +72,7 @@ void TOTrap::update_springing() {
         pl = get_player_by_client_id(this->player);
         this->target = pl;
         if (this->target != 0) {
-            if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) <
-                this->dist * this->dist) {
+            if (horizontal_distance_squared(&this->target->position, &position) < this->dist * this->dist) {
                 this->mode = 3;
                 if (pl->is_locally_controlled()) {
                     send_6x2C_impose_hold(this->dist, pl, &position, this->set_params[0], 0);
@@ -99,8 +98,7 @@ void TOTrap::find_target_player() {
     if (this->player != (u16)NO_ENTITY_ID) {
         this->target = get_player_by_client_id(this->player);
         if (this->target != 0) {
-            if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) <
-                this->range * this->range) {
+            if (horizontal_distance_squared(&this->target->position, &position) < this->range * this->range) {
                 this->mode = 2;
             }
         } else {

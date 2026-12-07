@@ -53,7 +53,7 @@ f32 air_car_lane_speed_scale_table[5];
 StripBufferPair *air_car_buffer_pair_table[6];
 
 NJS_OBJECT *get_city_common_model(s32 i) {
-    return (NJS_OBJECT *)city_common_model_archive->models[i].model;
+    return city_common_model_archive->models[i].model;
 }
 
 NJS_MOTION *get_city_common_motion(s32 i) {

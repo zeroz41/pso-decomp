@@ -301,7 +301,7 @@ void TObjEneDolmOlm::free_shared_resources() {
 }
 
 void *TObjEneDolmOlm::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl((TObject *)tl_04);
+    TObjControl *control = new TObjControl(tl_04);
     return new TObjEneDolmOlm(control, set_data);
 }
 

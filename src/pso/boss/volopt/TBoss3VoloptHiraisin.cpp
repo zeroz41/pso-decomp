@@ -120,7 +120,7 @@ void *TBoss3VoloptHiraisin::create(EnemyPlacement *set_data) {
 void TBoss3VoloptHiraisin::init_models() {
     TBreakUpMdlData *breakup;
     volopt_hiraisin_resources = boss3_volopt_resources;
-    volopt_hiraisin_spin_node = find_model_node(get_bml_model((BmlResource *)boss3_volopt_resources, 16), 11);
+    volopt_hiraisin_spin_node = find_model_node(get_bml_model(boss3_volopt_resources, 16), 11);
     volopt_hiraisin_spin_node->evalflags &= ~NJD_EVAL_UNIT_ANG;
     breakup = new TBreakUpMdlData(get_bml_model(volopt_hiraisin_resources, 16));
     volopt_hiraisin_breakup_model = breakup;

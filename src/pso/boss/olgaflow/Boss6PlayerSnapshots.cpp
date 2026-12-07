@@ -51,7 +51,7 @@ void restore_boss6_player_snapshot(TObjPlayer *player) {
                 copy_texlist(&player->body_textures.list, &snapshot->look.body_textures);
                 copy_texlist(&player->head_textures.list, &snapshot->look.head_textures);
                 copy_texlist(&player->attachment_textures.list, &snapshot->look.attachment_textures);
-                player->model = (NJS_OBJECT *)snapshot->look.model;
+                player->model = snapshot->look.model;
                 player->head_model = snapshot->look.head_model;
                 player->hair_model = snapshot->look.hair_model;
                 player->attachment_model = snapshot->look.attachment_model;

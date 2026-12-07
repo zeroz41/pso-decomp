@@ -58,7 +58,7 @@ void TOSparkMachine01::load_static_resource() {
 
 void TOSparkMachine01::destroy_static_instance() {
     if (spark_machine01_static_resource != NULL) {
-        delete (BmlResource *)spark_machine01_static_resource;
+        delete spark_machine01_static_resource;
         spark_machine01_static_resource = NULL;
     }
 }

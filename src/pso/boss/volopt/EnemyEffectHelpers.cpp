@@ -129,8 +129,7 @@ void create_particle_emitter_pair(Vec *position) {
 }
 
 void create_dead_spot(Vec *pos, s32 particle, s32 duration, f32 radius) {
-    new TDeadSpotGroundEmitter((TObject *)tl_05, pos, create_timed_particle_emitter(pos, particle, 0, duration),
-                               radius);
+    new TDeadSpotGroundEmitter(tl_05, pos, create_timed_particle_emitter(pos, particle, 0, duration), radius);
 }
 
 void create_dead_spot_e4(Vec *pos, s32 duration, f32 radius) {
@@ -142,7 +141,7 @@ void spawn_effect_f8(Vec *pos, s32 duration) {
 }
 
 void create_dead_spot(Vec *pos, s32 duration, f32 radius) {
-    new TDeadSpotEmitter((TObject *)tl_05, pos, create_timed_particle_emitter(pos, 248, 0, duration), radius);
+    new TDeadSpotEmitter(tl_05, pos, create_timed_particle_emitter(pos, 248, 0, duration), radius);
 }
 
 void spawn_particles_at(Vec *position) {

@@ -68,7 +68,7 @@ TObjBase *TObjEnvSoundGlobal::create(ObjectSetData *rader_map_core) {
     if (is_split_screen_active() == 1) {
         return NULL;
     }
-    return new TObjEnvSoundGlobal((TObject *)tl_05, rader_map_core);
+    return new TObjEnvSoundGlobal(tl_05, rader_map_core);
 }
 
 void TObjDoorKey::load_resources() {

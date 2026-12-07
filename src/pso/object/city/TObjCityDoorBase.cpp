@@ -550,7 +550,7 @@ void free_city_common_resources() {
         safe_free(city_common_texture_list);
         city_common_texture_list = NULL;
     }
-    delete (BmlResource *)city_common_model_archive;
+    delete city_common_model_archive;
     city_common_model_archive = NULL;
 }
 

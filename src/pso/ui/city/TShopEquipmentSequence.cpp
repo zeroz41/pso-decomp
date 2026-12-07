@@ -58,7 +58,7 @@ TShopEquipmentSequence::TShopEquipmentSequence(TObject *parent, TObjPlayer *play
 
 TShopEquipmentSequence::~TShopEquipmentSequence() {
     if (counter_camera != NULL) {
-        ((TObject *)counter_camera)->queue_destruction();
+        counter_camera->queue_destruction();
         counter_camera = NULL;
     }
     close_message_window();

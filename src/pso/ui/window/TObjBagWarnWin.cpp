@@ -66,7 +66,7 @@ TObjBagWarnWin::TObjBagWarnWin(TObject *parent) : TObject(parent) {
 TObjBagWarnWin::~TObjBagWarnWin() {}
 
 void TObjBagWarnWin::open_message_window() {
-    message_window = TWindowMessage::create(get_window_layout_position(56), (const f32 *)message_window_size, 1);
+    message_window = TWindowMessage::create(get_window_layout_position(56), message_window_size, 1);
     if (message_window != NULL) {
         message_window->set_depth(70200.0f);
         if (TCameraCtrl::get_camera_id() == 4) {

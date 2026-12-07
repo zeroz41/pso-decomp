@@ -47,7 +47,7 @@ void TObjWeddingLobby::load_resources() {
 
 void TObjWeddingLobby::free_resources() {
     if (resource_bundle != NULL) {
-        delete (BmlResource *)resource_bundle;
+        delete resource_bundle;
         resource_bundle = NULL;
     }
 }

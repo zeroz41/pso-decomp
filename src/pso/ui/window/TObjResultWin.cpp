@@ -144,8 +144,8 @@ void TObjResultWin::run_task() {
 }
 
 void TObjResultWin::create_window() {
-    m_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(65)),
-                                      (const f32 *)challenge_result_window_extent, 1);
+    m_window =
+        TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(65)), challenge_result_window_extent, 1);
     if (m_window != NULL) {
         if (TCameraCtrl::get_camera_id() == 4) {
             m_window->set_position_xy(0.75f, 0.75f);

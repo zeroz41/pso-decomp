@@ -62,7 +62,7 @@ TShopEquipmentGearSequence::TShopEquipmentGearSequence(TObject *parent, TObjPlay
 
 TShopEquipmentGearSequence::~TShopEquipmentGearSequence() {
     if (counter_camera != NULL) {
-        ((TObject *)counter_camera)->queue_destruction();
+        counter_camera->queue_destruction();
         counter_camera = NULL;
     }
     if (choice_menu != NULL) {
