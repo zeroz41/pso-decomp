@@ -143,22 +143,10 @@ f32 TObjPlayer::get_attack_recovery_count() {
     return (f32)(s8)attack_recovery_count_table[get_handle_value()][falz_phase];
 }
 
-#pragma push
-#pragma scheduling off
-
 f32 TObjPlayer::select_normal_attack_marker() {
-    s16 strike_count;
-    s16 falz_phase;
-    s16 stage_strikes;
-    s32 class_flags;
-    class_flags = get_class_flags();
-    stage_strikes = attack_state.get_hit_count();
-    strike_count = stage_strikes;
-    falz_phase = this->get_falz_phase();
-    return lookup_attack_marker((s32)get_handle_value(), falz_phase, strike_count, class_flags);
+    return lookup_attack_marker((s32)get_handle_value(), this->get_falz_phase(), attack_state.get_hit_count(),
+                                get_class_flags());
 }
-
-#pragma pop
 
 f32 lookup_attack_marker(s32 handle, s16 falz_phase, s16 strike_count, s32 class_flags) {
     switch (handle) {
