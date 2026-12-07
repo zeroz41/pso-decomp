@@ -23,7 +23,7 @@ s32 append_to_list(DnsHost *o, DnsAddr *n);
 NetworkAddress *find_next_active_record(DnsQuery *a);
 void reset_connection_requests(DnsPtr *o, s16 status);
 
-extern void dns_resend_query(void *);
+extern void dns_resend_query(DnsQuery *e);
 extern void dns_complete_query(DnsQuery *self, s16 a, s16 b);
 
 #include <stddef.h>
@@ -587,9 +587,8 @@ extern void dns_tick_queries(void)
     }
 }
 
-extern void dns_resend_query(void *arg)
+extern void dns_resend_query(DnsQuery *e)
 {
-    DnsQuery *e = (DnsQuery *)arg;
     DnsResolverState *base;
     NetworkAddress *found;
     u8 y[4];
