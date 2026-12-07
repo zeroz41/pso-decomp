@@ -256,12 +256,9 @@ void PP_pap_down(PppFsm *fsm) {
     }
 }
 
-void handle_request_timeout(PppFsm *self) {
-    PppFsm *fsm;
-    PapOptions *opts;
+void handle_request_timeout(PppFsm *fsm) {
+    PapOptions *opts = fsm->pap;
 
-    fsm = (PppFsm *)self;
-    opts = fsm->pap;
     if (fsm->retries != 0) {
         opts->message = (u8 *)"Request timeout";
         fsm_send_config_request(fsm);
