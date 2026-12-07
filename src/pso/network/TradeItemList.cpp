@@ -612,7 +612,7 @@ void handle_6xA6_modify_trade_proposal(game_subcommand *subcommand) {
     u8 what;
     packet->bswap();
     client_id = packet->header.client_id;
-    if (client_id < 4U && (what = packet->what, what < 8U)) {
+    if (client_id < 4U && (what = packet->what) < 8U) {
         if (trade_partner_client_id != 4 && (s32)client_id != trade_partner_client_id) {
             if (what == 0 && packet->result == 0) {
                 send_trade_busy_reply(client_id);
@@ -830,7 +830,7 @@ void send_6xA6_modify_trade_proposal(s32 client_id) {
     player_stats *stats;
     build_6xA6_modify_trade_proposal(&packet);
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && (stats = player->get_stats(), stats != NULL)) {
+    if ((player != NULL) && (stats = player->get_stats()) != NULL) {
         if ((s32)(u8)trade_partner_client_id != 4) {
             TWindowTradeRequest::close_request_window();
             if (trade_partner_client_id == client_id) {

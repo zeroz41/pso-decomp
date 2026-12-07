@@ -1068,34 +1068,30 @@ s32 compare_item_data_masked(void *item, void *other, s32 mode) {
 }
 
 s32 item_identity_matches(u8 *item, u8 *other) {
-    s32 result;
     u8 item_type;
     u8 item_group;
-    if (item != NULL && other != NULL && (item_type = item[0], item_type == other[0]) &&
-        (item_group = item[1], item_group == other[1])) {
-        switch ((s32)item_type) {
-        case ITEM_TYPE_WEAPON:
-            item_type = 0x41;
-            return compare_item_data_masked(item, other, 0x41);
-        case ITEM_TYPE_ARMOR:
-            item_type = 1;
-            return compare_item_data_masked(item, other, 1);
-        case ITEM_TYPE_MAG:
-            item_type = 0;
-            return compare_item_data_masked(item, other, 0);
-        case ITEM_TYPE_TOOL:
-            if (item_group == TOOL_GROUP_TECHNIQUE_DISK) {
-                item_type = 0x41;
-                return compare_item_data_masked(item, other, 0x41);
+    if (item != NULL && other != NULL) {
+        item_type = item[0];
+        if (item_type == other[0]) {
+            item_group = item[1];
+            if (item_group == other[1]) {
+                switch ((s32)item_type) {
+                case ITEM_TYPE_WEAPON:
+                    return compare_item_data_masked(item, other, 0x41);
+                case ITEM_TYPE_ARMOR:
+                    return compare_item_data_masked(item, other, 1);
+                case ITEM_TYPE_MAG:
+                    return compare_item_data_masked(item, other, 0);
+                case ITEM_TYPE_TOOL:
+                    if (item_group == TOOL_GROUP_TECHNIQUE_DISK) {
+                        return compare_item_data_masked(item, other, 0x41);
+                    }
+                    return compare_item_data_masked(item, other, 1);
+                case ITEM_TYPE_MESETA:
+                    return compare_item_data_masked(item, other, 0);
+                }
             }
-            item_type = 1;
-            return compare_item_data_masked(item, other, 1);
-        case ITEM_TYPE_MESETA:
-            item_type = 0;
-            return compare_item_data_masked(item, other, 0);
         }
-    } else {
-        result = 0;
     }
     return 0;
 }

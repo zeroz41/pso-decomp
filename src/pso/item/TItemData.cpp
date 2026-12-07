@@ -555,7 +555,7 @@ s32 TItemData::is_rare_item() {
 
 void TItemData::apply_equip_effects(TObjPlayer *owner, AttackParams *attack, ActorParamBlock *params,
                                     EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
-    if ((owner != 0) || (owner = get_player_by_client_id(local_client_id), ((owner == 0) == 0))) {
+    if ((owner != 0) || (owner = get_player_by_client_id(local_client_id)) != 0) {
         get_set_bonus_multiplier(owner);
         calc_clock_bonus(owner);
         switch ((s32)(this->data1.data_u8[0])) {

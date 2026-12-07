@@ -4194,8 +4194,7 @@ void TObjPlayer::play_footstep_sound(f32 first_frame, f32 second_frame) {
 void TObjPlayer::emit_footstep_effect(f32 first_frame, f32 second_frame) {
     s32 marker;
     s32 contact_surface_type;
-    if (!this->is_body_collision_inactive() &&
-        (marker = ((s32)test_ordered_anim_markers(first_frame, second_frame)), ((marker == 0) == 0))) {
+    if (!this->is_body_collision_inactive() && (marker = test_ordered_anim_markers(first_frame, second_frame)) != 0) {
         contact_surface_type = this->contact_surface.get_contact_surface_type();
         switch (contact_surface_type) {
         case 1:

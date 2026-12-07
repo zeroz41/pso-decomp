@@ -595,7 +595,7 @@ void TWindowSubItem::exec_item_command(s32 item_id, s32 command) {
     s32 t;
 
     player = get_player_by_client_id(this->client_id);
-    if ((player != NULL) && (item = find_item_by_id(item_id), ((item == NULL) == 0))) {
+    if ((player != NULL) && (item = find_item_by_id(item_id)) != NULL) {
         switch (command) {
         case 3:
             break;

@@ -92,8 +92,7 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     s32 check_status;
     s32 error;
     if ((card_slot_state_flags & (0x400 << channel)) &&
-        ((result_code = CARDGetResultCode(channel), ((result_code == CARD_RESULT_IOERROR) != 0)) ||
-         (result_code == CARD_RESULT_WRONGDEVICE))) {
+        ((result_code = CARDGetResultCode(channel)) == CARD_RESULT_IOERROR || result_code == CARD_RESULT_WRONGDEVICE)) {
         error = -0x7F;
         if (result_code == CARD_RESULT_WRONGDEVICE) {
             error = -0x7D;

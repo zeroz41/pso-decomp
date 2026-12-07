@@ -534,10 +534,10 @@ void TWindowSubTradeMain::render() {}
 TWindowMenu *TWindowSubTradeMain::build_trade_menu() {
     TWindowMenu *titled_window_menu;
     titled_window_menu = create_titled_window_menu(get_window_layout_position(92), 5,
-                                                   (0, TWindowSubStatusDisp::get_message_10(38)), client_id);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(218)), 6, 3);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(219)), 6, 10);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(220)), 6, 17);
+                                                   TWindowSubStatusDisp::get_message_10(38), client_id);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(218), 6, 3);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(219), 6, 10);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(220), 6, 17);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(221), 6, 20, (int)0xFFEE946E);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(223), 6, 23, (int)0xFFEE6ED8);
     titled_window_menu->update_layout_height(282.0f);
@@ -548,9 +548,9 @@ TWindowMenu *TWindowSubTradeMain::build_trade_menu() {
 TWindowMenu *TWindowSubTradeMain::create_trade_menu() {
     TWindowMenu *titled_window_menu;
     titled_window_menu = create_titled_window_menu(get_window_layout_position(94), 4,
-                                                   (0, TWindowSubStatusDisp::get_message_10(221)), client_id);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(220)), 6, 17);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(227)), 6, 22);
+                                                   TWindowSubStatusDisp::get_message_10(221), client_id);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(220), 6, 17);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(227), 6, 22);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(222), 6, 26, (int)0xFFEE946E);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(223), 6, 23, (int)0xFFEE6ED8);
     titled_window_menu->update_layout_height(282.0f);

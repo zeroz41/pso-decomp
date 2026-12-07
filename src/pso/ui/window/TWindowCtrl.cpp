@@ -448,7 +448,7 @@ void TWindowCtrl::update_com_card_window() {
     }
     if (!is_guild_card_receive_active() || TWindowCtrl::has_player_active_menu(local_client_id) ||
         TWindowCtrl::is_slot_suppressed(local_client_id) || (TWindowCtrl::get_flag_bit5() != 0) ||
-        (trade_request != NULL) || ((chat = chat_window, ((chat == NULL) == 0)) && chat->is_chat_in_use())) {
+        (trade_request != NULL) || ((chat = chat_window) != NULL && chat->is_chat_in_use())) {
         card = this->com_card_window;
         if (card != NULL) {
             card->queue_destruction();

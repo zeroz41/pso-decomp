@@ -356,7 +356,7 @@ void TObjEneMe3SinowZoa::run_task() {
 void TObjEneMe3SinowZoa::update_stealth_fade() {
     s32 flags;
     if (actorFlags & (ACTOR_STATUS_SHOCK | ACTOR_STATUS_FREEZE)) {
-        if ((this->stealthed != 0) || (flags = this->behavior_flags, (((flags & 0x100000) == 0) == 0)) || (flags & 4)) {
+        if ((this->stealthed != 0) || ((flags = this->behavior_flags) & 0x100000) || (flags & 4)) {
             this->behavior_flags |= 4;
             if (fade.advance_toward_max() != 0) {
                 this->stealthed = 0;

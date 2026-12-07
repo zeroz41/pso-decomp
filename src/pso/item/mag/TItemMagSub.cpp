@@ -515,7 +515,7 @@ void TItemMagGrowEff::run_task() {
     if (sub != NULL && !sub->all_parents_unqueued_for_destruction()) {
         mag = NULL;
     }
-    if (effect != NULL && (active = mag, active != NULL)) {
+    if (effect != NULL && (active = mag) != NULL) {
         if (active->get_world_position(&position) != 0) {
             if (progress_ticks == 10) {
                 TParticleCtrl::release(effect);

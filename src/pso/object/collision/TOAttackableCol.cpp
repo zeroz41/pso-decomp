@@ -143,8 +143,8 @@ void TOAttackableCol::check_door_trigger() {
     required = this->required_switch;
     if (((required < 0) || (required >= 256) || (is_current_floor_switch_set((u16)required) == 1)) &&
         ((submit_cursor_candidate(this, -1), (((s32)this->hits_left > 0) == 0)) ||
-         (((s32)this->label == 0) && (done_switch = this->done_switch, ((done_switch < 0) == 0)) &&
-          (done_switch < 256) && (is_current_floor_switch_set((u16)done_switch) == 1)))) {
+         (((s32)this->label == 0) && (done_switch = this->done_switch) >= 0 && (done_switch < 256) &&
+          (is_current_floor_switch_set((u16)done_switch) == 1)))) {
         this->hits_left = 0;
         send_state_change((u16)(1));
     }
