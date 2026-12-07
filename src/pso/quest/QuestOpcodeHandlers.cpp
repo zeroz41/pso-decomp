@@ -2565,10 +2565,6 @@ void qst_op_p_move(u8 regs) {
     send_stop_at_position(id, &pos, yaw);
 }
 
-#pragma push
-#pragma opt_propagation off
-#pragma opt_common_subs off
-
 void qst_op_p_hpstat(void) {
     s32 reg;
     f32 pct;
@@ -2596,8 +2592,6 @@ void qst_op_p_hpstat(void) {
     }
     qst_registers[reg].i = 0;
 }
-
-#pragma pop
 
 void qst_op_p_dead(void) {
     s32 dest_reg;
