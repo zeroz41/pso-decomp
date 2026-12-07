@@ -49,7 +49,7 @@ TItem *TItemWeaponRocketPunch::create(u8 *item) {
 
 TItemShoot *rocket_punch_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
 
-void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra);
+void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 target, s32 extra);
 
 void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 
@@ -57,7 +57,7 @@ TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TIte
     effect_flags.set(0x20);
     set_weapon_flags(0x203);
     impact_callback = rocket_punch_wall_impact;
-    hit_callback = (WeaponHitCallback)rocket_punch_target_impact;
+    hit_callback = rocket_punch_target_impact;
     shot_callback = rocket_punch_create_shot;
     shot_speed = 8.0f;
     punch_flags.reset();
@@ -163,7 +163,7 @@ void rocket_punch_wall_impact(TObject *layer, TItemEquipBase *weapon, const Vec 
     }
 }
 
-void rocket_punch_target_impact(s32 layer, TObject *weapon, u16 target, s32 extra) {
+void rocket_punch_target_impact(TObject *layer, TItemEquipBase *weapon, u16 target, s32 extra) {
     TObjCollidable *o;
     rocket_punch_return_timer(weapon);
     o = find_entity_by_id(target);

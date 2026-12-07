@@ -41,8 +41,8 @@ void TItemWeaponHugeBattleFan::transform_model_node() {
     }
 }
 
-void belra_cannon_return_timer(TItemWeaponBelraCannon *weapon) {
+void belra_cannon_return_timer(TObject *weapon) {
     if (weapon != NULL) {
-        weapon->shot_ready = 1;
+        static_cast<TItemWeaponBelraCannon *>(weapon)->shot_ready = 1;
     }
 }

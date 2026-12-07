@@ -5648,7 +5648,7 @@ force_active:
   - drawn_node__11TItemMagSub
   - drill_launcher_create_shot__FP11TItemWeaponPC3VecPC3Vecf
   - __ct__24TItemWeaponDrillLauncherFP7TObjectPUc
-  - drill_launcher_return_timer__FPv
+  - drill_launcher_return_timer__FP7TObject
   - dspInitCallback
   - dspResumeCallback
   - __dt__13NpcPlayerViewFv
@@ -5745,8 +5745,8 @@ force_active:
   - enemy_nearest_visible_enemy_sq__9TObjEneDDFf
   - enemy_nearest_visible_player_sq__9TObjEneDDFf
   - enemy_tick_target_acquisition__12TObjEneDD_STFPllf
-  - enlarge_flight_cutter_slicer__FP8TObjBase
-  - enlarge_s_rank_j_cutter_blade__FP8TObjBase
+  - enlarge_flight_cutter_slicer__FP7TObject
+  - enlarge_s_rank_j_cutter_blade__FP7TObject
   - ensure_tube__14TBoss6PlotFalzFv
   - enter_active_state__14TBoss6PlotFalzFv
   - enter_appear__11TBoss4Type3Fv
@@ -13823,7 +13823,7 @@ force_active:
   - rock_jungle_vec3_table
   - rocket_punch_create_shot__FP11TItemWeaponPC3VecPC3Vecf
   - rocket_punch_return_timer__FP7TObject
-  - rocket_punch_target_impact__FlP7TObjectUsl
+  - rocket_punch_target_impact__FP7TObjectP14TItemEquipBaseUsl
   - rocket_punch_wall_impact__FP7TObjectP14TItemEquipBasePC3VecP3Vec
   - roll_item_channel_below__FUll
   - roll_physical_accuracy__11TOVS2Wall01FP9TObjCharalf
@@ -15071,7 +15071,7 @@ force_active:
   - spawn_mirages__21TObjEneMe3ShinowaRealFv
   - spawn_offset_particle__17TObjEneDf2BringerFv
   - spawn_paralysis_feedback_effect__9TObjCharaFl
-  - spawn_particle_at_entity_slot__10TObjPlayerFllUsl
+  - spawn_particle_at_entity_slot__10TObjPlayerFP7TObjectP14TItemEquipBaseUsl
   - spawn_particle_emitters__9TTecMegidFv
   - spawn_particle_if_in_band__17TObjEneDf2BringerFv
   - spawn_particles_at__FP3Vec

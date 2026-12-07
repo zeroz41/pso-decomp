@@ -22,7 +22,7 @@ struct WeaponMotionRecord {
 struct TItemWeapon;
 
 // hit_callback: (task layer, weapon, target, extra).
-typedef s32 (*WeaponHitCallback)(TObject *layer, void *weapon, u16 target, s32 extra);
+typedef void (*WeaponHitCallback)(TObject *layer, TItemEquipBase *weapon, u16 target, s32 extra);
 // impact_callback: (task layer, weapon, shot start, wall hit point).
 typedef void (*WeaponImpactCallback)(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end);
 // shot_callback: draws a shot from origin to end over frames.

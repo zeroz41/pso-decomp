@@ -89,12 +89,12 @@ void TItemWeaponBelraCannon::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
         shot_callback = belra_cannon_create_extra_shot;
         shot_ready = 0;
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 30);
+        TItemAttacker::spawn_item_timer(this, belra_cannon_return_timer, 30);
         launch_rare_weapon_special(0, 1, 1.0f);
     } else {
         shot_callback = belra_cannon_create_shot;
         shot_ready = 0;
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 30);
+        TItemAttacker::spawn_item_timer(this, belra_cannon_return_timer, 30);
         get_joint_position(1, &v);
         launch_shot(&v, 0, 0, 1);
     }

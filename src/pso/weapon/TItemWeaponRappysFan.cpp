@@ -46,7 +46,7 @@ TItem *TItemWeaponRappysFan::create(u8 *item) {
 }
 
 TItemWeaponRappysFan::TItemWeaponRappysFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    hit_callback = (WeaponHitCallback)TObjPlayer::spawn_particle_at_entity_slot;
+    hit_callback = TObjPlayer::spawn_particle_at_entity_slot;
     set_weapon_flags(2);
 }
 
@@ -84,7 +84,7 @@ void TItemWeaponRappysFan::emit_marker_effects() {
     }
 }
 
-void TObjPlayer::spawn_particle_at_entity_slot(s32 layer, s32 weapon, u16 id, s32 body) {
+void TObjPlayer::spawn_particle_at_entity_slot(TObject *layer, TItemEquipBase *weapon, u16 id, s32 body) {
     TObjCollidable *entity = find_entity_by_id(id);
     if (entity != NULL) {
         CollisionBody *bodies = entity->bodies;

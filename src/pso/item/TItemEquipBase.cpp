@@ -444,7 +444,7 @@ EquipHpTpBonus *TItemEquipBase::get_stat_bonus_ptr() {
     return &hp_tp_bonus;
 }
 
-void play_target_impact_effect(TObject *layer, void *weapon, u16 actor_id, s32 collider) {
+void play_target_impact_effect(TObject *layer, TItemEquipBase *weapon, u16 actor_id, s32 collider) {
     Vec pos;
     TObjChara *target = resolve_hittable_target(actor_id, collider);
     if (target != NULL) {

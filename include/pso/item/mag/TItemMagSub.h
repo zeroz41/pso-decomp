@@ -87,7 +87,7 @@ public:
     static TItemMagSub *drawing;
     static s32 drawn_node;
 
-    static void clear_optional_oscillation_flag(TItemMagSub *sub);
+    static void clear_optional_oscillation_flag(TObject *sub);
     void reset_oscillation(s32 from, s32 to);
     void apply_node_oscillation(void *node);
     static void update_node_oscillation(NJS_OBJECT *node);

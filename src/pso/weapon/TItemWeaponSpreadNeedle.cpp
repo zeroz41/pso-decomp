@@ -22,7 +22,7 @@ TItem *TItemWeaponSpreadNeedle::create(u8 *item) {
 
 TItemWeaponSpreadNeedle::TItemWeaponSpreadNeedle(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
-    hit_callback = (WeaponHitCallback)spawn_target_needle;
+    hit_callback = spawn_target_needle;
     impact_callback = spawn_needle_wall_impact;
     shot_callback = TItemShootModel::create_shoot_model;
 }

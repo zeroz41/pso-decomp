@@ -16,7 +16,7 @@ public:
 };
 
 // Timer callback: lets the cannon shoot again.
-void belra_cannon_return_timer(TItemWeaponBelraCannon *weapon);
+void belra_cannon_return_timer(TObject *weapon);
 TItemShoot *belra_cannon_create_extra_shot(TItemWeapon *player, const Vec *pos, const Vec *dir, f32 life);
 TItemShoot *belra_cannon_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
 

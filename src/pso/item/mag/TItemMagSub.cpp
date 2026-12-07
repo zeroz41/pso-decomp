@@ -442,9 +442,9 @@ void TItemMagSub::reset_oscillation(s32 from, s32 to) {
     drift_offset[0] = 0.0f;
 }
 
-void TItemMagSub::clear_optional_oscillation_flag(TItemMagSub *sub) {
+void TItemMagSub::clear_optional_oscillation_flag(TObject *sub) {
     if (sub != 0) {
-        sub->clear_flags(2);
+        static_cast<TItemMagSub *>(sub)->clear_flags(2);
     }
 }
 

@@ -1919,8 +1919,7 @@ void TItemMag::snap_to_owner() {
     for (i = 0; i != 2; i++) {
         if (children[i] != NULL) {
             children[i]->set_flags(2);
-            TItemAttacker::spawn_item_timer(children[i],
-                                            (ItemTimerCallback)TItemMagSub::clear_optional_oscillation_flag, 30);
+            TItemAttacker::spawn_item_timer(children[i], TItemMagSub::clear_optional_oscillation_flag, 30);
         }
     }
 }

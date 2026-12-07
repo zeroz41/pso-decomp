@@ -30,7 +30,7 @@ TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, u8 *item) : TI
     barrel_offset = 0.0f;
     impact_callback = spawn_flame_wall_impact;
     recoil_state = 0;
-    hit_callback = (WeaponHitCallback)play_target_impact_effect;
+    hit_callback = play_target_impact_effect;
     shot_callback = create_shoot_model_with_particles;
     shot_speed = 15.0f;
 }
