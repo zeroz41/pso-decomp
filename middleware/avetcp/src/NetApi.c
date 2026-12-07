@@ -497,7 +497,7 @@ s32 set_slot_state_and_resume(s16 idx, TcpCompletion cb, s16 state) {
   s += idx;
   if ((cb != 0) && (!(s->waits[0].flags & 8)))
   {
-    socket = (s16)(idx | TCP_SOCKET_TAG);
+    socket = idx | TCP_SOCKET_TAG;
     cb(state, socket);
     s->waits[0].status = state;
     s->waits[0].flags &= ~1;

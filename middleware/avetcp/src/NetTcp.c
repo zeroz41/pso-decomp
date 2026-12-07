@@ -332,7 +332,7 @@ s16 AT_TCP_Rawsend(TcpTcb *tp)
     }
     mss = AT_IP_GetMssFromDstSrc(&tp->remote, &tp->local);
     b = tp->maxseg;
-    mss = (s16)(b < mss ? b : mss);
+    mss = b < mss ? b : mss;
     if (mss < 0) {
         return mss;
     }
@@ -882,7 +882,7 @@ s16 tcp_input(NetPacket *pkt, NetworkAddress *remote, NetworkAddress *local) {
     if (calc_transport_checksum(remote, local, 6, pkt, 0)) {
         goto drop;
     }
-    option_bytes = (s16)(len - (s32)sizeof(TcpHdr));
+    option_bytes = len - (s32)sizeof(TcpHdr);
     blen = option_bytes;
     if ((s16)blen != 0) {
         body = netbuf_ref_data(&p->buffer) + sizeof(TcpHdr);

@@ -100,7 +100,7 @@ void set_draw_texture_and_color(s32 idx, s32 color) {
 }
 
 void set_constant_material_color(u32 x) {
-    constant_material_color = (s32)(((x & 0xFFFFFF) << 8) | ((x & 0xFF000000) >> 24));
+    constant_material_color = ((x & 0xFFFFFF) << 8) | ((x & 0xFF000000) >> 24);
 }
 
 u32 get_coarse_time(void) {

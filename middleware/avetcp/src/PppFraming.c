@@ -1165,11 +1165,11 @@ u8 *netbuf_ref_data(NetBufferRef *self)
         return self->data;
     case 2:
         w = self->handle;
-        k = (s16)(w >> 24);
+        k = w >> 24;
         if (network_buffer_pool_state.count < k) {
             return 0;
         }
-        j = (s16)((w >> 16) & 0xff);
+        j = (w >> 16) & 0xff;
         sub = (u8 *)network_buffer_pool_state.ents + k * (s32)sizeof(NetBufferPoolEntry);
         rec = sub;
         sub = rec + j * (s32)sizeof(NetBufferSegment);
