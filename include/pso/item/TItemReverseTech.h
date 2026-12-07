@@ -34,6 +34,10 @@ public:
     // The 17 textures of ItemRTT.prs, all named name_buffer, and their list.
     static NJS_TEXLIST *texture_list;
     static NJS_TEXNAME *texnames;
+
+    // name_buffer holds the archive's name: up to 27 characters and a terminator.
+    enum NameBufferSize { NAME_BUFFER_SIZE = 28 };
+
     static char *name_buffer;
     static const char *name;
 };

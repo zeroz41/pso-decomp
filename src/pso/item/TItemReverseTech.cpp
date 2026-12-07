@@ -152,8 +152,8 @@ void TItemReverseTech::load_textures() {
     NJS_TEXLIST *list;
     void *file;
     void *buf;
-    name_buffer = new char[28];
-    strncpy(name_buffer, name, 27);
+    name_buffer = new char[NAME_BUFFER_SIZE];
+    strncpy(name_buffer, name, NAME_BUFFER_SIZE - 1);
     e = new NJS_TEXNAME[17];
     texnames = e;
     for (i = 0; i < 17; i++, e++) {

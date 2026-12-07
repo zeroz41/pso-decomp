@@ -131,6 +131,10 @@ struct TItemDrop : public TObject {
     static ItemDropTable *common_probability_table;
     static ItemDropRareTable *rare_item_table_file;
     static u8 *unit_star_classes;
+
+    // How many units fall in each star class 0..12 (count_unit_star_buckets).
+    enum UnitStarClassCount { UNIT_STAR_CLASS_COUNT = 13 };
+
     static u8 *unit_star_bucket_counts;
     static void *relocatable_load_buffer;
     static void *second_relocatable_load_buffer;

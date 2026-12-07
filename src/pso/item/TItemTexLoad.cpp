@@ -15,13 +15,17 @@ const char item_kt_archive_filename[] = "ItemKT.afs";
 const char TItemTexLoad_class_name[] = "TItemTexLoad";
 const char *TItemTexLoad_name = TItemTexLoad_class_name;
 void *item_texture_afs_work_buffer;
+
+// A copy of the archive's name.
+enum ItemTextureFilenameSize { ITEM_TEXTURE_FILENAME_SIZE = 28 };
+
 char *item_texture_filename_buffer;
 
 void load_item_kt_afs(void) {
     // The partition record of ItemKT.afs, an archive of 379 files.
     item_texture_afs_work_buffer = ::operator new[](ADXF_CALC_PTINFO_SIZE(379));
-    item_texture_filename_buffer = new char[28];
-    strncpy(item_texture_filename_buffer, item_kt_archive_filename, 28);
+    item_texture_filename_buffer = new char[ITEM_TEXTURE_FILENAME_SIZE];
+    strncpy(item_texture_filename_buffer, item_kt_archive_filename, ITEM_TEXTURE_FILENAME_SIZE);
     open_afs_file_wait_render(184, item_kt_archive_filename, item_texture_afs_work_buffer, 0);
 }
 

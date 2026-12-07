@@ -298,11 +298,11 @@ void TItemDrop::init_drop_table() {
 void TItemDrop::count_unit_star_buckets() {
     s32 i;
     u8 v;
-    memset(unit_star_bucket_counts, 0, 13);
+    memset(unit_star_bucket_counts, 0, UNIT_STAR_CLASS_COUNT);
     TItemDrop::init_drop_table();
     for (i = 0; i < 136; i++) {
         v = unit_star_classes[i];
-        if (v < 13) {
+        if (v < UNIT_STAR_CLASS_COUNT) {
             unit_star_bucket_counts[v]++;
         }
     }
@@ -325,7 +325,7 @@ void TItemDrop::free_unit_star_tables() {
 
 void TItemDrop::alloc_unit_star_tables() {
     unit_star_classes = new u8[136];
-    unit_star_bucket_counts = new u8[13];
+    unit_star_bucket_counts = new u8[UNIT_STAR_CLASS_COUNT];
     TItemDrop::count_unit_star_buckets();
 }
 

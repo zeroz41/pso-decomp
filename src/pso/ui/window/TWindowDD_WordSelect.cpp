@@ -1675,7 +1675,7 @@ void TWindowDD::build_player_word_lists() {
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         player = get_player_by_client_id(i);
         if (player != NULL) {
-            strncpy(player_name_buffers[i], player->appearance.name, 0x18);
+            strncpy(player_name_buffers[i], player->appearance.name, PLAYER_NAME_BUFFER_SIZE);
             if (i != local_client_id) {
                 list[n++] = i + 0x68c;
                 if (n >= 16) {

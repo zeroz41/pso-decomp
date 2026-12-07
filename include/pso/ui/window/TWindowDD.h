@@ -39,6 +39,12 @@ struct TWindowDDStateEntry {
 
 extern TWindowDDStateEntry word_select_state_table[21];
 
+// work_buffer and window_dd_buffer_a each hold 128 characters.
+enum WindowDDBufferSize { WINDOW_DD_BUFFER_SIZE = 128 };
+
+// Each player's name in window_dd_buffer_b takes 0x18 bytes.
+enum PlayerNameBufferSize { PLAYER_NAME_BUFFER_SIZE = 0x18 };
+
 struct TWindowDD : public TObject {
     static const char *class_name;
     static void *ws_data_fr;

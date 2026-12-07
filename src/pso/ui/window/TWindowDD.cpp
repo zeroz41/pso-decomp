@@ -95,15 +95,15 @@ void load_word_select_data(void) {
         TWindowDD::window_mode = 0;
     }
     ws_data_load();
-    TWindowDD::work_buffer = new char[128];
-    window_dd_buffer_a = new char[128];
-    memset(TWindowDD::work_buffer, 0, 128);
-    memset(window_dd_buffer_a, 0, 128);
-    window_dd_buffer_b = new char[288];
-    memset(window_dd_buffer_b, 0, 288);
+    TWindowDD::work_buffer = new char[WINDOW_DD_BUFFER_SIZE];
+    window_dd_buffer_a = new char[WINDOW_DD_BUFFER_SIZE];
+    memset(TWindowDD::work_buffer, 0, WINDOW_DD_BUFFER_SIZE);
+    memset(window_dd_buffer_a, 0, WINDOW_DD_BUFFER_SIZE);
+    window_dd_buffer_b = new char[CLIENT_SLOT_COUNT * PLAYER_NAME_BUFFER_SIZE];
+    memset(window_dd_buffer_b, 0, CLIENT_SLOT_COUNT * PLAYER_NAME_BUFFER_SIZE);
     TWindowDD::player_name_buffers = new char *[CLIENT_SLOT_COUNT];
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
-        TWindowDD::player_name_buffers[i] = window_dd_buffer_b + i * 24;
+        TWindowDD::player_name_buffers[i] = window_dd_buffer_b + i * PLAYER_NAME_BUFFER_SIZE;
         TWindowDD::player_name_buffers[i][0] = 0;
     }
     word_select_word_storage = new s16[128];
