@@ -2957,17 +2957,17 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
 
     # A type-erased table: an array whose initializer stores in each element one function cast to one slot
     # typedef, the functions having two or more signatures. Such a cast is how the table is written when the tree
-    # casts back from that array to the function's own signature. A function of a signature nothing casts back to,
-    # a second cast in an element, or a cast of anything but a function name, still counts.
+    # casts back from that array to the function's own signature, and the cast back is the other half of it. A
+    # function of a signature nothing casts back to, a cast back to a signature nothing stored has, a second cast
+    # in an element, or a cast of anything but a function name, still counts.
     backs = collections.defaultdict(set)   # array name -> the function signatures cast to from it
     for rel, f in facts.items():
         for name, _, _, operand, element in f["casts"]:
             if name in fn_types and not element and operand:
                 backs[operand.split("::")[-1]] |= target_types(rel, name)
     erased = set()   # (file, element) of the casts that store a function in a type-erased table
+    stored_kinds = collections.defaultdict(set)   # array name -> the signatures stored in it type-erased
     for rel, f in facts.items():
-        if rel not in counted:
-            continue
         elements = collections.defaultdict(list)
         for name, _, _, operand, element in f["casts"]:
             if name in fn_types and element:
@@ -2979,13 +2979,17 @@ def typing_relations(facts: dict[str, dict], counted: Container[str]) -> dict[st
         for (array, _), stored in tables.items():
             kinds = {kind for _, _, kind in stored}
             if len({name for _, name, _ in stored}) == 1 and len(kinds) >= 2:
-                erased |= {(rel, element) for element, _, kind in stored if kind in backs[array]}
+                stored_kinds[array] |= kinds & backs[array]
+                if rel in counted:
+                    erased |= {(rel, element) for element, _, kind in stored if kind in backs[array]}
 
     for rel, f in facts.items():
         if rel not in counted:
             continue
         for name, text, line, operand, element in f["casts"]:
             if name in fn_types and not same(target_types(rel, name), operand) and (rel, element) not in erased:
+                if not element and operand and target_types(rel, name) & stored_kinds[operand.split("::")[-1]]:
+                    continue   # the cast back from a type-erased table to a signature stored in it
                 out[rel].append(Finding("fn_cast", text, line))
         for text, line, kind, operand in f["spelled"]:
             if not kind or not same({signature(*kind)}, operand):
