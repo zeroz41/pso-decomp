@@ -776,7 +776,7 @@ s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *out) {
     switch (item->data1.data_u8[0]) {
     case ITEM_TYPE_WEAPON: {
         WeaponParams *weapon;
-        if ((weapon = (WeaponParams *)lookup_item_pmt_record((u8 *)item)) != NULL) {
+        if ((weapon = (WeaponParams *)lookup_item_pmt_record(item->data1.data_u8)) != NULL) {
             if (!check_class_equip_permission(static_cast<TObjPlayer *>(chara), (s16)weapon->class_flags)) {
                 flags |= 1;
             }
@@ -800,7 +800,7 @@ s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *out) {
     case ITEM_TYPE_ARMOR:
         if (item->data1.data_u8[1] != ARMOR_GROUP_UNIT) {
             ArmorPmtEntry *armor;
-            if ((armor = (ArmorPmtEntry *)lookup_item_pmt_record((u8 *)item)) != NULL) {
+            if ((armor = (ArmorPmtEntry *)lookup_item_pmt_record(item->data1.data_u8)) != NULL) {
                 if (check_class_equip_permission(player, (s16)armor->class_flags) == 0) {
                     flags |= 1;
                 }
@@ -813,7 +813,7 @@ s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *out) {
             }
         } else if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), 0xd7)) {
             UnitPmtEntry *unit;
-            if ((unit = (UnitPmtEntry *)lookup_item_pmt_record((u8 *)item)) != 0) {
+            if ((unit = (UnitPmtEntry *)lookup_item_pmt_record(item->data1.data_u8)) != 0) {
                 switch (unit->stat) {
                 case 1:
 
@@ -839,7 +839,7 @@ s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *out) {
 
     case ITEM_TYPE_MAG: {
         MagPmtRecord *mag;
-        if ((mag = (MagPmtRecord *)lookup_item_pmt_record((u8 *)item)) != 0) {
+        if ((mag = (MagPmtRecord *)lookup_item_pmt_record(item->data1.data_u8)) != 0) {
             if (!check_class_equip_permission(player, (s16)mag->class_flags)) {
                 flags |= 1;
             }

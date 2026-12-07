@@ -90,7 +90,7 @@ s32 TItemTexLoad::load_item_icon(TItemData *item) {
     const ItemPmtHeader *rec;
     s32 id;
     if (item != NULL) {
-        rec = (const ItemPmtHeader *)lookup_item_pmt_record((u8 *)item);
+        rec = (const ItemPmtHeader *)lookup_item_pmt_record(item->data1.data_u8);
         id = rec->id;
         if (rec != NULL) {
             switch (item->data1.data_u8[0]) {

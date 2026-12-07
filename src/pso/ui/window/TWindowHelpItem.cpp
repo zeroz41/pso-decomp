@@ -449,7 +449,7 @@ void TWindowHelpItem::show_weapon_requirements() {
         d = (WindowTextEntry *)get_array_entry(9);
         e = (TWindowLayoutNumber *)get_array_entry(10);
         f = (WindowTextEntry *)get_array_entry(11);
-        pmt = (WeaponParams *)lookup_item_pmt_record((u8 *)active_item);
+        pmt = (WeaponParams *)lookup_item_pmt_record(active_item->data1.data_u8);
         if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
             a->set_sprite_uv_from_pixels(0.0f, 132.0f);
             b->hide();
@@ -513,7 +513,7 @@ void TWindowHelpItem::show_armor_requirements() {
         d = (WindowTextEntry *)get_array_entry(9);
         e = (TWindowLayoutNumber *)get_array_entry(10);
         f = (WindowTextEntry *)get_array_entry(11);
-        item = (u8 *)lookup_item_pmt_record((u8 *)active_item);
+        item = (u8 *)lookup_item_pmt_record(active_item->data1.data_u8);
         if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
             a->set_sprite_uv_from_pixels(0.0f, 132.0f);
             b->hide();
@@ -599,7 +599,7 @@ void TWindowHelpItem::update_requirements() {
     }
     update_stat_comparison();
     entry = (TWindowLayoutNumber *)get_array_entry(10);
-    pmt = (WeaponParams *)lookup_item_pmt_record((u8 *)active_item);
+    pmt = (WeaponParams *)lookup_item_pmt_record(active_item->data1.data_u8);
     if (check_equip_requirements(pl, active_item, &flags) == 0 && (flags & 1)) {
         return;
     }
@@ -628,7 +628,7 @@ void TWindowHelpItem::update_level_requirement() {
         if (player->get_stats() != 0U) {
             update_stat_comparison();
             level_value = (TWindowLayoutNumber *)get_array_entry(10);
-            item_pmt_record = (ArmorPmtEntry *)lookup_item_pmt_record((u8 *)active_item);
+            item_pmt_record = (ArmorPmtEntry *)lookup_item_pmt_record(active_item->data1.data_u8);
             if (check_equip_requirements(player, active_item, &requirement) != 0 || !(requirement & 1)) {
                 if (item_pmt_record->required_level != 0) {
                     level_value->value = (s32)(player->get_actor_level_index() + 1);
