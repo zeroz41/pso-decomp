@@ -266,6 +266,14 @@ CATALOG: tuple[Pattern, ...] = (
        _NEVER, "decompiler",
        fix="drop `C::`: a member calls its own class's members unqualified; keep it only to call a virtual "
            "non-virtually"),
+    _p("base_qual_call", "Inherited members called through the base class name", "TObjEneDD::check_v2_mode(...)",
+       _NEVER, "decompiler",
+       fix="drop `Base::`: a member calls what its class inherits unqualified; keep it only to call a virtual "
+           "non-virtually or to reach a member the class or a class between hides"),
+    _p("self_qual_data", "Own statics, enumerators and types named through the class name",
+       "m_name = TObjBoss7Dust::name;", _NEVER, "decompiler", needle=r"::",
+       fix="drop `C::`: inside a member of C, `name` already finds C's static members, enumerators and nested "
+           "types; keep it only where a local of the same name hides the member"),
     _p("base_this_cast", "Casts of this to its own base class", "((TItemWeapon *)this)->get_tp()", _NEVER,
        "types", fix="the member as it is, `get_tp()`, or `TItemWeapon::get_tp()` where the class hides a "
                     "non-virtual one; a cast of this to a class it derives from changes nothing"),
@@ -2621,6 +2629,87 @@ def self_qualified_calls(blanked: "_Blanked") -> list[tuple[str, str, str, int]]
     return out
 
 
+def base_qualified_calls(blanked: "_Blanked") -> list[tuple[str, str, str, str, int]]:
+    """(class, qualifier, member, call, line) of each `X::m(...)` in the body of a member of a class other than X,
+    m not X's constructor or destructor and the first argument not this. relations() keeps those where X is a base
+    of the class and nothing between them hides m. A name the body or the parameter list also uses as a variable is
+    left out, as in self_qualified_calls()."""
+    code, out = blanked(), []
+    for d in blanked.defs():
+        owner = d.owner
+        if not owner or d.end <= d.open or "::" not in code[d.open:d.end]:
+            continue
+        body = code[d.open:d.end]
+        for match in re.finditer(r"(?<![\w:>.~])([A-Za-z_]\w*)::(~?\w+)\s*\(", body):
+            qualifier, name = match[1], match[2]
+            if qualifier == owner or name.lstrip("~") == qualifier or _THIS_FIRST.match(body, match.end()):
+                continue
+            uses = code[d.params[0]:d.params[1] + 1] + body
+            if re.search(r"(?<![\w:>.~])" + re.escape(name) + r"\b(?!\s*\()", uses):
+                continue
+            out.append((owner, qualifier, name, f"{qualifier}::{name}(...)", blanked.line(d.open + match.start())))
+    return out
+
+
+_DECLARED_NAME = re.compile(r"(~?[A-Za-z_]\w*)\s*(?:\(|\[|=|;|,|:(?!:))")
+
+
+def declared_members(blanked: "_Blanked") -> list[tuple[str, str]]:
+    """(class, name) of each name a class body declares at its own level: member functions, data members and
+    using-declarations, read from every statement outside the inline bodies and nested types (a parameter name counts
+    too, which only leaves a base_qual_call out)."""
+    code, out = blanked(), []
+    for offset, _, owner in blanked.bodies():
+        brace = code.find("{", offset)
+        close = _matching(code, brace) if brace >= 0 else -1
+        at, level = brace + 1, []
+        while 0 <= at < close:
+            mark = code.find("{", at, close)
+            stop = close if mark < 0 else mark
+            level.append(code[at:stop])
+            at = -1 if mark < 0 else _matching(code, mark) + 1
+        out += [(owner, match[1]) for match in _DECLARED_NAME.finditer(" ".join(level))
+                if match[1] not in ("public", "private", "protected")]
+        out += [(owner, match[1]) for match in re.finditer(r"\busing\s+[\w:]*::(~?\w+)", " ".join(level))]
+    return out
+
+
+_NOT_TYPES = {"return", "case", "goto", "delete", "throw", "else", "sizeof", "new", "do"}
+
+
+def _declares(text: str, name: str) -> bool:
+    """Whether a parameter list and body declare a local or parameter called name: a type word, `*`, `&` or a
+    template's `>`, then the name, then `;`, `=`, `,`, `[`, `)` or a range-for `:`."""
+    pattern = r"(?:\b(\w+)(?:\s+|\s*[*&]+\s*)|(?<!-)>\s*)" + re.escape(name) + r"\s*(?:[;=,\[)]|:(?!:))"
+    return any(match[1] not in _NOT_TYPES for match in re.finditer(pattern, text))
+
+
+# not a call, `C::x::y` or `C::x<...>`; `C::x < y` and `c ? C::x : y` still count
+_SELF_NAME = re.compile(r"(?<![\w:>.&~])([A-Za-z_]\w*)::(\w+)\b(?!\s*\(|\s*::|<)")
+
+
+def self_qualified_names(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, name) of each `C::x` that is not a call in the body of a member of C: a static member, an enumerator
+    or a nested type named through the class the code is in, `m_name = TObjBoss7Dust::name;`. Left out: a pointer to
+    member, `&C::x`; a longer name, `C::x::y`, `C::x<...>`; and a name the function also declares as a local or a
+    parameter, which hides the member."""
+    code, out = blanked(), []
+    for d in blanked.defs():
+        owner = d.owner
+        if not owner or d.end <= d.open or owner + "::" not in code[d.open:d.end]:
+            continue
+        body = code[d.open:d.end]
+        for match in _SELF_NAME.finditer(body):
+            name = match[2]
+            before = body[max(0, match.start() - 16):match.start()].rstrip()
+            if match[1] != owner or name == owner or before.endswith("&"):   # &C::x is a pointer to member
+                continue
+            if _declares(code[d.params[0]:d.params[1] + 1] + body, name):
+                continue
+            out.append((blanked.line(d.open + match.start()), f"{owner}::{name}"))
+    return out
+
+
 def static_this_calls(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, call) of each `C::f(this, ...)` in a member of C: a member written as a static that takes its object."""
     code, out = blanked(), []
@@ -3124,6 +3213,7 @@ PARSED = {
     "void_arg": lambda rel, text, blanked: void_args(blanked) if "void" in text else [],
     "cast_macro": lambda rel, text, blanked: cast_macros(blanked) if "define" in text else [],
     "static_this": lambda rel, text, blanked: static_this_calls(blanked) if "this" in text and "::" in text else [],
+    "self_qual_data": lambda rel, text, blanked: self_qualified_names(blanked) if "::" in text else [],
     "static_init": lambda rel, text, blanked: static_inits(text, blanked) if ".ctors" in text else [],
     "address_int": lambda rel, text, blanked: address_ints(rel, blanked) if "addr" in text else [],
     "byte_count": lambda rel, text, blanked: byte_counts(blanked) if "(" in text else [],
@@ -3149,7 +3239,7 @@ PARSED = {
 TREE_CHECKS = {"duplicate_class", "header_extern_c", "param_name_split", "address_unit", "misowned_member",
                "misplaced_unit", "overlay_type", "cross_cast", "void_function", "duplicate_decl", "extern_c_cxx",
                "decl_mismatch", "fn_cast", "sdk_types", "base_this_cast", "undefined_member", "duplicate_type",
-               "call_cast", "self_qual_call"}
+               "call_cast", "self_qual_call", "base_qual_call"}
 
 
 # --- declarations and function casts, judged over the whole tree ---------------------------------------------------
@@ -3280,7 +3370,9 @@ def typing_facts(rel: str, blanked: "_Blanked") -> dict:
     facts: dict = {"typedefs": [], "fn_types": [], "functions": [], "block_functions": [], "variables": [],
                    "casts": [], "spelled": [], "members": [], "c_functions": [], "call_casts": [],
                    "virtuals": virtual_members(blanked) if "virtual" in text else [],
-                   "self_quals": self_qualified_calls(blanked) if "::" in text else []}
+                   "self_quals": self_qualified_calls(blanked) if "::" in text else [],
+                   "base_quals": base_qualified_calls(blanked) if "::" in text else [],
+                   "declared": declared_members(blanked) if blanked.bodies() else []}
     conditions = c_heads = None
     c_file = Path(rel).suffix.lower() == ".c"
     if "typedef" in text:
@@ -4386,12 +4478,23 @@ def relations(scans: dict[str, FileScan], config: "Config | None" = None,
     for facts in [*(facts for *_, facts in library.values()), *(scan.typing for scan in scans.values())]:
         for owner, name in facts.get("virtuals", ()):
             virtuals[classes.resolve(owner)].add(name)
+    declared: dict[str, set[str]] = collections.defaultdict(set)
+    for facts in [*(facts for *_, facts in library.values()), *(scan.typing for scan in scans.values())]:
+        for owner, name in facts.get("declared", ()):
+            declared[classes.resolve(owner)].add(name)
     for rel, scan in scans.items():
         found = ownership(scan, classes) + base_this_casts(scan, classes)
         for owner, name, text, line in scan.typing.get("self_quals", ()):
             owner = classes.resolve(owner)
             if not any(name in virtuals.get(c, ()) for c in (owner, *classes.ancestors(owner))):
                 found.append(Finding("self_qual_call", text, line))
+        for owner, base, name, text, line in scan.typing.get("base_quals", ()):
+            owner, base = classes.resolve(owner), classes.resolve(base)
+            chain = {owner, *classes.ancestors(owner)}
+            if base == owner or base not in chain or any(name in virtuals.get(c, ()) for c in chain):
+                continue
+            if not any(name in declared.get(c, ()) for c in chain - {base, *classes.ancestors(base)}):
+                found.append(Finding("base_qual_call", text, line))   # nothing between them hides it
         found += [Finding("cross_cast", text, line) for declared, cast, text, line in scan.var_casts
                   if classes.unrelated(declared, cast)]
         if config is not None:
