@@ -18,7 +18,7 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/task/TObject.h"
 #include "pso/object/TObjEZBoneRotPlayer.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"

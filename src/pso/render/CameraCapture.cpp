@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include <ginja/gjSystem.h>
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <dolphin/mtx.h>
 #include <dolphin/gx/GXFrameBuffer.h>
 #include <dolphin/gx/GXManage.h>

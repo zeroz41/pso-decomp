@@ -20,7 +20,7 @@
 #include "pso/system/vector.h"
 
 #include "pso/system/byteswap.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <stdlib.h>
 
 #include "pso/network/protocol/protocol_types.h"

@@ -26,7 +26,7 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/TextureState.h>
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include "pso/system/vector.h"
 #include "pso/boss/olgaflow/TBoss6Rock.h"
 #include "pso/boss/olgaflow/TBoss6Type2.h"

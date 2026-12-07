@@ -9,7 +9,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <ginja/MatrixOps.h>
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixVector.h>

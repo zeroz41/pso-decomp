@@ -40,7 +40,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/ui/hud/TRaderMapCore.h"
-#include "pso/math/InverseTrig.h"
+#include <math.h>
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixTransforms.h>
 #include <ginja/MatrixOps.h>

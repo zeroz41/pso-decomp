@@ -28,6 +28,11 @@ float tanf(float x);
 
 #ifdef __cplusplus
 }
+
+// The f32 forms of acos and asin. Each one sits at the end of the first file
+// that calls it: acosf in TBoss2Fin.cpp, asinf in TBoss6Mine.cpp.
+float acosf(float x);
+float asinf(float x);
 #endif
 
 #endif
