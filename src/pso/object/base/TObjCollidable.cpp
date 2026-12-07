@@ -923,9 +923,9 @@ s32 TObjCollidable::unregister_object_by_id() {
             registered_object_count--;
         }
         entity_table[entity_table_count] = NULL;
-        return (u16)id;
+        return id;
     }
-    return (u16)0xFFFF;
+    return 0xFFFF;
 }
 
 void clear_entity_table() {

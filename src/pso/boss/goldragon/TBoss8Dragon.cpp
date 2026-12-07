@@ -1739,7 +1739,7 @@ s32 TBoss8Dragon::check_attack_ready() {
         (this->mask_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0)) {
         ready = 1;
     }
-    return (u8)ready;
+    return ready;
 }
 
 s32 TBoss8Dragon::check_can_attack() {
