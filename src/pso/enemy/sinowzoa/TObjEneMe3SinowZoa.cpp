@@ -1817,10 +1817,10 @@ void TObjEneMe3SinowZoa::render_demo() {
         } else {
             debug_printf_at(pack_debug_text_position(15, 2), sinow_zoa_debug_appear_roof);
         }
-        queue_debug_text(pack_debug_text_position(0, 4), (char *)sinow_zoa_debug_tecniq_attack);
-        queue_debug_text(pack_debug_text_position(0, 3), (char *)sinow_zoa_debug_stelth_on);
-        queue_debug_text(pack_debug_text_position(0, 6), (char *)sinow_zoa_debug_stelth_off);
-        queue_debug_text(pack_debug_text_position(0, 5), (char *)sinow_zoa_debug_warp);
+        queue_debug_text(pack_debug_text_position(0, 4), sinow_zoa_debug_tecniq_attack);
+        queue_debug_text(pack_debug_text_position(0, 3), sinow_zoa_debug_stelth_on);
+        queue_debug_text(pack_debug_text_position(0, 6), sinow_zoa_debug_stelth_off);
+        queue_debug_text(pack_debug_text_position(0, 5), sinow_zoa_debug_warp);
         if (is_alternate_variant()) {
             debug_printf_at(pack_debug_text_position(0, 9), sinow_zoa_debug_tex_spigell);
         } else {

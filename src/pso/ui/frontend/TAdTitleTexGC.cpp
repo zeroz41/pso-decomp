@@ -115,8 +115,8 @@ void TAdTitleTexGC::render() {
     if (TMainTask::get_render_pass() != 1) {
         render_status_pair((alpha << 24) | 0xFF0000 | 0xFFFF);
         draw_status_texts((alpha << 24) | 0xFF0000 | 0xFFFF,
-                          (u8 *)(get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CANCEL)),
-                          (u8 *)(get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CONFIRM)));
+                          get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CANCEL),
+                          get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CONFIRM));
     }
 }
 
@@ -136,9 +136,9 @@ void TAdTitleTexGC::render_status_pair(s32 color) {
 #pragma push
 #pragma opt_common_subs off
 
-void TAdTitleTexGC::draw_status_texts(s32 color, u8 *text, u8 *label) {
-    draw_menu_text(22.0f + rects[0].x0, 1.0f + rects[0].y0, (const char *)text, color);
-    draw_menu_text(22.0f + rects[1].x0, 1.0f + rects[1].y0, (const char *)label, color);
+void TAdTitleTexGC::draw_status_texts(s32 color, const char *text, const char *label) {
+    draw_menu_text(22.0f + rects[0].x0, 1.0f + rects[0].y0, text, color);
+    draw_menu_text(22.0f + rects[1].x0, 1.0f + rects[1].y0, label, color);
 }
 
 #pragma pop

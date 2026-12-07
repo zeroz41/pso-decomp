@@ -194,10 +194,10 @@ s32 game_join_pending_clients[4];
 SHARED_INLINE TPlyJoinLobbyData::TPlyJoinLobbyData() {}
 
 TPlyJoinLobbyData game_join_player_records[4];
-u32 lobby_join_message_buffer[64];
+char lobby_join_message_buffer[256];
 char player_joined_message[128];
 char lobby_idle_timeout_text_buffer[256];
-u8 lobby_scroll_text_buffer[0x1000];
+char lobby_scroll_text_buffer[0x1000];
 
 // CodeWarrior: the original's idle timer vtable is built by hand, ahead of this file's jump tables.
 #ifdef __MWERKS__
@@ -257,9 +257,9 @@ void TLobby::dispatch_by_index(s32 index) {
 void TLobby::open_scroll_text_window(const char *text) {
     void *obj;
     if (lobby_scroll_text_window == 0) {
-        strncpy((char *)lobby_scroll_text_buffer, text, sizeof(lobby_scroll_text_buffer));
+        strncpy(lobby_scroll_text_buffer, text, sizeof(lobby_scroll_text_buffer));
         lobby_scroll_text_buffer[sizeof(lobby_scroll_text_buffer) - 1] = 0;
-        lobby_scroll_text_window = new TAdScrollWinGC(tl_window, 2, (const char *)lobby_scroll_text_buffer);
+        lobby_scroll_text_window = new TAdScrollWinGC(tl_window, 2, lobby_scroll_text_buffer);
     }
     lobby_state = LOBBY_STATE_SCROLL_TEXT;
 }
@@ -1486,8 +1486,8 @@ void update_state_with_location(void) {
     if (TLobby::join_lobby_controller != NULL) {
         if ((s32)TLobby::player_setup_pending == 0) {
             if ((s32)TLobby::lobby_state != LOBBY_STATE_CONNECTION_LOST) {
-                sprintf((char *)lobby_join_message_buffer, (const char *)TLobby::get_seq_phase(7), lobby_room_title);
-                show_dialog_value_line((const char *)lobby_join_message_buffer);
+                sprintf(lobby_join_message_buffer, TLobby::get_seq_phase(7), lobby_room_title);
+                show_dialog_value_line(lobby_join_message_buffer);
                 TLobby::current_dialog_window->reparent_to_main_ctrl();
                 TLobby::init_player_window_effect();
                 TLobby::join_lobby_idle_timer = 0;
@@ -2113,9 +2113,9 @@ void TLobby::disable_window_flags(const char *mesg) {
 }
 
 void TLobby::open_ship_block_select_menu(int count, GameListEntry *list, GameListEntry &entry) {
-    static void *tblA = (void *)lobby_window_title_ship_select;
-    static void *tblB = (void *)lobby_window_title_block_select;
-    void *tbl;
+    static const char *tblA = lobby_window_title_ship_select;
+    static const char *tblB = lobby_window_title_block_select;
+    const char *tbl;
     s32 cmp;
     s32 i;
 
@@ -2129,7 +2129,7 @@ void TLobby::open_ship_block_select_menu(int count, GameListEntry *list, GameLis
         list_window->queue_destruction();
         list_window = 0;
     }
-    list_window = (TWindowMenuIconLine *)open_default((const char *)tbl);
+    list_window = (TWindowMenuIconLine *)open_default(tbl);
     for (i = 0; i < count; i++) {
         list_window->add_text_entry(list[i].name, i);
     }
@@ -2147,14 +2147,14 @@ void TLobby::open_ship_block_select_menu(int count, GameListEntry *list, GameLis
 }
 
 void TLobby::open_information_list(int count, GameListEntry *list, GameListEntry &) {
-    void *w = (void *)lobby_window_title_information;
+    const char *w = lobby_window_title_information;
     s32 i;
     TObject *old = list_window;
     if (old != 0) {
         old->queue_destruction();
         list_window = 0;
     }
-    list_window = (TWindowMenuIconLine *)open_default((const char *)w);
+    list_window = (TWindowMenuIconLine *)open_default(w);
     for (i = 0; i < count; i++) {
         list_window->add_text_entry(list[i].name, i);
     }
@@ -2527,7 +2527,7 @@ void TLobby::retire_lobby_player(int idx, int v) {
 void handle_generate_id(TRecvGenerateID) {}
 
 void TLobby::open_download_list_window(int count, TMenuList<QuestListEntry, 30, 0> &list) {
-    static void *tbl = (void *)lobby_window_title_download;
+    static const char *tbl = lobby_window_title_download;
     s32 i;
     const NJS_POINT2 *w;
 
@@ -2535,20 +2535,20 @@ void TLobby::open_download_list_window(int count, TMenuList<QuestListEntry, 30, 
         list_window->queue_destruction();
         list_window = 0;
     }
-    list_window = (TWindowMenuIconLine *)open_default((const char *)tbl);
+    list_window = (TWindowMenuIconLine *)open_default(tbl);
     for (i = 0; i < count; i++) {
         switch (list.entries[i].tag.m_tag1) {
         case 0:
-            list_window->add_list_entry(44, (const char *)list.entries[i].name, i);
+            list_window->add_list_entry(44, list.entries[i].name, i);
             break;
         case 1:
-            list_window->add_list_entry(23, (const char *)list.entries[i].name, i);
+            list_window->add_list_entry(23, list.entries[i].name, i);
             break;
         case 2:
-            list_window->add_list_entry(49, (const char *)list.entries[i].name, i);
+            list_window->add_list_entry(49, list.entries[i].name, i);
             break;
         default:
-            list_window->add_list_entry(44, (const char *)list.entries[i].name, i);
+            list_window->add_list_entry(44, list.entries[i].name, i);
             break;
         }
     }
