@@ -506,7 +506,7 @@ void set_glyph_quad_extents(u8 advance, TexturedQuad *quad) {
     quad->v1 = 0.0703125f + quad->v0;
 }
 
-const char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
+char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
     while (*p == '\t') {
         switch (*++p) {
         case 'J':
@@ -529,7 +529,7 @@ const char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
             break;
         }
     }
-    return p;
+    return const_cast<char *>(p);
 }
 
 TNECFontEORFunction::TNECFontEORFunction() : TObject(&end_of_render_root) {

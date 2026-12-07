@@ -169,7 +169,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
     p = this->text;
     x = maxx;
     while (*p != 0) {
-        p = const_cast<char *>(parse_text_control_codes(p, &sjis, NULL));
+        p = parse_text_control_codes(p, &sjis, NULL);
         ch = *p;
         if (ch == 0) {
             continue;
