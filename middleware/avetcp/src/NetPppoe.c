@@ -840,8 +840,7 @@ s32 pppoe_close(s16 slot) {
     case 4:
         e->state = 5;
         if (pppoe_send_discovery(e) >= 0) {
-            u16 frame_len = e->frame_len;
-            post_send_message(e->frame.bytes, frame_len);
+            send_frame(e, e->frame_len);
         }
         break;
     case 5:
