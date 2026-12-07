@@ -218,7 +218,7 @@ s32 write_entry_group_text(s32 start, s32 count, AskTextNode *node, u16 *buf) {
     return n + render_input_entries_text((s32)(start + node->len), (s32)(count - node->len), buf, 0);
 }
 
-inline s32 count_entry_groups(AskTextNode *p) {
+inline s32 count_entry_groups(const AskTextNode *p) {
     s32 n = 0;
     while (p != NULL) {
         while (p->flags & 1) {
@@ -316,15 +316,7 @@ s32 measure_entry_group_len(AskTextNode *node) {
 }
 
 extern "C" s32 count_ask_text_entries(const AskTextNode *chain) {
-    s32 n = 0;
-    while (chain != NULL) {
-        while (chain->flags & 1) {
-            chain = chain->next;
-        }
-        chain = chain->next;
-        n++;
-    }
-    return n;
+    return count_entry_groups(chain);
 }
 
 AskTextNode *next_ask_text_entry(AskTextNode *chain) {
