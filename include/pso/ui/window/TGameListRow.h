@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
+struct TypeLayoutRecord;
 
 // One game of the game list: the lock icon, the game name, its episode, mode and difficulty
 // columns and the player count (case 12 of init_window_layout_entries).
@@ -17,7 +18,7 @@ public:
     s8 max_players;
     char *text;
 
-    TGameListRow(u8 *rec, s32 client);
+    TGameListRow(TypeLayoutRecord *rec, s32 client);
     virtual ~TGameListRow();
     virtual void update();
     virtual void render(WindowDrawContext *context);

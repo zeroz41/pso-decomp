@@ -101,7 +101,7 @@ void TAdTitleGC::update_title_rects() {
 }
 
 void TAdTitleGC::calc_text_pos(f32 *pos, const char *text) {
-    pos[0] = (f32)(620.0f - (f32)calc_text_width((char *)text));
+    pos[0] = (f32)(620.0f - (f32)calc_text_width(text));
     pos[1] = 86.0f;
 }
 

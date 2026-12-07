@@ -234,7 +234,7 @@ s32 TCharaMaking::query_state() {
     return creation_main_menu_obj->get_selected_menu_entry_kind();
 }
 
-s32 calc_section_id_from_name(s8 *name) {
+s32 calc_section_id_from_name(char *name) {
     s32 sum = 0;
     s32 i;
     s32 r;

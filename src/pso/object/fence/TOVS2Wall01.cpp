@@ -327,7 +327,7 @@ void TOVS2Wall01::render() {
 
 void TOVS2Wall01::run_task() {
     if (check_demo_mode() == 1) {
-        vs2_wall_run_task_stub((u8 *)this);
+        vs2_wall_run_task_stub(this);
         return;
     }
     switch (this->mode) {

@@ -21,7 +21,7 @@ public:
     f32 height;
 
     TWindowLayoutRect(s32 client);
-    TWindowLayoutRect(u8 *rec, s32 client);
+    TWindowLayoutRect(WindowLayoutRectRecord *rec, s32 client);
     virtual ~TWindowLayoutRect();
     virtual void update();
     virtual void render(WindowDrawContext *context);

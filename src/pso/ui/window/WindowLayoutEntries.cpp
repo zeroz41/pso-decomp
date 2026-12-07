@@ -55,7 +55,8 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
         while (cols-- != 0) {
             switch (*rec) {
             case 0:
-                o = (WindowSpritePart *)(new TWindowLayoutRect((u8 *)rec, client));
+                o = (WindowSpritePart *)(new TWindowLayoutRect(reinterpret_cast<WindowLayoutRectRecord *>(rec),
+                                                               client));
                 *out = o;
                 rec += 20 / 4;
                 break;
@@ -98,12 +99,12 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 rec += sizeof(DirectSpritePartLayoutRecord) / 4;
                 break;
             case 8:
-                o = (WindowSpritePart *)(new ItemListRow((u8 *)rec, client));
+                o = (WindowSpritePart *)(new ItemListRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 1;
                 break;
             case 9:
-                o = (WindowSpritePart *)(new LabelValueRow((u8 *)rec, client));
+                o = (WindowSpritePart *)(new LabelValueRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 1;
                 break;
@@ -119,7 +120,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 rec += 12 / 4;
                 break;
             case 12:
-                o = (WindowSpritePart *)(new TGameListRow((u8 *)rec, client));
+                o = (WindowSpritePart *)(new TGameListRow(reinterpret_cast<TypeLayoutRecord *>(rec), client));
                 *out = o;
                 rec += 1;
                 break;

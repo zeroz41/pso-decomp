@@ -214,8 +214,8 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     r = append_line_colored(get_shared_text_buffer(), flags | 2, -1);
     if (r != 0) {
         x = 0.5f * (target_size[0] - 8.0f);
-        x -= (f32)calc_text_width((char *)label);
-        FUSED_SUB_FROM(x, 0.5f, (f32)calc_text_width((char *)sep));
+        x -= (f32)calc_text_width(label);
+        FUSED_SUB_FROM(x, 0.5f, (f32)calc_text_width(sep));
         e->x = x;
     }
     return r;

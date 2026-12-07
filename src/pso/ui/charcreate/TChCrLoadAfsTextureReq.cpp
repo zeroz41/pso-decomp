@@ -157,7 +157,7 @@ void TChCrLoadAfsTextureReq::start_read() {
     AdxfHandle *handle;
     void *buf;
     handle = ADXF_OpenAfs(player_class_texture_archive_table[display_index].archiveId,
-                          find_player_texture_name_ordinal((u8 *)this));
+                          find_player_texture_name_ordinal(this));
     load_handle = handle;
     if (handle != 0) {
         stop_count = 0;
@@ -218,7 +218,7 @@ void TChCrLoadAfsTextureReq::update_loading() {
     }
 }
 
-s32 find_player_texture_name_ordinal(u8 *object) {
+s32 find_player_texture_name_ordinal(TChCrLoadAfsTextureReq *req) {
     const char *name;
     s32 count;
     s32 steps;
@@ -228,7 +228,6 @@ s32 find_player_texture_name_ordinal(u8 *object) {
     s32 i;
     f32 l2;
     s32 r;
-    TChCrLoadAfsTextureReq *req = (TChCrLoadAfsTextureReq *)object;
     name = req->textures->textures[req->index].filename;
     count = player_class_texture_archive_table[req->display_index].count;
     l2 = logf(2.0f);
@@ -257,6 +256,6 @@ s32 find_player_texture_name_ordinal(u8 *object) {
             step = 1;
         }
     }
-    ((TObject *)object)->queue_destruction();
+    req->queue_destruction();
     return 0;
 }

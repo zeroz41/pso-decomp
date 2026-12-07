@@ -6,6 +6,7 @@ struct NJS_POINT2;
 
 struct TItemData;
 #include "pso/ui/window/TWindowLayoutRect.h"
+struct TypeLayoutRecord;
 
 struct TItem;
 
@@ -23,7 +24,7 @@ public:
     s32 style;
     s32 suffix_style;
 
-    ItemListRow(u8 *rec, s32 client);
+    ItemListRow(TypeLayoutRecord *rec, s32 client);
     virtual ~ItemListRow();
     virtual void update();
     virtual void render(WindowDrawContext *context);

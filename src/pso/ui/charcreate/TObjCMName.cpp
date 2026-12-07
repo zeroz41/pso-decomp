@@ -773,7 +773,7 @@ void TObjCMMainMenu::confirm_selection() {
     }
     play_sound_effect(0x52D01, 0, 0, 0);
     if (character->section == -1) {
-        character->section = calc_section_id_from_name((s8 *)character->name);
+        character->section = calc_section_id_from_name(character->name);
     } else {
         try_pay_fee();
     }

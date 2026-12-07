@@ -14,7 +14,7 @@ int TGameListRow::get_flag_4_bit() {
     return (this->flags >> 2) & 1;
 }
 
-TGameListRow::TGameListRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
+TGameListRow::TGameListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
     this->height = 18.0f;
     this->icon = 51;
     this->episode = -1;

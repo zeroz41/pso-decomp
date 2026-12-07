@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
+struct TypeLayoutRecord;
 
 struct WindowDrawContext;
 
@@ -17,7 +18,7 @@ public:
     char *value;
     s32 color;
 
-    LabelValueRow(u8 *rec, s32 client);
+    LabelValueRow(TypeLayoutRecord *rec, s32 client);
     virtual ~LabelValueRow();
     virtual void update();
     virtual void render(WindowDrawContext *context);

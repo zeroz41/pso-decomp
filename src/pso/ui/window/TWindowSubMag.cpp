@@ -422,7 +422,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     append_text_space();
     text_builder_append(get_photon_blast_name(n));
     text_builder_append(TWindowSubStatusDisp::get_message_10(76));
-    n = calc_text_width((char *)get_shared_text_buffer());
+    n = calc_text_width(get_shared_text_buffer());
     if (TCameraCtrl::get_camera_id() > 2) {
         scale = 0.85f;
     } else {

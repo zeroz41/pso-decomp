@@ -45,7 +45,7 @@ extern const NJS_POINT2 status_disp_item_icon_coord_table[51] = {
 
 typedef struct ItemListPosition ItemListPosition;
 
-ItemListRow::ItemListRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
+ItemListRow::ItemListRow(TypeLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
     this->height = 18.0f;
     this->status_icon = 51;
     this->category_icon = 51;

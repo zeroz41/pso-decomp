@@ -20,7 +20,7 @@ s32 reset_invalid_proportions(f32 *proportions);
 
 void chara_making_init_stub(void);
 // The section id a character name hashes to.
-s32 calc_section_id_from_name(s8 *name);
+s32 calc_section_id_from_name(char *name);
 
 struct TCharaMaking : public TObject {
     static const char *name;

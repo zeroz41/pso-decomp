@@ -1196,7 +1196,7 @@ void TObjGrass::update() {
         apply_actor_gravity(this, (s32 *)(0), 0.0f);
     }
     update_collisions();
-    play_persistent_sound(this->remap_sound_for_area(0x4003A801), (u8 *)this, &this->position, 0, 0);
+    play_persistent_sound(this->remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
     play_effect_if_v2(-0x200);
     timer = this->timer;
     this->timer = (timer - 1);

@@ -57,7 +57,7 @@ TWindowArea *create_area_window(const char *text) {
     object->set_entry_display_value(text);
     hide_window(object);
     title_entry = static_cast<WindowTextEntry *>(object->get_title_entry());
-    title_entry->x = FUSED_SUB_MUL(80.0f, 0.5f, (f32)calc_text_width((char *)text));
+    title_entry->x = FUSED_SUB_MUL(80.0f, 0.5f, (f32)calc_text_width(text));
     return object;
 }
 
