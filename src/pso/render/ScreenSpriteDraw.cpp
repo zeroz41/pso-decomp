@@ -476,9 +476,9 @@ void draw_color_lines(NJS_POINT2COL *l, s32 count, s32 flags, f32 scale) {
     draw_2d_stub();
 }
 
-void draw_window_vertices(WindowVertex *vertices, s32 count, u32 surface_id, s32 blended) {
+void draw_window_vertices(NJS_TEXTURE_VTX *vertices, s32 count, u32 surface_id, s32 blended) {
     select_texture_by_surface_id(surface_id);
-    draw_screen_textured_strip((ScreenTexturedVertex *)vertices, count, blended);
+    draw_screen_textured_strip(vertices, count, blended);
 }
 
 void camera_renderer_setup_nop(NJS_CAMERA *camera, s32 angle) {}

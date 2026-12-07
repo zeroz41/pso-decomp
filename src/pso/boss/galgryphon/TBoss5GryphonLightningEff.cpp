@@ -58,7 +58,7 @@ s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
 }
 
 void TBoss5GryphonLightningEff::render() {
-    WindowVertex strip[26];
+    NJS_TEXTURE_VTX strip[26];
     Vec points[13];
     f32 widths[13];
     f32 heights[13];

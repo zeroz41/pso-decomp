@@ -327,8 +327,8 @@ s32 TWindowDD_WS_Word::can_scroll(s32 direction) {
 #pragma fp_contract on
 
 void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
-    WindowVertex verts[8];
-    WindowVertex *v;
+    NJS_TEXTURE_VTX verts[8];
+    NJS_TEXTURE_VTX *v;
     s32 tex;
     s32 count;
     f32 y1;

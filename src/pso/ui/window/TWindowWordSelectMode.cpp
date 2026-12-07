@@ -87,7 +87,7 @@ void TWindowWordSelectMode::run_task() {
 }
 
 void TWindowWordSelectMode::render() {
-    WindowVertex points[8];
+    NJS_TEXTURE_VTX points[8];
     TexturedQuad q;
     s32 count;
     WindowDrawContext *ctx;

@@ -269,14 +269,14 @@ extern s8 word_page_next_label_set;
 extern s16 remembered_word_select_id;
 
 struct WindowDrawContext;
-struct WindowVertex;
+struct NJS_TEXTURE_VTX;
 
 // Texture coordinates of the word-select quad sets, filled from window_dd_quad_positions.
 extern NJS_POINT2 word_select_quad_points[7][8];
 extern const NJS_POINT2 window_dd_quad_positions[7];
 extern const f32 window_dd_quad_scales[8];
-void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices, s32 row);
-void set_frame_column_vertices_x(WindowDrawContext *context, WindowVertex *vertices);
+void set_frame_row_vertices_y(WindowDrawContext *context, NJS_TEXTURE_VTX *vertices, s32 row);
+void set_frame_column_vertices_x(WindowDrawContext *context, NJS_TEXTURE_VTX *vertices);
 f32 word_select_inverse_depth(f32 depth, f32 offset);
 const char *get_word_select_token_text(s16 id);
 void handle_6x74_word_select(game_subcommand *subcommand);

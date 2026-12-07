@@ -124,7 +124,7 @@ void TTecZondeEff::run_task() {
 }
 
 void TTecZondeEff::render() {
-    WindowVertex verts[26];
+    NJS_TEXTURE_VTX verts[26];
     Vec screen_points[13];
     f32 strip_widths[13];
     f32 strip_heights[13];
@@ -286,7 +286,7 @@ s32 TTecZondeEff::project_lightning_points(Vec *out, f32 *strip_widths, f32 *str
     return 1;
 }
 
-s32 TTecZondeEff::build_lightning_strip(WindowVertex *out, Vec *pts, f32 *widths, f32 *heights) {
+s32 TTecZondeEff::build_lightning_strip(NJS_TEXTURE_VTX *out, Vec *pts, f32 *widths, f32 *heights) {
     f32 px;
     f32 py;
     f32 pz;
@@ -300,7 +300,7 @@ s32 TTecZondeEff::build_lightning_strip(WindowVertex *out, Vec *pts, f32 *widths
     f32 oy;
     f32 scale;
     u32 color;
-    WindowVertex *o;
+    NJS_TEXTURE_VTX *o;
     Vec *p;
     s32 i;
     v = 0.0f;
@@ -326,13 +326,13 @@ s32 TTecZondeEff::build_lightning_strip(WindowVertex *out, Vec *pts, f32 *widths
         oy = scale * ((-dx) * heights[i]);
         o[0].x = px + ox;
         o[0].y = py + oy;
-        o[0].depth = pz;
+        o[0].w = pz;
         o[0].u = 0.0f;
         o[0].v = v;
         o[0].color = color;
         o[1].x = px - ox;
         o[1].y = py - oy;
-        o[1].depth = pz;
+        o[1].w = pz;
         o[1].u = 1.0f;
         o[1].v = v;
         v += 1.0f;
@@ -347,13 +347,13 @@ s32 TTecZondeEff::build_lightning_strip(WindowVertex *out, Vec *pts, f32 *widths
     oy = scale * ((-dx) * heights[point_count - 1]);
     o[0].x = px + ox;
     o[0].y = py + oy;
-    o[0].depth = pz;
+    o[0].w = pz;
     o[0].u = 0.0f;
     o[0].v = v;
     o[0].color = color;
     o[1].x = px - ox;
     o[1].y = py - oy;
-    o[1].depth = pz;
+    o[1].w = pz;
     o[1].u = 1.0f;
     o[1].v = v;
     o[1].color = color;

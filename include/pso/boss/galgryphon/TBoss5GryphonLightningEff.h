@@ -9,8 +9,8 @@
 // The strip's two vertices at one bolt point (upper gets the texture row's top v).
 // TTecZondeEff::build_lightning_strip fills the positions, calc_segment_uvs the texture coordinates.
 struct LightningStripSegment {
-    WindowVertex upper;
-    WindowVertex lower;
+    NJS_TEXTURE_VTX upper;
+    NJS_TEXTURE_VTX lower;
 };
 
 class TBoss5GryphonLightningEff : public TTecZondeEff {

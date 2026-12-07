@@ -125,12 +125,12 @@ void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {
     points[7].y = bottom_v;
 }
 
-void reset_window_vertices(WindowVertex *vertices, f32 depth, s32) {
+void reset_window_vertices(NJS_TEXTURE_VTX *vertices, f32 depth, s32) {
     s32 i;
     for (i = 0; i < 8; i++) {
         vertices->x = 0.0f;
         vertices->y = 0.0f;
-        vertices->depth = depth;
+        vertices->w = depth;
         vertices->u = 0.0f;
         vertices->v = 0.0f;
         vertices->color = -1;

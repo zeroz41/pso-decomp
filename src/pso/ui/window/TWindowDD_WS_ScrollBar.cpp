@@ -93,12 +93,12 @@ void TWindowDD_WS_ScrollBar::run_task() {
 
 void TWindowDD_WS_ScrollBar::render() {
     WindowDrawContext *rect = draw_default_entry();
-    WindowVertex verts[8];
+    NJS_TEXTURE_VTX verts[8];
     f32 quad[8];
     s32 tex;
     s32 i;
     NJS_POINT2 *uv;
-    WindowVertex *v;
+    NJS_TEXTURE_VTX *v;
     f32 z;
     f32 s;
     f32 half;

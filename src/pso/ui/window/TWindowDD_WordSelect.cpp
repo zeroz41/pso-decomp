@@ -2457,7 +2457,7 @@ void TWindowDD::append_string(const char *str, char *buf, s32 *pos) {
 }
 
 void TWindowDD_WS_String::draw(WindowDrawContext *ctx, s32 idx, f32 offset) {
-    WindowVertex vertices[8];
+    NJS_TEXTURE_VTX vertices[8];
     s32 draw_count;
 
     draw_count = get_draw_count(hud_texlist);
@@ -2470,7 +2470,7 @@ void TWindowDD_WS_String::draw(WindowDrawContext *ctx, s32 idx, f32 offset) {
 
 #pragma fp_contract on
 
-void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices, s32 row) {
+void set_frame_row_vertices_y(WindowDrawContext *context, NJS_TEXTURE_VTX *vertices, s32 row) {
     s32 i;
     f32 hs;
     f32 half;
@@ -2494,7 +2494,7 @@ void set_frame_row_vertices_y(WindowDrawContext *context, WindowVertex *vertices
 
 #pragma fp_contract reset
 
-void set_frame_column_vertices_x(WindowDrawContext *context, WindowVertex *vertices) {
+void set_frame_column_vertices_x(WindowDrawContext *context, NJS_TEXTURE_VTX *vertices) {
     f32 center_x;
     f32 inner_right;
     f32 half_scaled;
@@ -2525,8 +2525,8 @@ void set_frame_column_vertices_x(WindowDrawContext *context, WindowVertex *verti
     vertices[6].x = right;
 }
 
-void copy_window_point_table(WindowVertex *vertices, s32 idx) {
-    WindowVertex *dst = vertices;
+void copy_window_point_table(NJS_TEXTURE_VTX *vertices, s32 idx) {
+    NJS_TEXTURE_VTX *dst = vertices;
     s32 i;
     const NJS_POINT2 *src = word_select_quad_points[idx];
     for (i = 0; i < 8; i++) {
