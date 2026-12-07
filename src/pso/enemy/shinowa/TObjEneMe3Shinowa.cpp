@@ -1237,7 +1237,7 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
         this->advance_animation();
         this->state_step++;
         if (is_target_unobstructed_from(this->current_target) != 0) {
-            if ((s16)this->get_room() == (s16)this->current_target->get_room()) {
+            if (this->get_room() == this->current_target->get_room()) {
                 this->enemy_copy_target_destination();
             }
         }

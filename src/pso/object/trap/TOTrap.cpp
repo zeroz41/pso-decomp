@@ -34,7 +34,7 @@ s32 TOTrap::is_any_player_matching_stat() {
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
-            if (((s16)p->get_room() == (s16)get_room()) && can_see_traps(p)) {
+            if ((p->get_room() == get_room()) && can_see_traps(p)) {
                 return 1;
             }
         }

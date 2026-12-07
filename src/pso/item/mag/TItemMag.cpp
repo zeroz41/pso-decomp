@@ -654,8 +654,8 @@ void TItemMag::render_equipped_shadow() {
 }
 
 void TItemMag::update_owned() {
-    if (stats.get_level() > 200 || (s16)stats.get_def_level() < 0 || (s16)stats.get_pow_level() < 0 ||
-        (s16)stats.get_dex_level() < 0 || (s16)stats.get_mind_level() < 0) {
+    if (stats.get_level() > 200 || stats.get_def_level() < 0 || stats.get_pow_level() < 0 ||
+        stats.get_dex_level() < 0 || stats.get_mind_level() < 0) {
         refresh_if_current_player();
     }
 }

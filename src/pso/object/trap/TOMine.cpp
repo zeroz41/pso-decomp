@@ -1169,7 +1169,7 @@ void TOMineTrapDisp::run_task() {
                 if (pl != 0 && pl->is_locally_controlled()) {
                     if (can_see_traps(pl) || (is_technique_ready() && owner_id == pl->get_entity_id())) {
                         if (!(horizontal_distance_squared(&position, &pl->position) <= 40000.0f)) {
-                            if ((s16)pl->get_room() != (s16)this->get_room()) {
+                            if (pl->get_room() != this->get_room()) {
                                 continue;
                             }
                         }

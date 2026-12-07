@@ -833,7 +833,7 @@ s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidabl
     if (owner == NULL) {
         return 0;
     }
-    if ((u16)owner->get_entity_id() == (u16)candidate->get_entity_id()) {
+    if (owner->get_entity_id() == candidate->get_entity_id()) {
         return 0;
     }
     if (!is_technique_ready()) {

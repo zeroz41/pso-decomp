@@ -376,7 +376,7 @@ void TWindowSubCustomEquip::toggle_action_binding(PaletteAction *tag) {
     }
     valid = is_type_valid(this->bank);
     idx = get_saved_slot_for_index(this->slot);
-    if (tag->mode == (u16)palette->get_tag_mode(valid, idx) && tag->slot == (u16)palette->get_tag_slot(valid, idx)) {
+    if (tag->mode == palette->get_tag_mode(valid, idx) && tag->slot == palette->get_tag_slot(valid, idx)) {
         player->set_action_palette_entry(0, valid, idx, 0, 0);
         return;
     }
@@ -391,22 +391,22 @@ void TWindowSubCustomEquip::remove_duplicate_bindings(const PaletteAction *tag) 
         (palette = player->select_action_palette(0)) == NULL) {
         return;
     }
-    if (tag->mode == (u16)palette->get_tag_mode(0, 1) && tag->slot == (u16)palette->get_tag_slot(0, 1)) {
+    if (tag->mode == palette->get_tag_mode(0, 1) && tag->slot == palette->get_tag_slot(0, 1)) {
         player->set_action_palette_entry(0, 0, 1, 0, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(0, 3) && tag->slot == (u16)palette->get_tag_slot(0, 3)) {
+    if (tag->mode == palette->get_tag_mode(0, 3) && tag->slot == palette->get_tag_slot(0, 3)) {
         player->set_action_palette_entry(0, 0, 3, 0, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(0, 2) && tag->slot == (u16)palette->get_tag_slot(0, 2)) {
+    if (tag->mode == palette->get_tag_mode(0, 2) && tag->slot == palette->get_tag_slot(0, 2)) {
         player->set_action_palette_entry(0, 0, 2, 0, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(1, 1) && tag->slot == (u16)palette->get_tag_slot(1, 1)) {
+    if (tag->mode == palette->get_tag_mode(1, 1) && tag->slot == palette->get_tag_slot(1, 1)) {
         player->set_action_palette_entry(0, 1, 1, 0, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(1, 3) && tag->slot == (u16)palette->get_tag_slot(1, 3)) {
+    if (tag->mode == palette->get_tag_mode(1, 3) && tag->slot == palette->get_tag_slot(1, 3)) {
         player->set_action_palette_entry(0, 1, 3, 0, 0);
     }
-    if (tag->mode == (u16)palette->get_tag_mode(1, 2) && tag->slot == (u16)palette->get_tag_slot(1, 2)) {
+    if (tag->mode == palette->get_tag_mode(1, 2) && tag->slot == palette->get_tag_slot(1, 2)) {
         player->set_action_palette_entry(0, 1, 2, 0, 0);
     }
 }
