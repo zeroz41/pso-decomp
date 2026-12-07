@@ -81,12 +81,10 @@ s32 quad_corner_inside(ProjectedPoint *a, ProjectedPoint *b) {
     ProjectedPoint *p;
     ProjectedPoint *inner;
     ProjectedPoint *outer;
-    f32 areaA;
-    f32 areaB;
+    f32 areaA = triangle_area(a, a + 1, a + 2) + triangle_area(a, a + 2, a + 3);
+    f32 areaB = triangle_area(b, b + 1, b + 2) + triangle_area(b, b + 2, b + 3);
     f32 limit;
     s32 i;
-    areaA = triangle_area(a, a + 1, a + 2) + triangle_area(a, a + 2, a + 3);
-    areaB = triangle_area(b, b + 1, b + 2) + triangle_area(b, b + 2, b + 3);
     if (areaA < areaB) {
         inner = a;
         outer = b;
@@ -518,11 +516,10 @@ s32 test_box_overlap(Vec *cornersA, Vec *cornersB) {
     Vec maxB;
     s32 i;
     s32 j;
-    s32 mask;
+    s32 mask = 0;
     s32 *indexA;
     s32 *indexB;
     int k;
-    mask = 0;
     calc_box_bounds(cornersA, &minA, &maxA);
     calc_box_bounds(cornersB, &minB, &maxB);
     if (test_aabb_overlap(&minA, &maxA, &minB, &maxB)) {

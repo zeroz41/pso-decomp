@@ -16,15 +16,13 @@ s32 ask_name_search_lo;
 s32 ask_name_search_hi;
 
 s32 render_input_entries_text(s32 start, s32 count, u16 *buf, s32 flag) {
-    AskInputEntry *e;
+    AskInputEntry *e = ask_entry_table + start;
     u16 *dst;
-    AskInputEntry *end;
+    AskInputEntry *end = ask_entry_table + (start + count);
     u16 *q;
     s32 hit;
     u16 c;
     s32 n;
-    e = ask_entry_table + start;
-    end = ask_entry_table + (start + count);
     dst = buf;
     hit = 0;
     while (e < end) {
@@ -289,10 +287,8 @@ s32 compose_kana_jis_code(u8 ch, s32 jis) {
 }
 
 u16 map_key_to_code(u32 ch) {
-    const u8 *k;
-    const u16 *v;
-    k = key_symbol_chars;
-    v = key_symbol_jis;
+    const u8 *k = key_symbol_chars;
+    const u16 *v = key_symbol_jis;
     while (*k != 0) {
         if (*k == (u8)ch) {
             u16 t = *v;
@@ -595,10 +591,8 @@ s32 get_slot_entry_info(u32 id, s32 *file_offset, s32 *cached_id, s32 *value) {
 
 u32 acquire_slot_entry(s32 page_index, s32 file_offset, s32 cached_id, s32 value) {
     s32 i;
-    AskCacheEntry *r;
-    s32 free_idx;
-    r = ask_slot_table.entries;
-    free_idx = -1;
+    AskCacheEntry *r = ask_slot_table.entries;
+    s32 free_idx = -1;
     for (i = 0; i < 128; i++, r++) {
         if (r->referenceCount == 0) {
             if (free_idx == -1) {
@@ -760,9 +754,8 @@ static inline s32 match_prefix4(u8 *p, u8 *q) {
 #pragma opt_common_subs off
 s32 count_matching_name_prefix(s32 idx, u8 *name) {
     u8 *p;
-    u8 *q;
+    u8 *q = name;
     s32 i;
-    q = name;
     p = ask_name_index_table[idx];
     for (i = 0; i < 4; i++, p++, q++) {
         u8 c = *p;
@@ -787,11 +780,9 @@ s32 has_name_mismatch(s32 row, u8 *key) {
 
 s32 find_name_index(const char *key) {
     s32 mid;
-    s32 hi;
-    s32 lo;
+    s32 hi = ask_name_search_hi;
+    s32 lo = ask_name_search_lo;
     int r;
-    hi = ask_name_search_hi;
-    lo = ask_name_search_lo;
     while (lo + 1 < hi) {
         mid = (hi + lo) / 2;
         r = strncmp(key, reinterpret_cast<const char *>(ask_name_index_table[mid]), 4);

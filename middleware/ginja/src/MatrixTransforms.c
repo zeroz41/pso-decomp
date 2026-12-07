@@ -30,16 +30,11 @@ asm Vec *subtract_vector(Vec *v, const Vec *sub) {
 
 void euler_zyx_to_quaternion(const s32 *ang, f32 *quat) {
     f32 cos_z;
-    f32 sin_x;
-    f32 cos_x;
-    f32 sin_y;
-    f32 cos_y;
-    f32 sin_z;
-    sin_x = sin_table_lookup(ang[0] >> 1);
-    cos_x = cos_table_lookup(ang[0] >> 1);
-    sin_y = sin_table_lookup(ang[1] >> 1);
-    cos_y = cos_table_lookup(ang[1] >> 1);
-    sin_z = sin_table_lookup(ang[2] >> 1);
+    f32 sin_x = sin_table_lookup(ang[0] >> 1);
+    f32 cos_x = cos_table_lookup(ang[0] >> 1);
+    f32 sin_y = sin_table_lookup(ang[1] >> 1);
+    f32 cos_y = cos_table_lookup(ang[1] >> 1);
+    f32 sin_z = sin_table_lookup(ang[2] >> 1);
     cos_z = cos_table_lookup(ang[2] >> 1);
     quat[0] = (cos_z * (cos_x * cos_y)) + (sin_z * (sin_x * sin_y));
     quat[1] = (sin_z * (-cos_x * sin_y)) + (cos_z * (sin_x * cos_y));
@@ -49,16 +44,11 @@ void euler_zyx_to_quaternion(const s32 *ang, f32 *quat) {
 
 void euler_yxz_to_quaternion(const s32 *ang, f32 *quat) {
     f32 cos_z;
-    f32 sin_x;
-    f32 cos_x;
-    f32 sin_y;
-    f32 cos_y;
-    f32 sin_z;
-    sin_x = sin_table_lookup(ang[0] >> 1);
-    cos_x = cos_table_lookup(ang[0] >> 1);
-    sin_y = sin_table_lookup(ang[1] >> 1);
-    cos_y = cos_table_lookup(ang[1] >> 1);
-    sin_z = sin_table_lookup(ang[2] >> 1);
+    f32 sin_x = sin_table_lookup(ang[0] >> 1);
+    f32 cos_x = cos_table_lookup(ang[0] >> 1);
+    f32 sin_y = sin_table_lookup(ang[1] >> 1);
+    f32 cos_y = cos_table_lookup(ang[1] >> 1);
+    f32 sin_z = sin_table_lookup(ang[2] >> 1);
     cos_z = cos_table_lookup(ang[2] >> 1);
     quat[0] = (cos_z * (cos_x * cos_y)) + (sin_z * (sin_x * sin_y));
     quat[1] = (sin_z * (cos_x * sin_y)) + (cos_z * (sin_x * cos_y));

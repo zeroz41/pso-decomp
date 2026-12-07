@@ -161,9 +161,8 @@ void adx_talk_stub(void) {
 void adxt_pause(AdxtPlayer *player, s32 paused) {
     s32 pos;
     s32 rate;
-    s32 st;
+    s32 st = player->stat;
     s32 save;
-    st = player->stat;
     if (paused != player->pause_flag) {
         adx_lock();
         player->pause_flag = paused;

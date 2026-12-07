@@ -161,10 +161,9 @@ s32 lookup_name_prefix(char *name, s16 name_len, AskNameLookupResult *out) {
     s16 len;
     u8 *found;
     s16 pre;
-    s16 blen;
+    s16 blen = 0;
     s32 r;
     s16 m;
-    blen = 0;
     pre = 0;
     out->prefix_length = 0;
     out->match_length = 0;
@@ -280,10 +279,9 @@ inline void copy_record_text(u8 *s, u8 *p) {
 }
 
 void append_message_text(u8 *record, s32 size, AskRequest *msg, u8 attr) {
-    u16 cur;
+    u16 cur = record[0];
     s32 v;
     u8 *p;
-    cur = record[0];
     cur += record[1] << 8;
     v = size + cur;
     record[0] = v % 256;
@@ -374,9 +372,8 @@ inline AskCachedNameNode *find_cached_name_link(
     s16 wanted;
     s32 bucket;
     AskCachedNameNode *node;
-    AskCachedNameNode *previous;
+    AskCachedNameNode *previous = NULL;
     u8 recordLength;
-    previous = NULL;
     u8 first = (u8)name[0];
     if (first >= 0xA0 && first < 0xF0) {
         bucket = first - 0xA0;

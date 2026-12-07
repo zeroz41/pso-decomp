@@ -214,10 +214,9 @@ void PP_pap_proc(PppFsm *self, PppFrame *source) {
 
 s32 pap_set_secret(char *source, char *pap_password, PppFsm *ppp_fsm) {
     PppPapAuthenticationState *g;
-    PapOptions *opts;
+    PapOptions *opts = ppp_fsm->pap;
     u32 n;
     u32 m;
-    opts = ppp_fsm->pap;
     g = &ppp_pap_authentication_state;
     n = NetStringLength(source);
     if (n >= ARRAY_COUNT(g->peer_id)) {

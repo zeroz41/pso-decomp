@@ -229,9 +229,8 @@ void init_sin_cos_table(void) {
     s32 j;
     SinCosPair *p;
     s32 i;
-    SinCosPair *table;
+    SinCosPair *table = (SinCosPair *)OSGetArenaLo();
     f32 angle;
-    table = (SinCosPair *)OSGetArenaLo();
     OSSetArenaLo(table + 0x10000);
     sin_cos_table = table;
     p = table;

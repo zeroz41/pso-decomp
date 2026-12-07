@@ -284,9 +284,8 @@ void draw_chunk_textured_strips(s16 *list, ChunkCachedVertex *verts, u32 info, s
     ChunkCachedVertex *v;
     s32 skip;
     s32 n;
-    s32 draw;
+    s32 draw = 1;
     u32 count;
-    draw = 1;
     skip = (info >> 14) & 3;
     count = info & 0x3FFF;
     if (chunk_render_flags != 0) {
@@ -331,12 +330,10 @@ void draw_chunk_textured_strips(s16 *list, ChunkCachedVertex *verts, u32 info, s
 }
 
 void draw_strip_list_pos_nrm(s16 *list, ChunkCachedVertex *verts, u32 info) {
-    s32 skip;
+    s32 skip = (info >> 14) & 3;
     s32 n;
-    u32 count;
+    u32 count = info & 0x3FFF;
     ChunkCachedVertex *v;
-    skip = (info >> 14) & 3;
-    count = info & 0x3FFF;
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_NRM, GX_DIRECT);
@@ -778,12 +775,10 @@ void draw_chunk_object(NJS_OBJECT *child) {
 }
 
 void draw_strip_pos_normal(s16 *list, ChunkCachedVertex *verts, u32 info) {
-    s32 skip;
+    s32 skip = (info >> 14) & 3;
     s32 n;
-    u32 count;
+    u32 count = info & 0x3FFF;
     ChunkCachedVertex *v;
-    skip = (info >> 14) & 3;
-    count = info & 0x3FFF;
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_NRM, GX_DIRECT);
@@ -807,10 +802,9 @@ void draw_strip_pos_normal(s16 *list, ChunkCachedVertex *verts, u32 info) {
 void draw_triangle_strips(s16 *list, ChunkCachedVertex *verts, u32 info) {
     s32 skip;
     s32 n;
-    s32 draw;
+    s32 draw = 1;
     u32 count;
     ChunkCachedVertex *v;
-    draw = 1;
     skip = (info >> 14) & 3;
     count = info & 0x3FFF;
     if (chunk_render_flags != 0) {

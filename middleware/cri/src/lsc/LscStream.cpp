@@ -250,9 +250,8 @@ s32 lsc_enqueue_range(LscStream *lsc_stream, const char *filename, s32 open_mode
 }
 
 s32 lsc_enqueue_file(LscStream *lsc_stream, const char *filename) {
-    AdxStreamFile *file;
+    AdxStreamFile *file = ADXSTM_OpenFnameEx(filename, lsc_stream->stream);
     s32 sectors;
-    file = ADXSTM_OpenFnameEx(filename, lsc_stream->stream);
     if (file == 0) {
         lsc_log_printf("E0004: Can not open '%s'", filename);
         return -1;

@@ -183,12 +183,10 @@ u32 find_motion_key_partition_u16(const void *keys, u32 stride, u32 count, u32 f
 #pragma push
 #pragma use_lmw_stmw off
 void find_motion_key_interval_u16(const void *keys, u32 stride, u32 count, f32 frame, void *key0, void *key1, f32 *rate) {
-    u32 i;
-    const u16 *a;
+    u32 i = find_motion_key_partition_u16(keys, stride, count, (u32)frame);
+    const u16 *a = (const u16 *)((const u8 *)keys + i * stride);
     const u16 *b;
     s32 d;
-    i = find_motion_key_partition_u16(keys, stride, count, (u32)frame);
-    a = (const u16 *)((const u8 *)keys + i * stride);
     if (i < count - 1) {
         b = (const u16 *)((const u8 *)keys + (i + 1) * stride);
     } else {

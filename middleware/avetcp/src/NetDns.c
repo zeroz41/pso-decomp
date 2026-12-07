@@ -250,10 +250,8 @@ extern s16 dns_get_addr(s16 idx, NetworkAddress *buf, s16 *len, u8 *buf2, s16 *l
 s16 AT_DNS_UdpReceiver(s16 mode, NetworkReceivePrefix *req);
 DnsHost *dns_alloc_host(void);
 static inline DnsHost *dns_find_host(DnsResolverState *g, char *name, s16 len) {
-    s16 j;
-    DnsHost *p;
-    j = 0;
-    p = g->hosts;
+    s16 j = 0;
+    DnsHost *p = g->hosts;
     for (; j < g->nhosts; j++, p++) {
         if (p->state == 1 && NetMemcmp(p->name, name, len) == 0) {
             return p;
@@ -262,10 +260,8 @@ static inline DnsHost *dns_find_host(DnsResolverState *g, char *name, s16 len) {
     return NULL;
 }
 static inline DnsBuffer *dns_alloc_buffer(DnsResolverState *g) {
-    s16 i;
-    DnsBuffer *p;
-    i = 0;
-    p = g->buffers;
+    s16 i = 0;
+    DnsBuffer *p = g->buffers;
     for (; i < g->nbuffers; i++, p++) {
         if (p->used == 0) {
             p->used = 1;
@@ -325,14 +321,13 @@ static inline s16 dns_send_query(DnsQuery *e, NetworkAddress *dst) {
 #pragma opt_common_subs on
 s16 dns_open_addr(char *name, s16 len, s32 type)
 {
-  DnsResolverState *g;
+  DnsResolverState *g = &dns_resolver_state;
   DnsQuery *q;
   DnsLookupRequest *req;
   DnsHost *host;
   DnsAddr *node;
   NetworkAddress *server;
   s16 r;
-  g = &dns_resolver_state;
   if (name == NULL) {
     return -2;
   }
@@ -683,9 +678,8 @@ extern void dns_expire_cache(void) {
 static inline DnsQuery *find_query_for_request(DnsResolverState *base, NetworkReceivePrefix *req) {
     s16 count;
     s16 key;
-    s16 i;
+    s16 i = 0;
     DnsQuery *e;
-    i = 0;
     key = req->socket;
     e = base->queries;
     count = base->nqueries;
@@ -844,9 +838,8 @@ s32 dns_encode_name(u8 *dst, char *src, s32 max)
     s8 c;
     s16 i;
     u8 n;
-    u8 *len;
+    u8 *len = dst;
     s32 ret;
-    len = dst;
     n = 0;
     i = 0;
     dst++;
@@ -884,9 +877,9 @@ s16 dns_parse_reply(DnsQuery *self)
 {
   volatile u32 pad[2];
   s32 len;
-  DnsQuery *s;
-  DnsBuffer *p;
-  DnsQueryHeader *hdr;
+  DnsQuery *s = self;
+  DnsBuffer *p = s->reply;
+  DnsQueryHeader *hdr = (DnsQueryHeader *)p->data;
   u8 *qname;
   u16 cnt;
   s16 n;
@@ -894,9 +887,6 @@ s16 dns_parse_reply(DnsQuery *self)
   u8 *cur;
   s32 rcode;
   s32 r;
-  s = self;
-  p = s->reply;
-  hdr = (DnsQueryHeader *)p->data;
   len = p->len;
   if (hdr->id != (u16) s->id)
   {
@@ -1083,16 +1073,14 @@ extern s32 dns_parse_answer_record(DnsQuery *self, u8 *rr, s32 avail) {
 extern s32 dns_expand_name(DnsQuery *self, u8 *p, s32 n, u8 *dst)
 {
   s32 offset;
-  s32 count;
-  s16 limit;
+  s32 count = 0;
+  s16 limit = (s16) n;
   u8 *data;
   u8 c;
   u8 *d;
   u8 c2;
   u8 *s;
   s32 len;
-  count = 0;
-  limit = (s16) n;
   while ((s16) count < limit)
   {
     c = *p;
@@ -1138,10 +1126,8 @@ extern s32 dns_expand_name(DnsQuery *self, u8 *p, s32 n, u8 *dst)
 
 static inline void cancel_ptr_queries(DnsPtr *o, s16 b) {
     DnsResolverState *base = &dns_resolver_state;
-    s16 i;
-    DnsQuery *e;
-    i = 0;
-    e = base->queries;
+    s16 i = 0;
+    DnsQuery *e = base->queries;
     while (i < base->nqueries) {
         if (e->req.ptr.entry == o) {
             e->status = -0x42;
@@ -1609,10 +1595,9 @@ s16 dns_name_length(void *arg)
 {
   int label_len;
   u8 *s;
-  s16 i;
+  s16 i = 0;
   s8 c;
   s8 n;
-  i = 0;
   s = (u8 *) arg;
   while (i < 0xff)
   {

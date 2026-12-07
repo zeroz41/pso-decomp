@@ -376,7 +376,7 @@ void seek_gvrt_chunk(void) {
 #pragma use_lmw_stmw off
 s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
     s32 id;
-    s32 tlut_name;
+    s32 tlut_name = -1;
     s32 slot;
     GvrTextureChunk *chunk;
     s32 r;
@@ -385,7 +385,6 @@ s32 load_gvm_texture_archive(void *buf, NJS_TEXLIST *list) {
     void *data;
     GvmTextureHeader *header;
     s32 n;
-    tlut_name = -1;
     reset_texture_error();
     if (buf == NULL) {
         texture_error.code = 1;

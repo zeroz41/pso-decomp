@@ -153,11 +153,10 @@ s32 demux_stream_chunks(AixDemuxer *demuxer) {
 }
 
 s32 parse_aix_header(u8 *data, s32 size, AixHeader *header) {
-    s32 len;
+    s32 len = strlen(cri_copyright_string);
     s32 header_size;
     u8 *p;
     s32 i;
-    len = strlen(cri_copyright_string);
     if (size < 0x1800) {
         return 0;
     }

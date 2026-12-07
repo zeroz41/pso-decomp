@@ -243,10 +243,8 @@ void ipcp_start_negotiation(PppFsm *fsm) {
 
 void ipcp_opening(PppFsm *fsm) {
     IpcpConfig *p;
-    s16 a;
-    s16 b;
-    a = 0;
-    b = 0;
+    s16 a = 0;
+    s16 b = 0;
     p = fsm->ipcp_config;
     vj_release_state(p->net_list);
     p->net_list = 0;
@@ -386,10 +384,9 @@ static inline s32 read_option_byte(PppFrame **p) {
 }
 s16 verify_ipcp_config_ack(PppFsm *fsm, PppHeader *msg, PppFrame *expected) {
     PppFrame *cur;
-    s16 err;
+    s16 err = 0;
     s16 a;
     s16 b;
-    err = 0;
     if (msg->id != fsm->id) {
         return -1;
     }
@@ -470,9 +467,8 @@ s16 recv_ipcp_config_request(PppFsm *self, PppHeader *src, PppFrame *bits) {
 }
 s16 ipcp_merge_config_options(PppFrame **cursor, IpcpConfig *cfg, IpcpSide *side, u8 *hdr, s16 c) {
     s16 len;
-    s16 res;
+    s16 res = 2;
     s16 ch;
-    res = 2;
     len = hdr[1] - 2;
     switch (hdr[0]) {
     case 1:

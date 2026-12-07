@@ -31,10 +31,9 @@ void draw_shape_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, NJS_MOTION *s
 // vertex list replaced by the one the shape motion gives for the node.
 void draw_shape_motion_node_tree(NJS_OBJECT *node) {
     void *vertices;
-    ModelDrawContext *ctx;
+    ModelDrawContext *ctx = model_draw_context;
     NJS_CNK_MODEL *model;
     void *saved;
-    ctx = model_draw_context;
     do {
         push_matrix();
         compose_motion_node_matrix(node);

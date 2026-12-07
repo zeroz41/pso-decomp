@@ -268,12 +268,10 @@ void voiceRemovePriority(SynthVoice *svoice) {
 #pragma opt_common_subs on
 
 void voiceSetPriority(SynthVoice *svoice, u8 prio) {
-    u32 v;
+    u32 v = svoice->id & 0xFF;
     u16 li;
-    SynthVoiceList *vps;
+    SynthVoiceList *vps = &voicePrioSortVoices[v];
     u16 i;
-    v = svoice->id & 0xFF;
-    vps = &voicePrioSortVoices[v];
     if (vps->user == 1) {
         if (svoice->prio == prio) {
             return;

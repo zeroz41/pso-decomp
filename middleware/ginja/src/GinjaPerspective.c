@@ -14,17 +14,14 @@
 SceneProjectionState scene_projection_state;
 
 void set_perspective_projection_from_fov(s32 fov, f32 aspect, f32 near_z, f32 far_z) {
-    s32 half;
-    f32 c;
-    f32 r;
+    s32 half = (s32)((f32)fov * fov_angle_scale) / 2;
+    f32 c = cos_table_lookup(half);
+    f32 r = atan((sin_table_lookup(half) / c) / aspect);
     f32 width;
     f32 scale;
     f32 scale_y;
     f32 scale_x;
     f32 one;
-    half = (s32)((f32)fov * fov_angle_scale) / 2;
-    c = cos_table_lookup(half);
-    r = atan((sin_table_lookup(half) / c) / aspect);
     C_MTXPerspective(scene_projection_state.matrix, angle_to_degrees * ((s32)(radians_to_angle * r) * 2), aspect, near_z, far_z);
     GXSetProjection(scene_projection_state.matrix, GX_PERSPECTIVE);
     scene_projection_state.type = 0;

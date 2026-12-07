@@ -837,11 +837,10 @@ inline void set_non_initial_kana_run(AskEntryNode *o, s32 start, s32 end) {
     o->prefix.off = i - start;
 }
 s32 build_slot_entries(s32 start, s32 end) {
-    AskSlot *e;
+    AskSlot *e = &ask_slot_chain_table[start];
     AskItemNode *tok;
     AskEntryNode *list;
     AskEntryNode *o;
-    e = &ask_slot_chain_table[start];
     if (e->items != (AskItemNode *)-1) {
         for (tok = e->items; tok != NULL; tok = tok->next) {
             list = expand_item_entries(start, end, tok);

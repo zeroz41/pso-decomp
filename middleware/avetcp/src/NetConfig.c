@@ -86,12 +86,10 @@ static u8 loopback_slots[2 * 1280];
 
 s32 AT_SetWorkArea(u8 *data, s32 size) {
     NetTransportParams params;
-    u8 *end;
+    u8 *end = data + size;
     u8 *cur;
-    s32 header_size;
+    s32 header_size = AT_GetInitParam(&params);
     u8 *after_tables;
-    end = data + size;
-    header_size = AT_GetInitParam(&params);
     if (size < 0) {
         return -1;
     }

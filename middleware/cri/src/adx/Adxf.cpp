@@ -62,13 +62,12 @@ inline s32 check_partition_range(s32 partition, s32 file_index) {
     return 0;
 }
 s32 ADXF_GetFnameRangeEx(s32 archive, s32 file_id, char *dest, s32 *mode, s32 *offset, s32 *size) {
-    s32 st;
+    s32 st = check_partition_range(archive, file_id);
     AdxfPartitionInfo *e;
     u16 *arr;
     s32 sum;
     s32 i;
     AdxfPartitionInfo *next;
-    st = check_partition_range(archive, file_id);
     if (st < 0) {
         *mode = 0;
         *offset = -1;
@@ -654,9 +653,8 @@ u8 adxf_open_file_buffer[0x2080];
 // ADXF_LoadPartitionNw (named by its messages)
 s32 ADXF_LoadPartitionNw(s32 id, const char *name, s32 mode, void *ptinfo) {
     AdxfPartitionInfo *e = (AdxfPartitionInfo *)ptinfo;
-    s32 r;
+    s32 r = adxf_chk_prm_pt(id, e);
     u8 *buf;
-    r = adxf_chk_prm_pt(id, e);
     if (r < 0) {
         return r;
     }

@@ -313,10 +313,9 @@ void adxt_trap_entry_update(void *context) {
     SjChunk b;
     SjRingBuffer *s;
     s32 total;
-    AudioStreamInputState *input;
+    AudioStreamInputState *input = player->input_state;
     s32 off;
     s32 c;
-    input = player->input_state;
     s = player->input_sj;
     c = input->get_loop_start_sample();
     off = input->get_loop_start_byte();

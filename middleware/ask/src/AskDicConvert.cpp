@@ -1006,12 +1006,10 @@ inline s32 sjis_code_kind(u16 c, s32 lo) {
 
 s32 encode_char_with_attr(u16 *out, u16 ch, s32 attr) {
   s32 hi;
-  u16 c;
+  u16 c = ch;
   s32 lo;
   int lo_byte;
-  u16 a;
-  c = ch;
-  a = (attr & 0xF) << 12;
+  u16 a = (attr & 0xF) << 12;
   lo_byte = ch & 0xFF;
   hi = (ch >> 8) & 0xFF;
   lo = lo_byte;
@@ -1798,9 +1796,8 @@ const u8 *find_keyword_entry(u16 *start, u16 *end) {
     const u8 *p;
     u16 *s;
     s32 rem;
-    s32 len;
+    s32 len = end - start;
     s32 n;
-    len = end - start;
     p = ask_keyword_table;
     while (*p != 0) {
         n = *p++;
@@ -2090,13 +2087,11 @@ void learn_conversion_result(s32 pos, s32 len, AskTextNode *cmd, AskEntryNode *l
 #pragma pop
 
 u16 *get_entry_text(s32 start, s32 len) {
-    u16 *out;
+    u16 *out = ask_text_page_buffer;
     s32 n;
-    s32 end;
+    s32 end = start + len;
     s32 r;
     AskTextNode *node;
-    out = ask_text_page_buffer;
-    end = start + len;
     while (start < end && (n = get_slot_entry_length(start)) != 0) {
         if (start == ask_text_cursor_pos) {
             if (ask_page_preview_enabled == 1 || ask_state >= 3) {
@@ -2146,12 +2141,10 @@ void free_slot_node_chain(s32 slot, s32 mode) {
 s32 build_all_entry_text(void) {
     s32 r;
     AskTextNode *node;
-    u16 *out;
+    u16 *out = ask_text_page_buffer;
     s32 total;
-    s32 i;
+    s32 i = 0;
     s32 n;
-    out = ask_text_page_buffer;
-    i = 0;
     total = 0;
     while ((n = get_slot_entry_length(i)) != 0) {
         if (i == ask_text_cursor_pos) {
@@ -2677,14 +2670,13 @@ AskTextRecord *find_insert_position(u8 *buffer, s32 key, s32 n, s32 len) {
 
 void collect_matching_entries(u8 *data, s32 key, s32 sub_key, s32 *cnt, s32 *total, u8 *buf, s32 flags) {
     u8 *p;
-    u8 *end;
+    u8 *end = data + record_size(data);
     u8 *rec;
     s32 size;
     u8 *text;
     AskTextRecord *out;
     s32 sub;
     s32 value;
-    end = data + record_size(data);
     p = data + 3 + data[2];
     while (p < end) {
         rec = p;
@@ -2754,10 +2746,9 @@ void find_best_matching_entry(u8 *data, s32 key, s32 sub_key, s32 *best, u8 *dst
     u8 *found;
     u8 *text;
     AskTextRecord *out;
-    s32 start_best;
+    s32 start_best = *best;
     s32 sub;
     s32 value;
-    start_best = *best;
     end = data + record_size(data);
     p = data + 3 + data[2];
     while (p < end) {
@@ -2950,12 +2941,11 @@ s32 lookup_dictionary_prefix(u8 *name, s16 len, AskNameLookupResult *out) {
     s16 cnt;
     s16 pre;
     s32 idx;
-    s32 first;
+    s32 first = 1;
     u8 *page;
     u8 *p;
     u8 *found;
     u8 n;
-    first = 1;
     out->prefix_length = 0;
     out->match_length = 0;
     idx = find_name_index(reinterpret_cast<const char *>(name));

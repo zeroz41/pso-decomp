@@ -343,9 +343,8 @@ u32 hwGetPos(s32 v) {
 
 void hwFlushStream(u8 *base, u32 offset, u32 len, u8 hwStreamHandle, ARAMTransferCallback callback, u32 user) {
     u32 length;
-    u32 addr;
+    u32 addr = aramGetStreamBufferAddress(hwStreamHandle, &length);
     u8 *p;
-    addr = aramGetStreamBufferAddress(hwStreamHandle, &length);
     len += offset & 0x1F;
     offset &= ~0x1F;
     len = (len + 0x1F) & ~0x1F;
@@ -381,9 +380,8 @@ void hwInitSampleMem(u32 baseAddr, u32 length) {
 void hwSaveSample(SynthSampleHeader **header, uaddr *data) {
     u32 info = (*header)->length;
     u32 n = info & 0xFFFFFF;
-    u32 fmt;
+    u32 fmt = info >> 24;
     u32 r;
-    fmt = info >> 24;
     switch (fmt) {
     case 0:
     case 1:

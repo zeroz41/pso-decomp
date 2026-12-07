@@ -298,10 +298,8 @@ void inpAddCtrl(CtrlDest *dest, u8 ctrl, s32 scale, u8 comb, u32 isVar) {
 }
 
 void inpFXCopyCtrl(u8 ctrl, SynthVoice *dvoice, SynthVoice *svoice) {
-    u8 di;
-    u8 si;
-    di = dvoice->id;
-    si = svoice->id;
+    u8 di = dvoice->id;
+    u8 si = svoice->id;
 
     if (ctrl < 64) {
         fx_ctrl[di][ctrl & 31] = fx_ctrl[si][ctrl & 31];

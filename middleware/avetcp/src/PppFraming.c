@@ -176,10 +176,9 @@ s32 NetTcpReadHeader(ParsedTcpHeader *record, PppFrame **pp)
   u8 flags;
   u8 cb;
   u32 pad;
-  s32 ret;
+  s32 ret = ppp_buffer_read(pp, &hdr, 20);
   u8 c;
   u32 n;
-  ret = ppp_buffer_read(pp, &hdr, 20);
   (void) (&pad);
   record->src_port = hdr.sport;
   record->dst_port = hdr.dport;
@@ -657,10 +656,9 @@ s32 ppp_link_input(u8 *src, int len, int id) {
 s32 ppp_init_protocols(s32 ignored)
 {
     PppProtoBlocks *G;
-    s32 z;
+    s32 z = 0;
     PppProtoBlocks *blocks;
     PppProtoBlocks *q;
-    z = 0;
     ppp_rx_read_ptr = NULL;
     G = &ppp_proto_blocks;
     q = G;

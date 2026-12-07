@@ -15,9 +15,8 @@ void draw_projected_quads(ProjectedVertex *vertices, s32 n) {
     for (i = 0; i != n; i++) {
         f32 x;
         f32 y;
-        f32 w;
+        f32 w = one / vertices->z;
         u32 c;
-        w = one / vertices->z;
         y = vertices->y * w;
         x = vertices->x * w;
         GXPosition3f32(x, y, w);

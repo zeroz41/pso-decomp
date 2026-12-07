@@ -121,10 +121,9 @@ static inline NetFragment *frag_pool_take_entry(NetFragment **pb, s16 *pn) {
 static inline s16 frag_chain_contig_check(NetFragPacket *node, s16 *pn, NetFragPool *g) {
     s16 lim;
     NetFragment *f;
-    u32 acc;
+    u32 acc = 0;
     s16 n;
     s16 cnt;
-    acc = 0;
     f = node->first;
     cnt = *pn;
     n = 0;

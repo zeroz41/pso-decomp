@@ -90,9 +90,8 @@ inline void parse_audio_stream_input_header(AudioStreamInputState *st) {
     SjChunk b;
     SjChunk b2;
     AdxbDecoder *h;
-    SjRingBuffer *s;
+    SjRingBuffer *s = st->source;
     s32 n;
-    s = st->source;
     h = st->decoder;
     s->interface->get_chunk(s, 1, 0x1000, &b);
     if (b.size < 16) {
@@ -227,11 +226,10 @@ void decode_audio_stream_step(AudioStreamInputState *st) {
 
 s16 *audio_stream_get_write_window(void *state_ptr, s32 *out_offset, s32 *out_available, s32 *out_remaining) {
     AudioStreamInputState *state = (AudioStreamInputState *)state_ptr;
-    SjRingBuffer *h;
+    SjRingBuffer *h = state->rings[0];
     s32 i;
     s32 t;
     s32 v;
-    h = state->rings[0];
     for (i = 0; i < state->decoder->get_channels(); i++) {
         state->rings[i]->interface->get_chunk(state->rings[i], 0, 0x4000, &state->out_chunks[i]);
     }

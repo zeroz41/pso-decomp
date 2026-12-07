@@ -25,9 +25,8 @@ NetworkMessageQueueSlot network_message_queue_slot_table[2];
 
 s32 AT_TerminateRTOS(void) {
     s32 i;
-    s32 lvl;
+    s32 lvl = OSDisableInterrupts();
     NetworkAlarmSlot *s;
-    lvl = OSDisableInterrupts();
     for (i = 0; i < ARRAY_COUNT(lobby_alarm_slot_table); i++) {
         s = &lobby_alarm_slot_table[i];
         if (s->active != 0) {

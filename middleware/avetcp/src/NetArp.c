@@ -357,11 +357,10 @@ s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt) {
 
 s16 arp_remove_alias(s16 id, u8 *key) {
     ArpState *tbl = &arp_state;
-    ArpIface *e;
+    ArpIface *e = arp_iface_at(tbl, id);
     ArpAlias *p;
     ArpAlias *prev;
     s16 i;
-    e = arp_iface_at(tbl, id);
     if (e == NULL) {
         return -1;
     }
@@ -450,9 +449,8 @@ s16 arp_add_alias(s16 id, u8 *pkey) {
 }
 
 static inline ArpIface *find_free_arp_iface(ArpIface *base) {
-    ArpIface *p;
+    ArpIface *p = base;
     s16 i;
-    p = base;
     for (i = 0; i < arp_state.nifaces; i++, p++) {
         if (p->used == 0) {
             return p;
@@ -560,9 +558,8 @@ NetPacket *alloc_packet_with_header(ArpFields *f, ArpIface *iface) {
     s16 len;
     NetPacket *pkt;
     u8 *buf;
-    u16 t;
+    u16 t = iface->hlen * 2 + 8;
     u8 *q;
-    t = iface->hlen * 2 + 8;
     t += iface->plen * 2;
     len = t;
     if ((u32)len > 28U) {

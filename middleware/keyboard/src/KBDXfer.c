@@ -244,14 +244,13 @@ static inline s32 push_key_to_queue(KeyboardChannelState *state, u8 key) {
 }
 
 void update_key_events(s32 chan) {
-    KeyboardChannelState *state;
+    KeyboardChannelState *state = &keyboard_pad_state_table[chan];
     u8 key;
     s32 j;
     s32 i;
     s32 j2;
     u8 key2;
     s32 i2;
-    state = &keyboard_pad_state_table[chan];
     if (state->err == -1) {
         memset(state->prev, 0, sizeof(state->prev));
         memset(state->cur, 0, sizeof(state->cur));
@@ -356,11 +355,9 @@ static inline s32 keyboard_response_error(u32 *resp) {
 s32 poll_keyboard_port(s32 chan, u8 *out) {
     u32 resp[2];
     u32 bit;
-    s32 enabled;
-    KeyboardChannelState *state;
+    s32 enabled = OSDisableInterrupts();
+    KeyboardChannelState *state = &keyboard_pad_state_table[chan];
     s32 ret;
-    enabled = OSDisableInterrupts();
-    state = &keyboard_pad_state_table[chan];
     bit = 0x80000000U >> chan;
     if (state->type != 1 && state->type != 2) {
         state->err = -1;

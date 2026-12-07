@@ -584,10 +584,8 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
               case 0:
               case 1:
               case 4: {
-                u32 bn;
-                u32 bo;
-                bn = dsp_vptr->smp_info.loop / 14;
-                bo = dsp_vptr->smp_info.loop - (bn * 0xE);
+                u32 bn = dsp_vptr->smp_info.loop / 14;
+                u32 bo = dsp_vptr->smp_info.loop - (bn * 0xE);
                 loopAddr = base + bn * 16 + 2 + bo;
                 endAddr = dsp_vptr->smp_info.loop + dsp_vptr->smp_info.loopLength - 1;
                 bn = endAddr / 14;
@@ -623,10 +621,8 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
               case 1:
               case 4:
               case 5: {
-                u32 bn;
-                u32 bo;
-                bn = dsp_vptr->smp_info.length / 14;
-                bo = dsp_vptr->smp_info.length - (bn * 0xE);
+                u32 bn = dsp_vptr->smp_info.length / 14;
+                u32 bo = dsp_vptr->smp_info.length - (bn * 0xE);
                 tmp_addr = base + bn * 16 + 2 + bo;
                 zeroAddr = (dspARAMZeroBuffer * 2) + 2;
               } break;
@@ -685,10 +681,8 @@ void salBuildCommandList(s16 *dest, u32 nsDelay) {
               pb->adpcmLoop.loop_pred_scale = dsp_vptr->streamLoopPS;
               if ((dsp_vptr->smp_info.compType == 5) &&
                   (dsp_vptr->vSampleInfo.inLoopBuffer == 0) && (pb->streamLoopCnt != 0)) {
-                u32 bn;
-                u32 bo;
-                bn = (dsp_vptr->vSampleInfo.loopBufferLength - 1) / 14;
-                bo = (dsp_vptr->vSampleInfo.loopBufferLength - 1) - (bn * 14);
+                u32 bn = (dsp_vptr->vSampleInfo.loopBufferLength - 1) / 14;
+                u32 bo = (dsp_vptr->vSampleInfo.loopBufferLength - 1) - (bn * 14);
                 tmp_addr = (dsp_vptr->vSampleInfo.loopBufferAddr * 2) + bn * 16 + 2 + bo;
                 dsp_vptr->smp_info.addr = dsp_vptr->vSampleInfo.loopBufferAddr;
                 pb->addr.endAddressHi = tmp_addr >> 0x10;

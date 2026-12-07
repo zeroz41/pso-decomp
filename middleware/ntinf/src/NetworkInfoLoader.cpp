@@ -251,9 +251,8 @@ s32 take_network_info_exists_result(s32 *card_result, s32 *card_detail) {
 }
 
 void update_network_info_exists(void) {
-    NetworkInfoLoadState *s;
+    NetworkInfoLoadState *s = &network_info_load_state;
     NetworkInfoLoadState *t;
-    s = &network_info_load_state;
     switch (s->phase) {
     case 1:
         get_or_set_channel_flag(s->card_channel, 1);

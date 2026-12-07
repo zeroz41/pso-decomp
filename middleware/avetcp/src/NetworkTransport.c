@@ -405,10 +405,9 @@ s32 map_state_to_code(const char *number, s16 kind) {
 
 s32 configure_modem_options(s32 ms_mode, s32 error_correction, s32 compression, s32 count, char *cmd) {
     s32 value;
-    s32 valid;
+    s32 valid = 1;
     u32 cmd_len;
     s32 result;
-    valid = 1;
     switch (ms_mode) {
     case 1: value = 1; break;
     case 2: value = 2; break;

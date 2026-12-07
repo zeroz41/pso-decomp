@@ -418,9 +418,8 @@ u32 *allocate_network_info_cipher_key(u8 *key_data) {
     s32 i;
     u32 *b;
     u32 *a;
-    s32 n;
+    s32 n = *network_info_cipher_pool_binding.pool >> 16;
     NetworkInfoCipherKey *slot;
-    n = *network_info_cipher_pool_binding.pool >> 16;
     for (i = 0; i <= n; i++) {
         if (i == n) {
             return NULL;

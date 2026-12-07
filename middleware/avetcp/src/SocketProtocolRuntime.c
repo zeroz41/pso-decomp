@@ -465,9 +465,8 @@ void tcp_reass_insert_block(TcpTcb *tcb, s16 idx, u32 start, u32 end) {
 
 void expire_timeout_entries(TcpTcb *tcb) {
     const s16 count = ARRAY_COUNT(tcb->sack);
-    s16 i;
+    s16 i = 0;
     s16 j;
-    i = 0;
     while (i < count) {
         if (tcb->sack[i].start == tcb->sack[i].end) {
             return;

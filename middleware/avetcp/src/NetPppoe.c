@@ -64,10 +64,9 @@ s16 build_ethernet_frame_header(EthernetFrameHeader *frame, void *dst_mac, void 
   u8 c;
   u16 t;
   u16 x;
-  EthernetFrameHeader *eth;
+  EthernetFrameHeader *eth = frame;
   u16 l;
   s16 r;
-  eth = frame;
   NetMemcpy(eth->destination, dst_mac, 6);
   NetMemcpy(eth->source, src_mac, 6);
   t = type;
@@ -89,11 +88,10 @@ s16 build_ethernet_frame_header(EthernetFrameHeader *frame, void *dst_mac, void 
 }
 
 static inline s16 put_service_name(u8 **p, PppoeSlot *e) {
-    u16 type;
+    u16 type = 0x101;
     u16 len;
     s16 n;
     s16 ret;
-    type = 0x101;
     NetMemcpy(*p, &type, 2);
     *p += 2;
     n = NetStringLength((char *)e->names.service);
@@ -107,10 +105,9 @@ static inline s16 put_service_name(u8 **p, PppoeSlot *e) {
 }
 
 static inline s16 put_host_uniq(u8 **p, PppoeSlot *e) {
-    u16 type;
+    u16 type = 0x103;
     u16 len;
     s16 ret;
-    type = 0x103;
     NetMemcpy(*p, &type, 2);
     *p += 2;
     len = 8;
@@ -159,10 +156,9 @@ static inline s16 put_relay_session_id(u8 **p, PppoeSlot *e) {
 }
 
 static inline s16 put_end_of_list(u8 **p) {
-    u16 type;
+    u16 type = 0;
     u16 len;
     s16 ret;
-    type = 0;
     NetMemcpy(*p, &type, 2);
     *p += 2;
     len = 0;
@@ -173,12 +169,10 @@ static inline s16 put_end_of_list(u8 **p) {
 }
 
 static inline s16 put_end_of_list3(u8 **p) {
-    s32 tag;
-    u16 type;
+    s32 tag = 0;
+    u16 type = 0;
     u16 len;
     s16 ret;
-    tag = 0;
-    type = 0;
     NetMemcpy(*p, &type, 2);
     len = 0;
     NetMemcpy(*p + 2, &len, 2);
@@ -246,11 +240,9 @@ out:
 }
 #pragma pop
 s16 pppoe_build_padr_tags(PppoeSlot *e) {
-    u8 *p;
-    s16 n;
+    u8 *p = e->frame.bytes + 20;
+    s16 n = put_service_name(&p, e);
     s16 total;
-    p = e->frame.bytes + 20;
-    n = put_service_name(&p, e);
     if (n < 0) {
         return -1;
     }
@@ -271,11 +263,9 @@ s16 pppoe_build_padr_tags(PppoeSlot *e) {
 }
 
 s16 pppoe_build_padi_tags(PppoeSlot *self) {
-    u8 *p;
-    s16 n;
+    u8 *p = self->frame.bytes + 20;
+    s16 n = put_service_name(&p, self);
     s16 total;
-    p = self->frame.bytes + 20;
-    n = put_service_name(&p, self);
     if (n < 0) {
         return -1;
     }
@@ -291,10 +281,9 @@ s16 pppoe_build_padi_tags(PppoeSlot *self) {
 }
 
 s16 write_empty_tlv_header(u8 **p, PppoeSlot *e) {
-    u16 type;
+    u16 type = 0;
     u16 len;
     s16 ret;
-    type = 0;
     NetMemcpy(*p, &type, 2);
     *p += 2;
     len = 0;
@@ -324,12 +313,9 @@ s16 write_pppoe_ac_name_tag(u8 **cursor, PppoeSlot *slot) {
 }
 
 static inline s16 build_padt(PppoeSlot *e) {
-    u8 *payload;
-    u8 *p;
-    s16 n;
-    payload = e->frame.bytes + 20;
-    p = payload;
-    n = write_empty_tlv_header(&p, e);
+    u8 *payload = e->frame.bytes + 20;
+    u8 *p = payload;
+    s16 n = write_empty_tlv_header(&p, e);
     if (n < 0) {
         return -1;
     }

@@ -951,9 +951,8 @@ static inline void mcmdUntrapEvent(SynthVoice *svoice, SynthMacroStep *step) {
 }
 
 static inline void mcmdSendKeyOff(SynthVoice *svoice, SynthMacroStep *step) {
-    u32 voiceid;
+    u32 voiceid = (svoice->orgNote + (u8)(step->para[0] >> 8)) << 8;
     u32 i;
-    voiceid = (svoice->orgNote + (u8)(step->para[0] >> 8)) << 8;
     voiceid |= ((u16)(step->para[0] >> 16)) << 16;
     for (i = 0; i < synthInfo.voiceNum; ++i) {
         if (synthVoice[i].id == (voiceid | i)) {
@@ -963,9 +962,8 @@ static inline void mcmdSendKeyOff(SynthVoice *svoice, SynthMacroStep *step) {
 }
 
 static inline void mcmdAddAgeCounter(SynthVoice *svoice, SynthMacroStep *step) {
-    s16 stepVal;
+    s16 stepVal = (u16)(step->para[0] >> 16);
     s32 age;
-    stepVal = (u16)(step->para[0] >> 16);
     age = (svoice->age >> 15) + stepVal;
     if (age < 0) {
         svoice->age = 0;
@@ -998,9 +996,8 @@ static inline void mcmdSetAgeCounterByVolume(SynthVoice *svoice, SynthMacroStep 
 }
 
 static inline void mcmdAddPriority(SynthVoice *svoice, SynthMacroStep *step) {
-    s16 add;
+    s16 add = (u16)(step->para[0] >> 16);
     s16 prio;
-    add = (u16)(step->para[0] >> 16);
     prio = svoice->prio + add;
     prio = (prio < 0) ? 0 : (prio > 0xFF) ? 0xFF : prio;
     voiceSetPriority(svoice, prio);
@@ -1147,10 +1144,8 @@ static inline void mcmdSetSurroundPanning(SynthVoice *svoice, SynthMacroStep *st
 }
 
 static inline void mcmdSetPianoPanning(SynthVoice *svoice, SynthMacroStep *step) {
-    s32 delta;
-    s32 scale;
-    delta = (svoice->curNote << 16) - ((u8)(step->para[0] >> 16) << 16);
-    scale = (s8)((u8)(step->para[0] >> 8));
+    s32 delta = (svoice->curNote << 16) - ((u8)(step->para[0] >> 16) << 16);
+    s32 scale = (s8)((u8)(step->para[0] >> 8));
     delta = ((delta * scale) >> 7);
     delta += (u8)(step->para[0] >> 0x18) << 16;
     delta = delta < 0 ? 0 : delta > 0x7f0000 ? 0x7f0000 : delta;
@@ -1287,11 +1282,9 @@ static inline void mcmdSetVarImmediate(SynthVoice *svoice, SynthMacroStep *step)
 }
 
 static inline void mcmdIfVarCompare(SynthVoice *svoice, SynthMacroStep *step, u8 cmp) {
-    s32 a;
-    s32 b;
+    s32 a = varGet32Inline(svoice, (u8)(step->para[0] >> 8), (u8)(step->para[0] >> 0x10));
+    s32 b = varGet32Inline(svoice, (u8)(step->para[0] >> 0x18), (u8)step->para[1]);
     u8 result;
-    a = varGet32Inline(svoice, (u8)(step->para[0] >> 8), (u8)(step->para[0] >> 0x10));
-    b = varGet32Inline(svoice, (u8)(step->para[0] >> 0x18), (u8)step->para[1]);
     switch (cmp) {
     case 0:
         result = !(b - a);
@@ -1780,10 +1773,8 @@ void macSetPedalState(SynthVoice *svoice, u32 hold) {
 }
 
 void TimeQueueAdd(SynthVoice *self) {
-    SynthVoice *p;
-    SynthVoice *prev;
-    p = macTimeQueue;
-    prev = NULL;
+    SynthVoice *p = macTimeQueue;
+    SynthVoice *prev = NULL;
     while (p != NULL && p->wait < self->wait) {
         prev = p;
         p = p->nextTimeQueueMacro;

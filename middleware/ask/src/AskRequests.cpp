@@ -422,10 +422,9 @@ s32 ask_request_convert_all(ImeRequestWord *args) {
     return 0;
 }
 s32 ask_request_turn_page(ImeRequestWord *args) {
-    s32 err;
+    s32 err = 0;
     char *a;
     char *b;
-    err = 0;
     if (ask_state != 3) {
         return 0;
     }
@@ -527,16 +526,14 @@ s32 ask_request_convert(ImeRequestWord *args) {
 s32 convert_jis_to_sjis_string(ImeRequestWord *args) {
     u16 buf[4];
     s32 cnt;
-    u8 *src;
-    u8 *dst;
+    u8 *src = args[0].bytes;
+    u8 *dst = args[1].bytes;
     u16 flag;
     u16 *p;
     s32 n;
     s32 r;
     u16 *q;
     u16 c;
-    src = args[0].bytes;
-    dst = args[1].bytes;
     if (args[-1].value == 0xF) {
         flag = 0x4100;
     } else {
