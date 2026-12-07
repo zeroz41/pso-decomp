@@ -32,7 +32,7 @@ extern "C" {
 char tmp_buf_name[32];
 u8 bml_load_state;
 u8 *lobby_download_buffer;
-s32 lbl_805D4AD0;
+s32 bml_archive_load_started;
 s32 tmp_buf_free_flag;
 u8 *bml_load_buffer;
 AdxfHandle *lobby_bml_file_handle;
@@ -174,7 +174,7 @@ BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCal
     flags = this->flags;
     if (flags & 1) {
         pump_frames();
-        lbl_805D4AD0 = 1;
+        bml_archive_load_started = 1;
         {
             TGStream st(descriptor->archive_filename, 0);
             if (st.get_file_size() <= 0) {
@@ -309,7 +309,7 @@ void BmlResource::reset() {
     loaded_models = 0;
     handle_count = 0;
     arena_offset = 0;
-    lbl_805D4AD0 = 0;
+    bml_archive_load_started = 0;
 }
 
 BmlResource::~BmlResource() {
