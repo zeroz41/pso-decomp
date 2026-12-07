@@ -48,6 +48,5 @@ void clear_6xAD_action_buffer(s8 *buf);
 void disable_olga_flow_subordinate_actions(void);
 void enable_olga_flow_subordinate_actions(void);
 void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *packet);
-void read_be16_field2_forward(void *p);
 void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions);
 #endif

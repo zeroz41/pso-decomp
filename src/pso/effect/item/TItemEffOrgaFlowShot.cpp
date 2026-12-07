@@ -156,12 +156,12 @@ void build_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActi
     packet->header.size = sizeof(*packet) / 4;
 }
 
-void read_be16_field2_forward(void *p) {
-    ((G_ClientIDHeader *)p)->bswap();
+void G_OlgaFlowSubordinateBossActions_6xAD::bswap() {
+    header.bswap();
 }
 
 void G_OlgaFlowSubordinateBossActions_6xAD::send() {
-    read_be16_field2_forward(this);
+    bswap();
     send_subcommand(this);
 }
 
@@ -184,7 +184,7 @@ void handle_6xAD_olga_flow_subordinate_boss_actions(game_subcommand *subcommand)
     if (olga_flow_subordinate_actions_enabled == 0) {
         return;
     }
-    read_be16_field2_forward(command);
+    command->bswap();
     boss = command->actions[0];
     if (boss >= 0) {
         p = &command->actions[1];

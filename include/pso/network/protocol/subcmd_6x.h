@@ -972,8 +972,10 @@ LAYOUT_ASSERT(G_NPCControl_6x69Size, sizeof(G_NPCControl_6x69) == 0xC);
 // handle_6xAD_olga_flow_subordinate_boss_actions. Size checked:
 // build_6xAD_olga_flow_subordinate_boss_actions sets the header size to 17 words.
 struct G_OlgaFlowSubordinateBossActions_6xAD : game_subcommand {
-    struct G_UnusedHeader header;
+    // The client swaps the header through G_ClientIDHeader::bswap.
+    struct G_ClientIDHeader header;
     s8 actions[64];
+    void bswap();
     // Byte-swaps the header and sends the packet.
     void send();
 };
