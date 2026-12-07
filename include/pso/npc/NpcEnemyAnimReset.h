@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-void reset_npc_enemy_anims_on_floor_load(void *p);
+void reset_npc_enemy_anims_on_floor_load();
 void forward_npc_enemy();
 
 #endif

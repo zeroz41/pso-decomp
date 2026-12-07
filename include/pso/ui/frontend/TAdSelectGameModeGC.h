@@ -21,7 +21,7 @@ public:
     static int get_mode_data();
     static void enable_camera();
     virtual void render();
-    static void call_enable_camera(void *p);
+    static void call_enable_camera();
 
     TAdSelectCurGC *cursor; // 0x1C: the game mode list's cursor
     TAdGuideTxtGC *guide;   // 0x20: the guide text; line 1 follows the cursor

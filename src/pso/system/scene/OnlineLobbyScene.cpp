@@ -117,7 +117,7 @@ void online_lobby_frame_stub(void);
 // each load front to back (run_load_callback_table), cleanup_online_lobby_scene each release
 // back to front (call_funcs_reverse).
 FloorResourceCallbacks online_lobby_scene_callback_table[43] = {
-    { TAdSelectGameModeGC::setup_views, (FloorResourceCallback)TAdSelectGameModeGC::call_enable_camera },
+    { TAdSelectGameModeGC::setup_views, TAdSelectGameModeGC::call_enable_camera },
     { init_game_player_actions, release_game_player_actions },
     { init_player_shared, finalize_player_shared },
     { clear_story_flag_list_and_reload, clear_story_flag_list },
@@ -146,7 +146,7 @@ FloorResourceCallbacks online_lobby_scene_callback_table[43] = {
     { TQuestThread::clear_all_floor_handlers, clear_quest_floor_handlers },
     { TObjCityMainWarp::reset, TObjCityMainWarp::free_resources },
     { clear_short_mail_on_load, clear_short_mail_on_unload },
-    { (FloorResourceCallback)reset_auto_reply_flags_callback, (FloorResourceCallback)clear_auto_reply_flags },
+    { reset_auto_reply_flags_callback, clear_auto_reply_flags },
     { reset_info_board_on_load, reset_info_board_on_unload },
     { init_received_guild_cards, free_received_guild_cards },
     { reset_com_card_list_callback, TLobby::reset_state },

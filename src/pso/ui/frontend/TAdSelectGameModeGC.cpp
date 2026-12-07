@@ -111,7 +111,7 @@ void TAdSelectGameModeGC::setup_views(void) {
     }
 }
 
-void TAdSelectGameModeGC::call_enable_camera(void *p) {
+void TAdSelectGameModeGC::call_enable_camera() {
     TAdSelectGameModeGC::enable_camera();
 }
 

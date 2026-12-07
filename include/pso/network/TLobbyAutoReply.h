@@ -9,9 +9,9 @@ void set_short_mail_text(char *text);
 int get_flag_bit0();
 s32 set_flag_bit0(s32 enabled);
 s32 is_active();
-void clear_auto_reply_flags(void *p);
+void clear_auto_reply_flags();
 
-void reset_auto_reply_flags(void *p);
-void reset_auto_reply_flags_callback(void *p);
+void reset_auto_reply_flags();
+void reset_auto_reply_flags_callback();
 
 #endif
