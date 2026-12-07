@@ -112,6 +112,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("decl_mismatch", "Declarations that disagree with their definition",
        "s32 draw_sprite(s32 id); defined as void draw_sprite(u8 id)", _NEVER, "linkage",
        fix="include the owner's header in place of the local declaration; if the two disagree, " + _FIX_TYPE),
+    _p("extern_c_member_def", 'extern "C" blocks around member definitions',
+       'extern "C" { void TWidget::update() {', _NEVER, "linkage", sources_only=True,
+       fix='drop the extern "C" block around the members (they keep C++ linkage either way); a free function in '
+           "the block whose symbol is C gets extern \"C\" from its header's prototype"),
     _p("self_param", "self receivers in C++", "void widget_draw(TWidget *self)", _NEVER, "linkage"),
     # a definition under extern "C" whose symbol is mangled, or any extern "C" declaration after a declaration the
     # unit gives C++ linkage: CodeWarrior keeps the first linkage, so the build matches while the source says C
@@ -161,6 +165,13 @@ CATALOG: tuple[Pattern, ...] = (
     _p("scalar_view", "Objects indexed as scalars", "((s16 *)this)[9], ((u32 *)widget)[i]", _NEVER, "layout"),
     _p("byte_view", "Values read a byte at a time", "((u8 *)&value)[3]", _NEVER, "layout",
        fix="read the field the bytes belong to, or shift and mask the value; " + _FIX_TYPE),
+    _p("byte_arg", "Objects passed to functions as bytes", "copy_join_lobby_entry((u8 *)&e, (u8 *)entries)",
+       _NEVER, "layout",
+       fix="give the parameter the object's type, `const TPlyJoinLobbyEntry *`, and pass `&e`; a copy of a whole "
+           "object is an assignment or the class's copy constructor"),
+    _p("cast_chain", "Pointer casts of byte or void casts", "(TWidget *)(u8 *)&w, (T *)((void *)p)", _NEVER,
+       "layout", fix="one cast to the type wanted, `(TWidget *)p`, or none: the inner cast changes nothing the "
+                     "outer one does not"),
     _p("byte_count", "Byte counts written as numbers", "memcpy(dst, src, 0x30), sys_alloc(0x1C)", _NEVER, "layout",
        fix="sizeof the object, type or field the bytes belong to (or count * sizeof one element); a count of 4 "
            "that clears or copies one pointer-sized slot is that slot's size, `memset(messages[i], 0, "
@@ -273,6 +284,10 @@ CATALOG: tuple[Pattern, ...] = (
     _p("once_loop", "Loops that never repeat", "while (busy()) { code = -1; return -1; }", _NEVER, "decompiler",
        fix="an if: a loop whose body always leaves is a form picked for CW's block order; find the flow the "
            "original had (the test is often inlined or shared with a real loop)"),
+    _p("this_null", "this tested against NULL", "if (this == NULL || !is_active())", _NEVER, "decompiler",
+       fix="this is never null: the test is a caller's null-checked call written out in the member; give the "
+           "class a static inline that takes the pointer, `if (TObjPlayer::is_active(player))`, or test the "
+           "pointer where the caller has it"),
     _p("comma_expr", "Comma expressions", "obj = (0, &request); f((0, x))", _NEVER, "decompiler",
        fix="the value alone, `obj = &request;`; a statement the comma sequenced goes on its own line before it; "
            "a condition `(x = y, x OP k)` is `(x = y) OP k` (if the operands come out swapped, nest the ifs); a "
@@ -2123,6 +2138,129 @@ def byte_views(blanked: "_Blanked") -> list[tuple[int, str]]:
             and not (not c.member and c.declared in _BYTE_TYPES and not c.declared_depth)]
 
 
+# an lvalue chain: name, this, members, subscripts
+_LVALUE = r"(?:this|[A-Za-z_]\w*)(?:\s*(?:->|\.(?!\.)|::)\s*[A-Za-z_]\w*|\s*\[[^\[\]]*\])*"
+_LVALUE_END = r"(?!\s*(?:->|\.(?!\.)|::|\[|\w))"
+# (u8 *)&x and (u8 *)(&x): the address of an object as bytes
+_BYTE_ADDRESS = re.compile(r"\(\s*(?:const\s+)?(" + _BYTE_TYPE + r")\s*\*\s*\)\s*(\(\s*)?&\s*(" + _LVALUE + r")"
+                           + _LVALUE_END + r"\s*(?(2)\))")
+# a function-like macro whose body indexes its parameter: it reads the argument a byte at a time
+# (musyx's `#define READ_LE32(bytes) ((bytes)[0] | (bytes)[1] << 8 | ...)`)
+_INDEXING_MACRO = re.compile(r"(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\(\s*(\w+)\s*\)[^\n]*\(\s*\2\s*\)\s*\[")
+# callees handed a field's address as the start of a byte stream that runs past the field:
+# NetDhcp's dhcp_request_step, 0x80424088 `addi r3,r31,1736; bl parse_dhcp_lease_times`, starts the option walk
+# at the reply's magic cookie (the options follow it in the packet)
+_BYTE_STREAM_CALLEES = {"parse_dhcp_lease_times"}
+
+
+def _callee(code: str, at: int) -> str | None:
+    """The function whose argument list the offset `at` is in, at its top level: None in a statement, a
+    subscript, a braced list or a parenthesized expression."""
+    depth, index = 0, at - 1
+    while index >= 0:
+        c = code[index]
+        if c in ")]}":
+            depth += 1
+        elif c in "([{":
+            if depth == 0:
+                break
+            depth -= 1
+        elif c == ";" and depth == 0:
+            return None
+        index -= 1
+    if index < 0 or code[index] != "(":
+        return None
+    name = re.search(r"([A-Za-z_]\w*)\s*$", code[max(0, index - 80):index])
+    return name[1] if name and name[1] not in _NOT_CALL else None
+
+
+def byte_args(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, call) of each object handed to a function as bytes, `f((u8 *)&e)`: a whole argument that casts an
+    object's address to a byte pointer. The callee takes bytes where it works on the object. Not counted: a
+    macro of the file that indexes its argument (it reads a value a byte at a time, `READ_LE32((u8 *)&x)`), a
+    `(char *)` cast of an array element (text in a byte buffer, only the signedness changes:
+    `NetCopyString((char *)&hash_input[1], secret)`), and the callees in _BYTE_STREAM_CALLEES."""
+    code = blanked()
+    out = []
+    macros = {m[1] for m in _INDEXING_MACRO.finditer(blanked.kept())} if "define" in blanked.text else set()
+    for match in _BYTE_ADDRESS.finditer(code):
+        start, end = match.start(), match.end()
+        while True:   # through parentheses around the argument, `f(0, ((u8 *)&pos))`
+            open_at = len(code[:start].rstrip()) - 1
+            close = re.compile(r"\s*\)").match(code, end)
+            if (open_at < 1 or code[open_at] != "(" or not close
+                    or code[:open_at].rstrip()[-1:] not in ("(", ",")):
+                break
+            start, end = open_at, close.end()
+        before = code[:start].rstrip()[-1:]
+        after = re.compile(r"\s*([,)])").match(code, end)
+        if before not in ("(", ",") or not after:
+            continue
+        callee = _callee(code, start)
+        if callee is None or callee in macros or callee in _BYTE_STREAM_CALLEES:
+            continue
+        if re.fullmatch(r"char", match[1]) and match[3].rstrip().endswith("]"):
+            continue
+        out.append((blanked.line(match.start()), f"{callee}: {_normal(match[0])}"))
+    return out
+
+
+# (T *)(u8 *)x, (T *)((void *)&x): a pointer cast applied directly to a byte or void pointer cast of a value
+_CAST_CHAIN = re.compile(r"(?<![\w)\]])\(\s*(?:const\s+)?(?:(?:struct|class|union)\s+)?[A-Za-z_][\w:]*\s*\*+\s*\)"
+                         r"\s*(\(\s*)?\(\s*(?:const\s+)?(?:" + _BYTE_TYPE + r"|void)\s*\*\s*\)\s*(\(\s*)?&?\s*"
+                         + _LVALUE + _LVALUE_END + r"\s*(?(2)\))\s*(?(1)\))")
+
+
+def cast_chains(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, cast) of each pointer cast applied directly to a byte or void pointer cast, `(T *)(u8 *)&x`,
+    `(T *)((void *)p)`: the inner cast changes nothing the outer one does not. Byte arithmetic between the casts,
+    `(T *)((u8 *)p + 0x10)`, is raw_offset's and offset_cast's."""
+    code = blanked()
+    return [(blanked.line(m.start()), _normal(m[0])) for m in _CAST_CHAIN.finditer(code)]
+
+
+# this compared with a null pointer: `this == NULL`, `NULL != this`, `!this`, `(u8 *)this != NULL`
+_THIS_NULL = re.compile(r"\bthis\s*[!=]=\s*(?:NULL|nullptr|0)\b|\b(?:NULL|nullptr|0)\s*[!=]=\s*(?:\([^()]*\)\s*)?"
+                        r"this\b|!\s*this\b(?!\s*(?:->|\.|\[))")
+
+
+def this_nulls(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, test) of each test of `this` against a null pointer in a member: `this` is never null in C++, so the
+    test is a null-checked call of the member (the caller's `obj != NULL && obj->f()`) written out in it."""
+    code = blanked()
+    return [(blanked.line(m.start()), _normal(m[0])) for m in _THIS_NULL.finditer(code)]
+
+
+# the declarator of a member definition, up to its parameter list: Class::name, Class::~Class, Class::operator=
+_MEMBER_HEAD = re.compile(r"((?:[A-Za-z_]\w*\s*::\s*)+(?:~?[A-Za-z_]\w*|operator\s*[^\s\w(][^\s(]*|operator\s*\(\s*\)))\s*$")
+
+
+def extern_c_member_defs(text: str, blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, first member) of each `extern "C" {` block in a C++ source file that defines class members: a
+    member keeps C++ linkage wherever it is defined, so the block does nothing for it. One finding per block."""
+    code, out = blanked(), []
+    for match in _EXTERN_C.finditer(text):
+        at = match.end()
+        if code[match.start():match.start() + 6] != "extern" or code[at:at + 1] != "{":
+            continue
+        stop, begin, index = _matching(code, at), at + 1, at + 1
+        while index < stop:
+            c = code[index]
+            if c == ";" or c == "}":
+                begin = index + 1
+            elif c == "{":
+                head = code[begin:index]
+                params = head.find("(", head.find("operator") + 9 if "operator" in head else 0)
+                member = params > 0 and _MEMBER_HEAD.search(head[:params])
+                if member:
+                    out.append((blanked.line(match.start()), f'extern "C" {{ {_normal(member[1])}'))
+                    break
+                index = begin = _matching(code, index) + 1
+                continue
+            index += 1
+    return out
+
+
 # a name ending in a number: decimal digits, or after a _ a hex number that starts with a digit or is upper case
 # (`bit2000`, `flag_3cc`, `step_4430`; `pict05a` and `float2dec` end in words)
 _NUMBER_TAIL = re.compile(r"(?<=[a-z])\d{3,}$|_(?:\d{3,}|(?=[0-9A-F]*\d)(?:\d[0-9a-f]{2,}|[0-9A-F]{3,}))$")
@@ -2774,6 +2912,12 @@ PARSED = {
     "address_int": lambda rel, text, blanked: address_ints(rel, blanked) if "addr" in text else [],
     "byte_count": lambda rel, text, blanked: byte_counts(blanked) if "(" in text else [],
     "byte_view": lambda rel, text, blanked: byte_views(blanked) if "*)" in text or "_cast" in text else [],
+    "byte_arg": lambda rel, text, blanked: byte_args(blanked) if "&" in text else [],
+    "cast_chain": lambda rel, text, blanked: cast_chains(blanked) if "*)" in text or "_cast" in text else [],
+    "this_null": lambda rel, text, blanked: this_nulls(blanked) if "this" in text and not rel.endswith(".c")
+    else [],
+    "extern_c_member_def": lambda rel, text, blanked: extern_c_member_defs(text, blanked)
+    if "extern" in text and "::" in text and Path(rel).suffix.lower() in CPP_SUFFIXES else [],
     "number_name": lambda rel, text, blanked: number_names(blanked),
     "vague_name": lambda rel, text, blanked: vague_names(blanked),
 }
