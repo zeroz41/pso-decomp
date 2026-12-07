@@ -29,7 +29,7 @@ public:
     void update_open_close();
     void update_window();
     void set_depth(f32 depth);
-    void set_position(f32 *pos);
+    void set_position(NJS_POINT2 *pos);
     void calc_inner_rect(WindowDrawContext *context);
     void bring_to_front();
     void update_window_entry_list(const WindowLayoutEntries *entries);
@@ -49,9 +49,9 @@ public:
     void *get_array_entry(int index);
     virtual void render();
     virtual void run_task();
-    void slide_to(f32 *pos);
+    void slide_to(NJS_POINT2 *pos);
     void set_size(f32 *size);
-    void snap_to(f32 *pos);
+    void snap_to(NJS_POINT2 *pos);
 
     static const char *class_name;
 

@@ -361,7 +361,7 @@ void TWindowSubComCard::run_task() {
             this->selected_card = this->card_list->get_selected_value();
             this->com_card_window = send_command(this->selected_card);
         }
-        this->message_window->snap_to((f32 *)get_window_layout_position(153));
+        this->message_window->snap_to(get_window_layout_position(153));
         this->message_window->request_close();
         this->card_list->clear_flag_and_release();
         this->state = 12U;

@@ -282,10 +282,10 @@ void TWindowCtrlPlayer::show_active_window() {
         }
         message_information->request_show();
         if (is_main_menu_open()) {
-            message_information->set_position((f32 *)get_window_layout_position(33));
+            message_information->set_position(get_window_layout_position(33));
             return;
         }
-        message_information->set_position((f32 *)get_window_layout_position(32));
+        message_information->set_position(get_window_layout_position(32));
     }
 }
 

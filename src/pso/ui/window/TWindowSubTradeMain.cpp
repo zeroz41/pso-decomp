@@ -189,10 +189,10 @@ void TWindowSubTradeMain::run_task() {
             this->menu->request_close();
         }
         if (this->offer != NULL) {
-            this->offer->slide_to((f32 *)get_window_layout_position(98));
+            this->offer->slide_to(get_window_layout_position(98));
         }
         if (this->request != NULL) {
-            this->request->slide_to((f32 *)get_window_layout_position(99));
+            this->request->slide_to(get_window_layout_position(99));
         }
         if (this->list == NULL) {
             this->list = this->create_list();
@@ -220,10 +220,10 @@ void TWindowSubTradeMain::run_task() {
             this->list = NULL;
         }
         if (this->offer != NULL) {
-            this->offer->slide_to((f32 *)get_window_layout_position(96));
+            this->offer->slide_to(get_window_layout_position(96));
         }
         if (this->request != NULL) {
-            this->request->slide_to((f32 *)get_window_layout_position(97));
+            this->request->slide_to(get_window_layout_position(97));
         }
         this->state = 1;
         break;
@@ -785,7 +785,7 @@ void TWindowSubTradeMain::set_child_windows_enabled(s32 on) {
 
 void TWindowSubTradeMain::update_position_if_changed(TWindowBase *window, NJS_POINT2 *position) {
     if (window->target_position[0] != position->x || window->target_position[1] != position->y) {
-        window->slide_to((f32 *)position);
+        window->slide_to(position);
     }
 }
 

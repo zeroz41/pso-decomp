@@ -96,7 +96,7 @@ void TWindowBase::save_position() {
     frame_size[1] = target_size[1];
 }
 
-void TWindowBase::slide_to(f32 *pos) {
+void TWindowBase::slide_to(NJS_POINT2 *pos) {
     copy_vec2(target_position, pos);
     tween_ticks = 3;
 }
@@ -106,7 +106,7 @@ void TWindowBase::set_size(f32 *size) {
     copy_vec2(frame_size, target_size);
 }
 
-void TWindowBase::snap_to(f32 *pos) {
+void TWindowBase::snap_to(NJS_POINT2 *pos) {
     copy_vec2(target_position, pos);
     copy_vec2(frame_position, target_position);
 }
