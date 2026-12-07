@@ -9,11 +9,22 @@
 struct TItem;
 struct TItemData;
 
-// The stat values of TItemProUnit::effect_type with a known effect (15-17
-// start timer events, 20-27 set effect_flags bits).
-enum {
+// The stat values of TItemProUnit::effect_type with a known effect: 15-17
+// start timer events in on_equip, 20-27 set the matching effect_flags bit.
+enum UnitEffect {
+    UNIT_EFFECT_HP_REGEN = 15,
+    UNIT_EFFECT_TP_REGEN = 16,
+    UNIT_EFFECT_PB_CHARGE = 17,
     UNIT_EFFECT_TECHNIQUE_LEVELS = 18,
     UNIT_EFFECT_EVP_SCALE = 19,
+    UNIT_EFFECT_STATUS_CLEANSE = 20,
+    UNIT_EFFECT_TRAP_VISION = 21,
+    UNIT_EFFECT_POISON_IMMUNITY = 22,
+    UNIT_EFFECT_PARALYSIS_IMMUNITY = 23,
+    UNIT_EFFECT_SHOCK_IMMUNITY = 24,
+    UNIT_EFFECT_SLOW_IMMUNITY = 25,
+    UNIT_EFFECT_CONFUSION_IMMUNITY = 26,
+    UNIT_EFFECT_FREEZE_IMMUNITY = 27,
 };
 
 // An equipped unit: a stat effect from its ItemPMT record, a +/- modifier

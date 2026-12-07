@@ -145,10 +145,10 @@ void TItemProArmor::carry_over_stats(TItemData *data, TItem *item) {
 void TItemProArmor::apply_armor_effect_flags() {
     switch (get_item_index()) {
     case 35:
-        effect_flags.set(0x2);
+        effect_flags.set(EQUIP_EFFECT_TRAP_VISION);
         break;
     case 51:
-        effect_flags.set(0x200);
+        effect_flags.set(EQUIP_EFFECT_PARALYSIS_IMMUNITY);
         break;
     }
     switch (pmt->model_type) {

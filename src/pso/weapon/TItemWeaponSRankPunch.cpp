@@ -52,7 +52,7 @@ TItem *TItemWeaponSRankPunch::create(TItemData *item) {
 }
 
 TItemWeaponSRankPunch::TItemWeaponSRankPunch(TObject *parent, TItemData *item) : TItemWeaponSRank(parent, item) {
-    this->effect_flags.set(0x20);
+    this->effect_flags.set(EQUIP_EFFECT_ATTACK_ITEM_EFFECT);
     set_weapon_flags(0x203);
     impact_callback = notify_hit_target;
     hit_callback = s_rank_punch_hit_effect;

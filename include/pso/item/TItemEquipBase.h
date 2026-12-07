@@ -12,9 +12,32 @@ struct TechniqueBoostParam;
 
 // effect_flags bits: each equip effect has a "wanted" bit and, one above it,
 // a "started" bit (start_effect / stop_effect); bit 0 records that the
-// equipped model was requested.
+// equipped model was requested. The enum stays anonymous: a name renumbers
+// TObjPlayer.o's __arraydtor$35.
 enum {
     EQUIP_EFFECT_MODEL_REQUESTED = 0x1,
+    // The trap vision lock (TItemTimerEvent::start_event_by_index), the one
+    // TItemToolTrapVision takes.
+    EQUIP_EFFECT_TRAP_VISION = 0x2,
+    EQUIP_EFFECT_TRAP_VISION_STARTED = 0x4,
+    // 0x8 and 0x80-0x20000 hold StatusImmunityLocks effects 0-6 (lock_effect).
+    EQUIP_EFFECT_STATUS_CLEANSE = 0x8,
+    EQUIP_EFFECT_STATUS_CLEANSE_STARTED = 0x10,
+    // PlayerAttackController::set_item_effect.
+    EQUIP_EFFECT_ATTACK_ITEM_EFFECT = 0x20,
+    EQUIP_EFFECT_ATTACK_ITEM_EFFECT_STARTED = 0x40,
+    EQUIP_EFFECT_POISON_IMMUNITY = 0x80,
+    EQUIP_EFFECT_POISON_IMMUNITY_STARTED = 0x100,
+    EQUIP_EFFECT_PARALYSIS_IMMUNITY = 0x200,
+    EQUIP_EFFECT_PARALYSIS_IMMUNITY_STARTED = 0x400,
+    EQUIP_EFFECT_SHOCK_IMMUNITY = 0x800,
+    EQUIP_EFFECT_SHOCK_IMMUNITY_STARTED = 0x1000,
+    EQUIP_EFFECT_SLOW_IMMUNITY = 0x2000,
+    EQUIP_EFFECT_SLOW_IMMUNITY_STARTED = 0x4000,
+    EQUIP_EFFECT_CONFUSION_IMMUNITY = 0x8000,
+    EQUIP_EFFECT_CONFUSION_IMMUNITY_STARTED = 0x10000,
+    EQUIP_EFFECT_FREEZE_IMMUNITY = 0x20000,
+    EQUIP_EFFECT_FREEZE_IMMUNITY_STARTED = 0x40000,
 };
 
 // The base of every item that can be equipped: weapons, armor, shields,

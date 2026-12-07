@@ -69,32 +69,32 @@ void TItemProUnit::apply_unit_effect_flags() {
     case UNIT_EFFECT_TECHNIQUE_LEVELS:
         technique_bonus = effect_amount;
         return;
-    case 20:
-        effect_flags.set(0x8);
+    case UNIT_EFFECT_STATUS_CLEANSE:
+        effect_flags.set(EQUIP_EFFECT_STATUS_CLEANSE);
         return;
-    case 21:
-        effect_flags.set(0x2);
+    case UNIT_EFFECT_TRAP_VISION:
+        effect_flags.set(EQUIP_EFFECT_TRAP_VISION);
         return;
     case UNIT_EFFECT_EVP_SCALE:
         evp_scale = 1.0f + (f32)effect_amount / 100.0f;
         return;
-    case 22:
-        effect_flags.set(0x80);
+    case UNIT_EFFECT_POISON_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_POISON_IMMUNITY);
         return;
-    case 23:
-        effect_flags.set(0x200);
+    case UNIT_EFFECT_PARALYSIS_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_PARALYSIS_IMMUNITY);
         return;
-    case 24:
-        effect_flags.set(0x800);
+    case UNIT_EFFECT_SHOCK_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_SHOCK_IMMUNITY);
         return;
-    case 25:
-        effect_flags.set(0x2000);
+    case UNIT_EFFECT_SLOW_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_SLOW_IMMUNITY);
         return;
-    case 26:
-        effect_flags.set(0x8000);
+    case UNIT_EFFECT_CONFUSION_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_CONFUSION_IMMUNITY);
         return;
-    case 27:
-        effect_flags.set(0x20000);
+    case UNIT_EFFECT_FREEZE_IMMUNITY:
+        effect_flags.set(EQUIP_EFFECT_FREEZE_IMMUNITY);
     default:
         return;
     }
@@ -102,17 +102,17 @@ void TItemProUnit::apply_unit_effect_flags() {
 
 void TItemProUnit::on_equip() {
     switch (effect_type) {
-    case 15:
+    case UNIT_EFFECT_HP_REGEN:
         if (effect_objects != NULL) {
             new TItemTimerEventHpRegen(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
         break;
-    case 16:
+    case UNIT_EFFECT_TP_REGEN:
         if (effect_objects != NULL) {
             new TItemTimerEventTpRegen(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
         break;
-    case 17:
+    case UNIT_EFFECT_PB_CHARGE:
         if (effect_objects != NULL) {
             new TItemTimerEventPbCharge(effect_objects, get_owner_client(), (s32)(30.0f * effect_amount));
         }
