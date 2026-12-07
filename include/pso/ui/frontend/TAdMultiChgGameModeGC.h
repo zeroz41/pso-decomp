@@ -90,8 +90,45 @@ struct MultiChgGameModePositions {
     NJS_POINT2 v[3];
 };
 
+// The scene TAdMultiChgGameModeGC::create_mode_scene makes for multi_chg_game_mode_state, named after the scene
+// class the open_*_scene functions ask for.
+enum GameModeScene {
+    GAME_MODE_SCENE_TITLE = 0,
+    GAME_MODE_SCENE_LEVEL_SELECT = 1,
+    GAME_MODE_SCENE_DIALING_SELECT = 3,
+    GAME_MODE_SCENE_STORY_SELECT = 4,
+    GAME_MODE_SCENE_SELECT_GAME_MODE = 5,
+    GAME_MODE_SCENE_SINGLE_PLY_CHR_SELECT = 6,
+    GAME_MODE_SCENE_MULTI_PLY_CHR_SELECT = 7, // TAdMultiPlyChrSelectGC mode 0
+    GAME_MODE_SCENE_TIME_SET = 8,
+    GAME_MODE_SCENE_MULTI_SAVE = 9,
+    GAME_MODE_SCENE_MULTI_CONFIRM = 10,
+    GAME_MODE_SCENE_MULTI_CHG_GAME_MODE = 11,
+    GAME_MODE_SCENE_MULTI_SEL_GAME_MODE = 12, // TAdMultiSelGameModeGC mode 0
+    GAME_MODE_SCENE_MULTI_SEL_GAME_MODE_CHANGE =
+        13, // TAdMultiSelGameModeGC mode 1: the change menu's first entry (set_mode_state_0d)
+    GAME_MODE_SCENE_MULTI_PLY_CHR_SELECT_READY =
+        14, // TAdMultiPlyChrSelectGC mode 1: the change menu's third entry once check_players_ready
+    GAME_MODE_SCENE_ENTER_SERIAL_ACCESS = 15,
+    GAME_MODE_SCENE_ENTER_PASSWORD = 16,
+    GAME_MODE_SCENE_LIC_AGREEMENT = 17,
+    GAME_MODE_SCENE_VI_CONFIG = 18,
+    GAME_MODE_SCENE_LOGO = 19,
+    GAME_MODE_SCENE_SN_AK_PASS_CONFIRM = 20,
+    GAME_MODE_SCENE_EX_NET_CONFIRM = 21,
+    GAME_MODE_SCENE_TRIAL_MODEM_CHK = 22,
+    GAME_MODE_SCENE_TRIAL_AGREEMENT = 23,
+    GAME_MODE_SCENE_MULTI_PLY_CHR_RESELECT =
+        24, // TAdMultiPlyChrSelectGC mode 2: the change menu's second entry, after reset_slot_selections
+    GAME_MODE_SCENE_ENTER_PPP_PASS = 25,
+    GAME_MODE_SCENE_PSO_PASS_SAVE = 26,
+    GAME_MODE_SCENE_SYSTEM_FILE_CHECK = 27,
+    GAME_MODE_SCENE_EP3_EXIST = 28,
+    GAME_MODE_SCENE_NONE = 29, // the start value: no scene
+};
+
 extern s32 multi_chr_select_state;
 // The game mode state TAdMultiChgGameModeGC::sync_mode_state copies from multi_chg_game_mode_state.
-extern int chg_game_mode_state_synced;
+extern GameModeScene chg_game_mode_state_synced;
 
 #endif
