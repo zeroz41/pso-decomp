@@ -6,8 +6,10 @@
 #include <avetcp/NetworkTimer.h>
 #include <stddef.h>
 
-/* A protocol handler: NetRunProtocolDispatchLoop passes it a message's payload, detail, first and second fields. */
-typedef void (*NetProtocolHandler)(u8 *, s16, s16, s16);
+/* A protocol handler: NetRunProtocolDispatchLoop passes it a received frame's payload, its length (detail), the
+   link it came in on (first) and the link's channel handle (second); ipv4_input and ipv6_input take only the first
+   three.  The result is not used. */
+typedef s16 (*NetProtocolHandler)(u8 *frame, s16 len, s16 link, s32 handle);
 
 typedef struct NetProtocolHandlerEntry {
     s16 used;

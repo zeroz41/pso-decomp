@@ -95,7 +95,7 @@ s16 forward_net_op_5args(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen
     return register_arp_interface(handler, socket, htype, ptype, hlen, haddr, plen, paddr);
 }
 
-s32 arp_handle_packet(void *pkt, s16 a, s16 b, s32 c);
+s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s32 c);
 s32 arp_init(void)
 {
     ArpState *tbl = &arp_state;
@@ -141,7 +141,7 @@ s32 arp_init(void)
         NetMemset(p4, 0, sizeof(ArpAlias));
         p4++;
     }
-    register_protocol_handler(0x806, (NetProtocolHandler)arp_handle_packet);
+    register_protocol_handler(0x806, arp_handle_packet);
     NetRegisterTimer(60000, 1, age_arp_cache);
     return 0;
 }
@@ -181,7 +181,7 @@ static inline ArpEntry *scan_arp_entries(ArpEntry *peer, s16 n, u8 ff, u8 *p2) {
     }
     return 0;
 }
-s32 arp_handle_packet(void *pkt, s16 a, s16 b, s32 c)
+s16 arp_handle_packet(u8 *pkt, s16 a, s16 b, s32 c)
 {
   ArpState *t = &arp_state;
   ArpHeader *pp;
