@@ -2495,7 +2495,7 @@ void TBoss1Dragon::update_breath_attack_state(u32 reason) {
                 ((s32)(boss1_dragon_angle_units_per_radian *
                        atan2_float(this->destination_direction.x, this->destination_direction.z))),
                 0xA0);
-            this->rotation.y = (s32)(s16)this->rotation.y;
+            this->rotation.y = (s16)this->rotation.y;
             if (this->test_motion_held()) {
                 this->requested_action = 5;
                 this->stateStep = 1;
@@ -2969,7 +2969,7 @@ void TBoss1Dragon::update_spinning_projectile_attack(u32 reason) {
         }
         break;
     case ENEMY_STATE_RECEIVE_REQUEST: {
-        u32 seed = (u32)(s32)(100.0f * this->savedX);
+        u32 seed = (s32)(100.0f * this->savedX);
         s32 low = (s32)(100.0f * this->savedZ);
         seed *= 0x10000UL;
         seed |= (u32)low & 0xFFFFUL;

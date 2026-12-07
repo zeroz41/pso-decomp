@@ -1437,7 +1437,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
             }
             approach_target(0.1f);
             this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x1000);
-            this->rotation.y = (s32)(s16)this->rotation.y;
+            this->rotation.y = (s16)this->rotation.y;
             advance_pose_turn(this->rotation.y);
             if (this->frame <= 30.0f) {
                 this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z,

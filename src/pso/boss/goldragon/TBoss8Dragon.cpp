@@ -2486,7 +2486,7 @@ void TBoss8Dragon::update_spinning_projectile_attack(s32 event) {
         }
         break;
     case ENEMY_STATE_RECEIVE_REQUEST: {
-        u32 seed = (u32)(s32)(100.0f * this->savedX);
+        u32 seed = (s32)(100.0f * this->savedX);
         s32 low = (s32)(100.0f * this->savedZ);
         seed *= 0x10000UL;
         seed |= (u32)low & 0xFFFFUL;

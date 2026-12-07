@@ -455,7 +455,7 @@ void TObjEneMe1Gee::update_angle() {
     this->rotation.y = approach_angle_limited(
         this->rotation.y,
         (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z)), 0x400);
-    this->rotation.y = (s32)(s16)this->rotation.y;
+    this->rotation.y = (s16)this->rotation.y;
 }
 
 void TObjEneMe1Gee::update() {

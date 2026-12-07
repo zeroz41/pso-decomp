@@ -424,7 +424,7 @@ void TObjEneMe1Canadin::update_upper_hover_height() {
 void TObjEneMe1Canadin::update_angle() {
     rotation.y = approach_angle_limited(
         rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x400);
-    rotation.y = (s32)(s16)rotation.y;
+    rotation.y = (s16)rotation.y;
 }
 
 void TObjEneMe1Canadin::update_move() {
