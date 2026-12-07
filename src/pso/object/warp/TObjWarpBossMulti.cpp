@@ -699,12 +699,12 @@ void TObjWarpBoss::close_windows() {
 
 TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range) {
     s32 current_floor;
-    s32 temp_r3b;
+    s32 player_floor;
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
         current_floor = get_current_floor();
-        temp_r3b = player->get_floor();
-        if ((temp_r3b == current_floor) &&
+        player_floor = player->get_floor();
+        if ((player_floor == current_floor) &&
             (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
             return player;
         }
