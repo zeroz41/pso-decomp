@@ -733,8 +733,7 @@ static inline Ipv6NdRouter *forget_router_in(s16 *cnt, Ipv6NdRouter **list, void
     for (; m > 0; m--, p++) {
         if (p->used == 1) {
             if (NetMemcmp(p->addr, name, 16) == 0) {
-                p->used = 0;
-                p->uses = 0;
+                clear_router(p);
             } else {
                 hit = p;
             }
