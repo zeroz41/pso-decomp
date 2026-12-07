@@ -15,7 +15,6 @@ struct TWindowShortCut;
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowSubComCardList.h"
 #include "pso/ui/window/TWindowMessageYesNo.h"
-#include "pso/ui/window/TWindowSubQuestBoardSelect.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowOptionCtrl.h"
 #include "pso/ui/window/TWindowSubComCard.h"
@@ -247,8 +246,4 @@ TWindowMessageYesNo *TWindowSubShortCut::open_confirm_message() {
     dialog->set_menu_selected_index(1);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
-}
-
-int TWindowSubQuestBoardSelect::is_shortcut_active() {
-    return this->state_flags & 0x4;
 }

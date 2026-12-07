@@ -6088,14 +6088,14 @@ pso/ui/window/TWindowSubQuestBoard.cpp:
 	.sdata2     start:0x805DD688 end:0x805DD690
 
 pso/ui/window/TWindowSubQuestBoardSelect.cpp:
-	.text       start:0x8027D1E8 end:0x8027DB20
+	.text       start:0x8027D1E8 end:0x8027DB2C
 	.rodata     start:0x8044FA48 end:0x8044FA78
 	.data       start:0x804D1848 end:0x804D19D4
 	.sdata      start:0x805D3A80 end:0x805D3A88
 	.sdata2     start:0x805DD690 end:0x805DD6C0
 
 pso/ui/window/TWindowSubShortCut.cpp:
-	.text       start:0x8027DB20 end:0x8027E278
+	.text       start:0x8027DB2C end:0x8027E278
 	.rodata     start:0x8044FA78 end:0x8044FA90
 	.data       start:0x804D19D8 end:0x804D1A20
 	.sdata      start:0x805D3A88 end:0x805D3A90

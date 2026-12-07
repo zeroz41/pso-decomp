@@ -49,6 +49,11 @@ WindowDescriptor TWindowSubQuestBoardSelect::window_parameters = {
     &window_sub_quest_board_select_layout_entries,
     3,
 };
+
+int TWindowSubQuestBoardSelect::is_shortcut_active() {
+    return this->state_flags & 0x4;
+}
+
 #pragma push
 #pragma fp_contract on
 
