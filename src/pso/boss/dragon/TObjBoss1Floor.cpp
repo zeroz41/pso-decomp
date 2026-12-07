@@ -65,7 +65,7 @@ void TObjBoss1Floor::free_resources() {}
 
 TObjBoss1Floor::TObjBoss1Floor(TObject *parent) : TObject(parent) {
     s32 i;
-    m_name = TObjBoss1Floor::name;
+    m_name = name;
     this->position.x = 0.0f;
     this->position.y = 0.0f;
     this->position.z = 0.0f;

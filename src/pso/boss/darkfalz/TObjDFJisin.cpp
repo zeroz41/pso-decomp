@@ -96,7 +96,7 @@ TObjDFUsoTower *TObjDFUsoTower::create(TObject *parent) {
 }
 
 TObjDFUsoTower::TObjDFUsoTower(TObject *parent) : TObjBase(parent) {
-    m_name = TObjDFUsoTower::name;
+    m_name = name;
     model = (get_bml_model(TOBoss4::model_resource, 5));
     this->texlist = get_bml_texlist(TOBoss4::model_resource, 5);
     VecCopy(&position, &uso_tower_start_position);
@@ -355,7 +355,7 @@ void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
 
 void TObjDFTenchuFuru::register_callback() {
     matrix_node_index = 0;
-    set_chunk_model_node_callback(TObjDFTenchuFuru::capture_matrix_by_frame);
+    set_chunk_model_node_callback(capture_matrix_by_frame);
 }
 
 void TObjDFTenchuFuru::unregister_callback() {
@@ -379,7 +379,7 @@ TObjDFTenchuFuru *TObjDFTenchuFuru::create(TObject *parent, const Vec *position)
 }
 
 TObjDFTenchuFuru::TObjDFTenchuFuru(TObject *parent, const Vec *position) : TObject(parent) {
-    m_name = TObjDFTenchuFuru::name;
+    m_name = name;
     timer = 5;
     VecCopy(&pos, position);
     pos.y += 300.0f;
@@ -408,7 +408,7 @@ TObjDFRecover *TObjDFRecover::create(TObject *parent, u16 id, const Vec *positio
 }
 
 TObjDFRecover::TObjDFRecover(TObject *parent, u16 id, const Vec *position) : TObject(parent) {
-    m_name = TObjDFRecover::name;
+    m_name = name;
     target_id = id;
     effect = NULL;
     VecCopy(&cached_position, position);
@@ -482,7 +482,7 @@ TObjDFRecBall *TObjDFRecBall::create(TObject *parent, const Vec *position, const
 
 TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *target_position) : TObject(parent) {
     s32 angle;
-    m_name = TObjDFRecBall::name;
+    m_name = name;
     VecCopy(&pos, position);
     VecCopy(&target, target_position);
     angle = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -541,7 +541,7 @@ TObjDFBeamCursor *TObjDFBeamCursor::create(TObject *parent, const Vec *position)
 }
 
 TObjDFBeamCursor::TObjDFBeamCursor(TObject *parent, const Vec *pos) : TObject(parent) {
-    m_name = TObjDFBeamCursor::name;
+    m_name = name;
     timer = 32;
     VecCopy(&position, pos);
 }
@@ -560,7 +560,7 @@ TObjDFJisin *TBoss4Type2::create_jisin(TObject *parent, s32 angle) {
 }
 
 TObjDFJisin::TObjDFJisin(TObject *parent, s32 angle) : TObject(parent) {
-    m_name = TObjDFJisin::name;
+    m_name = name;
     center.x = 300.0f * sin_table_lookup(angle);
     center.y = 0.0f;
     center.z = -300.0f * cos_table_lookup(angle);
@@ -639,7 +639,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     TObjPlayer *p;
     s32 i;
 
-    m_name = TObjDFHorming::name;
+    m_name = name;
     this->target_id = target_id;
     lifetime = 150;
     if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
@@ -805,7 +805,7 @@ TObjDFYutai *TBoss4Type3::create_yutai(TObject *parent, s32 kind, u16 player_id)
 }
 
 TObjDFYutai::TObjDFYutai(TObject *parent, s32 kind, u16 player_id) : TObject(parent) {
-    m_name = TObjDFYutai::name;
+    m_name = name;
     this->kind = kind;
     this->player_id = player_id;
     switch (this->kind) {

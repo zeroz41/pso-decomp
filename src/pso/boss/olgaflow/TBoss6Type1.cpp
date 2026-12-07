@@ -227,7 +227,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     EnemyStateRecord record;
     s32 i;
 
-    m_name = TBoss6Type1::name;
+    m_name = name;
     add_target_attributes(8);
     plot_falz = params->owner;
     apply_set_data(&params->set_entry);
@@ -242,7 +242,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     VecCopy(&position, &boss6_type1_spawn_position);
     copy_xyz(&rotation, const_cast<s32 *>(boss6_type1_spawn_rotation));
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Type1::collision_body_parts, 7);
+    init_collision_body_parts(this, collision_body_parts, 7);
     update_position();
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -633,7 +633,7 @@ void TBoss6Type1::init_motions() {
     for (i = 0; i < anim_count(); i++) {
         a = &motion_state.part_motions[i];
         a->copy_from(&boss6_type1_initial_part_motion);
-        a->motion = a->prev_motion = get_bml_motion(bml_resource, TBoss6Type1::motion_set_table[2].ids[i]);
+        a->motion = a->prev_motion = get_bml_motion(bml_resource, motion_set_table[2].ids[i]);
     }
 }
 
@@ -674,7 +674,7 @@ void TBoss6Type1::advance_animations() {
         lim = len - 1.0f;
         if (a->frame >= lim) {
             a->frame = lim;
-            set_motion_set(TBoss6Type1::motion_set_table[motion_state.motion_set].next_set);
+            set_motion_set(motion_set_table[motion_state.motion_set].next_set);
         }
         break;
     }
@@ -743,51 +743,51 @@ void TBoss6Type1::load_params_from_table() {
     const BattleMovementParams *rec = dispatch_shared_handler_a(43);
     this->beam_damage = (s32)rec->values.floats[0];
     if ((f32)this->beam_damage <= 0.0f) {
-        this->beam_damage = (s32)TBoss6Type1::param_table[0];
+        this->beam_damage = (s32)param_table[0];
     }
     this->sweep_damage = (s32)rec->values.floats[2];
     if ((f32)this->sweep_damage <= 0.0f) {
-        this->sweep_damage = (s32)TBoss6Type1::param_table[1];
+        this->sweep_damage = (s32)param_table[1];
     }
     this->laser_damage = (s32)rec->values.floats[3];
     if ((f32)this->laser_damage <= 0.0f) {
-        this->laser_damage = (s32)TBoss6Type1::param_table[2];
+        this->laser_damage = (s32)param_table[2];
     }
     this->center_damage = (s32)rec->values.floats[4];
     if ((f32)this->center_damage <= 0.0f) {
-        this->center_damage = (s32)TBoss6Type1::param_table[3];
+        this->center_damage = (s32)param_table[3];
     }
     this->float_time = (s32)rec->values.floats[5];
     if ((f32)this->float_time <= 0.0f) {
-        this->float_time = (s32)TBoss6Type1::param_table[10];
+        this->float_time = (s32)param_table[10];
     }
     this->scream_threshold = rec->values.integers[0];
     if (this->scream_threshold <= 0) {
-        this->scream_threshold = (s32)TBoss6Type1::param_table[4];
+        this->scream_threshold = (s32)param_table[4];
     }
     this->chal_ud_threshold = rec->values.integers[1];
     if (this->chal_ud_threshold <= 0) {
-        this->chal_ud_threshold = (s32)TBoss6Type1::param_table[5];
+        this->chal_ud_threshold = (s32)param_table[5];
     }
     this->damage_step = rec->values.integers[2];
     if (this->damage_step <= 0) {
-        this->damage_step = (s32)TBoss6Type1::param_table[6];
+        this->damage_step = (s32)param_table[6];
     }
     this->delta_threshold = rec->values.integers[3];
     if (this->delta_threshold <= 0) {
-        this->delta_threshold = (s32)TBoss6Type1::param_table[7];
+        this->delta_threshold = (s32)param_table[7];
     }
     this->laser_charge_time = rec->values.integers[4];
     if (this->laser_charge_time <= 0) {
-        this->laser_charge_time = (s32)TBoss6Type1::param_table[8];
+        this->laser_charge_time = (s32)param_table[8];
     }
     this->laser_fire_time = rec->values.integers[5];
     if (this->laser_fire_time <= 0) {
-        this->laser_fire_time = (s32)TBoss6Type1::param_table[9];
+        this->laser_fire_time = (s32)param_table[9];
     }
     this->low_hp_float_time = (s32)dispatch_shared_handler_a(47)->values.floats[5];
     if ((f32)this->low_hp_float_time <= 0.0f) {
-        this->low_hp_float_time = (s32)TBoss6Type1::param_table[11];
+        this->low_hp_float_time = (s32)param_table[11];
     }
 }
 
@@ -887,7 +887,7 @@ void TBoss6Type1::update_part_positions() {
     Vec *base;
     CollisionBody *e;
     if (this->bodies != NULL) {
-        for (i = 0; i < ARRAY_COUNT(TBoss6Type1::part_position_sources); i++) {
+        for (i = 0; i < ARRAY_COUNT(part_position_sources); i++) {
             const Boss6PartPositionSource *t;
             e = &bodies[i];
             t = &TBoss6Type1::part_position_sources[i];
@@ -965,7 +965,7 @@ void TBoss6Type1::update_beam_attack() {
     s32 n;
     s32 i;
 
-    if (motion != get_bml_motion(bml_resource, TBoss6Type1::motion_set_table[13].ids[1]))
+    if (motion != get_bml_motion(bml_resource, motion_set_table[13].ids[1]))
         return;
     if (t < 12.5f || t > 22.0f)
         return;
@@ -1077,10 +1077,10 @@ void TBoss6Type1::spawn_sword_shots() {
         p.y = 0.0f;
         p.z = __fmadds(t, d.z, a->z);
         idx = game_difficulty_selection;
-        if (idx < 0 || idx >= ARRAY_COUNT(TBoss6Type1::sword_shot_hit_radii)) {
+        if (idx < 0 || idx >= ARRAY_COUNT(sword_shot_hit_radii)) {
             idx = 0;
         }
-        sc = TBoss6Type1::sword_shot_hit_radii[idx];
+        sc = sword_shot_hit_radii[idx];
         flag = 0;
         if ((frame_counter & 3) == 0) {
             flag = 1;
@@ -1108,8 +1108,7 @@ void TBoss6Type1::check_sweep_hits() {
     s32 inside;
     s32 j;
 
-    if (motion == get_bml_motion(bml_resource, TBoss6Type1::motion_set_table[14].ids[0]) &&
-        !(frame < 10.5f || frame > 15.0f)) {
+    if (motion == get_bml_motion(bml_resource, motion_set_table[14].ids[0]) && !(frame < 10.5f || frame > 15.0f)) {
         f32 end = 10.5f + motion_state.part_motions[0].speed;
         if (frame >= 10.5f && frame < end) {
             play_sound_effect(0x40038A0E, &arm_node_positions[5], 0, 0);
@@ -2059,7 +2058,7 @@ void TBoss6Type1::release_effect_slots() {
 
 void TBoss6Type1::update_effect_slots() {
     s32 i;
-    const Boss6EffectSlotDesc *t = TBoss6Type1::effect_slot_table;
+    const Boss6EffectSlotDesc *t = effect_slot_table;
     for (i = 0; i < ARRAY_COUNT(effect_slots); i++) {
         Vec v = position;
         const Boss6EffectSlotDesc *e = &t[i];
@@ -2082,7 +2081,7 @@ void TBoss6Type1::update_effect_slots() {
 void TBoss6Type1::spawn_effect_slot(s32 slot) {
     if (effect_slots[slot] == 0) {
         Vec v = position;
-        effect_slots[slot] = create_particle_emitter(&v, TBoss6Type1::effect_slot_table[slot].effect_id);
+        effect_slots[slot] = create_particle_emitter(&v, effect_slot_table[slot].effect_id);
         if (effect_slots[slot] != 0) {
             effect_slots[slot]->set_flags(0x40);
         }

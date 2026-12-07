@@ -40,7 +40,7 @@ TObjDFDemo3 *TObjDFDemo3::create(TObject *parent, const Vec *position, s32 angle
 
 TObjDFDemo3::TObjDFDemo3(TObject *parent, const Vec *position, s32 angle) : TObjBase(parent) {
     BmlResource *cnt;
-    this->m_name = TObjDFDemo3::name;
+    this->m_name = name;
     VecCopy(&this->camera_position, position);
     this->camera_position.y = 0.0f;
     {

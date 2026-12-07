@@ -42,7 +42,7 @@ TBoss6GravBall *TBoss6Type1::create_grav_ball(const Vec *position) {
 
 TBoss6GravBall::TBoss6GravBall(TBoss6Type1 *owner, const Vec *position) : TObjCollidable(owner) {
     s32 i;
-    m_name = TBoss6GravBall::name;
+    m_name = name;
     this->owner = owner;
     VecCopy(&ball_position, position);
     age = 0;
@@ -352,7 +352,7 @@ void TBoss6GravBall::init_parts() {
 
 void TBoss6GravBall::create_emitter(s32 index) {
     if (emitters[index] == NULL) {
-        emitters[index] = create_particle_emitter(&ball_position, TBoss6GravBall::emitter_id_table[index]);
+        emitters[index] = create_particle_emitter(&ball_position, emitter_id_table[index]);
         if (emitters[index] != NULL) {
             emitters[index]->set_flags(0x40);
         }
@@ -361,7 +361,7 @@ void TBoss6GravBall::create_emitter(s32 index) {
 
 void TBoss6GravBall::create_charge_emitter(s32 index) {
     if (emitters[index] == NULL) {
-        emitters[index] = create_particle_emitter(&ball_position, TBoss6GravBall::emitter_id_table[index]);
+        emitters[index] = create_particle_emitter(&ball_position, emitter_id_table[index]);
         if (emitters[index] != NULL) {
             emitters[index]->set_flags(0x2040);
         }

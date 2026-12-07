@@ -91,7 +91,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     VecCopy(&position, &params->origin);
     rotation.y = params->rotation_y;
     index = params->index;
-    TBoss6Mag::instance_slots[index] = this;
+    instance_slots[index] = this;
     apply_set_data(&params->placement);
     if (exchange_object_state(&record, 1) != 0) {
         record.flags = 0;
@@ -103,7 +103,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     texlist = 0;
     model = NULL;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Mag::collision_body_parts, 1);
+    init_collision_body_parts(this, collision_body_parts, 1);
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;
@@ -149,7 +149,7 @@ TBoss6Mag::~TBoss6Mag() {
         capture = NULL;
     }
     free_collision_body_parts(this);
-    TBoss6Mag::instance_slots[index] = NULL;
+    instance_slots[index] = NULL;
 }
 
 void TBoss6Mag::run_task() {
@@ -660,7 +660,7 @@ void TBoss6Mag::send_mine_targets() {
 #pragma fp_contract reset
 
 void TBoss6Mag::set_mine_targets_by_index(s32 index, Vec *points, s32 count) {
-    TBoss6Mag *mag = TBoss6Mag::instance_slots[index];
+    TBoss6Mag *mag = instance_slots[index];
     if (mag != NULL) {
         mag->set_mine_targets(points, count);
     }
@@ -978,8 +978,8 @@ void TBoss6Mag::update_state_effects() {
 
 void TBoss6Mag::update_effect_positions() {
     s32 i;
-    const TBoss6MagEmitter *table = TBoss6Mag::effect_emitter_id_table;
-    for (i = 0; i < ARRAY_COUNT(TBoss6Mag::effect_emitter_id_table); i++) {
+    const TBoss6MagEmitter *table = effect_emitter_id_table;
+    for (i = 0; i < ARRAY_COUNT(effect_emitter_id_table); i++) {
         Vec pos = position;
         const TBoss6MagEmitter *entry = &table[i];
         if (emitters[i] != NULL) {
@@ -994,7 +994,7 @@ void TBoss6Mag::update_effect_positions() {
 void TBoss6Mag::ensure_particle_emitter(s32 index) {
     if (emitters[index] == NULL) {
         Vec pos = position;
-        emitters[index] = create_particle_emitter(&pos, TBoss6Mag::effect_emitter_id_table[index].effect_id);
+        emitters[index] = create_particle_emitter(&pos, effect_emitter_id_table[index].effect_id);
         if (emitters[index] != NULL) {
             emitters[index]->set_flags(0x40);
         }

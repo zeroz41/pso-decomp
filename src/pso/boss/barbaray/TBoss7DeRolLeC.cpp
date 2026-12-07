@@ -830,7 +830,7 @@ void TBoss7DeRolLeC::run_exit_callbacks() {
 TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent), part_group(NULL) {
     EnemyStateRecord state;
 
-    m_name = TBoss7DeRolLeC::class_name;
+    m_name = class_name;
     if (boss7_joint_state == NULL) {
         boss7_joint_state = this;
     }
@@ -1058,7 +1058,7 @@ void TBoss7DeRolLeC::run_task() {
             break;
         }
     }
-    teammate_state = TObjEneDD::query_teammate_state();
+    teammate_state = query_teammate_state();
     this->update_attack_stat_status();
     this->update_defense_stat_status();
     if (teammate_state == 0) {
@@ -2018,7 +2018,7 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
         break;
     case ENEMY_STATE_UPDATE:
         if (state_ints[0] == 0) {
-            if (TObjEneDD::query_teammate_state() == 0) {
+            if (query_teammate_state() == 0) {
                 CameraPlayback cam;
                 cam.index = 0;
                 cam.bank = 1;
@@ -3993,7 +3993,7 @@ void TBoss7DeRolLeC::render() {
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
         saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
         copy_argb(&saved_model_draw_color, &model_material_color);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         begin_effect_render();
         push_matrix();
         if (this->node_recorder != 0) {
@@ -4002,7 +4002,7 @@ void TBoss7DeRolLeC::render() {
             } else {
                 boss7_derolle_c_hideable_node->child = boss7_derolle_c_hideable_node_child;
             }
-            TBoss7DeRolLeC::set_archive_textures();
+            set_archive_textures();
             this->node_recorder->draw_recorded_pose();
         }
         pop_matrix();

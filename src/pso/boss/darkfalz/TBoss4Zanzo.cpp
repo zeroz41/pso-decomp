@@ -320,8 +320,8 @@ void TBoss4Type2::update_phase_timer() {
         break;
     case 2:
         if (anim_frame >= 29.0f) {
-            anim = TBoss4Type2::attack_pattern_table[anim].next;
-            anim_mode = TBoss4Type2::attack_pattern_table[anim].kind;
+            anim = attack_pattern_table[anim].next;
+            anim_mode = attack_pattern_table[anim].kind;
             anim_frame = 0.0f;
             anim_looped = 1;
         }
@@ -337,7 +337,7 @@ void TBoss4Type2::set_attack_pattern_by_index(s32 index) {
     if (index != -1) {
         anim = index;
         anim_frame = 0.0f;
-        anim_mode = TBoss4Type2::attack_pattern_table[index].kind;
+        anim_mode = attack_pattern_table[index].kind;
     }
 }
 
@@ -352,14 +352,14 @@ void TBoss4Type2::draw_hanger() {
             set_texture_scroll(0.0f, texture_scroll);
             node_capture->install();
             draw_model_motion(get_bml_model(archive, boss4_zanzo_bml_index_table[i]),
-                              get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]), anim_frame);
+                              get_bml_motion(archive, attack_pattern_table[anim].motions[i]), anim_frame);
             node_capture->clear();
             model_render_flags &= ~0x20000;
             break;
         default:
             apply_boss6_hit_flash_color(hit_flash, hp_ratio);
             draw_model_motion(get_bml_model(archive, boss4_zanzo_bml_index_table[i]),
-                              get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]), anim_frame);
+                              get_bml_motion(archive, attack_pattern_table[anim].motions[i]), anim_frame);
             TBoss6PlotFalz::update_camera_target();
             break;
         }
@@ -636,7 +636,7 @@ void TBoss4Type2::spawn_afterimages() {
     for (i = 0; i < 2; i++) {
         z.texlist = get_bml_texlist(archive, boss4_zanzo_bml_index_table[i]);
         z.model = get_bml_model(archive, boss4_zanzo_bml_index_table[i]);
-        z.motion = get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]);
+        z.motion = get_bml_motion(archive, attack_pattern_table[anim].motions[i]);
         create_zanzo(this, &z);
     }
 }
@@ -1056,7 +1056,7 @@ void copy_zanzo_params(TBoss4ZanzoParams *dst, TBoss4ZanzoParams *src) {
 }
 
 TBoss4Zanzo::TBoss4Zanzo(TObject *parent, TBoss4ZanzoParams *params) : TObject(parent) {
-    m_name = TBoss4Zanzo::name;
+    m_name = name;
     copy_zanzo_params(&this->params, params);
     age = 0;
 }

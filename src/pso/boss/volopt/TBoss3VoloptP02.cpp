@@ -613,7 +613,7 @@ void TBoss3VoloptP02::update_attack() {
             run_idle_action();
             break;
         }
-        timer = TBoss3VoloptP02::get_int_param(5);
+        timer = get_int_param(5);
         collect_targets_in_arc();
         for (i = 0; i < arc_target_count; i++) {
             new TObjVoloptPillar(&arc_target_positions[i], this);
@@ -674,7 +674,7 @@ void TBoss3VoloptP02::update_front_attack() {
     if (behavior_flags & 0x10000) {
         next_action = VOLOPT_P02_MODE_IDLE;
     }
-    duration = max_s32(TBoss3VoloptP02::get_int_param(4) + 120, 10);
+    duration = max_s32(get_int_param(4) + 120, 10);
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
     case 0:
@@ -965,7 +965,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
                 heal_emitter->queue_destruction();
                 heal_emitter = NULL;
             }
-            n = TBoss3VoloptP02::get_int_param(3) / 5;
+            n = get_int_param(3) / 5;
             create_boss_health_font(&body_center, (s32)0xFF00FF00, 30, "HP", n);
             hp = min_s32(hp + n, hpmax);
             for (s32 i = 0; i < ARRAY_COUNT(part_hp); i++) {
@@ -1483,8 +1483,8 @@ void TBoss3VoloptP02::send_random_params() {
     msg.init();
     msg.mode = 0;
     for (i = 0; i < 3; i++) {
-        base = TBoss3VoloptP02::get_float_param(4);
-        range = TBoss3VoloptP02::get_float_param(5);
+        base = get_float_param(4);
+        range = get_float_param(5);
         {
             f32 r = (1.0f / 32768.0f) * (f32)rand();
             msg.delays[i] = (s16)__fmadds(r, range, base);
@@ -1616,7 +1616,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         break;
     }
     case 5:
-        timer = TBoss3VoloptP02::get_int_param(5);
+        timer = get_int_param(5);
         for (k = 0; k < ARRAY_COUNT(ring_positions); k++) {
             new TObjVoloptPillar(&ring_positions[k], this);
         }

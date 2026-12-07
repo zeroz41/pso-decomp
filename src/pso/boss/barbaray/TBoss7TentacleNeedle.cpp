@@ -72,17 +72,17 @@ void TBoss7Tentacle::load_static_resource() {
     copy_model_node(&dst[1], src->sibling);
     for (i = 0; i < ARRAY_COUNT(boss7_tentacle_model_nodes); i++) {
         boss7_tentacle_model_nodes[i].evalflags &= ~(NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG);
-        TBoss7Tentacle::segment_offsets[i].x = (f64)boss7_tentacle_model_nodes[i].pos[0];
-        TBoss7Tentacle::segment_offsets[i].y = boss7_tentacle_model_nodes[i].pos[1];
-        TBoss7Tentacle::segment_offsets[i].z = boss7_tentacle_model_nodes[i].pos[2];
-        TBoss7Tentacle::needle_offsets[i] = (u32)boss7_tentacle_model_nodes[i].ang[2];
+        segment_offsets[i].x = (f64)boss7_tentacle_model_nodes[i].pos[0];
+        segment_offsets[i].y = boss7_tentacle_model_nodes[i].pos[1];
+        segment_offsets[i].z = boss7_tentacle_model_nodes[i].pos[2];
+        needle_offsets[i] = (u32)boss7_tentacle_model_nodes[i].ang[2];
     }
 }
 
 void TBoss7Tentacle::destroy_instance() {}
 
 TBoss7Tentacle::TBoss7Tentacle(TObject *parent, const f32 (*joint)[4], s32 index) : TObject(parent) {
-    m_name = TBoss7Tentacle::name;
+    m_name = name;
     model = TBoss7DeRolLeC::get_archive_model(1);
     motion = get_boss7_motion(17);
     this->joint = joint;
@@ -150,7 +150,7 @@ void TBoss7Tentacle::init_segments() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss7Tentacle::segment_offsets[i]);
-        segment_ang[i] = TBoss7Tentacle::needle_offsets[i];
+        segment_ang[i] = needle_offsets[i];
     }
 }
 
@@ -180,7 +180,7 @@ void TBoss7Tentacle::enter_sway() {
 }
 
 void TBoss7Tentacle::enter_raise() {
-    yaw = TBoss7Tentacle::target_angle_table[index];
+    yaw = target_angle_table[index];
     pitch = 0;
 }
 
@@ -190,7 +190,7 @@ void TBoss7Tentacle::enter_turn_to_rest() {
 }
 
 void TBoss7Tentacle::setup_state() {
-    yaw = TBoss7Tentacle::target_angle_table[index];
+    yaw = target_angle_table[index];
     pitch = ANGLE_DEGREES(90);
     attack_phase = BARBA_RAY_TENTACLE_ATTACK_SHRINK;
 }
@@ -268,7 +268,7 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
         k = 1.0f - w;
         k *= segment_scale;
         for (i = 2; i < 12; i++) {
-            segment_pos[i].x = __fmadds(segment_pos[i].x, w, k * TBoss7Tentacle::segment_offsets[i].x);
+            segment_pos[i].x = __fmadds(segment_pos[i].x, w, k * segment_offsets[i].x);
         }
         segment_ang[2] = (s32)__fmadds(16384.0f, 1.0f - bend, (f32)segment_ang[2] * w);
         for (i = 3; i < 12; i++) {
@@ -329,7 +329,7 @@ void TBoss7Tentacle::run_task() {
                 attack_phase = BARBA_RAY_TENTACLE_ATTACK_REACH_OUT;
             }
             for (i = 2; i < 12; i++) {
-                segment_pos[i].x = segment_scale * TBoss7Tentacle::segment_offsets[i].x;
+                segment_pos[i].x = segment_scale * segment_offsets[i].x;
             }
             segment_ang[2] = ANGLE_DEGREES(90);
             break;
@@ -383,7 +383,7 @@ void TBoss7Tentacle::run_task() {
     }
     case BARBA_RAY_TENTACLE_STATE_TURN_TO_REST:
         advance_path_position();
-        yaw = approach_angle_limited(yaw, TBoss7Tentacle::target_angle_table[index], 0x80);
+        yaw = approach_angle_limited(yaw, target_angle_table[index], 0x80);
         break;
     case BARBA_RAY_TENTACLE_STATE_DROP_BACK:
         advance_path_position();

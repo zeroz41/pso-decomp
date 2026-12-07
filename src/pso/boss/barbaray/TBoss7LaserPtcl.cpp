@@ -55,7 +55,7 @@ void TBoss7LaserImpact::run_task() {
 void TBoss7LaserImpact::render() {}
 
 TBoss7LaserPtcl::TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target) : TObject(parent) {
-    m_name = TBoss7LaserPtcl::class_name;
+    m_name = class_name;
     travel_distance = 80.0f;
     yaw = 0;
     state = 0;

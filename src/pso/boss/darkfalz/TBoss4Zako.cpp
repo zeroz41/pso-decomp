@@ -74,7 +74,7 @@ TBoss4Zako *TBoss4Zako::create(TBoss4ZakoSetData *set_data) {
 #pragma fp_contract on
 
 TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy(parent) {
-    m_name = TBoss4Zako::name;
+    m_name = name;
     add_target_attributes(8);
     owner = set_data->owner;
     owner->count_minion_spawned();
@@ -353,7 +353,7 @@ TBoss4Uro *TBoss4Uro::create(TBoss4ZakoSetData *set_data) {
 #pragma fp_contract on
 
 TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(parent, set_data) {
-    m_name = TBoss4Uro::name;
+    m_name = name;
     velocity.x = -position.x;
     velocity.y = 0.0f;
     velocity.z = -position.z;
@@ -556,7 +556,7 @@ TBoss4Bishi *TBoss4Bishi::create(TBoss4ZakoSetData *set_data) {
 TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(parent, set_data) {
     s32 id;
     TObjPlayer *pl;
-    m_name = TBoss4Bishi::name;
+    m_name = name;
     if ((id = find_nearest_visible_player(this, 0, 100.0f)) == NO_ENTITY_ID ||
         (pl = get_player_by_client_id(id)) == 0) {
         velocity.x = velocity.z = 0.0f;

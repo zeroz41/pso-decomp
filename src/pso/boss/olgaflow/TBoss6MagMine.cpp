@@ -49,7 +49,7 @@ CollisionBody TBoss6MagMine::collision_body_parts[1] = {
 const char *TBoss6MagMine::class_name = "TBoss6MagMine";
 
 TBoss6Type2 *TBoss6PlotFalz::get_type2() {
-    return TBoss6PlotFalz::type2_instance;
+    return type2_instance;
 }
 
 s32 TBoss6Type2::get_variant() {
@@ -80,7 +80,7 @@ TBoss6MagMine *TBoss6MagMine::create(Boss6MagMineSetData *set_data) {
 TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
     f32 *params;
-    m_name = TBoss6MagMine::class_name;
+    m_name = class_name;
     VecCopy(&position, &set_data->origin);
     VecCopy(&destination, &set_data->destination);
     add_target_attributes(8);
@@ -94,7 +94,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6MagMine::collision_body_parts, 1);
+    init_collision_body_parts(this, collision_body_parts, 1);
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;

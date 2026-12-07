@@ -419,7 +419,7 @@ int TObjEneDD::test_motion_held() {
 }
 
 s32 TCameraCtrl::get_camera_mode() {
-    return TCameraCtrl::camera_mode;
+    return camera_mode;
 }
 
 s32 TLobby::get_game_mode() {
@@ -578,7 +578,7 @@ void TBoss1Dragon::load_resources() {
     Vec *delta;
     s32 i;
 
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         boss1_dragon_resource = load_enemy_bml_resource(&boss1_dragon_bml_descriptor);
         break;
@@ -587,7 +587,7 @@ void TBoss1Dragon::load_resources() {
         break;
     }
     source = boss1_dragon_resource->models[0].model;
-    boss1_dragon_model_node_count = TBoss1Dragon::countModelNodes(source);
+    boss1_dragon_model_node_count = countModelNodes(source);
     boss1_dragon_capture_model = static_cast<NJS_OBJECT *>(alloc(boss1_dragon_model_node_count * 80));
     boss1_dragon_capture_chunk_model.state[0] = 0;
     boss1_dragon_capture_chunk_model.state[1] = 0;
@@ -596,7 +596,7 @@ void TBoss1Dragon::load_resources() {
     boss1_dragon_capture_chunk_model.params[2] = 0.0f;
     boss1_dragon_capture_chunk_model.params[3] = 0.0f;
     source = boss1_dragon_resource->models[0].model;
-    TBoss1Dragon::cloneModelHierarchy(source, boss1_dragon_capture_model, boss1_dragon_capture_chunk_model.state);
+    cloneModelHierarchy(source, boss1_dragon_capture_model, boss1_dragon_capture_chunk_model.state);
 
     boss1_dragon_capture_node = 0;
     boss1_dragon_breath_node = 60;
@@ -681,7 +681,7 @@ void TBoss1Dragon::load_resources() {
     boss1_dragon_player_control = 0;
     boss1_dragon_control_client_id = NO_ENTITY_ID;
     TWindowCtrl::suppress_all_slots();
-    TBoss1Dragon::select_fireball_particle_table();
+    select_fireball_particle_table();
 }
 
 #pragma pop
@@ -722,7 +722,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     s32 i;
     s32 j;
 
-    this->m_name = TBoss1Dragon::name;
+    this->m_name = name;
     if (boss1_dragon_main_instance == NULL) {
         boss1_dragon_main_instance = this;
     }
@@ -810,7 +810,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->target_client_id = NO_ENTITY_ID;
     this->controlTimer = 0;
     this->facingAngle = 0;
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         this->attack_kind = ATTACK_KIND_FIRE;
         this->effectResource = (DragonEffectResource *)boss1_dragon_normal_action_table;
@@ -917,7 +917,7 @@ void TBoss1Dragon::run_task() {
             this->lobby_state = 1;
         }
     }
-    teammate_state = TObjEneDD::query_teammate_state();
+    teammate_state = query_teammate_state();
     this->update_attack_stat_status();
     this->update_defense_stat_status();
     if (teammate_state == 0) {
@@ -1555,7 +1555,7 @@ void TBoss1Dragon::next_sequence_action() {
     s32 pos = this->sequenceCursor;
     if (pos < 50) {
         idx = pos;
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             seq = boss1_dragon_primary_sequence_table;
             break;
@@ -1565,7 +1565,7 @@ void TBoss1Dragon::next_sequence_action() {
         }
     } else {
         idx = pos - 50;
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             seq = boss1_dragon_action_sequence_table;
             break;
@@ -1601,7 +1601,7 @@ void TBoss1Dragon::remap_sequence_after_recovery() {
         return;
     }
     if (this->update_max_hp_phase() == 0) {
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             this->sequenceCursor = boss1_dragon_sequence_remap_table[this->sequenceCursor];
             break;
@@ -1664,7 +1664,7 @@ void TBoss1Dragon::start_rumble() {
 }
 
 void TBoss1Dragon::apply_foot_step_attack(int side) {
-    DragonAttackParams params = TBoss1Dragon::foot_step_attack_params;
+    DragonAttackParams params = foot_step_attack_params;
     Vec *a;
     Vec *b;
 
@@ -1677,7 +1677,7 @@ void TBoss1Dragon::apply_foot_step_attack(int side) {
         b = &this->node_positions[4];
     }
     reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         emit_enemy_effect(a, &params, this->attack_history);
         emit_enemy_effect(b, &params, this->attack_history);
@@ -1704,7 +1704,7 @@ void TBoss1Dragon::apply_landing_attack() {
     copy_dragon_attack_params(&stack, &boss1_dragon_attack_sphere_params);
     stack.radius = boss1_dragon_behavior_params[0]->landing_attack_radius;
     this->reload_stats_for_phase(boss1_dragon_behavior_params[0]);
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         this->emit_effect_at_position(&stack);
         break;
@@ -1717,7 +1717,7 @@ void TBoss1Dragon::apply_landing_attack() {
 
 void TBoss1Dragon::apply_head_fall_attack() {
     reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         emit_effect_at_position(&boss1_dragon_head_fall_attack_params);
         break;
@@ -1760,7 +1760,7 @@ void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
         VecCopy(&pos, &base);
         pos.x = __fmadds(s0, d, pos.x);
         pos.z = __fmadds(s1, d, pos.z);
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             emit_enemy_effect(&pos, &fx, this->attack_history);
             break;
@@ -1788,7 +1788,7 @@ void TBoss1Dragon::sweep_head_fall_spheres_late() {
 
 void TBoss1Dragon::apply_ground_impact_attack() {
     reload_impact_stats();
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         this->emit_effect_at_position(&boss1_dragon_ground_impact_params);
         break;
@@ -1816,7 +1816,7 @@ void TBoss1Dragon::sweep_death_body_attack() {
     copy_dragon_attack_params(&params, &boss1_dragon_head_fall_attack_params);
     VecCopy(&pos, &this->node_positions[12]);
     params.radius = 15.0f;
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         emit_enemy_effect(&pos, &params, this->attack_history);
         break;
@@ -1828,7 +1828,7 @@ void TBoss1Dragon::sweep_death_body_attack() {
     pts[0] = &this->node_positions[7];
     pts[1] = &this->node_positions[9];
     for (i = 0; i < 2; i++) {
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             emit_enemy_effect(pts[i], &params, this->attack_history);
             break;
@@ -1843,7 +1843,7 @@ void TBoss1Dragon::sweep_death_body_attack() {
     pts[2] = &this->node_positions[16];
     pts[3] = &this->node_positions[17];
     for (i = 0; i < 4; i++) {
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             emit_enemy_effect(pts[i], &params, this->attack_history);
             break;
@@ -1860,7 +1860,7 @@ void TBoss1Dragon::apply_trail_attack() {
     if ((moko_hill != NULL) && moko_hill->is_dragon_trail_damaging()) {
         DragonAttackParams params = dragon_breath_attack_params;
         params.attack.power = boss1_dragon_behavior_params[0]->trail_attack_power;
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             TObjEneDD::setup_instance(this, &this->position, &params, this->attack_history);
             return;
@@ -1875,7 +1875,7 @@ void TBoss1Dragon::deliver_breath_attack(Vec *position, AreaAttackHistory *attac
     DragonAttackParams params = dragon_fireball_attack_params;
     params.attack.power = boss1_dragon_behavior_params[0]->breath_attack_power;
     params.attack.kind = this->attack_kind;
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         TObjEneDD::setup_instance(this, position, &params, attack_history);
         return;
@@ -1889,7 +1889,7 @@ void TBoss1Dragon::apply_fireball_impact_damage(Vec *position) {
     DragonAttackParams params = dragon_fireball_impact_damage_params;
     params.attack.power = boss1_dragon_behavior_params[0]->fireball_impact_power;
     params.attack.kind = this->attack_kind;
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         TObjEneDD::setup(this, position, &params);
         return;
@@ -2002,7 +2002,7 @@ void TBoss1Dragon::hold_captured_player() {
             return;
         }
     }
-    TBoss1Dragon::clearControlOverride();
+    clearControlOverride();
 }
 
 void TBoss1Dragon::release_held_player() {
@@ -2316,7 +2316,7 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
         this->beginHeightTransition();
         this->flags &= ~0xE80;
         this->stateStep = 0;
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             this->fallVelocity = 5.0f + TObjBoss2Tunnel::calc_scaled_value(256, 0.8f);
             break;
@@ -2338,7 +2338,7 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
                 next = 1;
             } else if (this->is_destination_ahead()) {
                 next = 1;
-            } else if (TBoss1Dragon::isV2Mode() >= 1 && this->stateStep >= 600) {
+            } else if (isV2Mode() >= 1 && this->stateStep >= 600) {
                 next = 1;
             }
         } else if (ticks >= 300) {
@@ -2374,7 +2374,7 @@ void TBoss1Dragon::update_walking_state(u32 reason) {
         this->saveTargetDestination();
         break;
     case ENEMY_STATE_UPDATE:
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             scale = 0.8f;
             break;
@@ -2689,7 +2689,7 @@ void TBoss1Dragon::update_flight_state(u32 reason) {
         old = this->flags;
         this->flags = old & ~0xE80;
         this->update_velocity();
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             this->curve0.init(0.1f, -0.1f, this->destination_distance, 2.0f);
             break;
@@ -2707,7 +2707,7 @@ void TBoss1Dragon::update_flight_state(u32 reason) {
             var = -var;
             this->airTurnDirection = -1;
         }
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             this->curve1.init(16.0f, -16.0f, (f32)var, 512.0f);
             break;
@@ -3141,13 +3141,13 @@ void TBoss1Dragon::handleFallState(u32 reason) {
         switch (this->stateStep) {
         case 0:
             if (this->frame > 18.0f) {
-                this->fallVelocity += TBoss1Dragon::gravity_accel;
+                this->fallVelocity += gravity_accel;
                 this->height += this->fallVelocity;
             }
             this->heightOffset = (this->defaultHeightOffset + ((this->height - this->rootHeight) - this->position.y));
             return;
         case 1:
-            this->fallVelocity += TBoss1Dragon::gravity_accel;
+            this->fallVelocity += gravity_accel;
             this->height += this->fallVelocity;
             ground_y = this->position.y;
             root_height = this->rootHeight;
@@ -3638,7 +3638,7 @@ void TBoss1Dragon::update_burrow_outward_run(u32 reason) {
         this->impactAge = 0;
         this->rootHeight = this->calc_burrow_speed();
         this->moko_hill->start();
-        if (TBoss1Dragon::isV2Mode() == 1 && this->burrow_run_count == 2) {
+        if (isV2Mode() == 1 && this->burrow_run_count == 2) {
             this->burrow_run_count += 1;
             this->rootHeight = this->calc_burrow_speed();
             this->burrow_run_count -= 1;
@@ -3953,7 +3953,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
         this->breath_particles[0] = 0;
         play_cue_stream_file("dradeath.adx");
         TWindowCtrl::suppress_all_slots();
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             cam.index = 0;
             cam.bank = 2;
@@ -4016,7 +4016,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                 rotate_xz_pair_by_angle(&v.x, &v.z, this->rotation.y);
                 vec3_add_to(&v, &this->position);
                 reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
-                switch (TBoss1Dragon::isV2Mode()) {
+                switch (isV2Mode()) {
                 case 0:
                     emit_effect(&v, &eff1);
                     break;
@@ -4034,7 +4034,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                 rotate_xz_pair_by_angle(&v.x, &v.z, this->rotation.y);
                 vec3_add_to(&v, &this->position);
                 reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
-                switch (TBoss1Dragon::isV2Mode()) {
+                switch (isV2Mode()) {
                 case 0:
                     emit_effect(&v, &eff2);
                     break;
@@ -4724,7 +4724,7 @@ void TBoss1Dragon::update_appearance_state(u32 reason) {
         this->height = 0.0f;
         this->heightOffset = this->defaultHeightOffset;
         this->breath_particles[0] = 0;
-        switch (TBoss1Dragon::isV2Mode()) {
+        switch (isV2Mode()) {
         case 0:
             this->stateStep = 1;
             break;
@@ -5115,7 +5115,7 @@ void TBoss1Dragon::render() {
             pop_matrix();
         }
         set_texture_list(this->texlist);
-        TObjEneDD::enable_model_depth_write();
+        enable_model_depth_write();
         saved_model_render_flags = model_render_flags;
         set_material_alpha_compare_reference(0);
         state = this->mode;
@@ -5287,7 +5287,7 @@ void TBoss1Dragon::render_low_detail() {
 }
 
 s32 TBoss1Dragon::isV2Mode() {
-    return TObjEneDD::check_v2_mode() ? 1 : 0;
+    return check_v2_mode() ? 1 : 0;
 }
 
 void copy_xyz(void *dst, void *src) {

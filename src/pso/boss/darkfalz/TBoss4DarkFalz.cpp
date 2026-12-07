@@ -220,13 +220,13 @@ void TBoss4DarkFalz::load_resources() {
     BmlResource *resource = new BmlResource(5, &darkfalz_dat_resource_descriptor, 0, 0, NULL);
     darkfalz_dat_resource = resource;
     if (resource != NULL) {
-        TBoss4DarkFalz::init_uro_link();
+        init_uro_link();
         load_online_ending_resource();
     }
 }
 
 void TBoss4DarkFalz::cleanup_global() {
-    TBoss4DarkFalz::free_global_instance();
+    free_global_instance();
     release_uro_link();
     delete darkfalz_dat_resource;
     darkfalz_dat_resource = NULL;
@@ -273,7 +273,7 @@ void handle_6x19_dark_falz_actions(game_subcommand *subcommand) {
 }
 
 TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
-    m_name = TBoss4DarkFalz::name;
+    m_name = name;
     reset_child_ids();
     if (set_data->child_count != 512) {
         return;
@@ -296,9 +296,9 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     actorFlags |= 0x02000000;
     update_visible_flag();
     active_player_count = count_active_players();
-    TBoss4DarkFalz::type1_instance = 0;
-    TBoss4DarkFalz::type2_instance = 0;
-    TBoss4DarkFalz::type3_instance = 0;
+    type1_instance = 0;
+    type2_instance = 0;
+    type3_instance = 0;
     intro_tower = NULL;
     fade = create_boss4_fade();
     minions_spawned = 0;
@@ -331,7 +331,7 @@ TBoss4DarkFalz::~TBoss4DarkFalz() {
     }
     end_player_camera_pans();
     restore_player_cameras();
-    if (!TBoss4DarkFalz::is_online_or_split_screen()) {
+    if (!is_online_or_split_screen()) {
         stop_audio_streams();
     }
     object = fade;
@@ -339,17 +339,17 @@ TBoss4DarkFalz::~TBoss4DarkFalz() {
         object->queue_destruction();
         fade = NULL;
     }
-    if (TBoss4DarkFalz::type1_instance != NULL) {
-        TBoss4DarkFalz::type1_instance->queue_destruction();
-        TBoss4DarkFalz::type1_instance = NULL;
+    if (type1_instance != NULL) {
+        type1_instance->queue_destruction();
+        type1_instance = NULL;
     }
-    if (TBoss4DarkFalz::type2_instance != NULL) {
-        TBoss4DarkFalz::type2_instance->queue_destruction();
-        TBoss4DarkFalz::type2_instance = NULL;
+    if (type2_instance != NULL) {
+        type2_instance->queue_destruction();
+        type2_instance = NULL;
     }
-    if (TBoss4DarkFalz::type3_instance != NULL) {
-        TBoss4DarkFalz::type3_instance->queue_destruction();
-        TBoss4DarkFalz::type3_instance = NULL;
+    if (type3_instance != NULL) {
+        type3_instance->queue_destruction();
+        type3_instance = NULL;
     }
     dark_falz_controller_instance = 0;
 }
@@ -730,9 +730,9 @@ s32 TBoss4DarkFalz::is_active() {
     int active;
 
     active = 0;
-    if (TBoss4DarkFalz::get_instance() != NULL) {
-        if (TBoss4DarkFalz::get_instance()->get_state() != BOSS4_TYPE1_STATE_DEAD) {
-            if (TBoss4DarkFalz::get_instance()->get_state() != BOSS4_TYPE1_STATE_WAITKILL) {
+    if (get_instance() != NULL) {
+        if (get_instance()->get_state() != BOSS4_TYPE1_STATE_DEAD) {
+            if (get_instance()->get_state() != BOSS4_TYPE1_STATE_WAITKILL) {
                 active = 1;
             }
         }

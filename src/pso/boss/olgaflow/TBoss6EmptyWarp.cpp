@@ -27,7 +27,7 @@ void *TBoss6EmptyWarp::create() {
 }
 
 TBoss6EmptyWarp::TBoss6EmptyWarp(TObject *parent) : TObject(parent) {
-    m_name = TBoss6EmptyWarp::name;
+    m_name = name;
     TBoss6PlotFalz::freeze_all_players();
     warp_delay = 0;
 }
@@ -43,7 +43,7 @@ void TBoss6EmptyWarp::run_task() {
     }
     warp_delay += 1;
     if (warp_delay > 3) {
-        TBoss6EmptyWarp::init_warp();
+        init_warp();
         if (TBoss6Thanks::is_ship_door_ready()) {
             TBoss6Thanks::create();
             play_area_music("T2.adx");

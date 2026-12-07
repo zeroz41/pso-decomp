@@ -40,7 +40,7 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
     BmlResource *archive;
     s32 i;
 
-    this->m_name = TObjDFDemo2::name;
+    this->m_name = name;
     VecCopy(&this->camera_position, position);
     this->angle = angle;
     this->variant = variant;
@@ -49,7 +49,7 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
         int id = boss4_zanzo_bml_index_table[i]; // an int BML index, not the table's s32
         this->parts[i].model = get_bml_model(archive, id);
         this->parts[i].texlist = get_bml_texlist(archive, id);
-        this->parts[i].motion = get_bml_motion(archive, TObjDFDemo2::motion_index_table[i]);
+        this->parts[i].motion = get_bml_motion(archive, motion_index_table[i]);
     }
     this->frame = -0.5f;
     activate_camera_mode(CAMERA_MODE_SCRIPTED);

@@ -16,7 +16,7 @@ void *TBoss4CheckEmpty::create() {
 }
 
 TBoss4CheckEmpty::TBoss4CheckEmpty(TObject *parent) : TObject(parent) {
-    m_name = TBoss4CheckEmpty::name;
+    m_name = name;
     m_wait_frames = 0;
 }
 

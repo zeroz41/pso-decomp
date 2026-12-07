@@ -47,7 +47,7 @@ void TBoss8DragonPart::run_task() {
             this->lobby_state = 1;
         }
     }
-    teammate_state = TObjEneDD::query_teammate_state();
+    teammate_state = query_teammate_state();
     this->update_attack_stat_status();
     this->update_defense_stat_status();
     if (teammate_state == 0) {

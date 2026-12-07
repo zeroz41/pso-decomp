@@ -52,7 +52,7 @@ TBoss8DragonEffTail::TBoss8DragonEffTail(TBoss8Dragon *dragon, Vec *nodes)
     CollisionBody *data;
     s32 i;
     data = boss8_dragon_eff_tail_init_data;
-    m_name = TBoss8DragonEffTail::name;
+    m_name = name;
     for (i = 1; i < 17; i++) {
         copy_collision_body(&bodies[i], data);
     }

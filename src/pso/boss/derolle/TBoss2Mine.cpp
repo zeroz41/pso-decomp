@@ -81,7 +81,7 @@ void TBoss2Mine::free_resources() {}
 
 TBoss2Mine::TBoss2Mine(TObject *parent, u16 entity_id, s32 set_index, s32 variant) : TObjEneDD(parent) {
     TBoss2DeRolLe *boss;
-    m_name = TBoss2Mine::name;
+    m_name = name;
     boss = TBoss2DeRolLe::get_instance();
     if (boss != 0) {
         init_common_from(boss);
@@ -370,7 +370,7 @@ void TBoss2Mine::render() {
     }
     set_texture_list(texlist);
     saved_model_render_flags = model_render_flags;
-    TObjEneDD::enable_model_depth_write();
+    enable_model_depth_write();
     toggle_particle_effect();
     set_node_offsets();
     push_matrix();

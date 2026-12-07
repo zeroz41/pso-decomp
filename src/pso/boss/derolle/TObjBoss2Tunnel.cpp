@@ -100,7 +100,7 @@ void TObjBoss2Tunnel::clear_target_flags() {
     NJS_OBJECT *first;
     NJS_OBJECT *second;
 
-    TObjBoss2Tunnel::global_flags = 0;
+    global_flags = 0;
     first = boss2_common_resource->models[10].model->child->sibling;
     boss2_tunnel_slide_node_a = first;
     second = first->sibling;
@@ -116,45 +116,45 @@ void *TObjBoss2Tunnel::create() {
 void TObjBoss2Tunnel::free_state() {}
 
 void TObjBoss2Tunnel::request_fog_on() {
-    TObjBoss2Tunnel::global_flags |= 0x400;
+    global_flags |= 0x400;
 }
 
 void TObjBoss2Tunnel::request_fog_restore() {
-    TObjBoss2Tunnel::global_flags |= 0x800;
+    global_flags |= 0x800;
 }
 
 void TObjBoss2Tunnel::start_sway_negative_x() {
-    TObjBoss2Tunnel::global_flags |= 0x1000;
-    TObjBoss2Tunnel::global_flags &= ~0x2000;
+    global_flags |= 0x1000;
+    global_flags &= ~0x2000;
 }
 
 void TObjBoss2Tunnel::start_sway_positive_x() {
-    TObjBoss2Tunnel::global_flags |= 0x2000;
-    TObjBoss2Tunnel::global_flags &= ~0x1000;
+    global_flags |= 0x2000;
+    global_flags &= ~0x1000;
 }
 
 void TObjBoss2Tunnel::stop_sway() {
-    TObjBoss2Tunnel::global_flags &= 0xFFFFCFFF;
+    global_flags &= 0xFFFFCFFF;
 }
 
 s32 TObjBoss2Tunnel::is_active() {
-    return TObjBoss2Tunnel::global_flags & 1;
+    return global_flags & 1;
 }
 
 void TObjBoss2Tunnel::request_scroll_start() {
-    TObjBoss2Tunnel::global_flags |= 0x100;
+    global_flags |= 0x100;
 }
 
 void TObjBoss2Tunnel::request_brake() {
-    TObjBoss2Tunnel::global_flags |= 0x200;
+    global_flags |= 0x200;
 }
 
 TObjBoss2Tunnel::TObjBoss2Tunnel(TObject *parent) : TObject(parent) {
     s32 i;
     s32 j;
-    m_name = TObjBoss2Tunnel::name;
+    m_name = name;
     state = 0;
-    TObjBoss2Tunnel::global_flags = 0;
+    global_flags = 0;
     segment_pos = 0.0f;
     scroll_speed = 0.0f;
     queue_pos = 0;
@@ -231,12 +231,12 @@ void TObjBoss2Tunnel::shift_queue_push_next() {
 
 void TObjBoss2Tunnel::enable_fog() {
     TFogCtrl::update_all(0xB, 1);
-    TObjBoss2Tunnel::global_flags |= 2;
+    global_flags |= 2;
 }
 
 void TObjBoss2Tunnel::restore_fog() {
     TFogCtrl::update_all(saved_fog, 1);
-    TObjBoss2Tunnel::global_flags |= 4;
+    global_flags |= 4;
 }
 
 s32 TObjBoss2Tunnel::current_texture_index() {
@@ -255,11 +255,11 @@ s32 TObjBoss2Tunnel::is_swaying() {
 }
 
 s32 TObjBoss2Tunnel::is_swaying_negative_x() {
-    return (TObjBoss2Tunnel::global_flags >> 12U) & 1;
+    return (global_flags >> 12U) & 1;
 }
 
 s32 TObjBoss2Tunnel::is_swaying_positive_x() {
-    return (TObjBoss2Tunnel::global_flags >> 13U) & 1;
+    return (global_flags >> 13U) & 1;
 }
 
 void TObjBoss2Tunnel::update_particles() {
@@ -347,9 +347,9 @@ void TObjBoss2Tunnel::run_task() {
     }
     switch (state) {
     case 0:
-        TObjBoss2Tunnel::request_scroll_start();
-        if (TObjBoss2Tunnel::global_flags & 0x100) {
-            TObjBoss2Tunnel::global_flags &= ~0x100;
+        request_scroll_start();
+        if (global_flags & 0x100) {
+            global_flags &= ~0x100;
             state = 1;
         }
         break;
@@ -387,8 +387,8 @@ void TObjBoss2Tunnel::run_task() {
             }
             copy_ring_buffer_window();
         }
-        if (TObjBoss2Tunnel::global_flags & 0x200) {
-            TObjBoss2Tunnel::global_flags &= ~0x200;
+        if (global_flags & 0x200) {
+            global_flags &= ~0x200;
             state = 3;
             shift_index = 0;
             brake_end = 4400.0f - (0.5f * (scroll_speed * scroll_speed)) / 0.02f;
@@ -456,17 +456,17 @@ void TObjBoss2Tunnel::run_task() {
         play_persistent_sound(0x4003B20C, this, NULL, 0, 0);
     }
     update_particles();
-    if (TObjBoss2Tunnel::global_flags & 2) {
-        TObjBoss2Tunnel::global_flags &= ~2;
-        TObjBoss2Tunnel::global_flags |= 1;
-    } else if (TObjBoss2Tunnel::global_flags & 4) {
-        TObjBoss2Tunnel::global_flags &= ~4;
-        TObjBoss2Tunnel::global_flags &= ~1;
+    if (global_flags & 2) {
+        global_flags &= ~2;
+        global_flags |= 1;
+    } else if (global_flags & 4) {
+        global_flags &= ~4;
+        global_flags &= ~1;
     }
     switch (fog_state) {
     case 0:
-        if (TObjBoss2Tunnel::global_flags & 0x400) {
-            TObjBoss2Tunnel::global_flags &= ~0x400;
+        if (global_flags & 0x400) {
+            global_flags &= ~0x400;
             fog_state = 1;
             fog_timer = 0;
             fog_step = 0;
@@ -490,8 +490,8 @@ void TObjBoss2Tunnel::run_task() {
         }
         break;
     case 2:
-        if (TObjBoss2Tunnel::global_flags & 0x800) {
-            TObjBoss2Tunnel::global_flags &= ~0x800;
+        if (global_flags & 0x800) {
+            global_flags &= ~0x800;
             fog_state = 3;
             fog_timer = 0;
             fog_step = 0;
@@ -515,7 +515,7 @@ void TObjBoss2Tunnel::run_task() {
         }
         break;
     }
-    if (!TObjBoss2Tunnel::is_active()) {
+    if (!is_active()) {
         f32 d = segment_pos;
         Boss2TunnelColor *a = &boss2_tunnel_color_table[segment_queue[2]];
         Boss2TunnelColor *b = &boss2_tunnel_color_table[segment_queue[3]];

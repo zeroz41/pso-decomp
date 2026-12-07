@@ -30,7 +30,7 @@ TBoss6DPB *TBoss6Type2::create_dpb(TObject *parent, const Vec *position, f32 rad
 }
 
 TBoss6DPB::TBoss6DPB(TObject *parent, const Vec *position, f32 radius) : TObject(parent) {
-    m_name = TBoss6DPB::class_name;
+    m_name = class_name;
 
     owner = (TBoss6Type2 *)parent;
     VecCopy(&this->position, position);
@@ -108,7 +108,7 @@ TDPBShower *create_TDPBShower(TObject *parent, const Vec *position) {
 }
 
 TDPBShower::TDPBShower(TObject *parent, const Vec *pos) : TObject(parent) {
-    m_name = TDPBShower::class_name;
+    m_name = class_name;
     m_countdown = 5;
     VecCopy(&position, pos);
     position.y += 300.0f;

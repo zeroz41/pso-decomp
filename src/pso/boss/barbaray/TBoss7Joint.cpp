@@ -53,7 +53,7 @@ void TBoss7Joint::refresh_target() {}
 void TBoss7Joint::dispatch_action(u32, s32) {}
 
 TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, s32 index) : TObjEneDD(parent) {
-    m_name = TBoss7Joint::name;
+    m_name = name;
     init_common_from(static_cast<TObjBase *>(parent));
     entity_id = id;
     this->set_index = set_index;

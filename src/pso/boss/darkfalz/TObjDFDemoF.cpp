@@ -38,10 +38,10 @@ TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
     BmlResource *archive;
     s32 i;
 
-    this->m_name = TObjDFDemoF::name;
+    this->m_name = name;
     archive = TBoss4DarkFalz::get_dat_resource();
-    for (i = 0; i < ARRAY_COUNT(TObjDFDemoF::bml_model_id_table); i++) {
-        int id = TObjDFDemoF::bml_model_id_table[i];
+    for (i = 0; i < ARRAY_COUNT(bml_model_id_table); i++) {
+        int id = bml_model_id_table[i];
         this->models[i] = get_bml_model(archive, id);
         this->textures[i] = get_bml_texlist(archive, id);
         if (df_demof_motion_ids[i] < 0) {

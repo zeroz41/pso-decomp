@@ -50,7 +50,7 @@ TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
 }
 
 TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind) : TObjCollidable(parent) {
-    m_name = TBoss6RockChase::name;
+    m_name = name;
     owner = parent;
     this->size_kind = size_kind;
     delay = (s32)(15.0f * ((1.0f / 32768.0f) * (f32)rand()));

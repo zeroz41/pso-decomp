@@ -93,7 +93,7 @@ s32 TBoss6Thanks::try_dispatch_darkfalz_phase() {
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_equipment()) {
         return 0;
     }
-    TBoss6Thanks::dispatch_darkfalz_phase();
+    dispatch_darkfalz_phase();
     return 1;
 }
 
@@ -114,7 +114,7 @@ void *TBoss6Thanks::create() {
 
 TBoss6Thanks::TBoss6Thanks(TObject *parent) : TObject(parent) {
     BmlResource *archive;
-    m_name = TBoss6Thanks::class_name;
+    m_name = class_name;
     archive = TBoss6PlotFalz::get_scene_archive();
     model0 = get_bml_model(archive, 7);
     texture0 = get_bml_texlist(archive, 7);
@@ -134,7 +134,7 @@ TBoss6Thanks::TBoss6Thanks(TObject *parent) : TObject(parent) {
 }
 
 TBoss6Thanks::~TBoss6Thanks() {
-    TBoss6Thanks::mark_thanks_shown();
+    mark_thanks_shown();
     destroy_effects();
 }
 

@@ -69,7 +69,7 @@ TBoss6Mine *TBoss6Mine::create(TBoss6MineSetData *set_data) {
 TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
     f32 f;
-    m_name = TBoss6Mine::class_name;
+    m_name = class_name;
     owner = set_data->owner;
     VecCopy(&position, &set_data->origin);
     VecCopy(&target_pos, &set_data->offset);
@@ -86,7 +86,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     texlist = 0;
     model = 0;
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
-    init_collision_body_parts(this, TBoss6Mine::collision_body_template, 1);
+    init_collision_body_parts(this, collision_body_template, 1);
     VecCopy(&body_center, &position);
     velocity.z = 0.0f;
     velocity.y = 0.0f;

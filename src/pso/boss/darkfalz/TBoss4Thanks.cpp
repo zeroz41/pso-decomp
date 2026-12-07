@@ -72,7 +72,7 @@ s32 TBoss4Thanks::check_ready() {
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_item()) {
         return 0;
     }
-    TBoss4Thanks::dispatch_main_phase();
+    dispatch_main_phase();
     return 1;
 }
 
@@ -94,7 +94,7 @@ void *TBoss4Thanks::create() {
 
 TBoss4Thanks::TBoss4Thanks(TObject *parent) : TObject(parent) {
     BmlResource *archive;
-    m_name = TBoss4Thanks::class_name;
+    m_name = class_name;
     archive = TBoss4DarkFalz::get_dat_resource();
     this->model = get_bml_model(archive, 1);
     this->texture_list = get_bml_texlist(archive, 1);
@@ -110,7 +110,7 @@ TBoss4Thanks::TBoss4Thanks(TObject *parent) : TObject(parent) {
 }
 
 TBoss4Thanks::~TBoss4Thanks() {
-    TBoss4Thanks::mark_thanks_shown();
+    mark_thanks_shown();
     destroy_effects();
 }
 

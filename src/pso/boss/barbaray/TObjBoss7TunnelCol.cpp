@@ -483,7 +483,7 @@ void TObjBoss7TunnelSegment::update_collision() {
 }
 
 TObjBoss7TunnelCol::TObjBoss7TunnelCol(TObject *parent) : TObjCollidable(parent) {
-    m_name = TObjBoss7TunnelCol::name;
+    m_name = name;
     copy_collision_body(&collision_body, &TObjBoss7TunnelCol::col_desc);
     position.x = 85.0f;
     position.y = 0.0f;

@@ -305,7 +305,7 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     s32 i;
     s32 j;
 
-    m_name = TBoss4Type1::name;
+    m_name = name;
     add_target_attributes(8);
     owner = set_data->owner;
     apply_set_data(&set_data->entry);
