@@ -861,7 +861,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
     if (player == 0) {
         return 0;
     }
-    if (TItemData::is_item_usable(player, this)) {
+    if (is_item_usable(player, this)) {
         result |= 2;
     }
     if (is_wrapped()) {

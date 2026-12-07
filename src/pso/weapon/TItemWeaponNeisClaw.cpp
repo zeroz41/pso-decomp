@@ -145,7 +145,7 @@ void TObjPlayer::spawn_fire_explosion(TItemWeapon *weapon, const Vec *position) 
 void TObjPlayer::spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity) {
     TItemWeapon *weapon = (TItemWeapon *)find_item_by_id(id);
     if (weapon != NULL) {
-        TObjPlayer::spawn_fire_explosion(weapon, &hit->target->bodies[hit->body].center);
+        spawn_fire_explosion(weapon, &hit->target->bodies[hit->body].center);
     }
 }
 

@@ -81,7 +81,7 @@ TItemList *TItemList::find_item_by_id() {
     TItemList *found;
     TItem *owner;
     for (node = (TItemList *)m_down; node != NULL; node = (TItemList *)node->m_next) {
-        if (TItemList::is_item_valid(node)) {
+        if (is_item_valid(node)) {
             owner = node->get_owner_if_alive();
             if (owner != NULL) {
                 if (inventory_search_item_id == owner->get_item_id()) {
@@ -127,7 +127,7 @@ TItemList *TItemList::find_inventory_item_matching_data() {
     TItemList *found;
     TItem *owner;
     for (node = (TItemList *)m_down; node != NULL; node = (TItemList *)node->m_next) {
-        if (TItemList::is_item_valid(node)) {
+        if (is_item_valid(node)) {
             owner = node->get_owner_if_alive();
             if (owner != NULL) {
                 owner->copy_to_item_data(&data);
@@ -152,7 +152,7 @@ void TItemList::count_items_recursive() {
 
     down = (TItemList *)m_down;
     while (down != NULL) {
-        if (TItemList::is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL)) {
+        if (is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL)) {
             temp->copy_to_item_data(&item_data);
             if (item_identity_matches(&item_data, inventory_search_item_data)) {
                 inventory_walk_visit_count += 1;
@@ -167,7 +167,7 @@ void TItemList::unequip_invalid_items_recursive() {
     TItemList *n;
     TItem *o;
     for (n = (TItemList *)m_down; n != NULL; n = (TItemList *)n->m_next) {
-        if (TItemList::is_item_valid(n)) {
+        if (is_item_valid(n)) {
             o = n->get_owner_if_alive();
             if ((o != NULL) && o->is_equipped() && !o->is_unit() &&
                 (TObjPlayer::get_slot_value(item_reduce_target_player->equipped_items.items, o->get_attach_slot()) !=
@@ -185,7 +185,7 @@ void TItemList::collect_alive_owners() {
 
     down = (TItemList *)m_down;
     while (down != NULL) {
-        if (TItemList::is_item_valid(down)) {
+        if (is_item_valid(down)) {
             owner_if_alive = down->get_owner_if_alive();
             if (owner_if_alive != NULL) {
                 *player_owner_collect_cursor = owner_if_alive;
@@ -202,7 +202,7 @@ void TItemList::collect_item_owners_recursive() {
     TItemList *n;
     TItem *o;
     for (n = (TItemList *)m_down; n != NULL; n = (TItemList *)n->m_next) {
-        if (TItemList::is_item_valid(n)) {
+        if (is_item_valid(n)) {
             o = n->get_owner_if_alive();
             if ((o != NULL) && !o->is_at_tekker()) {
                 *player_owner_collect_cursor = o;
@@ -218,7 +218,7 @@ void TItemList::collect_equipped_weapons() {
     TItemList *n;
     TItem *o;
     for (n = (TItemList *)m_down; n != NULL; n = (TItemList *)n->m_next) {
-        if (TItemList::is_item_valid(n)) {
+        if (is_item_valid(n)) {
             o = n->get_owner_if_alive();
             if ((o != NULL) && o->is_equipped() && (o->get_item_type() == ITEM_TYPE_WEAPON)) {
                 o->copy_to_item_data(&player_item_collect_cursor->item);
@@ -237,7 +237,7 @@ void TItemList::count_owned_items() {
 
     down = (TItemList *)m_down;
     while (down != NULL) {
-        if (TItemList::is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL) &&
+        if (is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL) &&
             (temp->export_inventory_entry(owned_item_export_cursor) != 0)) {
             ++owned_item_export_cursor;
             inventory_walk_visit_count += 1;
@@ -251,7 +251,7 @@ void TItemList::collect_owner_fields_recursive() {
     TItemList *it;
     TItem *owner;
     for (it = (TItemList *)m_down; it != NULL; it = (TItemList *)it->m_next) {
-        if (TItemList::is_item_valid(it) && (owner = it->get_owner_if_alive()) != NULL) {
+        if (is_item_valid(it) && (owner = it->get_owner_if_alive()) != NULL) {
             *item_id_write_cursor++ = owner->get_item_id();
             inventory_walk_visit_count++;
         }
@@ -264,7 +264,7 @@ void TItemList::reduce_child_item_amounts() {
     TItemList *it;
     TObjPlayer *player;
     for (it = (TItemList *)m_down; it != NULL; it = (TItemList *)it->m_next) {
-        if (TItemList::is_item_valid(it)) {
+        if (is_item_valid(it)) {
             owner = it->get_owner_if_alive();
             if (owner != NULL && item_reduce_type == owner->get_item_type()) {
                 if (item_reduce_type == ITEM_TYPE_TOOL) {
@@ -284,7 +284,7 @@ void TItemList::reduce_owner_matched_items() {
     TItemList *it;
     TObjPlayer *player;
     for (it = (TItemList *)m_down; it != NULL; it = (TItemList *)it->m_next) {
-        if (TItemList::is_item_valid(it)) {
+        if (is_item_valid(it)) {
             owner = it->get_owner_if_alive();
             if (owner != NULL && item_reduce_type == owner->get_item_type() &&
                 item_reduce_group == owner->get_item_group()) {
@@ -319,7 +319,7 @@ void TItemList::destroy_subobjects_recursive() {
     TItem *o;
     p = (TItemList *)m_down;
     while (p != NULL) {
-        if (TItemList::is_item_valid(p)) {
+        if (is_item_valid(p)) {
             o = p->get_owner_if_alive();
             if (o != NULL && o->all_parents_unqueued_for_destruction()) {
                 o->destroy();

@@ -110,7 +110,7 @@ void TAdEnterPPPPassGC::update_password_input() {
     if ((text_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
         (text_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         delete[] buf;
-        TAdEnterPPPPassGC::set_password("");
+        set_password("");
         pending_dispatch_state = 2;
         password_entry_dispatch_state = 4;
         return;
@@ -153,7 +153,7 @@ void TAdEnterPPPPassGC::update_password_input() {
         }
     }
     if (select_cursor->confirmation_result() == 1 && password_entry_keyboard_control->is_confirmed()) {
-        TAdEnterPPPPassGC::set_password(buf);
+        set_password(buf);
         pending_dispatch_state = 3;
         password_entry_dispatch_state = 4;
     }

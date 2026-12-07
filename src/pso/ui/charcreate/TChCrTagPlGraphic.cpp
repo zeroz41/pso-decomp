@@ -34,7 +34,7 @@ void TChCrTagPlGraphic::create_matching_tags() {
     for (i = 0; i < ARRAY_COUNT(tag_player_graphic_match_value_table); i++) {
         for (j = 0; j < ARRAY_COUNT(tag_player_graphic_layout_table); j++) {
             if (tag_player_graphic_layout_table[j].m_depth == tag_player_graphic_match_value_table[i]) {
-                TChCrTagPlGraphic::create(j);
+                create(j);
             }
         }
     }

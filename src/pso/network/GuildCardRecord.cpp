@@ -226,11 +226,11 @@ s32 remove_com_card_by_id(u32 id) {
 
 void TLobby::reset_com_card_list() {
     com_card_entry_count = 0;
-    TLobby::clear_flag_bit2();
+    clear_flag_bit2();
 }
 
 void TLobby::reset_state() {
-    TLobby::reset_com_card_list();
+    reset_com_card_list();
 }
 
 #include "pso/network/GuildCardRecordHelpers.h"

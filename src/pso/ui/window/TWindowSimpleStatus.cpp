@@ -118,7 +118,7 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
     f32 scale;
     f32 f;
 
-    TObjPlayer *player = get_player_by_client_id(TWindowSimpleStatus::get_width());
+    TObjPlayer *player = get_player_by_client_id(get_width());
     if (player != 0) {
         f = player->get_photon_blast_charge();
     } else {

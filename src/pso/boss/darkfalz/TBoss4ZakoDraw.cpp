@@ -40,7 +40,7 @@ s32 TBoss4ZakoDraw::rotation_phase;
 
 void TBoss4ZakoDraw::render() {
     toggle_particle_effect();
-    TBoss4ZakoDraw::draw_queued();
+    draw_queued();
     end_effect_render();
 }
 
@@ -189,12 +189,12 @@ void TBoss4DarkFalz::release_uro_link() {
 }
 
 void TBoss4DarkFalz::init_uro_link() {
-    falz_zako_texture_list = get_bml_texlist(TBoss4DarkFalz::get_dat_resource(), 8);
-    NJS_OBJECT *child = get_bml_model(TBoss4DarkFalz::get_dat_resource(), 8)->child;
+    falz_zako_texture_list = get_bml_texlist(get_dat_resource(), 8);
+    NJS_OBJECT *child = get_bml_model(get_dat_resource(), 8)->child;
     child->evalflags &= ~NJD_EVAL_UNIT_ANG;
     if (child->model != NULL) {
         falz_zako_chunk_model = child->model;
         TBoss4ZakoDraw::rotation_phase = 0;
-        TBoss4DarkFalz::clear_uro_link_state();
+        clear_uro_link_state();
     }
 }

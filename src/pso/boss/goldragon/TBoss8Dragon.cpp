@@ -379,7 +379,7 @@ void TBoss8Dragon::get_camera_offsets(Vec *target_offset, Vec *eye_offset) {
 
     if (boss8_dragon_main_instance == NULL) {
         mode = 1;
-    } else if (TBoss8Dragon::find_target_enemy() != 0) {
+    } else if (find_target_enemy() != 0) {
         mode = 0;
     } else if (boss8_dragon_main_instance->mode == GOL_DRAGON_MODE_FADE_OUT) {
         mode = 1;
@@ -441,8 +441,8 @@ void TBoss8Dragon::load_resources() {
     boss8_dragon_capture_chunk_model.center[1] = 0.0f;
     boss8_dragon_capture_chunk_model.center[2] = 0.0f;
     boss8_dragon_capture_chunk_model.r = 0.0f;
-    TBoss8Dragon::clone_node_tree(boss8_dragon_resource->models->model, boss8_dragon_capture_model,
-                                  &boss8_dragon_capture_chunk_model);
+    clone_node_tree(boss8_dragon_resource->models->model, boss8_dragon_capture_model,
+                    &boss8_dragon_capture_chunk_model);
     boss8_dragon_capture_node = 0;
     boss8_dragon_breath_node = 60;
     boss8_dragon_node_origin.x = 0.0f;
@@ -1605,7 +1605,7 @@ void TBoss8Dragon::freeze_player_at_self() {
             return;
         }
     }
-    TBoss8Dragon::clear_player_control();
+    clear_player_control();
 }
 
 void TBoss8Dragon::release_grabbed_player() {
@@ -3478,7 +3478,7 @@ void TBoss8Dragon::update_death_state(s32 event) {
         }
         break;
     case ENEMY_STATE_OWNER_UPDATE:
-        TBoss8Dragon::update_all_parts();
+        update_all_parts();
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
@@ -4479,7 +4479,7 @@ void TBoss8Dragon::update_parts_burrow_state(s32 event) {
         send_action_packet(GOL_DRAGON_MODE_CONTROLLED_BURROW);
         break;
     case ENEMY_STATE_AI_DECIDE:
-        if (TBoss8Dragon::is_any_part_alive()) {
+        if (is_any_part_alive()) {
             this->pick_next_action();
         }
         break;
@@ -4492,8 +4492,7 @@ void TBoss8Dragon::update_parts_burrow_state(s32 event) {
         break;
     }
     case ENEMY_STATE_LEAVE:
-        TBoss8Dragon::place_parts_in_ring(boss8_dragon_behavior_params[0]->ints[4],
-                                          boss8_dragon_behavior_params[0]->ints[3], *p);
+        place_parts_in_ring(boss8_dragon_behavior_params[0]->ints[4], boss8_dragon_behavior_params[0]->ints[3], *p);
         this->clear_invulnerable();
         this->enable_body_collision();
         break;

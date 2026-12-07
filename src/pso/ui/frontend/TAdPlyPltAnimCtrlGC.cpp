@@ -55,7 +55,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case 1:
         if (this->frame >= ply_plt_anim_time_threshold_table[0]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(0)) != NULL) {
+            if ((p = get_table_value(0)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = 2;
@@ -63,7 +63,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case 2:
         if (this->frame >= ply_plt_anim_time_threshold_table[1]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(1)) != NULL) {
+            if ((p = get_table_value(1)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = 3;
@@ -71,7 +71,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case 3:
         if (this->frame >= ply_plt_anim_time_threshold_table[2]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(2)) != NULL) {
+            if ((p = get_table_value(2)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = 4;
@@ -79,7 +79,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case 4:
         if (this->frame >= ply_plt_anim_time_threshold_table[3]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(3)) != NULL) {
+            if ((p = get_table_value(3)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = 5;
@@ -87,7 +87,7 @@ void TAdPlyPltAnimCtrlGC::run_task() {
         break;
     case 5:
         if (this->frame >= ply_plt_anim_time_threshold_table[4]) {
-            if ((p = TAdPlyPltAnimCtrlGC::get_table_value(4)) != NULL) {
+            if ((p = get_table_value(4)) != NULL) {
                 p->start_anim_rect(&this->plate_position);
             }
             this->state = 6;

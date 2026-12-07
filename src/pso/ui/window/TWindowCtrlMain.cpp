@@ -414,7 +414,7 @@ void TWindowCtrlPlayer::start_countdown() {
 }
 
 void TWindowCtrlMain::reset_windows(void) {
-    TWindowCtrlMain::reset_all(0);
+    reset_all(0);
 }
 
 void TWindowCtrlMain::reset_all(s32) {
@@ -452,7 +452,7 @@ void TWindowCtrlMain::free_all_windows() {
         TWindowCtrlMain::screen_controller = NULL;
     }
     for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
-        TWindowCtrlMain::release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
+        release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
     if (TWindowCtrlMain::instance != NULL) {
         delete TWindowCtrlMain::instance;
@@ -461,8 +461,8 @@ void TWindowCtrlMain::free_all_windows() {
     if (root != NULL) {
         delete root;
     }
-    TWindowCtrlMain::free_shared_draw_context();
-    TWindowCtrlMain::free_window();
+    free_shared_draw_context();
+    free_window();
 }
 
 TWindowCtrlMain::TWindowCtrlMain() : TObject(tl_fadeafter) {
@@ -509,7 +509,7 @@ TWindowCtrlMain::~TWindowCtrlMain() {
         TWindowCtrlMain::screen_controller = NULL;
     }
     for (i = ARRAY_COUNT(TWindowCtrlMain::viewport_states) - 1; i >= 0; i--) {
-        TWindowCtrlMain::release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
+        release_ptr(&TWindowCtrlMain::viewport_states[i].window_root);
     }
     if (TWindowCtrlMain::instance != NULL) {
         delete TWindowCtrlMain::instance;

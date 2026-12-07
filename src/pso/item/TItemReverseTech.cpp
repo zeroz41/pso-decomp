@@ -101,7 +101,7 @@ void TItemReverseTech::init_scene() {
     set_fallback_main_phase(MAIN_PHASE_TITLE);
     set_queued_main_phase(MAIN_PHASE_TITLE);
     create_quad_sprites();
-    TItemReverseTech::create();
+    create();
     render_tick();
 }
 

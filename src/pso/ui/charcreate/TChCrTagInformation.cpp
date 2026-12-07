@@ -20,7 +20,7 @@ int TChCrCharSelect::get_selected_char() {
 }
 
 TChCrTagInformation *TChCrTagInformation::create_default() {
-    return TChCrTagInformation::create(0);
+    return create(0);
 }
 
 TChCrTagInformation *TChCrTagInformation::create(s32 index) {

@@ -271,7 +271,7 @@ void TWindowMenuInfomation::draw() {
 }
 
 void TWindowMenuInfomation::request_close() {
-    if (!(this->state_flags & 8) && !TWindowMenuInfomation::is_open()) {
+    if (!(this->state_flags & 8) && !is_open()) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state_flags = (u16)(this->state_flags | 4);
     }

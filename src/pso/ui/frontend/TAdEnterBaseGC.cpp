@@ -263,13 +263,13 @@ const char *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, s32 field) {
     if (TAdSinglePlyChrSelectGC::get_instance()->serial_number[0] != 0) {
         switch (field) {
         case 0:
-            return TAdEnterSerialAccessGC::serial_to_hex_string(TAdSinglePlyChrSelectGC::get_instance()->serial_number);
+            return serial_to_hex_string(TAdSinglePlyChrSelectGC::get_instance()->serial_number);
         case 1:
             return TAdSinglePlyChrSelectGC::get_instance()->access_key;
         case 2:
             return TAdSinglePlyChrSelectGC::get_instance()->password;
         }
-    } else if (serial_access_entered_value_table[field] == TAdEnterSerialAccessGC::get_serial_seed()) {
+    } else if (serial_access_entered_value_table[field] == get_serial_seed()) {
         switch (field) {
         case 0:
             return get_raw_serial_input_buffer();

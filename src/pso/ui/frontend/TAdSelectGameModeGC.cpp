@@ -82,7 +82,7 @@ void TAdSelectGameModeGC::run_task() {
         return;
     }
     if (cursor->confirmation_result() == 1) {
-        mode_data = TAdSelectGameModeGC::get_mode_data();
+        mode_data = get_mode_data();
         switch (mode_data) {
         case 0:
             TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();
@@ -97,22 +97,22 @@ void TAdSelectGameModeGC::run_task() {
 void TAdSelectGameModeGC::setup_views(void) {
     s32 mode_data;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-        mode_data = TAdSelectGameModeGC::get_mode_data();
+        mode_data = get_mode_data();
         switch (mode_data) {
         case 0:
-            TAdSelectGameModeGC::enable_camera();
+            enable_camera();
             return;
         case 1:
             set_split_screen_views(TAdMultiPlyChrSelectGC::count_selected_slots());
             return;
         }
     } else {
-        TAdSelectGameModeGC::enable_camera();
+        enable_camera();
     }
 }
 
 void TAdSelectGameModeGC::call_enable_camera() {
-    TAdSelectGameModeGC::enable_camera();
+    enable_camera();
 }
 
 void TAdSelectGameModeGC::render() {}

@@ -1211,7 +1211,7 @@ void TWindowKeyBoardBase::insert_character(u16 code) {
     if ((f & 0x80) && !((s32)code >= 'A' && (s32)code <= 'Z')) {
         return;
     }
-    if ((f & 0x100) && !TWindowKeyBoardBase::is_alnum(code)) {
+    if ((f & 0x100) && !is_alnum(code)) {
         return;
     }
     f = composition_flags;

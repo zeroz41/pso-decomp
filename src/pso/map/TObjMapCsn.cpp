@@ -46,14 +46,14 @@ TObjMapCsn::TObjMapCsn(TObject *parent, ObjectSetData *set_data) : TObjCollidabl
     half_depth = 0.5f * scale.z;
     collision_group.radius = half_width * half_width + half_depth * half_depth;
     collision_group.flags = set_params[1];
-    if (TObjMapCsn::get_collision_controller() != NULL) {
-        TObjMapCsn::get_collision_controller()->add_object(this);
+    if (get_collision_controller() != NULL) {
+        get_collision_controller()->add_object(this);
     }
 }
 
 TObjMapCsn::~TObjMapCsn() {
-    if (TObjMapCsn::get_collision_controller() != NULL) {
-        TObjMapCsn::get_collision_controller()->remove_object(this);
+    if (get_collision_controller() != NULL) {
+        get_collision_controller()->remove_object(this);
     }
 }
 

@@ -94,7 +94,7 @@ TWindowMessage *create_message_window_for_size(NJS_POINT2 *pos, NJS_POINT2 *size
 }
 
 TWindowMessage *TWindowMessage::create(const NJS_POINT2 *pos, const f32 *size, s32 rows) {
-    return TWindowMessage::create(pos, size, (u32)rows, 4);
+    return create(pos, size, (u32)rows, 4);
 }
 
 TWindowMessage *TWindowMessage::create(const NJS_POINT2 *position, const f32 *size, u32 rows, s32 client) {

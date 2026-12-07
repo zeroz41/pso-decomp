@@ -141,7 +141,7 @@ TLogo::~TLogo() {}
 void TLogo::run_task() {
     switch (state) {
     case 0:
-        if (TLogo::check_progressive_ready() != 0) {
+        if (check_progressive_ready() != 0) {
             if (is_logo_clear_flag_set()) {
                 vi_config = new TAdVIConfigGC(this);
                 state = 1U;

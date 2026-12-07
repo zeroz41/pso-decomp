@@ -1187,13 +1187,13 @@ void TObjPlayer::run_service_hold_state_phase(s16 phase) {
             set_motion();
             return;
         case 2:
-            TObjPlayer::service_hold_phase2_nop();
+            service_hold_phase2_nop();
             return;
         case 3:
             update_service_hold();
             return;
         case 8:
-            TObjPlayer::service_hold_phase8_nop();
+            service_hold_phase8_nop();
             return;
         case 5:
             this->send_6x52_animation_state();
@@ -1542,8 +1542,8 @@ void TObjPlayer::enter_death_state() {
             play_duel_result_stream("death.adx", 150);
         }
     }
-    if (this->is_locally_controlled() && !TObjPlayer::is_camera_mode_active() && !is_technique_ready()) {
-        if (TObjPlayer::is_multi_view()) {
+    if (this->is_locally_controlled() && !is_camera_mode_active() && !is_technique_ready()) {
+        if (is_multi_view()) {
             character_save_record = get_character_save_record((u16)(this->get_entity_id()));
             character_save_record->death_count += 1;
             return;
@@ -1623,8 +1623,8 @@ void TObjPlayer::check_reopen_return_city_window() {
                              !return_city_window->check_value_equals(TWindowReturnCity::class_name))) {
         this->return_city_window = NULL;
     }
-    if ((((pad_binding.is_button_pressed(BUTTON_A) && !TObjPlayer::is_camera_mode_active()) && !is_technique_ready()) &&
-         (!TObjPlayer::is_in_quest() || (TObjPlayer::is_in_quest() && (get_main_phase() == MAIN_PHASE_ONLINE)))) &&
+    if ((((pad_binding.is_button_pressed(BUTTON_A) && !is_camera_mode_active()) && !is_technique_ready()) &&
+         (!is_in_quest() || (is_in_quest() && (get_main_phase() == MAIN_PHASE_ONLINE)))) &&
         !is_controls_locked()) {
         this->create_return_city_window();
     }
@@ -2284,7 +2284,7 @@ void TObjPlayer::update_active_instance(int index) {
             return;
         }
         release_photon_blast_requests(shared_photon_blast_state);
-        admit_photon_blast_sequence(TObjPlayer::get_photon_blast_element(0), this);
+        admit_photon_blast_sequence(get_photon_blast_element(0), this);
     }
 }
 
@@ -2397,10 +2397,10 @@ void TObjPlayer::exit_photon_blast_action() {
         lock_on_cursor->target_part.actor_id = NO_ENTITY_ID;
     }
     this->photon_blast_gauge.reset_photon_blast_gauge();
-    if (TObjPlayer::is_online()) {
+    if (is_online()) {
         remove_photon_blast_participant(this->get_entity_id());
     } else {
-        TObjPlayer::update_photon_blast_state();
+        update_photon_blast_state();
     }
     if ((s32)this->action_state != PLAYER_ACTION_FREEZE) {
         this->protection.reset_lobby_model();
@@ -2485,7 +2485,7 @@ void TObjPlayer::enter_photon_blast_action() {
     this->phase = 0;
     this->set_action_state(PLAYER_ACTION_PHOTON_BLAST, this->query_equip());
     this->set_state_flags(0x80);
-    TObjPlayer::start_photon_blast(this->photon_blast_gauge.get_valid_index(), (u16)this->get_entity_id());
+    start_photon_blast(this->photon_blast_gauge.get_valid_index(), (u16)this->get_entity_id());
 }
 
 void handle_6x49_execute_photon_blast(game_subcommand *subcommand) {
@@ -2648,7 +2648,7 @@ void send_6x33_revive_player(u16 client_id, u16 target_id) {
 }
 
 void TObjPlayer::set_technique_level_clamped(TObjPlayer *player, u8 level, s16 tech) {
-    if (player->obj_isState3_324() && !TObjPlayer::is_invalid_slot(level) &&
+    if (player->obj_isState3_324() && !is_invalid_slot(level) &&
         level > player->technique_state.get_technique_level(tech)) {
         level = player->technique_state.get_technique_level(tech);
     }
@@ -2748,7 +2748,7 @@ void TObjPlayer::pay_tp_and_send_6x48_cast() {
             if (this->tp < 0) {
                 this->tp = 0;
             }
-            TObjPlayer::split_capped_value(this->technique_state.get_castable_technique_level(), &hi, &lo);
+            split_capped_value(this->technique_state.get_castable_technique_level(), &hi, &lo);
             pkt.init();
             pkt.header.client_id = get_entity_id();
             pkt.technique_number = tech;
@@ -2775,8 +2775,8 @@ s32 TObjPlayer::can_equip_item(s32 tech) {
 s32 TObjPlayer::can_start_technique(s32 tech) {
     if (technique_state.test_flag_2() || this->test_actor_flags(0x20006) || this->test_actor_flags(0x2000000) ||
         !this->test_action_mask(0x11E) || (tech == TECHNIQUE_RYUKER && !is_warp_enabled()) ||
-        (tech == TECHNIQUE_REVERSER && TObjPlayer::is_camera_mode_active()) ||
-        TObjPlayer::validate_and_clear_slot(&this->technique_state, tech) != 0 || !this->is_item_area_enabled_here()) {
+        (tech == TECHNIQUE_REVERSER && is_camera_mode_active()) ||
+        validate_and_clear_slot(&this->technique_state, tech) != 0 || !this->is_item_area_enabled_here()) {
         return 0;
     }
     return this->tp - calc_technique_parameters(tech, this->technique_state.get_cast_technique_level(tech),
@@ -2971,7 +2971,7 @@ void TObjPlayer::request_technique_cast() {
         ((TLockOnCursor *)lock_on_cursor)->set_cursor_pos(td->entity_id, td->index);
     }
     tech = technique_state.get_technique_id();
-    TObjPlayer::split_capped_value(technique_state.get_cast_technique_level(tech), &hi, &lo);
+    split_capped_value(technique_state.get_cast_technique_level(tech), &hi, &lo);
     if (this == NULL || !obj_isState2_324()) {
         m1.init();
         m1.header.client_id = get_entity_id();
@@ -3147,7 +3147,7 @@ void TObjPlayer::run_attack_stage3_phase(s16 phase) {
             this->try_apply_status_action_1();
             return;
         case 2:
-            TObjPlayer::check_attack_stage3_input();
+            check_attack_stage3_input();
             return;
         case 3:
             this->finish_attack_stage3();
@@ -4405,7 +4405,7 @@ void TObjPlayer::run_idle_state_phase(s16 phase) {
             check_idle_movement_request();
             return;
         case 3:
-            TObjPlayer::complete_idle_state();
+            complete_idle_state();
             return;
         case 8:
             idle_phase8_nop();
@@ -4420,7 +4420,7 @@ void TObjPlayer::run_idle_state_phase(s16 phase) {
             update_action();
             return;
         case 6:
-            TObjPlayer::exit_idle_state();
+            exit_idle_state();
             break;
         }
     }

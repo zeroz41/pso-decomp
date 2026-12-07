@@ -277,7 +277,7 @@ void TFogCtrl::load_entry_into_slot(s32 i, s32 entry) {
     s32 k;
     FogSlot *f = slots[i];
     f->entry = entry;
-    copy_fog_entry(&f->params, TFogCtrl::get_entry(entry));
+    copy_fog_entry(&f->params, get_entry(entry));
     f->scroll = FOG_ZERO;
     for (k = 0; k < ARRAY_COUNT(f->pad_48); k++) {
         f->pad_48[k] = 0;

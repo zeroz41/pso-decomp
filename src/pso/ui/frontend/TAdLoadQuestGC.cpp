@@ -52,17 +52,17 @@ TAdLoadQuestGC::~TAdLoadQuestGC() {
         quest_display = NULL;
     }
     for (u32 i = 0; i < ARRAY_COUNT(arrows); ++i) {
-        arrows[i] = TAdLoadQuestGC::get_text(2 - i);
+        arrows[i] = get_text(2 - i);
         if (arrows[i] != NULL)
             arrows[i]->queue_destruction();
     }
     for (u32 i = 0; i < 2; ++i) {
-        lines[i] = TAdLoadQuestGC::get_line(1 - i);
+        lines[i] = get_line(1 - i);
         if (lines[i] != NULL)
             lines[i]->queue_destruction();
     }
     for (u32 i = 0; i < ARRAY_COUNT(cells); ++i) {
-        cells[i] = TAdLoadQuestGC::get_cell(2 - i);
+        cells[i] = get_cell(2 - i);
         if (cells[i] != NULL)
             cells[i]->queue_destruction();
     }

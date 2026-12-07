@@ -747,7 +747,7 @@ void TObjEneBm5GibonU::handle_state(s32 msg) {
     case ENEMY_STATE_LEAVE:
         return;
     case ENEMY_STATE_UPDATE:
-        other = TObjEneBm5GibonU::find_pack_leader(group_id);
+        other = find_pack_leader(group_id);
         if (other) {
             leader_id = other->get_entity_id();
         }
@@ -1652,7 +1652,7 @@ void TObjEneBm5GibonU::action(s32 msg) {
         this->set_next_mode(8);
         this->requested_action = 9;
         this->substate = 0;
-        TObjEneBm5GibonU::find_pack_leader(this->group_id);
+        find_pack_leader(this->group_id);
         return;
     case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
@@ -2247,7 +2247,7 @@ void TObjEneBm5GibonU::render_debug() {
         end_effect_render();
         pop_matrix();
     }
-    other = TObjEneBm5GibonU::find_pack_leader(group_id);
+    other = find_pack_leader(group_id);
     if (other != 0) {
         debug_draw_line(&body_center, &other->body_center, 0xFFC0C0C0, 0xFF6060FF);
         return;

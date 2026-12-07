@@ -84,7 +84,7 @@ void TAdStorySelectGC::run_task() {
     story_select_cursor = cursor->selection_index();
     switch (cursor->confirmation_result()) {
     case 1:
-        switch (TAdStorySelectGC::get_story_select()) {
+        switch (get_story_select()) {
         case EPISODE_1:
             select_episode(EPISODE_1);
             break;

@@ -94,8 +94,8 @@ TAdEnterSerialAccessGC::TAdEnterSerialAccessGC(TObject *parent) : TAdEnterBaseGC
     if (load_and_verify_character_save(serial, access_key) != 0 && serial[0] != 0) {
         initialize_serial_input(serial);
         set_access_key(access_key);
-        set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 1);
-        set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 0);
+        set_entered_value(get_serial_seed(), 1);
+        set_entered_value(get_serial_seed(), 0);
     }
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
@@ -292,7 +292,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control = NULL;
             }
             strncpy(raw_serial_buffer, text, sizeof(raw_serial_buffer) - 1);
-            set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 0);
+            set_entered_value(get_serial_seed(), 0);
             next_state = 3;
             input_state = 5;
             break;
@@ -302,7 +302,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
                 keyboard_control = NULL;
             }
             strncpy(access_key_input_buffer, text, ACCESS_KEY_LENGTH + 1);
-            set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 1);
+            set_entered_value(get_serial_seed(), 1);
             next_state = 7;
             input_state = 5;
             break;

@@ -322,13 +322,13 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
         }
         for (m = 0; m < n; m++) {
             if (m == 1) {
-                TWindowDD::append_char(' ', buf, &pos);
+                append_char(' ', buf, &pos);
             }
             append_word_select_token(src->ids[m], buf, &pos);
         }
-        TWindowDD::append_char('?', buf, &pos);
+        append_char('?', buf, &pos);
         if (src->count > 2) {
-            TWindowDD::append_prompt_newline(buf, &pos);
+            append_prompt_newline(buf, &pos);
             append_word_select_token(src->ids[2], buf, &pos);
         }
         break;
@@ -348,21 +348,21 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
             append_word_select_token(id, buf, &pos);
         } else if (id == 0x2C7) {
             append_word_select_token(id, buf, &pos);
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[0xA58 / 4], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[0xA58 / 4], buf, &pos);
             k = 2;
         } else if (id >= 0x68C && id <= 0x697) {
             append_word_select_token(id, buf, &pos);
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[0xA4C / 4], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[0xA4C / 4], buf, &pos);
             k = 1;
         } else if (id == 0x698) {
-            TWindowDD::append_string(ws_word_strings[0xA4C / 4], buf, &pos);
+            append_string(ws_word_strings[0xA4C / 4], buf, &pos);
             k = 1;
         }
         if (n > 1) {
             i = src->ids[1];
-            TWindowDD::show_message_by_count(buf, &pos);
+            show_message_by_count(buf, &pos);
             if (k == 0) {
                 append_word_select_token(i, buf, &pos);
             } else {
@@ -372,11 +372,11 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     p = &ws_word_variant_lists[0];
                 }
-                TWindowDD::append_string(ws_word_strings[p->values[i - 0x5AC]], buf, &pos);
+                append_string(ws_word_strings[p->values[i - 0x5AC]], buf, &pos);
             }
         }
         if (n > 2) {
-            TWindowDD::show_message_by_count(buf, &pos);
+            show_message_by_count(buf, &pos);
             append_word_select_word(src, src->ids[2], buf, &pos);
         }
         if (n > 3) {
@@ -391,21 +391,21 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
         append_word_select_word(src, k, buf, &pos);
         if (k == 0x2C4) {
             mode = 0;
-            i = TWindowDD::get_player_battle_flag_state(player);
+            i = get_player_battle_flag_state(player);
         } else if (k == 0x2C7) {
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[0xA58 / 4], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[0xA58 / 4], buf, &pos);
             mode = 2;
-            if (TWindowDD::get_player_battle_flag_state(player) == 2) {
+            if (get_player_battle_flag_state(player) == 2) {
                 i = 3;
             } else {
                 i = 1;
             }
         } else if (k >= 0x68C && k <= 0x697) {
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[0xA4C / 4], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[0xA4C / 4], buf, &pos);
             mode = 1;
-            i = TWindowDD::get_player_battle_flag_state(k - 0x68C);
+            i = get_player_battle_flag_state(k - 0x68C);
         } else {
             mode = 3;
             if (k == 0x2C5) {
@@ -413,7 +413,7 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
             } else if (k == 0x2C6) {
                 i = 2;
             } else {
-                switch (ws_word_form_index[TWindowDD::clamp_range_2C9_552(k)]) {
+                switch (ws_word_form_index[clamp_range_2C9_552(k)]) {
                 case 0:
                     i = 0;
                     break;
@@ -432,7 +432,7 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
         if (n > 1) {
             s32 found;
             s32 j;
-            TWindowDD::show_message_by_count(buf, &pos);
+            show_message_by_count(buf, &pos);
             found = 1;
             k = src->ids[1];
             for (j = 0; j < ws_word_form_lists[3].count; j++) {
@@ -444,19 +444,19 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
             if (found != 0) {
                 switch (mode) {
                 case 0:
-                    TWindowDD::append_string(ws_word_strings[0x1A8C / 4], buf, &pos);
+                    append_string(ws_word_strings[0x1A8C / 4], buf, &pos);
                     break;
                 case 1:
-                    TWindowDD::append_string(ws_word_strings[0x1A94 / 4], buf, &pos);
+                    append_string(ws_word_strings[0x1A94 / 4], buf, &pos);
                     break;
                 case 2:
-                    TWindowDD::append_string(ws_word_strings[0x1A90 / 4], buf, &pos);
+                    append_string(ws_word_strings[0x1A90 / 4], buf, &pos);
                     break;
                 case 3:
-                    TWindowDD::append_string(ws_word_strings[0x1A98 / 4], buf, &pos);
+                    append_string(ws_word_strings[0x1A98 / 4], buf, &pos);
                     break;
                 }
-                TWindowDD::show_message_by_count(buf, &pos);
+                show_message_by_count(buf, &pos);
             }
             if (i == 0) {
                 append_word_select_word(src, k, buf, &pos);
@@ -469,8 +469,8 @@ s32 TWindowDD::format_french_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     p = &ws_word_form_lists[2];
                 }
-                append_word_select_word_with_number(
-                    src, k, ws_word_strings[p->values[TWindowDD::clamp_range_5FA_682(k)]], buf, &pos);
+                append_word_select_word_with_number(src, k, ws_word_strings[p->values[clamp_range_5FA_682(k)]], buf,
+                                                    &pos);
             }
         }
         if (n > 2) {
@@ -510,14 +510,14 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             s32 i;
             for (i = 0; i < n; i++) {
                 if (i == 1) {
-                    TWindowDD::append_char(' ', buf, &pos);
+                    append_char(' ', buf, &pos);
                 }
                 append_word_select_token(src->ids[i], buf, &pos);
             }
         }
-        TWindowDD::append_char('?', buf, &pos);
+        append_char('?', buf, &pos);
         if (src->count > 2) {
-            TWindowDD::append_prompt_newline(buf, &pos);
+            append_prompt_newline(buf, &pos);
             append_word_select_token(src->ids[2], buf, &pos);
         }
         break;
@@ -543,12 +543,12 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             s1 = get_word_select_token_text(0x2C4);
         } else if (id4 == 0x2C7) {
             append_word_select_token(id4, buf, &pos);
-            TWindowDD::append_char(',', buf, &pos);
+            append_char(',', buf, &pos);
             k = 2;
             s1 = ws_word_strings[0x2A6];
         } else if (id4 >= 0x68C && id4 <= 0x697) {
             append_word_select_token(id4, buf, &pos);
-            TWindowDD::append_char(',', buf, &pos);
+            append_char(',', buf, &pos);
             k = 1;
             s1 = ws_word_strings[0x2A3];
         } else if (id4 == 0x698) {
@@ -574,15 +574,15 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
                     append_word_inside_phrase(src, id1, s1, s2, buf, &pos);
                 }
             } else {
-                TWindowDD::append_string(s1, buf, &pos);
-                TWindowDD::show_message_by_count(buf, &pos);
-                TWindowDD::append_string(s2, buf, &pos);
+                append_string(s1, buf, &pos);
+                show_message_by_count(buf, &pos);
+                append_string(s2, buf, &pos);
             }
         } else {
-            TWindowDD::append_string(s1, buf, &pos);
+            append_string(s1, buf, &pos);
         }
         if (n > 2) {
-            TWindowDD::show_message_by_count(buf, &pos);
+            show_message_by_count(buf, &pos);
             append_word_select_word(src, src->ids[2], buf, &pos);
         }
         if (n > 3) {
@@ -599,14 +599,14 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
         s3 = 0;
         if (id == 0x2C4) {
             mode = 0;
-            kind = TWindowDD::get_player_battle_flag_state(player);
+            kind = get_player_battle_flag_state(player);
             s1 = get_word_select_token_text(id);
         } else if (id == 0x2C7) {
             append_word_select_token(id, buf, &pos);
-            TWindowDD::append_char(',', buf, &pos);
+            append_char(',', buf, &pos);
             mode = 2;
             {
-                s32 st = TWindowDD::get_player_battle_flag_state(player);
+                s32 st = get_player_battle_flag_state(player);
                 kind = 1;
                 if (st == 2) {
                     kind = 3;
@@ -615,9 +615,9 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             s1 = ws_word_strings[0x2A6];
         } else if (id >= 0x68C && id <= 0x697) {
             append_word_select_token(id, buf, &pos);
-            TWindowDD::append_char(',', buf, &pos);
+            append_char(',', buf, &pos);
             mode = 1;
-            kind = TWindowDD::get_player_battle_flag_state(id - 0x68C);
+            kind = get_player_battle_flag_state(id - 0x68C);
             s1 = ws_word_strings[0x2A3];
         } else {
             mode = 3;
@@ -626,7 +626,7 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
             } else if (id == 0x2C6) {
                 kind = 2;
             } else {
-                switch (ws_word_form_index[TWindowDD::clamp_range_2C9_552(id)]) {
+                switch (ws_word_form_index[clamp_range_2C9_552(id)]) {
                 case 0:
                 default:
                     kind = 0;
@@ -677,13 +677,13 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
                     }
                 } else {
                     append_word_select_word_with_number(src, src->ids[0], s1, buf, &pos);
-                    TWindowDD::show_message_by_count(buf, &pos);
-                    TWindowDD::append_string(s3, buf, &pos);
+                    show_message_by_count(buf, &pos);
+                    append_string(s3, buf, &pos);
                 }
-                TWindowDD::show_message_by_count(buf, &pos);
+                show_message_by_count(buf, &pos);
             } else {
                 append_word_select_word_with_number(src, src->ids[0], s1, buf, &pos);
-                TWindowDD::show_message_by_count(buf, &pos);
+                show_message_by_count(buf, &pos);
             }
             if (kind == 0) {
                 append_word_select_word(src, id, buf, &pos);
@@ -698,11 +698,11 @@ s32 TWindowDD::format_german_message(WordSelectMessage *src, char *buf, u16 play
                 } else {
                     pp = &ws_word_form_lists[3];
                 }
-                append_word_select_word_with_number(
-                    src, id, ws_word_strings[pp->values[TWindowDD::clamp_range_5FA_682(id)]], buf, &pos);
+                append_word_select_word_with_number(src, id, ws_word_strings[pp->values[clamp_range_5FA_682(id)]], buf,
+                                                    &pos);
             }
         } else if (src->ids[0] == 0x2C7) {
-            TWindowDD::append_string(s1, buf, &pos);
+            append_string(s1, buf, &pos);
         } else {
             append_word_select_word(src, src->ids[0], buf, &pos);
         }
@@ -760,13 +760,13 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
         }
         for (k = 0; k < n; k++) {
             if (k == 1) {
-                TWindowDD::append_char(' ', buf, &pos);
+                append_char(' ', buf, &pos);
             }
             append_word_select_token(src->ids[k], buf, &pos);
         }
-        TWindowDD::append_char('?', buf, &pos);
+        append_char('?', buf, &pos);
         if (src->count > 2) {
-            TWindowDD::append_prompt_newline(buf, &pos);
+            append_prompt_newline(buf, &pos);
             append_word_select_token(src->ids[2], buf, &pos);
         }
         break;
@@ -782,9 +782,9 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
     case 4: {
         if (n > 3) {
             if (src->ids[3] == 0x685) {
-                TWindowDD::append_string("\xBF", buf, &pos);
+                append_string("\xBF", buf, &pos);
             } else if (src->ids[3] == 0x686) {
-                TWindowDD::append_string("\xA1", buf, &pos);
+                append_string("\xA1", buf, &pos);
             }
         }
         s = src->ids[0];
@@ -793,22 +793,22 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
         }
         i = 0;
         if (s == 0x2C7) {
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[0xA8C / 4], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[0xA8C / 4], buf, &pos);
             i = 2;
         } else if (s >= 0x68C && s <= 0x697) {
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[0xA80 / 4], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[0xA80 / 4], buf, &pos);
             i = 1;
         } else if (s == 0x698) {
-            TWindowDD::append_string(ws_word_strings[0xA80 / 4], buf, &pos);
+            append_string(ws_word_strings[0xA80 / 4], buf, &pos);
             i = 1;
         }
         if (n > 1) {
             append_second_term(src->ids[1], i, buf, &pos);
         }
         if (n > 2) {
-            TWindowDD::show_message_by_count(buf, &pos);
+            show_message_by_count(buf, &pos);
             append_word_select_word(src, src->ids[2], buf, &pos);
         }
         if (n > 3) {
@@ -821,30 +821,30 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
         s32 mode;
         if (n > 2) {
             if (src->ids[2] == 0x685) {
-                TWindowDD::append_string("\xBF", buf, &pos);
+                append_string("\xBF", buf, &pos);
             } else if (src->ids[2] == 0x686) {
-                TWindowDD::append_string("\xA1", buf, &pos);
+                append_string("\xA1", buf, &pos);
             }
         }
         k = src->ids[0];
         append_word_select_word(src, k, buf, &pos);
         if (k == 0x2C4) {
             mode = 0;
-            i = TWindowDD::get_player_battle_flag_state(player);
+            i = get_player_battle_flag_state(player);
         } else if (k == 0x2C7) {
             mode = 2;
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[0xA8C / 4], buf, &pos);
-            if (TWindowDD::get_player_battle_flag_state(player) == 2) {
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[0xA8C / 4], buf, &pos);
+            if (get_player_battle_flag_state(player) == 2) {
                 i = 3;
             } else {
                 i = 1;
             }
         } else if (k >= 0x68C && k <= 0x697) {
             mode = 1;
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[0xA80 / 4], buf, &pos);
-            i = TWindowDD::get_player_battle_flag_state(k - 0x68C);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[0xA80 / 4], buf, &pos);
+            i = get_player_battle_flag_state(k - 0x68C);
         } else {
             mode = 3;
             if (k == 0x2C5) {
@@ -852,7 +852,7 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
             } else if (k == 0x2C6) {
                 i = 2;
             } else {
-                switch (ws_word_form_index[TWindowDD::clamp_range_2C9_552(k)]) {
+                switch (ws_word_form_index[clamp_range_2C9_552(k)]) {
                 case 0:
                     i = 0;
                     break;
@@ -870,9 +870,9 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
         }
         if (n > 1) {
             s32 found;
-            TWindowDD::show_message_by_count(buf, &pos);
+            show_message_by_count(buf, &pos);
             k = src->ids[1];
-            switch (ws_spanish_prefix_categories[TWindowDD::clamp_range_5FA_682(k)]) {
+            switch (ws_spanish_prefix_categories[clamp_range_5FA_682(k)]) {
             case 0:
                 found = 1;
                 switch (mode) {
@@ -913,8 +913,8 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
                 break;
             }
             if (found != 0) {
-                TWindowDD::append_string(ws_word_strings[s], buf, &pos);
-                TWindowDD::show_message_by_count(buf, &pos);
+                append_string(ws_word_strings[s], buf, &pos);
+                show_message_by_count(buf, &pos);
             }
             if (i == 0) {
                 append_word_select_word(src, k, buf, &pos);
@@ -927,8 +927,8 @@ s32 TWindowDD::format_spanish_message(WordSelectMessage *src, char *buf, u16 pla
                 } else {
                     p = &ws_word_form_lists[2];
                 }
-                append_word_select_word_with_number(
-                    src, k, ws_word_strings[p->values[TWindowDD::clamp_range_5FA_682(k)]], buf, &pos);
+                append_word_select_word_with_number(src, k, ws_word_strings[p->values[clamp_range_5FA_682(k)]], buf,
+                                                    &pos);
             }
         }
         if (n > 2) {
@@ -967,14 +967,14 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         {
             for (i = 0; i < n; i++) {
                 if (i == 1) {
-                    TWindowDD::append_char(' ', buf, &pos);
+                    append_char(' ', buf, &pos);
                 }
                 append_word_select_token(src->ids[i], buf, &pos);
             }
         }
-        TWindowDD::append_char('?', buf, &pos);
+        append_char('?', buf, &pos);
         if (src->count > 2) {
-            TWindowDD::append_prompt_newline(buf, &pos);
+            append_prompt_newline(buf, &pos);
             append_word_select_token(src->ids[2], buf, &pos);
         }
         break;
@@ -996,36 +996,36 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         }
         k = 0;
         if (id == 0x2C7) {
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[(0xA60 / 4)], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[(0xA60 / 4)], buf, &pos);
             k = 2;
         } else if (id >= 0x68C && id <= 0x697) {
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
             k = 2;
         } else if (id == 0x698) {
-            TWindowDD::append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
+            append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
             k = 2;
         }
         if (n > 1) {
             i = src->ids[1];
-            TWindowDD::show_message_by_count(buf, &pos);
+            show_message_by_count(buf, &pos);
             if (k == 0) {
                 append_word_select_token(i, buf, &pos);
             } else {
-                TWindowDD::append_string(ws_word_strings[(ws_word_variant_lists->values[i - 0x5AC])], buf, &pos);
+                append_string(ws_word_strings[(ws_word_variant_lists->values[i - 0x5AC])], buf, &pos);
             }
         }
         if (n > 2) {
-            TWindowDD::show_message_by_count(buf, &pos);
-            switch (ws_word_form_index[TWindowDD::clamp_range_2C9_552(src->ids[2])]) {
+            show_message_by_count(buf, &pos);
+            switch (ws_word_form_index[clamp_range_2C9_552(src->ids[2])]) {
             case 1:
-                TWindowDD::append_string(ws_word_strings[(0x19E4 / 4)], buf, &pos);
-                TWindowDD::append_char(' ', buf, &pos);
+                append_string(ws_word_strings[(0x19E4 / 4)], buf, &pos);
+                append_char(' ', buf, &pos);
                 break;
             case 2:
-                TWindowDD::append_string(ws_word_strings[(0x19E8 / 4)], buf, &pos);
-                TWindowDD::append_char(' ', buf, &pos);
+                append_string(ws_word_strings[(0x19E8 / 4)], buf, &pos);
+                append_char(' ', buf, &pos);
                 break;
             }
             append_word_select_word(src, src->ids[2], buf, &pos);
@@ -1045,12 +1045,12 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
             kind = 0;
         } else if (id == 0x2C7) {
             kind = 2;
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[(0xA60 / 4)], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[(0xA60 / 4)], buf, &pos);
         } else if (id >= 0x68C && id <= 0x697) {
             kind = 1;
-            TWindowDD::append_char(',', buf, &pos);
-            TWindowDD::append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
+            append_char(',', buf, &pos);
+            append_string(ws_word_strings[(0xA54 / 4)], buf, &pos);
         } else {
             kind = 3;
             buf[0] = to_upper_latin1(buf[0]);
@@ -1058,7 +1058,7 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
         if (n > 1) {
             s32 notfound;
             char *str;
-            TWindowDD::show_message_by_count(buf, &pos);
+            show_message_by_count(buf, &pos);
             b = src->ids[1];
             notfound = 1;
             for (i = 0; i < ws_word_form_lists[0].count; i++) {
@@ -1070,17 +1070,17 @@ s32 TWindowDD::format_english_message(WordSelectMessage *src, char *buf, u16 pla
             if (notfound != 0) {
                 switch (kind) {
                 case 0:
-                    TWindowDD::append_string(ws_word_strings[(6012 / 4)], buf, &pos);
+                    append_string(ws_word_strings[(6012 / 4)], buf, &pos);
                     break;
                 case 1:
                 case 2:
-                    TWindowDD::append_string(ws_word_strings[(6016 / 4)], buf, &pos);
+                    append_string(ws_word_strings[(6016 / 4)], buf, &pos);
                     break;
                 case 3:
-                    TWindowDD::append_string(ws_word_strings[(6020 / 4)], buf, &pos);
+                    append_string(ws_word_strings[(6020 / 4)], buf, &pos);
                     break;
                 }
-                TWindowDD::show_message_by_count(buf, &pos);
+                show_message_by_count(buf, &pos);
             }
             str = 0;
             if (kind == 2) {
@@ -1134,9 +1134,9 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
                 append_word_select_token(entry->ids[i], buf, &pos);
             }
         }
-        TWindowDD::append_char('?', buf, &pos);
+        append_char('?', buf, &pos);
         if (entry->count > 2) {
-            TWindowDD::append_prompt_newline(buf, &pos);
+            append_prompt_newline(buf, &pos);
             append_word_select_token(entry->ids[2], buf, &pos);
         }
         break;
@@ -1148,13 +1148,13 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
             s32 i;
             for (i = 0; i < n; i++) {
                 if (i != 2) {
-                    TWindowDD::maybe_scroll(buf, &pos);
+                    maybe_scroll(buf, &pos);
                 }
                 append_word_select_word(entry, entry->ids[i], buf, &pos);
             }
         }
         if (entry->count > 3) {
-            TWindowDD::append_prompt_newline(buf, &pos);
+            append_prompt_newline(buf, &pos);
             append_word_select_token(entry->ids[3], buf, &pos);
         }
         break;
@@ -1163,20 +1163,20 @@ s32 TWindowDD::format_entry_text(WordSelectMessage *entry, char *buf) {
             append_word_select_word(entry, entry->ids[2], buf, &pos);
         }
         if (n > 1) {
-            TWindowDD::maybe_scroll(buf, &pos);
+            maybe_scroll(buf, &pos);
             append_word_select_token(entry->ids[1], buf, &pos);
         }
         if (n > 3) {
             append_word_select_token(entry->ids[3], buf, &pos);
         }
-        TWindowDD::append_prompt_newline(buf, &pos);
+        append_prompt_newline(buf, &pos);
         append_word_select_token(entry->ids[0], buf, &pos);
         break;
     case 5: {
         s32 i;
         for (i = 0; i < n; i++) {
             if (i != 2) {
-                TWindowDD::maybe_scroll(buf, &pos);
+                maybe_scroll(buf, &pos);
             }
             append_word_select_word(entry, entry->ids[i], buf, &pos);
         }
@@ -1381,11 +1381,11 @@ void TWindowDD::build_item_list() {
     }
     sel = NULL;
     idx = this->menu_index - 0x7F;
-    entry = TWindowDD::get_entry(kind);
+    entry = get_entry(kind);
     if (entry != NULL && idx >= 0 && idx < entry->count) {
-        sel = TWindowDD::get_element_ptr(entry->values[idx]);
+        sel = get_element_ptr(entry->values[idx]);
     }
-    extra = TWindowDD::get_element_ptr(id);
+    extra = get_element_ptr(id);
     n = 0;
     a = word_select_lists[0].values;
     b = word_select_lists[1].values;
@@ -1417,14 +1417,14 @@ void TWindowDD::append_word_inside_phrase(WordSelectMessage *src, s16 id, const 
             break;
         }
     }
-    if (TWindowDD::can_append_chars(n, pos)) {
+    if (can_append_chars(n, pos)) {
         strncpy(buf + *pos, phrase, n);
         buf[*pos] = to_upper_latin1(buf[*pos]);
         *pos += n;
-        TWindowDD::show_message_by_count(buf, pos);
+        show_message_by_count(buf, pos);
         append_word_select_word_with_number(src, id, verb, buf, pos);
         len -= n;
-        if (len > 0 && TWindowDD::can_append_chars(len, pos)) {
+        if (len > 0 && can_append_chars(len, pos)) {
             strncpy(buf + *pos, phrase + n, len);
             *pos += len;
         }
@@ -1601,7 +1601,7 @@ s16 TWindowDD::read_indexed_value(s32 entry_index, s32 value_index) {
     s16 result;
     TWindowDDValueList *entry;
     result = -1;
-    entry = TWindowDD::get_entry(entry_index);
+    entry = get_entry(entry_index);
     if (entry != NULL) {
         if ((value_index < 0) || (value_index >= entry->count)) {
             result = -1;
@@ -1616,7 +1616,7 @@ s16 TWindowDD::read_resolved_value(s32 entry_id, s32 value_index) {
     s16 result;
     TWindowDDValueList *entry;
     result = -1;
-    entry = TWindowDD::get_element_ptr(entry_id);
+    entry = get_element_ptr(entry_id);
     if (entry != NULL) {
         if ((value_index < 0) || (value_index >= entry->count)) {
             result = -1;
@@ -1800,7 +1800,7 @@ void WordSelectMessage::format_type6_message(char *buf, s32 *pos) {
 void TWindowDD::append_word_select_entry_words(WordSelectMessage *entry, char *buf, s32 *pos) {
     append_word_select_word(entry, entry->ids[0], buf, pos);
     if (entry->count > 1) {
-        TWindowDD::append_prompt_newline(buf, pos);
+        append_prompt_newline(buf, pos);
         append_word_select_token(entry->ids[1], buf, pos);
     }
 }
@@ -1823,7 +1823,7 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
     const char *p;
     s32 i;
 
-    kind = TWindowDD::classify_id(id);
+    kind = classify_id(id);
     if (kind != 7) {
         value = entry->get_numeric_parameter();
         limit = word_select_numeric_limits[kind];
@@ -1838,7 +1838,7 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
                 if (kind == 5 && TWindowDD::window_mode == 2) {
                     len = strlen(word);
                     s32 need = len + strlen(num) + 1;
-                    if (!TWindowDD::can_append_chars(need, pos)) {
+                    if (!can_append_chars(need, pos)) {
                         break;
                     }
                     split = len;
@@ -1855,41 +1855,41 @@ void TWindowDD::append_word_select_word_with_number(WordSelectMessage *entry, s1
                         strncpy(buf + *pos, word, split);
                         *pos += split;
                     }
-                    TWindowDD::append_string(num, buf, pos);
-                    TWindowDD::show_message_by_count(buf, pos);
+                    append_string(num, buf, pos);
+                    show_message_by_count(buf, pos);
                     len -= split;
                     if (len > 0) {
                         strncpy(buf + *pos, word + split, len);
                         *pos += len;
                     }
                 } else {
-                    TWindowDD::append_string(num, buf, pos);
+                    append_string(num, buf, pos);
                     if (TWindowDD::window_mode != 0) {
-                        TWindowDD::append_char(' ', buf, pos);
+                        append_char(' ', buf, pos);
                     }
-                    TWindowDD::append_string(word, buf, pos);
+                    append_string(word, buf, pos);
                 }
                 break;
             case 1:
-                TWindowDD::append_string(word, buf, pos);
-                TWindowDD::append_char('+', buf, pos);
-                TWindowDD::append_string(num, buf, pos);
+                append_string(word, buf, pos);
+                append_char('+', buf, pos);
+                append_string(num, buf, pos);
                 break;
             case 2:
-                TWindowDD::append_string(word, buf, pos);
-                TWindowDD::append_string(" Lv.", buf, pos);
-                TWindowDD::append_string(num, buf, pos);
+                append_string(word, buf, pos);
+                append_string(" Lv.", buf, pos);
+                append_string(num, buf, pos);
                 break;
             case 3:
             case 4:
-                TWindowDD::append_string(word, buf, pos);
-                TWindowDD::append_string(num, buf, pos);
+                append_string(word, buf, pos);
+                append_string(num, buf, pos);
                 break;
             }
             return;
         }
     }
-    TWindowDD::append_string(word, buf, pos);
+    append_string(word, buf, pos);
 }
 
 // Rewrites a type-3 message for the formatters: type 4 with the words reordered when the second word is a
@@ -2000,7 +2000,7 @@ TWindowDD_WS_Word *TWindowDD::init_last_child() {
 void TWindowDD::take_word_select_word(TWindowDD_WS_Word *word_window) {
     s16 id;
     id = word_window->get_selected_id();
-    if (TWindowDD::is_non_topic_word(id)) {
+    if (is_non_topic_word(id)) {
         message.push_token(id);
         refresh_word_select_message(&message);
         token_pushed = 1;
@@ -2035,7 +2035,7 @@ void TWindowDD::update_selection_state() {
     if (v != last_selected_id) {
         switch (token_pushed) {
         case 0:
-            if (TWindowDD::is_non_topic_word(v)) {
+            if (is_non_topic_word(v)) {
                 message.push_token(v);
                 token_pushed = 1;
             } else {
@@ -2043,7 +2043,7 @@ void TWindowDD::update_selection_state() {
             }
             break;
         case 1:
-            if (TWindowDD::is_non_topic_word(v)) {
+            if (is_non_topic_word(v)) {
                 message.set_last_token(v);
             } else {
                 message.pop_token();
@@ -2070,7 +2070,7 @@ void TWindowDD::refresh_word_select_message(WordSelectMessage *message) {
     TWindowDD_WS_String *s;
     WindowTextEntry *e;
     f32 x;
-    TWindowDD::format_message(message, TWindowDD::work_buffer, local_client_id);
+    format_message(message, TWindowDD::work_buffer, local_client_id);
     s = labels[3];
     if (s != NULL) {
         e = (WindowTextEntry *)s->get_array_entry(0);
@@ -2381,7 +2381,7 @@ void TWindowDD::format_message(WordSelectMessage *message, char *text, u16 playe
 void TWindowDD::append_prompt_newline(char *buf, s32 *pos) {
     u8 *buffer = (u8 *)buf;
     s32 p = *pos;
-    if (TWindowDD::can_append_chars(3, pos)) {
+    if (can_append_chars(3, pos)) {
         buffer[p++] = 0xA;
         buffer[p++] = 0x3E;
         buffer[p++] = 0x20;
@@ -2404,16 +2404,16 @@ s32 TWindowDD::clamp_range_2C9_552(s16 id) {
 }
 
 void TWindowDD::show_message_by_count(char *buf, s32 *pos) {
-    if (TWindowDD::count_chars_since_newline(buf, pos) > 0xF) {
-        TWindowDD::append_char('\n', buf, pos);
+    if (count_chars_since_newline(buf, pos) > 0xF) {
+        append_char('\n', buf, pos);
         return;
     }
-    TWindowDD::append_char(' ', buf, pos);
+    append_char(' ', buf, pos);
 }
 
 void TWindowDD::maybe_scroll(char *buf, s32 *pos) {
-    if (TWindowDD::count_chars_since_newline(buf, pos) > 15) {
-        TWindowDD::append_char('\n', buf, pos);
+    if (count_chars_since_newline(buf, pos) > 15) {
+        append_char('\n', buf, pos);
     }
 }
 
@@ -2431,7 +2431,7 @@ s32 TWindowDD::count_chars_since_newline(const char *buf, s32 *pos) {
 
 void TWindowDD::append_char(s8 c, char *buf, s32 *pos) {
     s32 i;
-    if (TWindowDD::can_append_chars(1, pos)) {
+    if (can_append_chars(1, pos)) {
         i = *pos;
         *pos = i + 1;
         buf[i] = c;
@@ -2439,7 +2439,7 @@ void TWindowDD::append_char(s8 c, char *buf, s32 *pos) {
 }
 
 void TWindowDD::append_word_select_token(s16 id, char *buf, s32 *pos) {
-    TWindowDD::append_string(get_word_select_token_text(id), buf, pos);
+    append_string(get_word_select_token_text(id), buf, pos);
 }
 
 NJS_POINT2 word_select_quad_points[7][8];
@@ -2449,7 +2449,7 @@ void TWindowDD::append_string(const char *str, char *buf, s32 *pos) {
 
     if (str != NULL) {
         len = strlen(str);
-        if (TWindowDD::can_append_chars(len, pos)) {
+        if (can_append_chars(len, pos)) {
             strncpy(buf + *pos, str, len);
             *pos += len;
         }

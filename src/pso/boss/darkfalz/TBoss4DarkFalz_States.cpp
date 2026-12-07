@@ -339,7 +339,7 @@ void TBoss4DarkFalz::update_leader_get_ring() {}
 void TBoss4DarkFalz::update_get_ring() {
     f32 v;
     s32 t;
-    if (TBoss4DarkFalz::is_online_or_split_screen()) {
+    if (is_online_or_split_screen()) {
         t = state_timer;
         if (t < 10) {
             v = (f32)(10 - t) / 6.0f;
@@ -352,7 +352,7 @@ void TBoss4DarkFalz::update_get_ring() {
     t = state_timer - 1;
     state_timer = t;
     if (t < 0) {
-        if (TBoss4DarkFalz::is_online_or_split_screen()) {
+        if (is_online_or_split_screen()) {
             change_state(DARK_FALZ_STATE_OL_ENDING);
             return;
         }
@@ -451,7 +451,7 @@ void TBoss4DarkFalz::begin_defeat_sequence() {
 void TBoss4DarkFalz::update_fade_countdown() {
     f32 v;
     s32 t;
-    if (TBoss4DarkFalz::is_online_or_split_screen()) {
+    if (is_online_or_split_screen()) {
         t = state_timer;
         if (t < 10) {
             v = (f32)(10 - t) / 6.0f;
@@ -464,7 +464,7 @@ void TBoss4DarkFalz::update_fade_countdown() {
     t = state_timer - 1;
     state_timer = t;
     if (t < 0) {
-        if (TBoss4DarkFalz::is_online_or_split_screen()) {
+        if (is_online_or_split_screen()) {
             change_state(DARK_FALZ_STATE_OL_ENDING);
             return;
         }

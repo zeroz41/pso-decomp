@@ -17,7 +17,7 @@ const s32 *dragon_fireball_particle_ids;
 }
 
 void TBoss1Dragon::select_fireball_particle_table() {
-    switch (TBoss1Dragon::isV2Mode()) {
+    switch (isV2Mode()) {
     case 0:
         dragon_fireball_particle_ids = dragon_fireball_particle_ids_v1;
         return;

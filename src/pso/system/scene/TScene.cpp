@@ -153,7 +153,7 @@ void TScene::load_current_floor() {
         ent = tbl[res.terrain].map_name;
     }
     copy_name((char *)current_floor_name);
-    TScene::load_scene_rel_file(ent);
+    load_scene_rel_file(ent);
     if (scene_material_root != NULL && scene_material_root->texlist != NULL) {
         found = 0;
         if (is_split_screen_active() == 1) {
@@ -165,11 +165,11 @@ void TScene::load_current_floor() {
         }
         bind_gvm_texture_list(path, scene_material_root->texlist);
     }
-    TScene::load_scene_data(ent);
-    TScene::load_supplementary_t_rel(ent);
-    TScene::load_map_texture_archive(ent);
-    TScene::load_floor_bin_file(ent);
-    TScene::load_file_to_buffer(ent);
+    load_scene_data(ent);
+    load_supplementary_t_rel(ent);
+    load_map_texture_archive(ent);
+    load_floor_bin_file(ent);
+    load_file_to_buffer(ent);
     floor_scene_ready_flag = 1;
     reflection_pass_active = 0;
     map_section_render_callback = 0;
@@ -1043,7 +1043,7 @@ void TScene::render_static_map_section(SceneMaterialSection *scene_material_sect
             draw_ginja_object(node);
         }
         if (e->flags & 0x10) {
-            TScene::apply_single_screen_state();
+            apply_single_screen_state();
         }
         if (e->flags & 2) {
             model_render_flags &= ~1;
@@ -1129,7 +1129,7 @@ void TScene::render_animated_map_section(SceneMaterialSection *scene_material_se
             draw_ginja_model_with_motion(node, e->motion, e->frame);
         }
         if (e->flags & 0x10) {
-            TScene::apply_single_screen_state();
+            apply_single_screen_state();
         }
         if (e->flags & 2) {
             model_render_flags &= ~1;

@@ -94,7 +94,7 @@ TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(pare
     buttons[1].duration = 30;
     create_guide_button(this, buttons);
     {
-        TAdGuideButtonGC *guide_button = TAdPlyStatusGC::get_player_index();
+        TAdGuideButtonGC *guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->disallow_rendering();
         }
@@ -127,7 +127,7 @@ void TAdPlyStatusGC::close_window() {
         window = NULL;
     }
     {
-        TAdGuideButtonGC *guide_button = TAdPlyStatusGC::get_player_index();
+        TAdGuideButtonGC *guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->disallow_rendering();
         }
@@ -142,7 +142,7 @@ void TAdPlyStatusGC::update_shown() {
         if (window == NULL) {
             window = create_status_window(&ply_status_window_offset_table[window_offset_index]);
         }
-        guide_button = TAdPlyStatusGC::get_player_index();
+        guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->allow_rendering();
             guide_button->setup_button(&buttons[0]);
@@ -163,7 +163,7 @@ void TAdPlyStatusGC::update_hidden() {
         window = NULL;
     }
     if ((s32)TAdPlyStatusGC::window_offset_index < 3) {
-        guide_button = TAdPlyStatusGC::get_player_index();
+        guide_button = get_player_index();
         if (guide_button != NULL) {
             guide_button->allow_rendering();
             guide_button->setup_button(&buttons[1]);

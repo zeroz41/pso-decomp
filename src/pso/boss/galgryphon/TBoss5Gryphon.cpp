@@ -3156,7 +3156,7 @@ void TBoss5Gryphon::scale_size(f32 scale, f32 scale_y, f32 turn_scale) {
 }
 
 void TBoss5Gryphon::refresh_target_periodically() {
-    TBoss5Gryphon::update_linked_ground_position();
+    update_linked_ground_position();
     if (!(this->targetRefreshCounter & 0x1F)) {
         if (enemy_validate_retained_target() != 0) {
             enemy_copy_target_destination();

@@ -206,8 +206,8 @@ void TObjEneMe3Stelth::load_shared_resources() {
             (StelthBehaviorParams *)dispatch_shared_handler_a(stelth_param_ids[i]);
     }
     d = me3_stelth_behavior_params_by_variant[0];
-    TObjEneMe3Stelth::set_slot_min_clamped_value(7, d->sword_motion_speed);
-    TObjEneMe3Stelth::set_slot_min_clamped_value(4, d->damage_motion_speed);
+    set_slot_min_clamped_value(7, d->sword_motion_speed);
+    set_slot_min_clamped_value(4, d->damage_motion_speed);
     me3_stelth_render_node_index = 0;
     me3_stelth_body_node_position[0] = 0.0f;
     me3_stelth_body_node_position[1] = 0.0f;

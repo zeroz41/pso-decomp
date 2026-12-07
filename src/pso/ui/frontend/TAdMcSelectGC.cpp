@@ -142,7 +142,7 @@ void TAdMcSelectGC::run_task() {
 }
 
 void TAdMcSelectGC::select_if_mc_present() {
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    TAdMcSelectCursorGC *cursor = get_mc_count();
     if (cursor != NULL) {
         cursor->lock_selection();
     }
@@ -150,7 +150,7 @@ void TAdMcSelectGC::select_if_mc_present() {
 
 s32 TAdMcSelectGC::get_selected_slot_index() {
     s32 index;
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    TAdMcSelectCursorGC *cursor = get_mc_count();
     index = 0;
     if (cursor != NULL) {
         index = cursor->get_slot_index();
@@ -159,7 +159,7 @@ s32 TAdMcSelectGC::get_selected_slot_index() {
 }
 
 void TAdMcSelectGC::update_state() {
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    TAdMcSelectCursorGC *cursor = get_mc_count();
     if (cursor != NULL) {
         cursor->unlock_selection();
     }
