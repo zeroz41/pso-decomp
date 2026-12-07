@@ -639,7 +639,7 @@ TQuestThread::TQuestThread(TQuestManager *root, s32 label) : TObject(root) {
     ctx.pc = ctx.function_table[label];
     state = QST_RUNNING;
     if (ctx.pc == -1) {
-        ((TObject *)this)->queue_destruction();
+        TObject::queue_destruction();
     }
 }
 
@@ -683,7 +683,7 @@ void TQuestThread::run_task() {
         state = ctx.dispatch();
         break;
     case QST_SUSPEND_RETURN:
-        ((TObject *)this)->queue_destruction();
+        TObject::queue_destruction();
         break;
     case QST_SUSPEND_EXIT:
         queue_destruction(parent);
@@ -709,7 +709,7 @@ void TQuestThread::run_task() {
             }
             if (test_pressed_buttons_packed(pad, BUTTON_START)) {
                 close_windows();
-                ((TObject *)this)->queue_destruction();
+                TObject::queue_destruction();
             }
         }
         break;

@@ -252,7 +252,7 @@ void TWindowMessageLog::set_target_height(f32 height) {
 }
 
 void TWindowMessageLog::append_line(const char *shared_text_buffer) {
-    ((TWindowMessage *)(this))->append_line(shared_text_buffer, 0x502);
+    TWindowMessage::append_line(shared_text_buffer, 0x502);
     update_scroll_position();
 }
 

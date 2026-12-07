@@ -771,7 +771,7 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
         this->set_next_mode(8);
         this->set_intangible();
         this->status_flags = (s32)(this->status_flags & 0xFFFFFFFC);
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        enemy_clear_target();
         this->turn_offset = 0;
         VecCopy(home, &this->position);
         this->position.x = __fnmsubs(100.0f, sin_table_lookup(this->rotation.y), this->position.x);
@@ -819,7 +819,7 @@ void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
         this->set_next_mode(8);
         this->set_intangible();
         this->status_flags &= ~3;
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        enemy_clear_target();
         this->turn_offset = 0;
         VecCopy(home, &this->position);
         this->appear_fade.start_fade_in();
@@ -851,7 +851,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
         this->requested_action = 4;
         this->set_next_mode(3);
         (this->clear_intangible());
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        enemy_clear_target();
         this->turn_offset = 0;
         this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
         return;

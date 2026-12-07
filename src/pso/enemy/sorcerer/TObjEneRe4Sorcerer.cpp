@@ -298,7 +298,7 @@ void TObjEneRe4Sorcerer::run_task() {
     }
     if (update_status_effects() != 4) {
         if (is_enemy_entity_id(target_id) && find_entity_by_id(target_id) == NULL) {
-            ((TObjEneDD_ST *)(this))->enemy_clear_target();
+            enemy_clear_target();
         }
         update_action_state();
         calc_orb_positions();
@@ -441,7 +441,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
             return 1;
         }
     }
-    ((TObjEneDD_ST *)(this))->enemy_clear_target();
+    enemy_clear_target();
     return 0;
 }
 }
@@ -455,7 +455,7 @@ s32 TObjEneRe4Sorcerer::try_attack(f32 ranger_range_sq, f32 range_sq) {
     if (enemy_has_live_target() != 0) {
         return 1;
     }
-    ((TObjEneDD_ST *)(this))->enemy_clear_target();
+    enemy_clear_target();
     return 0;
 }
 
@@ -883,7 +883,7 @@ void TObjEneRe4Sorcerer::state_wait(s32 mode) {
         set_next_mode(4);
         behavior_flags &= 0xFFFFFFFD;
         set_intangible();
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        enemy_clear_target();
         return;
     case ENEMY_STATE_DECIDE:
         if (try_attack(160000.0f, 160000.0f) != 0) {
@@ -1024,7 +1024,7 @@ void TObjEneRe4Sorcerer::update_state_machine(s32 reason) {
         set_next_mode(6);
         set_intangible();
         behavior_flags &= ~2;
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        enemy_clear_target();
         init_float_params();
         if (is_confused()) {
             state_timer = 3;
@@ -1204,7 +1204,7 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
             bit->set_attack_flag();
         }
         this->behavior_flags &= 0xFFFFFFF7;
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        enemy_clear_target();
         break;
     }
 }

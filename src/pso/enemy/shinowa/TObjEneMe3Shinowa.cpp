@@ -1789,7 +1789,7 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
                     i = 1;
                 }
             } else {
-                ((TObjEneDD_ST *)(this))->enemy_clear_target();
+                enemy_clear_target();
             }
             if (i == 1) {
                 enemy_copy_target_destination();

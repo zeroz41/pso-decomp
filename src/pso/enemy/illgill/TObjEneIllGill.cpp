@@ -1397,7 +1397,7 @@ TObjIllGillKage::TObjIllGillKage(TObject *parent, TObjBase *target) : TObjBase(p
         this->state = 0;
     } else {
         this->target_id = NO_ENTITY_ID;
-        ((TObject *)this)->queue_destruction();
+        TObject::queue_destruction();
     }
 }
 
