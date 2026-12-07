@@ -94,8 +94,8 @@ s32 draw_window_text(f32 *pos, const char *s, s32 color, s32 mode, f32 width) {
             y += 20.0f;
         }
         if (glyph == ' ') {
-            x += (f32)(s32)adv;
-            width -= (f32)(s32)adv;
+            x += (s32)adv;
+            width -= (s32)adv;
             continue;
         }
         q.x0 = x;
