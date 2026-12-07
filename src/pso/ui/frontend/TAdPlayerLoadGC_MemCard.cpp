@@ -676,9 +676,13 @@ s32 TAdPlayerLoadGC::find_card_file(s32 chan, const char *name) {
             return -0xFB;
         }
     }
-    while (CARDGetResultCode(chan) == CARD_RESULT_BUSY) {
-        card_result_code = -1;
-        return -1;
+    goto check;
+busy:
+    card_result_code = -1;
+    return -1;
+check:
+    if (CARDGetResultCode(chan) == CARD_RESULT_BUSY) {
+        goto busy;
     }
     for (i = 0; i < CARD_MAX_FILE; i++) {
         if (CARDGetStatus(chan, i, &st) == CARD_RESULT_READY && strncmp(st.fileName, name, sizeof(st.fileName)) == 0) {
@@ -743,9 +747,13 @@ s32 TAdPlayerLoadGC::get_card_file_info(s32 chan, const char *name, CardFileInfo
             return -0xFB;
         }
     }
-    while (CARDGetResultCode(chan) == CARD_RESULT_BUSY) {
-        card_result_code = -1;
-        return -1;
+    goto check;
+busy:
+    card_result_code = -1;
+    return -1;
+check:
+    if (CARDGetResultCode(chan) == CARD_RESULT_BUSY) {
+        goto busy;
     }
     found = 0;
     for (i = 0; i < CARD_MAX_FILE; i++) {
