@@ -92,9 +92,9 @@ u8 *TObjPlayer::get_hospital_position() {
     return (u8 *)hospital_position_table_by_episode[get_episode()] + (this->get_entity_id() * 0xC);
 }
 
-const TPlyInventoryItem *get_class_starting_inventory(s8 cls) {
+TPlyInventoryItem *get_class_starting_inventory(s8 cls) {
     clamp_class_index(cls);
-    return class_starting_inventory_table[cls];
+    return const_cast<TPlyInventoryItem *>(class_starting_inventory_table[cls]);
 }
 
 const PlayerCastMotionRecord *TObjPlayer::get_cast_motion_record() {
