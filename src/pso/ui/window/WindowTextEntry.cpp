@@ -18,20 +18,13 @@
 #include <string.h>
 #include "pso/ui/window/BoundedStrlen.h"
 
-static const u32 text_entry_zero = 0;
-static const u32 text_entry_no_wrap_width = 0x4B189680;
-static const u32 text_entry_small_advance = 0x41200000;
-static const u32 text_entry_small_line_height = 0x41500000;
-static const u32 text_entry_advance = 0x41900000;
-static const u32 text_entry_line_height = 0x41A00000;
-static const u32 text_entry_half = 0x3F000000;
-#define TEXT_ENTRY_ZERO              (*(const f32 *)&text_entry_zero)
-#define TEXT_ENTRY_NO_WRAP_WIDTH     (*(const f32 *)&text_entry_no_wrap_width)
-#define TEXT_ENTRY_SMALL_ADVANCE     (*(const f32 *)&text_entry_small_advance)
-#define TEXT_ENTRY_SMALL_LINE_HEIGHT (*(const f32 *)&text_entry_small_line_height)
-#define TEXT_ENTRY_ADVANCE           (*(const f32 *)&text_entry_advance)
-#define TEXT_ENTRY_LINE_HEIGHT       (*(const f32 *)&text_entry_line_height)
-#define TEXT_ENTRY_HALF              (*(const f32 *)&text_entry_half)
+#define TEXT_ENTRY_ZERO              0.0f
+#define TEXT_ENTRY_NO_WRAP_WIDTH     10000000.0f
+#define TEXT_ENTRY_SMALL_ADVANCE     10.0f
+#define TEXT_ENTRY_SMALL_LINE_HEIGHT 13.0f
+#define TEXT_ENTRY_ADVANCE           18.0f
+#define TEXT_ENTRY_LINE_HEIGHT       20.0f
+#define TEXT_ENTRY_HALF              0.5f
 
 WindowTextEntry::WindowTextEntry(TextLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
     x = rec->pos[0];
@@ -42,7 +35,7 @@ WindowTextEntry::WindowTextEntry(TextLayoutRecord *rec, s32 client) : TWindowLay
     color = rec->color;
     reveal_step = TWindowSubStatusDisp::get_card_window_scale(this->client);
     if (flags & 4) {
-        reveal_step = reveal_step * TEXT_ENTRY_HALF;
+        reveal_step *= TEXT_ENTRY_HALF;
     }
     if (reveal_step <= TEXT_ENTRY_ZERO) {
         reveal_pos = 900000.0f;
