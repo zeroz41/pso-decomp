@@ -90,7 +90,6 @@ void TLobby::set_player_count(int a0) {
 #pragma push
 
 #pragma inline_depth(1)
-#pragma auto_inline off
 #pragma dont_inline off
 
 inline void bswap_and_send_extended_subcommand(void *p, u32 client_id) {
@@ -149,10 +148,6 @@ TPlyCharData &TPlyCharData::operator=(TPlyCharData &src) {
 }
 
 #pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
 
 void TPlyInventoryItem::bswap() {
     bswap_32(&m_flags);
@@ -233,8 +228,6 @@ inline TPlyCharData *copy_char_data(TPlyCharData *dst, TPlyCharData *src) {
     __memcpy(dst->m_tech_levels, src->m_tech_levels, sizeof(dst->m_tech_levels));
     return dst;
 }
-
-#pragma pop
 
 inline TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
     m_primary_palette.copy(&src->m_primary_palette);
