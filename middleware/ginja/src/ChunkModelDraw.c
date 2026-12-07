@@ -477,10 +477,10 @@ void set_chunk_blend_depth_mode(s32 header, s32 textured) {
         material_opaque = 1U;
         alpha_surface = current_render_context->textures->textures[chunk_texture_record_index].texture->surface;
         id = model_render_flags;
-        if (((u32) (id & 0x10) != 0) && (1.0f != model_material_color.a)) {
+        if (((u32) (id & 0x10) != 0) && (model_material_color.a != 1.0f)) {
             material_opaque = 0;
         }
-        if (((u32) (id & 0x20) != 0) && (0.0f != model_material_color.a)) {
+        if (((u32) (id & 0x20) != 0) && (model_material_color.a != 0.0f)) {
             material_opaque = 0;
         }
         if (alpha_surface->header.format == 0xEU) {

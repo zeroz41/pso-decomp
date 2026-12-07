@@ -792,7 +792,7 @@ void TBoss6Type2::update_motion_tracks() {
             if (e->frame >= n) {
                 e->frame -= n;
             }
-            if (0.0f != e->blend) {
+            if (e->blend != 0.0f) {
                 if ((e->blend += e->blend_step) >= 1.0f) {
                     e->blend = 0.0f;
                 }
@@ -818,7 +818,7 @@ void TBoss6Type2::update_motion_tracks() {
         }
         break;
     }
-    if (0.0f != e->blend) {
+    if (e->blend != 0.0f) {
         if ((e->blend += e->blend_step) >= 1.0f) {
             e->blend = 0.0f;
         }
@@ -878,7 +878,7 @@ void TBoss6Type2::draw_body_models() {
                     TBoss6PlotFalz::set_fade_material_color(a);
                 }
                 set_texture_list(texlist);
-                if (0.0f == motion_state.motion_tracks[0].blend) {
+                if (motion_state.motion_tracks[0].blend == 0.0f) {
                     if (done != 0) {
                         draw_model_motion(model, motion_state.motion_tracks[0].motion,
                                           motion_state.motion_tracks[0].frame);
@@ -2354,7 +2354,7 @@ void TBoss6Type2::render_body_effects() {
     post_translate_matrix((const f32 *)&position);
     rotate_matrix_y(NULL, rotation.y);
     settled = 0;
-    if ((0.0f == state_progress) || (1.0f == state_progress)) {
+    if ((state_progress == 0.0f) || (state_progress == 1.0f)) {
         settled = 1;
     }
     if (settled != 0) {

@@ -2251,26 +2251,26 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 mode, s32 next_
                                      fabs_float(boss7_derolle_c_position_points[next_position_slot].z - position.z),
                                      z_accel, 0.05f);
         }
-        if (0.0f != state_floats[3]) {
+        if (state_floats[3] != 0.0f) {
             travel_step_zx = 0;
         } else {
             travel_step_zx = 1;
         }
         motion_y_done = 0;
         if (state_floats[3] > 0.0f) {
-            if (0.0f != state_floats[2]) {
+            if (state_floats[2] != 0.0f) {
                 travel_step_xz = 1;
             } else {
                 travel_step_xz = 3;
             }
         } else {
-            if (0.0f != state_floats[2]) {
+            if (state_floats[2] != 0.0f) {
                 travel_step_xz = 0;
             } else {
                 travel_step_xz = 2;
             }
         }
-        if (0.0f != state_floats[5]) {
+        if (state_floats[5] != 0.0f) {
             state_ints[0] = 4;
             if (state_floats[5] > 0.0f) {
                 extend_all_tentacles();

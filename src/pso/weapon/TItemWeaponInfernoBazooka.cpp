@@ -57,7 +57,7 @@ void TItemWeaponInfernoBazooka::update_weapon() {
     s32 rotation[3];
     if (this->recoil_state == 1) {
         ::approach_value(&barrel_offset, -0.5f, -2.0f);
-        if (-2.0f == barrel_offset) {
+        if (barrel_offset == -2.0f) {
             this->recoil_state = 2;
             ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);
@@ -70,7 +70,7 @@ void TItemWeaponInfernoBazooka::update_weapon() {
         }
     } else if (this->recoil_state == 2) {
         ::approach_value(&barrel_offset, 0.2f, 0.0f);
-        if (0.0f == barrel_offset) {
+        if (barrel_offset == 0.0f) {
             this->recoil_state = 0;
         }
     }

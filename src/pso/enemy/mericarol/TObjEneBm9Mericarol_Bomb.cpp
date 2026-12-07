@@ -68,7 +68,7 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     d.x = target->x - start->x;
     d.y = 12.0f + (target->y - start->y);
     d.z = target->z - start->z;
-    if (0.0f != vector_length(&d)) {
+    if (vector_length(&d) != 0.0f) {
         normalize_vector(&d);
     }
     velocity.x = d.x * speed;

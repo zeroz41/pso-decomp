@@ -43,7 +43,7 @@ void TChCrEffCtrlPl::run_task() {
         fade = 1.0f;
     }
     overlay_alpha = fade;
-    if (1.0f == fade) {
+    if (fade == 1.0f) {
         s = 1.0f;
         v = sin_table_lookup(blink_angle);
         if ((blink_angle & 0x20000) && v > 0.7f) {

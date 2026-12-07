@@ -126,12 +126,12 @@ void TCameraController::post_update_view() {
     d.x = camera_ctrl_instance->tgt.x - camera_ctrl_instance->pos.x;
     d.y = camera_ctrl_instance->tgt.y - camera_ctrl_instance->pos.y;
     d.z = camera_ctrl_instance->tgt.z - camera_ctrl_instance->pos.z;
-    if (0.0f == vector_length(&d)) {
+    if (vector_length(&d) == 0.0f) {
         normalize_vector(&d);
         camera_ctrl_instance->tgt.x = camera_ctrl_instance->pos.x;
         camera_ctrl_instance->tgt.y = camera_ctrl_instance->pos.y;
         camera_ctrl_instance->tgt.z = 1.0f + camera_ctrl_instance->pos.z;
-    } else if (0.0f == d.x && 0.0f == d.z) {
+    } else if (d.x == 0.0f && 0.0f == d.z) {
         camera_ctrl_instance->tgt.z += 0.01f;
         d.z = 1.0f;
     }
@@ -212,7 +212,7 @@ s32 TCameraController::predict_obstruction() {
     dir.x = eye->x - look->x;
     dir.y = eye->y - look->y;
     dir.z = eye->z - look->z;
-    if (0.0f != vector_length(&dir)) {
+    if (vector_length(&dir) != 0.0f) {
         normalize_vector(&dir);
     }
     probe.x = __fmadds(dist, dir.x, this->actor->position.x);

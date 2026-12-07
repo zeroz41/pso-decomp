@@ -1068,7 +1068,7 @@ void TObjEneSlimeOne::start_tail_attack() {
     Vec dir = this->attack_position;
     subtract_vector(&dir, &this->position);
     len = vector_length(&dir);
-    if (0.0f == len) {
+    if (len == 0.0f) {
         this->set_state(5);
         return;
     }
@@ -1407,7 +1407,7 @@ s32 TObjEneSlimeWaterBomb::check_hits() {
         player = get_player_by_client_id(player_id);
         if (player != NULL && !(horizontal_distance_squared(&body_center, &player->body_center) > 25.0f)) {
             f32 damage = player->receive_direct_attack(owner, attack, 0, -1, -1);
-            if (0.0f != damage) {
+            if (damage != 0.0f) {
                 player->apply_knockback_from_attacker(this, damage);
             }
             hit = 1;
@@ -1418,7 +1418,7 @@ s32 TObjEneSlimeWaterBomb::check_hits() {
         enemy = get_enemy_entity(enemy_id);
         if (enemy != NULL && !(horizontal_distance_squared(&body_center, &enemy->body_center) > 25.0f)) {
             f32 damage = enemy->receive_direct_attack(owner, attack, 0, -1, -1);
-            if (0.0f != damage) {
+            if (damage != 0.0f) {
                 enemy->apply_knockback_from_attacker(this, damage);
             }
             hit = 1;
@@ -1511,7 +1511,7 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
             if (!(this->body_center.y < lo) && !(this->body_center.y > hi) &&
                 !(horizontal_distance_squared(&this->body_center, &pl->position) > 56.25f)) {
                 f32 damage = e->receive_direct_attack(this->owner, hit, 0, -1, -1);
-                if (0.0f != damage) {
+                if (damage != 0.0f) {
                     e->apply_knockback_from_attacker(this, damage);
                 }
                 this->last_hit_player = id;
@@ -1526,7 +1526,7 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
             e2 = get_enemy_entity(id2);
             if (e2 != NULL && !(horizontal_distance_squared(&this->body_center, &e2->body_center) > 56.25f)) {
                 f32 damage = e2->receive_direct_attack(this->owner, hit, 0, -1, -1);
-                if (0.0f != damage) {
+                if (damage != 0.0f) {
                     e2->apply_knockback_from_attacker(this, damage);
                 }
                 result = 1;

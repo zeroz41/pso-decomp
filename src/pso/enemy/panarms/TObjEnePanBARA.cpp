@@ -504,7 +504,7 @@ s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
     f32 c;
     f32 nx;
     dir.y = 0.0f;
-    if (0.0f == vector_length(&dir)) {
+    if (vector_length(&dir) == 0.0f) {
         return 0;
     }
     VecCopy(&t, &position);
@@ -944,7 +944,7 @@ void TObjEnePanBARA::update_chase_target() {
     step.x *= this->move_speed;
     step.z *= this->move_speed;
     try_move_with_detour(&step);
-    if (0.0f == this->move_speed) {
+    if (this->move_speed == 0.0f) {
         set_state(10);
         return;
     }
@@ -1160,7 +1160,7 @@ void TObjEnePanBARA::update_heal() {
     if (--this->action_timer == 0) {
         set_requested_action(4);
     }
-    if (-15.0f == (f32)this->action_timer) {
+    if ((f32)this->action_timer == -15.0f) {
         level = dispatch_shared_handler_a(51)->values.integers[0]; // Resta level
         if (level < 0 || level > 14) {
             level = 0;

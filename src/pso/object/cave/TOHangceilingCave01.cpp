@@ -415,17 +415,17 @@ void TOHangceilingCave01Normal::update_state() {
     case 1:
         advance_frame();
         hit_touching_players();
-        if (4.0f == frame) {
+        if (frame == 4.0f) {
             bodies->flags &= ~8;
             return;
         }
-        if (23.0f == frame) {
+        if (frame == 23.0f) {
             set_mode(2);
         }
         return;
     case 2:
         advance_frame();
-        if (50.0f == frame) {
+        if (frame == 50.0f) {
             bodies->flags |= hang_flag_8;
             return;
         }
@@ -466,16 +466,16 @@ void TOHangceilingCave01Key::update_state() {
     case 1:
         advance_frame();
         hit_touching_players();
-        if (4.0f == frame) {
+        if (frame == 4.0f) {
             bodies->flags &= ~8;
-        } else if (23.0f == frame) {
+        } else if (frame == 23.0f) {
             begin_wait();
             clear_current_floor_switch((u16)switch_id);
         }
         break;
     case 2:
         advance_frame();
-        if (50.0f == frame) {
+        if (frame == 50.0f) {
             bodies->flags |= hang_flag_8;
         } else if (frame == frame_count) {
             set_mode(1);
@@ -519,16 +519,16 @@ void TOHangceilingCave01KeyQuick::update_state() {
         if (4.0f < frame) {
             bodies->flags &= ~8;
         }
-        if (23.0f == frame) {
+        if (frame == 23.0f) {
             begin_wait();
         }
         break;
     case 2:
         if (is_current_floor_switch_set((u16)switch_id) == 1) {
-            if (0.0f != frame) {
+            if (frame != 0.0f) {
                 advance_frame();
             }
-            if (50.0f == frame) {
+            if (frame == 50.0f) {
                 bodies->flags |= hang_flag_8;
                 return;
             }

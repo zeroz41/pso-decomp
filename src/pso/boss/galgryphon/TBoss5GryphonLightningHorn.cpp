@@ -173,10 +173,10 @@ s32 TBoss5GryphonLightningHorn::clamp_to_segment(Vec *from, Vec *dir, Vec *to, f
         VecCopy(to, from);
         return 1;
     }
-    if (1.0f != t) {
+    if (t != 1.0f) {
         VecCopy(&n, &d);
         normalize_vector(&n);
-        if (1.0f != vec3_dot(dir, &n)) {
+        if (vec3_dot(dir, &n) != 1.0f) {
             CHECK_DISTANCE_STEP()
         }
         CHECK_DISTANCE_STEP()

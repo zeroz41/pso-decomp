@@ -203,7 +203,7 @@ TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjE
     fade.reset_obstruction_fade();
     fadingIn = 1;
     this->clear_charge_hits();
-    if (0.0f != parameters[0]) {
+    if (parameters[0] != 0.0f) {
         actorFlags |= 0x2000;
         target = 0;
         targetId = NO_ENTITY_ID;
@@ -769,7 +769,7 @@ void TObjEneIllGill::update_weapon_attack() {
             if (angle_left < this->attack_params->get_attack_angle()) {
                 this->phase = 2;
                 special_param = this->parameters[1];
-                if (0.0f == special_param) {
+                if (special_param == 0.0f) {
                     if (random_ratio() > 0.35f) {
                         if (random_ratio() > 0.5f) {
                             this->weaponSpecial = 1;

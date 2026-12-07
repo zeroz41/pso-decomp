@@ -640,7 +640,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         VecCopy(pos, &this->body_center);
         subtract_vector(pos, off);
         if (this->counter == 0) {
-            if (0.0f == this->moveDir.x && 0.0f == this->moveDir.z) {
+            if (this->moveDir.x == 0.0f && 0.0f == this->moveDir.z) {
                 this->moveDir.x = sin_table_lookup(this->rotation.y);
                 this->moveDir.z = cos_table_lookup(this->rotation.y);
             }

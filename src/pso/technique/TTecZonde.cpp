@@ -73,7 +73,7 @@ void TTecZonde::run_task() {
             pb = &s->dir;
             s->dir.z = t->position.z - s->start.z;
             s->len = vector_length(pb);
-            if (0.0f != s->len) {
+            if (s->len != 0.0f) {
                 normalize_vector(pb);
             }
         }

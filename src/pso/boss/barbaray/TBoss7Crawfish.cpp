@@ -302,7 +302,7 @@ void TBoss7Crawfish::update() {
         spawn_effect(0x39E0D);
     }
     register_attack_hits();
-    if (0.0f == get_health()) {
+    if (get_health() == 0.0f) {
         queue_destruction();
     }
 }
@@ -315,7 +315,7 @@ void TBoss7Crawfish::check_band_and_destroy() {
     if (is_passing_frame(14.0f)) {
         spawn_ground_effects();
     }
-    if (0.0f == get_health()) {
+    if (get_health() == 0.0f) {
         queue_destruction();
     }
 }

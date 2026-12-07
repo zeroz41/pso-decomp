@@ -479,7 +479,7 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
         s->dir.y = origin->y - s->pos.y;
         s->dir.z = origin->z - s->pos.z;
         s->len = vector_length(d);
-        if (0.0f != s->len) {
+        if (s->len != 0.0f) {
             normalize_vector(d);
         }
     }

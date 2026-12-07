@@ -51,7 +51,7 @@ TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_cli
     VecCopy(&prev_position, &position);
     f32 param = dispatch_shared_handler_a(43)->values.floats[1];
     damage = (s32)param;
-    if (0.0f == param) {
+    if (param == 0.0f) {
         damage = 20;
     }
     homing_weight = dispatch_shared_handler_a(47)->values.floats[4];

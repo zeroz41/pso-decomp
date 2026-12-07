@@ -27,7 +27,7 @@ s32 approach_camera_scalar(f32 *current, f32 *target, f32 rate) {
 
 void step_camera_scalar(const f32 *current, const f32 *target, f32 *output, f32 step) {
     f32 distance = fabs_float(*current - *target);
-    if (0.0f == distance || distance <= step) {
+    if (distance == 0.0f || distance <= step) {
         *output = *target;
         return;
     }

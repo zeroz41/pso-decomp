@@ -292,7 +292,7 @@ void TDLGraph::set_progress(s32 done, s32 total) {
             }
         }
     }
-    if (1.0f == m_progress) {
+    if (m_progress == 1.0f) {
         queue_destruction();
     }
 }

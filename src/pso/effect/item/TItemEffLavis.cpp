@@ -4,7 +4,7 @@ const char *TItemEffLavis::class_name = "TItemEffLavis";
 
 TItemShoot *create_lavis_shot(TItemWeapon *owner, const Vec *start, const Vec *endpoint, f32 life) {
     TItemEffLavis *result = 0;
-    if (0.0f != life && owner != 0) {
+    if (life != 0.0f && owner != 0) {
         result = new TItemEffLavis(owner, start, endpoint, life);
     }
     return result;

@@ -28,7 +28,7 @@ void TCameraVolOpt::run_task() {
             dir.x = this->actor->position.x - focus->x;
             dir.z = this->actor->position.z - focus->z;
             dir.y = 0.0f;
-            if (0.0f != vector_length(&dir)) {
+            if (vector_length(&dir) != 0.0f) {
                 normalize_vector(&dir);
                 this->position.x = __fmadds(30.0f, dir.x, this->actor->position.x);
                 this->position.y = 10.0f + this->actor->position.y;

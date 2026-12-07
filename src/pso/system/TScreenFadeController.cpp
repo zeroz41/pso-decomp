@@ -47,7 +47,7 @@ void TScreenFade::render() {
     q.p[3].x = 0.0f;
     q.p[3].y = 480.0f;
     q.col[3].color = fade_color.color;
-    if (0.0f != (f32)color.a) {
+    if ((f32)color.a != 0.0f) {
         draw_polygon_2d(&q, 4, 0x16, -10.0f);
     }
     TCameraCtrl::restore_saved_view();
@@ -284,7 +284,7 @@ void TScreenFadeController::render() {
     q.p[3].x = 0.0f;
     q.p[3].y = 480.0f;
     q.col[3].color = packed_color;
-    if (0.0f != (f32)color.a) {
+    if ((f32)color.a != 0.0f) {
         draw_polygon_2d(&q, 4, 0x16, -10.0f);
     }
     TCameraCtrl::restore_saved_view();

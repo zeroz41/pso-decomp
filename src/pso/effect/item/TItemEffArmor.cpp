@@ -90,7 +90,7 @@ void TItemEffArmor::run_task() {
         light_step = -1.0f * light_step;
     }
     light_level += light_step;
-    if (29.0f == frame) {
+    if (frame == 29.0f) {
         queue_destruction();
     }
     frame += 1.0f;

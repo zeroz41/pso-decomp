@@ -107,7 +107,7 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         b.y -= a.y;
         b.z -= a.z;
         len = vector_length(&b);
-        if (0.0f != len) {
+        if (len != 0.0f) {
             normalize_vector(&b);
         }
         new TTecZondeEff(tl_07, &a, &b, 0x14000000, 6, len, 5.0f);

@@ -240,7 +240,7 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     d.x = b.x - pos->x;
     d.z = b.z - pos->z;
     d.y = b.y - pos->y;
-    if (0.0f == vec_squared_length(&d)) {
+    if (vec_squared_length(&d) == 0.0f) {
         plane.point.x = pos->x;
         plane.point.y = pos->y;
         plane.point.z = pos->z;
@@ -250,7 +250,7 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
         reflect_matrix_in_plane(NULL, &plane);
         return 1;
     }
-    if (0.0f == sora_reflection_ray_direction.x && 0.0f == sora_reflection_ray_direction.z) {
+    if (sora_reflection_ray_direction.x == 0.0f && 0.0f == sora_reflection_ray_direction.z) {
         r = csnVecterUnder(&a, mask);
     } else {
         r = csnVector(&a, &b, mask);
@@ -407,17 +407,17 @@ void TFloorReflection::render_shadows() {
         len = fabs_float(v.z);
         if (fabs_float(v.x) >= len) {
             if (i != 0) {
-                if (0.0f != v.z) {
+                if (v.z != 0.0f) {
                     v.x = 0.0f;
                 }
-            } else if (0.0f != v.x) {
+            } else if (v.x != 0.0f) {
                 v.z = 0.0f;
             }
         } else if (i != 0) {
-            if (0.0f != v.x) {
+            if (v.x != 0.0f) {
                 v.z = 0.0f;
             }
-        } else if (0.0f != v.z) {
+        } else if (v.z != 0.0f) {
             v.x = 0.0f;
         }
         if (k != vec_squared_length(&v)) {

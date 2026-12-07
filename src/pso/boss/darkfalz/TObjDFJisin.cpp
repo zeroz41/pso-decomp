@@ -142,7 +142,7 @@ void TObjDFUsoTower::render() {
     f32 alpha;
 
     alpha = fade_alpha;
-    if (0.0f != alpha) {
+    if (alpha != 0.0f) {
         if (alpha < 1.0f) {
             begin_alpha_blend(alpha);
             set_color_blend_mode(1, 4, 5, 0);
@@ -168,7 +168,7 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
     NJS_OBJECT *body;
     NJS_TEXLIST *body_textures;
 
-    if (0.0f == alpha) {
+    if (alpha == 0.0f) {
         return;
     }
     if ((u16)client_id == NO_ENTITY_ID) {
@@ -224,7 +224,7 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
 void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist, NJS_TEXLIST *part_texlist,
                             NJS_OBJECT *body, NJS_OBJECT *head, NJS_OBJECT *hair, NJS_OBJECT *part,
                             CharacterAppearanceFields *appearance, f32 alpha) {
-    if (0.0f != alpha) {
+    if (alpha != 0.0f) {
         TObjDFTenchuFuru::draw_node_tree(body);
         if (alpha < 1.0f) {
             begin_alpha_blend(alpha);
@@ -271,7 +271,7 @@ void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, 
     NJS_TEXLIST *attachment_textures;
     NJS_OBJECT *body;
     NJS_TEXLIST *body_textures;
-    if (0.0f == alpha) {
+    if (alpha == 0.0f) {
         return;
     }
     if (client_id == NO_ENTITY_ID) {

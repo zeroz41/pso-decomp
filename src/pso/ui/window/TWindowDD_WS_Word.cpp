@@ -369,7 +369,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
     v0 *= window_dd_texel_scale;
     v1 *= window_dd_texel_scale;
     frac = window_dd_row_height * fractional_part(-scroll_offset / window_dd_row_height);
-    if (0.0f != frac) {
+    if (frac != 0.0f) {
         count = visible_row_count - 1;
         if (frac < 0.0f) {
             part = frac + window_dd_row_height;
@@ -409,7 +409,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
             y0 = y1;
         }
     }
-    if (0.0f != frac) {
+    if (frac != 0.0f) {
         yb = __fmadds(0.5f * frame_size[1], s, c);
         v = verts;
         for (s32 i = 0; i < 4; i++) {

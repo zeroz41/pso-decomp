@@ -624,7 +624,7 @@ void TBoss4Type3::update_scale_sound() {
             fade = 1.0f;
             fade_timer = 0;
         }
-        if ((0.0f == prev && fade > 0.0f) || (1.0f == prev && fade < 1.0f)) {
+        if ((prev == 0.0f && fade > 0.0f) || (prev == 1.0f && fade < 1.0f)) {
             play_sound_effect(0x4003B02F, &position, 0, 1);
         }
         if (prev > 0.0f && 0.0f == fade) {
@@ -800,7 +800,7 @@ void TBoss4Type3::update_radar_markers() {
         }
     }
     radar_color = c[0] | ((c[2] << 16) | 0xFF000000 | (c[1] << 8));
-    if (0.0f == fade && (radar_frame & 4)) {
+    if (fade == 0.0f && (radar_frame & 4)) {
         add_radar_scaled_marker(&body_center, -1, 1, 1, 5.0f);
     } else {
         add_radar_scaled_marker(&body_center, radar_color, 1, 1, 5.0f);
@@ -1236,7 +1236,7 @@ void TBoss4Type3::update_dark_magic() {
                 Vec v = position;
                 target = &player->body_center;
                 subtract_vector(&v, target);
-                if (0.0f == vector_length(&v)) {
+                if (vector_length(&v) == 0.0f) {
                     v.y = 1.0f;
                 } else {
                     normalize_vector(&v);

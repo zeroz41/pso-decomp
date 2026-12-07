@@ -256,7 +256,7 @@ void TBoss4Zako::update_move_to_target_state() {
         }
     }
     VecCopy(&velocity, &d);
-    if (0.0f != dist) {
+    if (dist != 0.0f) {
         normalize_vector(&velocity);
     }
     velocity.x *= speed;
@@ -567,7 +567,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     }
     subtract_vector(&velocity, &position);
     velocity.y = 0.0f;
-    if (0.0f == vector_length(&velocity)) {
+    if (vector_length(&velocity) == 0.0f) {
         velocity.x = 1.0f;
         velocity.z = 0.0f;
     } else {

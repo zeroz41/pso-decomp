@@ -596,10 +596,10 @@ void TBoss4Type1::push_players_out_of_colliders() {
                 d.z -= pts[j].z;
                 dist = vector_length(&d);
                 if (!(dist > r)) {
-                    if (0.0f == dist) {
+                    if (dist == 0.0f) {
                         VecCopy(&d, &pos);
                         d.y = 0.0f;
-                        if (0.0f == vector_length(&d)) {
+                        if (vector_length(&d) == 0.0f) {
                             d.y = 0.0f;
                             d.x = 1.0f;
                             d.z = 0.0f;

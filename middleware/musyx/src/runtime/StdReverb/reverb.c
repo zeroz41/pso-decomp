@@ -57,7 +57,7 @@ s32 ReverbHICreate(_SND_REVHI_WORK * rv, float coloration, float time, float mix
         rv->damping = 0.05f;
     }
     rv->damping = (1.0f - (0.05f + (0.8f * rv->damping)));
-    if (0.0f != preDelay) {
+    if (preDelay != 0.0f) {
         rv->preDelayTime = (32000.0f * preDelay);
         for(i = 0; i < 3; i++) {
             rv->preDelayLine[i] = salMalloc( rv->preDelayTime * 4);
@@ -91,7 +91,7 @@ void ReverbHICallback(s32 *left, s32 *right, s32 *surround, _SND_REVHI_WORK *rv)
     for (i = 0; i < 3; i++) {
         switch (i) {
         case 0:
-            if (0.0f != rv->crosstalk) {
+            if (rv->crosstalk != 0.0f) {
                 f32 t = 0.5f * rv->crosstalk;
                 DoCrossTalk(left, right, t, 1.0f - t);
             }

@@ -65,7 +65,7 @@ void TPhotonConcentrate::run_task() {
         Vec span = target;
         subtract_vector(&span, &origin);
         total = vector_length(&span);
-        if (0.0f == total) {
+        if (total == 0.0f) {
             total = 0.00001f;
         }
         phase = 180.0f * (dist / total);

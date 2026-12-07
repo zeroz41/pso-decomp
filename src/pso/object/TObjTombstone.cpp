@@ -223,7 +223,7 @@ void TObjTombstone::drop_recovery_items() {
     rate = tombstone_base_matrix.count;
     sum = *rate;
     for (i = 1; i < 5; i++) {
-        if (0.0f != sum && roll <= sum) {
+        if (sum != 0.0f && roll <= sum) {
             count = i;
             break;
         }
@@ -244,7 +244,7 @@ void TObjTombstone::drop_recovery_items() {
         rate = tombstone_base_matrix.kind;
         sum = rate[0];
         for (j = 0; j < 6; j++, rate++) {
-            if (0.0f != sum && roll <= sum) {
+            if (sum != 0.0f && roll <= sum) {
                 kind = j;
                 break;
             }
@@ -471,7 +471,7 @@ void TObjTombstone::draw_name_labels() {
     f32 a;
     f32 b;
     u32 alpha;
-    if (0.0f == this->label_fade)
+    if (this->label_fade == 0.0f)
         return;
     VecCopy(&pos, &this->position);
     pos.y += 14.0f;
@@ -584,7 +584,7 @@ s32 TObjTombstone::is_other_tombstone_closer() {
             }
         }
     }
-    if (50.0f == best) {
+    if (best == 50.0f) {
         return 0;
     }
     Vec w = this->position;

@@ -158,7 +158,7 @@ void TItemEffShieldPulse::run_task() {
         queue_destruction();
         return;
     }
-    if (120.0f == (f32)timer) {
+    if ((f32)timer == 120.0f) {
         item.init();
         item.data1.data_u8[0] = ITEM_TYPE_ARMOR;
         item.data1.data_u8[1] = ARMOR_GROUP_SHIELD;

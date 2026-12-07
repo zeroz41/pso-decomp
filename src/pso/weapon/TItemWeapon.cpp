@@ -852,7 +852,7 @@ NJS_ARGB TItemWeapon::get_weapon_color() {
             first.g = __fmadds(photon_phase, second.g - first.g, first.g);
             first.b = __fmadds(photon_phase, second.b - first.b, first.b);
             override_alpha = get_owner_alpha();
-            if (1.0f != override_alpha) {
+            if (override_alpha != 1.0f) {
                 first.a = override_alpha;
             }
             return first;

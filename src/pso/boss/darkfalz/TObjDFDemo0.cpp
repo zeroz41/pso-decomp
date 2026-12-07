@@ -205,7 +205,7 @@ void TObjDFDemo0::render() {
     s32 i;
     f32 frame;
 
-    if (0.0f != fade) {
+    if (fade != 0.0f) {
         if (fade < 1.0f) {
             begin_alpha_blend(fade);
         }

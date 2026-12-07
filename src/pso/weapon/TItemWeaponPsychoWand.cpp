@@ -48,7 +48,7 @@ TItemWeaponPsychoWand::TItemWeaponPsychoWand(TObject *parent, TItemData *item) :
 
 void TItemWeaponPsychoWand::update_attack() {
     ::approach_value(&extension, -2.0f, 0.0f);
-    if (0.0f == extension) {
+    if (extension == 0.0f) {
         ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(10), 0);
     }
 }

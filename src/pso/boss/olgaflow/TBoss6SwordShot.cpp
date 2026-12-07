@@ -108,12 +108,12 @@ TBoss6SwordWave::TBoss6SwordWave(TBoss6Type2 *owner, const Vec *position, s32 st
     particle_timer = 0.0f;
     f32 param = dispatch_shared_handler_a(44)->values.floats[0];
     power = (s32)param;
-    if (0.0f == param) {
+    if (param == 0.0f) {
         power = 20;
     }
     f32 scale = dispatch_shared_handler_a(47)->values.floats[2];
     power_scale = scale;
-    if (0.0f == scale) {
+    if (scale == 0.0f) {
         power_scale = 1.0f;
     }
 }
@@ -284,7 +284,7 @@ TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_p
     age = 0;
     v = *(f32 *)dispatch_shared_handler_a(43);
     damage = (s32)v;
-    if (0.0f == v) {
+    if (v == 0.0f) {
         damage = 20;
     }
     if (with_particles != 0) {

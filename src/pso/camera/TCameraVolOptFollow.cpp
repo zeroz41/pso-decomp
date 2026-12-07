@@ -74,7 +74,7 @@ void TCameraVolOptFollow::update_target_follow() {
         dir.y = 0.0f;
         dir.z = dz;
         f32 distance = vector_length(&dir);
-        if (0.0f != distance) {
+        if (distance != 0.0f) {
             normalize_vector(&dir);
         } else {
             return;

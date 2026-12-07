@@ -318,7 +318,7 @@ void TCameraFollow::reset_to_actor(TObjPlayer *actor) {
             d.x = this->position.x - this->target.x;
             d.y = this->position.y - this->target.y;
             d.z = this->position.z - this->target.z;
-            if (0.0f != vec_squared_length(&d)) {
+            if (vec_squared_length(&d) != 0.0f) {
                 normalize_vector(&d);
             }
             this->position.x = hit->contact->point.x - d.x;
@@ -694,7 +694,7 @@ void TCameraFollow::update_manual_camera() {
         fy = 0.0f;
     }
     len = newton_sqrtf(__fmadds(fx, fx, fy * fy));
-    if (0.0f != len) {
+    if (len != 0.0f) {
         len *= 0.0078125f;
     }
     if (len > 1.0f) {

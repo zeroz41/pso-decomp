@@ -150,7 +150,7 @@ void TObjEZRopeBase::resolve_collisions(Vec *p, f32 len) {
             return;
         }
         subtract_vector(&v, &hit);
-        if (0.0f == vector_length(&v)) {
+        if (vector_length(&v) == 0.0f) {
             v.x = 0.0f;
             v.y = -1.0f;
             v.z = 0.0f;
@@ -162,7 +162,7 @@ void TObjEZRopeBase::resolve_collisions(Vec *p, f32 len) {
         v.z *= push;
         vec3_add_to(&v, &hit);
         subtract_vector(&v, p - 1);
-        if (0.0f == vector_length(&v)) {
+        if (vector_length(&v) == 0.0f) {
             v.x = 0.0f;
             v.y = -1.0f;
             v.z = 0.0f;
@@ -197,7 +197,7 @@ void TObjHMS_EZRope_Player::draw_rope() {
             translate_matrix_vec3(0, pt);
             VecCopy(&d, &pt[1]);
             subtract_vector(&d, pt);
-            if (0.0f == vector_length(&d)) {
+            if (vector_length(&d) == 0.0f) {
                 d.x = 0.0f;
                 d.y = -1.0f;
                 d.z = 0.0f;
@@ -205,7 +205,7 @@ void TObjHMS_EZRope_Player::draw_rope() {
                 normalize_vector(&d);
             }
             yaw = 0;
-            if (0.0f != fabs_float(d.x) + fabs_float(d.z)) {
+            if (fabs_float(d.x) + fabs_float(d.z) != 0.0f) {
                 yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(-d.x, -d.z));
                 rotate_matrix_y(0, yaw);
             }

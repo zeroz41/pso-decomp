@@ -92,7 +92,7 @@ TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObje
     d.x = look_goal.x - camera_ctrl_instance->pos.x;
     d.y = look_goal.y - camera_ctrl_instance->pos.y;
     d.z = look_goal.z - camera_ctrl_instance->pos.z;
-    if (0.0f != vector_length(&d)) {
+    if (vector_length(&d) != 0.0f) {
         normalize_vector(&d);
     }
     look_goal.x = __fmadds(d.x, dist, camera_ctrl_instance->pos.x);

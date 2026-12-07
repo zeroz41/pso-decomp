@@ -359,7 +359,7 @@ void init_map_lights(LightEntry *entry) {
     direction.x = entry->direction.x;
     direction.y = entry->direction.y;
     direction.z = entry->direction.z;
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
     }
     scene_light_state.direction.x = direction.x;
@@ -385,7 +385,7 @@ void init_menu_scene_lights(LightEntry *entry, s32) {
     direction.x = entry->direction.x;
     direction.y = entry->direction.y;
     direction.z = entry->direction.z;
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
     }
     scene_light_state.direction.x = direction.x;

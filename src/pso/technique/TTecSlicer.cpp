@@ -87,7 +87,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     direction.x = sin_table_lookup(angle);
     direction.y = 0.0f;
     direction.z = cos_table_lookup(angle);
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
     }
     currentPlayer = player;

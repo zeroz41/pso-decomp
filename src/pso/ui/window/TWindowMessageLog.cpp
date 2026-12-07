@@ -268,7 +268,7 @@ void TWindowMessageLog::update_scroll_animation() {
     f32 pending;
 
     pending = this->pending_scroll;
-    if (0.0f != pending) {
+    if (pending != 0.0f) {
         this->target_scroll_y += pending;
         this->scroll_offset[1] += this->pending_scroll;
         this->pending_scroll *= 0.0f;
@@ -283,7 +283,7 @@ void TWindowMessageLog::update_fade_offset() {
     old_height = this->frame_size[1];
     update_fade();
     height_change = this->frame_size[1] - old_height;
-    if (0.0f != height_change) {
+    if (height_change != 0.0f) {
         this->target_scroll_y -= height_change;
         this->scroll_offset[1] -= height_change;
         clamp_scroll_offset();

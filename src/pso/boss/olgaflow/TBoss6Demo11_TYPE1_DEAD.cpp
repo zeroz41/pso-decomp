@@ -188,7 +188,7 @@ void TBoss6Demo11_TYPE1_DEAD::render_fade_model() {
     } else {
         fade = (f32)(204 - timer) / 13.0f;
     }
-    if (0.0f != fade) {
+    if (fade != 0.0f) {
         if (fade < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(fade);
         }

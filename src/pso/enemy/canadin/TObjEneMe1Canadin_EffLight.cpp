@@ -178,7 +178,7 @@ TObjEneMe1Canadin_EffLight::~TObjEneMe1Canadin_EffLight() {
 
 s32 TObjEneMe1Canadin_EffLightPoint::fade_alpha_step(f32 scale, s32 step) {
     s32 a;
-    if (0.0f == width) {
+    if (width == 0.0f) {
         return 1;
     }
     width *= scale;

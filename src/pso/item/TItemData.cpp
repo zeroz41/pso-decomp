@@ -472,7 +472,7 @@ s32 TItemData::calc_price() {
         } else {
             weapon = (WeaponParams *)lookup_item_pmt_record(data1.data_u8);
             coef = get_item_price_coefficient(data1.data_u8[0], (unsigned long)data1.data_u8[1]);
-            if ((0.0f != coef) && (weapon != 0)) {
+            if ((coef != 0.0f) && (weapon != 0)) {
                 atp = ((f32)weapon->atp_max) + ((f32)data1.data_u8[3]);
                 power = (atp * atp) / coef;
                 bonus = 0;
@@ -498,7 +498,7 @@ s32 TItemData::calc_price() {
             coef = get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]);
             // A shield's record has the same DFP, EVP and level fields.
             armor = (ArmorPmtEntry *)lookup_item_pmt_record(data1.data_u8);
-            if ((0.0f != coef) && (armor != 0)) {
+            if ((coef != 0.0f) && (armor != 0)) {
                 s16 dfp_bonus = get_dfp_bonus(this);
                 atp = (f32)(((armor->dfp + armor->evp) + dfp_bonus) + (s16)get_evp_bonus(this));
                 {

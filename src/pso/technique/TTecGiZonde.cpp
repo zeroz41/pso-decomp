@@ -114,7 +114,7 @@ s32 TTecGiZonde::find_chain_targets() {
     d.y = e->bodies[targetList.records[0].flag].center.y - position.y;
     d.z = e->bodies[targetList.records[0].flag].center.z - position.z;
     len = vector_length(&d);
-    if (0.0f != len) {
+    if (len != 0.0f) {
         normalize_vector(&d);
     }
     switch (band) {
@@ -168,7 +168,7 @@ s32 TTecGiZonde::find_chain_targets() {
             d2.y = b->bodies[targetList.records[i].flag].center.y - a->bodies[targetList.records[i + 1].flag].center.y;
             d2.z = b->bodies[targetList.records[i].flag].center.z - a->bodies[targetList.records[i + 1].flag].center.z;
             len2 = vector_length(&d2);
-            if (0.0f != len2) {
+            if (len2 != 0.0f) {
                 normalize_vector(&d2);
             }
             scale = 0.5f;

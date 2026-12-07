@@ -93,7 +93,7 @@ void CreationCamera::advance_manual() {
     }
 
     get_creation_pad_stick(&stick_angle, &stick);
-    if (0.0f != stick) {
+    if (stick != 0.0f) {
         yaw = __fmadds(1092.0f * stick, sin_table_lookup(stick_angle), yaw);
         pitch = __fmadds(1092.0f * stick, cos_table_lookup(stick_angle), pitch);
         // Classes that cannot be looked at from below.

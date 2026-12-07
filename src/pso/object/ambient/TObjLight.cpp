@@ -116,7 +116,7 @@ void TObjLight::run_task() {
         matrix_mult_vec(NULL, &fwd, &direction);
         pop_matrices(1);
     }
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
         if ((u8)(get_episode() == EPISODE_1) == 1) {
             direction.z = -1.0f * direction.z;
@@ -125,7 +125,7 @@ void TObjLight::run_task() {
             direction.z = -1.0f * direction.z;
         }
     }
-    if (0.0f != radius) {
+    if (radius != 0.0f) {
         s32 i;
         for (i = TLobby::get_game_mode(); i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
             TObjPlayer *a = TObjPlayer::get_player_data(i);

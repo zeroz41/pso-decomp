@@ -244,7 +244,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
         scored = 0;
     }
     len = vector_length(&velocity);
-    if (0.0f == len) {
+    if (len == 0.0f) {
         if (resting == 0) {
             rest_count++;
             TWindowCtrl::open(get_entity_id(), "Go!", 0x1B);
@@ -260,7 +260,7 @@ void TObjGoGoBall::update_goal_checks(u16 id) {
     if (actorFlags != 1) {
         actorFlags = 1;
         ang = RADIANS_TO_ANGLE * atan2_float(position.x - p->position.x, position.z - p->position.z);
-        if (0.0f == len) {
+        if (len == 0.0f) {
             throw_gogo_ball(&position, ang, time);
             send_local_player_walk();
         }
@@ -346,7 +346,7 @@ void TObjGoGoBall::render() {
     direction_to_rotation_yx(&dir, &rotation.y, &rotation.z);
     heading = (u16)heading;
     rotation.y = (u16)rotation.y;
-    if (0.0f != len) {
+    if (len != 0.0f) {
         normalize_vector(&dir);
         VecCopy(&prev_position, &dir);
     } else {
@@ -363,7 +363,7 @@ void TObjGoGoBall::render() {
     model_render_flags |= 0x821;
     set_chunk_material_override_pair(-1, NJD_FST_UA);
     rate = (s32)(DEGREES_TO_ANGLE * (4096.0f * len));
-    if (0.0f != rate) {
+    if (rate != 0.0f) {
         step = rate;
         heading = approach_angle_limited(heading, rotation.y, step);
         roll = approach_angle_limited(roll, rotation.x, step);
@@ -448,7 +448,7 @@ s32 TObjGoGoBall::reflect_velocity_off_collision(Vec *pos, Vec *vel) {
     end.z = pos->z + vel->z;
     VecCopy(&dir, vel);
     len = vector_length(&dir);
-    if (0.0f != len) {
+    if (len != 0.0f) {
         normalize_vector(&dir);
         VecCopy(&a, pos);
         a.x = __fnmsubs(3.0f, dir.x * len, a.x);

@@ -152,7 +152,7 @@ void TPhotonPilla::run_task() {
         at.y += 30.0f;
         new TPhotonMagicSquare(this, 3, &at, 210, 0.5f);
     }
-    if (50.0f == timer && requested_action == 1 && started == 1) {
+    if (timer == 50.0f && requested_action == 1 && started == 1) {
         begin_photon_summon_camera(4);
         timer = 0;
         set_requested_action(0);
@@ -165,10 +165,10 @@ void TPhotonPilla::run_task() {
     uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
     frame = timer;
-    if (80.0f == frame || 82.0f == frame || 84.0f == frame || 86.0f == frame || 88.0f == frame || 90.0f == frame) {
+    if (frame == 80.0f || 82.0f == frame || 84.0f == frame || 86.0f == frame || 88.0f == frame || 90.0f == frame) {
         spawn_laser();
     }
-    if (110.0f == timer) {
+    if (timer == 110.0f) {
         apply_photon_blast_effects();
     }
     if (started != 0) {

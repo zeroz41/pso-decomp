@@ -118,7 +118,7 @@ void TObjEnePanarmsAtkColli::hit_enemy(TObjChara *enemy) {
     attack.power = attack_power;
     if (last_hit_enemy != enemy) {
         f32 damage = enemy->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
-        if (0.0f != damage) {
+        if (damage != 0.0f) {
             enemy->apply_knockback_from_attacker(this, damage);
         }
         last_hit_enemy = enemy;
@@ -130,7 +130,7 @@ void TObjEnePanarmsAtkColli::hit_player(TObjChara *player) {
     attack.power = attack_power;
     if (last_hit_player != player) {
         f32 damage = player->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
-        if (0.0f != damage) {
+        if (damage != 0.0f) {
             player->apply_knockback_from_attacker(this, damage);
         }
         last_hit_player = player;
@@ -149,7 +149,7 @@ void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
     VecCopy(&step, &prev_position);
     subtract_vector(&step, &position);
     len = vector_length(&step);
-    if (0.0f == len) {
+    if (len == 0.0f) {
         step.x = 1.0f;
     }
     normalize_vector(&step);
@@ -238,7 +238,7 @@ TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, V
         attack_power = 0.0f;
     }
     this->velocity.y = 0.0f;
-    if (0.0f == vector_length(&this->velocity)) {
+    if (vector_length(&this->velocity) == 0.0f) {
         this->velocity.x = 1.0f;
     }
     normalize_vector(&this->velocity);

@@ -64,7 +64,7 @@ void TObjEnemyColorFade::update_fade_alpha() {
     }
     if (fade_value < 2.0f) {
         this->color.a = fade_value - 1.0f;
-        if (0.0f == this->color.a) {
+        if (this->color.a == 0.0f) {
             this->color.a = 0.01f;
         }
         return;

@@ -1255,7 +1255,7 @@ s32 TNpcPlayer::calc_follow_goal() {
                 z = goal.z - obj_player->position.z;
                 dir.y = 0.0f;
                 dir.z = z;
-                if (0.0f != vector_length(&dir)) {
+                if (vector_length(&dir) != 0.0f) {
                     normalize_vector(&dir);
                 }
                 goal.x = __fnmsubs(ai_params.escort_keep_distance, dir.x, goal.x);
@@ -1693,7 +1693,7 @@ void TNpcPlayer::select_path_waypoint() {
     dir.y = goal.y - actor->body_center.y;
     dir.z = goal.z - actor->body_center.z;
     len = vector_length(&dir);
-    if (0.0f != len) {
+    if (len != 0.0f) {
         normalize_vector(&dir);
     }
     actor = self_view->player;
@@ -1718,7 +1718,7 @@ void TNpcPlayer::select_path_waypoint() {
             waypoint_dir.x = goal.x - waypoint.x;
             waypoint_dir.y = 0.0f;
             waypoint_dir.z = goal.z - waypoint.z;
-            if (0.0f != vector_length(&waypoint_dir)) {
+            if (vector_length(&waypoint_dir) != 0.0f) {
                 normalize_vector(&waypoint_dir);
             }
             ai_flags |= NPC_AI_DETOUR_WAYPOINT;
@@ -1974,7 +1974,7 @@ s32 NpcPlayerView::update_conditions() {
     }
     actor_tp = (f32)player->get_actor_tp();
     tp_max = (f32)player->get_tpmax();
-    if (((actor_tp / tp_max) <= 0.2f) && (0.0f != tp_max)) {
+    if (((actor_tp / tp_max) <= 0.2f) && (tp_max != 0.0f)) {
         status |= NPC_STATUS_NEEDS_RECOVERY;
         condition |= NPC_CONDITION_TP_LOW;
     }
@@ -2253,7 +2253,7 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     dir.y = 0.0f;
     dir.z = to->z - from->z;
     len = vector_length(&dir);
-    if (0.0f != len) {
+    if (len != 0.0f) {
         normalize_vector(&dir);
     }
     perp.x = d->z;
@@ -2286,7 +2286,7 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     v.x = leader_view->player->body_center.x - hit.x;
     v.z = leader_view->player->body_center.z - hit.z;
     v.y = 0.0f;
-    if (0.0f != vector_length(&v)) {
+    if (vector_length(&v) != 0.0f) {
         normalize_vector(&v);
     }
     out2->x = __fmadds(5.0f, perp.x, hit.x);
@@ -2304,7 +2304,7 @@ void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec 
     dir.x = -d->x;
     dir.y = 0.0f;
     dir.z = -d->z;
-    if (0.0f != vector_length(&dir)) {
+    if (vector_length(&dir) != 0.0f) {
         normalize_vector(&dir);
     }
     VecCopy(&save, &dir);
@@ -2319,7 +2319,7 @@ void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec 
     diff.x = to->x - from->x;
     diff.y = 0.0f;
     diff.z = to->z - from->z;
-    if (0.0f != vector_length(&diff)) {
+    if (vector_length(&diff) != 0.0f) {
         normalize_vector(&diff);
     }
     if (vec3_dot(&diff, &a) > 0.0f) {
@@ -2355,26 +2355,26 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
         perp.x = to.z;
         perp.y = 0.0f;
         perp.z = -to.x;
-        if (0.0f != vector_length(&perp)) {
+        if (vector_length(&perp) != 0.0f) {
             normalize_vector(&perp);
         }
         toSelf.x = goal.x - info.center.x;
         toSelf.y = 0.0f;
         toSelf.z = goal.z - info.center.z;
-        if (0.0f != vector_length(&toSelf)) {
+        if (vector_length(&toSelf) != 0.0f) {
             normalize_vector(&toSelf);
         }
         if (vec3_dot(&perp, &toSelf) < 0.0f) {
             perp.x = -perp.x;
             perp.z = -perp.z;
         }
-        if (0.0f != vector_length(&to)) {
+        if (vector_length(&to) != 0.0f) {
             normalize_vector(&to);
         }
         perp.x += to.x;
         perp.y += to.y;
         perp.z += to.z;
-        if (0.0f != vector_length(&perp)) {
+        if (vector_length(&perp) != 0.0f) {
             normalize_vector(&perp);
         }
         out->x = __fmadds(r, perp.x, info.center.x);
@@ -2420,7 +2420,7 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
         dir.x = leader_view->player->position.x - info.center.x;
         dir.y = leader_view->player->position.y - info.center.y;
         dir.z = leader_view->player->position.z - info.center.z;
-        if (0.0f != vector_length(&dir)) {
+        if (vector_length(&dir) != 0.0f) {
             normalize_vector(&dir);
         }
         calc_box_escape_axis(&c0, &c1, &c2, &c3, &self_view->player->position, &axis, &dist);
@@ -2542,7 +2542,7 @@ s32 TNpcPlayer::partner_clip_path_point(Vec *from, Vec *to, Vec *out) {
         dir.x = to->x - from->x;
         dir.y = 0.0f;
         dir.z = to->z - from->z;
-        if (0.0f != vector_length(&dir)) {
+        if (vector_length(&dir) != 0.0f) {
             normalize_vector(&dir);
         }
         VecCopy(out, &hit->contact->point);

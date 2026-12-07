@@ -153,7 +153,7 @@ void TPhotonGolla::run_task() {
         pos.y += 30.0f;
         new TPhotonMagicSquare(this, 3, &pos, 250, 0.5f);
     }
-    if ((50.0f == (f32)frame) && (requested_action == 1)) {
+    if (((f32)frame == 50.0f) && (requested_action == 1)) {
         begin_photon_summon_camera(5);
         frame = 0;
         set_requested_action(0);

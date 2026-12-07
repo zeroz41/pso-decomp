@@ -652,7 +652,7 @@ void TBoss6Type1::advance_animations() {
         a->frame += a->speed;
         if (a->frame >= len)
             a->frame -= len;
-        if (0.0f != a->blend) {
+        if (a->blend != 0.0f) {
             if ((a->blend += a->blend_step) >= 1.0f)
                 a->blend = 0.0f;
         }
@@ -675,7 +675,7 @@ void TBoss6Type1::advance_animations() {
         }
         break;
     }
-    if (0.0f != a->blend) {
+    if (a->blend != 0.0f) {
         if ((a->blend += a->blend_step) >= 1.0f)
             a->blend = 0.0f;
     }
@@ -718,7 +718,7 @@ void TBoss6Type1::draw_part_motions() {
         a = &motion_state.part_motions[i];
         if (cb != 0) {
             set_texture_list(textures);
-            if (0.0f == a->blend) {
+            if (a->blend == 0.0f) {
                 cb->install();
                 draw_model_motion(model, a->motion, a->frame);
                 cb->clear();
@@ -1174,7 +1174,7 @@ void TBoss6Type1::check_laser_hits() {
     Vec d0;
     Vec q2;
     Vec q1;
-    if (0.0f == laser_scale) {
+    if (laser_scale == 0.0f) {
         return;
     }
     n = TLobby::get_game_mode();

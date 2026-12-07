@@ -956,7 +956,7 @@ s32 TItemMag::feed(TItemData *food) {
                 change.iq = table[4];
                 change.synchro = table[5];
                 owner_watch.set_flags(MAG_EVENT_FED);
-                if (0.0f != fullness_frames) {
+                if (fullness_frames != 0.0f) {
                     feeds_while_full += 1.0f;
                 } else {
                     fullness_frames = 6300.0f;
@@ -1038,7 +1038,7 @@ s8 TItemMag::collect_owner_events() {
             events |= MAG_EVENT_BOSS_AREA;
         }
     }
-    if (100.0f == (f32)owner->get_photon_blast_charge() && !owner_watch.test_flags(MAG_EVENT_PB_FULL)) {
+    if ((f32)owner->get_photon_blast_charge() == 100.0f && !owner_watch.test_flags(MAG_EVENT_PB_FULL)) {
         owner_watch.set_flags(MAG_EVENT_PB_FULL);
         events |= MAG_EVENT_PB_FULL;
     } else if ((f32)owner->get_photon_blast_charge() < 100.0f && owner_watch.test_flags(MAG_EVENT_PB_FULL)) {
@@ -1787,9 +1787,9 @@ u32 TItemMag::is_owner_acting() {
 }
 
 void TItemMag::tick_fullness_timer() {
-    if (0.0f != fullness_frames) {
+    if (fullness_frames != 0.0f) {
         fullness_frames -= 1.0f;
-        if (0.0f == fullness_frames) {
+        if (fullness_frames == 0.0f) {
             feeds_while_full = 0.0f;
         }
     }

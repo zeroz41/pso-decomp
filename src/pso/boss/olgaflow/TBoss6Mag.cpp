@@ -340,7 +340,7 @@ void TBoss6Mag::update_motion_playback() {
         }
         break;
     }
-    if (0.0f != motion_state.track.blend) {
+    if (motion_state.track.blend != 0.0f) {
         if ((motion_state.track.blend += motion_state.track.blend_step) >= 1.0f) {
             motion_state.track.blend = 0.0f;
         }
@@ -370,7 +370,7 @@ void TBoss6Mag::draw_model_motion_blend() {
     texlist = get_bml_texlist(scene_archive, 1);
     model = get_bml_model(scene_archive, 1);
     set_texture_list(texlist);
-    if (0.0f == motion_state.track.blend) {
+    if (motion_state.track.blend == 0.0f) {
         capture->install();
         draw_model_motion(model, motion_state.track.motion, motion_state.track.frame);
         capture->clear();
@@ -698,12 +698,12 @@ void TBoss6Mag::update_rotation_ramp() {
         if (ramp.aim < 0.0f) {
             ramp.aim = 0.0f;
         }
-    } else if (1.0f == ramp.aim) {
+    } else if (ramp.aim == 1.0f) {
         ramp.charge += 0.033333335f;
         if (ramp.charge > 1.0f) {
             ramp.charge = 1.0f;
         }
-        if (1.0f == ramp.charge) {
+        if (ramp.charge == 1.0f) {
             if (is_local_client_floor_leader()) {
                 if (owner != NULL) {
                     if (owner->get_rotation_timer() == 0) {
@@ -742,7 +742,7 @@ s32 TBoss6Mag::is_target_in_front_range() {
     VecCopy(&a, &player->position);
     a.y = 0.0f;
     Vec b = node_positions[0];
-    if (0.0f == ramp.aim) {
+    if (ramp.aim == 0.0f) {
         if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(a.x - b.x, a.z - b.z))) >
             ANGLE_DEGREES(45)) {
             return 0;

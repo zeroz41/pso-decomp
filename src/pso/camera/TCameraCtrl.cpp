@@ -251,10 +251,10 @@ void TCameraCtrl::setup_default_view(Vec *offset) {
     d.y = eye_pos.y - at_pos.y;
     d.z = eye_pos.z - at_pos.z;
     pat = &at_pos;
-    if (0.0f == vec_squared_length(&d)) {
+    if (vec_squared_length(&d) == 0.0f) {
         pat->z += 1.0f;
     }
-    if (0.0f == d.x && 0.0f == d.z) {
+    if (d.x == 0.0f && 0.0f == d.z) {
         pat->z += 1.0f;
     }
     set_perspective_projection_from_fov(fov, 1.1333334f, 1.0f, 21000.0f);
@@ -295,7 +295,7 @@ void TCameraCtrl::run_task() {
         ninja_camera.px = pos.x;
         ninja_camera.py = pos.y;
         ninja_camera.pz = pos.z;
-        if (0.0f != vec_squared_length(&dir)) {
+        if (vec_squared_length(&dir) != 0.0f) {
             normalize_vector(&dir);
         }
         ninja_camera.vx = dir.x;
@@ -950,7 +950,7 @@ void TCameraCtrl::resolve_anchor_obstruction(TCameraController *controller) {
             d.y = eye.y - look.y;
             d.z = eye.z - look.z;
         }
-        if (0.0f != vector_length(&d)) {
+        if (vector_length(&d) != 0.0f) {
             normalize_vector(&d);
         }
         if (is_split_screen()) {

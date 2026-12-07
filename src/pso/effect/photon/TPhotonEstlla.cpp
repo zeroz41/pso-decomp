@@ -159,7 +159,7 @@ void TPhotonEstlla::run_task() {
     update_photon_blast_attachments();
     uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
-    if (90.0f == timer) {
+    if (timer == 90.0f) {
         spawn_line();
     }
     if (timer > 105.0f) {

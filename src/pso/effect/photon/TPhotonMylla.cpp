@@ -149,7 +149,7 @@ void TPhotonMylla::run_task() {
         square_pos.y += 30.0f;
         new TPhotonMagicSquare(this, 5, &square_pos, 170, 0.5f);
     }
-    if ((100.0f == (f32)frame) && (requested_action == 1)) {
+    if (((f32)frame == 100.0f) && (requested_action == 1)) {
         begin_photon_summon_camera(3);
         frame = 0;
         set_requested_action(0);
@@ -162,7 +162,7 @@ void TPhotonMylla::run_task() {
     uv_scroll += 15;
     uv_scroll = (u8)uv_scroll;
     frame += 1;
-    if (118.0f == (f32)frame) {
+    if ((f32)frame == 118.0f) {
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             VecCopy(&first_flash_pos, &owner_object->position);
@@ -171,7 +171,7 @@ void TPhotonMylla::run_task() {
         spawn_particle_effect(&first_flash_pos, 372);
         spawn_particle_effect(&first_flash_pos, 373);
     }
-    if (120.0f == (f32)frame) {
+    if ((f32)frame == 120.0f) {
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             VecCopy(&second_flash_pos, &owner_object->position);
@@ -179,7 +179,7 @@ void TPhotonMylla::run_task() {
         second_flash_pos.y += 45.0f;
         spawn_particle_effect(&second_flash_pos, 361);
     }
-    if (122.0f == (f32)frame) {
+    if ((f32)frame == 122.0f) {
         owner_object = find_entity_by_id(owner_id);
         if (owner_object != NULL) {
             VecCopy(&strike_pos, &owner_object->position);

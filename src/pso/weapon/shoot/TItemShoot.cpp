@@ -151,7 +151,7 @@ s32 TItemShootModel::is_owner_alive() {
 
 TItemShoot *TItemShootModel::create_shoot_model(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
     TItemShootModel *model = NULL;
-    if (0.0f != life && owner != NULL) {
+    if (life != 0.0f && owner != NULL) {
         model = new TItemShootModel(owner, pos, dir, life);
     }
     return model;
@@ -162,7 +162,7 @@ TItemShootModel::TItemShootModel(TItemWeapon *weapon, const Vec *pos, const Vec 
     m_name = class_name;
     model = weapon->second_model;
     texture_list = weapon->get_texlist();
-    if (0.0f != m_dir.y) {
+    if (m_dir.y != 0.0f) {
         f32 horiz = newton_sqrtf(m_dir.x * m_dir.x + m_dir.z * m_dir.z);
         rot.x = -(s32)(RADIANS_TO_ANGLE * atan2_float(m_dir.y, horiz));
         rot.z = 0;
@@ -193,7 +193,7 @@ void TItemShootModel::render() {
 
 TItemShootParticle *TItemShootParticle::spawn_shoot_particle(TItemWeapon *owner, const Vec *pos, const Vec *dir,
                                                              f32 life) {
-    if (0.0f != life && owner != NULL) {
+    if (life != 0.0f && owner != NULL) {
         return new TItemShootParticle(owner, pos, dir, life);
     }
     return NULL;
@@ -296,7 +296,7 @@ void TItemShootGun::render() {
 
 TItemShoot *create_shoot_model_rot_z(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
     TItemShootModelRotZ *model = NULL;
-    if (0.0f != life && owner != NULL) {
+    if (life != 0.0f && owner != NULL) {
         model = new TItemShootModelRotZ(owner, pos, dir, life);
     }
     return model;

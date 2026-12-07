@@ -74,7 +74,7 @@ void TEF_LensFlare::render() {
         dir.x = position.x - camera_ctrl_instance->pos.x;
         dir.y = position.y - camera_ctrl_instance->pos.y;
         dir.z = position.z - camera_ctrl_instance->pos.z;
-        if (0.0f != vec_squared_length(&dir)) {
+        if (vec_squared_length(&dir) != 0.0f) {
             normalize_vector(&dir);
         }
         push_matrix_from(&identity_matrix);

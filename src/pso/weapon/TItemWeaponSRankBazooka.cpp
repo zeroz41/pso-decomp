@@ -43,7 +43,7 @@ void TItemWeaponSRankBazooka::update_weapon() {
     s32 a[3];
     if (recoil_state == 1) {
         ::approach_value(&barrel_offset, -0.5f, -2.0f);
-        if (-2.0f == barrel_offset) {
+        if (barrel_offset == -2.0f) {
             recoil_state = 2;
             ang = owner->rotation.y + ANGLE_DEGREES(90);
             v.x = sin_table_lookup(ang);
@@ -56,7 +56,7 @@ void TItemWeaponSRankBazooka::update_weapon() {
         }
     } else if (recoil_state == 2) {
         ::approach_value(&barrel_offset, 0.2f, 0.0f);
-        if (0.0f == barrel_offset) {
+        if (barrel_offset == 0.0f) {
             recoil_state = 0;
         }
     }

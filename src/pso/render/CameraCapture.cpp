@@ -411,7 +411,7 @@ void begin_shadow_map_pass() {
     dir.x = camera_ctrl_instance->tgt.x - camera_ctrl_instance->pos.x;
     dir.y = camera_ctrl_instance->tgt.y - camera_ctrl_instance->pos.y;
     dir.z = camera_ctrl_instance->tgt.z - camera_ctrl_instance->pos.z;
-    if (0.0f != vec_squared_length(&dir)) {
+    if (vec_squared_length(&dir) != 0.0f) {
         normalize_vector(&dir);
         shadow_light_position.x = __fmadds(0.4f, 256.0f * dir.x, camera_ctrl_instance->pos.x);
         shadow_light_position.y = camera_ctrl_instance->pos.y;

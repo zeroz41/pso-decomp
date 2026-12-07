@@ -241,7 +241,7 @@ void TBoss4Type2::run_task() {
     }
     update_phase_timer();
     advance_afterimage();
-    if (0.0f == beam_ratio) {
+    if (beam_ratio == 0.0f) {
         collision_body_parts->flags |= 1;
         update_collisions();
         submit_cursor_candidate(this, -1);

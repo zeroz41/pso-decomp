@@ -547,7 +547,7 @@ s32 TObjEneBm5Wolf::select_death_direction(s32 *heading) {
     s32 ret;
     VecCopy(&v, (const Vec *)&this->velocity.x);
     v.y = 0.0f;
-    if (0.0f != normalize_vector_xz(&v)) {
+    if (normalize_vector_xz(&v) != 0.0f) {
         *heading = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
         side.x = sin_table_lookup(this->rotation.y);
         side.z = cos_table_lookup(this->rotation.y);

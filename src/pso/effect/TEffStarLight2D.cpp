@@ -29,7 +29,7 @@ TEffStarLightChild::TEffStarLightChild(NJS_POINT2 *from, NJS_POINT2 *to, TObject
     direction.x = to->x - from->x;
     direction.y = to->y - from->y;
     direction.z = 0.0f;
-    if (0.0f != vector_length(&direction)) {
+    if (vector_length(&direction) != 0.0f) {
         normalize_vector(&direction);
     } else {
         direction.x = 0.0f;

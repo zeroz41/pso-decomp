@@ -38,12 +38,12 @@ TBoss6DPB::TBoss6DPB(TObject *parent, const Vec *position, f32 radius) : TObject
     this->radius = radius;
     f32 param = dispatch_shared_handler_a(44)->values.floats[2];
     power = (s32)param;
-    if (0.0f == param) {
+    if (param == 0.0f) {
         power = 20;
     }
     f32 scale = dispatch_shared_handler_a(47)->values.floats[2];
     power_scale = scale;
-    if (0.0f == scale) {
+    if (scale == 0.0f) {
         power_scale = 1.0f;
     }
     play_sound_effect(0x40069410, &this->position, 0, 0);

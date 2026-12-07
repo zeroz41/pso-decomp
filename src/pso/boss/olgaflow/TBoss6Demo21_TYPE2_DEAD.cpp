@@ -247,7 +247,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
     } else {
         fade = (f32)(271 - t) / 14.0f;
     }
-    if (0.0f != fade) {
+    if (fade != 0.0f) {
         if (fade < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(fade);
         }
@@ -281,7 +281,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
             f = (f32)(300 - t) / 15.0f;
         }
     }
-    if (0.0f != f) {
+    if (f != 0.0f) {
         if (f < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(f);
         }
@@ -310,7 +310,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_8() {
             f = (f32)(t - 285) / 15.0f;
         }
     }
-    if (0.0f != f) {
+    if (f != 0.0f) {
         if (f < 1.0f) {
             TBoss6PlotFalz::set_fade_material_color(f);
         }

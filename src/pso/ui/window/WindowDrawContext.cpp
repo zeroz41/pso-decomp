@@ -264,11 +264,11 @@ void WindowDrawContext::apply_closing_stretch(int ticks) {
 #pragma fp_contract on
 
 void WindowDrawContext::transform_quad(TexturedQuad *quad) {
-    if (1.0f != scale[0]) {
+    if (scale[0] != 1.0f) {
         quad->x0 = FUSED_MUL_ADD(scale[0], quad->x0 - pivot[0], pivot[0]);
         quad->x1 = __fmadds(scale[0], quad->x1 - pivot[0], pivot[0]);
     }
-    if (1.0f != scale[1]) {
+    if (scale[1] != 1.0f) {
         quad->y0 = FUSED_MUL_ADD(scale[1], quad->y0 - pivot[1], pivot[1]);
         quad->y1 = __fmadds(scale[1], quad->y1 - pivot[1], pivot[1]);
     }
@@ -280,10 +280,10 @@ void WindowDrawContext::transform_quad(TexturedQuad *quad) {
 #pragma fp_contract on
 
 void WindowDrawContext::scale_point_about_pivot(f32 *q) {
-    if (1.0f != scale[0]) {
+    if (scale[0] != 1.0f) {
         q[0] = FUSED_MUL_ADD(scale[0], q[0] - pivot[0], pivot[0]);
     }
-    if (1.0f != scale[1]) {
+    if (scale[1] != 1.0f) {
         q[1] = FUSED_MUL_ADD(scale[1], q[1] - pivot[1], pivot[1]);
     }
 }

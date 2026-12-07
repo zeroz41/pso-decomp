@@ -2577,7 +2577,7 @@ void qst_op_p_hpstat(void) {
     reg = args[0].i;
     pct = regs[reg].i;
     player = args[1].i;
-    if (0.0f == pct) {
+    if (pct == 0.0f) {
         qst_registers[reg].i = 0;
         return;
     }

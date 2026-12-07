@@ -30,7 +30,7 @@ s32 get_vector_from_path(CurvePathPoint *points, f32 scale, s32 count, s32 step,
     for (i = 0; i < count; i++) {
         sum += points[i].length;
     }
-    if (0.0f == sum) {
+    if (sum == 0.0f) {
         return 0;
     }
     pos = scale * step;
@@ -117,7 +117,7 @@ s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, 
             }
         }
     }
-    if (1.0f == t) {
+    if (t == 1.0f) {
         return 1;
     }
     return 0;
@@ -136,7 +136,7 @@ s32 compute_bezier_curve_point(CurvePathPoint *points, f32 scale, s32 count, s32
     for (i = 0; i < count; i++) {
         sum += points[i].length;
     }
-    if (0.0f == sum) {
+    if (sum == 0.0f) {
         return 0;
     }
     if (closed == 0) {

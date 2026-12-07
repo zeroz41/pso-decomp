@@ -79,7 +79,7 @@ void TObjWarnChime::update_player_hp_ratios() {
         }
         cur = player->get_actor_hp();
         max = player->get_hpmax();
-        if (0.0f == cur) {
+        if (cur == 0.0f) {
             m_player_hp_ratios[i] = 1.0f;
             continue;
         }

@@ -996,7 +996,7 @@ s32 TBoss8Dragon::choose_burrow_ring_destination(f32 *out) {
     f32 r;
     if (n < ARRAY_COUNT(this->sector_radii)) {
         this->sector_count = n + 1;
-        while (0.0f != this->sector_radii[i]) {
+        while (this->sector_radii[i] != 0.0f) {
             i++;
             if (i >= ARRAY_COUNT(this->sector_radii)) {
                 i = 0;

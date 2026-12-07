@@ -102,7 +102,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     travel_distance = __fmadds(80.0f, next_random_float(&seed), 120.0f);
     f = dispatch_shared_handler_a(45)->values.floats[0];
     damage = f;
-    if (0.0f == f) {
+    if (f == 0.0f) {
         damage = 20;
     }
     fade_amount = 0.0f;

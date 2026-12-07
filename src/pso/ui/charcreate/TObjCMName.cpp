@@ -1511,7 +1511,7 @@ void TObjCMAutoMkData::run_task() {
     s32 v;
     CharacterAppearanceFields **appearance_slot;
     if (state != 2) {
-        if (1.0f == fade) {
+        if (fade == 1.0f) {
             x += -0.033333335f;
             if (x < 0.0f) {
                 x = 0.0f;
@@ -1643,7 +1643,7 @@ void TObjCMProportion::run_task() {
 
     proportion = TObjCMMainMenu::get_proportion();
     if (this->active != 0) {
-        if (1.0f == this->fade) {
+        if (this->fade == 1.0f) {
             proportion += -0.033333335f;
             if (proportion < 0.0f) {
                 proportion = 0.0f;
@@ -1670,7 +1670,7 @@ void TObjCMProportion::run_task() {
         get_creation_pad_stick(&angle, &magnitude);
         d_width = 0.016666668f * (magnitude * sin_table_lookup(angle));
         d_height = 0.016666668f * (magnitude * -cos_table_lookup(angle));
-        if (0.0f == (fabs_float(d_width) + fabs_float(d_height))) {
+        if ((fabs_float(d_width) + fabs_float(d_height)) == 0.0f) {
             if (creation_buttons_held(BUTTON_RIGHT)) {
                 d_width = 0.013333335f;
             } else if (creation_buttons_held(BUTTON_LEFT)) {

@@ -198,7 +198,7 @@ void TBoss6Thanks::update_fade_out() {
 }
 
 void TBoss6Thanks::render() {
-    if (0.0f == opacity) {
+    if (opacity == 0.0f) {
         return;
     }
     TBoss6PlotFalz::set_fade_material_color(opacity);

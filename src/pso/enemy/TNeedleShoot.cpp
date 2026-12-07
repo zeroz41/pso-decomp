@@ -323,7 +323,7 @@ TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06)
     dir.x = dx;
     dir.y = dy;
     dir.z = dz;
-    if (0.0f != vector_length(&dir)) {
+    if (vector_length(&dir) != 0.0f) {
         normalize_vector(&dir);
     }
     collision_body.offset.x = 0.0f;

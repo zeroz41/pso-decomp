@@ -52,7 +52,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, int angle, s32 level) : TEffect()
     this->direction.x = sin_table_lookup(this->angles[1]);
     this->direction.y = 0.0f;
     this->direction.z = cos_table_lookup(this->angles[1]);
-    if (0.0f != vector_length(&this->direction)) {
+    if (vector_length(&this->direction) != 0.0f) {
         normalize_vector(&this->direction);
     }
     direction_to_rotation_xz(&this->direction, &this->angles[0], &this->angles[2]);
@@ -121,7 +121,7 @@ TTecShot::TTecShot(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect
     this->direction.x = dx;
     this->direction.y = dy;
     this->direction.z = dz;
-    if (0.0f != vector_length(&this->direction)) {
+    if (vector_length(&this->direction) != 0.0f) {
         normalize_vector(&this->direction);
     }
     direction_to_rotation_xz(&this->direction, &this->angles[0], &this->angles[2]);

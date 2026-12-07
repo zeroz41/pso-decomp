@@ -410,7 +410,7 @@ void update_controller_input(void) {
                         pad->cstick_y = 0;
                     }
                     magnitude = newton_sqrtf(__fmadds(stick_x, stick_x, stick_y * stick_y));
-                    if (0.0f != magnitude) {
+                    if (magnitude != 0.0f) {
                         magnitude *= 0.0078125f;
                     }
                     if (magnitude > 1.0f) {
@@ -418,7 +418,7 @@ void update_controller_input(void) {
                     }
                     pad->stick_magnitude = magnitude;
                     magnitude = newton_sqrtf(__fmadds(cstick_x, cstick_x, cstick_y * cstick_y));
-                    if (0.0f != magnitude) {
+                    if (magnitude != 0.0f) {
                         magnitude *= 0.0078125f;
                     }
                     if (magnitude > 1.0f) {

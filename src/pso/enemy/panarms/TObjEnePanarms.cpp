@@ -424,7 +424,7 @@ s32 TObjEnePanarms::try_warp_to_position(Vec *pos) {
     if (!(horizontal_distance_squared(&position, &home_position) > 250000.0f)) {
         VecCopy(&d, pos);
         subtract_vector(&d, &position);
-        if (0.0f != vector_length(&d)) {
+        if (vector_length(&d) != 0.0f) {
             i = 1;
             do {
                 VecCopy(&p, &position);

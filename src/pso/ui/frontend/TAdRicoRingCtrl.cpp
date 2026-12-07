@@ -173,7 +173,7 @@ void TAdRicoRing::start_anim(f32 duration) {
         flags.clear(2);
     }
     flags.set(1);
-    if (0.0f != duration) {
+    if (duration != 0.0f) {
         scale_step[0] = (-1.0f - scale[0]) / duration;
         step = (-1.0f - scale[1]) / duration;
         scale_step[1] = step;
@@ -189,7 +189,7 @@ void TAdRicoRing::start_fade(f32 duration) {
         flags.clear(1);
     }
     flags.set(2);
-    if (0.0f != duration) {
+    if (duration != 0.0f) {
         scale_step[0] = (target_scale - scale[0]) / duration;
         step = (target_scale - scale[1]) / duration;
         scale_step[1] = step;
@@ -307,7 +307,7 @@ void TAdRicoRingCtrl::start_fade_all(f32 duration) {
             rings[i]->start_fade(duration);
         }
     }
-    if (0.0f != duration) {
+    if (duration != 0.0f) {
         fade_step = -1.0f / duration;
     }
 }
@@ -321,7 +321,7 @@ void TAdRicoRingCtrl::start_rings_anim(f32 duration) {
         }
     }
     f32 t = 2.0f + duration;
-    if (0.0f != t) {
+    if (t != 0.0f) {
         fade_step = 1.0f / t;
     }
 }

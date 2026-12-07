@@ -142,7 +142,7 @@ void TObjOnlineEndingHexMove::update_line_params() {
     f32 t;
     s32 n;
 
-    if (0.0f != online_ending_hex_line_state.speed) {
+    if (online_ending_hex_line_state.speed != 0.0f) {
         d = online_ending_hex_line_param.speed - TObjOnlineEndingHexLine::hex_line_params.speed;
         if (d * online_ending_hex_line_state.speed < 0.0f) {
             online_ending_hex_line_state.speed = 0.0f;
@@ -157,7 +157,7 @@ void TObjOnlineEndingHexMove::update_line_params() {
             }
         }
     }
-    if (0.0f != online_ending_hex_line_state.scale) {
+    if (online_ending_hex_line_state.scale != 0.0f) {
         d = online_ending_hex_line_param.scale - TObjOnlineEndingHexLine::hex_line_params.scale;
         if (d * online_ending_hex_line_state.scale < 0.0f) {
             online_ending_hex_line_state.scale = 0.0f;
@@ -182,7 +182,7 @@ void TObjOnlineEndingHexMove::update_line_params() {
                 TObjOnlineEndingHexLine::hex_line_params.angle + online_ending_hex_line_state.angle;
         }
     }
-    if (0.0f != online_ending_hex_line_state.count) {
+    if (online_ending_hex_line_state.count != 0.0f) {
         d = online_ending_hex_line_param.count - TObjOnlineEndingHexLine::hex_line_params.count;
         if (d * online_ending_hex_line_state.count < 0.0f) {
             online_ending_hex_line_state.count = 0.0f;

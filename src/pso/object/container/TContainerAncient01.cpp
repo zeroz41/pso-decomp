@@ -387,7 +387,7 @@ void TContainerAncient01::update_blast() {
     u32 phase;
     f32 t;
     this->advance_animation();
-    if (10.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f) {
         switch (get_current_floor_area()) {
         case AREA_CENTRAL_CONTROL_AREA:
         case AREA_JUNGLE_NORTH:
@@ -407,10 +407,10 @@ void TContainerAncient01::update_blast() {
             break;
         }
     }
-    if (10.0f == this->frame_timer || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
         spawn_effect(&this->upper_effect_position, 125);
     }
-    if (40.0f == this->frame_timer) {
+    if (this->frame_timer == 40.0f) {
         spawn_effect(&this->lower_effect_position, 126);
     }
     period = (u32)(30.0f / (f32)this->spawns_per_second);
@@ -680,7 +680,7 @@ void TContainerAncient01R::update_blast() {
     u32 rem;
 
     this->advance_animation();
-    if (10.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f) {
         switch (get_current_floor_area()) {
         case AREA_CENTRAL_CONTROL_AREA:
         case AREA_JUNGLE_NORTH:
@@ -700,10 +700,10 @@ void TContainerAncient01R::update_blast() {
             break;
         }
     }
-    if (10.0f == this->frame_timer || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
+    if (this->frame_timer == 10.0f || 12.0f == this->frame_timer || 14.0f == this->frame_timer) {
         trigger_spawn(&this->upper_effect_position, 125);
     }
-    if (40.0f == this->frame_timer) {
+    if (this->frame_timer == 40.0f) {
         trigger_spawn(&this->lower_effect_position, 126);
     }
     period = (u32)(30.0f / (f32)this->spawns_per_second);

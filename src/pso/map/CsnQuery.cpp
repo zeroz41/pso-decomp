@@ -149,7 +149,7 @@ CsnGroup *query_collision_segment_groups(Vec *a, Vec *b, u32 mask) {
     vsub(a, b, &d);
     len = vector_length(&d);
     lenSq = d.x * d.x + d.z * d.z;
-    if (0.0f == lenSq) {
+    if (lenSq == 0.0f) {
         lenSq = 1e-5f;
     }
     inv = 1.0f / lenSq;
@@ -257,7 +257,7 @@ CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
     f32 dsq;
     vsub(from, to, &d);
     lenSq = d.x * d.x + d.z * d.z;
-    if (0.0f == lenSq) {
+    if (lenSq == 0.0f) {
         lenSq = 1e-5f;
     }
     inv = 1.0f / lenSq;

@@ -1243,7 +1243,7 @@ s32 TBoss1Dragon::choose_burrow_ring_destination(Vec *out) {
     idx = (s32)floor_to_float((f32)ARRAY_COUNT(this->sector_radii) * this->random_ratio());
     if (this->sector_count < ARRAY_COUNT(this->sector_radii)) {
         this->sector_count++;
-        while (0.0f != this->sector_radii[idx]) {
+        while (this->sector_radii[idx] != 0.0f) {
             idx++;
             if (idx >= ARRAY_COUNT(this->sector_radii)) {
                 idx = 0;

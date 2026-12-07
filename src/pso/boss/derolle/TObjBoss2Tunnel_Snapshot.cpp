@@ -144,7 +144,7 @@ f32 normalize_vector_safe(Vec *vector) {
     f32 zero;
 
     length = 0.0f;
-    if (0.0f != vec_squared_length(vector)) {
+    if (vec_squared_length(vector) != 0.0f) {
         length = normalize_vector(vector);
         if (is_float_nonfinite(length)) {
             vector->x = length = 0.0f;
@@ -169,7 +169,7 @@ f32 normalize_vector_xz(Vec *vector) {
     z = vector->z;
     x = vector->x;
     length_sq = __fmadds(x, x, z * z);
-    if (0.0f != length_sq) {
+    if (length_sq != 0.0f) {
         inv_length = 1.0f / newton_sqrtf(length_sq);
         if (is_float_nonfinite(inv_length)) {
             vector->x = 0.0f;

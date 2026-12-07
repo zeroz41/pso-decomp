@@ -133,7 +133,7 @@ void TParticleRadial::render() {
         end.y = start.y + step.y;
         end.z = start.z + step.z;
         len = vector_length(&step);
-        if (0.0f == len) {
+        if (len == 0.0f) {
             return;
         }
         project_world_to_screen(NULL, &start, &start_screen.x);
@@ -307,7 +307,7 @@ void TParticleRadial::run_task() {
 }
 
 void TParticleRadial::check_radial_particle_retire() {
-    if ((age >= 1.0f) || (0.0f == vec_squared_length(&step))) {
+    if ((age >= 1.0f) || (vec_squared_length(&step) == 0.0f)) {
         queue_destruction();
     }
 }

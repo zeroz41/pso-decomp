@@ -229,7 +229,7 @@ void TParticleCtrl::run_task() {
     if (emitter_entry == NULL) {
         return;
     }
-    if (0.0f == emitter_entry->emission_frequency) {
+    if (emitter_entry->emission_frequency == 0.0f) {
         emit_count = __fmadds(emitter_entry->emission_rate, emit_rate, emit_count);
     } else {
         emit_phase += (s32)(DEGREES_TO_ANGLE * emitter_entry->emission_frequency);

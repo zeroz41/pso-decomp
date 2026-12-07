@@ -85,7 +85,7 @@ void TPhotonYoulla::run_task() {
     if ((frame == 50) && (visible == 0)) {
         visible = 1;
     }
-    if ((100.0f == (f32)frame) && (requested_action == 1)) {
+    if (((f32)frame == 100.0f) && (requested_action == 1)) {
         spawn_photon_blast_attachment_effects(6);
         frame = 0;
         set_requested_action(0);
@@ -102,7 +102,7 @@ void TPhotonYoulla::run_task() {
             material_color.a = alpha - 0.15f;
         }
     }
-    if (123.0f == (f32)frame) {
+    if ((f32)frame == 123.0f) {
         queue_destruction();
     }
 }

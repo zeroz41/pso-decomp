@@ -103,7 +103,7 @@ void TBoss2Fin::render() {
             translate_matrix_vec3(NULL, pt);
             VecCopy(&v, pt + 1);
             subtract_vector(&v, pt);
-            if (0.0f == vector_length(&v)) {
+            if (vector_length(&v) == 0.0f) {
                 v.x = 0.0f;
                 v.y = -1.0f;
                 v.z = 0.0f;
@@ -111,7 +111,7 @@ void TBoss2Fin::render() {
                 normalize_vector(&v);
             }
             yaw = 0;
-            if (0.0f != fabs_float(v.x) + fabs_float(v.z)) {
+            if (fabs_float(v.x) + fabs_float(v.z) != 0.0f) {
                 yaw = RADIANS_TO_ANGLE * atan2_float(-v.x, -v.z);
                 rotate_matrix_y(0, yaw);
             }
