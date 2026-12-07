@@ -1006,7 +1006,7 @@ void TNpcPlayer::run_task() {
         return;
     }
     if (self_view->player->is_inactive() &&
-        ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != NO_ENTITY_ID))) {
+        ((self_view->player == NULL) || (self_view->player->get_npc_controller() != NO_ENTITY_ID))) {
         init_state();
         if (!(leader_view->player->actorFlags & ACTOR_FLAG_DEAD)) {
             if (self_view->player->actorFlags & ACTOR_FLAG_DEAD) {

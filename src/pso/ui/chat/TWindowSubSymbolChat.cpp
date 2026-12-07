@@ -1000,7 +1000,7 @@ void TWindowSubSymbolChat::update_state() {
         this->selected_value = 24;
         return;
     case 26:
-        select_symbol_chat_slot((TWindowSubSymbolChatParts *)this->parts);
+        select_symbol_chat_slot(this->parts);
         this->symbol_window->update_visibility();
         if (TWindowSubSymbolChat::compute_total_height() <= 0) {
             this->selected_value = 4;

@@ -255,7 +255,7 @@ void TObjEneIllGill::run_task() {
     case 9:
         break;
     }
-    if (this->target != NULL && (((TObjChara *)this->target)->actorFlags & 0x02000800)) {
+    if (this->target != NULL && (this->target->actorFlags & 0x02000800)) {
         this->actionTimer = 0;
         this->actorFlags &= ~0x200000;
         this->target = NULL;
@@ -867,15 +867,15 @@ void TObjEneIllGill::update_weapon_attack() {
         }
         primary = this->primaryEffect;
         if ((primary != NULL) && ((TObject *)primary)->all_parents_unqueued_for_destruction()) {
-            ((TParticleCtrl *)this->primaryEffect)->set_position(&weaponEffectPosition);
+            this->primaryEffect->set_position(&weaponEffectPosition);
         }
         secondary = this->secondaryEffect;
         if ((secondary != NULL) && ((TObject *)secondary)->all_parents_unqueued_for_destruction()) {
-            ((TParticleCtrl *)this->secondaryEffect)->set_position(&weaponEffectPosition);
+            this->secondaryEffect->set_position(&weaponEffectPosition);
         }
         tertiary = this->tertiaryEffect;
         if ((tertiary != NULL) && ((TObject *)tertiary)->all_parents_unqueued_for_destruction()) {
-            ((TParticleCtrl *)this->tertiaryEffect)->set_position(&weaponEffectPosition);
+            this->tertiaryEffect->set_position(&weaponEffectPosition);
         }
         if (this->action_flags != 4U) {
             this->phase = 3;
@@ -1350,10 +1350,10 @@ void TObjEneIllGill::update_charge_attack() {
         }
         play_persistent_sound(0x4003A34F, this, &this->position, 0, 0);
         if (this->primaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction()) {
-            ((TParticleCtrl *)this->primaryEffect)->set_position(&this->chargeEffectPosition1);
+            this->primaryEffect->set_position(&this->chargeEffectPosition1);
         }
         if (this->secondaryEffect != 0 && ((TObject *)(this->primaryEffect))->all_parents_unqueued_for_destruction()) {
-            ((TParticleCtrl *)this->secondaryEffect)->set_position(&this->chargeEffectPosition2);
+            this->secondaryEffect->set_position(&this->chargeEffectPosition2);
         }
         break;
     }

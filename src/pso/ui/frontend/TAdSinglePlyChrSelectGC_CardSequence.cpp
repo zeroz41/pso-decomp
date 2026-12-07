@@ -1689,7 +1689,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     TWindowMessage *w;
     s32 result;
     s32 v;
-    check = TCheckMemoryCard::create((TObject *)tl_01, NULL, 1);
+    check = TCheckMemoryCard::create(tl_01, NULL, 1);
     if (check == NULL) {
         return 0;
     }

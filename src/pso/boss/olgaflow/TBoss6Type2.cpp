@@ -705,7 +705,7 @@ void TBoss6Type2::run_task() {
     if (handler) {
         (this->*handler)();
     }
-    if (((TBoss6PlotFalz *)plot_falz)->is_idle()) {
+    if (plot_falz->is_idle()) {
         handler = boss6_type2_battle_actions[action_state].idle;
         if (handler) {
             (this->*handler)();
@@ -890,9 +890,9 @@ void TBoss6Type2::draw_body_models() {
                         done = 1;
                     }
                 } else {
-                    link.motion[0] = (NJS_MOTION *)motion_state.motion_tracks[0].prev_motion;
+                    link.motion[0] = motion_state.motion_tracks[0].prev_motion;
                     link.frame[0] = motion_state.motion_tracks[0].prev_frame;
-                    link.motion[1] = (NJS_MOTION *)motion_state.motion_tracks[0].motion;
+                    link.motion[1] = motion_state.motion_tracks[0].motion;
                     link.frame[1] = motion_state.motion_tracks[0].frame;
                     if (done != 0) {
                         draw_model_blend_motion(model, &link, motion_state.motion_tracks[0].blend);
@@ -2106,7 +2106,7 @@ void TBoss6Type2::restore_target_player_state() {
         }
         copy_texlist(&player->body_textures.list, &saved_look.body_textures);
         copy_texlist(&player->attachment_textures.list, &saved_look.attachment_textures);
-        player->model = (NJS_OBJECT *)saved_look.model;
+        player->model = saved_look.model;
         player->head_model = saved_look.head_model;
         player->hair_model = saved_look.hair_model;
         player->attachment_model = saved_look.attachment_model;

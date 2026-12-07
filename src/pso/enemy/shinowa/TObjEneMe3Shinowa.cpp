@@ -232,14 +232,14 @@ void load_shinowa_mirage_resources() {
         Vec second;
         BmlResource *res = TObjEneMe3ShinowaMirage::bml_resource;
         s32 idx = shinowa_mirage_motion_param_table[5].motion;
-        model = (NJS_OBJECT *)res->models->model;
+        model = res->models->model;
         first.x = 0.0f;
         first.y = 0.0f;
         first.z = 0.0f;
         second.x = -10.0f;
         second.y = 0.0f;
         second.z = 0.0f;
-        trail = (NJS_MOTION *)res->motions[idx].motion;
+        trail = res->motions[idx].motion;
         TObjEneMe3ShinowaMirage::attack_trail = new SampledMotionPoints(2, 16.0f, 26.0f, 0.7f);
         TObjEneMe3ShinowaMirage::attack_trail->sample_node_offsets(model, trail, 34, &first, &second);
         first.x = 0.0f;
@@ -427,7 +427,7 @@ f32 TObjEneMe3Shinowa::get_node_world_y() {
     v.y = 0.0f;
     v.z = 0.0f;
     push_matrix_from(identity_matrix);
-    bind_motion_context((NJS_MOTION *)this->current_motion, this->frame);
+    bind_motion_context(this->current_motion, this->frame);
     node = this->model;
     compose_motion_node_matrix(node);
     compose_motion_node_matrix(node->child);

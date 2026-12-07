@@ -693,7 +693,7 @@ void TQuestVmDownLoadServer::check_memcard_slot() {
                 return;
             }
             if (this->status_window != NULL) {
-                ((TWindowBase *)this->status_window)->close();
+                this->status_window->close();
                 this->status_window = NULL;
             }
             this->status_window = (TWindowBase *)init_shop_judgment_window(get_window_layout_position(43));
@@ -717,7 +717,7 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
             selected_menu_value = ((TWindowMenu *)(this->status_window))->get_selected_value();
             if (selected_menu_value == 0) {
                 if (this->status_window != NULL) {
-                    ((TWindowBase *)this->status_window)->close();
+                    this->status_window->close();
                     this->status_window = NULL;
                 }
                 this->state = 7;
@@ -725,7 +725,7 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
             }
             if (selected_menu_value == 1) {
                 if (this->status_window != NULL) {
-                    ((TWindowBase *)this->status_window)->close();
+                    this->status_window->close();
                     this->status_window = NULL;
                 }
                 if (this->icon_menu != NULL) {
@@ -739,7 +739,7 @@ void TQuestVmDownLoadServer::handle_confirm_window() {
         }
         if (((TWindowMenu *)(this->status_window))->is_cancelled()) {
             if (this->status_window != NULL) {
-                ((TWindowBase *)this->status_window)->close();
+                this->status_window->close();
                 this->status_window = NULL;
             }
             if (this->icon_menu != NULL) {
