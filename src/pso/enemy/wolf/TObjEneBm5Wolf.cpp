@@ -350,7 +350,7 @@ void TObjEneBm5Wolf::run_task() {
         this->update_state();
         return;
     }
-    TObject *entity = (TObject *)find_entity_by_id((this->leader_id));
+    TObject *entity = (TObject *)find_entity_by_id(this->leader_id);
     if (entity != NULL) {
         entity->all_parents_unqueued_for_destruction();
     }
@@ -1114,12 +1114,12 @@ void TObjEneBm5Wolf::chasing_state(s32 event) {
                 this->current_speed *= 0.9f;
                 this->play_speed = 0.8f * this->current_speed;
                 slowed_speed = this->current_speed;
-                enemy_turn_and_move_on_ground((768.0f * slowed_speed), slowed_speed);
+                enemy_turn_and_move_on_ground(768.0f * slowed_speed, slowed_speed);
             } else {
                 approach_target(0.1f);
                 this->play_speed = 0.8f * this->current_speed;
                 speed = this->current_speed;
-                enemy_turn_and_move_on_ground((768.0f * speed), speed);
+                enemy_turn_and_move_on_ground(768.0f * speed, speed);
             }
             turn_pose_to_target();
             this->check_collisions();

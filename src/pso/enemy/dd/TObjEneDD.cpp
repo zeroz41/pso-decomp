@@ -469,7 +469,7 @@ void TObjEneDD::calc_wall_slide_destination(Vec *out, f32 dx, f32 dz, f32 dist) 
     this->wall_probe_failures++;
     v.x = n->contact->normal.z;
     v.z = -n->contact->normal.x;
-    normalize_vector_xz((&v));
+    normalize_vector_xz(&v);
     if (FUSED_MUL_ADD(dx, v.x, dz * v.z) >= 0.0f) {
         dx = v.x;
         dz = v.z;
@@ -1199,7 +1199,7 @@ void TObjEneDD_ST::turn_and_calc_shot_destination(Vec *shot_pos, s32 iscale, f32
 
     dist = scale;
     turn_toward_target_direction(iscale);
-    this->calc_shot_position(shot_pos, sin_table_lookup(this->rotation.y), (cos_table_lookup(this->rotation.y)), dist);
+    this->calc_shot_position(shot_pos, sin_table_lookup(this->rotation.y), cos_table_lookup(this->rotation.y), dist);
 }
 
 void TObjEneDD_ST::turn_and_calc_slide_destination(Vec *out, s32 max_step, f32 distance) {
@@ -1209,7 +1209,7 @@ void TObjEneDD_ST::turn_and_calc_slide_destination(Vec *out, s32 max_step, f32 d
     dist = distance;
     turn_toward_target_direction(max_step);
     dz = cos_table_lookup(this->rotation.y);
-    calc_wall_slide_destination(out, sin_table_lookup(this->rotation.y), (dz), (dist));
+    calc_wall_slide_destination(out, sin_table_lookup(this->rotation.y), dz, dist);
 }
 
 void TObjEneDD_ST::turn_and_calc_clamped_destination(Vec *out, s32 max_step, f32 distance) {
@@ -1217,7 +1217,7 @@ void TObjEneDD_ST::turn_and_calc_clamped_destination(Vec *out, s32 max_step, f32
 
     dist = distance;
     turn_toward_target_direction(max_step);
-    calc_wall_clamped_destination(out, sin_table_lookup(this->rotation.y), ((f32)cos_table_lookup(this->rotation.y)),
+    calc_wall_clamped_destination(out, sin_table_lookup(this->rotation.y), (f32)cos_table_lookup(this->rotation.y),
                                   (dist));
 }
 

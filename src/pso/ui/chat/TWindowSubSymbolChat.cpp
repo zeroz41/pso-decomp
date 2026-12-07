@@ -752,7 +752,7 @@ void TWindowSubSymbolChat::render() {}
 
 TWindowChatSymbol *TWindowSubSymbolChat::create_chat_symbol_window(s32 index) {
     TWindowChatSymbol *window_chat_symbol;
-    window_chat_symbol = new TWindowChatSymbol(((get_window_layout_position(index + 123))), &symbol_chat_window_size);
+    window_chat_symbol = new TWindowChatSymbol(get_window_layout_position(index + 123), &symbol_chat_window_size);
     return window_chat_symbol;
 }
 
@@ -896,7 +896,7 @@ TWindowMenu *TWindowSubSymbolChat::create_menu() {
 }
 
 TWindowMessageYesNo *TWindowSubSymbolChat::open_confirm_prompt() {
-    TWindowMessageYesNo *r = TWindowMessageYesNo::create((this), this->client_id, 0, 0);
+    TWindowMessageYesNo *r = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     open_yes_no_prompt(r, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        TWindowSubStatusDisp::get_message_10(68), get_window_layout_position(122), 178.0f);
     r->set_choice_menu_flag70_bit10();

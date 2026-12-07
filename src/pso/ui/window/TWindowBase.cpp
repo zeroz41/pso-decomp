@@ -273,7 +273,7 @@ void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *po
     resort_window_order();
     tween_ticks = 0;
     client_index = client;
-    init_window_layout_entries(&entry_list, descriptor->layout, (client_index));
+    init_window_layout_entries(&entry_list, descriptor->layout, client_index);
     open_tick = 0;
     closing_tick = 0;
     if (!(window_flags & 1) && !(window_flags & 2)) {
@@ -282,7 +282,7 @@ void TWindowBase::init_window(WindowDescriptor *descriptor, const NJS_POINT2 *po
     if ((window_flags & 1) && (window_flags & 2) && !(window_flags & 0x20)) {
         play_sound_effect(0x53703, 0, 0, 0);
     }
-    if (TWindowSubStatusDisp::get_card_window_scale((int)(client_index)) <= 0.0f) {
+    if (TWindowSubStatusDisp::get_card_window_scale((int)client_index) <= 0.0f) {
         open_tick = 0x01000000;
     }
 }

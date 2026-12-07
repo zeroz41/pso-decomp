@@ -164,7 +164,7 @@ s32 set_reflection_scissor(const Vec *point, s32) {
     restore_render_scissor(1);
     project_world_to_screen(NULL, point, &v.x);
     if (v.y >= 0.0f && v.y <= 480.0f) {
-        GXSetScissor(0, (s32)((u32)v.y), 640, (s32)((u32)(480.0f - v.y)));
+        GXSetScissor(0, (s32)(u32)v.y, 640, (s32)((u32)(480.0f - v.y)));
         return 1;
     }
     return 0;

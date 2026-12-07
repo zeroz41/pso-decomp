@@ -74,7 +74,7 @@ TWindowSubMagPhoton::~TWindowSubMagPhoton() {}
 void TWindowSubMagPhoton::run_task() {
     s32 controller_index;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32)this->client_index));
+    controller_index = is_player_input_active((s32)this->client_index);
     if (this->get_active_flag() == 0) {
         update_selection_input();
         context = &controller_input_state.controllers[controller_index];
@@ -110,7 +110,7 @@ void TWindowSubMagPhoton::update_selection_input() {
     u8 index;
     u8 index_after;
     ControllerInputContext *window_choice_setting;
-    window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32)this->client_index))];
+    window_choice_setting = &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
     if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
                                      1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,

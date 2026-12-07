@@ -180,14 +180,14 @@ TWindowMenu *TWindowSubOption::create_option_menu_window() {
     titled_window_menu = create_titled_window_menu(get_window_layout_position(21), 6,
                                                    TWindowSubStatusDisp::get_message_10(42), client_id);
     if (!is_split_screen()) {
-        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(102)), 6, 0);
+        titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(102), 6, 0);
     }
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(103)), 6, 1);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(104)), 6, 2);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(105)), 6, 3);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(106)), 6, 4);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(103), 6, 1);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(104), 6, 2);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(105), 6, 3);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(106), 6, 4);
     if (!is_split_screen()) {
-        titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(110)), 6, 5);
+        titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(110), 6, 5);
     }
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(195.0f);

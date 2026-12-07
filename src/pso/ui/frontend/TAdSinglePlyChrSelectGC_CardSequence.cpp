@@ -146,7 +146,7 @@ void decrypt_character_save(Pso3CharacterFile *save_data) {
     *plain = *save_data;
     chr_select_rng_state.set_seed(chr_select_serial_seeds[1]);
     chr_select_rng_state.make_shuffle();
-    chr_select_rng_state.unshuffle(plain, unshuffled, (u32)(0x194B0));
+    chr_select_rng_state.unshuffle(plain, unshuffled, 0x194B0);
     *save_data = *unshuffled;
     delete unshuffled;
     delete plain;
@@ -174,12 +174,12 @@ s32 load_and_verify_character_save(char *serial_number, char *access_key) {
     if (res != 0) {
         memcard_access_active = 0;
         safe_free(buf);
-        return (u8)(0);
+        return 0;
     }
     if (TAdSinglePlyChrSelectGC::load_system_file(0, &sum) == 0) {
         memcard_access_active = 0;
         safe_free(buf);
-        return (u8)(0);
+        return 0;
     }
     memcard_access_active = 0;
     chr_select_serial_seeds[0] = chr_select_serial_seeds[1] = sum;
@@ -1184,7 +1184,7 @@ s32 TAdSinglePlyChrSelectGC::load_pso_system(int chan) {
         r = TAdPlayerLoadGC::find_card_file(chan, pso_system_card_filename);
         if (r == 0) {
             memcard_access_active = 1;
-            r = (read_card_file(system_save_card_channel, pso_system_card_filename, (system_save_file_buffer)));
+            r = (read_card_file(system_save_card_channel, pso_system_card_filename, system_save_file_buffer));
         }
     }
     return r;
@@ -2145,7 +2145,7 @@ s32 load_and_verify_data(s32 verify_only) {
     *copy = *guild_card_save_payload;
     sum = copy->checksum;
     copy->checksum = 0;
-    if (sum != calc_crc32_bitwise(copy, (u32)(0xE28C))) {
+    if (sum != calc_crc32_bitwise(copy, 0xE28C)) {
         if (verify_only != 0) {
             ::operator delete(copy);
             return 0;
@@ -2248,7 +2248,7 @@ void encrypt_guild_card_payload(GuildCardSaveData *data, void *) {
     *b = *data;
     chr_select_rng_state.set_seed(chr_select_serial_seeds[1]);
     chr_select_rng_state.make_shuffle();
-    chr_select_rng_state.permute_save_blocks(a, b, (u32)0xE28C);
+    chr_select_rng_state.permute_save_blocks(a, b, 0xE28C);
     *data = *b;
     ::operator delete(b);
     ::operator delete(a);
@@ -2368,9 +2368,9 @@ void TAdSinglePlyChrSelectGC::decrypt_char_data(CharacterFile *file) {
 void TAdSinglePlyChrSelectGC::encrypt_save_data(CharacterFile *file) {
     CharacterFile *a;
     CharacterFile *b;
-    file->set_cipher_seed((s32)(chr_select_rng_state.next()));
+    file->set_cipher_seed((s32)chr_select_rng_state.next());
     file->set_checksum(0);
-    file->set_checksum((s32)(calc_crc32_bitwise(file, 0x1156C)));
+    file->set_checksum((s32)calc_crc32_bitwise(file, 0x1156C));
     chr_select_rng_state.set_seed(file->get_cipher_seed());
     chr_select_rng_state.xor_buffer(file, 0x11568);
     chr_select_rng_state.set_seed(chr_select_serial_seeds[0]);
@@ -2380,7 +2380,7 @@ void TAdSinglePlyChrSelectGC::encrypt_save_data(CharacterFile *file) {
     *a = *file;
     chr_select_rng_state.set_seed(chr_select_serial_seeds[1]);
     chr_select_rng_state.make_shuffle();
-    chr_select_rng_state.permute_save_blocks(a, b, (u32)0x1156C);
+    chr_select_rng_state.permute_save_blocks(a, b, 0x1156C);
     *file = *b;
     delete b;
     delete a;
@@ -2637,9 +2637,9 @@ s32 TAdSinglePlyChrSelectGC::update_elapsed_time(CharacterSaveRecord *record) {
     s32 end_seconds;
 
     if (record != NULL) {
-        DateToSeconds(&char_select_date_stamp.stamp, (int *)(&start_seconds));
+        DateToSeconds(&char_select_date_stamp.stamp, (int *)&start_seconds);
         getDateStamp(&date);
-        DateToSeconds(&date, (int *)(&end_seconds));
+        DateToSeconds(&date, (int *)&end_seconds);
         record->play_time += end_seconds - start_seconds;
         return record->play_time;
     }
@@ -2650,9 +2650,9 @@ s32 TAdSinglePlyChrSelectGC::update_play_time() {
     s32 start_seconds;
     s32 end_seconds;
     if (active_character_save_record != NULL) {
-        DateToSeconds(&char_select_date_stamp.stamp, (int *)(&start_seconds));
+        DateToSeconds(&char_select_date_stamp.stamp, (int *)&start_seconds);
         getDateStamp(&char_select_date_stamp.stamp);
-        DateToSeconds(&char_select_date_stamp.stamp, (int *)(&end_seconds));
+        DateToSeconds(&char_select_date_stamp.stamp, (int *)&end_seconds);
         active_character_save_record->play_time += end_seconds - start_seconds;
         return active_character_save_record->play_time;
     }
@@ -2732,7 +2732,7 @@ void init_fresh_character_card(void) {
     begin_action_from_char_select();
     memset(card, 0, sizeof(*card));
     getDateStamp(&char_select_date_stamp.stamp);
-    DateToSeconds(&char_select_date_stamp.stamp, (int *)(&card->creation_seconds));
+    DateToSeconds(&char_select_date_stamp.stamp, (int *)&card->creation_seconds);
     card->magic = 0xA205B064;
     card->play_time = 0;
     card->flags = 0;

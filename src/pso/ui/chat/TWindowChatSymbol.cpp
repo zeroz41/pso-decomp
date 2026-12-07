@@ -114,7 +114,7 @@ WindowDescriptor window_chat_symbol_settings = {
 };
 
 TWindowChatSymbol::TWindowChatSymbol(const NJS_POINT2 *position, const NJS_POINT2 *size)
-    : TWindowBase(&window_chat_symbol_settings, (s16)4, position) {
+    : TWindowBase(&window_chat_symbol_settings, 4, position) {
     this->m_name = class_name;
     set_size((f32 *)size);
     this->selected_preset = 0;
@@ -206,7 +206,7 @@ extern "C" {
 
 void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
     WindowSpritePart **p = (WindowSpritePart **)entries->items + cur;
-    TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)((u8)packed), (s32)((packed >> 8) & 7),
+    TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)(u8)packed, (s32)((packed >> 8) & 7),
                                                      (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);
 }
 }

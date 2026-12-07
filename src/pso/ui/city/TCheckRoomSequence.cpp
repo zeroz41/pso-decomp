@@ -507,7 +507,7 @@ void TCheckRoomSequence::open_bank() {
 
 void TCheckRoomSequence::close_window() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed()) &&
-        (poll_memcard_result(((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) == 0)) {
+        (poll_memcard_result((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) == 0)) {
         copy_bank_to_card_window(get_split_screen_slot());
         close_if_single_screen();
         TShopSequence::close_window();

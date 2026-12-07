@@ -303,7 +303,7 @@ void TLockOnCursor::render() {
                     if (o != NULL) {
                         body = &o->bodies[p->flag];
                         if (body != NULL) {
-                            renderSecondaryCursor(body, (s32)(get_cursor_palette_mode(c)), (s32)(c->get_active()));
+                            renderSecondaryCursor(body, (s32)get_cursor_palette_mode(c), (s32)c->get_active());
                         }
                     }
                 }
@@ -1372,7 +1372,7 @@ void TLOC_Start::run_task() {
     TObjPlayer *pl;
     TLockOnCursor *cur;
     s32 i;
-    pl = get_player_by_client_id((s32)(m_target.get_client_id()));
+    pl = get_player_by_client_id((s32)m_target.get_client_id());
     if (pl == NULL) {
         return;
     }

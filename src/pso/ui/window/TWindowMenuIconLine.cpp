@@ -169,7 +169,7 @@ void TWindowMenuIconLine::run_task() {
     ControllerInputContext *input;
     ControllerInputContext *pad;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32)this->client_index));
+    controller_index = is_player_input_active((s32)this->client_index);
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (this->state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];

@@ -105,7 +105,7 @@ void TWindowMenuMainMenu::handle_navigation_input() {
     ControllerInputContext *window_choice_setting;
     if (TWindowBase::is_window_reveal_complete() && (this->get_menu_flag() == 0) && !this->is_flag_set() &&
         !(this->state_flags & 4)) {
-        window_choice_setting = &controller_input_state.controllers[is_player_input_active((this->client_index))];
+        window_choice_setting = &controller_input_state.controllers[is_player_input_active(this->client_index)];
         if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
             test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             play_cursor_sound(-1);

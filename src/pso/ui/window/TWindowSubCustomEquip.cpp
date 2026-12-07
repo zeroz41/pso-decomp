@@ -115,7 +115,7 @@ TWindowSubCustomEquip::~TWindowSubCustomEquip() {
 void TWindowSubCustomEquip::run_task() {
     s32 controller_index;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32)this->client_index));
+    controller_index = is_player_input_active((s32)this->client_index);
     if (!this->is_selected()) {
         this->handle_cursor_input();
         context = &controller_input_state.controllers[controller_index];
@@ -155,7 +155,7 @@ void TWindowSubCustomEquip::handle_cursor_input() {
     WindowSpritePart *entry_16;
     ControllerInputContext *window_choice_setting;
     WindowSpritePart *array_entry;
-    controller_index = is_player_input_active((this->client_index));
+    controller_index = is_player_input_active(this->client_index);
     entry_16 = static_cast<WindowSpritePart *>(get_array_entry(16));
     array_entry = static_cast<WindowSpritePart *>(get_array_entry(7));
     timer = this->bank_swap_timer;
@@ -174,7 +174,7 @@ void TWindowSubCustomEquip::handle_cursor_input() {
         test_buttons_press_or_repeat(&controller_input_state.keyboard,
                                      BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_pressed_buttons_packed(window_choice_setting, (get_control_button_mask((int)this->client_index)))) {
+        if (test_pressed_buttons_packed(window_choice_setting, get_control_button_mask((int)this->client_index))) {
             this->bank = (u8)(1 - this->bank);
             this->bank_swap_timer = 3U;
         }

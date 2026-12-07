@@ -65,7 +65,7 @@ TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
         text_builder_reset();
         text_builder_append(get_message_text(103));
         append_text_space();
-        append_padded_number((get_window_count_ratio_value()), (2U));
+        append_padded_number(get_window_count_ratio_value(), 2U);
         str = get_shared_text_buffer();
     } else {
         str = get_floor_destination_name(get_current_floor_area());

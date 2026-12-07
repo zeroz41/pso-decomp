@@ -288,7 +288,7 @@ s32 TObjBoss2Tunnel::turn_toward_angle_limited(s32 angle, s32 cur, s32 target, s
     } else {
         cur = approach_angle_limited(cur, target, step);
     }
-    return (s16)(cur);
+    return (s16)cur;
 }
 
 void rotate_y_and_translate(Vec *v, Vec *origin, s32 angle) {
@@ -767,7 +767,7 @@ s32 take_snapshot(void) {
         frame->snapshot.width = 256;
         frame->snapshot.height = 192;
         p += 8;
-        move_data((p), get_capture_texture_pixels(), sizeof(snap->pixels));
+        move_data(p, get_capture_texture_pixels(), sizeof(snap->pixels));
         p += sizeof(snap->pixels);
         *p++ = 24;
         *p++ = 2;
@@ -1117,7 +1117,7 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
     static f32 text_width = window_size[0] - 40.0f;
     TWindowMessage *win;
     s32 frames;
-    win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, (u32)1, 4);
+    win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, 1, 4);
     if (win != NULL) {
         switch (message) {
         case -2:
@@ -1177,7 +1177,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     TWindowMessage *win;
     TDLGraph *graph;
     s32 frames;
-    win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, (u32)1, 4);
+    win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, 1, 4);
     if (win != NULL) {
         win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 11), 3);
         win->set_depth(36900.0f);

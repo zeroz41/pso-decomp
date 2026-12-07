@@ -1122,14 +1122,14 @@ void TWindowHelpItem::refresh_copied_items() {
     u8 *displayed;
     id = this->secondary_id;
     if (id != -1) {
-        item = (u8 *)(find_item_by_id(id));
+        item = (u8 *)find_item_by_id(id);
         if (item != NULL) {
             ((TItem *)item)->copy_to_item_data(&this->item_copy);
         }
     }
     displayed_id = this->primary_id;
     if (displayed_id != -1) {
-        displayed = (u8 *)(find_item_by_id(displayed_id));
+        displayed = (u8 *)find_item_by_id(displayed_id);
         if (displayed != NULL) {
             ((TItem *)displayed)->copy_to_item_data(&this->displayed_item);
         }
@@ -1161,10 +1161,10 @@ void TWindowHelpItem::show_item_description() {
     m_callback = &TWindowHelpItem::idle_update;
     e = (WindowTextEntry *)this->get_array_entry(0);
     this->format_description_with_price();
-    set_text_entry_string((e), (get_shared_text_buffer()), 0x20);
+    set_text_entry_string(e, get_shared_text_buffer(), 0x20);
     e->reveal_all();
     e2 = (HelpItemRarityStarRow *)this->get_array_entry(1);
-    e2->stars = (u8)(active_item)->calc_display_grade();
+    e2->stars = (u8)active_item->calc_display_grade();
 }
 
 void TWindowHelpItem::update_tech_disk_details() {
@@ -1236,7 +1236,7 @@ void TWindowHelpItem::update_tech_disk_stats() {
 
 void TWindowHelpItem::update_displayed_item() {
     this->format_description_with_price();
-    this->init_text((get_shared_text_buffer()));
+    this->init_text(get_shared_text_buffer());
 }
 
 void TWindowHelpItem::init_text(const char *str) {

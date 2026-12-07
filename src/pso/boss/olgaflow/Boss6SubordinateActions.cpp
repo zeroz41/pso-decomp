@@ -55,7 +55,7 @@ void send_6xAD_grid_positions(s32 index, Vec *points, s32 count) {
         buf[j] = a;
         buf[j + 1] = b;
     }
-    send_6xAD_olga_flow_subordinate_boss_actions((buf));
+    send_6xAD_olga_flow_subordinate_boss_actions(buf);
 }
 
 void send_subordinate_actions_group0(const s32 *ids, s32 cnt, s32 force) {

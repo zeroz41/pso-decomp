@@ -176,11 +176,11 @@ TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
     list = create_titled_window_menu_default(get_window_layout_position(164), 2,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(279)), 6, 3);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(279), 6, 3);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(279), 6, 3);
     }
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(280)), 6, 9);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(280), 6, 9);
     list->set_flag70_bit10();
     list->update_layout_height(179.0f);
     list->align_menu_entry_positions();

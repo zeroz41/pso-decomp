@@ -413,7 +413,7 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
                 sprintf(lobby_idle_timeout_text_buffer, TLobby::get_seq_phase(31), t->limit - elapsed);
                 lobby_idle_timeout_window = TWindowMessage::create(
                     (const NJS_POINT2 *)(get_window_layout_position(202)), (const f32 *)(&tmp), 1);
-                lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, (int)0x80);
+                lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, 0x80);
                 lobby_idle_timeout_window->set_depth(30000.0f);
                 lobby_idle_timeout_window->complete_reveal();
             }
@@ -809,7 +809,7 @@ void show_card_list_message(TPlyText<288> &info) {
         NJS_POINT2 p = card_list_message_window_size[0];
         TLobby::card_list_window =
             TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(201)), (const f32 *)(&p), 1);
-        TLobby::card_list_window->append_line(info.text, (int)3);
+        TLobby::card_list_window->append_line(info.text, 3);
         TLobby::card_list_window->set_depth(37000.0f);
     }
 }
@@ -822,7 +822,7 @@ void TLobby::show_seq_phase_message(int id) {
         current_dialog_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(193), &tmp);
         current_dialog_window->set_depth(30001.0f);
     }
-    current_dialog_window->append_line((TLobby::get_seq_phase(id)), (int)1);
+    current_dialog_window->append_line(TLobby::get_seq_phase(id), 1);
 }
 
 void show_dialog_value_line(const char *text) {
@@ -832,7 +832,7 @@ void show_dialog_value_line(const char *text) {
             create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(193), &tmp);
         TLobby::current_dialog_window->set_depth(30001.0f);
     }
-    TLobby::current_dialog_window->append_line(text, (int)1);
+    TLobby::current_dialog_window->append_line(text, 1);
 }
 
 void TLobby::close_com_card_window() {
@@ -848,7 +848,7 @@ void show_join_entry_message(s32 id) {
         TLobby::join_entry_window_obj =
             create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(194), &tmp);
     }
-    TLobby::join_entry_window_obj->append_line((TLobby::get_seq_phase(id)), (int)1);
+    TLobby::join_entry_window_obj->append_line(TLobby::get_seq_phase(id), 1);
 }
 
 void TLobby::run_task() {
@@ -1257,7 +1257,7 @@ void TLobby::update_card_list_window() {
     if (download_list_window != 0) {
         sel = list_window->get_cursor_value();
         if (sel != card_list_selected_index) {
-            download_list_window->append_line(protocol_instance->m_quest_entries[sel].short_description, (int)3);
+            download_list_window->append_line(protocol_instance->m_quest_entries[sel].short_description, 3);
             download_list_window->complete_reveal();
             if (card_list_window != 0) {
                 card_list_window->close();
@@ -1747,7 +1747,7 @@ void handle_error(const char *text) {
         TLobby::download_list_window =
             create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(198), &tmp);
     }
-    TLobby::download_list_window->append_line(text, (int)3);
+    TLobby::download_list_window->append_line(text, 3);
     TLobby::lobby_state = LOBBY_STATE_ERROR_MESSAGE;
     set_quest_list_online_state(QUEST_LIST_ONLINE_DOWNLOAD_FAILED);
 }
@@ -2095,7 +2095,7 @@ void handle_server_message(const char *text, u8) {
         TLobby::download_list_window =
             create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(199), &tmp);
     }
-    TLobby::download_list_window->append_line(text, (int)3);
+    TLobby::download_list_window->append_line(text, 3);
 }
 
 void handle_lobby_text(const char *text) {
@@ -2104,7 +2104,7 @@ void handle_lobby_text(const char *text) {
         TLobby::join_entry_window_obj =
             create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(200), &tmp);
     }
-    TLobby::join_entry_window_obj->append_line(text, (int)3);
+    TLobby::join_entry_window_obj->append_line(text, 3);
     TLobby::lobby_state = LOBBY_STATE_LOBBY_TEXT;
 }
 
@@ -2561,7 +2561,7 @@ void TLobby::open_download_list_window(int count, TMenuList<QuestListEntry, 30, 
         NJS_POINT2 p = { 224.0f, 188.0f };
         w = get_window_layout_position(199);
         download_list_window = TWindowMessage::create(w, (const f32 *)(&p), 1);
-        download_list_window->append_line(list.entries[0].short_description, (int)3);
+        download_list_window->append_line(list.entries[0].short_description, 3);
     }
     card_list_selected_index = 0;
     lobby_state = LOBBY_STATE_CARD_LIST;

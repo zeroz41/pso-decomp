@@ -439,7 +439,7 @@ void TCharaMaking::clear_flag_bit0() {
 
 void TCharaMaking::enable_making() {
     model_render_flags = (model_render_flags | 0x1);
-    set_alpha_ref_override((u8)0x1F);
+    set_alpha_ref_override(0x1F);
 }
 
 void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head,

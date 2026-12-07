@@ -189,14 +189,14 @@ void TObjEneDelDepth::load_assets() {
     {
         NpcAnimationBinding info = { NULL, deldepth_motion_actions, 0, 0, 6 };
         info.motions = shared_resource->motions;
-        TObjNpcEnemy::register_animated_chunk((s16)0x47, shared_resource->models[0].model,
+        TObjNpcEnemy::register_animated_chunk(0x47, shared_resource->models[0].model,
                                               shared_resource->models[0].texlist, &info,
                                               TObjEneDelDepth_collision_body_parts[0].radius, 0.0f);
     }
     {
         NpcAnimationBinding info = { NULL, deldepth_motion_actions_b, 0, 0, 1 };
         info.motions = shared_resource->motions;
-        TObjNpcEnemy::register_animated_chunk((s16)0x48, shared_resource->models[1].model,
+        TObjNpcEnemy::register_animated_chunk(0x48, shared_resource->models[1].model,
                                               shared_resource->models[1].texlist, &info,
                                               TObjEneDelDepth_collision_body_parts[0].radius, 0.0f);
     }
@@ -605,7 +605,7 @@ void TObjEneDelDepth::update_movement() {
                 VecCopy(&p, &this->position);
                 w.x = hit->contact->normal.z;
                 w.z = -hit->contact->normal.x;
-                normalize_vector_xz((&w));
+                normalize_vector_xz(&w);
                 if (FUSED_MUL_ADD(n.x, w.x, n.z * w.z) >= 0.0f) {
                     n.x = w.x;
                     n.z = w.z;

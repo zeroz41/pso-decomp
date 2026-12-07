@@ -689,7 +689,7 @@ void TObjEnePanarms::enter_rise() {
     this->visible = 1;
     this->collision_body_parts->flags &= ~1;
     clear_actor_flags(0x40000U);
-    set_actor_flags((int)(0x04000000U));
+    set_actor_flags(0x04000000);
 }
 
 void TObjEnePanarms::update_rise() {
@@ -974,7 +974,7 @@ void TObjEnePanarms::update_beam_down() {
 
 void TObjEnePanarms::enter_split() {
     this->collision_body_parts->flags &= ~1;
-    this->clear_actor_flags((u32)(0x40000));
+    this->clear_actor_flags(0x40000);
     set_actor_flags(0x04000000);
     spawn_split_effect(34, 60);
     play_sound_effect(this->remap_sound_for_area(0x4003BC2D), &this->draw_positions[1], 0, 0);
@@ -995,7 +995,7 @@ void TObjEnePanarms::update_split() {
 
 void TObjEnePanarms::enter_separated() {
     this->collision_body_parts->flags &= ~1;
-    this->clear_actor_flags((u32)(0x40000));
+    this->clear_actor_flags(0x40000);
     set_actor_flags(0x04000000);
     this->visible = 0;
     this->state_timer = 900;
@@ -1056,7 +1056,7 @@ void TObjEnePanarms::enter_merge() {
     this->visible = 0;
     this->collision_body_parts->flags &= ~1;
     clear_actor_flags(0x40000U);
-    set_actor_flags((int)(0x04000000U));
+    set_actor_flags(0x04000000);
     spawn_split_effect(45, 37);
     this->hp = (s16)(this->halves[0]->hp + this->halves[1]->hp);
     this->halves[0]->start_merge();
@@ -1081,7 +1081,7 @@ void TObjEnePanarms::update_merge() {
 void TObjEnePanarms::enter_rejoin() {
     this->visible = 1;
     this->collision_body_parts->flags &= ~1;
-    this->clear_actor_flags((u32)(0x40000));
+    this->clear_actor_flags(0x40000);
     set_actor_flags(0x04000000);
     play_sound_effect(this->remap_sound_for_area(0x4003BC31), &this->draw_positions[1], 0, 0);
     play_sound_effect(this->remap_sound_for_area(0x4003BC30), &this->draw_positions[3], 0, 0);

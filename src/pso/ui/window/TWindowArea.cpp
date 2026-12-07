@@ -73,9 +73,9 @@ void TWindowArea::set_count_ratio_text(s32 count, s32 total) {
     text_builder_reset();
     text_builder_append(get_message_text(103));
     append_text_space();
-    append_padded_number((count), (2U));
+    append_padded_number(count, 2U);
     text_builder_append("/");
-    append_padded_number((total), (2U));
+    append_padded_number(total, 2U);
     this->set_entry_display_value(get_shared_text_buffer());
     count_ratio_value = count;
 }

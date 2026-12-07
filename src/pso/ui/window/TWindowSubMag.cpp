@@ -376,11 +376,11 @@ void *TWindowSubMag::create_action_menu(s32 id) {
     if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
         add_gray_text_entry(window, TWindowSubStatusDisp::get_message_10(101), 6, 1);
     } else {
-        window->add_text_entry((TWindowSubStatusDisp::get_message_10(101)), 6, 1);
+        window->add_text_entry(TWindowSubStatusDisp::get_message_10(101), 6, 1);
     }
     mag->deserialize_mag(&stats);
     if (stats.get_photon_blast(0) != -1) {
-        window->add_text_entry((TWindowSubStatusDisp::get_message_10(100)), 6, 0);
+        window->add_text_entry(TWindowSubStatusDisp::get_message_10(100), 6, 0);
     } else {
         add_gray_text_entry(window, TWindowSubStatusDisp::get_message_10(100), 6, 0);
     }
@@ -428,7 +428,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     } else {
         scale = 1.0f;
     }
-    copy_vec2((&pos), const_cast<NJS_POINT2 *>(get_window_layout_position(14)));
+    copy_vec2(&pos, const_cast<NJS_POINT2 *>(get_window_layout_position(14)));
     FUSED_SUB_FROM(pos.x, FUSED_MUL_ADD(0.5f, n, 4.0f), scale);
     size.x = 8.0f + n;
     size.y = 40.0f;

@@ -242,7 +242,7 @@ void TWindowSubComCard::run_task() {
         this->menu_window->clear_flag_and_release();
         this->state = 2U;
     case 2:
-        this->set_help_message((int)(this->menu_window->get_cursor_pos()));
+        this->set_help_message((int)this->menu_window->get_cursor_pos());
         if (this->menu_window->is_cancelled()) {
             this->parent_menu->on_submenu_closed();
             this->state = 79U;
@@ -527,7 +527,7 @@ void TWindowSubComCard::run_task() {
             return;
         }
         if (this->card_list->is_decided()) {
-            TWindowSubComCard::swap_cards((int)(this->card_list->get_selected_index()),
+            TWindowSubComCard::swap_cards((int)this->card_list->get_selected_index(),
                                           (this->card_list->get_selected_value()));
             this->card_list->reset_selection();
             this->card_list->refresh_page();
@@ -545,7 +545,7 @@ void TWindowSubComCard::run_task() {
             this->user_sort_window = NULL;
         }
         this->sub_menu = this->create_result_list_menu();
-        this->sub_menu->add_text_entry((""), 0x15, -1);
+        this->sub_menu->add_text_entry("", 0x15, -1);
         rebuild_com_card_list(this->sub_menu);
         this->state = 30U;
     case 30:
@@ -645,14 +645,14 @@ void TWindowSubComCard::run_task() {
         break;
     case 37:
         jump_to_guild_card_owner(get_selected_guild_card_record());
-        TWindowCtrl::lock_client_main_menu((this->client_id));
+        TWindowCtrl::lock_client_main_menu(this->client_id);
         this->wait_ticks = 0;
         this->state = 38U;
     case 38:
         idle_ticks = this->wait_ticks;
         this->wait_ticks = (idle_ticks + 1);
         if ((f32)idle_ticks > 450.0f) {
-            TWindowCtrl::unlock_client_main_menu((this->client_id));
+            TWindowCtrl::unlock_client_main_menu(this->client_id);
             this->parent_menu->on_submenu_closed();
             this->state = 79U;
             return;
@@ -1108,13 +1108,13 @@ TWindowMenu *TWindowSubComCard::create_menu() {
 
     list = create_titled_window_menu_default(get_window_layout_position(127), 6,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(82)), 6, 3);
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(83)), 6, 11);
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(84)), 6, 29);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(82), 6, 3);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(83), 6, 11);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(84), 6, 29);
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry(get_message_text(73), 6, 39);
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(109)), 6, 51);
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(248)), 6, 57);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(109), 6, 51);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(248), 6, 57);
     } else {
         add_gray_text_entry(list, get_message_text(73), 6, 39);
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(109), 6, 51);
@@ -1130,8 +1130,8 @@ TWindowMenu *TWindowSubComCard::create_send_action_menu() {
     TWindowMenu *menu;
     menu =
         create_titled_window_menu_default(get_window_layout_position(130), 2, TWindowSubStatusDisp::get_message_10(30));
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(85)), 6, 5);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(86)), 6, 9);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(85), 6, 5);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(86), 6, 9);
     menu->set_flag70_bit10();
     menu->update_layout_height(213.0f);
     menu->align_menu_entry_positions();
@@ -1142,9 +1142,9 @@ TWindowMenu *TWindowSubComCard::create_contact_menu() {
     TWindowMenu *list;
     list = create_titled_window_menu_default(get_window_layout_position(139), 2,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(87)), 6, 33);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(87), 6, 33);
     if (get_current_floor_area() == AREA_LOBBY) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(88)), 6, 37);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(88), 6, 37);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(88), 6, 37);
     }
@@ -1180,7 +1180,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
 TWindowMenu *TWindowSubComCard::create_single_entry_window() {
     TWindowMenu *menu;
     menu = create_window_menu_default(get_window_layout_position(132), 1);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(56)), 3, 0);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(56), 3, 0);
     menu->disable_input();
     menu->set_scroll_target(213.0f, 64.0f);
     return menu;
@@ -1192,14 +1192,14 @@ TWindowMenu *TWindowSubComCard::open_menu() {
     list = create_titled_window_menu_default(get_window_layout_position(135), 5,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(89)), 6, 15);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(89), 6, 15);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(89), 6, 15);
     }
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(257)), 6, 17);
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(258)), 6, 19);
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(99)), 6, 27);
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(90)), 6, 21);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(257), 6, 17);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(258), 6, 19);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(99), 6, 27);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(90), 6, 21);
     list->set_flag70_bit10();
     list->update_layout_height(206.0f);
     list->align_menu_entry_positions();
@@ -1412,9 +1412,9 @@ TWindowMenu *TWindowSubComCard::create_menu_window() {
     TWindowMenu *list;
     list = create_titled_window_menu_default(get_window_layout_position(143), 2,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(87)), 6, 33);
+    list->add_text_entry(TWindowSubStatusDisp::get_message_10(87), 6, 33);
     if (get_current_floor_area() == AREA_LOBBY) {
-        list->add_text_entry((TWindowSubStatusDisp::get_message_10(88)), 6, 37);
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(88), 6, 37);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(88), 6, 37);
     }
@@ -1428,9 +1428,9 @@ TWindowMenu *TWindowSubComCard::create_block_sender_menu() {
     TWindowMenu *w;
     w = create_titled_window_menu_default(get_window_layout_position(144), 2,
                                           TWindowSubStatusDisp::get_message_10(248));
-    w->add_text_entry((TWindowSubStatusDisp::get_message_10(250)), 6, 59);
+    w->add_text_entry(TWindowSubStatusDisp::get_message_10(250), 6, 59);
     if (TWindowSubComCard::init_card() != 0) {
-        w->add_text_entry((TWindowSubStatusDisp::get_message_10(251)), 6, 63);
+        w->add_text_entry(TWindowSubStatusDisp::get_message_10(251), 6, 63);
     } else {
         add_gray_text_entry(w, TWindowSubStatusDisp::get_message_10(251), 6, 63);
     }
@@ -1443,9 +1443,9 @@ TWindowMenu *TWindowSubComCard::create_card_action_window() {
     TWindowMenu *menu;
     menu = create_titled_window_menu_default(get_window_layout_position(147), 3,
                                              TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(253)), 6, 65);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(254)), 6, 69);
-    menu->add_text_entry((TWindowSubStatusDisp::get_message_10(255)), 6, 74);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(253), 6, 65);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(254), 6, 69);
+    menu->add_text_entry(TWindowSubStatusDisp::get_message_10(255), 6, 74);
     menu->set_flag70_bit10();
     menu->update_layout_height(193.0f);
     return menu;

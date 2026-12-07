@@ -78,7 +78,7 @@ TWindowChallengeResult::TWindowChallengeResult(const char *team_name, s32 clear_
         text_builder_append(":");
         append_padded_number(clear_seconds, 2);
     }
-    set_text_entry_string(e, (get_shared_text_buffer()), 0x20);
+    set_text_entry_string(e, get_shared_text_buffer(), 0x20);
     count = static_cast<TWindowLayoutNumber *>(get_array_entry(5));
     count->value = death_count;
     count->calc_size();

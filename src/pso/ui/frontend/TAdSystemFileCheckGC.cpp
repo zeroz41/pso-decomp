@@ -446,7 +446,7 @@ void TAdSystemFileCheckGC::handle_menu_input() {
     s32 selected_menu_value;
     u8 *window_menu;
     if (handle_mode_selection() == 0) {
-        window_menu = (u8 *)(menu_window);
+        window_menu = (u8 *)menu_window;
         if (window_menu != NULL) {
             if (((TWindowMenu *)window_menu)->is_decided()) {
                 selected_menu_value = menu_window->get_selected_value();
@@ -635,7 +635,7 @@ void TAdSystemFileCheckGC::close_windows_on_selection() {
 // Message text by id: text_set -1 takes the shared message table, 0 the Japanese table, else English.
 const char *TAdSystemFileCheckGC::get_system_file_check_text(s32 index, s32 text_set) {
     if (text_set == -1) {
-        return get_message_text((index));
+        return get_message_text(index);
     }
     if (text_set == 0) {
         return multi_chg_game_mode_text_table_b[index];

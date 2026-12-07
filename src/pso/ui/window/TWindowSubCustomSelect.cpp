@@ -61,7 +61,7 @@ void TWindowSubCustomSelect::update_list_scroll() {
     f32 *scroll_y;
     f32 target_y;
     float row_y;
-    row_y = FUSED_MUL_ADD(51.0f, (f32)((s8)this->row), 6.0f);
+    row_y = FUSED_MUL_ADD(51.0f, (f32)(s8)this->row, 6.0f);
     target_y = 27.0f + row_y;
     target_y -= 81.0f;
     scroll_y = &this->scroll_offset[1];
@@ -80,7 +80,7 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
     u8 row_wrapped;
     u8 rows;
     ControllerInputContext *window_choice_setting;
-    window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32)this->client_index))];
+    window_choice_setting = &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
     if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
                                      1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,
@@ -194,7 +194,7 @@ void TWindowSubCustomSelect::render() {
 void TWindowSubCustomSelect::run_task() {
     s32 controller_index;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32)this->client_index));
+    controller_index = is_player_input_active((s32)this->client_index);
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }

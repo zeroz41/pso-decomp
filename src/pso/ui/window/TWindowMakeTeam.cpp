@@ -196,12 +196,12 @@ TWindowMenu *TWindowMakeTeam::create_status_menu_window() {
     TWindowMenu *r;
     s32 m;
     r = create_window_menu_default(&make_team_comment_menu_position, 4);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_NORMAL)), 6, DIFFICULTY_NORMAL);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_HARD)), 6, DIFFICULTY_HARD);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_VERY_HARD)), 6, DIFFICULTY_VERY_HARD);
+    r->add_text_entry(TWindowMakeTeam::get_value_label(DIFFICULTY_NORMAL), 6, DIFFICULTY_NORMAL);
+    r->add_text_entry(TWindowMakeTeam::get_value_label(DIFFICULTY_HARD), 6, DIFFICULTY_HARD);
+    r->add_text_entry(TWindowMakeTeam::get_value_label(DIFFICULTY_VERY_HARD), 6, DIFFICULTY_VERY_HARD);
     m = this->kind;
     if (m == 1 || m == 2) {
-        r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_ULTIMATE)), 6, DIFFICULTY_ULTIMATE);
+        r->add_text_entry(TWindowMakeTeam::get_value_label(DIFFICULTY_ULTIMATE), 6, DIFFICULTY_ULTIMATE);
     }
     r->calc_window_size();
     r->align_menu_entry_positions();
@@ -261,7 +261,7 @@ const char *TWindowMakeTeam::get_comment() {
 
 s32 TWindowMakeTeam::is_enabled() {
     if ((s8)get_mode() == GAME_PLAY_MODE_CHALLENGE) {
-        return (u8)(DIFFICULTY_NORMAL);
+        return (u8)DIFFICULTY_NORMAL;
     }
     return (u8)this->selected_value;
 }

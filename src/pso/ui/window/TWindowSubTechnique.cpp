@@ -156,11 +156,11 @@ TWindowMenu *TWindowSubTechnique::open_menu() {
                                                    TWindowSubStatusDisp::get_message_10(47), this->playerIndex);
     titled_window_menu->set_depth(get_main_menu_layer_depth(parent_menu, 0));
     titled_window_menu->set_flag70_bit100();
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(156)), 6, 0);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(157)), 6, 1);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(158)), 6, 2);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(159)), 6, 3);
-    titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(160)), 6, 4);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(156), 6, 0);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(157), 6, 1);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(158), 6, 2);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(159), 6, 3);
+    titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(160), 6, 4);
     titled_window_menu->set_flag70_bit10();
     titled_window_menu->update_layout_height(179.0f);
     titled_window_menu->align_menu_entry_positions();

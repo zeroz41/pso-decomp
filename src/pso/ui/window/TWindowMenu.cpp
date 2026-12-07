@@ -115,7 +115,7 @@ void TWindowMenu::run_task() {
     }
     if (!this->is_input_disabled() && !this->is_decided() && (this->open_tick > 2) && is_window_display_enabled() &&
         this->is_open_and_unblocked()) {
-        player_idx = is_player_input_active((this->client_index));
+        player_idx = is_player_input_active(this->client_index);
         if (this->menu_flags & 0x10) {
             input = &controller_input_state.controllers[player_idx];
             if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
@@ -227,12 +227,12 @@ TWindowMenu *init_shop_judgment_window(const NJS_POINT2 *p) {
 TWindowMenu *create_yes_no_window(const NJS_POINT2 *position, s32 id, const char *yes_text, const char *no_text) {
     TWindowMenu *window_menu = create_window_menu(position, 2, id);
     if (yes_text == NULL) {
-        window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(91)), 6, 0);
+        window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(91), 6, 0);
     } else {
         window_menu->add_text_entry(yes_text, 6, 0);
     }
     if (no_text == NULL) {
-        window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(92)), 6, 1);
+        window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(92), 6, 1);
     } else {
         window_menu->add_text_entry(no_text, 6, 1);
     }

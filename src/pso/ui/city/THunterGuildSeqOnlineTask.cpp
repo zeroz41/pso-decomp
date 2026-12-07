@@ -239,7 +239,7 @@ void handle_quest_download_chunk(TRecvDownload &download) {
             NJS_POINT2 pos = download_barrier_window_size;
             online_quest_download_barrier_window =
                 create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(190), &pos);
-            online_quest_download_barrier_window->append_line((get_message_text(97)), (int)1);
+            online_quest_download_barrier_window->append_line(get_message_text(97), 1);
             online_quest_download_barrier_window->set_depth(36000.0f);
             online_quest_download_barrier_window->complete_reveal();
         }

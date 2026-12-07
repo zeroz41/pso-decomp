@@ -4980,7 +4980,7 @@ void TBoss1Dragon::wait_for_players(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->stateStep > 150) {
-            transition_enemy_state((s16)(DRAGON_MODE_FALL));
+            transition_enemy_state((s16)DRAGON_MODE_FALL);
         }
     case ENEMY_STATE_LEAVE:
     case 1:

@@ -1680,7 +1680,7 @@ void qst_op_gset(u16 flag) {
 }
 
 void qst_op_gclear(u16 flag) {
-    clear_story_flag((flag));
+    clear_story_flag(flag);
 }
 
 void qst_op_grev(u16 flag) {
@@ -1697,11 +1697,11 @@ void qst_op_glet(u16 flag, u8 reg) {
         set_story_flag_or_send_quest_flag(flag);
         return;
     }
-    clear_story_flag((flag));
+    clear_story_flag(flag);
 }
 
 void qst_op_gget(u16 flag, u8 dst) {
-    if (get_story_flag((flag)) != 0) {
+    if (get_story_flag(flag) != 0) {
         qst_registers[dst].i = 1;
         return;
     }
@@ -2376,7 +2376,7 @@ void qst_op_cam_adj(void) {
 }
 
 void qst_op_npc_kill(void) {
-    quest_remove_npc_player(((u16)qst_args[0].i));
+    quest_remove_npc_player((u16)qst_args[0].i);
 }
 
 void qst_op_npc_nont(void) {
@@ -2642,7 +2642,7 @@ void qst_op_p_setpos(void) {
 }
 
 void qst_op_create_pipe(void) {
-    create_quest_telepipe_for_client(((u16)qst_args[0].i));
+    create_quest_telepipe_for_client((u16)qst_args[0].i);
 }
 
 void qst_op_pos_pipe(u8 regs) {
@@ -2652,7 +2652,7 @@ void qst_op_pos_pipe(u8 regs) {
     point.x = (f32)qst_registers[i++].i;
     point.y = (f32)qst_registers[i++].i;
     point.z = (f32)qst_registers[i++].i;
-    TTecLuker::create_for_player((int)((u16)qst_registers[i].i), &point);
+    TTecLuker::create_for_player((int)(u16)qst_registers[i].i, &point);
 }
 
 void qst_op_p_action_disable(void) {
@@ -2846,7 +2846,7 @@ void qst_op_nop_A0_debug(void) {
 }
 
 void qst_op_npc_text() {
-    set_partner_common_remark((qst_args[0].i), qst_args[1].str);
+    set_partner_common_remark(qst_args[0].i, qst_args[1].str);
 }
 
 void qst_op_load_pvr() {
@@ -2897,15 +2897,15 @@ void qst_op_npc_talk_pl(u8 regs) {
 }
 
 void qst_op_npc_talk_kill(void) {
-    set_npc_proximity_target_id((qst_args[0].i));
+    set_npc_proximity_target_id(qst_args[0].i);
 }
 
 void qst_op_switch_on(void) {
-    set_current_floor_switch(((u16)qst_args[0].i));
+    set_current_floor_switch((u16)qst_args[0].i);
 }
 
 void qst_op_switch_off(void) {
-    clear_current_floor_switch(((u16)qst_args[0].i));
+    clear_current_floor_switch((u16)qst_args[0].i);
 }
 
 void qst_op_playbgm_epi(void) {
@@ -4005,7 +4005,7 @@ void qst_op_equip_item(u8 i) {
 }
 
 void qst_op_unequip_item() {
-    handle_player_event((int)((u16)qst_args[0].i), (int)(qst_args[1].i));
+    handle_player_event((int)(u16)qst_args[0].i, (int)qst_args[1].i);
 }
 
 void qst_op_p_talk_guild_local(void) {
@@ -4416,7 +4416,7 @@ void qst_op_get_pl_job(u8 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[reg].i);
     if (player != NULL) {
-        strncpy(quest_player_class_name_buffer, (get_class_type_name((int)(player->appearance.classFlags))),
+        strncpy(quest_player_class_name_buffer, get_class_type_name((int)player->appearance.classFlags),
                 sizeof(quest_player_class_name_buffer) - 1);
         quest_player_class_name_buffer[sizeof(quest_player_class_name_buffer) - 1] = 0;
         qst_registers[reg].i = 1;
@@ -4579,7 +4579,7 @@ void qst_op_get_game_version(u8 reg) {
 
 void qst_op_chl_set_timerecord(u8 reg) {
     if (is_split_screen() == 1) {
-        challenge_set_time_record((qst_registers[reg].i));
+        challenge_set_time_record(qst_registers[reg].i);
         return;
     }
     set_challenge_time_record(qst_registers[reg].i);
@@ -5025,7 +5025,7 @@ void qst_op_check_for_hacking(u8 out) {
 
 void qst_op_chl_set_min_time_online(u8 reg) {
     if (is_split_screen() == 1) {
-        challenge_set_min_clear_time((qst_registers[reg].i));
+        challenge_set_min_clear_time(qst_registers[reg].i);
         return;
     }
     set_challenge_min_clear_time(qst_registers[reg].i);
@@ -5633,19 +5633,19 @@ void qst_op_set_palettex_callback(void) {
 }
 
 void qst_op_activate_palettex() {
-    activate_palettex(((u16)qst_args[0].i));
+    activate_palettex((u16)qst_args[0].i);
 }
 
 void qst_op_enable_palettex() {
-    enable_palettex(((u16)qst_args[0].i));
+    enable_palettex((u16)qst_args[0].i);
 }
 
 void qst_op_restore_palettex(void) {
-    restore_palettex(((u16)qst_args[0].i));
+    restore_palettex((u16)qst_args[0].i);
 }
 
 void qst_op_disable_palettex(void) {
-    disable_palettex(((u16)qst_args[0].i));
+    disable_palettex((u16)qst_args[0].i);
 }
 
 void qst_op_get_palettex_activated(void) {
@@ -5820,7 +5820,7 @@ void qst_op_get_player_level(void) {
 }
 
 void qst_op_gba_write_identifiers(void) {
-    gba_set_identifiers((qst_args[0].i), (qst_args[1].i));
+    gba_set_identifiers(qst_args[0].i, qst_args[1].i);
 }
 
 void qst_op_get_section_id() {

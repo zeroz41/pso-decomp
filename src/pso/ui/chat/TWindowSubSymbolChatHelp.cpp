@@ -101,19 +101,19 @@ void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
         if (this->feature_flags & 1) {
             draw_help_icon(context, 2, -1);
         } else {
-            draw_help_icon(context, 2, (s32)(0xFF808080));
+            draw_help_icon(context, 2, (s32)0xFF808080);
         }
         if (this->feature_flags & 2) {
             draw_help_icon(context, 3, -1);
         } else {
-            draw_help_icon(context, 3, (s32)(0xFF808080));
+            draw_help_icon(context, 3, (s32)0xFF808080);
         }
         if (this->feature_flags & 4) {
             draw_help_icon(context, 4, -1);
             draw_help_icon(context, 5, -1);
         } else {
-            draw_help_icon(context, 4, (s32)(0xFF808080));
-            draw_help_icon(context, 5, (s32)(0xFF808080));
+            draw_help_icon(context, 4, (s32)0xFF808080);
+            draw_help_icon(context, 5, (s32)0xFF808080);
         }
         draw_color_palette(context);
         end_screen_draw();
@@ -125,19 +125,19 @@ void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
         if (this->feature_flags & 1) {
             draw_help_entry(context, 2, -1);
         } else {
-            draw_help_entry(context, 2, (s32)(0xFF808080));
+            draw_help_entry(context, 2, (s32)0xFF808080);
         }
         if (this->feature_flags & 2) {
             draw_help_entry(context, 3, -1);
         } else {
-            draw_help_entry(context, 3, (s32)(0xFF808080));
+            draw_help_entry(context, 3, (s32)0xFF808080);
         }
         if (this->feature_flags & 4) {
             draw_help_entry(context, 4, -1);
             draw_help_entry(context, 5, -1);
         } else {
-            draw_help_entry(context, 4, (s32)(0xFF808080));
-            draw_help_entry(context, 5, (s32)(0xFF808080));
+            draw_help_entry(context, 4, (s32)0xFF808080);
+            draw_help_entry(context, 5, (s32)0xFF808080);
         }
         end_screen_draw();
     }
