@@ -127,9 +127,6 @@ void TShopArmorListWindow::update_state() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TShopArmorListWindow::refresh_item_list() {
     TItemData tmp;
     u16 id;
@@ -138,7 +135,6 @@ void TShopArmorListWindow::refresh_item_list() {
     TItemData *r;
     s32 j;
     s32 k;
-    u8 *e;
     TWindowCost *c;
     base = get_split_screen_slot();
     item_count = get_shop_stock_count(base);
@@ -160,9 +156,8 @@ void TShopArmorListWindow::refresh_item_list() {
     }
     if (item_list != NULL) {
         for (k = 0; k < item_count; k++) {
-            e = (u8 *)this + k * sizeof(TItemData);
-            if (*(s32 *)(e + offsetof(TShopArmorListWindow, stock[0].data2)) != -1) {
-                item_list->add_ground_item((TItemData *)(e + offsetof(TShopArmorListWindow, stock)), k);
+            if (stock[k].data2.price != -1) {
+                item_list->add_ground_item(&stock[k], k);
             }
         }
         item_list->calc_content_extent();
@@ -184,8 +179,6 @@ void TShopArmorListWindow::refresh_item_list() {
     }
     display_shop_message(11, 1);
 }
-
-#pragma pop
 
 s32 TShopArmorListWindow::check_purchase_eligibility() {
     s32 res;

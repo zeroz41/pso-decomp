@@ -134,16 +134,12 @@ void TShopEquipmentListWindow::update_state() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TShopEquipmentListWindow::create_buy_list_windows() {
     TItemData tmp;
     s32 i;
     TItemData *r;
     s32 j;
     s32 k;
-    u8 *e;
     TWindowCost *c;
     this->item_count = get_shop_weapon_stock_count(get_split_screen_slot());
     for (i = 0; i < this->item_count; i++) {
@@ -165,9 +161,8 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
     }
     if (this->item_list != NULL) {
         for (k = 0; k < this->item_count; k++) {
-            e = (u8 *)this + k * sizeof(TItemData);
-            if (*(s32 *)(e + offsetof(TShopEquipmentListWindow, stock[0].data2)) != -1) {
-                this->item_list->add_ground_item((TItemData *)(e + offsetof(TShopEquipmentListWindow, stock)), k);
+            if (stock[k].data2.price != -1) {
+                this->item_list->add_ground_item(&stock[k], k);
             }
         }
         this->item_list->calc_content_extent();
@@ -189,8 +184,6 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
     }
     display_shop_message(11, 1);
 }
-
-#pragma pop
 
 s32 TShopEquipmentListWindow::check_purchase_eligibility() {
     u32 res;

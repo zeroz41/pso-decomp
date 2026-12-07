@@ -45,10 +45,6 @@
 #include "pso/item/item_create.h"
 #include "pso/player/SectionId.h"
 
-// These offsets retain the original addressing for the two indexed price loads.
-static const size_t shop_items_offset = offsetof(TShopItemListWindow, shop_items);
-static const size_t shop_price_offset = shop_items_offset + offsetof(TItemData, data2);
-
 // Favoured grind type per section ID (-1: none), indexed by the player's section ID in
 // roll_shop_weapon_grind and is_section_favored_weapon.
 s32 section_id_favored_grind_table[SECTION_ID_COUNT] = { 9, 7, 2, 4, 8, 10, -1, 3, -1, 5 };
@@ -136,15 +132,11 @@ void TShopItemListWindow::update_state() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TShopItemListWindow::build_item_list() {
     TItemData tmp;
     s32 i;
     TItemData *r;
     s32 j;
-    u8 *entry;
     s32 n;
     TWindowCost *c;
     item_count = get_shop_tool_stock_count(get_split_screen_slot());
@@ -165,9 +157,8 @@ void TShopItemListWindow::build_item_list() {
     }
     if (item_list != NULL) {
         for (i = 0; i < item_count; i++) {
-            entry = (u8 *)this + i * sizeof(TItemData);
-            if (*(s32 *)(entry + shop_price_offset) != -1) {
-                item_list->add_ground_item((TItemData *)(entry + shop_items_offset), i);
+            if (shop_items[i].data2.price != -1) {
+                item_list->add_ground_item(&shop_items[i], i);
             }
         }
         item_list->calc_content_extent();
@@ -194,8 +185,6 @@ void TShopItemListWindow::build_item_list() {
     }
 }
 
-#pragma pop
-
 s32 TShopItemListWindow::check_purchase_eligibility() {
     s32 sel;
     s32 meseta;
@@ -216,7 +205,6 @@ s32 TShopItemListWindow::check_purchase_eligibility() {
 void TShopItemListWindow::handle_tool_list_select() {
     s32 i;
     s32 n;
-    u8 *entry;
     if (item_list != NULL) {
         i = item_list->get_cursor_value();
         if (help_window != NULL && i != last_cursor) {
@@ -226,9 +214,8 @@ void TShopItemListWindow::handle_tool_list_select() {
             n = player->inventory_objects->count_items_by_id(&shop_items[i]);
             status_window->set_quantity(n);
         }
-        if (cost_window != NULL && i != last_cursor &&
-            (entry = (u8 *)this + i * sizeof(TItemData), *(s32 *)(entry + shop_price_offset) > 0)) {
-            cost_window->set_cost(*(s32 *)(entry + shop_price_offset));
+        if (cost_window != NULL && i != last_cursor && shop_items[i].data2.price > 0) {
+            cost_window->set_cost(shop_items[i].data2.price);
         }
         last_cursor = i;
     }
