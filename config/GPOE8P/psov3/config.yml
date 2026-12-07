@@ -432,7 +432,7 @@ force_active:
   - update_collision_bodies__11TBoss6Type2Fv
   - change_motion__11TBoss6Type2Fl
   - pick_walk_target__11TBoss6Type2FP14Boss6GridBytes
-  - copy_move_target
+  - copy_move_target__FP20Boss6Type2MoveTargetP20Boss6Type2MoveTarget
   - clear_particle_emitters__9TBoss6MagFv
   - apply_direction_sign__9TBoss6MagFl
   - copy_mag_ramp__FP13TBoss6MagRampP13TBoss6MagRamp

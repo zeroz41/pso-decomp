@@ -139,8 +139,6 @@ Vec boss6_type2_follow_camera_position = { 0.0f, 34.8f, -5.0f };
 Vec boss6_type2_follow_camera_target = { 0.0f, 10.43f, 70.42f };
 
 extern "C" {
-void copy_move_target(Boss6Type2MoveTarget *dest, Boss6Type2MoveTarget *src);
-
 // Read by the TBoss6Type2Actions unit and TBoss6Rock; emitted ahead of the literal pool.
 extern const f32 boss6_arena_radius = 400.0f;
 extern const f32 boss6_type2_search_speed = 0.2f;
@@ -193,8 +191,7 @@ TBoss6Type2 *TBoss6Type2::create(Boss6BodySpawnParams *params) {
 }
 
 void copy_move_target(Boss6Type2MoveTarget *dest, Boss6Type2MoveTarget *src) {
-    dest->heading = src->heading;
-    __memcpy(&dest->position, &src->position, sizeof(dest->position));
+    *dest = *src;
 }
 
 // The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
