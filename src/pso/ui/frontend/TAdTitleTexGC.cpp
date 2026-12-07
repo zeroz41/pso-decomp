@@ -133,12 +133,7 @@ void TAdTitleTexGC::render_status_pair(s32 color) {
     end_screen_draw();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
-void TAdTitleTexGC::draw_status_texts(s32 color, const char *text, const char *label) {
+void TAdTitleTexGC::draw_status_texts(u32 color, const char *text, const char *label) {
     draw_menu_text(22.0f + rects[0].x0, 1.0f + rects[0].y0, text, color);
     draw_menu_text(22.0f + rects[1].x0, 1.0f + rects[1].y0, label, color);
 }
-
-#pragma pop

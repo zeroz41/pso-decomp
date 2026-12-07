@@ -17,11 +17,7 @@ s8 fade_line_depth_ready;
 extern const char TAdFadeGC_class_name_string[] = "TAdFadeGC";
 const char *TAdFadeGC::name = TAdFadeGC_class_name_string;
 
-#pragma push
-#pragma opt_dead_assignments off
-
 s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {
-    f32 radius;
     f32 radius_sq;
     s32 player_floor;
     TObjPlayer *player;
@@ -36,15 +32,12 @@ s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {
     if (player_floor != get_current_floor()) {
         return 0;
     }
-    radius = trade_radius;
-    radius_sq = radius * radius;
+    radius_sq = trade_radius * trade_radius;
     if (xz_distance_squared(&player->position, &position) < radius_sq) {
         return 0;
     }
     return 1;
 }
-
-#pragma pop
 
 TAdFadeGC::TAdFadeGC(TObject *parent, s32 mode) : TObject(parent) {
     m_name = TAdFadeGC::name;
