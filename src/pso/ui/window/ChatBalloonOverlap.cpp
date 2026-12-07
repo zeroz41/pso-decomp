@@ -31,7 +31,7 @@ void resolve_chat_balloon_overlaps(void) {
         p = (TWindowFukidasi *)get_viewport_window_root(i)->m_down;
         if (p != NULL) {
             while (p->m_next != NULL) {
-                q = p->find_balloon_overlap_for(static_cast<TWindowFukidasi *>(p->m_next));
+                q = p->find_balloon_overlap_for(p->m_next);
                 while (q != NULL) {
                     if (p->get_visible_flag() != 0) {
                         q->mark_overlapped();
@@ -42,7 +42,7 @@ void resolve_chat_balloon_overlaps(void) {
                     } else {
                         q->mark_overlapped();
                     }
-                    q = p->find_balloon_overlap_for(static_cast<TWindowFukidasi *>(q->m_next));
+                    q = p->find_balloon_overlap_for(q->m_next);
                 }
                 p = static_cast<TWindowFukidasi *>(p->m_next);
             }
@@ -52,5 +52,5 @@ void resolve_chat_balloon_overlaps(void) {
 
 TWindowFukidasi *TWindowFukidasi::draw_resolved_window(const f32 *position, const f32 *size, s32 viewport) {
     TObject *root = get_viewport_window_root(viewport);
-    return find_overlapping_balloon(position, size, (TWindowFukidasi *)root->m_down);
+    return find_overlapping_balloon(position, size, root->m_down);
 }

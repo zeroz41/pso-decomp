@@ -53,7 +53,7 @@ public:
     void clear_flag2c_bit200();
     void set_flag2c_bit100();
 
-    TWindowFukidasi *find_overlapping_balloon(const f32 *position, const f32 *size, TWindowFukidasi *first);
+    TWindowFukidasi *find_overlapping_balloon(const f32 *position, const f32 *size, TObject *first);
     TWindowFukidasi *draw_resolved_window(const f32 *position, const f32 *size, s32 viewport);
     // Window flag 0x400 marks the balloon that loses an overlap (resolve_chat_balloon_overlaps).
     void mark_overlapped();
@@ -65,7 +65,7 @@ public:
     void sync_display_pos();
     s32 approach(f32 target);
     void get_boundary_offset(s32 angle, f32 *out);
-    TWindowFukidasi *find_balloon_overlap_for(TWindowFukidasi *first);
+    TWindowFukidasi *find_balloon_overlap_for(TObject *first);
     void rearm_balloon(s32 flags);
     void refresh_rect_placement();
     s32 shift_rect_with_head(f32 *rect, f32 *out);
