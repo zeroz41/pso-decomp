@@ -527,10 +527,10 @@ s32 TItemDrop::drop_item(s32 rt_index, TItemData *item) {
 
 void TItemDrop::calc_drop_rarity(s32 area, TItemData *item) {
     u8 level;
-    u8 bonus;
+    u32 bonus;
 
     roll_armor_bonuses(item);
-    bonus = (u8)select_weighted_byte(common_probability_table->armor_level_weights, 0, 5, 1);
+    bonus = select_weighted_byte(common_probability_table->armor_level_weights, 0, 5, 1);
     item->data1.data_u8[2] = (u8)(area + bonus + common_probability_table->armor_level_bias);
     level = item->data1.data_u8[2];
     if (level < 3U) {
