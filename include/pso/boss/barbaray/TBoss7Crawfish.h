@@ -16,6 +16,17 @@ struct Boss7CrawfishParams {
     s32 wait_time;
 };
 
+// The crawfish's states (mode), set by change_state. WAIT counts params->wait_time down, AIM turns to the nearest
+// visible player, MOVE runs until try_move_by_delta is blocked, STOP waits there and DEATH follows ACTOR_FLAG_DEAD.
+enum TBoss7Crawfish_state {
+    CRAWFISH_STATE_WAIT = 0,
+    CRAWFISH_STATE_AIM = 1,
+    CRAWFISH_STATE_MOVE = 2,
+    CRAWFISH_STATE_STOP = 3,
+    CRAWFISH_STATE_DEATH = 4,
+    CRAWFISH_STATE_DESTROY = 5,
+};
+
 struct TBoss7Crawfish : public TObjEnemy {
     TBoss7Crawfish(TObject *parent, EnemyPlacement *set);
     virtual ~TBoss7Crawfish();

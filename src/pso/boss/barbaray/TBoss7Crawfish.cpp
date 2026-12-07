@@ -135,7 +135,7 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     get_or_assign_entity_id(0);
     register_object_by_id();
     clear_object_state_exchange();
-    change_state(0);
+    change_state(CRAWFISH_STATE_WAIT);
     still.z = 0.0f;
     still.y = 0.0f;
     still.x = 0.0f;
@@ -159,26 +159,26 @@ TBoss7Crawfish::~TBoss7Crawfish() {
 }
 
 void TBoss7Crawfish::run_task() {
-    if ((mode != 5) && test_actor_flags(ACTOR_FLAG_DEAD)) {
-        change_state(4);
+    if ((mode != CRAWFISH_STATE_DESTROY) && test_actor_flags(ACTOR_FLAG_DEAD)) {
+        change_state(CRAWFISH_STATE_DEATH);
     }
     switch (mode) {
-    case 0:
+    case CRAWFISH_STATE_WAIT:
         update_attack_state();
         break;
-    case 1:
+    case CRAWFISH_STATE_AIM:
         aim_at_nearest_player();
         break;
-    case 2:
+    case CRAWFISH_STATE_MOVE:
         update_motion_and_release();
         break;
-    case 3:
+    case CRAWFISH_STATE_STOP:
         update();
         break;
-    case 4:
+    case CRAWFISH_STATE_DEATH:
         advance_to_band_check();
         break;
-    case 5:
+    case CRAWFISH_STATE_DESTROY:
         check_band_and_destroy();
         break;
     }
@@ -195,12 +195,12 @@ void TBoss7Crawfish::change_state(s32 state) {
     mode = state;
     bodies->flags |= 0x02000000;
     switch (mode) {
-    case 0:
+    case CRAWFISH_STATE_WAIT:
         attack_timer = params->wait_time - 10;
         break;
-    case 1:
+    case CRAWFISH_STATE_AIM:
         break;
-    case 2:
+    case CRAWFISH_STATE_MOVE:
         set_anim_timer(0);
         for (i = 0; i < ARRAY_COUNT(hits); i++) {
             hits[i].target = NULL;
@@ -210,14 +210,14 @@ void TBoss7Crawfish::change_state(s32 state) {
         free_child();
         effect = create_particle_emitter(&position, 523);
         break;
-    case 3:
+    case CRAWFISH_STATE_STOP:
         set_anim_timer(4);
         break;
-    case 4:
+    case CRAWFISH_STATE_DEATH:
         spawn_effect(0x3990E);
         set_anim_timer(1);
         break;
-    case 5:
+    case CRAWFISH_STATE_DESTROY:
         break;
     }
 }
@@ -247,7 +247,7 @@ s32 TBoss7Crawfish::try_move_by_delta(const Vec *delta) {
 
 void TBoss7Crawfish::update_attack_state() {
     if (--attack_timer < 0) {
-        change_state(1);
+        change_state(CRAWFISH_STATE_AIM);
     }
     if ((get_requested_action() == 2) && is_passing_frame(9.0f)) {
         CollisionBody *body = bodies;
@@ -279,7 +279,7 @@ void TBoss7Crawfish::aim_at_nearest_player() {
         velocity.z = speed * cos_table_lookup(rotation.y);
     }
     rotation.y = RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z);
-    change_state(2);
+    change_state(CRAWFISH_STATE_MOVE);
 }
 
 void TBoss7Crawfish::update_motion_and_release() {
@@ -290,7 +290,7 @@ void TBoss7Crawfish::update_motion_and_release() {
     }
     if (try_move_by_delta(&velocity) == 0) {
         free_child();
-        change_state(3);
+        change_state(CRAWFISH_STATE_STOP);
         return;
     }
     play_persistent_sound_at_position(0x3A80C);
@@ -308,7 +308,7 @@ void TBoss7Crawfish::update() {
 }
 
 void TBoss7Crawfish::advance_to_band_check() {
-    change_state(5);
+    change_state(CRAWFISH_STATE_DESTROY);
 }
 
 void TBoss7Crawfish::check_band_and_destroy() {

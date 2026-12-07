@@ -10,6 +10,16 @@ class TAdSelectTxtGC;
 class TAdSelectCurGC;
 class TAdGuideTxtGC;
 
+// run_task's steps. CURSOR moves on the game mode lines, MENU has one of their option menus open, BACK (the B button)
+// returns to the scene update_transition_state picks and START_GAME starts the offline game.
+enum TAdMultiSelGameModeGC_state {
+    MULTI_SEL_STATE_INIT = 0,
+    MULTI_SEL_STATE_CURSOR = 1,
+    MULTI_SEL_STATE_MENU = 2,
+    MULTI_SEL_STATE_BACK = 3,
+    MULTI_SEL_STATE_START_GAME = 4,
+};
+
 class TAdMultiSelGameModeGC : public TObject {
 public:
     static const char *name;
@@ -28,16 +38,16 @@ public:
     void run_state_1();
     void run_state_0();
 
-    s32 state;                       // 0x1C: run_task's step: 0 start, 1 cursor, 2 menu open, 3 leave, 4 exit
-    s32 mode;                        // 0x20: the ctor's mode; update_transition_state picks the next scene by it
-    s32 selection;                   // 0x24: the cursor's line this frame
-    s32 prev_selection;              // 0x28: last frame's; the guide text follows a change
-    TWindowMenu *menu;               // 0x2C: the open option menu (build_mode_menu)
-    TAdSelectTxtGC *difficulty_text; // 0x30: shows game_difficulty_selection
-    TAdSelectTxtGC *rule_text;       // 0x34: shows multi_sel_rule
-    TAdSelectTxtGC *episode_text;    // 0x38: shows multi_sel_episode, the episode handed to select_episode
-    TAdSelectCurGC *cursor;          // 0x3C
-    TAdGuideTxtGC *guide;            // 0x40
+    TAdMultiSelGameModeGC_state state; // 0x1C
+    s32 mode;                          // 0x20: the ctor's mode; update_transition_state picks the next scene by it
+    s32 selection;                     // 0x24: the cursor's line this frame
+    s32 prev_selection;                // 0x28: last frame's; the guide text follows a change
+    TWindowMenu *menu;                 // 0x2C: the open option menu (build_mode_menu)
+    TAdSelectTxtGC *difficulty_text;   // 0x30: shows game_difficulty_selection
+    TAdSelectTxtGC *rule_text;         // 0x34: shows multi_sel_rule
+    TAdSelectTxtGC *episode_text;      // 0x38: shows multi_sel_episode, the episode handed to select_episode
+    TAdSelectCurGC *cursor;            // 0x3C
+    TAdGuideTxtGC *guide;              // 0x40
 };
 
 LAYOUT_ASSERT(TAdMultiSelGameModeGC_size, sizeof(TAdMultiSelGameModeGC) == 0x44);
