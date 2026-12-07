@@ -392,7 +392,7 @@ TObjPlayer::TObjPlayer(TObject *parent, EndingPlayerRecord *src) : TObjChara(par
     this->init_action_provider();
     this->entity_id = 0;
     this->setup_control_role(7);
-    this->update_body_parts(src);
+    this->update_body_parts(&src->visual);
     this->init_player_data(&src->stats);
     this->init_data_table_ptr();
 }
@@ -414,8 +414,8 @@ TObjPlayer::~TObjPlayer() {
     unregister();
 }
 
-void TObjPlayer::update_body_parts(void *visual) {
-    copy_player_visual_record((disp_data_part2 *)&appearance, (disp_data_part2 *)visual);
+void TObjPlayer::update_body_parts(disp_data_part2 *visual) {
+    copy_player_visual_record((disp_data_part2 *)&appearance, visual);
     this->model_load_flags = 255;
     update_body_parts();
     create_hair_move_sim(this);
@@ -428,7 +428,7 @@ void TObjPlayer::free_chara_making() {
 
 void TObjPlayer::reset_body_parts() {}
 
-void TObjPlayer::init_body_parts(void *visual) {
+void TObjPlayer::init_body_parts(disp_data_part2 *visual) {
     update_body_parts(visual);
 }
 

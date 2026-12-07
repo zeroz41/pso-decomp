@@ -1442,7 +1442,7 @@ force_active:
   - draw_shadow_quads__12TObjGoGoBallFP3VecP3VeclP3Vecf
   - __ct__22PhotonBlastRequestSlotFv
   - __as__22PhotonBlastRequestSlotFR22PhotonBlastRequestSlot
-  - init_body_parts__10TObjPlayerFPv
+  - init_body_parts__10TObjPlayerFP15disp_data_part2
   - get_grass_contact_point__21PlayerFollowParticlesFv
   - set_timer__19ContactSurfaceStateFl
   - has_water_or_sand__19ContactSurfaceStateFl
