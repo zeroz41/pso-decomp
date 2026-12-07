@@ -26,8 +26,6 @@
 const char *TTecAnti::class_name = "TTecAnti";
 
 #pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 AntiEmitterRow anti_self_effect_rows[4] = {
     { 0xF, 1, 0x30, 0 },

@@ -33,10 +33,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline on
-#pragma dont_inline off
-
 static const TechniqueEmitterSourceRow giBarta_band0_emitters[3] = {
     { 384, 4, 0.0f },
     { 385, 0x42, 1.0f },
@@ -72,7 +68,6 @@ static const TechniqueEmitterSourceTable gibarta_emitter_bands[6] = {
 };
 const char *TTecGiBarta::class_name = "TTecGiBarta";
 const Vec giBarta_emitter_offset = { 0.0f, 0.0f, 3.0f };
-#pragma auto_inline off
 
 void TTecGiBarta::render() {}
 
@@ -260,10 +255,6 @@ void TTecGiBarta::create_particles() {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-
 void TTecGiBarta::update_technique_by_phase() {
     s32 handle;
 
@@ -298,5 +289,3 @@ void TTecGiBarta::update_technique_by_phase() {
         break;
     }
 }
-
-#pragma pop

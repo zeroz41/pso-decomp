@@ -7,7 +7,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma dont_inline off
 #pragma inline_depth(1)
 
 TItem *TItemWeaponMadamsParasol::create(u8 *item) {

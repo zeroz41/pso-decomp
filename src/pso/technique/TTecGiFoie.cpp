@@ -122,11 +122,6 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-
 void TTecGiFoie::run_task() {
     f32 distance;
     if (this->collidable == NULL) {
@@ -149,8 +144,6 @@ void TTecGiFoie::run_task() {
         }
     }
 }
-
-#pragma pop
 
 TTecGiFoie::~TTecGiFoie() {
     s32 i;

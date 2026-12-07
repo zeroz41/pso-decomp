@@ -40,9 +40,6 @@ void TItemWeaponYasminkov7000V::emit_marker_effects() {
     spawn_particle_effect(&muzzle, 9);
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TItemWeaponYasminkov7000V::update_weapon() {
     Vec casing_velocity;
     s32 casing_angles[3];
@@ -77,8 +74,6 @@ void TItemWeaponYasminkov7000V::update_weapon() {
         break;
     }
 }
-
-#pragma pop
 
 void TItemWeaponYasminkov7000V::transform_model_node() {
     if (get_model_node_counter() == 1) {

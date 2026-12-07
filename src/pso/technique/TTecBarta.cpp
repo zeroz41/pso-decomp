@@ -253,10 +253,6 @@ void TTecBarta::create_particle_emitters() {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-
 void TTecBarta::update_technique_by_state() {
     s32 handle;
 
@@ -291,5 +287,3 @@ void TTecBarta::update_technique_by_state() {
         break;
     }
 }
-
-#pragma pop

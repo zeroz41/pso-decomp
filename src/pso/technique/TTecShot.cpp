@@ -173,9 +173,6 @@ void TTecShot::move_ground_technique_projectile() {
     step_ground_technique_projectile();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void TTecShot::step_ground_technique_projectile() {
     Vec to;
     Vec from;
@@ -220,8 +217,6 @@ void TTecShot::step_ground_technique_projectile() {
         }
     }
 }
-
-#pragma pop
 
 void TTecShot::advance_lifetime_or_destroy() {
     f32 distance;

@@ -223,9 +223,6 @@ void TTecRaBarta::run_task() {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
     s32 i;
     m_name = TTecRaBarta_class_name;
@@ -245,8 +242,6 @@ TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : T
         sourceId = this->source->get_entity_id();
     }
 }
-
-#pragma pop
 
 TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
     s32 i;

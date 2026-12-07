@@ -356,11 +356,6 @@ s32 TFogCtrl::get_param() {
     return locked;
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::request_transition(s32 slot, s32 flags) {
     if (flags & 1) {
         mode = 1;
@@ -371,13 +366,6 @@ void TFogCtrl::request_transition(s32 slot, s32 flags) {
     request_to = 2;
     request_selected = slot;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TFogCtrl::request_fog(s32 entry, s32 flags) {
     if (get_param() != 0) {
@@ -391,13 +379,6 @@ s32 TFogCtrl::request_fog(s32 entry, s32 flags) {
     return 1;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TFogCtrl::select_fog(s32 entry, s32 flags) {
     if (get_param() != 0) {
         return 0;
@@ -409,13 +390,6 @@ s32 TFogCtrl::select_fog(s32 entry, s32 flags) {
     request_transition(1, flags);
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TFogCtrl::restore_fog(s32 flags) {
     s32 current;
@@ -439,13 +413,6 @@ s32 TFogCtrl::restore_fog(s32 flags) {
     request_selected = 0;
     return 1;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 void TFogCtrl::apply_fog_entry() {
     GXFogAdjTable tbl;
@@ -472,13 +439,6 @@ void TFogCtrl::apply_fog_entry() {
     end_effect_render();
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::clear_active_flag() {
     s32 dirty_flags;
 
@@ -494,13 +454,6 @@ void TFogCtrl::clear_active_flag() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::update_all() {
     s32 i;
     if (!is_split_screen()) {
@@ -512,13 +465,6 @@ void TFogCtrl::update_all() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TFogCtrl::clear_split_screen_fog() {
     TFogCtrl *fog;
     if (is_split_screen() == 1) {
@@ -529,46 +475,18 @@ void TFogCtrl::clear_split_screen_fog() {
     }
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 FogEntry *TFogCtrl::get_entry(int a0) {
     return &fog_entry_array[a0];
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 FogEntry *copy_fog_entry(FogEntry *dst, FogEntry *src) {
     *dst = *src;
     return dst;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TFogCtrl::get_current_entry() {
     return slots[0]->entry;
 }
-
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
 
 s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
     if (!is_split_screen()) {
@@ -582,13 +500,6 @@ s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
     return 0;
 }
 
-#pragma pop
-
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
     if (!is_split_screen()) {
         view = 0;
@@ -598,8 +509,6 @@ s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
     }
     return 0;
 }
-
-#pragma pop
 
 s32 TFogCtrl::update_all(s32 flags) {
     s32 i;

@@ -43,11 +43,6 @@ void TItemWeaponTsumikiri::emit_marker_effects() {
     update_active_game_effect();
 }
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 void TItemWeaponTsumikiri::activate_effect(s32 item) {
     if (owner != NULL && is_current_area_item_enabled()) {
         s32 owner_floor = owner->get_floor();
@@ -57,5 +52,3 @@ void TItemWeaponTsumikiri::activate_effect(s32 item) {
         }
     }
 }
-
-#pragma pop

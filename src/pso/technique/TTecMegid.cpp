@@ -227,10 +227,6 @@ void TTecMegid::spawn_particle_emitters() {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-
 void TTecMegid::update_by_state() {
     s32 handle;
 
@@ -265,5 +261,3 @@ void TTecMegid::update_by_state() {
         break;
     }
 }
-
-#pragma pop

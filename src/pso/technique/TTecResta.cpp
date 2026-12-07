@@ -60,9 +60,6 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
     : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
@@ -82,8 +79,6 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
         play_launch_sound();
     }
 }
-
-#pragma pop
 
 TTecResta::~TTecResta() {}
 
@@ -119,9 +114,6 @@ void TTecResta::run_task() {
 
 void TTecResta::render() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TTecResta::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
     if (player->is_script_controlled()) {
@@ -151,8 +143,6 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
         new TDelayedSoundEffect(&player->body_center, 20, 0x4002A80F, tl_07);
     }
 }
-
-#pragma pop
 
 void TTecResta::create(TObjBase *owner, Vec *pos, s32 level) {
     new TTecResta(owner, pos, level);

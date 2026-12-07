@@ -685,9 +685,6 @@ TLiveCameraView::TLiveCameraView(TObject *parent, s32 id, const Vec *eye, const 
 
 TLiveCameraView::~TLiveCameraView() {}
 
-#pragma push
-#pragma opt_common_subs off
-
 void TLiveCameraView::render_shadows() {
     if (!is_split_screen()) {
         TCameraCtrl::restore_full_screen_view();
@@ -725,8 +722,6 @@ void TLiveCameraView::render_shadows() {
         camera_ctrl_instance->setup_default_view(0);
     }
 }
-
-#pragma pop
 
 void TLiveCameraView::run_task() {}
 
@@ -830,7 +825,6 @@ void TLiveCameraView::disable() {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_propagation off
 
 void draw_capture_caption_bar() {

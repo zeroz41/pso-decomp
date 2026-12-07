@@ -68,7 +68,6 @@ TSlicerHistory::~TSlicerHistory() {}
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_loop_invariants off
 
 TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *position, int angle) : TObjBase(tl_05) {
     s8 part;

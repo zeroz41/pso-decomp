@@ -72,9 +72,6 @@ TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s3
     play_cast_sound();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTecCircle(source, origin, pos, level) {
     m_name = TTecRaFoie_class_name;
     calc_area_parameters();
@@ -89,8 +86,6 @@ TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTe
     spawn_effects(0);
     play_cast_sound();
 }
-
-#pragma pop
 
 TTecRaFoie::~TTecRaFoie() {}
 

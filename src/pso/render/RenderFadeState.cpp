@@ -60,9 +60,6 @@ s32 RenderFadeState::updateFromCamera(const Vec *position) {
     return isFading();
 }
 
-#pragma push
-#pragma opt_common_subs off
-
 void RenderFadeState::update_fast() {
     f32 v = color.a;
     if (restoring == 0) {
@@ -78,7 +75,5 @@ void RenderFadeState::update_fast() {
     }
     color.a = v;
 }
-
-#pragma pop
 
 __declspec(section ".data") u32 lbl_804949A0[2] = { 0 };
