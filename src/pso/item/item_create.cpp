@@ -720,22 +720,20 @@ int check_class_equip_permission(TObjPlayer *player, s32 perm) {
     return 1;
 }
 
-s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
-    TObjPlayer *player_alias;
+s32 check_equip_requirements(TObjChara *chara, TItemData *item, s32 *out) {
+    TObjPlayer *player;
     s32 flags;
     PlayerRequirementStats st;
     u32 k;
     int meseta_limit;
     s32 r;
-    void *player;
-    if ((self == 0) || (item == 0)) {
+    if ((chara == 0) || (item == 0)) {
         if (out != 0) {
             *out |= 0x20;
         }
         return 0;
     }
-    player = self;
-    if (((TObjChara *)player)->obj_isState3_324() || (player_alias = (TObjPlayer *)player)->is_script_controlled()) {
+    if (chara->obj_isState3_324() || (player = static_cast<TObjPlayer *>(chara))->is_script_controlled()) {
         if (out != 0) {
             *out = 0;
         }
@@ -779,11 +777,11 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
     case ITEM_TYPE_WEAPON: {
         WeaponParams *weapon;
         if ((weapon = (WeaponParams *)lookup_item_pmt_record((u8 *)item)) != NULL) {
-            if (!check_class_equip_permission((TObjPlayer *)player, (s16)weapon->class_flags)) {
+            if (!check_class_equip_permission(static_cast<TObjPlayer *>(chara), (s16)weapon->class_flags)) {
                 flags |= 1;
             }
             st.clear_fields();
-            player_alias->build_player_equipment_requirement_stats(&st);
+            player->build_player_equipment_requirement_stats(&st);
             if (st.atp < weapon->atp_required) {
                 flags |= 2;
             }
@@ -803,17 +801,17 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
         if (item->data1.data_u8[1] != ARMOR_GROUP_UNIT) {
             ArmorPmtEntry *armor;
             if ((armor = (ArmorPmtEntry *)lookup_item_pmt_record((u8 *)item)) != NULL) {
-                if (check_class_equip_permission(player_alias, (s16)armor->class_flags) == 0) {
+                if (check_class_equip_permission(player, (s16)armor->class_flags) == 0) {
                     flags |= 1;
                 }
-                r = player_alias->get_actor_level_index();
+                r = player->get_actor_level_index();
                 if (r < armor->required_level) {
                     flags |= 0x10;
                 }
             } else {
                 flags |= 0x20;
             }
-        } else if (check_class_equip_permission((TObjPlayer *)player, 0xd7)) {
+        } else if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), 0xd7)) {
             UnitPmtEntry *unit;
             if ((unit = (UnitPmtEntry *)lookup_item_pmt_record((u8 *)item)) != 0) {
                 switch (unit->stat) {
@@ -842,7 +840,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
     case ITEM_TYPE_MAG: {
         MagPmtRecord *mag;
         if ((mag = (MagPmtRecord *)lookup_item_pmt_record((u8 *)item)) != 0) {
-            if (!check_class_equip_permission(player_alias, (s16)mag->class_flags)) {
+            if (!check_class_equip_permission(player, (s16)mag->class_flags)) {
                 flags |= 1;
             }
         } else {
@@ -856,7 +854,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
         case TOOL_GROUP_TECHNIQUE_DISK:
             r = item->data1.data_u8[4];
             {
-                u8 lim = get_technique_learn_limit(((TObjPlayer *)player)->appearance.classId, r);
+                u8 lim = get_technique_learn_limit(static_cast<TObjPlayer *>(chara)->appearance.classId, r);
                 if ((lim == 0xff) || (lim < item->data1.data_u8[2])) {
                     flags |= 1;
                 }
@@ -864,7 +862,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
             break;
 
         case TOOL_GROUP_TRAP_VISION:
-            if (check_class_equip_permission((TObjPlayer *)player, 0xd7)) {
+            if (check_class_equip_permission(static_cast<TObjPlayer *>(chara), 0xd7)) {
                 flags |= 1;
             }
             break;
