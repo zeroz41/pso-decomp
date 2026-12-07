@@ -693,9 +693,8 @@ void TObjEneDarkGunner::update_attack() {
 }
 
 void TObjEneDarkGunner::run_hit_reaction() {
-    s16 cur_mode;
+    s16 cur_mode = this->mode;
     TObjEneDarkGunCenter *center;
-    cur_mode = this->mode;
     if (cur_mode != 4) {
         if ((cur_mode == 2) && is_death_gunner() &&
             (center = (TObjEneDarkGunCenter *)get_enemy_entity(center_id)) != NULL) {

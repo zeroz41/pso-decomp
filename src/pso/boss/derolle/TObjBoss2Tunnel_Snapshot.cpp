@@ -209,9 +209,8 @@ s32 is_vec_xz_cross_negative(const Vec *a, const Vec *b) {
 void rotate_xz_pair_by_angle(f32 *x, f32 *z, s32 angle) {
     f32 x0;
     f32 sin_a;
-    f32 cos_a;
+    f32 cos_a = cos_table_lookup(angle);
     f32 z0;
-    cos_a = cos_table_lookup(angle);
     sin_a = sin_table_lookup(angle);
     x0 = *x;
     z0 = *z;
@@ -222,9 +221,8 @@ void rotate_xz_pair_by_angle(f32 *x, f32 *z, s32 angle) {
 void rotate_vec_xz(const Vec *in, Vec *out, s32 angle) {
     f32 x0;
     f32 sin_a;
-    f32 cos_a;
+    f32 cos_a = cos_table_lookup(angle);
     f32 z0;
-    cos_a = cos_table_lookup(angle);
     sin_a = sin_table_lookup(angle);
     x0 = in->x;
     z0 = in->z;
@@ -237,10 +235,9 @@ f32 TObjBoss2Tunnel::calc_scaled_value(s32 angle, f32 length) {
 }
 
 s32 count_tree_nodes(NJS_OBJECT *node) {
-    s32 count;
+    s32 count = 1;
     NJS_OBJECT *child;
     NJS_OBJECT *sibling;
-    count = 1;
     child = node->child;
     if (child != NULL) {
         count = count_tree_nodes(child) + 1;
@@ -1113,9 +1110,8 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
     // Text position and width inside the window, set on first call (the retail build never reads them).
     static f32 text_pos[2] = { 20.0f + window_pos[0], 10.0f + (window_pos[1] + window_size[1]) };
     static f32 text_width = window_size[0] - 40.0f;
-    TWindowMessage *win;
+    TWindowMessage *win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, 1, 4);
     s32 frames;
-    win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, 1, 4);
     if (win != NULL) {
         switch (message) {
         case -2:
@@ -1172,10 +1168,9 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     static f32 text_pos[2] = { 20.0f + window_pos[0], 10.0f + (window_pos[1] + window_size[1]) };
     static f32 text_width = window_size[0] - 40.0f;
     ControllerInputContext *pad;
-    TWindowMessage *win;
+    TWindowMessage *win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, 1, 4);
     TDLGraph *graph;
     s32 frames;
-    win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, 1, 4);
     if (win != NULL) {
         win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 11), 3);
         win->set_depth(36900.0f);

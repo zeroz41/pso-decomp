@@ -540,9 +540,8 @@ void TAdSinglePlyChrSelectGC::handle_card_select() {
 
 void TAdSinglePlyChrSelectGC::close_and_change_scene() {
     s32 frames;
-    TWindowMenu *menu;
+    TWindowMenu *menu = this->chr_menu;
     TWindowMessageYesNo *prompt;
-    menu = this->chr_menu;
     if (menu != NULL) {
         menu->close();
         this->chr_menu = NULL;

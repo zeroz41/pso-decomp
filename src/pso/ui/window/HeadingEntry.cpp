@@ -95,10 +95,8 @@ void draw_window_tab(WindowDrawContext *context, f32 *pos, f32 width, u8 idx) {
     TexturedQuad right_cap;
     TexturedQuad middle;
     TexturedQuad left_cap;
-    f32 scale;
-    f32 w;
-    scale = -1.0f / (0.0299f + context->depth);
-    w = width;
+    f32 scale = -1.0f / (0.0299f + context->depth);
+    f32 w = width;
     w += 80.0f;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);

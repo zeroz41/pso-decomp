@@ -187,13 +187,11 @@ void TObjEneBm9Mericarol_Bomb::render() {
 
 s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
                                                          AreaAttackHistory *history, f32 range) {
-    s32 hit;
-    u32 mask;
+    s32 hit = 0;
+    u32 mask = 0;
     TObjChara *obj;
     s32 i;
     s32 ok;
-    hit = 0;
-    mask = 0;
     if (this->owner == 0) {
         return 0;
     }

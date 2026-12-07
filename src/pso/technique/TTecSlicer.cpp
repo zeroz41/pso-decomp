@@ -220,8 +220,7 @@ void TTecSlicer::init_launch_angles(TObjPlayer *player, s32 angle) {
 
 // Starts the slicer halfway between the two joints it was thrown from.
 void TTecSlicer::set_launch_midpoint(TObjPlayer *player, Vec *first, Vec *second) {
-    f32 t;
-    t = first->x + second->x;
+    f32 t = first->x + second->x;
     t *= 0.5f;
     position.x = t;
     t = first->y + second->y;

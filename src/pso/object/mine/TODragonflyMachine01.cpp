@@ -93,8 +93,7 @@ TODragonflyMachine01::TODragonflyMachine01(ObjectSetData *set_data) {
 TODragonflyMachine01::~TODragonflyMachine01() {}
 
 void TODragonflyMachine01::load_resources() {
-    BmlResource *resource;
-    resource = new BmlResource(1, &bm_fs_obj_mekatombo_resource_descriptor, 0, 0, NULL);
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_mekatombo_resource_descriptor, 0, 0, NULL);
     model_resource = resource;
     node_index = 0;
     node_yaw = 0;

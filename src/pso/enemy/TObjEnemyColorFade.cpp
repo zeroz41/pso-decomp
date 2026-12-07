@@ -57,8 +57,7 @@ void TObjEnemyColorFade::copy_color(NJS_ARGB *src) {
 }
 
 void TObjEnemyColorFade::update_fade_alpha() {
-    f32 fade_value;
-    fade_value = this->value;
+    f32 fade_value = this->value;
     if (fade_value <= 0.0f) {
         this->color.a = -1.0f;
         return;

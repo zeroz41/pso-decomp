@@ -82,8 +82,7 @@ void TBoss6GravBall::run_task() {
 }
 
 void TBoss6GravBall::update_state() {
-    s32 grounded;
-    grounded = clamp_to_ground();
+    s32 grounded = clamp_to_ground();
     if (grounded != 0) {
         drift_to_center();
     }
@@ -226,13 +225,12 @@ void TBoss6GravBall::drift_to_center() {
 
 void TBoss6GravBall::pull_players() {
     Vec v;
-    s32 n;
+    s32 n = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *pl;
     s32 id;
     s32 flag;
     f32 d;
-    n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         id = pl->get_entity_id() + 5;
@@ -278,13 +276,12 @@ void TBoss6GravBall::pull_players() {
 
 void TBoss6GravBall::push_players() {
     Vec v;
-    s32 n;
+    s32 n = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *pl;
     s32 id;
     s32 flag;
     f32 d;
-    n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         id = pl->get_entity_id() + 5;
@@ -342,8 +339,7 @@ void TBoss6GravBall::clear_emitters() {
 }
 
 void TBoss6GravBall::init_parts() {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     do {
         destroy_part(i);
         i += 1;

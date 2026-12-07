@@ -69,22 +69,14 @@ void TWindowBreakIn::render() {
 }
 
 void TWindowBreakIn::update_entry_visibility() {
-    TWindowLayoutEntry *entry7;
-    TWindowLayoutEntry *entry6;
-    TWindowLayoutEntry *entry5;
-    TWindowLayoutEntry *entry4;
-    TWindowLayoutEntry *entry3;
-    TWindowLayoutEntry *entry2;
-    TWindowLayoutEntry *entry1;
-    TWindowLayoutEntry *entry0;
-    entry7 = (TWindowLayoutEntry *)this->get_array_entry(7);
-    entry6 = (TWindowLayoutEntry *)this->get_array_entry(6);
-    entry5 = (TWindowLayoutEntry *)this->get_array_entry(5);
-    entry4 = (TWindowLayoutEntry *)this->get_array_entry(4);
-    entry3 = (TWindowLayoutEntry *)this->get_array_entry(3);
-    entry2 = (TWindowLayoutEntry *)this->get_array_entry(2);
-    entry1 = (TWindowLayoutEntry *)this->get_array_entry(1);
-    entry0 = (TWindowLayoutEntry *)this->get_array_entry(0);
+    TWindowLayoutEntry *entry7 = (TWindowLayoutEntry *)this->get_array_entry(7);
+    TWindowLayoutEntry *entry6 = (TWindowLayoutEntry *)this->get_array_entry(6);
+    TWindowLayoutEntry *entry5 = (TWindowLayoutEntry *)this->get_array_entry(5);
+    TWindowLayoutEntry *entry4 = (TWindowLayoutEntry *)this->get_array_entry(4);
+    TWindowLayoutEntry *entry3 = (TWindowLayoutEntry *)this->get_array_entry(3);
+    TWindowLayoutEntry *entry2 = (TWindowLayoutEntry *)this->get_array_entry(2);
+    TWindowLayoutEntry *entry1 = (TWindowLayoutEntry *)this->get_array_entry(1);
+    TWindowLayoutEntry *entry0 = (TWindowLayoutEntry *)this->get_array_entry(0);
     if (is_guild_card_receive_active()) {
         if (entry7 != NULL) {
             entry7->show();

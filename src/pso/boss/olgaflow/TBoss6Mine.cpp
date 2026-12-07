@@ -180,9 +180,8 @@ void TBoss6Mine::run_task() {
 void TBoss6Mine::state_0() {
     f32 step;
     f32 height;
-    s32 frames;
+    s32 frames = this->state_frames;
     s32 left;
-    frames = this->state_frames;
     step = this->travel_distance / 30.0f;
     if (frames > 15) {
         left = 30 - frames;
@@ -228,9 +227,8 @@ void TBoss6Mine::state_2() {
 void TBoss6Mine::state_3() {
     Vec v;
     f32 len;
-    f32 remaining;
+    f32 remaining = (f32)((s32)this->spread_frames - this->state_frames + 1);
     f32 radius;
-    remaining = (f32)((s32)this->spread_frames - this->state_frames + 1);
     VecCopy(&v, &this->position);
     v.y = 0.0f;
     len = vector_length(&v);

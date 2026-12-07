@@ -79,8 +79,7 @@ void TWindowMenuIconLine::populate_judgment_item_list() {
     TItem *item;
     u32 i;
     u32 count;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         count = player->inventory_objects->run_and_get_result(list);
         for (i = 0; i < count; i++) {
@@ -101,8 +100,7 @@ void TWindowMenuIconLine::build_mag_item_candidates(u16 kind) {
     TItem *item;
     u32 n;
     u32 i;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         n = player->inventory_objects->run_and_get_result(ids);
         for (i = 0; i < n; i++) {
@@ -123,8 +121,7 @@ void TWindowMenuIconLine::add_armor_equip_candidates(u16 kind, u16 sub) {
     TItem *item;
     u32 n;
     u32 i;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         n = player->inventory_objects->run_and_get_result(ids);
         for (i = 0; i < n; i++) {
@@ -177,11 +174,10 @@ void TWindowMenuIconLine::build_weapon_shortcut_list() {
 
 void TWindowMenuIconLine::build_item_shortcut_list() {
     u32 ids[32];
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client_index);
     u32 count;
     TItem *item;
     u32 i;
-    player = get_player_by_client_id(client_index);
     if (player != NULL) {
         count = player->inventory_objects->run_and_get_result(reinterpret_cast<s32 *>(ids));
         for (i = 0; i < count; i++) {
@@ -217,8 +213,7 @@ void TWindowMenuIconLine::build_usable_item_list() {
     TItem *item;
     u32 i;
     u32 count;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         count = player->inventory_objects->run_and_get_result(list);
         for (i = 0; i < count; i++) {
@@ -340,10 +335,9 @@ void disable_pack_item_rows(TWindowMenuIconLine *window, s32 item) {
 void mark_unequippable_items(TWindowSubEquipKind *window) {
     u8 equip_buf[8];
     s16 i;
-    u8 *item;
+    u8 *item = (u8 *)get_player_by_client_id(window->client_index);
     ItemListRow *e;
     TItem *t;
-    item = (u8 *)get_player_by_client_id(window->client_index);
     if (item != NULL) {
         for (i = 0; i < window->entry_capacity; i++) {
             e = static_cast<ItemListRow *>(window->get_array_entry(i));

@@ -973,9 +973,8 @@ TNpcPlayer::TNpcPlayer(u16 leader_id, u16 self_id, int template_id, s32 escort, 
 
 TNpcPlayer::~TNpcPlayer() {
     TObjPlayer *player;
-    NpcPlayerView *view;
+    NpcPlayerView *view = leader_view;
     NpcPlayerView *partner;
-    view = leader_view;
     if (view != NULL) {
         delete view;
         leader_view = NULL;
@@ -992,8 +991,7 @@ TNpcPlayer::~TNpcPlayer() {
 }
 
 void TNpcPlayer::run_task() {
-    NpcPlayerView *owner;
-    owner = leader_view;
+    NpcPlayerView *owner = leader_view;
     if (owner == NULL || self_view == NULL) {
         return;
     }
@@ -1206,9 +1204,8 @@ s32 TNpcPlayer::check_return_to_leader() {
 
 s32 TNpcPlayer::choose_attack_target() {
     s32 i;
-    NpcPlayerView *view;
+    NpcPlayerView *view = self_view->target_list();
     TObjBase *tgt;
-    view = self_view->target_list();
     if (view->target_count >= 3) {
         ai_flags |= NPC_AI_SURROUNDED;
         partner_counters.increment(6);
@@ -1627,10 +1624,9 @@ void TNpcPlayer::update_condition_flags() {
 
 void TNpcPlayer::partner_observe_surroundings() {
     f32 x;
-    TObjPlayer *leader;
+    TObjPlayer *leader = leader_view->player;
     TObjPlayer *self_player;
     NpcPlayerView *view;
-    leader = leader_view->player;
     leader_distance_sq = horizontal_distance_squared(&leader->position, &self_view->player->position);
     if (escort_leader != 0) {
         self_view->try_update_target_flag(leader_view->get_client_id(), ai_params.enemy_lock_on_range);
@@ -1872,10 +1868,8 @@ s32 TNpcPlayer::check_movement_progress() {
 
 s32 NpcPlayerView::check_moved() {
     Vec d;
-    Vec *prev;
-    Vec *pos;
-    prev = player->get_prev_position_ptr();
-    pos = player->get_position_ptr();
+    Vec *prev = player->get_prev_position_ptr();
+    Vec *pos = player->get_position_ptr();
     if (prev == NULL || pos == NULL) {
         return 0;
     }
@@ -1949,8 +1943,7 @@ s32 NpcPlayerView::update_conditions() {
     f32 actor_hp;
     f32 actor_tp;
     s32 actorFlags;
-    s32 changed;
-    changed = 0;
+    s32 changed = 0;
     actor_hp = (f32)player->get_actor_hp();
     hp_ratio = actor_hp / (f32)player->get_hpmax();
     if (status & NPC_STATUS_ENEMIES_IN_RANGE) {
@@ -1990,11 +1983,9 @@ s32 NpcPlayerView::update_conditions() {
 
 s32 NpcPlayerView::update_hp_change() {
     s16 damage;
-    s16 actor_hp;
-    s16 hpmax;
+    s16 actor_hp = player->get_actor_hp();
+    s16 hpmax = player->get_hpmax();
     s16 prev_hp;
-    actor_hp = player->get_actor_hp();
-    hpmax = player->get_hpmax();
     if (last_hp <= 0) {
         last_hp = actor_hp;
         return 0;
@@ -2087,12 +2078,11 @@ s32 NpcPlayerView::is_target_line_clear(u32 id) {
 s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     Vec origin;
     TObjCollidable *actor;
-    s32 found;
+    s32 found = 0;
     s32 i;
     s32 c;
     s32 j;
     f32 d;
-    found = 0;
     ((TObjBase *)(player))->get_room();
     VecCopy(&origin, pos);
     target_count = 0;
@@ -2209,8 +2199,7 @@ s32 NpcPlayerView::probe_obstacles() {
     s32 i;
     TObjCollidable *actor;
     CollisionBody *contact;
-    TObjCollidable *sweep;
-    sweep = probe;
+    TObjCollidable *sweep = probe;
     if (sweep == NULL) {
         return 0;
     }
@@ -2242,8 +2231,7 @@ s32 NpcPlayerView::probe_obstacles() {
 }
 
 s32 TNpcPlayer::partner_find_wall_segment(Vec *from, Vec *to, Vec *point, Vec *normal) {
-    CsnHit *hit;
-    hit = csnVector(from, to, 0x2100);
+    CsnHit *hit = csnVector(from, to, 0x2100);
     if (hit != NULL) {
         VecCopy(point, &hit->contact->point);
         VecCopy(normal, &hit->contact->normal);
@@ -2549,8 +2537,7 @@ bool TNpcPlayer::is_small_obstacle(f32 size) {
 
 s32 TNpcPlayer::partner_clip_path_point(Vec *from, Vec *to, Vec *out) {
     Vec dir;
-    CsnHit *hit;
-    hit = csnVector(from, to, 0x2100);
+    CsnHit *hit = csnVector(from, to, 0x2100);
     if (hit != NULL) {
         dir.x = to->x - from->x;
         dir.y = 0.0f;
@@ -2697,10 +2684,8 @@ void TNpcPlayer::dispatch_action(s32 action) {
 }
 
 void TNpcPlayer::partner_request_physical_attack() {
-    u32 prev_target;
-    u32 target;
-    prev_target = this->self_view->get_prev_target_id();
-    target = this->self_view->get_target_id();
+    u32 prev_target = this->self_view->get_prev_target_id();
+    u32 target = this->self_view->get_target_id();
     if (target != prev_target) {
         partner_counters.set(1, 0);
     }

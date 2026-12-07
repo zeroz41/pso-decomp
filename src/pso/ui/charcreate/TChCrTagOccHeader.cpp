@@ -58,13 +58,12 @@ void TChCrTagOccHeader::render() {
 void TChCrTagOccHeader::draw_header() {
     vec2f pos = { 393.0f, 82.0f };
     vec2f scale;
-    f32 intensity;
+    f32 intensity = (m_fade) * (m_highlight);
     f32 alpha;
     f32 depth;
     s32 n;
     s32 id;
     f32 glow;
-    intensity = (m_fade) * (m_highlight);
     if (intensity <= 0.0f) {
         return;
     }

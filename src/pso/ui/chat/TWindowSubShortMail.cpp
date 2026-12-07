@@ -455,12 +455,10 @@ TWindowMenuIconLine *TWindowSubShortMail::create_list_item() {
 
 s32 TWindowSubShortMail::refresh_mail_list(TWindowMenuIconLine *mail_list) {
     s32 n;
-    u32 id;
+    u32 id = mail_list->get_cursor_value();
     s32 i;
-    s16 sel;
+    s16 sel = -1;
     ShortMailEntry *e;
-    id = mail_list->get_cursor_value();
-    sel = -1;
     TLobby::clear_lobby_flag();
     mail_list->save_cursor_selection();
     mail_list->reset_list();
@@ -547,8 +545,7 @@ TKeyBoardControl *TWindowSubShortMail::create_keyboard() {
 }
 
 TWindowMessageYesNo *TWindowSubShortMail::open_confirm_prompt(TObject *parent, int client_id) {
-    TWindowMessageYesNo *dialog;
-    dialog = TWindowMessageYesNo::create(parent, client_id, 0, 0);
+    TWindowMessageYesNo *dialog = TWindowMessageYesNo::create(parent, client_id, 0, 0);
     open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        (TWindowSubStatusDisp::get_message_10(63)), get_window_layout_position(158), 205.0f);
     dialog->set_menu_selected_index(0);
@@ -557,8 +554,7 @@ TWindowMessageYesNo *TWindowSubShortMail::open_confirm_prompt(TObject *parent, i
 }
 
 TWindowMenu *TWindowSubShortMail::create_confirm_menu_window(void) {
-    TWindowMenu *menu;
-    menu = create_window_menu_default(get_window_layout_position(160), 2);
+    TWindowMenu *menu = create_window_menu_default(get_window_layout_position(160), 2);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(263), 6, 22);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(264), 6, 24);
     menu->set_flag70_bit10();

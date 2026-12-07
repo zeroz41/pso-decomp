@@ -1503,14 +1503,13 @@ TObjCMAutoMkData *TObjCMAutoMkData::create(TObject *parent) {
 }
 
 void TObjCMAutoMkData::run_task() {
-    f32 x;
+    f32 x = TObjCMMainMenu::get_proportion();
     f32 t;
     s16 *lim;
     s16 *sel;
     s32 i;
     s32 v;
     CharacterAppearanceFields **appearance_slot;
-    x = TObjCMMainMenu::get_proportion();
     if (state != 2) {
         if (1.0f == fade) {
             x += -0.033333335f;

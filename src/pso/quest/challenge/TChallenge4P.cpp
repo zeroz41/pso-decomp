@@ -74,8 +74,7 @@ s32 get_normalized_mode() {
 }
 
 void challenge_set_boss_warp_disabled(s32 disabled) {
-    s32 value;
-    value = disabled;
+    s32 value = disabled;
     if (!is_challenge_mode_active()) {
         challenge4p_mode_state.boss_warp_disabled = 0;
         return;
@@ -436,14 +435,12 @@ s32 challenge_check_all_players_dead(void) {
 }
 
 s32 get_challenge_award_rank(s32 total, u16 card, s32 slot) {
-    s32 lo;
-    s32 hi;
+    s32 lo = challenge_set_min_time(slot);
+    s32 hi = challenge_set_max_time(slot);
     ChallengeStageRank *rank;
     s32 i;
     ChallengeRankThreshold *e;
     ChallengeRecord *record;
-    lo = challenge_set_min_time(slot);
-    hi = challenge_set_max_time(slot);
     if (get_character_save_record(card) == NULL) {
         return -4;
     }
@@ -546,11 +543,10 @@ s32 calc_min_challenge_progress() {
 s32 record_challenge_stage_clear(s32 seed, u16 card) {
     s32 result;
     s32 total;
-    s32 id;
+    s32 id = resolve_challenge_record_set(RECORD_SET_CURRENT);
     ChallengeRecord *record;
     s32 next;
     ChallengeStageRank *e;
-    id = resolve_challenge_record_set(RECORD_SET_CURRENT);
     result = -4;
     record_challenge_stage_time(seed, card, id);
     total = get_challenge_set_time(card, id);

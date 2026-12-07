@@ -400,9 +400,8 @@ void TODoorFourLightSpace::update_door_switch_state() {
         break;
     case LOCK_SWITCH_LATCH:
         if (!(this->door_flags & DOOR_FLAG_UNLOCKED)) {
-            s32 bad;
+            s32 bad = 0;
             s32 j;
-            bad = 0;
             for (j = 0; j < this->set_params[1]; j++) {
                 if (!is_current_floor_switch_set((u16)(this->switch_id + j))) {
                     bad = 1;

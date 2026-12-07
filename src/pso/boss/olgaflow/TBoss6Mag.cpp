@@ -392,8 +392,7 @@ void TBoss6Mag::sync_hp() {
 
 void TBoss6Mag::sync_hp_apply_damage() {
     s16 current;
-    s32 synced;
-    synced = synced_hp;
+    s32 synced = synced_hp;
     current = hp;
     if (synced != current) {
         if (synced < current) {
@@ -416,8 +415,7 @@ void TBoss6Mag::decay_glow_and_calc_hp_ratio() {
 void TBoss6Mag::init_segment_angle_range() {
     ActorParamBlock *params = param_block;
     s32 lo;
-    s32 hi;
-    hi = params->values[1];
+    s32 hi = params->values[1];
     lo = hi;
     if (lo > params->values[2]) {
         lo = params->values[2];
@@ -447,8 +445,7 @@ void TBoss6Mag::init_segment_angle_range() {
 }
 
 void TBoss6Mag::update_segment_angles() {
-    s16 value;
-    value = value_max;
+    s16 value = value_max;
     param_copy.values[5] = value;
     param_copy.values[4] = value;
     param_copy.values[3] = value;
@@ -578,10 +575,8 @@ void TBoss6Mag::turn_toward_target() {
     s32 yaw;
     s32 pitch;
     s32 turn;
-    TObjPlayer *player;
-    u16 id;
-    player = NULL;
-    id = chase_target.client_id;
+    TObjPlayer *player = NULL;
+    u16 id = chase_target.client_id;
     if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
     }
@@ -589,8 +584,7 @@ void TBoss6Mag::turn_toward_target() {
         if (owner == NULL) {
             VecCopy(&v, &home_position);
         } else {
-            s32 ang;
-            ang = (s32)FUSED_MUL_ADD(12288.0f, apply_direction_sign(1.0f), (f32)owner->rotation.y);
+            s32 ang = (s32)FUSED_MUL_ADD(12288.0f, apply_direction_sign(1.0f), (f32)owner->rotation.y);
             VecCopy(&v, &owner->position);
             v.x = __fmadds(50.0f, sin_table_lookup(ang), v.x);
             v.z = __fmadds(50.0f, cos_table_lookup(ang), v.z);
@@ -938,8 +932,7 @@ void TBoss6Mag::clear_particle_emitters() {
 }
 
 void TBoss6Mag::update_all_parts() {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     do {
         destroy_part_object(i);
         i += 1;

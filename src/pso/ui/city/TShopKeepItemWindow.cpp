@@ -232,8 +232,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
 void TShopKeepItemWindow::update_number_input() {
     f32 scale;
     s32 entity_id;
-    TWindowInputNumber *w;
-    w = this->number_window;
+    TWindowInputNumber *w = this->number_window;
     if ((w != NULL) && w->is_confirmed()) {
         if (this->confirm_window == NULL) {
             entity_id = this->player->get_entity_id();
@@ -260,8 +259,7 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
     s32 base;
     s32 r;
     s32 i;
-    TWindowMenu *win;
-    win = this->confirm_window;
+    TWindowMenu *win = this->confirm_window;
     if (win != NULL && win->is_decided()) {
         base = get_split_screen_slot();
         r = this->confirm_window->get_selected_value();

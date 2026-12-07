@@ -242,8 +242,7 @@ void play_area_se_with_particle(Vec *position) {
 }
 
 void play_area_variant_sound(Vec *position) {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     switch (area) {
     case AREA_CENTRAL_CONTROL_AREA:
     case AREA_JUNGLE_NORTH:

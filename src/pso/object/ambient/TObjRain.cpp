@@ -49,12 +49,11 @@ void TObjRain::render() {
 
 void TObjRain::init_drops() {
     s32 angle;
-    Drop *d;
+    Drop *d = drops;
     s32 i;
     f32 radius;
     f32 x;
     f32 z;
-    d = drops;
     for (i = 0; i < count; i++, d++) {
         radius = 150.0f * ((1.0f / 32768.0f) * (f32)rand());
         angle = (s32)(DEGREES_TO_ANGLE * __fnmsubs(150.0f, (1.0f / 32768.0f) * (f32)rand(), -15.0f));

@@ -39,8 +39,7 @@ s32 BarbaRayBreakupPiece::update() {
     f32 z;
     s32 cur_state;
     s32 spin;
-    s32 sank;
-    sank = 0;
+    s32 sank = 0;
     cur_state = state;
     spin = angles[1];
     switch (cur_state) {

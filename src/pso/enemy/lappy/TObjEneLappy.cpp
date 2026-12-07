@@ -421,8 +421,7 @@ void TObjEneLappy::render() {
 }
 
 void TObjEneLappy::start_fleeing() {
-    s16 flags;
-    flags = this->lappy_flags;
+    s16 flags = this->lappy_flags;
     if (!(flags & LAPPY_FLEEING)) {
         this->lappy_flags = (flags | LAPPY_FLEEING);
         flee_turn_timer = 0;
@@ -817,8 +816,7 @@ void TObjEneLappy::update_idle_state() {
 }
 
 void TObjEneLappy::run_idle_action() {
-    s16 flags;
-    flags = this->lappy_flags;
+    s16 flags = this->lappy_flags;
     if (!(flags & LAPPY_FLEEING) && !(this->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD))) {
         if (flags & LAPPY_DROP_IN) {
             this->lappy_flags = flags & ~LAPPY_DROP_IN;

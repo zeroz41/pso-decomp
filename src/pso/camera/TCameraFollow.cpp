@@ -125,8 +125,7 @@ void TCameraFollow::run_task() {
         return;
     }
     if (!is_split_screen()) {
-        TObjPlayer *local;
-        local = get_player_by_client_id(local_client_id);
+        TObjPlayer *local = get_player_by_client_id(local_client_id);
         if (local != NULL) {
             if (this->actor->get_floor() != local->get_floor()) {
                 reset_cameras_to_actor(get_player_by_client_id(local_client_id), 0);
@@ -213,13 +212,11 @@ void TCameraFollow::compute_follow_target() {
     Vec o;
     Vec d;
     f32 k;
-    Vec *prev;
-    Vec *pos;
+    Vec *prev = this->actor->get_prev_position_ptr();
+    Vec *pos = this->actor->get_position_ptr();
     f32 x;
     f32 y;
     f32 z;
-    prev = this->actor->get_prev_position_ptr();
-    pos = this->actor->get_position_ptr();
     d.x = pos->x - prev->x;
     d.y = pos->y - prev->y;
     d.z = pos->z - prev->z;
@@ -255,10 +252,8 @@ TCameraController *TCameraFollow::create() {
 
 void TCameraFollow::init_pose() {
     Vec v = follow_camera_init_eye_offset;
-    TObjPlayer *player;
-    s32 area;
-    player = get_player_by_client_id(local_client_id);
-    area = get_current_floor_area();
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
+    s32 area = get_current_floor_area();
     if (player != NULL) {
         this->yaw = player->rotation.y + ANGLE_DEGREES(180);
         push_matrix_from(identity_matrix);
@@ -451,12 +446,10 @@ void TCameraFollow::update_follow_motion_state() {
     s32 follow;
     s32 moving;
     s32 locked_on;
-    Vec *prev;
-    Vec *pos;
+    Vec *prev = this->actor->get_prev_position_ptr();
+    Vec *pos = this->actor->get_position_ptr();
     TLockOnCursor *cursor;
     TObjPlayer *player;
-    prev = this->actor->get_prev_position_ptr();
-    pos = this->actor->get_position_ptr();
     if (prev == NULL || pos == NULL) {
         return;
     }
@@ -636,8 +629,7 @@ void apply_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, s32 angle,
 
 void request_follow_camera_offsets(Vec *target_offset, Vec *eye_offset, u16 client_id) {
     TObjPlayer *player;
-    s32 angle;
-    angle = ANGLE_DEGREES(180);
+    s32 angle = ANGLE_DEGREES(180);
     player = NULL;
     if (is_split_screen()) {
         if (client_id != CAMERA_ALL_VIEWS) {

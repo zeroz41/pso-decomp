@@ -58,8 +58,7 @@ s32 TBoss6Type2::get_variant() {
 
 void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination) {
     Boss6MagMineSetData set_data;
-    TBoss6PlotFalz *boss;
-    boss = TBoss6PlotFalz::get_instance();
+    TBoss6PlotFalz *boss = TBoss6PlotFalz::get_instance();
     if (boss == NULL || boss->get_scene_state() != BOSS6_PLOT_STATE_VS_TYPE2) {
         return;
     }
@@ -244,10 +243,9 @@ void TBoss6MagMine::state_4() {
 
 s32 TBoss6MagMine::is_player_in_range() {
     Vec d;
-    s32 n;
+    s32 n = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *player;
-    n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {
@@ -283,9 +281,8 @@ void TBoss6MagMine::damage_player(TObjPlayer *player) {
     DirectAttackPayload attack;
     s32 variant;
     s32 power;
-    s32 status;
+    s32 status = 0;
     TBoss6Type2 *type2;
-    status = 0;
     if ((status_count < status_chance) && (TBoss6PlotFalz::get_instance() != NULL) &&
         ((type2 = TBoss6PlotFalz::get_type2()) != NULL)) {
         variant = type2->get_variant();

@@ -60,8 +60,7 @@ void TWindowSubCustomSelect::update_list_scroll() {
     NJS_POINT2 range;
     f32 *scroll_y;
     f32 target_y;
-    float row_y;
-    row_y = FUSED_MUL_ADD(51.0f, (f32)(s8)this->row, 6.0f);
+    float row_y = FUSED_MUL_ADD(51.0f, (f32)(s8)this->row, 6.0f);
     target_y = 27.0f + row_y;
     target_y -= 81.0f;
     scroll_y = &this->scroll_offset[1];
@@ -79,8 +78,8 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
     u8 row_now;
     u8 row_wrapped;
     u8 rows;
-    ControllerInputContext *window_choice_setting;
-    window_choice_setting = &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
+    ControllerInputContext *window_choice_setting =
+        &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
     if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
                                      1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,
@@ -135,7 +134,7 @@ void TWindowSubCustomSelect::draw_cursor(WindowDrawContext *context) {
 
 void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
     u32 i;
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(this->client_index);
     const PaletteAction *e;
     s16 id;
     s16 sub;
@@ -145,7 +144,6 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
     f32 y;
     f32 fx;
     f32 fy;
-    p = get_player_by_client_id(this->client_index);
     if (p == NULL) {
         return;
     }
@@ -182,8 +180,7 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
 
 void TWindowSubCustomSelect::render() {
     TWindowSubCustomSelect *window_sub_custom_select = this;
-    WindowDrawContext *draw_context;
-    draw_context = window_sub_custom_select->get_draw_context();
+    WindowDrawContext *draw_context = window_sub_custom_select->get_draw_context();
     window_sub_custom_select->draw_window_frame(draw_context);
     window_sub_custom_select->draw_palette_cells(draw_context);
     window_sub_custom_select->draw_cursor(draw_context);
@@ -192,9 +189,8 @@ void TWindowSubCustomSelect::render() {
 }
 
 void TWindowSubCustomSelect::run_task() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active((s32)this->client_index);
     ControllerInputContext *context;
-    controller_index = is_player_input_active((s32)this->client_index);
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }

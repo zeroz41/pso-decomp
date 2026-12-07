@@ -64,8 +64,7 @@ TWindowSubEquip::~TWindowSubEquip() {
 }
 
 void TWindowSubEquip::run_task() {
-    s32 controller_index;
-    controller_index = is_player_input_active(this->client_id);
+    s32 controller_index = is_player_input_active(this->client_id);
     switch ((s32)this->state) {
     case 0:
     case 1:
@@ -163,8 +162,7 @@ TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
 }
 
 void TWindowSubEquip::apply_slot_selection() {
-    s32 cursor_value;
-    cursor_value = this->equip_list->get_cursor_value();
+    s32 cursor_value = this->equip_list->get_cursor_value();
     TWindowShortListCtrl::assign_shortcut(cursor_value, this->equip_kind_list->get_cursor_value(), this->client_id);
 }
 

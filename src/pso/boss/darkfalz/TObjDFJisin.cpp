@@ -754,8 +754,7 @@ void TObjDFHorming::queue_destruction(TObject *object) {
 }
 
 void TObjDFHorming::approach_target_height() {
-    f32 dy;
-    dy = target_position.y - body_center.y;
+    f32 dy = target_position.y - body_center.y;
     if (dy > 0.0f) {
         velocity.y += 0.05f;
     } else {
@@ -849,10 +848,9 @@ void TObjDFYutai::run_task() {
 
 void TObjDFYutai::render() {
     Vec v;
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(player_id);
     f32 s;
     f32 w;
-    p = get_player_by_client_id(player_id);
     if (p == NULL || !is_player_in_boss_area(player_id)) {
         return;
     }

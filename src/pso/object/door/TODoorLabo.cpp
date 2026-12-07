@@ -173,8 +173,7 @@ void TODoorFourLightBase::render_lights() {
 void TODoorFourLightBase::draw_node_tree(NJS_OBJECT *node) {
     u32 eval_flags;
     NJS_OBJECT *child;
-    NJS_OBJECT *cur;
-    cur = node;
+    NJS_OBJECT *cur = node;
     do {
         eval_flags = cur->evalflags;
         if (eval_flags & 0x100000) {
@@ -303,8 +302,7 @@ void TODoorFourLightBase::clamp_light_index() {
 }
 
 void load_seabed_four_light_door_resources(void) {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     switch (area) {
     case AREA_SEABED_UPPER:
         door_labo_bml_resource = new BmlResource(5, &bm_o_door_seabed01_resource_descriptor, 0, 0, NULL);
@@ -373,8 +371,7 @@ NJS_TEXLIST *TODoorFourLightSeabed::get_lit_textures() {
 }
 
 void load_seabed_u_four_light_door_resources(void) {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     switch (area) {
     case AREA_SEABED_UPPER:
         seabed_four_light_door_bml_resource = new BmlResource(5, &bm_o_door_seabed01_u_resource_descriptor, 0, 0, NULL);

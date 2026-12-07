@@ -137,9 +137,8 @@ NJS_TEXLIST *get_boss_warp_effect_textures(void) {
 }
 
 void load_boss_warp_resources() {
-    s32 area;
+    s32 area = get_current_floor_area();
     BmlResource *resource;
-    area = get_current_floor_area();
     if (area >= AREA_RUINS1 && area <= AREA_RUINS3) {
         resource = new BmlResource(5, &bm_obj_warpboss_ancient_resource_descriptor, 0, 0, NULL);
         boss_warp_resource_bundle = resource;
@@ -377,9 +376,8 @@ void TObjWarpBoss::update_warp_occupants() {
     s32 inside;
     TObjPlayer *pl;
     s32 room;
-    s32 old;
+    s32 old = player_count;
     TObjPlayer *pl2;
-    old = player_count;
     player_count = 0;
     players_in_range = 0;
     player_on_dest_floor = 0;

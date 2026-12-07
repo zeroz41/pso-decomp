@@ -167,9 +167,8 @@ void TParticle::apply_particle_model_fade_color(s32 mode) {
 void TParticle::draw_particle_refraction_quad() {
     Vec p;
     ParticleStripVertex v[4];
-    s32 cell;
+    s32 cell = sprite.uv_index;
     const f32 *uv;
-    cell = sprite.uv_index;
     if (is_split_screen()) {
         return;
     }

@@ -71,8 +71,7 @@ TKeyBoardControl::~TKeyBoardControl() {
 }
 
 void TKeyBoardControl::run_task() {
-    s32 port;
-    port = is_player_input_active(client_index);
+    s32 port = is_player_input_active(client_index);
     if (flags & 1) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_Y)) {
             flags &= 0xFFFE;

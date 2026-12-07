@@ -177,9 +177,8 @@ s32 TObjChip::spawn_chips(s32 *rotation) {
 
 void TObjChip::tick_chips() {
     s32 active;
-    TObjChipPiece *c;
+    TObjChipPiece *c = pieces;
     s32 i;
-    c = pieces;
     active = 0;
     for (i = 0; i < params.count; i++, c++) {
         if (c->life == 0) {

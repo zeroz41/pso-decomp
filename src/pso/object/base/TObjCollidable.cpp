@@ -893,12 +893,10 @@ void TObjCollidable::register_object_by_id() {
 
 s32 TObjCollidable::unregister_object_by_id() {
     s32 mid;
-    s32 lo;
+    s32 lo = 0;
     s32 hi;
     s32 count;
-    u16 id;
-    lo = 0;
-    id = entity_id;
+    u16 id = entity_id;
     count = entity_table_count;
     hi = count - 1;
     while (lo < hi) {

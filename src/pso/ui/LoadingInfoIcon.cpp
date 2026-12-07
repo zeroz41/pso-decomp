@@ -89,13 +89,12 @@ void free_info_icon_texture(void) {
 }
 
 void update_pulse_colors(s32 request) {
-    f32 t;
+    f32 t = __fmadds(1.0f + cos_table_lookup(lobby_pulse_color_phase), 0.25f, 0.5f);
     u32 c0;
     u32 c1;
     s32 i;
     ProjectedVertex *b;
     ProjectedStripVertex *a;
-    t = __fmadds(1.0f + cos_table_lookup(lobby_pulse_color_phase), 0.25f, 0.5f);
     lobby_pulse_color_phase += ANGLE_DEGREES(18);
     c0 = ((u32)(255.0f * t) << 24) | 0xFFFFFF;
     c1 = (u32)(178.0f * t) << 24;

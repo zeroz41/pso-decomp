@@ -618,11 +618,10 @@ s32 SoundControlState::reset_sound_state() {
 }
 
 s32 SoundControlState::update_sound_frame() {
-    s32 t;
+    s32 t = OSGetTick();
     s32 i;
     s32 j;
     s32 n;
-    t = OSGetTick();
     elapsed = t - tick;
     tick = t;
     ms = OSTicksToMilliseconds(elapsed);

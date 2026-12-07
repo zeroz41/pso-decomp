@@ -72,9 +72,8 @@ TWindowSubMagPhoton::TWindowSubMagPhoton(const NJS_POINT2 *position, TItemData *
 TWindowSubMagPhoton::~TWindowSubMagPhoton() {}
 
 void TWindowSubMagPhoton::run_task() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active((s32)this->client_index);
     ControllerInputContext *context;
-    controller_index = is_player_input_active((s32)this->client_index);
     if (this->get_active_flag() == 0) {
         update_selection_input();
         context = &controller_input_state.controllers[controller_index];
@@ -93,8 +92,7 @@ void TWindowSubMagPhoton::run_task() {
 }
 
 void TWindowSubMagPhoton::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_window_frame(ctx);
     draw_visible_window_entries(this, &this->entry_list, ctx);
     draw_cursor(ctx);
@@ -109,8 +107,8 @@ void TWindowSubMagPhoton::draw_cursor(WindowDrawContext *context) {
 void TWindowSubMagPhoton::update_selection_input() {
     u8 index;
     u8 index_after;
-    ControllerInputContext *window_choice_setting;
-    window_choice_setting = &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
+    ControllerInputContext *window_choice_setting =
+        &controller_input_state.controllers[is_player_input_active((s32)this->client_index)];
     if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
                                      1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard,

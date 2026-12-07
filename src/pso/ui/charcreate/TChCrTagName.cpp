@@ -178,9 +178,8 @@ f32 TChCrTagName::calc_highlight_scale() {
 void TChCrTagName::update_slide_in() {
     f32 progress;
     f32 fade;
-    f32 slide;
+    f32 slide = 1.0f;
     f32 start;
-    slide = 1.0f;
     this->pos.x = 58.0f;
     this->pos.y = FUSED_MUL_ADD(27.0f, (f32)this->m_index, 100.0f);
     fade = this->m_fade;

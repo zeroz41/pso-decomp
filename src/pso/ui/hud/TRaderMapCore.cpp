@@ -209,8 +209,7 @@ void TRaderMapCore::load_map_resources() {
     FloorSceneFiles *files;
     RadarRegionMap *pieces;
     s32 status;
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     status = TScene::get_status();
     files = get_floor_scene_table(area);
     replace_file_extension(buf, (char *)files[status].map_name, "r.rel");
@@ -828,11 +827,10 @@ void TRaderMapCore::draw_enemy_gate_markers() {
 void TRaderMapCore::gather_player_markers() {
     s32 floor;
     RadarPlayerMarker *e;
-    s32 team;
+    s32 team = 0;
     s32 i;
     TObjPlayer *p;
     RadarPlayerMarker *me;
-    team = 0;
     floor = get_current_floor();
     follow_marker = -1;
     p = get_player_by_client_id(local_client_id);

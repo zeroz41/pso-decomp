@@ -991,11 +991,9 @@ s32 TBoss8Dragon::select_air_fire_target(Vec *out) {
 
 s32 TBoss8Dragon::choose_burrow_ring_destination(f32 *out) {
     s32 ang;
-    s32 i;
-    s32 n;
+    s32 i = (s32)floor_to_float((f32)ARRAY_COUNT(this->sector_radii) * this->random_ratio());
+    s32 n = this->sector_count;
     f32 r;
-    i = (s32)floor_to_float((f32)ARRAY_COUNT(this->sector_radii) * this->random_ratio());
-    n = this->sector_count;
     if (n < ARRAY_COUNT(this->sector_radii)) {
         this->sector_count = n + 1;
         while (0.0f != this->sector_radii[i]) {
@@ -1542,10 +1540,9 @@ void TBoss8Dragon::update_flap_effect() {
 }
 
 u16 TBoss8Dragon::find_player_on_floor() {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(designated_client_id);
     u16 idx;
     u16 i;
-    p = get_player_by_client_id(designated_client_id);
     if (p != NULL) {
         if (p->get_floor() == get_current_floor()) {
             return designated_client_id;
@@ -4500,11 +4497,9 @@ void TBoss8Dragon::update_parts_burrow_state(s32 event) {
 void TBoss8Dragon::update_movement() {
     Vec old;
     Vec d;
-    f32 scale;
-    s32 iscale;
+    f32 scale = 0.8f + boss8_dragon_behavior_params[0]->values[4];
+    s32 iscale = (s32)(320.0f * scale);
     f32 v;
-    scale = 0.8f + boss8_dragon_behavior_params[0]->values[4];
-    iscale = (s32)(320.0f * scale);
     if (this->motion_flags & MOTION_BLENDING) {
         this->play_speed = 0.125f * scale;
     } else {

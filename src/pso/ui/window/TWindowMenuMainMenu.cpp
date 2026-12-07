@@ -46,8 +46,7 @@ TWindowMenuMainMenu *TWindowMainMenu::create_menu(const NJS_POINT2 *position, s3
 TWindowMenuMainMenu::TWindowMenuMainMenu(const NJS_POINT2 *position, s32 client)
     : TWindowBase(&window_menu_main_menu_params, (s16)client, position) {
     s32 i;
-    TMainMenuEntry *entry;
-    entry = entries;
+    TMainMenuEntry *entry = entries;
     i = 0;
     m_name = class_name;
     state_flags = 4;
@@ -169,8 +168,8 @@ void TWindowMenuMainMenu::update_slide_position() {
 
 WindowDrawContext *TWindowMenuMainMenu::setup_content_frame() {
     f32 v;
-    WindowDrawContext *r;
-    r = WindowDrawContext::open_singleton(frame_position, frame_size, (f32 *)get_one_vec2(), draw_depth, window_flags);
+    WindowDrawContext *r =
+        WindowDrawContext::open_singleton(frame_position, frame_size, (f32 *)get_one_vec2(), draw_depth, window_flags);
     if (is_not_split_screen()) {
         v = 51.0f;
     } else {
@@ -268,8 +267,7 @@ void TWindowMenuMainMenu::draw_frame(WindowDrawContext *frame) {
 
 void TWindowMenuMainMenu::draw_entries_reversed(WindowDrawContext *context) {
     s32 drawn;
-    TMainMenuEntry *row;
-    row = &entries[7];
+    TMainMenuEntry *row = &entries[7];
     drawn = 0;
     do {
         row->draw_item_labels(context);
@@ -297,9 +295,8 @@ void TWindowMenuMainMenu::set_target_y(f32 target_y) {
 
 TMainMenuEntry *TWindowMenuMainMenu::append_child_rows(int id) {
     NJS_POINT2 row;
-    s32 n;
+    s32 n = find_free_item_slot();
     TMainMenuEntry *slot;
-    n = find_free_item_slot();
     if (n >= ARRAY_COUNT(slots)) {
         return 0;
     }
@@ -376,8 +373,7 @@ TMainMenuEntry *TWindowMenuMainMenu::find_free_slot() {
 TMainMenuEntry *TWindowMenuMainMenu::find_active_item_by_id(int id) {
     s32 i;
     TMainMenuEntry *entry;
-    s32 icon;
-    icon = id;
+    s32 icon = id;
     if (icon == 27) {
         icon = 26;
     }

@@ -197,11 +197,10 @@ void TODoorAncient08::draw_switch_lights() {
     s32 on[4];
     NJS_OBJECT *pairs[4][2];
     NJS_OBJECT *root;
-    u8 lit;
+    u8 lit = 0;
     u8 set;
     NJS_OBJECT **pair;
     s32 i;
-    lit = 0;
     root = model;
     pairs[0][0] = root->child->child;
     pairs[0][1] = root->child->child->sibling;

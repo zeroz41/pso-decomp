@@ -311,10 +311,8 @@ void TPlayerBattleCtrl4P::start_battle() {
 }
 
 void TPlayerBattleCtrl4P::update_battle_time_and_rankings() {
-    s32 secs;
-    s32 r;
-    secs = OSTicksToSeconds(OSGetTime() - battle_start_ticks);
-    r = battle_duration - secs;
+    s32 secs = OSTicksToSeconds(OSGetTime() - battle_start_ticks);
+    s32 r = battle_duration - secs;
     remaining_seconds = r > 0 ? r : 0;
     TWindowCtrl::set_timer_window_time(remaining_seconds);
     if (remaining_seconds == 0) {
@@ -1033,10 +1031,9 @@ s32 TPlayerBattleCtrl4P::set_state() {
 void TPlayerBattleCtrl4P::record_results() {
     CharacterSaveRecord *record;
     BattleRanking *rankings;
-    s32 i;
+    s32 i = 0;
     s32 off;
     BattleRanking *entry;
-    i = 0;
     rankings = split_screen_battle_rankings;
     off = 0;
     do {
@@ -1158,9 +1155,8 @@ s32 TPlayerBattleCtrl4P::calc_battle_score(TObjPlayer *player) {
 
 s32 are_split_screen_battle_players_tied(void) {
     BattleRanking *e;
-    s32 result;
+    s32 result = 1;
     s32 i;
-    result = 1;
     for (i = 0; i < ARRAY_COUNT(split_screen_battle_rankings); i++) {
         e = &split_screen_battle_rankings[i];
         if (get_player_by_client_id(e->client_id) != NULL && e->place != 0) {

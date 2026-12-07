@@ -945,9 +945,8 @@ f32 update_enemy_wander_move(TObjEnemy *enemy, Vec dest, s32 flags, f32 speed) {
 
 f32 TObjEnemy::enemy_wander_home(f32 speed, f32 range_x, f32 range_z, s32 turn) {
     Vec v;
-    f32 dist_sq;
+    f32 dist_sq = horizontal_distance_squared(&this->body_center, &this->move_destination);
     s32 ang;
-    dist_sq = horizontal_distance_squared(&this->body_center, &this->move_destination);
     if ((dist_sq < (speed * speed)) || this->is_actor_cadence_frame(150)) {
         v.x = v.y = 0.0f;
         v.z = 1.0f;
@@ -2957,13 +2956,11 @@ u16 find_nearest_visible_player(TObjChara *searcher, Vec *direction, f32 range) 
 
 u16 find_nearest_hittable_enemy(TObjBase *searcher, Vec *direction, f32 range) {
     Vec pos;
-    f32 best;
+    f32 best = range * range;
     f32 dist;
-    u16 result;
+    u16 result = NO_ENTITY_ID;
     s32 i;
     TObjCollidable *p;
-    best = range * range;
-    result = NO_ENTITY_ID;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = TObjPlayer::get_player_data(i);
         if (p == NULL) {
@@ -3025,8 +3022,7 @@ void TObjChara::set_hp_clamped(s16 value) {
 
 s32 TObjChara::clamp_hp_value(s16 *value) {
     s16 hpmax;
-    s16 current;
-    current = *value;
+    s16 current = *value;
     if (current < 0) {
         *value = 0;
         return 0;
@@ -3049,10 +3045,8 @@ s32 add_actor_hp_bonus(TObjChara *actor, s32 amount) {
 }
 
 int TObjPlayer::get_hp_material_points() {
-    int raw_bonus;
-    s16 bonus;
-    raw_bonus = this->hp_bonus;
-    bonus = raw_bonus;
+    int raw_bonus = this->hp_bonus;
+    s16 bonus = raw_bonus;
     if (bonus < 0) {
         return 0;
     }
@@ -3097,10 +3091,8 @@ s32 add_actor_tp_bonus(TObjChara *actor, s32 amount) {
 }
 
 int TObjPlayer::get_tp_materials_clamped() {
-    int raw_bonus;
-    s16 bonus;
-    raw_bonus = this->tp_bonus;
-    bonus = raw_bonus;
+    int raw_bonus = this->tp_bonus;
+    s16 bonus = raw_bonus;
     if (bonus < 0) {
         return 0;
     }
@@ -3113,8 +3105,7 @@ int TObjPlayer::get_tp_materials_clamped() {
 s32 TObjChara::add_actor_exp(s32 amount) {
     player_stats *stats;
     int max_exp;
-    player_stats *first_stats;
-    first_stats = this->stat_block;
+    player_stats *first_stats = this->stat_block;
     first_stats->exp += amount;
     stats = this->stat_block;
     max_exp = 99999999;

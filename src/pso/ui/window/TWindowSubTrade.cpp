@@ -64,8 +64,7 @@ TWindowSubTrade::~TWindowSubTrade() {
 }
 
 void TWindowSubTrade::run_task() {
-    s32 controller_index;
-    controller_index = is_player_input_active(this->client_id);
+    s32 controller_index = is_player_input_active(this->client_id);
     switch (this->state) {
     case 0:
     case 1:

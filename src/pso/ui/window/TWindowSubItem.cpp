@@ -198,9 +198,8 @@ TWindowSubItem::~TWindowSubItem() {
 }
 
 void TWindowSubItem::run_task() {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(this->client_id);
     s32 idx;
-    p = get_player_by_client_id(this->client_id);
     if (p != 0) {
         idx = is_player_input_active(this->client_id);
         switch (this->state) {
@@ -518,9 +517,8 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
 
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id) {
     s16 requirement;
-    TItem *item;
+    TItem *item = find_item_by_id(item_id);
     TObjPlayer *player;
-    item = find_item_by_id(item_id);
     if (item != 0) {
         if (item->get_usable_action_flags(2, 0) != 0) {
             if ((item->get_usable_action_flags(1, 0) != 0) || (get_current_floor_area() == AREA_LOBBY)) {
@@ -644,8 +642,7 @@ void TWindowSubItem::close_windows(s32 mode) {
 }
 
 void TWindowSubItem::use_selected_item() {
-    TObjPlayer *player;
-    player = get_player_by_client_id(this->client_id);
+    TObjPlayer *player = get_player_by_client_id(this->client_id);
     if (player != NULL) {
         player->swap_inventory_items(this->item_list->get_cursor_value(), this->item_list->get_selected_entry());
     }
@@ -653,9 +650,8 @@ void TWindowSubItem::use_selected_item() {
 
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item) {
     TItemData d;
-    TObjPlayer *pl;
+    TObjPlayer *pl = get_player_by_client_id(window_sub_item->client_id);
     TItem *armor;
-    pl = get_player_by_client_id(window_sub_item->client_id);
     if (pl == NULL) {
         return 0;
     }

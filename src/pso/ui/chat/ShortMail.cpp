@@ -122,10 +122,8 @@ void store_short_mail(TChatMessage &message) {
 }
 
 s32 find_free_short_mail_slot() {
-    s32 slot;
-    ShortMailEntry *entry;
-    slot = 0;
-    entry = short_mail_entries;
+    s32 slot = 0;
+    ShortMailEntry *entry = short_mail_entries;
     do {
         if (!entry->is_active()) {
             return slot;
@@ -158,10 +156,8 @@ ShortMailEntry *find_short_mail_by_id(u32 id) {
 }
 
 void clear_unread_flags(void) {
-    s32 i;
-    ShortMailEntry *entry;
-    i = 0;
-    entry = short_mail_entries;
+    s32 i = 0;
+    ShortMailEntry *entry = short_mail_entries;
     do {
         if (entry->is_active()) {
             entry->clear_unread();

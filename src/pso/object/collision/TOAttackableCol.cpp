@@ -110,8 +110,7 @@ TOAttackableCol::~TOAttackableCol() {
 }
 
 TObjBase *TOAttackableCol::create(ObjectSetData *set_data) {
-    TObjBase *o;
-    o = new TOAttackableCol(set_data);
+    TObjBase *o = new TOAttackableCol(set_data);
     return o;
 }
 
@@ -157,12 +156,11 @@ void TOAttackableCol::release() {
 f32 TOAttackableCol::apply_hit(TObjChara *player) {
     s32 id;
     s32 kind;
-    s32 is_local_player;
+    s32 is_local_player = 0;
     u32 unused1;
     u32 unused2;
     TObject *thread_a;
     TObject *thread_b;
-    is_local_player = 0;
     if (player != NULL && player->get_entity_id() < 4U && player->is_locally_controlled()) {
         is_local_player = 1;
     }

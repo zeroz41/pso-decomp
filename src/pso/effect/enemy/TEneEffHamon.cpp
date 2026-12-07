@@ -54,8 +54,7 @@ void TEneEffHamon::init_fish_effects() {
 void TEneEffHamon::free_fish_effects() {}
 
 void TEneEffHamon::run_task() {
-    s32 frames;
-    frames = delay;
+    s32 frames = delay;
     if (frames > 0) {
         delay = (frames - 1);
         return;

@@ -119,8 +119,7 @@ s32 get_current_char_flag() {
 }
 
 void reset_current_char_appearance(void) {
-    disp_data_part2 *record;
-    record = &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
+    disp_data_part2 *record = &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
     copy_player_visual_record(record, (disp_data_part2 *)get_class_appearance_preset(0));
     record->section_id = -1;
 }
@@ -294,8 +293,7 @@ void TCharaMaking::setup_from_data(NJS_OBJECT *model, CharacterAppearanceFields 
 }
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id) {
-    s32 index;
-    index = class_id;
+    s32 index = class_id;
     if ((index < 0) || (index >= ARRAY_COUNT(class_appearance_preset_table))) {
         index = 0;
     }
@@ -334,12 +332,11 @@ s32 validate_player_visual_record(void *record) {
     s32 bad;
     s32 ok;
     s32 flags;
-    CharacterAppearanceFields *d;
+    CharacterAppearanceFields *d = (CharacterAppearanceFields *)record;
     s32 i;
     CharacterClassAppearance *row;
     s32 v;
     s32 lim;
-    d = (CharacterAppearanceFields *)record;
     bad = 0;
     ok = 1;
     flags = 0;
@@ -348,10 +345,8 @@ s32 validate_player_visual_record(void *record) {
     }
     if (bad == 0) {
         char *p;
-        char *end;
-        s32 found;
-        end = d->name + 13;
-        found = 0;
+        char *end = d->name + 13;
+        s32 found = 0;
         for (p = d->name; p < end; p++) {
             if (*p == 0) {
                 found = 1;
@@ -372,8 +367,7 @@ s32 validate_player_visual_record(void *record) {
         }
     }
     if (bad == 0) {
-        char *q;
-        q = d->name;
+        char *q = d->name;
         while (*q == ' ') {
             q++;
         }
@@ -448,9 +442,8 @@ void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextu
     CharacterTextureList **hairTextures;
     CharacterTextureList **headTextures;
     CharacterTextureList *source;
-    CharacterClassAppearance *class_entry;
+    CharacterClassAppearance *class_entry = &class_appearance_table[character_display_index(appearance)];
     CharacterTextureList *head_source;
-    class_entry = &class_appearance_table[character_display_index(appearance)];
     hair->present = 0;
     definition = class_entry;
     hairTextures = definition->hairTextures;
@@ -510,10 +503,9 @@ void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearance
                                                              CharacterTextureList *source) {
     if (source->count <= 8) {
         int index;
-        NJS_TEXNAME *slot;
+        NJS_TEXNAME *slot = list.textures = entries;
         const char **entry;
         char *name;
-        slot = list.textures = entries;
         index = 0;
         list.nbTexture = source->count;
         entry = source->entries;

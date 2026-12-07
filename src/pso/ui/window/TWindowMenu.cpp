@@ -330,11 +330,10 @@ void TWindowMenu::clear_transition_flag() {
 void TWindowMenu::layout_entries() {
     f32 gap;
     f64 zero;
-    f32 y;
+    f32 y = 0.0f;
     u32 i;
     WindowTextEntry *e;
     f32 h;
-    y = 0.0f;
     gap = 2.0f;
     zero = com_card_minimum_entry_height;
     for (i = 0; i < row_count; i++) {
@@ -409,10 +408,9 @@ void TWindowMenu::set_scroll_target(f32 width, f32 max_height) {
 }
 
 void TWindowMenu::calc_layout_height(f32 width) {
-    f32 h;
+    f32 h = 0.0f;
     u32 i;
     WindowTextEntry *e;
-    h = 0.0f;
     for (i = 0; i < row_count; i++) {
         e = static_cast<WindowTextEntry *>(get_array_entry(i));
         if (e->get_text() != 0 && !(e->height <= com_card_minimum_entry_height)) {
@@ -462,9 +460,8 @@ s32 TWindowMenu::get_selected_value() {
 
 void TWindowMenu::update_scroll_value() {
     f32 v;
-    u32 *ticks;
+    u32 *ticks = &tween_ticks;
     u32 n;
-    ticks = &tween_ticks;
     if (menu_flags & 0x20) {
         v = ((TWindowLayoutRect *)get_selected_entry())->y;
     } else {
@@ -614,8 +611,7 @@ void TWindowMenu::set_active_flag() {
 }
 
 void *TWindowMenu::get_selected_entry() {
-    s16 row;
-    row = selected_row;
+    s16 row = selected_row;
     if (row < 0) {
         return 0;
     }

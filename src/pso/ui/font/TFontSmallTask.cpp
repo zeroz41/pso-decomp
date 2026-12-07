@@ -65,10 +65,9 @@ void call_funcs_reverse(FloorResourceCallbacks *table, unsigned int size) {
 }
 
 void LeaderSelection::find_leader_section_id(s32 client_id) {
-    s32 count;
+    s32 count = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *player;
-    count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL && client_id == player->get_entity_id()) {
@@ -265,8 +264,7 @@ void TFontSmallTask::render() {
 }
 
 f32 TFontSmallTask::calc_font_scale() {
-    f32 view_scale;
-    view_scale = TCameraCtrl::get_view_scale();
+    f32 view_scale = TCameraCtrl::get_view_scale();
     if (view_scale >= 1.0) {
         return 1.4f;
     }

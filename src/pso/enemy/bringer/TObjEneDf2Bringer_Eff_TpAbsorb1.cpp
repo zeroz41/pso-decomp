@@ -83,8 +83,8 @@ void TObjEneDf2Bringer_Eff_Rush::run_task() {
 void TObjEneDf2Bringer_Eff_Rush::render() {}
 
 void init_bringer_effect_tables(void) {
-    s32 angle;
-    Vec *v;
+    s32 angle = 0;
+    Vec *v = bringer_effect_vec_table;
     f32 green;
     s32 i;
     u32 blue;
@@ -93,8 +93,6 @@ void init_bringer_effect_tables(void) {
     s32 j;
     f32 sn;
     f32 cs;
-    angle = 0;
-    v = bringer_effect_vec_table;
     for (i = 0; i < ARRAY_COUNT(bringer_effect_vec_table); i++) {
         sn = sin_table_lookup(angle);
         cs = cos_table_lookup(angle);
@@ -158,8 +156,7 @@ void TObjEneDf2BringerRing::update_vertex_colors() {
     s32 i;
     s32 n;
     TrailStripVertex *p;
-    u32 c;
-    c = (u32)floor_to_float(255.0f * alpha) << 24;
+    u32 c = (u32)floor_to_float(255.0f * alpha) << 24;
     n = frame;
     p = vertices;
     for (i = n; i < 12; i++) {

@@ -64,8 +64,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
     s32 n;
     ChallengeClientRecords *rec;
     s32 i;
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
+    TWindowMessage *window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
     challenge_mode_state.record_window = window;
     if (window == NULL) {
         return;
@@ -96,8 +95,7 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
 }
 
 void open_challenge_window(TChallenge *challenge, s32 challenge_id) {
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
+    TWindowMessage *window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
     challenge_mode_state.record_window = window;
     if (window == NULL) {
         return;

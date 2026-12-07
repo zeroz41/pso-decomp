@@ -72,8 +72,7 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
         Vec v = { 0.0f, 0.0f, -10.0f };
         Vec p;
         s32 angle;
-        s32 step;
-        step = (s32)(DEGREES_TO_ANGLE * (f32)(360 / orbit_counts[this->band]));
+        s32 step = (s32)(DEGREES_TO_ANGLE * (f32)(360 / orbit_counts[this->band]));
         angle = step * k + ANGLE_DEGREES(90);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, angle);

@@ -110,8 +110,7 @@ void TTitleMenu::render() {
 }
 
 void TTitleMenu::handle_cursor_input() {
-    ControllerInputContext *input;
-    input = &controller_physical_port_bank.controllers[0];
+    ControllerInputContext *input = &controller_physical_port_bank.controllers[0];
     color.a = 1.0f;
     if (test_buttons_press_or_repeat_color(input, BUTTON_UP, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {

@@ -196,8 +196,7 @@ void apply_face_appearance_sprite(WindowLayoutEntries *entries, u8 appearance) {
 }
 
 int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b) {
-    const NJS_POINT2 *e;
-    e = &symbol_chat_face_uv_table[b & 3];
+    const NJS_POINT2 *e = &symbol_chat_face_uv_table[b & 3];
     sprite->set_sprite_uv_from_pixels(e->x, e->y);
     return sprite->color = TWindowSubSymbolChatPartsSet::get_parts_color((b >> 2) & 7);
 }
@@ -266,9 +265,8 @@ void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, Wi
 }
 
 void apply_part_to_window(WindowLayoutEntries *entries, SymbolChatPart *part, s32 index) {
-    WindowSpritePart *w;
+    WindowSpritePart *w = static_cast<WindowSpritePart *>(entries->items[index + 13]);
     u8 f;
-    w = static_cast<WindowSpritePart *>(entries->items[index + 13]);
     TWindowSubSymbolChatPartsSet::set_pos(w, part->x, part->y);
     f = part->flags;
     TWindowSubSymbolChatPartsSet::set_part_sprite(w, part->id, (s32)(f & 1), (s32)((f >> 1) & 1));

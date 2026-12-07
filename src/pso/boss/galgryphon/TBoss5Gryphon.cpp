@@ -3457,10 +3457,9 @@ s32 TBoss5Gryphon::get_random_sign(Boss5GryphonActionStep *step, s32 i) {
 
 void TBoss5Gryphon::update_ground_effects() {
     Vec pts[16];
-    Vec *p;
+    Vec *p = pts;
     Vec *q;
     s32 i;
-    p = pts;
     VecCopy(p++, &this->bone_positions[3]);
     VecCopy(p++, &this->bone_positions[4]);
     VecCopy(p++, &this->bone_positions[5]);

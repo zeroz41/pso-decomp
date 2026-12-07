@@ -1164,8 +1164,7 @@ void finish_chr_select_scene_init(void) {
 }
 
 void TLobby::destroy_matching_children() {
-    TObject *down;
-    down = this->m_down;
+    TObject *down = this->m_down;
     while (down != NULL) {
         if (down->check_value_equals(dead_spot_class_name)) {
             down->queue_destruction();
@@ -1232,10 +1231,9 @@ void TPlayerBattleCtrl::request_timed_event() {
 
 void TPlayerBattleCtrl::send_battle_mode_state() {
     G_SetBattleModeData_6x7D m;
-    TObjPlayer *p;
+    TObjPlayer *p = get_local_player();
     s32 score;
     s32 on;
-    p = get_local_player();
     if (p != NULL) {
         score = TLobby::calc_local_battle_score(this);
         build_6x7D_set_battle_mode_data(&m);

@@ -203,8 +203,7 @@ TLockOnCursor::TLockOnCursor(TObject *parent, u16 target_id) : TObject(parent) {
 ActionPriorityList::~ActionPriorityList() {}
 
 TLockOnCursor::~TLockOnCursor() {
-    TObject *task;
-    task = get_start_task();
+    TObject *task = get_start_task();
     if (task != NULL) {
         delete task;
     }
@@ -348,7 +347,7 @@ void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 act
 void TLockOnCursor::publish_target_list(s32 slot) {
     s32 count;
     s32 i;
-    LockOnActionSlot *sub;
+    LockOnActionSlot *sub = &action_slots[slot];
     TargetCursorRecord *item;
     s32 n;
     TObjCollidable *ent;
@@ -356,7 +355,6 @@ void TLockOnCursor::publish_target_list(s32 slot) {
     s32 mode;
     LockOnTargetRecord *cur;
     CursorTarget *list;
-    sub = &action_slots[slot];
     count = 0;
     item = sub->target_list.get_record(0);
     n = sub->target_list.get_count();
@@ -635,10 +633,8 @@ void TLockOnCursor::set_cursor_color(TObjPlayer *player, LockOnActionSlot *main_
 }
 
 s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
-    s32 kind;
-    s32 sub;
-    kind = get_action_palette_mode(player, index);
-    sub = player->get_action_palette_entry(index);
+    s32 kind = get_action_palette_mode(player, index);
+    s32 sub = player->get_action_palette_entry(index);
     switch (kind) {
     case 1:
         if (TObjPlayer::is_effect_channel_active(player, 0)) {
@@ -821,15 +817,13 @@ void LockOnActionSlot::reset_target_list() {
 s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner,
                                           LockOnNearestTarget *best) {
     f32 dist;
-    s32 slot;
-    s32 found;
+    s32 slot = 0;
+    s32 found = 0;
     s32 i;
     CollisionBody *c;
     s32 yaw;
     s32 stat;
     s32 j;
-    slot = 0;
-    found = 0;
     if (owner == NULL) {
         return 0;
     }
@@ -1024,9 +1018,8 @@ TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, s32 acti
 TMainCursor::~TMainCursor() {}
 
 void TMainCursor::refresh_target_marker() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_owner_player();
     s32 color_index;
-    player = get_owner_player();
     if (player == NULL) {
         queue_destruction();
         return;
@@ -1368,10 +1361,9 @@ TLOC_Start::~TLOC_Start() {
 }
 
 void TLOC_Start::run_task() {
-    TObjPlayer *pl;
+    TObjPlayer *pl = get_player_by_client_id((s32)m_target.get_client_id());
     TLockOnCursor *cur;
     s32 i;
-    pl = get_player_by_client_id((s32)m_target.get_client_id());
     if (pl == NULL) {
         return;
     }
@@ -1437,8 +1429,7 @@ void set_action_palette_tag_mode(gc_tag *tag, u8 mode) {
 }
 
 int matches_type_and_enabled(const gc_tag *tag, u8 type, u8 enabled) {
-    s32 matched;
-    matched = 0;
+    s32 matched = 0;
     if ((type == get_action_palette_tag_mode(tag)) && (enabled == get_action_palette_tag_slot(tag))) {
         matched = 1;
     }

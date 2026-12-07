@@ -64,12 +64,10 @@ Vec sora_reflection_ray_direction = { 0.0f, 1.0f, 0.0f };
 
 s32 find_reflective_floor(const Vec *pos, ReflectionPlane *plane) {
     Vec probe;
-    s32 area;
-    s32 mask;
+    s32 area = get_current_floor_area();
+    s32 mask = 0x56EF;
     CsnHit *hit;
     CsnContact *contact;
-    area = get_current_floor_area();
-    mask = 0x56EF;
     if (area == AREA_BARBA_RAY) {
         mask = 0x4000;
     }
@@ -221,11 +219,10 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     Vec a;
     Vec b;
     Vec d;
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(local_client_id);
     CsnHit *r;
     CsnContact *e;
     f32 scale;
-    p = get_player_by_client_id(local_client_id);
     if (p == 0)
         return 0;
     scale = 80.0f;

@@ -399,9 +399,8 @@ void dispatch_pso_data_commands(TPacket *packet) {
 
 void recv_pso_data_buf(u8 *cursor, size_t size) {
     char message[128];
-    s32 remaining;
+    s32 remaining = size;
     game_command_header *command;
-    remaining = size;
 
     while (remaining > 0) {
         command = (game_command_header *)cursor;

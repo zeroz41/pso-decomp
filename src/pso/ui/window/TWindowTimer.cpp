@@ -77,10 +77,9 @@ void TWindowTimer::draw_tab(WindowDrawContext *context) {
 }
 
 void TWindowTimer::set_time(u32 secs) {
-    WindowTextEntry *entry;
+    WindowTextEntry *entry = (WindowTextEntry *)get_array_entry(0);
     u32 hours;
     u32 mins;
-    entry = (WindowTextEntry *)get_array_entry(0);
     text_builder_reset();
     hours = secs / 3600;
     secs %= 3600;

@@ -315,9 +315,8 @@ void TTecLuker::run_task() {
             }
         }
         {
-            s32 i;
+            s32 i = 0;
             TObjPlayer *p;
-            i = 0;
             do {
                 p = get_player_by_client_id(i);
                 if (p != NULL) {
@@ -441,14 +440,11 @@ TTelepipeEffect::~TTelepipeEffect() {
 
 void TTelepipeEffect::run_task() {
     f32 dist_sq;
-    f32 nearest_sq;
-    s32 j;
+    f32 nearest_sq = 10000.0f;
+    s32 j = get_current_floor_area();
     s32 i;
-    s32 area;
+    s32 area = j;
     TObjBase *player;
-    nearest_sq = 10000.0f;
-    j = get_current_floor_area();
-    area = j;
     if ((area == AREA_PIONEER2_EP1) || (area == AREA_PIONEER2_EP2)) {
         return;
     }
@@ -647,8 +643,7 @@ const Vec *consume_telepipe_arrival(u16 slot, s32 *heading) {
 }
 
 void create_quest_telepipe_for_client(u16 client) {
-    TObjPlayer *player;
-    player = get_player_by_client_id(client);
+    TObjPlayer *player = get_player_by_client_id(client);
     if (player != NULL) {
         TTecLuker::create(player, &player->position, &player->body_center, 0);
     }

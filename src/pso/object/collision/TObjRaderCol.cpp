@@ -71,11 +71,10 @@ void TObjRaderCol::check_local_player_in_range() {
 }
 
 void TObjRaderCol::check_any_player_in_range() {
-    s32 found;
+    s32 found = 0;
     s32 i;
     s32 j;
     TObjPlayer *p;
-    found = 0;
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0 && p->is_body_collision_inactive()) {

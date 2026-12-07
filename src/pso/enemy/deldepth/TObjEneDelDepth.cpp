@@ -707,10 +707,9 @@ void TObjEneDelDepth::enter_look_around() {
 void TObjEneDelDepth::update_look_around() {
     Vec v;
     Vec w;
-    f32 f;
+    f32 f = sin_table_lookup(this->angle);
     s32 lim;
     u16 id;
-    f = sin_table_lookup(this->angle);
     if (f < 0.0f) {
         f = 0.0f;
     }

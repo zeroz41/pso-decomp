@@ -598,9 +598,8 @@ void TBoss4Type3::release_state_effects() {
 
 void TBoss4Type3::update_scale_sound() {
     f32 prev;
-    s32 s;
+    s32 s = state;
     s32 t;
-    s = state;
     prev = fade;
     if (s == BOSS4_TYPE3_STATE_WAITKILL || s == BOSS4_TYPE3_STATE_DEAD) {
         if ((fade += 0.1f) > 1.0f) {
@@ -731,8 +730,7 @@ void TBoss4Type3::interp_position_between_nodes() {
 s32 TBoss4Type3::choose_attack_heading_sector() {
     Vec v;
     f32 dx;
-    u16 id;
-    id = pick_random_target_player();
+    u16 id = pick_random_target_player();
     if (id == NO_ENTITY_ID || !is_player_in_boss_area(id)) {
         return get_random_scaled();
     }
@@ -774,18 +772,16 @@ void TBoss4Type3::send_random_action(s32 lo, s32 hi) {
 void TBoss4Type3::update_radar_markers() {
     s32 c[3];
     Vec v;
-    u32 col;
+    u32 col = RADAR_ENEMY_COLOR;
     s32 sh;
     u8 tgt;
-    u16 id;
+    u16 id = captured_player;
     s32 i;
     s32 d;
     TObjPlayer *p;
     f32 f;
     s32 n;
     s32 j;
-    col = RADAR_ENEMY_COLOR;
-    id = captured_player;
     if (id != NO_ENTITY_ID) {
         if (id >= ARRAY_COUNT(boss4_type3_radar_marker_colors))
             return;
@@ -1100,16 +1096,13 @@ void TBoss4Type3::advance_homing() {
 }
 
 void TBoss4Type3::update_homing() {
-    Vec *a;
-    Vec *b;
+    Vec *a = &node_positions[0][1];
+    Vec *b = &node_positions[0][2];
     s32 n;
     s32 step;
     s32 v;
     s32 i;
-    u16 id;
-    a = &node_positions[0][1];
-    b = &node_positions[0][2];
-    id = capture_target;
+    u16 id = capture_target;
     if (id == NO_ENTITY_ID) {
         set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
         return;
@@ -1181,9 +1174,8 @@ void TBoss4Type3::advance_light_magic() {
 void TBoss4Type3::update_light_magic() {
     TParticleCtrl *p;
     s32 level;
-    Vec *origin;
+    Vec *origin = &node_positions[0][4];
     s32 i;
-    origin = &node_positions[0][4];
     if (state_timer == 98) {
         set_anim_state(7);
     }
@@ -1292,10 +1284,9 @@ void TBoss4Type3::advance_capture() {
 void TBoss4Type3::update_capture() {
     Vec v;
     TObjPlayer *p;
-    u16 id;
+    u16 id = capture_target;
     Vec *pos;
     TParticleCtrl *h;
-    id = capture_target;
     if (id == NO_ENTITY_ID) {
         set_action_from_table(BOSS4_TYPE3_STATE_WAITNEXT);
         return;

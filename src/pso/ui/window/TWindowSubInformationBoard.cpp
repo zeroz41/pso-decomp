@@ -188,12 +188,11 @@ TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
 }
 
 TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
-    TRecvInfoBoard *board;
+    TRecvInfoBoard *board = get_info_board_ptr();
     TInfoBoardEntry *it;
     TWindowMenu *w;
     s32 i;
     s32 n;
-    board = get_info_board_ptr();
     if (board == NULL) {
         return NULL;
     }
@@ -219,16 +218,14 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
 
 TWindowMessage *TWindowSubInformationBoard::open_card_info_window() {
     static const f32 size[2] = { 188.0f, 160.0f };
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(165), size, 1);
+    TWindowMessage *window = TWindowMessage::create(get_window_layout_position(165), size, 1);
     this->shown_index = -1;
     return window;
 }
 
 TWindowMessage *TWindowSubInformationBoard::show_card_a7() {
     static const f32 size[2] = { 206.0f, 180.0f };
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(167), size, 1);
+    TWindowMessage *window = TWindowMessage::create(get_window_layout_position(167), size, 1);
     this->shown_index = -1;
     return window;
 }

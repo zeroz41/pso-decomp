@@ -557,10 +557,8 @@ void TObjEneBm5GibonU::set_anim_by_state() {
 }
 
 f32 TObjEneBm5GibonU::calc_xz_direction_to(Vec *target, Vec *dir) {
-    f32 dx;
-    f32 dz;
-    dx = this->position.x - target->x;
-    dz = this->position.z - target->z;
+    f32 dx = this->position.x - target->x;
+    f32 dz = this->position.z - target->z;
     f32 d = __fmadds(dx, dx, dz * dz);
     f32 inv = 1.0f / newton_sqrtf(d);
     dir->x = dx * inv;

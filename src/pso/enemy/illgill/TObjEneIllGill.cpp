@@ -728,14 +728,13 @@ void TObjEneIllGill::update_weapon_attack() {
     f32 special_param;
     f32 damage;
     s32 angle_left;
-    u16 target_id;
+    u16 target_id = this->targetId;
     TParticleCtrl *primary;
     TParticleCtrl *secondary;
     TParticleCtrl *tertiary;
     TObjPlayer *player;
     TObjChara *hit_target;
     TObjChara *chase_target;
-    target_id = this->targetId;
     if (target_id < 0x1000U) {
         player = get_player_by_client_id(target_id);
         if ((player != NULL) && (player->get_floor() == get_current_floor())) {

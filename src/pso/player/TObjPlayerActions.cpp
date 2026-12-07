@@ -3886,9 +3886,8 @@ void TObjPlayer::try_trigger_effect() {
 
 void TObjPlayer::select_run_request() {
     f32 magnitude;
-    s32 stick_angle;
+    s32 stick_angle = pad_binding.get_stick_angle();
     s32 heading;
-    stick_angle = pad_binding.get_stick_angle();
     magnitude = pad_binding.get_stick_magnitude();
     if ((this->handle_palette_button_input() == 0) || !this->check_flag_48()) {
         if (magnitude < 0.1f) {
@@ -4366,10 +4365,8 @@ void TObjPlayer::idle_phase8_nop() {}
 void TObjPlayer::complete_idle_state() {}
 
 void TObjPlayer::check_idle_movement_request() {
-    f32 magnitude;
-    s32 stick_angle;
-    magnitude = pad_binding.get_stick_magnitude();
-    stick_angle = pad_binding.get_stick_angle();
+    f32 magnitude = pad_binding.get_stick_magnitude();
+    s32 stick_angle = pad_binding.get_stick_angle();
     if ((this->handle_palette_button_input() == 0) || !this->check_flag_48()) {
         this->lobby_animation = this->select_idle_action();
         if (!is_action_id_none(this->lobby_animation)) {

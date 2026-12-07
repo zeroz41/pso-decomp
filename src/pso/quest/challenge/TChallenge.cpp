@@ -773,10 +773,9 @@ void TChallenge::clear_four_slots() {
 }
 
 void TChallenge::request_missing_challenge_records() {
-    s32 found;
+    s32 found = 0;
     s32 i;
     s32 *p;
-    found = 0;
     for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
         if (i != local_client_id) {
             p = &challenge_mode_state.client_records[i].present;

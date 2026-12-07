@@ -48,9 +48,8 @@ TAdGameStartShineGC::~TAdGameStartShineGC() {}
 
 void TAdGameStartShineGC::run_task() {
     f32 center;
-    s32 frame;
+    s32 frame = m_frame;
     s32 alpha;
-    frame = m_frame;
     m_frame = (frame + 1);
     if (frame >= 10) {
         m_visible = 1;

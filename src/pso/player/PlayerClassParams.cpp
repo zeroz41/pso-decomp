@@ -138,8 +138,7 @@ f32 TObjPlayer::get_photon_blast_hold_frame() {
 }
 
 f32 TObjPlayer::get_attack_recovery_count() {
-    s32 falz_phase;
-    falz_phase = get_falz_phase();
+    s32 falz_phase = get_falz_phase();
     return (f32)(s8)attack_recovery_count_table[get_handle_value()][falz_phase];
 }
 

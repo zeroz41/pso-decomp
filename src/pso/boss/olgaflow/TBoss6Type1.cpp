@@ -493,10 +493,9 @@ void TBoss6Type1::choose_attack() {
 
 void TBoss6Type1::send_chal_ud() {
     Boss6Type1AttackTarget atk;
-    s8 v;
+    s8 v = ((u32)rotation.y >> 8) & 0xFF;
     f32 ratio;
     s32 total;
-    v = ((u32)rotation.y >> 8) & 0xFF;
     v = __fmadds(128.0f, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), v);
     ratio = 0.5f;
     atk.radius = 28;
@@ -638,15 +637,13 @@ void TBoss6Type1::init_motions() {
 }
 
 void TBoss6Type1::advance_animations() {
-    s32 cur;
+    s32 cur = main_anim_index();
     s32 i;
     Boss6PartMotion *a;
     f32 len;
     f32 b;
     f32 lim;
-    s32 n;
-    cur = main_anim_index();
-    n = anim_count();
+    s32 n = anim_count();
     for (i = 0; i < n; i++) {
         if (i == cur)
             continue;
@@ -802,8 +799,7 @@ s32 TBoss6Type1::get_hp_drop_since_latch() {
 void TBoss6Type1::update_turn_to_center() {
     Vec to_center;
     s32 heading;
-    s32 pitch;
-    pitch = 0;
+    s32 pitch = 0;
     if (is_upside_down != 0) {
         pitch = ANGLE_DEGREES(180);
     }
@@ -1020,10 +1016,9 @@ void TBoss6Type1::update_beam_attack() {
         f32 r = dist / 50.0f;
         Vec e = c;
         Vec dlt;
-        s32 cnt;
+        s32 cnt = (s32)(1.0f + r);
         f32 s;
         s32 j;
-        cnt = (s32)(1.0f + r);
         if (cnt > 4)
             cnt = 4;
         s = 1.0f / (f32)cnt;
@@ -1291,10 +1286,9 @@ void TBoss6Type1::check_laser_hits() {
 }
 
 void TBoss6Type1::damage_players_in_range() {
-    s32 n;
+    s32 n = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *p;
-    n = TLobby::get_game_mode();
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(p)) {
@@ -1346,13 +1340,11 @@ void TBoss6Type1::fire_kakusan_shots() {
 
 void TBoss6Type1::spawn_grav_ball() {
     Vec v;
-    s32 flag;
-    TObjPlayer *pl;
+    s32 flag = 1;
+    TObjPlayer *pl = get_player_by_client_id(random_factor & 3);
     s8 b;
     s32 ang;
     f32 r;
-    flag = 1;
-    pl = get_player_by_client_id(random_factor & 3);
     if (TBoss6PlotFalz::is_active(pl)) {
         VecCopy(&v, &pl->position);
         flag = 0;
@@ -1821,8 +1813,7 @@ void TBoss6Type1::request_jittered_camera(const Vec *eye, const Vec *target, u16
 void Boss6PolarBytes::decode_polar_position(Vec *position) {
     f32 distance;
     f32 elevation;
-    s32 yaw;
-    yaw = static_cast<s32>(angle) * 256;
+    s32 yaw = static_cast<s32>(angle) * 256;
     distance = static_cast<f32>(radius * 10);
     elevation = static_cast<f32>(height * 10);
     position->x = distance * sin_table_lookup(yaw);
@@ -1946,10 +1937,9 @@ s32 TBoss6Type1::count_matches(s32 action, s32 depth) {
 void TBoss6Type1::update_appear_position(s32 step, s32 total) {
     Vec pos;
     f32 peak;
-    f32 t;
+    f32 t = 1.0f - ((f32)step / (f32)total);
     f32 k;
     s32 angle;
-    t = 1.0f - ((f32)step / (f32)total);
     if (t < 0.0f) {
         t = 0.0f;
     } else if (t > 1.0f) {

@@ -983,8 +983,7 @@ void TObjEnePanarms::enter_split() {
 }
 
 void TObjEnePanarms::update_split() {
-    f32 motion_frame;
-    motion_frame = this->frame;
+    f32 motion_frame = this->frame;
     if ((motion_frame >= 20.0f) && (motion_frame < 20.6f)) {
         spawn_particle_effect(&this->position, 240);
     }
@@ -1089,8 +1088,7 @@ void TObjEnePanarms::enter_rejoin() {
 }
 
 void TObjEnePanarms::update_rejoin() {
-    f32 motion_frame;
-    motion_frame = this->frame;
+    f32 motion_frame = this->frame;
     if ((motion_frame >= 20.0f) && (motion_frame < 20.6f)) {
         spawn_particle_effect(&this->position, 240);
     }

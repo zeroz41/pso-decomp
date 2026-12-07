@@ -214,9 +214,8 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
             }
         }
         Vec *p;
-        s32 found;
+        s32 found = 0;
         s32 m;
-        found = 0;
         p = TBoss4Type2::tenchu_furu_array;
         for (m = 0; m < total; m++) {
             if (xyz_distance(&w, p) <= 12.5f) {
@@ -641,11 +640,10 @@ void TBoss4Type1::push_players_out_of_colliders() {
 }
 
 void TBoss4Type1::update_collision_bodies() {
-    CollisionBody *body;
+    CollisionBody *body = collision_body_parts;
     s32 i;
     f32 s;
     f32 c;
-    body = collision_body_parts;
     for (i = 0; i < ARRAY_COUNT(node_positions); i++, body++) {
         Vec v = node_positions[i][0];
         VecCopy(&body->center, &v);
@@ -667,8 +665,7 @@ void TBoss4Type1::send_state_to_target(s32 next_state) {
 }
 
 void TBoss4Type1::send_darkfalz_code(s32 next_state, s32 next_slot, s32 next_turn) {
-    TBoss4DarkFalz *boss4_dark_falz;
-    boss4_dark_falz = owner;
+    TBoss4DarkFalz *boss4_dark_falz = owner;
     if (boss4_dark_falz != NULL) {
         boss4_dark_falz->send_code_25_4(
             ((((((((((((slot * 0x10) & 0x30 & ~0xF) | (next_state & 0xF)) & ~0xC0) | ((next_slot << 6) & 0xC0)) &
@@ -704,8 +701,7 @@ void TBoss4Type1::apply_packed_state(u32 code) {
 
 void TBoss4Type1::calc_scale_slot_indices(s32 *next_slot, s32 *next_turn) {
     f32 s;
-    s32 v;
-    v = slot + (s32)(2.97f * random_ratio());
+    s32 v = slot + (s32)(2.97f * random_ratio());
     v += 1;
     if (v >= 4) {
         v -= 4;
@@ -884,12 +880,11 @@ void TBoss4Type1::update_follow_camera_offsets() {
     TBoss4Type1XZ pts[7];
     Vec in;
     Vec out;
-    f32 best;
+    f32 best = 0.0f;
     s32 i;
     s32 j;
     f32 t;
     u16 cn;
-    best = 0.0f;
     push_matrix();
     set_matrix_identity(0);
     translate_matrix_vec3(0, &position);
@@ -1028,10 +1023,8 @@ void TBoss4Type1::start_motion_for_index() {
 
 void TBoss4Type1::update_spawn_uro() {
     TBoss4ZakoSetData p;
-    Vec *s;
-    s32 t;
-    s = &node_positions[turn][1];
-    t = state_timer;
+    Vec *s = &node_positions[turn][1];
+    s32 t = state_timer;
     if (t < 262 && (t & 0x1F) == 0 && uro_count < uro_limit) {
         copy_set_entry(&p.entry, &dark_falz_set_entry);
         if (owner->alloc_child_ids(&p.entry.enemy_index, &p.entry.id) != 0) {
@@ -1111,11 +1104,9 @@ void TBoss4Type1::update_scale_state() {
 }
 
 void TBoss4Type1::update_tech_charge() {
-    s32 idx;
-    Vec *ent;
+    s32 idx = state - BOSS4_TYPE1_STATE_BEAM_L;
+    Vec *ent = &core_positions[idx];
     TParticleCtrl *particle;
-    idx = state - BOSS4_TYPE1_STATE_BEAM_L;
-    ent = &core_positions[idx];
     if (anim_frame > 17.0f) {
         if (parts[8] != 0) {
             TParticleCtrl::release(parts[8]);
@@ -1164,10 +1155,8 @@ void TBoss4Type1::advance_tenchu() {
 }
 
 void TBoss4Type1::update_tenchu() {
-    Vec *pos0;
-    Vec *pos1;
-    pos0 = &core_positions[0];
-    pos1 = &core_positions[1];
+    Vec *pos0 = &core_positions[0];
+    Vec *pos1 = &core_positions[1];
     if (state_timer == 6) {
         spawn_tenchu_furu(this);
     } else if (state_timer == 1) {

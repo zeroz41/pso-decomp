@@ -574,8 +574,7 @@ void TItemDrop::roll_armor_bonuses(TItemData *item) {
     case ARMOR_GROUP_SHIELD:
         def = (ArmorPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
         if (def != NULL) {
-            f32 r;
-            r = roll_table_ratio(12);
+            f32 r = roll_table_ratio(12);
             item->set_dfp_bonus((s16)(def->dfp_range * r));
             r = roll_table_ratio(13);
             item->set_evp_bonus((s16)(def->evp_range * r));
@@ -899,8 +898,7 @@ TItemDrop::TItemDrop(TObject *parent, s8 section) : TObject(parent) {
 
 TItemDrop *TItemDrop::create_drop(TObject *parent) {
     u8 section;
-    TPlyCharData *char_data;
-    char_data = TAdSinglePlyChrSelectGC::get_char_index(0);
+    TPlyCharData *char_data = TAdSinglePlyChrSelectGC::get_char_index(0);
     if (char_data != NULL) {
         section = char_data->m_disp_part2.section_id;
         if (((s8)section >= 0) && ((s8)section < SECTION_ID_COUNT)) {

@@ -265,9 +265,8 @@ void TBoss4Zako::update_move_to_target_state() {
 }
 
 void TBoss4Zako::update_surround_player_state() {
-    TObjPlayer *pl;
+    TObjPlayer *pl = get_player_by_client_id(target_id);
     s32 ang;
-    pl = get_player_by_client_id(target_id);
     if (pl == NULL) {
         state_timer = 60;
         state = BOSS4_ZAKO_STATE_MOVE_TO_TARGET;

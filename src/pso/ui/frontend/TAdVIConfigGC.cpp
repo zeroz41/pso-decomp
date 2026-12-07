@@ -114,8 +114,7 @@ s32 WarpPartyCheck::get_all_in_range() {
 }
 
 void WarpPartyCheck::update_visibility() {
-    s32 count;
-    count = count_members();
+    s32 count = count_members();
     if (member_count != count) {
         member_count = count;
         open_player_names_window();

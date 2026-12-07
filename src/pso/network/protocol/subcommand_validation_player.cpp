@@ -15,8 +15,7 @@
 #include "pso/map/Episode.h"
 
 s32 validate_6xAE_set_animation_state(G_SetAnimationState_6xAE *packet) {
-    TObjPlayer *player;
-    player = get_player_by_client_id(packet->header.client_id);
+    TObjPlayer *player = get_player_by_client_id(packet->header.client_id);
     if (player == 0) {
         return 0;
     }

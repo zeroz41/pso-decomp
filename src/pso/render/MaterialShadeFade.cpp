@@ -84,8 +84,7 @@ s32 MaterialShadeFade::decay_value_toward_floor() {
 }
 
 s32 MaterialShadeFade::advance_toward_max() {
-    f32 current;
-    current = phase;
+    f32 current = phase;
     phase = current + this->rate;
     this->calc_recoil_offsets();
     return phase >= 2.0f;

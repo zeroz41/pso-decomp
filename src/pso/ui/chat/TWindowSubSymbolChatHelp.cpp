@@ -49,8 +49,7 @@ void TWindowSubSymbolChatHelp::run_task() {
 }
 
 void TWindowSubSymbolChatHelp::render() {
-    WindowDrawContext *entry;
-    entry = draw_default_entry();
+    WindowDrawContext *entry = draw_default_entry();
     draw_window_frame(entry);
     draw_help_entries(entry);
 }
@@ -145,10 +144,8 @@ void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
 
 void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 row, s32 color) {
     TexturedQuad q;
-    const HelpIconUv *uv;
-    f32 scale;
-    uv = &symbol_chat_help_icon_uv_table[row];
-    scale = -1.0f / (0.1794f + context->depth);
+    const HelpIconUv *uv = &symbol_chat_help_icon_uv_table[row];
+    f32 scale = -1.0f / (0.1794f + context->depth);
     set_constant_material_color(color);
     q.x0 = context->inner_x;
     q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
@@ -166,8 +163,7 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
     TexturedQuad q;
     const HelpEntryUv *uv;
     f32 scale;
-    s32 idx;
-    idx = row;
+    s32 idx = row;
     if (row == 2 && *mirror_mode == 1) {
         idx = 6;
     }
@@ -191,10 +187,9 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
 
 void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     TexturedQuad q;
-    f32 scale;
+    f32 scale = -1.0f / (0.1794f + context->depth);
     s32 i;
     s32 t;
-    scale = -1.0f / (0.1794f + context->depth);
     q.u0 = 0.9375f;
     q.v0 = 0.15234375f;
     q.u1 = 0.9921875f;

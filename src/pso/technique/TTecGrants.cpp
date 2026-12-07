@@ -262,8 +262,7 @@ TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 st
 TTecGrantsFlash::~TTecGrantsFlash() {}
 
 void TTecGrantsFlash::run_task() {
-    TObjCollidable *entity;
-    entity = find_entity_by_id(owner_id);
+    TObjCollidable *entity = find_entity_by_id(owner_id);
     if (entity != NULL) {
         VecCopy(&position, &entity->position);
     }

@@ -230,12 +230,10 @@ void TWindowInputNumber::refresh_digit_entries() {
 }
 
 void TWindowInputNumber::align_digits() {
-    s32 i;
+    s32 i = 0;
     f32 step;
-    f32 scale;
+    f32 scale = 0.5f;
     f32 pos;
-    i = 0;
-    scale = 0.5f;
     step = 12.0f;
     pos = __fmadds(scale, target_size[0] - 8.0f, scale * (f32)(digitCount * 12));
     pos -= 6.0f;

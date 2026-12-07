@@ -350,9 +350,8 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
 }
 
 void TWindowLockOn::validate_target() {
-    u16 id;
+    u16 id = target_id;
     TObjCollidable *target;
-    id = target_id;
     if (id != NO_ENTITY_ID) {
         target = find_entity_by_id(id);
         if (target == NULL || !target->all_parents_unqueued_for_destruction()) {

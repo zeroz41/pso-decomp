@@ -58,9 +58,8 @@ TButterfly::~TButterfly() {}
 #pragma fp_contract on
 
 void TButterfly::run_task() {
-    f32 target;
+    f32 target = __fmadds(3.2f, sin_table_lookup(this->angle), this->home_position.y);
     f32 lift;
-    target = __fmadds(3.2f, sin_table_lookup(this->angle), this->home_position.y);
     if (this->alt_mode == 0) {
         this->lift = 5.0f * (target - this->position.y);
         lift = this->lift;

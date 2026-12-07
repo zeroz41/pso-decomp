@@ -500,8 +500,7 @@ void TCMCharacter::apply_character_appearance() {
 }
 
 void TCMCharacter::update_chara_preview() {
-    s32 state;
-    state = TCharaMaking::query_state();
+    s32 state = TCharaMaking::query_state();
     prefetch_creation_textures(state);
     switch (state) {
     case 3:
@@ -585,8 +584,7 @@ void TCMCharacter::draw_creation_figure() {
 
 s32 scan_creation_resources(void *context) {
     CreationTextureCacheEntry *p;
-    CreationTextureCacheEntry *end;
-    end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
+    CreationTextureCacheEntry *end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
     for (p = creation_texture_cache; p < end; p++) {
         if (p->in_use == 0) {
             continue;
@@ -618,10 +616,9 @@ s32 scan_creation_resources(void *context) {
 }
 
 s32 find_shape_triangle_region(const f32 *point) {
-    f32 u;
+    f32 u = point[0];
     f32 v0;
     f32 v1;
-    u = point[0];
     if (u > 0.6666667f) {
         if ((3.0f * (u - 0.6666667f)) <= point[1]) {
             return 6;
@@ -913,8 +910,7 @@ void blend_creation_proportion_shapes(f32 *point) {
 
 s32 count_remaining_slots() {
     CreationTextureCacheEntry *p;
-    s32 n;
-    n = 2;
+    s32 n = 2;
     for (p = creation_texture_cache; p < creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY; p++) {
         if (p->in_use != 0) {
             if (p->hair_textures.textures.present != 0 && p->hair_textures.complete == 0) {
@@ -933,8 +929,7 @@ s32 count_remaining_slots() {
 
 s32 has_matching_entry(CharacterAppearanceFields *character) {
     CreationTextureCacheEntry *p;
-    CreationTextureCacheEntry *end;
-    end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
+    CreationTextureCacheEntry *end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
     for (p = creation_texture_cache; p < end; p++) {
         if (p->in_use != 0 && p->is_entry_equal(character))
             return 1;

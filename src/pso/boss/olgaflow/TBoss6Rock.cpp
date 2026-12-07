@@ -61,9 +61,8 @@ Vec TBoss6Rock::rock_point_table[32];
 /* One ring of rock points around the arena centre. */
 
 void TBoss6Rock::load_resources() {
-    BmlResource *resource;
+    BmlResource *resource = new BmlResource(5, &boss6_rock_resource_descriptor, 0, 0, NULL);
     s32 i;
-    resource = new BmlResource(5, &boss6_rock_resource_descriptor, 0, 0, NULL);
     boss6_rock_resource = resource;
     boss6_rock_texture_list = LoadPvmFileTls("boss06_rock_dat.gvm");
     if (boss6_rock_resource == NULL || boss6_rock_texture_list == NULL) {

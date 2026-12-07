@@ -186,9 +186,9 @@ void TWindowBase::request_show() {
 }
 
 WindowDrawContext *TWindowBase::setup_window_draw_context(f32 *scale) {
-    WindowDrawContext *context;
+    WindowDrawContext *context =
+        WindowDrawContext::open_singleton(frame_position, frame_size, scale, draw_depth, window_flags);
     s32 tick;
-    context = WindowDrawContext::open_singleton(frame_position, frame_size, scale, draw_depth, window_flags);
     if (window_flags & 0x40) {
         context->animate_scale();
     }
@@ -630,10 +630,8 @@ void draw_window_scanlines(TWindowBase *window, WindowDrawContext *context) {
 void TWindowBase::draw_window_frame_strips(TexturedQuad *quad, WindowDrawContext *context) {
     f32 rem;
     f32 t;
-    f32 z;
-    f32 w;
-    z = -1.0f / context->depth;
-    w = 0.5f * frame_size[0];
+    f32 z = -1.0f / context->depth;
+    f32 w = 0.5f * frame_size[0];
     if (w > 32.0f) {
         w = 32.0f;
     }

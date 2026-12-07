@@ -84,9 +84,8 @@ void TObjPlayer::set_com_card_window(s32 client) {
 }
 
 void GuildCardEntry::fill_from_char(s32 index) {
-    TPlyCharData *chr;
+    TPlyCharData *chr = TAdSinglePlyChrSelectGC::get_char_index(index);
     disp_data_part2 *disp;
-    chr = TAdSinglePlyChrSelectGC::get_char_index(index);
     if (chr != NULL) {
         disp = &chr->m_disp_part2;
         if (disp != NULL) {
@@ -117,9 +116,8 @@ void __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *dst, void *src) {
 
 s32 fill_guild_card_from_player(GuildCardEntry *card, u32 client) {
     unsigned char language;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client);
     PlayerGuildCardTag *player_tag;
-    player = get_player_by_client_id(client);
     if (player == NULL) {
         return 0;
     }
@@ -142,8 +140,7 @@ s32 fill_guild_card_from_player(GuildCardEntry *card, u32 client) {
 }
 
 s32 fill_guild_card_from_short_mail(GuildCardEntry *card, s32 id) {
-    ShortMailEntry *mail;
-    mail = find_short_mail_by_id(id);
+    ShortMailEntry *mail = find_short_mail_by_id(id);
     if (mail == NULL) {
         return 0;
     }
@@ -192,9 +189,8 @@ void replace_matching_card(GuildCardSlotBase *card, GuildCardSlotBase *entries, 
 }
 
 s32 update_matching_card_slot(GuildCardSlotBase *card, GuildCardSlotBase *cards, s32 count) {
-    u32 id;
+    u32 id = card->get_card_id();
     s32 i;
-    id = card->get_card_id();
     for (i = 0; i < count; i++, cards++) {
         if (!cards->is_active()) {
             return 0;
@@ -319,9 +315,8 @@ s32 GuildCardEntry::update_in_card_file() {
 }
 
 s32 update_matching_card(GuildCardSlotBase *card, GuildCardSlot *cards, s32 count) {
-    u32 id;
+    u32 id = card->get_card_id();
     s32 i;
-    id = card->get_card_id();
     for (i = 0; i < count; i++, cards++) {
         if (!cards->is_active()) {
             return 0;

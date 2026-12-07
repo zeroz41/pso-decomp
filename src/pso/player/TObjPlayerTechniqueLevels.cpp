@@ -31,11 +31,9 @@ s32 PlayerTechniqueState::technique_count() {
 }
 
 void PlayerTechniqueState::reset_tech_state() {
-    s32 n;
-    u8 v;
+    s32 n = technique_count();
+    u8 v = get_item_count_max();
     s32 i;
-    n = technique_count();
-    v = get_item_count_max();
     for (i = 0; i < n; i++) {
         levels[i] = v;
         caps[i] = v;

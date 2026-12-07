@@ -34,8 +34,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
     u8 r;
     u8 d;
     f32 w;
-    f32 h;
-    h = this->y;
+    f32 h = this->y;
     w = this->x;
     t = (h / 21.0f) + (w / (context->inner_w));
     t *= 7.5f;
@@ -94,8 +93,7 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
 }
 
 void TWindowLayoutNumber::calc_size() {
-    s32 n;
-    n = this->value;
+    s32 n = this->value;
     if (this->flags & 4) {
         n /= 10;
         this->width = 10.0f;

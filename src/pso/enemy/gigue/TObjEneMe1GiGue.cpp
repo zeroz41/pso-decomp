@@ -1220,12 +1220,11 @@ void TObjEneMe1GiGue::load_params() {
 
 void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     f32 best;
-    s32 ang;
+    s32 ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z));
     s32 best_ang;
     s32 i;
     CsnHit *hit;
     f32 d;
-    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dir->x, dir->z));
     best = 0.0f;
     best_ang = ang;
     push_matrix_from(&identity_matrix);

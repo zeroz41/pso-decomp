@@ -121,9 +121,8 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
 
 void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
     f32 scale;
-    f32 clamped;
+    f32 clamped = alpha;
     u32 color;
-    clamped = alpha;
     if (!(clamped <= 0.0f)) {
         if (clamped > 1.0f) {
             clamped = 1.0f;
@@ -210,12 +209,9 @@ s32 parse_two_digit_number(const char *text) {
 }
 
 s32 calc_time_from_hms(char *time) {
-    s32 hours;
-    s32 minutes;
-    s32 seconds;
-    hours = parse_two_digit_number(time + 12);
-    minutes = hours * 60 + parse_two_digit_number(time + 15);
-    seconds = minutes * 60 + parse_two_digit_number(time + 18);
+    s32 hours = parse_two_digit_number(time + 12);
+    s32 minutes = hours * 60 + parse_two_digit_number(time + 15);
+    s32 seconds = minutes * 60 + parse_two_digit_number(time + 18);
     return (s32)(30.0f * (f32)seconds);
 }
 
@@ -521,11 +517,10 @@ void set_enemy_movement_data(BattleMovementParams *params) {
 
 void load_battle_param_entry(void) {
     s32 idx;
-    const char *name;
+    const char *name = "BattleParamEntry.dat";
     BattleParameterFile *file;
     BattleParameterBank *dst;
     BattleParameterBank *bank;
-    name = "BattleParamEntry.dat";
     if (is_online()) {
         name = "BattleParamEntry_on.dat";
     }

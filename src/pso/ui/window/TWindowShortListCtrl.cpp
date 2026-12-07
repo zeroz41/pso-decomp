@@ -138,11 +138,9 @@ TWindowShortListCtrl::~TWindowShortListCtrl() {
 }
 
 void TWindowShortListCtrl::run_task() {
-    s32 idx;
-    TObjPlayer *player;
+    s32 idx = is_player_input_active(client_id);
+    TObjPlayer *player = get_player_by_client_id(client_id);
     s32 sel;
-    idx = is_player_input_active(client_id);
-    player = get_player_by_client_id(client_id);
     if ((timer > 2 && test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_Y)) ||
         player == NULL) {
         queue_destruction();

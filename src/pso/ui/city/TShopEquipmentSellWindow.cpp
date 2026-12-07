@@ -127,11 +127,10 @@ void TShopEquipmentSellWindow::update_state() {
 
 void TShopEquipmentSellWindow::build_sell_list() {
     TItem *items[32];
-    s32 n;
+    s32 n = this->player->inventory_objects->count_matching_items(items);
     s32 i;
     s32 v;
     TItemList *list;
-    n = this->player->inventory_objects->count_matching_items(items);
     this->entry_count = 0;
     for (i = 0; i < n; i++) {
         if (items[i] != NULL) {

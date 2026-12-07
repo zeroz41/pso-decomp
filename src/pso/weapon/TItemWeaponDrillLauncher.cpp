@@ -100,8 +100,7 @@ void TItemWeaponDrillLauncher::update_weapon() {
 }
 
 void TItemWeaponDrillLauncher::transform_model_node() {
-    s32 player_list;
-    player_list = get_model_node_counter();
+    s32 player_list = get_model_node_counter();
     if ((player_list > 0) && (player_list < 4)) {
         rotate_matrix_z(0, recoil_angle);
         return;

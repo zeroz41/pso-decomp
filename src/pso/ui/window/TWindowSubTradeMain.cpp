@@ -141,11 +141,10 @@ TWindowSubTradeMain::~TWindowSubTradeMain() {
 }
 
 void TWindowSubTradeMain::run_task() {
-    s32 player;
+    s32 player = is_player_input_active(this->client_id);
     s32 entry;
     s32 n;
     const char *error_text;
-    player = is_player_input_active(this->client_id);
     if (this->chat->is_mode_bit4() && chat_accept_submission(&this->submission) != 0) {
         consume_active_flag(this->chat);
     }
@@ -593,9 +592,8 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_prompt() {
 }
 
 TWindowSubEquipKind *TWindowSubTradeMain::create_trade_window() {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id((s8)get_trade_mode());
     TWindowSubEquipKind *w;
-    p = get_player_by_client_id((s8)get_trade_mode());
     if (p == NULL) {
         return 0;
     }
@@ -609,9 +607,8 @@ TWindowSubEquipKind *TWindowSubTradeMain::create_trade_window() {
 }
 
 TWindowSubEquipKind *TWindowSubTradeMain::open_trade_equip_window() {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(client_id);
     TWindowSubEquipKind *w;
-    p = get_player_by_client_id(client_id);
     if (p == NULL) {
         return 0;
     }

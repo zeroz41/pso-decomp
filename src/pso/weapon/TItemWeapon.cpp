@@ -220,9 +220,8 @@ void TItemWeapon::update_trail_slot(s32 slot) {
 }
 
 void TItemWeapon::create_weapon_trail_effects() {
-    u32 flags;
+    u32 flags = pack_weapon_trail_color(this) & 0x8FFFFFFF;
     s32 i;
-    flags = pack_weapon_trail_color(this) & 0x8FFFFFFF;
     if (effect_objects != NULL) {
         for (i = 0; i != ARRAY_COUNT(trail_start_joints); i++) {
             if (trail_start_joints[i] != -1) {
@@ -1275,8 +1274,7 @@ CapturedTarget *CapturedTargetList::get_captured_target_entry(s32 i) {
 }
 
 s32 CapturedTargetList::get_captured_target_count() {
-    s32 n;
-    n = count;
+    s32 n = count;
     if ((n < 0) || (n > 10)) {
         return 0;
     }

@@ -93,9 +93,8 @@ void TObjDFDemo2::run_task() {
 }
 
 void TObjDFDemo2::render() {
-    f32 alpha;
+    f32 alpha = 1.0f;
     s32 i;
-    alpha = 1.0f;
     if (variant == 0) {
         if (timer >= 240) {
             return;

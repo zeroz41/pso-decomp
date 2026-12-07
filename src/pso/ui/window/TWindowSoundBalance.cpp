@@ -104,8 +104,7 @@ void TWindowSoundBalance::render() {
 }
 
 void TWindowSoundBalance::handle_lr_input() {
-    ControllerInputContext *input;
-    input = &controller_input_state.controllers[0];
+    ControllerInputContext *input = &controller_input_state.controllers[0];
     if (test_buttons_press_or_repeat_color(input, BUTTON_UP | BUTTON_DOWN, 6, 1) ||
         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP | BUTTON_DOWN, 6, 1)) {
         play_sound_effect(0x54100, NULL, 0, 0);

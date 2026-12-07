@@ -555,10 +555,9 @@ s32 TObjEnePanBARA::find_target_in_front() {
 }
 
 void TObjEnePanBARA::attack_target_player(s32 id) {
-    TObjChara *player;
+    TObjChara *player = get_player_by_client_id(id);
     f32 roll;
     s32 level;
-    player = get_player_by_client_id(id);
     if (player != NULL) {
         if (this->half_index == 0) {
             DirectAttackPayload attack = panbara_melee_attack_payload[0];

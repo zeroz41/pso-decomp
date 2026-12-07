@@ -275,8 +275,7 @@ MenuGlyphEntry *find_cached_glyph(u16 code) {
 }
 
 s32 upload_glyph_if_needed(u16 code, MenuGlyphEntry *free_slot, MenuGlyphEntry **pending_slot) {
-    u8 slot_epoch;
-    slot_epoch = free_slot->epoch;
+    u8 slot_epoch = free_slot->epoch;
     if (slot_epoch == menu_font_upload_epoch) {
         return 0;
     }

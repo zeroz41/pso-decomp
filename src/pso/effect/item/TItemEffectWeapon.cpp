@@ -158,8 +158,7 @@ void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *sec
 void TItemEffectWeapon::run_task() {
     s32 offset;
     TrailStripVertex *segment;
-    s32 i;
-    i = 0;
+    s32 i = 0;
     offset = 0;
     while (i != vertex_count / 2) {
         segment = (TrailStripVertex *)((u8 *)vertices + offset);

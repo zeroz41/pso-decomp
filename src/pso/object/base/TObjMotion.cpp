@@ -439,11 +439,10 @@ f32 TObjMotion::get_root_motion_step(f32 *dx, f32 *dz) {
     f32 d;
     f32 end;
     f32 start;
-    NJS_MDATA2 *root;
+    NJS_MDATA2 *root = (NJS_MDATA2 *)current_motion->mdata;
     NJS_MKEY_F *k;
     s32 n;
     s32 i;
-    root = (NJS_MDATA2 *)current_motion->mdata;
     t = frame;
     i = 0;
     k = (NJS_MKEY_F *)root->p[0];
@@ -495,8 +494,7 @@ void TMotionModel::play_forward() {
     f32 count;
     f32 last;
     f32 next;
-    s32 cur_state;
-    cur_state = state;
+    s32 cur_state = state;
     next = frame + speed;
     switch (cur_state) {
     case 0:
@@ -520,8 +518,7 @@ void TMotionModel::play_forward() {
 
 void TMotionModel::play_backward() {
     f32 next;
-    s32 cur_state;
-    cur_state = state;
+    s32 cur_state = state;
     next = frame - speed;
     switch (cur_state) {
     case 0:

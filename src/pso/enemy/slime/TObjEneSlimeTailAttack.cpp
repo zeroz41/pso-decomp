@@ -309,8 +309,7 @@ void TObjEneSlime::run_task() {
 void TObjEneSlime::render() {
     s32 type_offset;
     s32 model_index;
-    s32 deferred;
-    deferred = this->defer_render();
+    s32 deferred = this->defer_render();
     if (check_demo_mode()) {
         type_offset = (this->state36C * 4) & 4;
         debug_printf_at(0x130020, "TYPE [0/1] : %s",
@@ -420,8 +419,7 @@ s32 TObjEneSlime::try_spawn_child(Vec *position) {
     Vec pos;
     Vec dir;
     s32 ang;
-    s32 n;
-    n = child_limit;
+    s32 n = child_limit;
     for (i = 0; i < n && child_slots[i].state != 0; i++) {
     }
     if (i == n) {
@@ -1264,12 +1262,11 @@ void TObjEneSlimeOne::update_trail_position() {
 void TObjEneSlimeOne::render_trail() {
     Vec c;
     Vec b;
-    f32 s;
+    f32 s = 0.5f * this->alpha;
     s32 ang;
     s32 t;
     s32 w1;
     s32 w0;
-    s = 0.5f * this->alpha;
     Vec a = this->position;
     subtract_vector(&a, &this->trail_position);
     a.x *= 0.5f;
@@ -1622,10 +1619,9 @@ void TObjEneSlimeTailAttack::draw_stretched_segment(Vec *from, Vec *to, f32 t) {
 
 void TObjEneSlimeTailAttack::draw_blob_shadows() {
     s32 i;
-    f32 k;
+    f32 k = 10.0f;
     s32 angle_x;
     s32 angle_z;
-    k = 10.0f;
     for (i = 0; i < ARRAY_COUNT(pose.shadows); i++) {
         Vec v = pose.shadows[i];
         Vec normal;

@@ -827,9 +827,8 @@ s32 is_any_teammate_in_state() {
 }
 
 f32 TPhotonBlastSequence::calc_photon_blast_power(s32 kind, f32 base_power) {
-    f32 power;
+    f32 power = 0.0f;
     TItemMag *mag;
-    power = 0.0f;
     if (owner != NULL) {
         mag = (TItemMag *)owner->get_equipped_mag();
         if (mag != 0) {

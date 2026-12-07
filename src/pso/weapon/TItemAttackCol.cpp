@@ -408,8 +408,7 @@ void TItemAttackCol::render() {
 }
 
 void TItemAttackCol::move_with_collision(Vec *to) {
-    CsnHit *hit;
-    hit = csnVector(&body_set.position, to, 0x8100);
+    CsnHit *hit = csnVector(&body_set.position, to, 0x8100);
     if (hit != NULL) {
         hit_wall_flags.set(1);
         VecCopy(&body_set.position, &hit->contact->point);

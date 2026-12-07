@@ -31,15 +31,12 @@ void TBoss5GryphonLightningEff::set_two_sided() {
 s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
     LightningStripSegment *p = (LightningStripSegment *)vertices;
     s32 i;
-    s16 flags;
+    s16 flags = this->frame;
     f32 base;
-    f32 u;
-    f32 step;
+    f32 u = 0.0f;
+    f32 step = this->length / (this->point_count - 1);
     f32 v0;
     f32 v1;
-    flags = this->frame;
-    u = 0.0f;
-    step = this->length / (this->point_count - 1);
     base = 64.0f * (f32)(flags & 7);
     v0 = base / 512.0f;
     v1 = (64.0f + base) / 512.0f;

@@ -149,10 +149,9 @@ TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range) {
 }
 
 s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
-    s32 r;
+    s32 r = 1;
     s32 i;
     TObjPlayer *p;
-    r = 1;
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
@@ -640,8 +639,7 @@ void TObjCityMapWarp::open_confirm_window(s32 client_id) {
 }
 
 void TObjCityMapWarp::clamp_destination_index() {
-    s32 dest_index;
-    dest_index = this->set_params[2];
+    s32 dest_index = this->set_params[2];
     if (dest_index < 0) {
         dest_index = 0;
     } else if (dest_index >= 3) {
@@ -743,8 +741,7 @@ void TObjLaboMapWarp::open_confirm_window(s32 client_id) {
 }
 
 void TObjLaboMapWarp::clamp_index() {
-    s32 dest_index;
-    dest_index = this->set_params[2];
+    s32 dest_index = this->set_params[2];
     if (dest_index < 0) {
         dest_index = 0;
     } else if (dest_index >= 3) {
@@ -758,8 +755,7 @@ int TObjLaboMapWarp::is_field88_zero() {
 }
 
 void TObjLaboMapWarp::run_task() {
-    f32 lim;
-    lim = (f32)(get_bml_motion(labo_map_warp_resource_bundle, 0)->nbFrame - 1);
+    f32 lim = (f32)(get_bml_motion(labo_map_warp_resource_bundle, 0)->nbFrame - 1);
     animation_frame += 4.0f;
     if (animation_frame >= lim) {
         animation_frame -= lim;

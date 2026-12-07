@@ -132,8 +132,7 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 
 void WindowLayoutEntries::destroy_all_items() {
     void **entry;
-    u32 remaining;
-    remaining = count;
+    u32 remaining = count;
     if (remaining != 0) {
         entry = items;
         entry += remaining - 1;

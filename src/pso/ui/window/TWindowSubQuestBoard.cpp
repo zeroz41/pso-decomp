@@ -198,9 +198,9 @@ TWindowMenu *TWindowSubOption::create_option_menu_window() {
 
 TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
     s16 value;
-    TWindowCheckBox *window;
+    TWindowCheckBox *window =
+        TWindowCheckBox::create(get_window_layout_position(22), &option_value_window_size, client_id);
     s32 flag;
-    window = TWindowCheckBox::create(get_window_layout_position(22), &option_value_window_size, client_id);
     switch (option) {
     case 0:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(102));

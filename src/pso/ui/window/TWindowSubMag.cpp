@@ -142,9 +142,8 @@ TWindowSubMag::~TWindowSubMag() {
 }
 
 void TWindowSubMag::run_task() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client_id);
     s32 port;
-    player = get_player_by_client_id(client_id);
     if (player == NULL) {
         return;
     }

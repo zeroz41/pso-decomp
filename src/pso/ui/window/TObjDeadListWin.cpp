@@ -73,8 +73,7 @@ void TObjDeadListWin::refresh_names() {
 
 void TObjDeadListWin::update_countdown() {
     s32 countdown;
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player == NULL) || player->test_actor_flags(0x02000000)) {
         queue_destruction();
         return;

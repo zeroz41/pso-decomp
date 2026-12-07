@@ -20,8 +20,7 @@ extern const vec2f tag_back_inner_bottom;
 extern const vec2f tag_back_origin;
 
 void TChCrTagPlBack::draw_frame() {
-    f32 a;
-    a = 1.0f;
+    f32 a = 1.0f;
     if (m_fade < 0.5f) {
         a = m_fade / 0.5f;
     }

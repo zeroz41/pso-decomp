@@ -129,8 +129,7 @@ void TObjLazerFence4::reset_if_door_closed() {
 }
 
 void TObjLazerFence4::draw_model() {
-    s32 i;
-    i = 0;
+    s32 i = 0;
     do {
         set_ginja_model_texture_slot(beam_nodes[i], color_slot);
         i += 1;

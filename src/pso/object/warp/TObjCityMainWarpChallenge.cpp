@@ -268,9 +268,8 @@ void TObjCityMainWarpChallenge::count_players_in_warp_radius() {
     s32 inside;
     TObjPlayer *pl;
     s32 room;
-    s32 old;
+    s32 old = player_count;
     TObjPlayer *pl2;
-    old = player_count;
     player_count = 0;
     players_in_range = 0;
     player_on_dest_floor = 0;

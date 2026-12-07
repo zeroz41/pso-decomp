@@ -340,11 +340,10 @@ void TObjEneMoja::run_task() {
 void TObjEneMoja::render() {
     Vec pos;
     RenderFadeState *fade;
-    s32 cam;
+    s32 cam = 0;
     s32 vis;
     s32 draw;
     s32 id;
-    cam = 0;
     if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
@@ -982,8 +981,7 @@ void TObjEneMoja::update_technique_state() {
     void *obj;
     TObjPlayer *p;
     s32 a;
-    u16 id;
-    id = targetId;
+    u16 id = targetId;
     if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor() && get_room() == p->get_room()) {
@@ -1326,8 +1324,7 @@ void TObjEneMoja::update_death_state() {
 }
 
 void TObjEneMoja::select_rare_variant() {
-    s32 v;
-    v = variant;
+    s32 v = variant;
     if (v >= 1) {
         variant = 1;
         set_param(RT_INDEX_HILDEBLUE);

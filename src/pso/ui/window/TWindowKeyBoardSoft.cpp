@@ -120,8 +120,7 @@ void TWindowKeyBoardSoft::run_task() {
 #pragma pop
 
 void TWindowKeyBoardSoft::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_key_frames(ctx);
     draw_key_area_borders(ctx);
     draw_key_labels(ctx);
@@ -536,8 +535,7 @@ void TWindowKeyBoardSoft::set_mode3() {
 void TWindowKeyBoardSoft::handle_page_cycle_input(s32 port) {
     s32 first_page;
     s32 last_page;
-    ControllerInputContext *controller;
-    controller = &controller_input_state.controllers[port];
+    ControllerInputContext *controller = &controller_input_state.controllers[port];
     if (test_pressed_buttons_packed(controller, BUTTON_R | BUTTON_L)) {
         play_sound_effect(0x54100, 0, 0, 0);
         calc_cursor_step(&first_page, &last_page);
@@ -814,8 +812,7 @@ f32 TWindowKeyBoardSoft::calc_key_x(s32 col, s32 row) {
     f32 key_width;
     s32 count;
     s32 first_col;
-    s32 key;
-    key = calc_key_index(col, row);
+    s32 key = calc_key_index(col, row);
     first_col = col + soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[key]];
     get_key_style(key, &count, NULL);
     key_width = calc_key_coord(count);

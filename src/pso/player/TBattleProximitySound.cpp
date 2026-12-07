@@ -60,8 +60,7 @@ void TBattleProximitySound::run_task() {
 #pragma fp_contract reset
 
 s32 TBattleProximitySound::create() {
-    s32 area;
-    area = get_current_floor_area();
+    s32 area = get_current_floor_area();
     if ((area != AREA_BATTLE1) && (area != AREA_BATTLE2)) {
         return 0;
     }

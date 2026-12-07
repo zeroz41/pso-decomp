@@ -89,8 +89,7 @@ void CharacterSaveRecord::load_symbol_chat_data() {
     s32 i;
     SymbolChatPreset *preset;
     u8 *data;
-    SymbolChatPreset *e;
-    e = symbol_chat_presets;
+    SymbolChatPreset *e = symbol_chat_presets;
     data = load_disc_file("symbolchat.dat");
     move_data(e, data, sizeof(symbol_chat_presets));
     safe_free(data);
@@ -191,8 +190,7 @@ void SymbolChatPreset::set_entry_bits(s32 v, s32 a, s32 idx, s32 b, s32 c) {
 }
 
 void SymbolChatPreset::add(s32 part_id, s32 x, s32 y, s32 part_flags, s32 flag_bit_1) {
-    s32 temp;
-    temp = find_free_entry(0);
+    s32 temp = find_free_entry(0);
     if (temp < 12) {
         set_entry(temp, part_id, x, y, part_flags, flag_bit_1);
         flags |= 1;
@@ -266,8 +264,7 @@ void SymbolChatPreset::set_symbol_index(s32 symbol_index) {
 }
 
 void SymbolChatPreset::set_flag_bit9(s32 enable) {
-    s32 bit;
-    bit = enable;
+    s32 bit = enable;
     if (bit != 0) {
         bit = 1;
     }

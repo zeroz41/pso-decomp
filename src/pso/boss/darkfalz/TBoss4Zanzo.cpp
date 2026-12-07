@@ -544,8 +544,7 @@ void TBoss4Type2::send_random_action(s32 lo, s32 hi) {
 void TBoss4Type2::choose_next_action() {
     Vec grid;
     s32 r;
-    u16 id;
-    id = TBoss4Type3::pick_random_target_player();
+    u16 id = TBoss4Type3::pick_random_target_player();
     if (hp <= half_hp && id != NO_ENTITY_ID) {
         r = pick_weighted_random(4, boss4_type2_next_action_weights_a, boss4_type2_next_actions_a);
     } else {

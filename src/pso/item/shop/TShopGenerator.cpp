@@ -107,9 +107,8 @@ void *TShopEquipmentSequence::create_instance(TObjPlayer *player) {
 
 void TShopGenerator::run_fn_table_forward() {
     ShopService *p;
-    s32 n;
+    s32 n = 7;
     s32 i;
-    n = 7;
     p = &service_dispatch_table[0];
     do {
         p->forward_fn();

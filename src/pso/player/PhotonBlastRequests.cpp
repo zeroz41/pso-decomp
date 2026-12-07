@@ -66,10 +66,9 @@ void PhotonBlastRequest::clear_slots() {
 }
 
 void PhotonBlastRequest::add_donor(u16 client_id) {
-    s32 n;
+    s32 n = get_slot_count();
     s32 i;
     PhotonBlastRequestSlot *slot;
-    n = get_slot_count();
     for (i = 0; i < n; i++) {
         slot = get_slot(i);
         if (client_id == slot->get_client_id()) {
@@ -122,11 +121,10 @@ void PhotonBlastRegistry::reset_client_requests(u16 client_id) {
 }
 
 u16 PhotonBlastRegistry::find_first_valid_target_id() {
-    s32 n;
+    s32 n = get_photon_blast_request_count();
     s32 i;
     PhotonBlastRequest *request;
     TObjPlayer *player;
-    n = get_photon_blast_request_count();
     for (i = 0; i < n; i++) {
         request = get_element(i);
         player = get_player_by_client_id(request->get_client_id());
@@ -138,12 +136,11 @@ u16 PhotonBlastRegistry::find_first_valid_target_id() {
 }
 
 void PhotonBlastRegistry::create_party_effects(u16 id) {
-    s32 n;
+    s32 n = get_photon_blast_request_count();
     s32 i;
     u16 client_id;
     TObjPlayer *player;
     PhotonBlastRequest *request;
-    n = get_photon_blast_request_count();
     for (i = 0; i < n; i++) {
         request = get_element(i);
         client_id = request->get_client_id();
@@ -157,10 +154,9 @@ void PhotonBlastRegistry::create_party_effects(u16 id) {
 }
 
 PhotonBlastRequestSlot *PhotonBlastRegistry::find_by_section_id(u16 section) {
-    s32 n;
+    s32 n = get_photon_blast_request_count();
     s32 i;
     PhotonBlastRequest *request;
-    n = get_photon_blast_request_count();
     for (i = 0; i < n; i++) {
         request = get_element(i);
         if (section == request->get_client_id()) {
@@ -171,10 +167,9 @@ PhotonBlastRequestSlot *PhotonBlastRegistry::find_by_section_id(u16 section) {
 }
 
 void release_photon_blast_requests(PhotonBlastRegistry *registry) {
-    s32 count;
+    s32 count = get_photon_blast_request_count();
     s32 i;
     TObjPlayer *owner;
-    count = get_photon_blast_request_count();
     for (i = 0; i < count; i++) {
         u16 client_id = registry->get_element(i)->get_client_id();
         if (client_id != NO_ENTITY_ID) {

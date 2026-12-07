@@ -119,9 +119,8 @@ TWindowChoiceSetting *TWindowChoiceSetting::create_choice_setting_window(const N
 }
 
 void TWindowChoiceSetting::shrink_to_selected_entry() {
-    u16 flags;
+    u16 flags = choice_flags;
     WindowTextEntry *entry;
-    flags = choice_flags;
     if (!(flags & 1)) {
         choice_flags = flags | 1;
         entry = (WindowTextEntry *)get_array_entry(get_index());

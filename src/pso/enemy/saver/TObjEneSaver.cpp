@@ -209,8 +209,7 @@ TObjEneSaver::~TObjEneSaver() {
 void initialize_saver_resources(void) {
     Vec pos;
     Vec dir;
-    BmlResource *r;
-    r = new BmlResource(1, &bm_ene_df1_saver_resource_descriptor, 0, 0, NULL);
+    BmlResource *r = new BmlResource(1, &bm_ene_df1_saver_resource_descriptor, 0, 0, NULL);
     saver_bml_resource = r;
     NJS_OBJECT *scroll_node = r->models[0].model->child->sibling;
     saver_scroll_polygons = scroll_node->chunk_model->polygon_list;
@@ -340,8 +339,7 @@ void TObjEneSaver::run_task() {
 }
 
 void TObjEneSaver::render() {
-    s32 v;
-    v = classify_actor_view_detail(300.0f, 600.0f, 30.0f);
+    s32 v = classify_actor_view_detail(300.0f, 600.0f, 30.0f);
     if (v != 0) {
         select_actor_lighting(this);
         set_texture_list(texlist);
@@ -457,13 +455,12 @@ void TObjEneSaver::refresh_target() {
     }
     if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         u16 best_id;
-        s32 i;
+        s32 i = 0;
         TObjPlayer *p;
         u16 id;
         f32 best;
         f32 d;
         u16 tid;
-        i = 0;
         best_id = NO_ENTITY_ID;
         Vec v = saver_target_zero_vec;
         best = movementParameters->search_range * movementParameters->search_range;
@@ -1142,8 +1139,7 @@ void TObjEneSaver::state_jump_attack() {
     Vec d;
     TObjPlayer *p;
     Vec *e;
-    u16 id;
-    id = targetId;
+    u16 id = targetId;
     if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor()) {
@@ -1282,8 +1278,7 @@ void TObjEneSaver::state_defence() {
         apply_actor_gravity(this, NULL, 0.0f);
         if (last_attacker != NULL) {
             s32 bonus;
-            s32 atp;
-            atp = last_attacker->get_actor_attack_params_atp_min();
+            s32 atp = last_attacker->get_actor_attack_params_atp_min();
             bonus = last_attacker->get_atp();
             guard_hp = __fnmsubs(0.2f, bonus + atp + last_attacker->get_atp_range() - dfp, guard_hp);
             if (guard_hp <= 0) {

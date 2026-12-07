@@ -102,8 +102,7 @@ void TWindowSubSymbolChatPartsSet::render() {
 
 void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
     s16 x;
-    ControllerInputContext *camera_ctrl;
-    camera_ctrl = &controller_input_state.controllers[0];
+    ControllerInputContext *camera_ctrl = &controller_input_state.controllers[0];
     if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT) ||
         test_previous_buttons_color(&controller_input_state.keyboard,
                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {

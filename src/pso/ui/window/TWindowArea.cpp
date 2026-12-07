@@ -37,9 +37,8 @@ void TWindowArea::run_task() {
 }
 
 TWindowArea *create_window_area() {
-    TWindowArea *object;
+    TWindowArea *object = new TWindowArea();
     WindowTextEntry *title_entry;
-    object = new TWindowArea();
     hide_window(object);
     update_area_count_text(object);
     title_entry = static_cast<WindowTextEntry *>(object->get_title_entry());
@@ -51,9 +50,8 @@ TWindowArea *create_window_area() {
 #pragma fp_contract on
 
 TWindowArea *create_area_window(const char *text) {
-    TWindowArea *object;
+    TWindowArea *object = new TWindowArea();
     WindowTextEntry *title_entry;
-    object = new TWindowArea();
     object->set_entry_display_value(text);
     hide_window(object);
     title_entry = static_cast<WindowTextEntry *>(object->get_title_entry());

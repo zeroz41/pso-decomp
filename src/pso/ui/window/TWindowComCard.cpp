@@ -163,10 +163,9 @@ void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card)
     WindowTextEntry *tC;
     WindowTextEntry *t8;
     WindowTextEntry *t10;
-    void **s;
+    void **s = entries->items;
     s32 n;
     s32 id;
-    s = entries->items;
     t0 = (WindowTextEntry *)s[0];
     tC = (WindowTextEntry *)s[3];
     t8 = (WindowTextEntry *)s[2];

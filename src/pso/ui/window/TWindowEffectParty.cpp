@@ -156,9 +156,8 @@ void TWindowEffectParty::calc_effect_position(Vec *out) {
 
 s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
     f32 scr;
-    f32 y;
+    f32 y = to_y - pos_y;
     s32 angle;
-    y = to_y - pos_y;
     scr = pos_x;
     scr = to_x - scr;
     if (__fmadds(scr, scr, y * y) < 25.0f) {

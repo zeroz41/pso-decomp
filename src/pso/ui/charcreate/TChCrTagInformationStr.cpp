@@ -76,10 +76,9 @@ void TChCrTagInformationStr::render() {
         f32 radius_step;
         f32 spread;
         f32 sq;
-        f32 a;
+        f32 a = alpha;
         u32 color;
         u32 glow_color;
-        a = alpha;
         sq = a * a;
         color = ((u32)(255.0f * sq) << 24) | 0xFFFFFF;
         spread = 1.0f - sq;

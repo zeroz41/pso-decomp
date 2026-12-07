@@ -122,9 +122,8 @@ TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
 TAdEndText::~TAdEndText() {}
 
 void TAdEndText::run_task() {
-    u32 count;
+    u32 count = m_line_count;
     u32 i;
-    count = m_line_count;
     if (font_loaded_flag == 1) {
         count -= 9;
     }
@@ -166,11 +165,10 @@ void TAdEndText::run_task() {
 
 void TAdEndText::render() {
     f32 hi;
-    f32 lo;
+    f32 lo = fade_top;
     f32 y;
     u32 i;
     s32 col;
-    lo = fade_top;
     hi = fade_out_start;
     for (i = 0; i < m_line_count; i++) {
         col = -1;

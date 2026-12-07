@@ -348,9 +348,8 @@ void draw_screen_quad(u32 argb, s32 cropped, f32 border) {
 }
 
 s32 is_shadow_pass_active() {
-    s32 active;
+    s32 active = 1;
     s32 client_id;
-    active = 1;
     if (!is_shadow_pass_requested()) {
         return 0;
     }
@@ -483,9 +482,8 @@ void bind_shadow_map_texture() {
 f32 calc_camera_vertical_fov() {
     f32 fov;
     f32 cos_half;
-    f32 vertical;
+    f32 vertical = 11832.0f;
     s32 half;
-    vertical = 11832.0f;
     if (camera_ctrl_instance != NULL) {
         fov = (f32)camera_ctrl_instance->fov;
         fov *= 0.85f;

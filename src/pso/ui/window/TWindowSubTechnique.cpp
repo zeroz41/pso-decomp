@@ -87,8 +87,7 @@ void TWindowSubTechnique::get_current_selection(s16 *tp, s32 *hold_status, s32 c
 }
 
 s32 TWindowSubTechnique::is_technique_available(s16 sub, s32 client) {
-    TObjPlayer *player;
-    player = get_player_by_client_id(client);
+    TObjPlayer *player = get_player_by_client_id(client);
     if (player == NULL) {
         return 0;
     }
@@ -126,8 +125,7 @@ void TWindowSubTechnique::draw_technique_row(s16 id, s32 client, TWindowMenu *li
 
 void TWindowSubTechnique::rebuildTechniqueList(TWindowMenu *list, s32 category) {
     s16 selected;
-    const s16 *entry;
-    entry = technique_menu_category_lists[category];
+    const s16 *entry = technique_menu_category_lists[category];
     selected = list->get_cursor_pos();
     list->reset_entries();
     while (*entry != TECHNIQUE_NONE) {

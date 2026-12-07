@@ -328,11 +328,9 @@ void TObjOnlineEndingHexLine::render() {
     NJS_POINT2 pts[32];
     NJS_POINT2 *pq1 = &q1;
     NJS_POINT2 *pp1 = &p1;
-    s32 n;
+    s32 n = (s32)hex_line_params.count;
     s32 i;
-    s32 last;
-    n = (s32)hex_line_params.count;
-    last = n - 1;
+    s32 last = n - 1;
     for (i = 0; i < n; i++) {
         if (i == 0) {
             calc_rotated_hex_point(&q0, &points[0]);

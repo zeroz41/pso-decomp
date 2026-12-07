@@ -87,8 +87,7 @@ void TWindowShortCut::run_task() {
 }
 
 void TWindowShortCut::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
+    WindowDrawContext *ctx = draw_default_entry();
     draw_window_frame(ctx);
     draw_visible_window_entries(this, &this->entry_list, ctx);
     this->heading->render(ctx);
@@ -170,8 +169,7 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         SymbolChatPreset *preset = TWindowChat::open_symbol_chat(shortcut + 1);
         set_text_entry_string(preview, preset->get_symbol_chat_data(), 0);
         f32 height;
-        f32 width;
-        width = 203.0f;
+        f32 width = 203.0f;
         height = 78.0f;
         size.x = width;
         position.x = __fnmsubs(0.5f, width, position.x);

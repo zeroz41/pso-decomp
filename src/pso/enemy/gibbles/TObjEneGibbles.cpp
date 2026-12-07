@@ -351,8 +351,7 @@ void TObjEneGibbles::render() {
     Vec v;
     s32 fade;
     s32 vis;
-    s32 cam;
-    cam = 0;
+    s32 cam = 0;
     if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
@@ -473,13 +472,12 @@ void TObjEneGibbles::refresh_target() {
     }
     if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         u16 best_id;
-        s32 i;
+        s32 i = 0;
         TObjPlayer *p;
         u16 id;
         f32 best;
         f32 d;
         u16 tid;
-        i = 0;
         best_id = NO_ENTITY_ID;
         Vec v = gibbles_target_zero_vec;
         best = movementParameters->search_range * movementParameters->search_range;
@@ -1268,8 +1266,7 @@ void TObjEneGibbles::state_attack() {
 
 void TObjEneGibbles::state_punch() {
     TObjPlayer *p;
-    u16 id;
-    id = targetId;
+    u16 id = targetId;
     if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
         if (p != NULL && p->get_floor() == get_current_floor()) {
@@ -1449,8 +1446,7 @@ int TObjEneGibbles::test_flag_256() {
     Vec v;
     TObjPlayer *pl;
     s32 i;
-    s32 flags;
-    flags = this->status_flags;
+    s32 flags = this->status_flags;
     if (flags & 0x20) {
         return 1;
     }
@@ -1692,9 +1688,8 @@ void TObjEneGibbles::sync_state() {
 void TObjEneGibbles::attack_stub() {}
 
 u32 TObjEneGibbles::resolve_sound_id(u32 sound_id) {
-    s32 area;
+    s32 area = get_current_floor_area();
     u32 id;
-    area = get_current_floor_area();
     if (sound_id == 0x3A83D) {
         id = 0x4003A321;
         if (area != AREA_TOWER) {

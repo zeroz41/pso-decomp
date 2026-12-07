@@ -488,12 +488,10 @@ void decode_remote_player_inventory(void *) {}
 void decode_created_player_inventory(void *) {}
 
 s32 TItem::insert_sorted_by_id() {
-    s32 id;
+    s32 id = item_id;
     s32 lo;
     s32 mid;
-    s32 hi;
-    id = item_id;
-    hi = item_registry_count - 1;
+    s32 hi = item_registry_count - 1;
     if (id == -1) {
         item_desync_detected = 1;
         return id;
@@ -523,13 +521,10 @@ s32 TItem::insert_sorted_by_id() {
 }
 
 s32 TItem::unregister_item() {
-    s32 lo;
-    s32 id;
+    s32 lo = 0;
+    s32 id = item_id;
     s32 mid;
-    s32 hi;
-    lo = 0;
-    id = item_id;
-    hi = item_registry_count - 1;
+    s32 hi = item_registry_count - 1;
     while (lo < hi) {
         mid = (lo + hi) >> 1;
         if ((s32)item_registry_sorted_entries[mid]->item_id < id) {
@@ -549,11 +544,9 @@ s32 TItem::unregister_item() {
 }
 
 TItem *find_item_by_id(s32 id) {
-    s32 lo;
+    s32 lo = 0;
     s32 mid;
-    s32 hi;
-    lo = 0;
-    hi = item_registry_count - 1;
+    s32 hi = item_registry_count - 1;
     while (lo < hi) {
         mid = (lo + hi) >> 1;
         if ((s32)item_registry_sorted_entries[mid]->item_id < id) {

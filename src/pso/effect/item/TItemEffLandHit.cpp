@@ -43,8 +43,7 @@ void TItemEffLandHit::on_timer_expired(TObject *object) {
 }
 
 void TItemEffLandHit::trigger_impact() {
-    TItem *item;
-    item = find_item_by_id(item_id);
+    TItem *item = find_item_by_id(item_id);
     if (item != NULL) {
         ((TItemWeapon *)item)->call_impact_callback(&start, &end);
     }

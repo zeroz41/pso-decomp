@@ -153,8 +153,7 @@ TObjEnvSound::TObjEnvSound(TObject *parent, ObjectSetData *set_data) : TObjBase(
 TObjEnvSound::~TObjEnvSound() {}
 
 void TObjEnvSound::run_task() {
-    f32 range;
-    range = this->radius;
+    f32 range = this->radius;
     if (is_within_camera_distance_sq(range * range) && is_sound_enabled(this->sound.cue)) {
         switch (this->sound.mode) {
         case 0:
@@ -242,10 +241,8 @@ void TObjEnvSoundEx::run_task() {
 void TObjEnvSoundEx::render() {}
 
 s32 TObjEnvSoundEx::init_sound_params() {
-    s32 ok;
-    const EnvSoundRow *table;
-    ok = 1;
-    table = environment_sound_tables_by_area[get_current_floor_area()];
+    s32 ok = 1;
+    const EnvSoundRow *table = environment_sound_tables_by_area[get_current_floor_area()];
     if (table != NULL) {
         TObjEnvSoundGlobal::copy_env_sound_row(&sound, const_cast<EnvSoundRow *>(&table[set_params[0]]));
     } else {
@@ -304,10 +301,8 @@ void TObjEnvSoundGlobal::copy_env_sound_row(EnvSoundRow *dst, EnvSoundRow *src) 
 }
 
 s32 TObjEnvSoundGlobal::setup_sound() {
-    s32 result;
-    const EnvSoundRow *table;
-    result = 1;
-    table = environment_sound_tables_by_area[get_current_floor_area()];
+    s32 result = 1;
+    const EnvSoundRow *table = environment_sound_tables_by_area[get_current_floor_area()];
     if (table != NULL) {
         copy_env_sound_row(&this->sound, const_cast<EnvSoundRow *>(&table[this->set_params[0]]));
     } else {

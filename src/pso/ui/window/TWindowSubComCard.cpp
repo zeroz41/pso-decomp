@@ -1177,8 +1177,7 @@ TWindowMenu *TWindowSubComCard::create_player_list_menu() {
 }
 
 TWindowMenu *TWindowSubComCard::create_single_entry_window() {
-    TWindowMenu *menu;
-    menu = create_window_menu_default(get_window_layout_position(132), 1);
+    TWindowMenu *menu = create_window_menu_default(get_window_layout_position(132), 1);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(56), 3, 0);
     menu->disable_input();
     menu->set_scroll_target(213.0f, 64.0f);
@@ -1217,8 +1216,7 @@ TWindowMessageYesNo *TWindowSubComCard::confirm_and_free() {
 }
 
 TWindowMessageYesNo *TWindowSubComCard::create_delete_entry_prompt() {
-    TWindowMessageYesNo *window;
-    window = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
+    TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
     window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(252), get_window_layout_position(150),
                                          213.0f);
     window->set_menu_selected_index(1);
@@ -1246,13 +1244,11 @@ TWindowMenu *TWindowSubComCard::create_result_list_menu() {
 
 void TWindowSubComCard::rebuild_com_card_list(TWindowMenu *list_window) {
     s32 n;
-    u32 cur;
+    u32 cur = list_window->get_selected_value();
     s32 i;
-    s16 sel;
+    s16 sel = -1;
     s16 pos;
     GuildCardRecord *e;
-    cur = list_window->get_selected_value();
-    sel = -1;
     TLobby::clear_flag_bit2();
     pos = list_window->get_cursor_pos();
     list_window->reset_entries();
@@ -1306,16 +1302,14 @@ TWindowChoiceSetting *TWindowSubComCard::create_choice_search_window() {
 
 TWindowChoiceSetting *TWindowSubComCard::create_entry_list_window() {
     s32 i;
-    CharacterSaveRecord *card;
+    CharacterSaveRecord *card = get_character_save_record(0xFFFF);
     u16 id;
     s32 n;
     s32 idx;
-    s32 hard;
+    s32 hard = TLobby::open_hard_keyboard(client_id);
     TWindowChoiceSetting *w;
     ChoiceSearchOption *e;
     TRecvChoiceSearchOptions *l;
-    card = get_character_save_record(0xFFFF);
-    hard = TLobby::open_hard_keyboard(client_id);
     w = TWindowChoiceSetting::create_choice_setting_window(get_window_layout_position(140),
                                                            (const NJS_POINT2 *)com_card_entry_list_size, 6);
     w->create_sub_window(TWindowSubStatusDisp::get_message_10(109));
@@ -1476,8 +1470,8 @@ TWindowMenu *TWindowSubComCard::create_short_mail_list_menu() {
     s32 n;
     s32 i;
     ShortMailEntry *e;
-    TWindowMenu *w;
-    w = create_titled_window_menu_default(get_window_layout_position(149), 8, TWindowSubStatusDisp::get_message_10(46));
+    TWindowMenu *w =
+        create_titled_window_menu_default(get_window_layout_position(149), 8, TWindowSubStatusDisp::get_message_10(46));
     n = TLobby::get_short_mail_ctrl();
     for (i = n - 1; i >= 0; i--) {
         e = get_short_mail_entry(i);
@@ -1634,9 +1628,8 @@ const char *TWindowSubComCard::get_message_10(s32 index) {
 char *TWindowSubComCard::find_option_text(ChoiceSearchSelection *selections, s32 index) {
     TRecvChoiceSearchOptions *options = this->search_options;
     ChoiceSearchOption *e;
-    ChoiceSearchSelection *k;
+    ChoiceSearchSelection *k = selections + index;
     s32 i;
-    k = selections + index;
     e = options->entries;
     for (i = 0; i < options->header.flags; i++, e++) {
         if (e->choice.parent_choice_id == k->parent_choice_id && e->choice.choice_id == k->choice_id)

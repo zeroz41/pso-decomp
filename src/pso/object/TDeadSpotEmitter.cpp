@@ -25,8 +25,7 @@ TDeadSpotEmitter::~TDeadSpotEmitter() {}
 void TDeadSpotEmitter::place_emitter() {
     Vec stack;
     f32 x;
-    s32 angle;
-    angle = random_angle();
+    s32 angle = random_angle();
     x = radius * sin_table_lookup((int)(angle & 0xFFFFFFFFu));
     stack.y = 0.0f;
     stack.x = x;
@@ -57,8 +56,7 @@ TDeadSpotGroundEmitter::~TDeadSpotGroundEmitter() {}
 void TDeadSpotGroundEmitter::place_emitter() {
     Vec stack;
     f32 x;
-    s32 angle;
-    angle = random_angle();
+    s32 angle = random_angle();
     x = radius * sin_table_lookup(angle);
     stack.y = 0.0f;
     stack.x = x;

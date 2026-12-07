@@ -166,7 +166,7 @@ s32 load_network_info(void) {
     s32 res;
     s32 extra;
     u32 status;
-    s32 found;
+    s32 found = 0;
     void *mem;
     s32 id;
     s32 running;
@@ -175,7 +175,6 @@ s32 load_network_info(void) {
     s32 end;
     s32 i;
     s32 start;
-    found = 0;
     network_info_flags = 0;
     get_network_adapter_type((s32 *)&status);
     if (status == 5) {

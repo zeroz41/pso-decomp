@@ -136,8 +136,7 @@ void TObjEneShark::update_attack_trail() {
 }
 
 void TObjEneShark::apply_clamped_mode_param() {
-    s32 raw_subtype;
-    raw_subtype = subtype;
+    s32 raw_subtype = subtype;
     if (raw_subtype < 0) {
         subtype = 0;
     } else if (raw_subtype > 2) {

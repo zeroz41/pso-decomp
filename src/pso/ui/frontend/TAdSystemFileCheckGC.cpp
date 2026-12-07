@@ -384,8 +384,7 @@ void TAdSystemFileCheckGC::run_state_7() {
 }
 
 s32 TAdSystemFileCheckGC::handle_mode_selection() {
-    s32 selection;
-    selection = this->status;
+    s32 selection = this->status;
     if (selection & 1) {
         set_state(9);
         return 1;

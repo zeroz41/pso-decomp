@@ -667,8 +667,7 @@ s32 is_keyboard_key_pressed(u8 key) {
 
 s32 keyboard_is_key_down(s32 key) {
     s32 i;
-    s32 n;
-    n = hardware_keyboard_state.get_pending_count();
+    s32 n = hardware_keyboard_state.get_pending_count();
     for (i = 0; i < n; i++) {
         if ((u8)key == hardware_keyboard_state.get_pending_key(i)) {
             return 1;

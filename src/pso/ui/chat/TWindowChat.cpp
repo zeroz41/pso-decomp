@@ -124,8 +124,7 @@ TWindowChat::TWindowChat(TObject *object, ChatShortcut *result) : TObject(object
 }
 
 TWindowChat::~TWindowChat() {
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         if (!(this->flags & 2)) {
             if (this->is_mode_bit6()) {
@@ -209,8 +208,7 @@ void TWindowChat::open_next_input_window() {
 void TWindowChat::handle_chat_input() {
     u8 mode;
     ControllerInputContext *context;
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
         if (flags & 2) {
             context = &controller_input_state.controllers[0];
@@ -252,8 +250,7 @@ void TWindowChat::handle_chat_input() {
 }
 
 void TWindowChat::handle_input() {
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
         if (this->flags & 2) {
             this->handle_dpad_shortcuts();
@@ -422,8 +419,7 @@ s32 TWindowChat::submit_keyboard_input() {
 
 s32 TWindowChat::update_word_select_window() {
     s32 mode_code;
-    TWindowDD *word_window;
-    word_window = this->wordSelectWindow;
+    TWindowDD *word_window = this->wordSelectWindow;
     if (word_window == NULL) {
         return 0;
     }

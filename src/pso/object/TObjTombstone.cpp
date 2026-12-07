@@ -351,14 +351,13 @@ void TObjTombstone::format_quoted_name() {
 }
 
 void TObjTombstone::format_date_text() {
-    char *text;
+    char *text = this->labels[5];
     s32 month;
     s32 day;
     s32 hour;
     s32 minute;
     s32 year;
     u32 d;
-    text = this->labels[5];
     text[0] = 0;
     if (this->client_id != local_client_id) {
         return;
@@ -524,8 +523,7 @@ void TObjTombstone::draw_name_labels() {
 
 void TObjTombstone::update_fade_by_distance() {
     f32 dist;
-    TObjPlayer *player;
-    player = get_player_by_client_id(TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no()));
+    TObjPlayer *player = get_player_by_client_id(TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no()));
     if (player != NULL) {
         dist = xyz_distance(&player->position, &this->position);
         if (dist <= 40.0f) {
@@ -566,13 +564,11 @@ s32 TObjTombstone::project_to_screen(NJS_POINT2 *screen, const Vec *point) const
 }
 
 s32 TObjTombstone::is_other_tombstone_closer() {
-    f32 best;
+    f32 best = 50.0f;
     f32 d;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
     Vec *ppos;
     s32 i;
-    best = 50.0f;
-    player = get_player_by_client_id(local_client_id);
     if (player == NULL) {
         return 0;
     }

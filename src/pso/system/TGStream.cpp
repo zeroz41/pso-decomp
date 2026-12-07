@@ -179,16 +179,14 @@ s32 refill_gstream_buffer(AdxfHandle *handle) {
 }
 
 s32 get_gstream_buffered_bytes(void) {
-    unsigned long unread;
-    unread = gstream_buffer_read_offset;
+    unsigned long unread = gstream_buffer_read_offset;
     unread = gstream_buffer_valid_size - unread;
     return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32)((-unread) & (~unread))) >> 31);
 }
 
 s32 TGStream::read_data(void *dst, s32 size) {
-    s32 total;
+    s32 total = 0;
     s32 n;
-    total = 0;
     while (size > 0) {
         if (refill_gstream_buffer(adxf_handle) <= 0) {
             break;
@@ -320,10 +318,9 @@ void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
 
 s32 TGStream::gsSctLoadFile(const char *name, void *dst) {
     TGStream stream(name, 1);
-    s32 size;
+    s32 size = stream.get_file_size();
     s32 sectors;
     u8 *buf;
-    size = stream.get_file_size();
     if (size <= 0) {
         return -1;
     }
@@ -344,10 +341,9 @@ s32 TGStream::gsSctLoadFile(const char *name, void *dst) {
 
 s32 TGStream::read_whole_file(const char *name, u8 *dst) {
     TGStream stream(name, 1);
-    s32 size;
+    s32 size = stream.get_file_size();
     s32 n;
     s32 rem;
-    size = stream.get_file_size();
     if (size <= 0) {
         return -1;
     }

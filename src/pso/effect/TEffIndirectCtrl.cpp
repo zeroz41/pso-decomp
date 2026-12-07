@@ -96,12 +96,11 @@ void TEffIndirectCtrl::free_buffers() {
 
 void load_indirect_dat() {
     s32 i;
-    s32 fail;
+    s32 fail = 0;
     s32 j;
     u8 *buf;
     u8 *p;
     s32 k;
-    fail = 0;
     for (i = 0; i < ARRAY_COUNT(TEffIndirectCtrl::source_buffers); i++) {
         TEffIndirectCtrl::source_buffers[i] = NULL;
     }
@@ -176,22 +175,19 @@ void deform_indirect_texture_scroll(u8 *p, u32 scroll_x, u32 scroll_y, s32 ampli
     s32 pym;
     s16 off16;
     u32 first;
-    u32 flags;
-    s32 count;
+    u32 flags = 0;
+    s32 count = 0;
     u32 start;
     u32 at;
     s32 axis;
     s32 line;
     s32 k;
-    s32 offset;
+    s32 offset = (s32)(((f32)(u8)amplitude) * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)phase))));
     s32 i;
     s32 j;
     s32 v;
     u32 idx;
     u32 w;
-    flags = 0;
-    count = 0;
-    offset = (s32)(((f32)(u8)amplitude) * sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)phase))));
     if (scroll_x != 0) {
         flags |= 1;
         count = 1;

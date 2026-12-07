@@ -368,8 +368,7 @@ void sort_bank_items(s32 slot) {
 void TCheckRoomSequence::compact_items(int slot) {
     BankItemRecord *a;
     BankItemRecord *b;
-    BankItemRecord *base;
-    base = bank_item_records_by_slot[slot];
+    BankItemRecord *base = bank_item_records_by_slot[slot];
     for (a = base; a < base + 199; a++) {
         if (a->is_empty()) {
             for (b = a + 1; b < base + 200; b++) {
@@ -707,10 +706,9 @@ void TCheckRoomSequence::open_deposit_item_window() {
 }
 
 void TCheckRoomSequence::begin_meseta_deposit() {
-    s32 slot;
+    s32 slot = get_split_screen_slot();
     s32 meseta;
     s32 amount;
-    slot = get_split_screen_slot();
     if (get_bank_meseta_capacity(slot) > 0) {
         meseta = player->get_actor_meseta();
         if (meseta > 0) {
@@ -766,9 +764,8 @@ void TCheckRoomSequence::accept_meseta_deposit() {
 }
 
 void TCheckRoomSequence::begin_meseta_withdrawal() {
-    s32 bank_meseta;
+    s32 bank_meseta = get_room_data(get_split_screen_slot());
     s32 amount;
-    bank_meseta = get_room_data(get_split_screen_slot());
     if (bank_meseta > 0) {
         amount = MESETA_MAX - player->get_actor_meseta();
         amount = (amount < bank_meseta) ? amount : bank_meseta;

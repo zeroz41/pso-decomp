@@ -20,9 +20,8 @@ DelDepthMotion::DelDepthMotion(TObjMotion *owner) : actor(owner), motion(-1) {}
 DelDepthMotion::~DelDepthMotion() {}
 
 void DelDepthMotion::set_motion(s32 new_motion) {
-    s32 flag;
+    s32 flag = motion;
     s32 id;
-    flag = motion;
     motion = new_motion & ~0x1000;
     flag &= 0x1000;
     id = motion;
@@ -98,8 +97,7 @@ void DelDepthMotion::update_animation_frame() {
 }
 
 void DelDepthMotion::draw_model_part() {
-    s32 current_motion;
-    current_motion = motion;
+    s32 current_motion = motion;
     if (current_motion != -1) {
         if (current_motion < 6) {
             set_texture_list(get_bml_texlist(TObjEneDelDepth::get_data(), 0));

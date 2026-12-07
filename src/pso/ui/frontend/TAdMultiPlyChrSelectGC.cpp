@@ -1498,9 +1498,8 @@ void TAdMultiPlyChrSelectGC::update_confirm_start() {
 }
 
 void TAdMultiPlyChrSelectGC::update_idle_timer() {
-    s32 frames;
+    s32 frames = this->state_frames + 1;
     TAdPlyPltAnimCtrlGC *plates;
-    frames = this->state_frames + 1;
     this->state_frames = frames;
     if (((f32)frames > 4.5f) && (plates = get_selected_slot()) != NULL && !plates->is_plate_animation_running()) {
         this->state = this->next_state;

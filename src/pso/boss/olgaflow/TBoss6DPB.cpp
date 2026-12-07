@@ -69,11 +69,10 @@ void TBoss6DPB::render() {}
 void TBoss6DPB::apply_shower_damage_to_players() {
     Vec v;
     DirectAttackPayload attack;
-    s32 count;
+    s32 count = TLobby::get_game_mode();
     s32 i;
     TObjPlayer *player;
     s32 damage;
-    count = TLobby::get_game_mode();
     for (i = 0; i < count; i++) {
         player = TObjPlayer::get_player_data(i);
         if (TBoss6PlotFalz::is_active(player)) {

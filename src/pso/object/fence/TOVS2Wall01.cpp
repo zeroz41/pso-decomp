@@ -179,8 +179,7 @@ TOVS2::~TOVS2() {
 }
 
 void TOVS2Wall01::load_resources() {
-    BmlResource *resource;
-    resource = new BmlResource(1, &bm_o_vs2_resource_descriptor, 0, 0, NULL);
+    BmlResource *resource = new BmlResource(1, &bm_o_vs2_resource_descriptor, 0, 0, NULL);
     vs2_wall01_bml_resource = resource;
     TObjNpcEnemy::register_ginja(0x3A, get_bml_model(vs2_wall01_bml_resource, 5), get_bml_texlist(resource, 5), 10.0f,
                                  0.0f);

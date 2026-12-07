@@ -41,13 +41,12 @@ TWindowCheckBox::TWindowCheckBox(const NJS_POINT2 *position, s32 client) : TWind
 TWindowCheckBox::~TWindowCheckBox() {}
 
 void TWindowCheckBox::run_task() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active((s32)this->client_index);
     WindowHeading *status;
     WindowScrollBar *window_scroll_bar;
     ControllerInputContext *input;
     ControllerInputContext *input2;
     ControllerInputContext *context;
-    controller_index = is_player_input_active((s32)this->client_index);
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];

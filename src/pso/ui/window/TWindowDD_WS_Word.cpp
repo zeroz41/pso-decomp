@@ -121,11 +121,10 @@ void TWindowDD_WS_Word::set_pos_and_data(f32 x) {
 }
 
 void TWindowDD_WS_Word::load_element_list() {
-    TWindowDDValueList *e;
+    TWindowDDValueList *e = TWindowDD::get_element_ptr(element_list_id);
     s32 i;
     s32 n;
     WindowTextEntry *ent;
-    e = TWindowDD::get_element_ptr(element_list_id);
     if (e != NULL) {
         token_count = e->count;
         token_ids = new s16[token_count];
@@ -446,12 +445,11 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
 #pragma fp_contract reset
 
 void TWindowDD_WS_Word::render() {
-    WindowDrawContext *entry;
+    WindowDrawContext *entry = draw_default_entry();
     WindowTextEntry *item;
     s32 idx;
     s32 i;
     s32 j;
-    entry = draw_default_entry();
     calc_inner_rect(entry);
     draw_word_row_strips(entry);
     if (needs_text_refresh != 0) {

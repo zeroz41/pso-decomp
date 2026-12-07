@@ -869,8 +869,7 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
 }
 
 s32 set_voice_pitch_slide(SoundRequestVoice *voice, s32 target, s32 duration) {
-    s32 duration_ticks;
-    duration_ticks = duration;
+    s32 duration_ticks = duration;
     if (duration_ticks <= 0) {
         duration_ticks = 0x88888888;
     }

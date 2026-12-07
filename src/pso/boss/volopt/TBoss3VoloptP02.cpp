@@ -317,9 +317,8 @@ void TBoss3VoloptP02::free_resources() {
 }
 
 void TBoss3VoloptP02::run_task() {
-    f32 wave;
+    f32 wave = sin_table_lookup(pulse_angle);
     s32 previous;
-    wave = sin_table_lookup(pulse_angle);
     node_44_color[6] = (s8)fabs_float(wave * pulse_color[0]);
     node_44_color[5] = (s8)fabs_float(wave * pulse_color[1]);
     node_44_color[4] = (s8)fabs_float(wave * pulse_color[2]);
@@ -1401,12 +1400,10 @@ void TBoss3VoloptP02::rebuild_parts() {
 }
 
 void TBoss3VoloptP02::collect_targets_in_arc() {
-    s32 phase2;
-    s32 limit;
+    s32 phase2 = TBoss3Volopt::is_v2_mode();
+    s32 limit = ANGLE_DEGREES(70);
     s32 i;
     TObjPlayer *player;
-    phase2 = TBoss3Volopt::is_v2_mode();
-    limit = ANGLE_DEGREES(70);
     if (phase2 != 0) {
         limit = ANGLE_DEGREES(100);
     }

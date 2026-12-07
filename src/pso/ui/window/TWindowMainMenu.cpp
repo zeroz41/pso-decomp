@@ -341,10 +341,9 @@ void TWindowMainMenu::toggle_help_window() {
 }
 
 s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(this->client_index);
     CharacterAppearanceFields *p;
     s32 area;
-    player = get_player_by_client_id(this->client_index);
     if (player == NULL) {
         return 0;
     }

@@ -128,13 +128,12 @@ void TShopArmorListWindow::update_state() {
 void TShopArmorListWindow::refresh_item_list() {
     TItemData tmp;
     u16 id;
-    s32 base;
+    s32 base = get_split_screen_slot();
     s32 i;
     TItemData *r;
     s32 j;
     s32 k;
     TWindowCost *c;
-    base = get_split_screen_slot();
     item_count = get_shop_stock_count(base);
     for (i = 0; i < item_count; i++) {
         get_shop_armor_stock_item(&tmp, i, base);

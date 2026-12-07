@@ -200,8 +200,7 @@ s32 is_valid_attack_kind(s16 kind) {
 }
 
 s16 PlayerAttackController::get_validated_attack_kind() {
-    s16 kind;
-    kind = attack_kind;
+    s16 kind = attack_kind;
     if (!is_valid_attack_kind(kind)) {
         kind = 0;
     }
@@ -209,8 +208,7 @@ s16 PlayerAttackController::get_validated_attack_kind() {
 }
 
 s16 PlayerAttackController::get_validated_queued_kind() {
-    s16 kind;
-    kind = queued_kind;
+    s16 kind = queued_kind;
     if (!is_valid_attack_kind(kind)) {
         kind = 0;
     }

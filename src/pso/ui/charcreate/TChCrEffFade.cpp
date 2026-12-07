@@ -108,8 +108,7 @@ void TChCrEffFade::render() {
 
 void TChCrEffFade::draw_fade_strip(f32 alpha) {
     FadeStrip strip;
-    u32 color;
-    color = (u32)(255.0f * alpha) << 24;
+    u32 color = (u32)(255.0f * alpha) << 24;
     strip.colors[3].color = color;
     strip.colors[2].color = color;
     strip.colors[1].color = color;

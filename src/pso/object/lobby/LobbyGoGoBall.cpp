@@ -197,10 +197,9 @@ void TObjGoGoBall::start_throw(s32 angle) {
 }
 
 void TObjGoGoBall::update_goal_checks(u16 id) {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(id);
     f32 len;
     s32 ang;
-    p = get_player_by_client_id(id);
     if (p == NULL) {
         return;
     }

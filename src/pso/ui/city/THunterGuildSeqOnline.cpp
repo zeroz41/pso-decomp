@@ -333,8 +333,7 @@ void THunterGuildSeqOnline_Server::close_window() {
 }
 
 void THunterGuildSeqOnline_Server::open_quest_list() {
-    TQuestListOnline *l;
-    l = new TQuestListOnline(tl_05, this, player);
+    TQuestListOnline *l = new TQuestListOnline(tl_05, this, player);
     if (l != 0) {
         display_guild_message(4, 1);
         l->cancelled_callback = on_quest_list_cancelled;

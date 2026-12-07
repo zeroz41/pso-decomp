@@ -74,12 +74,9 @@ int TWindowKeyBoardBase::is_state_flag_8_set() {
 
 void load_ask_dictionary() {
     u8 *data;
-    s32 size;
-    s32 aligned;
-    s32 aram;
-    size = TGStream::get_resource_file_size("Ask_n.dic");
-    aligned = (size + 0x1F) & ~0x1F;
-    aram = ARAlloc(aligned);
+    s32 size = TGStream::get_resource_file_size("Ask_n.dic");
+    s32 aligned = (size + 0x1F) & ~0x1F;
+    s32 aram = ARAlloc(aligned);
     data = load_disc_file("Ask_n.dic");
     aram_transfer_sync(3, data, aram, aligned);
     safe_free(data);
@@ -137,10 +134,9 @@ void TWindowKeyBoardBase::draw_input_text(WindowDrawContext *ctx) {
     s32 text_cursor;
     s32 composing_remaining;
     s32 text_remaining;
-    s32 draw_caret;
+    s32 draw_caret = 1;
     u16 flags;
     u16 flags_again;
-    draw_caret = 1;
     if (!(this->request_flags & 2) || (ctx->open_tick >= 0)) {
         cursor.x = ctx->inner_x;
         cursor.y = ctx->inner_y;
@@ -323,9 +319,8 @@ void TWindowKeyBoardBase::draw_text_glyphs(WindowDrawContext *context, NJS_POINT
     u8 adv;
     u8 n;
     u16 ch;
-    char *p;
+    char *p = reinterpret_cast<char *>(candidate_buffer);
     s32 ci;
-    p = reinterpret_cast<char *>(candidate_buffer);
     if (p == NULL) {
         return;
     }
@@ -742,13 +737,10 @@ void TWindowKeyBoardBase::write_name_and_text(char *name, char *text) {
 }
 
 void TWindowKeyBoardBase::append_text_entry(const char *text) {
-    CandidateRecord *rec;
-    s32 idx;
+    CandidateRecord *rec = reinterpret_cast<CandidateRecord *>(current_candidate);
+    s32 idx = rec->len;
     s32 n;
-    u8 *p;
-    rec = reinterpret_cast<CandidateRecord *>(current_candidate);
-    idx = rec->len;
-    p = (u8 *)(idx + (saddr)rec);
+    u8 *p = (u8 *)(idx + (saddr)rec);
     n = bounded_strlen(text, 256);
     p[3] = idx;
     p[4] = n;
@@ -1238,9 +1230,8 @@ void TWindowKeyBoardBase::set_text(const char *s) {
 
 void TWindowKeyBoardBase::insert_party_member_name(s32 slot) {
     const char *name;
-    u16 flags;
+    u16 flags = state_flags;
     u32 cursor;
-    flags = state_flags;
     if (flags & 2) {
         if (flags & 4) {
             convert_trailing_romaji(1);

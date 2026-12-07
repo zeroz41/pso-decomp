@@ -247,12 +247,11 @@ void unload_jungle_key_slots() {
 }
 
 s32 is_any_player_near(TObjBase *door) {
-    f32 max_dist_sq;
+    f32 max_dist_sq = 2500.0f;
     s32 player_floor;
     s32 client;
     s32 current_floor;
     TObjPlayer *player;
-    max_dist_sq = 2500.0f;
     for (client = 0; client < 4; client++) {
         player = get_player_by_client_id(client);
         if (player != NULL) {

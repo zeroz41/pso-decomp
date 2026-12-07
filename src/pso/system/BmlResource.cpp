@@ -432,13 +432,12 @@ void LoadBinModelCallBack(void *context) {
     BmlModelLoadRequest *request = static_cast<BmlModelLoadRequest *>(context);
     char name[32];
     BmlTextureLoadRequest params;
-    u32 i;
+    u32 i = 0;
     u32 tag;
     void *handle;
     void *data;
     s32 r;
     NJS_TEXLIST **slot;
-    i = 0;
     while (i < request->size) {
         data = request->resource->allocate_bml_chunk(lobby_download_buffer, &i, &tag);
         switch (tag) {

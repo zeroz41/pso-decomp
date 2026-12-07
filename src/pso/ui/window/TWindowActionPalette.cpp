@@ -138,14 +138,13 @@ TWindowActionPalette::TWindowActionPalette(s32 slot)
 TWindowActionPalette::~TWindowActionPalette() {}
 
 void TWindowActionPalette::run_task() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client_index);
     TPlyDispConfigSmth *palette;
     s32 slot;
     u16 v;
     u16 target;
     u8 cnt;
     WindowSpritePart *help;
-    player = get_player_by_client_id(client_index);
     if (player == NULL || (palette = player->refresh_effect()) == NULL) {
         return;
     }
@@ -214,10 +213,8 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     TexturedQuad top_row;
     TexturedQuad frame;
     TexturedQuad bottom_row;
-    f32 scale;
-    f32 depth;
-    scale = get_transition_progress();
-    depth = -1.0f / this->draw_depth;
+    f32 scale = get_transition_progress();
+    f32 depth = -1.0f / this->draw_depth;
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(2, ctx->color);

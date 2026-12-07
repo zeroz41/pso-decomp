@@ -106,11 +106,10 @@ void TObjEneBalClaw::load_resources() {
     s32 k;
     s32 base;
     s32 count;
-    BmlResource *p;
+    BmlResource *p = new BmlResource(1, &balclaw_resource_descriptor, 0, 0, NULL);
     s32 j;
     s32 m;
     s32 n;
-    p = new BmlResource(1, &balclaw_resource_descriptor, 0, 0, NULL);
     balclaw_bml_resource = p;
     model = p->models[1].model;
     for (k = 0; k < ARRAY_COUNT(balclaw_part_base); k++) {

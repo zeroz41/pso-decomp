@@ -80,10 +80,8 @@ void TLobby::drain_deferred_packets() {
     deferred_packet_buffer_state = 2;
     s32 i;
     while ((i = deferred_packet_buffer_used) < DEFERRED_PACKET_BUFFER_SIZE) {
-        packet *p;
-        u16 n;
-        p = (packet *)(deferred_packet_buffer + i);
-        n = (u16)to_be_uint16_t(p->pkt.header.size);
+        packet *p = (packet *)(deferred_packet_buffer + i);
+        u16 n = (u16)to_be_uint16_t(p->pkt.header.size);
         if (p->pkt.header.command == 0) {
             break;
         }

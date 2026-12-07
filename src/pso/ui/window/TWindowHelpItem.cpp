@@ -151,8 +151,7 @@ WindowDescriptor window_help_item_layout = {
 };
 
 void TWindowHelpItem::unlock_page_flip() {
-    u8 flags;
-    flags = this->help_flags;
+    u8 flags = this->help_flags;
     if (flags & 2) {
         this->help_flags = flags & 0xFFFFFFFB;
     }
@@ -299,8 +298,7 @@ void TWindowHelpItem::set_displayed_item_data(TItemData *item, s32 id) {
 }
 
 void TWindowHelpItem::set_displayed_item_colored(TItemData *item) {
-    s32 id;
-    id = -0x100;
+    s32 id = -0x100;
     if (item == NULL) {
         id = -1;
     }
@@ -622,8 +620,7 @@ void TWindowHelpItem::update_level_requirement() {
     s32 requirement;
     TWindowLayoutNumber *level_value;
     ArmorPmtEntry *item_pmt_record;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client_index);
+    TObjPlayer *player = get_player_by_client_id(client_index);
     if (player != NULL) {
         if (player->get_stats() != NULL) {
             update_stat_comparison();
@@ -747,9 +744,8 @@ void TWindowHelpItem::update_stat_disp2() {
     HelpItemStatCompareRow *machine_row;
     HelpItemStatCompareRow *dark_row;
     HelpItemStatCompareRow *hit_row;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(client_index);
     TItemData *item;
-    player = get_player_by_client_id(client_index);
     if (player == 0) {
         return;
     }
@@ -1116,11 +1112,10 @@ s32 TWindowHelpItem::are_status_entries_ready() {
 }
 
 void TWindowHelpItem::refresh_copied_items() {
-    s32 id;
+    s32 id = this->secondary_id;
     s32 displayed_id;
     u8 *item;
     u8 *displayed;
-    id = this->secondary_id;
     if (id != -1) {
         item = (u8 *)find_item_by_id(id);
         if (item != NULL) {
@@ -1169,7 +1164,7 @@ void TWindowHelpItem::show_item_description() {
 
 void TWindowHelpItem::update_tech_disk_details() {
     s32 requirement;
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(this->client_index);
     WindowTextEntry *e0;
     WindowSpritePart *e1;
     WindowTextEntry *e2;
@@ -1177,7 +1172,6 @@ void TWindowHelpItem::update_tech_disk_details() {
     WindowTextEntry *e4;
     TWindowLayoutNumber *e5;
     WindowTextEntry *e6;
-    player = get_player_by_client_id(this->client_index);
     if (player != 0) {
         init_window_layout_entries(&this->entry_list, &help_item_tech_disk_window_layout_table, this->client_index);
         m_callback = &TWindowHelpItem::update_tech_disk_stats;
@@ -1260,8 +1254,7 @@ void TWindowHelpItem::format_description_with_price() {
 
 s32 TWindowHelpItem::is_item_already_equipped() {
     TItem *item;
-    s32 field;
-    field = this->primary_id;
+    s32 field = this->primary_id;
     if (field == -1) {
         return 0;
     }

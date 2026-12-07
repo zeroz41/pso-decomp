@@ -67,8 +67,7 @@ int TObjFogCollision::debug_draw_enabled() {
 }
 
 void TObjFogCollision::init_params() {
-    s32 level;
-    level = this->set_params[0];
+    s32 level = this->set_params[0];
     if (level < 0) {
         this->set_params[0] = 0;
         return;
@@ -319,9 +318,8 @@ void TObjFogCollisionPoison::record_poison_hit(u16 client) {
 }
 
 void TObjFogCollisionPoison::apply_poison_damage(s32 client) {
-    TObjPlayer *p;
+    TObjPlayer *p = get_player_by_client_id(client & 0xFFFF);
     s16 v;
-    p = get_player_by_client_id(client & 0xFFFF);
     if (p->is_valid_target()) {
         v = p->get_actor_hp() - this->poison_damage;
         if (v < 0) {

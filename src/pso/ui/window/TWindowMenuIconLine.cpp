@@ -164,12 +164,11 @@ TWindowMenuIconLine::~TWindowMenuIconLine() {
 }
 
 void TWindowMenuIconLine::run_task() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active((s32)this->client_index);
     WindowScrollBar *bar;
     ControllerInputContext *input;
     ControllerInputContext *pad;
     ControllerInputContext *context;
-    controller_index = is_player_input_active((s32)this->client_index);
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (this->state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];
@@ -435,8 +434,7 @@ void TWindowMenuIconLine::move_cursor_next() {
 }
 
 void TWindowMenuIconLine::handle_open() {
-    TWindowLayoutEntry *entry;
-    entry = static_cast<TWindowLayoutEntry *>(get_array_entry(this->cursor));
+    TWindowLayoutEntry *entry = static_cast<TWindowLayoutEntry *>(get_array_entry(this->cursor));
     if (!entry->is_flag_4_set() || entry->is_flag80_set()) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
@@ -659,8 +657,7 @@ void TWindowSubShortCutList::draw_entry(s32 index, s32 status_style, const char 
 }
 
 void TWindowMenuIconLine::add_list_entry(s32 message) {
-    int index;
-    index = entry_count;
+    int index = entry_count;
     if (index < entry_capacity) {
         ((ItemListRow *)(get_array_entry(index)))->init_no_item_entry(message);
         entry_count++;
@@ -668,8 +665,7 @@ void TWindowMenuIconLine::add_list_entry(s32 message) {
 }
 
 void TWindowMenuIconLine::advance_status_disp_entry(s32 message) {
-    int index;
-    index = entry_count;
+    int index = entry_count;
     if (index < entry_capacity) {
         ((ItemListRow *)get_array_entry(index))->setup_entry_msg_d0(message);
         entry_count++;
@@ -677,8 +673,7 @@ void TWindowMenuIconLine::advance_status_disp_entry(s32 message) {
 }
 
 void TWindowMenuIconLine::advance_line(s32 message) {
-    int index;
-    index = entry_count;
+    int index = entry_count;
     if (index < entry_capacity) {
         ((ItemListRow *)get_array_entry(index))->setup_entry_msg_d1(message);
         entry_count++;

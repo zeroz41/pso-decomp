@@ -127,10 +127,9 @@ void KeyboardKeyState::process_raw_key(KeyboardKeyState *kb, u8 key, u32 *presse
 }
 
 void KeyboardKeyState::tick_key_repeat_timer(u8 key) {
-    KeyboardKeyRepeat *p;
+    KeyboardKeyRepeat *p = repeat;
     KeyboardKeyRepeat *q;
     s32 i;
-    p = repeat;
     for (i = 0; i < ARRAY_COUNT(repeat); i++, p++) {
         if (p->key == key) {
             p->timer--;
@@ -151,10 +150,8 @@ void KeyboardKeyState::tick_key_repeat_timer(u8 key) {
 }
 
 void KeyboardKeyState::reset_inactive_keys() {
-    s32 i;
-    KeyboardKeyRepeat *p;
-    i = 0;
-    p = repeat;
+    s32 i = 0;
+    KeyboardKeyRepeat *p = repeat;
     do {
         if (!is_key_pressed(p->key)) {
             p->key = 0;
@@ -259,8 +256,7 @@ s32 KeyboardKeyState::check_input_ready() {
 void KeyboardKeyState::disable_disconnected_ports() {
     u8 unused_buf[4];
     s32 status;
-    s32 chan;
-    chan = 0;
+    s32 chan = 0;
     do {
         status = poll_keyboard_port(chan, unused_buf);
         if ((status == -1) || (status == -0x80)) {

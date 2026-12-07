@@ -128,8 +128,7 @@ void TODragonfly::update_wander_flight() {
 }
 
 void TODragonfly::update_rest() {
-    s32 wait;
-    wait = wait_timer;
+    s32 wait = wait_timer;
     wait_timer = wait + 1;
     if (30.0f < (f32)wait) {
         if (is_any_player_within_radius_xz(1225.0f) == 1) {

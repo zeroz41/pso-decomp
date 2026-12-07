@@ -383,11 +383,10 @@ void TWindowCtrl::update() {
 }
 
 void TWindowCtrl::update_party_status_rows() {
-    f32 y;
+    f32 y = get_window_layout_y(171);
     u32 i;
     TObjPlayer *pl;
     TWindowSimpleStatus *w;
-    y = get_window_layout_y(171);
     for (i = 0; i < ARRAY_COUNT(simple_status); i++) {
         w = simple_status[i];
         if (w != NULL && !w->is_update_suspended()) {
@@ -439,10 +438,9 @@ void TWindowCtrl::update_window_visibility() {
 }
 
 void TWindowCtrl::update_com_card_window() {
-    TWindowGetComCard *card_before;
+    TWindowGetComCard *card_before = this->com_card_window;
     TWindowChat *chat;
     TWindowGetComCard *card;
-    card_before = this->com_card_window;
     if ((card_before != NULL) && !card_before->all_parents_unqueued_for_destruction()) {
         this->com_card_window = NULL;
     }
@@ -514,9 +512,8 @@ void update_timer_window(TWindowCtrl *ctrl) {
 }
 
 void TWindowCtrl::update_pulse_color() {
-    f32 t;
+    f32 t = (u32)tick % 100;
     f32 a;
-    t = (u32)tick % 100;
     if (t > 50.0f) {
         t = 100.0f - t;
     }
@@ -1034,10 +1031,9 @@ f32 TWindowCtrl::get_squared_distance_to_entity(TObjBase *from, u16 id) {
 }
 
 void TWindowCtrl::get_speaker_balloon_anchor(u16 id, f32 *height, char **name) {
-    TObjPlayer *entity;
+    TObjPlayer *entity = reinterpret_cast<TObjPlayer *>(find_entity_by_id(id));
     TObjPlayer *obj;
     player_stats *q;
-    entity = reinterpret_cast<TObjPlayer *>(find_entity_by_id(id));
     if (entity != NULL && obj_is_hit_receivable(entity) == 1) {
         obj = entity;
     } else {

@@ -60,9 +60,8 @@ s32 check_trade_offer_inventory(TradeSide *side, s32 *failed_id) {
 }
 
 void TradeSide::transfer_trade_item_amount(u32 id, s32 count) {
-    TradeItemEntry *offered;
+    TradeItemEntry *offered = lists[0].find_trade_entry(id);
     TradeItemEntry *owned;
-    offered = lists[0].find_trade_entry(id);
     if (offered != NULL) {
         offered->count -= count;
         if (offered->count <= 0) {
@@ -76,9 +75,8 @@ void TradeSide::transfer_trade_item_amount(u32 id, s32 count) {
 }
 
 void TradeSide::move_trade_item_amount(u32 id, s32 count) {
-    TradeItemEntry *owned;
+    TradeItemEntry *owned = lists[1].find_trade_entry(id);
     TradeItemEntry *offered;
-    owned = lists[1].find_trade_entry(id);
     if (owned != NULL) {
         owned->count -= count;
         offered = lists[0].find_trade_entry(id);
@@ -784,10 +782,9 @@ void TTradeList::build_from_trade_window() {
     if (list != NULL) {
         u32 i;
         s32 n;
-        TradeItemEntry *e;
+        TradeItemEntry *e = list;
         u32 id;
         TItem *found;
-        e = list;
         for (i = 0; i < 31; i++, e++) {
             n = e->count;
             id = e->id;

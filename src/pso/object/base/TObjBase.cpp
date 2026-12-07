@@ -93,15 +93,13 @@ void reset_enemy_and_object_ids() {
 }
 
 void advance_object_id_counter(s32 count) {
-    u16 id;
-    id = next_object_id + count;
+    u16 id = next_object_id + count;
     next_object_id = id;
     first_free_object_id = id;
 }
 
 void advance_enemy_id_counter(s32 count) {
-    u16 id;
-    id = next_enemy_id + count;
+    u16 id = next_enemy_id + count;
     next_enemy_id = id;
     first_free_enemy_id = id;
 }

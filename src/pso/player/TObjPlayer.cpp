@@ -254,8 +254,7 @@ TObjPlayer *create_player_object(s32 slot, s32 role, TPlyCharData *record) {
 }
 
 TObjPlayer *TObjPlayer::create_player_instance(s32 slot, PlayerCharDataEntry *player) {
-    TObjPlayer *p;
-    p = new TObjPlayer(tl_03, slot & 0xFFFF, player->get_role(), player->get_char_data());
+    TObjPlayer *p = new TObjPlayer(tl_03, slot & 0xFFFF, player->get_role(), player->get_char_data());
     p->guild_card_tag.copy_from(player->get_lobby_header());
     p->reset_motion_fields();
     return p;
@@ -275,11 +274,9 @@ TObjPlayer *create_remote_player_object(PlayerSyncRecord *record) {
 }
 
 void TObjPlayer::refresh_player_lobby_headers() {
-    s32 client;
+    s32 client = 0;
     TObjPlayer *player;
-    PlayerCharDataEntry *entry;
-    client = 0;
-    entry = char_data_array;
+    PlayerCharDataEntry *entry = char_data_array;
     do {
         entry->clear();
         player = get_player_by_client_id(client);
@@ -295,10 +292,8 @@ void TObjPlayer::refresh_player_lobby_headers() {
 }
 
 void TObjPlayer::create_active_players() {
-    s32 slot;
-    PlayerCharDataEntry *entry;
-    slot = 0;
-    entry = char_data_array;
+    s32 slot = 0;
+    PlayerCharDataEntry *entry = char_data_array;
     do {
         if (entry->has_character()) {
             create(slot & 0xFFFF, entry);
@@ -891,9 +886,8 @@ void TObjPlayer::update_position(PlayerSyncRecord *record) {
 
 void TObjPlayer::send_selected_spawn_position(u16 id) {
     G_SetPosition_6x3F m;
-    s32 found;
+    s32 found = 0;
     TObjPlayerSet *o;
-    found = 0;
     for (o = (TObjPlayerSet *)tl_06->m_down; o != NULL; o = (TObjPlayerSet *)o->m_next) {
         if (o->check_value_equals(TObjPlayerSet::class_name) && o->set_params[0] == 0 && (s32)o->scale.x == id) {
             found = 1;
@@ -1971,8 +1965,7 @@ s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
 
 void TObjPlayer::send_unequip_held_item() {
     G_UnequipItem_6x26 cmd;
-    TItem *item;
-    item = get_equipped_weapon();
+    TItem *item = get_equipped_weapon();
     if ((item != NULL) && (item->check_equip_requirements(this, (s16 *)0) == 0) &&
         ((this == NULL) || !this->obj_isState2_324())) {
         cmd.init();
@@ -3029,9 +3022,8 @@ void TObjPlayer::check_level_up() {
 s32 TObjPlayer::apply_exp_level_growth() {
     s32 i;
     s32 lvl;
-    s32 cls;
+    s32 cls = this->get_class_index();
     PlayerLevelTableRow *e;
-    cls = this->get_class_index();
     lvl = clamp_nested_index() + 1;
     for (i = 0; i < get_max_level(); i++) {
         if (lvl > get_max_level()) {
@@ -3446,8 +3438,7 @@ void TObjPlayer::select_contextual_pickup_action() {
     s32 type;
     CursorTarget *cursor;
     TObjCollidable *ent;
-    TLockOnCursor *obj;
-    obj = this->lock_on_cursor;
+    TLockOnCursor *obj = this->lock_on_cursor;
     if (obj != NULL) {
         cursor = &obj->selection.target;
         type = CURSOR_ACTION_NONE;
@@ -3624,8 +3615,7 @@ int TObjPlayer::has_valid_handle() {
 }
 
 void TObjPlayer::select_class_action_provider() {
-    s8 class_index;
-    class_index = this->get_class_index();
+    s8 class_index = this->get_class_index();
     {
         switch (class_index) {
         case 0:
@@ -4041,8 +4031,7 @@ s32 TObjPlayer::can_use_action() {
 }
 
 u32 TObjPlayer::get_recovery_need_flags() {
-    u32 flags;
-    flags = 0;
+    u32 flags = 0;
     if ((s16)this->hp < (s16)this->hpmax) {
         flags |= 1;
     }
@@ -4250,10 +4239,8 @@ void TObjPlayer::stop_battle_music() {
 }
 
 s32 TObjPlayer::execute_palette_action(s32 mode, TObjCollidable *target) {
-    s16 kind;
-    s16 act;
-    kind = get_action_palette_mode(this, mode);
-    act = get_action_palette_entry(mode);
+    s16 kind = get_action_palette_mode(this, mode);
+    s16 act = get_action_palette_entry(mode);
     action_palette_state.set_mode(kind);
     action_palette_state.set_slot(act);
     switch (kind) {
@@ -4569,8 +4556,7 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
     u8 lvl;
     s16 aim;
     u16 attacker_kind;
-    TObjPlayer *p;
-    p = get_player_by_client_id(fade->get_viewport_index());
+    TObjPlayer *p = get_player_by_client_id(fade->get_viewport_index());
     if (p == NULL) {
         return;
     }
@@ -4694,8 +4680,7 @@ s32 TObjPlayer::calc_scaled_value(s32 value) {
 
 s32 TObjPlayer::get_next_level_exp() {
     s32 actor_level_index;
-    s32 max_level;
-    max_level = get_max_level();
+    s32 max_level = get_max_level();
     if (this->get_actor_level_index() >= max_level) {
         return 0;
     }
@@ -5198,8 +5183,7 @@ int TObjPlayer::is_invisible() {
 
 void TObjPlayer::for_each_player_slot(void (*callback)(TObjPlayer *)) {
     s32 i;
-    TObjPlayer **p;
-    p = player_slot_table;
+    TObjPlayer **p = player_slot_table;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++, p++) {
         if (*p != NULL) {
             callback(*p);
@@ -5515,8 +5499,7 @@ s32 TObjPlayer::is_stealth_suit_active() {
 }
 
 void TObjPlayer::refresh_equipment_slot() {
-    TItem *item;
-    item = this->get_equipped_mag();
+    TItem *item = this->get_equipped_mag();
     if (item != NULL) {
         item->snap_to_owner();
     }
@@ -5563,12 +5546,11 @@ s32 is_technique_ready() {
 
 void apply_battle_rules_to_players() {
     s32 i;
-    LobbyRuleSettings *q;
+    LobbyRuleSettings *q = &lobby_rule_settings;
     TObjPlayer *p;
     s32 j;
     TItem *weapon;
     s8 lv;
-    q = &lobby_rule_settings;
     for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
         p = get_player_by_client_id(i);
         if (p == NULL) {
@@ -5980,10 +5962,8 @@ void TObjPlayer::sync_current_floor() {
 }
 
 s32 TObjPlayer::is_on_current_floor() {
-    s32 current_floor;
-    s32 player_floor;
-    current_floor = get_current_floor();
-    player_floor = get_floor();
+    s32 current_floor = get_current_floor();
+    s32 player_floor = get_floor();
     return (u8)(player_floor == current_floor);
 }
 
@@ -6043,8 +6023,7 @@ s32 TObjPlayer::get_class_flags() {
 }
 
 s32 TObjPlayer::get_language() {
-    s32 lang;
-    lang = this->language;
+    s32 lang = this->language;
     if ((lang < 0) || (lang >= LANGUAGE_COUNT)) {
         return LANGUAGE_ENGLISH;
     }
@@ -6327,8 +6306,7 @@ void TObjPlayer::apply_opposite_gender_motion_list() {
 }
 
 s32 TObjPlayer::get_regen_interval(s32 timer) {
-    s32 level;
-    level = get_actor_level_index();
+    s32 level = get_actor_level_index();
     if (level > 99) {
         level = 99;
     }

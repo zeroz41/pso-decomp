@@ -113,9 +113,8 @@ TWindowSubCustomEquip::~TWindowSubCustomEquip() {
 }
 
 void TWindowSubCustomEquip::run_task() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active((s32)this->client_index);
     ControllerInputContext *context;
-    controller_index = is_player_input_active((s32)this->client_index);
     if (!this->is_selected()) {
         this->handle_cursor_input();
         context = &controller_input_state.controllers[controller_index];
@@ -148,16 +147,13 @@ void TWindowSubCustomEquip::render() {
 }
 
 void TWindowSubCustomEquip::handle_cursor_input() {
-    s32 controller_index;
+    s32 controller_index = is_player_input_active(this->client_index);
     u8 slot_now;
     u8 slot_wrapped;
     u8 timer;
-    WindowSpritePart *entry_16;
+    WindowSpritePart *entry_16 = static_cast<WindowSpritePart *>(get_array_entry(16));
     ControllerInputContext *window_choice_setting;
-    WindowSpritePart *array_entry;
-    controller_index = is_player_input_active(this->client_index);
-    entry_16 = static_cast<WindowSpritePart *>(get_array_entry(16));
-    array_entry = static_cast<WindowSpritePart *>(get_array_entry(7));
+    WindowSpritePart *array_entry = static_cast<WindowSpritePart *>(get_array_entry(7));
     timer = this->bank_swap_timer;
     if ((s8)timer > 0) {
         this->bank_swap_timer = (timer - 1);
@@ -284,9 +280,8 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
 #pragma pop
 
 void TWindowSubCustomEquip::refresh_palette_slots() {
-    TObjPlayer *player;
+    TObjPlayer *player = get_player_by_client_id(this->client_index);
     TPlyDispConfigSmth *palette;
-    player = get_player_by_client_id(this->client_index);
     if (player == NULL || (palette = player->select_action_palette(0)) == NULL) {
         return;
     }
@@ -305,13 +300,12 @@ void TWindowSubCustomEquip::reset_selection() {
 }
 
 void TWindowSubCustomEquip::layout_entry_group(s32 index) {
-    WindowSpritePart *base;
+    WindowSpritePart *base = static_cast<WindowSpritePart *>(get_array_entry(index));
     WindowSpritePart *e1;
     TWindowLayoutNumber *e2;
     u32 i;
     s32 idx;
     s32 v;
-    base = static_cast<WindowSpritePart *>(get_array_entry(index));
     for (i = 0; i < ARRAY_COUNT(custom_equip_entry_offset_table); i++) {
         idx = index + i;
         e1 = static_cast<WindowSpritePart *>(get_array_entry(idx + 1));
@@ -453,10 +447,9 @@ s32 TWindowSubCustomEquip::is_type_valid(u8 type) {
 }
 
 void TWindowSubCustomEquip::update_palette_slot(s32 slot, u16 kind, u16 index) {
-    TObjPlayer *pl;
+    TObjPlayer *pl = get_player_by_client_id(this->client_index);
     WindowSpritePart *icon;
     TWindowLayoutNumber *label;
-    pl = get_player_by_client_id(this->client_index);
     if (pl != NULL) {
         icon = static_cast<WindowSpritePart *>(get_array_entry(custom_equip_slot_icon_entries[slot]));
         label = static_cast<TWindowLayoutNumber *>(get_array_entry(custom_equip_slot_number_entries[slot]));

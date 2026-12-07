@@ -111,8 +111,7 @@ void TWindowMessageLog::run_task() {
 }
 
 void TWindowMessageLog::render() {
-    WindowDrawContext *draw_context;
-    draw_context = get_draw_context();
+    WindowDrawContext *draw_context = get_draw_context();
     draw_window_frame(draw_context);
     draw_visible_window_entries(this, &entry_list, draw_context);
     draw_window_scrollbar(scroll_bar, draw_context, scroll_offset);
@@ -148,12 +147,9 @@ void post_chat_log_message(u16 id, const char *text) {
 }
 
 void chat_log_add_line(const char *text) {
-    size_t num;
-    s32 slot;
-    char *buffer;
-    num = strlen(text);
-    slot = find_free_chat_log_slot();
-    buffer = (char *)scroll_win_chat_log_heap->heap_alloc(num + 1);
+    size_t num = strlen(text);
+    s32 slot = find_free_chat_log_slot();
+    char *buffer = (char *)scroll_win_chat_log_heap->heap_alloc(num + 1);
     if (buffer == NULL) {
         do {
             chat_log_remove_line(0);
@@ -216,10 +212,8 @@ s32 chat_text_lacks_language_tag(const char *text) {
 }
 
 void chat_log_remove_line(s32 index) {
-    char **destination;
-    char *line;
-    destination = &chat_log_lines[index];
-    line = *destination;
+    char **destination = &chat_log_lines[index];
+    char *line = *destination;
     if (line != NULL) {
         scroll_win_chat_log_heap->heap_free(line);
         *destination = NULL;
@@ -300,10 +294,8 @@ void TWindowMessageLog::update_scroll_position() {
     NJS_POINT2 extent;
     WindowTextEntry *first_entry;
     WindowTextEntry *last_entry;
-    s32 first_line;
-    s32 last_line;
-    first_line = this->next_line;
-    last_line = first_line - 1;
+    s32 first_line = this->next_line;
+    s32 last_line = first_line - 1;
     if (last_line < 0) {
         last_line = this->line_count - 1;
     }

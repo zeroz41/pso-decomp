@@ -635,8 +635,7 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
 
 s32 TObjEnemy::sync_enemy_state(s32 status) {
     EnemyStateRecord pkt;
-    s32 ret;
-    ret = 0;
+    s32 ret = 0;
     if (this->entity_id >= FIRST_ENEMY_ID && this->entity_id < FIRST_OBJECT_ID) {
         this->exchange_object_state(&pkt, 1);
         pkt.damage = this->hpmax - this->hp;

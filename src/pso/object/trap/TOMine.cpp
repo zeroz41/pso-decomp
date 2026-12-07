@@ -464,8 +464,7 @@ f32 TOMine::receive_physical_attack(TObjChara *, f32) {
 }
 
 void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    s16 mode;
-    mode = state->flags;
+    s16 mode = state->flags;
     if (mode == 5) {
         if (live == 1) {
             play_trigger_effects();

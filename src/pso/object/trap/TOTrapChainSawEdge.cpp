@@ -138,10 +138,9 @@ void TOTrapChainSaw::hit_player(TObjPlayer *) {}
 void TOTrapChainSawEdge::check_player_contact() {}
 
 void TOTrapChainSaw::load_shared_resource() {
-    BmlResource *p;
+    BmlResource *p = new BmlResource(5, &bm_obj_jungle_nokogiri_resource_descriptor, 0, 0, NULL);
     s32 i;
     NJS_OBJECT *root;
-    p = new BmlResource(5, &bm_obj_jungle_nokogiri_resource_descriptor, 0, 0, NULL);
     jungle_nokogiri_resource = p;
     for (i = 0; i < ARRAY_COUNT(chain_saw_sekigai2m_light_nodes); i++) {
         chain_saw_sekigai2m_light_nodes[i] = NULL;
@@ -341,9 +340,8 @@ void TOTrapChainSaw::check_player_contact() {
             }
         }
     } else {
-        TObjPlayer *q;
+        TObjPlayer *q = get_player_by_client_id(local_client_id);
         s32 t2;
-        q = get_player_by_client_id(local_client_id);
         if (q != 0 && consume_counter(q) == 0) {
             if (q->get_floor() == get_current_floor()) {
                 t2 = rotation.y;

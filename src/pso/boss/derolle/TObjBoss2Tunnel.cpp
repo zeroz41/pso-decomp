@@ -247,10 +247,8 @@ s32 TObjBoss2Tunnel::current_texture_index() {
 }
 
 s32 TObjBoss2Tunnel::is_swaying() {
-    s32 right;
-    s32 left;
-    right = is_swaying_positive_x();
-    left = is_swaying_negative_x();
+    s32 right = is_swaying_positive_x();
+    s32 left = is_swaying_negative_x();
     return left | right;
 }
 
@@ -523,8 +521,7 @@ void TObjBoss2Tunnel::run_task() {
             set_scene_light_color(a->r, a->g, a->b);
         } else if (d <= 400.0f) {
             f32 u;
-            f32 t;
-            t = (d - 200.0f) / 200.0f;
+            f32 t = (d - 200.0f) / 200.0f;
             u = 1.0f - t;
             set_scene_light_color(__fmadds(a->r, u, b->r * t), __fmadds(a->g, u, b->g * t),
                                   __fmadds(a->b, u, b->b * t));
