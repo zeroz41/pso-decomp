@@ -418,15 +418,13 @@ s16 recv_ipv6cp_config_nak(PppFsm *self, PppHeader *src, PppFrame *h) {
     Ipv6cpConfig *bits;
     Ipv6cpOptions *p;
     s32 cnt;
-    uaddr m;
     s16 r;
     u32 bit;
     s32 f;
     u8 pair[2];
-    m = (uaddr)self->opts;
+    bits = self->ipv6cp_config;
     cnt = src->len;
-    bits = (Ipv6cpConfig *)m;
-    p = (Ipv6cpOptions *)m;
+    p = &bits->local;
     if (src->id != self->id) {
         return -1;
     }
