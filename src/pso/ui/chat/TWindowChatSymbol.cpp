@@ -171,8 +171,7 @@ void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {
 
 extern "C" void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur);
 
-void set_symbol_chat_parts(WindowLayoutEntries *entries, void *data) {
-    SymbolChatPayload *payload = static_cast<SymbolChatPayload *>(data);
+void set_symbol_chat_parts(WindowLayoutEntries *entries, SymbolChatPayload *payload) {
     s32 i;
     s32 j;
 

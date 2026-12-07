@@ -8,6 +8,7 @@ class WindowTextEntry;
 struct Vec;
 
 struct RotatedQuadSpriteRect;
+struct SymbolChatPayload;
 
 class TWindowFukidasi : public TWindowAddition {
 public:
@@ -77,7 +78,7 @@ public:
     s32 is_speech_balloon_ready();
     void show_immediately();
     void set_text(const char *str, s32 flags);
-    void open(u32 *symbol, s32 flags);
+    void open(SymbolChatPayload *payload, s32 flags);
 
     u8 state;         // run_task's state machine
     u8 balloon_flags; // bit 0 shown, 1 reveal, 2 active, 5 balloon visible

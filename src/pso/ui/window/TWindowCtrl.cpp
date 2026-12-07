@@ -616,7 +616,7 @@ TWindowFukidasi *TWindowCtrl::open(u16 id, const char *text, s32 flags) {
     return balloon;
 }
 
-TWindowFukidasi *TWindowCtrl::open_balloon(u16 player, u8 *text, s32 flags, s32 client) {
+TWindowFukidasi *TWindowCtrl::open_balloon(u16 player, SymbolChatPayload *payload, s32 flags, s32 client) {
     TWindowFukidasi *balloon;
     if (instance == NULL) {
         return NULL;
@@ -625,7 +625,7 @@ TWindowFukidasi *TWindowCtrl::open_balloon(u16 player, u8 *text, s32 flags, s32 
     if (balloon == NULL) {
         return NULL;
     }
-    balloon->open((u32 *)text, flags);
+    balloon->open(payload, flags);
     return balloon;
 }
 

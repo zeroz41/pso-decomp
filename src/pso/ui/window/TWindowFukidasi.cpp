@@ -11,6 +11,7 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowHelpItem.h"
 #include "pso/ui/window/TWindowFukidasi.h"
+#include "pso/ui/chat/SymbolChatPayload.h"
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/camera/CameraViewParams.h"
@@ -496,7 +497,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     }
 }
 
-void TWindowFukidasi::open(u32 *symbol, s32 flags) {
+void TWindowFukidasi::open(SymbolChatPayload *payload, s32 flags) {
     s32 restart;
     u8 current;
 
@@ -522,8 +523,8 @@ void TWindowFukidasi::open(u32 *symbol, s32 flags) {
             open_tick = 0;
         }
     }
-    set_symbol_chat_parts(&entry_list, symbol);
-    TWindowSubSymbolChat::play_symbol_sound(((u32)*symbol >> 5U) & 0xF);
+    set_symbol_chat_parts(&entry_list, payload);
+    TWindowSubSymbolChat::play_symbol_sound((payload->appearance >> 5U) & 0xF);
     hide_ticks = 90;
 }
 
