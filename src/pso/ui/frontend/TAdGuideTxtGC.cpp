@@ -10,9 +10,6 @@
 
 const char *TAdGuideTxtGC::class_name = "TAdGuideTxtGC";
 
-#pragma push
-#pragma opt_common_subs off
-
 TAdGuideTxtGC::TAdGuideTxtGC(TObject *parent) : TObject(parent) {
     u32 i;
     m_name = TAdGuideTxtGC::class_name;
@@ -23,8 +20,6 @@ TAdGuideTxtGC::TAdGuideTxtGC(TObject *parent) : TObject(parent) {
     }
     create_draw_line_ctrl(this, 9, 0.0f);
 }
-
-#pragma pop
 
 TAdGuideTxtGC::~TAdGuideTxtGC() {}
 

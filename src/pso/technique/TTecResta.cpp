@@ -24,8 +24,6 @@
 #include "ArrayCount.h"
 #include "pso/object/base/AttackKind.h"
 
-#pragma opt_common_subs off
-
 const char *TTecResta::class_name = "TTecResta";
 
 extern "C" {

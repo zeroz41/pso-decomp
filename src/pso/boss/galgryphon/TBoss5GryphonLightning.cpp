@@ -11,9 +11,6 @@
 
 const char *TBoss5GryphonLightning::class_name = "TBoss5GryphonLightning";
 
-#pragma push
-#pragma opt_common_subs off
-
 TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 scale) : TObject(parent) {
     s32 i;
     m_name = TBoss5GryphonLightning::class_name;
@@ -33,8 +30,6 @@ TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 sc
     this->grow_progress = 0.0f;
     this->segment_count = 1;
 }
-
-#pragma pop
 
 TBoss5GryphonLightning::~TBoss5GryphonLightning() {
     if (this->effects[3] != nullptr) {

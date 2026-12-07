@@ -92,8 +92,6 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-#pragma opt_propagation off
-
 // TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
 
 // TObjEneDD.cpp's view-detail distances.

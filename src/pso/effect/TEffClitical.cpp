@@ -24,7 +24,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/technique/TechniqueRingwaveList.h"
 
-#pragma opt_propagation off
 f32 TEffClitical::alpha_approach_step = 0.15f;
 const char *TEffClitical::class_name = "TEffClitical";
 

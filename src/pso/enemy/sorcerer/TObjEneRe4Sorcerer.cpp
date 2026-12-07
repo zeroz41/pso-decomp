@@ -107,7 +107,6 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
-#pragma opt_propagation off
 extern "C" {
 
 Vec re4_sorcerer_zero_vector; // zeroed by the resource loader, never read

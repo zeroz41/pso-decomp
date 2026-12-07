@@ -65,7 +65,6 @@
 #include "pso/enemy/EnemyRtIndex.h"
 #include "pso/object/base/ActorStatusFlags.h"
 
-#pragma opt_loop_invariants off
 extern "C" {
 BmlResource *illGillResource;
 player_stats *ill_gill_boss_registration_id;

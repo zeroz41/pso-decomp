@@ -105,8 +105,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-#pragma opt_loop_invariants off
-
 extern "C" {
 player_stats *dark_gunner_base_params_by_variant[1];
 

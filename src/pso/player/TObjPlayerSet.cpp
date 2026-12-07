@@ -6,9 +6,6 @@
 
 const char *TObjPlayerSet::class_name = "TObjPlayerSet";
 
-#pragma push
-#pragma opt_common_subs off
-
 TObjPlayerSet::TObjPlayerSet(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
@@ -20,8 +17,6 @@ TObjPlayerSet::TObjPlayerSet(TObject *parent, ObjectSetData *set_data) : TObjBas
     }
     disallow_rendering();
 }
-
-#pragma pop
 
 TObjPlayerSet::~TObjPlayerSet() {}
 

@@ -18,9 +18,6 @@ Angle3 TAdLoadNetworkGC::object_offset_table[5] = {
 const s32 load_network_object_id_table[5] = { 19, 21, 23, 29, 110 };
 const char *TAdLoadNetworkGC::class_name = "TAdLoadNetworkGC";
 
-#pragma push
-#pragma opt_common_subs off
-
 TAdLoadNetworkGC::TAdLoadNetworkGC(TObject *parent, Vec *pos) : TObject(parent) {
     u32 i;
     m_name = TAdLoadNetworkGC::class_name;
@@ -34,8 +31,6 @@ TAdLoadNetworkGC::TAdLoadNetworkGC(TObject *parent, Vec *pos) : TObject(parent) 
             &this->position, &TAdLoadNetworkGC::object_offset_table[i], load_network_object_id_table[i], 1);
     }
 }
-
-#pragma pop
 
 TAdLoadNetworkGC::~TAdLoadNetworkGC() {
     u32 i;

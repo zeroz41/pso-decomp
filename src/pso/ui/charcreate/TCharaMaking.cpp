@@ -44,8 +44,6 @@
 #include "pso/player/SectionId.h"
 #include "pso/player/PlayerClassFlags.h"
 
-#pragma opt_dead_assignments off
-
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 
 CharacterAppearanceFields *get_creation_visual_record(void) {
