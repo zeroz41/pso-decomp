@@ -313,16 +313,20 @@ NetSendChunk *get_next_send_chunk(void) {
     return &next_send_chunk;
 }
 
+/* Room left in the send ring. */
+static inline s32 send_ring_free_bytes(void) {
+    return lobby_ring_buffer_size - lobby_send_ring_pending_bytes;
+}
+
 /* Appends len bytes to the send ring (wrapping) and wakes the send thread; returns 0 if there is no room. */
 s32 write_ring_buffer(u8 *src, s32 len) {
     s32 first;
     s32 over;
     s32 end;
     NetThreadHandle thread;
-    u8 pad[8];
     thread = queue_thread_handle;
     lock_mutex(send_ring_mutex);
-    if (lobby_ring_buffer_size - lobby_send_ring_pending_bytes < len) {
+    if (send_ring_free_bytes() < len) {
         unlock_mutex(send_ring_mutex);
         if (OSIsThreadSuspended(thread) == 1) {
             resume_thread(queue_thread_handle);
