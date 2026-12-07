@@ -50,6 +50,10 @@ s32 menu_font_char_advance_table[191] = {
 const char *nec_font_eor_class_name = "TNECFontEORFunction";
 
 u8 *menu_font_glyph_data;
+
+// The menu font's palette, loaded as one TLUT.
+enum MenuFontPaletteEntries { MENU_FONT_PALETTE_ENTRIES = 128 };
+
 s16 *menu_font_palette;
 s32 menu_font_upload_flags;
 MenuGlyphEntry *menu_font_glyph_table;
@@ -90,7 +94,7 @@ void load_menu_font(void) {
         menu_font_glyph_pixel_buffers[m] = menu_font_texture_list[0].textures[m].texture->surface->header.pixels;
         clear_words(menu_font_glyph_pixel_buffers[m], MENU_FONT_PAGE_SIZE / sizeof(u32));
     }
-    menu_font_palette = new s16[128];
+    menu_font_palette = new s16[MENU_FONT_PALETTE_ENTRIES];
     clear_words((u32 *)menu_font_palette, 64);
     menu_font_palette[0] = 0xFFF;
     menu_font_palette[1] = 0x3FFF;
@@ -536,8 +540,9 @@ TNECFontEORFunction::~TNECFontEORFunction() {}
 
 void TNECFontEORFunction::run_task() {
     if (menu_font_upload_flags & 2) {
-        DCFlushRange(menu_font_palette, 128);
-        init_and_load_tlut(0, 2, 128, menu_font_palette);
+        // The entry count is passed as the byte count, so only the palette's first half is flushed.
+        DCFlushRange(menu_font_palette, MENU_FONT_PALETTE_ENTRIES);
+        init_and_load_tlut(0, 2, MENU_FONT_PALETTE_ENTRIES, menu_font_palette);
         menu_font_upload_flags &= 0xFFFFFFFD;
     }
     if (menu_font_upload_flags & 1) {
