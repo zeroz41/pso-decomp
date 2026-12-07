@@ -107,7 +107,7 @@ void TWindowMenuIconLine::build_mag_item_candidates(u16 kind) {
         n = player->inventory_objects->run_and_get_result(ids);
         for (i = 0; i < n; i++) {
             item = find_item_by_id(ids[i]);
-            if ((item != NULL) && (kind == item->get_item_type()) && (item->get_usable_action_flags(8, 0) != 0U)) {
+            if ((item != NULL) && (kind == item->get_item_type()) && (item->get_usable_action_flags(8, 0) != 0)) {
                 add_list_entry(item, ids[i]);
             }
         }
