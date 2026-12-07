@@ -44,7 +44,7 @@
 #include "ArrayCount.h"
 #include "pso/system/TextGroup.h"
 
-s32 TAdSinglePlyChrSelectGC::check_slot_flags(s32 slot, u32 mask) {
+u32 TAdSinglePlyChrSelectGC::check_slot_flags(s32 slot, u32 mask) {
     u32 flags;
     if (secondary_card_character_save_buffer != 0) {
         if (slot >= 7) {
@@ -675,7 +675,7 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
             if (get_card_slot_summary(card_index) != NULL) {
                 load_tables(card_index);
                 player_preview->request_state(2);
-                if ((TAdSinglePlyChrSelectGC::check_flag(1) != 0U) && (this->controllers_ready != 0)) {
+                if ((TAdSinglePlyChrSelectGC::check_flag(1) != 0) && (this->controllers_ready != 0)) {
                     this->show_flag_notice = 1;
                 }
             }
@@ -1149,7 +1149,7 @@ void TAdMultiPlyChrSelectGC::update_select() {
             load_tables(card_index);
             player_preview->set_status_value(card_index);
             player_preview->request_state(2);
-            if ((TAdSinglePlyChrSelectGC::check_slot_flags(card_index, 1) != 0U) && (this->controllers_ready != 0)) {
+            if ((TAdSinglePlyChrSelectGC::check_slot_flags(card_index, 1) != 0) && (this->controllers_ready != 0)) {
                 this->show_flag_notice = 1;
             }
         }

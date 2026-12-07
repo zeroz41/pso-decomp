@@ -379,7 +379,7 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
         if (get_card_slot_summary(this->cursor->selection_index()) != NULL) {
             load_tables(cursor->selection_index());
             player->request_state(2);
-            if (TAdSinglePlyChrSelectGC::check_flag(1) != 0U) {
+            if (TAdSinglePlyChrSelectGC::check_flag(1) != 0) {
                 flag_notice_shown = 1;
                 this->guide->set_line(
                     0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 5)));

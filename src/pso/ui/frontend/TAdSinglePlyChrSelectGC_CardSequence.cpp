@@ -2260,7 +2260,7 @@ void game_state_load(void) {
            sizeof(*active_character_save_record));
     load_quest_story_flags(0);
     if (TAdSinglePlyChrSelectGC::get_game_mode() == 0) {
-        if (TAdSinglePlyChrSelectGC::check_flag(1) != 0U) {
+        if (TAdSinglePlyChrSelectGC::check_flag(1) != 0) {
             TAdSinglePlyChrSelectGC::reset_character_data();
         } else {
             TPlyCharData *chr = selected_character_data;
@@ -2291,7 +2291,7 @@ s32 TAdSinglePlyChrSelectGC::apply_loaded_character(int verify_only) {
            sizeof(*active_character_save_record));
     load_quest_story_flags(0);
     if (TAdSinglePlyChrSelectGC::get_game_mode() == 0) {
-        if (TAdSinglePlyChrSelectGC::check_flag(1) != 0U) {
+        if (TAdSinglePlyChrSelectGC::check_flag(1) != 0) {
             TAdSinglePlyChrSelectGC::reset_character_data();
         } else {
             TPlyCharData *chr = selected_character_data;

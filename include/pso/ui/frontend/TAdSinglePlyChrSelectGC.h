@@ -66,7 +66,7 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     TAdGuideTxtGC *guide;          // 0x34
     static void try_load_system_file();
     static s32 wait_for_card_load(s32 chan);
-    static s32 check_slot_flags(s32 slot, u32 mask);
+    static u32 check_slot_flags(s32 slot, u32 mask);
     void cleanup();
     virtual void run_task();
     static s32 get_chr_select_state();
@@ -98,7 +98,7 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static void set_player_index(int a0);
     static void set_save_slot(int a0);
     static void clear_flags(s32 flags);
-    static s32 check_flag(s32 flags);
+    static u32 check_flag(s32 flags);
     static void set_state(int a0);
     static void set_chr_select_state(int a0);
     void *init_guild_card_tag();
