@@ -15,6 +15,8 @@ template <size_t size> struct TPlyText;
 class TPlyJoinGame;
 struct PlayerSyncRecord;
 struct G_ClientIDHeader;
+struct G_ResumeGame_6x72;
+struct G_SetQuestFlags_V2_V3_6x6F;
 struct AdxfHandle;
 struct extended_game_command_header;
 struct FloorObjectSetRow;
@@ -209,7 +211,7 @@ struct TLobby : public TObject {
     static void close_and_play_effect(int client, s32 local);
     // Members other code calls by their mangled names.
     static void add_lobby_members(TPlyJoinLobbyEntry *, int, int, int);
-    static void bswap_and_handle_packet(void *packet, int size);
+    static void bswap_and_handle_packet(G_SetQuestFlags_V2_V3_6x6F *packet, int client_id);
     static void bswap_header_fields(extended_game_command_header *header);
     static void bswap_player_data(PlayerSyncRecord *record);
     static void close_all_windows();
@@ -268,7 +270,7 @@ struct TLobby : public TObject {
     static void send_6x6E_sync_game_state(int);
     static void send_6x70_player_data(int);
     static void send_logout();
-    static void send_packet_60(void *packet);
+    static void send_packet_60(G_ResumeGame_6x72 *packet);
     static void send_position_update();
     static void send_room_change(int);
     static void send_selected_character();

@@ -482,7 +482,8 @@ LAYOUT_ASSERT(G_DonateToPhotonBlast_6x38Size, sizeof(G_DonateToPhotonBlast_6x38)
 // handle_6x72_resume_game closes the "joined" dialog and resumes them. Size checked:
 // init_6x72_resume_packet sets the header size to 1 word.
 struct G_ResumeGame_6x72 : game_subcommand {
-    struct G_UnusedHeader header;
+    // The client swaps the header through bswap_client_id_header.
+    struct G_ClientIDHeader header;
 };
 
 LAYOUT_ASSERT(G_ResumeGame_6x72Size, sizeof(G_ResumeGame_6x72) == 0x4);
@@ -1448,7 +1449,8 @@ LAYOUT_ASSERT(G_SetPosition_6x3FSize, sizeof(G_SetPosition_6x3F) == 0x18);
 // send_6x6F_quest_flags; received by handle_6x6F_set_quest_flags_v2. Size
 // checked: init_6x6F_quest_flags_packet sets the header size to sizeof / 4.
 struct G_SetQuestFlags_V2_V3_6x6F : game_subcommand {
-    struct G_UnusedHeader header;
+    // The client swaps the header through bswap_client_id_header.
+    struct G_ClientIDHeader header;
     u8 quest_flags[512];
 };
 
