@@ -314,7 +314,6 @@ struct TLobby : public TObject {
     static void update_ship_select_window();
     static void update_short_list();
     static void update_state();
-    static saddr get_object_count(void *);
     static u8 is_ready(void *);
     static void send_modify_trade_proposal(int);
     static void set_mode(void *, int);
