@@ -240,7 +240,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     texlist = 0;
     model = 0;
     VecCopy(&position, &boss6_type1_spawn_position);
-    copy_xyz(&rotation, (void *)boss6_type1_spawn_rotation);
+    copy_xyz(&rotation, const_cast<s32 *>(boss6_type1_spawn_rotation));
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
     init_collision_body_parts(this, TBoss6Type1::collision_body_parts, 7);
     update_position();

@@ -33,7 +33,7 @@ struct TAdYesNoBaseGC : public TObject {
     TWindowMessage *message_window;
     TWindowMenu *menu_window;
     TWindowMenu *create_menu_window();
-    void init_parts(void *position, void *size);
+    void init_parts(const NJS_POINT2 *position, const NJS_POINT2 *size);
 };
 
 LAYOUT_ASSERT(TAdYesNoBaseGC_size, sizeof(TAdYesNoBaseGC) == 0x48);
