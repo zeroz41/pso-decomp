@@ -5836,7 +5836,7 @@ void qst_op_gba_write_identifiers(void) {
 void qst_op_get_section_id() {
     TObjPlayer *player;
     u8 out_reg;
-    player = get_player_by_client_id((s32)((int)qst_args[0].i));
+    player = get_player_by_client_id(qst_args[0].i);
     out_reg = (u8)qst_args[1].i;
     if (player != 0U) {
         qst_registers[out_reg].i = (volatile unsigned long)player->get_section_id();

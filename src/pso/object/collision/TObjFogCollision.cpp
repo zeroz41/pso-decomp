@@ -315,7 +315,7 @@ void TObjFogCollisionPoison::play_poison_persistent_sound() {
 }
 
 void TObjFogCollisionPoison::record_poison_hit(u16 client) {
-    record_fog_collision_hit(client, this->set_params[0], (s32)((int)((u8)(this->set_params[1] == 0))));
+    record_fog_collision_hit(client, this->set_params[0], this->set_params[1] == 0);
 }
 
 void TObjFogCollisionPoison::apply_poison_damage(s32 client) {

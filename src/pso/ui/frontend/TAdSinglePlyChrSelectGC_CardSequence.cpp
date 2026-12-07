@@ -1135,7 +1135,7 @@ s32 start_character_file_write(void) {
     result = -1;
     character_save_card_slot = (s32)chr_select_state;
     if (chr_select_state < 2) {
-        TAdSinglePlyChrSelectGC::set_quest_download_server((int)((int)((s32)chr_select_state)));
+        TAdSinglePlyChrSelectGC::set_quest_download_server(chr_select_state);
         memcard_access_active = 1;
         result = ((s32)write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename,
                                                  character_save_file_buffer, character_save_file_block_count));
@@ -1150,7 +1150,7 @@ s32 begin_character_card_save(void) {
     result = -1;
     character_save_card_slot = (s32)chr_select_state;
     if (chr_select_state < 2) {
-        TAdSinglePlyChrSelectGC::set_quest_download_server((int)((s32)chr_select_state));
+        TAdSinglePlyChrSelectGC::set_quest_download_server(chr_select_state);
         memcard_access_active = 1;
         result = ((s32)write_card_file_protected(character_save_card_slot, pso_character_card_filename.filename,
                                                  character_save_file_buffer, character_save_file_block_count));
@@ -1923,7 +1923,7 @@ s32 TAdSinglePlyChrSelectGC::setup_player_battle_ctrls(void) {
     get_character_select_request_buffer();
     i = 0;
     do {
-        if (((get_player_by_client_id((s32)((int)i)) != NULL) && (((volatile long)is_technique_ready()) == 0)) &&
+        if (((get_player_by_client_id(i) != NULL) && (((volatile long)is_technique_ready()) == 0)) &&
             !is_challenge_quest_active()) {
             char_data = TAdSinglePlyChrSelectGC::get_char_index(i);
             if (char_data != NULL) {

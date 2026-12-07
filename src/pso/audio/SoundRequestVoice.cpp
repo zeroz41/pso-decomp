@@ -897,7 +897,7 @@ void SoundRequestVoice::update() {
             pitchDuration = 0;
             pitchSlide = (s32)pitchTarget;
         } else {
-            pitchSlide = (s32)((s32)(pitchTarget * (duration - remaining)) / duration);
+            pitchSlide = pitchTarget * (duration - remaining) / duration;
             pitchRemaining = (s32)(pitchRemaining - owner->get_ms());
         }
     }

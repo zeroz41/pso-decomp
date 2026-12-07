@@ -1784,7 +1784,7 @@ void TScene::tick_material_fmt2() {
                 uv->v += uv->dv;
                 if (fabs_float(uv->u) >= 1.0f || fabs_float(uv->v) >= 1.0f) {
                     if (uv->buffer != NULL) {
-                        uv->buffer->offset_position((s32)((s32)uv->u), (s32)((s32)uv->v));
+                        uv->buffer->offset_position((s32)uv->u, (s32)uv->v);
                     }
                     uv->u -= (f32)(s32)uv->u;
                     uv->v -= (f32)(s32)uv->v;
@@ -1818,7 +1818,7 @@ void TScene::tick_material_fmt2() {
                 uv->v += uv->dv;
                 if (uv->u >= 1.0f || uv->v >= 1.0f) {
                     if (uv->buffer != NULL) {
-                        uv->buffer->offset_position((s32)((s32)uv->u), (s32)((s32)uv->v));
+                        uv->buffer->offset_position((s32)uv->u, (s32)uv->v);
                     }
                     uv->u -= (f32)(s32)uv->u;
                     uv->v -= (f32)(s32)uv->v;

@@ -1768,7 +1768,7 @@ void TObjPlayer::begin_fall_reaction() {
     z = this->velocity.z;
     x = this->velocity.x;
     if (newton_sqrtf(__fmadds(x, x, z * z)) > 1e-05f) {
-        this->rotation.y = (s32)((s32)(player_radians_to_angle_scale * atan2_float(x, z)) + ANGLE_DEGREES(180));
+        this->rotation.y = (s32)(player_radians_to_angle_scale * atan2_float(x, z)) + ANGLE_DEGREES(180);
     }
     if (test_actor_flags(ACTOR_FLAG_DEAD)) {
         drop_items_on_death();

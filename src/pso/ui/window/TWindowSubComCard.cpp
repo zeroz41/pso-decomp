@@ -717,8 +717,8 @@ void TWindowSubComCard::run_task() {
         break;
     case 43:
         this->entry_list_window->shrink_to_selected_entry();
-        this->com_card_menu = this->create_option_list_window(
-            choice_selections.entries, (s32)((int)(this->entry_list_window->update_selected_entry())));
+        this->com_card_menu = this->create_option_list_window(choice_selections.entries,
+                                                              this->entry_list_window->update_selected_entry());
         this->state = 44U;
     case 44:
         if (this->com_card_menu->is_cancelled()) {
@@ -823,8 +823,8 @@ void TWindowSubComCard::run_task() {
     case 55:
         this->entry_list_window->shrink_to_selected_entry();
         option_record = get_character_save_record(0xFFFF);
-        this->com_card_menu = this->create_option_list_window(
-            option_record->choice_search.entries, (s32)((int)(this->entry_list_window->update_selected_entry())));
+        this->com_card_menu = this->create_option_list_window(option_record->choice_search.entries,
+                                                              this->entry_list_window->update_selected_entry());
         this->state = 56U;
     case 56:
         if (this->com_card_menu->is_cancelled()) {

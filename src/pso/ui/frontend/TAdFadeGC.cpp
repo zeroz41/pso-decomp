@@ -102,7 +102,7 @@ void TAdFadeGC::run_task() {
                 queue_destruction();
                 return;
             }
-            fade_color = (s32)((s32)(255.0f * new_opacity) << 24);
+            fade_color = (s32)(255.0f * new_opacity) << 24;
             break;
         }
         }

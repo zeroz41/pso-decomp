@@ -3624,8 +3624,8 @@ void TBoss1Dragon::update_burrow_inward_run(u32 reason, s32 state) {
                 this->moko_hill->start();
                 this->restorePosition();
                 this->rotation.y =
-                    (s32)((s32)(boss1_dragon_angle_units_per_radian * atan2_float(this->position.x, this->position.z)) +
-                          ANGLE_DEGREES(180));
+                    (s32)(boss1_dragon_angle_units_per_radian * atan2_float(this->position.x, this->position.z)) +
+                    ANGLE_DEGREES(180);
                 this->destination_direction.x = sin_table_lookup(this->rotation.y);
                 this->destination_direction.z = cos_table_lookup(this->rotation.y);
             }

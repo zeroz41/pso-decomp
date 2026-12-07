@@ -1092,13 +1092,13 @@ void TObjEneMorfos::state_damage(s32 ev) {
             if (flags & 0x20) {
                 morfos_flags = (s32)(flags & 0xFFFFFFDF);
                 if (this->try_enter_low_hp_state() == 0) {
-                    this->transition_enemy_state((s32)((s32)((int)(this->next_mode))));
+                    this->transition_enemy_state(this->next_mode);
                 }
             } else {
                 if (this->check_low_hp_trigger() != 0) {
-                    this->transition_enemy_state((s32)((s32)((int)(this->next_mode))));
+                    this->transition_enemy_state(this->next_mode);
                 } else if (this->try_enter_low_hp_state() == 0) {
-                    this->transition_enemy_state((s32)((s32)((int)(this->next_mode))));
+                    this->transition_enemy_state(this->next_mode);
                 }
             }
         }

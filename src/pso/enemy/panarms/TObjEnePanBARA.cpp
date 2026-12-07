@@ -1067,7 +1067,7 @@ void TObjEnePanBARA::update_call_partner() {
     }
     this->rotation.y = approach_angle_limited(
         this->rotation.y,
-        (int)((s32)__fmadds(6144.0f, sin_table_lookup((int)(this->action_timer << 12)), (f32)this->partner_angle)),
+        (s32)__fmadds(6144.0f, sin_table_lookup((int)(this->action_timer << 12)), (f32)this->partner_angle),
         ANGLE_DEGREES(24));
     if (!(this->action_timer & 0x3F)) {
         play_sound_effect(this->remap_sound_for_area(0x4003BC2D), &this->position, 0, 0);

@@ -91,8 +91,7 @@ void set_message_window_size(const void *extent, u32 rows) {
 }
 
 TWindowMessage *create_message_window_for_size(NJS_POINT2 *pos, NJS_POINT2 *size) {
-    return TWindowMessage::create(pos, (const f32 *)size,
-                                  (s32)((s32)((s32)round_away_from_zero((size->y - 20.0f) / 20.0f) + 2)));
+    return TWindowMessage::create(pos, (const f32 *)size, (s32)round_away_from_zero((size->y - 20.0f) / 20.0f) + 2);
 }
 
 TWindowMessage *TWindowMessage::create(const NJS_POINT2 *pos, const f32 *size, s32 rows) {

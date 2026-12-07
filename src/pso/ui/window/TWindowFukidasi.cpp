@@ -488,7 +488,7 @@ void TWindowFukidasi::set_text(const char *str, s32 flags) {
     entry->color = 0xFF000000;
     length = bounded_strlen(str, (u32)256);
     hide_ticks = (s16)__fmadds(3.3f, (f32)length, 55.5f);
-    if (TWindowSubStatusDisp::get_card_window_scale((int)((s32)client_index)) > 0.0f) {
+    if (TWindowSubStatusDisp::get_card_window_scale(client_index) > 0.0f) {
         open_tick = 0;
     }
     play_sound_effect(0x53705, 0, 0, 0);
