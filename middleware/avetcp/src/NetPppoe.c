@@ -454,9 +454,7 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
     u8 cmd;
     u16 id;
     u16 hdr;
-    u8 spare[2];
     PppoeSlot *p;
-    s16 t;
 
     NetMemcpy(&id, base + 4, 2);
     NetMemcpy(&cmd, base + 1, 1);
@@ -484,18 +482,12 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
         if (ret < 0) {
             break;
         }
-        {
-            u16 sz = p->frame_len;
-            t = post_send_message(p->frame.bytes, sz);
-        }
-        ret = t;
+        ret = send_frame(p, p->frame_len);
         if (ret != 0) {
             break;
         }
         p->state = 3;
-        get_time_ms((s32 *)&p->last);
-        p->timeout = 3000;
-        p->retries = 2;
+        restart_timer(p, 2, 3000);
         break;
     case 0x65:
         p = pppoe_find_slot_by_host_uniq(sub, id);
@@ -528,8 +520,7 @@ s16 handle_pppoe_discovery_frame(u8 *frame, u16 frame_len) {
             p->state = 5;
             ret = pppoe_send_discovery(p);
             if (ret >= 0) {
-                u16 sz = p->frame_len;
-                ret = post_send_message(p->frame.bytes, sz);
+                ret = send_frame(p, p->frame_len);
             }
             break;
         }
