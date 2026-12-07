@@ -1500,17 +1500,14 @@ void TBoss6Type2::call_mags_to_shoulders() {
     mags[1]->set_on_shoulder(1);
 }
 
-#pragma push
-#pragma optimization_level 2
-
 u16 TBoss6Type2::pick_target_client() {
     s32 count = TBoss6PlotFalz::sort_active_players();
     u16 id = NO_ENTITY_ID;
-    s32 i;
     if (count < 1) {
         return id;
     }
     if ((s32)berserk == 0) {
+        s32 i;
         for (i = 0; i < count; i++) {
             id = TBoss6PlotFalz::get_sorted_player(i);
             if (!TBoss6Type2::is_player_in_rock_area(id)) {
@@ -1521,6 +1518,7 @@ u16 TBoss6Type2::pick_target_client() {
             id = NO_ENTITY_ID;
         }
     } else {
+        s32 i;
         for (i = count - 1; i >= 0; i--) {
             id = TBoss6PlotFalz::get_sorted_player(i);
             if (!TBoss6Type2::is_player_in_rock_area(id)) {
@@ -1533,8 +1531,6 @@ u16 TBoss6Type2::pick_target_client() {
     }
     return id;
 }
-
-#pragma pop
 
 void TBoss6Type2::pick_action_clients(u16 *first, u16 *second) {
     s32 count = TBoss6PlotFalz::sort_active_players();
