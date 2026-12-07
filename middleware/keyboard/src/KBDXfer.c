@@ -14,7 +14,7 @@ KeyboardChannelState keyboard_pad_state_table[4];
 s32 keyboard_polling_disabled;
 
 static OSResetFunctionInfo keyboard_reset_func_info = {
-    (OSResetFunction)disable_all_channels, 127
+    disable_all_channels, 127
 };
 
 void init_pad_states(void) {
@@ -125,7 +125,7 @@ s32 reset_keyboard_port(s32 chan, KeyboardCallback callback) {
     return start_get_type_async(chan, 1, 3, detect_device_type);
 }
 
-s32 disable_all_channels(void) {
+BOOL disable_all_channels(BOOL final) {
     u32 mask;
     while ((mask = (u32)key_board_control_polling_channel_mask) != 0) {
         disable_channel_polling(__cntlzw(mask));
