@@ -13,10 +13,6 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "ArrayCount.h"
 
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
 ShortMailEntry short_mail_entries[8];
 s32 short_mail_next_id;
 int lobby_short_mail_entry_count;
@@ -180,7 +176,7 @@ void TLobby::send_simple_mail(s32 target_card_id, void *message) {
     GuildCardEntry *own_card;
     if (protocol_instance != NULL) {
         own_card = TWindowSubComCard::get_own_guild_card();
-        __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&mail.tag, &protocol_instance->m_guildcard_tag);
+        mail.tag = protocol_instance->m_guildcard_tag;
         strncpy(mail.name, own_card->get_name(), sizeof(own_card->name) - 1);
         mail.to_guildcard_number = target_card_id;
         // The game terminates the name as if it were 24 bytes long; the byte lands in the text.
