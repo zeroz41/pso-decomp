@@ -33,6 +33,11 @@ void NetIPv6ShutdownNeighborDiscovery(void) {
 }
 
 
+static inline void clear_router(Ipv6NdRouter *p) {
+    p->used = 0;
+    p->uses = 0;
+}
+
 s16 NetIPv6InitNeighborDiscovery(void) {
     s16 n;
     u8 *buf;
@@ -68,8 +73,7 @@ s16 NetIPv6InitNeighborDiscovery(void) {
         c->tag[0] = 'D';
         c->tag[1] = 'L';
         c->tag[2] = 'E';
-        c->used = 0;
-        c->uses = 0;
+        clear_router(c);
         c++;
     }
     n = g->nneighbors;
@@ -572,11 +576,6 @@ static inline Ipv6NdNeighbor *find_neighbor(Ipv6NdState *g, void *name) {
         }
     }
     return 0;
-}
-
-static inline void clear_router(Ipv6NdRouter *p) {
-    p->used = 0;
-    p->uses = 0;
 }
 
 static inline Ipv6NdRouter *forget_router(Ipv6NdState *g, void *name) {
