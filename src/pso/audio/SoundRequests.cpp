@@ -338,9 +338,7 @@ void update_lobby_subsystems() {
 // update_sound_request_slots does when there is neither a player nor a camera.
 // Name inferred from that role.
 void clear_sound_listener_position(void) {
-    sound_listener_position.z = 0.0f;
-    sound_listener_position.y = 0.0f;
-    sound_listener_position.x = 0.0f;
+    sound_listener_position.x = sound_listener_position.y = sound_listener_position.z = 0.0f;
 }
 
 s32 check_sound_admission_range(const Vec *pos) {
@@ -371,9 +369,7 @@ void update_sound_request_slots(void) {
         } else if (camera_ctrl_instance != NULL) {
             VecCopy(&sound_listener_position, &camera_ctrl_instance->pos);
         } else {
-            sound_listener_position.z = 0.0f;
-            sound_listener_position.y = 0.0f;
-            sound_listener_position.x = 0.0f;
+            sound_listener_position.x = sound_listener_position.y = sound_listener_position.z = 0.0f;
         }
         if (sound_request_expiry_suspended == 0) {
             for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {

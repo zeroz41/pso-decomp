@@ -63,11 +63,8 @@ void TItemWeaponFist::emit_marker_effects() {
 void TItemWeaponFist::transform_model_node() {
     ReflectionPlane plane;
     if ((get_model_node_counter() == 0) && (get_item_index() == 3) && (knuckle_second_hand_pass != 0)) {
-        plane.point.z = 0.0f;
-        plane.point.y = 0.0f;
-        plane.point.x = 0.0f;
-        plane.normal.z = 0.0f;
-        plane.normal.y = 0.0f;
+        plane.point.x = plane.point.y = plane.point.z = 0.0f;
+        plane.normal.y = plane.normal.z = 0.0f;
         plane.normal.x = 1.0f;
         reflect_matrix_in_plane(NULL, &plane);
     }

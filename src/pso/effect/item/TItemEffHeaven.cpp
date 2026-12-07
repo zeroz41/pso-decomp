@@ -24,9 +24,7 @@ TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target
     target = NULL;
     this->attacker = attacker;
     this->body_index = body_index;
-    position.z = 0.0f;
-    position.y = 0.0f;
-    position.x = 0.0f;
+    position.x = position.y = position.z = 0.0f;
     frame = 0;
     for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = NULL;

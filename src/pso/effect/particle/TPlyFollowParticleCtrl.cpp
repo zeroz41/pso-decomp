@@ -120,8 +120,7 @@ TParticleCtrl *create_attached_oneshot_emitter(void *owner, u16 target_id, s32 i
     if (target == NULL) {
         return NULL;
     }
-    direction.y = 0;
-    direction.x = 0;
+    direction.x = direction.y = 0;
     direction.z = -ANGLE_DEGREES(180);
     TParticleCtrl *particle = create_oneshot_particle_emitter(&target->center, &direction, id, 0x50);
     if (particle != NULL) {
@@ -186,9 +185,7 @@ PlayerFollowParticles::PlayerFollowParticles() {
     owner_id = NO_ENTITY_ID;
     for (i = 0; i < ARRAY_COUNT(contact_points); i++) {
         p = &contact_points[i];
-        p->z = 0.0f;
-        p->y = 0.0f;
-        p->x = 0.0f;
+        p->x = p->y = p->z = 0.0f;
     }
 }
 

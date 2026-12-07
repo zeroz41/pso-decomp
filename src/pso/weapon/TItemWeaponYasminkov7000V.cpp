@@ -26,9 +26,7 @@ TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, TItemData 
     impact_callback = spawn_weapon_impact_effect;
     shot_speed = 20.0f;
     state = 0;
-    model_offset.z = 0.0f;
-    model_offset.y = 0.0f;
-    model_offset.x = 0.0f;
+    model_offset.x = model_offset.y = model_offset.z = 0.0f;
 }
 
 TItemWeaponYasminkov7000V::~TItemWeaponYasminkov7000V() {}

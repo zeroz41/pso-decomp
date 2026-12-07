@@ -239,8 +239,7 @@ void draw_ui_sprite_opaque(s32 sprite_id, const vec2f *position, const vec2f *sc
 void draw_ui_sprite(s32 sprite_id, const vec2f *position, f32 depth, f32 alpha) {
     vec2f scale;
     if (!(alpha <= 0.0f)) {
-        scale.y = 1.0f;
-        scale.x = 1.0f;
+        scale.x = scale.y = 1.0f;
         draw_ui_sprite_scaled(sprite_id, position, &scale, depth, alpha);
     }
 }
@@ -256,9 +255,7 @@ void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *sc
     NJS_ARGB tint;
     if (!(alpha <= 0.0f)) {
         tint.a = alpha;
-        tint.b = brightness;
-        tint.g = brightness;
-        tint.r = brightness;
+        tint.r = tint.g = tint.b = brightness;
         draw_ui_sprite_tinted(sprite_id, (vec2f *)position, (vec2f *)scale, &tint, depth);
     }
 }

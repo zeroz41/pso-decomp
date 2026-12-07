@@ -140,6 +140,5 @@ void disp_data_part2::clear() {
     for (i = 0; i < ARRAY_COUNT(appearance_data); i++) {
         appearance_data[i] = 0;
     }
-    proportions.y = 0.0f;
-    proportions.x = 0.0f;
+    proportions.x = proportions.y = 0.0f;
 }

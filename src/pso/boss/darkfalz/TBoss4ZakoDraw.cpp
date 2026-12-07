@@ -106,8 +106,7 @@ void draw_boss4_zako_entries() {
         post_translate_matrix(&v.x);
         rotate_matrix_y(0, e->rotation_y + rot);
         NJS_ARGB col;
-        col.b = zako_fade_color;
-        col.g = zako_fade_color;
+        col.g = col.b = zako_fade_color;
         col.a = __fmadds(zako_draw_height, k, zako_fade_color);
         col.r = zako_fade_color;
         set_constant_material(&col);

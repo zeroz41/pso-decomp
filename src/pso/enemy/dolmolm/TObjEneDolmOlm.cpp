@@ -847,8 +847,7 @@ void TObjEneDolmOlm::request_stand_action() {
 
 s32 TObjEneDolmOlm::check_path_ahead(s32 angle, f32 speed) {
     Vec stack;
-    stack.y = 0.0f;
-    stack.x = 0.0f;
+    stack.x = stack.y = 0.0f;
     stack.z = __fmadds(2.0f, speed, bodies->radius);
     push_matrix_from(&identity_matrix);
     rotate_matrix_y(0, angle);

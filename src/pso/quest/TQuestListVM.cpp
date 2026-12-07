@@ -49,8 +49,7 @@ u32 quest_decrypt_result_size;
 TQuestListVM *quest_list_vm_instance;
 
 void seed_download_rng(s32 seed) {
-    download_rng_seed_pair[1] = seed;
-    download_rng_seed_pair[0] = seed;
+    download_rng_seed_pair[0] = download_rng_seed_pair[1] = seed;
 }
 
 void TWindowMenuIconLine::disable_cancel() {

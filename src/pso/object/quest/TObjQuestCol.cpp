@@ -387,9 +387,7 @@ Vec quest_col_apc_warp_target_pos;
 TObjQuestColApcINW::TObjQuestColApcINW(TObject *parent, ObjectSetData *set_data) : TObjQuestColBase(parent, set_data) {
     m_name = quest_col_apc_inw_name;
     party_radius = scale.y;
-    warp_pos.z = 0.0f;
-    warp_pos.y = 0.0f;
-    warp_pos.x = 0.0f;
+    warp_pos.x = warp_pos.y = warp_pos.z = 0.0f;
 }
 
 int TObjQuestColApcINW::is_triggered() {

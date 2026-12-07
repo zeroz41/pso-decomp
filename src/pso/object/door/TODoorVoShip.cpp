@@ -49,10 +49,7 @@ TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapOb
     view_range = 400.0f;
     model_radius = 200.0f;
     light_flags = SEAL_LIGHTS;
-    light_color.b = 0.0f;
-    light_color.g = 0.0f;
-    light_color.r = 0.0f;
-    light_color.a = 0.0f;
+    light_color.a = light_color.r = light_color.g = light_color.b = 0.0f;
     if (get_story_flag(0x2C) != 0) {
         light_flags &= ~SEAL_LIGHT_1;
     }

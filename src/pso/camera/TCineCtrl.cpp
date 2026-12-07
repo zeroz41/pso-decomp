@@ -41,9 +41,7 @@ void TCineCtrl::begin_letterbox_show(Callback on_done) {
         instance->on_done = on_done;
         instance->alpha = 0.0f;
         instance->bar_height = 0.0f;
-        instance->rgba.b = 0;
-        instance->rgba.g = 0;
-        instance->rgba.r = 0;
+        instance->rgba.r = instance->rgba.g = instance->rgba.b = 0;
         instance->state = STATE_SHOW;
     }
 }
@@ -70,9 +68,7 @@ void TCineCtrl::begin_letterbox_hide(Callback on_done) {
         instance->on_done = on_done;
         instance->alpha = 255.0f;
         instance->bar_height = 70.0f;
-        instance->rgba.b = 0;
-        instance->rgba.g = 0;
-        instance->rgba.r = 0;
+        instance->rgba.r = instance->rgba.g = instance->rgba.b = 0;
         instance->state = STATE_HIDE;
     }
 }

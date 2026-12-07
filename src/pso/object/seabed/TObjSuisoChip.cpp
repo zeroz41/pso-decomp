@@ -547,8 +547,7 @@ TObjSuisoChip::TObjSuisoChip(TObjBase *owner, TObjChipParams *params) : TObjChip
         rotation_y = owner->rotation.y;
     } else {
         origin.y = 0.0f;
-        origin.y = 0.0f;
-        origin.x = 0.0f;
+        origin.x = origin.y = 0.0f;
         rotation_y = 0;
     }
     hide_chips = 0;
@@ -562,8 +561,7 @@ TObjSuisoChip::TObjSuisoChip(TObjBase *owner, TObjChipSpawnParams *params) : TOb
         rotation_y = owner->rotation.y;
     } else {
         origin.y = 0.0f;
-        origin.y = 0.0f;
-        origin.x = 0.0f;
+        origin.x = origin.y = 0.0f;
         rotation_y = 0;
     }
     hide_chips = 0;

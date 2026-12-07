@@ -91,8 +91,7 @@ void TObjCMHexTile::run_task() {
     case 1:
         alpha = 1.0f;
         scale = 1.0f;
-        offset.y = 0.0f;
-        offset.x = 0.0f;
+        offset.x = offset.y = 0.0f;
         break;
     case 2:
         scale += scale_rate;

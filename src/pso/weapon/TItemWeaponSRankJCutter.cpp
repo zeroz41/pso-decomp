@@ -21,10 +21,7 @@ void init_slicer_launch_state(SlicerLaunchState *s) {
     s->attack_kind = -1;
     s->combo_stage = -1;
     s->damage_multiplier = 1.0f;
-    s->color.b = 0.0f;
-    s->color.g = 0.0f;
-    s->color.r = 0.0f;
-    s->color.a = 0.0f;
+    s->color.a = s->color.r = s->color.g = s->color.b = 0.0f;
     s->spin_velocity = -ANGLE_DEGREES(60);
 }
 

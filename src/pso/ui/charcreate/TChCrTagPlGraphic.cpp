@@ -124,8 +124,7 @@ void TChCrTagPlGraphic::draw_class_illustration() {
     if (!(m_alpha <= 0.0f)) {
         copy_vec2(&position, &pos);
         value = m_scale;
-        size.y = value;
-        size.x = value;
+        size.x = size.y = value;
         alpha = m_alpha;
         id = m_index * 2 + 0x66;
         draw_ui_sprite_shaded(id, &position, &size, m_depth, alpha, alpha);

@@ -123,21 +123,11 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
 
 void TItemMagSub::reset() {
     VecCopy((Vec *)translation_offset, &owner->body_center);
-    rotation_phase[2] = 0;
-    rotation_phase[1] = 0;
-    rotation_phase[0] = 0;
-    drift_phase[2] = 0;
-    drift_phase[1] = 0;
-    drift_phase[0] = 0;
-    translation_phase[2] = 0;
-    translation_phase[1] = 0;
-    translation_phase[0] = 0;
-    drift_offset[2] = 0.0f;
-    drift_offset[1] = 0.0f;
-    drift_offset[0] = 0.0f;
-    rotation_delta[2] = 0;
-    rotation_delta[1] = 0;
-    rotation_delta[0] = 0;
+    rotation_phase[0] = rotation_phase[1] = rotation_phase[2] = 0;
+    drift_phase[0] = drift_phase[1] = drift_phase[2] = 0;
+    translation_phase[0] = translation_phase[1] = translation_phase[2] = 0;
+    drift_offset[0] = drift_offset[1] = drift_offset[2] = 0.0f;
+    rotation_delta[0] = rotation_delta[1] = rotation_delta[2] = 0;
     motion = NULL;
 }
 
@@ -218,9 +208,7 @@ void TItemMagSub::update_transition() {
         clear_flags(0x18);
         memset(rotation_delta, 0, sizeof(rotation_delta));
         memset(drift_phase, 0, sizeof(drift_phase));
-        drift_offset[2] = 0.0f;
-        drift_offset[1] = 0.0f;
-        drift_offset[0] = 0.0f;
+        drift_offset[0] = drift_offset[1] = drift_offset[2] = 0.0f;
     }
     update_follow();
 }
@@ -432,9 +420,7 @@ void TItemMagSub::apply_node_oscillation(void *node) {
 void TItemMagSub::reset_oscillation(s32 from, s32 to) {
     memset(rotation_delta, 0, sizeof(rotation_delta));
     memset(drift_phase, 0, sizeof(drift_phase));
-    drift_offset[2] = 0.0f;
-    drift_offset[1] = 0.0f;
-    drift_offset[0] = 0.0f;
+    drift_offset[0] = drift_offset[1] = drift_offset[2] = 0.0f;
 }
 
 void TItemMagSub::clear_optional_oscillation_flag(TObject *sub) {

@@ -32,13 +32,8 @@ const char *dummy_key_cave01_sound_class_name = "TODummyKeyCave01Sound";
 TODummyKeyCave01::TODummyKeyCave01(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = dummy_key_cave01_class_name;
     apply_object_set_data(set_data);
-    color.b = 1.0f;
-    color.g = 1.0f;
-    color.r = 1.0f;
-    color.a = 1.0f;
-    key_offset.z = 0.0f;
-    key_offset.y = 0.0f;
-    key_offset.x = 0.0f;
+    color.a = color.r = color.g = color.b = 1.0f;
+    key_offset.x = key_offset.y = key_offset.z = 0.0f;
     pulse_rising = 1;
     init_from_set_data();
     key_angle = 0;

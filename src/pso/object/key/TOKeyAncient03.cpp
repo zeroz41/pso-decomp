@@ -55,9 +55,7 @@ TOKeyAncient03::TOKeyAncient03(TObject *parent, ObjectSetData *set_data) : TOKey
     glow_color.g = 1.0f;
     glow_color.b = 1.0f;
     glow_rising = 0;
-    scale.z = 0.0f;
-    scale.y = 0.0f;
-    scale.x = 0.0f;
+    scale.x = scale.y = scale.z = 0.0f;
 }
 
 TOKeyAncient03::~TOKeyAncient03() {}

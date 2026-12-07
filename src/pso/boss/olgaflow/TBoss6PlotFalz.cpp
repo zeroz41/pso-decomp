@@ -950,9 +950,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     VecCopy(&prev_position, VecCopy(&home_position, VecCopy(&center, &position)));
     VecCopy(&body_center, &position);
-    velocity.z = 0.0f;
-    velocity.y = 0.0f;
-    velocity.x = 0.0f;
+    velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
     base_params = register_boss(44);
     attack_params = dispatch_shared_handler_b(44);

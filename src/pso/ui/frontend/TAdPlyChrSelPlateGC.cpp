@@ -51,9 +51,7 @@ void TAdPlyChrSelPlateGC::run_task() {
     for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
         if (plate_shown[i] != 0) {
             if (plate_shown[i] == -1) {
-                plate_color[i].argb.g = 0xFF;
-                plate_color[i].argb.r = 0xFF;
-                plate_color[i].argb.a = 0xFF;
+                plate_color[i].argb.a = plate_color[i].argb.r = plate_color[i].argb.g = 0xFF;
                 plate_color[i].argb.b = 0x22;
                 plate_shown[i] = 1;
             } else {

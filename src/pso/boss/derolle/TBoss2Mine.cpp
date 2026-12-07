@@ -384,8 +384,7 @@ void TBoss2Mine::render() {
         model_render_flags |= 0x20;
         NJS_ARGB color = boss2_mine_render_color;
         f32 f = -(f32)(flash_level >> 16) / 255.0f;
-        color.b = f;
-        color.g = f;
+        color.g = color.b = f;
         color.r = -f;
         set_constant_material(&color);
         draw_chunk_object(model);
