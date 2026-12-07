@@ -2277,7 +2277,7 @@ s32 dispatch_by_window_mode(TWindowDD *window, u32 window_mode, s32 entry_id, s3
 }
 
 s32 TWindowDD::get_word_select_context() {
-    s32 area;
+    floor_area area;
     area = get_current_floor_area();
     if (area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
         return 1;

@@ -217,7 +217,7 @@ void TScene::load_scene_data(const char *name) {
 
 void TScene::load_scene_rel_file(const char *name) {
     char id[40];
-    s32 area;
+    floor_area area;
     s32 size;
     area = get_current_floor_area();
     scene_material_root = NULL;
@@ -278,7 +278,7 @@ void TScene::load_supplementary_t_rel(const char *name) {
 
 void TScene::load_map_texture_archive(const char *name) {
     char filename[32];
-    s32 area;
+    floor_area area;
     s32 size;
     s16 *lobby_buffer;
     s16 *buffer;
@@ -1895,7 +1895,7 @@ void set_current_floor_area(s32 floor) {
 }
 
 s32 is_boss_area() {
-    s32 area = get_current_floor_area();
+    floor_area area = get_current_floor_area();
     s32 i = 0;
     while (boss_area_id_table[i] != -1) {
         if (area == boss_area_id_table[i++])
@@ -1915,7 +1915,7 @@ s32 is_warp_excluded_area(s32 area) {
 
 s32 TContainerAncient01::is_global_state_in_table() {
     GroupSelectionAreaList t = group_selection_area_id_table;
-    s32 area = get_current_floor_area();
+    floor_area area = get_current_floor_area();
     s32 i;
     for (i = 0; t.areas[i] != -1;) {
         if (area == t.areas[i++]) {

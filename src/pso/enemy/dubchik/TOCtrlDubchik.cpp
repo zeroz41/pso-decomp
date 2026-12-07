@@ -294,7 +294,7 @@ void TOCtrlDubchik::complete_and_destroy() {
 }
 
 void TOCtrlDubchik::kill_room_dubchiks() {
-    s32 area;
+    floor_area area;
     s32 i;
     TObjEnemy *p;
     spawn_particle_effect(&position, 69);

@@ -63,7 +63,7 @@ extern char particle_texture_file_name[];
 
 void load_particle_entry_resources(void) {
     char name[32];
-    s32 area;
+    floor_area area;
     memset(name, 0, sizeof(name));
     strcpy(name, particle_entry_file_name);
     area = get_current_floor_area();
