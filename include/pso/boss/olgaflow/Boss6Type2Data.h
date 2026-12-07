@@ -14,11 +14,7 @@ struct ParticleAttachment {
     s32 node;
 };
 
-struct MotionIndexBlock {
-    s32 a;
-    s32 b;
-    s32 rest[7];
-};
+struct MotionIndexBlock;
 
 struct CollisionBodyNode {
     s32 kind;

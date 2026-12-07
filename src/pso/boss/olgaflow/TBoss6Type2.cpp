@@ -769,9 +769,9 @@ void TBoss6Type2MotionTrack::copy_from(TBoss6Type2MotionTrack *src) {
 
 void TBoss6Type2::init_motion_entries() {
     s32 i;
-    TBoss6Type2::copy_block((MotionIndexBlock *)&motion_index, &boss6_type2_zero_motion_block);
+    TBoss6Type2::copy_block(&motion_state, &boss6_type2_zero_motion_block);
     for (i = 0; i < get_motion_track_count(); i++) {
-        TBoss6Type2MotionTrack *e = &motion_tracks[i];
+        TBoss6Type2MotionTrack *e = &motion_state.motion_tracks[i];
         NJS_MOTION *motion;
         e->copy_from((TBoss6Type2MotionTrack *)&boss6_type2_motion_entry_transform);
         motion = get_bml_motion(archive, TBoss6Type2::motion_table[0].motion[i]);
@@ -789,7 +789,7 @@ void TBoss6Type2::update_motion_tracks() {
 
     for (i = 0; i < get_motion_track_count(); i++) {
         if (i != get_main_motion_track()) {
-            e = &motion_tracks[i];
+            e = &motion_state.motion_tracks[i];
             n = (f32)e->motion->nbFrame;
             e->frame += e->speed;
             if (e->frame >= n) {
@@ -802,10 +802,10 @@ void TBoss6Type2::update_motion_tracks() {
             }
         }
     }
-    e = &motion_tracks[get_main_motion_track()];
+    e = &motion_state.motion_tracks[get_main_motion_track()];
     n = (f32)e->motion->nbFrame;
     e->frame += e->speed;
-    switch (motion_mode) {
+    switch (motion_state.motion_mode) {
     case 0:
         if (e->frame >= n) {
             e->frame -= n;
@@ -817,7 +817,7 @@ void TBoss6Type2::update_motion_tracks() {
         lim = n - 1.0f;
         if (e->frame >= lim) {
             e->frame = lim;
-            change_motion(TBoss6Type2::motion_table[motion_index].next);
+            change_motion(TBoss6Type2::motion_table[motion_state.motion_index].next);
         }
         break;
     }
@@ -829,14 +829,14 @@ void TBoss6Type2::update_motion_tracks() {
 }
 
 void TBoss6Type2::change_motion(s32 motion) {
-    if (motion != -1 && motion != motion_index) {
+    if (motion != -1 && motion != motion_state.motion_index) {
         TBoss6Type2Motion *ent;
         s32 i;
-        motion_index = motion;
+        motion_state.motion_index = motion;
         ent = &TBoss6Type2::motion_table[motion];
-        motion_mode = ent->mode;
+        motion_state.motion_mode = ent->mode;
         for (i = 0; i < get_motion_track_count(); i++) {
-            TBoss6Type2MotionTrack *e = &motion_tracks[i];
+            TBoss6Type2MotionTrack *e = &motion_state.motion_tracks[i];
             NJS_MOTION *next = get_bml_motion(archive, ent->motion[i]);
             e->blend = e->blend_step;
             e->prev_motion = e->motion;
@@ -881,25 +881,27 @@ void TBoss6Type2::draw_body_models() {
                     TBoss6PlotFalz::set_fade_material_color(a);
                 }
                 set_texture_list(texlist);
-                if (0.0f == motion_tracks[0].blend) {
+                if (0.0f == motion_state.motion_tracks[0].blend) {
                     if (done != 0) {
-                        draw_model_motion(model, motion_tracks[0].motion, motion_tracks[0].frame);
+                        draw_model_motion(model, motion_state.motion_tracks[0].motion,
+                                          motion_state.motion_tracks[0].frame);
                     } else {
                         capture->install();
-                        draw_model_motion(model, motion_tracks[0].motion, motion_tracks[0].frame);
+                        draw_model_motion(model, motion_state.motion_tracks[0].motion,
+                                          motion_state.motion_tracks[0].frame);
                         capture->clear();
                         done = 1;
                     }
                 } else {
-                    link.motion[0] = (NJS_MOTION *)motion_tracks[0].prev_motion;
-                    link.frame[0] = motion_tracks[0].prev_frame;
-                    link.motion[1] = (NJS_MOTION *)motion_tracks[0].motion;
-                    link.frame[1] = motion_tracks[0].frame;
+                    link.motion[0] = (NJS_MOTION *)motion_state.motion_tracks[0].prev_motion;
+                    link.frame[0] = motion_state.motion_tracks[0].prev_frame;
+                    link.motion[1] = (NJS_MOTION *)motion_state.motion_tracks[0].motion;
+                    link.frame[1] = motion_state.motion_tracks[0].frame;
                     if (done != 0) {
-                        draw_model_blend_motion(model, &link, motion_tracks[0].blend);
+                        draw_model_blend_motion(model, &link, motion_state.motion_tracks[0].blend);
                     } else {
                         capture->install();
-                        draw_model_blend_motion(model, &link, motion_tracks[0].blend);
+                        draw_model_blend_motion(model, &link, motion_state.motion_tracks[0].blend);
                         capture->clear();
                         done = 1;
                     }
