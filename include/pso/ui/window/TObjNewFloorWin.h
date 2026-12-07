@@ -27,5 +27,6 @@ public:
 LAYOUT_ASSERT(TObjNewFloorWin_size, sizeof(TObjNewFloorWin) == 0x50);
 
 void close_current_window(void);
+TObjNewFloorWin *create_new_floor_windows(TObject *parent);
 
 #endif

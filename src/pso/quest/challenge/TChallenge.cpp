@@ -20,6 +20,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/quest/challenge/ChallengeMode.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
+#include "pso/ui/window/TObjNewFloorWin.h"
 #include "pso/quest/TQuestListOnline.h"
 #include "pso/object/TObjTombstone.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -906,7 +907,7 @@ void TChallenge::update_battle_cleanup_flag() {
 void TChallenge::create_time_window() {
     spawn_challenge_tombstones();
     create_ch_time_win(tl_07);
-    ((TLobby *)tl_07)->create_new_floor_windows();
+    create_new_floor_windows(tl_07);
     if (challenge_mode_state.solo_play_notice_shown == 0) {
         TObjSoloPlayWin::create((TObject *)tl_07);
     }

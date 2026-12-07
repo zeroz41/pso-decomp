@@ -215,7 +215,6 @@ struct TLobby : public TObject {
     void destroy_matching_children();
     static void send_compressed_packet_6c(s32 client_id);
     static void send_cmd_6B(s32 client_id);
-    u8 *create_new_floor_windows();
     static void append_float_value(s32 reg);
     static void append_int_param(s32 reg);
     static void send_simple_mail(s32 target_card_id, void *message);

@@ -27,21 +27,21 @@ void close_current_window(void) {
     TWindowCtrl::close_active_window();
 }
 
-u8 *TLobby::create_new_floor_windows() {
+TObjNewFloorWin *create_new_floor_windows(TObject *parent) {
     TObjNewFloorWin *last;
     s32 i;
     if (!is_split_screen()) {
-        return (u8 *)new TObjNewFloorWin(this, -1);
+        return new TObjNewFloorWin(parent, -1);
     }
     last = NULL;
     i = 0;
     do {
         if (get_player_by_client_id(i) != NULL) {
-            last = new TObjNewFloorWin(this, i);
+            last = new TObjNewFloorWin(parent, i);
         }
         i++;
     } while (i < 4);
-    return (u8 *)last;
+    return last;
 }
 
 TObjNewFloorWin::TObjNewFloorWin(TObject *object, s32 client_id) : TObject(object) {

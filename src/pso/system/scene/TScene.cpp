@@ -530,7 +530,7 @@ TScene::TScene(TObject *parent) : TObject(parent) {
     initialize_materials();
     if ((get_current_floor_area() == AREA_FOREST1) && (texture_wave_resource != NULL) &&
         (scene_material_root != NULL) && (scene_material_root->texlist != NULL)) {
-        TScene::create_texture_wave_tasks(this);
+        create_texture_wave_tasks();
     }
     init_material_nodes();
 }
@@ -747,10 +747,10 @@ s32 load_texture_sequence_frame(void *task, SceneMaterialCycle *c) {
     return 0;
 }
 
-void TScene::create_texture_wave_tasks(TObject *parent) {
+void TScene::create_texture_wave_tasks() {
     TextureWaveEntry *e = *texture_wave_resource;
     do {
-        new TEF_PvrWave(parent, e->image, e->displacement_map, e->texture_index);
+        new TEF_PvrWave(this, e->image, e->displacement_map, e->texture_index);
         e++;
     } while (e->texture_index >= 0);
 }

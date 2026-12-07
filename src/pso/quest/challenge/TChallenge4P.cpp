@@ -32,6 +32,7 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/ui/window/TObjNewFloorWin.h"
 #include "IntLimits.h"
 #include "ArrayCount.h"
 
@@ -763,7 +764,7 @@ void spawn_player_tombstones2() {
 void TChallenge4P::create_time_window() {
     spawn_player_tombstones2();
     create_ch_time_win(tl_07);
-    ((TLobby *)tl_07)->create_new_floor_windows();
+    create_new_floor_windows(tl_07);
     if (challenge4p_mode_state.solo_play_notice_shown == 0) {
         TObjSoloPlayWin::create(tl_07);
     }
