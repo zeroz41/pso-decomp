@@ -159,7 +159,7 @@ RadarMarker radar_marker_buffer[128];
 RadarMapViewState radar_map_view_state[3];
 s16 *TRaderMapCore::floor_discovery_table[FLOOR_COUNT];
 
-TUnk_804C88A8::~TUnk_804C88A8() {}
+TRaderMapUnusedObject::~TRaderMapUnusedObject() {}
 
 NJS_OBJECT *TRaderMapCore::init_map_ptr(const s32 *, s32 index) {
     return get_bml_model(radar_frame_model_resource, index);

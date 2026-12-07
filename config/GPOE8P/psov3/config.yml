@@ -1828,7 +1828,7 @@ force_active:
   - __ct__13TObjWarnChimeFP7TObject
   - __ct__17TCameraDebugOrbitFv
   - __ct__15TCameraScriptedFv
-  - __ct__13TUnk_8048DF58Fv
+  - __ct__22TGlobalNewDeleteObjectFv
   - __ct__19TItemEffEquipAnchorFP7TObjectUsl
   - __ct__13TItemToolMateFP7TObjectPUc
   - __ct__16TItemToolMagCellFP7TObjectPUc
@@ -2214,7 +2214,7 @@ force_active:
   - __dt__15TCameraScriptedFv
   - __dt__18TCameraWatchPlayerFv
   - __dt__16TCameraDebugViewFv
-  - __dt__13TUnk_8048DF58Fv
+  - __dt__22TGlobalNewDeleteObjectFv
   - __dt__15TObjFreezeShellFv
   - __dt__17TLightGlareSwitchFv
   - __dt__11TLightGlareFv
@@ -3017,7 +3017,7 @@ force_active:
   - __vt__17TCameraDebugOrbit
   - __vt__15TCameraScripted
   - __vt__16TCameraDebugView
-  - __vt__13TUnk_8048DF58
+  - __vt__22TGlobalNewDeleteObject
   - __vt__15TObjFreezeShell
   - __vt__17TLightGlareSwitch
   - __vt__11TLightGlare

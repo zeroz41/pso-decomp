@@ -17,11 +17,11 @@ u8 *alloc_zeroed_array(s32 count, s32 size);
 
 void debug_printf(const char *format, ...);
 
-class TUnk_8048DF58 : public TObject {
+class TGlobalNewDeleteObject : public TObject {
 public:
-    TUnk_8048DF58() : TObject(0) {}
+    TGlobalNewDeleteObject() : TObject(0) {}
 
-    virtual ~TUnk_8048DF58() {}
+    virtual ~TGlobalNewDeleteObject() {}
 };
 
 #endif
