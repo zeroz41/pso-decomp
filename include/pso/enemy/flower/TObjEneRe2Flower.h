@@ -77,8 +77,8 @@ void load_re2_flower_resources(void);
 struct NpcAnimationBinding;
 struct TObjMotionAction;
 
-// The flower's shared tables and literals. FlowerRe2Data.cpp defines the names, the binding and the
-// stat block ids; TObjEneRe2FlowerStates.cpp the float tuning;
+// The flower's shared tables and literals. FlowerRe2Data.cpp defines the names, the binding, the
+// stat block ids and the curse's hit; TObjEneRe2FlowerStates.cpp the float tuning;
 // TObjEneRe2Flower.cpp the motion table and the chunk node callback's state.
 extern TObjMotionAction re2_flower_animation_descriptors[8];
 extern const NpcAnimationBinding re2_flower_animation_binding;
@@ -98,6 +98,8 @@ extern const u32 re2_flower_base_stat_ids[3];
 extern const u32 re2_flower_attack_stat_ids[3];
 extern const u32 re2_flower_resist_stat_ids[3];
 extern const u32 re2_flower_param_ids[3];
+// The curse's hit on a target that is not a player.
+extern const DirectAttackPayload flower_curse_attack[1];
 
 extern const f32 re2_flower_lose_target_distance;
 extern const f32 re2_flower_attack_distance;

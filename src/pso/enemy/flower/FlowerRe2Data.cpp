@@ -4,8 +4,12 @@
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/enemy/flower/TObjEneRe2Flower.h"
 #include "pso/enemy/flower/TObjEneRe2FlowerShared.h"
+#include "pso/object/base/AttackKind.h"
 
 // The flower enemy's constant tables (TObjEneRe2Flower and TObjEneDD read them).
+
+// The curse's hit on a target that is not a player (state_curse).
+const DirectAttackPayload flower_curse_attack[1] = { { ATTACK_KIND_PARALYSIS, 0 } };
 
 // The normal and rare variants' self-destruct blast (state_self_destruct hands it to setup_attack_at_owner).
 __declspec(section ".rodata") DragonAttackParams enemy_dd_attack_param_block ATTRIBUTE_ALIGN(4) = {

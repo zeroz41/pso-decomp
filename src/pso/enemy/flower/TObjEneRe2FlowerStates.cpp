@@ -97,9 +97,6 @@ void TObjEneRe2Flower::state_die(s32 reason) {
     }
 }
 
-// The curse's hit on a target that is not a player.
-const DirectAttackPayload flower_curse_attack[1] = { { ATTACK_KIND_PARALYSIS, 0 } };
-
 void TObjEneRe2Flower::state_damaged(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
