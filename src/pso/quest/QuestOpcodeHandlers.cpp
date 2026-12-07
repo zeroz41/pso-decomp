@@ -1955,14 +1955,11 @@ void qst_op_stack_pushm(u8 regs, s32 count) {
     }
 }
 
-void qst_op_stack_popm(s32 regs, s32 count) {
-    s32 n = count;
-    u8 j = regs + count;
-    while (n > 0) {
-        int v = qst_call_stack_pop();
-        j--;
-        qst_registers[j].i = v;
-        n--;
+void qst_op_stack_popm(u8 regs, s32 count) {
+    s32 i;
+    regs += count;
+    for (i = count; i > 0; i--) {
+        qst_registers[--regs].i = qst_call_stack_pop();
     }
 }
 
@@ -4353,16 +4350,16 @@ void qst_op_get_chara_class(u8 slot_reg, u8 dst) {
     }
 }
 
-void qst_op_take_slot_meseta(s32 regs, s32 dst) {
-    TObjPlayer *player = get_player_by_client_id(qst_registers[(u8)regs++].i);
+void qst_op_take_slot_meseta(u8 regs, u8 dst) {
+    TObjPlayer *player = get_player_by_client_id(qst_registers[regs++].i);
     if (player != NULL) {
-        if (player->try_spend_actor_meseta(qst_registers[(u8)regs].i) != 0) {
-            qst_registers[(u8)dst].i = 1;
+        if (player->try_spend_actor_meseta(qst_registers[regs].i) != 0) {
+            qst_registers[dst].i = 1;
         } else {
-            qst_registers[(u8)dst].i = 0;
+            qst_registers[dst].i = 0;
         }
     } else {
-        qst_registers[(u8)((u8)dst + 1)].i = 0;
+        qst_registers[++dst].i = 0;
     }
 }
 
