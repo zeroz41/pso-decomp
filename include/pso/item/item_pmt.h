@@ -55,7 +55,7 @@ struct ItemStatBoost {
 
 ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 group, s32 index);
 s8 *get_mag_feed_result(s32 feed_table, s32 food_id);
-u8 get_technique_learn_limit(u8 char_class, u8 technique);
+u8 get_technique_learn_limit(s8 char_class, u8 technique);
 void get_weapon_special_type_amount(u8 x, s16 *a, s16 *b);
 s32 is_unsealable_item(u8 *id);
 u32 roll_item_channel_below(u32 count, s32 channel);

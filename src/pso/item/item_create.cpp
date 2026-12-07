@@ -856,7 +856,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
         case TOOL_GROUP_TECHNIQUE_DISK:
             r = item->data1.data_u8[4];
             {
-                u8 lim = get_technique_learn_limit(*(u8 *)&((TObjPlayer *)player)->appearance.classId, r);
+                u8 lim = get_technique_learn_limit(((TObjPlayer *)player)->appearance.classId, r);
                 if ((lim == 0xff) || (lim < item->data1.data_u8[2])) {
                     flags |= 1;
                 }

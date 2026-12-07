@@ -460,8 +460,8 @@ void TItemData::register_item_drop(TItemData *item) {
     }
 }
 
-u8 get_technique_learn_limit(u8 char_class, u8 technique) {
-    return item_pmt_tbl->technique_limits[technique][(s8)char_class];
+u8 get_technique_learn_limit(s8 char_class, u8 technique) {
+    return item_pmt_tbl->technique_limits[technique][char_class];
 }
 
 ItemCombination *find_item_combination_recipe(u8 *id, TItem *item) {

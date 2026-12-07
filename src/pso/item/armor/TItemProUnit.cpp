@@ -138,9 +138,7 @@ void TItemProUnit::apply_owner_bonuses() {
             }
             level = owner->technique_state.get_cast_technique_level(i);
             if (level != 0xFF) {
-                // Called with the class byte unextended: this TU saw the
-                // limit lookup as taking two u8s.
-                limit = get_technique_learn_limit(owner->appearance.classId, (u8)i);
+                limit = get_technique_learn_limit(owner->appearance.classId, i);
                 bonus = technique_bonus;
                 total = level + bonus;
                 if (limit < total) {

@@ -933,8 +933,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
                 if (!TObjPlayer::is_invalid_slot(cur) && (data1.data_u8[2] <= cur)) {
                     result |= 0x10001;
                 }
-                // player->char_class (s8) schedules the this[4] load after it; the original reads the byte first.
-                lim = get_technique_learn_limit(((u8 *)player)[0x88D], (short)data1.data_u8[4]);
+                lim = get_technique_learn_limit(player->appearance.classId, (short)data1.data_u8[4]);
                 if ((lim == 0xFF) || (lim < lvl)) {
                     result |= 0x10001;
                 }
