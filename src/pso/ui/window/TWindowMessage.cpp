@@ -84,9 +84,8 @@ void TWindowMessage::render() {
 
 void set_message_window_size(const void *extent, u32 rows) {
     const f32 *size = static_cast<const f32 *>(extent);
-    NJS_POINT2 *dst = (NJS_POINT2 *)&message_window_settings;
-    dst->x = size[0];
-    dst->y = size[1];
+    message_window_settings.size[0] = size[0];
+    message_window_settings.size[1] = size[1];
     message_window_layout_entries.rows = rows;
 }
 
