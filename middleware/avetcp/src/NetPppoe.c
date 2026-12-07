@@ -246,8 +246,7 @@ s16 pppoe_build_padr_tags(PppoeSlot *e) {
     if (n < 0) {
         return -1;
     }
-    total = n;
-    total += put_host_uniq(&p, e);
+    total = n + put_host_uniq(&p, e);
     n = put_ac_cookie(&p, e);
     if (n < 0) {
         return -1;

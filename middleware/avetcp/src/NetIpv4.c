@@ -644,8 +644,7 @@ s16 AT_IP4_Send(NetPacket *pkt, u32 dst, u32 src, u8 ttl, u8 tos, u8 df, u8 prot
       ip->frag = 0x2000;
     }
     ip->frag |= frag_off;
-    rem = pp->total_bytes;
-    rem += hlen << 2;
+    rem = pp->total_bytes + (hlen << 2);
     ip->len = rem;
     ip->cksum = 0;
     ip->cksum = ip_header_checksum(ip, 10);

@@ -1086,8 +1086,7 @@ s16 NetIPv6ParseRouterSolicitationOptions(NetPacketFragment *opts, u32 len, u8 *
     {
       return -0x10E;
     }
-    step = p[1];
-    step <<= 3;
+    step = p[1] << 3;
     step = (s16) step;
     if ((n -= step) < 0)
     {

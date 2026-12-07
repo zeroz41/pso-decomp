@@ -129,8 +129,7 @@ void pack_movie_frame(MovieFramePlanes *frame) {
             vw = *++cr;
             yw = *++y;
             lw = *++y2;
-            hi = uw >> 8;
-            hi &= 0x00FF0000;
+            hi = (uw >> 8) & 0x00FF0000;
             hi = (vw >> 24) | (hi & ~0xFFu);
             lo = hi;
             hi = (yw & 0xFF000000) | (hi & ~0xFF000000u);
@@ -139,8 +138,7 @@ void pack_movie_frame(MovieFramePlanes *frame) {
             lo = ((lw >> 8) & 0x0000FF00) | (lo & ~0x0000FF00u);
             *++dst = hi;
             *++low = lo;
-            hi = uw;
-            hi &= 0x00FF0000;
+            hi = uw & 0x00FF0000;
             hi = ((vw >> 16) & 0xFF) | (hi & ~0xFFu);
             lo = hi;
             hi = ((yw << 16) & 0xFF000000) | (hi & ~0xFF000000u);
@@ -151,8 +149,7 @@ void pack_movie_frame(MovieFramePlanes *frame) {
             lw = *++y2;
             *++dst = hi;
             *++low = lo;
-            hi = uw << 8;
-            hi &= 0x00FF0000;
+            hi = (uw << 8) & 0x00FF0000;
             hi = ((vw >> 8) & 0xFF) | (hi & ~0xFFu);
             lo = hi;
             hi = (yw & 0xFF000000) | (hi & ~0xFF000000u);
@@ -176,8 +173,7 @@ void pack_movie_frame(MovieFramePlanes *frame) {
             vw = *++cr;
             yw = *++y;
             lw = *++y2;
-            hi = uw >> 8;
-            hi &= 0x00FF0000;
+            hi = (uw >> 8) & 0x00FF0000;
             hi = (vw >> 24) | (hi & ~0xFFu);
             lo = hi;
             hi = (yw & 0xFF000000) | (hi & ~0xFF000000u);
@@ -186,8 +182,7 @@ void pack_movie_frame(MovieFramePlanes *frame) {
             lo = ((lw >> 8) & 0x0000FF00) | (lo & ~0x0000FF00u);
             *++dst = hi;
             *++low = lo;
-            hi = uw;
-            hi &= 0x00FF0000;
+            hi = uw & 0x00FF0000;
             hi = ((vw >> 16) & 0xFF) | (hi & ~0xFFu);
             lo = hi;
             hi = ((yw << 16) & 0xFF000000) | (hi & ~0xFF000000u);
@@ -198,8 +193,7 @@ void pack_movie_frame(MovieFramePlanes *frame) {
             lw = *++y2;
             *++dst = hi;
             *++low = lo;
-            hi = uw << 8;
-            hi &= 0x00FF0000;
+            hi = (uw << 8) & 0x00FF0000;
             hi = ((vw >> 8) & 0xFF) | (hi & ~0xFFu);
             lo = hi;
             hi = (yw & 0xFF000000) | (hi & ~0xFF000000u);

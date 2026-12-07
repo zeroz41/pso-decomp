@@ -2164,8 +2164,7 @@ s32 mark_connection_closed(s16 id)
     if (r < 0) {
         return -4;
     }
-    e = tcp_protocol_state.tcbs;
-    e += id;
+    e = tcp_protocol_state.tcbs + id;
     e->t_state = 0;
     e->flags |= 0x80;
     tcp_close(e);
@@ -2297,11 +2296,9 @@ extern s32 tcp_unlink_listener(s16 idx) {
     TcpTcb *e;
 
     ents = tcp_protocol_state.tcbs;
-    e = ents;
-    e += idx;
+    e = ents + idx;
     if ((l = e->listener) >= 0) {
-        t = ents;
-        t += l;
+        t = ents + l;
         if (t->state == 1) {
             t->pending--;
         }

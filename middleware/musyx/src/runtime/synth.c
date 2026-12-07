@@ -536,8 +536,7 @@ void LowPrecisionHandler(u32 i) {
         ccents += sv->pitchADSRRange * (sv->pitchADSR.currentVolume >> 16) >> 7;
     }
 
-    cpitch = convert_cents(sv, ccents);
-    cpitch += sv->sweepOff[0] + sv->sweepOff[1];
+    cpitch = convert_cents(sv, ccents) + (sv->sweepOff[0] + sv->sweepOff[1]);
     cpitch = ((cpitch >> 16) * inpGetDoppler(sv)) >> 13;
     sv->curPitch = cpitch;
 
