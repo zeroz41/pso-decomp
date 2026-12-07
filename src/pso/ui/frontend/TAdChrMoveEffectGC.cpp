@@ -94,30 +94,9 @@ void TAdChrMoveEffectGC::run_task() {
     }
 }
 
-#pragma push
-#pragma optimization_level 1
-
 void TAdChrMoveEffectGC::copy_effect_data(void *dest, void *source) {
-    u32 *to = static_cast<u32 *>(dest);
-    u32 *from = static_cast<u32 *>(source);
-    u32 b, a;
-    a = from[0];
-    b = from[1];
-    to[0] = a;
-    to[1] = b;
-    a = from[2];
-    b = from[3];
-    to[2] = a;
-    to[3] = b;
-    to[4] = from[4];
-    to[5] = from[5];
-    a = from[6];
-    b = from[7];
-    to[6] = a;
-    to[7] = b;
+    *static_cast<ChrMoveEffectParams *>(dest) = *static_cast<ChrMoveEffectParams *>(source);
 }
-
-#pragma pop
 
 void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
     s32 i;
