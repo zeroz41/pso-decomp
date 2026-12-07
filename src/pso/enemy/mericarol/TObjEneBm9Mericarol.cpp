@@ -323,7 +323,7 @@ void TObjEneBm9Mericarol::run_task() {
         update_action_state();
     } else {
         state = mode;
-        if (state == 0 || state == 1) {
+        if (state == MERICAROL_STATE_HIDDEN || state == MERICAROL_STATE_FADE_IN) {
             appear_fade.reset_color();
             transition_enemy_state(MERICAROL_STATE_WAIT);
         }
@@ -382,7 +382,7 @@ void TObjEneBm9Mericarol::refresh_target() {}
 
 void TObjEneBm9Mericarol::run_death_reaction() {
     s16 state = mode;
-    if (state != 11 && state != 12) {
+    if (state != MERICAROL_STATE_DIE && state != MERICAROL_STATE_DESTROY) {
         transition_enemy_state(MERICAROL_STATE_DIE);
     }
 }

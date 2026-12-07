@@ -1158,7 +1158,7 @@ const char *mc_format_sequence_class_name = "TMCFormatSequence";
 
 TMCFormatSequence::TMCFormatSequence(TObject *parent, s32 card_slot) : TObject(parent) {
     this->m_name = mc_format_sequence_class_name;
-    this->state = 0;
+    this->state = MC_FORMAT_STATE_OPEN_WINDOWS;
     this->card_slot = card_slot;
     this->done_callback = NULL;
     this->error_callback = NULL;
@@ -1178,19 +1178,19 @@ TMCFormatSequence::~TMCFormatSequence() {
 
 void TMCFormatSequence::run_task() {
     switch (this->state) {
-    case 0:
+    case MC_FORMAT_STATE_OPEN_WINDOWS:
         open_windows();
         return;
-    case 1:
+    case MC_FORMAT_STATE_CONFIRM:
         process_format_result();
         return;
-    case 2:
+    case MC_FORMAT_STATE_FORMATTING:
         check_memcard_load_result();
         return;
-    case 3:
+    case MC_FORMAT_STATE_FAILED:
         wait_confirm_and_finish();
         return;
-    case 4:
+    case MC_FORMAT_STATE_DONE:
         update_wait_confirm();
         return;
     }
@@ -1207,7 +1207,7 @@ void TMCFormatSequence::open_windows() {
     if (this->confirm_menu == NULL) {
         this->confirm_menu = init_shop_judgment_window(get_window_layout_position(43));
     }
-    this->state = 1;
+    this->state = MC_FORMAT_STATE_CONFIRM;
 }
 
 void TMCFormatSequence::process_format_result() {
@@ -1215,38 +1215,38 @@ void TMCFormatSequence::process_format_result() {
 
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
         show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
-        this->state = 3;
+        this->state = MC_FORMAT_STATE_FAILED;
         return;
     }
     if (TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) {
         show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
-        this->state = 3;
+        this->state = MC_FORMAT_STATE_FAILED;
         return;
     }
     if ((u32)(TAdPlayerLoadGC::check_memcard_status(this->card_slot) + 0x10000) != 0xFF03U) {
         show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
-        this->state = 3;
+        this->state = MC_FORMAT_STATE_FAILED;
         return;
     }
     if ((this->confirm_menu != NULL) && this->confirm_menu->is_decided()) {
         selected_menu_value = this->confirm_menu->get_selected_value();
         if (selected_menu_value == 0) {
             if (start_memcard_format(this->card_slot, 0, 0, 0, 0) == 0) {
-                this->state = 2;
+                this->state = MC_FORMAT_STATE_FORMATTING;
             } else {
                 show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
-                this->state = 3;
+                this->state = MC_FORMAT_STATE_FAILED;
             }
         }
         if (selected_menu_value == 1) {
             close_window();
-            this->state = 4;
+            this->state = MC_FORMAT_STATE_DONE;
         }
         this->confirm_menu->close();
         this->confirm_menu = NULL;
     }
     if ((this->confirm_menu != NULL) && this->confirm_menu->is_cancelled()) {
-        this->state = 4;
+        this->state = MC_FORMAT_STATE_DONE;
         this->confirm_menu->close();
         this->confirm_menu = NULL;
         close_window();
@@ -1256,12 +1256,12 @@ void TMCFormatSequence::process_format_result() {
 void TMCFormatSequence::check_memcard_load_result() {
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
         show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_FORMAT_FAILED), 0);
-        this->state = 3;
+        this->state = MC_FORMAT_STATE_FAILED;
         return;
     }
     if (poll_memcard_result(this->card_slot) == 0) {
         show_message(get_localized_text_entry(TEXT_GROUP_GAME_MESSAGES, TEXT_GAME_MESSAGES_CARD_FORMATTED), 0);
-        this->state = 4;
+        this->state = MC_FORMAT_STATE_DONE;
     }
 }
 

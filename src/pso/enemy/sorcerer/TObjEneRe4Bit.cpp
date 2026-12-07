@@ -159,8 +159,8 @@ void TObjEneRe4Bit::refresh_target() {}
 
 void TObjEneRe4Bit::run_death_reaction() {
     s16 m = mode;
-    if (m != 6) {
-        if (m == 2) {
+    if (m != BEE_STATE_DEATH) {
+        if (m == BEE_STATE_RAISE) {
             transition_enemy_state(BEE_STATE_DEATH);
             cast_state = 3;
             return;
@@ -220,7 +220,7 @@ s32 TObjEneRe4Bit::can_cast() {
     u8 result;
     m = mode;
     result = 0;
-    if ((m != 5) && (m != 6)) {
+    if ((m != BEE_STATE_DAMAGE) && (m != BEE_STATE_DEATH)) {
         result = 1;
     }
     return result;

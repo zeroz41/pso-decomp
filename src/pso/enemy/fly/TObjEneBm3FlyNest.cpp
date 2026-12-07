@@ -395,7 +395,7 @@ void TObjEneBm3FlyNest::run_death_reaction() {
     s16 m;
 
     m = mode;
-    if ((m != 9) && (m != 8) && (m != 4)) {
+    if ((m != MONEST_STATE_DEAD) && (m != MONEST_STATE_DYING) && (m != MONEST_STATE_FALL)) {
         if (fallen == 0) {
             transition_enemy_state(MONEST_STATE_FALL);
             return;
@@ -412,11 +412,11 @@ void TObjEneBm3FlyNest::run_hit_reaction() {
         return;
     }
     m = mode;
-    if (m == 4) {
+    if (m == MONEST_STATE_FALL) {
         clear_attack_receipts();
         return;
     }
-    if (m != 7) {
+    if (m != MONEST_STATE_DAMAGE) {
         transition_enemy_state(MONEST_STATE_DAMAGE);
     }
 }

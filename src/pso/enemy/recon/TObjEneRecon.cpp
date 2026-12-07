@@ -237,7 +237,7 @@ void TObjEneRecon::run_task() {
         return;
     }
     m = mode;
-    if (m != 8 && m != 7 && owner->is_anim_6() == 1) {
+    if (m != RECON_STATE_DESTROY && m != RECON_STATE_DEATH && owner->is_anim_6() == 1) {
         hit_flags |= 4;
         set_hp_clamped(0);
         set_actor_flags((u32)(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD));
@@ -253,7 +253,7 @@ void TObjEneRecon::run_task() {
             }
         } else {
             m = mode;
-            if (m == 8 || m == 7) {
+            if (m == RECON_STATE_DESTROY || m == RECON_STATE_DEATH) {
                 e->enable();
             } else {
                 if (emitter_side == 0) {
