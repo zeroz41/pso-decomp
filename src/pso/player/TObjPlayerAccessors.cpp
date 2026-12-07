@@ -2342,7 +2342,7 @@ s32 TPlyCharData::get_record_byte_at(s32 tech) {
 
 s32 TPlyCharData::get_technique_level(s32 tech) {
     u8 level = m_tech_levels[tech];
-    TObjPlayer::is_slot_within_limit(m_disp_part2.char_class, tech, level);
+    is_slot_within_limit(m_disp_part2.char_class, tech, level);
     return level;
 }
 

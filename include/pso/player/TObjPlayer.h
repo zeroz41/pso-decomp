@@ -931,7 +931,6 @@ struct TObjPlayer : public TObjChara {
     static void spawn_particle_at_entity_slot(TObject *layer, TItemEquipBase *weapon, u16 id, s32 body);
     static void spawn_fire_explosion_at_item(s32 id, ActorBodyHit *hit, Vec *velocity);
     static void spawn_fire_explosion(TItemWeapon *weapon, const Vec *position);
-    static bool is_slot_within_limit(s8 cls, s16 tech, u8 level);
     s32 can_use_camera_field();
     void init_parts();
     u16 get_action_palette_entry(s32 index);
@@ -1142,6 +1141,9 @@ struct TObjPlayer : public TObjChara {
 };
 
 s32 is_valid_technique_slot(u8 slot);
+
+// True when the technique level is unset (0xFF) or within the class's cap for that technique.
+bool is_slot_within_limit(s8 cls, s16 tech, u8 level);
 
 s32 check_demo_mode();
 

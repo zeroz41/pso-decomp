@@ -140,7 +140,7 @@ s32 PlayerTechniqueState::is_valid_technique_id(s16 technique) {
     return (u8)((u8)valid);
 }
 
-bool TObjPlayer::is_slot_within_limit(s8 cls, s16 tech, u8 level) {
+bool is_slot_within_limit(s8 cls, s16 tech, u8 level) {
     if (TObjPlayer::is_invalid_slot(level)) {
         return 1;
     }
