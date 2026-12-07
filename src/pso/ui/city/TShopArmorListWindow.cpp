@@ -58,7 +58,7 @@ TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *seq
     this->last_cursor = 0;
     this->on_close = 0;
     this->can_equip = 0;
-    calc_item_count((TObjPlayer *)this->player, &count);
+    calc_item_count(this->player, &count);
     generate_shop_armor_stock_at_level(get_split_screen_slot(), count);
 }
 

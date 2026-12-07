@@ -420,7 +420,7 @@ void TLockOnCursor::publish_target_list(s32 slot) {
                 list->set_target_id(item->flag);
                 if (!selection.is_cursor_on_target() && !cur->is_excluded()) {
                     TMainCursor *cursor =
-                        new TMainCursor((TObject *)tl_loc_end, item->id, item->flag, (s32)get_cursor_palette_mode(sub),
+                        new TMainCursor(tl_loc_end, item->id, item->flag, (s32)get_cursor_palette_mode(sub),
                                         (s32)sub->get_active(), get_target_id(), part->radius);
                     if (cursor != NULL) {
                         cursor->refresh_target_marker();

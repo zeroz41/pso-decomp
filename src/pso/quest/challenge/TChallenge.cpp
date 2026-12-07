@@ -899,6 +899,6 @@ void TChallenge::create_time_window() {
     create_ch_time_win(tl_07);
     create_new_floor_windows(tl_07);
     if (challenge_mode_state.solo_play_notice_shown == 0) {
-        TObjSoloPlayWin::create((TObject *)tl_07);
+        TObjSoloPlayWin::create(tl_07);
     }
 }

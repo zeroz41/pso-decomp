@@ -1135,7 +1135,7 @@ f32 TBoss1Dragon::sample_root_height() {
     v.z = 0.0f;
     push_matrix_from(identity_matrix);
     scale_matrix(0, 2.0f, 2.0f, 2.0f);
-    bind_motion_context((NJS_MOTION *)this->current_motion, this->frame);
+    bind_motion_context(this->current_motion, this->frame);
     compose_motion_node_matrix(this->model);
     matrix_mult_vec(NULL, &v, &v);
     pop_matrix();

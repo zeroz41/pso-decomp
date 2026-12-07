@@ -157,7 +157,7 @@ s32 TOVS2Wall01::try_start_action(TObjChara *, s32, f32) {
     return 1;
 }
 
-TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject((TObject *)tl_05) {
+TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject(tl_05) {
     m_name = vs2_class_name;
     apply_object_set_data(set_data);
     model = get_bml_model(vs2_wall01_bml_resource, index);
@@ -265,7 +265,7 @@ TObjBase *TOVS2Wreck06::create(ObjectSetData *set_data) {
     return new TOVS2Wreck06(set_data);
 }
 
-TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) {
+TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara(tl_05) {
     s32 initial_hits;
     m_name = vs2_wall01_class_name;
     apply_object_set_data(set_data);

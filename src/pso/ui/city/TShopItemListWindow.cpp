@@ -67,7 +67,7 @@ TShopItemListWindow::TShopItemListWindow(TObject *parent, TShopWindowBase *seque
     this->on_close = 0;
     this->purchase_step = 0;
     this->last_cursor = 0;
-    calc_item_count((TObjPlayer *)this->player, &count);
+    calc_item_count(this->player, &count);
     generate_shop_tool_stock_at_level(get_split_screen_slot(), count);
 }
 

@@ -174,7 +174,7 @@ void TObjEneDelDepth::reset_globals() {
 }
 
 void *TObjEneDelDepth::create(EnemyPlacement *setData) {
-    return new TObjEneDelDepth(new TObjControl((TObject *)tl_04), setData);
+    return new TObjEneDelDepth(new TObjControl(tl_04), setData);
 }
 
 void TObjEneDelDepth::load_assets() {

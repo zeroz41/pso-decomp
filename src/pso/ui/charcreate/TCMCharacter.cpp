@@ -312,7 +312,7 @@ s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, Cr
     if (names == NULL) {
         return model_index;
     }
-    CharacterAppearanceFields *appearance = (CharacterAppearanceFields *)creation_player_character;
+    CharacterAppearanceFields *appearance = creation_player_character;
     s32 count = class_appearance_table[character_display_index(creation_player_character)].counts[part];
     if (count == 0) {
         count = 1;

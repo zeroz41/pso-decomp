@@ -1108,7 +1108,7 @@ void TBoss7DeRolLeC::run_task() {
         rotate_matrix_by_node_angles(&rotation.x, 1);
         scale_current_matrix(&boss7_derolle_c_model_scale.x);
         this->reset_node_transforms();
-        node_recorder->record_pose((NJS_MOTION *)current_motion, get_frame());
+        node_recorder->record_pose(current_motion, get_frame());
         pop_matrix();
         clear_motion_packed_rotation();
         calc_joint_positions();
@@ -4109,7 +4109,7 @@ void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 
         set.parameters[4] = 0.0f;
         set.variant = 0;
         set.state = 0;
-        new TBoss7Crawfish((TObject *)crawfish_parent, &set);
+        new TBoss7Crawfish(crawfish_parent, &set);
     }
 }
 

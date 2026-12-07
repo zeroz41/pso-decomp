@@ -1235,7 +1235,7 @@ void TObjEneSlimeOne::update_launched() {
         }
     }
     if (this->particle != NULL) {
-        ((TParticleCtrl *)this->particle)->set_position(&this->position);
+        this->particle->set_position(&this->position);
     }
     if (landed != 0) {
         if (this->particle != NULL) {
