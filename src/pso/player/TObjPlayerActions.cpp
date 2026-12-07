@@ -2339,8 +2339,8 @@ void TObjPlayer::gain_photon_blast_charge(f32 amount) {
     this->photon_blast_gauge.add_photon_blast_charge(amount);
 }
 
-f32 TObjPlayer::calc_photon_blast_charge(void *player, s32 damage) {
-    return (f32)damage / (15.0f * (1.0f + (f32)((TObjPlayer *)player)->clamp_nested_index()));
+f32 TObjPlayer::calc_photon_blast_charge(s32 damage) {
+    return (f32)damage / (15.0f * (1.0f + (f32)clamp_nested_index()));
 }
 
 void release_all_players_control_lock(void) {
@@ -3472,13 +3472,13 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
             switch (attack_state.get_validated_attack_kind()) {
             case 0:
                 damage = target->receive_physical_attack(this, damage_scale * attack_state.get_attack_damage_scale());
-                gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, damage));
+                gain_photon_blast_charge(calc_photon_blast_charge(damage));
                 apply_camera_shake(target, damage);
                 break;
             case 1:
                 dealt = target->receive_physical_attack(this, damage_scale * attack_state.get_attack_damage_scale());
                 damage = dealt;
-                gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, damage));
+                gain_photon_blast_charge(calc_photon_blast_charge(damage));
                 apply_camera_shake(target, damage);
                 target->apply_knockback_from_attacker(this, 0.1f * dealt);
                 break;
@@ -3515,7 +3515,7 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
                         0) {
                         s32 damage = target->receive_physical_attack(this, damage_scale *
                                                                                attack_state.get_attack_damage_scale());
-                        gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, damage));
+                        gain_photon_blast_charge(calc_photon_blast_charge(damage));
                         apply_camera_shake(target, damage);
                         hit = 1;
                         ItemSoundRequest sound;

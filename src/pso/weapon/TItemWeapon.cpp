@@ -607,7 +607,7 @@ void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attac
                     hit_callback(tl_05, this, target->get_entity_id(), body);
                 }
                 damage = (s32)damage_dealt;
-                owner->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(owner, damage));
+                owner->gain_photon_blast_charge(owner->calc_photon_blast_charge(damage));
                 owner->apply_camera_shake(target, damage);
                 sound.clear();
                 sound.group = get_item_group();

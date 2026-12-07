@@ -615,7 +615,7 @@ struct TObjPlayer : public TObjChara {
     static void update_photon_blast_state();
     static void apply_photon_blast(u16 client_id, s16 kind);
     void update_active_instance(int index);
-    static f32 calc_photon_blast_charge(void *player, s32 damage);
+    f32 calc_photon_blast_charge(s32 damage);
     void send_6x37_photon_blast();
     s32 check_conditions(s16 blast);
     void exit_photon_blast_action();

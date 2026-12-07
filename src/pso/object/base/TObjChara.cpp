@@ -2034,7 +2034,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
         this->sync_enemy_state(0);
     }
     if (this->is_locally_controlled()) {
-        gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)(20.0f * total)));
+        gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * total)));
     }
     record_local_damage_if_enabled(this, attacker, (s32)total);
     empty_post_damage_hook(this, attacker);
@@ -2413,7 +2413,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         this->sync_enemy_state(0);
     }
     if (this->is_locally_controlled()) {
-        gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)(20.0f * dmg)));
+        gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * dmg)));
     }
     record_local_damage_if_enabled(this, att, (s32)dmg);
     empty_post_damage_hook(this, att);
@@ -2920,7 +2920,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         sync_enemy_state(0);
     }
     if (this->is_locally_controlled()) {
-        gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(this, (s32)(20.0f * dmg)));
+        gain_photon_blast_charge(static_cast<TObjPlayer *>(this)->calc_photon_blast_charge((s32)(20.0f * dmg)));
     }
     record_local_damage_if_enabled(this, att, (s32)dmg);
     return dmg;

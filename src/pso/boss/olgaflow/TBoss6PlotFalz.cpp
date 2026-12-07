@@ -210,7 +210,7 @@ s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
     }
     hp -= v;
     send_6x2F_change_player_hp(NO_ENTITY_ID, client, hp);
-    p->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(p, v));
+    p->gain_photon_blast_charge(p->calc_photon_blast_charge(v));
     return v;
 }
 

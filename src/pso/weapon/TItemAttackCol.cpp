@@ -194,7 +194,7 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
             break;
         }
         damage = (s32)dealt;
-        player->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(player, damage));
+        player->gain_photon_blast_charge(player->calc_photon_blast_charge(damage));
         player->apply_camera_shake(target, damage);
         sound.clear();
         sound.group = item->get_item_group();
