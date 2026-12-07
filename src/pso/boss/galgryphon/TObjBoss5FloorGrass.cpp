@@ -13,7 +13,7 @@
 
 const char *TObjBoss5FloorGrass::name = "TObjBoss5FloorGrass";
 
-void *TObjBoss5FloorGrass::create() {
+TObjBoss5FloorGrass *TObjBoss5FloorGrass::create() {
     return new TObjBoss5FloorGrass(tl_02);
 }
 

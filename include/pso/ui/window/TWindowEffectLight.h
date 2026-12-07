@@ -18,7 +18,7 @@ public:
 public:
     f32 calc_scale();
     u32 calc_alpha();
-    static void *create(void *position, s16 effect_kind, u32 player_id);
+    static TWindowEffectLight *create(void *position, s16 effect_kind, u32 player_id);
 
     f32 x;
     f32 y;

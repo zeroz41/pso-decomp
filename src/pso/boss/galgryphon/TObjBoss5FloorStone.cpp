@@ -14,7 +14,7 @@
 
 const char *TObjBoss5FloorStone::name = "TObjBoss5FloorStone";
 
-void *TObjBoss5FloorStone::create() {
+TObjBoss5FloorStone *TObjBoss5FloorStone::create() {
     return new TObjBoss5FloorStone(tl_02);
 }
 

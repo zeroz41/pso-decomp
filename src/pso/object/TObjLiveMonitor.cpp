@@ -312,7 +312,7 @@ void TObjLiveCamera::free_static_resource() {
     delete live_monitor_shared_resource;
 }
 
-void *TObjLiveMonitor::create(TObject *parent) {
+TObjLiveMonitor *TObjLiveMonitor::create(TObject *parent) {
     return new TObjLiveMonitor(parent);
 }
 

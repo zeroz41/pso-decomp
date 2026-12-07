@@ -29,10 +29,10 @@ TObjBoss5Ctrl::TObjBoss5Ctrl(TObject *parent) : TObject(parent) {
     if (!is_room_enemy_set_cleared(get_current_floor(), 1)) {
         if (!is_split_screen()) {
             if (floor_grass == NULL) {
-                floor_grass = (TObject *)TObjBoss5FloorGrass::create();
+                floor_grass = TObjBoss5FloorGrass::create();
             }
             if (floor_stone == NULL) {
-                floor_stone = (TObjBoss5FloorStone *)TObjBoss5FloorStone::create();
+                floor_stone = TObjBoss5FloorStone::create();
             }
             if (pillar_controller == NULL) {
                 pillar_controller = TObjBoss5PillarCtrl::create(this);

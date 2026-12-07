@@ -22,7 +22,7 @@
 
 const char *TWindowEffectLight::class_name = "TWindowEffectLight";
 
-void *TWindowEffectLight::create(void *position, s16 effect_kind, u32 player_id) {
+TWindowEffectLight *TWindowEffectLight::create(void *position, s16 effect_kind, u32 player_id) {
     return new TWindowEffectLight(position, effect_kind, player_id);
 }
 

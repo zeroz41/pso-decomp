@@ -8,7 +8,7 @@
 
 const char *tag_challenge_class_name = "TObjTagChallenge";
 
-void *create_obj_tag_challenge(TObject *tag_challenge) {
+TObjTagChallenge *create_obj_tag_challenge(TObject *tag_challenge) {
     return new TObjTagChallenge(tag_challenge);
 }
 

@@ -18,7 +18,7 @@ public:
     int render_live_monitor_screen();
     virtual void run_task();
     virtual void render();
-    static void *create(TObject *parent);
+    static TObjLiveMonitor *create(TObject *parent);
 
     NJS_OBJECT *model;
     NJS_TEXLIST *texlist; // set_texlist before drawing a picture

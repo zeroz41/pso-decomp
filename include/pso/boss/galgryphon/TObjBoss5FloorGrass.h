@@ -11,7 +11,7 @@ public:
     virtual void render();
 
 public:
-    static void *create();
+    static TObjBoss5FloorGrass *create();
     static const char *name;
 };
 
