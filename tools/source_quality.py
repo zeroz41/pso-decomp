@@ -206,7 +206,9 @@ CATALOG: tuple[Pattern, ...] = (
        fix="give the function, or the table or parameter holding it, the signature it is called with; "
            + _FIX_TYPE),
     _p("cross_cast", "Pointers cast to an unrelated class", "TPlayer *p; ((TWidget *)p)->f()", _NEVER, "types"),
-    _p("void_arg", "void * casts on arguments", "f((void *)widget)", _NEVER, "types", needle=r"void"),
+    _p("void_arg", "void * casts on arguments", "f((void *)widget)", _NEVER, "types", needle=r"void",
+       fix="pass the pointer itself, it converts to void * by itself; for const data, a const parameter where the "
+           "function only reads it, else const_cast to the data's own pointer type"),
     _p("void_function", "Functions kept as void *", "params->on_hit = (void *)spawn_hit_effect;", _NEVER,
        "types"),
     _p("void_table", "Tables of void pointers", "void *handlers[] = {",
@@ -1614,7 +1616,7 @@ def void_args(blanked: "_Blanked") -> list[tuple[int, str]]:
         if at < 0 or code[at] != "(":
             continue
         callee = re.search(r"([A-Za-z_]\w*)\s*$", code[max(0, at - 80):at])
-        if not callee or callee[1] in _NOT_CALL:
+        if not callee or callee[1] in _NOT_CALL or _drops_const(blanked, match.start()):
             continue
         end, depth = match.end(), 0
         while end < len(code):
@@ -1630,6 +1632,18 @@ def void_args(blanked: "_Blanked") -> list[tuple[int, str]]:
             end += 1
         out.append((blanked.line(match.start()), _normal(code[match.start():end])))
     return out
+
+
+def _drops_const(blanked: "_Blanked", at: int) -> bool:
+    """The `(void *)` cast at `at` only takes the const off a `const void *`: it is spelled const_cast (which changes
+    nothing else), or it casts a variable declared `const void *`."""
+    if blanked.text.startswith("const_cast", at) or blanked.text.startswith("const_cast", at - 1):
+        return True
+    code = blanked()
+    return any(c.offset == at and c.declared == "void" and c.declared_depth == 1 and c.depth == 1
+               and not c.address and not c.member and "const" not in _pointee_qualifiers(c.text[:c.text.index(")")])
+               and "const" in _pointee_qualifiers(code[_declaration_start(code, c.declared_at):c.declared_at])
+               for c in typed_casts(blanked))
 
 
 _MACRO = re.compile(r"(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\(([^)\n]*)\)((?:[^\n]*\\\n)*[^\n]*)")
