@@ -110,8 +110,7 @@ void register_actor_light(s32 id, TObjLight *light) {
     }
 }
 
-void publish_light_direction_color(u32 id, const Vec *dir, void *color) {
-    NJS_ARGB *color_njsargb = (NJS_ARGB *)color;
+void publish_light_direction_color(u32 id, const Vec *dir, NJS_ARGB *color) {
     s32 add;
     s32 i;
     ActorLight *e;
@@ -122,7 +121,7 @@ void publish_light_direction_color(u32 id, const Vec *dir, void *color) {
             if (id == e->id) {
                 light_table[i].id = id;
                 VecCopy(&e->direction, dir);
-                copy_argb(&e->color, color_njsargb);
+                copy_argb(&e->color, color);
                 add = 0;
                 light_table[i].flags |= 2;
                 break;
@@ -134,7 +133,7 @@ void publish_light_direction_color(u32 id, const Vec *dir, void *color) {
         if (add) {
             light_table[light_count].id = id;
             VecCopy(&light_table[light_count].direction, dir);
-            copy_argb(&light_table[light_count].color, color_njsargb);
+            copy_argb(&light_table[light_count].color, color);
             light_table[light_count].flags |= 2;
             light_count++;
         }

@@ -65,12 +65,12 @@ void TEndingPicStage::set_camera() {
 }
 
 void TEndingPicStage::publish_light() {
-    ColorF c;
+    NJS_ARGB c;
 
-    c.r = player_light_color_rgba_table[player_light_index].r / 255.0f;
-    c.g = player_light_color_rgba_table[player_light_index].g / 255.0f;
-    c.b = player_light_color_rgba_table[player_light_index].b / 255.0f;
-    c.a = player_light_color_rgba_table[player_light_index].a / 255.0f;
+    c.a = player_light_color_argb_table[player_light_index].a / 255.0f;
+    c.r = player_light_color_argb_table[player_light_index].r / 255.0f;
+    c.g = player_light_color_argb_table[player_light_index].g / 255.0f;
+    c.b = player_light_color_argb_table[player_light_index].b / 255.0f;
 
     publish_light_direction_color(0, &player_light_direction_color_table[player_light_index], &c);
 }
