@@ -139,7 +139,6 @@ void cancel_dvd_request(void *arg) {
 // Explicitly zeroed: the flag sits in .sdata, not .sbss.
 #pragma explicit_zero_data on
 s32 dvd_synchronous_read_enabled = 0;
-#pragma explicit_zero_data off
 extern "C" {
 
 inline s32 dvd_request_ready(GcciRequest *r) {
@@ -522,12 +521,9 @@ CvFsDeviceInterface *initialize_dvd_file_driver(void) {
     return &dvd_file_driver_interface;
 }
 
-#pragma push
-#pragma scheduling off
 void set_dvd_synchronous_read_mode(s32 unused0, s32 unused1, s32 unused2, s32 enabled) {
     dvd_synchronous_read_enabled = enabled;
 }
-#pragma pop
 GcciStatus dvd_active_request;
 GcciRequest dvd_request_table[40];
 char dvd_default_path_buffer[256] ATTRIBUTE_ALIGN(8);

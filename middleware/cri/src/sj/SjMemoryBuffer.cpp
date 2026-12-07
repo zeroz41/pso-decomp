@@ -117,8 +117,6 @@ void sj_memory_buffer_get_chunk(SjMemoryBuffer* sj_memory_buffer, s32 side, s32 
     middleware_interrupt_lock_leave();
 }
 
-#pragma optimize_for_size on
-
 s32 sj_memory_buffer_get_available(SjMemoryBuffer* sj_memory_buffer, s32 side) {
     SjErrorCallback error_callback;
 
@@ -156,8 +154,6 @@ void sj_memory_buffer_destroy(SjMemoryBuffer* sj_memory_buffer) {
     }
 }
 
-#pragma push
-#pragma optimize_for_size off
 SjMemoryBuffer* sj_memory_buffer_create(void* data, s32 buffer_size) {
     s32 i;
     SjMemoryBuffer *s;
@@ -181,7 +177,6 @@ SjMemoryBuffer* sj_memory_buffer_create(void* data, s32 buffer_size) {
     s->read_position = 0;
     return s;
 }
-#pragma pop
 
 void sj_memory_buffer_shutdown(void) {
     s32 ref_count;

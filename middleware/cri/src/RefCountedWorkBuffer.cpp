@@ -65,8 +65,6 @@ u8 *find_archive_entry(SjChunk *arc, const char *name, const char *stop, SjChunk
     return NULL;
 }
 
-#pragma push
-#pragma scheduling off
 extern "C" {
 void sj_split_chunk(const SjChunk *chunk, s32 size, SjChunk *prefix, SjChunk *remainder) {
     __memcpy(prefix, chunk, sizeof(SjChunk));
@@ -82,4 +80,3 @@ void sj_split_chunk(const SjChunk *chunk, s32 size, SjChunk *prefix, SjChunk *re
     remainder->data = prefix->data + prefix->size;
 }
 }
-#pragma pop

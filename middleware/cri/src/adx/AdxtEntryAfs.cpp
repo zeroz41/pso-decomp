@@ -11,8 +11,6 @@
 
 #include "types.h"
 
-#pragma readonly_strings on
-
 extern "C" {
 u8 adx_stream_ring_buffer_storage[64];
 u8 adx_stream_ring_buffer[1024];
