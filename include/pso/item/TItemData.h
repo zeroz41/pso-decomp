@@ -2,6 +2,7 @@
 #define PSO_ITEM_TITEMDATA_H
 
 #include "types.h"
+#include "pso/item/WeaponAttribute.h"
 #include "pso/item/item_pmt.h"
 #include "pso/player/PlayerStats.h"
 
@@ -42,6 +43,12 @@ struct TItemData {
         u16 data_u16[6];
         s16 data_s16[6];
         u32 data_u32[3];
+
+        // A weapon's three special attributes follow its first six bytes.
+        struct WeaponData {
+            u8 bytes[6];
+            WeaponAttribute attributes[3];
+        } weapon;
     } data1;
 
     u32 id;

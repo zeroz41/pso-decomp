@@ -733,8 +733,7 @@ void TWindowHelpItem::show_weapon_attributes() {
             if (is_item_already_equipped()) {
                 set_percentage_rows(NULL, &HelpItemStatCompareRow::set_compare_value);
             } else {
-                set_percentage_rows((WeaponAttribute *)&primary_item->data1.data_u8[6],
-                                    &HelpItemStatCompareRow::set_compare_value);
+                set_percentage_rows(primary_item->data1.weapon.attributes, &HelpItemStatCompareRow::set_compare_value);
             }
             e->update_visible_flags();
         }
