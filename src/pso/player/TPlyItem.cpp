@@ -697,8 +697,8 @@ s32 TItem::export_inventory_entry(TPlyInventoryItem *dest) {
     return 0;
 }
 
-void *reset(void *p) {
-    return memset(p, 0, 28);
+void *reset(TPlyInventoryItem *item) {
+    return memset(item, 0, sizeof(*item));
 }
 
 s32 selected_character_has_item(s32 id) {
