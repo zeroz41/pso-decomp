@@ -135,7 +135,6 @@ static inline u8 **pap_message_buffer(void) {
     return value;
 }
 static inline s16 pap_read_reply_message(PapOptions *options, u8 actual_id, u8 expected_id, PppFrame *source) {
-    s32 result;
     u8 **destination;
     s32 copied;
     u32 available;
@@ -151,11 +150,7 @@ static inline s16 pap_read_reply_message(PapOptions *options, u8 actual_id, u8 e
             copied = (s16)ppp_buffer_copy_out(source, *destination, requested);
             (*destination)[copied] = 0;
             options->message = *destination;
-            result = 1;
-            if (copied >= requested && requested >= (s16)available) {
-                result = 0;
-            }
-            return result;
+            return copied < requested || requested < (s16)available;
         }
         return 0;
     }
