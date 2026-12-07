@@ -188,8 +188,6 @@ void copy_input_entry_text(u8 *dst, s32 start, s32 count, s32 mode) {
     *dst = 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
 void init_buffer_pointers() {
     ask_buffer_ptr = ask_buffer_storage;
     input_buffer_cursor = ask_buffer_storage;
@@ -203,7 +201,6 @@ void init_buffer_pointers() {
     reset_slot_range(0, 80, 0);
     reset_entry_text_accumulator();
 }
-#pragma pop
 
 s32 get_buffer_size() {
     return 72;
@@ -996,12 +993,9 @@ s32 find_file_info_index() {
 }
 
 
-#pragma push
-#pragma opt_common_subs off
 void set_file_info_name(const char *filename) {
     strcpy(ask_dictionary_file_info, filename);
 }
-#pragma pop
 
 s32 aram_write_stub(s32 handle, const void *src, s32 size) {
     return -1;

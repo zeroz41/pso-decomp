@@ -945,8 +945,6 @@ AskItemNode *build_item_list(s32 start, AskQueryResult *query) {
 }
 
 
-#pragma push
-#pragma opt_propagation off
 inline void append_candidate_items(AskItemNode *item, AskItemNode **tail) {
     while (*tail != NULL) {
         tail = &(*tail)->next;
@@ -956,7 +954,6 @@ inline void append_candidate_items(AskItemNode *item, AskItemNode **tail) {
 inline void set_candidate_span(AskSlot *slot, s32 maximum) {
     slot->width = maximum;
 }
-#pragma pop
 
 #define ASK_WORKSPACE_MATCH(address) reinterpret_cast<AskQueryResult *>((address) + offsetof(AskWorkspace, result))
 
@@ -1162,10 +1159,6 @@ s32 count_leading_entries(s32 i, s32 end) {
 }
 
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_lifetimes off
 inline size_t selection_workspace_address(const AskWorkspace &workspace) {
     return reinterpret_cast<size_t>(&workspace);
 }
@@ -1179,7 +1172,6 @@ inline s32 select_ask_length(s32 start, s32 end) {
     s32 length = select_best_slot_entry(start, end, -1);
     return length;
 }
-#pragma pop
 
 #define ASK_WORKSPACE_SLOT(address, index) \
     reinterpret_cast<AskSlot *>((address) + sizeof(AskWorkspace) + (index) * sizeof(AskSlot))

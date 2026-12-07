@@ -451,8 +451,6 @@ void pack_entry_text_chain(s32 start, AskTextNode *node) {
 }
 
 
-#pragma push
-#pragma opt_dead_assignments off
 inline AskTextNode *detach_text_run(AskTextNode *p) {
     AskTextNode *next;
     while (p->flags & 1) {
@@ -480,7 +478,6 @@ AskTextNode *get_next_node(AskQueueNode *p) {
     best->score = best->text == NULL ? 0 : calc_ask_entry_score(best->entry, best->text->attribute);
     return ret;
 }
-#pragma pop
 
 inline AskTextNode *build_entry_text(s32 idx, s32 len, s32 mode) {
     AskTextNode *first;
@@ -2317,8 +2314,6 @@ AskTextRecord *format_number_text(const u8 *input, s32 num, AskTextRecord *o, s3
 }
 #undef n
 
-#pragma push
-#pragma opt_common_subs off
 inline AskTextRecord *format_number_result(const u8 *input, s32 length, AskTextRecord *output, s32 mode) {
     return format_number_text(input, length, output, mode);
 }
@@ -2331,7 +2326,6 @@ s32 format_number_current_mode(const u8 *input, s32 length, AskTextRecord *outpu
     }
     return 1;
 }
-#pragma pop
 
 s32 is_learning_enabled() {
     return ask_learning_enabled;

@@ -376,8 +376,6 @@ s32 AskRequest::calc_message_length() const {
 #define ASK_CACHE_INDEX(base) (&name_cache_index)
 #endif
 
-#pragma push
-#pragma opt_common_subs off
 // The caller supplies the copied, terminated name. The stopping node and its
 // predecessor link are both needed by insertion and page rotation.
 inline AskCachedNameNode *find_cached_name_link(
@@ -424,8 +422,6 @@ inline s32 read_name_image_bytes(s32 handle, u8 *image, s32 length) {
 inline s32 read_cached_name_image(s32 handle, u8 *image) {
     return read_name_image_bytes(handle, image, NAME_CACHE_PAGE_COUNT * NAME_CACHE_PAGE_SIZE);
 }
-
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -565,4 +561,3 @@ void init_name_cache(void) {
 }
 
 #pragma pop
-
