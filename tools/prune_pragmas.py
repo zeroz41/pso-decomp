@@ -25,14 +25,18 @@ Per file:
 
 A comment directly above a removed pragma that explains it (it names a pragma
 or the code generation it controls) goes with it, and the blank lines a
-removal leaves collapse. Only `.c`/`.cpp` files are edited (never headers,
-middleware/ or libs/), each in place by one worker and always restored on
-failure or interrupt; without `--apply` every file is restored.
+removal leaves collapse. Only `.c`/`.cpp` files are edited (never headers),
+each in place by one worker and always restored on failure or interrupt;
+without `--apply` every file is restored. A pragma inside an `#if` branch
+other than `#ifdef __MWERKS__` is left alone: the build may not compile it,
+so an unchanged object proves nothing about it.
 
     prune_pragmas.py [paths ...] --work DIR [--apply] [-j N]
 
-`paths` default to src/pso. `--work` (or $PRUNE_PRAGMAS_WORK) is a scratch
-directory outside the build tree for the trial objects and the backups.
+`paths` default to src/pso; middleware/ and libs/ paths work the same way
+(each unit with its own command). `--work` (or $PRUNE_PRAGMAS_WORK) is a
+scratch directory outside the build tree for the trial objects and the
+backups.
 """
 from __future__ import annotations
 
@@ -80,6 +84,12 @@ _TOPICS = {
     "fp_contract": r"fused|contract|madd",
     "force_active": r"force|must keep",
     "dont_reuse_strings": r"reuse",
+    "readonly_strings": r"string",
+    "use_lmw_stmw": r"lmw|stmw",
+    "opt_strength_reduction": r"strength",
+    "explicit_zero_data": r"zero|\.bss|\.sbss",
+    "bool": r"\bbool",
+    "exceptions": r"exception",
 }
 
 
@@ -185,13 +195,42 @@ class Node:
         return out
 
 
+_COND = re.compile(r"^\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)")
+_MWERKS = re.compile(r"^\s*(__MWERKS__|defined\s*\(?\s*__MWERKS__\s*\)?)\s*(//.*|/\*.*)?$")
+
+
+def conditional_lines(lines: list[str]) -> set[int]:
+    """Lines inside an `#if`/`#else` branch other than the `__MWERKS__` one
+    (`#ifdef __MWERKS__`, `#if defined(__MWERKS__)`), which the build may
+    not compile."""
+    out: set[int] = set()
+    stack: list[bool] = []          # whether each open branch is a CW one
+    for i, text in enumerate(lines):
+        m = _COND.match(text)
+        if m:
+            word, rest = m.group(1), m.group(2)
+            if word in ("if", "ifdef"):
+                stack.append(bool(_MWERKS.match(rest)))
+            elif word == "ifndef":
+                stack.append(False)
+            elif word in ("elif", "else") and stack:
+                stack[-1] = False
+            elif word == "endif" and stack:
+                stack.pop()
+            continue
+        if not all(stack):
+            out.add(i)
+    return out
+
+
 def parse(lines: list[str]) -> list[Node]:
     root: list[Node] = []
     stack: list[tuple[int, list[Node]]] = []      # (push line, children)
     cur = root
+    skip = conditional_lines(lines)
     for i, text in enumerate(lines):
         m = _PRAGMA.match(text)
-        if not m:
+        if not m or i in skip:
             continue
         word = m.group(1)
         if word == "push":
@@ -374,7 +413,7 @@ def sources(paths: list[str]) -> list[str]:
         files = [base] if base.is_file() else sorted(base.rglob("*"))
         for f in files:
             rel = f.relative_to(ROOT).as_posix()
-            if f.suffix not in (".c", ".cpp") or rel.startswith(("middleware/", "libs/", "include/")):
+            if f.suffix not in (".c", ".cpp") or rel.startswith("include/"):
                 continue
             if re.search(r"^\s*#\s*pragma", f.read_text(errors="replace"), re.M):
                 out.append(rel)
