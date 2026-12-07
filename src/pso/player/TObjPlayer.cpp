@@ -4667,21 +4667,14 @@ s32 TObjPlayer::build_player_equipment_requirement_stats(PlayerRequirementStats 
     return 1;
 }
 
-#pragma push
-#pragma scheduling off
-
 s32 build_player_class_stat_template(TObjPlayer *player, PlayerRequirementStats *out) {
-    ActorParamBlock *defense;
-
     if (player == 0) {
         return 0;
     }
-    defense = get_class_defense_template(player);
-    out->set(player, player->get_class_stat_entry(), get_class_attack_template(player), defense);
+    out->set(player, player->get_class_stat_entry(), get_class_attack_template(player),
+             get_class_defense_template(player));
     return 1;
 }
-
-#pragma pop
 
 void TObjPlayer::apply_speed_scale(f32 speed) {
     f32 scale;

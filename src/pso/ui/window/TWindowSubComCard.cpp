@@ -1594,24 +1594,13 @@ void TWindowSubComCard::set_card_index(s32 card_index) {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void TWindowSubComCard::send_short_mail() {
-    u8 *buffer;
-    char *text;
-    GuildCardRecord *record;
-    u8 *message;
-    text = this->keyboard->realloc_buffer();
-    record = get_selected_guild_card_record();
+    char *text = this->keyboard->realloc_buffer();
+    GuildCardRecord *record = get_selected_guild_card_record();
     mask_profanity_words(text, get_shared_text_buffer());
-    buffer = (u8 *)get_shared_text_buffer();
-    message = buffer;
-    TLobby::send_simple_mail(record->get_id(), message);
+    TLobby::send_simple_mail(record->get_id(), (u8 *)get_shared_text_buffer());
     delete[] text;
 }
-
-#pragma pop
 
 void TWindowSubComCard::send_find_user_for_selected_card() {
     const GuildCardSlot *slot = TWindowSubComCard::get_card_entry(card_list->get_selected_value());
