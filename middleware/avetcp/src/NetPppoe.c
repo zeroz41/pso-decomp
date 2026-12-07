@@ -270,52 +270,25 @@ s16 pppoe_build_padr_tags(PppoeSlot *e) {
     return total;
 }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
 s16 pppoe_build_padi_tags(PppoeSlot *self) {
     u8 *p;
-    u16 w[8];
-    u8 pad2[12];
-    s16 len;
     s16 n;
-    s16 r;
-
+    s16 total;
     p = self->frame.bytes + 20;
-    w[6] = 0x101;
-    NetMemcpy(p, &w[6], 2);
-    p += 2;
-    n = NetStringLength((const char *)(self->names.service));
-    w[7] = n;
-    NetMemcpy(p, &w[7], 2);
-    p += 2;
-    NetMemcpy(p, self->names.service, n);
-    p += n;
-    len = n + 4;
-    if (len < 0) {
+    n = put_service_name(&p, self);
+    if (n < 0) {
         return -1;
     }
-    r = write_pppoe_ac_name_tag(&p, self);
-    if (r < 0) {
+    total = n;
+    n = write_pppoe_ac_name_tag(&p, self);
+    if (n < 0) {
         return -1;
     }
-    r = len + r;
-    w[3] = 0x103;
-    NetMemcpy(p, &w[3], 2);
-    p += 2;
-    w[4] = 8;
-    NetMemcpy(p, &w[4], 2);
-    p += 2;
-    NetMemcpy(p, self->host_uniq, 8);
-    p += 8;
-    w[0] = 0;
-    NetMemcpy(p, &w[0], 2);
-    p += 2;
-    w[1] = 0;
-    NetMemcpy(p, &w[1], 2);
-    return r + 16;
+    total += n;
+    total += put_host_uniq(&p, self);
+    total += put_end_of_list(&p);
+    return total;
 }
-#pragma pop
 
 s16 write_empty_tlv_header(u8 **p, PppoeSlot *e) {
     u16 type;
