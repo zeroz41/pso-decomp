@@ -104,7 +104,7 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     void *init_guild_card_tag();
     static s32 map_button_code(s32 code);
     static void render(void *self);
-    TWindowMenu *create_chr_warp(NJS_POINT2 *pos);
+    TWindowMenu *create_chr_warp(const NJS_POINT2 *pos);
     void close_and_change_scene();
     void handle_card_select();
     void handle_card_select2();

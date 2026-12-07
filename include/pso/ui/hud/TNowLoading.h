@@ -8,7 +8,7 @@
 class TParticleCtrl;
 
 struct TNowLoading : public TObject {
-    TNowLoading(TObject *parent, Vec *pos);
+    TNowLoading(TObject *parent, const Vec *pos);
     virtual ~TNowLoading();
     // Effects run_task keeps in front of the camera; the destructor releases them.
     TParticleCtrl *m_particles[4];

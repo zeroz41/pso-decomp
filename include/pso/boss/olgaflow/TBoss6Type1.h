@@ -24,7 +24,7 @@ struct Boss6PartMotion {
     f32 blend_step;
     NJS_MOTION *prev_motion;
     f32 prev_frame;
-    void copy_from(Boss6PartMotion *src);
+    void copy_from(const Boss6PartMotion *src);
 };
 struct TBoss6GravBall;
 struct TBoss6Kakusan;

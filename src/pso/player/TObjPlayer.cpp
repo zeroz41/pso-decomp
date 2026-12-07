@@ -3209,7 +3209,7 @@ void TObjPlayer::apply_battle_level_reset(s32 level) {
     }
     inventory_objects->set_flag_and_update(this);
     s8 cls = get_class_index();
-    stats *base = get_class_base_stats(cls);
+    const stats *base = get_class_base_stats(cls);
     stat_block->stats.atp = base->atp;
     stat_block->stats.mst = base->mst;
     stat_block->stats.evp = base->evp;

@@ -17,7 +17,7 @@ void TNowLoading::setup() {}
 
 void TNowLoading::cleanup() {}
 
-TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
+TNowLoading::TNowLoading(TObject *parent, const Vec *pos) : TObject(parent) {
     Vec dir;
     s32 out[3];
     this->m_name = now_loading_class_name;

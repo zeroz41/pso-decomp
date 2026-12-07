@@ -705,7 +705,7 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
                 if (this->a_slot->is_character_transferred(player_plate->get_active_card_slot()) != 0) {
                     this->fade_task = new TAdFadeGC(tl_fade, 0);
                     this->yes_no_prompt = this->a_slot->open_yes_no_window(
-                        (NJS_POINT2 *)&yes_no_prompt_position, TAdMultiPlyChrSelectGC::get_clamped_cursor());
+                        &yes_no_prompt_position, TAdMultiPlyChrSelectGC::get_clamped_cursor());
                     this->state = 7;
                     return;
                 }
@@ -716,7 +716,7 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
                 return;
             }
             this->create_character_prompt =
-                this->a_slot->open_create_character_prompt((NJS_POINT2 *)&create_character_prompt_position);
+                this->a_slot->open_create_character_prompt(&create_character_prompt_position);
             this->state = 4;
             return;
         }
@@ -1170,7 +1170,7 @@ void TAdMultiPlyChrSelectGC::update_select() {
             }
             this->fade_task = new TAdFadeGC(tl_fade, 0);
             this->yes_no_prompt =
-                this->a_slot->open_yes_no_window((NJS_POINT2 *)&yes_no_prompt_position, player_plate->get_instance());
+                this->a_slot->open_yes_no_window(&yes_no_prompt_position, player_plate->get_instance());
             this->state = 16;
             return;
         }

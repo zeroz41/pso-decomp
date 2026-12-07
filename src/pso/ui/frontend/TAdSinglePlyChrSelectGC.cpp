@@ -399,17 +399,16 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
         if (TAdSinglePlyChrSelectGC::is_slot_active(cursor->selection_index())) {
             if (this->slot_window->is_character_transferred((u32)(this->cursor->selection_index())) != 0) {
                 this->fade_task = new TAdFadeGC(tl_fade, 0);
-                this->yes_no_prompt =
-                    this->slot_window->open_yes_no_window((NJS_POINT2 *)&single_chr_select_yes_no_pos, 0);
+                this->yes_no_prompt = this->slot_window->open_yes_no_window(&single_chr_select_yes_no_pos, 0);
                 this->state = 7;
                 return;
             }
-            this->chr_menu = create_chr_warp((NJS_POINT2 *)&single_chr_select_menu_pos);
+            this->chr_menu = create_chr_warp(&single_chr_select_menu_pos);
             this->state = 6;
             return;
         }
         this->create_character_prompt =
-            this->slot_window->open_create_character_prompt((NJS_POINT2 *)&single_chr_select_slot_message_pos);
+            this->slot_window->open_create_character_prompt(&single_chr_select_slot_message_pos);
         this->state = 8;
     }
 }
@@ -429,8 +428,7 @@ void TAdSinglePlyChrSelectGC::handle_menu_selection() {
             return;
         case 1:
             this->chr_menu->open();
-            this->meseta_prompt =
-                this->slot_window->create_format_message_window((NJS_POINT2 *)&single_chr_select_message_pos, 0);
+            this->meseta_prompt = this->slot_window->create_format_message_window(&single_chr_select_message_pos, 0);
             this->state = 9;
             return;
         case 2:
@@ -439,8 +437,7 @@ void TAdSinglePlyChrSelectGC::handle_menu_selection() {
             return;
         case 3:
             this->chr_menu->open();
-            this->replace_prompt =
-                this->slot_window->open_replace_character_prompt((NJS_POINT2 *)&single_chr_select_message_pos, 0);
+            this->replace_prompt = this->slot_window->open_replace_character_prompt(&single_chr_select_message_pos, 0);
             this->state = 10;
             return;
         }
@@ -616,7 +613,7 @@ void TAdSinglePlyChrSelectGC::finish_character_selection_transition() {
     }
 }
 
-TWindowMenu *TAdSinglePlyChrSelectGC::create_chr_warp(NJS_POINT2 *pos) {
+TWindowMenu *TAdSinglePlyChrSelectGC::create_chr_warp(const NJS_POINT2 *pos) {
     TWindowMenu *menu;
 
     if (can_pay_fee()) {

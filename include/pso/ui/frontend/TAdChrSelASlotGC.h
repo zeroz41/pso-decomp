@@ -39,10 +39,10 @@ struct TAdChrSelASlotGC : public TObject {
     TWindowBase *create_formatted_window(s32 kind);
     TWindowMessageYesNo *open_confirm_message(s32 kind, s32 client_id);
     TWindowMessageYesNo *create_message_window(s32 kind, s32 client_id);
-    TWindowMessageYesNo *create_format_message_window(NJS_POINT2 *pos, s32 client_id);
-    TWindowMessageYesNo *open_replace_character_prompt(NJS_POINT2 *pos, s32 client_id);
-    TWindowMessageYesNo *open_yes_no_window(NJS_POINT2 *pos, s32 client_id);
-    TWindowMessageYesNo *open_create_character_prompt(NJS_POINT2 *pos);
+    TWindowMessageYesNo *create_format_message_window(const NJS_POINT2 *pos, s32 client_id);
+    TWindowMessageYesNo *open_replace_character_prompt(const NJS_POINT2 *pos, s32 client_id);
+    TWindowMessageYesNo *open_yes_no_window(const NJS_POINT2 *pos, s32 client_id);
+    TWindowMessageYesNo *open_create_character_prompt(const NJS_POINT2 *pos);
     TWindowBase *create_slot_message_window(s32 kind, s32 text);
     void run_state_20();
     void run_state_19();

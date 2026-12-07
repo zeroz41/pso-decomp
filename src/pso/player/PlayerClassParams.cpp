@@ -248,7 +248,7 @@ ActorParamBlock *get_class_defense_template(TObjPlayer *player) {
     return &((ActorParamBlock *)class_defense_template_table)[static_cast<s8>(player->get_class_index())];
 }
 
-stats *get_class_base_stats(s8 cls) {
+const stats *get_class_base_stats(s8 cls) {
     return player_class_base_stat_tables[clamp_class_index(cls)];
 }
 

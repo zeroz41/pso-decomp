@@ -622,7 +622,7 @@ Boss6Type1MotionState *TBoss6Type1::copy_block(Boss6Type1MotionState *d, const B
     return d;
 }
 
-void Boss6PartMotion::copy_from(Boss6PartMotion *src) {
+void Boss6PartMotion::copy_from(const Boss6PartMotion *src) {
     *this = *src;
 }
 
@@ -632,7 +632,7 @@ void TBoss6Type1::init_motions() {
     copy_block(&motion_state, &boss6_type1_initial_motion_set);
     for (i = 0; i < anim_count(); i++) {
         a = &motion_state.part_motions[i];
-        a->copy_from((Boss6PartMotion *)&boss6_type1_initial_part_motion);
+        a->copy_from(&boss6_type1_initial_part_motion);
         a->motion = a->prev_motion = get_bml_motion(bml_resource, TBoss6Type1::motion_set_table[2].ids[i]);
     }
 }
