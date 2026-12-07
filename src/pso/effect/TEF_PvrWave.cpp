@@ -9,7 +9,7 @@ SceneMaterialRoot *get_scene_material_root() {
     return scene_material_root;
 }
 
-TEF_PvrWave::TEF_PvrWave(TObject *parent, u8 *image, u8 *displacement_map, s32 index) : TObject(parent) {
+TEF_PvrWave::TEF_PvrWave(TObject *parent, GvrTexture *image, u8 *displacement_map, s32 index) : TObject(parent) {
     NJS_TEXLIST *list;
     m_name = class_name;
     texture_index = index;

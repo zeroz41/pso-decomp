@@ -27,7 +27,7 @@ public:
     // Redraws output from image_data, shifting each texel by the displacement map at the current phase.
     void distort_image();
     ~TTextureWave();
-    void init_image_buffer(u8 *image, u8 *displacement_map);
+    void init_image_buffer(GvrTexture *image, u8 *displacement_map);
 };
 
 LAYOUT_ASSERT(TTextureWave_size, sizeof(TTextureWave) == 0x54);

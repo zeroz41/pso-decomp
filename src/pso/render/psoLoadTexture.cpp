@@ -49,10 +49,10 @@ TTextureWave::TTextureWave(NJS_TEXLIST *list) {
     texture_list = list;
 }
 
-void TTextureWave::init_image_buffer(u8 *image, u8 *displacement_map) {
+void TTextureWave::init_image_buffer(GvrTexture *image, u8 *displacement_map) {
     GvrTexture *header;
 
-    this->image_data = (GvrTexture *)image;
+    this->image_data = image;
     this->displacement_map = displacement_map;
     this->width = (s32)this->image_data->width;
     this->height = (s32)this->image_data->height;
