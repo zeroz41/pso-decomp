@@ -3,13 +3,14 @@
 #include "types.h"
 #include "pso/ui/hud/LockOnTask.h"
 
-// TLOC_ListClear's vtable sits in the TU's user data ahead of the jump
-// tables, where no CW-emitted vtable goes: a real class here (key function in or out of the defer_codegen
-// off stretch, class defined in the .cpp, inline virtuals) always gets its vtable written after the jump
-// tables with the other vtables. So the original spelled the table out, and the ctor (init_lockon) and dtor
-// that store it are plain functions which call the LockOnTask ctor and dtor directly. The
-// dtor passes flag 0, which only an implicit base-dtor call in a real dtor passes (an explicit
-// LockOnTask::~LockOnTask() call passes -1). Other compilers build the class with a real ctor and dtor.
+// TLOC_ListClear's vtable sits in the TU's user data ahead of the jump tables. CodeWarrior writes a vtable
+// there only for the class registered last when the jump-table functions are generated at the end of the
+// file, and in that order LockOnTask, MarkerColor and LockOnPaletteOverride register before the cursor
+// classes, so their vtables would follow the cursor classes' instead of leading them. So the table is written
+// out by hand, and the ctor (init_lockon) and dtor that store it are plain functions which call the
+// LockOnTask ctor and dtor directly. The dtor passes flag 0, which only an implicit base-dtor call in a real
+// dtor passes (an explicit LockOnTask::~LockOnTask() call passes -1). Other compilers build the class with
+// a real ctor and dtor.
 class TLOC_ListClear : public LockOnTask {
 public:
     virtual ~TLOC_ListClear();
