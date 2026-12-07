@@ -34,7 +34,7 @@ struct DrawLineRecord {
 class TAdDrawLineTask : public TObject {
 public:
     static const char *class_name;
-    TAdDrawLineTask(TObject *parent, const DrawLineRecord *record, TAdDrawLineCtrl *controller);
+    TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *controller);
     virtual ~TAdDrawLineTask();
     virtual void render();
     virtual void run_task();
@@ -54,7 +54,8 @@ public:
     f32 half_width_y;
 };
 
-TAdDrawLineTask *create_draw_line_task(TObject *parent, const DrawLineRecord *record, TAdDrawLineCtrl *controller);
+TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *controller);
+void copy_draw_line_record(DrawLineRecord *destination, DrawLineRecord *source);
 // Copies one DrawLineVertex (position, w and colour) from source to destination.
 void copy_line_vertex(void *destination, void *source);
 

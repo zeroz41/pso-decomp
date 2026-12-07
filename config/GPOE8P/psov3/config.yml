@@ -1886,7 +1886,7 @@ force_active:
   - __ct__14TObjEneIllGillFP7TObjectP14EnemyPlacement
   - __ct__14TObjWarpStringFP7TObjectPcUs
   - __ct__15TAdDrawLineCtrlFP7TObjectP13DrawLineGroupf
-  - __ct__15TAdDrawLineTaskFP7TObjectPC14DrawLineRecordP15TAdDrawLineCtrl
+  - __ct__15TAdDrawLineTaskFP7TObjectP14DrawLineRecordP15TAdDrawLineCtrl
   - __ct__15TBoss3VoloptP01FP7TObjectP14EnemyPlacement
   - __ct__15TBoss3VoloptP02FP7TObjectP14EnemyPlacement
   - __ct__15TBoss6SwordWaveFP11TBoss6Type2PC3Vecllf
@@ -5209,7 +5209,7 @@ force_active:
   - create_count_input__14TWindowSubItemFl
   - create_dead_spot__FP3Vecllf
   - create_draw_callback__22TAdEnterSerialAccessGCFv
-  - create_draw_line_task__FP7TObjectPC14DrawLineRecordP15TAdDrawLineCtrl
+  - create_draw_line_task__FP7TObjectP14DrawLineRecordP15TAdDrawLineCtrl
   - create_effect__18TObjEneRe4SorcererFv
   - create_effect__21TItemProArmorParticleFP7TObjectlUsl
   - create_entry_list_window__17TWindowSubComCardFv

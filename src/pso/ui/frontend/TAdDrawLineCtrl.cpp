@@ -10,10 +10,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "ArrayCount.h"
 
-extern "C" {
-void copy_draw_line_record(DrawLineRecord *, const DrawLineRecord *);
-}
-
 extern const char draw_line_task_resource_path[] = "AdDrawLineTask.prs";
 extern const char draw_line_task_name[] = "TAdDrawLineTask";
 extern const char draw_line_ctrl_name[] = "TAdDrawLineCtrl";
@@ -50,15 +46,14 @@ s32 TMainTask::get_render_pass() {
     return render_pass;
 }
 
-TAdDrawLineTask *create_draw_line_task(TObject *parent, const DrawLineRecord *record, TAdDrawLineCtrl *controller) {
+TAdDrawLineTask *create_draw_line_task(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *controller) {
     if (record != NULL && draw_line_zero != record->speed) {
         return new TAdDrawLineTask(parent, record, controller);
     }
     return NULL;
 }
 
-TAdDrawLineTask::TAdDrawLineTask(TObject *parent, const DrawLineRecord *record, TAdDrawLineCtrl *ctrl)
-    : TObject(parent) {
+TAdDrawLineTask::TAdDrawLineTask(TObject *parent, DrawLineRecord *record, TAdDrawLineCtrl *ctrl) : TObject(parent) {
     m_name = TAdDrawLineTask::class_name;
     controller = ctrl;
     copy_draw_line_record(&line, record);
