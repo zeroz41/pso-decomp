@@ -241,6 +241,11 @@ CATALOG: tuple[Pattern, ...] = (
     _p("once_loop", "Loops that never repeat", "while (busy()) { code = -1; return -1; }", _NEVER, "decompiler",
        fix="an if: a loop whose body always leaves is a form picked for CW's block order; find the flow the "
            "original had (the test is often inlined or shared with a real loop)"),
+    _p("comma_expr", "Comma expressions", "obj = (0, &request); f((0, x))", _NEVER, "decompiler",
+       fix="the value alone, `obj = &request;`; a statement the comma sequenced goes on its own line before it"),
+    _p("cntlzw_bool", "Leading-zero counts as tests", "(u32)__cntlzw(flags & 4) >> 5", _NEVER, "decompiler",
+       fix="the test it computes, `(flags & 4) == 0`, `!(a < b)`; CW emits the same cntlzw/srwi for it (if a "
+           "returned bool comes out as rlwinm, the value was an int: `x == 0 ? 1 : 0`)"),
     _p("decomp_temp", "m2c temporaries", "temp_r3, var_f31", r"\b(?:temp|var)_[rfa]\d+(?:_\d+)?\b", "decompiler"),
     _p("stack_local", "Stack-slot locals", "sp1C", r"\bsp[0-9A-F]{1,3}\b", "decompiler"),
     _p("arg_name", "Numbered parameters", "arg0, farg1, arg2_, param1",
@@ -1272,6 +1277,52 @@ def once_loops(blanked: "_Blanked") -> list[tuple[int, str]]:
     return out
 
 
+_OPEN_PAREN = re.compile(r"\(")
+_VALUE_KEYWORD = re.compile(r"\b(?:return|if|while|switch|case|else|do|throw)\s*$")
+_ATTRIBUTE_BEFORE = re.compile(r"\b(?:__attribute__|__declspec)\s*\(\s*$")
+
+
+def comma_exprs(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, expression) of each parenthesized comma expression, `(0, x)`, `f((0, x))`, `return (a, b);`: m2c's
+    way of sequencing a statement it could not place into a value. A parenthesis after a name, `)`, `]` or `>` is
+    a call, parameter list or template argument list (a keyword before it is not), and one holding a `;` is a for
+    loop's head; attribute lists are left out."""
+    code = blanked()
+    if "," not in code:
+        return []
+    out = []
+    for match in _OPEN_PAREN.finditer(code):
+        at = match.start()
+        before = code[max(0, at - 64):at]
+        last = before.rstrip()[-1:]
+        if (last and (_word(last) or last in ")]>")) and not _VALUE_KEYWORD.search(before):
+            continue
+        if last == "(" and _ATTRIBUTE_BEFORE.search(before):
+            continue
+        close = _parenthesis(code, at)
+        if close is None or not _top_level(code[at + 1:close], ","):
+            continue
+        out.append((blanked.line(at), _normal(code[at:close + 1])[:80]))
+    return out
+
+
+_CNTLZW = re.compile(r"\b__cntlzw\s*\(")
+_SHIFT_FIVE = re.compile(r"\s*\)?\s*>>\s*5\b")
+
+
+def cntlzw_bools(blanked: "_Blanked") -> list[tuple[int, str]]:
+    """(line, expression) of each `__cntlzw(x) >> 5`, `(u32)__cntlzw(x) >> 5`: m2c's spelling of `x == 0`, which
+    CW compiles to cntlzw and a shift by 5 (32 leading zeros only for 0). A count of leading zeros used as a count
+    (`31 - __cntlzw(width)`, a switch on it) is not counted."""
+    code = blanked()
+    out = []
+    for match in _CNTLZW.finditer(code):
+        close = _closing(code, match.end() - 1)
+        if close is not None and _SHIFT_FIVE.match(code, close + 1):
+            out.append((blanked.line(match.start()), _normal(code[match.start():close + 1]) + " >> 5"))
+    return out
+
+
 # (T *)x, (T *)&x, (T)(x), (T *)&a->b.c: a cast whose whole operand is a name, its address, or a member's address
 _VAR_CAST = re.compile(r"(?<![\w)\]])\(\s*(?:(?:const|volatile)\s+)*(?:(?:struct|class|union)\s+)?(" + _TYPE_WORDS
                        + r")\s*((?:\*\s*(?:const\b\s*)?)*)\)\s*(\()?\s*(&\s*)?(this|[A-Za-z_]\w*)"
@@ -2284,6 +2335,8 @@ PARSED = {
     "dummy_local": lambda rel, text, blanked: dummy_locals(blanked) if "[" in text else [],
     "goto": lambda rel, text, blanked: gotos(rel, blanked) if "goto" in text else [],
     "once_loop": lambda rel, text, blanked: once_loops(blanked) if "while" in text or "for" in text else [],
+    "comma_expr": lambda rel, text, blanked: comma_exprs(blanked) if "," in text else [],
+    "cntlzw_bool": lambda rel, text, blanked: cntlzw_bools(blanked) if "__cntlzw" in text else [],
     "repeat_cast": lambda rel, text, blanked: repeat_casts(blanked) if "*)" in text or "_cast" in text else [],
     "redundant_cast": lambda rel, text, blanked: redundant_casts(blanked),
     "void_value": lambda rel, text, blanked: void_values(blanked) if "void" in text else [],
