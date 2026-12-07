@@ -621,9 +621,10 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
                 continue;
             }
             dx = poly->center.x - ox;
-            t = poly->radius * poly->radius;
-            dz = (0, poly->center.z - oz);
-            if (FUSED_MUL_ADD(dx, dx, (dz * dz)) > t) {
+            t = poly->radius;
+            t *= t;
+            dz = poly->center.z - oz;
+            if (FUSED_MUL_ADD(dx, dx, dz * dz) > t) {
                 continue;
             }
             if (poly->normal.y < GT_EPS_NY) {

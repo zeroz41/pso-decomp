@@ -586,7 +586,7 @@ void handle_6x6E_sync_game_state(game_subcommand *subcommand) {
                 restore_switch_table(&buf->payload[n], buf->switch_table_size);
                 activate_triggered_floor_events();
             }
-            ::operator delete((0, buf));
+            ::operator delete(buf);
         }
     }
 }
