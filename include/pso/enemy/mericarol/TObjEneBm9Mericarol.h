@@ -30,6 +30,23 @@ struct TObjEneBm9MericarolParams {
     s32 final_blast_percent; // percent chance the bomb gets its final blast
 };
 
+// The states (TObjEneBm9Mericarol::mode), named after their handlers in dispatch_action.
+enum TObjEneBm9Mericarol_state {
+    MERICAROL_STATE_HIDDEN = 0,
+    MERICAROL_STATE_FADE_IN = 1,
+    MERICAROL_STATE_WAIT = 2,
+    MERICAROL_STATE_CHASE_TARGET = 3,
+    MERICAROL_STATE_SHOOT = 4,
+    MERICAROL_STATE_ATTACK = 5,
+    MERICAROL_STATE_RUSH = 6,
+    MERICAROL_STATE_CURSE = 7,
+    MERICAROL_STATE_LAUGH = 8,
+    MERICAROL_STATE_CAST_TECHNIQUE = 9,
+    MERICAROL_STATE_DAMAGED = 10,
+    MERICAROL_STATE_DIE = 11,
+    MERICAROL_STATE_DESTROY = 12,
+};
+
 struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm9Mericarol();

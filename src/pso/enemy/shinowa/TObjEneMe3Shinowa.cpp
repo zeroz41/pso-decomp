@@ -389,8 +389,8 @@ void TObjEneMe3Shinowa::run_task() {
 void TObjEneMe3Shinowa::refresh_target() {}
 
 void TObjEneMe3Shinowa::run_death_reaction() {
-    if (mode != 13) {
-        transition_enemy_state(13);
+    if (mode != SINOW_BEAT_STATE_BREAK_APART) {
+        transition_enemy_state(SINOW_BEAT_STATE_BREAK_APART);
     }
 }
 
@@ -403,8 +403,8 @@ void TObjEneMe3Shinowa::run_hit_reaction() {
         clear_attack_receipts();
         return;
     }
-    if (mode != 12) {
-        transition_enemy_state(12);
+    if (mode != SINOW_BEAT_STATE_DAMAGE) {
+        transition_enemy_state(SINOW_BEAT_STATE_DAMAGE);
     }
 }
 
@@ -528,7 +528,8 @@ s32 TObjEneMe3Shinowa::update_effect() {
     s16 cur_mode;
 
     cur_mode = mode;
-    if ((cur_mode == 1) || (cur_mode == 9) || (behavior_flags & 0x80000)) {
+    if ((cur_mode == SINOW_BEAT_STATE_FADE_APPEAR) || (cur_mode == SINOW_BEAT_STATE_VANISH) ||
+        (behavior_flags & 0x80000)) {
         fade.set_flags_and_apply_damage_color();
     }
     return 0;
@@ -538,7 +539,8 @@ void TObjEneMe3Shinowa::dispatch_if_active() {
     s16 cur_mode;
 
     cur_mode = mode;
-    if ((cur_mode == 1) || (cur_mode == 9) || (behavior_flags & 0x80000)) {
+    if ((cur_mode == SINOW_BEAT_STATE_FADE_APPEAR) || (cur_mode == SINOW_BEAT_STATE_VANISH) ||
+        (behavior_flags & 0x80000)) {
         fade.clear_flag_and_notify();
     }
 }
@@ -613,55 +615,55 @@ void TObjEneMe3Shinowa::cast_resta() {
 
 void TObjEneMe3Shinowa::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case SINOW_BEAT_STATE_RESET:
         action(reason);
         return;
-    case 1:
+    case SINOW_BEAT_STATE_FADE_APPEAR:
         state_fade_appear(reason);
         return;
-    case 2:
+    case SINOW_BEAT_STATE_T_WAIT:
         state_t_wait(reason);
         return;
-    case 3:
+    case SINOW_BEAT_STATE_DROP_APPEAR:
         state_drop_appear(reason);
         return;
-    case 4:
+    case SINOW_BEAT_STATE_CHASE_TARGET:
         state_chase_target(reason);
         return;
-    case 5:
+    case SINOW_BEAT_STATE_F_ATTACK:
         state_f_attack(reason);
         return;
-    case 6:
+    case SINOW_BEAT_STATE_SWORD_ATTACK:
         state_sword_attack(reason);
         return;
-    case 7:
+    case SINOW_BEAT_STATE_BACKSTEP:
         state_backstep(reason);
         return;
-    case 8:
+    case SINOW_BEAT_STATE_SCATTER:
         state_scatter(reason);
         return;
-    case 11:
+    case SINOW_BEAT_STATE_WAIT:
         state_wait(reason);
         return;
-    case 9:
+    case SINOW_BEAT_STATE_VANISH:
         state_vanish(reason);
         return;
-    case 10:
+    case SINOW_BEAT_STATE_CAST_SUPPORT:
         state_cast_support(reason);
         return;
-    case 12:
+    case SINOW_BEAT_STATE_DAMAGE:
         state_damage(reason);
         return;
-    case 13:
+    case SINOW_BEAT_STATE_BREAK_APART:
         state_break_apart(reason);
         return;
-    case 14:
+    case SINOW_BEAT_STATE_SPLIT_MIRAGES:
         state_split_mirages(reason);
         return;
-    case 15:
+    case SINOW_BEAT_STATE_FADE_OUT:
         state_fade_out(reason);
         return;
-    case 16:
+    case SINOW_BEAT_STATE_TOGGLE_CLOAK:
         state_toggle_cloak(reason);
     default:
         return;
@@ -672,7 +674,7 @@ void TObjEneMe3Shinowa::action(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
-        set_next_mode(1);
+        set_next_mode(SINOW_BEAT_STATE_FADE_APPEAR);
         set_intangible();
         behavior_flags |= 2;
         behavior_flags &= 0xFFFFFFFE;
@@ -691,7 +693,7 @@ void TObjEneMe3Shinowa::action(s32 mode) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_step > 5) {
-            transition_enemy_state(1);
+            transition_enemy_state(SINOW_BEAT_STATE_FADE_APPEAR);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -712,7 +714,7 @@ void TObjEneMe3Shinowa::state_fade_appear(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
-        set_next_mode(0);
+        set_next_mode(SINOW_BEAT_STATE_RESET);
         set_intangible();
         behavior_flags &= 0xFFFFFFFC;
         fade.start_fade_in();
@@ -723,7 +725,7 @@ void TObjEneMe3Shinowa::state_fade_appear(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (fade.advance_toward_max() != 0) {
-            transition_enemy_state(2);
+            transition_enemy_state(SINOW_BEAT_STATE_T_WAIT);
         }
     case ENEMY_STATE_LEAVE:
     case ENEMY_STATE_UPDATE:
@@ -737,7 +739,7 @@ void TObjEneMe3Shinowa::state_t_wait(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 0;
-        this->set_next_mode(3);
+        this->set_next_mode(SINOW_BEAT_STATE_DROP_APPEAR);
         this->set_intangible();
         this->behavior_flags &= 0xFFFFFFFC;
         this->state_step = 0;
@@ -745,7 +747,7 @@ void TObjEneMe3Shinowa::state_t_wait(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step > 30) {
-            this->transition_enemy_state(3);
+            this->transition_enemy_state(SINOW_BEAT_STATE_DROP_APPEAR);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -797,7 +799,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 1;
-        this->set_next_mode(11);
+        this->set_next_mode(SINOW_BEAT_STATE_WAIT);
         this->clear_intangible();
         this->behavior_flags &= 0xFFFFFFFD;
         this->behavior_flags |= 1;
@@ -814,7 +816,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 3) {
-            this->transition_enemy_state(11);
+            this->transition_enemy_state(SINOW_BEAT_STATE_WAIT);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -875,7 +877,7 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 9;
-        set_next_mode(4);
+        set_next_mode(SINOW_BEAT_STATE_CHASE_TARGET);
         clear_intangible();
         behavior_flags &= 0xFFFFFFFC;
         destination_distance = 300.0f;
@@ -889,11 +891,11 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
             on_target_lost();
-            transition_enemy_state(11);
+            transition_enemy_state(SINOW_BEAT_STATE_WAIT);
         } else if (check_in_range(state_value)) {
-            transition_enemy_state(6);
+            transition_enemy_state(SINOW_BEAT_STATE_SWORD_ATTACK);
         } else if (can_hit_same_target() != 0) {
-            transition_enemy_state(5);
+            transition_enemy_state(SINOW_BEAT_STATE_F_ATTACK);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -926,7 +928,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 5;
-        this->set_next_mode(4);
+        this->set_next_mode(SINOW_BEAT_STATE_CHASE_TARGET);
         this->clear_intangible();
         this->behavior_flags &= ~3;
         this->behavior_flags |= 0x10000;
@@ -938,9 +940,9 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 5 || this->test_motion_held()) {
             if (this->update_ground_contact() == NULL) {
-                this->transition_enemy_state(9);
+                this->transition_enemy_state(SINOW_BEAT_STATE_VANISH);
             } else {
-                this->transition_enemy_state(4);
+                this->transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
             }
         }
         break;
@@ -1056,7 +1058,7 @@ void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 6;
-        this->set_next_mode(6);
+        this->set_next_mode(SINOW_BEAT_STATE_SWORD_ATTACK);
         this->clear_intangible();
         this->behavior_flags &= ~3;
         this->behavior_flags |= 0x10000;
@@ -1119,7 +1121,7 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 2;
-        this->set_next_mode(7);
+        this->set_next_mode(SINOW_BEAT_STATE_BACKSTEP);
         this->clear_intangible();
         this->behavior_flags &= ~3;
         this->attack_count = 0;
@@ -1141,17 +1143,17 @@ void TObjEneMe3Shinowa::state_backstep(s32 reason) {
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 3) {
             if (this->is_gold_enabled()) {
-                this->transition_enemy_state(10);
+                this->transition_enemy_state(SINOW_BEAT_STATE_CAST_SUPPORT);
             } else if ((this->behavior_flags & 0x20000) || !this->is_mirage_enabled()) {
                 this->behavior_flags &= ~0x30000;
                 if (check_v2_mode() && !this->is_mirage_enabled()) {
-                    this->transition_enemy_state(16);
+                    this->transition_enemy_state(SINOW_BEAT_STATE_TOGGLE_CLOAK);
                 } else {
-                    this->transition_enemy_state(4);
+                    this->transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
                 }
             } else {
                 this->behavior_flags |= 0x20000;
-                this->transition_enemy_state(14);
+                this->transition_enemy_state(SINOW_BEAT_STATE_SPLIT_MIRAGES);
             }
         }
         break;
@@ -1225,9 +1227,9 @@ void TObjEneMe3Shinowa::state_scatter(s32 reason) {
             s32 r = TObjEneDD::collect_target_candidates(this, 40000.0f);
             if (r > 0) {
                 enemy_set_target_id(enemy_target_candidate_table[r - 1].id);
-                this->transition_enemy_state(4);
+                this->transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
             } else {
-                this->transition_enemy_state(11);
+                this->transition_enemy_state(SINOW_BEAT_STATE_WAIT);
             }
         }
         break;
@@ -1326,7 +1328,7 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
-        set_next_mode(10);
+        set_next_mode(SINOW_BEAT_STATE_CAST_SUPPORT);
         clear_intangible();
         behavior_flags &= ~3;
         state_step = 0;
@@ -1334,7 +1336,7 @@ void TObjEneMe3Shinowa::state_cast_support(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (state_timer > TObjEneMe3ShinowaMirage::mirage_info_table[kind_index]->cast_duration) {
-            transition_enemy_state(4);
+            transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -1380,7 +1382,7 @@ void TObjEneMe3Shinowa::state_wait(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 8;
-        this->set_next_mode(11);
+        this->set_next_mode(SINOW_BEAT_STATE_WAIT);
         this->behavior_flags &= ~3;
         this->set_intangible();
         this->attack_count = 0;
@@ -1388,9 +1390,9 @@ void TObjEneMe3Shinowa::state_wait(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
-            this->transition_enemy_state(4);
+            this->transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
         } else if (this->state_step >= 90) {
-            this->transition_enemy_state(9);
+            this->transition_enemy_state(SINOW_BEAT_STATE_VANISH);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1408,7 +1410,7 @@ void TObjEneMe3Shinowa::state_vanish(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 7;
-        this->set_next_mode(4);
+        this->set_next_mode(SINOW_BEAT_STATE_CHASE_TARGET);
         this->set_intangible();
         this->behavior_flags &= ~3;
         flags = this->behavior_flags;
@@ -1422,7 +1424,7 @@ void TObjEneMe3Shinowa::state_vanish(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 2) {
-            this->transition_enemy_state(0);
+            this->transition_enemy_state(SINOW_BEAT_STATE_RESET);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1652,7 +1654,7 @@ void TObjEneMe3Shinowa::render_demo() {
                 *TObjEneMe3ShinowaMirage::material_color_pointers[i] = 0xB000FFB0;
             }
         }
-        if (mode == 0) {
+        if (mode == SINOW_BEAT_STATE_RESET) {
             s32 action = (s32)parameters[2];
             NJS_MOTION *motion;
             f32 at_frame;
@@ -1706,7 +1708,7 @@ TObjEneMe3ShinowaReal::TObjEneMe3ShinowaReal(TObject *parent, EnemyPlacement *se
     for (i = 0; i < ARRAY_COUNT(mirage_ids); i++) {
         mirage_ids[i] = NO_ENTITY_ID;
     }
-    mode = 0;
+    mode = SINOW_BEAT_STATE_RESET;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -1750,10 +1752,10 @@ void TObjEneMe3ShinowaReal::select_next_attack_state() {
     attack_count++;
     if (attack_count >= 2) {
         try_spawn_mirages();
-        transition_enemy_state(7);
+        transition_enemy_state(SINOW_BEAT_STATE_BACKSTEP);
         return;
     }
-    transition_enemy_state(4);
+    transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
 }
 
 void TObjEneMe3ShinowaReal::on_target_lost() {
@@ -1774,7 +1776,7 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
-        set_next_mode(14);
+        set_next_mode(SINOW_BEAT_STATE_SPLIT_MIRAGES);
         clear_intangible();
         behavior_flags &= ~3;
         particle_emitters[0] = NULL;
@@ -1800,11 +1802,11 @@ void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
                         get_or_create_mirage(n++)->activate_mirage(i);
                     }
                 }
-                transition_enemy_state(8);
+                transition_enemy_state(SINOW_BEAT_STATE_SCATTER);
                 play_sound_effect(remap_sound_for_area(0x4003AD15), &position, 0, 0);
             } else {
                 try_spawn_mirages();
-                transition_enemy_state(4);
+                transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
             }
         }
         break;
@@ -1843,7 +1845,7 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
     switch (mode) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
-        set_next_mode(16);
+        set_next_mode(SINOW_BEAT_STATE_TOGGLE_CLOAK);
         clear_intangible();
         behavior_flags &= ~2;
         behavior_flags |= 1;
@@ -1853,7 +1855,7 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
     case ENEMY_STATE_DECIDE:
         if (state_step == 3) {
             try_spawn_mirages();
-            transition_enemy_state(4);
+            transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1944,7 +1946,7 @@ TObjEneMe3ShinowaMirage::TObjEneMe3ShinowaMirage(TObject *parent, TObjEneMe3Shin
     fade_color.b = 0.0f;
     fade.set_rate_from_divisor(0);
     fade.reset_color();
-    mode = 8;
+    mode = SINOW_BEAT_STATE_SCATTER;
     dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
@@ -1963,14 +1965,14 @@ void TObjEneMe3ShinowaMirage::run_task() {
 }
 
 void TObjEneMe3ShinowaMirage::run_death_reaction() {
-    if (mode != 15) {
-        transition_enemy_state(15);
+    if (mode != SINOW_BEAT_STATE_FADE_OUT) {
+        transition_enemy_state(SINOW_BEAT_STATE_FADE_OUT);
     }
 }
 
 void TObjEneMe3ShinowaMirage::run_hit_reaction() {
-    if (mode != 15) {
-        transition_enemy_state(15);
+    if (mode != SINOW_BEAT_STATE_FADE_OUT) {
+        transition_enemy_state(SINOW_BEAT_STATE_FADE_OUT);
     }
     clear_attack_receipts();
 }
@@ -1982,7 +1984,7 @@ s32 TObjEneMe3ShinowaMirage::can_hit_same_target() {
 }
 
 void TObjEneMe3ShinowaMirage::select_next_attack_state() {
-    transition_enemy_state(4);
+    transition_enemy_state(SINOW_BEAT_STATE_CHASE_TARGET);
 }
 
 void TObjEneMe3ShinowaMirage::update_player_state_default() {}
@@ -2006,13 +2008,13 @@ void TObjEneMe3ShinowaMirage::activate_mirage(s32 index) {
         requested_action = 10;
         advance_animation();
         frame = (f32)(current_motion->nbFrame - 1);
-        transition_enemy_state(8);
+        transition_enemy_state(SINOW_BEAT_STATE_SCATTER);
         clear_mirage();
     }
 }
 
 void TObjEneMe3ShinowaMirage::init_mirage() {
-    transition_enemy_state(15);
+    transition_enemy_state(SINOW_BEAT_STATE_FADE_OUT);
 }
 
 void TObjEneMe3ShinowaMirage::set_mirage() {

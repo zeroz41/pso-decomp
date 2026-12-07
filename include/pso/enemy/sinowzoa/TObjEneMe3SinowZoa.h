@@ -21,6 +21,29 @@ struct TObjEneMe3SinowZoaParams {
     s32 attack_tech_level;   // level of its Gibarta
 };
 
+// The states (TObjEneMe3SinowZoa::mode), named after their handlers in dispatch_action. TObjEneMe3Stelth uses the same slots.
+enum TObjEneMe3SinowZoa_state {
+    SINOW_ZOA_STATE_RESET = 0,
+    SINOW_ZOA_STATE_FADE_IN = 1,
+    SINOW_ZOA_STATE_CHASE = 2,
+    SINOW_ZOA_STATE_AMBUSH = 3,
+    SINOW_ZOA_STATE_REVEAL = 4,
+    SINOW_ZOA_STATE_APPEAR = 5,
+    SINOW_ZOA_STATE_CHASE_TARGET = 6,
+    SINOW_ZOA_STATE_F_ATTACK = 7,
+    SINOW_ZOA_STATE_SWORD = 8,
+    SINOW_ZOA_STATE_BACKSTEP = 9,
+    SINOW_ZOA_STATE_VANISH = 10,
+    SINOW_ZOA_STATE_CAST_TECHNIQUE = 11,
+    SINOW_ZOA_STATE_WARP = 12,
+    SINOW_ZOA_STATE_WAIT = 13,
+    SINOW_ZOA_STATE_KNOCKBACK = 14,
+    SINOW_ZOA_STATE_DEATH = 15,
+    SINOW_ZOA_STATE_CAST_BARTA = 16,
+    SINOW_ZOA_STATE_STEALTH_ON = 17,
+    SINOW_ZOA_STATE_STEALTH_OFF = 18,
+};
+
 struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     TObjEneMe3SinowZoa(TObject *parent);
     virtual ~TObjEneMe3SinowZoa();

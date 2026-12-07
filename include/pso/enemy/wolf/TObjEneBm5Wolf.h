@@ -36,6 +36,29 @@ struct TObjEneBm5WolfList {
     void remove(TObjEneBm5WolfNode *node);
 };
 
+// The states (TObjEneBm5Wolf::mode), named after their handlers in dispatch_action. run_task starts PACK_REACTION when
+// reaction_delay runs out, as the Ul Gibbon's does.
+enum TObjEneBm5Wolf_state {
+    SAVAGE_WOLF_STATE_ANCHOR = 0,
+    SAVAGE_WOLF_STATE_APPEARING = 1,
+    SAVAGE_WOLF_STATE_SLEEPING = 2,
+    SAVAGE_WOLF_STATE_EMPTY = 3,
+    SAVAGE_WOLF_STATE_ALERTED = 4,
+    SAVAGE_WOLF_STATE_STANDING = 5,
+    SAVAGE_WOLF_STATE_HOWLING = 6,
+    SAVAGE_WOLF_STATE_ROAMING = 7,
+    SAVAGE_WOLF_STATE_CHASING = 8,
+    SAVAGE_WOLF_STATE_FLANKING = 9,
+    SAVAGE_WOLF_STATE_CIRCLING = 10,
+    SAVAGE_WOLF_STATE_LUNGE = 11,
+    SAVAGE_WOLF_STATE_RETURNING = 12,
+    SAVAGE_WOLF_STATE_REPOSITIONING = 13,
+    SAVAGE_WOLF_STATE_PACK_REACTION = 14,
+    SAVAGE_WOLF_STATE_HURT = 15,
+    SAVAGE_WOLF_STATE_DYING = 16,
+    SAVAGE_WOLF_STATE_DESPAWN = 17,
+};
+
 struct TObjEneBm5Wolf : public TObjEneDD_ST {
     TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneBm5Wolf();

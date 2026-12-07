@@ -21,6 +21,28 @@ struct TObjEneMe3ShinowaParams {
     s32 sword_hold_frames;  // frames state_sword_attack holds frame 25
 };
 
+// The states (TObjEneMe3Shinowa::mode), named after their handlers in dispatch_action. RESET puts it back at its home
+// position, like the Sinow Zoa's state 0.
+enum TObjEneMe3Shinowa_state {
+    SINOW_BEAT_STATE_RESET = 0,
+    SINOW_BEAT_STATE_FADE_APPEAR = 1,
+    SINOW_BEAT_STATE_T_WAIT = 2,
+    SINOW_BEAT_STATE_DROP_APPEAR = 3,
+    SINOW_BEAT_STATE_CHASE_TARGET = 4,
+    SINOW_BEAT_STATE_F_ATTACK = 5,
+    SINOW_BEAT_STATE_SWORD_ATTACK = 6,
+    SINOW_BEAT_STATE_BACKSTEP = 7,
+    SINOW_BEAT_STATE_SCATTER = 8,
+    SINOW_BEAT_STATE_VANISH = 9,
+    SINOW_BEAT_STATE_CAST_SUPPORT = 10,
+    SINOW_BEAT_STATE_WAIT = 11,
+    SINOW_BEAT_STATE_DAMAGE = 12,
+    SINOW_BEAT_STATE_BREAK_APART = 13,
+    SINOW_BEAT_STATE_SPLIT_MIRAGES = 14,
+    SINOW_BEAT_STATE_FADE_OUT = 15,
+    SINOW_BEAT_STATE_TOGGLE_CLOAK = 16,
+};
+
 struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     TObjEneMe3Shinowa(TObject *parent);
     virtual ~TObjEneMe3Shinowa();

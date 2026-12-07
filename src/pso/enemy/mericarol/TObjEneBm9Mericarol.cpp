@@ -272,7 +272,7 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     sync_center_position();
     update_body_colliders();
     transform_part_positions();
-    mode = 0;
+    mode = MERICAROL_STATE_HIDDEN;
     dispatch_action(mode, ENEMY_STATE_ENTER);
     enable_motion_blend();
     for (i = 0; i < ARRAY_COUNT(camera_fades); i++) {
@@ -325,7 +325,7 @@ void TObjEneBm9Mericarol::run_task() {
         state = mode;
         if (state == 0 || state == 1) {
             appear_fade.reset_color();
-            transition_enemy_state(2);
+            transition_enemy_state(MERICAROL_STATE_WAIT);
         }
     }
     sync_center_position();
@@ -335,43 +335,43 @@ void TObjEneBm9Mericarol::run_task() {
 
 void TObjEneBm9Mericarol::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case MERICAROL_STATE_HIDDEN:
         state_hidden(reason);
         return;
-    case 1:
+    case MERICAROL_STATE_FADE_IN:
         state_fade_in(reason);
         return;
-    case 2:
+    case MERICAROL_STATE_WAIT:
         state_wait(reason);
         return;
-    case 3:
+    case MERICAROL_STATE_CHASE_TARGET:
         state_chase_target(reason);
         return;
-    case 4:
+    case MERICAROL_STATE_SHOOT:
         state_shoot(reason);
         return;
-    case 5:
+    case MERICAROL_STATE_ATTACK:
         state_attack(reason);
         return;
-    case 6:
+    case MERICAROL_STATE_RUSH:
         state_rush(reason);
         return;
-    case 10:
+    case MERICAROL_STATE_DAMAGED:
         state_damaged(reason);
         return;
-    case 11:
+    case MERICAROL_STATE_DIE:
         state_die(reason);
         return;
-    case 7:
+    case MERICAROL_STATE_CURSE:
         state_curse(reason);
         return;
-    case 8:
+    case MERICAROL_STATE_LAUGH:
         state_laugh(reason);
         return;
-    case 9:
+    case MERICAROL_STATE_CAST_TECHNIQUE:
         state_cast_technique(reason);
         return;
-    case 12:
+    case MERICAROL_STATE_DESTROY:
         state_destroy(reason);
     default:
         return;
@@ -383,17 +383,17 @@ void TObjEneBm9Mericarol::refresh_target() {}
 void TObjEneBm9Mericarol::run_death_reaction() {
     s16 state = mode;
     if (state != 11 && state != 12) {
-        transition_enemy_state(11);
+        transition_enemy_state(MERICAROL_STATE_DIE);
     }
 }
 
 void TObjEneBm9Mericarol::run_hit_reaction() {
-    if (this->mode != 10) {
+    if (this->mode != MERICAROL_STATE_DAMAGED) {
         if (this->flags & 0x20) {
             clear_attack_receipts();
             return;
         }
-        transition_enemy_state(10);
+        transition_enemy_state(MERICAROL_STATE_DAMAGED);
     }
 }
 
@@ -415,7 +415,7 @@ void TObjEneBm9Mericarol::clear_child_flags() {}
 
 s32 TObjEneBm9Mericarol::check_hit_flag() {
     if (this->flags & 2) {
-        transition_enemy_state(8);
+        transition_enemy_state(MERICAROL_STATE_LAUGH);
         return 1;
     }
     return 0;
@@ -476,7 +476,7 @@ void TObjEneBm9Mericarol::state_hidden(s32 reason) {
         set_intangible();
         return;
     case ENEMY_STATE_DECIDE:
-        transition_enemy_state(1);
+        transition_enemy_state(MERICAROL_STATE_FADE_IN);
     case ENEMY_STATE_LEAVE:
     case ENEMY_STATE_UPDATE:
         return;
@@ -491,14 +491,14 @@ void TObjEneBm9Mericarol::state_fade_in(s32 reason) {
         clear_child_flags();
         flags |= 0x28;
         flags &= ~0x10;
-        set_next_mode(2);
+        set_next_mode(MERICAROL_STATE_WAIT);
         this->enemy_clear_target();
         appear_fade.start_fade_in();
         play_area_sound_effect(&position);
         return;
     case ENEMY_STATE_DECIDE:
         if (appear_fade.advance_toward_max() != 0) {
-            transition_enemy_state(2);
+            transition_enemy_state(MERICAROL_STATE_WAIT);
         }
     case 1:
         return;
@@ -520,12 +520,12 @@ void TObjEneBm9Mericarol::state_wait(s32 reason) {
         clear_intangible();
         clear_child_flags();
         flags &= ~0x28;
-        set_next_mode(2);
+        set_next_mode(MERICAROL_STATE_WAIT);
         this->enemy_clear_target();
         return;
     case ENEMY_STATE_DECIDE:
         if (check_hit_flag() == 0 && update_linked_position(250.0f) != 0) {
-            transition_enemy_state(3);
+            transition_enemy_state(MERICAROL_STATE_CHASE_TARGET);
         }
     case ENEMY_STATE_LEAVE:
     case 1:
@@ -543,7 +543,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
     u16 target;
     switch (reason) {
     case ENEMY_STATE_ENTER:
-        if (mode == 2) {
+        if (mode == MERICAROL_STATE_WAIT) {
             requested_action = 4;
             play_sound_effect(remap_sound_for_area(0x3AD0E), &position, 0, 0);
         } else {
@@ -552,7 +552,7 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
         clear_intangible();
         set_child_flags();
         flags &= ~0x28;
-        set_next_mode(3);
+        set_next_mode(MERICAROL_STATE_CHASE_TARGET);
         state_timer = 0;
         target_angle = 0;
         break;
@@ -562,19 +562,19 @@ void TObjEneBm9Mericarol::state_chase_target(s32 reason) {
         }
         distance = destination_distance;
         if (distance > 300.0f || current_target == 0) {
-            transition_enemy_state(2);
+            transition_enemy_state(MERICAROL_STATE_WAIT);
             break;
         }
         if (distance < 50.0f) {
             if (angle_difference_abs(rotation.y, target_angle) < ANGLE_DEGREES(90)) {
                 if (random_ratio() <= technique_chance) {
-                    transition_enemy_state(9);
+                    transition_enemy_state(MERICAROL_STATE_CAST_TECHNIQUE);
                     break;
                 }
-                transition_enemy_state(5);
+                transition_enemy_state(MERICAROL_STATE_ATTACK);
             }
         } else if (state_timer > mericarol_phase_param_table[get_phase()]->shot_delay) {
-            transition_enemy_state(4);
+            transition_enemy_state(MERICAROL_STATE_SHOOT);
         }
         break;
     case ENEMY_STATE_LEAVE:
@@ -618,12 +618,12 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
         set_child_flags();
         flags &= ~8;
         flags |= 0x20;
-        set_next_mode(3);
+        set_next_mode(MERICAROL_STATE_CHASE_TARGET);
         charge_effect = 0;
         break;
     case ENEMY_STATE_DECIDE:
         if (check_hit_flag() == 0 && test_motion_held()) {
-            transition_enemy_state(3);
+            transition_enemy_state(MERICAROL_STATE_CHASE_TARGET);
         }
         break;
     case 1:
@@ -670,13 +670,13 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
         set_child_flags();
         flags &= ~8;
         flags |= 0x20;
-        set_next_mode(3);
+        set_next_mode(MERICAROL_STATE_CHASE_TARGET);
         state_step = 0;
         state_timer = 0;
         break;
     case ENEMY_STATE_DECIDE:
         if (state_step == 2) {
-            transition_enemy_state(3);
+            transition_enemy_state(MERICAROL_STATE_CHASE_TARGET);
         }
         break;
     case 1:
@@ -764,7 +764,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
             return;
         }
         requested_action = 2;
-        set_next_mode(3);
+        set_next_mode(MERICAROL_STATE_CHASE_TARGET);
         flags &= ~0x28;
         state_step = 0;
         state_timer = 0;
@@ -776,7 +776,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_step == 3) {
-            transition_enemy_state(3);
+            transition_enemy_state(MERICAROL_STATE_CHASE_TARGET);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -831,7 +831,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
                 state_step = 2;
                 state_timer = 0;
                 flags &= ~0x20;
-                set_next_mode(3);
+                set_next_mode(MERICAROL_STATE_CHASE_TARGET);
                 return;
             }
             break;
@@ -899,7 +899,7 @@ void TObjEneBm9Mericarol::state_curse(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_step >= 30) {
-            transition_enemy_state(3);
+            transition_enemy_state(MERICAROL_STATE_CHASE_TARGET);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -945,11 +945,11 @@ void TObjEneBm9Mericarol::state_damaged(s32 reason) {
             max = hpmax;
             cur = hp;
             if (cur <= max / 2 && cur >= max / 5 && random_ratio() <= rush_chance) {
-                transition_enemy_state(6);
+                transition_enemy_state(MERICAROL_STATE_RUSH);
                 return;
             }
             if (random_ratio() < 0.05f) {
-                transition_enemy_state(7);
+                transition_enemy_state(MERICAROL_STATE_CURSE);
                 return;
             }
             transition_enemy_state(next_mode);
@@ -986,7 +986,7 @@ void TObjEneBm9Mericarol::state_die(s32 reason) {
         return;
     case ENEMY_STATE_DECIDE:
         if (state_step == 2) {
-            transition_enemy_state(12);
+            transition_enemy_state(MERICAROL_STATE_DESTROY);
         }
     case ENEMY_STATE_LEAVE:
         return;
@@ -1035,13 +1035,13 @@ void TObjEneBm9Mericarol::state_laugh(s32 reason) {
         clear_intangible();
         clear_child_flags();
         flags &= ~0x28;
-        set_next_mode(3);
+        set_next_mode(MERICAROL_STATE_CHASE_TARGET);
         state_step = 0;
         play_sound_effect(remap_sound_for_area(0x3AD0F), &position, 0, 0);
         return;
     case ENEMY_STATE_DECIDE:
         if (is_passing_frame(frame_count - 1.0f)) {
-            transition_enemy_state(3);
+            transition_enemy_state(MERICAROL_STATE_CHASE_TARGET);
         }
         update_ground_contact();
         update_body_colliders();
@@ -1063,7 +1063,7 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 2;
-        set_next_mode(3);
+        set_next_mode(MERICAROL_STATE_CHASE_TARGET);
         flags &= ~8;
         flags |= 0x20;
         state_step = 0;
@@ -1072,10 +1072,10 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
     case ENEMY_STATE_DECIDE:
         switch (state_step) {
         case 3:
-            transition_enemy_state(3);
+            transition_enemy_state(MERICAROL_STATE_CHASE_TARGET);
             break;
         case 2:
-            transition_enemy_state(8);
+            transition_enemy_state(MERICAROL_STATE_LAUGH);
             break;
         }
         break;
@@ -1184,7 +1184,7 @@ void TObjEneBm9Mericarol::render() {
     fade = &camera_fades[cam];
     fade->update();
     vis = fade->updateFromCamera(&body_center);
-    if (this->mode == 12) {
+    if (this->mode == MERICAROL_STATE_DESTROY) {
         return;
     }
     if (is_online()) {
@@ -1201,7 +1201,7 @@ void TObjEneBm9Mericarol::render() {
     if (detail == 0) {
         return;
     }
-    if (this->mode != 11) {
+    if (this->mode != MERICAROL_STATE_DIE) {
         Vec v = mericarol_shadow_scale;
         draw_ground_shadow(&v, 0);
     }
