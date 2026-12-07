@@ -175,7 +175,7 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
     player = get_player_by_client_id(this->client_id);
     item = find_item_by_id((this->item_id));
     target_body = &hit->target->bodies[hit->body];
-    if ((player != NULL) && (item != 0U) &&
+    if ((player != NULL) && (item != NULL) &&
         (target->calc_distance_accuracy_penalty(player, target_body, NULL, this->accuracy) != 0)) {
         kind = this->attack_kind;
         dealt = 0.0f;
@@ -383,12 +383,12 @@ void TItemAttackCol::run_task() {
 }
 
 void TItemAttackCol::render() {
-    if (!this->all_parents_unqueued_for_destruction() || find_equipped_item(item_id) == 0U) {
+    if (!this->all_parents_unqueued_for_destruction() || find_equipped_item(item_id) == NULL) {
         return;
     }
     {
         if (model != NULL) {
-            if (texlist != 0U) {
+            if (texlist != NULL) {
                 set_texlist(texlist);
             }
             begin_effect_render();

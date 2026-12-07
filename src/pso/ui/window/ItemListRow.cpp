@@ -611,7 +611,7 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
                 this->style = 0xFF61E853;
                 return;
             }
-            if (item->get_usable_action_flags(0x10000, player) != 0U) {
+            if (item->get_usable_action_flags(0x10000, player) != 0) {
                 this->style = 0xFF909090;
                 return;
             }

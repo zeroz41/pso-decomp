@@ -417,7 +417,7 @@ void TWindowCtrl::update_window_visibility() {
         if (submit_cooldown > 0) {
             this->submit_cooldown = (submit_cooldown - 1);
         }
-        if (get_player_by_client_id(local_client_id) == 0U) {
+        if (get_player_by_client_id(local_client_id) == NULL) {
             chat_window->update();
             return;
         }
@@ -461,7 +461,7 @@ void TWindowCtrl::update_com_card_window() {
 
 void TWindowCtrl::update_trade_request_window() {
     if (!is_trade_active() || TWindowCtrl::has_player_active_menu(local_client_id) ||
-        TWindowCtrl::is_slot_suppressed(local_client_id) || (this->com_card_window != 0U) ||
+        TWindowCtrl::is_slot_suppressed(local_client_id) || (this->com_card_window != NULL) ||
         ((chat_window != NULL) && chat_window->is_chat_in_use())) {
         if (trade_request != NULL) {
             trade_request->queue_destruction();

@@ -314,7 +314,7 @@ void TObjEneBm3Fly::circle_destination(s32 angle) {
 }
 
 void TObjEneBm3Fly::update_collide_flag() {
-    if (this->update_ground_contact() != 0U) {
+    if (this->update_ground_contact() != NULL) {
         this->status_flags |= BM3_FLY_SHADOW;
         return;
     }
@@ -322,7 +322,7 @@ void TObjEneBm3Fly::update_collide_flag() {
 }
 
 void TObjEneBm3Fly::update_dd_flag(f32 x, f32 z, f32 speed) {
-    if (this->move_with_wall_slide_commit(x, z, speed) != 0U) {
+    if (this->move_with_wall_slide_commit(x, z, speed) != NULL) {
         this->status_flags |= BM3_FLY_SHADOW;
         return;
     }

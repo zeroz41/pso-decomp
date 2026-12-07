@@ -177,15 +177,16 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
             send_state_change((u16)(1));
             if ((this->label) > 0) {
                 kind = script_kind;
-                if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != 0U)) &&
+                if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != NULL)) &&
                     quest_mission_manager->all_parents_unqueued_for_destruction()) {
                     thread_a = new TQuestThread(quest_mission_manager, this->label);
-                    if (thread_a != 0U) {
+                    if (thread_a != NULL) {
                         thread_a->set_parent(tl_00);
                     }
-                } else if (((quest_area_manager) != 0U) && quest_area_manager->all_parents_unqueued_for_destruction()) {
+                } else if (((quest_area_manager) != NULL) &&
+                           quest_area_manager->all_parents_unqueued_for_destruction()) {
                     thread_b = new TQuestThread(quest_area_manager, this->label);
-                    if (thread_b != 0U) {
+                    if (thread_b != NULL) {
                         thread_b->set_parent(tl_00);
                     }
                 }

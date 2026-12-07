@@ -36,7 +36,7 @@ s32 party_min_cleared_stages(s32 slot) {
 
     fewest = challenge_set_stage_count(slot);
     for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++) {
-        if (get_player_by_client_id(i) != 0U) {
+        if (get_player_by_client_id(i) != NULL) {
             if (challenge_mode_state.client_records[i].present == 0) {
                 return -1;
             }

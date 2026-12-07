@@ -735,7 +735,7 @@ void TObjEneLappy::run_move_action() {
                     }
                     this->move_phase = 0;
                     this->down_timer = 0;
-                    this->idle_mode = 0U;
+                    this->idle_mode = 0;
                     this->mode = 1;
                     this->actorFlags &= 0xFFDBFFFF;
                 }

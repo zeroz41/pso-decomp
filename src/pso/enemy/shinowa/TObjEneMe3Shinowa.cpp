@@ -938,7 +938,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
         break;
     case ENEMY_STATE_DECIDE:
         if (this->state_step == 5 || this->test_motion_held()) {
-            if (this->update_ground_contact() == 0U) {
+            if (this->update_ground_contact() == NULL) {
                 this->transition_enemy_state(9);
             } else {
                 this->transition_enemy_state(4);
@@ -987,7 +987,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
                     v.x = __fmadds(this->destination_direction.x, d, v.x);
                     v.y += 20.0f;
                     v.z = __fmadds(this->destination_direction.z, d, v.z);
-                    if (csnVecterUnder(&v, 0x15) != 0U) {
+                    if (csnVecterUnder(&v, 0x15) != NULL) {
                         this->state_step = 3;
                         this->state_value = (this->destination_distance - 20.0f) / 12.857143f;
                         this->set_invulnerable();

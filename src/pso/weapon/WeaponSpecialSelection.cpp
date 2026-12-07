@@ -12,7 +12,7 @@ u8 TItemWeapon::get_special_selector() {
 }
 
 s32 weapon_has_extra_attack(TItemWeapon *weapon) {
-    if ((weapon->test_weapon_flags(0x400020U) != 0U) || (weapon->special_selector != 0)) {
+    if ((weapon->test_weapon_flags(0x400020U) != 0) || (weapon->special_selector != 0)) {
         return 1;
     }
     return 0;

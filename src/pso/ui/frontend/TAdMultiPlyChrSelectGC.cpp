@@ -672,7 +672,7 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
             (this->last_cursor != player_plate->get_cursor())) {
             player_preview->request_state(1);
             this->show_flag_notice = 0;
-            if (get_card_slot_summary(card_index) != 0U) {
+            if (get_card_slot_summary(card_index) != NULL) {
                 load_tables(card_index);
                 player_preview->request_state(2);
                 if ((TAdSinglePlyChrSelectGC::check_flag(1) != 0U) && (this->controllers_ready != 0)) {
@@ -1145,7 +1145,7 @@ void TAdMultiPlyChrSelectGC::update_select() {
     if (this->last_card_slot != player_plate->get_active_card_slot()) {
         player_preview->request_state(1);
         this->show_flag_notice = 0;
-        if (get_secondary_slot_summary(card_index) != 0U) {
+        if (get_secondary_slot_summary(card_index) != NULL) {
             load_tables(card_index);
             player_preview->set_status_value(card_index);
             player_preview->request_state(2);
@@ -1641,7 +1641,7 @@ void TAdMultiPlyChrSelectGC::run_state_31() {
     }
     if (this->b_slot->get_state() < 20) {
         if (this->a_slot->get_state() < 14) {
-            this->swap_search = 0U;
+            this->swap_search = 0;
         }
         this->state = 29;
         return;
@@ -1728,7 +1728,7 @@ void TAdMultiPlyChrSelectGC::run_state_33() {
         this->state = 29;
         return;
     }
-    for (slot_index = 0U; slot_index < 4U; slot_index++) {
+    for (slot_index = 0; slot_index < 4U; slot_index++) {
         if (TAdSinglePlyChrSelectGC::swap_characters(slot_index, this->swap_slot) != 0) {
             if (this->full_notice != NULL) {
                 this->full_notice->close();

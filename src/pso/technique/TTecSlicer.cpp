@@ -166,7 +166,7 @@ void TTecSlicer::render() {
         model_render_flags |= 0x10;
         set_constant_material(&argb);
     }
-    if (texlist != 0U && model != NULL) {
+    if (texlist != NULL && model != NULL) {
         set_texlist(texlist);
         begin_effect_render();
         push_matrix();

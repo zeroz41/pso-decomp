@@ -150,7 +150,7 @@ void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *
     if (((TItem *)weapon)->get_item_type() != ITEM_TYPE_WEAPON) {
         return;
     }
-    if (weapon->test_weapon_flags(0x400020) != 0U) {
+    if (weapon->test_weapon_flags(0x400020) != 0) {
         update_battle_control_on_unlock(player, target, pos, phase);
         return;
     }

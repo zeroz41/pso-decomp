@@ -171,14 +171,14 @@ u8 gba_download_update_graph() {
 
     if (get_gba_download_state() == 3) {
         if (GBAGetProcessStatus(3, &percentp) == 0) {
-            return 0U;
+            return 0;
         }
         if (gba_download_graph != NULL) {
             TDLGraph::update_graph(percentp + 1, 101);
         }
         return percentp;
     }
-    return 0U;
+    return 0;
 }
 
 void gba_init(void) {
@@ -191,7 +191,7 @@ void gba_download_load_from_aram(s32 unused) {
     data_size = get_aligned_aram_alloc_size();
     gba_download_data_size = data_size;
     if (data_size > GBA_DOWNLOAD_BUFFER_SIZE) {
-        gba_download_data_size = 0U;
+        gba_download_data_size = 0;
         return;
     }
     if (gba_download_data_buffer != NULL) {
@@ -199,7 +199,7 @@ void gba_download_load_from_aram(s32 unused) {
         gba_download_data_size = TAdWarningBaseGC::get_alloc_size();
         return;
     }
-    gba_download_data_size = 0U;
+    gba_download_data_size = 0;
 }
 
 void gba_download_load_file(const char *filename) {
@@ -208,14 +208,14 @@ void gba_download_load_file(const char *filename) {
     resource_file_size = get_resource_file_size(filename);
     gba_download_data_size = resource_file_size;
     if (resource_file_size > 0x40000U) {
-        gba_download_data_size = 0U;
+        gba_download_data_size = 0;
         return;
     }
     if (gba_download_data_buffer != NULL) {
         read_disc_file(filename, gba_download_data_buffer);
         return;
     }
-    gba_download_data_size = 0U;
+    gba_download_data_size = 0;
 }
 
 void gba_joyboot_transfer_callback(s32 channel, s32 status) {

@@ -28,7 +28,7 @@ TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, TItemData *item) : T
 }
 
 void TItemWeaponSRankCard::draw_held_model() {
-    if (test_weapon_flags(0x01000000U) == 0U) {
+    if (test_weapon_flags(0x01000000U) == 0) {
         draw_weapon_model();
     }
 }

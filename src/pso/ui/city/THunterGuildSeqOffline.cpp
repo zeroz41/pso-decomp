@@ -492,7 +492,7 @@ void THunterGuildSeqOffline::handle_select() {
         if (p->all_parents_unqueued_for_destruction() == 1) {
             return;
         }
-        this->quest_thread = 0U;
+        this->quest_thread = NULL;
     }
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         this->display_guild_message(12, 1);

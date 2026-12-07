@@ -282,7 +282,7 @@ void TPlayerBattleCtrl4P::update_ready_wait() {
     if (check_all_players_flag() || ((s32)ready_timer >= 0)) {
         if (this->intro_window != NULL) {
             this->intro_window->close();
-            this->intro_window = 0U;
+            this->intro_window = NULL;
             new TDuelEffectCtrl(this, 0);
             frame_timer = 150;
             set_phase_state(7);
@@ -298,9 +298,9 @@ void TPlayerBattleCtrl4P::wait_for_start_countdown() {
 
 void TPlayerBattleCtrl4P::close_intro_and_start_battle() {
     TWindowMessage *intro_window = this->intro_window;
-    if (intro_window != 0U) {
+    if (intro_window != NULL) {
         intro_window->close();
-        this->intro_window = 0U;
+        this->intro_window = NULL;
     }
     set_split_screen_battle_phase(2);
 }

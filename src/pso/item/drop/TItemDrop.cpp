@@ -534,7 +534,7 @@ void TItemDrop::calc_drop_rarity(s32 area, TItemData *item) {
     item->data1.data_u8[2] = (u8)(area + bonus + common_probability_table->armor_level_bias);
     level = item->data1.data_u8[2];
     if (level < 3U) {
-        item->data1.data_u8[2] = 0U;
+        item->data1.data_u8[2] = 0;
     } else {
         item->data1.data_u8[2] = (level - 3);
     }
@@ -901,7 +901,7 @@ TItemDrop::TItemDrop(TObject *parent, s8 section) : TObject(parent) {
 TItemDrop *TItemDrop::create_drop(TObject *parent) {
     u8 section;
     TPlyCharData *char_data;
-    char_data = TAdSinglePlyChrSelectGC::get_char_index(0U);
+    char_data = TAdSinglePlyChrSelectGC::get_char_index(0);
     if (char_data != NULL) {
         section = char_data->m_disp_part2.section_id;
         if (((s8)section >= 0) && ((s8)section < SECTION_ID_COUNT)) {

@@ -63,7 +63,7 @@ void TAdMultiSaveGC::run_task() {
     s32 selected_menu_value;
     s32 save_ok;
     if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
-        m_state = 0U;
+        m_state = 0;
     }
     switch (m_state) {
     case 0:
@@ -129,7 +129,7 @@ void TAdMultiSaveGC::run_task() {
                 m_state = 8U;
                 return;
             case 0:
-                m_state = 0U;
+                m_state = 0;
                 return;
             }
         }

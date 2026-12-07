@@ -134,7 +134,7 @@ s32 fill_guild_card_from_player(GuildCardEntry *card, u32 client) {
     if (player_tag == 0) {
         return 0;
     }
-    if (player_tag->guildcard_number == 0U) {
+    if (player_tag->guildcard_number == 0) {
         return 0;
     }
     __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(card, player_tag);

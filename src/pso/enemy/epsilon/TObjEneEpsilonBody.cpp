@@ -834,12 +834,12 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
         case 1:
             flash_level -= 34;
             if (flash_level <= 34U) {
-                flash_level = 0U;
+                flash_level = 0;
                 action_step = 2;
             }
             break;
         default:
-            flash_level = 0U;
+            flash_level = 0;
             action_step = 2;
             break;
         }

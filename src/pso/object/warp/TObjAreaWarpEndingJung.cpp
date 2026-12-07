@@ -517,7 +517,7 @@ void TObjAreaWarp::open_confirm_window(s32 client_id) {
         this->menu_window->disable_input();
         this->user_client_id = client_id;
         player = get_player_by_client_id(this->user_client_id);
-        if (player != 0U) {
+        if (player != NULL) {
             player->pad_binding.disable_buttons(4);
         }
     }
@@ -596,7 +596,7 @@ void TObjAreaWarp::confirm_area_transfer(TObjPlayer *player) {
     mark_area_change_pending();
     send_inter_level_warp_all(floor_transition_state.get_next_floor());
     send_6x21_inter_level_warp(player, (floor_transition_state.get_next_floor()));
-    play_sound_effect(0x40003205, 0U, 0, 0);
+    play_sound_effect(0x40003205, NULL, 0, 0);
 }
 
 void handle_6x94_inter_level_warp(game_subcommand *subcommand) {

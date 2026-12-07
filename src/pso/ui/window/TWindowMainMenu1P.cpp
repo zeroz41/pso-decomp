@@ -117,10 +117,10 @@ void TWindowMainMenu1P::update_backdrop_transition() {
         transition_x = (u8)((transition_x)-1);
         transition_y = (u8)((transition_y) + -1);
         if (((s8)transition_x) < 0) {
-            transition_x = 0U;
+            transition_x = 0;
         }
         if (((s8)transition_y) < 0) {
-            transition_y = 0U;
+            transition_y = 0;
         }
         if ((((s8)transition_x) == 0) && (((s8)transition_y) == 0)) {
             flags_after = menu_flags;
@@ -136,7 +136,7 @@ void TWindowMainMenu1P::update_backdrop_transition() {
             transition_x = 6U;
         }
         if (((s8)transition_y) < 0) {
-            transition_y = 0U;
+            transition_y = 0;
         }
     } else {
         transition_x = (u8)((transition_x) + 1);

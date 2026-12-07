@@ -207,9 +207,9 @@ void TObjEneRe4Sorcerer::free_bits() {
         re4_sorcerer_uv_scroll_buffer = NULL;
     }
     TObjEneRe4Bit::free_resources();
-    if (sorcerer_bml_resource != 0U) {
+    if (sorcerer_bml_resource != NULL) {
         delete sorcerer_bml_resource;
-        sorcerer_bml_resource = 0U;
+        sorcerer_bml_resource = NULL;
     }
 }
 

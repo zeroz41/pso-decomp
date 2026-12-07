@@ -74,19 +74,19 @@ void TWindowSubShortCut::run_task() {
     case 1:
         if (this->chat_window != NULL) {
             this->chat_window->queue_destruction();
-            this->chat_window = 0U;
+            this->chat_window = NULL;
         }
         if (this->confirm_window != NULL) {
             this->confirm_window->close();
-            this->confirm_window = 0U;
+            this->confirm_window = NULL;
         }
         if (this->shortcut_window != NULL) {
             this->shortcut_window->close();
-            this->shortcut_window = 0U;
+            this->shortcut_window = NULL;
         }
         if (this->menu != NULL) {
             this->menu->close();
-            this->menu = 0U;
+            this->menu = NULL;
         }
         if (com_card_list == NULL) {
             com_card_list = open_com_card_list();
@@ -107,7 +107,7 @@ void TWindowSubShortCut::run_task() {
     case 3:
         if (this->confirm_window != NULL) {
             this->confirm_window->close();
-            this->confirm_window = 0U;
+            this->confirm_window = NULL;
         }
         if (this->menu == NULL) {
             this->menu = open_menu();
@@ -128,7 +128,7 @@ void TWindowSubShortCut::run_task() {
     case 5:
         if (this->menu != NULL) {
             this->menu->close();
-            this->menu = 0U;
+            this->menu = NULL;
         }
         if (com_card_list != NULL) {
             this->shortcut_slot = com_card_list->get_cursor_value();
@@ -155,7 +155,7 @@ void TWindowSubShortCut::run_task() {
     case 7:
         if (this->chat_window != NULL) {
             this->chat_window->queue_destruction();
-            this->chat_window = 0U;
+            this->chat_window = NULL;
         }
         if (this->shortcut_window == NULL) {
             this->shortcut_window = new TWindowShortCut(get_window_layout_position(115), this->shortcut_slot,

@@ -241,7 +241,7 @@ void TObjEneNanoDrago::load_resources() {
 }
 
 void TObjEneNanoDrago::free_resources() {
-    if (nano_drago_entry_params_resource != 0U) {
+    if (nano_drago_entry_params_resource != NULL) {
         delete nano_drago_entry_params_resource;
         nano_drago_entry_params_resource = NULL;
     }

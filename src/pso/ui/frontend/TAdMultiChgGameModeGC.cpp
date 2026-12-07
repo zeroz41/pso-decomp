@@ -100,7 +100,7 @@ void TAdMultiChgGameModeGC::run_task() {
 s32 TAdMultiChgGameModeGC::check_players_ready(void *_w0) {
     u32 slot;
 
-    for (slot = 0U; slot < 4U; slot++) {
+    for (slot = 0; slot < 4U; slot++) {
         if (is_multiplayer_character_slot_selected(slot) &&
             (TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(slot) > 3)) {
             return 1;

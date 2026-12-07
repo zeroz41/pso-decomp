@@ -248,7 +248,7 @@ void PhotonBlastGauge::update_if_ready() {
 
 void PhotonBlastGauge::send_photon_blast_ready() {
     TObjPlayer *tmp_player;
-    if ((tmp_player = get_player_by_client_id(get_type())) != 0U) {
+    if ((tmp_player = get_player_by_client_id(get_type())) != NULL) {
         tmp_player->play_photon_blast_feedback();
     }
 }

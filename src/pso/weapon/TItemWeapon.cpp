@@ -102,15 +102,15 @@ void TItemWeapon::spawn_light_task() {
 }
 
 void TItemWeapon::restore_action_type() {
-    if (test_weapon_flags(0x04000000) != 0U) {
+    if (test_weapon_flags(0x04000000) != 0) {
         owner->attack_state.set_attack_kind(2);
         clear_weapon_flags(0x04000000);
     }
 }
 
 void TItemWeapon::remap_extra_attack_type() {
-    if ((this->test_weapon_flags(0x20) != 0U) && (owner->attack_state.get_validated_attack_kind() == 2)) {
-        if (this->test_weapon_flags(0x100000) != 0U) {
+    if ((this->test_weapon_flags(0x20) != 0) && (owner->attack_state.get_validated_attack_kind() == 2)) {
+        if (this->test_weapon_flags(0x100000) != 0) {
             owner->attack_state.set_attack_kind(0);
         } else {
             owner->attack_state.set_attack_kind(1);
@@ -664,14 +664,14 @@ void TItemWeapon::sample_dual_muzzles(Vec *primary, Vec *secondary) {
 }
 
 void TItemWeapon::update_trails() {
-    if (test_weapon_flags(0x400U) != 0U) {
+    if (test_weapon_flags(0x400U) != 0) {
         draw_weapon_at_joint(48);
         update_trail_slot(0);
         draw_weapon_at_joint(35);
         update_trail_slot(1);
         return;
     }
-    if (test_weapon_flags(1U) == 0U) {
+    if (test_weapon_flags(1U) == 0) {
         draw_weapon_model();
         update_trail_slot(0);
         update_trail_slot(1);
@@ -679,22 +679,22 @@ void TItemWeapon::update_trails() {
 }
 
 void TItemWeapon::render_equipped_deferred() {
-    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U)) {
+    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0)) {
         this->draw_held_model();
         update_trails();
     }
 }
 
 void TItemWeapon::render_equipped_shadow() {
-    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U) &&
-        (test_weapon_flags(0x1000U) == 0U)) {
+    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0) &&
+        (test_weapon_flags(0x1000U) == 0)) {
         this->draw_held_model();
-        if (test_weapon_flags(0x400U) != 0U) {
+        if (test_weapon_flags(0x400U) != 0) {
             draw_weapon_at_joint(48);
             draw_weapon_at_joint(35);
             return;
         }
-        if (test_weapon_flags(1U) == 0U) {
+        if (test_weapon_flags(1U) == 0) {
             draw_weapon_model();
         }
     }
@@ -702,8 +702,8 @@ void TItemWeapon::render_equipped_shadow() {
 
 void TItemWeapon::render_equipped() {
     s32 count;
-    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0U)) {
-        if (test_weapon_flags(0x800U) != 0U) {
+    if ((this->owner != NULL) && (test_weapon_flags(0xCU) == 0xCU) && (test_weapon_flags(0x80U) == 0)) {
+        if (test_weapon_flags(0x800U) != 0) {
             TEquippedWeaponDrawTask::queue_weapon(get_item_id());
             return;
         }
@@ -822,7 +822,7 @@ void apply_weapon_node_material(NJS_OBJECT *) {
 }
 
 void TItemWeapon::advance_weapon_photon_phase() {
-    if (test_weapon_flags(0x02000000U) == 0U) {
+    if (test_weapon_flags(0x02000000U) == 0) {
         photon_phase += 0.03f;
     } else {
         photon_phase -= 0.03f;
@@ -939,7 +939,7 @@ void TItemWeapon::on_equip() {
         } else {
             TItemAttacker::spawn_item_timer(this, set_flag_8_unless_on_ground, 20);
             TItemEffEquip::create(tl_05, owner->get_entity_id(), 48, 157, 158);
-            if (test_weapon_flags(0x200) != 0U) {
+            if (test_weapon_flags(0x200) != 0) {
                 TItemEffEquip::create(tl_05, owner->get_entity_id(), 35, 157, 158);
             }
             set_sound_pitch_request(play_sound_effect(0x4000B20A, &owner->position, 0, 0), 0x300, 0);
@@ -1021,7 +1021,7 @@ void TItemWeapon::draw_weapon_model() {
                 set_color_blend_mode(1, 4, 5, 0);
                 set_shadow_material_state();
                 if (this->model_motion == NULL) {
-                    if (this->test_weapon_flags(0x800000) != 0U) {
+                    if (this->test_weapon_flags(0x800000) != 0) {
                         draw_chunk_object(this->item_model);
                     } else {
                         this->draw_model_nodes(NULL);
@@ -1033,9 +1033,9 @@ void TItemWeapon::draw_weapon_model() {
                 }
                 model_render_flags &= 0xFFFF7FEE;
             } else if (this->model_motion == NULL) {
-                if (this->test_weapon_flags(0x40) != 0U) {
+                if (this->test_weapon_flags(0x40) != 0) {
                     this->apply_sign_effect(this->owner->item_node_matrices);
-                } else if (this->test_weapon_flags(0x800000) != 0U) {
+                } else if (this->test_weapon_flags(0x800000) != 0) {
                     draw_chunk_object(this->item_model);
                 } else {
                     this->draw_model_nodes(this->owner->item_node_matrices);

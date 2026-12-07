@@ -485,7 +485,7 @@ u32 decrypt_quest_data(void *src, s32 size, void *dst, u32 capacity) {
     bswap_32(&decompressed_size);
     bswap_32(&seed);
     if (decompressed_size > capacity) {
-        return 0U;
+        return 0;
     }
     SubtractiveRng rng;
     rng.set_seed(seed);
@@ -499,7 +499,7 @@ u32 QuestDownloadFile::decrypt(s32 size, void *dst, u32 capacity) {
     s32 v4 = seed;
 
     if (v0 > capacity) {
-        return 0U;
+        return 0;
     }
     SubtractiveRng rng;
     rng.set_seed(v4);

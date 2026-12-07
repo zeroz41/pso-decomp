@@ -23,7 +23,7 @@ void load_judge_item(void) {
 void free_judge_item() {
     if (item_appraisal_rules != NULL) {
         TLobby::free_nodes_with_id(item_appraisal_rules);
-        item_appraisal_rules = 0U;
+        item_appraisal_rules = NULL;
     }
 }
 

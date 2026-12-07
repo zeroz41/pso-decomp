@@ -417,7 +417,7 @@ void TObjEneDimedian::free_boss_objects() {
     }
     if (dimedian_resource_ptr != NULL) {
         delete dimedian_resource_ptr;
-        dimedian_resource_ptr = 0U;
+        dimedian_resource_ptr = NULL;
     }
 }
 

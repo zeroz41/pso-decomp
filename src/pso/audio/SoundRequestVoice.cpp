@@ -246,7 +246,7 @@ void send_voice_controller_updates(SoundRequestVoice *voice) {
             sndFXCtrl((int)(voice->token), 10, (int)((u8)voice->pan));
         }
         if (voice->bank == 5) {
-            sndFXCtrl((int)(voice->token), 131, (int)(0U));
+            sndFXCtrl((int)(voice->token), 131, (int)(0));
             return;
         }
         if ((voice->previousSurround) != voice->surround) {

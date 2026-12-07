@@ -164,7 +164,7 @@ u8 get_weapon_class_motion_type(u8 group) {
     if (group < WEAPON_GROUP_COUNT) {
         return item_pmt_tbl->weapon_motion_types[group];
     }
-    return 0U;
+    return 0;
 }
 
 f32 get_item_price_coefficient(u8 type, u8 sub) {

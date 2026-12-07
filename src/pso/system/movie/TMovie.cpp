@@ -236,7 +236,7 @@ s32 MovieState::decode_frame() {
         flush_and_reset();
     }
     mwPlyGetCurFrm_hook(handle, &current);
-    if (current.buffer != 0U) {
+    if (current.buffer != 0) {
         if (movie_mode != 0) {
             set_pending_movie_frame(current.buffer, current.width, current.height);
         } else {

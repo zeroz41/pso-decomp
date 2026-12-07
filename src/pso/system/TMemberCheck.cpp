@@ -79,7 +79,7 @@ void TMemberCheck::update_member_proximity() {
     TObjPlayer *designated_player;
     TObjPlayer *player;
     s32 i;
-    if (this->member_window != 0U) {
+    if (this->member_window != NULL) {
         designated_player = get_player_by_client_id(designated_client_id);
         i = 0;
         do {

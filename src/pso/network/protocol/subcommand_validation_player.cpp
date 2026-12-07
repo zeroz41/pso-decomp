@@ -147,7 +147,7 @@ s32 validate_6x2F_change_player_hp(G_ChangePlayerHP_6x2F *packet) {
     if (packet->amount < 0) {
         return 0;
     }
-    if (find_entity_by_id(packet->client_id) == 0U) {
+    if (find_entity_by_id(packet->client_id) == NULL) {
         return 0;
     }
     return get_entity_id_kind(packet->client_id) ? 0 : 1;

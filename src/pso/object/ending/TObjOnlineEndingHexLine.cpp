@@ -242,7 +242,7 @@ void handle_6x92(game_subcommand *subcommand) {
     idx = static_cast<s32>(cmd->client_id);
     v = cmd->value;
     idx = idx % 4;
-    if (get_player_by_client_id(idx) != 0U) {
+    if (get_player_by_client_id(idx) != NULL) {
         switch (idx) {
         case 0:
             if (v < (1.0f / 30.0f) || v > 0.5f) {

@@ -137,7 +137,7 @@ const f64 actor_light_half[1] = { 0.5 };
 }
 
 s32 TObjCollidable::is_valid_and_active(const TObjCollidable *actor) {
-    if (actor == 0U) {
+    if (actor == NULL) {
         return 0;
     }
     if (obj_is_hit_receivable(actor)) {

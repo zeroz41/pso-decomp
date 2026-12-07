@@ -125,7 +125,7 @@ TOChatSensor::TOChatSensor(TObject *parent, ObjectSetData *set_data) : TObjBase(
 TOChatSensor::~TOChatSensor() {}
 
 void TOChatSensor::run_task() {
-    if ((u32)this->kind == 0U) {
+    if ((u32)this->kind == 0) {
         switch (this->state) {
         case 0:
             check_player_proximity();
@@ -163,15 +163,15 @@ void TOChatSensor::init_params() {
 
     this->kind = (u32)this->rotation.x;
     if ((u32)this->kind >= 2U) {
-        this->kind = 0U;
+        this->kind = 0;
     }
     this->match_mode = (u32)this->rotation.y;
     if ((u32)this->match_mode >= 2U) {
-        this->kind = 0U;
+        this->kind = 0;
     }
     x = this->scale.x;
     this->range_squared = (f32)(x * x);
-    if ((u32)this->kind == 0U) {
+    if ((u32)this->kind == 0) {
         this->script_label = (s32)this->set_params[0];
     } else {
         this->switch_id = (u16)this->set_params[0];

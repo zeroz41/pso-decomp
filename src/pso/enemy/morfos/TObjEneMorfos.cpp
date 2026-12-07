@@ -256,7 +256,7 @@ void TObjEneMorfos::run_task() {
         }
         if (morfos_wall_scroll_tick != (s32)actor_frame_tick) {
             morfos_wall_scroll_tick = actor_frame_tick;
-            scroll_chunk_plist_uvs(morfos_wall_scroll_polygons, (s16)(0), (s16)((f32)texture_scroll / 2.0f), (u16)(0U));
+            scroll_chunk_plist_uvs(morfos_wall_scroll_polygons, (s16)(0), (s16)((f32)texture_scroll / 2.0f), (u16)(0));
         }
     }
     this->set_hover_target_position();

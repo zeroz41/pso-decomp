@@ -32,7 +32,7 @@ TAdPlayerLoadGC::~TAdPlayerLoadGC() {}
 void TAdPlayerLoadGC::run_task() {
     set_character_select_b_slot_state((int)state);
     if (probe_card_slot(0) == 0) {
-        state = 0U;
+        state = 0;
     }
     switch (state) {
     case 0:
@@ -196,7 +196,7 @@ void TAdPlayerLoadGC::run_task() {
     }
     if (get_player_load_state() != 0) {
         set_state(0);
-        state = 0U;
+        state = 0;
     }
 }
 

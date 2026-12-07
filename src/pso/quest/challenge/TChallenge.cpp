@@ -480,7 +480,7 @@ s32 count_challenge_players() {
 
     count = 0;
     for (i = 0; i < 4; i++) {
-        if (get_player_by_client_id(i) != 0U) {
+        if (get_player_by_client_id(i) != NULL) {
             count++;
         }
     }

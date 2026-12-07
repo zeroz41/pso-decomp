@@ -691,7 +691,7 @@ void setup_split_screen(void) {
         split_screen_challenge_created = 1;
         split_screen_flag = 0;
         set_split_screen_name("Area00");
-        i = 0U;
+        i = 0;
         do {
             player = get_player_by_client_id(i);
             char_data = TAdSinglePlyChrSelectGC::get_char_index(i);

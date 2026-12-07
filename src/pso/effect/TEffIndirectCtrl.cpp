@@ -80,7 +80,7 @@ u32 get_indirect_tile_coord(u8 x, u8 y, s32 width) {
     if (indirect_effect_tile_buffer != NULL) {
         return indirect_effect_tile_buffer[x + (y << 6)];
     }
-    return 0U;
+    return 0;
 }
 
 void TEffIndirectCtrl::free_buffers() {

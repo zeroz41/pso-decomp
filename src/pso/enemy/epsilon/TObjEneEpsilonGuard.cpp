@@ -467,7 +467,7 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
                                               epsilon_guard_movement_params->orbit_speed);
             break;
         case 2:
-            if ((find_entity_by_id(body_id) != 0U) && !TObjEneEpsilonBody::is_orbit_paused()) {
+            if ((find_entity_by_id(body_id) != NULL) && !TObjEneEpsilonBody::is_orbit_paused()) {
                 flags |= 4;
                 state_step = 1;
             }

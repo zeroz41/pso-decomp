@@ -49,7 +49,7 @@ void set_pending_movie_frame(u32 frame_addr, s32 width, s32 height) {
 
 void flip_frame_buffer() {
     MovieFramePlanes planes;
-    if (movie_pending_frame_addr != 0U) {
+    if (movie_pending_frame_addr != 0) {
         if (movie_flip_counter & 1) {
             movie_current_frame_buffer = movie_frame_buffer_b;
         } else {
@@ -62,7 +62,7 @@ void flip_frame_buffer() {
         lbl_805D6BF4(movie_pending_frame_addr, movie_pending_frame_width, movie_pending_frame_height, &planes);
         pack_movie_frame(&planes);
         VISetNextFrameBuffer(movie_current_frame_buffer);
-        movie_pending_frame_addr = 0U;
+        movie_pending_frame_addr = 0;
     }
 }
 

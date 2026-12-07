@@ -39,9 +39,9 @@ void create_named_lobby_object() {
 }
 
 void free_singleton() {
-    if (shop_text_groups != 0U) {
+    if (shop_text_groups != NULL) {
         TLobby::free_nodes_with_id(shop_text_groups);
-        shop_text_groups = 0U;
+        shop_text_groups = NULL;
     }
 }
 

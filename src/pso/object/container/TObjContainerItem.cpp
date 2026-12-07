@@ -211,7 +211,7 @@ void free_forest_box_resources() {
         safe_free(forest_box_textures);
         forest_box_textures = NULL;
     }
-    if (forest_box_model_archive != 0U) {
+    if (forest_box_model_archive != NULL) {
         delete forest_box_model_archive;
         forest_box_model_archive = NULL;
     }
@@ -247,7 +247,7 @@ void free_container_breakup_resources() {
         safe_free(container_breakup_textures);
         container_breakup_textures = NULL;
     }
-    if (container_breakup_model_archive != 0U) {
+    if (container_breakup_model_archive != NULL) {
         delete container_breakup_model_archive;
         container_breakup_model_archive = NULL;
     }
@@ -641,7 +641,7 @@ void TObjContainerNoItem::update_state() {
 }
 
 void TObjContainerNoItem::draw_model() {
-    if (forest_box_model_archive != 0U) {
+    if (forest_box_model_archive != NULL) {
         switch (this->mode) {
         case 1:
             break;

@@ -206,7 +206,7 @@ TAdVIConfigGC::TAdVIConfigGC(TObject *parent) : TAdYesNoBaseGC(parent) {
 
 // Sits between the TAdVIConfigGC constructor and the TAdYesNoBaseGC::on_yes_chosen/9 copies that end this unit.
 s32 TLogo::check_progressive_ready() {
-    if (VIGetDTVStatus() == 0U) {
+    if (VIGetDTVStatus() == 0) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }

@@ -352,7 +352,7 @@ void TObjEneRecon::set_orbit_destination(s32 angle) {
 }
 
 void TObjEneRecon::update_flag2_from_ground_contact() {
-    if (update_ground_contact() != 0U) {
+    if (update_ground_contact() != NULL) {
         recon_flags |= 2;
         return;
     }
@@ -360,7 +360,7 @@ void TObjEneRecon::update_flag2_from_ground_contact() {
 }
 
 void TObjEneRecon::set_flag2(f32 x, f32 z, f32 r) {
-    if (this->move_with_wall_slide_commit(x, z, r) != 0U) {
+    if (this->move_with_wall_slide_commit(x, z, r) != NULL) {
         recon_flags |= 2;
         return;
     }

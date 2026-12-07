@@ -484,7 +484,7 @@ u8 TQuestListOnline::get_unlocked_tier() {
         case 1:
             return (u8)party_min_cleared_stages(1);
         default:
-            return 0U;
+            return 0;
         }
     } else {
         if (get_story_flag(0x33) != 0) {

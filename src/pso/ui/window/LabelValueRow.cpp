@@ -57,7 +57,7 @@ void LabelValueRow::set_text(const char *label_text, s32 id) {
 
     delete[] label;
     label = NULL;
-    if (label_text != 0U) {
+    if (label_text != NULL) {
         len = measure_string_len(label_text);
         label = new char[len + 1];
         strncpy(label, label_text, (u32)len + 1);

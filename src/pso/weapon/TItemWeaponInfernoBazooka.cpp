@@ -94,7 +94,7 @@ TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *v
 }
 
 void TWeaponCasing::run_task() {
-    if (find_equipped_item(item_id) == 0U) {
+    if (find_equipped_item(item_id) == NULL) {
         queue_destruction();
         return;
     }

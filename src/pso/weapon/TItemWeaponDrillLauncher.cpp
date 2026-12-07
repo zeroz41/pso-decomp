@@ -107,7 +107,7 @@ void TItemWeaponDrillLauncher::transform_model_node() {
         return;
     }
     if (player_list == 4) {
-        if (second_model != 0U) {
+        if (second_model != NULL) {
             if ((s32)projectile_visible == 1) {
                 draw_ginja_object(second_model);
             }
