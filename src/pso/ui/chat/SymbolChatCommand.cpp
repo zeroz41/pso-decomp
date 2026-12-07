@@ -44,7 +44,7 @@ void handle_6x07_symbol_chat(game_subcommand *subcommand) {
 
 extern "C" {
 
-const char *get_technique_name(s32 id) {
+const char *get_technique_name(u32 id) {
     return text_language_group_table[TEXT_GROUP_TECHNIQUE_NAMES][id];
 }
 }

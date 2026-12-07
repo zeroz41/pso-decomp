@@ -8129,7 +8129,7 @@ force_active:
   - lookup_key_repeat_state__19TWindowKeyBoardHardFUcUc
   - lookup_appraisal_score__FSc
   - lookup_appraisal_grind_score__FSc
-  - lookup_technique__19TWindowSubTechniqueFll
+  - lookup_technique__19TWindowSubTechniqueFsl
   - lsc_enqueue_file
   - lsc_get_min_buffer_bytes
   - lsc_get_queued_stream_id

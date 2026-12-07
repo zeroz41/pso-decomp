@@ -312,7 +312,7 @@ void TWindowShortListCtrl::run_task() {
             queue_destruction();
             return;
         }
-        if (TWindowSubTechnique::is_technique_available((s16)tech_window->get_selected_value(), client_id) == 0) {
+        if (TWindowSubTechnique::is_technique_available(tech_window->get_selected_value(), client_id) == 0) {
             refresh_technique_rows(tech_window, &short_list_window_pos);
             state = 9;
             return;

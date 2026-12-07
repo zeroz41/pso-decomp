@@ -31,10 +31,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
-// get_technique_name, for draw_technique_row off CodeWarrior (CodeWarrior declares its short-id view below).
-#ifndef __MWERKS__
 #include "pso/ui/chat/SymbolChatCommand.h"
-#endif
 
 s32 TWindowSubTechnique::category_changed() {
     if (category_menu == NULL) {
@@ -89,7 +86,7 @@ void TWindowSubTechnique::get_current_selection(s16 *tp, s32 *hold_status, s32 c
     TWindowSubTechnique::get_selection(tp, hold_status, client);
 }
 
-s32 TWindowSubTechnique::is_technique_available(s32 sub, s32 client) {
+s32 TWindowSubTechnique::is_technique_available(s16 sub, s32 client) {
     TObjPlayer *player;
     player = get_player_by_client_id(client);
     if (player == NULL) {
@@ -104,7 +101,7 @@ s32 TWindowSubTechnique::is_technique_available(s32 sub, s32 client) {
     return 0;
 }
 
-s32 TWindowSubTechnique::lookup_technique(s32 technique, s32 client) {
+s32 TWindowSubTechnique::lookup_technique(s16 technique, s32 client) {
     TObjPlayer *player = get_player_by_client_id(client);
     if (player == NULL) {
         return 0;
@@ -112,48 +109,20 @@ s32 TWindowSubTechnique::lookup_technique(s32 technique, s32 client) {
     return player->can_use_palette_action(3, technique);
 }
 
-// The technique id reaches the name lookup and the three menu entries as a short (CodeWarrior: the original
-// declares those callees with a short id). The gray entry's short-id view takes the window as an address so it
-// stays apart from the int-id add_gray_text_entry in TWindowSubComCard.h.
-#ifdef __MWERKS__
-extern "C" {
-s32 add_text_entry__11TWindowMenuFPCclll(TWindowMenu *, const char *, s32, s16, s32);
-s32 add_text_entry__11TWindowMenuFPCcll(TWindowMenu *, const char *, s32, s16);
-const char *get_technique_name(s16);
-
-void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, TWindowMenu *list) {
+void TWindowSubTechnique::draw_technique_row(s16 id, s32 client, TWindowMenu *list) {
     const char *technique_name;
-    void add_gray_text_entry(saddr, const char *, s32, s16);
 
     technique_name = get_technique_name(id);
     if (TWindowSubTechnique::lookup_technique(id, client) == 0) {
-        add_gray_text_entry((saddr)list, technique_name, 6, id);
+        add_gray_text_entry(list, technique_name, 6, id);
         return;
     }
     if (TWindowSubTechnique::is_technique_available(id, client) == 0) {
-        add_text_entry__11TWindowMenuFPCclll(list, technique_name, 0x16, id, 0xFFFD3901);
+        list->add_text_entry(technique_name, 0x16, id, 0xFFFD3901);
         return;
     }
-    add_text_entry__11TWindowMenuFPCcll(list, technique_name, 6, id);
+    list->add_text_entry(technique_name, 6, id);
 }
-}
-#else
-void TWindowSubTechnique::draw_technique_row(s32 id, s32 client, TWindowMenu *list) {
-    s16 technique = id;
-    const char *technique_name;
-
-    technique_name = get_technique_name(technique);
-    if (TWindowSubTechnique::lookup_technique(id, client) == 0) {
-        add_gray_text_entry(list, technique_name, 6, technique);
-        return;
-    }
-    if (TWindowSubTechnique::is_technique_available(id, client) == 0) {
-        list->add_text_entry(technique_name, 0x16, technique, 0xFFFD3901);
-        return;
-    }
-    list->add_text_entry(technique_name, 6, technique);
-}
-#endif
 
 void TWindowSubTechnique::rebuildTechniqueList(TWindowMenu *list, s32 category) {
     s16 selected;
@@ -292,7 +261,7 @@ void TWindowSubTechnique::run_task() {
         break;
     case 5:
         player->update_cursor((s16)technique_menu->get_selected_value());
-        if (TWindowSubTechnique::is_technique_available((s16)technique_menu->get_selected_value(), playerIndex) == 0 ||
+        if (TWindowSubTechnique::is_technique_available(technique_menu->get_selected_value(), playerIndex) == 0 ||
             test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
