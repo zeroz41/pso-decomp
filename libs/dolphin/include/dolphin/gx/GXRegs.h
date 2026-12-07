@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_GXREGS
 #define _DOLPHIN_GXREGS
 
-#include <dolphin/types.h>
+#include <types.h>
 
 #ifdef __cplusplus
 extern "C" {

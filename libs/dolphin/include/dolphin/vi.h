@@ -1,7 +1,7 @@
 #ifndef VI_H
 #define VI_H
 
-#include <dolphin/types.h>
+#include <types.h>
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,6 +1,7 @@
 #ifndef PSO_SYSTEM_MOVIE_TMOVIE_H
 #define PSO_SYSTEM_MOVIE_TMOVIE_H
 
+#include <stddef.h>
 #include "types.h"
 #include "pso/system/task/TObject.h"
 

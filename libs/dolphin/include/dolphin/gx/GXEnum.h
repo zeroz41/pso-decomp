@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_GXENUM
 #define _DOLPHIN_GXENUM
 
-#include <dolphin/types.h>
+#include <types.h>
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,7 +1,7 @@
 #ifndef _DOLPHIN_GXDISPLIST
 #define _DOLPHIN_GXDISPLIST
 
-#include <dolphin/types.h>
+#include <types.h>
 
 #ifdef __cplusplus
 extern "C" {
