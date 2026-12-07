@@ -1021,7 +1021,7 @@ s32 dhcp_set_interface_mode(s32 mode) {
     s32 ret;
     s32 r;
 
-    ret = (s16)if_get(dhcp_iface, buf, sizeof(buf), hw_addr) < 0 ? 0 : 1;
+    ret = if_get(dhcp_iface, buf, sizeof(buf), hw_addr) < 0 ? 0 : 1;
     r = ret;
     if (ret != mode) {
         switch (mode) {

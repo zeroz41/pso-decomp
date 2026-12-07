@@ -24,7 +24,7 @@ TEndingPicStage::TEndingPicStage(TObject *parent) : TObject(parent) {
 
     player_light_index = 0;
     Vec position = ending_player_start_position;
-    ending_player = TObjEndingPlayer::create((TPlyCharData *)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+    ending_player = TObjEndingPlayer::create(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
     ending_player->set_position_from(&position);
     item.init();
     item.data1.data_u8[0] = ITEM_TYPE_MAG;

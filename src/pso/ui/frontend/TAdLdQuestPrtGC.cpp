@@ -36,8 +36,7 @@ TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
         particle_angles[i].x = i * ANGLE_DEGREES(15);
         particle_angles[i].y = 0;
         particle_angles[i].z = i * ANGLE_DEGREES(15);
-        particles[i] = (TParticleCtrl *)create_particle_controller_with_angles(&particle_pos[i], &particle_angles[i],
-                                                                               27, 1, 0x800);
+        particles[i] = create_particle_controller_with_angles(&particle_pos[i], &particle_angles[i], 27, 1, 0x800);
     }
     angle_speed[0].x = 0;
     angle_speed[0].z = 91;

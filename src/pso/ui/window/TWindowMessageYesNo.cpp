@@ -60,8 +60,7 @@ void open_yes_no_prompt(TWindowMessageYesNo *dialog, const char *title, const ch
     if (title == NULL) {
         dialog->message_menu = create_window_menu(message_position, 1, dialog->client_id);
     } else {
-        dialog->message_menu =
-            reinterpret_cast<TWindowMenu *>(create_titled_window_menu(message_position, 1, title, dialog->client_id));
+        dialog->message_menu = create_titled_window_menu(message_position, 1, title, dialog->client_id);
     }
     dialog->message_menu->add_text_entry(text, 0x21, 0);
     reinterpret_cast<TWindowMenu *>(dialog->message_menu)->disable_input();

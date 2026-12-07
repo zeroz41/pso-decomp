@@ -262,7 +262,7 @@ NetPacket *reassemble_fragment_packet(NetFragPacket *node, u8 *self, u16 hdr_len
     if (frag_chain_contig_check(node, nfrags, g) < 0) {
         return 0;
     }
-    pkt = (NetPacket *)alloc_free_entry();
+    pkt = alloc_free_entry();
     if (pkt == 0) {
         fragment_flush();
         return 0;

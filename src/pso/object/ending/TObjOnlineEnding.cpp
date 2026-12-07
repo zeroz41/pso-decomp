@@ -309,8 +309,8 @@ void TObjOnlineEnding::create_result_window() {
     result_window = NULL;
     if (is_challenge_mode()) {
         if (current_challenge_stage() == challenge_set_stage_count(RECORD_SET_CURRENT) - 1) {
-            result_window = new TWindowChallengeResult(reinterpret_cast<const char *>(get_lobby_name()),
-                                                       get_challenge_total_time(), get_card_window_value());
+            result_window =
+                new TWindowChallengeResult(get_lobby_name(), get_challenge_total_time(), get_card_window_value());
         }
     }
 }

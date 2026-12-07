@@ -847,9 +847,7 @@ void TAdChrSelBSlotGC::run_state_29() {}
 PlayerSlotLabel *TAdChrSelBSlotGC::build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos) {
     CardSlotSummary *e = get_secondary_slot_summary(slot);
     chr_select_b_slot_entry.slot = index;
-    chr_select_b_slot_entry.name =
-        e != NULL ? e->name
-                  : reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 28));
+    chr_select_b_slot_entry.name = e != NULL ? e->name : get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 28);
     chr_select_b_slot_entry.level = e != NULL ? e->level + 1 : 0;
     copy_vec2(&chr_select_b_slot_entry.position, const_cast<CharacterSlotPosition *>(pos));
     return &chr_select_b_slot_entry;

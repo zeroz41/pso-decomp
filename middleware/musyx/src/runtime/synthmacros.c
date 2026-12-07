@@ -652,7 +652,7 @@ s32 varGet32(SynthVoice *svoice, u32 isExCtrl, u8 index) {
 s16 varGet(SynthVoice *svoice, u32 isExCtrl, u8 index) {
     s32 r;
     if (isExCtrl != 0) {
-        r = (u16)inpGetExCtrl(svoice, index);
+        r = inpGetExCtrl(svoice, index);
     } else {
         index = index & 0x1F;
         if (index < 0x10) {

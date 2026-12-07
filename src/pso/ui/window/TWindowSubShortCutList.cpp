@@ -87,7 +87,7 @@ void TWindowSubShortCutList::refresh_entries() {
             break;
         case 2:
             TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(chat_shortcut + 1),
-                                      reinterpret_cast<char *>(get_shared_text_buffer()), (u16)local_client_id);
+                                      get_shared_text_buffer(), (u16)local_client_id);
             draw_entry(index, 16, get_shared_text_buffer(), index);
             break;
         case 3: {
