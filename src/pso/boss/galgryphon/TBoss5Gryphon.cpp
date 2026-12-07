@@ -961,7 +961,7 @@ void TBoss5Gryphon::emit_part_attack_effect(int part) {
     p = &bone_positions[gryphon_part_attack_index_table[part]];
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
     boss5_attack_floor_in_range(p, &prm);
-    TObjEneDD::emit_enemy_effect(this, p, &prm, attack_history);
+    emit_enemy_effect(p, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
     spawn_particle_effect_with_flags(p, effect_ids[2], 0x40);
     spawn_attack_effect(p);
@@ -1075,9 +1075,9 @@ void TBoss5Gryphon::emit_wing_attacks() {
     for (i = 0; i < ARRAY_COUNT(gryphon_effect_scale_table); i++) {
         fx.radius = gryphon_effect_scale_table[i];
         boss5_attack_pillars_in_range(p, &fx);
-        TObjEneDD::emit_enemy_effect(this, p++, &fx, attack_history);
+        emit_enemy_effect(p++, &fx, attack_history);
         boss5_attack_pillars_in_range(p, &fx);
-        TObjEneDD::emit_enemy_effect(this, p++, &fx, attack_history);
+        emit_enemy_effect(p++, &fx, attack_history);
     }
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
 }
@@ -1091,11 +1091,11 @@ void TBoss5Gryphon::emit_flight_body_attacks() {
     point = &bone_positions[11];
     prm.radius = gryphon_thirty;
     boss5_attack_pillars_in_range(point, &prm);
-    TObjEneDD::emit_enemy_effect(this, point, &prm, attack_history);
+    emit_enemy_effect(point, &prm, attack_history);
     point = &bone_positions[0];
     prm.radius = gryphon_fifty;
     boss5_attack_pillars_in_range(point, &prm);
-    TObjEneDD::emit_enemy_effect(this, point, &prm, attack_history);
+    emit_enemy_effect(point, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
 }
 
@@ -1110,7 +1110,7 @@ void TBoss5Gryphon::emit_run_body_attack() {
     mid.z = __fmadds(0.5f, bone_positions[0].z - bz, bz);
     fill_value_array(attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[4], NULL);
-    TObjEneDD::emit_enemy_effect(this, &mid, &prm, attack_history);
+    emit_enemy_effect(&mid, &prm, attack_history);
     reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
 }
 
@@ -1121,7 +1121,7 @@ void TBoss5Gryphon::emit_ground_contact_attack() {
     if (!(bone_positions[14].y > gryphon_fifteen)) {
         fill_value_array(attack_history);
         reset_hp(NULL, boss5_gryphon_attack_params[1], NULL);
-        TObjEneDD::emit_enemy_effect(this, pos, &desc, attack_history);
+        emit_enemy_effect(pos, &desc, attack_history);
         reset_hp(NULL, boss5_gryphon_attack_params[0], NULL);
     }
 }

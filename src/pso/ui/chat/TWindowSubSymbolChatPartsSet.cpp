@@ -203,12 +203,12 @@ void TWindowSubSymbolChatPartsSet::update_part_sprites() {
         }
         break;
     case 3:
-        a3 = get_parts_entry(this, (u32)second_part_index);
+        a3 = get_part_sprite((u32)second_part_index);
         b3 = get_parts_entry(second_part_index);
         c = get_shortcut_icon_entry(this, second_part_index);
         setup_part_sprites(a3, b3, c, 0xFF, 0, 0, 0, 0);
     case 1:
-        a1 = get_parts_entry(this, first_part_index);
+        a1 = get_part_sprite(first_part_index);
         b1 = get_parts_entry(first_part_index);
         c = get_shortcut_icon_entry(this, first_part_index);
         setup_part_sprites(a1, b1, c, part_id, *selection_out, *first_flag_out, *second_flag_out, first_part_index);
@@ -235,7 +235,7 @@ void TWindowSubSymbolChatPartsSet::draw_selected_part_cursor(WindowDrawContext *
     switch (selection_mode) {
     case 1:
     case 3:
-        e = TWindowSubSymbolChatPartsSet::get_parts_entry(this, first_part_index);
+        e = get_part_sprite(first_part_index);
         corner.x = e->x - 3.0f;
         corner.y = e->y - 3.0f;
         draw_selection_corners(ctx, &corner.x, 38.0f, 0.1f);
@@ -263,7 +263,7 @@ void TWindowSubSymbolChatPartsSet::init_symbol_layout(s32 *result) {
     }
     sel = 0;
     do {
-        parts_entry = TWindowSubSymbolChatPartsSet::get_parts_entry(this, sel);
+        parts_entry = this->get_part_sprite(sel);
         second_entry = this->get_parts_entry(sel);
         third_entry = get_shortcut_icon_entry(this, sel);
         sel += 1;
@@ -320,7 +320,7 @@ s32 TWindowSubSymbolChatPartsSet::select_symbol_chat_record(s8 *selection, s32 *
         *first_flag_out = part->flags & 1;
         *second_flag_out = ((u8)part->flags >> 1U) & 1;
         do {
-            part_flags = get_parts_entry(this, i);
+            part_flags = get_part_sprite(i);
             second_entry = get_parts_entry(i);
             third_entry = get_shortcut_icon_entry(this, i);
             i += 1;

@@ -1241,7 +1241,7 @@ void TBoss7DeRolLeC::reload_stats_for_phase(s32 phase) {
 
 void TBoss7DeRolLeC::emit_hit_effect(const Vec *position) {
     reload_stats_for_phase(2);
-    TObjEneDD::emit_effect(this, position, &boss7_derolle_c_hit_effect_params);
+    emit_effect(position, &boss7_derolle_c_hit_effect_params);
     reload_stats_for_phase(stat_phase);
 }
 

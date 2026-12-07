@@ -564,7 +564,7 @@ void TWindowSubSymbolChat::run_task() {
         }
         this->main_menu->open();
         if (this->symbol_list == NULL) {
-            this->symbol_list = TWindowSubSymbolChat::create_menu(this);
+            this->symbol_list = this->create_parts_edit_menu();
         }
         this->symbol_list->clear_flag_and_release();
         this->selected_value = 21U;
@@ -875,7 +875,7 @@ TWindowSubSymbolChatPartsSet *TWindowSubSymbolChat::create_parts_set() {
                                             &symbol_chat_flip_v);
 }
 
-TWindowMenu *TWindowSubSymbolChat::create_menu(TWindowSubSymbolChat *window_sub_symbol_chat) {
+TWindowMenu *TWindowSubSymbolChat::create_parts_edit_menu() {
     TWindowMenu *list;
 
     list = create_titled_window_menu_default(get_window_layout_position(121), 3,
@@ -887,7 +887,7 @@ TWindowMenu *TWindowSubSymbolChat::create_menu(TWindowSubSymbolChat *window_sub_
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(176), 6, 22);
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(177), 6, 26);
     }
-    if (reinterpret_cast<SymbolChatPreset *>(window_sub_symbol_chat->selected_preset)->is_initialized()) {
+    if (reinterpret_cast<SymbolChatPreset *>(this->selected_preset)->is_initialized()) {
         list->add_text_entry(TWindowSubStatusDisp::get_message_10(178), 6, 28);
     } else {
         add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(178), 6, 28);

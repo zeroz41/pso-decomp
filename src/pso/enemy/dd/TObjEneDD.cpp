@@ -784,9 +784,8 @@ void setup_attack_at_owner(TObjBase *owner, DragonAttackParams *params) {
     TObjEneDD::setup_instance(owner, &owner->position, params, NULL);
 }
 
-void TObjEneDD::emit_enemy_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params,
-                                  AreaAttackHistory *attack_history) {
-    obj_ene_dd_instance->set_owner(owner);
+void TObjEneDD::emit_enemy_effect(const Vec *pos, const DragonAttackParams *params, AreaAttackHistory *attack_history) {
+    obj_ene_dd_instance->set_owner(this);
     obj_ene_dd_instance->set_position_from(pos);
     obj_ene_dd_instance->bodies->radius = params->radius;
     // Store the hitbox flags before rereading the radius for dispatch.
@@ -800,12 +799,12 @@ void TObjEneDD::emit_enemy_effect(TObjBase *owner, const Vec *pos, const DragonA
     obj_ene_dd_instance->call_vt16_with_default(const_cast<AreaAttackContact *>(&params->contact), attack_history);
 }
 
-void TObjEneDD::emit_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params) {
-    TObjEneDD::emit_enemy_effect(owner, pos, params, NULL);
+void TObjEneDD::emit_effect(const Vec *pos, const DragonAttackParams *params) {
+    emit_enemy_effect(pos, params, NULL);
 }
 
 void TObjEneDD::emit_effect_at_position(const DragonAttackParams *params) {
-    TObjEneDD::emit_enemy_effect(this, &position, params, NULL);
+    emit_enemy_effect(&position, params, NULL);
 }
 
 void TObjEneDD::inflict_confusion(TObjChara *attacker, TObjChara *target) {

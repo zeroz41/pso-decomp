@@ -1703,8 +1703,8 @@ void TBoss1Dragon::apply_foot_step_attack(int side) {
     reset_hp(NULL, boss1_dragon_part_hp_stats[0], NULL);
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:
-        TObjEneDD::emit_enemy_effect(this, a, &params, this->attack_history);
-        TObjEneDD::emit_enemy_effect(this, b, &params, this->attack_history);
+        emit_enemy_effect(a, &params, this->attack_history);
+        emit_enemy_effect(b, &params, this->attack_history);
         break;
     case 1:
         this->emit_v2_enemy_effect(a, &params, this->attack_history);
@@ -1786,7 +1786,7 @@ void TBoss1Dragon::sweep_body_attack_spheres(f32 a, f32 b, f32 c) {
         pos.z = __fmadds(s1, d, pos.z);
         switch (TBoss1Dragon::isV2Mode()) {
         case 0:
-            TObjEneDD::emit_enemy_effect(this, &pos, &fx, this->attack_history);
+            emit_enemy_effect(&pos, &fx, this->attack_history);
             break;
         case 1:
             this->emit_v2_enemy_effect(&pos, &fx, this->attack_history);
@@ -1849,7 +1849,7 @@ void TBoss1Dragon::sweep_death_body_attack() {
     params.radius = 15.0f;
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:
-        TObjEneDD::emit_enemy_effect(this, &pos, &params, this->attack_history);
+        emit_enemy_effect(&pos, &params, this->attack_history);
         break;
     case 1:
         this->emit_v2_enemy_effect(&pos, &params, this->attack_history);
@@ -1861,7 +1861,7 @@ void TBoss1Dragon::sweep_death_body_attack() {
     for (i = 0; i < 2; i++) {
         switch (TBoss1Dragon::isV2Mode()) {
         case 0:
-            TObjEneDD::emit_enemy_effect(this, pts[i], &params, this->attack_history);
+            emit_enemy_effect(pts[i], &params, this->attack_history);
             break;
         case 1:
             this->emit_v2_enemy_effect(pts[i], &params, this->attack_history);
@@ -1876,7 +1876,7 @@ void TBoss1Dragon::sweep_death_body_attack() {
     for (i = 0; i < 4; i++) {
         switch (TBoss1Dragon::isV2Mode()) {
         case 0:
-            TObjEneDD::emit_enemy_effect(this, pts[i], &params, this->attack_history);
+            emit_enemy_effect(pts[i], &params, this->attack_history);
             break;
         case 1:
             this->emit_v2_enemy_effect(pts[i], &params, this->attack_history);
@@ -4062,7 +4062,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                 reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
                 switch (TBoss1Dragon::isV2Mode()) {
                 case 0:
-                    TObjEneDD::emit_effect(this, &v, &eff1);
+                    emit_effect(&v, &eff1);
                     break;
                 case 1:
                     this->emit_v2_enemy_effect(&v, &eff1, NULL);
@@ -4080,7 +4080,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
                 reset_hp(NULL, boss1_dragon_part_hp_stats[4], NULL);
                 switch (TBoss1Dragon::isV2Mode()) {
                 case 0:
-                    TObjEneDD::emit_effect(this, &v, &eff2);
+                    emit_effect(&v, &eff2);
                     break;
                 case 1:
                     this->emit_v2_enemy_effect(&v, &eff2, NULL);

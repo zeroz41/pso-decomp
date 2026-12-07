@@ -53,7 +53,8 @@ struct TWindowSubSymbolChatPartsSet : public TWindowChatSymbol {
     static void set_part_sprite(WindowSpritePart *sprite, s16 id, s32 flip_u, s32 flip_v);
     WindowSpritePart *get_entry_offset_d(s32 sel);
     WindowSpritePart *get_parts_entry(s32 index);
-    static WindowSpritePart *get_parts_entry(TWindowBase *window, int index);
+    // The slot's part sprite: setup_part_sprites gives it the part's kind, colour and texture cell.
+    WindowSpritePart *get_part_sprite(int index);
     static void setup_part_sprites(WindowSpritePart *help, WindowSpritePart *alternate, WindowSpritePart *shortcut_icon,
                                    u16 code, s32 color, s32 flip_u, s32 flip_v, s32 uv_index);
 };

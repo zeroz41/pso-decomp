@@ -1523,7 +1523,7 @@ void TBoss8Dragon::apply_pillar_attack(Vec *pos, f32 radius) {
 }
 
 void TBoss8Dragon::emit_effect(const Vec *pos, const DragonAttackParams *params, AreaAttackHistory *history) {
-    TObjEneDD::emit_enemy_effect(this, pos, params, history);
+    emit_enemy_effect(pos, params, history);
 }
 
 void TBoss8Dragon::get_state_flags(const DragonAttackParams *params) {

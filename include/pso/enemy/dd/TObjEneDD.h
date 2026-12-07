@@ -80,9 +80,8 @@ struct TObjEneDD : public TObjEnemy {
     static void inflict_confusion(TObjChara *attacker, TObjChara *target); // ATTACK_KIND_CONFUSE
     static void inflict_poison(TObjChara *attacker, TObjChara *target);
     void emit_effect_at_position(const DragonAttackParams *params);
-    static void emit_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params);
-    static void emit_enemy_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params,
-                                  AreaAttackHistory *attack_history);
+    void emit_effect(const Vec *pos, const DragonAttackParams *params);
+    void emit_enemy_effect(const Vec *pos, const DragonAttackParams *params, AreaAttackHistory *attack_history);
     // Fires the shared DD hitbox (obj_ene_dd_instance) at pos for owner with the given attack.
     static void setup(TObjBase *owner, Vec *pos, DragonAttackParams *params);
     static void setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *params,

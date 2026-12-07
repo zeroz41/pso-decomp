@@ -1046,7 +1046,7 @@ void TBoss2DeRolLe::switch_phase_stats(TObjChara *victim) {
 // A tentacle's strike (TBoss2Tentacle) emits its effect at pos with the phase-2 stats.
 void TBoss2DeRolLe::emit_effect_and_step(Vec *pos) {
     reload_stats_for_phase(2);
-    TObjEneDD::emit_effect(this, pos, &derolle_effect_params);
+    emit_effect(pos, &derolle_effect_params);
     reload_stats_for_phase(stat_phase);
 }
 

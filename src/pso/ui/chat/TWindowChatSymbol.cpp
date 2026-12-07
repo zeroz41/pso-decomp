@@ -212,8 +212,8 @@ void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur
 }
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(TWindowBase *window, int sel) {
-    return (WindowSpritePart *)window->get_array_entry(sel + 5);
+WindowSpritePart *TWindowSubSymbolChatPartsSet::get_part_sprite(int sel) {
+    return (WindowSpritePart *)get_array_entry(sel + 5);
 }
 
 WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
