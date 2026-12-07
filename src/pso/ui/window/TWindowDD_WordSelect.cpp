@@ -2303,12 +2303,10 @@ s32 get_word_message_type(TWindowDD *window, s16 id) {
 }
 
 s32 TWindowDD::get_mode_code() {
-    s32 mode;
-    mode = dialog_state;
-    if (mode == WORD_SELECT_FINISHED) {
+    if (dialog_state == WORD_SELECT_FINISHED) {
         return 1;
     }
-    return ((mode - WORD_SELECT_CLOSED) == 0) ? 2 : 0;
+    return (dialog_state == WORD_SELECT_CLOSED) ? 2 : 0;
 }
 
 void TWindowDD::set_state() {
