@@ -9,6 +9,13 @@
 struct BmlResource;
 struct TObjEneRecon;
 
+// How the box is mounted, named after the debug overlay's "TYPE :" line.
+enum TObjEneRecobox_mount_type {
+    RECOBOX_MOUNT_NORMAL = 0, // standing on the floor
+    RECOBOX_MOUNT_BOTTOM = 1, // hanging upside down (the model turns 180 degrees)
+    RECOBOX_MOUNT_SIDE = 2,   // on a wall (the model turns 90 degrees)
+};
+
 struct TObjEneRecobox : public TObjEneDD_ST {
     TObjEneRecobox(TObject *parent, EnemyPlacement *set_data);
     virtual ~TObjEneRecobox();
@@ -56,7 +63,7 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     f32 get_recon_offset_max();
 
     TObjEnemyColorFade fade;
-    s32 mount_type;  // debug TYPE: 0 NORMAL, 1 BOTTOM (rotated 180 degrees), 2 SIDE (90 degrees)
+    TObjEneRecobox_mount_type mount_type;
     s32 floor_flags; // flags of the floor under the box (update_floor_probe); 0x4000 = reflective
     Vec floor_point; // that floor point: the reflection plane of render_trap_model_if_visible
     u8 pad_3F0[0x4];

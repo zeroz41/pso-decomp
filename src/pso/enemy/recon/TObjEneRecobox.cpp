@@ -369,7 +369,7 @@ void TObjEneRecobox::update_body_colliders() {
     Vec probe;
     CsnHit *hit;
     VecCopy(&probe, &body_center);
-    if (mount_type == 1) {
+    if (mount_type == RECOBOX_MOUNT_BOTTOM) {
         probe.y -= 5.0f;
     } else {
         probe.y += 5.0f;
@@ -423,13 +423,13 @@ void TObjEneRecobox::update_child_spawn() {
         return;
     }
     switch (mount_type) {
-    case 0:
+    case RECOBOX_MOUNT_NORMAL:
         dir.y = 5.0f;
         break;
-    case 1:
+    case RECOBOX_MOUNT_BOTTOM:
         dir.y = -5.0f;
         break;
-    case 2:
+    case RECOBOX_MOUNT_SIDE:
         dir.x = 2.0f * sin_table_lookup(rotation.y);
         dir.z = 2.0f * cos_table_lookup(rotation.y);
         break;
@@ -451,11 +451,11 @@ void TObjEneRecobox::update_child_spawn() {
 
 void TObjEneRecobox::apply_set_parameters() {
     s32 n;
-    mount_type = variant;
-    if (mount_type <= 0) {
-        mount_type = 0;
-    } else if (variant >= 2) {
-        mount_type = 2;
+    mount_type = (TObjEneRecobox_mount_type)variant;
+    if (mount_type <= RECOBOX_MOUNT_NORMAL) {
+        mount_type = RECOBOX_MOUNT_NORMAL;
+    } else if (variant >= RECOBOX_MOUNT_SIDE) {
+        mount_type = RECOBOX_MOUNT_SIDE;
     }
     recon_offset_max = parameters[0];
     recon_rotate_rad = parameters[1];
@@ -851,10 +851,10 @@ void TObjEneRecobox::render() {
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
             switch (mount_type) {
-            case 1:
+            case RECOBOX_MOUNT_BOTTOM:
                 rotate_matrix_x(0, ANGLE_DEGREES(180));
                 break;
-            case 2:
+            case RECOBOX_MOUNT_SIDE:
                 rotate_matrix_x(0, ANGLE_DEGREES(90));
                 break;
             }
@@ -888,13 +888,13 @@ void TObjEneRecobox::render() {
 void TObjEneRecobox::draw_with_debug_info() {
     if (get_target_info() != 0) {
         switch (this->mount_type) {
-        case 0:
+        case RECOBOX_MOUNT_NORMAL:
             debug_printf_at(pack_debug_text_position(0, 9), "TYPE : NORMAL");
             break;
-        case 1:
+        case RECOBOX_MOUNT_BOTTOM:
             debug_printf_at(pack_debug_text_position(0, 9), "TYPE : BOTTOM");
             break;
-        case 2:
+        case RECOBOX_MOUNT_SIDE:
             debug_printf_at(pack_debug_text_position(0, 9), "TYPE : SIDE");
             break;
         }
@@ -909,10 +909,10 @@ void TObjEneRecobox::draw_with_debug_info() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, this->rotation.y);
         switch (this->mount_type) {
-        case 1:
+        case RECOBOX_MOUNT_BOTTOM:
             rotate_matrix_x(0, ANGLE_DEGREES(180));
             break;
-        case 2:
+        case RECOBOX_MOUNT_SIDE:
             rotate_matrix_x(0, ANGLE_DEGREES(90));
             break;
         }
