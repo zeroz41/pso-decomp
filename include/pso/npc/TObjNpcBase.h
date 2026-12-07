@@ -15,6 +15,7 @@ enum TObjNpcBase_state {
     NPC_STATE_STANDING = 1,
     NPC_STATE_WANDERING = 2,
     NPC_STATE_CONVERSATION = 3,
+    NPC_STATE_COUNT = 4,
 };
 
 struct TObjNpcBase : public TObjEnemy {

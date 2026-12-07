@@ -374,7 +374,7 @@ void TObjNpcBase::update_standing() {
 
 void TObjNpcBase::run_move_action() {
     s16 current = mode;
-    if ((current >= 4) || (current < NPC_STATE_STANDING)) {
+    if ((current >= NPC_STATE_COUNT) || (current < NPC_STATE_STANDING)) {
         if (variant != 1) {
             mode = NPC_STATE_STANDING;
             phase = 0;
