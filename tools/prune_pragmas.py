@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Remove `#pragma` lines that leave a unit's object unchanged.
+
+Many game units carry `#pragma push ... pop` regions and single pragmas
+(`opt_common_subs off`, `dont_inline off`, `fp_contract on`, ...) that the
+code compiles the same without. This tries removing them and keeps a removal
+only when the unit's object stays identical: every section's bytes and header
+(code, data, relocations, symbol and string tables, `.comment`) except the
+line and debug sections, which only move with the line numbers.
+
+Per file:
+1. compile the unchanged source into the work directory with the unit's exact
+   command (`ninja -t commands <object>`, last line) and compare it with the
+   built object, which proves the recipe (a fresh compile of the unchanged
+   source is the reference either way);
+2. try removing all of the file's pragmas at once;
+3. otherwise try each `push ... pop` block whole (push, pop and everything
+   inside), each `K <value>` ... `K reset` pair and each single pragma, keeping
+   every removal that compiles the same on top of the ones already kept; inside
+   a block that must stay, try its parts the same way, and drop its
+   `push`/`pop` once nothing is left between them;
+4. re-verify the file with all kept removals together.
+
+A comment directly above a removed pragma that explains it (it names a pragma
+or the code generation it controls) goes with it, and the blank lines a
+removal leaves collapse. Only `.c`/`.cpp` files are edited (never headers,
+middleware/ or libs/), each in place by one worker and always restored on
+failure or interrupt; without `--apply` every file is restored.
+
+    prune_pragmas.py [paths ...] --work DIR [--apply] [-j N]
+
+`paths` default to src/pso. `--work` (or $PRUNE_PRAGMAS_WORK) is a scratch
+directory outside the build tree for the trial objects and the backups.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import json
+import os
+import re
+import shlex
+import signal
+import subprocess
+import sys
+from pathlib import Path
+
+from elftools.elf.elffile import ELFFile
+
+ROOT = Path(__file__).resolve().parents[1]
+MAX_JOBS = 3
+
+# Sections that change with line numbers only.
+LINE_SECTIONS = (".line", ".debug", ".rela.line", ".rela.debug")
+
+_PRAGMA = re.compile(r"^\s*#\s*pragma\s+(\w+)(?:\s+(\w+))?")
+_COMMENT = re.compile(r"^\s*(//|/\*|\*)")
+# What a comment says when it explains a pragma (by the pragma's name) rather
+# than the code that follows it.
+_TOPICS = {
+    "pool_data": r"pool|lis/addi|own symbol",
+    "opt_common_subs": r"common.sub|\bcse\b|reload",
+    "opt_propagation": r"propagation",
+    "opt_loop_invariants": r"loop.invariant|hoist",
+    "opt_lifetimes": r"lifetime",
+    "opt_dead_assignments": r"dead.assign",
+    "opt_dead_code": r"dead code",
+    "dont_inline": r"inlin",
+    "auto_inline": r"inlin",
+    "inline_depth": r"inlin",
+    "inline_max_size": r"inlin",
+    "inline": r"inlin",
+    "scheduling": r"schedul",
+    "peephole": r"peephole",
+    "optimization_level": r"\bO[0-4]\b|optimi",
+    "optimize_for_size": r"optimi|size",
+    "defer_codegen": r"defer|emitted|\.text order|source order|reverse order|last.(to.)?first",
+    "fp_contract": r"fused|contract|madd",
+    "force_active": r"force|must keep",
+    "dont_reuse_strings": r"reuse",
+}
+
+
+def _explains(comment: list[str], kinds: set[str]) -> bool:
+    text = " ".join(comment)
+    for k in kinds:
+        if re.search(r"pragma|\b" + re.escape(k) + r"\b|" + _TOPICS.get(k, r"(?!)"), text, re.I):
+            return True
+    return False
+
+
+# --- object comparison -------------------------------------------------------
+
+def _sections(path: Path) -> dict[str, tuple]:
+    with path.open("rb") as fh:
+        elf = ELFFile(fh)
+        out = {}
+        for s in elf.iter_sections():
+            if s.name in LINE_SECTIONS or s.name.startswith((".debug", ".rela.debug")):
+                continue
+            hdr = (s["sh_type"], s["sh_flags"], s["sh_addralign"], s["sh_entsize"],
+                   s["sh_size"], s["sh_link"], s["sh_info"])
+            data = b"" if s["sh_type"] == "SHT_NOBITS" else s.data()
+            out[s.name] = (hdr, data)
+        return out
+
+
+def same_object(a: Path, b: Path) -> str:
+    """'' when `a` and `b` agree outside the line/debug sections, else the
+    first section that differs."""
+    sa, sb = _sections(a), _sections(b)
+    for name in sorted(set(sa) | set(sb)):
+        if sa.get(name) != sb.get(name):
+            return name
+    return ""
+
+
+# --- compiling ---------------------------------------------------------------
+
+_units: dict[str, str] | None = None
+
+
+def object_for(src: str) -> str | None:
+    """The built object of `src` (objdiff.json's base_path)."""
+    global _units
+    if _units is None:
+        _units = {}
+        data = json.loads((ROOT / "objdiff.json").read_text())
+        for u in data.get("units", []):
+            sp = (u.get("metadata") or {}).get("source_path")
+            if sp and u.get("base_path"):
+                _units[sp] = u["base_path"]
+    return _units.get(src)
+
+
+def compile_command(obj: str) -> list[str] | None:
+    """The unit's compile command (last line of `ninja -t commands`), without
+    the dependency post-processing after `&&`."""
+    proc = subprocess.run(["ninja", "-t", "commands", obj], cwd=ROOT, capture_output=True, text=True)
+    lines = proc.stdout.strip().splitlines()
+    if proc.returncode or not lines:
+        return None
+    cmd = lines[-1].split(" && ")[0]
+    argv = shlex.split(cmd)
+    if "-o" not in argv or "-c" not in argv:
+        return None
+    return argv
+
+
+def compile_into(argv: list[str], out_dir: Path, src: str) -> tuple[Path | None, str]:
+    """Run `argv` with its `-o` pointed at `out_dir`; the object it wrote."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for f in out_dir.iterdir():
+        f.unlink()
+    argv = list(argv)
+    argv[argv.index("-o") + 1] = str(out_dir)
+    proc = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=600)
+    obj = out_dir / (Path(src).stem + ".o")
+    if proc.returncode or not obj.exists():
+        return None, (proc.stdout + proc.stderr)[-600:]
+    return obj, ""
+
+
+# --- pragma structure --------------------------------------------------------
+
+class Node:
+    """A removable piece: a single pragma line, a `K v` ... `K reset` pair, or
+    a `push` ... `pop` block (pop None when it runs to the end of the file)."""
+
+    def __init__(self, kind, lines, children=None):
+        self.kind = kind            # "single" | "pair" | "block"
+        self.lines = lines          # its own pragma line numbers (push/pop for a block)
+        self.children = children or []
+
+    def all_lines(self) -> set[int]:
+        out = set(self.lines)
+        for c in self.children:
+            out |= c.all_lines()
+        return out
+
+
+def parse(lines: list[str]) -> list[Node]:
+    root: list[Node] = []
+    stack: list[tuple[int, list[Node]]] = []      # (push line, children)
+    cur = root
+    for i, text in enumerate(lines):
+        m = _PRAGMA.match(text)
+        if not m:
+            continue
+        word = m.group(1)
+        if word == "push":
+            stack.append((i, cur))
+            cur = []
+        elif word == "pop" and stack:
+            push, parent = stack.pop()
+            parent.append(Node("block", [push, i], _pair(cur, lines)))
+            cur = parent
+        else:
+            cur.append(Node("single", [i]))
+    while stack:
+        push, parent = stack.pop()
+        parent.append(Node("block", [push], _pair(cur, lines)))
+        cur = parent
+    return _pair(cur, lines)
+
+
+def _pair(nodes: list[Node], lines: list[str]) -> list[Node]:
+    """Join each `K reset` with the nearest earlier `K <value>` of the same level."""
+    out: list[Node] = []
+    open_set: dict[str, Node] = {}
+    for n in nodes:
+        if n.kind == "single":
+            m = _PRAGMA.match(lines[n.lines[0]])
+            key, val = m.group(1), m.group(2)
+            if val == "reset" and key in open_set:
+                partner = open_set.pop(key)
+                partner.kind = "pair"
+                partner.lines = partner.lines + n.lines
+                continue
+            if val != "reset":
+                open_set[key] = n
+        out.append(n)
+    return out
+
+
+def render(lines: list[str], drop: set[int]) -> tuple[str, list[str]]:
+    """The file without the `drop` lines, the explaining comments directly
+    above them, and the blank lines that leaves; also the removed comments."""
+    gone = set(drop)
+    comments = []
+    for i in sorted(drop):
+        j = i - 1
+        group = []
+        while j >= 0 and _COMMENT.match(lines[j]) and j not in gone:
+            group.append(j)
+            j -= 1
+        kinds = set()
+        k = i
+        while k < len(lines) and k in drop:      # the removed pragmas the comment sits on
+            kinds.add(_PRAGMA.match(lines[k]).group(1))
+            k += 1
+        if group and _explains([lines[k] for k in group], kinds):
+            gone |= set(group)
+            comments += [lines[k] for k in sorted(group)]
+    out: list[str] = []
+    after_removal = False
+    for i, text in enumerate(lines):
+        if i in gone:
+            after_removal = True
+            continue
+        if not text.strip() and after_removal and (not out or not out[-1].strip()):
+            continue            # a blank line the removal left doubled (or leading)
+        if text.strip():
+            after_removal = False
+        out.append(text)
+    while out and not out[-1].strip():
+        out.pop()
+    return "\n".join(out) + "\n", comments
+
+
+# --- per file ----------------------------------------------------------------
+
+class Interrupted(Exception):
+    pass
+
+
+def _on_term(signum, frame):
+    raise Interrupted()
+
+
+def _init_worker():
+    signal.signal(signal.SIGTERM, _on_term)
+
+
+def prune_file(src: str, work: str, apply: bool) -> dict:
+    res = {"src": src, "pragmas": 0, "removed": 0, "kept": 0, "compiles": 0,
+           "recipe": "", "error": "", "comments": [], "kinds_removed": {}}
+    path = ROOT / src
+    original = path.read_text(errors="surrogateescape")
+    lines = original.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    tree = parse(lines)
+    pragma_lines = set()
+    for n in tree:
+        pragma_lines |= n.all_lines()
+    res["pragmas"] = len(pragma_lines)
+    if not pragma_lines:
+        return res
+    obj = object_for(src)
+    argv = compile_command(obj) if obj else None
+    if not argv:
+        res["error"] = "no compile command"
+        return res
+    out_dir = Path(work) / "obj" / str(os.getpid())
+    backup = Path(work) / "backup" / src
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    backup.write_text(original, errors="surrogateescape")
+    final = None
+    try:
+        ref_dir = out_dir.with_name(out_dir.name + "-ref")
+        ref, err = compile_into(argv, ref_dir, src)
+        res["compiles"] += 1
+        if not ref:
+            res["error"] = "unchanged source does not compile: " + err
+            return res
+        built = ROOT / obj
+        if built.exists() and not same_object(built, ref):
+            res["recipe"] = "identical to the built object"
+        else:
+            res["recipe"] = "differs from the built object (stale build?); compared with a fresh compile"
+
+        def same(drop: set[int]) -> bool:
+            text, _ = render(lines, drop)
+            path.write_text(text, errors="surrogateescape")
+            got, _ = compile_into(argv, out_dir, src)
+            res["compiles"] += 1
+            return bool(got) and not same_object(ref, got)
+
+        drop: set[int] = set()
+        if same(set(pragma_lines)):
+            drop = set(pragma_lines)
+        else:
+            def walk(nodes: list[Node]):
+                for n in nodes:
+                    if same(drop | n.all_lines()):
+                        drop.update(n.all_lines())
+                    elif n.kind == "block":
+                        walk(n.children)
+                        if all(c.all_lines() <= drop for c in n.children) and same(drop | set(n.lines)):
+                            drop.update(n.lines)
+            walk(tree)
+        if drop and not same(drop):
+            res["error"] = "kept removals do not verify together"
+            drop = set()
+        if drop:
+            final, res["comments"] = render(lines, drop)
+            for i in drop:
+                m = _PRAGMA.match(lines[i])
+                k = m.group(1) if m.group(1) in ("push", "pop") else f"{m.group(1)} {m.group(2) or ''}".strip()
+                res["kinds_removed"][k] = res["kinds_removed"].get(k, 0) + 1
+        res["removed"] = len(drop)
+        res["kept"] = len(pragma_lines) - len(drop)
+    except Interrupted:
+        res["error"] = "interrupted"
+        final = None
+    except Exception as e:      # a timeout or a broken object: leave the file as it was
+        res["error"] = f"{type(e).__name__}: {e}"[:300]
+        final = None
+    finally:
+        if apply and final is not None:
+            path.write_text(final, errors="surrogateescape")
+        else:
+            path.write_text(original, errors="surrogateescape")
+        backup.unlink(missing_ok=True)
+    return res
+
+
+def sources(paths: list[str]) -> list[str]:
+    out = []
+    for p in paths:
+        base = (ROOT / p).resolve()
+        files = [base] if base.is_file() else sorted(base.rglob("*"))
+        for f in files:
+            rel = f.relative_to(ROOT).as_posix()
+            if f.suffix not in (".c", ".cpp") or rel.startswith(("middleware/", "libs/", "include/")):
+                continue
+            if re.search(r"^\s*#\s*pragma", f.read_text(errors="replace"), re.M):
+                out.append(rel)
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("paths", nargs="*", default=["src/pso"])
+    ap.add_argument("--work", default=os.environ.get("PRUNE_PRAGMAS_WORK"),
+                    help="scratch directory outside build/ (or $PRUNE_PRAGMAS_WORK)")
+    ap.add_argument("--apply", action="store_true", help="write the kept removals")
+    ap.add_argument("-j", "--jobs", type=int, default=MAX_JOBS)
+    ap.add_argument("--json", help="write the per-file results here")
+    args = ap.parse_args(argv)
+    if not args.work:
+        ap.error("--work DIR (or $PRUNE_PRAGMAS_WORK) is required")
+    work = Path(args.work).resolve()
+    if work == ROOT / "build" or (ROOT / "build") in work.parents:
+        ap.error("--work must be outside build/")
+    left = [p for p in (work / "backup").rglob("*") if p.is_file()] if (work / "backup").exists() else []
+    if left:
+        print("backups of an interrupted run are left in", work / "backup", "- restore or remove them first")
+        return 2
+    jobs = max(1, min(MAX_JOBS, args.jobs))
+    files = sources(args.paths)
+    results = []
+    signal.signal(signal.SIGTERM, _on_term)
+    with cf.ProcessPoolExecutor(jobs, initializer=_init_worker) as ex:
+        futs = {ex.submit(prune_file, f, str(work), args.apply): f for f in files}
+        try:
+            for fut in cf.as_completed(futs):
+                r = fut.result()
+                results.append(r)
+                note = f"  ! {r['error']}" if r["error"] else ""
+                print(f"{r['src']}: {r['pragmas']} pragma lines, removed {r['removed']}, kept {r['kept']}"
+                      f" ({r['compiles']} compiles){note}", flush=True)
+                for c in r["comments"]:
+                    print(f"    comment removed: {c.strip()}")
+        except (KeyboardInterrupt, Interrupted):
+            for f in futs:
+                f.cancel()
+            raise
+    total = sum(r["pragmas"] for r in results)
+    removed = sum(r["removed"] for r in results)
+    changed = sum(1 for r in results if r["removed"])
+    stale = [r["src"] for r in results if r["recipe"].startswith("differs")]
+    print(f"{len(results)} files with pragmas: {removed} of {total} pragma lines removable in {changed} files"
+          + ("" if args.apply else " (not applied)"))
+    if stale:
+        print(f"{len(stale)} files compared with a fresh compile (built object differs): " + ", ".join(stale[:10]))
+    errors = [r for r in results if r["error"]]
+    for r in errors:
+        print(f"    {r['src']}: {r['error'][:200]}")
+    if args.json:
+        Path(args.json).write_text(json.dumps(sorted(results, key=lambda r: r["src"]), indent=1))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
