@@ -27,8 +27,6 @@
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
 #include "AngleUnits.h"
 
-#pragma opt_propagation off
-
 const char *TObjDFDemo2::name = "TObjDFDemo2";
 __declspec(section ".rodata") Angle3 df_demo2_zero_camera_angles = { 0, 0, 0 };
 __declspec(section ".data") s32 TObjDFDemo2::motion_index_table[2] = { 18, 17 };
@@ -39,7 +37,6 @@ TObjDFDemo2 *TObjDFDemo2::create(TObject *parent, const Vec *position, s32 angle
 }
 
 TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 variant) : TObjBase(parent) {
-    s32 k;
     BmlResource *archive;
     s32 i;
 
@@ -49,10 +46,9 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
     this->variant = variant;
     archive = TBoss4DarkFalz::get_dat_resource();
     for (i = 0; i < 2; i++) {
-        s32 t = boss4_zanzo_bml_index_table[i];
-        k = t;
-        this->parts[i].model = get_bml_model(archive, t);
-        this->parts[i].texlist = get_bml_texlist(archive, k);
+        int id = boss4_zanzo_bml_index_table[i]; // an int BML index, not the table's s32
+        this->parts[i].model = get_bml_model(archive, id);
+        this->parts[i].texlist = get_bml_texlist(archive, id);
         this->parts[i].motion = get_bml_motion(archive, TObjDFDemo2::motion_index_table[i]);
     }
     this->frame = -0.5f;

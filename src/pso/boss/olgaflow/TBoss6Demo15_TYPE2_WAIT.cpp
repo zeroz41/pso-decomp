@@ -24,8 +24,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma opt_propagation off
-
 const char *TBoss6Demo15_TYPE2_WAIT::class_name = "TBoss6Demo15_TYPE2_WAIT";
 
 static const Vec wait_demo_parts_origin = { -10000.0f, 0.0f, 0.0f };
@@ -50,18 +48,14 @@ TBoss6Demo15_TYPE2_WAIT *TBoss6Demo15_TYPE2_WAIT::alloc(TBoss6PlotFalz *plot) {
 }
 
 TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject(plot) {
-    s32 id;
     BmlResource *bml;
     s32 i;
     m_name = TBoss6Demo15_TYPE2_WAIT::class_name;
     this->plot = plot;
     bml = TBoss6PlotFalz::get_scene_archive();
     for (i = 0; i < 2; i++) {
-        {
-            s32 t = boss6_type1_part_model_ids[i];
-            id = t;
-            parts[i].model = get_bml_model(bml, t);
-        }
+        int id = boss6_type1_part_model_ids[i]; // an int BML index, not the table's s32
+        parts[i].model = get_bml_model(bml, id);
         parts[i].texlist = get_bml_texlist(bml, id);
         parts[i].motion = get_bml_motion(bml, wait_demo_part_motion_ids[i]);
     }
