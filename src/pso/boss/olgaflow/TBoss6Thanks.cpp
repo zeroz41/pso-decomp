@@ -124,7 +124,7 @@ TBoss6Thanks::TBoss6Thanks(TObject *parent) : TObject(parent) {
     texture1 = get_bml_texlist(archive, 9);
     motion1 = get_bml_motion(archive, 10);
     clear_particle_emitters();
-    state = 0;
+    state = BOSS6_THANKS_STATE_WAIT_FOR_PLAYER;
     next_motion = 0;
     current_motion = 0;
     frame0 = 0.0f;
@@ -142,13 +142,13 @@ void TBoss6Thanks::run_task() {
     f32 lim;
     s32 *next_motion_ref;
     switch (state) {
-    case 0:
+    case BOSS6_THANKS_STATE_WAIT_FOR_PLAYER:
         mark_done();
         break;
-    case 1:
+    case BOSS6_THANKS_STATE_START_MOTION:
         advance_thanks_state();
         break;
-    case 2:
+    case BOSS6_THANKS_STATE_FADE_OUT:
         update_fade_out();
         break;
     }
@@ -170,14 +170,14 @@ void TBoss6Thanks::run_task() {
 void TBoss6Thanks::mark_done() {
     if (is_player_near()) {
         this->next_motion = 1;
-        this->state = 1;
+        this->state = BOSS6_THANKS_STATE_START_MOTION;
     }
 }
 
 void TBoss6Thanks::advance_thanks_state() {
     if (this->current_motion == 1) {
         this->next_motion = 0;
-        this->state = 2;
+        this->state = BOSS6_THANKS_STATE_FADE_OUT;
     }
 }
 

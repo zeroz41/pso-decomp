@@ -101,7 +101,7 @@ TBoss4Thanks::TBoss4Thanks(TObject *parent) : TObject(parent) {
     motions[0] = get_bml_motion(archive, 70);
     motions[1] = get_bml_motion(archive, 71);
     clear_particle_emitters();
-    this->state = 0;
+    this->state = BOSS4_THANKS_STATE_WAIT_FOR_PLAYER;
     this->next_motion = 0;
     this->current_motion = 0;
     this->motion_frame = 0.0f;
@@ -118,13 +118,13 @@ void TBoss4Thanks::run_task() {
     f32 len;
     s32 *next_motion_ref;
     switch (state) {
-    case 0:
+    case BOSS4_THANKS_STATE_WAIT_FOR_PLAYER:
         mark_done();
         break;
-    case 1:
+    case BOSS4_THANKS_STATE_START_MOTION:
         advance_thanks_state();
         break;
-    case 2:
+    case BOSS4_THANKS_STATE_FADE_OUT:
         update_fade_out();
         break;
     }
@@ -141,14 +141,14 @@ void TBoss4Thanks::run_task() {
 void TBoss4Thanks::mark_done() {
     if (is_player_nearby() != 0) {
         this->next_motion = 1;
-        this->state = 1;
+        this->state = BOSS4_THANKS_STATE_START_MOTION;
     }
 }
 
 void TBoss4Thanks::advance_thanks_state() {
     if (this->current_motion == 1) {
         this->next_motion = 0;
-        this->state = 2;
+        this->state = BOSS4_THANKS_STATE_FADE_OUT;
     }
 }
 

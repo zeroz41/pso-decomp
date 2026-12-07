@@ -9,11 +9,19 @@ struct NJS_TEXLIST;
 struct NJS_MOTION;
 class TParticleCtrl;
 
+// run_task's states. WAIT_FOR_PLAYER waits for a player to come near and queues motion 1,
+// START_MOTION waits until it plays and FADE_OUT fades the model out once it has ended, then destroys it.
+enum TBoss4Thanks_state {
+    BOSS4_THANKS_STATE_WAIT_FOR_PLAYER = 0,
+    BOSS4_THANKS_STATE_START_MOTION = 1,
+    BOSS4_THANKS_STATE_FADE_OUT = 2,
+};
+
 struct TBoss4Thanks : public TObject {
     TBoss4Thanks(TObject *);
     virtual ~TBoss4Thanks();
     void render();
-    s32 state;
+    TBoss4Thanks_state state;
     s32 current_motion;
     s32 next_motion;
     f32 motion_frame;
