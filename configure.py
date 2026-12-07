@@ -697,7 +697,9 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # shared_state_flags in .sbss; biri_ball_motion_names, particle_texture_lists, ad_game_start_name_ptr and
     # game_start_sub_class_name in .sdata.
     "pso/player/ZeroedGlobalObject.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
-    "pso/player/TObjPlayer.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
+    # GC/1.3.2: copy_stats and calc_wall_slide_point store each member unscheduled, and
+    # try_add_sale_meseta loads its 999999 cap first and compares the cap with the sum.
+    "pso/player/TObjPlayer.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/object/lobby/LobbyGoGoBall.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/effect/particle/ParticleDefinition.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
     "pso/ui/frontend/TAdGameStartGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},

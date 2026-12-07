@@ -2417,9 +2417,6 @@ s32 try_buy_item(TObjPlayer *player, TItemData *item) {
     return 2;
 }
 
-#pragma push
-#pragma opt_propagation off
-
 s32 TObjPlayer::try_add_sale_meseta(s32 item_id, s32 amount, s32 count) {
     s32 max = MESETA_MAX;
     if (max < this->stat_block->meseta + amount) {
@@ -2429,8 +2426,6 @@ s32 TObjPlayer::try_add_sale_meseta(s32 item_id, s32 amount, s32 count) {
     send_6x29_delete_item(this, item_id, count);
     return 1;
 }
-
-#pragma pop
 
 void delete_item(TObjPlayer *player, s32 id, s32 count) {
     TObjPlayer::send_6x29_delete_item(player, id, count);
@@ -2756,17 +2751,12 @@ CsnHit *TObjPlayer::update_actor_ground_y_at(Vec *pos) {
     return hit;
 }
 
-#pragma push
-#pragma scheduling off
-
 void calc_wall_slide_point(const Vec *movement, const Vec *normal, Vec *out) {
     f32 component = -vec3_dot(movement, normal);
     out->x = __fmadds(component, normal->x, movement->x);
     out->y = __fmadds(component, normal->y, movement->y);
     out->z = __fmadds(component, normal->z, movement->z);
 }
-
-#pragma pop
 
 void calc_move_velocity(const Vec *direction, Vec *out, f32 speed) {
     s32 angle = (s32)(RADIANS_TO_ANGLE * atan2_float(direction->x, direction->z));
@@ -3160,9 +3150,6 @@ void TObjPlayer::notify_volopt_if_ready() {
     }
 }
 
-#pragma push
-#pragma scheduling off
-
 void copy_stats(stats *out, const stats *source) {
     out->atp = source->atp;
     out->mst = source->mst;
@@ -3172,8 +3159,6 @@ void copy_stats(stats *out, const stats *source) {
     out->ata = source->ata;
     out->lck = source->lck;
 }
-
-#pragma pop
 
 // Base stats of the class plus the growth of every level row up to `level`, each clamped to the class caps.
 void apply_class_level_growth(s8 cls, s32 level, stats *st) {
