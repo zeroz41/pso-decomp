@@ -1163,13 +1163,13 @@ s32 TItemData::is_custom_name_srank() {
     return 0;
 }
 
-void TItemData::pack_three_colors(u8 *in) {
+void TItemData::pack_three_colors(const char *in) {
     s32 i;
     if (in != 0) {
         for (i = 0; i != 3; i++) {
-            s8 a = char_to_letter_index((s8)in[(i * 3) + 0]);
-            s8 b = char_to_letter_index((s8)in[(i * 3) + 1]);
-            s8 c = char_to_letter_index((s8)in[(i * 3) + 2]);
+            s8 a = char_to_letter_index(in[(i * 3) + 0]);
+            s8 b = char_to_letter_index(in[(i * 3) + 1]);
+            s8 c = char_to_letter_index(in[(i * 3) + 2]);
             u32 v = c | (((a << 1) << 9) | (b << 5));
             u8 *o = &data1.data_u8[i * 2];
             a = ((u8)(v >> 8)) | 0x80;
@@ -1225,7 +1225,7 @@ void init_srank_weapon_item(TItemData *item_data, const char *name, u8 group) {
         memset(custom_name, 0, sizeof(custom_name));
         custom_name[0] = 65;
         strncpy(&custom_name[1], name, sizeof(custom_name) - 2);
-        item_data->pack_three_colors((u8 *)custom_name);
+        item_data->pack_three_colors(custom_name);
     }
 }
 

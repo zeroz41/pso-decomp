@@ -8504,7 +8504,7 @@ force_active:
   - ovs2wall01_collision_parts
   - pack_color_rgba__17TObjEneMe1CanadinFv
   - pack_ci4_texels__FPUcUl
-  - pack_three_colors__9TItemDataFPUc
+  - pack_three_colors__9TItemDataFPCc
   - pack_weapon_trail_color__FP11TItemWeapon
   - pad_button_map_table
   - pad_recalibration_counters

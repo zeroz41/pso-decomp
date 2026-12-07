@@ -318,7 +318,7 @@ void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
     gstream_read_offset += sector_count << 11;
 }
 
-s32 TGStream::gsSctLoadFile(const char *name, u8 *dst) {
+s32 TGStream::gsSctLoadFile(const char *name, void *dst) {
     TGStream stream(name, 1);
     s32 size;
     s32 sectors;
