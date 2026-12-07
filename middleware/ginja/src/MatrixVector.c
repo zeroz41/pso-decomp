@@ -17,8 +17,6 @@ asm f32 vector_length(const Vec *v) {
 #include "orig_asm/MatrixVector/vector_length.inc"
 }
 
-#pragma push
-#pragma scheduling off
 void rotate_matrix_about_axis(u8 *matrix, const Vec *axis, s32 angle) {
     GC_Mtx rotation;
     MtxP m;
@@ -32,7 +30,6 @@ void rotate_matrix_about_axis(u8 *matrix, const Vec *axis, s32 angle) {
         PSMTXConcat(m, rotation, m);
     }
 }
-#pragma pop
 
 void translate_matrix_vec3(u8 *matrix, u8 *vec) {
     const Vec *offset = (const Vec *)vec;
@@ -46,8 +43,6 @@ asm void matrix_identity(MtxP m) {
 #include "orig_asm/MatrixVector/matrix_identity.inc"
 }
 
-#pragma push
-#pragma scheduling off
 void set_matrix_identity(u8 *matrix) {
     MtxP m = (MtxP)matrix;
     if (m == NULL) {
@@ -55,7 +50,6 @@ void set_matrix_identity(u8 *matrix) {
     }
     matrix_identity(m);
 }
-#pragma pop
 
 f32 vec_squared_length(const Vec *v) {
     f32 x = v->x;
@@ -85,8 +79,6 @@ void project_world_to_screen(u8 *mtx, const Vec *pos, f32 *out) {
     out[1] = sy;
 }
 
-#pragma push
-#pragma scheduling off
 void rotate_vector_by_matrix(MtxP matrix, const Vec *src, Vec *dst) {
     MtxP m = matrix;
     if (m == NULL) {
@@ -94,4 +86,3 @@ void rotate_vector_by_matrix(MtxP matrix, const Vec *src, Vec *dst) {
     }
     PSMTXMultVecSR(m, src, dst);
 }
-#pragma pop

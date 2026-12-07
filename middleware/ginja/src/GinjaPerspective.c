@@ -13,9 +13,6 @@
 
 SceneProjectionState scene_projection_state;
 
-#pragma push
-#pragma use_lmw_stmw off
-
 void set_perspective_projection_from_fov(s32 fov, f32 aspect, f32 near_z, f32 far_z) {
     s32 half;
     f32 c;
@@ -52,7 +49,6 @@ void set_perspective_projection_from_fov(s32 fov, f32 aspect, f32 near_z, f32 fa
     camera_clip_parameters[0] = far_z;
     camera_clip_parameters[1] = near_z;
 }
-#pragma pop
 
 __declspec(section ".sdata2") const f32 fov_angle_scale = 0.85f;
 __declspec(section ".sdata2") const f64 angle_to_degrees = ANGLE_TO_DEGREES;

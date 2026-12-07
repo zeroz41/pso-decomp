@@ -12,9 +12,7 @@
 ShapeMotionContext *current_shape_motion_context;
 
 #pragma push
-#pragma scheduling off
 #pragma opt_common_subs off
-#pragma peephole off
 
 void draw_shape_motion_tree(NJS_OBJECT *model, NJS_MOTION *motion, NJS_MOTION *shape, f32 frame, ModelDrawCallback draw_model) {
     ModelDrawContext *p = model_draw_context;
@@ -247,8 +245,6 @@ void set_shape_motion_row_stride(s32 channels) {
 }
 #pragma pop
 
-#pragma push
-#pragma scheduling off
 // Moves to the next node's row.
 void advance_shape_motion_row(void) {
     u8 *row = current_shape_motion_context->row;
@@ -258,10 +254,7 @@ void advance_shape_motion_row(void) {
     current_shape_motion_context->key_counts = (u32 *)(row + current_shape_motion_context->key_list_size);
     current_shape_motion_context->channel = 0;
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
 // Points the current shape context at shape's first row at frame.
 void bind_shape_motion(NJS_MOTION *shape, f32 frame) {
     current_shape_motion_context->row = (u8 *)shape->mdata;
@@ -271,7 +264,6 @@ void bind_shape_motion(NJS_MOTION *shape, f32 frame) {
     current_shape_motion_context->type = shape->type;
     set_shape_motion_row_stride(shape->inp_fn & ~0xC0);
 }
-#pragma pop
 
 void select_shape_motion_context(s32 index) {
     current_shape_motion_context = &shape_motion_contexts[index];

@@ -18,7 +18,6 @@
 #include <ginja/GinjaView.h>
 #include "ArrayCount.h"
 
-#pragma scheduling off
 typedef void (*GinjaPreCallback)(s32 first);
 typedef void (*GinjaPostCallback)(u8 first);
 
@@ -182,9 +181,6 @@ void set_ginja_channel_counts(u32 flags, u32 mask) {
 }
 #pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_ginja_material_color(u32 v, u32 changed) {
     GXColor fallback = {0, 0, 0, 0x7F};
     GXColor *mat;
@@ -212,11 +208,6 @@ void set_ginja_material_color(u32 v, u32 changed) {
         GXSetChanMatColor(GX_COLOR0A0, *mat);
     }
 }
-#pragma pop
-
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 
 void set_global_color_rgba(u32 v, u32 changed) {
     ginja_material_cache.global_color.r = (v & 0xFF000000) >> 24;
@@ -224,22 +215,14 @@ void set_global_color_rgba(u32 v, u32 changed) {
     ginja_material_cache.global_color.b = (v & 0xFF00) >> 8;
     ginja_material_cache.global_color.a = v & 0xFF;
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_global_color_rgba_alt_b(u32 v, u32 changed) {
     ginja_material_cache.global_color_alt_b.r = (v & 0xFF000000) >> 24;
     ginja_material_cache.global_color_alt_b.g = (v & 0xFF0000) >> 16;
     ginja_material_cache.global_color_alt_b.b = (v & 0xFF00) >> 8;
     ginja_material_cache.global_color_alt_b.a = v & 0xFF;
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_ginja_blend_param(u32 x, u32 changed) {
     if ((u32)model_render_flags & 0x8000) {
         x = ginja_blend_override;
@@ -247,7 +230,6 @@ void set_ginja_blend_param(u32 x, u32 changed) {
     ginja_material_cache.blend = x;
     ginja_material_cache.blend_valid |= 1;
 }
-#pragma pop
 
 void ginja_set_vertex_format(u32 format, u32 changed) {
     GXSetVtxAttrFmt(GX_VTXFMT0, ginja_vertex_attributes[(format & 0xFF0000) >> 16], ginja_vertex_component_counts[(format & 0xF000) >> 12], ginja_vertex_component_types[(format & 0xF00) >> 8], format);
@@ -298,14 +280,9 @@ void set_ginja_texcoord_gen(u32 ginja_texcoord_gen, u32 changed) {
     GXSetTexCoordGen2(coord, (GXTexGenType)func, (GXTexGenSrc)src, mtx, GX_FALSE, GX_PTIDENTITY);
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void ginja_set_alpha_compare(u8 ref) {
     GXSetAlphaCompare(GX_GREATER, ref, GX_AOP_AND, GX_ALWAYS, 0);
 }
-#pragma pop
-
 
 #pragma push
 #pragma use_lmw_stmw off
@@ -601,30 +578,18 @@ void set_global_effect_state(s32 global_effect_state) {
     ginja_global_effect_state = global_effect_state;
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_ginja_post_texgen_count(s32 x) {
     ginja_material_cache.post_texgen_count = (u8)x;
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_ginja_post_tev_stage_count(s32 x) {
     ginja_material_cache.post_tev_stage_count = (u8)x;
 }
-#pragma pop
 
 void set_ginja_draw_end_callback(GinjaDrawEndCallback callback) {
     ginja_draw_end_callback = callback;
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_color_blend_mode(s32 mode, s32 source, s32 destination, s32 operation) {
     ginja_blend_override = (mode << 14) | (source << 11) | (destination << 8) | operation;
 }
-#pragma pop

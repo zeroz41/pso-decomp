@@ -5,7 +5,6 @@
 // Own TU: its .sdata2 pool holds a second -1.0f, padded to 8, right after
 // ScreenPrimitiveDraw's.
 
-#pragma scheduling off
 void draw_screen_textured_strip(ScreenTexturedVertex *vertices, s32 count, s32 blended) {
     f32 inv_w;
     u32 color;

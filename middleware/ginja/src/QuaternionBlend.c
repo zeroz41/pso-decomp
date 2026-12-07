@@ -2,15 +2,12 @@
 #include <ginja/QuaternionBlend.h>
 #include <ginja/RenderSbssGlobals.h>
 
-#pragma push
-#pragma scheduling off
 void mult_vec_array_sr(MtxP matrix, Vec *src, Vec *dst, u32 count) {
     if (matrix == NULL) {
         matrix = *current_matrix;
     }
     PSMTXMultVecArraySR(matrix, src, dst, count);
 }
-#pragma pop
 
 void blend_quaternions_nlerp(const f32 *a, const f32 *b, f32 t, f32 *out) {
     f32 x, y, z, w;

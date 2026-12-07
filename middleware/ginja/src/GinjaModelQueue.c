@@ -12,15 +12,11 @@ LAYOUT_ASSERT(queue_known_size, sizeof(GinjaModelQueue) == 12);
 s32 start_texture_header_transfer(struct GinjaTextureHeader *header) { return 0; }
 s32 texture_transfer_pending(void) { return 0; }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void init_model_draw_queue(ModelDrawCallback draw) {
     model_draw_queue_state.models = model_draw_queue_models;
     model_draw_queue_state.count = 0;
     model_draw_queue_state.draw = draw;
 }
-#pragma pop
 
 void queue_model_draw_matrix(void* model, GinjaMatrix matrix) {
     GinjaMatrix inv;
@@ -43,15 +39,11 @@ void queue_model_draw_matrix(void* model, GinjaMatrix matrix) {
     }
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void flush_model_draw_queue(void) {
     if (model_draw_queue_state.count) {
         draw_queued_models(model_draw_queue_state.count);
     }
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw off

@@ -2,9 +2,6 @@
 #include "types.h"
 
 #pragma push
-#pragma use_lmw_stmw off
-
-#pragma push
 #pragma opt_common_subs off
 
 void update_projection_params(const ScreenProjection *view) {
@@ -21,5 +18,4 @@ void update_projection_params(const ScreenProjection *view) {
     camera_clip_parameters[4] = camera_clip_parameters[9] - center_y;
     camera_clip_parameters[5] = camera_clip_parameters[7] - center_y;
 }
-#pragma pop
 #pragma pop

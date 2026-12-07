@@ -5,9 +5,6 @@
 #include <dolphin/gx.h>
 #include <dolphin/os/OSTime.h>
 
-#pragma scheduling off
-
-
 s32 constant_material_color;
 
 void begin_screen_draw(s32 mode) {
@@ -26,10 +23,6 @@ void end_screen_draw(void) {
 #define FIFO_POSITION3F32(x, y, z) (GXWGFifo.f32 = (x), GXWGFifo.f32 = (y), GXWGFifo.f32 = (z))
 #define FIFO_COLOR1U32(c) (GXWGFifo.u32 = (c))
 #define FIFO_TEXCOORD2F32(s, t) { f32 t_ = (t); f32 s_ = (s); GXWGFifo.f32 = s_; GXWGFifo.f32 = t_; }
-#pragma push
-#pragma scheduling off
-#pragma peephole off
-#pragma opt_common_subs off
 void draw_textured_quad_at_depth(f32 *q, f32 depth) {
     u32 color = (u32)constant_material_color;
     f32 z = -1.0f / depth;
@@ -51,10 +44,7 @@ void draw_textured_quad_at_depth(f32 *q, f32 depth) {
     FIFO_COLOR1U32(color);
     FIFO_TEXCOORD2F32(q[6], q[5]);
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
 void draw_rotated_quad(f32 *q) {
     f32 z = -1.0f / q[2];
     u32 color = (u32)constant_material_color;
@@ -103,44 +93,25 @@ void draw_rotated_quad(f32 *q) {
     GXWGFifo.f32 = u3;
     GXWGFifo.f32 = v3;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs off
-#pragma scheduling off
-#pragma peephole off
 void set_draw_texture_and_color(s32 idx, s32 color) {
     load_list_texture((idx), 0, 0, 0);
     constant_material_color = ((color & 0xFFFFFF) << 8) | ((u32) (color & 0xFF000000) >> 24U);
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void set_constant_material_color(u32 x) {
     constant_material_color = (s32)(((x & 0xFFFFFF) << 8) | ((x & 0xFF000000) >> 24));
 }
-#pragma pop
-
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 
 u32 get_coarse_time(void) {
     return OSGetTime() >> 6;
 }
-#pragma pop
 
 s32 calc_delta(s32 start, s32 end) {
     return end - start;
 }
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 // The OS timer runs at 40.5 MHz, so a get_coarse_time difference (ticks / 64) times 512 / 324 is microseconds.
 u32 coarse_time_to_usec(u32 x) {
     return ((u32)(x << 6) * 8) / 324;
 }
-#pragma pop

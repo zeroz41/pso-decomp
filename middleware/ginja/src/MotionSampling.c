@@ -135,8 +135,6 @@ void interpolate_motion_quaternion_keys(const void *keys, u32 count, f32 frame, 
     blend_quaternions_nlerp(key0->key, key1->key, rate, (f32 *)out);
 }
 
-#pragma push
-#pragma scheduling off
 void interpolate_motion_vector_keys(const void *keys, u32 count, f32 frame, void *out) {
     f32 rate;
     const NJS_MKEY_F *key0;
@@ -207,7 +205,6 @@ void sample_motion_angle_keys_s16(const void *keys, u32 count, f32 frame, void *
     start = key0->key[2];
     ang[2] = start + rate * (s16)(key1->key[2] - start);
 }
-#pragma pop
 
 // Catmull-Rom spline through the keys, closed: the first key follows the last.
 void interpolate_spline_cyclic_cubic(const void *keys, u32 count, f32 frame, void *out) {

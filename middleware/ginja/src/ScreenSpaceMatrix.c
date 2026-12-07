@@ -24,9 +24,6 @@ void load_screen_space_matrix(void) {
     GXSetCurrentMtx(GX_PNMTX0);
 }
 
-#pragma push
-#pragma scheduling off
 void load_camera_view_matrix(void) {
     GXLoadPosMtxImm(*current_matrix, GX_PNMTX0);
 }
-#pragma pop

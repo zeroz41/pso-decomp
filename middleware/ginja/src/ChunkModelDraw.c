@@ -59,9 +59,6 @@ u32 chunk_strip_dirty_flags;
 s32 chunk_previous_strip_flags;
 GC_Mtx chunk_object_current_matrix;
 
-#pragma push
-#pragma peephole off
-#pragma scheduling off
 void copy_matrix3x3_for_chunk_tree(const GC_Mtx *src) {
     GC_Mtx *dst = current_matrix;
     (*dst)[0][0] = (*src)[0][0];
@@ -74,7 +71,6 @@ void copy_matrix3x3_for_chunk_tree(const GC_Mtx *src) {
     (*dst)[2][1] = (*src)[2][1];
     (*dst)[2][2] = (*src)[2][2];
 }
-#pragma pop
 
 void transform_chunk_object_tree(NJS_OBJECT *object, s32 (*draw)(void *model)) {
     u32 flags;
@@ -868,5 +864,3 @@ void set_chunk_render_flags(u32 flags) {
 void clear_chunk_render_flags(void) {
     chunk_render_flags = 0;
 }
-
-

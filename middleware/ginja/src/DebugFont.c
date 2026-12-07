@@ -25,8 +25,6 @@ s32 debug_text_pool_size;
 DebugTextRecord *debug_text_record_cursor;
 char *debug_text_pool_cursor;
 
-#pragma push
-#pragma scheduling off
 void init_debug_text_buffer(DebugTextRecord *records, s32 record_count, s32 pool_size) {
     debug_text_records = records;
     debug_text_pool = (char *)(records + record_count);
@@ -37,7 +35,6 @@ void init_debug_text_buffer(DebugTextRecord *records, s32 record_count, s32 pool
     debug_text_global_count = -1;
     debug_text_scale = 16.0f;
 }
-#pragma pop
 
 void set_debug_text_scale(u16 scale) {
     debug_text_scale = (f32)scale;
@@ -193,29 +190,20 @@ asm void vec3_add_to(Vec *dst, const Vec *src) {
 #include "orig_asm/DebugFont/vec3_add_to.inc"
 }
 
-#pragma push
-#pragma scheduling off
 void matrix_mult_vec(f32 (*m)[4], const Vec *src, Vec *dst) {
     if (m == NULL) {
         m = (f32 (*)[4])current_matrix;
     }
     PSMTXMultVec(m, src, dst);
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
 void matrix_mult_vec_array(f32 (*m)[4], const Vec *src, Vec *dst, u32 count) {
     if (m == NULL) {
         m = (f32 (*)[4])current_matrix;
     }
     PSMTXMultVecArray(m, src, dst, count);
 }
-#pragma pop
 
-#pragma push
-#pragma scheduling off
-#pragma peephole off
 void get_current_matrix(GC_Mtx *dest) {
     GC_Mtx *src = current_matrix;
     if (dest == NULL) {
@@ -223,14 +211,10 @@ void get_current_matrix(GC_Mtx *dest) {
     }
     PSMTXCopy(*src, *dest);
 }
-#pragma pop
 
 asm f32 vec3_dot(const Vec *a, const Vec *b) {
 #include "orig_asm/DebugFont/vec3_dot.inc"
 }
-
-#pragma push
-#pragma scheduling off
 
 void invert_matrix_in_place(MtxP matrix) {
     if (matrix == NULL) {
@@ -238,14 +222,11 @@ void invert_matrix_in_place(MtxP matrix) {
     }
     PSMTXInverse(matrix, matrix);
 }
-#pragma pop
 
 asm f32 vec3_cross(const Vec *a, const Vec *b, Vec *out) {
 #include "orig_asm/DebugFont/vec3_cross.inc"
 }
 
-#pragma push
-#pragma scheduling off
 void rotate_matrix_zyx(MtxP m, s32 x, s32 y, s32 z) {
     if (z != 0) {
         rotate_matrix_z(m, z);
@@ -257,7 +238,6 @@ void rotate_matrix_zyx(MtxP m, s32 x, s32 y, s32 z) {
         rotate_matrix_x(m, x);
     }
 }
-#pragma pop
 
 void rotate_matrix_yxz(MtxP matrix, s32 x, s32 y, s32 z) {
     if (y != 0) {

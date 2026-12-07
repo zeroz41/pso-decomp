@@ -91,9 +91,6 @@ void setup_textured_vertex_format(void) {
     setup_tex_gen();
 }
 
-#pragma push
-#pragma scheduling off
-
 void setup_color_channels(int count) {
     GXSetNumChans(count);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
@@ -112,8 +109,6 @@ void set_tev_passclr(void) {
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
 }
 
-#pragma push
-#pragma peephole off
 void set_tev_stage_mode(s32 count) {
     s32 stages = count;
     GXSetNumTevStages(stages);
@@ -131,7 +126,6 @@ void set_tev_stage_mode(s32 count) {
         return;
     }
 }
-#pragma pop
 
 void clear_tex_gens(void) { GXSetNumTexGens(0); }
 
@@ -159,5 +153,3 @@ void draw_screen_color_strip(ScreenColorVertex *vertices, s32 count, s32 blended
     }
     end_primitive_draw();
 }
-
-#pragma pop
