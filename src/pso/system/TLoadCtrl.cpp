@@ -31,48 +31,48 @@ const char *TLoadCtrl::class_name = "TLoadCtrl";
 const Vec now_loading_pos = { 0.0f, 0.0f, -100.0f };
 
 void TLoadCtrl::poll_default() {
-    start_loading(0);
+    start_loading(LOADING_SCREEN_NOW_LOADING);
 }
 
 void TLoadCtrl::start_loading(u32 mode) {
     TCameraCtrl::reset_view_state();
     TCameraCtrl::init_default_view();
-    if (mode == 2) {
+    if (mode == LOADING_SCREEN_FLOOR) {
         s32 entrance = select_area_entrance(&floor_transition_state);
         if (entrance == 0) {
-            mode = 3;
+            mode = LOADING_SCREEN_FLOOR_BACK;
         } else if (entrance == 1) {
-            mode = 4;
+            mode = LOADING_SCREEN_FLOOR_FORWARD;
         } else {
-            mode = 0;
+            mode = LOADING_SCREEN_NOW_LOADING;
         }
     }
     switch ((s32)mode) {
-    case 0:
+    case LOADING_SCREEN_NOW_LOADING:
         TNowLoading::setup();
         break;
-    case 1:
+    case LOADING_SCREEN_QUEST:
         TAdLoadQuestGC::setup();
         break;
-    case 3:
-    case 4:
+    case LOADING_SCREEN_FLOOR_BACK:
+    case LOADING_SCREEN_FLOOR_FORWARD:
         TAdFloorLoadGC::setup();
         break;
     }
     loading_mode = mode;
     switch ((s32)mode) {
-    case 2:
+    case LOADING_SCREEN_FLOOR:
         break;
-    case 0:
+    case LOADING_SCREEN_NOW_LOADING:
         start_bgm_stream(LOADING_MUSIC_BASS);
         break;
-    case 1:
+    case LOADING_SCREEN_QUEST:
         start_bgm_stream(LOADING_MUSIC_QUEST);
         break;
-    case 3:
+    case LOADING_SCREEN_FLOOR_BACK:
         start_bgm_stream(LOADING_MUSIC_MAP1);
         break;
-    case 4:
+    case LOADING_SCREEN_FLOOR_FORWARD:
         start_bgm_stream(LOADING_MUSIC_MAP2);
         break;
     }
@@ -87,16 +87,16 @@ void TLoadCtrl::cleanup_scene() {
         instance = NULL;
     }
     switch (loading_mode) {
-    case 0:
+    case LOADING_SCREEN_NOW_LOADING:
         release_bgm_resource();
         TNowLoading::cleanup();
         break;
-    case 1:
+    case LOADING_SCREEN_QUEST:
         release_bgm_resource();
         TAdLoadQuestGC::cleanup();
         break;
-    case 3:
-    case 4:
+    case LOADING_SCREEN_FLOOR_BACK:
+    case LOADING_SCREEN_FLOOR_FORWARD:
         release_bgm_resource();
         TAdFloorLoadGC::cleanup();
         break;
@@ -117,7 +117,7 @@ TLoadCtrl::TLoadCtrl(TObject *parent) : TObject(parent) {
     load_ctrl_fade_task = NULL;
     m_frame_count = 0;
     m_name = class_name;
-    if ((u32)loading_mode == 0 || (u32)loading_mode == 1) {
+    if ((u32)loading_mode == LOADING_SCREEN_NOW_LOADING || (u32)loading_mode == LOADING_SCREEN_QUEST) {
         load_ctrl_fade_task = new TAdFadeGC(tl_fade, 2);
     }
 }
@@ -139,18 +139,18 @@ void TLoadCtrl::run_task() {
         }
         if (++m_frame_count == 2) {
             switch (loading_mode) {
-            case 0:
+            case LOADING_SCREEN_NOW_LOADING:
                 new TNowLoading(this, &now_loading_pos);
                 break;
-            case 1:
+            case LOADING_SCREEN_QUEST:
                 new TAdLoadQuestGC(this);
                 break;
-            case 2:
+            case LOADING_SCREEN_FLOOR:
                 break;
-            case 3:
+            case LOADING_SCREEN_FLOOR_BACK:
                 new TAdFloorLoadGC(this, 0);
                 break;
-            case 4:
+            case LOADING_SCREEN_FLOOR_FORWARD:
                 new TAdFloorLoadGC(this, 1);
                 break;
             }
