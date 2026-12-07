@@ -152,8 +152,7 @@ static inline s16 pap_read_reply_message(PapOptions *options, u8 actual_id, u8 e
             (*destination)[copied] = 0;
             options->message = *destination;
             result = 1;
-            if (copied < requested || requested < (s16)available) {
-            } else {
+            if (copied >= requested && requested >= (s16)available) {
                 result = 0;
             }
             return result;
