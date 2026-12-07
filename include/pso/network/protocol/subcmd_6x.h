@@ -875,7 +875,7 @@ struct G_LegacyKillEnemy_6x09 : game_subcommand {
 struct G_LevelUpAllTechniques_6x9B : game_subcommand {
     struct G_ClientIDHeader header;
     u8 num_levels;
-    u8 unused[3];
+    char unused[3];
     G_LevelUpAllTechniques_6x9B &operator=(G_LevelUpAllTechniques_6x9B &src);
     void init();
     void send();
