@@ -41,7 +41,7 @@ struct CharacterSaveRecord {
     void load_symbol_chat_data();
 
     s32 flags;            // set_global_flags / clear_flags / check_flag
-    s32 creation_seconds; // when the character was made; tells two records of one slot apart
+    u32 creation_seconds; // when the character was made; tells two records of one slot apart
     u32 magic;            // 0xA205B064 once the slot holds a character
     // Seconds played; update_elapsed_time adds the time since the character was selected.
     s32 play_time;

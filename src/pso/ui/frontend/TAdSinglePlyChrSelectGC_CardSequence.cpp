@@ -1097,7 +1097,7 @@ s32 TAdSinglePlyChrSelectGC::compare_save_headers(CharacterSaveRecord *record_a,
         return 0;
     if (record_a->save_count > record_b->save_count)
         return 2;
-    if ((u32)record_a->creation_seconds != (u32)record_b->creation_seconds)
+    if (record_a->creation_seconds != record_b->creation_seconds)
         return 4;
     if (record_a->magic != 0xA205B064 || record_b->magic != 0xA205B064)
         return 5;
@@ -1249,13 +1249,13 @@ s32 TAdSinglePlyChrSelectGC::check_slot_swap_allowed(CharacterFile *src_file, in
     if (src_slot < 4) {
         return 0;
     }
-    if (src_file->slots[src_slot].record.creation_seconds != 0U) {
+    if (src_file->slots[src_slot].record.creation_seconds != 0) {
         return 0;
     }
     if (dst_slot >= 4) {
         return 0;
     }
-    if (dst_file->slots[dst_slot].record.creation_seconds == 0U) {
+    if (dst_file->slots[dst_slot].record.creation_seconds == 0) {
         return 0;
     }
     return dst_file->slots[dst_slot].copy_stamp.copied ? 0 : 1;
