@@ -512,21 +512,17 @@ void TObjEneDD::calc_wall_clamped_destination(Vec *out, f32 dx, f32 dz, f32 dist
     out->z = __fmadds(dz, dist, this->position.z);
 }
 
-// Keep coordinate reads and writes in order if the target aliases position.
-CsnHit *TObjEneDD::try_move_actor_xz_on_ground(const Vec *shot) {
-    volatile Vec &current = position;
-    volatile Vec &previous = prev_position;
-    const volatile Vec &target = *shot;
+CsnHit *TObjEneDD::try_move_actor_xz_on_ground(Vec *shot) {
     f32 y;
     CsnHit *hit;
     y = position.y;
-    hit = snap_to_ground_at(reinterpret_cast<u8 *>(const_cast<Vec *>(shot)));
+    hit = snap_to_ground_at(reinterpret_cast<u8 *>(shot));
     if (hit != NULL) {
-        previous.x = current.x;
-        previous.y = y;
-        previous.z = current.z;
-        current.x = target.x;
-        current.z = target.z;
+        prev_position.x = position.x;
+        prev_position.y = y;
+        prev_position.z = position.z;
+        position.x = shot->x;
+        position.z = shot->z;
         VecCopy(&ground_normal, &hit->contact->normal);
         ground_probe_failures = 0;
     } else {

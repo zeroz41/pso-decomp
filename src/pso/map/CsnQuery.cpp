@@ -194,8 +194,7 @@ void WallPolygon::copy_wall_polygon(const CsnFace *source) {
 
 #pragma pop
 
-s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
-    const volatile Vec *pos = origin;
+s32 prepare_wall_query_polygons(Vec *pos, f32 r, u32 mask) {
     s32 i;
     s32 count;
     s32 cnt;
@@ -215,9 +214,7 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
     while ((g = *src++) != NULL) {
         if (g->flags & mask) {
             f32 b;
-            const volatile f32 &center_z = g->center.z;
-            f32 z = center_z;
-            f32 dz = z - pos->z;
+            f32 dz = g->center.z - pos->z;
             f32 dx = g->center.x - pos->x;
             b = r + g->radius;
             b *= b;
@@ -238,9 +235,7 @@ s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
         count = model->face_count;
         face = model->faces;
         for (i = 0; i < count; face++, i++) {
-            const volatile f32 &center_z = face->center.z;
-            f32 z = center_z;
-            f32 dz = z - pos->z;
+            f32 dz = face->center.z - pos->z;
             f32 dx = face->center.x - pos->x;
             f32 b = r + face->radius;
             b *= b;
@@ -300,8 +295,7 @@ CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
     return csn_query_groups[0];
 }
 
-CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
-    const volatile Vec *position = origin;
+CsnGroup *select_ground_query_groups(Vec *position, u32 mask) {
     f32 dx;
     f32 dz;
     f32 r;
@@ -316,9 +310,7 @@ CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
     output = csn_query_groups;
     while ((group = *(input++)) != 0) {
         if (group->flags & mask) {
-            const volatile f32 *groupZ = &group->center.z;
-            f32 centerZ = *groupZ;
-            zDelta = centerZ - position->z;
+            zDelta = group->center.z - position->z;
             dz = zDelta;
             r = group->radius;
             r = r * r;

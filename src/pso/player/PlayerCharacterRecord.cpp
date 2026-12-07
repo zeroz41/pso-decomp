@@ -323,7 +323,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     clear_flag_80000();
 }
 
-s32 TNpcPlayer::send_command(s8 cls, s32 count, const TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
+s32 TNpcPlayer::send_command(s8 cls, s32 count, TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
     character->m_inventory.m_num_items = count;
     copy_item_entry_array(count, source, character->m_inventory.get_items());
     init_character_stats_for_level(cls, character, level);
@@ -374,20 +374,19 @@ s32 TObjPlayer::begin_action_state(TPlyCharData *character) {
 void init_class_starting_inventory(TPlyCharData *character) {
     s8 class_index = character->m_disp_part2.char_class;
     character->m_inventory.m_num_items = 5;
-    copy_item_entry_array(character->m_inventory.m_num_items, get_class_starting_inventory(class_index),
+    copy_item_entry_array(character->m_inventory.m_num_items,
+                          const_cast<TPlyInventoryItem *>(get_class_starting_inventory(class_index)),
                           character->m_inventory.get_items());
 }
 
 // The template copy keeps the two reserved presence bytes already in the destination.
-void copy_item_entry_array(s32 count, const TPlyInventoryItem *src, TPlyInventoryItem *dst) {
+void copy_item_entry_array(s32 count, TPlyInventoryItem *src, TPlyInventoryItem *dst) {
     s32 i;
     for (i = 0; i < count; i++) {
-        // The retail copy stores the presence bytes before the flags word.
-        *reinterpret_cast<volatile u8 *>(&dst->m_present[0]) = *reinterpret_cast<const u8 *>(&src->m_present[0]);
-        *reinterpret_cast<volatile u8 *>(&dst->m_present[1]) =
-            *reinterpret_cast<const volatile u8 *>(&src->m_present[1]);
-        *static_cast<volatile u32 *>(&dst->m_flags) = *static_cast<const volatile u32 *>(&src->m_flags);
-        dst->m_data.copy_from(const_cast<TItemData *>(&src->m_data));
+        dst->m_present[0] = src->m_present[0];
+        dst->m_present[1] = src->m_present[1];
+        dst->m_flags = src->m_flags;
+        dst->m_data.copy_from(&src->m_data);
         dst++;
         src++;
     }

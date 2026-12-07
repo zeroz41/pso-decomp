@@ -800,28 +800,23 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
                                  &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
                                  &npc_player_char_data);
         break;
     }
@@ -865,28 +860,23 @@ TPlyCharData *load_npc_player_template(s32 index) {
     }
     switch (mode) {
     case DIFFICULTY_NORMAL:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_hard[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_VERY_HARD:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_very_hard[index], lvl,
                                  &npc_player_char_data);
         break;
     case DIFFICULTY_ULTIMATE:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_ultimate[index], lvl,
                                  &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
-                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
     }

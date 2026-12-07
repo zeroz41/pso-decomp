@@ -16813,11 +16813,11 @@ force_active:
   - evaluate_ground_triangles__FP3VecUlPP8CsnGroup
   - intersect_wall_triangle_one_sided__FP3VecP3VecUlP7CsnFaceP3Vecl
   - music_stream_afs_filename_buffer
-  - prepare_wall_query_polygons__FPC3VecfUl
+  - prepare_wall_query_polygons__FP3VecfUl
   - query_wall_segment__FP3VecP3VecUlP10CsnContact
   - refill_csn_candidate_cache__FP3VecPP8CsnGroupUl
   - select_deepest_wall_ray__FP12WallRayQueryP13WallRayResult
-  - select_ground_query_groups__FPC3VecUl
+  - select_ground_query_groups__FP3VecUl
   - __dt__19TAdSelectGameModeGCFv
   - __vt__19TAdSelectGameModeGC
   - add_part__25TWindowSubSymbolChatPartsFv

@@ -723,12 +723,10 @@ void save_challenge_tombstone_spot(s32 client) {
 #pragma scheduling off
 extern "C" {
 extern "C++" void copy_tombstone_spot(TObjTombstoneSpot *destination, const TObjTombstoneSpot *source) {
-    volatile TObjTombstoneSpot *output = destination;
-    const volatile TObjTombstoneSpot *input = source;
-    output->phase = input->phase;
-    output->layout = input->layout;
-    output->floor = input->floor;
-    output->pad_3 = input->pad_3;
+    destination->phase = source->phase;
+    destination->layout = source->layout;
+    destination->floor = source->floor;
+    destination->pad_3 = source->pad_3;
 #ifdef __MWERKS__
     __memcpy(&destination->position, &source->position, sizeof(Vec));
 #else

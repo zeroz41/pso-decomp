@@ -92,7 +92,7 @@ struct TObjEneDD : public TObjEnemy {
     int has_move_failures(s32 limit);
     CsnHit *enemy_probe_wall_ahead(f32 dx, f32 dz, f32 dist);
     void calc_shot_position(Vec *, f32, f32, f32);
-    CsnHit *try_move_actor_xz_on_ground(const Vec *);
+    CsnHit *try_move_actor_xz_on_ground(Vec *);
     void move_to_wall_clamped_destination(f32 dx, f32 dz, f32 dist);
     CsnHit *move_with_wall_slide_commit(f32 dx, f32 dz, f32 dist);
     void move_with_wall_stop(f32 dx, f32 dz, f32 dist);
