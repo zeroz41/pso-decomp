@@ -4,6 +4,8 @@
 #include "pso/ui/window/TWindowMainMenu1P.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
+#include "pso/player/TObjPlayer.h"
+#include "pso/player/PlayerSlots.h"
 #include "fused.h"
 
 const NJS_POINT2 window_layout_rect_table[210] = {
@@ -165,3 +167,41 @@ void TWindowMainMenu1P::update_backdrop_transition() {
 }
 
 #pragma pop
+
+void TWindowMainMenu1P::open_main_menu() {
+    u8 *player;
+    if (!(menu_flags & 1)) {
+        player = (u8 *)get_player_by_client_id(client_index);
+        if (player != NULL) {
+            if (((TObjPlayer *)player)->is_android()) {
+                this->open(main_menu_1p_android_entries);
+            } else {
+                this->open(main_menu_1p_entries);
+            }
+            this->create_char_select_slot();
+            this->on_menu_opened();
+        }
+    }
+}
+
+void TWindowMainMenu1P::close_main_menu() {
+    if (menu_flags & 1) {
+        TWindowMainMenu::close_and_clear_flags();
+    }
+}
+
+void TWindowMainMenu1P::on_menu_opened() {
+    s32 flags;
+
+    flags = menu_flags;
+    if (!(flags & 2)) {
+        menu_flags = flags | 2;
+        backdrop.begin_override();
+    }
+}
+
+void TWindowMainMenu1P::on_submenu_closed() {
+    if (close_active_submenu() != 0) {
+        this->create_char_select_slot();
+    }
+}
