@@ -26,7 +26,7 @@ TSwitch::TSwitch(TObject *parent) : TObject(parent) {
 }
 
 void set_current_floor_switch(s32 id) {
-    set_floor_switch_flag((u32)(u32)id, (s16)((int)get_current_floor()));
+    set_floor_switch_flag((u32)id, (s16)get_current_floor());
 }
 
 void set_floor_switch_flag(u32 id, s16 floor) {
@@ -51,7 +51,7 @@ void set_floor_switch_flag(u32 id, s16 floor) {
 }
 
 void clear_current_floor_switch(s32 id) {
-    clear_floor_switch_flag((u32)(u32)id, (s16)((int)get_current_floor()));
+    clear_floor_switch_flag((u32)id, (s16)get_current_floor());
 }
 
 void clear_floor_switch_flag(u32 id, s16 floor) {
@@ -76,7 +76,7 @@ void clear_floor_switch_flag(u32 id, s16 floor) {
 }
 
 u8 is_current_floor_switch_set(u32 id) {
-    return is_floor_switch_set(id, (s16)((int)get_current_floor()));
+    return is_floor_switch_set(id, (s16)get_current_floor());
 }
 
 u8 is_floor_switch_set(u32 id, s16 floor) {

@@ -252,7 +252,7 @@ void TObjEneMorfos::run_task() {
         this->update_action_state();
         if (morfos_body_scroll_tick != actor_frame_tick) {
             morfos_body_scroll_tick = actor_frame_tick;
-            scroll_chunk_plist_uvs(morfos_body_scroll_polygons, (s16)(s16)texture_scroll, 0, 2);
+            scroll_chunk_plist_uvs(morfos_body_scroll_polygons, (s16)texture_scroll, 0, 2);
         }
         if (morfos_wall_scroll_tick != actor_frame_tick) {
             morfos_wall_scroll_tick = actor_frame_tick;
