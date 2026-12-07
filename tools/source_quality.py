@@ -2844,6 +2844,19 @@ def _math_library_lines(blanked: _Blanked) -> list[tuple[int, int]]:
             if not d.scope and not d.in_class and _MATH_LIBRARY.fullmatch(d.name)]
 
 
+# A libc text parser's first argument: `atoi((char *)line + 8)` reads the number after the matched "CONNECT " prefix.
+# The cast is the sign conversion from a u8 text buffer and the offset counts characters, not a field's bytes.
+_TEXT_PARSER_CALL = re.compile(r"\b(?:ato(?:i|ll?|f)|strto(?:u?ll?|[df]|ld)|sscanf)\s*\(\s*$")
+_CHAR_TEXT_OFFSET = re.compile(r"\(\s*(?:const\s+)?char\s*\*\s*\)\s*[\w.\->]+\s*\+\s*\d+")
+
+
+def _text_parser_arg(kept: str, match: re.Match) -> bool:
+    """A raw_offset match that is `(char *)text + n`, n decimal, passed whole as a libc parser's first argument."""
+    if not _CHAR_TEXT_OFFSET.fullmatch(match[0]) or kept[match.end():].lstrip()[:1] not in (",", ")"):
+        return False
+    return bool(_TEXT_PARSER_CALL.search(kept, max(0, match.start() - 40), match.start()))
+
+
 def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> list[Finding]:
     """Every catalog finding of a file, with its 1-based line."""
     header = Path(rel).suffix.lower() in HEADER_SUFFIXES
@@ -2862,6 +2875,8 @@ def catalog_findings(rel: str, text: str, blanked: _Blanked | None = None) -> li
         matches = blanked.matches(pattern)
         library = _math_library_lines(blanked) if pattern.key == "punned_deref" and matches else []
         for match in matches:
+            if pattern.key == "raw_offset" and _text_parser_arg(kept, match):
+                continue
             line = line or _line_index(kept)
             at = line(match.start())
             if not any(first <= at <= last for first, last in library):
