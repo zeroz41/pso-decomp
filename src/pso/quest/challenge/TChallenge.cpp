@@ -566,8 +566,8 @@ void TChallenge::update_card_save_info() {
             if (year <= (s32)sizeof(name) - 1) {
                 strncpy(name, line, sizeof(name) - 1);
             } else {
-                strncpy(name, ellipsis, 4);
-                copy_clipped_text(name + 4, line, 27);
+                strncpy(name, ellipsis, sizeof(ellipsis) - 1);
+                copy_clipped_text(name + sizeof(ellipsis) - 1, line, 27);
             }
             name[sizeof(name) - 1] = 0;
             strcpy(unit_name, name);
