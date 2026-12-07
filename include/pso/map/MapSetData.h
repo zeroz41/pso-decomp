@@ -106,7 +106,7 @@ struct EventShuffleTableIndexEntry {
 
 // Gives each EnemySetRecord row of a set-file buffer its actor id and set index, reserving the ids of
 // its child enemies as well.
-void reserve_enemy_set_actor_ids(u8 *source, s32 count, s32 floor);
+void reserve_enemy_set_actor_ids(EnemySetRecord *records, s32 count, s32 floor);
 
 struct LoadEnemySetFileName {
     char s[32];

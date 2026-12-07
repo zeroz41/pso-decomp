@@ -127,7 +127,7 @@ s32 TLobby::handle_msg_type1(s32 floor) {
                 rows = (FloorObjectSetRow *)(record + 1);
                 convert_quest_object_rows(rows, byte_size);
                 assign_object_ids(rows, (s32)(byte_size / sizeof(FloorObjectSetRow)), get_floor_area(record_floor));
-                load_object_set_entries(record_floor, (u8 *)rows, byte_size);
+                load_object_set_entries(record_floor, rows, byte_size);
                 return 1;
             }
             if (type == 0) {
@@ -160,8 +160,8 @@ s32 TLobby::handle_msg_type2(s32 floor) {
             if ((type == 2) && (record_floor == floor)) {
                 rows = (EnemySetRecord *)(record + 1);
                 bswap_enemy_set_rows(rows, size);
-                reserve_enemy_set_actor_ids((u8 *)rows, size / sizeof(EnemySetRecord), get_floor_area(record_floor));
-                init_floor_enemy_count(record_floor, (u8 *)rows, size);
+                reserve_enemy_set_actor_ids(rows, size / sizeof(EnemySetRecord), get_floor_area(record_floor));
+                init_floor_enemy_count(record_floor, rows, size);
                 return 1;
             }
             if (type == 0) {
@@ -329,7 +329,7 @@ void TLobby::init_floor_encounter_sections() {
             break;
         }
         if (ok == 0) {
-            init_buffers(i, quest_dat_buffer);
+            init_buffers(i, (QuestChunkHeader *)quest_dat_buffer);
         }
     }
 }

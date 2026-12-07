@@ -20,6 +20,7 @@ struct G_SetQuestFlags_V2_V3_6x6F;
 struct AdxfHandle;
 struct extended_game_command_header;
 struct FloorObjectSetRow;
+struct QuestChunkHeader;
 struct ObjectSetData;
 class GameListEntry;
 class QuestListEntry;
@@ -189,8 +190,8 @@ struct TLobby : public TObject {
     static void clear_flag400();
     static void send_modify_trade_proposal(s8 what, s32 item_id, s32 amount);
     static void send_trade_proposal_result(s8 what, s8 result);
-    static s32 init_floor_enemy_count(s32 floor, u8 *source, s32 size);
-    static s32 load_object_set_entries(s32 floor, u8 *rows, s32 byte_size);
+    static s32 init_floor_enemy_count(s32 floor, EnemySetRecord *source, s32 size);
+    static s32 load_object_set_entries(s32 floor, FloorObjectSetRow *rows, s32 byte_size);
     static void append_color_code(s32 color);
     static s32 parse_color_code(char *s);
     void destroy_matching_children();
@@ -242,7 +243,7 @@ struct TLobby : public TObject {
     static void handle_team_select();
     static void handle_verify_result(unsigned int);
     static void handle_warp_menu_input();
-    static void init_buffers(int floor, u8 *quest);
+    static void init_buffers(int floor, QuestChunkHeader *chunks);
     static void init_player_window_effect();
     static s32 load_floor_enemy_group_entries(s32 idx, FloorObjectSetRow *src, u32 size);
     static void on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id);
