@@ -58,11 +58,7 @@ TObjDFDemo0 *TObjDFDemo0::create(TObject *parent) {
     return new TObjDFDemo0(parent);
 }
 
-#pragma push
-#pragma opt_propagation off
-
 TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
-    s32 k;
     BmlResource *h;
     s32 i;
     s32 j;
@@ -70,12 +66,9 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     m_name = TObjDFDemo0::name;
     h = TBoss4DarkFalz::get_dat_resource();
     for (i = 0; i < 6; i++) {
-        {
-            s32 t = boss4_type1_model_ids[i];
-            k = t;
-            models[i] = get_bml_model(h, t);
-        }
-        texture_lists[i] = get_bml_texlist(h, k);
+        int id = boss4_type1_model_ids[i]; // an int BML index, not the table's s32
+        models[i] = get_bml_model(h, id);
+        texture_lists[i] = get_bml_texlist(h, id);
         motions[i] = get_bml_motion(h, df_demo0_body_motion_ids[i]);
     }
     loop_frame = -0.5f;
@@ -91,8 +84,6 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     play_sound_effect(0x40039E21, &df_demo0_center, 0, 1);
     timer = 0;
 }
-
-#pragma pop
 
 TObjDFDemo0::~TObjDFDemo0() {
     s32 i;
