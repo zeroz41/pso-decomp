@@ -29,8 +29,8 @@ ArpEntry *find_or_add_peer_entry(s16 handler, s32 socket, u8 plen, void *paddr, 
 
 s32 arp_init(void);
 void arp_start(void);
-s32 arp_remove_alias(s16, u8 *);
-s32 arp_add_alias(s16, u8 *);
+s16 arp_remove_alias(s16, u8 *);
+s16 arp_add_alias(s16, u8 *);
 s16 register_arp_interface(s16 handler, s16 socket, s16 htype, s16 ptype, s16 hlen, u8 *haddr, s16 plen, u8 *paddr);
 
 void age_arp_cache(void);
@@ -51,11 +51,11 @@ void arp_start(void) {
     arp_init();
 }
 
-s32 dispatch_slot_a(s16 id, u8 *key) {
+s16 dispatch_slot_a(s16 id, u8 *key) {
     return arp_remove_alias(id, key);
 }
 
-s32 dispatch_slot_b(s16 id, u8 *pkey) {
+s16 dispatch_slot_b(s16 id, u8 *pkey) {
     return arp_add_alias(id, pkey);
 }
 
@@ -353,7 +353,7 @@ s16 arp_resolve_and_send(s16 idx, u8 *name, NetPacket *pkt) {
     return ret;
 }
 
-s32 arp_remove_alias(s16 id, u8 *key) {
+s16 arp_remove_alias(s16 id, u8 *key) {
     ArpState *tbl = &arp_state;
     ArpIface *base = tbl->ifaces;
     s16 ok;
@@ -417,7 +417,7 @@ static inline ArpAlias *alloc_arp_alias(ArpState *t, s16 *count) {
     }
     return NULL;
 }
-s32 arp_add_alias(s16 id, u8 *pkey) {
+s16 arp_add_alias(s16 id, u8 *pkey) {
     s16 lim;
     ArpAlias *next;
     ArpAlias *p;

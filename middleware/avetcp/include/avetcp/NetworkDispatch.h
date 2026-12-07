@@ -46,7 +46,7 @@ void NetYieldOutsideDispatcherThread(void);
 void NetRunProtocolDispatchLoop(void);
 void NetRunTimerDispatchLoop(void);
 void NetEnqueueProtocolMessage(u8 *payload, s16 detail, s16 first, s16 second, u16 protocol);
-s32 dispatch_handler_by_id(s16 first, s32 second, u8 *payload);
+s32 dispatch_handler_by_id(s16 first, s16 second, u8 *payload);
 s32 dispatcher_term(void);
 #ifdef __cplusplus
 }

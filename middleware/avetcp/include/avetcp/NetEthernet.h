@@ -14,8 +14,8 @@ typedef struct EthDriver {
     s16 (*init)(s16 dev);
     s16 (*open)(s16 dev, u16 type);                  /* 0x04: receive frames of an EtherType */
     s32 (*close)(s16 dev, u16 type);                 /* 0x08 */
-    s32 (*add_multicast)(s16 dev, void *addr);       /* 0x0C */
-    s32 (*remove_multicast)(s16 dev, void *addr);    /* 0x10 */
+    s16 (*add_multicast)(s16 dev, void *addr);       /* 0x0C */
+    s16 (*remove_multicast)(s16 dev, void *addr);    /* 0x10 */
     s16 (*get_address)(s16 dev, void *addr);         /* 0x14: returns the address length (6) */
     s32 (*send)(s16 dev, u8 *frame, s16 len);        /* 0x18 */
 } EthDriver;

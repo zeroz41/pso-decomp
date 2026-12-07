@@ -26,8 +26,8 @@ void clear_message_entry_wrapper(u8 *packet);
 u16 recv_pppoe_message(u8 **packet, u16 *len);
 s32 queue_timeout_message(s16 channel, u8 *packet, s16 timeout);
 s16 get_local_address(s16 channel, void *address);
-s32 consume_item_count_by_id(s16 channel, void *address);
-s32 add_multicast_address(s16 channel, void *address);
+s16 consume_item_count_by_id(s16 channel, void *address);
+s16 add_multicast_address(s16 channel, void *address);
 s32 remove_rec_by_handle(s16 channel, u16 ether_type);
 s16 open_channel_checked(s16 channel, u16 ether_type);
 /* Declared without a prototype: the PPPoE client passes it an argument it ignores. */

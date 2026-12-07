@@ -25,7 +25,7 @@ extern LobbyHandlerTable lobby_handler_table_desc; /* defined at the end of the 
 #include <avetcp/IPv6Send.h>
 #include <avetcp/NetStackTypes.h>
 
-s16 insert_link_handler(NetLinkDriverFn *fns, s16 kind);
+s16 insert_link_handler(const NetLinkDriver *driver, s16 kind);
 
 void link_input(u8 *msg, s16 len, s16 idx, s16 second, u16 type) {
     if (idx < 0 || idx >= lobby_handler_table_desc.count) {
@@ -33,7 +33,7 @@ void link_input(u8 *msg, s16 len, s16 idx, s16 second, u16 type) {
     }
     switch (type) {
     default:
-        ((void (*)(s16, u8 *))lobby_handler_table_desc.list[idx].release_frame)(second, msg);
+        lobby_handler_table_desc.list[idx].driver.release_frame(second, msg);
         break;
     case 0x800:
     case 0x806:
@@ -102,10 +102,10 @@ s32 clear_table_entry_locked(s16 idx) {
     return ret;
 }
 
-s16 register_link_handler(NetLinkDriverFn *fns, s16 kind) {
+s16 register_link_handler(const NetLinkDriver *driver, s16 kind) {
     s16 id;
     lock_mutex(network_dispatch_state.lock_handle);
-    id = insert_link_handler(fns, kind);
+    id = insert_link_handler(driver, kind);
     unlock_mutex(network_dispatch_state.lock_handle);
     return id;
 }
@@ -130,9 +130,9 @@ s16 handler_table_init(void) {
     return 0;
 }
 
-s16 call_handler_by_index(s16 idx, s32 handle, s32 mode, void *addr, void *pkt) {
+s16 call_handler_by_index(s16 idx, s32 handle, s16 mode, void *addr, void *pkt) {
     LobbyHandler *e;
-    s16 (*fn)(s32, s32, void *, void *);
+    NetLinkOutputFn fn;
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -141,16 +141,16 @@ s16 call_handler_by_index(s16 idx, s32 handle, s32 mode, void *addr, void *pkt) 
     if (e->active == 0) {
         return -2;
     }
-    fn = e->output;
+    fn = e->driver.output;
     if (fn == NULL) {
         return -2;
     }
     return fn(handle, mode, addr, pkt);
 }
 
-s16 dispatch_handler_by_index(s16 idx, s32 handle, void *addr, void *pkt) {
+s16 dispatch_handler_by_index(s16 idx, s16 handle, void *addr, void *pkt) {
     LobbyHandler *e;
-    s16 (*fn)(s32, void *, void *);
+    s16 (*fn)(s16, u8 *, NetPacket *);
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
     }
@@ -159,16 +159,16 @@ s16 dispatch_handler_by_index(s16 idx, s32 handle, void *addr, void *pkt) {
     if (e->active == 0) {
         return -2;
     }
-    fn = e->forward;
+    fn = e->driver.forward;
     if (fn == NULL) {
         return -2;
     }
     return fn(handle, addr, pkt);
 }
 
-s32 dispatch_handler_by_id(s16 first, s32 second, u8 *payload) {
+s32 dispatch_handler_by_id(s16 first, s16 second, u8 *payload) {
     LobbyHandler *e;
-    s32 (*fn)(s32, u8 *);
+    s32 (*fn)(s16, u8 *);
 
     if (first < 0 || first > lobby_handler_table_desc.count) {
         return -0x10F;
@@ -178,16 +178,16 @@ s32 dispatch_handler_by_id(s16 first, s32 second, u8 *payload) {
     if (e->active == 0) {
         return -2;
     }
-    fn = e->release_frame;
+    fn = e->driver.release_frame;
     if (fn == NULL) {
         return -2;
     }
     return fn(second, payload);
 }
 
-s16 link_update_multicast(s16 idx, s32 def, s32 op, void *tex) {
+s16 link_update_multicast(s16 idx, s16 def, s16 op, void *tex) {
     LobbyHandler *e;
-    s16 (*fn)(s32, s32, void *);
+    s16 (*fn)(s16, s16, u8 *);
 
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
@@ -200,16 +200,16 @@ s16 link_update_multicast(s16 idx, s32 def, s32 op, void *tex) {
     if (!(e->flags & 4)) {
         return 0;
     }
-    fn = e->multicast_ctl;
+    fn = e->driver.multicast_ctl;
     if (fn == NULL) {
         return -2;
     }
     return fn(def, op, tex);
 }
 
-s16 link_update_address(s16 idx, s32 def, s32 op, void *tex) {
+s16 link_update_address(s16 idx, s16 def, s16 op, void *tex) {
     LobbyHandler *e;
-    s16 (*fn)(s32, s32, void *);
+    s16 (*fn)(s16, s16, u8 *);
 
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
@@ -222,16 +222,16 @@ s16 link_update_address(s16 idx, s32 def, s32 op, void *tex) {
     if (!(e->flags & 4)) {
         return 0;
     }
-    fn = e->alias_ctl;
+    fn = e->driver.alias_ctl;
     if (fn == NULL) {
         return -2;
     }
     return fn(def, op, tex);
 }
 
-s32 link_get_address(s16 idx, s32 handle, void *dst) {
+s32 link_get_address(s16 idx, s16 handle, void *dst) {
     LobbyHandler *e;
-    s32 (*fn)(s32, void *);
+    s32 (*fn)(s16, u8 *);
 
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
@@ -244,16 +244,16 @@ s32 link_get_address(s16 idx, s32 handle, void *dst) {
     if (!(e->flags & 4)) {
         return 0;
     }
-    fn = e->get_lladdr;
+    fn = e->driver.get_lladdr;
     if (fn == NULL) {
         return -2;
     }
     return fn(handle, dst);
 }
 
-s16 link_get_address_length(s16 idx, s32 handle) {
+s16 link_get_address_length(s16 idx, s16 handle) {
     LobbyHandler *e;
-    s16 (*fn)(s32);
+    s16 (*fn)(s16);
 
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
@@ -266,7 +266,7 @@ s16 link_get_address_length(s16 idx, s32 handle) {
     if (!(e->flags & 4)) {
         return 0;
     }
-    fn = e->get_lladdr_len;
+    fn = e->driver.get_lladdr_len;
     if (fn == NULL) {
         return -2;
     }
@@ -275,7 +275,7 @@ s16 link_get_address_length(s16 idx, s32 handle) {
 
 #pragma push
 #pragma opt_propagation off
-s16 invoke_socket_callback(s16 i, s32 arg) {
+s16 invoke_socket_callback(s16 i, s16 arg) {
     LobbyHandler *e;
     if (i < 0 || i > lobby_handler_table_desc.count) {
         return -0x10F;
@@ -284,10 +284,10 @@ s16 invoke_socket_callback(s16 i, s32 arg) {
     if (e->active == 0) {
         return -2;
     }
-    if (e->get_mtu == 0) {
+    if (e->driver.get_mtu == 0) {
         return -2;
     }
-    return e->get_mtu(arg);
+    return e->driver.get_mtu(arg);
 }
 #pragma pop
 
@@ -302,14 +302,14 @@ s32 call_entry_callback(s16 i, s16 arg) {
     if (e->active == 0) {
         return -2;
     }
-    if (e->close == 0) {
+    if (e->driver.close == 0) {
         return -2;
     }
-    return e->close(arg);
+    return e->driver.close(arg);
 }
 #pragma pop
 
-s16 link_attach_protocol(s16 idx, u32 a, s16 b, u32 *c) {
+s16 link_attach_protocol(s16 idx, u16 type, s16 addr_len, void *addr) {
     LobbyHandler *e;
     if (idx < 0 || idx > lobby_handler_table_desc.count) {
         return -0x10F;
@@ -319,10 +319,10 @@ s16 link_attach_protocol(s16 idx, u32 a, s16 b, u32 *c) {
     if (e->active == 0) {
         return -2;
     }
-    if (e->open == 0) {
+    if (e->driver.open == 0) {
         return -2;
     }
-    return e->open(idx, a, b, c);
+    return e->driver.open(idx, type, addr_len, addr);
 }
 
 s16 link_get_interface_id(s16 idx, void *dst)
@@ -337,10 +337,10 @@ s16 link_get_interface_id(s16 idx, void *dst)
     if (e->active == 0) {
         return -2;
     }
-    if (e->get_interface_id == NULL) {
+    if (e->driver.get_interface_id == NULL) {
         return -2;
     }
-    return e->get_interface_id(idx, dst);
+    return e->driver.get_interface_id(idx, dst);
 }
 
 #pragma push
@@ -391,18 +391,18 @@ s16 link_is_loopback(s16 i) {
 }
 #pragma pop
 
-extern s16 insert_link_handler(NetLinkDriverFn *fns, s16 kind) {
+extern s16 insert_link_handler(const NetLinkDriver *driver, s16 kind) {
     LobbyHandler *e;
     s16 i;
 
-    if (fns == NULL || fns[1] == NULL) {
+    if (driver == NULL || driver->open == NULL) {
         return -2;
     }
     switch (kind) {
     case 1:
         e = lobby_handler_table_desc.list;
         if (e->active == 0) {
-            NetMemcpy(&e->get_interface_id, fns, 11 * sizeof(NetLinkDriverFn));
+            NetMemcpy(&e->driver, driver, sizeof(NetLinkDriver));
             e->flags = kind;
             e->active = 1;
             return 0;
@@ -411,7 +411,7 @@ extern s16 insert_link_handler(NetLinkDriverFn *fns, s16 kind) {
     default:
         for (i = 1, e = lobby_handler_table_desc.list + 1; i < lobby_handler_table_desc.count; i++, e++) {
             if (e->active == 0) {
-                NetMemcpy(&e->get_interface_id, fns, 11 * sizeof(NetLinkDriverFn));
+                NetMemcpy(&e->driver, driver, sizeof(NetLinkDriver));
                 e->flags = kind;
                 e->active = 1;
                 return i;
