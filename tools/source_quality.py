@@ -1120,13 +1120,29 @@ _CAST_OF = re.compile(r"\(\s*(?:const\s+)?((?:(?:struct|class|union)\s+)?[A-Za-z
                       r"(\(\s*)?(?<![\w.>])((?>[A-Za-z_]\w*(?:\s*(?:->|\.)\s*[A-Za-z_]\w*)*))(?(3)\s*\))"
                       r"(?!\s*(?:[\w(\[.:]|->|[-+](?![-+=>])))")
 _BYTE_POINTEE = {"void", "u8", "s8", "char", "uint8_t", "int8_t", "byte"}
+_ADVANCE_OP = r"\s*(?:[-+]=|\+\+|--)"
+
+
+def _advanced(code: str, value: str, start: int, stop: int) -> bool:
+    """Whether code[start:stop] moves value (a name or member chain), or the name the chain starts from, by
+    += -= ++ or --: after `d += 3`, (f32 *)d views the next block of a stream, not the same value again. A plain
+    `=` does not count (`mat = body_material` and a second (s16 *)mat is the same view twice)."""
+    names = {value, re.match(r"\w+", value)[0]}
+    spelled = "|".join(r"\s*(?:->|\.)\s*".join(map(re.escape, re.split(r"->|\.", name))) for name in names)
+    for match in re.finditer(r"(?<![\w.>])(?:(?:\+\+|--)\s*(?:" + spelled + r")\b(?!\s*(?:->|\.|\[))|(?:"
+                             + spelled + r")" + _ADVANCE_OP + ")", code[start:stop]):
+        before = code[start:start + match.start()].rstrip()
+        if not before.endswith(("*", "->", ".")):
+            return True
+    return False
 
 
 def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
     """(line, cast) of each cast of one name or member chain to one pointer type that a function body makes more
     than once: the value is declared as one type and used as another. Casts of this (this_cast), to byte and void
     pointers (raw_offset and offset_cast count their arithmetic) and of call results are left out. Casts in two
-    arms of one #if are alternatives, one of which compiles, not a repeat."""
+    arms of one #if are alternatives, one of which compiles, not a repeat; so are two casts of a walker that moves
+    between them (+= -= ++ --): each views the next block of a stream."""
     code = blanked()
     out = []
     arms = None
@@ -1143,9 +1159,14 @@ def repeat_casts(blanked: "_Blanked") -> list[tuple[int, str]]:
             pointee = re.sub(r"\b(?:struct|class|union)\s+", "", match[1])
             value = re.sub(r"\s+", "", match[4])
             if pointee not in _BYTE_POINTEE and not re.match(r"(?:this|NULL|nullptr)\b", value):
-                seen[f"({pointee} {match[2]}){value}"].append(match.start())
-        out += [(blanked.line(at), cast) for cast, offsets in seen.items() if len(offsets) > 1 for at in offsets
-                if any(other != at and together(at, other) for other in offsets)]
+                seen[f"({pointee} {match[2]}){value}"].append((match.start(), value))
+        for cast, found in seen.items():
+            if len(found) < 2:
+                continue
+            for at, value in found:
+                if any(other != at and together(at, other)
+                       and not _advanced(code, value, min(at, other), max(at, other)) for other, _ in found):
+                    out.append((blanked.line(at), cast))
     return sorted(out)
 
 
